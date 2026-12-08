@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-07T21:44:06.689Z",
-  "runId": "47921863022",
+  "assembledAt": "2026-12-08T21:35:26.092Z",
+  "runId": "48164153697",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:58.183Z",
+      "crawledAt": "2026-12-08T21:35:19.228Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:43:58.183Z",
+      "validThrough": "2027-01-27T21:35:19.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:57.396Z",
+      "crawledAt": "2026-12-08T21:35:18.698Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:43:57.396Z",
+      "validThrough": "2027-01-27T21:35:18.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:56.775Z",
+      "crawledAt": "2026-12-08T21:35:18.198Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:43:56.775Z",
+      "validThrough": "2027-01-27T21:35:18.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +305,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:56.263Z",
+      "crawledAt": "2026-12-08T21:35:17.690Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -360,7 +360,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:43:56.263Z",
+      "validThrough": "2027-01-27T21:35:17.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -395,7 +395,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:55.721Z",
+      "crawledAt": "2026-12-08T21:35:17.169Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -432,7 +432,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:43:55.721Z",
+      "validThrough": "2027-01-27T21:35:17.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -466,7 +466,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:54.978Z",
+      "crawledAt": "2026-12-08T21:35:16.655Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -514,7 +514,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:43:54.978Z",
+      "validThrough": "2027-02-02T21:35:16.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +548,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:54.220Z",
+      "crawledAt": "2026-12-08T21:35:16.150Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -599,7 +599,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:43:54.220Z",
+      "validThrough": "2027-02-02T21:35:16.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -634,7 +634,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:53.624Z",
+      "crawledAt": "2026-12-08T21:35:15.625Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -685,7 +685,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:43:53.624Z",
+      "validThrough": "2027-02-02T21:35:15.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -719,7 +719,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:53.059Z",
+      "crawledAt": "2026-12-08T21:35:15.106Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -767,7 +767,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:43:53.059Z",
+      "validThrough": "2027-02-02T21:35:15.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -802,7 +802,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:52.377Z",
+      "crawledAt": "2026-12-08T21:35:14.584Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -853,7 +853,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:43:52.377Z",
+      "validThrough": "2027-02-03T21:35:14.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,7 +887,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:51.489Z",
+      "crawledAt": "2026-12-08T21:35:14.078Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -938,7 +938,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:43:51.489Z",
+      "validThrough": "2027-02-03T21:35:14.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +973,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:50.641Z",
+      "crawledAt": "2026-12-08T21:35:13.547Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1024,7 +1024,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:43:50.641Z",
+      "validThrough": "2027-02-08T21:35:13.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1058,7 +1058,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:49.866Z",
+      "crawledAt": "2026-12-08T21:35:13.017Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1109,7 +1109,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:43:49.866Z",
+      "validThrough": "2027-02-11T21:35:13.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1144,7 +1144,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:49.090Z",
+      "crawledAt": "2026-12-08T21:35:12.509Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1205,7 +1205,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:43:49.090Z",
+      "validThrough": "2027-02-11T21:35:12.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1240,7 +1240,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:48.292Z",
+      "crawledAt": "2026-12-08T21:35:11.694Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1277,7 +1277,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:43:48.292Z",
+      "validThrough": "2027-02-15T21:35:11.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1311,7 +1311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:47.537Z",
+      "crawledAt": "2026-12-08T21:35:11.160Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1362,7 +1362,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:43:47.537Z",
+      "validThrough": "2027-02-21T21:35:11.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1397,7 +1397,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1663",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:47.020Z",
+      "crawledAt": "2026-12-08T21:35:10.139Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1448,7 +1448,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:43:47.020Z",
+      "validThrough": "2027-02-25T21:35:10.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1483,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:46.473Z",
+      "crawledAt": "2026-12-08T21:35:09.562Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1534,7 +1534,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:43:46.473Z",
+      "validThrough": "2027-02-28T21:35:09.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1568,7 +1568,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:45.762Z",
+      "crawledAt": "2026-12-08T21:35:08.727Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1619,7 +1619,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:43:45.762Z",
+      "validThrough": "2027-02-28T21:35:08.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,7 +1654,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:45.021Z",
+      "crawledAt": "2026-12-08T21:35:07.870Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1705,7 +1705,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:43:45.021Z",
+      "validThrough": "2027-03-01T21:35:07.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1740,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:44.495Z",
+      "crawledAt": "2026-12-08T21:35:06.959Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1777,7 +1777,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:43:44.495Z",
+      "validThrough": "2027-03-02T21:35:06.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1812,7 +1812,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:43.748Z",
+      "crawledAt": "2026-12-08T21:35:06.450Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1865,7 +1865,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:43:43.748Z",
+      "validThrough": "2027-03-02T21:35:06.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1900,7 +1900,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:42.999Z",
+      "crawledAt": "2026-12-08T21:35:05.598Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1951,7 +1951,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:43:42.999Z",
+      "validThrough": "2027-03-03T21:35:05.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1985,7 +1985,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1487",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:42.465Z",
+      "crawledAt": "2026-12-08T21:35:05.034Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2038,41 +2038,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:43:42.465Z",
+      "validThrough": "2027-03-05T21:35:05.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-e3926d8b37c7",
       "slug": "adjoint-e-coordinateur-trice-service-hotelier-hopital-fribourgeois-hfr-fribourg",
       "slugByLocale": {
-        "fr": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg",
         "it": "adjoint-e-coordinateur-trice-service-hotelier-hopital-fribourgeois-hfr-fribourg",
         "en": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg",
-        "de": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
+        "de": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg",
+        "fr": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
       "title": "Adjoint-e coordinateur-trice service hôtelier",
       "titleByLocale": {
-        "fr": "Adjoint-e coordinateur-trice service hôtelier",
         "it": "Servizio di assistenza",
         "en": "Assistant Coordinator Hotel Service",
-        "de": "Assistenzkoordinator Hotelservice"
+        "de": "Assistenzkoordinator Hotelservice",
+        "fr": "Adjoint-e coordinateur-trice service hôtelier"
       },
       "description": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
       "descriptionByLocale": {
-        "fr": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
         "it": "Ti piace il terreno e il contatto umano? Diventa il braccio destro del coordinatore del servizio alberghiero HFR e il relè di prossimità di un team di assistenti e assistenti di hotel. Tra i servizi del paziente, l'organizzazione quotidiana e il controllo della qualità, avrete l'opportunità di cambiare le pratiche di un servizio in pieno sviluppo.\n\n• garantire il funzionamento quotidiano del servizio alberghiero del sito Fribourg\n\n• pianificare, supervisionare e supervisionare quotidianamente gli assistenti del sito Fribourg e contribuire a modificare le pratiche del team\n\n• partecipare attivamente ai servizi alberghieri, compresi i fine settimana\n\n• monitorare la qualità dei servizi, compresa l'applicazione degli standard HACCP, e seguire le azioni correttive\n\n• proporre e attuare misure per migliorare l'efficienza del paziente, il comfort e lo sviluppo del servizio\n\n• garantire il coordinamento quotidiano con cura, dietetica, cucina e gestione dei pasti\n\n• sostituire il coordinatore del servizio alberghiero HFR durante le sue assenze\n\n• Specialista di restauro CFC o formazione equivalente\n\n• Brevetto federale in ristorante o scuola alberghiera laurea un bene\n\n• almeno 5 anni di esperienza nella ristorazione o negli hotel, tra cui 3 anni nella gestione del team\n\n• conoscenza dell'alimentazione ospedaliera (regimi, allergie, texture) un bene\n\n• ottimo comando della lingua francese o tedesca con buona conoscenza dell'altra lingua\n\n• leadership comunitaria, senso organizzativo e rapporto facilità\n\n• capacità di unire un team e di apportare cambiamenti sostenibili nelle pratiche\n\n• buone capacità di comunicazione e senso di osservazione\n\n• buona conoscenza di MS Office; PEP e Logimen un bene",
         "en": "Do you like terrain and human contact? Become the right arm of the HFR hotel service coordinator and the proximity relay of a team of assistants and hotel assistants. Between patient services, day-to-day organisation and quality control, you will have the opportunity to change the practices of a service in full development.\n\n• ensure the daily operation of the hotel service of the Fribourg site\n\n• plan, supervise and supervise the hotel assistants of the Fribourg site on a daily basis and help change the practices of the team\n\n• actively participate in patient hotel services, including weekends\n\n• monitor the quality of services, including the application of HACCP standards, and follow up corrective actions\n\n• propose and implement measures to improve patient efficiency, comfort and service development\n\n• ensure daily coordination with care, dietetics, cooking and meal management\n\n• replace the HFR hotel service coordinator during his absences\n\n• Restoration Specialist CFC or equivalent training\n\n• Federal patent in restaurant or hotel school graduates an asset\n\n• at least 5 years of experience in catering or hotels, including 3 years in team management\n\n• knowledge of hospital feeding (regimes, allergies, textures) an asset\n\n• very good command of the French or German language with good knowledge of the other language\n\n• community leadership, organizational sense and relationship ease\n\n• capacity to unite a team and to make sustainable changes in practices\n\n• good communication skills and sense of observation\n\n• good knowledge of MS Office; PEP and Logimen an asset",
-        "de": "Magst du Terrain und menschlichen Kontakt? Werden Sie zum rechten Arm des HFR-Hotelservice-Koordinators und zum Näherungsrelais eines Teams von Assistenten und Hotelassistenten. Zwischen Patientenbetreuung, täglicher Organisation und Qualitätskontrolle haben Sie die Möglichkeit, die Praktiken eines Dienstes in voller Entwicklung zu ändern.\n\n• Gewährleistung des täglichen Betriebs des Hotelservice am Standort Freiburg\n\n• Planen, beaufsichtigen und beaufsichtigen Sie die Hotelmitarbeiter des Standorts Freiburg täglich und helfen Sie, die Praktiken des Teams zu ändern\n\n• aktive Teilnahme an Patientenhotelservices, einschließlich Wochenenden\n\n• Überwachung der Qualität der Dienstleistungen, einschließlich der Anwendung der HACCP-Standards, und Nachverfolgung von Korrekturmaßnahmen\n\n• Vorschlag und Umsetzung von Maßnahmen zur Verbesserung der Patienteneffizienz, des Komforts und der Serviceentwicklung\n\n• Sicherstellung der täglichen Koordination mit Pflege, Diätetik, Kochen und Essensmanagement\n\n• Ersetzen Sie den HFR-Hotelservice-Koordinator während seiner Abwesenheit\n\n• Restaurierung Spezialist CFC oder gleichwertige Ausbildung\n\n• Bundespatent in Restaurant oder Hotelschule graduiert einen Vermögenswert\n\n• mindestens 5 Jahre Erfahrung in Catering oder Hotels, davon 3 Jahre im Teammanagement\n\n• Kenntnisse der Krankenhausfütterung (Regime, Allergien, Texturen) ein Asset\n\n• sehr gute Beherrschung der französischen oder deutschen Sprache mit guten Kenntnissen der anderen Sprache\n\n• Community Leadership, Organisationssinn und Beziehungsleichtigkeit\n\n• Fähigkeit, ein Team zu vereinen und nachhaltige Veränderungen in der Praxis vorzunehmen\n\n• gute Kommunikationsfähigkeiten und Beobachtungssinn\n\n• gute Kenntnisse von MS Office; PEP und Logimen ein Asset"
+        "de": "Magst du Terrain und menschlichen Kontakt? Werden Sie zum rechten Arm des HFR-Hotelservice-Koordinators und zum Näherungsrelais eines Teams von Assistenten und Hotelassistenten. Zwischen Patientenbetreuung, täglicher Organisation und Qualitätskontrolle haben Sie die Möglichkeit, die Praktiken eines Dienstes in voller Entwicklung zu ändern.\n\n• Gewährleistung des täglichen Betriebs des Hotelservice am Standort Freiburg\n\n• Planen, beaufsichtigen und beaufsichtigen Sie die Hotelmitarbeiter des Standorts Freiburg täglich und helfen Sie, die Praktiken des Teams zu ändern\n\n• aktive Teilnahme an Patientenhotelservices, einschließlich Wochenenden\n\n• Überwachung der Qualität der Dienstleistungen, einschließlich der Anwendung der HACCP-Standards, und Nachverfolgung von Korrekturmaßnahmen\n\n• Vorschlag und Umsetzung von Maßnahmen zur Verbesserung der Patienteneffizienz, des Komforts und der Serviceentwicklung\n\n• Sicherstellung der täglichen Koordination mit Pflege, Diätetik, Kochen und Essensmanagement\n\n• Ersetzen Sie den HFR-Hotelservice-Koordinator während seiner Abwesenheit\n\n• Restaurierung Spezialist CFC oder gleichwertige Ausbildung\n\n• Bundespatent in Restaurant oder Hotelschule graduiert einen Vermögenswert\n\n• mindestens 5 Jahre Erfahrung in Catering oder Hotels, davon 3 Jahre im Teammanagement\n\n• Kenntnisse der Krankenhausfütterung (Regime, Allergien, Texturen) ein Asset\n\n• sehr gute Beherrschung der französischen oder deutschen Sprache mit guten Kenntnissen der anderen Sprache\n\n• Community Leadership, Organisationssinn und Beziehungsleichtigkeit\n\n• Fähigkeit, ein Team zu vereinen und nachhaltige Veränderungen in der Praxis vorzunehmen\n\n• gute Kommunikationsfähigkeiten und Beobachtungssinn\n\n• gute Kenntnisse von MS Office; PEP und Logimen ein Asset",
+        "fr": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout"
       },
       "location": "Fribourg, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:43:41.684Z",
+      "crawledAt": "2026-12-08T21:35:04.152Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2093,17 +2093,16 @@
       "jobReqId": "1688",
       "externalId": "1688",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
         ]
       },
-      "previousSlugs": [
-        "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
-      ],
+      "firstSeenAt": "2026-12-07T21:43:41.684Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -2118,9 +2117,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:43:41.684Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:43:41.684Z"
+      "validThrough": "2027-03-07T21:35:04.152Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

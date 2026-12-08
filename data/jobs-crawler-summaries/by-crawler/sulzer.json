@@ -1,7 +1,7 @@
 {
   "key": "sulzer",
   "label": "Sulzer",
-  "generatedAt": "2026-12-07T21:41:19.350Z",
+  "generatedAt": "2026-12-08T21:35:40.495Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://sulzer.wd502.myworkdayjobs.com/wday/cxs/sulzer/SulzerJobs",
     "firstRateLimitedAt": "2026-12-07T21:41:19.361Z",
-    "lastRateLimitedAt": "2026-12-07T21:41:19.361Z",
-    "consecutiveRuns": 1,
-    "nextAttemptAfter": "2026-12-08T03:41:19.361Z",
+    "lastRateLimitedAt": "2026-12-08T21:35:40.499Z",
+    "consecutiveRuns": 2,
+    "nextAttemptAfter": "2026-12-09T09:35:40.499Z",
     "outcome": "rate-limited"
   }
 }

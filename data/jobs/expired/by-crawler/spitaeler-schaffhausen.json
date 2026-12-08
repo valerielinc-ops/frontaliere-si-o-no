@@ -28,11 +28,9 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-07T21:40:21.537Z",
-    "previousSlugs": [
-      "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen-4dc57c2b",
         "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
       ],
       "en": [
@@ -42,18 +40,19 @@
         "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
       ],
       "de": [
+        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen-4dc57c2b",
         "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen": "SH"
+        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen-4dc57c2b": "SH"
       },
       "en": {
         "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen": "SH"
       },
       "de": {
-        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen": "SH"
+        "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen-4dc57c2b": "SH"
       },
       "fr": {
         "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen": "SH"
@@ -66,7 +65,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://stellen.spitaeler-sh.ch/offene-stellen/oberarzt-oberaerztin-pneumologie/d76bbb3e-7384-4b8d-8e9a-e87b9d35e1a8",
-    "firstSeenAt": "2026-11-06T22:04:55.323Z"
+    "firstSeenAt": "2026-11-06T22:04:55.323Z",
+    "previousSlugs": [
+      "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen",
+      "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen-4dc57c2b"
+    ]
   },
   {
     "id": "spitaeler-schaffhausen-f66eb0d420c8",
@@ -667,6 +670,7 @@
         "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen-566377cc",
         "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
         "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen",
+        "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen-91dbf1a7",
         "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen"
       ],
       "de": [
@@ -680,6 +684,7 @@
         "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen-566377cc",
         "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
         "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen",
+        "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen-1c053b1f",
         "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen"
       ]
     },

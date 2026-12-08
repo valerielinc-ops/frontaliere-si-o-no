@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sune-egge",
-  "assembledAt": "2026-12-07T21:42:47.624Z",
-  "runId": "47921863022",
+  "assembledAt": "2026-12-08T21:35:31.617Z",
+  "runId": "48164153697",
   "jobs": [
     {
       "id": "sune-egge-0e1c8dca288b",
@@ -34,7 +34,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2904410",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:40.525Z",
+      "crawledAt": "2026-12-08T21:35:25.889Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:42:40.525Z",
+      "validThrough": "2027-03-02T21:35:25.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2814735",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:40.055Z",
+      "crawledAt": "2026-12-08T21:35:25.463Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:42:40.055Z",
+      "validThrough": "2027-01-07T21:35:25.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2763228",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:39.633Z",
+      "crawledAt": "2026-12-08T21:35:24.943Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -251,7 +251,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:42:39.633Z",
+      "validThrough": "2027-01-07T21:35:24.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://swsieber.jobs.personio.com/job/2610155",
       "source": "Fachspital Sune-Egge Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:39.188Z",
+      "crawledAt": "2026-12-08T21:35:24.482Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -335,7 +335,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:42:39.188Z",
+      "validThrough": "2027-01-07T21:35:24.482Z",
       "validThroughSource": "last-observed-window"
     }
   ]

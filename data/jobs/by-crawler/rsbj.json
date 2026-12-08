@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rsbj",
-  "assembledAt": "2026-12-07T21:39:30.328Z",
-  "runId": "47921863022",
+  "assembledAt": "2026-12-08T21:32:44.208Z",
+  "runId": "48164153697",
   "jobs": [
     {
       "id": "rsbj-97f459a61e1e",
@@ -35,7 +35,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_18026/fr/des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-interne-generale-fmh",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:39:23.070Z",
+      "crawledAt": "2026-12-08T21:32:38.260Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:39:23.070Z",
+      "validThrough": "2027-02-20T21:32:38.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_42203/fr/un-e-medecin-generaliste-/-medecin-de-famille-independant-ou-dependant-taux-a-definir",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:39:22.055Z",
+      "crawledAt": "2026-12-08T21:32:37.448Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:39:22.055Z",
+      "validThrough": "2027-01-07T21:32:37.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:39:21.376Z",
+      "crawledAt": "2026-12-08T21:32:36.556Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:39:21.376Z",
+      "validThrough": "2027-01-07T21:32:36.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:39:20.440Z",
+      "crawledAt": "2026-12-08T21:32:35.680Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -329,41 +329,41 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:39:20.440Z",
+      "validThrough": "2027-01-07T21:32:35.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "rsbj-d94e51a7d627",
       "slug": "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
       "slugByLocale": {
-        "fr": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
         "it": "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
         "en": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
-        "de": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+        "de": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
+        "fr": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
       },
       "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
       "companyKey": "rsbj",
       "companyDomain": "rsbj.ch",
       "title": "Gestionnaire en intendance (GEI) (H/F)",
       "titleByLocale": {
-        "fr": "Gestionnaire en intendance (GEI) (H/F)",
         "it": "Stewardship Manager (EIG) (M/F)",
         "en": "Stewardship Manager (EIG) (M/F)",
-        "de": "Stewardship Manager (EIG) (M/W)"
+        "de": "Stewardship Manager (EIG) (M/W)",
+        "fr": "Gestionnaire en intendance (GEI) (H/F)"
       },
       "description": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch",
       "descriptionByLocale": {
-        "fr": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch",
         "it": "Tipo di contratto: CSD\nTasso: 60%\nData di entrata: Immediatamente o da concordare\n\nPer il servizio geriatrico dello SME l'albero della vita\n\nLe vostre missioni:\n• Mantenere quotidianamente gli spazi comuni e privati dell'intero servizio, nel rispetto delle direttive igieniche, di sicurezza e istituzionali\n• Assicurare l'applicazione di buone tecniche di lavoro, piani di pulizia e manutenzione per il comfort, la soddisfazione e la sicurezza dei residenti\n• Partecipa alla rigenerazione dei pasti e al servizio di tavola\n• Servizio ristorante e collaborazione con la cucina\n• Partecipazione alla decorazione e al servizio degli eventi\n\nIl tuo profilo:\n• SWC Stewardship Manager (EIG), Essenziale\n• Autonomo, metodologico e organizzato\n• Esperienza professionale in EMS, un asset\n• Facile contatto con gli anziani\n• Aperto alla collaborazione con team multidisciplinari\n\nOffriamo:\n• Lavorare in un team dinamico interdisciplinare\n• Un'atmosfera attraente e condizioni di lavoro all'interno di una struttura a scala umana\n• Parcheggio gratuito e facile accesso\n• Prestazioni salariali e sociali secondo l'accordo collettivo sul lavoro nel settore della sanità pubblica (FHV)\n\nEntrata in ufficio: immediatamente o da concordare\n\nApplicazioni a: job@rsbj.ch / www.rsbj.ch",
         "en": "Type of Contract: CSD\nRate: 60%\nDate of entry: Immediately or to be agreed\n\nFor the geriatric service of the EMS the tree of life\n\nYour missions:\n• Maintain daily the common and private spaces (chambers) of the entire service, in compliance with hygiene, safety and institutional directives\n• Ensure the application of good work techniques, cleaning and maintenance plans for the comfort, satisfaction and safety of residents\n• Participate in meal regeneration and table service\n• Restaurant service and collaboration with the kitchen\n• Participation in decoration and service at events\n\nYour profile:\n• SWC Stewardship Manager (EIG), Essential\n• Autonomous, methodical and organized\n• Professional experience in EMS, an asset\n• Easy contact with the elderly\n• Open to collaboration with multidisciplinary teams\n\nWe offer:\n• Working in an interdisciplinary dynamic team\n• An attractive atmosphere and working conditions within a human scale structure\n• Free parking and easy access\n• A wage and social benefits according to the collective labour agreement in the public health sector (FHV)\n\nEntry into office: immediately or to be agreed\n\nApplications at: jobs@rsbj.ch / www.rsbj.ch",
-        "de": "Art des Vertrags: Zentralverwahrer\nRate: 60%\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nFür den geriatrischen Dienst des EMS der Baum des Lebens\n\nIhre Missionen:\n• Pflegen Sie täglich die gemeinsamen und privaten Räume (Kammern) des gesamten Dienstes unter Einhaltung der Hygiene-, Sicherheits- und institutionellen Richtlinien\n• Gewährleistung der Anwendung guter Arbeitstechniken, Reinigungs- und Wartungspläne für Komfort, Zufriedenheit und Sicherheit der Bewohner\n• Beteiligen Sie sich an der Mahlzeitenregeneration und dem Tischservice\n• Restaurantservice und Zusammenarbeit mit der Küche\n• Teilnahme an Dekoration und Service bei Veranstaltungen\n\nIhr Profil:\n• SWC Stewardship Manager (EIG), Essential\n• Autonom, methodisch und organisiert\n• Berufserfahrung in EMS, ein Asset\n• Einfacher Kontakt mit älteren Menschen\n• Offen für die Zusammenarbeit mit multidisziplinären Teams\n\nWir bieten:\n• Arbeiten in einem interdisziplinären dynamischen Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• A Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV)\n\nAmtsantritt: sofort oder noch zu vereinbaren\n\nBewerbungen unter: jobs@rsbj.ch / www.rsbj.ch"
+        "de": "Art des Vertrags: Zentralverwahrer\nRate: 60%\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nFür den geriatrischen Dienst des EMS der Baum des Lebens\n\nIhre Missionen:\n• Pflegen Sie täglich die gemeinsamen und privaten Räume (Kammern) des gesamten Dienstes unter Einhaltung der Hygiene-, Sicherheits- und institutionellen Richtlinien\n• Gewährleistung der Anwendung guter Arbeitstechniken, Reinigungs- und Wartungspläne für Komfort, Zufriedenheit und Sicherheit der Bewohner\n• Beteiligen Sie sich an der Mahlzeitenregeneration und dem Tischservice\n• Restaurantservice und Zusammenarbeit mit der Küche\n• Teilnahme an Dekoration und Service bei Veranstaltungen\n\nIhr Profil:\n• SWC Stewardship Manager (EIG), Essential\n• Autonom, methodisch und organisiert\n• Berufserfahrung in EMS, ein Asset\n• Einfacher Kontakt mit älteren Menschen\n• Offen für die Zusammenarbeit mit multidisziplinären Teams\n\nWir bieten:\n• Arbeiten in einem interdisziplinären dynamischen Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• A Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV)\n\nAmtsantritt: sofort oder noch zu vereinbaren\n\nBewerbungen unter: jobs@rsbj.ch / www.rsbj.ch",
+        "fr": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch"
       },
       "location": "Sainte-Croix",
       "canton": "VD",
       "url": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:39:19.454Z",
+      "crawledAt": "2026-12-08T21:32:34.695Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -381,35 +381,33 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
         ]
       },
-      "previousSlugs": [
-        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
-      ],
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "firstSeenAt": "2026-12-07T21:39:19.454Z",
+      "salaryMin": 83500,
+      "salaryMax": 126500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 83500,
+          "maxValue": 126500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:39:19.454Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:39:19.454Z"
+      "validThrough": "2027-01-22T21:32:34.695Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
   "key": "csl-behring",
   "label": "CSL Behring",
-  "generatedAt": "2026-12-07T21:42:19.466Z",
+  "generatedAt": "2026-12-08T21:32:33.947Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
-  "lastFetchOutcome": "exhausted_retry",
+  "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "retryable-http-response",
+  "abortKind": "workday-rate-limit-cooldown",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://csl.wd1.myworkdayjobs.com/wday/cxs/csl/CSL_External",
     "firstRateLimitedAt": "2026-11-27T21:40:24.916Z",
     "lastRateLimitedAt": "2026-12-07T21:42:19.474Z",
     "consecutiveRuns": 8,
     "nextAttemptAfter": "2026-12-08T21:42:19.474Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }

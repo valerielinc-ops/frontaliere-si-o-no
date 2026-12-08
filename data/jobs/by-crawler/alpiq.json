@@ -1,7 +1,7 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-07T21:45:09.722Z",
-  "runId": "47921863022",
+  "assembledAt": "2026-12-08T21:38:07.725Z",
+  "runId": "48164153697",
   "jobs": [
     {
       "id": "alpiq-f05066085344",
@@ -50,7 +50,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=281&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.214Z",
+      "crawledAt": "2026-12-08T21:37:12.460Z",
       "firstSeenAt": "2026-10-30T09:47:47.856Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -64,7 +64,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:45:03.214Z",
+      "validThrough": "2027-01-28T21:37:12.460Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 130000,
       "salaryMax": 198000,
@@ -127,13 +127,13 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=311&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:45:03.218Z",
+      "crawledAt": "2026-12-08T21:37:12.465Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 67,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:45:03.218Z",
+      "validThrough": "2027-01-07T21:37:12.465Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -197,7 +197,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=360&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.220Z",
+      "crawledAt": "2026-12-08T21:37:12.467Z",
       "previousSlugs": [
         "senior-application-operation-manager-alpiq-switzerland"
       ],
@@ -208,7 +208,7 @@
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:45:03.220Z",
+      "validThrough": "2027-03-02T21:37:12.467Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -271,7 +271,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=379&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.224Z",
+      "crawledAt": "2026-12-08T21:37:12.468Z",
       "previousSlugs": [
         "senior-option-trader-alpiq-lausanne",
         "commercio-di-opzione-senior-alpiq-lausanne"
@@ -287,7 +287,7 @@
       },
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:45:03.224Z",
+      "validThrough": "2027-02-22T21:37:12.468Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -350,10 +350,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=399&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.225Z",
+      "crawledAt": "2026-12-08T21:37:12.470Z",
       "firstSeenAt": "2026-11-23T09:47:46.733Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:03.225Z",
+      "validThrough": "2027-02-21T21:37:12.470Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -371,9 +371,9 @@
     },
     {
       "id": "alpiq-dddf07529865",
-      "slug": "asset-trader-alpiq-lausanne",
+      "slug": "commerciante-di-beni-alpiq-lausanne-62dbe10da3",
       "slugByLocale": {
-        "it": "commerciante-di-beni-alpiq-lausanne",
+        "it": "commerciante-di-beni-alpiq-lausanne-62dbe10da3",
         "en": "asset-trader-alpiq-lausanne",
         "de": "vermogensverwalter-alpiq-lausanne",
         "fr": "trafic-d-actifs-alpiq-lausanne"
@@ -418,7 +418,8 @@
       "sourceLang": "en",
       "crawledAt": "2026-12-07T21:45:03.226Z",
       "previousSlugs": [
-        "asset-trader-alpiq-lausanne"
+        "asset-trader-alpiq-lausanne",
+        "commerciante-di-beni-alpiq-lausanne"
       ],
       "previousSlugsByLocale": {
         "de": [
@@ -426,6 +427,10 @@
         ],
         "fr": [
           "asset-trader-alpiq-lausanne"
+        ],
+        "it": [
+          "asset-trader-alpiq-lausanne",
+          "commerciante-di-beni-alpiq-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
@@ -444,7 +449,9 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-08T21:37:12.485Z"
     },
     {
       "id": "alpiq-4973c3125be5",
@@ -457,20 +464,18 @@
       "companyDomain": "alpiq.com",
       "title": "Lead Cross-Commodity Trading Strategist",
       "titleByLocale": {
-        "en": "Lead Cross-Commodity Trading Strategist",
-        "it": "Strategista di trading cross-commodity Lead"
+        "it": "Strategista di trading cross-commodity Lead",
+        "en": "Lead Cross-Commodity Trading Strategist"
       },
       "description": "Mission\n\nPart of our Market Analysis team, you help build Alpiq's cross-commodity view on European power: how gas, carbon, coal, weather, hydro and renewables combine to drive prices, spreads and volatility. You turn that view into concrete, risk-aware trading strategies and hold them to account.\n\nWe are looking for a senior strategist to connect these views into one coherent, cross-commodity picture – and to lead the strategists who build it. Traders and originators should leave a conversation with you knowing what you think, why, how confident you are, and what would change your mind.\n\nYour main responsibilities\n\n• Own the cross-commodity house view. Build and defend short- and medium-term views across European power, gas (TTF and hubs), EUAs, coal, oil and LNG/Henry Hub, combining fundamentals, weather, flows, outages, interconnection and positioning.\n\n• Find the trades between markets. Generate, structure and stress-test ideas on spreads and relative value – clean spark and dark spreads, fuel switching, location and time spreads, gas–power–carbon correlations – with clear catalysts, scenarios, timing, sizing logic and exit triggers.\n\n• Challenge the desk. Sit alongside traders and originators, contribute to and actively challenge the collective market view, and translate model deviations into decision-ready calls.\n\n• Make the models talk to each other. Work with model owners (fundamental stack, price forward curve, gas balance, weather) so assumptions are consistent across commodities, and drive improvements where they are not.\n\n• Prove it. Back-test signals, track live performance of views and ideas, and run a disciplined feedback loop so the framework gets sharper with every call – right or wrong.\n\n• Lead and develop strategists. Coach and set standards for a group of commodity strategists; build a culture of rigorous, opinionated, well-communicated analysis.\n\n• Industrialise. Partner with IT and data engineering to automate workflows, build scalable data pipelines and dashboards, and apply pragmatic AI and agentic tools to market intelligence and model monitoring.\n\n• Communicate. Present market views and risks to trading leadership in clear, concise language.\nYour impact\n\n• A single, documented cross-commodity house view, updated on a fixed rhythm and used by the desks.\n\n• A tracked book of trading ideas with a measurable hit rate and P&L attribution.\n\n• Consistent assumptions across the power, gas, carbon and weather models.\n\n• Strategists who are visibly stronger, more autonomous and more trusted by traders.\n\nYour profile\n\n• Master's degree or higher in a quantitative field (economics, engineering, physics, mathematics, finance or similar).\n\n• 8+ years in European energy markets, with deep expertise in at least two of power, gas, carbon or fuels and a working command of the rest – ideally on or alongside a trading floor.\n\n• A track record of trading ideas or market views that traders acted on, and evidence of how they performed.\n\n• Strong grasp of price formation, merit order, fuel switching, cross-border flows and the drivers of spread and correlation behaviour.\n\n• Advanced Python and data skills; experience with cloud platforms and familiarity with machine learning or AI tools.\n\n• Experience leading, mentoring or coordinating analysts or strategists, formally or in a matrix.\n\n• Fluent English; German and/or French is a strong plus.\nWho you are\n\n• Commercially minded: you think in risk, reward and timing, not just accuracy.\n\n• Opinionated but evidence-led: you take a clear position and change it when the data does.\n\n• Calm and responsive under pressure, able to balance urgent desk requests with longer-term development.\n\n• A clear communicator who can explain uncertainty without hiding behind it.\n\n• A pragmatic builder who picks the right tool for the business problem.\n\n• A leader who builds trust across teams, not only within your own.",
       "descriptionByLocale": {
-        "en": "Mission\n\nPart of our Market Analysis team, you help build Alpiq's cross-commodity view on European power: how gas, carbon, coal, weather, hydro and renewables combine to drive prices, spreads and volatility. You turn that view into concrete, risk-aware trading strategies and hold them to account.\n\nWe are looking for a senior strategist to connect these views into one coherent, cross-commodity picture – and to lead the strategists who build it. Traders and originators should leave a conversation with you knowing what you think, why, how confident you are, and what would change your mind.\n\nYour main responsibilities\n\n• Own the cross-commodity house view. Build and defend short- and medium-term views across European power, gas (TTF and hubs), EUAs, coal, oil and LNG/Henry Hub, combining fundamentals, weather, flows, outages, interconnection and positioning.\n\n• Find the trades between markets. Generate, structure and stress-test ideas on spreads and relative value – clean spark and dark spreads, fuel switching, location and time spreads, gas–power–carbon correlations – with clear catalysts, scenarios, timing, sizing logic and exit triggers.\n\n• Challenge the desk. Sit alongside traders and originators, contribute to and actively challenge the collective market view, and translate model deviations into decision-ready calls.\n\n• Make the models talk to each other. Work with model owners (fundamental stack, price forward curve, gas balance, weather) so assumptions are consistent across commodities, and drive improvements where they are not.\n\n• Prove it. Back-test signals, track live performance of views and ideas, and run a disciplined feedback loop so the framework gets sharper with every call – right or wrong.\n\n• Lead and develop strategists. Coach and set standards for a group of commodity strategists; build a culture of rigorous, opinionated, well-communicated analysis.\n\n• Industrialise. Partner with IT and data engineering to automate workflows, build scalable data pipelines and dashboards, and apply pragmatic AI and agentic tools to market intelligence and model monitoring.\n\n• Communicate. Present market views and risks to trading leadership in clear, concise language.\nYour impact\n\n• A single, documented cross-commodity house view, updated on a fixed rhythm and used by the desks.\n\n• A tracked book of trading ideas with a measurable hit rate and P&L attribution.\n\n• Consistent assumptions across the power, gas, carbon and weather models.\n\n• Strategists who are visibly stronger, more autonomous and more trusted by traders.\n\nYour profile\n\n• Master's degree or higher in a quantitative field (economics, engineering, physics, mathematics, finance or similar).\n\n• 8+ years in European energy markets, with deep expertise in at least two of power, gas, carbon or fuels and a working command of the rest – ideally on or alongside a trading floor.\n\n• A track record of trading ideas or market views that traders acted on, and evidence of how they performed.\n\n• Strong grasp of price formation, merit order, fuel switching, cross-border flows and the drivers of spread and correlation behaviour.\n\n• Advanced Python and data skills; experience with cloud platforms and familiarity with machine learning or AI tools.\n\n• Experience leading, mentoring or coordinating analysts or strategists, formally or in a matrix.\n\n• Fluent English; German and/or French is a strong plus.\nWho you are\n\n• Commercially minded: you think in risk, reward and timing, not just accuracy.\n\n• Opinionated but evidence-led: you take a clear position and change it when the data does.\n\n• Calm and responsive under pressure, able to balance urgent desk requests with longer-term development.\n\n• A clear communicator who can explain uncertainty without hiding behind it.\n\n• A pragmatic builder who picks the right tool for the business problem.\n\n• A leader who builds trust across teams, not only within your own.",
         "it": "Missione\n\nParte del nostro team di analisi del mercato, si contribuisce a costruire la vista trasversale di Alpiq sulla potenza europea: come gas, carbonio, carbone, tempo, idro e rinnovabili si combinano per guidare prezzi, spread e volatilità. Si trasforma quella vista in concrete, strategie di trading di rischio-consapevole e tenerli a mente.\n\nStiamo cercando uno stratega senior per collegare queste opinioni in un quadro coerente e trasversale – e per guidare gli strateghi che la costruiscono. I commercianti e i creatori dovrebbero lasciare una conversazione con voi sapendo cosa pensate, perché, quanto siete sicuri, e che cosa cambierebbe idea.\n\nLe tue principali responsabilità\n\n• Possiede la vista della casa di commodity trasversale. Costruire e difendere punti di vista a breve e medio termine su energia europea, gas (TTF e hub), EUAs, carbone, petrolio e LNG/Henry Hub, combinando fondamentali, meteo, flussi, outage, interconnessione e posizionamento.\n\n• Trova i mestieri tra i mercati. Generare, struttura e stress-test idee su spread e valore relativo – scintilla pulita e spread scuri, commutazione del carburante, ubicazione e spread del tempo, correlazioni gas-power-carbon – con catalizzanti chiari, scenari, tempismo, dimensionamento logica e trigger di uscita.\n\n• Sfida la scrivania. Sedersi accanto ai commercianti e ai creatori, contribuire e sfidare attivamente la visione collettiva del mercato, e tradurre le deviazioni del modello in chiamate di decisione.\n\n• Fai parlare i modelli l'uno con l'altro. Lavorare con i proprietari di modelli (impilamento fondamentale, curva di prezzo in avanti, equilibrio di gas, tempo) quindi i presupposti sono coerenti tra le materie prime, e guidare miglioramenti dove non sono.\n\n• Provalo. Segnali di back-test, monitorare le prestazioni dal vivo di opinioni e idee, e eseguire un loop di feedback disciplinato in modo che il framework diventa più tagliente con ogni chiamata – destra o sbagliato.\n\n• Guidare e sviluppare strateghi. Costruire e fissare standard per un gruppo di strateghi di materie prime; costruire una cultura di analisi rigorose, opinioni, ben comunicate.\n\n• Industrializzazione. Collabora con IT e data engineering per automatizzare i flussi di lavoro, costruire datadotti scalabili e dashboard, e applicare strumenti pragmatici AI e agentic per il monitoraggio dei modelli e dell'intelligenza di mercato.\n\n• Comunicare. Viste di mercato attuali e rischi per il trading di leadership in linguaggio chiaro e conciso.\nIl tuo impatto\n\n• Una singola, documentata vista sulla casa della comunitÃ, aggiornata su un ritmo fisso e utilizzata dalle scrivanie.\n\n• Un libro tracciato di idee di trading con un tasso di successo misurabile e attribuzione P&L.\n\n• Assunzioni costanti attraverso i modelli di potenza, gas, carbonio e meteo.\n\n• Strateghi che sono visibilmente più forti, più autonomi e più fidati dai commercianti.\n\nIl tuo profilo\n\n• Laurea magistrale o superiore in un campo quantitativo (economia, ingegneria, fisica, matematica, finanza o simile).\n\n• 8+ anni nei mercati energetici europei, con profonda esperienza in almeno due di potenza, gas, carbonio o combustibili e un comando di lavoro del resto – idealmente su o accanto a un piano di trading.\n\n• Un track record di idee di trading o opinioni di mercato su cui i commercianti hanno agito, e la prova di come hanno eseguito.\n\n• Forte presa di formazione dei prezzi, ordine di merito, commutazione del carburante, flussi transfrontalieri e i conducenti di comportamento di diffusione e correlazione.\n\n• Avanzate Python e competenze di dati; esperienza con piattaforme cloud e familiarità con strumenti di machine learning o AI.\n\n• Esperienza leader, mentoring o coordinamento analisti o strateghi, formalmente o in una matrice.\n\n• Inglese fluente; tedesco e/o francese è un vantaggio forte.\nChi sei\n\n• Commercialmente mentalità: si pensa in rischio, ricompensa e tempismo, non solo accuratezza.\n\n• Opinionato ma guidato da prove: si prende una posizione chiara e si cambia quando i dati lo fanno.\n\n• Calma e reattiva sotto pressione, in grado di bilanciare le richieste di scrivania urgenti con lo sviluppo a lungo termine.\n\n• Un comunicatore chiaro che può spiegare l'incertezza senza nascondersi dietro di esso.\n\n• Un costruttore pragmatico che sceglie lo strumento giusto per il problema del business.\n\n• Un leader che costruisce fiducia tra le squadre, non solo dentro di te.",
+        "en": "Mission\n\nPart of our Market Analysis team, you help build Alpiq's cross-commodity view on European power: how gas, carbon, coal, weather, hydro and renewables combine to drive prices, spreads and volatility. You turn that view into concrete, risk-aware trading strategies and hold them to account.\n\nWe are looking for a senior strategist to connect these views into one coherent, cross-commodity picture – and to lead the strategists who build it. Traders and originators should leave a conversation with you knowing what you think, why, how confident you are, and what would change your mind.\n\nYour main responsibilities\n\n• Own the cross-commodity house view. Build and defend short- and medium-term views across European power, gas (TTF and hubs), EUAs, coal, oil and LNG/Henry Hub, combining fundamentals, weather, flows, outages, interconnection and positioning.\n\n• Find the trades between markets. Generate, structure and stress-test ideas on spreads and relative value – clean spark and dark spreads, fuel switching, location and time spreads, gas–power–carbon correlations – with clear catalysts, scenarios, timing, sizing logic and exit triggers.\n\n• Challenge the desk. Sit alongside traders and originators, contribute to and actively challenge the collective market view, and translate model deviations into decision-ready calls.\n\n• Make the models talk to each other. Work with model owners (fundamental stack, price forward curve, gas balance, weather) so assumptions are consistent across commodities, and drive improvements where they are not.\n\n• Prove it. Back-test signals, track live performance of views and ideas, and run a disciplined feedback loop so the framework gets sharper with every call – right or wrong.\n\n• Lead and develop strategists. Coach and set standards for a group of commodity strategists; build a culture of rigorous, opinionated, well-communicated analysis.\n\n• Industrialise. Partner with IT and data engineering to automate workflows, build scalable data pipelines and dashboards, and apply pragmatic AI and agentic tools to market intelligence and model monitoring.\n\n• Communicate. Present market views and risks to trading leadership in clear, concise language.\nYour impact\n\n• A single, documented cross-commodity house view, updated on a fixed rhythm and used by the desks.\n\n• A tracked book of trading ideas with a measurable hit rate and P&L attribution.\n\n• Consistent assumptions across the power, gas, carbon and weather models.\n\n• Strategists who are visibly stronger, more autonomous and more trusted by traders.\n\nYour profile\n\n• Master's degree or higher in a quantitative field (economics, engineering, physics, mathematics, finance or similar).\n\n• 8+ years in European energy markets, with deep expertise in at least two of power, gas, carbon or fuels and a working command of the rest – ideally on or alongside a trading floor.\n\n• A track record of trading ideas or market views that traders acted on, and evidence of how they performed.\n\n• Strong grasp of price formation, merit order, fuel switching, cross-border flows and the drivers of spread and correlation behaviour.\n\n• Advanced Python and data skills; experience with cloud platforms and familiarity with machine learning or AI tools.\n\n• Experience leading, mentoring or coordinating analysts or strategists, formally or in a matrix.\n\n• Fluent English; German and/or French is a strong plus.\nWho you are\n\n• Commercially minded: you think in risk, reward and timing, not just accuracy.\n\n• Opinionated but evidence-led: you take a clear position and change it when the data does.\n\n• Calm and responsive under pressure, able to balance urgent desk requests with longer-term development.\n\n• A clear communicator who can explain uncertainty without hiding behind it.\n\n• A pragmatic builder who picks the right tool for the business problem.\n\n• A leader who builds trust across teams, not only within your own.",
         "de": "Mission\n\nAls Teil unseres Marktanalyseteams unterstützen Sie Alpiqs rohstoffübergreifende Sichtweise auf die europäische Energie: Wie Gas, Kohlenstoff, Kohle, Wetter, Wasser und erneuerbare Energien zusammen die Preise, Spreads und Volatilität erhöhen. Sie verwandeln diese Ansicht in konkrete, risikobewusste Handelsstrategien und halten sie zur Rechenschaft.\n\nWir suchen einen Senior-Strategen, der diese Ansichten zu einem kohärenten, warenübergreifenden Bild verbindet - und die Strategen leitet, die es aufbauen. Händler und Originatoren sollten ein Gespräch mit Ihnen führen und wissen, was Sie denken, warum, wie zuversichtlich Sie sind und was Ihre Meinung ändern würde.\n\nIhre Hauptaufgaben\n\n• Besitzen Sie die Cross-Commodity-Hausansicht. Aufbau und Verteidigung kurz- und mittelfristiger Ansichten über europäische Strom-, Gas- (TTF und Hubs), EUA, Kohle, Öl und LNG/Henry Hub, die Grundlagen, Wetter, Flüsse, Ausfälle, Vernetzung und Positionierung kombinieren.\n\n• Finden Sie die Trades zwischen den Märkten. Generieren, Strukturieren und Stress-Test-Ideen zu Spreads und relativem Wert - saubere Funken- und Dunkelspreads, Kraftstoffwechsel, Orts- und Zeitspreads, Gas-Power-Carbon-Korrelationen - mit klaren Katalysatoren, Szenarien, Timing, Größenlogik und Ausstiegsauslösern.\n\n• Fordern Sie den Schreibtisch heraus. Setzen Sie sich mit Händlern und Originatoren zusammen, tragen Sie zur kollektiven Marktsicht bei und fordern Sie diese aktiv heraus und übersetzen Sie Modellabweichungen in entscheidungsbereite Anrufe.\n\n• Lassen Sie die Modelle miteinander reden. Arbeiten Sie mit Modellbesitzern (Fundamental Stack, Preisvorwärtskurve, Gasbilanz, Wetter), so dass die Annahmen für alle Rohstoffe konsistent sind und Verbesserungen vorantreiben, wo sie es nicht sind.\n\n• Beweisen Sie es. Backtest-Signale, verfolgen Sie die Live-Performance von Ansichten und Ideen und führen Sie eine disziplinierte Feedback-Schleife aus, damit das Framework mit jedem Anruf schärfer wird - richtig oder falsch.\n\n• Führen und entwickeln Sie Strategen. Coach und setzen Standards für eine Gruppe von Rohstoffstrategen; Aufbau einer Kultur der strengen, eigensinnigen, gut kommunizierten Analyse.\n\n• Industrialisierung. Partnerschaft mit IT und Data Engineering, um Workflows zu automatisieren, skalierbare Datenpipelines und Dashboards zu erstellen und pragmatische KI- und Agentic-Tools für Market Intelligence und Modellüberwachung einzusetzen.\n\n• Kommunizieren. Präsentieren Sie Marktansichten und Risiken für die Handelsführerschaft in klarer, prägnanter Sprache.\nIhre Wirkung\n\n• Eine einzige, dokumentierte, wareübergreifende Hausansicht, die in einem festen Rhythmus aktualisiert und von den Schreibtischen verwendet wird.\n\n• Ein verfolgtes Buch mit Handelsideen mit einer messbaren Trefferquote und P & L-Zuordnung.\n\n• Konsequente Annahmen über die Strom-, Gas-, Kohlenstoff- und Wettermodelle hinweg.\n\n• Strategen, die sichtlich stärker, autonomer und vertrauenswürdiger von Händlern sind.\n\nDein Profil\n\n• Master-Abschluss oder höher in einem quantitativen Bereich (Wirtschaft, Ingenieurwesen, Physik, Mathematik, Finanzen oder ähnliches).\n\n• 8+ Jahre in den europäischen Energiemärkten, mit fundierter Expertise in mindestens zwei Bereichen Strom, Gas, Kohlenstoff oder Kraftstoffe und einem funktionierenden Kommando über den Rest - idealerweise auf oder neben einem Handelsplatz.\n\n• Eine Erfolgsbilanz von Handelsideen oder Marktansichten, nach denen Händler gehandelt haben, und Beweise dafür, wie sie sich verhalten haben.\n\n• Starkes Verständnis von Preisbildung, Merit Order, Kraftstoffverlagerung, grenzüberschreitenden Stromflüssen und den Treibern des Spread- und Korrelationsverhaltens.\n\n• Erweiterte Python- und Datenkenntnisse; Erfahrung mit Cloud-Plattformen und Vertrautheit mit maschinellem Lernen oder KI-Tools.\n\n• Erfahrung in der Leitung, Betreuung oder Koordination von Analysten oder Strategen, formal oder in einer Matrix.\n\n• Fließendes Englisch; Deutsch und / oder Französisch ist ein starkes Plus.\nWer du bist\n\n• Kommerziell gesinnt: Sie denken in Risiko, Belohnung und Timing, nicht nur Genauigkeit.\n\n• Meinungsmäßig, aber evidenzorientiert: Sie nehmen eine klare Position ein und ändern sie, wenn die Daten dies tun.\n\n• Ruhig und reaktionsschnell unter Druck, in der Lage, dringende Schreibtischanfragen mit längerfristiger Entwicklung in Einklang zu bringen.\n\n• Ein klarer Kommunikator, der Unsicherheit erklären kann, ohne sich dahinter zu verstecken.\n\n• Ein pragmatischer Builder, der das richtige Werkzeug für das Geschäftsproblem auswählt.\n\n• Eine Führungskraft, die Vertrauen in Teams aufbaut, nicht nur in Ihrem eigenen.",
         "fr": "Mission\n\nDans le cadre de notre équipe d'analyse de marché, vous aidez Alpiq à construire une vision croisée de l'énergie européenne : comment le gaz, le carbone, le charbon, la météo, l'hydroélectricité et les énergies renouvelables se combinent pour stimuler les prix, les écarts et la volatilité. Vous transformez cette vue en stratégies de trading concrètes, conscientes des risques et les tenez pour responsables.\n\nNous sommes à la recherche d'un stratège senior pour relier ces points de vue en une image cohérente et croisée – et pour diriger les stratèges qui la construisent. Les commerçants et les initiateurs devraient laisser une conversation avec vous sachant ce que vous pensez, pourquoi, à quel point vous êtes confiant, et ce qui changerait votre esprit.\n\nVos principales responsabilités\n\n• Posséder la vue sur la maison de cross-commodity. Bâtir et défendre des points de vue à court et à moyen terme sur l'énergie européenne, le gaz (TTF et hubs), les EUA, le charbon, le pétrole et le GNL/Henry Hub, combinant les fondamentaux, la météo, les flux, les pannes, l'interconnexion et le positionnement.\n\n• Trouvez les échanges entre les marchés. Générer, structurer et tester le stress sur les spreads et la valeur relative – des spreads propres d'étincelles et sombres, des spreads de carburant, des spreads d'emplacement et de temps, des corrélations gaz-puissance-carbone – avec des catalyseurs clairs, des scénarios, un timing, une logique de calibrage et des déclencheurs de sortie.\n\n• Défiez le bureau. Associez-vous aux côtés des commerçants et des initiateurs, contribuez et remettez activement en question la vision collective du marché et traduisez les écarts de modèles en appels prêts à prendre des décisions.\n\n• Faites que les mannequins se parlent. Travailler avec les propriétaires de modèles (pile fondamentale, courbe de prix à l'avance, bilan de gaz, conditions météorologiques) de sorte que les hypothèses sont cohérentes entre les marchandises et entraînent des améliorations là où elles ne le sont pas.\n\n• Prouvez-le. Des signaux rétro-test, des performances en direct de vues et d'idées, et lancez une boucle de rétroaction disciplinée pour que le cadre soit plus précis à chaque appel – bien ou mal.\n\n• Diriger et développer des stratèges. Coach et établir des normes pour un groupe de stratèges de produits; construire une culture d'analyse rigoureuse, avisée et bien communiquée.\n\n• Industriel. Partenaire avec l'informatique et l'ingénierie des données pour automatiser les flux de travail, construire des pipelines de données évolutives et des tableaux de bord, et appliquer des outils pragmatiques d'intelligence artificielle et d'agents à l'intelligence du marché et à la surveillance des modèles.\n\n• Communiquez. Présenter les points de vue du marché et les risques pour le leadership commercial dans un langage clair et concis.\nVotre impact\n\n• Une vue unique et documentée sur la maison, mise à jour sur un rythme fixe et utilisée par les bureaux.\n\n• Un livre suivi d'idées de trading avec un taux de succès mesurable et une attribution P&L.\n\n• Hypothèses cohérentes pour les modèles de puissance, gaz, carbone et météo.\n\n• Des stratèges visiblement plus forts, plus autonomes et plus confiants par les traders.\n\nVotre profil\n\n• Maîtrise ou plus dans un domaine quantitatif (économie, génie, physique, mathématiques, finance ou autre).\n\n• 8 ans et plus sur les marchés européens de l'énergie, avec une expertise approfondie dans au moins deux secteurs de l'énergie, du gaz, du carbone ou des combustibles, et une maîtrise pratique du reste – idéalement sur ou à côté d'une plate-forme de négociation.\n\n• Un historique des idées de trading ou des points de vue du marché sur lesquels les traders ont agi, et des preuves de leur façon de procéder.\n\n• Une bonne compréhension de la formation des prix, de l'ordre des mérites, du changement de carburant, des flux transfrontaliers et des facteurs de propagation et de corrélation.\n\n• Python avancé et compétences en données; expérience avec les plateformes cloud et connaissance des outils d'apprentissage automatique ou d'IA.\n\n• Expérience d'analystes ou de stratèges en leadership, en mentorat ou en coordination, officiellement ou dans une matrice.\n\n• L'anglais fluent; l'allemand et/ou le français est un plus fort.\nQui vous êtes\n\n• D'un point de vue commercial : vous pensez au risque, à la récompense et au moment opportun, pas seulement à l'exactitude.\n\n• Opinionné mais fondé sur des preuves: vous prenez une position claire et la changez quand les données le font.\n\n• Calme et réceptif sous pression, capable d'équilibrer les demandes urgentes avec le développement à long terme.\n\n• Un communicateur clair qui peut expliquer l'incertitude sans se cacher derrière.\n\n• Un constructeur pragmatique qui choisit le bon outil pour le problème d'affaires.\n\n• Un leader qui renforce la confiance entre les équipes, pas seulement au sein de la vôtre."
       },
       "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
+      "requirementsByLocale": {},
       "location": "Lausanne or Olten",
       "canton": "VD",
       "postalCode": "1000",
@@ -490,10 +495,11 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=419&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.228Z",
+      "crawledAt": "2026-12-08T21:37:12.471Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-07T21:45:03.228Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:45:03.228Z",
+      "validThrough": "2027-03-08T21:37:12.471Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -507,8 +513,7 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      },
-      "firstSeenAt": "2026-12-07T21:45:03.228Z"
+      }
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
@@ -557,7 +562,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.229Z",
+      "crawledAt": "2026-12-08T21:37:12.473Z",
       "previousSlugs": [
         "social-media-content-creator-alpiq-switzerland"
       ],
@@ -571,7 +576,7 @@
       },
       "firstSeenAt": "2026-11-23T21:46:17.450Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:45:03.229Z",
+      "validThrough": "2027-02-22T21:37:12.473Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -598,16 +603,98 @@
       "companyDomain": "alpiq.com",
       "title": "Quantitative Engineer — Quantitative Systems Engineer",
       "titleByLocale": {
-        "en": "Quantitative Engineer — Quantitative Systems Engineer",
         "it": "Ingegnere quantitativo — Ingegnere di sistemi quantitativi",
+        "en": "Quantitative Engineer — Quantitative Systems Engineer",
         "fr": "Ingénieur quantitative — Ingénieur en systèmes quantitatifs"
       },
       "description": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
       "descriptionByLocale": {
-        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
         "it": "Missione\n\nSiamo molto entusiasti di reclutare per questa vacanza, che fa parte del nostro viaggio di trasformazione nel trading. Questo ruolo appena creato si riferirà direttamente al nostro Capo di Ingegneria Quantitativa e svolgerà un ruolo chiave nello sviluppo di sistemi e piattaforme ad alte prestazioni per la finanza quantitativa, l'ottimizzazione e il trading energetico. Offre un'opportunità unica per un professionista esperto di integrare la modellazione quantitativa, la scienza computazionale e l'ingegneria software in soluzioni pratiche e ad alto impatto. Questa posizione si trova a Losanna, in Svizzera, con supporto di trasferimento fornito.\n\nLe tue principali responsabilità\n\n• Progettazione, sviluppo e manutenzione di sistemi robusti e ad alte prestazioni che supportano analisi e ottimizzazione quantitative, flussi di lavoro di trading e gestione dei rischi\n\n• Implementare e ottimizzare i modelli per i prezzi, l'ottimizzazione degli asset e i calcoli dei rischi, con l'accento sulle prestazioni e sull'affidabilità\n\n• Gestire il mercato in tempo reale e i flussi di dati operativi per alimentare sistemi di analisi e decision-making\n\n• Collabora a stretto contatto con i team Trading, Structuring, Risk, IT e Quant per fornire soluzioni pratiche e pronte alla produzione\n\n• Seguire i progetti dal concepimento attraverso l'implementazione e il miglioramento continuo\n\n• Assicurare l'affidabilità operativa, il monitoraggio, CI/CD e la manutenbilità dei sistemi critici e delle infrastrutture, collaborando a stretto contatto con l'IT\n\n• Contribuire alle migliori pratiche ingegneristiche, condividere le conoscenze con i membri del team e sostenere il miglioramento continuo\n\nIl tuo profilo\n\n• Laurea universitaria, idealmente Master o PhD, in Ingegneria, Informatica, Matematica, Fisica, o una disciplina correlata\n\n• Esperienza di ingegneria del software solido attraverso backend, frontend, database, API e infrastrutture\n\n• Esperienza nei flussi di lavoro computazionalmente intensivi, elaborazione dati in tempo reale e sistemi critici per le prestazioni\n\n• Esperienza con finanza quantitativa, mercati energetici, dati di mercato, asset modeling\n\n• Proficienza in Python e lingue compilate moderne con esperienza di ottimizzazione a basso livello, compresa l'esperienza con framework di calcolo numerico\n\n• Forte capacità di progettazione del sistema con focus su affidabilità, manutenbilità e prestazioni\n\n• Buone capacità di comunicazione e capacità di collaborare tra team di front-office e cross-funzionali\n\n• Inglese fluente, lingue aggiuntive a plus\n\n• Capacità/volontà di trasferirsi a Losanna, Svizzera",
+        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
         "de": "Mission\n\nWir freuen uns sehr, für diese Vakanz zu rekrutieren, die Teil unserer Transformationsreise im Handel ist. Diese neu geschaffene Rolle wird direkt an unseren Head of Quantitative Engineering berichten und eine Schlüsselrolle bei der Entwicklung leistungsstarker Systeme und Plattformen für quantitative Finanzen, Optimierung und Energiehandel spielen. Es bietet eine einzigartige Gelegenheit für einen erfahrenen Fachmann, quantitative Modellierung, Computational Science und Software Engineering in praktische, wirkungsvolle Lösungen zu integrieren. Diese Position hat ihren Sitz in Lausanne, Schweiz, mit Umzugsunterstützung.\n\nIhre Hauptaufgaben\n\n• Design, Entwicklung und Wartung robuster, leistungsstarker Systeme, die quantitative Analysen und Optimierungen, Trading-Workflows und Risikomanagement unterstützen\n\n• Implementieren und Optimieren von Modellen für Preisgestaltung, Vermögensoptimierung und Risikoberechnungen mit Schwerpunkt auf Leistung und Zuverlässigkeit\n\n• Umgang mit Markt- und Betriebsdatenströmen in Echtzeit, um Analyse- und Entscheidungssysteme zu füttern\n\n• Enge Zusammenarbeit mit Trading-, Strukturierungs-, Risiko-, IT- und Quant-Teams, um produktionsfähige, praktische Lösungen zu liefern\n\n• Nachverfolgung von Projekten von der Konzeption bis zur Umsetzung und kontinuierlichen Verbesserung\n\n• Gewährleistung der Betriebszuverlässigkeit, Überwachung, CI/CD und Wartbarkeit kritischer Systeme und Infrastruktur in enger Zusammenarbeit mit der IT\n\n• Tragen Sie zu Best Practices bei, teilen Sie Wissen mit Teammitgliedern und unterstützen Sie kontinuierliche Verbesserungen\n\nDein Profil\n\n• Universitätsabschluss, idealerweise Master oder PhD, in Ingenieurwissenschaften, Informatik, Mathematik, Physik oder einer verwandten Disziplin\n\n• Solide Software Engineering Erfahrung in Backend, Frontend, Datenbanken, APIs und Infrastruktur\n\n• Erfahrung in rechenintensiven Workflows, Echtzeit-Datenverarbeitung und leistungskritischen Systemen\n\n• Erfahrung mit quantitativen Finanzierungen, Energiemärkten, Marktdaten, Asset Modeling\n\n• Kenntnisse in Python und modernen kompilierten Sprachen mit Low-Level-Optimierungserfahrung, einschließlich Erfahrung mit numerischen Computer-Frameworks\n\n• Starke Systemdesignfähigkeiten mit Fokus auf Zuverlässigkeit, Wartbarkeit und Leistung\n\n• Gute Kommunikationsfähigkeiten und die Fähigkeit, über Front-Office- und Cross-Funktionsteams hinweg zusammenzuarbeiten\n\n• fließendes Englisch, zusätzliche Sprachen ein Plus\n\n• Fähigkeit / Bereitschaft, nach Lausanne, Schweiz, umzuziehen",
         "fr": "Mission\n\nNous sommes très heureux de recruter pour cette vacance, qui fait partie de notre parcours de transformation dans le commerce. Ce nouveau rôle relèvera directement de notre responsable de l'ingénierie quantitative et jouera un rôle clé dans le développement de systèmes et de plateformes de haute performance pour la finance quantitative, l'optimisation et le commerce de l'énergie. Il offre une occasion unique à un professionnel expérimenté d'intégrer la modélisation quantitative, la science informatique et l'ingénierie logicielle dans des solutions pratiques et à fort impact. Ce poste est basé à Lausanne, en Suisse, avec un soutien à la réinstallation.\n\nVos principales responsabilités\n\n• Conception, développement et entretien de systèmes robustes et performants pour l'analyse quantitative et l'optimisation, le trading des flux de travail et la gestion des risques\n\n• Mettre en œuvre et optimiser les modèles de tarification, d'optimisation des actifs et de calcul des risques, en mettant l'accent sur la performance et la fiabilité\n\n• Gérer les flux de données en temps réel et opérationnelles pour alimenter les systèmes d'analyse et de décision\n\n• Collaborer étroitement avec les équipes Trading, Structuring, Risk, IT et Quant pour offrir des solutions pratiques et prêtes à la production\n\n• Suivi des projets depuis la conception jusqu'à la mise en œuvre et amélioration continue\n\n• Assurer la fiabilité opérationnelle, la surveillance, l'IC/CD et la maintenance des systèmes et infrastructures essentiels, en collaborant étroitement avec la TI\n\n• Contribuer à l'ingénierie des pratiques exemplaires, partager les connaissances avec les membres de l'équipe et soutenir l'amélioration continue\n\nVotre profil\n\n• Diplôme universitaire, idéalement maîtrise ou doctorat, en génie, informatique, mathématiques, physique ou une discipline connexe\n\n• Expérience d'ingénierie de logiciels solides à travers backend, frontend, bases de données, API et infrastructure\n\n• Expérience dans les flux de travail intensifs en calcul, le traitement des données en temps réel et les systèmes critiques en matière de performance\n\n• Expérience de la finance quantitative, des marchés de l'énergie, des données de marché, de la modélisation des actifs\n\n• Compétence en Python et langages modernes compilés avec une expérience d'optimisation de bas niveau, y compris l'expérience avec les cadres de calcul numérique\n\n• Des compétences solides en conception de système, axées sur la fiabilité, la maintenance et la performance\n\n• Bonnes compétences en communication et capacité de collaboration entre les équipes de front et interfonctionnelles\n\n• Anglais courant, langues supplémentaires a plus\n\n• Capacité/volonté de déménager à Lausanne, Suisse"
+      },
+      "requirements": [],
+      "requirementsByLocale": {},
+      "location": "Lausanne",
+      "canton": "VD",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "employmentType": "FULL_TIME",
+      "category": "energy",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/499",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=499&lang=en_GB",
+      "source": "Alpiq Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-08T21:37:12.474Z",
+      "previousSlugs": [
+        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+        "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+        "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
+        "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
+        ],
+        "en": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+        ],
+        "de": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+          "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten"
+        ],
+        "fr": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+        ]
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-07T21:45:03.230Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-08T21:37:12.474Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 83000,
+      "salaryMax": 127000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127000,
+          "unitText": "YEAR"
+        }
+      }
+    },
+    {
+      "id": "alpiq-c5356673dc70",
+      "slug": "head-of-ot-operation-alpiq-lausanne",
+      "slugByLocale": {
+        "en": "head-of-ot-operation-alpiq-lausanne"
+      },
+      "company": "Alpiq",
+      "companyKey": "alpiq",
+      "companyDomain": "alpiq.com",
+      "title": "Head of OT Operation",
+      "titleByLocale": {
+        "en": "Head of OT Operation"
+      },
+      "description": "Mission\n\n• Leads the OT Operations team of six engineers and reports to the Head of OT CoE.\n\n• Responsible for the central OT services, which support several power plants of Business Division Assets.\n\n• Works with the OT Security & Architecture team, which sets the standards the services apply.\n\n• Based in Lausanne, with work at Lausanne and Olten and travel to sites in Switzerland and abroad.\nYour main responsibilities\n\n• Plan and supervise the work of the team.\n\n• Set objectives for team members and assess their results.\n\n• Define and oversee the team’s strategic projects, and deliver them on time and within the agreed budgets.\n\n• Manage the team’s operating and investment budgets.\n\n• Improve the operational processes (incident, change, problem, patching, access, backup).\n\n• Maintain and improve the IT-for-OT infrastructure (servers, virtualization, networks).\n\n• Run the central OT security infrastructure: firewalls, secure remote access (SRPA), threat detection and the link to the 24/7 OT security operations center (SOC).\n\n• Run and provide support for the CEG-P environment (Lausanne/Romanel).\n\n• Run and provide support for the Facility Management environment (Lausanne/Olten).\n\n• Run and provide support the central services for several sites: remote access, data connections and monitoring.\n\n• Offer the central OT services to the sites in a catalog with agreed service levels, and report on them.\n\n• Ensure the 24/7 on-call service runs properly.\n\n• When a new threat or weakness is reported, check with IT which OT environments are exposed, then fix or shield them.\n\n• Keep continuity and recovery plans current with BCM and take part in incident response tests.\n\n• Act as the operational contact for the Business Units and sites, and keep a close link with the business.\n\nYour profile\n\n• Higher education in engineering, IT, telecommunications or an equivalent field.\n\n• At least 8 years in IT or OT operations, including at least 3 years leading a technical team.\n\n• Experience running 24/7 services with defined service levels.\n\n• Experience with industrial control systems and OT cybersecurity. Experience in energy production or other critical infrastructure is an advantage.\n\n• A certification in IT service management (ITIL) or OT security (IEC 62443, GICSP) is an advantage.\n\n• Fluent English and French.",
+      "descriptionByLocale": {
+        "en": "Mission\n\n• Leads the OT Operations team of six engineers and reports to the Head of OT CoE.\n\n• Responsible for the central OT services, which support several power plants of Business Division Assets.\n\n• Works with the OT Security & Architecture team, which sets the standards the services apply.\n\n• Based in Lausanne, with work at Lausanne and Olten and travel to sites in Switzerland and abroad.\nYour main responsibilities\n\n• Plan and supervise the work of the team.\n\n• Set objectives for team members and assess their results.\n\n• Define and oversee the team’s strategic projects, and deliver them on time and within the agreed budgets.\n\n• Manage the team’s operating and investment budgets.\n\n• Improve the operational processes (incident, change, problem, patching, access, backup).\n\n• Maintain and improve the IT-for-OT infrastructure (servers, virtualization, networks).\n\n• Run the central OT security infrastructure: firewalls, secure remote access (SRPA), threat detection and the link to the 24/7 OT security operations center (SOC).\n\n• Run and provide support for the CEG-P environment (Lausanne/Romanel).\n\n• Run and provide support for the Facility Management environment (Lausanne/Olten).\n\n• Run and provide support the central services for several sites: remote access, data connections and monitoring.\n\n• Offer the central OT services to the sites in a catalog with agreed service levels, and report on them.\n\n• Ensure the 24/7 on-call service runs properly.\n\n• When a new threat or weakness is reported, check with IT which OT environments are exposed, then fix or shield them.\n\n• Keep continuity and recovery plans current with BCM and take part in incident response tests.\n\n• Act as the operational contact for the Business Units and sites, and keep a close link with the business.\n\nYour profile\n\n• Higher education in engineering, IT, telecommunications or an equivalent field.\n\n• At least 8 years in IT or OT operations, including at least 3 years leading a technical team.\n\n• Experience running 24/7 services with defined service levels.\n\n• Experience with industrial control systems and OT cybersecurity. Experience in energy production or other critical infrastructure is an advantage.\n\n• A certification in IT service management (ITIL) or OT security (IEC 62443, GICSP) is an advantage.\n\n• Fluent English and French."
       },
       "requirements": [],
       "requirementsByLocale": {
@@ -628,87 +715,61 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "url": "https://www.alpiq.com/career/open-jobs/your-application/499",
-      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=499&lang=en_GB",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/424",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=424&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.230Z",
+      "crawledAt": "2026-12-08T21:37:12.472Z",
       "needsRetranslation": true,
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:45:03.230Z",
+      "validThrough": "2027-03-08T21:37:12.472Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 83000,
-      "salaryMax": 127000,
+      "salaryMin": 117500,
+      "salaryMax": 179500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127000,
+          "minValue": 117500,
+          "maxValue": 179500,
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-07T21:45:03.230Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
-        ],
-        "en": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-        ],
-        "de": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
-          "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten"
-        ],
-        "fr": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
-        ]
-      },
-      "previousSlugs": [
-        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-        "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
-        "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
-        "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
-      ]
+      "firstSeenAt": "2026-12-08T21:37:12.472Z"
     },
     {
-      "id": "alpiq-dc5e43985fb9",
-      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+      "id": "alpiq-1524c2afbf72",
+      "slug": "commerciante-di-beni-alpiq-lausanne-8122fc81c8",
       "slugByLocale": {
-        "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
-        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-        "de": "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
-        "fr": "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+        "en": "asset-trader-alpiq-lausanne",
+        "it": "commerciante-di-beni-alpiq-lausanne-8122fc81c8"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
       "companyDomain": "alpiq.com",
-      "title": "Quantitative Engineer — Quantitative Systems Engineer",
+      "title": "Asset Trader",
       "titleByLocale": {
-        "it": "Ingegnere quantitativo. Ingegnere dei sistemi quantitativi",
-        "en": "Quantitative Engineer — Quantitative Systems Engineer",
-        "de": "Quantitative Ingenieure — Quantitative Systemingenieure",
-        "fr": "Ingénieur Quantitatif — Ingénieur de systèmes quantitatifs"
+        "it": "Commerciante di beni",
+        "en": "Asset Trader",
+        "de": "Vermögenshandel",
+        "fr": "Métiers d'actifs"
       },
-      "description": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
+      "description": "Mission\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth. Your work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour main responsibilities\n\n• Lead the active trading and risk management of the Asset portfolio, ensuring disciplined execution and clear ownership of positions and outcomes.\n\n• Drive business growth by unlocking optimization potential, new trading opportunities, and portfolio enhancements.\n\n• Act as the primary interface to Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, other trading desks and other key stakeholders, ensuring strong alignment and fast decision‑making.\n\n• Develop, coach, and empower team members, strengthening individual accountability, technical skills, and leadership capabilities.\n\n• Foster a strong performance culture anchored in learning, ownership, transparency, and outcome focus.\n\n• Lead transformation initiatives across processes, tools, and ways of working to elevate trading and risk standards.\n\n• Full P&L accountability\nYour impact\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth.\n\nYour work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour profile\n\n• Strong motivation and capability to grow into a leadership role.\n\n• Passion for developing people, fostering learning, and building high‑performing, empowered teams.\n\n• Comfortable driving transformation in processes, tools, and ways of working in a complex environment.\n\n• Excellent communication skills, with the ability to clearly articulate risks, performance, and strategic choices to senior management.\n\n• Strong track record of P&L ownership in energy markets.\n\n• Proven experience in options trading.\n\n• 10+ years’ experience in trading European Gas & Power markets\n\n• Language: English Fluent, Other languages is a strong advantage\n\n• Programming skills: advanced level (python)",
       "descriptionByLocale": {
-        "it": "Missione\n\nSiamo molto entusiasti di reclutare questo posto vacante, che fa parte del nostro viaggio di trasformazione nel commercio. Questo ruolo appena creato riferirà direttamente al nostro responsabile di Ingegneria quantitativa e svolgerà un ruolo chiave nello sviluppo di sistemi e piattaforme ad alte prestazioni per la finanza quantitativa, l'ottimizzazione e il trading energetico. Offre un'opportunità unica per un professionista esperto di integrare modellistica quantitativa, scienza computazionale e ingegneria software in soluzioni pratiche e ad alto impatto. Questa posizione è basata a Losanna, Svizzera, con il supporto di ricollocazione fornito.\n\nResponsabilità\n\n- Progettare, sviluppare e mantenere sistemi robusti e ad alte prestazioni che supportano analisi quantitative e ottimizzazione, flussi di lavoro di trading e gestione dei rischi\n- Implementa e ottimizza i modelli per i prezzi, l'ottimizzazione degli asset e i calcoli dei rischi, con particolare attenzione alle prestazioni e all'affidabilità\n- Gestire flussi di dati operativi e di mercato in tempo reale per alimentare l'analisi e i sistemi decisionali\n- Collaborare strettamente con i team Trading, Strutturazione, Rischio, IT e Quant per fornire soluzioni pratiche e produttive\n- Seguito dei progetti fin dalla concezione attraverso l'attuazione e il miglioramento continuo\n- Garantire l'affidabilità operativa, il monitoraggio, l'IC/CD e la manutenzione dei sistemi e delle infrastrutture critici, collaborando strettamente con l'IT\n- Contribuire a ingegnerizzare le migliori pratiche, condividere le conoscenze con i membri del team e sostenere il miglioramento continuo\n\nRequisiti\n\n- Laurea in ingegneria, scienze informatiche, matematica, fisica o discipline correlate\n- Solida esperienza di ingegneria software attraverso backend, zerland, database, API e infrastrutture\n- Esperienza in flussi di lavoro intensivi di calcolo, elaborazione dati in tempo reale e sistemi critici per le prestazioni\n- Esperienza con finanza quantitativa, mercati energetici, dati di mercato, modellizzazione degli asset\n- Proficienza in linguaggi compilati Python e moderni con esperienza di ottimizzazione a basso livello, compresa l'esperienza con quadri di calcolo numerico\n- Forte capacità di progettazione del sistema con attenzione all'affidabilità, alla manutenbilità e alle prestazioni\n- Buone capacità comunicative e capacità di collaborare tra team di front-office e cross-funzionali\n- Inglese fluente, lingue aggiuntive a plus\n- Capacità/volenza di trasferirsi a Losanna, Svizzera",
-        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
-        "de": "Auftrag\n\nWir freuen uns sehr, für diese Stelle, die Teil unserer Transformationsreise im Handel ist, rekrutieren zu können. Diese neu geschaffene Rolle wird direkt an unseren Leiter Quantitative Engineering berichten und eine Schlüsselrolle bei der Entwicklung von Hochleistungssystemen und Plattformen für quantitative Finanz-, Optimierungs- und Energiehandel spielen. Sie bietet eine einzigartige Gelegenheit für einen erfahrenen Fachmann, quantitative Modellierung, Computerwissenschaft und Softwaretechnik in praktische, hochwirksame Lösungen zu integrieren.\n\nZuständigkeiten\n\n- Design, Entwicklung und Pflege robuster Hochleistungssysteme zur Unterstützung quantitativer Analysen und Optimierungen, Trading-Workflows und Risikomanagement\n- Implementierung und Optimierung von Modellen für Preisgestaltung, Asset-Optimierung und Risikoberechnung mit Schwerpunkt auf Performance und Zuverlässigkeit\n- Verwaltung von Echtzeit-Markt- und Betriebsdatenströmen für Analyse- und Entscheidungssysteme\n- Zusammenarbeit mit Trading, Structuring, Risk, IT und Quant Teams, um produktionsreife, praxisnahe Lösungen zu liefern\n- Weiterverfolgung von Projekten von der Konzeption über die Umsetzung bis hin zur kontinuierlichen Verbesserung\n- Gewährleistung der Betriebssicherheit, Überwachung, CI/CD und der Wartung kritischer Systeme und Infrastrukturen, enge Zusammenarbeit mit der IT\n- Beitrag zu den besten technischen Verfahren, Austausch von Wissen mit Teammitgliedern und Unterstützung der kontinuierlichen Verbesserung\n\nAnforderungen\n\n- Hochschulabschluss, idealerweise Master, Master oder PhD, in Ingenieurwissenschaften, Informatik, Mathematik, Physik oder einer verwandten Disziplin\n- Solide Software Engineering Erfahrung über Backend, Frontend, Datenbanken, APIs und Infrastruktur\n- Erfahrung in rechnerisch intensiven Workflows, Echtzeit-Datenverarbeitung und leistungskritischen Systemen\n- Erfahrungen mit quantitativer Finanzierung, Energiemärkten, Marktdaten, Asset Modeling\n- Kenntnisse in Python und modernen kompilierten Sprachen mit Low-Level-Optimierungserfahrung, einschließlich Erfahrung mit numerischen Computing Frameworks\n- Starke Systemdesign-Fähigkeiten mit Fokus auf Zuverlässigkeit, Wartungsfähigkeit und Leistung\n- Gute Kommunikationsfähigkeit und Fähigkeit zur Zusammenarbeit zwischen Front-Office- und Cross-Funktionsteams\n- Fließendes Englisch, zusätzliche Sprachen ein Plus\n- Fähigkeit/Wettlauf zum Umzug nach Lausanne, Schweiz",
-        "fr": "Mission\n\nNous sommes très heureux de recruter pour cette vacance qui fait partie de notre parcours de transformation du commerce. Ce nouveau rôle relèvera directement de notre Responsable de l'Ingénierie Quantitative et jouera un rôle clé dans le développement de systèmes et de plateformes de haute performance pour la finance quantitative, l'optimisation et le commerce de l'énergie. Il offre une opportunité unique pour un professionnel expérimenté d'intégrer la modélisation quantitative, la science informatique et l'ingénierie logicielle dans des solutions pratiques et à impact élevé.\n\nResponsabilités\n\n- Concevoir, développer et maintenir des systèmes robustes et performants qui soutiennent l'analyse quantitative et l'optimisation, les flux de trading et la gestion des risques - Mettre en œuvre et optimiser des modèles de tarification, d'optimisation des actifs et de calcul des risques, en mettant l'accent sur les performances et la fiabilité - Gérer les flux de données en temps réel et opérationnelles pour alimenter les systèmes d'analyse et de prise de décision - Collaborer étroitement avec les équipes Trading, Structure, Risque, IT et Quant pour fournir des solutions pratiques et prêtes à la production - Suivre les projets depuis la conception jusqu'à la mise en œuvre et en continu\n\nAmélioration - Assurer la fiabilité opérationnelle, la surveillance, l'IC/CD et la maintenance des systèmes et infrastructures critiques, collaborer étroitement avec la TI - Contribuer à l'ingénierie des pratiques exemplaires, partager les connaissances avec les membres de l'équipe et appuyer l'amélioration continue\n\nBesoins\n\n- Diplôme universitaire, idéalement maîtrise, doctorat, en génie, informatique, mathématiques, physique ou une discipline connexe - Expérience solide en génie logiciel dans les bases de données, les API et les infrastructures - Expérience dans les flux de travail intensifs en informatique, le traitement en temps réel des données et les systèmes critiques en matière de performance - Expérience en finance quantitative, marchés de l'énergie, données de marché, modélisation des actifs - Compétence en Python et langages modernes compilés avec une expérience d'optimisation de bas niveau, y compris l'expérience avec les cadres de calcul numérique - Conception solide du système\n\ncompétences axées sur la fiabilité, la maintenance et la performance - Bonnes compétences en communication et capacité de collaboration entre les équipes de première ligne et interfonctionnelles - Anglais fluide, langues supplémentaires a plus - Capacité/volonté de déménager à Lausanne, Suisse"
+        "it": "Missione\n\nIn questo ruolo, aiutate a portare il nostro valore. Impariamo e cresciamo insieme. nella pratica quotidiana attraverso approcci commerciali continuamente impegnativi, rafforzando le capacità di rischio e imparando dai risultati. Condividendo il volante con i beni e prendendo una chiara proprietà di rischio, prestazioni e creazione di valore, si assicurano risultati robusti consentendo una crescita sostenibile. Il vostro lavoro è altamente collaborativo.\n\nAgite come partner strategico di Asset Management, Origine, Rischio e leadership senior, concentrandosi sui risultati, traducendo la strategia in esecuzione, guidando la trasformazione, sviluppando talenti e rafforzando una cultura della proprietà e della responsabilità attraverso la scrivania.\n\nResponsabilità\n\n- Guidare la negoziazione attiva e la gestione del rischio del portafoglio Asset, garantendo un'esecuzione disciplinata e una chiara titolarità di posizioni e risultati. - Guidare la crescita del business sbloccando il potenziale di ottimizzazione, nuove opportunità di negoziazione e miglioramenti del portafoglio. - Agire come interfaccia primaria per Asset Management, Origine, Rischio, Quants, Strutturazione, Ottimizzazione Asset, Analisi di mercato, Medio Ufficio, altri banchi di negoziazione e altri principali stakeholder, garantendo un forte allineamento e un rapido processo decisionale.\n\n- Sviluppare, allenare e potenziare i membri del team, rafforzare la responsabilità individuale, le competenze tecniche e le capacità di leadership. - Promuovere una forte cultura delle prestazioni ancorata all'apprendimento, alla proprietà, alla trasparenza e alla messa a fuoco dei risultati. - Leader iniziative di trasformazione attraverso processi, strumenti e modi di lavorare a 124 standard di negoziazione e di rischio. - Completa responsabilità P&L\n\nRequisiti\n\n- Forte motivazione e capacità di crescere in un ruolo di leadership. - Passione per lo sviluppo delle persone, la promozione dell'apprendimento, e la costruzione di team ad alte prestazioni, potenti. - Confortevole trasformazione di guida in processi, strumenti e modi di lavorare in un ambiente complesso. - Ottima capacità di comunicazione, con la capacità di articolare chiaramente i rischi, le prestazioni e le scelte strategiche per l'alta dirigenza. - Forte esperienza di proprietà P&L nei mercati dell'energia. - Proven esperienza nel trading di opzioni.\n\n- 10+ anni. esperienza nel commercio dei mercati europei del gas e dell'energia - Lingua: Inglese Fluente, Altre lingue è un forte vantaggio - Abilità di programmazione: livello avanzato (python)",
+        "en": "Mission\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth. Your work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour main responsibilities\n\n• Lead the active trading and risk management of the Asset portfolio, ensuring disciplined execution and clear ownership of positions and outcomes.\n\n• Drive business growth by unlocking optimization potential, new trading opportunities, and portfolio enhancements.\n\n• Act as the primary interface to Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, other trading desks and other key stakeholders, ensuring strong alignment and fast decision‑making.\n\n• Develop, coach, and empower team members, strengthening individual accountability, technical skills, and leadership capabilities.\n\n• Foster a strong performance culture anchored in learning, ownership, transparency, and outcome focus.\n\n• Lead transformation initiatives across processes, tools, and ways of working to elevate trading and risk standards.\n\n• Full P&L accountability\nYour impact\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth.\n\nYour work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour profile\n\n• Strong motivation and capability to grow into a leadership role.\n\n• Passion for developing people, fostering learning, and building high‑performing, empowered teams.\n\n• Comfortable driving transformation in processes, tools, and ways of working in a complex environment.\n\n• Excellent communication skills, with the ability to clearly articulate risks, performance, and strategic choices to senior management.\n\n• Strong track record of P&L ownership in energy markets.\n\n• Proven experience in options trading.\n\n• 10+ years’ experience in trading European Gas & Power markets\n\n• Language: English Fluent, Other languages is a strong advantage\n\n• Programming skills: advanced level (python)",
+        "de": "Mission\n\nIn dieser Rolle tragen Sie dazu bei, unseren Wert \"Wir lernen und wachsen gemeinsam\" in die tägliche Praxis umzusetzen, indem Sie Handelsansätze kontinuierlich hinterfragen, Risikofähigkeiten stärken und aus Ergebnissen lernen. Indem Sie das Steuer mit Assets teilen und klare Verantwortung für Risiko, Leistung und Wertschöpfung übernehmen, stellen Sie robuste Ergebnisse sicher und ermöglichen gleichzeitig nachhaltiges Wachstum. Ihre Arbeit ist stark kollaborativ. Sie agieren als strategischer Sparringspartner für Asset Management, Origination, Risk und das Senior Management, konzentrieren sich auf Ergebnisse, übersetzen Strategie in Ausführung, treiben Transformation voran, entwickeln Talente und stärken eine Kultur der Eigenverantwortung und Rechenschaftspflicht über die gesamte Desk.\n\nVerantwortlichkeiten\n\n- Führen des aktiven Handels und des Risikomanagements des Asset-Portfolios, mit sicherer, disziplinierter Ausführung und klarer Verantwortung für Positionen und Ergebnisse.\n- Förderung des Geschäftswachstums durch Freisetzung von Optimierungspotenzial, neuen Handelsmöglichkeiten und Portfolioverbesserungen.\n- Agieren als primäre Schnittstelle zu Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, anderen Handelsdesks und anderen Schlüsselstakeholdern, um starke Ausrichtung und schnelle Entscheidungsfindung sicherzustellen.\n- Entwicklung, Coaching und Befähigung von Teammitgliedern, Stärkung der individuellen Verantwortung, technischen Fähigkeiten und Führungskompetenzen.\n- Förderung einer starken Leistungskultur, die auf Lernen, Eigenverantwortung, Transparenz und Ergebnisorientierung basiert.\n- Führung von Transformationsinitiativen in Prozessen, Tools und Arbeitsweisen, um Handels- und Risikostandards zu heben.\n- Volle P&L-Verantwortung\n\nAnforderungen\n\n- Starke Motivation und Fähigkeit, in eine Führungsrolle hineinzuwachsen.\n- Leidenschaft für die Entwicklung von Menschen, die Förderung des Lernens und den Aufbau leistungsstarker, befähigter Teams.\n- Komfort bei der Führung von Transformationen in Prozessen, Tools und Arbeitsweisen in einer komplexen Umgebung.\n- Exzellente Kommunikationsfähigkeiten, mit der Fähigkeit, Risiken, Leistungen und strategische Entscheidungen klar gegenüber dem Senior Management zu artikulieren.\n- Starke Erfolgsbilanz in der P&L-Verantwortung auf Energiemärkten.\n- Nachgewiesene Erfahrung im Optionshandel.\n- Mehr als 10 Jahre Erfahrung im Handel auf den europäischen Gas- und Strommärkten\n- Sprache: Fließend Englisch, andere Sprachen sind ein starker Vorteil\n- Programmierkenntnisse: Fortgeschrittenes Niveau (Python)",
+        "fr": "Mission\n\nDans ce rôle, vous contribuez à mettre en pratique quotidienne notre valeur « Nous apprenons et grandissons ensemble » en défiant continuellement les approches de trading, en renforçant les capacités de gestion des risques et en tirant des leçons des résultats. En partageant le volant avec les Assets et en assumant une responsabilité claire du risque, de la performance et de la création de valeur, vous garantissez des résultats solides tout en permettant une croissance durable. Votre travail est très collaboratif. Vous agissez en tant que partenaire stratégique pour l'Asset Management, l'Origination, le Risk et la direction senior, en vous concentrant sur les résultats tout en traduisant la stratégie en exécution, en pilotant la transformation, en développant les talents et en renforçant une culture de responsabilité et de redevabilité sur l'ensemble du desk.\n\nResponsabilités\n\n- Diriger le trading actif et la gestion des risques du portefeuille Asset, en garantissant une exécution disciplinée et une responsabilité claire des positions et des résultats.\n- Stimuler la croissance commerciale en débloquant le potentiel d'optimisation, de nouvelles opportunités de trading et d'améliorations du portefeuille.\n- Agir en tant qu'interface principale avec l'Asset Management, l'Origination, le Risk, les Quants, le Structuring, l'Asset Optimisation, l'Analyse de marché, le Middle Office, les autres desks de trading et les autres parties prenantes clés, en assurant une forte alignement et une prise de décision rapide.\n- Développer, coacher et autonomiser les membres de l'équipe, en renforçant la responsabilité individuelle, les compétences techniques et les capacités de leadership.\n- Favoriser une forte culture de la performance ancrée dans l'apprentissage, la responsabilité, la transparence et l'orientation vers les résultats.\n- Piloter les initiatives de transformation dans les processus, les outils et les modes de travail pour élever les normes de trading et de risque.\n- Responsabilité complète du P&L\n\nExigences\n\n- Forte motivation et capacité à évoluer vers un rôle de leadership.\n- Passion pour le développement des personnes, la promotion de l'apprentissage et la construction d'équipes performantes et autonomes.\n- Aisance à piloter la transformation dans les processus, les outils et les modes de travail dans un environnement complexe.\n- Excellentes compétences en communication, avec la capacité d'articuler clairement les risques, la performance et les choix stratégiques à la direction senior.\n- Solide historique de responsabilité du P&L sur les marchés de l'énergie.\n- Expérience éprouvée dans le trading d'options.\n- Plus de 10 ans d'expérience dans le trading des marchés européens du Gaz et de l'Électricité\n- Langue : Anglais courant, les autres langues sont un atout majeur\n- Compétences en programmation : niveau avancé (python)"
       },
       "requirements": [],
       "requirementsByLocale": {},
-      "location": "Lausanne or Olten",
+      "location": "Lausanne",
       "canton": "VD",
-      "postalCode": "1000",
-      "streetAddress": "Lausanne or Olten",
-      "addressLocality": "Lausanne or Olten",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "employmentType": "FULL_TIME",
@@ -719,27 +780,13 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "url": "https://www.alpiq.com/career/open-jobs/your-application/469",
-      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=469&lang=en_GB",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/519",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=519&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.945Z",
-      "previousSlugs": [
-        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-        "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
-        ],
-        "fr": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:06:33.620Z",
+      "crawledAt": "2026-12-08T21:37:12.475Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:34:13.945Z",
+      "validThrough": "2027-02-24T21:37:12.475Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -754,8 +801,75 @@
           "unitText": "YEAR"
         }
       },
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-07T21:45:03.238Z"
+      "firstSeenAt": "2026-11-25T21:49:30.032Z",
+      "previousSlugs": [
+        "asset-trader-alpiq-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "asset-trader-alpiq-lausanne"
+        ]
+      }
+    },
+    {
+      "id": "alpiq-0d0796c1317c",
+      "slug": "ot-network-system-engineer-alpiq-switzerland",
+      "slugByLocale": {
+        "en": "ot-network-system-engineer-alpiq-switzerland"
+      },
+      "company": "Alpiq",
+      "companyKey": "alpiq",
+      "companyDomain": "alpiq.com",
+      "title": "OT Network & System Engineer",
+      "titleByLocale": {
+        "en": "OT Network & System Engineer"
+      },
+      "description": "ICTs\n\nOT Network & System Engineer\n\n•\n\nLausanne, CH - 100% | Full time\n\nAbout the Role\n\nRole type: Permanent | Location: Switzerland | Model: On-Site | Level of travels: 10 %\n\nSend us your application\n\nAre you looking to make an impact in the energy sector? Become part of Alpiq - your energy matters!\n\nApply now\n\nOur Company\n\nAlpiq is one of Switzerland’s leading electricity producers and a key energy services provider across Europe. Headquartered in Lausanne and powered by a strong portfolio of hydropower, nuclear, and renewable energy sources, we’re all about impact, for the climate, for people, and for the security of supply.\n\nMore than 1,300 colleagues from nearly 60 nationalities bring their energy to a shared purpose: Together for a better climate and an improved security of supply.\n\nWe work in a values-driven culture shaped by trust, curiosity, and respect. Our 4 company values have been co-created with our employees and are embedded in everything we do as a company:\n\n“We are ALP1Q “- reflects our team spirit\n\n“We learn and grow together” - we have courage\n\n“We share the steering wheel” - we take ownership\n\n“We focus on the outcome” - your impact matters\n\nAt Alpiq, your energy matters!\n\nM ission\n\nEnsure the operational security of Alpiq’s critical OT infrastructure by protecting industrial networks, control systems and communication flows. Define, maintain and continuously improve technical OT cybersecurity measures to reduce operational risks, strengthen asset resilience and help increase security maturity across Alpiq, its affiliated companies and its partners.\n\nPosition characteristics\n\nOperational role in administering, monitoring and maintaining OT infrastructure, including direct responsibility for managing network security equipment.\n\n• Expert role in cybersecurity for critical OT and industrial environments.\n\n• Maintain and develop OT network architecture, segmentation, configurations and associated documentation.\n\n• Contribute to projects, audits and improvement initiatives, acting as a technical expert for sites and partners.\n\n• Participate in the on-call service to ensure the continuity and resilience of critical OT environments.\n\n• Collaborate with OT, IT, cybersecurity and operations teams.\nYour main responsibilities\n\n• Security equipment management (firewalls, PAM, threat detection, SIEM, etc.) Administer, configure and maintain the equipment. Design filtering rules, analyse flows, approve communication openings and perform periodic reviews in accordance with segmentation and defence-in-depth principles.Analyse and address alerts generated by this equipment, as well as SOC alerts.\n\n• IT for OT systems management Administer, configure and maintain Windows- and Linux-based systems and appliances.\n\n• Network architecture and segmentation Contribute to defining and developing OT network security architectures, trust zones and interconnections with IT environments and partners.\n\n• OT governance and cybersecurity Define, implement and maintain cybersecurity measures applicable to OT infrastructure. Contribute to standards, directives, risk assessments and remediation plans.\n\n• Support for partner companies : Advise and support Alpiq’s partner companies in securing their OT environments.\n\n• Security maturity Contribute to maturity assessments, audits and the monitoring of measures designed to sustainably strengthen the security level of industrial infrastructure.\n\n• Expertise and incident response Provide expert support to projects and operations, participate in security incident analysis, and contribute to technical investigations and corrective actions.\n\n• Documentation and continuous improvement Maintain documentation for architectures, configurations, filtering rules and procedures. Keep abreast of threats, technologies and industrial security frameworks.\n\n• 24/7 on-call service Participate in the on-call service for IT for OT, Facility Management and OT security.\nYour impact\n\n• By strengthening the security, resilience and maturity of Alpiq’s OT environments, this position helps safeguard business continuity, support operational excellence and protect critical energy assets from evolving cyber threats.\n\nYour profile\n\n• Higher education in IT, networks, telecommunications, cybersecurity or an equivalent field.\n\n• 5 years experience in OT cybersecurity and firewall administration.\n\n• Knowledge of critical infrastructure and industrial or hydropower environments is an advantage.\n\n• Experience in consulting, supporting partners or assessing security maturity.\nBehavioral competencies\n\n• Strong risk analysis skills and a strong sense of responsibility.\n\n• Collaborative mindset.\n\n• Ability to analyse risks and a strong sense of responsibility.\n\n• Ability to advise, influence and support change.\n\n• Communication tailored to technical and decision-making audiences.\n\n• Autonomy, rigour and reliability in a critical environment.\n\n• Collaborative mindset and ability to represent the organisation in industry forums.\nCore requirements\n\n• OT / ICS cybersecurity: Advanced\n\n• Cybersecurity equipment administration: Expert\n\n• Industrial network architecture and segmentation: Advanced\n\n• OT cyber risk management: Advanced\n\n• Incident investigation and response: Advanced\n\n• OT security advisory and support: Advanced\n\n• Communication: Advanced\nKnowledge of cybersecurity standards\n\n• SCADA environments and industrial control systems: Intermediate\n\n• Windows Server and Linux administration: Advanced\n\n• VMware virtualisation: Intermediate\n\n• Technical French: Advanced\n\n• Technical German: Intermediate\n\n• Technical English: Advanced",
+      "descriptionByLocale": {
+        "en": "ICTs\n\nOT Network & System Engineer\n\n•\n\nLausanne, CH - 100% | Full time\n\nAbout the Role\n\nRole type: Permanent | Location: Switzerland | Model: On-Site | Level of travels: 10 %\n\nSend us your application\n\nAre you looking to make an impact in the energy sector? Become part of Alpiq - your energy matters!\n\nApply now\n\nOur Company\n\nAlpiq is one of Switzerland’s leading electricity producers and a key energy services provider across Europe. Headquartered in Lausanne and powered by a strong portfolio of hydropower, nuclear, and renewable energy sources, we’re all about impact, for the climate, for people, and for the security of supply.\n\nMore than 1,300 colleagues from nearly 60 nationalities bring their energy to a shared purpose: Together for a better climate and an improved security of supply.\n\nWe work in a values-driven culture shaped by trust, curiosity, and respect. Our 4 company values have been co-created with our employees and are embedded in everything we do as a company:\n\n“We are ALP1Q “- reflects our team spirit\n\n“We learn and grow together” - we have courage\n\n“We share the steering wheel” - we take ownership\n\n“We focus on the outcome” - your impact matters\n\nAt Alpiq, your energy matters!\n\nM ission\n\nEnsure the operational security of Alpiq’s critical OT infrastructure by protecting industrial networks, control systems and communication flows. Define, maintain and continuously improve technical OT cybersecurity measures to reduce operational risks, strengthen asset resilience and help increase security maturity across Alpiq, its affiliated companies and its partners.\n\nPosition characteristics\n\nOperational role in administering, monitoring and maintaining OT infrastructure, including direct responsibility for managing network security equipment.\n\n• Expert role in cybersecurity for critical OT and industrial environments.\n\n• Maintain and develop OT network architecture, segmentation, configurations and associated documentation.\n\n• Contribute to projects, audits and improvement initiatives, acting as a technical expert for sites and partners.\n\n• Participate in the on-call service to ensure the continuity and resilience of critical OT environments.\n\n• Collaborate with OT, IT, cybersecurity and operations teams.\nYour main responsibilities\n\n• Security equipment management (firewalls, PAM, threat detection, SIEM, etc.) Administer, configure and maintain the equipment. Design filtering rules, analyse flows, approve communication openings and perform periodic reviews in accordance with segmentation and defence-in-depth principles.Analyse and address alerts generated by this equipment, as well as SOC alerts.\n\n• IT for OT systems management Administer, configure and maintain Windows- and Linux-based systems and appliances.\n\n• Network architecture and segmentation Contribute to defining and developing OT network security architectures, trust zones and interconnections with IT environments and partners.\n\n• OT governance and cybersecurity Define, implement and maintain cybersecurity measures applicable to OT infrastructure. Contribute to standards, directives, risk assessments and remediation plans.\n\n• Support for partner companies : Advise and support Alpiq’s partner companies in securing their OT environments.\n\n• Security maturity Contribute to maturity assessments, audits and the monitoring of measures designed to sustainably strengthen the security level of industrial infrastructure.\n\n• Expertise and incident response Provide expert support to projects and operations, participate in security incident analysis, and contribute to technical investigations and corrective actions.\n\n• Documentation and continuous improvement Maintain documentation for architectures, configurations, filtering rules and procedures. Keep abreast of threats, technologies and industrial security frameworks.\n\n• 24/7 on-call service Participate in the on-call service for IT for OT, Facility Management and OT security.\nYour impact\n\n• By strengthening the security, resilience and maturity of Alpiq’s OT environments, this position helps safeguard business continuity, support operational excellence and protect critical energy assets from evolving cyber threats.\n\nYour profile\n\n• Higher education in IT, networks, telecommunications, cybersecurity or an equivalent field.\n\n• 5 years experience in OT cybersecurity and firewall administration.\n\n• Knowledge of critical infrastructure and industrial or hydropower environments is an advantage.\n\n• Experience in consulting, supporting partners or assessing security maturity.\nBehavioral competencies\n\n• Strong risk analysis skills and a strong sense of responsibility.\n\n• Collaborative mindset.\n\n• Ability to analyse risks and a strong sense of responsibility.\n\n• Ability to advise, influence and support change.\n\n• Communication tailored to technical and decision-making audiences.\n\n• Autonomy, rigour and reliability in a critical environment.\n\n• Collaborative mindset and ability to represent the organisation in industry forums.\nCore requirements\n\n• OT / ICS cybersecurity: Advanced\n\n• Cybersecurity equipment administration: Expert\n\n• Industrial network architecture and segmentation: Advanced\n\n• OT cyber risk management: Advanced\n\n• Incident investigation and response: Advanced\n\n• OT security advisory and support: Advanced\n\n• Communication: Advanced\nKnowledge of cybersecurity standards\n\n• SCADA environments and industrial control systems: Intermediate\n\n• Windows Server and Linux administration: Advanced\n\n• VMware virtualisation: Intermediate\n\n• Technical French: Advanced\n\n• Technical German: Intermediate\n\n• Technical English: Advanced"
+      },
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "postalCode": "1003",
+      "streetAddress": "Chemin de Mornex 10",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "employmentType": "FULL_TIME",
+      "category": "energy",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/528",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=528&lang=en_GB",
+      "source": "Alpiq Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-08T21:37:12.477Z",
+      "needsRetranslation": true,
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-29T21:37:12.477Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 83000,
+      "salaryMax": 127000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-10-30T21:41:25.278Z"
     }
   ]
 }
