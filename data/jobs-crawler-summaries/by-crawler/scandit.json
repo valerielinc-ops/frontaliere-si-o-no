@@ -1,7 +1,7 @@
 {
   "key": "scandit",
   "label": "Scandit AG",
-  "generatedAt": "2026-12-07T21:38:08.366Z",
+  "generatedAt": "2026-12-08T21:58:38.443Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 2050,
-  "avgDurationMs": 2050,
+  "durationMs": 1845,
+  "avgDurationMs": 1845,
   "durationHistory": [
-    2050
+    1845
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "source": "Scandit AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:37:57.244Z",
+      "crawledAt": "2026-12-08T21:58:26.909Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -61,7 +61,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:37:57.244Z",
+      "validThrough": "2027-03-02T21:58:26.909Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

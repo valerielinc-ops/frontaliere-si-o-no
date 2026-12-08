@@ -1,7 +1,7 @@
 {
   "key": "ferring",
   "label": "Ferring Pharmaceuticals",
-  "generatedAt": "2026-12-07T21:39:49.797Z",
+  "generatedAt": "2026-12-08T22:00:56.039Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://ferring.wd3.myworkdayjobs.com/wday/cxs/ferring/Ferring",
     "firstRateLimitedAt": "2026-11-27T19:08:05.708Z",
-    "lastRateLimitedAt": "2026-12-07T21:39:49.802Z",
-    "consecutiveRuns": 8,
-    "nextAttemptAfter": "2026-12-08T21:39:49.802Z",
+    "lastRateLimitedAt": "2026-12-08T22:00:56.043Z",
+    "consecutiveRuns": 9,
+    "nextAttemptAfter": "2026-12-15T22:00:56.043Z",
     "outcome": "rate-limited"
   }
 }

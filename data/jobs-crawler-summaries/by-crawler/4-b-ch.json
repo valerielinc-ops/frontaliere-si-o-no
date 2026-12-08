@@ -1,7 +1,7 @@
 {
   "key": "4-b-ch",
   "label": "4B AG",
-  "generatedAt": "2026-12-07T21:38:55.213Z",
+  "generatedAt": "2026-12-08T22:00:14.395Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 3660,
-  "avgDurationMs": 3660,
+  "durationMs": 27137,
+  "avgDurationMs": 27137,
   "durationHistory": [
-    3660
+    27137
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "4-b-ch-888158835ed4",
-      "slug": "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch",
+      "slug": "specialista-payroll-m-f-d-40-nella-condivisione-del-lavoro-4b-ag-hochdorf",
       "company": "4B AG",
       "companyKey": "4-b-ch",
       "companyDomain": "jobs.4-b.ch",
@@ -56,7 +57,7 @@
       "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "source": "4B AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:38:38.272Z",
+      "crawledAt": "2026-12-08T21:59:37.154Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-11-13",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-07T21:38:38.272Z",
       "salaryMin": 27800,
       "salaryMax": 42400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:38:38.272Z",
+      "validThrough": "2027-02-11T21:59:37.154Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:38:38.272Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
