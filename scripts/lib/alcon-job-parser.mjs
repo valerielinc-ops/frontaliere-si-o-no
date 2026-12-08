@@ -32,6 +32,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   workdayPostingDateFields,
@@ -162,10 +163,11 @@ function detectEmploymentType(timeType = '', title = '') {
 
 /* ── Workday fetcher ───────────────────────────────────────── */
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       locationFilters: SWISS_LOCATION_IDS,
       maxPages: 100000,
     })) {
@@ -194,12 +196,12 @@ async function fetchJobListings() {
   return out;
 }
 
-export async function fetchAllAlconJobs() {
+async function fetchAllAlconJobsWithContext(requestContext) {
   console.log(`🏭 Fetching ${ALCON_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -222,8 +224,8 @@ export async function fetchAllAlconJobs() {
     // req's own primary workplace may place it in Switzerland, never the
     // Fribourg HQ (issue 9842).
     const location = cleanAlconLocation(rawLocation)
-      || await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath);
-    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location) : '';
+      || await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, { requestContext }) : '';
     if (!canton) {
       console.log(`  ⏭️  Skipped location without a Swiss canton: ${rawLocation || '(none)'} — ${title}`);
       continue;
@@ -237,6 +239,7 @@ export async function fetchAllAlconJobs() {
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
+      { requestContext },
     );
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || '', title);
     await new Promise((r) => setTimeout(r, 400));
@@ -305,4 +308,13 @@ export async function fetchAllAlconJobs() {
   }
   console.log(`\n📋 Total ${ALCON_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllAlconJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllAlconJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

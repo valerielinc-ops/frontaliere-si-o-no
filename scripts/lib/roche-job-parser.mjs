@@ -16,6 +16,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton, isSwissLocationText } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   workdayPostingDateFields,
@@ -164,10 +165,11 @@ function markFetchOutcome(jobs, fetchOutcome) {
   return jobs;
 }
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       locationFilters: SWISS_LOCATION_IDS,
       maxPages: 100000,
     })) {
@@ -204,11 +206,11 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllRocheJobs() {
+async function fetchAllRocheJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Roche jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (listings?.fetchOutcome === 'anti_bot_block') {
     console.warn('⚠️ Workday anti-bot block prevented a complete Roche listing snapshot.');
     // A partial listing batch is not safe to publish or merge with the live
@@ -236,9 +238,9 @@ export async function fetchAllRocheJobs() {
     // location text): only the req's own primary workplace, read from the
     // detail, may place it in Switzerland.
     const location = rawLocation
-      || await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath);
+      || await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, { requestContext });
     const canton = rocheSwissCanton(location)
-      || await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location);
+      || await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, { requestContext });
     if (!canton) {
       console.log(`  ⏭️  Skipped non-Swiss location: ${rawLocation || '(roll-up without Swiss primary)'} — ${title}`);
       continue;
@@ -261,6 +263,7 @@ export async function fetchAllRocheJobs() {
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
+      { requestContext },
     );
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || title);
     await new Promise((r) => setTimeout(r, 400)); // Polite rate limit between detail calls
@@ -325,4 +328,13 @@ export async function fetchAllRocheJobs() {
   console.log(`\n📋 Total Roche jobs discovered: ${jobs.length}`);
   jobs.missingDetailUrlCount = missingDetailUrlCount;
   return jobs;
+}
+
+export async function fetchAllRocheJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllRocheJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

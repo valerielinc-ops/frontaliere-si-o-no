@@ -19,6 +19,7 @@ import {
 } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   workdayPostingDateFields,
@@ -137,10 +138,11 @@ function detectEmploymentType(text = '') {
  * Novartis Workday tenant: novartis.wd3.myworkdayjobs.com / Novartis_Careers
  * Switzerland filter uses the shared `locationCountry` facet ID.
  */
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       locationFilters: SWISS_LOCATION_IDS,
       maxPages: 100000,
     })) {
@@ -172,11 +174,11 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllNovartisJobs() {
+async function fetchAllNovartisJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Novartis jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -203,9 +205,9 @@ export async function fetchAllNovartisJobs() {
       : normalizeSpace(listing.location || '');
     const location = listing.location
       ? listingLocation
-      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath);
+      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, { requestContext });
     const canton = location && !isWorkModeLocationLabel(location)
-      ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location)
+      ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, { requestContext })
       : '';
     if (!location || !canton) {
       console.log(`  ⏭️  Skipped location without a Swiss canton: ${listing.location || '(roll-up without Swiss primary)'} — ${title}`);
@@ -220,6 +222,7 @@ export async function fetchAllNovartisJobs() {
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
+      { requestContext },
     );
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || title);
     await new Promise((r) => setTimeout(r, 400));
@@ -283,4 +286,13 @@ export async function fetchAllNovartisJobs() {
   }
   console.log(`\n📋 Total Novartis jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllNovartisJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllNovartisJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

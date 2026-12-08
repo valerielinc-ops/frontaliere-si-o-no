@@ -571,10 +571,13 @@ export async function fetchWorkdaySwissCanton(apiBase, externalPath, location, o
   // No request unless the directory knows the name: on a global board (roche
   // walks every country) a foreign city costs nothing.
   if (!directoryLocalityCanton(text).canton) return '';
-  const { fetchDetail = fetchWorkdayJobDetail, browserFallback } = options;
+  const { fetchDetail = fetchWorkdayJobDetail, browserFallback, requestContext } = options;
   let detail = null;
   try {
-    detail = await fetchDetail(apiBase, externalPath, browserFallback === undefined ? {} : { browserFallback });
+    const fetchOptions = requestContext
+      ? { requestContext }
+      : browserFallback === undefined ? {} : { browserFallback };
+    detail = await fetchDetail(apiBase, externalPath, fetchOptions);
   } catch (err) {
     if (err instanceof WorkdayRateLimitError) throw err;
     detail = null;
@@ -599,11 +602,14 @@ export async function fetchWorkdaySwissCanton(apiBase, externalPath, location, o
  * @returns {Promise<string>}
  */
 export async function fetchWorkdayPrimarySwissLocation(apiBase, externalPath, options = {}) {
-  const { fetchDetail = fetchWorkdayJobDetail, browserFallback } = options;
+  const { fetchDetail = fetchWorkdayJobDetail, browserFallback, requestContext } = options;
   if (!apiBase || !externalPath) return '';
   let detail = null;
   try {
-    detail = await fetchDetail(apiBase, externalPath, browserFallback === undefined ? {} : { browserFallback });
+    const fetchOptions = requestContext
+      ? { requestContext }
+      : browserFallback === undefined ? {} : { browserFallback };
+    detail = await fetchDetail(apiBase, externalPath, fetchOptions);
   } catch (err) {
     if (err instanceof WorkdayRateLimitError) throw err;
     detail = null;

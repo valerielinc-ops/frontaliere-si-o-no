@@ -30,7 +30,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {
   buildWorkdayApiBase,
-  createWorkdayBrowserJsonFallback,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   fetchWorkdaySidebarText,
@@ -139,14 +139,14 @@ function detectEmploymentType(text = '') {
 
 /* ── Workday fetcher ───────────────────────────────────────── */
 
-async function fetchJobListings(browserFallback) {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
       // KSB only operates in Switzerland — no location filter needed.
       maxPages: 100000,
       publicUrl: WORKDAY_PUBLIC_BASE,
-      ...(browserFallback ? { browserFallback } : {}),
+      requestContext,
     })) {
       const id = extractWorkdayJobIdentity(posting, {
         apiBase: WORKDAY_API_BASE,
@@ -180,11 +180,11 @@ export async function fetchAllKsbJobs() {
   // KSB's public Workday page is German. If the direct CXS POST is blocked at
   // the transport boundary, the browser must bootstrap on that same locale so
   // the tenant supplies the cookies/config needed by the JSON request.
-  const browserSession = createWorkdayBrowserJsonFallback(WORKDAY_API_BASE, {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE, {
     publicUrl: WORKDAY_PUBLIC_BASE,
   });
   try {
-    const listings = await fetchJobListings(browserSession.request);
+    const listings = await fetchJobListings(requestContext);
     if (!listings || listings.length === 0) {
       console.warn('⚠️ No job listings returned.');
       return [];
@@ -199,7 +199,7 @@ export async function fetchAllKsbJobs() {
     // published at 13-35 % of what the source page states (audit run
     // 36528331656). Read it once per run and append it to each posting body.
     const aboutText = await fetchWorkdaySidebarText(WORKDAY_API_BASE, stripHtml, {
-      browserFallback: browserSession.request,
+      requestContext,
     });
 
   const jobs = [];
@@ -213,10 +213,10 @@ export async function fetchAllKsbJobs() {
     // site (issue 9842: no HQ fallback on unknown geography).
     const location = normalizeSpace(listing.location || '')
       || await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, {
-        browserFallback: browserSession.request,
+        requestContext,
       });
     const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, {
-      browserFallback: browserSession.request,
+      requestContext,
     }) : '';
     if (!canton) {
       console.log(`  ⏭️  Skipped location without a Swiss canton: ${listing.location || '(roll-up without Swiss primary)'} — ${title}`);
@@ -231,7 +231,7 @@ export async function fetchAllKsbJobs() {
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
-      { browserFallback: browserSession.request },
+      { requestContext },
     );
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || title);
     await new Promise((r) => setTimeout(r, 400));
@@ -304,6 +304,6 @@ export async function fetchAllKsbJobs() {
   console.log(`\n📋 Total ${KSB_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
   } finally {
-    await browserSession.close();
+    await requestContext.close();
   }
 }

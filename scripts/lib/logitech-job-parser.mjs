@@ -18,12 +18,14 @@ import { markLocationDerivedFromVacancyText } from './crawler-location-config.mj
 import { splitJobLocation } from './job-location-display.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobDetail,
   fetchWorkdayJobs,
   workdayPostingDateFields,
   extractWorkdayJobIdentity,
   firstLocationSegment,
   WorkdayAuthError,
+  WorkdayRateLimitError,
 } from './ats-clients/workday-client.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -166,13 +168,14 @@ const DETAIL_TIMEOUT_MS = 15_000;
  * the `jobPostingInfo` (`info`, {} on failure) — the structured primary
  * location, country and `timeType` the listing row never carries.
  */
-async function fetchWorkdayJobDetailPayload(apiBase, externalPath) {
+async function fetchWorkdayJobDetailPayload(apiBase, externalPath, requestContext) {
   const empty = { description: '', info: {} };
   if (!apiBase || !externalPath) return empty;
   try {
     const detail = await fetchWorkdayJobDetail(apiBase, externalPath, {
       timeoutMs: DETAIL_TIMEOUT_MS,
       userAgent: 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino.ch)',
+      requestContext,
     });
     const info = detail?.jobPostingInfo && typeof detail.jobPostingInfo === 'object'
       ? detail.jobPostingInfo
@@ -186,16 +189,18 @@ async function fetchWorkdayJobDetailPayload(apiBase, externalPath) {
         .trim()
       : '';
     return { description, info };
-  } catch {
+  } catch (err) {
+    if (err instanceof WorkdayRateLimitError) throw err;
     return empty;
   }
 }
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const apiBase = buildWorkdayApiBase(WORKDAY_TENANT_HOST, WORKDAY_SITE_PATH);
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(apiBase, {
+      requestContext,
       locationFilters: WORKDAY_LOCATION_FILTERS,
       maxPages: 100000,
     })) {
@@ -239,11 +244,11 @@ function parseWorkdayLocation(locText = '') {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllLogitechJobs() {
+async function fetchAllLogitechJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Logitech jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -267,7 +272,7 @@ export async function fetchAllLogitechJobs() {
     // (jobPostingInfo.jobDescription). The listing API only carries title +
     // location + posted date, not the body.
     const apiBase = buildWorkdayApiBase(WORKDAY_TENANT_HOST, WORKDAY_SITE_PATH);
-    const { description: detailDescription, info } = await fetchWorkdayJobDetailPayload(apiBase, listing.externalPath);
+    const { description: detailDescription, info } = await fetchWorkdayJobDetailPayload(apiBase, listing.externalPath, requestContext);
     if (listing.externalPath) {
       await new Promise((r) => setTimeout(r, DETAIL_RATE_LIMIT_MS));
     }
@@ -373,4 +378,14 @@ export async function fetchAllLogitechJobs() {
   }
   console.log(`\n📋 Total Logitech jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllLogitechJobs() {
+  const apiBase = buildWorkdayApiBase(WORKDAY_TENANT_HOST, WORKDAY_SITE_PATH);
+  const requestContext = createWorkdayRequestContext(apiBase);
+  try {
+    return await fetchAllLogitechJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

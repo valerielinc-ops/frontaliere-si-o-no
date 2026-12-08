@@ -122,6 +122,16 @@ describe('fetchWorkdaySwissCanton / resolveWorkdaySwissCanton', () => {
     expect(fetchDetail).not.toHaveBeenCalled();
   });
 
+  it('passes the caller-owned Workday request context to detail reads', async () => {
+    const requestContext = { request: vi.fn() };
+    const fetchDetail = vi.fn(async () => ({ jobPostingInfo: swissReq }));
+    await fetchWorkdaySwissCanton('https://x/wday/cxs/x/S', '/job/R/X_1', 'Rotkreuz', {
+      fetchDetail,
+      requestContext,
+    });
+    expect(fetchDetail).toHaveBeenCalledWith('https://x/wday/cxs/x/S', '/job/R/X_1', { requestContext });
+  });
+
   it('reads the detail only for a place the gazetteer misses, and fails closed when it cannot', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     const ok = vi.fn(async () => ({ jobPostingInfo: swissReq }));

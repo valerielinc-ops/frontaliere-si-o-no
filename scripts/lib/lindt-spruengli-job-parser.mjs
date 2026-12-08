@@ -67,11 +67,13 @@ import { slugify, stripHtml, normalizeDescriptionBullets } from './crawler-templ
 import { inferAnyCanton } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetail,
   workdayPostingDateFields,
   extractWorkdayJobIdentity,
   WorkdayAuthError,
+  WorkdayRateLimitError,
   getWorkdayLocationCandidates,
 } from './ats-clients/workday-client.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
@@ -282,13 +284,14 @@ function resolveAddress(cityText = '') {
 
 /* ── Fetch + Parse ─────────────────────────────────────────── */
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   console.log(`   Fetching Workday tenant "lindtspruengli" (site=${WORKDAY_SITE_PATH}, locationsCountry=CH)`);
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
 
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       appliedFacets: { locationsCountry: [SWISS_COUNTRY_FACET_ID] },
       maxPages: 100000,
       timeoutMs,
@@ -326,11 +329,11 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllLindtSpruengliJobs() {
+async function fetchAllLindtSpruengliJobsWithContext(requestContext) {
   console.log(`🍫 Fetching ${LINDT_SPRUENGLI_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -354,8 +357,9 @@ export async function fetchAllLindtSpruengliJobs() {
     // Swiss city in the detail is not discarded with the summary placeholder.
     let detail = null;
     try {
-      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
-    } catch {
+      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    } catch (err) {
+      if (err instanceof WorkdayRateLimitError) throw err;
       detail = null;
     }
     await new Promise((r) => setTimeout(r, 350));
@@ -459,4 +463,13 @@ export async function fetchAllLindtSpruengliJobs() {
   }
   console.log(`\n📋 Total ${LINDT_SPRUENGLI_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllLindtSpruengliJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllLindtSpruengliJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

@@ -27,6 +27,7 @@ import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-com
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   workdayPostingDateFields,
@@ -131,10 +132,11 @@ function detectEmploymentType(timeType = '', title = '') {
 
 /* ── Workday fetcher ───────────────────────────────────────── */
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       // Workday tenant uses 'Location_Country' rather than 'locationCountry'.
       appliedFacets: { Location_Country: SWISS_LOCATION_IDS },
       maxPages: 100000,
@@ -164,12 +166,12 @@ async function fetchJobListings() {
   return out;
 }
 
-export async function fetchAllStrykerJobs() {
+async function fetchAllStrykerJobsWithContext(requestContext) {
   console.log(`🏭 Fetching ${STRYKER_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -200,8 +202,8 @@ export async function fetchAllStrykerJobs() {
     // site went out as `Selzach/SO` (issue 9842).
     const location = cleanedLocation && !/\d+\s+location/i.test(cleanedLocation)
       ? cleanedLocation
-      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath);
-    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location) : '';
+      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, { requestContext }) : '';
     if (!canton) {
       console.log(`  ⏭️  Skipped location without a Swiss canton: ${rawLocation || '(none)'} — ${title}`);
       continue;
@@ -215,6 +217,7 @@ export async function fetchAllStrykerJobs() {
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
+      { requestContext },
     );
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || '', title);
     await new Promise((r) => setTimeout(r, 400));
@@ -283,4 +286,13 @@ export async function fetchAllStrykerJobs() {
   }
   console.log(`\n📋 Total ${STRYKER_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllStrykerJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllStrykerJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

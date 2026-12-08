@@ -38,6 +38,7 @@ import {
 } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetail,
   workdayPostingDateFields,
@@ -198,10 +199,11 @@ function detectEmploymentType(timeType = '', title = '') {
 
 /* ── Workday fetcher ───────────────────────────────────────── */
 
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       // Abbott tenant uses 'Location_Country' rather than 'locationCountry'.
       appliedFacets: { Location_Country: SWISS_LOCATION_IDS },
       maxPages: 100000,
@@ -231,12 +233,12 @@ async function fetchJobListings() {
   return out;
 }
 
-export async function fetchAllAbbottJobs() {
+async function fetchAllAbbottJobsWithContext(requestContext) {
   console.log(`🏭 Fetching ${ABBOTT_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -255,7 +257,7 @@ export async function fetchAllAbbottJobs() {
       console.log(`  ⏭️  Skipped foreign location: ${rawLocation} — ${title}`);
       continue;
     }
-    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { requestContext });
     const detailInfo = detail?.jobPostingInfo || {};
     const requisitionState = workdayPrimaryLocationState({
       location: detailInfo.jobRequisitionLocation,
@@ -357,4 +359,13 @@ export async function fetchAllAbbottJobs() {
   }
   console.log(`\n📋 Total ${ABBOTT_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllAbbottJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllAbbottJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

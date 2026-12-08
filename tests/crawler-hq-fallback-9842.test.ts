@@ -283,6 +283,13 @@ describe('fetchWorkdayPrimarySwissLocation', () => {
     expect(await fetchWorkdayPrimarySwissLocation('https://x/wday/cxs/x/y', '/job/a', { fetchDetail: detail('Winterthur, Switzerland') })).toBe('Winterthur');
   });
 
+  it('passes the caller-owned Workday request context to detail reads', async () => {
+    const requestContext = { request: vi.fn() };
+    const fetchDetail = vi.fn(detail('Winterthur, Switzerland'));
+    await fetchWorkdayPrimarySwissLocation('https://x/wday/cxs/x/y', '/job/a', { fetchDetail, requestContext });
+    expect(fetchDetail).toHaveBeenCalledWith('https://x/wday/cxs/x/y', '/job/a', { requestContext });
+  });
+
   it('returns empty for a foreign, missing or failed primary', async () => {
     expect(await fetchWorkdayPrimarySwissLocation('https://x/wday/cxs/x/y', '/job/a', { fetchDetail: detail('Sao Paulo, Brazil') })).toBe('');
     expect(await fetchWorkdayPrimarySwissLocation('https://x/wday/cxs/x/y', '/job/a', { fetchDetail: detail(undefined) })).toBe('');

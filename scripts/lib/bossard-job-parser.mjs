@@ -43,11 +43,13 @@ import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-com
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetailParts,
   workdayPostingDateFields,
   extractWorkdayJobIdentity,
   WorkdayAuthError,
+  WorkdayRateLimitError,
 } from './ats-clients/workday-client.mjs';
 import {
   fetchWorkdayPrimarySwissLocation,
@@ -198,10 +200,11 @@ function resolveAddress(rawCity = '') {
  * defensively and drop any listing that is explicitly foreign so a future
  * tenant change can't leak non-CH roles.
  */
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       appliedFacets: { locationCountry: [WORKDAY_SWISS_LOCATION_ID] },
       maxPages: 100000,
     })) {
@@ -231,7 +234,7 @@ async function fetchJobListings() {
     // foreign guard below.
     console.warn(`⚠️ ${BOSSARD_COMPANY_NAME}: Swiss facet fetch failed (${err?.message || err}). Refetching unfiltered.`);
     out.length = 0;
-    for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, { maxPages: 100000 })) {
+    for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, { requestContext, maxPages: 100000 })) {
       const id = extractWorkdayJobIdentity(posting, {
         apiBase: WORKDAY_API_BASE,
         company: BOSSARD_COMPANY_NAME,
@@ -257,12 +260,12 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step / translate-pending pipeline.
  */
-export async function fetchAllBossardJobs() {
+async function fetchAllBossardJobsWithContext(requestContext) {
   console.log(`🔩 Fetching ${BOSSARD_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -289,8 +292,8 @@ export async function fetchAllBossardJobs() {
     // no HQ fallback on unknown geography).
     const location = listingLocation && !/\d+\s+location/i.test(listingLocation)
       ? listingLocation
-      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath);
-    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location) : '';
+      : await fetchWorkdayPrimarySwissLocation(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    const canton = location ? await fetchWorkdaySwissCanton(WORKDAY_API_BASE, listing.externalPath, location, { requestContext }) : '';
     if (!canton) {
       console.log(`  ⏭️ Skipped location without a Swiss canton: ${listingLocation || '(none)'} — ${title}`);
       continue;
@@ -311,8 +314,10 @@ export async function fetchAllBossardJobs() {
         WORKDAY_API_BASE,
         listing.externalPath,
         stripHtml,
+        { requestContext },
       ));
-    } catch {
+    } catch (err) {
+      if (err instanceof WorkdayRateLimitError) throw err;
       detailDescription = '';
       detailInfo = {};
     }
@@ -386,4 +391,13 @@ export async function fetchAllBossardJobs() {
   }
   console.log(`\n📋 Total ${BOSSARD_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllBossardJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllBossardJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

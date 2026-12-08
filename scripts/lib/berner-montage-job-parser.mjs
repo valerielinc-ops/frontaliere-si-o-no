@@ -40,11 +40,13 @@ import { slugify, stripHtml, normalizeDescriptionBullets } from './crawler-templ
 import { inferSwissTargetCanton, swissCityFromLocationField } from './target-swiss-locations.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDetail,
   workdayPostingDateFields,
   extractWorkdayJobIdentity,
   WorkdayAuthError,
+  WorkdayRateLimitError,
   getWorkdayLocationCandidates,
 } from './ats-clients/workday-client.mjs';
 import {
@@ -241,10 +243,11 @@ function resolveAddress(rawCity = '') {
  * Fetch Switzerland-only Montagetechnik BERNER AG postings from the Workday
  * CXS API.
  */
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       appliedFacets: { locationCountry: [WORKDAY_SWISS_LOCATION_ID] },
       maxPages: 100000,
     })) {
@@ -274,7 +277,7 @@ async function fetchJobListings() {
     // foreign guard below.
     console.warn(`⚠️ ${BERNER_MONTAGE_COMPANY_NAME}: Swiss facet fetch failed (${err?.message || err}). Refetching unfiltered.`);
     out.length = 0;
-    for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, { maxPages: 100000 })) {
+    for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, { requestContext, maxPages: 100000 })) {
       const id = extractWorkdayJobIdentity(posting, {
         apiBase: WORKDAY_API_BASE,
         company: BERNER_MONTAGE_COMPANY_NAME,
@@ -300,12 +303,12 @@ async function fetchJobListings() {
  * IMPORTANT: Only source-locale fields are set here. Other locales are
  * filled later by the AI localization pipeline (translate-pending).
  */
-export async function fetchAllBernerMontageJobs() {
+async function fetchAllBernerMontageJobsWithContext(requestContext) {
   console.log(`🔍 Fetching ${BERNER_MONTAGE_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return [];
@@ -331,8 +334,9 @@ export async function fetchAllBernerMontageJobs() {
     // carries the single primary site instead, so fetch it unconditionally.
     let detail = null;
     try {
-      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
-    } catch {
+      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    } catch (err) {
+      if (err instanceof WorkdayRateLimitError) throw err;
       detail = null;
     }
     // Be polite to the Workday tenant between per-job detail fetches.
@@ -444,4 +448,13 @@ export async function fetchAllBernerMontageJobs() {
   }
   console.log(`\n📋 Total ${BERNER_MONTAGE_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllBernerMontageJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllBernerMontageJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }

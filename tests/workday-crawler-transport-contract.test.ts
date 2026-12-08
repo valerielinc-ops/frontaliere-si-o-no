@@ -2,11 +2,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createWorkdayRequestContext, WorkdayApiError, WorkdayRateLimitError } from '../scripts/lib/ats-clients/workday-client.mjs';
+import { fetchAllAbbottJobs } from '../scripts/lib/abbott-job-parser.mjs';
+import { fetchAllAlconJobs } from '../scripts/lib/alcon-job-parser.mjs';
 import { fetchAllArxadaJobs } from '../scripts/lib/arxada-job-parser.mjs';
+import { fetchAllArdianJobs } from '../scripts/lib/ardian-job-parser.mjs';
+import { fetchAllBernerMontageJobs } from '../scripts/lib/berner-montage-job-parser.mjs';
+import { fetchAllBossardJobs } from '../scripts/lib/bossard-job-parser.mjs';
 import { fetchAllFielmannJobs } from '../scripts/lib/fielmann-job-parser.mjs';
 import { fetchAllHuntsmanJobs } from '../scripts/lib/huntsman-job-parser.mjs';
+import { fetchAllKsbJobs } from '../scripts/lib/ksb-job-parser.mjs';
+import { fetchAllLindtSpruengliJobs } from '../scripts/lib/lindt-spruengli-job-parser.mjs';
+import { fetchAllLogitechJobs } from '../scripts/lib/logitech-job-parser.mjs';
+import { fetchAllNovartisJobs } from '../scripts/lib/novartis-job-parser.mjs';
+import { fetchAllNvidiaZurichJobs } from '../scripts/lib/nvidia-zurich-job-parser.mjs';
+import { fetchAllRocheJobs } from '../scripts/lib/roche-job-parser.mjs';
 import { fetchAllSiegfriedJobs } from '../scripts/lib/siegfried-job-parser.mjs';
 import { fetchAllSwissLifeJobs, fetchSwissListings } from '../scripts/lib/swiss-life-job-parser.mjs';
+import { fetchAllStrykerJobs } from '../scripts/lib/stryker-job-parser.mjs';
 import { fetchBraccoJobs } from '../scripts/update-bracco-jobs.mjs';
 import { fetchCapriHoldingsJobs } from '../scripts/update-capri-holdings-jobs.mjs';
 import { fetchFnzJobs } from '../scripts/update-fnz-jobs.mjs';
@@ -24,6 +36,23 @@ const createContext = vi.mocked(createWorkdayRequestContext);
 const injectedFnzBrowserFallback = vi.fn();
 
 const contextCallers = [
+  { name: 'Abbott', run: fetchAllAbbottJobs, sitePaths: ['/abbottcareers'] },
+  { name: 'Alcon', run: fetchAllAlconJobs, sitePaths: ['/careers_alcon'] },
+  { name: 'Ardian', run: fetchAllArdianJobs, sitePaths: ['/ArdianCareers'] },
+  { name: 'Berner Montage', run: fetchAllBernerMontageJobs, sitePaths: ['/Careers_Berner_Group'] },
+  { name: 'Bossard', run: fetchAllBossardJobs, sitePaths: ['/BossardJobs'] },
+  {
+    name: 'KSB',
+    run: fetchAllKsbJobs,
+    sitePaths: ['/ksb-careers'],
+    options: expect.objectContaining({ publicUrl: expect.stringMatching(/\/de-DE\/ksb-careers$/) }),
+  },
+  { name: 'Lindt & Sprüngli', run: fetchAllLindtSpruengliJobs, sitePaths: ['/LindtSpruengliGroupCareers'] },
+  { name: 'Logitech', run: fetchAllLogitechJobs, sitePaths: ['/Logitech'] },
+  { name: 'Novartis', run: fetchAllNovartisJobs, sitePaths: ['/Novartis_Careers'] },
+  { name: 'NVIDIA Zurich', run: fetchAllNvidiaZurichJobs, sitePaths: ['/NVIDIAExternalCareerSite'] },
+  { name: 'Roche', run: fetchAllRocheJobs, sitePaths: ['/roche-ext'] },
+  { name: 'Stryker', run: fetchAllStrykerJobs, sitePaths: ['/StrykerCareers'] },
   {
     name: 'FNZ',
     run: () => fetchFnzJobs({ browserFallback: injectedFnzBrowserFallback }),
@@ -97,6 +126,7 @@ function mockContexts({ listingError, failOnDetail = false }: { listingError?: E
           jobPostings: [{ title: 'Engineer', locationsText: 'Zurich, Switzerland', externalPath: detailPath }],
         };
       }
+      if (url === `${apiBase}/sidebar`) return [];
       expect(url).toBe(`${apiBase}${detailPath}`);
       if (failOnDetail) throw rateLimitError;
       return detail;

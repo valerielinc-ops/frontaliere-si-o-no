@@ -38,6 +38,7 @@ import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-com
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {
   buildWorkdayApiBase,
+  createWorkdayRequestContext,
   fetchWorkdayJobs,
   fetchWorkdayJobDescriptionText,
   fetchWorkdayJobDetail,
@@ -233,10 +234,11 @@ function detectEmploymentType(timeType = '') {
  * (already fetched for the description) that "Switzerland" genuinely
  * appears in `location`/`additionalLocations` before keeping the job.
  */
-async function fetchJobListings() {
+async function fetchJobListings(requestContext) {
   const out = [];
   try {
     for await (const posting of fetchWorkdayJobs(WORKDAY_API_BASE, {
+      requestContext,
       appliedFacets: { locationHierarchy1: [SWITZERLAND_FACET_ID] },
       maxPages: 100000,
     })) {
@@ -267,12 +269,12 @@ async function fetchJobListings() {
  * Fetch all NVIDIA (ufficio Zurich) jobs.
  * Returns an array of ParsedJob objects (source-locale only).
  */
-export async function fetchAllNvidiaZurichJobs() {
+async function fetchAllNvidiaZurichJobsWithContext(requestContext) {
   console.log(`🔍 Fetching ${NVIDIA_ZURICH_COMPANY_NAME} jobs`);
   console.log(`   Source: ${CAREER_URL}`);
   console.log(`   Workday: ${WORKDAY_API_BASE}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchJobListings(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss (Zurich) job listings returned from Workday API.');
     return [];
@@ -288,7 +290,7 @@ export async function fetchAllNvidiaZurichJobs() {
 
     // Detail payload carries the real location list — the listing endpoint
     // only reports "N Locations" for these multi-country reqs.
-    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { requestContext });
     const info = detail?.jobPostingInfo || {};
     // The req's OWN primary workplace, not the union of every country it is
     // cross-posted to — see hasNvidiaSwissPrimaryLocation for the measurement.
@@ -313,7 +315,7 @@ export async function fetchAllNvidiaZurichJobs() {
     const html = String(info.jobDescription || '').trim();
     const detailDescription = html
       ? stripHtml(html).replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
-      : await fetchWorkdayJobDescriptionText(WORKDAY_API_BASE, listing.externalPath, stripHtml);
+      : await fetchWorkdayJobDescriptionText(WORKDAY_API_BASE, listing.externalPath, stripHtml, { requestContext });
     await new Promise((r) => setTimeout(r, 400));
 
     // Only the posting's own text is published (issue 5253): a req whose
@@ -380,4 +382,13 @@ export async function fetchAllNvidiaZurichJobs() {
   }
   console.log(`\n📋 Total ${NVIDIA_ZURICH_COMPANY_NAME} jobs discovered: ${jobs.length}`);
   return jobs;
+}
+
+export async function fetchAllNvidiaZurichJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllNvidiaZurichJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
 }
