@@ -431,16 +431,32 @@ export function evaluateJobCanonV1Retirement(snapshot) {
  * The ten checks. Pure: `s` is the snapshot built by collectSnapshot.
  * Returns only the failing ids' findings plus the list of all ids.
  */
+function estimateStoredLogVolume(snapshot) {
+  const { workerLogSamplingExpectedDays, workerLogSamplingBuckets, avgEventBytes } = snapshot;
+  if (!Array.isArray(workerLogSamplingExpectedDays) || workerLogSamplingExpectedDays.length === 0
+    || !Array.isArray(workerLogSamplingBuckets)
+    || !Number.isFinite(avgEventBytes) || avgEventBytes <= 0) return null;
+
+  const remainingDays = new Set(workerLogSamplingExpectedDays);
+  if (remainingDays.size !== workerLogSamplingExpectedDays.length) return null;
+
+  // Cloudflare count sums the ingestion intervals of stored events. Dividing
+  // by their average interval recovers the stored count for each bucket,
+  // including request_profile and other structured logs in the same stream.
+  let events = 0;
+  for (const bucket of workerLogSamplingBuckets) {
+    if (typeof bucket?.day !== 'string' || !remainingDays.delete(bucket.day)
+      || bucket.rows !== 1 || !Number.isFinite(bucket.count) || bucket.count < 0
+      || !isSampleInterval(bucket.sampleInterval)) return null;
+    events += bucket.count / bucket.sampleInterval;
+  }
+  return remainingDays.size === 0 ? estimateMonthlyLogVolume({ events, avgEventBytes }) : null;
+}
+
 export function evaluateChecks(s, now = new Date()) {
   const samplingKnown = Number.isFinite(s.samplingRate) && s.samplingRate > 0;
   const scale = samplingKnown ? 1 / s.samplingRate : 1;
-  // Ingest and storage are billed on every stored event, the profile lines
-  // included (the size sample is drawn from all of them), so the volume uses
-  // both counts while the shares below use `total` alone.
-  const volume = estimateMonthlyLogVolume({
-    events: s.total + (Number.isFinite(s.requestProfileEvents) ? s.requestProfileEvents : 0),
-    avgEventBytes: s.avgEventBytes,
-  });
+  const volume = estimateStoredLogVolume(s);
   const blocked = Object.values(s.blockedRequests).reduce((sum, n) => sum + n, 0);
   const unknownBots = s.topUserAgents.filter(
     ({ ua, count }) => AUTOMATED_UA_RE.test(ua) && !WELCOMED_UA_RE.test(ua) && share(count, s.total) > 0.05,
@@ -527,13 +543,15 @@ export function evaluateChecks(s, now = new Date()) {
       // then: an earlier issue would invite an autonomous fix to lower it too soon.
       failed:
         now.toISOString().slice(0, 10) >= SAMPLING_CUTOVER &&
-        (!samplingKnown ||
+        (!samplingKnown || !volume ||
           volume.ingestGb > INCLUDED_INGEST_GB ||
           volume.storageGbMonth > INCLUDED_STORAGE_GB_MONTH ||
           s.samplingRate > 0.1),
-      value: `~${volume.ingestGb.toFixed(0)} GB/mese, ~${volume.storageGbMonth.toFixed(1)} GB-mese, sampling ${s.samplingRate ?? 'unknown'}`,
+      value: volume
+        ? `~${volume.ingestGb.toFixed(0)} GB/mese, ~${volume.storageGbMonth.toFixed(1)} GB-mese, sampling ${s.samplingRate ?? 'unknown'}`
+        : `volume indisponibile: bucket giornalieri o campione dimensioni incompleti, sampling ${s.samplingRate ?? 'unknown'}`,
       target: `massimo ${INCLUDED_INGEST_GB} GB e ${INCLUDED_STORAGE_GB_MONTH} GB-mese; sampling massimo 0.1 dal ${SAMPLING_CUTOVER}`,
-      fix: 'Controllare la PR del cutover del sampling, poi ridurre il traffico che genera eventi prima di abbassare ancora il rate.',
+      fix: 'Verificare i bucket giornalieri e il campione delle dimensioni. Se il volume misurato supera la soglia, identificare le classi di eventi che contribuiscono di più.',
     },
   ];
   return checks;
@@ -937,7 +955,7 @@ export async function collectSnapshot(now = Date.now()) {
     });
   // Cloudflare accepts granularity as a millisecond bucket width and returns
   // these daily series aligned to 00:00:00 UTC. The aggregate is deliberately
-  // ignored: each intersecting day must independently prove exact ingestion.
+  // ignored: budget and retirement checks need evidence for each intersecting day.
   const workerLogSampling = await telemetry({
     queryId: 'cf-observability-audit-worker-log-sampling',
     view: 'calculations',

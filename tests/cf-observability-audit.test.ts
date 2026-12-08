@@ -21,6 +21,8 @@ import {
   issueTitle,
 } from '../scripts/cf-observability-audit.mjs';
 
+const retirementDays = Array.from({ length: 7 }, (_, index) => `2026-11-${String(20 + index).padStart(2, '0')}`);
+const logBuckets = retirementDays.map((day) => ({ day, rows: 1, count: 600_000, sampleInterval: 10 }));
 const healthy = {
   total: 1_000_000,
   count503: 10,
@@ -34,6 +36,8 @@ const healthy = {
   googlebotTotal: 300_000,
   googlebot301: 3_000,
   avgEventBytes: 5_900,
+  workerLogSamplingExpectedDays: retirementDays,
+  workerLogSamplingBuckets: logBuckets,
   samplingRate: 0.1,
   redactQueryString: true,
 };
@@ -41,7 +45,6 @@ const before = new Date('2026-11-15T00:00:00Z');
 const failing = (snapshot: typeof healthy, now = before) =>
   evaluateChecks(snapshot, now).filter((check) => check.failed).map((check) => check.id);
 
-const retirementDays = Array.from({ length: 7 }, (_, index) => `2026-11-${String(20 + index).padStart(2, '0')}`);
 // Real Workers Logs shape: query-side sampling interval 10 on every day.
 const completeJobCanonRetirementSnapshot = () => ({
   queryWindowDays: 7,
@@ -299,9 +302,41 @@ describe('cf-observability-audit checks', () => {
     const fullSampling = { ...healthy, total: 100_000, samplingRate: 1 };
     expect(failing(fullSampling)).not.toContain('log-budget');
     expect(failing(fullSampling, cutover)).toContain('log-budget');
-    const highVolume = { ...healthy, total: 3_000_000 };
+    const highVolume = {
+      ...healthy,
+      workerLogSamplingBuckets: logBuckets.map((bucket) => ({ ...bucket, sampleInterval: 1 })),
+    };
     expect(failing(highVolume)).not.toContain('log-budget');
     expect(failing(highVolume, cutover)).toContain('log-budget');
+  });
+
+  it('projects volume from stored events at each interval during a sampling cutover', () => {
+    const workerLogSamplingBuckets = logBuckets.map((bucket, index) => (
+      index === 0 ? { ...bucket, count: 100_000, sampleInterval: 1 } : bucket
+    ));
+    const check = evaluateChecks({
+      ...healthy,
+      total: 3_700_000,
+      workerLogSamplingBuckets,
+    }, new Date('2026-12-07T00:00:00Z')).find(({ id }) => id === 'log-budget');
+    // 100,000 at full sampling + 6 × 60,000 stored at interval 10.
+    expect(check).toMatchObject({ failed: false, value: '~12 GB/mese, ~2.7 GB-mese, sampling 0.1' });
+  });
+
+  it.each([
+    ['missing day', { workerLogSamplingBuckets: logBuckets.slice(1) }],
+    ['duplicate day', { workerLogSamplingBuckets: [...logBuckets.slice(1), logBuckets[1]] }],
+    ['unexpected day', { workerLogSamplingExpectedDays: retirementDays.slice(1) }],
+    ['missing interval', { workerLogSamplingBuckets: [{ ...logBuckets[0], sampleInterval: null }, ...logBuckets.slice(1)] }],
+    ['invalid interval', { workerLogSamplingBuckets: [{ ...logBuckets[0], sampleInterval: 0.1 }, ...logBuckets.slice(1)] }],
+    ['ambiguous bucket', { workerLogSamplingBuckets: [{ ...logBuckets[0], rows: 2 }, ...logBuckets.slice(1)] }],
+    ['missing count', { workerLogSamplingBuckets: [{ ...logBuckets[0], count: null }, ...logBuckets.slice(1)] }],
+    ['missing event sizes', { avgEventBytes: 0 }],
+  ])('keeps the log budget failing when evidence is unavailable: %s', (_reason, change) => {
+    const check = evaluateChecks({ ...healthy, ...change }, new Date('2026-12-07T00:00:00Z'))
+      .find(({ id }) => id === 'log-budget');
+    expect(check?.failed).toBe(true);
+    expect(check?.value).toContain('volume indisponibile');
   });
 
   it('stays report-only until the first window without the pre-fix traffic', () => {
@@ -491,11 +526,14 @@ describe('request_profile lines stay out of the share denominators (F16 phase 0)
     expect(total).toBe(2);
   });
 
-  it('bills the volume on every stored event, the profile lines included', () => {
-    const base = { ...healthy, requestProfileEvents: 0 };
-    const withLines = { ...healthy, requestProfileEvents: 500_000 };
-    const volumeOf = (snapshot: typeof base) => evaluateChecks({ ...snapshot, total: 4_000_000_000 }, before)
-      .find((check) => check.id === 'log-budget')?.value;
-    expect(volumeOf(withLines)).not.toBe(volumeOf(base));
+  it('includes the profile lines in the stored stream volume without counting them twice', async () => {
+    const snapshot = await snapshotOf([...invocations, ...profileLines]);
+    const value = (requestProfileEvents: number) => evaluateChecks({
+      ...snapshot,
+      requestProfileEvents,
+      workerLogSamplingBuckets: logBuckets.map((bucket) => ({ ...bucket, count: 1_000_000 })),
+    }, before).find(({ id }) => id === 'log-budget')?.value;
+    expect(value(snapshot.requestProfileEvents)).toBe('~18 GB/mese, ~4.1 GB-mese, sampling 0.1');
+    expect(value(500_000)).toBe(value(snapshot.requestProfileEvents));
   });
 });
