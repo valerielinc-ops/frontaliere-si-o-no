@@ -180,6 +180,21 @@ export function pharmacyMetaDescription(pharmacy: Pharmacy, title: string, local
     }
   }
 
+  // Long registered pharmacy names can consume the whole SERP budget before
+  // the complete schedule fits. Keep the city and every published hour, and
+  // drop the redundant name/address/contact from the description; the page
+  // title and body still carry the full pharmacy identity and address.
+  const conciseTitleOptions = [...new Set([
+    ...titleOptions.filter((descriptionTitle) => !city || descriptionTitle.toLowerCase().includes(city)),
+    pharmacy.city,
+  ].filter(Boolean))];
+  for (const descriptionTitle of conciseTitleOptions) {
+    for (const schedule of [hours, hoursWithoutHeading]) {
+      const candidate = `${descriptionTitle}.${schedule}`;
+      if (candidate.length <= META_DESCRIPTION_MAX_CHARS) return candidate;
+    }
+  }
+
   throw new Error(`Pharmacy metadata for ${pharmacy.slug} cannot fit all published hours and contact details in ${META_DESCRIPTION_MAX_CHARS} characters`);
 }
 
