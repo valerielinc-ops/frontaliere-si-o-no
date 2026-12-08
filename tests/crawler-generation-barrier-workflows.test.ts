@@ -21,6 +21,9 @@ import {
   checkGeneratedArtifacts,
   generate,
   generateCrossRepoExecutionArtifacts,
+  SOURCE_RELAY_ADMISSION_STEP_ID,
+  SOURCE_RELAY_CRAWLER_SLUGS,
+  WORKDAY_RELAY_CRAWLER_SLUGS,
 } from '../scripts/generate-crawler-group-workflows.mjs';
 
 const ROOT = process.cwd();
@@ -246,9 +249,29 @@ describe('crawler generation barrier wiring from the crawler SSOT', () => {
       expect(launchers.every((step: any) =>
         !Object.prototype.hasOwnProperty.call(step.env ?? {}, 'CRAWLER_GENERATION_TOKEN'))).toBe(true);
       expect(resultsByCrawler.every((step: any) => step.if === 'always()')).toBe(true);
-      expect(launchers.every((step: any) =>
-        step.if === "always() && steps.crawler_group_setup.outcome == 'success'"
-        && step['continue-on-error'] === true)).toBe(true);
+      expect(SOURCE_RELAY_CRAWLER_SLUGS.filter((slug) => WORKDAY_RELAY_CRAWLER_SLUGS.includes(slug))).toEqual([]);
+      const admissionStep = job.steps.find((step: any) => step.id === SOURCE_RELAY_ADMISSION_STEP_ID);
+      const launchSlugs = launchers.map((step: any) => step.id.replace(/^crawler-launch-/u, ''));
+      const hasRelayMember = launchSlugs.some((slug: string) => SOURCE_RELAY_CRAWLER_SLUGS.includes(slug)
+        || WORKDAY_RELAY_CRAWLER_SLUGS.includes(slug));
+      const hasRequiredRelay = launchSlugs.some((slug: string) => SOURCE_RELAY_CRAWLER_SLUGS.includes(slug));
+      if (hasRelayMember) expect(admissionStep).toBeDefined();
+      else expect(admissionStep).toBeUndefined();
+      if (hasRequiredRelay) expect(admissionStep).not.toHaveProperty('continue-on-error');
+      else if (hasRelayMember) expect(admissionStep['continue-on-error']).toBe(true);
+      for (const step of launchers) {
+        const slug = step.id.replace(/^crawler-launch-/u, '');
+        const requiresRelayAdmission = SOURCE_RELAY_CRAWLER_SLUGS.includes(slug);
+        const hasOptionalWorkdayRelay = WORKDAY_RELAY_CRAWLER_SLUGS.includes(slug);
+        const setupOnly = "always() && steps.crawler_group_setup.outcome == 'success'";
+        expect(step.if, `${slug} launch condition`).toBe(requiresRelayAdmission
+          ? "always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'"
+          : setupOnly);
+        if (hasOptionalWorkdayRelay) {
+          expect(step.if, `${slug} direct Workday launch survives optional relay admission failure`).toBe(setupOnly);
+        }
+        expect(step['continue-on-error'], `${slug} launch must retain aggregate handling`).toBe(true);
+      }
       expect(resultsByCrawler.every((step: any) => step['continue-on-error'] === true)).toBe(true);
       expect(stepByName(job.steps, 'Aggregate crawler outcomes')).toMatchObject({
         if: 'always()',

@@ -300,6 +300,15 @@ jobs:
           id_token_include_email: true
           create_credentials_file: false
           export_environment_variables: false
+      - name: Wait for jobs source relay admission (capri-holdings)
+        id: source_relay_admission
+        if: steps.crawler_group_setup.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          JOBS_SOURCE_RELAY_URL: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
+          JOBS_SOURCE_RELAY_ID_TOKEN: ${{ steps.source_relay_auth.outputs.id_token }}
+        run: node scripts/lib/source-relay-admission.mjs
       - name: Launch albergo-gardenia
         id: crawler-launch-albergo-gardenia
         if: always() && steps.crawler_group_setup.outcome == 'success'

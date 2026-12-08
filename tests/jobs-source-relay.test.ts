@@ -345,25 +345,41 @@ describe('source relay auth rejection diagnostics', () => {
       .resolves.toMatchObject({ repository: 'consolatoliechtenstein-art/frontaliere-articles' });
   });
 
-  it('logs bad_scheme, bad_iss, bad_aud and bad_repository with non-sensitive observed values', async () => {
+  it('logs auth rejection classes without raw claims or unvalidated target paths', async () => {
     expect((await reject('Basic abc')).entry).toMatchObject({ reason: 'bad_scheme', authorizationScheme: 'basic' });
     const iss = await reject(`Bearer ${jwt({ ...good, iss: 'https://evil.example' })}`);
-    expect(iss.entry).toMatchObject({ reason: 'bad_iss', iss: 'https://evil.example', authorizationPresent: true });
+    expect(iss.entry).toMatchObject({ reason: 'bad_iss', authorizationPresent: true });
+    expect(iss.entry).not.toHaveProperty('iss');
     const aud = await reject(`Bearer ${jwt({ ...good, aud: 'other-audience' })}`);
-    expect(aud.entry).toMatchObject({ reason: 'bad_aud', aud: 'other-audience' });
+    expect(aud.entry).toMatchObject({ reason: 'bad_aud' });
+    expect(aud.entry).not.toHaveProperty('aud');
     const repo = await reject(`Bearer ${jwt({ ...good, repository: 'someone/else', job_workflow_ref: 'someone/else/.github/workflows/x.yml@refs/heads/main' })}`);
-    expect(repo.entry).toMatchObject({ reason: 'bad_repository', repository: 'someone/else' });
-    expect(repo.entry.jobWorkflowRef).toContain('x.yml');
+    expect(repo.entry).toMatchObject({ reason: 'bad_repository' });
+    expect(repo.entry).not.toHaveProperty('repository');
+    expect(repo.entry).not.toHaveProperty('jobWorkflowRef');
     const formerOwner = await reject(`Bearer ${jwt({ ...good, repository: 'nanakokyobashi-rgb/frontaliere-articles' })}`);
     expect(formerOwner.entry).toMatchObject({ reason: 'bad_repository' });
-    const branch = await reject(`Bearer ${jwt({ ...good, ref: 'refs/heads/feature' })}`);
+    const { generateKeyPairSync, sign } = await import('node:crypto');
+    const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'kid-branch' };
+    const fetchImpl = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ keys: [jwk] }) }));
+    const enc = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const signingInput = `${enc({ alg: 'RS256', kid: 'kid-branch' })}.${enc({ ...good, ref: 'refs/heads/feature' })}`;
+    const signature = sign('RSA-SHA256', Buffer.from(signingInput), privateKey).toString('base64url');
+    const branch = await reject(`Bearer ${signingInput}.${signature}`, fetchImpl);
     expect(branch.entry).toMatchObject({ reason: 'bad_repository' });
+    expect(branch.entry).not.toHaveProperty('ref');
+    expect(branch.entry).not.toHaveProperty('host');
+    expect(branch.entry).not.toHaveProperty('path');
+    expect(branch.raw).not.toContain('refs/heads/feature');
+    expect(branch.raw).not.toContain(CHUR_URL);
   });
 
   it('logs expired and never the token or signature', async () => {
     const token = jwt({ ...good, exp: 1_000 });
     const { entry, raw } = await reject(`Bearer ${token}`);
-    expect(entry).toMatchObject({ reason: 'expired', exp: 1000 });
+    expect(entry).toMatchObject({ reason: 'expired' });
+    expect(entry).not.toHaveProperty('exp');
     expect(raw).not.toContain(token);
     expect(raw).not.toContain(token.split('.')[2] + '"');
   });
@@ -374,13 +390,14 @@ describe('source relay auth rejection diagnostics', () => {
     expect(entry.reason).toBe('jwks_fetch_failed');
   });
 
-  it('logs kid_unknown with the kid and key count, and bad_signature through a known key', async () => {
+  it('logs kid_unknown without the raw key id, and bad_signature through a known key', async () => {
     const { generateKeyPairSync } = await import('node:crypto');
     const { publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
     const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'kid-known' };
     const fetchImpl = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ keys: [jwk] }) }));
     const unknown = await reject(`Bearer ${jwt(good, { alg: 'RS256', kid: 'kid-unknown-1' })}`, fetchImpl);
-    expect(unknown.entry).toMatchObject({ reason: 'kid_unknown', kid: 'kid-unknown-1', jwksKeyCount: 1 });
+    expect(unknown.entry).toMatchObject({ reason: 'kid_unknown' });
+    expect(unknown.entry).not.toHaveProperty('kid');
     const badSig = await reject(`Bearer ${jwt(good, { alg: 'RS256', kid: 'kid-known' })}`, fetchImpl);
     expect(badSig.entry.reason).toBe('bad_signature');
   });

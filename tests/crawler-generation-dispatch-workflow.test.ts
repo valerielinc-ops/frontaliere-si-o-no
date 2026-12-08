@@ -456,7 +456,20 @@ describe('crawler generation PR B workflow wiring', () => {
     );
     const closure = collectRelativeImportClosure(root, 'scripts/crawler-generation-dispatch.mjs');
     expect(closure).toContain('functions/src/githubApiHeaders.js');
+    expect(closure).toContain('functions/src/crawlerGenerationRelayGrant.js');
+    expect(closure).toContain('functions/src/crawlerGenerationRelayGrantPublisher.mjs');
     expect(closure.filter((runtimePath) => !isMaterialized(runtimePath))).toEqual([]);
+    expect(sparsePaths).toContain('functions/package.json');
+    expect(sparsePaths).toContain('functions/package-lock.json');
+    const functionsPackage = JSON.parse(fs.readFileSync(path.join(root, 'functions/package.json'), 'utf8'));
+    const steps = workflow.jobs.dispatch.steps;
+    const setupNode = steps.find((step: any) => step.name === 'Setup Node for Firebase Admin dispatch dependency');
+    const installRuntime = steps.find((step: any) => step.name === 'Install crawler dispatcher runtime dependencies');
+    const preflight = steps.find((step: any) => step.name === 'Preflight crawler generation shadow transport');
+    expect(setupNode.with['node-version']).toBe(Number(functionsPackage.engines.node));
+    expect(functionsPackage.dependencies['firebase-admin']).toBeTruthy();
+    expect(installRuntime).toMatchObject({ run: 'npm ci --omit=dev', 'working-directory': 'functions' });
+    expect(steps.indexOf(installRuntime)).toBeLessThan(steps.indexOf(preflight));
   });
 
   it('rifiuta un contratto runtime che dichiara file assenti dal sorgente del sito', () => {

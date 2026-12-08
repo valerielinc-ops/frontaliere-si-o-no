@@ -9,6 +9,7 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
+import { createCrawlerGenerationRelayGrantPublisher } from '../functions/src/crawlerGenerationRelayGrantPublisher.mjs';
 import {
   CALLER_REPOSITORY,
   CRAWLER_GENERATION_DISPATCH_REF_PREFIX,
@@ -397,7 +398,9 @@ async function reconcileExactRun({ request, repository, runName, identityForRunI
       const validation = await getAndValidateRun({
         request, repository, runId, identityForRunId, sleep,
       });
-      if (validation.status === 'matched') return { status: 'matched', runId };
+      if (validation.status === 'matched') {
+        return { status: 'matched', runId, observation: validation.observation };
+      }
       if (validation.status === 'binding_mismatch') return { status: 'binding_mismatch', runId: null };
       // The list endpoint can expose a newly-created run before the exact-ID
       // endpoint propagates it. Keep consuming the bounded outer windows; the
@@ -426,6 +429,7 @@ export async function dispatchWorkflowOnce({
   inputs,
   request,
   allowReconciliation = true,
+  onRunAdmitted = null,
   groupIds = GROUP_IDS,
   sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
   now = () => Date.now(),
@@ -474,7 +478,24 @@ export async function dispatchWorkflowOnce({
     const validation = await getAndValidateAuthoritativeRun({
       request, repository, runId, identityForRunId, sleep, now,
     });
-    if (validation.status === 'matched') return { status: 'direct', runId };
+    if (validation.status === 'matched') {
+      if (onRunAdmitted && corpusCodeCommit !== null && group !== null) {
+        const identity = identityForRunId(runId);
+        await onRunAdmitted({
+          repository,
+          workflow: identity.workflowName,
+          workflowFile: identity.workflowFile,
+          event: 'workflow_dispatch',
+          ref: `refs/heads/${crawlerGenerationDispatchRef(generationToken)}`,
+          sha: corpusCodeCommit,
+          runId,
+          runAttempt: validation.observation.runAttempt,
+          group,
+          generationToken,
+        });
+      }
+      return { status: 'direct', runId };
+    }
     return {
       status: validation.status === 'binding_mismatch' ? 'binding_mismatch' : 'missing',
       runId: null,
@@ -501,6 +522,21 @@ export async function dispatchWorkflowOnce({
         : { status: 'api_protocol_mismatch', runId: null };
     }
     if (reconciled.status === 'matched') {
+      if (onRunAdmitted && corpusCodeCommit !== null && group !== null) {
+        const identity = identityForRunId(reconciled.runId);
+        await onRunAdmitted({
+          repository,
+          workflow: identity.workflowName,
+          workflowFile: identity.workflowFile,
+          event: 'workflow_dispatch',
+          ref: `refs/heads/${crawlerGenerationDispatchRef(generationToken)}`,
+          sha: corpusCodeCommit,
+          runId: reconciled.runId,
+          runAttempt: reconciled.observation.runAttempt,
+          group,
+          generationToken,
+        });
+      }
       return { status: 'reconciled_transport_error', runId: reconciled.runId };
     }
     return reconciled;
@@ -1672,6 +1708,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
         rateLimitWaiter,
       });
     }
+    const publishRelayGrant = createCrawlerGenerationRelayGrantPublisher();
     const result = await runCrawlerGenerationDispatchWave({
       generationToken,
       siteCodeCommit: values['--site-code-commit'],
@@ -1693,6 +1730,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
           inputs,
           request,
           allowReconciliation: true,
+          onRunAdmitted: publishRelayGrant,
           groupIds,
           identityForRunId: (runId) => crawlerGenerationWorkflowIdentity(
             group, generationToken, runId, values['--corpus-code-commit'],

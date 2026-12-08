@@ -1,6 +1,12 @@
 import { createPublicKey, verify as verifySignature } from 'node:crypto';
 import { cancelReaderWithDeadline } from './lib/boundedReaderCleanup.js';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from './loopClockTable.js';
+import {
+  CRAWLER_GENERATION_RELAY_GRANT_COLLECTION,
+  crawlerGenerationRelayGrantId,
+  isCrawlerGenerationRelayGrantValid,
+  parseCrawlerGenerationRelayClaims,
+} from './crawlerGenerationRelayGrant.js';
 
 export const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const GITHUB_OIDC_AUDIENCE = 'frontaliere-jobs-source-relay';
@@ -79,15 +85,6 @@ function requestQueryValue(req, name) {
   return typeof value === 'string' ? value : null;
 }
 
-function describeTarget(rawUrl) {
-  try {
-    const target = new URL(String(rawUrl || ''));
-    return { host: target.hostname.toLowerCase(), path: target.pathname };
-  } catch {
-    return { host: 'unknown', path: 'unknown' };
-  }
-}
-
 function logRelayRequest({ host, path, status, bytes = 0, caller = 'unknown' }) {
   // Keep the fields flat so Cloud Logging can index the audit dimensions
   // without ever receiving the source URL query string or the bearer token.
@@ -131,19 +128,9 @@ function sendJson(res, status, error, extraHeaders = {}) {
 // caller can tell a relayed Workday 404/429 from the relay's own errors.
 const UPSTREAM_MARKER = { 'X-Relay-Source': 'upstream' };
 
-// Auth rejections carry a stable code plus NON-sensitive observed values
-// (iss/aud/repository/kid/timestamps), never the token or its signature.
-function authError(message, observed) {
-  const error = new Error(message);
-  error.observed = observed;
-  return error;
-}
-
-function safeClaim(value) {
-  if (typeof value === 'string') return value.slice(0, 120);
-  if (typeof value === 'number' && Number.isFinite(value)) return value;
-  if (Array.isArray(value)) return value.slice(0, 5).map((item) => String(item).slice(0, 120));
-  return typeof value;
+// Auth rejection logs keep only the stable classification, never raw claims.
+function authError(message) {
+  return new Error(message);
 }
 
 const AUTH_REJECTION_CODES = new Map([
@@ -156,6 +143,7 @@ const AUTH_REJECTION_CODES = new Map([
   ['invalid_jwt_audience', 'bad_aud'],
   ['invalid_jwt_repository', 'bad_repository'],
   ['invalid_repository', 'bad_repository'],
+  ['invalid_relay_grant', 'invalid_grant'],
   ['expired_jwt', 'expired'],
   ['not_yet_valid_jwt', 'not_yet_valid'],
   ['invalid_verifier_clock', 'bad_clock'],
@@ -173,7 +161,7 @@ function classifyAuthRejection(error) {
   return 'auth_unknown';
 }
 
-function logAuthRejection({ req, error, authorization, target }) {
+function logAuthRejection({ req, error, authorization }) {
   const names = Object.keys(req?.headers && typeof req.headers === 'object' ? req.headers : {});
   console.warn(JSON.stringify({
     severity: 'WARNING',
@@ -185,9 +173,6 @@ function logAuthRejection({ req, error, authorization, target }) {
     authorizationScheme: authorization ? authorization.split(/\s+/u)[0].slice(0, 16).toLowerCase() : null,
     serverlessAuthorizationPresent: Boolean(getRequestHeader(req, 'x-serverless-authorization')),
     headerNames: names.map((name) => name.toLowerCase()).sort().slice(0, 40),
-    host: target.host,
-    path: target.path,
-    ...(error?.observed || {}),
   }));
 }
 
@@ -250,24 +235,20 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
   const claims = decodeJsonPart(parts[1], 'payload');
   if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new Error('invalid_jwt_header');
   if (claims.iss !== GITHUB_OIDC_ISSUER) {
-    throw authError('invalid_jwt_issuer', { iss: safeClaim(claims.iss) });
+    throw authError('invalid_jwt_issuer');
   }
-  if (!allowedAudience(claims.aud)) throw authError('invalid_jwt_audience', { aud: safeClaim(claims.aud) });
-  if (!ALLOWED_REPOSITORIES.has(claims.repository)
-    || (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main')) {
-    throw authError('invalid_jwt_repository', {
-      repository: safeClaim(claims.repository),
-      jobWorkflowRef: safeClaim(claims.job_workflow_ref),
-    });
+  if (!allowedAudience(claims.aud)) throw authError('invalid_jwt_audience');
+  if (!ALLOWED_REPOSITORIES.has(claims.repository)) {
+    throw authError('invalid_jwt_repository');
   }
 
   const nowSeconds = Math.floor(Number(now()) / 1000);
   if (!Number.isFinite(nowSeconds)) throw new Error('invalid_verifier_clock');
   if (typeof claims.exp !== 'number' || claims.exp < nowSeconds - 60) {
-    throw authError('expired_jwt', { exp: safeClaim(claims.exp), nowSeconds });
+    throw authError('expired_jwt');
   }
   if (typeof claims.nbf === 'number' && claims.nbf > nowSeconds + 60) {
-    throw authError('not_yet_valid_jwt', { nbf: claims.nbf, nowSeconds });
+    throw authError('not_yet_valid_jwt');
   }
 
   let keys = await fetchGithubJwks(fetchImpl);
@@ -276,7 +257,7 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
     keys = await fetchGithubJwks(fetchImpl, true);
     publicKey = keys.get(header.kid);
   }
-  if (!publicKey) throw authError('unknown_jwt_key', { kid: safeClaim(header.kid), jwksKeyCount: keys.size });
+  if (!publicKey) throw authError('unknown_jwt_key');
 
   const valid = verifySignature(
     'RSA-SHA256',
@@ -289,6 +270,15 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
   return {
     repository: claims.repository,
     subject: typeof claims.sub === 'string' ? claims.sub : null,
+    ref: typeof claims.ref === 'string' ? claims.ref : null,
+    sha: typeof claims.sha === 'string' ? claims.sha : null,
+    eventName: typeof claims.event_name === 'string' ? claims.event_name : null,
+    workflow: typeof claims.workflow === 'string' ? claims.workflow : null,
+    workflowRef: typeof claims.workflow_ref === 'string' ? claims.workflow_ref : null,
+    runId: typeof claims.run_id === 'string' || typeof claims.run_id === 'number' ? claims.run_id : null,
+    runAttempt: typeof claims.run_attempt === 'string' || typeof claims.run_attempt === 'number'
+      ? claims.run_attempt
+      : null,
   };
 }
 
@@ -559,14 +549,14 @@ async function fetchAllowedTarget(initialTarget, {
       }
 
       // A POST is never replayed against a redirect target.
-      if (method === 'POST') return { kind: 'redirect_forbidden', target: describeTarget(String(getResponseHeader(response, 'location') || '')) };
+      if (method === 'POST') return { kind: 'redirect_forbidden', target: { host: 'unknown', path: 'unknown' } };
       if (redirects >= MAX_RELAY_REDIRECTS) return { kind: 'too_many_redirects', target };
       const location = getResponseHeader(response, 'location');
       if (!location) return { kind: 'upstream_error', target };
       const redirectedUrl = new URL(location, target.url);
       const redirectedTarget = parseAllowedRelayTarget(redirectedUrl.toString());
       if (!redirectedTarget) {
-        return { kind: 'redirect_forbidden', target: describeTarget(redirectedUrl.toString()) };
+        return { kind: 'redirect_forbidden', target: { host: 'unknown', path: 'unknown' } };
       }
       target = redirectedTarget;
       redirects += 1;
@@ -582,11 +572,19 @@ async function fetchAllowedTarget(initialTarget, {
 export function createJobsSourceRelayHandler({
   fetchImpl = globalThis.fetch,
   verifyToken = (token) => verifyGithubOidcToken(token, { fetchImpl }),
+  getRunGrant = async () => { throw new Error('relay_grant_provider_unavailable'); },
   rateLimiter = createHostRateLimiter(),
   dailyUpstreamCap = createDailyUpstreamCap(),
   workdayDailyUpstreamCap = createDailyUpstreamCap({ maxPerDay: RELAY_WORKDAY_MAX_UPSTREAM_PER_DAY }),
 } = {}) {
   return async function jobsSourceRelay(req, res) {
+    const admission = requestQueryValue(req, 'admission');
+    const admissionProbe = admission === 'wait';
+    if ((admission !== null && !admissionProbe)
+        || (admissionProbe && (req.method !== 'GET' || requestQueryValue(req, 'url') !== null))) {
+      return sendJson(res, 400, 'invalid_admission_request');
+    }
+
     const authorization = getRequestHeader(req, 'authorization') || '';
     const tokenMatch = authorization.match(/^Bearer\s+([^\s]+)$/iu);
     let claims;
@@ -597,25 +595,88 @@ export function createJobsSourceRelayHandler({
       claims = await verifyToken(tokenMatch[1]);
       if (!claims || !ALLOWED_REPOSITORIES.has(claims.repository)) throw new Error('invalid_repository');
     } catch (error) {
-      const target = describeTarget(requestQueryValue(req, 'url'));
-      logAuthRejection({ req, error, authorization, target });
-      logRelayRequest({ ...target, status: 401, caller: 'unauthenticated' });
+      logAuthRejection({ req, error, authorization });
+      logRelayRequest({ host: 'unknown', path: 'unknown', status: 401, caller: 'unauthenticated' });
+      return sendJson(res, 401, 'unauthorized');
+    }
+
+    let grantState = 'allowed';
+    let grantRejection = null;
+    if (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main') {
+      const candidate = parseCrawlerGenerationRelayClaims({
+        repository: claims.repository,
+        ref: claims.ref,
+        sha: claims.sha,
+        event_name: claims.eventName,
+        workflow: claims.workflow,
+        workflow_ref: claims.workflowRef,
+        run_id: claims.runId,
+        run_attempt: claims.runAttempt,
+      });
+      if (!candidate) {
+        grantState = 'invalid';
+        grantRejection = authError('invalid_repository');
+      } else {
+        try {
+          const grantId = crawlerGenerationRelayGrantId(candidate);
+          const grant = await getRunGrant({
+            collection: CRAWLER_GENERATION_RELAY_GRANT_COLLECTION,
+            grantId,
+          });
+          if (!grant) grantState = 'pending';
+          else if (isCrawlerGenerationRelayGrantValid({
+            repository: claims.repository,
+            ref: claims.ref,
+            sha: claims.sha,
+            event_name: claims.eventName,
+            workflow: claims.workflow,
+            workflow_ref: claims.workflowRef,
+            run_id: claims.runId,
+            run_attempt: claims.runAttempt,
+          }, grant)) grantState = 'allowed';
+          else {
+            grantState = 'invalid';
+            grantRejection = authError('invalid_relay_grant');
+          }
+        } catch (error) {
+          grantState = 'unavailable';
+          console.warn(JSON.stringify({
+            severity: 'WARNING',
+            message: 'jobsSourceRelayGrantUnavailable',
+            reason: String(error?.message || 'grant_read_failed').slice(0, 80),
+          }));
+        }
+      }
+    }
+
+    if (grantRejection) {
+      logAuthRejection({ req, error: grantRejection, authorization });
+    }
+
+    if (admissionProbe) {
+      if (grantState === 'allowed') return sendBody(res, 200, JSON.stringify({ admitted: true }), 'application/json; charset=utf-8');
+      if (grantState === 'pending') return sendBody(res, 202, JSON.stringify({ admitted: false }), 'application/json; charset=utf-8');
+      if (grantState === 'unavailable') return sendJson(res, 503, 'grant_unavailable');
+      return sendJson(res, 401, 'unauthorized');
+    }
+    if (grantState !== 'allowed') {
+      if (grantState === 'unavailable') return sendJson(res, 503, 'grant_unavailable');
       return sendJson(res, 401, 'unauthorized');
     }
 
     const rawTarget = requestQueryValue(req, 'url');
-    const describedTarget = describeTarget(rawTarget);
     const caller = claims.repository;
     if (req.method !== 'GET' && req.method !== 'POST') {
-      logRelayRequest({ ...describedTarget, status: 405, caller });
+      logRelayRequest({ host: 'unknown', path: 'unknown', status: 405, caller });
       return sendJson(res, 405, 'method_not_allowed');
     }
 
     const target = parseAllowedRelayTarget(rawTarget);
     if (!target) {
-      logRelayRequest({ ...describedTarget, status: 403, caller });
+      logRelayRequest({ host: 'unknown', path: 'unknown', status: 403, caller });
       return sendJson(res, 403, 'forbidden');
     }
+    const describedTarget = { host: target.host, path: target.path };
     if (!target.methods.includes(req.method)) {
       logRelayRequest({ ...describedTarget, status: 405, caller });
       return sendJson(res, 405, 'method_not_allowed');

@@ -1,11 +1,9 @@
-// Path del sito che i gruppi crawler eseguono nel corpus attraverso il
-// finalizer: la chiusura degli import di
-// scripts/crawler-group-generation-finalizer.mjs, piu' i path che il workflow
-// generato usa senza importarli (git-commit-data.sh serializza con
-// global-data-pipeline-lease.mjs). Il generatore li dichiara e li hash-binda in
-// ogni artifact di gruppo (scripts/generate-crawler-group-workflows.mjs) e
-// tests/generate-crawler-group-workflows.test.ts confronta l'elenco con la
-// chiusura reale letta da disco.
+// Path del sito necessari ai workflow crawler eseguiti nel corpus: le chiusure
+// degli import del finalizer, dell'entrypoint di admission eseguito dal gruppo,
+// del client relay usato dai crawler e del lease helper invocato da
+// git-commit-data.sh. Il generatore li dichiara e li hash-binda in ogni artifact
+// di gruppo (scripts/generate-crawler-group-workflows.mjs) e il test confronta
+// l'elenco con le chiusure reali lette da disco.
 //
 // Un import nuovo in uno di questi moduli cambia la chiusura senza che nessun
 // import statico colleghi il test al modulo: per questo
@@ -19,6 +17,7 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/accumulator-byte-floor-guard.mjs',
   'scripts/lib/atomic-write-json.mjs',
   'scripts/lib/canonical-json-digest.mjs',
+  'scripts/lib/bounded-response-body.mjs',
   'scripts/lib/crawler-generation-contract.mjs',
   'scripts/lib/crawler-generation-group-ids.mjs',
   'scripts/lib/crawler-generation-ledger.mjs',
@@ -29,6 +28,7 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/crawler-slice-integrity.mjs',
   'scripts/lib/detail-failure-reuse-policy.mjs',
   'scripts/lib/global-data-pipeline-lease.mjs',
+  'scripts/lib/is-invoked-directly.mjs',
   'scripts/lib/job-identity.mjs',
   'scripts/lib/job-match-key.mjs',
   'scripts/lib/job-url-key.mjs',
@@ -36,8 +36,11 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/prospector/country-inventory.mjs',
   'scripts/lib/slug-history-journal.mjs',
   'scripts/lib/slug-preservation-guard.mjs',
+  'scripts/lib/source-relay-admission.mjs',
+  'scripts/lib/source-relay-fetch.mjs',
   'scripts/lib/stable-stringify.mjs',
   'scripts/lib/target-swiss-locations.mjs',
+  'scripts/lib/transient-fetch.mjs',
 ]);
 
 // Chiusura import del runtime observer copiato nel corpus. Il generatore usa
