@@ -125,6 +125,7 @@ import {
 import { detailDropFromSummary, detailDropAdvisoryReason } from './lib/crawler-detail-drop.mjs';
 import {
   WORKDAY_COOLDOWN_OUTCOME,
+  WORKDAY_RATE_LIMITED_OUTCOME,
   normalizeWorkdayCooldownRecord,
 } from './lib/workday-rate-limit-cooldown.mjs';
 import { flapFromSummary, flapAdvisoryReason } from './lib/crawler-flap.mjs';
@@ -983,14 +984,6 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // `null` → every branch below behaves exactly as it did before the field
   // existed, which is what keeps historical slices readable without a backfill.
   const reportedFetchOutcome = normalizeFetchOutcome(observation.lastFetchOutcome);
-  // Historical summaries reported exhausted_retry even when the same receipt
-  // said the process skipped every request. Prefer the specific observation.
-  const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
-  const skippedByCooldown = observation.earlyExit === true &&
-    lastObservedJobs === 0 &&
-    !observation.summaryMissing &&
-    rateLimit?.outcome === WORKDAY_COOLDOWN_OUTCOME;
-  const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
   // `summary-missing` is derived by this monitor (applyGenerationSummaryAbsence),
   // never written by a crawler, so it does not go through the producer's
   // closed vocabulary.
@@ -998,6 +991,17 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     observation.summaryMissing && typeof observation.summaryMissing === 'object'
       ? observation.summaryMissing
       : null;
+  const abortedRun = observation.earlyExit === true && lastObservedJobs === 0;
+  const cleanRateLimitAbort = abortedRun && !summaryMissing && observation.exitCode === 0;
+  const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
+  // A crash before the first request can carry forward a previous cooldown
+  // record. Require the current run's deliberate exit, including both legacy
+  // fields where older producers reported a skipped request as an HTTP retry.
+  const skippedByCooldown = cleanRateLimitAbort &&
+    rateLimit?.outcome === WORKDAY_COOLDOWN_OUTCOME &&
+    ((observation.abortKind === WORKDAY_COOLDOWN_ABORT_KIND && reportedFetchOutcome === null) ||
+      (observation.abortKind === 'retryable-http-response' && reportedFetchOutcome === 'exhausted_retry'));
+  const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
   const abortKind = summaryMissing
     ? SUMMARY_MISSING_ABORT_KIND
     : skippedByCooldown
@@ -1006,7 +1010,6 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // The standard pipeline soft-exits on a transport failure after preserving
   // the previous live slice. Keep that run in the ordinary empty streak so a
   // single CI/egress incident cannot turn a healthy crawler into a broken one.
-  const abortedRun = observation.earlyExit === true && lastObservedJobs === 0;
   // ...but only while it is genuinely a blip. That reclassification routes a
   // proven fetch-boundary failure into the 3-empty-run streak, and the streak
   // counter is the wrong witness for a source that has actually died: it only
@@ -1142,9 +1145,10 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // that is a tenant that does not come back and falls into the broken path.
   const rateLimitSeriesAgeMs = rateLimit ? nowMs - Date.parse(rateLimit.firstRateLimitedAt) : 0;
   const rateLimitedCooldown =
-    rateLimit !== null &&
-    abortedRun &&
-    !summaryMissing &&
+    (skippedByCooldown ||
+      (cleanRateLimitAbort &&
+        rateLimit?.outcome === WORKDAY_RATE_LIMITED_OUTCOME &&
+        abortKind === 'retryable-http-response')) &&
     rateLimitSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
 
   const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown
