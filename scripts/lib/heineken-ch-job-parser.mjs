@@ -42,6 +42,7 @@ import {
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
 import { detectLanguage } from './detect-language.mjs';
 import { MIN_SOURCE_BODY_WORDS, meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -562,8 +563,8 @@ async function fetchListingRowsHttp() {
  * carries over from the listing pass, so detail navigations don't refire
  * the bot challenge.
  *
- * Returns `null` on any failure (anti-bot, timeout, missing markup, or
- * description shorter than `MIN_DETAIL_DESCRIPTION_LEN`).
+ * Returns `null` when the page has no usable vacancy body. Transport failures
+ * propagate so the crawler runner can preserve the previous snapshot.
  */
 async function fetchDetailPage(context, url) {
   let page;
@@ -654,13 +655,11 @@ async function fetchDetailPage(context, url) {
       jobReqId,
     };
   } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`   ⚠️ Anti-bot block on detail ${url}: ${err.message}`);
-    } else if (err instanceof NavigationTimeout) {
-      console.warn(`   ⚠️ Detail navigation timeout: ${url}`);
-    } else {
-      console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+      || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)) {
+      throw err;
     }
+    console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
     return null;
   } finally {
     if (page) await safeClose(page);

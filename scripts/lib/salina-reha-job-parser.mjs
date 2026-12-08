@@ -30,10 +30,12 @@ import { extractJobPostingNodesFromJson } from './jobposting-jsonld.mjs';
 import {
   createBrowser,
   createPoliteContext,
+  fetchWithRateLimit,
   closeAll,
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 
 export const SALINA_REHA_KEY = 'salina-reha';
 export const SALINA_REHA_COMPANY_NAME = 'Salina Rehaklinik Rheinfelden';
@@ -187,9 +189,8 @@ async function discoverSalinaListings(context) {
 }
 
 async function fetchSalinaDetail(context, url) {
-  const page = await context.newPage();
+  const page = await fetchWithRateLimit(context, url);
   try {
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
     try { await page.waitForLoadState('networkidle', { timeout: 20_000 }); } catch { /* no-op */ }
 
     const jsonLdRaw = await page.$$eval('script[type="application/ld+json"]', (els) =>
@@ -324,6 +325,10 @@ export async function fetchAllSalinaRehaJobs() {
         });
         if (job) jobs.push(job);
       } catch (err) {
+        if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+          || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)) {
+          throw err;
+        }
         console.warn(`⚠️ Skipping ${listing.url}: ${err?.message || err}`);
       }
     }

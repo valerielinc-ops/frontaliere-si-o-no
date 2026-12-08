@@ -70,6 +70,20 @@ describe('Heineken listing transport', () => {
 
     await expect(fetchAllHeinekenChJobs()).resolves.toEqual([]);
   });
+
+  it('propagates a detail navigation failure instead of returning a partial snapshot', async () => {
+    const navigationError = new NavigationTimeout('detail navigation timed out');
+    vi.mocked(fetchWithRateLimit)
+      .mockResolvedValueOnce({
+        waitForSelector: vi.fn(),
+        evaluate: vi.fn(async () => [{ href: '/job/heineken-switzerland/switzerland/nurse', title: 'Nurse' }]),
+        close: vi.fn(),
+      } as unknown as Awaited<ReturnType<typeof fetchWithRateLimit>>)
+      .mockRejectedValueOnce(navigationError);
+
+    await expect(fetchAllHeinekenChJobs()).rejects.toBe(navigationError);
+    expect(fetchHtml).not.toHaveBeenCalled();
+  });
 });
 
 describe('Heineken Switzerland crawler parser', () => {

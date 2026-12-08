@@ -1,13 +1,50 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   HILTI_KEY,
   HILTI_COMPANY_NAME,
   isHiltiJob,
   isTrustedDomain,
   resolveHiltiListingGeography,
+  fetchAllHiltiJobs,
 } from '../scripts/lib/hilti-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 import { schemaJobLocationCandidates } from '../scripts/lib/prospector/location-evidence.mjs';
+import {
+  closeAll,
+  fetchWithRateLimit,
+  NavigationTimeout,
+} from '../scripts/lib/ats-clients/playwright-runtime.mjs';
+
+const runtimeState = vi.hoisted(() => ({ NavigationTimeout: class extends Error {} }));
+vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/ats-clients/playwright-runtime.mjs')>(),
+  createBrowser: vi.fn(async () => ({})),
+  createPoliteContext: vi.fn(async () => ({})),
+  fetchWithRateLimit: vi.fn(),
+  closeAll: vi.fn(async () => {}),
+  NavigationTimeout: runtimeState.NavigationTimeout,
+}));
+
+afterEach(() => vi.resetAllMocks());
+
+describe('Hilti detail transport', () => {
+  it('propagates a detail navigation failure instead of returning a partial snapshot', async () => {
+    const navigationError = new NavigationTimeout('detail navigation timed out');
+    vi.mocked(fetchWithRateLimit)
+      .mockResolvedValueOnce({
+        waitForSelector: vi.fn(),
+        evaluate: vi.fn(async () => [{
+          href: '/en/jobs/software-engineer', jobReqId: '123',
+          title: 'Software Engineer', location: 'Adliswil', team: 'Engineering',
+        }]),
+        close: vi.fn(),
+      } as unknown as Awaited<ReturnType<typeof fetchWithRateLimit>>)
+      .mockRejectedValueOnce(navigationError);
+
+    await expect(fetchAllHiltiJobs()).rejects.toBe(navigationError);
+    expect(closeAll).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe('Hilti crawler parser', () => {
   // ── Constants ──

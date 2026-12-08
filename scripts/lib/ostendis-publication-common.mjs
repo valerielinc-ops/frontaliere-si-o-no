@@ -40,10 +40,12 @@ import {
 import {
   createBrowser,
   createPoliteContext,
+  fetchWithRateLimit,
   closeAll,
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 
 const REALISTIC_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
@@ -204,9 +206,8 @@ export function createOstendisPublicationParser(config) {
   }
 
   async function fetchDetail(context, url) {
-    const page = await context.newPage();
+    const page = await fetchWithRateLimit(context, url);
     try {
-      await page.goto(url, { waitUntil: 'domcontentloaded' });
       try { await page.waitForLoadState('networkidle', { timeout: 20_000 }); } catch { /* no-op */ }
 
       const jsonLdRaw = await page.$$eval('script[type="application/ld+json"]', (els) =>
@@ -333,6 +334,10 @@ export function createOstendisPublicationParser(config) {
           });
           if (job) jobs.push(job);
         } catch (err) {
+          if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+            || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)) {
+            throw err;
+          }
           console.warn(`⚠️ Skipping ${listing.url}: ${err?.message || err}`);
         }
       }

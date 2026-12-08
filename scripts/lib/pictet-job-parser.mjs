@@ -42,7 +42,10 @@ import {
   createPoliteContext,
   fetchWithRateLimit,
   closeAll,
+  AntiBotBlockError,
+  NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -377,7 +380,14 @@ export async function fetchAllPictetJobs() {
     } catch (err) {
       if (err instanceof SuccessFactorsAuthError) {
         console.warn(`⚠️ Anti-bot on Pictet detail page ${detailUrl}: ${err?.message || err}`);
-        continue;
+        throw new AntiBotBlockError(
+          `SuccessFactors authentication blocked Pictet detail ${detailUrl} (status=${err.statusCode})`,
+          { url: detailUrl, status: err.statusCode },
+        );
+      }
+      if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+        || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)) {
+        throw err;
       }
       console.warn(`⚠️ Skipping Pictet detail ${detailUrl}: ${err?.message || err}`);
     }

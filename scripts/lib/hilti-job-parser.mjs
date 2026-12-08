@@ -41,6 +41,7 @@ import {
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -298,13 +299,11 @@ async function fetchDetailPage(context, url) {
       description,
     };
   } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`   ⚠️ Anti-bot block on detail ${url}: ${err.message}`);
-    } else if (err instanceof NavigationTimeout) {
-      console.warn(`   ⚠️ Detail navigation timeout: ${url}`);
-    } else {
-      console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+      || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)) {
+      throw err;
     }
+    console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
     return null;
   } finally {
     if (page) await safeClose(page);
