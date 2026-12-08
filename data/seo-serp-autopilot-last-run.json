@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T02:12:36.503Z",
+  "generatedAt": "2026-12-08T18:17:06.427Z",
   "config": {
     "days": 28,
     "rotateDays": 7,
@@ -28,9 +28,9 @@
     "scores": {
       "year_intent": {
         "samples": 3,
-        "impressions": 319142,
-        "clicks": 20389,
-        "ctr": 6.389
+        "impressions": 264350,
+        "clicks": 16411,
+        "ctr": 6.208
       },
       "intent_simulation": {
         "samples": 12,
@@ -42,11 +42,11 @@
   },
   "kpi": {
     "consideredPages": 20,
-    "totalImpressions": 64796,
-    "totalClicks": 4647,
-    "weightedCtr": 7.172,
+    "totalImpressions": 61122,
+    "totalClicks": 4553,
+    "weightedCtr": 7.449,
     "opportunities": 1,
-    "exposures": 226
+    "exposures": 196
   },
   "changed": false,
   "published": false
