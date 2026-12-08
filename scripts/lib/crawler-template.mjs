@@ -1081,6 +1081,11 @@ export async function runStandardCrawlerPipeline(config) {
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
+    // Chromium could not start. The runner failed before making a request.
+    if (err instanceof BrowserLaunchError) {
+      counts.abortKind = 'crash';
+      throw err;
+    }
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is
@@ -1097,8 +1102,7 @@ export async function runStandardCrawlerPipeline(config) {
     // propagates. The fetchHtml layer has already exhausted its Jina clean-IP
     // fallback before re-throwing a connection-level error here, so this is the
     // last-resort guard after the proxy could not help either.
-    const browserFetchFailed = err instanceof NavigationTimeout || err instanceof BrowserLaunchError;
-    if (browserFetchFailed || err instanceof AntiBotBlockError || isConnectionLevelFetchError(err)) {
+    if (err instanceof NavigationTimeout || err instanceof AntiBotBlockError || isConnectionLevelFetchError(err)) {
       counts.lastFetchOutcome = err instanceof AntiBotBlockError ? 'anti_bot_block' : 'connection_error';
       counts.abortKind = 'connection-level-fetch';
       console.log(

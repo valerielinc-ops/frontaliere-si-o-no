@@ -99,6 +99,14 @@ vi.mock('../scripts/lib/transient-fetch.mjs', async (importOriginal) => {
   };
 });
 
+vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/ats-clients/playwright-runtime.mjs')>(),
+  createBrowser: vi.fn(),
+  createPoliteContext: vi.fn(),
+  fetchWithRateLimit: vi.fn(),
+  closeAll: vi.fn(),
+}));
+
 vi.mock('../scripts/lib/jina-proxy.mjs', () => ({
   fetchHtmlViaJinaWithRetry: vi.fn(),
   rescueHtmlIfChallenged: vi.fn(),
@@ -120,7 +128,11 @@ import {
   AntiBotBlockError,
   BrowserLaunchError,
   NavigationTimeout,
+  closeAll,
+  createBrowser,
+  fetchWithRateLimit,
 } from '../scripts/lib/ats-clients/playwright-runtime.mjs';
+import { fetchAllHiltiJobs } from '../scripts/lib/hilti-job-parser.mjs';
 import { markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   CRAWLER_ABORT_KINDS,
@@ -243,7 +255,6 @@ describe('parser-stamped zero: honoured by default, without runner wiring', () =
 
   it.each([
     [new NavigationTimeout('ERR_SSL_VERSION_OR_CIPHER_MISMATCH'), 'connection_error'],
-    [new BrowserLaunchError('Chromium launch failed'), 'connection_error'],
     [new AntiBotBlockError('Challenge', { status: 403 }), 'anti_bot_block'],
   ])('records the browser failure %s without retiring jobs', async (error, outcome) => {
     const counts = await runPipeline(async () => { throw error; });
@@ -251,6 +262,37 @@ describe('parser-stamped zero: honoured by default, without runner wiring', () =
     expect(counts).toMatchObject({
       abortKind: 'connection-level-fetch',
       lastFetchOutcome: outcome,
+    });
+    expectSliceUntouched();
+  });
+
+  it('records the Hilti listing navigation failure through the parser and runner', async () => {
+    const browser = {} as Awaited<ReturnType<typeof createBrowser>>;
+    vi.mocked(createBrowser).mockResolvedValueOnce(browser);
+    vi.mocked(fetchWithRateLimit).mockRejectedValueOnce(new NavigationTimeout('page.goto timed out'));
+
+    const counts = await runPipeline(fetchAllHiltiJobs);
+
+    expect(fetchWithRateLimit).toHaveBeenCalledTimes(1);
+    expect(closeAll).toHaveBeenCalledWith(browser);
+    expect(counts).toMatchObject({
+      abortKind: 'connection-level-fetch',
+      lastFetchOutcome: 'connection_error',
+    });
+    expectSliceUntouched();
+  });
+
+  it('keeps Hilti Chromium launch errors on the runner crash path before any source request', async () => {
+    const error = new BrowserLaunchError('Chromium launch failed: network error in browser setup');
+    vi.mocked(createBrowser).mockRejectedValueOnce(error);
+
+    await expect(runPipeline(fetchAllHiltiJobs)).rejects.toBe(error);
+
+    expect(fetchWithRateLimit).not.toHaveBeenCalled();
+    expect(mocks.isConnectionLevelFetchError).not.toHaveBeenCalled();
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls.at(-1)?.[2]).toMatchObject({
+      abortKind: 'crash',
+      lastFetchOutcome: null,
     });
     expectSliceUntouched();
   });
