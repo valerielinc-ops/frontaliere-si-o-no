@@ -1,20 +1,23 @@
 {
   "key": "board-international",
   "label": "board",
-  "generatedAt": "2026-12-07T21:35:54.653Z",
+  "generatedAt": "2026-12-08T21:41:30.640Z",
   "total": 5,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 3931,
-  "avgDurationMs": 3931,
+  "unchangedCount": 5,
+  "durationMs": 3433,
+  "avgDurationMs": 3433,
   "durationHistory": [
-    3931
+    3433
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Cloud Architect",
       "slug": "cloud-architect-board-international-chiasso-ticino-switzerland",
@@ -40,30 +43,25 @@
       "contractType": "full-time",
       "validThrough": "2027-03-07T23:59:59.999Z",
       "id": "board-international-c945a2856c0f",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
-      "crawledAt": "2026-12-07T21:35:35.677Z",
+      "crawledAt": "2026-12-08T21:41:10.409Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-07T21:35:35.677Z",
-      "_qualityScore": 95,
+      "_qualityScore": 99,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "title": "Senior GenAI Engineer",
       "slug": "senior-genai-engineer-board-international-chiasso-ticino-switzerland",
@@ -98,7 +96,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-07T21:35:35.677Z",
+      "crawledAt": "2026-12-08T21:41:10.409Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/ip3ojxtnya/senior-genai-engineer",
       "_qualityScore": 99,
@@ -143,7 +141,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-02T21:49:51.090Z",
-      "crawledAt": "2026-12-07T21:35:35.677Z",
+      "crawledAt": "2026-12-08T21:41:10.409Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/agso9lcexd/senior-software-engineer",
       "_qualityScore": 99,
@@ -175,7 +173,7 @@
       "postedDate": "2026-09-07",
       "employmentType": "full time",
       "contractType": "full-time",
-      "validThrough": "2027-01-06T21:35:35.677Z",
+      "validThrough": "2027-01-07T21:41:10.409Z",
       "id": "board-international-ce9d0f1014a8",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -189,7 +187,7 @@
       "streetAddress": "Chiasso, Ticino, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-07T21:35:35.677Z",
+      "crawledAt": "2026-12-08T21:41:10.409Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -220,7 +218,7 @@
       "postedDate": "2026-08-14",
       "employmentType": "full time",
       "contractType": "full-time",
-      "validThrough": "2027-01-06T21:35:35.677Z",
+      "validThrough": "2027-01-07T21:41:10.409Z",
       "id": "board-international-2a78e3e57c3b",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -233,7 +231,7 @@
       "streetAddress": "Chiasso, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-07T21:35:35.677Z",
+      "crawledAt": "2026-12-08T21:41:10.409Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://boardinternationalsa.applytojob.com/apply/900twkeik9/solution-developer",
       "_qualityScore": 99,
@@ -245,5 +243,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

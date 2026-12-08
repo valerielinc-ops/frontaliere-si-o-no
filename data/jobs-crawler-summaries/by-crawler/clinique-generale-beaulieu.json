@@ -1,31 +1,30 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-07T21:36:39.051Z",
-  "total": 1,
+  "generatedAt": "2026-12-08T21:40:02.802Z",
+  "total": 0,
   "discovered": null,
-  "parsed": 1,
-  "lastFetchOutcome": null,
+  "parsed": 0,
+  "lastFetchOutcome": "ok",
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": false,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5794,
-  "avgDurationMs": 5794,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 3658,
+  "avgDurationMs": 3658,
   "durationHistory": [
-    5794
+    3658
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "clinique-generale-beaulieu-e6b8261c79ac",
       "slug": "farmacia-ambulatorio-oncologia-assistente-e-preparatore-clinique-generale-beaulieu-geneve",
@@ -71,5 +70,6 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "unchangedJobs": [],
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
