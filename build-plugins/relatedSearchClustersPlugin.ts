@@ -97,6 +97,8 @@ import {
 import { hasClusterStopwordLead } from './shared/searchSlugStopwords';
 import { buildClusterThinHtml } from './shared/clusterThinShell';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
+import { buildCareerLandingPath } from './careerLandingsData';
+import { isPublicSectorJobInCity } from './careerJobsAggregate';
 import {
   renderJobBoardCommuterContext,
   renderSearchQueryIntro,
@@ -311,6 +313,32 @@ function normalizeText(value: string): string {
     .replace(/[̀-ͯ]/g, '');
 }
 
+const PUBLIC_TENDER_CITY_KEYS = new Set(['bellinzona', 'lugano', 'mendrisio']);
+const PUBLIC_TENDER_KEYWORDS: Record<Locale, ReadonlySet<string>> = {
+  it: new Set(['concorso', 'concorsi', 'concorso pubblico', 'concorsi pubblici']),
+  en: new Set(['public competition', 'public competitions', 'public sector jobs']),
+  de: new Set(['offentliche stelle', 'offentliche stellen', 'offentliche arbeitsstelle', 'offentliche arbeitsstellen']),
+  fr: new Set(['concours public', 'concours publics', 'emploi public', 'emplois publics']),
+};
+
+/** Recognize explicit public-sector search terms paired with a Ticino city. */
+export function isPublicTenderIntent(keyword: string, city: string | null, locale: Locale): boolean {
+  if (!city) return false;
+  const normalizedKeyword = normalizeText(keyword).replace(/[^a-z0-9]+/g, ' ').trim();
+  const normalizedCity = normalizeText(city).replace(/[^a-z0-9]+/g, ' ').trim();
+  return PUBLIC_TENDER_KEYWORDS[locale].has(normalizedKeyword)
+    && PUBLIC_TENDER_CITY_KEYS.has(normalizedCity);
+}
+
+function buildClusterHeadline(keyword: string, city: string | null, locale: Locale): string {
+  if (city && isPublicTenderIntent(keyword, city, locale)) {
+    return COPY[locale].publicTender.headline(city);
+  }
+  return buildHeadline(keyword, city, locale);
+}
+
+const CONCORSI_TI_PORTAL_URL = 'https://www.concorsi.ti.ch/';
+
 /**
  * Tokenize a query string into [normalized, length>=2, stemmed] tokens.
  * Stemming (shared with the SPA via services/searchStem.mjs) collapses
@@ -462,6 +490,8 @@ const CACHE_KEY_INPUTS = [
   'build-plugins/relatedSearchClustersPlugin.ts',
   'build-plugins/shared/jobDetailPath.ts',
   'build-plugins/relatedSearchClustersData.ts',
+  'build-plugins/careerJobsAggregate.ts',
+  'build-plugins/careerLandingsData.ts',
   'build-plugins/orphanQueryData.ts',
   'scripts/lib/query-tokenizer.mjs',
   'services/jobSearchIntent.ts',
@@ -1638,6 +1668,23 @@ export class TokenIndex {
     return out;
   }
 
+  /** Match public-sector employers only at the requested structured locality. */
+  matchingPublicSectorJobs(
+    city: string,
+    maxJobs: number,
+    options: { readonly stopWhenAtLeast?: number } = {},
+  ): RawJob[] {
+    const limit = options.stopWhenAtLeast === undefined ? maxJobs : Math.min(maxJobs, options.stopWhenAtLeast);
+    if (limit <= 0) return [];
+    const out: RawJob[] = [];
+    for (const job of this.jobs) {
+      if (!isPublicSectorJobInCity(job, city)) continue;
+      out.push(job);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
   /** Free the haystack + postings cache once index queries are complete. */
   clear(): void {
     this.occupationTermsByLocale.clear();
@@ -2106,13 +2153,18 @@ export function buildClusterContext(
   };
 
   const __tMatch = profileStart();
+  const publicTenderIntent = isPublicTenderIntent(keyword, city, candidate.locale);
   // The OR-fill relevance floor (minOrScore inside runMatch) counts CONTENT
   // tokens of the city-stripped keyword: boilerplate, canton names, markers and
   // context words do not inflate it, so a single-content-token keyword keeps
   // the city-drop recovery (minOrScore=1).
   const normalizedKeyword = normalizeClusterQuery(keyword);
-  let matching = runMatch(tokens, query.removed ? query.contentText : keyword, normalizedKeyword.tokens.length, query.cantonCodes);
-  if (query.removed && matching.length < MIN_JOBS_FOR_INDEXABLE_CLUSTER) {
+  let matching = publicTenderIntent
+    ? index.matchingPublicSectorJobs(city ?? '', options.maxJobs ?? MAX_JOBS_PER_PAGE, {
+        stopWhenAtLeast: options.stopWhenAtLeast,
+      })
+    : runMatch(tokens, query.removed ? query.contentText : keyword, normalizedKeyword.tokens.length, query.cantonCodes);
+  if (!publicTenderIntent && query.removed && matching.length < MIN_JOBS_FOR_INDEXABLE_CLUSTER) {
     // Floor: the strict canton filter can hold fewer jobs than the legacy
     // OR-fill that already earned a page its listing. Keep whichever is larger.
     const legacy = runMatch(
@@ -2450,7 +2502,11 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
  * see CACHE_VERSION v8 history for the incident this de-duplication fixes.
  */
 export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry | undefined): boolean {
-  return (hasSalaryIntent(ctx.keyword) || !hasUsableEnrichedIntro(enriched))
+  return (
+    isPublicTenderIntent(ctx.keyword, ctx.city, ctx.candidate.locale)
+    || hasSalaryIntent(ctx.keyword)
+    || !hasUsableEnrichedIntro(enriched)
+  )
     && clusterMatchingJobCount(ctx) < MIN_JOBS_FOR_INDEXABLE_CLUSTER;
 }
 
@@ -2741,10 +2797,15 @@ export function renderClusterBelowFloorBridge(
   canonicalUrl: string,
   keyword: string,
   hreflang: ReadonlyArray<{ locale: Locale; url: string }> = [],
+  publicTender?: { city: string; matchingJobCount: number },
 ): PageOutput {
   const hubPath = `${LOCALE_PREFIX[locale]}/${resolveCantonSection(locale as CantonLocale, AGGREGATE_KEY)}/`.replace(/\/+/g, '/');
   const hubUrl = `${BASE_URL}${hubPath}`;
   const copy = BELOW_FLOOR_BRIDGE_COPY[locale] || BELOW_FLOOR_BRIDGE_COPY.it;
+  const tenderCopy = publicTender ? COPY[locale].publicTender : null;
+  const tenderPath = publicTender
+    ? buildCareerLandingPath(locale, 'concorsi-pubblici-lugano')
+    : null;
   // NO hreflang here, deliberately — and this is the one place where the gate
   // and the right answer disagree, so the reasoning is written down.
   //
@@ -2773,12 +2834,16 @@ export function renderClusterBelowFloorBridge(
   // decision belongs here, next to the canonical it has to agree with.
   void hreflang;
   let html = buildCanonicalBridgePage({
-    canonicalUrl: hubUrl,
-    pathLabel: hubPath,
-    title: copy.title,
-    description: copy.description,
-    body: copy.body(keyword),
-    ctaLabel: copy.cta,
+    canonicalUrl: tenderPath ? `${BASE_URL}${tenderPath}` : hubUrl,
+    pathLabel: tenderPath ?? hubPath,
+    title: publicTender && tenderCopy ? tenderCopy.bridgeTitle(publicTender.city) : copy.title,
+    description: publicTender && tenderCopy
+      ? tenderCopy.bridgeDescription(publicTender.city, publicTender.matchingJobCount)
+      : copy.description,
+    body: publicTender && tenderCopy
+      ? `${esc(tenderCopy.bridgeBody(publicTender.city, publicTender.matchingJobCount))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(tenderCopy.portalLabel)}</a>.`
+      : copy.body(keyword),
+    ctaLabel: publicTender && tenderCopy ? tenderCopy.bridgeCta : copy.cta,
     lang: locale,
     noindex: true,
   }).replace(
@@ -3473,7 +3538,19 @@ function keywordHasJobIntent(keyword: string, locale: Locale): boolean {
  */
 export function buildClusterTitle(keyword: string, city: string | null, locale: Locale): string {
   const measure = (s: string) => escapeForBudget(s).length;
-  const headline = buildHeadline(keyword, city, locale);
+  const headline = buildClusterHeadline(keyword, city, locale);
+  if (isPublicTenderIntent(keyword, city, locale)) {
+    return buildTitleWithBrand(
+      truncateHeadlineToMeasuredBudget(
+        capForTitle(headline, TITLE_MAX_CHARS),
+        TITLE_MAX_CHARS,
+        measure,
+      ),
+      undefined,
+      TITLE_MAX_CHARS,
+      measure,
+    );
+  }
   if (String(keyword || '').trim() && !keywordHasJobIntent(keyword, locale)) {
     // Suffix, not prefix: the title keeps starting with the same localized
     // headline as the H1 (tests/related-search-clusters-shell.test.ts).
@@ -3540,6 +3617,12 @@ export function buildClusterDescription(
   input: { keyword: string; city: string | null; jobCount: number; topCompanies: ReadonlyArray<string> },
   locale: Locale,
 ): string {
+  if (isPublicTenderIntent(input.keyword, input.city, locale) && input.city) {
+    const publicDescription = COPY[locale].publicTender.description(input.city, input.jobCount);
+    return publicDescription.length > META_DESCRIPTION_MAX_CHARS
+      ? truncateHeadline(publicDescription, META_DESCRIPTION_MAX_CHARS)
+      : publicDescription;
+  }
   const max = META_DESCRIPTION_MAX_CHARS;
   const tagline = input.jobCount === 0
     ? EMPTY_TAGLINE[locale](input.keyword, input.city)
@@ -3764,7 +3847,8 @@ function buildJsonLd(opts: {
     sectorLabel,
     stripSeoProse,
   } = opts;
-  const headline = buildHeadline(ctx.keyword, ctx.city, locale);
+  const publicTenderIntent = isPublicTenderIntent(ctx.keyword, ctx.city, locale);
+  const headline = buildClusterHeadline(ctx.keyword, ctx.city, locale);
 
   // ItemList JSON-LD intentionally NOT emitted: the static body no longer
   // visibly lists the jobs (the SPA renders them via JobBoard hydration),
@@ -3798,7 +3882,7 @@ function buildJsonLd(opts: {
   // dropped). Net per cluster: -~1.5 KB raw JSON-LD on top of the
   // ~5 KB raw HTML strip, for ~6.5 KB raw total = ~150 MB gzip on the
   // github-pages artifact across the 102,827-page cluster surface.
-  const faqMainEntity = stripSeoProse
+  const faqMainEntity = stripSeoProse || publicTenderIntent
     ? []
     : [...aiFaqItems, ...commuterFaqItems];
   if (faqMainEntity.length > 0) {
@@ -3876,6 +3960,8 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   const locale = candidate.locale;
   const copy = COPY[locale];
   const chrome = CHROME_COPY[locale];
+  const publicTenderIntent = isPublicTenderIntent(ctx.keyword, ctx.city, locale);
+  const publicTenderCity = ctx.city ?? '';
 
   const urlPath = buildClusterPath(locale, candidate.slug, ctx.cantonGroup);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
@@ -3894,10 +3980,19 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   // enriched entry (data/related-search-enriched.json), so this remains narrow
   // and does not blunt consolidation for generic clusters.
   if (!hasSelfCanonicalClusterUrl(ctx, enriched)) {
-    return renderClusterBelowFloorBridge(locale, urlPath, canonicalUrl, ctx.keyword, hreflang);
+    return renderClusterBelowFloorBridge(
+      locale,
+      urlPath,
+      canonicalUrl,
+      ctx.keyword,
+      hreflang,
+      publicTenderIntent
+        ? { city: publicTenderCity, matchingJobCount: clusterMatchingJobCount(ctx) }
+        : undefined,
+    );
   }
 
-  const headline = buildHeadline(ctx.keyword, ctx.city, locale);
+  const headline = buildClusterHeadline(ctx.keyword, ctx.city, locale);
   const description = buildDescription(ctx, locale);
 
   // Resolve the location used by the commuter-context helper. When the
@@ -3929,9 +4024,11 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   // quotidiano") instead of "0 offerte" — same goal (differ from title)
   // without the negative-signal in serp/static-body H1.
   const regionPart = ctx.city ? '' : ` ${chrome.regionH1Suffix}`;
-  const headlineH1 = clusterMatchingJobCount(ctx) === 0
-    ? `${headline}${regionPart} — ${copy.alertCta}`
-    : `${headline} — ${clusterMatchingJobCount(ctx)} ${copy.jobsHeading.toLowerCase()}${regionPart}`;
+  const headlineH1 = publicTenderIntent
+    ? copy.publicTender.h1(publicTenderCity, clusterMatchingJobCount(ctx))
+    : clusterMatchingJobCount(ctx) === 0
+      ? `${headline}${regionPart} — ${copy.alertCta}`
+      : `${headline} — ${clusterMatchingJobCount(ctx)} ${copy.jobsHeading.toLowerCase()}${regionPart}`;
 
   // Top companies / cities for the search-query intro paragraph (used by
   // `renderSearchQueryIntro` to vary opening framing per page).
@@ -3956,9 +4053,11 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   }))) : 0;
   const salaryAnswerHtml = salaryIntent
     ? `<p>${esc(buildSalaryAnswer(locale, salaryMedian > 0 ? `CHF ${salaryMedian.toLocaleString('de-CH')}` : ''))}</p>` : '';
-  const aiIntroHtml = !salaryIntent && enriched?.intro
-    ? `<p class="s-XHYGOJ">${esc(enriched.intro)}</p>`
-    : renderSearchQueryIntro(
+  const aiIntroHtml = publicTenderIntent
+    ? `<p class="s-XHYGOJ">${esc(copy.publicTender.intro(publicTenderCity, clusterMatchingJobCount(ctx)))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(copy.publicTender.portalLabel)}</a></p>`
+    : !salaryIntent && enriched?.intro
+      ? `<p class="s-XHYGOJ">${esc(enriched.intro)}</p>`
+      : renderSearchQueryIntro(
         locale as 'it' | 'en' | 'de' | 'fr',
         ctx.keyword,
         clusterMatchingJobCount(ctx),
@@ -3973,9 +4072,9 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   // FAQPage JSON-LD for these is emitted as part of the merged FAQPage in
   // `buildJsonLd` (combined with the commuter-context FAQ entries to avoid
   // the GSC duplicate-FAQPage warning).
-  const renderableAiFaqs = (enriched?.faqs ?? []).filter(
-    (q) => q.q && q.q.trim() && q.a && q.a.trim(),
-  );
+  const renderableAiFaqs = publicTenderIntent
+    ? []
+    : (enriched?.faqs ?? []).filter((q) => q.q && q.q.trim() && q.a && q.a.trim());
   const aiFaqHtml = renderableAiFaqs.length > 0
     ? `<section class="s-Va7_33">
         <h3 class="s-BlnHQi">${esc(copy.faqSummary)}</h3>
@@ -3987,12 +4086,14 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
 
   // Commuter-context prose: 5-7 KB methodology + city-specific commute
   // table + salary breakdown + scenario callout + 4-FAQ + cross-links.
-  const commuterContextHtml = memoCommuterCtx({
-    locale: locale as 'it' | 'en' | 'de' | 'fr',
-    location: commuterLocation,
-    sectorOrType: sectorLabel,
-    omitCommute: !ctx.city,
-  });
+  const commuterContextHtml = publicTenderIntent
+    ? ''
+    : memoCommuterCtx({
+        locale: locale as 'it' | 'en' | 'de' | 'fr',
+        location: commuterLocation,
+        sectorOrType: sectorLabel,
+        omitCommute: !ctx.city,
+      });
 
   // Related-search cross-links (same-city, different-keyword) — kept at
   // the bottom of the prose block for crawlability and to avoid pushing
@@ -4086,6 +4187,9 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   const jobLinksHtml = jobLinks.length > 0
     ? `<ul class="cluster-seo-jobs">${jobLinks.join('')}</ul>`
     : '';
+  const calculatorCtaHtml = publicTenderIntent
+    ? ''
+    : `<p><a href="${CALC_HREF[locale]}">${esc(copy.ctaCalculator)}</a></p>`;
 
   // The `.related-search-cluster` class in `public/assets/seo-static.css`
   // carries the visible-pre-hydration layout (max-width, padding, job-list
@@ -4096,7 +4200,7 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
   const renderBodyContent = (seoContextBlock: string): string => `<div class="related-search-cluster">
     <h1>${esc(headlineH1)}</h1>
     ${salaryAnswerHtml}
-    <p><a href="${CALC_HREF[locale]}">${esc(copy.ctaCalculator)}</a></p>
+    ${calculatorCtaHtml}
     ${jobLinksHtml}
     ${seoContextBlock}
   `;
