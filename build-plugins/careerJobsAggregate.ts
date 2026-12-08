@@ -32,6 +32,7 @@ import { resolveJobCanton } from './shared/cantonSection';
 import { reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
+import { normalizeCitySlug } from './shared/cantonResolvers.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -133,6 +134,30 @@ const LUGANO_AREA_REGEX =
 /** Public-sector employer matcher — covers cantonal, communal, parastatal entities. */
 const PUBLIC_SECTOR_COMPANY_REGEX =
   /\b(comune di|cantone|amministrazione cantonale|cancelleria|repubblica e cantone|eoc|ente ospedaliero|supsi|usi\b|università della svizzera|aet|ses(?:\s|$)|polizia|polcantonale|polizia cantonale|ffs|tilo|tpl|trasporti pubblici luganesi|aziende industriali|cardiocentro|istituto cantonale|fondazione cantonale|swissmedic|confederazione svizzera)\b/i;
+
+/** Shared authority check for public-sector job matches across career landings. */
+export function isPublicSectorEmployerJob(
+  job: Pick<JobRecord, 'company' | 'companyKey'>,
+): boolean {
+  return PUBLIC_SECTOR_COMPANY_REGEX.test(`${job.company ?? ''} ${job.companyKey ?? ''}`);
+}
+
+/**
+ * Match an employer-classified public-sector job to its structured locality.
+ * Exact locality matching keeps a city query from inheriting the aggregator's
+ * broader canton-level fallback when no locality is known.
+ */
+export function isPublicSectorJobInCity(
+  job: Pick<JobRecord, 'company' | 'companyKey' | 'addressLocality'>,
+  city: string,
+): boolean {
+  const locality = String(job.addressLocality ?? '').trim();
+  return Boolean(
+    locality
+    && city.trim()
+    && normalizeCitySlug(locality) === normalizeCitySlug(city),
+  ) && isPublicSectorEmployerJob(job);
+}
 
 /** Internship matcher — covers IT/EN/DE/FR title variants + INTERN employment type. */
 const INTERN_TITLE_REGEX =
@@ -438,8 +463,7 @@ function buildPublicSectorSnapshot(
 
   const matches: JobRecord[] = [];
   for (const job of jobs) {
-    const company = `${job.company ?? ''} ${job.companyKey ?? ''}`;
-    if (!PUBLIC_SECTOR_COMPANY_REGEX.test(company)) continue;
+    if (!isPublicSectorEmployerJob(job)) continue;
     if (job.deadline && Date.parse(`${job.deadline.slice(0, 10)}T23:59:59Z`) < now) continue;
     const city = jobCityString(job);
     if (city && !LUGANO_AREA_REGEX.test(city)) {
