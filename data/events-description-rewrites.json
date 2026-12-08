@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-08T20:38:28.025Z",
+  "generatedAt": "2026-12-08T21:28:16.327Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -70747,6 +70747,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T13:18:12.389Z"
+    },
+    "guidle:Arqac9G::3cc4f314ca0ecebf88e706797a43736d3f9f4941422dee0d339255cce6d32156": {
+      "id": "guidle:Arqac9G",
+      "sourceDescriptionHash": "3cc4f314ca0ecebf88e706797a43736d3f9f4941422dee0d339255cce6d32156",
+      "description": "La Museumsnacht è un appuntamento dedicato ai musei e alle istituzioni culturali di Friburgo e dei dintorni. Il programma comprende attività e occasioni di scoperta nelle sedi partecipanti.",
+      "descriptionByLocale": {
+        "it": "La Museumsnacht è un appuntamento dedicato ai musei e alle istituzioni culturali di Friburgo e dei dintorni. Il programma comprende attività e occasioni di scoperta nelle sedi partecipanti.",
+        "en": "The Museums Night is an event focused on museums and cultural institutions in Fribourg and its surroundings. Its program includes activities and opportunities to explore the participating venues.",
+        "de": "Die Museumsnacht widmet sich den Museen und kulturellen Einrichtungen in Freiburg und der näheren Umgebung. Das Programm umfasst Aktivitäten und Möglichkeiten, die teilnehmenden Häuser zu erkunden.",
+        "fr": "Cet événement est consacré aux musées et aux institutions culturelles de Fribourg et de ses environs. Le programme propose des activités et des occasions de découverte dans les établissements participants."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T21:17:43.311Z"
     },
     "guidle:ArQBqUb::b755267a5ff4a1e871ba634b983c6596c3da414d3dcc7ea675db6a8f420b0e89": {
       "id": "guidle:ArQBqUb",
@@ -226323,9 +226337,9 @@
     "guidle:AJxv5H9::6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946": {
       "id": "guidle:AJxv5H9",
       "sourceDescriptionHash": "6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T19:18:06.345Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T21:19:32.166Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227148,15 +227162,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Arqac9G::3cc4f314ca0ecebf88e706797a43736d3f9f4941422dee0d339255cce6d32156": {
-      "id": "guidle:Arqac9G",
-      "sourceDescriptionHash": "3cc4f314ca0ecebf88e706797a43736d3f9f4941422dee0d339255cce6d32156",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T19:21:53.402Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Arr7hTf::38dbec900c977c052f577f9f4660e15aa8ef12cfaff807badf43eacfb98ff74c": {
       "id": "guidle:Arr7hTf",
       "sourceDescriptionHash": "38dbec900c977c052f577f9f4660e15aa8ef12cfaff807badf43eacfb98ff74c",
@@ -227341,8 +227346,8 @@
       "id": "guidle:At3vW8E",
       "sourceDescriptionHash": "47240f1ab74c806f37e5a7e87eb70477e080636fb67b701bdf895742b62efd5f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T19:22:36.566Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T21:20:43.483Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227773,8 +227778,8 @@
       "id": "guidle:AwCB3Vk",
       "sourceDescriptionHash": "85d87529e7b7579281bf69ee924162a8decfa5789775b59ea0008a8787fa7945",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T19:21:06.111Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T21:19:36.683Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
