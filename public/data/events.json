@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:41:35.680Z",
+  "generatedAt": "2026-12-08T20:50:09.030Z",
   "totalEvents": 20033,
   "events": [
     {
@@ -579585,7 +579585,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento accosta un recital di pianoforte a un’opera di Rainer Maria Rilke. Lydia Weyrich è indicata tra gli artisti coinvolti nella presentazione a Morges.",
+      "descriptionByLocale": {
+        "it": "L’evento accosta un recital di pianoforte a un’opera di Rainer Maria Rilke. Lydia Weyrich è indicata tra gli artisti coinvolti nella presentazione a Morges.",
+        "en": "The event pairs a piano recital with a work by Rainer Maria Rilke. Lydia Weyrich is named among the artists involved in the presentation in Morges.",
+        "de": "Die Veranstaltung verbindet Klaviermusik mit einem Werk von Rainer Maria Rilke. Lydia Weyrich ist als Mitwirkende der Präsentation in Morges genannt.",
+        "fr": "La rencontre associe un récital de piano à une œuvre de Rainer Maria Rilke. Lydia Weyrich est mentionnée parmi les artistes de la présentation à Morges."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:pilates-face-oeuvres-11",
@@ -585628,7 +585636,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’iniziativa consiste in una sessione di meditazione serale a Samedan. L’evento si svolge nel Canton Grigioni.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa consiste in una sessione di meditazione serale a Samedan. L’evento si svolge nel Canton Grigioni.",
+        "en": "The event is an evening meditation in Samedan. It takes place in the canton of Graubünden.",
+        "de": "In Samedan findet eine abendliche Meditation statt. Die Veranstaltung ist im Kanton Graubünden angesiedelt.",
+        "fr": "Il s’agit d’une séance de méditation en soirée à Samedan. L’événement se déroule dans le canton des Grisons."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:exposition-120-jours",
@@ -787263,7 +787279,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento con Trettmann si svolge al THE HALL di Dübendorf. Dübendorf si trova nel Canton Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’evento con Trettmann si svolge al THE HALL di Dübendorf. Dübendorf si trova nel Canton Zurigo.",
+        "en": "The Trettmann event takes place at THE HALL in Dübendorf. Dübendorf is in the canton of Zurich.",
+        "de": "Die Veranstaltung mit Trettmann findet im THE HALL in Dübendorf statt. Dübendorf liegt im Kanton Zürich.",
+        "fr": "L’événement avec Trettmann a lieu au THE HALL, à Dübendorf. Dübendorf se trouve dans le canton de Zurich."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b8ff7a21f7c64a38bdab2e5dcca82cfd",

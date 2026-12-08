@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-08T19:33:28.600Z",
+  "generatedAt": "2026-12-08T20:38:28.025Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -48866,6 +48866,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-07T23:32:37.240Z"
     },
+    "guidle:AFdU5t7::dd17bbc34fa3e2a70427fa8b917294aaaf1eb55fc8378b72a85278244767dfbb": {
+      "id": "guidle:AFdU5t7",
+      "sourceDescriptionHash": "dd17bbc34fa3e2a70427fa8b917294aaaf1eb55fc8378b72a85278244767dfbb",
+      "description": "La vicenda racconta come Héloïse incontri il gruppo Boy Hazard e quanto questo segni la sua estate e la sua adolescenza. La rappresentazione è proposta al Théâtre le douze dix-huit, a Le Grand-Saconnex.",
+      "descriptionByLocale": {
+        "it": "La vicenda racconta come Héloïse incontri il gruppo Boy Hazard e quanto questo segni la sua estate e la sua adolescenza. La rappresentazione è proposta al Théâtre le douze dix-huit, a Le Grand-Saconnex.",
+        "en": "The narrative centers on Héloïse and her encounter with the boy band Boy Hazard, which affects her summer and adolescence. The event is presented at Théâtre le douze dix-huit in Le Grand-Saconnex.",
+        "de": "Im Mittelpunkt steht Héloïse, die Boy Hazard kennenlernt; die Band prägt ihren Sommer und ihre Jugendzeit. Die Veranstaltung findet im Théâtre le douze dix-huit in Le Grand-Saconnex statt.",
+        "fr": "L’histoire suit Héloïse lorsqu’elle découvre le groupe Boy Hazard, qui marque son été et son adolescence. Le spectacle est présenté au Théâtre le douze dix-huit, au Grand-Saconnex."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T20:23:23.677Z"
+    },
     "guidle:AfdWMeB::15409a9bba1db38374967d48bbc2f57247725be38537983eab61479fdcb24d24": {
       "id": "guidle:AfdWMeB",
       "sourceDescriptionHash": "15409a9bba1db38374967d48bbc2f57247725be38537983eab61479fdcb24d24",
@@ -59323,6 +59337,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T13:33:39.158Z"
+    },
+    "guidle:AKSEXv2::717ecd8bbb88b4cda8e1955950313b8aab958ddd684be03184a819d5f91f7d80": {
+      "id": "guidle:AKSEXv2",
+      "sourceDescriptionHash": "717ecd8bbb88b4cda8e1955950313b8aab958ddd684be03184a819d5f91f7d80",
+      "description": "L’evento con Trettmann si svolge al THE HALL di Dübendorf. Dübendorf si trova nel Canton Zurigo.",
+      "descriptionByLocale": {
+        "it": "L’evento con Trettmann si svolge al THE HALL di Dübendorf. Dübendorf si trova nel Canton Zurigo.",
+        "en": "The Trettmann event takes place at THE HALL in Dübendorf. Dübendorf is in the canton of Zurich.",
+        "de": "Die Veranstaltung mit Trettmann findet im THE HALL in Dübendorf statt. Dübendorf liegt im Kanton Zürich.",
+        "fr": "L’événement avec Trettmann a lieu au THE HALL, à Dübendorf. Dübendorf se trouve dans le canton de Zurich."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T20:24:17.093Z"
     },
     "guidle:AksHDea::48547a81979cf092e5650f450eff4b530a481f442becc3bf53bbcc3886a5a62d": {
       "id": "guidle:AksHDea",
@@ -97824,6 +97852,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T11:22:30.607Z"
     },
+    "myswitzerland:14e2994b0c4e4c5ea15a7add75c65378::3c9d7d97e053eaabcbd062f2989ce41cbfb05a03b3ba0ab75540b4d842444575": {
+      "id": "myswitzerland:14e2994b0c4e4c5ea15a7add75c65378",
+      "sourceDescriptionHash": "3c9d7d97e053eaabcbd062f2989ce41cbfb05a03b3ba0ab75540b4d842444575",
+      "description": "L’iniziativa consiste in una sessione di meditazione serale a Samedan. L’evento si svolge nel Canton Grigioni.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa consiste in una sessione di meditazione serale a Samedan. L’evento si svolge nel Canton Grigioni.",
+        "en": "The event is an evening meditation in Samedan. It takes place in the canton of Graubünden.",
+        "de": "In Samedan findet eine abendliche Meditation statt. Die Veranstaltung ist im Kanton Graubünden angesiedelt.",
+        "fr": "Il s’agit d’une séance de méditation en soirée à Samedan. L’événement se déroule dans le canton des Grisons."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T20:22:35.497Z"
+    },
     "myswitzerland:14e9e75b86404072b823e532096faaa4::46177c3a10682ad4ceff25ac5906b28a903ba0d2fb6807c5d9df24a3f2e458f1": {
       "id": "myswitzerland:14e9e75b86404072b823e532096faaa4",
       "sourceDescriptionHash": "46177c3a10682ad4ceff25ac5906b28a903ba0d2fb6807c5d9df24a3f2e458f1",
@@ -99391,6 +99433,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T05:33:49.010Z"
+    },
+    "myswitzerland:180e4760b62d40239e98125fe6cde947::2b3fa507883212a5da705b8af1af263f1a71af3a74239ede750eccb26b5cebaf": {
+      "id": "myswitzerland:180e4760b62d40239e98125fe6cde947",
+      "sourceDescriptionHash": "2b3fa507883212a5da705b8af1af263f1a71af3a74239ede750eccb26b5cebaf",
+      "description": "L’evento accosta un recital di pianoforte a un’opera di Rainer Maria Rilke. Lydia Weyrich è indicata tra gli artisti coinvolti nella presentazione a Morges.",
+      "descriptionByLocale": {
+        "it": "L’evento accosta un recital di pianoforte a un’opera di Rainer Maria Rilke. Lydia Weyrich è indicata tra gli artisti coinvolti nella presentazione a Morges.",
+        "en": "The event pairs a piano recital with a work by Rainer Maria Rilke. Lydia Weyrich is named among the artists involved in the presentation in Morges.",
+        "de": "Die Veranstaltung verbindet Klaviermusik mit einem Werk von Rainer Maria Rilke. Lydia Weyrich ist als Mitwirkende der Präsentation in Morges genannt.",
+        "fr": "La rencontre associe un récital de piano à une œuvre de Rainer Maria Rilke. Lydia Weyrich est mentionnée parmi les artistes de la présentation à Morges."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T20:21:54.889Z"
     },
     "myswitzerland:1811e38a4814437eb8184952a958f5d8::5e5777bcafcb4967e2ee94f42bc9e0264f9af820b304ee7ce9f631d3c474ca96": {
       "id": "myswitzerland:1811e38a4814437eb8184952a958f5d8",
@@ -225179,8 +225235,8 @@
       "id": "guidle:A7eVqci",
       "sourceDescriptionHash": "6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:31:19.321Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:21:30.863Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225724,6 +225780,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AE963nR::fff01e88fa5c20e517a4cd9a12bef01f7c1df594712d970c2e7a710c869b3dee": {
+      "id": "guidle:AE963nR",
+      "sourceDescriptionHash": "fff01e88fa5c20e517a4cd9a12bef01f7c1df594712d970c2e7a710c869b3dee",
+      "code": "new-date-or-price",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-08T20:24:59.856Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AecDZKq::c33468f331ece555bfdb1448c28e57a268219abcc8ffe228ebfe4f0fe289a670": {
       "id": "guidle:AecDZKq",
       "sourceDescriptionHash": "c33468f331ece555bfdb1448c28e57a268219abcc8ffe228ebfe4f0fe289a670",
@@ -225818,8 +225883,8 @@
       "id": "guidle:AesPiy8",
       "sourceDescriptionHash": "d2b244dd1292912e498f8ee91a590d4ff31d405695fca2d0691667dd0aa409dd",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:27:14.343Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:20:32.279Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225844,9 +225909,9 @@
     "guidle:AeW2vnK::6bc33d6026c2ca699a1c8b9395d6627bdf17cb46fcc7eb34e9d2925d6413e34f": {
       "id": "guidle:AeW2vnK",
       "sourceDescriptionHash": "6bc33d6026c2ca699a1c8b9395d6627bdf17cb46fcc7eb34e9d2925d6413e34f",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:33:51.261Z",
+      "code": "sentence-count",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:28:06.998Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225856,15 +225921,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-27T23:28:07.661Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AFdU5t7::dd17bbc34fa3e2a70427fa8b917294aaaf1eb55fc8378b72a85278244767dfbb": {
-      "id": "guidle:AFdU5t7",
-      "sourceDescriptionHash": "dd17bbc34fa3e2a70427fa8b917294aaaf1eb55fc8378b72a85278244767dfbb",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:40:47.543Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226151,8 +226207,8 @@
       "id": "guidle:AihZefx",
       "sourceDescriptionHash": "21f69f951fbba16d936e1bbb09b12549ab35c42e51a9d35550fac6474095425c",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:37:10.782Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:25:33.997Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226318,6 +226374,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AKkt1Qg::72dfe514c5fc4be8f1f988e9459920dc1c8dbf909f54a65e1a71d1a89817eff4": {
+      "id": "guidle:AKkt1Qg",
+      "sourceDescriptionHash": "72dfe514c5fc4be8f1f988e9459920dc1c8dbf909f54a65e1a71d1a89817eff4",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-08T20:24:18.601Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AkLHc5y::5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db": {
       "id": "guidle:AkLHc5y",
       "sourceDescriptionHash": "5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db",
@@ -226360,15 +226425,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T22:18:16.212Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AKSEXv2::717ecd8bbb88b4cda8e1955950313b8aab958ddd684be03184a819d5f91f7d80": {
-      "id": "guidle:AKSEXv2",
-      "sourceDescriptionHash": "717ecd8bbb88b4cda8e1955950313b8aab958ddd684be03184a819d5f91f7d80",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:32:17.652Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226601,8 +226657,8 @@
       "id": "guidle:AmNeiEA",
       "sourceDescriptionHash": "1a581f777d125fd7c7075d6b4ab7120d8dc8aa4c38f0b2b3c71bb09be71db884",
       "code": "sentence-count",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:34:19.070Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:19:45.999Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227446,9 +227502,9 @@
     "guidle:Aum6LpA::692895b86a5267d5e907c9babe08ed8f7d3dbd0202f2f184cf4cbc0ffeb3a69a": {
       "id": "guidle:Aum6LpA",
       "sourceDescriptionHash": "692895b86a5267d5e907c9babe08ed8f7d3dbd0202f2f184cf4cbc0ffeb3a69a",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:30:03.516Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:20:40.400Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227474,8 +227530,8 @@
       "id": "guidle:AUswjqN",
       "sourceDescriptionHash": "4a0f0dc6230e23b50cc0595e2cc8b8c626682bdcd2c18d98f0c128e52f5770a9",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:29:23.851Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:29:20.731Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227681,8 +227737,8 @@
       "id": "guidle:Aw89pcE",
       "sourceDescriptionHash": "558ff1c7c651edab25afe09c61cd059f0aa420077bc6722ab3cfb342e1448d02",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:33:13.847Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:25:05.243Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227780,8 +227836,8 @@
       "id": "guidle:AwuRNnp",
       "sourceDescriptionHash": "87a8f88fb712b520d09005a791625f8db220a3562721831fd96f3ccea93570c4",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:36:15.243Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:24:41.123Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228194,8 +228250,8 @@
       "id": "lu-stadt-agenda:7694320",
       "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:20:13.492Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:21:23.059Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228514,15 +228570,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:14e2994b0c4e4c5ea15a7add75c65378::3c9d7d97e053eaabcbd062f2989ce41cbfb05a03b3ba0ab75540b4d842444575": {
-      "id": "myswitzerland:14e2994b0c4e4c5ea15a7add75c65378",
-      "sourceDescriptionHash": "3c9d7d97e053eaabcbd062f2989ce41cbfb05a03b3ba0ab75540b4d842444575",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:21:01.943Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:156223285d4d473aaa25b89bfc045bf1::88c278f9f940953a393cd0056edabf4df57d6eabc7e066e97b3478d171b7c524": {
       "id": "myswitzerland:156223285d4d473aaa25b89bfc045bf1",
       "sourceDescriptionHash": "88c278f9f940953a393cd0056edabf4df57d6eabc7e066e97b3478d171b7c524",
@@ -228535,9 +228582,9 @@
     "myswitzerland:15850315970949728ca1d10ea9cffc8b::d6658d19bdb8fe75e099204c7f4c01d1ac89dc25ce35eb1f1869a4e649d07259": {
       "id": "myswitzerland:15850315970949728ca1d10ea9cffc8b",
       "sourceDescriptionHash": "d6658d19bdb8fe75e099204c7f4c01d1ac89dc25ce35eb1f1869a4e649d07259",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:26:53.983Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:19:40.561Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228553,9 +228600,9 @@
     "myswitzerland:171f7d63ff154d148068ec27542db1e2::0cca142fbfa4af2ad1cf3dc38a06345d98e4edfb2ea88b5fae23c6acfcd772a7": {
       "id": "myswitzerland:171f7d63ff154d148068ec27542db1e2",
       "sourceDescriptionHash": "0cca142fbfa4af2ad1cf3dc38a06345d98e4edfb2ea88b5fae23c6acfcd772a7",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:19:36.039Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:20:22.512Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228565,15 +228612,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T09:25:47.761Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:180e4760b62d40239e98125fe6cde947::2b3fa507883212a5da705b8af1af263f1a71af3a74239ede750eccb26b5cebaf": {
-      "id": "myswitzerland:180e4760b62d40239e98125fe6cde947",
-      "sourceDescriptionHash": "2b3fa507883212a5da705b8af1af263f1a71af3a74239ede750eccb26b5cebaf",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:21:04.964Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233477,8 +233515,8 @@
       "id": "tio-agenda:65251",
       "sourceDescriptionHash": "ea73e7c5f4e81874945e6398a7cf1842356d98939f9141f809ad2421b885eb48",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-08T18:20:01.713Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-08T20:22:19.003Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
