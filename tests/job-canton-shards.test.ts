@@ -393,8 +393,11 @@ describe('SEO surfaces that must survive the shard (the traffic the owner asked 
   });
 
   it('cross-LOCALE search (tier 4) still reaches the other locale corpora', () => {
+    const jobsServiceSrc = fs.readFileSync(path.resolve(root, 'services/jobsService.ts'), 'utf-8');
     expect(jobBoardSrc).toContain('crossLocaleFetchAttempted');
-    expect(jobBoardSrc).toMatch(/\/data\/jobs-\$\{l\}-index\.json/);
+    expect(jobBoardSrc).toContain('const otherLocales = allLocales.filter((l) => l !== locale)');
+    expect(jobBoardSrc).toContain('otherLocales.map(fetchAllJobs)');
+    expect(jobsServiceSrc).toMatch(/export function fetchAllJobs\(locale: Locale\)[\s\S]*?fetch\(cdnDataUrl\(`\/data\/jobs-\$\{locale\}-index\.json`\)\)/);
   });
 
   it('historical slugs resolve through the slug-map shard, independent of the canton shard', () => {
