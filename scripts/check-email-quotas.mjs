@@ -226,12 +226,8 @@ async function main(opts) {
     }
   }
 
-  // Maileroo: surface the live plan/usage counter (250k/mo Pro) via the
-  // Account API, with statistics/summary as a terminal-outcome fallback. The
-  // same best-effort probe drives computeMailerooDynamicDailyLimit; this just
-  // prints it. verified:false means the Account API key lacks the required
-  // scope (or the endpoint errored); sending is unaffected either way, since
-  // the daily guard falls back to the conservative static floor.
+  // Maileroo uses Account API usage for the UTC calendar month. When
+  // usage is unavailable the daily guard uses the conservative static pace.
   if (isProviderConfigured('maileroo')) {
     const configuredMonthlyCap = PROVIDERS.find(p => p.id === 'maileroo')?.monthlyLimit ?? 250000;
     const {
@@ -241,30 +237,20 @@ async function main(opts) {
       hourlyUsed,
       hourlyLimit,
       hourlyAvailable,
-      billingPeriodEndMs,
-      source,
+      quotaResetMs,
     } = await fetchMailerooCycleUsage();
     const monthlyCap = Number.isFinite(liveMonthlyCap) && liveMonthlyCap > 0
       ? liveMonthlyCap
       : configuredMonthlyCap;
-    const sourceLabel = source === 'account' ? 'plan/usage' : source === 'statistics' ? 'statistics fallback' : 'unverified';
-    console.log(`\n📮 Maileroo (Account API ${sourceLabel}):`);
+    console.log('\n📮 Maileroo (Account API):');
     if (!verified) {
       console.log('   ⚠️  Usage endpoint unreachable/unauthorized — Account API key needs the required scope.');
       console.log('       (Sending is unaffected: the daily guard falls back to a conservative static pace.)');
     } else {
       const remaining = Math.max(0, monthlyCap - count);
-      const usageLabel = source === 'account' ? 'Outbound used this billing period' : 'Delivered+bounced month-to-date';
-      const periodLabel = source === 'account' ? 'this billing period' : 'this month';
-      console.log(`   ${usageLabel}: ${count} / ${monthlyCap}  (≈${remaining} remaining ${periodLabel})`);
-      if (source === 'account') {
-        console.log(`   Hourly outbound: ${hourlyUsed ?? 'n/a'} / ${hourlyLimit ?? 'n/a'}  (≈${hourlyAvailable ?? 'n/a'} available)`);
-        if (Number.isFinite(billingPeriodEndMs)) {
-          console.log(`   Billing period ends: ${new Date(billingPeriodEndMs).toISOString()}`);
-        }
-      } else {
-        console.log('   Note: delivered+bounced is a lower-bound proxy (no raw "sent" counter exposed) — may under-count sends still in flight.');
-      }
+      console.log(`   Outbound used this UTC calendar month: ${count} / ${monthlyCap}  (≈${remaining} remaining)`);
+      console.log(`   Hourly outbound: ${hourlyUsed ?? 'n/a'} / ${hourlyLimit ?? 'n/a'}  (≈${hourlyAvailable ?? 'n/a'} available)`);
+      console.log(`   Monthly quota resets: ${new Date(quotaResetMs).toISOString()}`);
       if (monthlyCap !== configuredMonthlyCap) {
         console.log(`   ⚠️  Live plan limit (${monthlyCap}) differs from configured fallback (${configuredMonthlyCap}) — update PROVIDERS if this plan change is permanent.`);
       }

@@ -161,7 +161,7 @@ describe('computeMailerooDynamicDailyLimit', () => {
     expect(limit).toBe(8064);
   });
 
-  it('reads the live plan, exact usage and cycle reset from the Account API', async () => {
+  it('reads live usage and distinguishes billing metadata from the quota reset', async () => {
     globalThis.fetch = (async (url) => {
       expect(String(url)).toContain('/v1/account');
       return {
@@ -192,9 +192,10 @@ describe('computeMailerooDynamicDailyLimit', () => {
       source: 'account',
     });
     expect(usage.billingPeriodEndMs).toBe(Date.parse('2026-08-01T00:00:00.000Z'));
+    expect(usage.quotaResetMs).toBe(Date.UTC(2026, 7, 1));
   });
 
-  it('paces verified Account API usage against the 250k billing-cycle budget', async () => {
+  it('paces verified usage against the UTC calendar month even when the billing cycle ends earlier', async () => {
     globalThis.fetch = (async () => ({
       ok: true,
       status: 200,
@@ -206,7 +207,7 @@ describe('computeMailerooDynamicDailyLimit', () => {
           ],
           subscription: {
             current_period_start: '2026-07-01T00:00:00.000Z',
-            current_period_end: '2026-08-01T00:00:00.000Z',
+            current_period_end: '2026-07-20T00:00:00.000Z',
           },
         },
       }),
@@ -214,7 +215,7 @@ describe('computeMailerooDynamicDailyLimit', () => {
 
     const nowMs = new Date('2026-07-16T12:00:00.000Z').getTime();
     const limit = await computeMailerooDynamicDailyLimit(nowMs);
-    // 150000 remaining over the 16 billing-cycle days left from noon on July
+    // 150000 remaining over the 16 UTC calendar-month days left from noon on July
     // 16: the verified pace may exceed the conservative 31-day fallback.
     expect(limit).toBe(9375);
   });
@@ -240,7 +241,7 @@ describe('computeMailerooDynamicDailyLimit', () => {
 
     const nowMs = new Date('2026-07-16T12:00:00.000Z').getTime();
     const limit = await computeMailerooDynamicDailyLimit(nowMs);
-    // 80000 remaining over the 16 calendar days left in the billing period
+    // 80000 remaining over the 16 calendar days left in the UTC month
     // from noon on July 16.
     expect(limit).toBe(5000);
   });
