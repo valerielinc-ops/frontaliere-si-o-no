@@ -43572,17 +43572,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-fine-scuole-ticino-2026': {
-    title: 'Vacanze 2026: Impatti per i frontalieri | Frontaliere Ticino',
-    description: 'Scopri le date ufficiali delle vacanze scolastiche in Canton Ticino 2026 e le implicazioni pratiche per i frontalieri italo-svizzeri.',
-    keywords: 'frontalieri, ticino, svizzera, italia, vacanze, impatti, calendario, ufficiale',
-    ogTitle: 'Vacanze scolastiche Ticino 2026: guida per frontalieri',
-    ogDescription: 'Le date delle vacanze scolastiche 2026 in Ticino e cosa significano per i frontalieri italo-svizzeri. Scopri come pianificare al meglio lavoro e famiglia.',
+    title: 'Fine scuola in Ticino 2025/26: 17 giugno 2026 | Frontaliere Ticino',
+    description: 'Archivio dell’anno scolastico 2025/26 in Ticino. Le lezioni sono terminate il 17 giugno 2026. Consulta la guida aggiornata per il calendario in vigore.',
+    keywords: 'fine scuola ticino 2025/26, fine scuole ticino 2026, 17 giugno 2026, calendario scolastico ticino 2025/26',
+    ogTitle: 'Fine scuola in Ticino 2025/26: 17 giugno 2026',
+    ogDescription: 'Archivio dell’anno scolastico 2025/26 in Ticino. Le lezioni sono terminate il 17 giugno 2026. Consulta la guida aggiornata per il calendario in vigore.',
     canonicalPath: '/articoli-frontaliere/fine-scuole-ticino-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Vacanze 2026: Impatti per i frontalieri",
-"description": "Scopri le date ufficiali delle vacanze scolastiche in Canton Ticino 2026 e le implicazioni pratiche per i frontalieri italo-svizzeri.",
+      "headline": "Fine scuola in Ticino 2025/26: 17 giugno 2026",
+      "description": "Archivio dell’anno scolastico 2025/26 in Ticino. Le lezioni sono terminate il 17 giugno 2026. Consulta la guida aggiornata per il calendario in vigore.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -43596,7 +43596,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Una scuola a Mendrisio, Ticino, all'uscita delle vacanze scolastiche"
       },
       "datePublished": "2026-06-06T05:45:54+00:00",
-      "dateModified": "2026-06-06T05:45:54+00:00",
+      "dateModified": "2026-12-08",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -115586,6 +115586,45 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
       },
       "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
       "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/visibilita-stipendi-fisco-2027/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-madesimo-grigioni-regole': {
+    title: 'Madesimo-Grigioni: regole fiscali per frontalieri',
+    description: 'Accordo firmato il 23 dicembre 2020, applicabile dal 1° gennaio 2024. I Grigioni sono tra i cantoni di lavoro previsti dall\'articolo 2.',
+    keywords: 'frontalieri, ticino, svizzera, italia, madesimo-grigioni, regole, fiscali, accordo',
+    ogTitle: 'Madesimo e lavoro nei Grigioni: le regole',
+    ogDescription: 'Accordo firmato il 23 dicembre 2020, applicabile dal 1° gennaio 2024.',
+    canonicalPath: '/articoli-frontaliere/madesimo-grigioni-regole/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Madesimo-Grigioni: regole fiscali per frontalieri",
+      "description": "Accordo firmato il 23 dicembre 2020, applicabile dal 1° gennaio 2024. I Grigioni sono tra i cantoni di lavoro previsti dall'articolo 2.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-madesimo-grigioni-regole.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T07:15:04+00:00",
+      "dateModified": "2026-12-08T07:15:04+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/madesimo-grigioni-regole/`,
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
     }
   },

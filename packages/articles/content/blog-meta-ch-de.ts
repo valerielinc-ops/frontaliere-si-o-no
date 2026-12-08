@@ -8804,6 +8804,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.turgovia-voto-soglie-federali.title': 'Abstimmung im Thurgau: Die genannten Schwellenwerte gelten auf Bundesebene',
     'blog.article.turgovia-voto-soglie-federali.excerpt': 'Auf nationaler Ebene gibt es vier Termine für eidgenössische Abstimmungen pro Jahr.',
     'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.lpp-second-pillar-ages.title': 'BVG-Beitragssätze nach Alter: 7% bei 25-34, 18% bei 55+',
+    'blog.article.lpp-second-pillar-ages.excerpt': 'Der BVG-Leitfaden nennt Beitragssätze von 7%, 10%, 15%, 18% für Altersgruppen, bezogen auf den koordinierten Lohn.',
+    'blog.article.lpp-second-pillar-ages.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

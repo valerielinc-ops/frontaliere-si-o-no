@@ -7977,8 +7977,8 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.title': 'Luido Bernasconi: Prozess begonnen',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.excerpt': 'Der Prozess gegen Luido Bernasconi, ehemaligen Direktor von RSI Radiotelevisione svizzera, hat begonnen.',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.imageAlt': 'Lugano, Hauptstadt des Kantons Tessin',
-    'blog.article.fine-scuole-ticino-2026.title': 'Urlaub 2026: Auswirkungen für Grenzgänger',
-    'blog.article.fine-scuole-ticino-2026.excerpt': 'Der offizielle Schulfreiheitskalender 2026 im Kanton Tessin wurde festgelegt, mit wichtigen Daten für Familien und Grenzgänger.',
+    'blog.article.fine-scuole-ticino-2026.title': 'Schulschluss im Tessin 2025/26: 17. Juni 2026',
+    'blog.article.fine-scuole-ticino-2026.excerpt': 'Archiv zum Schuljahr 2025/26 im Tessin. Der Unterricht endete am 17. Juni 2026. Die Termine des laufenden Schuljahres stehen im aktuellen Ratgeber.',
     'blog.article.fine-scuole-ticino-2026.imageAlt': 'Eine Schule in Mendrisio, Tessin, am Ende der Schulferien',
     'blog.article.frontaliere.title': 'Neue Regeln für Grenzgänger im Kanton Tessin',
     'blog.article.frontaliere.excerpt': 'Neue Normen und Regeln für Grenzgänger im Kanton Tessin.',
@@ -13790,6 +13790,9 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.visibilita-stipendi-fisco-2027.title': 'Gehälter von Grenzgängern ab 2027 für die Steuerbehörde einsehbar',
     'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titelt über die Einsehbarkeit der Gehälter von Grenzgängern für die Steuerbehörde ab 2027, doch die Schlagzeile präzisiert weder die zuständige Behörde noch die Modalitäten oder den betroffenen Personenkreis.',
     'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Graubünden: Steuerregeln für Grenzgänger',
+    'blog.article.madesimo-grigioni-regole.excerpt': 'Abkommen unterzeichnet am 23. Dezember 2020, anwendbar ab 1. Januar 2024.',
+    'blog.article.madesimo-grigioni-regole.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;

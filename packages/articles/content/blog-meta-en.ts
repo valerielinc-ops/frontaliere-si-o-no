@@ -7978,8 +7978,8 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.title': 'Luido Bernasconi trial begins',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.excerpt': 'The trial of Luido Bernasconi, former director of RSI Radiotelevisione svizzera, has started.',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.imageAlt': 'Lugano, capital of the Canton of Ticino',
-    'blog.article.fine-scuole-ticino-2026.title': '2026 Holidays: Impact on Cross-Border Workers',
-    'blog.article.fine-scuole-ticino-2026.excerpt': 'The official 2026 school holidays calendar for Canton Ticino has been set, with key dates for families and cross-border workers.',
+    'blog.article.fine-scuole-ticino-2026.title': 'End of school in Ticino 2025/26: 17 June 2026',
+    'blog.article.fine-scuole-ticino-2026.excerpt': 'Archive for the 2025/26 school year in Ticino. Classes ended on 17 June 2026. See the current guide for this school year’s dates.',
     'blog.article.fine-scuole-ticino-2026.imageAlt': 'A school in Mendrisio, Ticino, during the end of school holidays',
     'blog.article.frontaliere.title': 'New Rules for Cross-Border Workers in Ticino',
     'blog.article.frontaliere.excerpt': 'New regulations and rules for cross-border workers in the Canton of Ticino.',
@@ -13791,6 +13791,9 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.visibilita-stipendi-fisco-2027.title': 'Cross-border commuters’ salaries visible to the tax authorities from 2027',
     'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno headlines the tax authorities’ access to cross-border commuters’ salaries from 2027, but the headline does not specify the authorities, arrangements, or population involved.',
     'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.madesimo-grigioni-regole.title': 'Madesimo–Graubünden: tax rules for cross-border commuters',
+    'blog.article.madesimo-grigioni-regole.excerpt': 'Agreement signed on December 23, 2020, applicable from January 1, 2024.',
+    'blog.article.madesimo-grigioni-regole.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;
