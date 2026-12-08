@@ -48,6 +48,7 @@ const ROCHE_CAREERS_SEARCH_URL = 'https://careers.roche.com/global/en/search-res
 const ROCHE_CAREERS_JOB_URL = 'https://careers.roche.com/global/en/job';
 const ROCHE_PORTAL_SWISS_COUNTRY = 'Switzerland';
 const ROCHE_PORTAL_PAGE_DELAY_MS = 1000;
+const ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS = 3;
 const ROCHE_PORTAL_MAX_PAGES = 100000;
 
 // Switzerland country facet — standard Workday country UUID used across most tenants.
@@ -209,10 +210,11 @@ export function isTrustedDomain(rawUrl = '') {
  */
 export function rocheSwissCanton(rawLocation = '') {
   const location = normalizeSpace(rawLocation);
-  if (!location) return '';
-  const localityCanton = ROCHE_SWISS_LOCALITY_CANTONS.get(normalize(location));
+  if (!location || isLocationExplicitlyForeign(location)) return '';
+  const locality = normalizeSpace(location.split(/[,;]/, 1)[0]);
+  const localityCanton = ROCHE_SWISS_LOCALITY_CANTONS.get(normalize(locality));
   if (localityCanton) return localityCanton;
-  if (isLocationExplicitlyForeign(location) || !isSwissLocationText(location)) return '';
+  if (!isSwissLocationText(location)) return '';
   return inferSwissTargetCanton(location) || '';
 }
 
@@ -293,9 +295,10 @@ function normalizeRochePortalListing(row) {
     || !normalizeSpace(row.jobSeqNo)
   ) return null;
 
+  const portalLocation = rochePortalLocation(row);
   const posting = {
     title: row.title,
-    location: row.city || row.cityState || row.location || '',
+    location: portalLocation.display,
     externalPath,
     jobReqId: row.reqId,
     timeType: row.type,
@@ -317,7 +320,26 @@ function normalizeRochePortalListing(row) {
   };
 }
 
-async function fetchRocheOfficialPortalListings() {
+function rochePortalLocation(row = {}) {
+  const city = normalizeSpace(row.city);
+  const state = normalizeSpace(row.state);
+  const country = normalizeSpace(row.country);
+  const cityState = normalizeSpace(row.cityState);
+  const cityStateCountry = normalizeSpace(row.cityStateCountry);
+  const location = normalizeSpace(row.location);
+  const structuredLocation = cityStateCountry || cityState || location;
+  // Keep the source state as a location fallback without folding it into a
+  // synthetic city label; evidence retains its separate region field.
+  const evidence = city
+    ? [city, state, country].filter(Boolean).join(', ')
+    : state
+      ? [structuredLocation, state, country].filter(Boolean).join(', ')
+      : structuredLocation || country;
+  const display = city || cityState || cityStateCountry || location || state;
+  return { evidence, display };
+}
+
+async function fetchRocheOfficialPortalSnapshot() {
   let firstPage;
   try {
     firstPage = await fetchRochePortalSearchPage(0);
@@ -381,14 +403,47 @@ async function fetchRocheOfficialPortalListings() {
     throw rochePortalListingFailure(`collected ${rows.length} of ${totalHits} reported rows`, swissListingCount);
   }
 
-  const swissRows = rows.filter((row) => isRochePortalSwissCountry(row.country));
+  return { rows, reqIds: [...seenReqIds], swissListingCount, totalHits };
+}
+
+function sameReqIdSequence(left = [], right = []) {
+  return left.length === right.length && left.every((reqId, index) => reqId === right[index]);
+}
+
+async function fetchRocheOfficialPortalListings() {
+  // The portal exposes offset pagination without a snapshot cursor, so a
+  // same-count mutation can otherwise combine pages from different listings.
+  // Require two adjacent complete scans to agree on the full ordered identity
+  // sequence before any part of the fallback slice can be published.
+  let previousSnapshot;
+  let snapshot;
+  let stableSnapshot;
+  for (let attempt = 0; attempt < ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS; attempt += 1) {
+    snapshot = await fetchRocheOfficialPortalSnapshot();
+    if (previousSnapshot && sameReqIdSequence(previousSnapshot.reqIds, snapshot.reqIds)) {
+      stableSnapshot = snapshot;
+      break;
+    }
+    previousSnapshot = snapshot;
+    if (attempt < ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS - 1) {
+      await new Promise((resolve) => setTimeout(resolve, ROCHE_PORTAL_PAGE_DELAY_MS));
+    }
+  }
+  if (!stableSnapshot) {
+    throw rochePortalListingFailure(
+      `ordered requisition sequence changed across ${ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS} complete scans`,
+      snapshot?.swissListingCount || previousSnapshot?.swissListingCount || 0,
+    );
+  }
+
+  const swissRows = stableSnapshot.rows.filter((row) => isRochePortalSwissCountry(row.country));
   const listings = swissRows.map(normalizeRochePortalListing);
   Object.defineProperties(listings, {
     sourceChannel: { value: 'roche-careers-portal' },
     discoveredCount: { value: swissRows.length },
     swissListingCount: { value: swissRows.length },
   });
-  console.log(`  📋 Roche official portal coverage verified: ${totalHits} rows, ${swissRows.length} Swiss listings`);
+  console.log(`  📋 Roche official portal coverage verified: ${stableSnapshot.totalHits} rows, ${swissRows.length} Swiss listings`);
   return listings;
 }
 
@@ -528,23 +583,15 @@ export async function fetchAllRocheJobs() {
     let location;
     let canton;
     if (officialJob) {
-      const rowCity = normalizeSpace(row?.city);
-      const rowState = normalizeSpace(row?.state);
-      const rowCountry = normalizeSpace(row?.country);
-      const hasConcreteCityState = Boolean(rowCity || rowState);
-      const rowLocation = normalizeSpace(
-        hasConcreteCityState
-          ? [rowCity, rowState, rowCountry].filter(Boolean).join(', ')
-          : row?.cityStateCountry || row?.cityState || row?.location || rowCountry,
-      );
-      canton = rocheSwissCanton(rowLocation);
+      const portalLocation = rochePortalLocation(row);
+      canton = rocheSwissCanton(portalLocation.evidence);
       if (!canton) {
         throw rochePortalDetailFailure(
           `official Swiss listing ${listing.jobReqId} has no resolvable Swiss location`,
           portalSwissListingCount,
         );
       }
-      location = normalizeSpace(row?.city || row?.cityState || row?.cityStateCountry || rawLocation);
+      location = normalizeSpace(portalLocation.display || rawLocation);
     } else {
       // An empty listing location is an `N Locations` roll-up (or a req with no
       // location text): only the req's own primary workplace, read from the
