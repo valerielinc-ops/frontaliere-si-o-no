@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apply",
-  "assembledAt": "2026-12-07T21:26:01.404Z",
-  "runId": "47920189774",
+  "assembledAt": "2026-12-08T21:27:55.393Z",
+  "runId": "48162504122",
   "jobs": [
     {
       "id": "apply-fa0e71e72c9b",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/968123/1468/pub/5/index.html",
       "source": "LEITpuls AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:25:54.451Z",
+      "crawledAt": "2026-12-08T21:27:51.087Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:25:54.451Z",
+      "validThrough": "2027-01-07T21:27:51.087Z",
       "validThroughSource": "last-observed-window"
     }
   ]
