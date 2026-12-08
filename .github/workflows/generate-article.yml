@@ -127,7 +127,7 @@ jobs:
             echo "| Chi ha lanciato | \`${TRIGGERING_ACTOR}\` |"
             echo "| \`confirm_corpus_write\` | \`${CONFIRM_VALUE:-(non passato)}\` |"
             echo ""
-            echo "**Se sei un umano e lo vuoi davvero** (confronto contro nanako nella finestra"
+            echo "**Se sei un umano e lo vuoi davvero** (confronto contro il corpus nella finestra"
             echo "di osservazione), rilancia passando \`confirm_corpus_write=yes\`:"
             echo ""
             echo '```'

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { CORPUS_FULL_NAME } from '../scripts/lib/corpus-identity.mjs';
 import { readPublishedBlogCoverBytes } from '../scripts/lib/published-blog-cover-bytes.mjs';
 
 const ROOT = process.cwd();
@@ -554,6 +555,7 @@ describe('sync-published-blog-covers', () => {
     expect(ledger.covers['new-cover'].hash).toMatch(/^[0-9a-f]{64}$/);
     expect(index.covers['new-cover']).toMatchObject({ evidence: 'inferred', provider: null, status: 'no-credit' });
     expect(baseline).toMatchObject({
+      source: CORPUS_FULL_NAME,
       sourceCommit: 'a'.repeat(40),
       publishedArtifacts: {
         cantonArticles: {

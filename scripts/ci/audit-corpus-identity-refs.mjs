@@ -17,7 +17,9 @@
  *   - in an allowlisted FILE (`ALLOWLISTED_FILES`: tests and fixtures of past
  *     cases, dated documents) or an allowlisted LINE (`ALLOWLISTED_LINES`: the
  *     trusted-author lists where the old login stays NEXT TO the new owner so
- *     that historical PRs keep being recognised).
+ *     that historical PRs keep being recognised, exact historical-owner
+ *     constants used only for classifying old corpus references, a generated
+ *     explanatory note, and provenance-only manifest reason strings).
  *
  * Reproducible search. The CLI walks the working tree, skipping what is not
  * materialised in a sparse worktree; `--ref <git-ref>` reads the same scope from
@@ -88,7 +90,7 @@ export const ALLOWLISTED_FILES = Object.freeze([
 ]);
 
 /**
- * Lines that keep the old login next to the new owner on purpose. Match on
+ * Narrow line exceptions for historical classification/provenance. Match on
  * (file, regex): a line in the same file that changes meaning does not inherit
  * the exception.
  */
@@ -122,6 +124,32 @@ export const ALLOWLISTED_LINES = Object.freeze([
     file: 'scripts/ci/followup-drainer.mjs',
     re: /DECOMPOSE_TRUSTED_ACTOR_RE\s*=/u,
     reason: 'trusted actors: historical PRs carry the old login, new ones the consolato owner',
+  },
+  {
+    file: 'scripts/ci/followup-drainer.mjs',
+    re: /^\s*const note = `🔗 \*\*Debito verso il gemello \(drainer, zero-Claude\)\*\*:/u,
+    predicate: (text) => {
+      const marker = '\\`ARTICLES_REPO_PAT\\`';
+      if ((text.match(/ARTICLES_REPO_PAT/gu) ?? []).length !== 1 || !text.includes(marker)) return false;
+      const withoutMarker = text.replace(marker, '');
+      return !PATTERNS.some(({ re }) => re.test(withoutMarker));
+    },
+    reason: 'generated sibling-debt note explains credential ownership; it does not read or use the retired credential',
+  },
+  {
+    file: 'scripts/ci/loop-sync-manifest.json',
+    re: /^\s*"reason": "(?=(?:[^"\\]|\\.)*(?:nanakokyobashi-rgb|GITHUB_PAT_NANAKO|ARTICLES_REPO_PAT))(?:[^"\\]|\\.)*",?\s*$/u,
+    reason: 'corpus loop manifest reason is provenance prose; operational fields remain audited',
+  },
+  {
+    file: 'scripts/ci/translate-queue-recovery.mjs',
+    re: /^export const HISTORICAL_CORPUS_OWNERS = Object\.freeze\(\['nanakokyobashi-rgb'\]\);$/u,
+    reason: 'historical owner is used only to classify old repository references',
+  },
+  {
+    file: 'scripts/lib/corpus-repository.mjs',
+    re: /^export const HISTORICAL_CORPUS_OWNERS = Object\.freeze\(\['nanakokyobashi-rgb'\]\);$/u,
+    reason: 'historical owner is used only to classify old repository references',
   },
 ]);
 
@@ -161,7 +189,9 @@ export function auditFile(path, content) {
         result.comment.push(finding);
       } else {
         const line = ALLOWLISTED_LINES.find((entry) => entry.file === path && entry.re.test(text));
-        if (line) result.allowlisted.push({ ...finding, reason: line.reason });
+        if (line && (!line.predicate || line.predicate(text))) {
+          result.allowlisted.push({ ...finding, reason: line.reason });
+        }
         else result.runtime.push(finding);
       }
       break;

@@ -32,7 +32,7 @@ on:
   workflow_dispatch:
     inputs:
       target_branch:
-        description: 'nanako side branch to patch (must NOT be main)'
+        description: 'corpus side branch to patch (must NOT be main)'
         required: true
         default: 'claude/issue-4974-article-separation-obp1s5'
       dry_run:
@@ -205,4 +205,4 @@ jobs:
           fi
 
           git push origin "HEAD:$TARGET_BRANCH"
-          echo "pushed REWIRE to nanako:$TARGET_BRANCH"
+          echo "pushed REWIRE to $CORPUS_REPOSITORY:$TARGET_BRANCH"

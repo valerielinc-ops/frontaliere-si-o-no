@@ -259,7 +259,7 @@ jobs:
           git add -f -- "$transport_ledger"
 
           if git diff --cached --quiet; then
-            echo "nothing to stage — nanako's generator/ already matches the manifest"
+            echo "nothing to stage — the corpus generator/ already matches the manifest"
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
@@ -280,7 +280,7 @@ jobs:
           cd "$WORK"
           git add -- scripts/ci/loop-sync-manifest.json
           if git diff --cached --quiet; then
-            echo "nothing to stage — nanako's generator/ and loop-sync manifest already match"
+            echo "nothing to stage — the corpus generator/ and loop-sync manifest already match"
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
@@ -306,7 +306,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "${{ steps.stage.outputs.work }}"
-          echo "== dry run: files that would be staged in nanako =="
+          echo "== dry run: files that would be staged in the corpus =="
           cat /tmp/resolved-manifest.txt
           echo
           echo "== git diff --cached --stat =="
@@ -329,7 +329,7 @@ jobs:
 
           git commit -q \
             -m "Transport generator code from frontaliere-si-o-no@${GITHUB_SHA:0:8}" \
-            -m "Cutover step 2 (issue #4974 item 3, docs/articles-generator-migration.md §5.2): stand up the moved code in nanako without cutting main over. Main's generator keeps running unchanged; this only stages code on ${TARGET_BRANCH}."
+            -m "Cutover step 2 (issue #4974 item 3, docs/articles-generator-migration.md §5.2): stand up the moved code in the corpus without cutting main over. Main's generator keeps running unchanged; this only stages code on ${TARGET_BRANCH}."
 
           git push origin "HEAD:${TARGET_BRANCH}"
 
@@ -346,7 +346,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           {
-            echo "### Transport generator code to nanako"
+            echo "### Transport generator code to the corpus"
             echo
             echo "| | |"
             echo "|---|---|"
@@ -354,5 +354,5 @@ jobs:
             echo "| Resolved files | ${{ steps.resolve.outputs.resolved_count }} |"
             echo "| Target branch | \`${TARGET_BRANCH:-unset}\` |"
             echo "| Dry run | ${DRY_RUN} |"
-            echo "| Landing prefix in nanako | \`generator/\` |"
+            echo "| Landing prefix in the corpus | \`generator/\` |"
           } >> "$GITHUB_STEP_SUMMARY"
