@@ -120,9 +120,12 @@ describe('Google One Tap prompt → cta one_tap / component auth_one_tap', () =>
 
 describe('login started from a box → the box is the last touch', () => {
   it('a rendered Google button click carries the box context parked by its click listener', async () => {
-    await auth.renderGoogleButton(document.createElement('div'), {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    await auth.renderGoogleButton(container, {
       attribution: { cta: 'newsletter_popup_social', component: 'NewsletterPopup' },
     });
+    container.remove();
     const renderButton = (window as any).google.accounts.id.renderButton as ReturnType<typeof vi.fn>;
     const options = renderButton.mock.calls[renderButton.mock.calls.length - 1][1];
     // Our own option never reaches GIS; the click listener parks it instead.

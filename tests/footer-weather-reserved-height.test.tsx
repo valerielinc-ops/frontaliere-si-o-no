@@ -63,6 +63,7 @@ describe('FooterWeather reserved height', () => {
 
   it('loaded with the visitor city as a third pill keeps the same reservation', async () => {
     weather.result = FRESH;
+    seed(userWeatherCacheKey(null), { lugano: { current: FRESH }, como: { current: FRESH } });
     seed(userLocationCacheKey(null), { lat: 47.37, lng: 8.54, city: 'Zurigo' });
     const { container } = render(<FooterWeather />);
     await waitFor(() => expect(container.querySelectorAll('button')).toHaveLength(3));
