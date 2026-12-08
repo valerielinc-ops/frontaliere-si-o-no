@@ -1503,11 +1503,28 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-20T09:23:28.005Z",
     "previousSlugs": [
-      "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin"
+      "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin",
+      "radiologia-tecnica-all-80-cdi-hopital-de-la-tour-meyrin",
+      "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin",
+      "radiology-technician-at-80-cdi-hopital-de-la-tour-meyrin",
+      "radiologietechniker-bei-80-cdi-hopital-de-la-tour-meyrin"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin"
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin",
+        "radiologia-tecnica-all-80-cdi-hopital-de-la-tour-meyrin",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin"
+      ],
+      "en": [
+        "radiology-technician-at-80-cdi-hopital-de-la-tour-meyrin",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin"
+      ],
+      "de": [
+        "radiologietechniker-bei-80-cdi-hopital-de-la-tour-meyrin",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin"
+      ],
+      "fr": [
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin"
       ]
     },
     "postalCode": "1217",
@@ -1532,7 +1549,20 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin": "GE"
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-90-hopital-la-tour-meyrin": "GE",
+        "radiologia-tecnica-all-80-cdi-hopital-de-la-tour-meyrin": "GE",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin": "GE"
+      },
+      "en": {
+        "radiology-technician-at-80-cdi-hopital-de-la-tour-meyrin": "GE",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin": "GE"
+      },
+      "de": {
+        "radiologietechniker-bei-80-cdi-hopital-de-la-tour-meyrin": "GE",
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin": "GE"
+      },
+      "fr": {
+        "technicien-ne-en-radiologie-au-service-de-radio-oncologie-a-80-cdi-hopital-la-tour-meyrin": "GE"
       }
     }
   },

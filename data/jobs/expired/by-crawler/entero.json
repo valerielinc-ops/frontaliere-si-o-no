@@ -1768,17 +1768,25 @@
     "sector": "Suchtmedizin / Psychiatrie",
     "expiredAt": "2026-07-10T22:47:09.999Z",
     "previousSlugs": [
-      "psycholog-in-psychotherapeut-in-80-entero-egliswil"
+      "psycholog-in-psychotherapeut-in-80-entero-egliswil",
+      "psicologo-a-psicoterapeuta-80-entero-egliswil",
+      "psychologist-psychotherapist-80-entero-egliswil",
+      "psychologue-psychotherapeute-80-entero-egliswil"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "psycholog-in-psychotherapeut-in-80-entero-egliswil"
+        "psycholog-in-psychotherapeut-in-80-entero-egliswil",
+        "psicologo-a-psicoterapeuta-80-entero-egliswil",
+        "psychologist-in-psychotherapist-in-80-entero-egliswil",
+        "psychologue-in-psychotherapeute-in-80-entero-egliswil"
       ],
       "en": [
-        "psycholog-in-psychotherapeut-in-80-entero-egliswil"
+        "psycholog-in-psychotherapeut-in-80-entero-egliswil",
+        "psychologist-psychotherapist-80-entero-egliswil"
       ],
       "fr": [
-        "psycholog-in-psychotherapeut-in-80-entero-egliswil"
+        "psycholog-in-psychotherapeut-in-80-entero-egliswil",
+        "psychologue-psychotherapeute-80-entero-egliswil"
       ]
     },
     "postalCode": "5704",
@@ -1787,7 +1795,20 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.entero.ch/de/karriere/psycholog-in-psychotherapeut-in-80",
-    "firstSeenAt": "2026-06-09T11:23:30.548Z"
+    "firstSeenAt": "2026-06-09T11:23:30.548Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "psicologo-a-psicoterapeuta-80-entero-egliswil": "AG",
+        "psychologist-in-psychotherapist-in-80-entero-egliswil": "AG",
+        "psychologue-in-psychotherapeute-in-80-entero-egliswil": "AG"
+      },
+      "en": {
+        "psychologist-psychotherapist-80-entero-egliswil": "AG"
+      },
+      "fr": {
+        "psychologue-psychotherapeute-80-entero-egliswil": "AG"
+      }
+    }
   },
   {
     "slug": "psychotherapeutin-o-psychotherapeut-80-entero-egliswil",

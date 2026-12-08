@@ -1,12 +1,12 @@
 {
-  "detailCandidates": 14,
+  "detailCandidates": 13,
   "detailGone": 0,
   "detailRejected": 3,
   "key": "recruitingapp-1154",
   "label": "SGKB Bewerbermanagement Stellen",
-  "generatedAt": "2026-12-07T21:43:47.079Z",
+  "generatedAt": "2026-12-08T21:33:03.757Z",
   "total": 0,
-  "discovered": 14,
+  "discovered": 13,
   "parsed": 0,
   "lastFetchOutcome": "selector_miss",
   "fetchReceipt": {
@@ -15,7 +15,7 @@
       "https://recruitingapp-1154.umantis.com/Jobs/1?lang=ger&ContentOnly=&message="
     ],
     "phase": "detail",
-    "pages": 15,
+    "pages": 14,
     "httpStatuses": [
       {
         "status": 200,
@@ -28,10 +28,6 @@
       {
         "status": 200,
         "url": "https://recruitingapp-1154.umantis.com/Vacancies/3845/Description/1/Default?"
-      },
-      {
-        "status": 200,
-        "url": "https://recruitingapp-1154.umantis.com/Vacancies/3844/Description/1/Default?"
       },
       {
         "status": 200,
@@ -82,7 +78,7 @@
     "listingCompletion": "complete",
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "[prospector:recruitingapp-1154] detail snapshot incompleto: 3/14 detail page(s) dropped (21% > 15%); refusing partial publication"
+    "fetchDetail": "[prospector:recruitingapp-1154] detail snapshot incompleto: 3/13 detail page(s) dropped (23% > 15%); refusing partial publication"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -98,5 +94,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
