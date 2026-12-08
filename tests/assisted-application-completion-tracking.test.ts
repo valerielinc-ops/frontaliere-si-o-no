@@ -6,7 +6,7 @@ vi.mock('../services/assistedApplicationExperiment', () => ({
   shouldSuppressAssistedApplicationEvent: mocks.suppress,
 }));
 
-const context = { variant: 'assisted_application' as const, jobId: 'job-test', companyId: 'company-test', price_eur_cents: 199 };
+const context = { variant: 'assisted_application' as const, jobId: 'job-test', companyId: 'company-test', price_eur_cents: 299 };
 let storage: Map<string, string>;
 
 beforeEach(() => {

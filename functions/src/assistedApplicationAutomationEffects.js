@@ -17,7 +17,11 @@
  */
 
 import { FieldValue } from 'firebase-admin/firestore';
-import { hasNoRefundAfterStartConsent, refundEndsAtStart } from './assistedApplicationConstants.js';
+import {
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  hasNoRefundAfterStartConsent,
+  refundEndsAtStart,
+} from './assistedApplicationConstants.js';
 import { buildAssistedApplicationEvent } from './assistedApplicationAudit.js';
 import { dispatchAgentWorkflow, draftRefFor, orderRefFor } from './assistedApplicationAutomation.js';
 import { SWISS_EGRESS, enqueueLocalDispatch, requiresSwissEgress, swissRunnerOnline } from './assistedApplicationSwissRunner.js';
@@ -48,14 +52,14 @@ const CANDIDATE_REQUIREMENT_EMAILS = new Set(['candidate_action_needed', 'candid
 
 function formatPrice(order, locale) {
   const amount = Number(order?.amountTotal);
-  const cents = Number.isFinite(amount) ? amount : 199;
+  const cents = Number.isFinite(amount) ? amount : ASSISTED_APPLICATION_PRICE_EUR_CENTS;
   try {
     return new Intl.NumberFormat({ it: 'it-IT', de: 'de-DE', fr: 'fr-FR', en: 'en-IE' }[locale] || 'it-IT', {
       style: 'currency',
       currency: String(order?.currency || 'eur').toUpperCase(),
     }).format(cents / 100);
   } catch {
-    return '1,99 €';
+    return '2,99 €';
   }
 }
 

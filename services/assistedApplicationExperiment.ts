@@ -14,8 +14,17 @@ import {
   ASSISTED_APPLICATION_LAYOUT_VARIANTS as LAYOUT_VARIANTS,
   assistedApplicationLayoutEventName,
 } from './assistedApplicationLayoutAnalyticsContract.mjs';
+import {
+  ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
+  ASSISTED_APPLICATION_PRICE_VARIANTS as PRICE_VARIANTS,
+  assistedApplicationPriceEventName,
+} from './assistedApplicationPriceAnalyticsContract.mjs';
 
-export { ASSISTED_APPLICATION_COPY_EXPERIMENT_ID, ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID };
+export {
+  ASSISTED_APPLICATION_COPY_EXPERIMENT_ID,
+  ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID,
+  ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
+};
 
 export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = SHARED_ASSISTED_APPLICATION_PRICE_EUR_CENTS;
 
@@ -29,7 +38,7 @@ export const ASSISTED_APPLICATION_EXPERIMENT_RC_KEY = 'ASSISTED_APPLICATION_EXPE
  */
 export const ASSISTED_APPLICATION_COPY_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_COPY_VARIANT';
 export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY = 'ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE';
-export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT = 'Simulazione locale · il prezzo reale non scade';
+export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT = '';
 export const ASSISTED_APPLICATION_COPY_VARIANTS = COPY_VARIANTS as readonly [
   'control',
   'time_saved',
@@ -46,12 +55,20 @@ export const ASSISTED_APPLICATION_LAYOUT_VARIANTS = LAYOUT_VARIANTS as readonly 
   'proposal_b',
 ];
 export type AssistedApplicationLayoutVariant = (typeof ASSISTED_APPLICATION_LAYOUT_VARIANTS)[number];
+/** Price presentation test; the charged amount stays €2.99 in every arm. */
+export const ASSISTED_APPLICATION_PRICE_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_PRICE_VARIANT';
+export const ASSISTED_APPLICATION_PRICE_VARIANTS = PRICE_VARIANTS as readonly [
+  'control',
+  'discount_reference',
+  'discount_percent',
+  'discount_savings',
+];
+export type AssistedApplicationPriceVariant = (typeof ASSISTED_APPLICATION_PRICE_VARIANTS)[number];
 
 /** Read the public, owner-editable countdown disclosure with a truthful fallback. */
 export async function getAssistedApplicationCountdownDisclosure(): Promise<string> {
   const remoteValue = await getPublicConfigValue(ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY).catch(() => null);
-  const normalized = String(remoteValue ?? '').trim().slice(0, 180);
-  return normalized || ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT;
+  return String(remoteValue ?? ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT).trim().slice(0, 180);
 }
 export interface AssistedApplicationJobDetails {
   location: string | null;
@@ -67,7 +84,7 @@ export const ASSISTED_APPLICATION_CONSENT_VERSION = 'assisted-application-v3';
 
 /**
  * Owner decision 2026-09-29: on the rewarded job-board arm, when the Offerwall
- * and its GPT fallback cannot be LOADED, offer the 1,99 € assisted
+ * and its GPT fallback cannot be LOADED, offer the 2,99 € assisted
  * application (with the free external path next to it) instead of silently
  * redirecting. Remote Config flag, local default OFF (services/firebase.ts).
  */
@@ -464,12 +481,70 @@ export interface AssistedApplicationLayoutVariantResult {
   active: boolean;
 }
 
-/**
- * Resolve the sticky layout assignment only after public Remote Config loads.
- * Missing/invalid config safely shows the existing layout as the control.
- */
+/** Resolve the sticky layout assignment; proposal B is the promoted fallback. */
 export function useAssistedApplicationLayoutVariant(enabled = true): AssistedApplicationLayoutVariantResult {
-  const [variant, setVariant] = useState<AssistedApplicationLayoutVariant>('control');
+  const [variant, setVariant] = useState<AssistedApplicationLayoutVariant>('proposal_b');
+  const [ready, setReady] = useState(!enabled);
+  const [active, setActive] = useState(false);
+  const [assignmentEnabled, setAssignmentEnabled] = useState(enabled);
+
+  useEffect(() => {
+    if (!enabled) {
+      setVariant('proposal_b');
+      setReady(true);
+      setActive(false);
+      setAssignmentEnabled(false);
+      return undefined;
+    }
+
+    setVariant('proposal_b');
+    setReady(false);
+    setActive(false);
+    setAssignmentEnabled(true);
+
+    let cancelled = false;
+    const assign = async () => {
+      const distinctId = getLayoutAssignmentDistinctId();
+      const configured = await getPublicConfigValue(ASSISTED_APPLICATION_LAYOUT_VARIANT_RC_KEY).catch(() => null);
+      if (cancelled) return;
+      const normalized = String(configured ?? '').trim().toLowerCase();
+      const forced = normalizeAssistedApplicationLayoutVariant(normalized);
+      const resolved = normalized === 'auto'
+        ? resolveAssistedApplicationLayoutVariant(distinctId || '')
+        : forced ?? 'proposal_b';
+      setVariant(resolved);
+      setActive(configured !== null && normalized === 'auto');
+      setReady(true);
+    };
+
+    void assign();
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled]);
+
+  const effectiveVariant = assignmentEnabled === enabled ? variant : 'proposal_b';
+  const effectiveReady = assignmentEnabled === enabled ? ready : !enabled;
+  const effectiveActive = assignmentEnabled === enabled ? active : false;
+
+  return {
+    experimentId: ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID,
+    variant: effectiveVariant,
+    ready: effectiveReady,
+    active: effectiveActive,
+  };
+}
+
+export interface AssistedApplicationPriceVariantResult {
+  experimentId: string;
+  variant: AssistedApplicationPriceVariant;
+  ready: boolean;
+  active: boolean;
+}
+
+/** Resolve a sticky 25/25/25/25 price-message arm after public RC activation. */
+export function useAssistedApplicationPriceVariant(enabled = true): AssistedApplicationPriceVariantResult {
+  const [variant, setVariant] = useState<AssistedApplicationPriceVariant>('control');
   const [ready, setReady] = useState(!enabled);
   const [active, setActive] = useState(false);
   const [assignmentEnabled, setAssignmentEnabled] = useState(enabled);
@@ -491,34 +566,41 @@ export function useAssistedApplicationLayoutVariant(enabled = true): AssistedApp
     let cancelled = false;
     const assign = async () => {
       const distinctId = getLayoutAssignmentDistinctId();
-      const configured = await getPublicConfigValue(ASSISTED_APPLICATION_LAYOUT_VARIANT_RC_KEY).catch(() => null);
+      const configured = await getPublicConfigValue(ASSISTED_APPLICATION_PRICE_VARIANT_RC_KEY).catch(() => null);
       if (cancelled) return;
       const normalized = String(configured ?? '').trim().toLowerCase();
-      const forced = normalizeAssistedApplicationLayoutVariant(normalized);
+      const forced = normalizeAssistedApplicationPriceVariant(normalized);
       const resolved = normalized === 'auto'
-        ? resolveAssistedApplicationLayoutVariant(distinctId || '')
+        ? resolveAssistedApplicationPriceVariant(distinctId || '')
         : forced ?? 'control';
       setVariant(resolved);
-      setActive(configured !== null && (normalized === 'auto' || forced !== null));
+      setActive(configured !== null && normalized === 'auto');
       setReady(true);
     };
 
     void assign();
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [enabled]);
 
-  const effectiveVariant = assignmentEnabled === enabled ? variant : 'control';
-  const effectiveReady = assignmentEnabled === enabled ? ready : !enabled;
-  const effectiveActive = assignmentEnabled === enabled ? active : false;
-
   return {
-    experimentId: ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID,
-    variant: effectiveVariant,
-    ready: effectiveReady,
-    active: effectiveActive,
+    experimentId: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
+    variant: assignmentEnabled === enabled ? variant : 'control',
+    ready: assignmentEnabled === enabled ? ready : !enabled,
+    active: assignmentEnabled === enabled ? active : false,
   };
+}
+
+export function resolveAssistedApplicationPriceVariant(distinctId: string): AssistedApplicationPriceVariant {
+  const normalized = String(distinctId || '').trim();
+  if (!normalized) return 'control';
+  const bucketKey = `${ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID}:${normalized}`;
+  return ASSISTED_APPLICATION_PRICE_VARIANTS[hashDistinctId(bucketKey) % ASSISTED_APPLICATION_PRICE_VARIANTS.length];
+}
+
+export function normalizeAssistedApplicationPriceVariant(value: unknown): AssistedApplicationPriceVariant | null {
+  return ASSISTED_APPLICATION_PRICE_VARIANTS.includes(value as AssistedApplicationPriceVariant)
+    ? value as AssistedApplicationPriceVariant
+    : null;
 }
 
 export interface AssistedApplicationEventContext {
@@ -527,6 +609,7 @@ export interface AssistedApplicationEventContext {
   companyId: string;
   copy_variant?: AssistedApplicationCopyVariant;
   layout_variant?: AssistedApplicationLayoutVariant;
+  price_variant?: AssistedApplicationPriceVariant;
   [key: string]: unknown;
 }
 
@@ -555,6 +638,7 @@ export function trackAssistedApplicationEvent(
     ...(details ? { details: String(details).slice(0, 100) } : {}),
     ...(context.copy_variant ? { copy_experiment_id: ASSISTED_APPLICATION_COPY_EXPERIMENT_ID } : {}),
     ...(context.layout_variant ? { layout_experiment_id: ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID } : {}),
+    ...(context.price_variant ? { price_experiment_id: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID } : {}),
     experiment_id: ASSISTED_APPLICATION_EXPERIMENT_ID,
     variant: context.variant,
     job_id: String(context.jobId),
@@ -580,6 +664,15 @@ export function trackAssistedApplicationEvent(
     Analytics.trackExperimentEvent(layoutEventName, {
       experiment_id: ASSISTED_APPLICATION_LAYOUT_EXPERIMENT_ID,
       variant: context.layout_variant,
+    });
+  }
+  const priceEventName = context.price_variant
+    ? assistedApplicationPriceEventName(eventName, context.price_variant)
+    : null;
+  if (priceEventName && context.price_variant) {
+    Analytics.trackExperimentEvent(priceEventName, {
+      experiment_id: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
+      variant: context.price_variant,
     });
   }
 }

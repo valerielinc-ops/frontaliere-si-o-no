@@ -35,6 +35,7 @@ function minHeights(cls: string): Record<string, number> {
 beforeEach(() => {
   localStorage.clear();
   weather.result = null;
+  vi.stubGlobal('IntersectionObserver', undefined);
 });
 afterEach(cleanup);
 

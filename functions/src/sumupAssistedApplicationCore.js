@@ -262,13 +262,14 @@ export async function createSumUpApplicationConciergeCheckout(
 }
 
 export async function createSumUpAssistedApplicationCheckout(
-  { orderId, redirectUrl, checkoutAttempt = 1, environment = SUMUP_ENVIRONMENTS.PRODUCTION },
+  { orderId, redirectUrl, checkoutAttempt = 1, amountCents = ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+    environment = SUMUP_ENVIRONMENTS.PRODUCTION },
   read = getRemoteConfigValue,
 ) {
   return createSumUpCheckout({
     checkoutReference: sumUpCheckoutReference(orderId, checkoutAttempt),
     redirectUrl,
-    amountCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+    amountCents,
     description: 'Candidatura assistita',
     // The assisted flow renders SumUp's Payment Widget on our page. Keeping
     // this false is what prevents the hosted page's manual “Return to

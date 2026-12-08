@@ -30,7 +30,17 @@ export const CV_PORTRAIT_RECOVERY_BACKOFF_MS = Object.freeze([5 * 60 * 1000, 30 
 export const FOLLOWUP_DOC_ID = 'followup';
 
 /** One-off price in EUR cents, shared by checkout validation and analytics. */
-export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 199;
+export const ASSISTED_APPLICATION_PRICE_EUR_CENTS = 299;
+/** Price already quoted to checkouts created before the 2026-12-08 increase. */
+export const ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS = 199;
+
+/** Keep each pending order bound to the amount its checkout originally quoted. */
+export function assistedApplicationExpectedAmountCents(order) {
+  const expected = Number(order?.expectedAmountCents);
+  return Number.isSafeInteger(expected) && expected > 0
+    ? expected
+    : ASSISTED_APPLICATION_LEGACY_PRICE_EUR_CENTS;
+}
 
 // `awaiting_upload` is a paid order whose materials have not arrived yet: it
 // must stay visible, because the email-first concierge (see

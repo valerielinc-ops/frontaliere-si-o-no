@@ -23,9 +23,11 @@ import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   normalizeAssistedApplicationCopyVariant,
   normalizeAssistedApplicationLayoutVariant,
+  normalizeAssistedApplicationPriceVariant,
   trackAssistedApplicationEvent,
   type AssistedApplicationCopyVariant,
   type AssistedApplicationLayoutVariant,
+  type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
 
@@ -43,6 +45,7 @@ interface AssistedApplicationOrder {
   experimentVariant?: AssistedApplicationVariant | 'offerwall_fallback';
   copyVariant?: AssistedApplicationCopyVariant;
   layoutVariant?: AssistedApplicationLayoutVariant;
+  priceVariant?: AssistedApplicationPriceVariant;
   paymentStatus?: 'pending' | 'paid' | 'failed' | 'refunded' | string;
   submissionStatus?: string;
   automationState?: string;
@@ -164,10 +167,12 @@ function variantForOrder(order: AssistedApplicationOrder | null): AssistedApplic
 function orderEventContext(order: AssistedApplicationOrder | null) {
   const copyVariant = normalizeAssistedApplicationCopyVariant(order?.copyVariant);
   const layoutVariant = normalizeAssistedApplicationLayoutVariant(order?.layoutVariant);
+  const priceVariant = normalizeAssistedApplicationPriceVariant(order?.priceVariant);
   return {
     variant: variantForOrder(order),
     ...(copyVariant ? { copy_variant: copyVariant } : {}),
     ...(layoutVariant ? { layout_variant: layoutVariant } : {}),
+    ...(priceVariant ? { price_variant: priceVariant } : {}),
     jobId: order?.jobId || 'unknown',
     companyId: order?.companyId || order?.companyName || 'unknown',
   };

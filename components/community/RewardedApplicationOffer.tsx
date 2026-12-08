@@ -42,6 +42,7 @@ import {
   type AssistedApplicationJobDetails,
   type AssistedApplicationCopyVariant,
   type AssistedApplicationLayoutVariant,
+  type AssistedApplicationPriceVariant,
 } from '@/services/assistedApplicationExperiment';
 import { useTranslation } from '@/services/i18n';
 import { POPUP_PRIORITY } from '@/services/popupQueue';
@@ -237,6 +238,9 @@ export interface RewardedApplicationOfferProps {
   layoutVariant?: AssistedApplicationLayoutVariant;
   /** False until the public Remote Config allowlist assigns the layout test. */
   layoutExperimentActive?: boolean;
+  /** Price-message arm used by the paid choice before the Offerwall. */
+  priceVariant?: AssistedApplicationPriceVariant;
+  priceExperimentActive?: boolean;
   /** Real job metadata, formatted by JobBoard and shared across all arms. */
   jobDetails?: AssistedApplicationJobDetails;
   /**
@@ -315,6 +319,8 @@ export default function RewardedApplicationOffer({
   copyVariant = 'handled_for_you',
   layoutVariant = 'control',
   layoutExperimentActive = false,
+  priceVariant = 'control',
+  priceExperimentActive = false,
   jobDetails,
   onContinue,
   onUnavailable,
@@ -413,6 +419,7 @@ export default function RewardedApplicationOffer({
     format: REWARDED_WEB_AD_FORMAT,
     copy_variant: copyVariant,
     ...(layoutExperimentActive ? { layout_variant: layoutVariant } : {}),
+    ...(priceExperimentActive ? { price_variant: priceVariant } : {}),
     ms_since_click: Math.round(now() - openedAtRef.current),
     ...(info?.requestId ? { request_id: info.requestId } : {}),
   });
@@ -1299,6 +1306,8 @@ export default function RewardedApplicationOffer({
         copyVariant={copyVariant}
         layoutVariant={layoutVariant}
         layoutExperimentActive={layoutExperimentActive}
+        priceVariant={priceVariant}
+        priceExperimentActive={priceExperimentActive}
         jobDetails={jobDetails}
         variant="rewarded_ad"
         trigger={CHOICE_TRIGGER}

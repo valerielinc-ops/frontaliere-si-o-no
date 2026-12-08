@@ -16,7 +16,7 @@ import {
 } from './assistedApplicationCheckout.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
 import {
   APPLICATION_CONCIERGE_PRODUCT,
@@ -165,7 +165,7 @@ export async function applyAssistedApplicationSumUpCheckout(
     handled: result,
     target: 'assisted_application',
     paymentStatus: paymentObject.payment_status === 'paid'
-      && paymentObject.amount_total === ASSISTED_APPLICATION_PRICE_EUR_CENTS
+      && paymentObject.amount_total === assistedApplicationExpectedAmountCents(order)
       && paymentObject.currency === 'eur'
       ? 'paid'
       : 'unpaid',

@@ -50,17 +50,16 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Keep the approved "Delega completa" message fixed while the layout test
  // runs. The copy is also pinned in Remote Config for already-open clients.
  ASSISTED_APPLICATION_COPY_VARIANT: 'handled_for_you',
- // Truthful disclosure shown with the local countdown treatment. Keep a
- // non-empty fallback so a missing or blank Remote Config value cannot hide it.
- ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE: 'Simulazione locale · il prezzo reale non scade',
- // Layout test defaults to the current card until Remote Config explicitly
- // enables the four-arm deterministic assignment.
- ASSISTED_APPLICATION_LAYOUT_VARIANT: 'control',
+ // Optional owner-editable disclosure; empty means no extra line is shown.
+ ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE: '',
+ // Proposal B is the promoted layout. Pricing tests default to the no-discount arm.
+ ASSISTED_APPLICATION_LAYOUT_VARIANT: 'proposal_b',
+ ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed
  // gate; this value only describes the allowlisted client activation state.
  ASSISTED_APPLICATION_ANSWER_AI_ENABLED: 'false',
- // 1,99 € assisted-application offer shown when the job-board Offerwall and
+ // 2,99 € assisted-application offer shown when the job-board Offerwall and
  // its GPT fallback fail to load (services/assistedApplicationExperiment.ts).
  // Default 'false' keeps today's direct redirect; flip to 'true' in Remote
  // Config (the key is allowlisted in functions/src/publicConfigKeys.js).

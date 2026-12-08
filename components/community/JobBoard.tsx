@@ -297,11 +297,13 @@ import {
  shouldOfferPaidFallback,
  trackAssistedApplicationEvent,
  useAssistedApplicationLayoutVariant,
+ useAssistedApplicationPriceVariant,
  useAssistedApplicationVariant,
  useOfferwallPaidFallback,
  type AssistedApplicationJobDetails,
  type AssistedApplicationCopyVariant,
  type AssistedApplicationLayoutVariant,
+ type AssistedApplicationPriceVariant,
  type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
 import { hasTransientUserActivation, watchNewTabOpened } from '@/services/userActivation';
@@ -2640,6 +2642,8 @@ function buildAssistedApplicationJobContext(
  copyVariant: AssistedApplicationCopyVariant,
  layoutVariant: AssistedApplicationLayoutVariant,
  layoutExperimentActive: boolean,
+ priceVariant: AssistedApplicationPriceVariant,
+ priceExperimentActive: boolean,
 ) {
  return {
   variant,
@@ -2647,6 +2651,7 @@ function buildAssistedApplicationJobContext(
   companyId: String(job.companyKey || job.company || 'unknown'),
   copy_variant: copyVariant,
   ...(layoutExperimentActive ? { layout_variant: layoutVariant } : {}),
+  ...(priceExperimentActive ? { price_variant: priceVariant } : {}),
  };
 }
 
@@ -2702,6 +2707,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   ready: assistedApplicationLayoutVariantReady,
   active: assistedApplicationLayoutExperimentActive,
  } = useAssistedApplicationLayoutVariant(!shouldBypassAssistedApplicationExperiment);
+ const {
+  variant: assistedApplicationPriceVariant,
+  ready: assistedApplicationPriceVariantReady,
+  active: assistedApplicationPriceExperimentActive,
+ } = useAssistedApplicationPriceVariant(!shouldBypassAssistedApplicationExperiment);
  const assistedApplicationVariant = shouldBypassAssistedApplicationExperiment
   ? 'control'
   : alwaysRewardedApplicationSurface
@@ -2714,6 +2724,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    assistedApplicationCopyVariant,
    assistedApplicationLayoutVariant,
    assistedApplicationLayoutExperimentActive,
+   assistedApplicationPriceVariant,
+   assistedApplicationPriceExperimentActive,
   )
  );
  const assistedApplicationJobDetails = (job: JobListing): AssistedApplicationJobDetails => ({
@@ -2726,7 +2738,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : null,
   description: String(job.descriptionByLocale?.[locale] ?? job.description ?? '').trim(),
  });
- // Paid 1,99 € offer as the fallback of an Offerwall that could not load
+ // Paid 2,99 € offer as the fallback of an Offerwall that could not load
  // (owner decision 2026-09-29), only on the rewarded job-board surface.
  const offerwallPaidFallbackEnabled = useOfferwallPaidFallback(
   alwaysRewardedApplicationSurface && !shouldBypassAssistedApplicationExperiment,
@@ -2734,7 +2746,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const assistedApplicationVariantReady = (shouldBypassAssistedApplicationExperiment
   || alwaysRewardedApplicationSurface
   || configuredAssistedApplicationVariantReady)
-  && (shouldBypassAssistedApplicationExperiment || assistedApplicationLayoutVariantReady);
+  && (shouldBypassAssistedApplicationExperiment
+   || (assistedApplicationLayoutVariantReady && assistedApplicationPriceVariantReady));
  // Hold the detail skeleton (not the auth gate) while a newsletter autologin is
  // exchanging — the visitor is about to be signed in; flashing the gate is noise.
  const newsletterAutologinInFlight = useNewsletterAutologinInFlight();
@@ -8478,6 +8491,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',
     copyVariant: assistedApplicationCopyVariant,
     ...(assistedApplicationLayoutExperimentActive ? { layoutVariant: assistedApplicationLayoutVariant } : {}),
+    ...(assistedApplicationPriceExperimentActive ? { priceVariant: assistedApplicationPriceVariant } : {}),
     successUrl: currentPath,
     cancelUrl: currentPath,
    }, user);
@@ -9160,6 +9174,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     copyVariant={assistedApplicationCopyVariant}
     layoutVariant={assistedApplicationLayoutVariant}
     layoutExperimentActive={assistedApplicationLayoutExperimentActive}
+    priceVariant={assistedApplicationPriceVariant}
+    priceExperimentActive={assistedApplicationPriceExperimentActive}
     jobDetails={assistedApplicationJobDetails(assistedApplicationJob)}
     onChooseExternal={handleAssistedExternal}
     onChoosePaid={handleAssistedPaid}
@@ -9185,6 +9201,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
     copyVariant={assistedApplicationCopyVariant}
     layoutVariant={assistedApplicationLayoutVariant}
     layoutExperimentActive={assistedApplicationLayoutExperimentActive}
+    priceVariant={assistedApplicationPriceVariant}
+    priceExperimentActive={assistedApplicationPriceExperimentActive}
     jobDetails={assistedApplicationJobDetails(rewardedApplicationJob)}
     onContinue={handleRewardedApplicationContinue}
     onUnavailable={handleRewardedApplicationUnavailable}

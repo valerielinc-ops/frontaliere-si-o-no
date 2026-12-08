@@ -14,7 +14,7 @@ import { db as defaultDb, getStripe, verifyCaller } from './stripePublisherCore.
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION,
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
 import {
   ASSISTED_APPLICATION_CURRENCY,
@@ -191,14 +191,14 @@ function checkoutIdFor(order) {
     : boundedString(order?.stripeCheckoutSessionId || order?.stripeSessionId, 200);
 }
 
-function stripeSessionHasPaidAmount(session, orderId) {
+function stripeSessionHasPaidAmount(session, orderId, order) {
   const metadataProduct = boundedString(session?.metadata?.product, 100);
   const metadataOrderId = boundedString(session?.metadata?.orderId, 200);
   const clientReference = boundedString(session?.client_reference_id, 200);
   const currency = String(session?.currency || '').toLowerCase();
   return session?.payment_status === 'paid'
     // Stripe exposes Checkout Session `amount_total` already in minor units.
-    && Number(session?.amount_total) === ASSISTED_APPLICATION_PRICE_EUR_CENTS
+    && Number(session?.amount_total) === assistedApplicationExpectedAmountCents(order)
     && currency === ASSISTED_APPLICATION_CURRENCY
     && (!metadataProduct || metadataProduct === ASSISTED_APPLICATION_PRODUCT)
     && (!metadataOrderId || metadataOrderId === orderId)
@@ -280,6 +280,7 @@ async function renewStripeCheckout({ db, orderId, order, stripe, nowMs }) {
     experimentVariant: boundedString(order.experimentVariant, 80) || 'control',
     copyVariant: boundedString(order.copyVariant, 80) || 'control',
     layoutVariant: boundedString(order.layoutVariant, 80) || 'control',
+    priceVariant: boundedString(order.priceVariant, 80) || 'control',
     userId: boundedString(order.userId, 200),
     locale: boundedString(order.locale, 10) || 'it',
   };
@@ -289,7 +290,7 @@ async function renewStripeCheckout({ db, orderId, order, stripe, nowMs }) {
       line_items: [{
         price_data: {
           currency: ASSISTED_APPLICATION_CURRENCY,
-          unit_amount: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+          unit_amount: assistedApplicationExpectedAmountCents(order),
           product_data: { name: 'Candidatura assistita' },
         },
         quantity: 1,
@@ -336,7 +337,12 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
   const reservation = await reserveCheckoutRenewal({ db, orderId, order, nowMs });
   if (reservation.status !== 'reserved') return reservation;
   try {
-    const checkout = await createSumUp({ orderId, redirectUrl: buildOrderPageUrl(order, orderId), checkoutAttempt: reservation.checkoutAttempt });
+    const checkout = await createSumUp({
+      orderId,
+      redirectUrl: buildOrderPageUrl(order, orderId),
+      checkoutAttempt: reservation.checkoutAttempt,
+      amountCents: assistedApplicationExpectedAmountCents(order),
+    });
     const checkoutId = boundedString(checkout?.id, 200);
     if (!checkoutId) throw new Error('sumup_recovery_checkout_missing');
     const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
@@ -420,7 +426,7 @@ export async function inspectPendingAssistedApplicationPayment({
   const stripeClient = stripe || await getStripeClient();
   const session = await retrieveStripe(stripeClient, checkoutId);
   if (boundedString(session?.id, 200) !== checkoutId) return { status: 'error', reason: 'stripe_checkout_mismatch' };
-  if (stripeSessionHasPaidAmount(session, orderId)) {
+  if (stripeSessionHasPaidAmount(session, orderId, order)) {
     return reconcileStripePaid({ db, orderId, order, session, applyStripe });
   }
   if (session?.payment_status === 'paid') {
