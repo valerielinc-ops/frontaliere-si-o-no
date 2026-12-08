@@ -78,6 +78,7 @@ import { renderPublisherMarkdown } from '@/services/publisherMarkdown';
 import { useRailGridCollapse, RAIL_GRID_CLASS_X, RAIL_ASIDE_CLASS_X } from '@/components/shared/useRailGridCollapse';
 import {
  fetchAllJobs,
+ fetchJobDetailData,
  fetchJobsForCanton,
  getDefaultCantonForVisit,
  scopeJobsToCanton,
@@ -662,8 +663,7 @@ function rememberInDetailCache<K, V>(map: Map<K, V>, key: K, value: V): void {
  */
 function fetchJobDetail(jobId: string): Promise<Partial<JobListing>> {
  if (!jobDetailCache.has(jobId)) {
- const promise = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`))
- .then((res) => { if (!res.ok) throw new Error(`${res.status}`); return res.json(); })
+ const promise = fetchJobDetailData(jobId)
  .then((data: unknown) => {
  const detail = (data && typeof data === 'object' ? data : {}) as Partial<JobListing>;
  if (Object.keys(detail).length > 0) rememberInDetailCache(resolvedJobDetail, jobId, detail);
@@ -3959,23 +3959,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   * monolith tier was removed (its descriptions duplicated job-detail and are
   * never needed for listing); the slim index is now the sole listing source. */
  const loadLegacyLocaleJobs = async (): Promise<JobListing[]> => {
- const slimIndexUrl = `/data/jobs-${locale}-index.json`;
  try {
- const res = await fetch(cdnDataUrl(slimIndexUrl));
- if (res.ok) {
- const data = await parseJsonResponse(res);
- return Array.isArray(data) ? data as JobListing[] : [];
- }
- throw new Error(`slim index ${res.status}`);
+ return await fetchAllJobs(locale) as unknown as JobListing[];
  } catch {
- // One discrete retry of the slim index (fetchAllJobs hits the same file)
- // so a transient 5xx doesn't cascade into a hard empty-listing failure.
- try {
- const all = (await fetchAllJobs(locale)) as unknown as JobListing[];
- return Array.isArray(all) ? all : [];
- } catch {
- return [];
- }
+ // Retry once after a transient failure. The shared loader evicts rejections.
+ return await fetchAllJobs(locale).catch(() => []) as unknown as JobListing[];
  }
  };
 
@@ -4461,10 +4449,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // SPA's primary loader path). Filter to just the target job by
  // stable id so we don't replace `jobs` wholesale.
  try {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (res.ok) {
- const all = await parseJsonResponse(res);
- if (Array.isArray(all)) {
+ const all = await fetchAllJobs(locale);
  const targetId = meta.id;
  const match = all.find((j: { id?: string }) => j?.id === targetId);
  if (match) extra = [match];
@@ -4475,8 +4460,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  setUnscopedJobs((prev) => prev.length > 0
  ? prev
  : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job))));
- }
- }
  }
  } catch {
  // Slim-index fetch failure — leave extra empty, fall through.
@@ -5773,12 +5756,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  (async () => {
  try {
  const responses = await Promise.allSettled(
- otherLocales.map(async (l) => {
- const res = await fetch(cdnDataUrl(`/data/jobs-${l}-index.json`));
- if (!res.ok) return [] as unknown[];
- const data = await parseJsonResponse(res);
- return Array.isArray(data) ? (data as unknown[]) : [];
- }),
+ otherLocales.map(fetchAllJobs),
  );
  if (cancelled) return;
  const seen = new Set<string>();
@@ -5832,15 +5810,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // descriptions). Returns the normalized pool, or null when nothing usable came
  // back; the caller owns the cancelled-guard + setState.
  const loadUnscopedPool = useCallback(async (): Promise<JobListing[] | null> => {
- let pool: unknown[] = [];
- const slimRes = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (slimRes.ok) {
- const data = await parseJsonResponse(slimRes);
- pool = Array.isArray(data) ? data : [];
- }
- const arr = Array.isArray(pool) ? pool : [];
- if (arr.length === 0) return null;
- return normalizeJobPool(arr);
+ const jobs = await fetchAllJobs(locale);
+ return jobs.length > 0 ? normalizeJobPool(jobs) : null;
  }, [locale]);
 
  // Company-hub broadening trigger: when a company filter is active and the
@@ -7531,6 +7502,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return () => { observer.disconnect(); };
  }, [authResolved, selectedJob?.id, hasAccess, jobGate.ready, gateVariant, gateExperimentId, newsletterAutologinInFlight]);
 
+ const googleGateContext = useRef({ selectedJob, pendingJob, gateVariant, gateExperimentId });
+ useEffect(() => {
+  googleGateContext.current = { selectedJob, pendingJob, gateVariant, gateExperimentId };
+ }, [selectedJob, pendingJob, gateVariant, gateExperimentId]);
+
+ const renderedGoogleGates = useRef(new WeakMap<HTMLElement, Promise<void>>());
  useEffect(() => {
  // Wait for auth to resolve before rendering GIS buttons.
  // This ensures onAuthStateChanged listener is active, so when GIS
@@ -7551,16 +7528,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return;
  }
 
- buttonContainer.innerHTML = '';
  try {
- const job = surface === 'inline' ? selectedJob : pendingJob || selectedJob;
- const context = job ? buildJobTrackingContext(job) : { jobSlug: null };
- // Use renderGoogleButton directly (same approach as profile page).
- await renderGoogleButton(buttonContainer, {
+ let rendering = renderedGoogleGates.current.get(buttonContainer);
+ if (!rendering) {
+ rendering = renderGoogleButton(buttonContainer, {
   theme: 'outline',
   size: 'large',
   text: 'signin_with',
   click_listener: () => {
+   const { selectedJob, pendingJob, gateVariant, gateExperimentId } = googleGateContext.current;
+   const job = surface === 'inline' ? selectedJob : pendingJob || selectedJob;
+   const context = job ? buildJobTrackingContext(job) : { jobSlug: null };
    const telemetry = {
     surface,
     method: 'google' as const,
@@ -7581,6 +7559,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    });
   },
  });
+ renderedGoogleGates.current.set(buttonContainer, rendering);
+ }
+ await rendering;
  if (cancelled) return;
  // Check if GIS rendered children (same readiness check as profile page)
  if (buttonContainer.children.length > 0) {
@@ -7589,9 +7570,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // GIS may need more time — check again after a short delay
  await new Promise(r => setTimeout(r, 500));
  if (cancelled) return;
- setReady(buttonContainer.children.length > 0);
+ const ready = buttonContainer.children.length > 0;
+ if (!ready) renderedGoogleGates.current.delete(buttonContainer);
+ setReady(ready);
  }
  } catch (error) {
+ renderedGoogleGates.current.delete(buttonContainer);
  if (cancelled) return;
  setReady(false);
  reportCaughtError(error, 'jobBoard.renderGoogleButton');

@@ -448,16 +448,50 @@ export function getDefaultCantonForVisit(): string {
  * lives in `public/data/` for build-plugin consumers and is stripped from
  * `dist/` by `jobsJsonDistCleanupPlugin`. Bypasses the IDB cache entirely.
  */
-export async function fetchAllJobs(locale: Locale): Promise<Job[]> {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (!res.ok) {
-  throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
+const localeIndexCache = new Map<Locale, { expiresAt: number; request: Promise<Job[]> }>();
+const LOCALE_INDEX_MEMORY_TTL_MS = 60_000;
+
+export function fetchAllJobs(locale: Locale): Promise<Job[]> {
+ const cached = localeIndexCache.get(locale);
+ if (cached && cached.expiresAt > Date.now()) return cached.request;
+
+ const entry = {
+  expiresAt: Infinity,
+  request: fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`)).then(async (res) => {
+   if (!res.ok) throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
+   const data = await parseJsonResponse(res);
+   if (!Array.isArray(data)) {
+    throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
+   }
+   entry.expiresAt = Date.now() + LOCALE_INDEX_MEMORY_TTL_MS;
+   return data as Job[];
+  }).catch((error) => {
+   localeIndexCache.delete(locale);
+   throw error;
+  }),
+ };
+ localeIndexCache.set(locale, entry);
+ return entry.request;
+}
+
+const detailRequests = new Map<string, Promise<unknown>>();
+
+export function fetchJobDetailData(jobId: string): Promise<unknown> {
+ const cached = detailRequests.get(jobId);
+ if (cached) return cached;
+ const request = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`)).then(response => {
+  if (!response.ok) throw new Error(`[jobsService] job detail: HTTP ${response.status}`);
+  return response.json();
+ }).catch(error => {
+  if (detailRequests.get(jobId) === request) detailRequests.delete(jobId);
+  throw error;
+ });
+ if (detailRequests.size >= 50) {
+  const oldest = detailRequests.keys().next().value;
+  if (oldest !== undefined) detailRequests.delete(oldest);
  }
- const data = await parseJsonResponse(res);
- if (!Array.isArray(data)) {
-  throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
- }
- return data as Job[];
+ detailRequests.set(jobId, request);
+ return request;
 }
 
 /**

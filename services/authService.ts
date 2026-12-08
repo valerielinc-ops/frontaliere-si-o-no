@@ -1483,37 +1483,35 @@ export interface AuthState {
  loading: boolean;
 }
 
-export function useAuth(): AuthState & {
- signIn: (attribution?: AuthAttributionContext | null) => Promise<any | null>;
- signInFacebook: () => Promise<any | null>;
- signInEmail: (email: string, password: string) => Promise<any | null>;
- logout: () => Promise<void>;
-} {
- const [user, setUser] = useState<any | null>(null);
- const [loading, setLoading] = useState(() => {
- // Only block UI rendering for flows that REQUIRE auth before showing content.
- // All other cases (authToken, confirm_newsletter) run auth in background.
- // A persisted Firebase session is also auth-dependent: until the listener
- // resolves, rendering the anonymous UI causes a visible gate/login flash.
- if (hasPersistedAuthSession()) return true;
- if (typeof window !== 'undefined') {
- if (window.sessionStorage.getItem('auth_redirect_provider')) return true;
- if (window.location.pathname.includes('/gestione-contenuti-xk9mp2q')) return true;
- const p = new URLSearchParams(window.location.search);
- if (p.get('mode') === 'signIn' && p.get('oobCode')) return true;
- }
- return false;
- });
+// Firebase Auth and redirect consumption belong to the document, even when
+// individual auth surfaces mount and unmount during SPA navigation.
+let authObserverScheduled = false;
+let authState: AuthState = { user: null, loading: true };
+const authSubscribers = new Set<(state: AuthState) => void>();
 
- useEffect(() => {
- let unsubscribe: (() => void) | null = null;
- let authQueued = false;
- 
- // Defer Firebase Auth loading to reduce initial bundle impact on Lighthouse.
- // Auth check happens after the browser goes idle, so it doesn't block LCP/FCP.
+function publishAuthState(user: AuthState['user'], loading: boolean) {
+ authState = { user, loading };
+ for (const subscriber of authSubscribers) subscriber(authState);
+}
+
+function scheduleAuthObserver() {
+ if (authObserverScheduled) return;
+ authObserverScheduled = true;
+ const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+ let timer: ReturnType<typeof setTimeout> | undefined;
+ const stopWaiting = () => {
+  clearTimeout(timer);
+  window.removeEventListener('auth:eager', startAuth);
+  for (const event of events) window.removeEventListener(event, onInteraction, true);
+ };
+ const onInteraction = () => {
+  clearTimeout(timer);
+  for (const event of events) window.removeEventListener(event, onInteraction, true);
+  timer = setTimeout(startAuth, 100);
+ };
+
  const startAuth = () => {
- if (authQueued) return;
- authQueued = true;
+ stopWaiting();
  logAuthDebug('useAuth:startAuth', {
  redirectProvider: sessionStorage.getItem('auth_redirect_provider'),
  redirectPath: sessionStorage.getItem('auth_redirect_path'),
@@ -1523,7 +1521,7 @@ export function useAuth(): AuthState & {
  const authInstance = getAuthInstance();
  if (!authInstance || !_authModule) {
  logAuthDebug('useAuth:no-auth-instance');
- setLoading(false);
+ publishAuthState(authState.user, false);
  return;
  }
  
@@ -1547,16 +1545,16 @@ export function useAuth(): AuthState & {
  // On some mobile Google redirect returns, Firebase restores the session
  // but onAuthStateChanged does not emit a second event after the initial
  // null snapshot, leaving pages that rely on App-level auth stuck logged out.
- setUser(Object.create(result.user));
+ publishAuthState(Object.create(result.user), false);
  // Patch Facebook email and profile on redirect flow too
  if (provider === 'facebook') {
  await patchFacebookData(result);
  // Force UI refresh again after profile patching mutates the user object.
- setUser(Object.create(result.user));
+ publishAuthState(Object.create(result.user), false);
  }
  import('@/services/analytics').then(({ Analytics }) => {
  Analytics.trackUIInteraction('auth', providerName, 'login', 'success-redirect');
- });
+ }).catch(error => reportCaughtError(error, 'auth.redirectAnalytics'));
  // Best-effort: save user profile to Firestore for personalization
  saveUserProfileToFirestore(result.user, providerName).catch(() => {});
  // Restore the path the user was on before the redirect
@@ -1583,7 +1581,7 @@ export function useAuth(): AuthState & {
  });
  });
 
- unsubscribe = _authModule.onAuthStateChanged(authInstance, (u: any) => {
+ _authModule.onAuthStateChanged(authInstance, (u: any) => {
  logAuthDebug('useAuth:onAuthStateChanged', {
  hasUser: Boolean(u),
  uid: u?.uid || null,
@@ -1594,8 +1592,7 @@ export function useAuth(): AuthState & {
  });
  mirrorAuthSessionMarker(u);
  publishAdsAuthState(u);
- setUser(u);
- setLoading(false);
+ publishAuthState(u, false);
  // A restored session is not a login act: it refreshes the profile of a
  // registered document and registers nobody. The foreground handlers own
  // the registration; null contexts leave their parked context untouched.
@@ -1610,48 +1607,51 @@ export function useAuth(): AuthState & {
  message: e instanceof Error ? e.message : String(e),
  });
  reportCaughtError(e, 'auth.initAuthListener');
- setLoading(false);
+ publishAuthState(authState.user, false);
  });
  };
 
- // If there's a pending auth redirect, load immediately to complete the flow.
- // Otherwise, defer to first user interaction to avoid loading firebase/auth
- // during Lighthouse's observation window (~100KB saved from unused-js).
  if (sessionStorage.getItem('auth_redirect_provider') || shouldStartAuthImmediately()) {
- startAuth();
- return () => { if (unsubscribe) unsubscribe(); };
+  startAuth();
  } else {
- const triggerAuth = () => {
- if (authQueued) return;
- for (const evt of ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
- window.removeEventListener(evt, triggerAuth, { capture: true });
+  for (const event of events) window.addEventListener(event, onInteraction, { capture: true, passive: true });
+  window.addEventListener('auth:eager', startAuth);
+  timer = setTimeout(startAuth, 20000);
  }
- setTimeout(startAuth, 100);
+}
+
+export function useAuth(): AuthState & {
+ signIn: (attribution?: AuthAttributionContext | null) => Promise<any | null>;
+ signInFacebook: () => Promise<any | null>;
+ signInEmail: (email: string, password: string) => Promise<any | null>;
+ logout: () => Promise<void>;
+} {
+ const [user, setUser] = useState<any | null>(() => authState.user);
+ const [loading, setLoading] = useState(() => {
+ if (!authState.loading) return false;
+ // Only block UI rendering for flows that REQUIRE auth before showing content.
+ // All other cases (authToken, confirm_newsletter) run auth in background.
+ // A persisted Firebase session is also auth-dependent: until the listener
+ // resolves, rendering the anonymous UI causes a visible gate/login flash.
+ if (hasPersistedAuthSession()) return true;
+ if (typeof window !== 'undefined') {
+ if (window.sessionStorage.getItem('auth_redirect_provider')) return true;
+ if (window.location.pathname.includes('/gestione-contenuti-xk9mp2q')) return true;
+ const p = new URLSearchParams(window.location.search);
+ if (p.get('mode') === 'signIn' && p.get('oobCode')) return true;
+ }
+ return false;
+ });
+
+ useEffect(() => {
+ const update = (state: AuthState) => {
+  setUser(state.user);
+  if (!state.loading) setLoading(false);
  };
- for (const evt of ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
- window.addEventListener(evt, triggerAuth, { capture: true, passive: true } as AddEventListenerOptions);
- }
- // Allow other components to force-start auth immediately
- const onEager = () => triggerAuth();
- window.addEventListener('auth:eager', onEager);
- // Fallback: load auth after 20s even without interaction
- const fallback = setTimeout(() => {
- if (!authQueued) {
- for (const evt of ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
- window.removeEventListener(evt, triggerAuth, { capture: true });
- }
- startAuth();
- }
- }, 20000);
- return () => {
- clearTimeout(fallback);
- window.removeEventListener('auth:eager', onEager);
- for (const evt of ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const) {
- window.removeEventListener(evt, triggerAuth, { capture: true });
- }
- if (unsubscribe) unsubscribe();
- };
- }
+ authSubscribers.add(update);
+ update(authState);
+ scheduleAuthObserver();
+ return () => { authSubscribers.delete(update); };
  }, []);
 
  const signIn = useCallback(async (attribution?: AuthAttributionContext | null) => {
@@ -1659,20 +1659,20 @@ export function useAuth(): AuthState & {
  // Mobile/fallback: uses redirect — returns null (page navigates away),
  // user is set by getRedirectResult + onAuthStateChanged on return.
  const googleUser = await signInWithGoogle(attribution);
- if (googleUser) setUser(Object.create(googleUser));
+ if (googleUser) publishAuthState(Object.create(googleUser), false);
  return googleUser;
  }, []);
 
  const signInFb = useCallback(async () => {
  const fbUser = await signInWithFacebook();
  // Force UI refresh to pick up patched Facebook data (email, photo, displayName)
- if (fbUser) setUser(Object.create(fbUser));
+ if (fbUser) publishAuthState(Object.create(fbUser), false);
  return fbUser;
  }, []);
 
  const signInEmail = useCallback(async (email: string, password: string) => {
  const emailUser = await signInWithEmailPassword(email, password);
- if (emailUser) setUser(Object.create(emailUser));
+ if (emailUser) publishAuthState(Object.create(emailUser), false);
  return emailUser;
  }, []);
 
@@ -1734,7 +1734,7 @@ declare global {
  accounts: {
  id: {
  initialize: (config: OneTapConfig) => void;
- prompt: () => void;
+ prompt: (listener?: (notification: { isDismissedMoment: () => boolean }) => void) => void | Promise<void>;
  cancel: () => void;
  disableAutoSelect?: () => void;
  renderButton: (parent: HTMLElement, options: OneTapButtonOptions) => void;
@@ -1885,6 +1885,7 @@ export async function initOneTap(): Promise<boolean> {
 
 /** Handle One Tap credential response and register the base terms relationship. */
 async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
+ oneTapPromptActive = false;
  try {
  await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
@@ -1941,7 +1942,11 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  * Show Google One Tap prompt
  * Call this when the user arrives at a sign-in page
  */
+let oneTapPromptActive = false;
+let oneTapGeneration = 0;
+
 export async function promptOneTap(options: { surface?: string } = {}): Promise<void> {
+ const generation = oneTapGeneration;
  const surface = String(options.surface || 'unknown').replace(/[^a-z0-9_-]/gi, '_').slice(0, 40);
  // Suppress while a newsletter autologin is exchanging — the user is about to
  // be signed in, so prompting now is redundant and delays the linked content.
@@ -1969,15 +1974,30 @@ export async function promptOneTap(options: { surface?: string } = {}): Promise<
  }
  }
 
+ if (generation !== oneTapGeneration || oneTapPromptActive ||
+     getAuthInstance()?.currentUser || isNewsletterAutologinInFlight() || hasActiveSlot()) return;
+ const identity = window.google?.accounts?.id;
+ if (!identity) return;
+ oneTapPromptActive = true;
  trackOneTapMetric('prompted', `surface=${surface}`);
  // Names the consent surface of a credential from this prompt (`job_gate`
  // when the job gate asked). FedCM does not provide a reliable display-moment
  // callback, so the credential callback remains the success signal.
  lastOneTapPromptSurface = surface;
- // FedCM does not expose the legacy display/skip moment methods. Calling
- // them makes GIS emit a migration warning and produces no reliable signal;
- // the credential callback above remains the authoritative success path.
- window.google?.accounts?.id.prompt();
+ // FedCM display and skip callbacks are unreliable. Dismissal only releases
+ // the active prompt; the credential callback owns successful sign-in.
+ try {
+  await identity.prompt(notification => {
+   if (generation === oneTapGeneration && notification.isDismissedMoment()) {
+    oneTapPromptActive = false;
+   }
+  });
+ } catch (error) {
+  if (generation === oneTapGeneration) oneTapPromptActive = false;
+  if (!(error instanceof DOMException && error.name === 'AbortError' && generation !== oneTapGeneration)) {
+   reportCaughtError(error, 'auth.oneTapPrompt');
+  }
+ }
 }
 
 /**
@@ -1997,6 +2017,7 @@ export async function renderGoogleButton(
  if (!initialized) return;
  }
 
+ if (!container.isConnected) return;
  const { attribution, click_listener: clickListener, ...gisOptions } = options || {};
  window.google?.accounts?.id.renderButton(container, {
  type: 'standard',
@@ -2040,6 +2061,9 @@ export function eagerAuth(): void {
 }
 
 export function cancelOneTap(): void {
+ oneTapGeneration += 1;
+ if (!oneTapPromptActive) return;
+ oneTapPromptActive = false;
  window.google?.accounts?.id.cancel();
 }
 

@@ -13,7 +13,7 @@ import { localizeArticlePageIdentity } from './seo/article-page-identity';
 import { getLocale, setLocale, t, getCantonI18nParams, loadLocalePageChunk, loadArticleBody, getLoadedArticleBody, type Locale } from './i18n';
 import { parsePath, buildPath, buildAllLocalePaths, ensureArticleSlugData, isArticleRouteAvailableInLocale, ensureJobSlugEntriesLoaded, getJobMetaForSlug, getApplicationConciergePath, isApplicationConciergePath, type AppRoute } from './router';
 import { ALL_GLOSSARY_TERM_IDS, ALL_BORDER_CROSSING_IDS } from './router';
-import { fetchJobsForCanton } from './jobsService';
+import { fetchAllJobs, fetchJobDetailData, fetchJobsForCanton } from './jobsService';
 import { JOB_CANTON_MANIFEST_PATH, resolveCantonShardKey, type CantonShardManifest } from './jobCantonShards';
 import { selectJobBoardInventory } from './jobBoardInventory';
 import { buildJobBoardListingMetadata, getRenderedJobBoardCount } from './seo/jobBoardListingMetadata';
@@ -364,10 +364,7 @@ async function loadJobsBySlug(locale: Locale): Promise<Map<string, any>> {
  const promise = (async () => {
  const out = new Map<string, any>();
  try {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (!res.ok) return out;
- const list = await res.json();
- if (!Array.isArray(list)) return out;
+ const list = await fetchAllJobs(locale);
  for (const item of list) {
  const canonicalSlug = normalizeSeoText(String(item?.slug || ''));
  if (canonicalSlug && !out.has(canonicalSlug)) out.set(canonicalSlug, item);
@@ -382,26 +379,8 @@ async function loadJobsBySlug(locale: Locale): Promise<Map<string, any>> {
  return promise;
 }
 
-/** Per-job detail cache (description + structured-data fields), keyed by job id.
- * Replaces the description fields the slim index drops; CDN-cached + memoised
- * here so repeat SPA navigations to the same job don't refetch. */
-const jobDetailCache = new Map<string, any>();
 async function loadJobDetail(jobId: string | undefined | null): Promise<any | null> {
- if (!jobId) return null;
- if (jobDetailCache.has(jobId)) return jobDetailCache.get(jobId);
- try {
- const res = await fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`));
- if (!res.ok) {
- jobDetailCache.set(jobId, null);
- return null;
- }
- const detail = await res.json();
- jobDetailCache.set(jobId, detail);
- return detail;
- } catch {
- jobDetailCache.set(jobId, null);
- return null;
- }
+ return jobId ? fetchJobDetailData(jobId).catch(() => null) : null;
 }
 
 /** Same scope as the board; the hydrated count wins over the manifest snapshot. */
