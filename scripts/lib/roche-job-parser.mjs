@@ -49,12 +49,10 @@ const WORKDAY_API_BASE = buildWorkdayApiBase(WORKDAY_TENANT_HOST, WORKDAY_SITE_P
 const ROCHE_CAREERS_SEARCH_URL = 'https://careers.roche.com/global/en/search-results';
 const ROCHE_CAREERS_JOB_URL = 'https://careers.roche.com/global/en/job';
 const ROCHE_PORTAL_SWISS_COUNTRY = 'Switzerland';
-const ROCHE_PORTAL_PAGE_DELAY_MS = 1000;
-const ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS = 3;
+const ROCHE_PORTAL_SINGLE_RESPONSE_MAX_JOBS = 1000;
 const ROCHE_PORTAL_FALLBACK_MAX_BUDGET_MS = 120 * 60 * 1000;
 const ROCHE_PORTAL_MAX_REQUEST_TIMEOUT_MS = 20000;
 const ROCHE_PORTAL_FETCH_MAX_RETRIES = 3;
-const ROCHE_PORTAL_MAX_PAGES = 100000;
 
 // Switzerland country facet — standard Workday country UUID used across most tenants.
 // It is NOT enforced by the Roche tenant: the published slice carried 540/862
@@ -313,13 +311,14 @@ async function waitWithinRochePortalBudget(delayMs, deadlineAt, onExpired) {
   rochePortalRemainingMs(deadlineAt, onExpired);
 }
 
-async function fetchRochePortalSearchPage(offset, deadlineAt, discoveredCount = 0) {
+async function fetchRochePortalSearchPage(deadlineAt, discoveredCount = 0) {
   const url = new URL(ROCHE_CAREERS_SEARCH_URL);
   url.searchParams.set('qcountry', ROCHE_PORTAL_SWISS_COUNTRY);
-  url.searchParams.set('from', String(offset));
+  url.searchParams.set('from', '0');
+  url.searchParams.set('size', String(ROCHE_PORTAL_SINGLE_RESPONSE_MAX_JOBS));
   const requestOptions = rochePortalRequestOptions(
     deadlineAt,
-    () => rochePortalListingFailure(`time budget expired before page at offset ${offset}`, discoveredCount),
+    () => rochePortalListingFailure('time budget expired before the complete listing response', discoveredCount),
   );
   const html = await fetchHtml(url.href, {
     ...requestOptions,
@@ -394,71 +393,42 @@ function rochePortalLocation(row = {}) {
 }
 
 async function fetchRocheOfficialPortalSnapshot(deadlineAt) {
-  let firstPage;
+  let page;
   try {
-    firstPage = await fetchRochePortalSearchPage(0, deadlineAt);
+    page = await fetchRochePortalSearchPage(deadlineAt);
   } catch (cause) {
-    throw rochePortalListingFailure('the first search page could not be verified', 0, cause);
+    throw rochePortalListingFailure('the complete search response could not be verified', 0, cause);
   }
 
-  const totalHits = firstPage.ddo.totalHits;
-  const pageSize = firstPage.rows.length;
+  const totalHits = page.ddo.totalHits;
   if (
     totalHits <= 0
-    || pageSize <= 0
-    || pageSize > totalHits
-    || firstPage.ddo.hits !== pageSize
-    || Math.ceil(totalHits / pageSize) > ROCHE_PORTAL_MAX_PAGES
+    || totalHits > ROCHE_PORTAL_SINGLE_RESPONSE_MAX_JOBS
+    || page.ddo.hits !== totalHits
+    || page.rows.length !== totalHits
   ) {
-    throw rochePortalListingFailure('the first page did not prove a positive, paginatable result set');
+    throw rochePortalListingFailure(
+      `single response did not contain the complete result set (${page.ddo.hits}/${totalHits} rows; limit ${ROCHE_PORTAL_SINGLE_RESPONSE_MAX_JOBS})`,
+    );
   }
 
   const rows = [];
   let swissListingCount = 0;
   const seenReqIds = new Set();
-  for (let offset = 0; offset < totalHits; offset += pageSize) {
-    let page = firstPage;
-    if (offset > 0) {
-      try {
-        page = await fetchRochePortalSearchPage(offset, deadlineAt, swissListingCount);
-      } catch (cause) {
-        throw rochePortalListingFailure(`page at offset ${offset} could not be verified`, swissListingCount, cause);
-      }
-      await waitWithinRochePortalBudget(
-        ROCHE_PORTAL_PAGE_DELAY_MS,
-        deadlineAt,
-        () => rochePortalListingFailure('time budget expired between listing pages', swissListingCount),
-      );
+  for (const row of page.rows) {
+    const reqId = normalizeSpace(row?.reqId);
+    const country = normalizeSpace(row?.country);
+    if (!reqId || !country || seenReqIds.has(reqId)) {
+      throw rochePortalListingFailure('row identity/country is missing or repeated in the complete response', swissListingCount);
     }
-    rochePortalRemainingMs(
-      deadlineAt,
-      () => rochePortalListingFailure('time budget expired during the official listing scan', swissListingCount),
-    );
+    seenReqIds.add(reqId);
 
-    const expectedHits = Math.min(pageSize, totalHits - offset);
-    if (
-      page.ddo.totalHits !== totalHits
-      || page.ddo.hits !== expectedHits
-      || page.rows.length !== expectedHits
-    ) {
-      throw rochePortalListingFailure(`pagination count changed at offset ${offset}`, swissListingCount);
+    const isSwiss = isRochePortalSwissCountry(country);
+    if (isSwiss && !normalizeRochePortalListing(row)) {
+      throw rochePortalListingFailure(`Swiss row ${reqId} has no verified identity, title, or official Workday detail URL`, swissListingCount);
     }
-
-    for (const row of page.rows) {
-      const reqId = normalizeSpace(row?.reqId);
-      const country = normalizeSpace(row?.country);
-      if (!reqId || !country || seenReqIds.has(reqId)) {
-        throw rochePortalListingFailure(`row identity/country is missing or repeated at offset ${offset}`, swissListingCount);
-      }
-      seenReqIds.add(reqId);
-
-      const isSwiss = isRochePortalSwissCountry(country);
-      if (isSwiss && !normalizeRochePortalListing(row)) {
-        throw rochePortalListingFailure(`Swiss row ${reqId} has no verified identity, title, or official Workday detail URL`, swissListingCount);
-      }
-      if (isSwiss) swissListingCount += 1;
-      rows.push(row);
-    }
+    if (isSwiss) swissListingCount += 1;
+    rows.push(row);
   }
 
   if (rows.length !== totalHits) {
@@ -469,48 +439,20 @@ async function fetchRocheOfficialPortalSnapshot(deadlineAt) {
     () => rochePortalListingFailure('time budget expired before the listing scan completed', swissListingCount),
   );
 
-  return { rows, reqIds: [...seenReqIds], swissListingCount, totalHits };
-}
-
-function sameReqIdSequence(left = [], right = []) {
-  return left.length === right.length && left.every((reqId, index) => reqId === right[index]);
+  return { rows, swissListingCount, totalHits };
 }
 
 async function fetchRocheOfficialPortalListings(deadlineAt) {
-  // The portal exposes offset pagination without a snapshot cursor, so a
-  // same-count mutation can otherwise combine pages from different listings.
-  // Require two adjacent complete scans to agree on the full ordered identity
-  // sequence before any part of the fallback slice can be published.
-  let previousSnapshot;
-  let snapshot;
-  let stableSnapshot;
-  for (let attempt = 0; attempt < ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS; attempt += 1) {
-    snapshot = await fetchRocheOfficialPortalSnapshot(deadlineAt);
-    if (previousSnapshot && sameReqIdSequence(previousSnapshot.reqIds, snapshot.reqIds)) {
-      stableSnapshot = snapshot;
-      break;
-    }
-    previousSnapshot = snapshot;
-    if (attempt < ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS - 1) {
-      await waitWithinRochePortalBudget(
-        ROCHE_PORTAL_PAGE_DELAY_MS,
-        deadlineAt,
-        () => rochePortalListingFailure('time budget expired between complete listing scans', snapshot.swissListingCount),
-      );
-    }
-  }
-  if (!stableSnapshot) {
-    throw rochePortalListingFailure(
-      `ordered requisition sequence changed across ${ROCHE_PORTAL_SNAPSHOT_MAX_ATTEMPTS} complete scans`,
-      snapshot?.swissListingCount || previousSnapshot?.swissListingCount || 0,
-    );
-  }
+  // The portal has no snapshot cursor. Request the entire result set in one
+  // response instead of composing offset pages; fail closed if the portal
+  // cannot return every hit at once, so a moving roster is never publishable.
+  const snapshot = await fetchRocheOfficialPortalSnapshot(deadlineAt);
   rochePortalRemainingMs(
     deadlineAt,
-    () => rochePortalListingFailure('time budget expired before the stable listing snapshot could be published', stableSnapshot.swissListingCount),
+    () => rochePortalListingFailure('time budget expired before the complete listing response could be published', snapshot.swissListingCount),
   );
 
-  const swissRows = stableSnapshot.rows.filter((row) => isRochePortalSwissCountry(row.country));
+  const swissRows = snapshot.rows.filter((row) => isRochePortalSwissCountry(row.country));
   const listings = swissRows.map(normalizeRochePortalListing);
   Object.defineProperties(listings, {
     sourceChannel: { value: 'roche-careers-portal' },
@@ -518,7 +460,7 @@ async function fetchRocheOfficialPortalListings(deadlineAt) {
     swissListingCount: { value: swissRows.length },
     portalDeadlineAt: { value: deadlineAt },
   });
-  console.log(`  📋 Roche official portal coverage verified: ${stableSnapshot.totalHits} rows, ${swissRows.length} Swiss listings`);
+  console.log(`  📋 Roche official portal coverage verified: ${snapshot.totalHits} rows, ${swissRows.length} Swiss listings`);
   return listings;
 }
 
