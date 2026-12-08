@@ -119,6 +119,7 @@ import {
 import { markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   CRAWLER_ABORT_KINDS,
+  WORKDAY_COOLDOWN_ABORT_KIND,
   CRAWLER_FETCH_FAILURE_OUTCOMES,
   normalizeAbortKind,
   CRAWLER_FETCH_OUTCOMES,
@@ -213,6 +214,17 @@ describe('parser-stamped zero: honoured by default, without runner wiring', () =
   it('(b) keeps a bare [] fail-closed: no-jobs-parsed, slice intact', async () => {
     const counts = await runPipeline(async () => []);
     expect(counts.abortKind).toBe('no-jobs-parsed');
+    expectSliceUntouched();
+  });
+
+  it('preserves the stored slice and reports a Workday cooldown without an HTTP outcome', async () => {
+    const counts = await runPipeline(async () => {
+      throw Object.assign(new Error('Workday cooldown; request deferred'), { code: WORKDAY_COOLDOWN_ABORT_KIND });
+    });
+    expect(counts).toMatchObject({
+      abortKind: WORKDAY_COOLDOWN_ABORT_KIND,
+      lastFetchOutcome: null,
+    });
     expectSliceUntouched();
   });
 

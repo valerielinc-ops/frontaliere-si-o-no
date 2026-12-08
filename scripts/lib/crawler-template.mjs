@@ -150,6 +150,7 @@ import {
 } from '../jobs-url-helper.mjs';
 import {
   CRAWLER_ABORT_KINDS,
+  WORKDAY_COOLDOWN_ABORT_KIND,
   CRAWLER_FETCH_OUTCOMES,
   fetchOutcomeAllowsStampedEmpty,
   isSuccessfulFilteredEmptyOutcome,
@@ -596,6 +597,11 @@ export function warnIfListingAtCap({ label, count, cap, total }) {
 }
 
 export function exitCrawlerOnError(err, label = 'crawler') {
+  if (err?.code === WORKDAY_COOLDOWN_ABORT_KIND) {
+    markCrawlerSummaryAbortKind(WORKDAY_COOLDOWN_ABORT_KIND);
+    console.log(`\n⚠️ ${label}: ${err.message}. Keeping existing jobs.`);
+    process.exit(0);
+  }
   if (isConnectionLevelFetchError(err)) {
     markCrawlerSummaryAbortKind('connection-level-fetch');
     console.log(
@@ -1076,6 +1082,11 @@ export async function runStandardCrawlerPipeline(config) {
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
+    if (err?.code === WORKDAY_COOLDOWN_ABORT_KIND) {
+      counts.abortKind = WORKDAY_COOLDOWN_ABORT_KIND;
+      console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
+      return;
+    }
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is

@@ -117,6 +117,7 @@ import { isSliceFile } from './lib/crawler-slice-files.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CRAWLER_FETCH_FAILURE_OUTCOMES,
+  WORKDAY_COOLDOWN_ABORT_KIND,
   isFetchBoundaryAbortKind,
   normalizeAbortKind,
   normalizeFetchOutcome,
@@ -981,7 +982,15 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // the only place the difference is observable at all. Unknown or absent →
   // `null` → every branch below behaves exactly as it did before the field
   // existed, which is what keeps historical slices readable without a backfill.
-  const fetchOutcome = normalizeFetchOutcome(observation.lastFetchOutcome);
+  const reportedFetchOutcome = normalizeFetchOutcome(observation.lastFetchOutcome);
+  // Historical summaries reported exhausted_retry even when the same receipt
+  // said the process skipped every request. Prefer the specific observation.
+  const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
+  const skippedByCooldown = observation.earlyExit === true &&
+    lastObservedJobs === 0 &&
+    !observation.summaryMissing &&
+    rateLimit?.outcome === WORKDAY_COOLDOWN_OUTCOME;
+  const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
   // `summary-missing` is derived by this monitor (applyGenerationSummaryAbsence),
   // never written by a crawler, so it does not go through the producer's
   // closed vocabulary.
@@ -991,7 +1000,9 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       : null;
   const abortKind = summaryMissing
     ? SUMMARY_MISSING_ABORT_KIND
-    : normalizeAbortKind(observation.abortKind, fetchOutcome);
+    : skippedByCooldown
+      ? WORKDAY_COOLDOWN_ABORT_KIND
+      : normalizeAbortKind(observation.abortKind, fetchOutcome);
   // The standard pipeline soft-exits on a transport failure after preserving
   // the previous live slice. Keep that run in the ordinary empty streak so a
   // single CI/egress incident cannot turn a healthy crawler into a broken one.
@@ -1129,7 +1140,6 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // repair, so it neither feeds the empty streak nor reads as `broken`. The
   // same floor as the transport aborts ends the leniency: a series older than
   // that is a tenant that does not come back and falls into the broken path.
-  const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
   const rateLimitSeriesAgeMs = rateLimit ? nowMs - Date.parse(rateLimit.firstRateLimitedAt) : 0;
   const rateLimitedCooldown =
     rateLimit !== null &&
@@ -1137,10 +1147,10 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
     !summaryMissing &&
     rateLimitSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
 
-  const consecutiveEmptyRuns = isRepeatObservation
+  const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown
     ? (previous.consecutiveEmptyRuns ?? 0)
-    : lastObservedJobs > 0 || emptyOk || rateLimitedCooldown
-      ? (rateLimitedCooldown ? (previous.consecutiveEmptyRuns ?? 0) : 0)
+    : lastObservedJobs > 0 || emptyOk
+      ? 0
       : (previous.consecutiveEmptyRuns ?? 0) + 1;
 
   // Unlike `consecutiveEmptyRuns` above, this counts EVERY empty observation
@@ -1153,7 +1163,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // the next observation can surface the already-earned signal immediately.
   // Same repeat-observation guard applies: a re-observed stale summary is not
   // a new empty-ok run.
-  const consecutiveEmptyOkRuns = isRepeatObservation
+  const consecutiveEmptyOkRuns = isRepeatObservation || skippedByCooldown
     ? (previous.consecutiveEmptyOkRuns ?? 0)
     : lastObservedJobs > 0
       ? 0
@@ -1222,10 +1232,12 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   if (freshnessAgeDays > STALE_AFTER_DAYS) {
     status = 'stale';
     reason = `crawler not run in ${Math.round(freshnessAgeDays)} days (freshnessAt=${freshnessAt ?? 'unknown'}, source=${freshnessSource})`;
-  } else if (rateLimitedCooldown) {
-    status = 'rate-limited-cooldown';
+  } else if (rateLimitedCooldown || skippedByCooldown) {
+    status = rateLimitedCooldown ? 'rate-limited-cooldown' : 'broken';
     const dueNote = Date.parse(rateLimit.nextAttemptAfter) <= nowMs ? ' (retry due on the next run)' : '';
-    reason = `tenant ${rateLimit.tenant} answered HTTP 429 for ${rateLimit.consecutiveRuns} consecutive run(s) since ${rateLimit.firstRateLimitedAt}; ${rateLimit.outcome === WORKDAY_COOLDOWN_OUTCOME ? 'last run skipped it (rate-limited-cooldown)' : 'last run was rate limited'}, next attempt after ${rateLimit.nextAttemptAfter}${dueNote} (abortKind=${abortKind ?? 'retryable-http-response'}) — a declared cooldown, the previous slice is still live; it clears by itself on the first successful run`;
+    const latestRun = skippedByCooldown ? 'last run skipped the request' : 'last run was rate limited';
+    const ageNote = rateLimitedCooldown ? '' : ' — the rate-limit series exceeded the recovery window';
+    reason = `tenant ${rateLimit.tenant} answered HTTP 429 on ${rateLimit.consecutiveRuns} consecutive attempts since ${rateLimit.firstRateLimitedAt}; ${latestRun}, next attempt after ${rateLimit.nextAttemptAfter}${dueNote} (abortKind=${abortKind ?? 'retryable-http-response'})${ageNote}; the previous slice is still live`;
   } else if (fetchFailed) {
     // FIRST observation, no streak. The empty-streak gate needs three runs
     // because `total: 0` on its own is ambiguous — anti-bot block, dead
