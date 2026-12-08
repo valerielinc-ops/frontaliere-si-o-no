@@ -1,7 +1,7 @@
 {
   "key": "somedia",
   "label": "Somedia AG",
-  "generatedAt": "2026-12-07T21:34:48.546Z",
+  "generatedAt": "2026-12-08T21:29:28.170Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 8703,
-  "avgDurationMs": 8703,
+  "unchangedCount": 4,
+  "durationMs": 8503,
+  "avgDurationMs": 8503,
   "durationHistory": [
-    8703
+    8503
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "somedia-84086ed690e0",
       "slug": "responsabile-business-it-80-100-somedia-ag-chur",
@@ -36,7 +38,7 @@
       "url": "https://jobs.somedia.ch/Head-of-Business-IT-80-100-de-j440.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:34:25.725Z",
+      "crawledAt": "2026-12-08T21:29:03.014Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -87,7 +89,7 @@
       "url": "https://jobs.somedia.ch/Projektleiterin-Marketing-Zeitungen-Kundenbindung-50-de-j434.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:34:24.933Z",
+      "crawledAt": "2026-12-08T21:29:02.180Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -137,7 +139,7 @@
       "url": "https://jobs.somedia.ch/Sales-Managerin-Aussendienst-80-100-de-j416.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:34:23.936Z",
+      "crawledAt": "2026-12-08T21:29:01.053Z",
       "addressLocality": "Glarus",
       "addressCountry": "CH",
       "country": "CH",
@@ -187,7 +189,7 @@
       "url": "https://jobs.somedia.ch/Senior-Product-Managerin-Abo-Retention-80100-de-j430.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:34:22.957Z",
+      "crawledAt": "2026-12-08T21:28:59.943Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -227,7 +229,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

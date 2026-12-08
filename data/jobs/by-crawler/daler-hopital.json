@@ -1,7 +1,7 @@
 {
   "crawlerKey": "daler-hopital",
-  "assembledAt": "2026-12-07T21:36:17.311Z",
-  "runId": "47920824061",
+  "assembledAt": "2026-12-08T21:29:13.205Z",
+  "runId": "48163126070",
   "jobs": [
     {
       "id": "daler-hopital-f47975cfc241",
@@ -35,7 +35,7 @@
       "url": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:07.998Z",
+      "crawledAt": "2026-12-08T21:29:04.721Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:36:07.998Z",
+      "validThrough": "2027-01-07T21:29:04.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:07.452Z",
+      "crawledAt": "2026-12-08T21:29:04.054Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:36:07.452Z",
+      "validThrough": "2027-01-07T21:29:04.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:06.908Z",
+      "crawledAt": "2026-12-08T21:29:03.412Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:36:06.908Z",
+      "validThrough": "2027-01-07T21:29:03.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -276,7 +276,7 @@
       "url": "https://daler.ch/emplois#offer/4231/gestionnaire-en-intendance",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:06.343Z",
+      "crawledAt": "2026-12-08T21:29:02.753Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -328,7 +328,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:36:06.343Z",
+      "validThrough": "2027-01-07T21:29:02.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +363,7 @@
       "url": "https://daler.ch/emplois#offer/4990/technicienne-en-salle-doperation-tso",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:05.803Z",
+      "crawledAt": "2026-12-08T21:29:01.917Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -413,7 +413,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:36:05.803Z",
+      "validThrough": "2027-03-03T21:29:01.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +448,7 @@
       "url": "https://daler.ch/emplois#offer/4999/logisticien-dhopital-bloc-operatoire-et-magasin-central",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:36:05.262Z",
+      "crawledAt": "2026-12-08T21:29:01.221Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:36:05.262Z",
+      "validThrough": "2027-03-04T21:29:01.221Z",
       "validThroughSource": "last-observed-window"
     }
   ]

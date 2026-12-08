@@ -3366,14 +3366,22 @@
     "previousSlugs": [
       "chef-de-partie-tournant-m-w-d-wintersaison-2026-2027-tschuggen-ch",
       "head-de-partie-tournant-m-w-d-winter-season-2026-2027-tschuggen-collection-st-moritz",
-      "head-de-partie-tournant-m-w-d-stagione-invernale-2026-2027-tschuggen-collection-st-moritz"
+      "head-de-partie-tournant-m-w-d-stagione-invernale-2026-2027-tschuggen-collection-st-moritz",
+      "chef-de-partie-tournant-m-f-d-stagione-invernale-2026-2027-tschuggen-collection-arosa",
+      "chef-de-partie-tournant-m-f-d-winter-season-2026-2027-tschuggen-collection-arosa",
+      "chef-de-partie-tournant-h-f-d-saison-d-hiver-2026-2027-tschuggen-collection-arosa"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "chef-de-partie-tournant-m-w-d-wintersaison-2026-2027-tschuggen-ch"
+        "chef-de-partie-tournant-m-w-d-wintersaison-2026-2027-tschuggen-ch",
+        "chef-de-partie-tournant-m-f-d-stagione-invernale-2026-2027-tschuggen-collection-arosa"
       ],
       "en": [
-        "chef-de-partie-tournant-m-w-d-wintersaison-2026-2027-tschuggen-ch"
+        "chef-de-partie-tournant-m-w-d-wintersaison-2026-2027-tschuggen-ch",
+        "chef-de-partie-tournant-m-f-d-winter-season-2026-2027-tschuggen-collection-arosa"
+      ],
+      "fr": [
+        "chef-de-partie-tournant-h-f-d-saison-d-hiver-2026-2027-tschuggen-collection-arosa"
       ]
     },
     "postalCode": "7500",
@@ -3381,7 +3389,18 @@
     "salaryMax": 87000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://recruitingapp-2904.umantis.com/vacancies/1416/description/1"
+    "sourceIdentity": "url:https://recruitingapp-2904.umantis.com/vacancies/1416/description/1",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "chef-de-partie-tournant-m-f-d-stagione-invernale-2026-2027-tschuggen-collection-arosa": "GR"
+      },
+      "en": {
+        "chef-de-partie-tournant-m-f-d-winter-season-2026-2027-tschuggen-collection-arosa": "GR"
+      },
+      "fr": {
+        "chef-de-partie-tournant-h-f-d-saison-d-hiver-2026-2027-tschuggen-collection-arosa": "GR"
+      }
+    }
   },
   {
     "slug": "auditore-notturno-m-f-d-stagione-invernale-2026-2027-tschuggen-collection-st-moritz",
