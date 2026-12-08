@@ -898,8 +898,8 @@
     "expiredAt": "2026-11-20T09:49:06.195Z",
     "previousSlugs": [
       "commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen",
-      "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen",
-      "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e"
+      "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e",
+      "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -933,10 +933,12 @@
         "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e": "NW"
       },
       "en": {
-        "commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": "NW"
+        "commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": "NW",
+        "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e": "NW"
       },
       "fr": {
-        "commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": "NW"
+        "commis-de-rang-100-w-m-i-buergenstock-hotels-obburgen": "NW",
+        "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e": "NW"
       },
       "de": {
         "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen-5fdb8d5e": "NW"
@@ -3218,7 +3220,8 @@
       "chef-de-rang-jack-s-brasserie-100-m-w-d-buergenstock-hotels-obburgen",
       "ottone-di-chef-de-rang-jack-100-m-f-d-burgenstock-hotels-ag-obburgen",
       "commissione-di-rango-100-f-m-i-burgenstock-hotels-ag-obburgen-daf4fe",
-      "chef-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen"
+      "chef-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6863,8 +6866,8 @@
       "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen",
       "housekeeping-floor-supervisore-100-w-m-d-burgenstock-hotels-ag-obburgen",
       "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen",
-      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
-      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df"
+      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df",
+      "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -7438,7 +7441,6 @@
         "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
       ],
       "en": [
-        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
         "the-amount-of-the-aid-to-be-recovered-from-the-beneficiary-is-eur-per-year-burgenstock-hotels-ag-obburgen",
         "banquet-supervisor-100-m-f-i-burgenstock-hotels-ag-obburgen",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-e4dd2241",
@@ -7567,11 +7569,11 @@
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-2253eb62",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-194db3cf",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-ce47b7a0",
-        "f-b-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
+        "f-b-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
       ],
       "fr": [
         "f-b-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
         "verification-de-nuit-100-m-m-i-burgenstock-hotels-ag-obburgen",
         "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen-d7e3e0d1",
         "superviseur-banquets-100-h-f-i-burgenstock-hotels-ag-obburgen",
@@ -7816,7 +7818,8 @@
         "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen-8046484f",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-194db3cf",
         "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen-cf53a8e6",
-        "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-ce47b7a0"
+        "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-ce47b7a0",
+        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
       ]
     },
     "postalCode": "6363",
@@ -8321,7 +8324,6 @@
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen": "NW",
         "f-b-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen": "NW",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-e4dd2241": "NW",
-        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen": "NW",
         "the-amount-of-the-aid-to-be-recovered-from-the-beneficiary-is-eur-per-year-burgenstock-hotels-ag-obburgen": "NW",
         "banquet-supervisor-100-m-f-i-burgenstock-hotels-ag-obburgen": "NW",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-35130d0e": "NW",
@@ -8564,7 +8566,8 @@
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-220ce17c": "NW",
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-5691bfad": "NW",
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-83e51b28": "NW",
-        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-501b374e": "NW"
+        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-501b374e": "NW",
+        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df": "NW"
       },
       "de": {
         "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen": "NW",
@@ -8926,7 +8929,6 @@
         "housekeeping-floor-superviseur-100-w-m-d-burgenstock-hotels-ag-obburgen-d7e3e0d1": "NW",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-e4dd2241": "NW",
         "f-b-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen": "NW",
-        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen": "NW",
         "verification-de-nuit-100-m-m-i-burgenstock-hotels-ag-obburgen": "NW",
         "superviseur-banquets-100-h-f-i-burgenstock-hotels-ag-obburgen": "NW",
         "housekeeping-floor-supervisor-100-w-m-d-buergenstock-hotels-obburgen-35130d0e": "NW",
@@ -9285,7 +9287,8 @@
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-220ce17c": "NW",
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-5691bfad": "NW",
         "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-83e51b28": "NW",
-        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-501b374e": "NW"
+        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen-501b374e": "NW",
+        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen-2970f0df": "NW"
       }
     }
   },
@@ -9310,7 +9313,7 @@
     },
     "slugByLocale": {
       "it": "supervisore-in-camera-100-f-m-i-burgenstock-hotels-ag-obburgen",
-      "en": "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
+      "en": "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7",
       "de": "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7",
       "fr": "in-room-dining-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen"
     },
@@ -9321,6 +9324,7 @@
         "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7"
       ],
       "fr": [
+        "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7",
         "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
       ]
     },
@@ -9338,8 +9342,17 @@
       },
       "de": {
         "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7": "NW"
+      },
+      "en": {
+        "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7": "NW"
+      },
+      "fr": {
+        "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen-f22c54f7": "NW"
       }
-    }
+    },
+    "previousSlugs": [
+      "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
+    ]
   },
   {
     "slug": "ausiliaria-o-di-cucina-burgenstock-hotels-ag-obburgen",
@@ -9456,10 +9469,15 @@
         "floristin-w-m-i-buergenstock-hotels-obburgen"
       ],
       "en": [
+        "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d",
         "floristin-w-m-i-buergenstock-hotels-obburgen"
       ],
       "fr": [
+        "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d",
         "floristin-w-m-i-buergenstock-hotels-obburgen"
+      ],
+      "de": [
+        "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d"
       ]
     },
     "postalCode": "6363",
@@ -9476,6 +9494,12 @@
         "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d": "NW"
       },
       "de": {
+        "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d": "NW"
+      },
+      "en": {
+        "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d": "NW"
+      },
+      "fr": {
         "floristin-w-m-i-buergenstock-hotels-obburgen-8611287d": "NW"
       }
     }

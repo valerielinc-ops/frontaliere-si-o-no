@@ -1,7 +1,7 @@
 {
   "key": "vontobel",
   "label": "Vontobel",
-  "generatedAt": "2026-12-07T21:41:23.047Z",
+  "generatedAt": "2026-12-08T21:30:25.804Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://vontobel.wd3.myworkdayjobs.com/wday/cxs/vontobel/Vontobel_External_Career",
     "firstRateLimitedAt": "2026-11-27T21:40:50.022Z",
-    "lastRateLimitedAt": "2026-12-06T21:43:27.391Z",
-    "consecutiveRuns": 6,
-    "nextAttemptAfter": "2026-12-07T21:43:27.391Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-08T21:30:25.808Z",
+    "consecutiveRuns": 7,
+    "nextAttemptAfter": "2026-12-15T21:30:25.808Z",
+    "outcome": "rate-limited"
   }
 }

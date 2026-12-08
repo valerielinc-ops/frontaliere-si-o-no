@@ -1,7 +1,7 @@
 {
   "key": "ksb",
   "label": "Kantonsspital Baden (KSB)",
-  "generatedAt": "2026-12-07T21:41:24.928Z",
+  "generatedAt": "2026-12-08T21:33:28.245Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://kantonsspitalbaden.wd3.myworkdayjobs.com/wday/cxs/kantonsspitalbaden/ksb-careers",
     "firstRateLimitedAt": "2026-11-27T21:39:49.654Z",
-    "lastRateLimitedAt": "2026-12-06T21:46:29.494Z",
-    "consecutiveRuns": 6,
-    "nextAttemptAfter": "2026-12-07T21:46:29.494Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-08T21:33:28.249Z",
+    "consecutiveRuns": 7,
+    "nextAttemptAfter": "2026-12-15T21:33:28.249Z",
+    "outcome": "rate-limited"
   }
 }

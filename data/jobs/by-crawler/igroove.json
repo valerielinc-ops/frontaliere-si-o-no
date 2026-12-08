@@ -1,7 +1,7 @@
 {
   "crawlerKey": "igroove",
-  "assembledAt": "2026-12-07T21:46:35.539Z",
-  "runId": "47922062333",
+  "assembledAt": "2026-12-08T21:28:31.513Z",
+  "runId": "48164359364",
   "jobs": [
     {
       "id": "igroove-a5f73b004cae",
@@ -34,7 +34,7 @@
       "url": "https://igroove.jobs.personio.de/job/2902398",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:46:27.249Z",
+      "crawledAt": "2026-12-08T21:28:27.415Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:46:27.249Z",
+      "validThrough": "2027-02-22T21:28:27.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://igroove.jobs.personio.de/job/2839848",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:46:27.216Z",
+      "crawledAt": "2026-12-08T21:28:27.399Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -169,7 +169,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-11T21:46:27.216Z",
+      "validThrough": "2027-01-11T21:28:27.399Z",
       "validThroughSource": "last-observed-window"
     }
   ]

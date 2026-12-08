@@ -1,7 +1,7 @@
 {
   "key": "georg-fischer",
   "label": "Georg Fischer",
-  "generatedAt": "2026-12-07T21:41:25.144Z",
+  "generatedAt": "2026-12-08T21:35:29.578Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://georgfischer.wd103.myworkdayjobs.com/wday/cxs/georgfischer/GeorgFischer_Careers",
     "firstRateLimitedAt": "2026-11-27T21:41:50.561Z",
-    "lastRateLimitedAt": "2026-12-06T21:45:28.625Z",
-    "consecutiveRuns": 6,
-    "nextAttemptAfter": "2026-12-07T21:45:28.625Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-08T21:35:29.582Z",
+    "consecutiveRuns": 7,
+    "nextAttemptAfter": "2026-12-15T21:35:29.582Z",
+    "outcome": "rate-limited"
   }
 }
