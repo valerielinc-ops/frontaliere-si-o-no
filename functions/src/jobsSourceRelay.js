@@ -1,6 +1,12 @@
 import { createPublicKey, verify as verifySignature } from 'node:crypto';
 import { cancelReaderWithDeadline } from './lib/boundedReaderCleanup.js';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from './loopClockTable.js';
+import {
+  CRAWLER_GENERATION_RELAY_GRANT_COLLECTION,
+  crawlerGenerationRelayGrantId,
+  isCrawlerGenerationRelayGrantValid,
+  parseCrawlerGenerationRelayClaims,
+} from './crawlerGenerationRelayGrant.js';
 
 export const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const GITHUB_OIDC_AUDIENCE = 'frontaliere-jobs-source-relay';
@@ -253,8 +259,7 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
     throw authError('invalid_jwt_issuer', { iss: safeClaim(claims.iss) });
   }
   if (!allowedAudience(claims.aud)) throw authError('invalid_jwt_audience', { aud: safeClaim(claims.aud) });
-  if (!ALLOWED_REPOSITORIES.has(claims.repository)
-    || (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main')) {
+  if (!ALLOWED_REPOSITORIES.has(claims.repository)) {
     throw authError('invalid_jwt_repository', {
       repository: safeClaim(claims.repository),
       jobWorkflowRef: safeClaim(claims.job_workflow_ref),
@@ -289,6 +294,15 @@ export async function verifyGithubOidcToken(token, { fetchImpl = globalThis.fetc
   return {
     repository: claims.repository,
     subject: typeof claims.sub === 'string' ? claims.sub : null,
+    ref: typeof claims.ref === 'string' ? claims.ref : null,
+    sha: typeof claims.sha === 'string' ? claims.sha : null,
+    eventName: typeof claims.event_name === 'string' ? claims.event_name : null,
+    workflow: typeof claims.workflow === 'string' ? claims.workflow : null,
+    workflowRef: typeof claims.workflow_ref === 'string' ? claims.workflow_ref : null,
+    runId: typeof claims.run_id === 'string' || typeof claims.run_id === 'number' ? claims.run_id : null,
+    runAttempt: typeof claims.run_attempt === 'string' || typeof claims.run_attempt === 'number'
+      ? claims.run_attempt
+      : null,
   };
 }
 
@@ -575,11 +589,19 @@ async function fetchAllowedTarget(initialTarget, {
 export function createJobsSourceRelayHandler({
   fetchImpl = globalThis.fetch,
   verifyToken = (token) => verifyGithubOidcToken(token, { fetchImpl }),
+  getRunGrant = async () => { throw new Error('relay_grant_provider_unavailable'); },
   rateLimiter = createHostRateLimiter(),
   dailyUpstreamCap = createDailyUpstreamCap(),
   workdayDailyUpstreamCap = createDailyUpstreamCap({ maxPerDay: RELAY_WORKDAY_MAX_UPSTREAM_PER_DAY }),
 } = {}) {
   return async function jobsSourceRelay(req, res) {
+    const admission = requestQueryValue(req, 'admission');
+    const admissionProbe = admission === 'wait';
+    if ((admission !== null && !admissionProbe)
+        || (admissionProbe && (req.method !== 'GET' || requestQueryValue(req, 'url') !== null))) {
+      return sendJson(res, 400, 'invalid_admission_request');
+    }
+
     const authorization = getRequestHeader(req, 'authorization') || '';
     const tokenMatch = authorization.match(/^Bearer\s+([^\s]+)$/iu);
     let claims;
@@ -593,6 +615,61 @@ export function createJobsSourceRelayHandler({
       const target = describeTarget(requestQueryValue(req, 'url'));
       logAuthRejection({ req, error, authorization, target });
       logRelayRequest({ ...target, status: 401, caller: 'unauthenticated' });
+      return sendJson(res, 401, 'unauthorized');
+    }
+
+    let grantState = 'allowed';
+    if (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main') {
+      const candidate = parseCrawlerGenerationRelayClaims({
+        repository: claims.repository,
+        ref: claims.ref,
+        sha: claims.sha,
+        event_name: claims.eventName,
+        workflow: claims.workflow,
+        workflow_ref: claims.workflowRef,
+        run_id: claims.runId,
+        run_attempt: claims.runAttempt,
+      });
+      if (!candidate) {
+        grantState = 'invalid';
+      } else {
+        try {
+          const grantId = crawlerGenerationRelayGrantId(candidate);
+          const grant = await getRunGrant({
+            collection: CRAWLER_GENERATION_RELAY_GRANT_COLLECTION,
+            grantId,
+          });
+          if (!grant) grantState = 'pending';
+          else if (isCrawlerGenerationRelayGrantValid({
+            repository: claims.repository,
+            ref: claims.ref,
+            sha: claims.sha,
+            event_name: claims.eventName,
+            workflow: claims.workflow,
+            workflow_ref: claims.workflowRef,
+            run_id: claims.runId,
+            run_attempt: claims.runAttempt,
+          }, grant)) grantState = 'allowed';
+          else grantState = 'invalid';
+        } catch (error) {
+          grantState = 'unavailable';
+          console.warn(JSON.stringify({
+            severity: 'WARNING',
+            message: 'jobsSourceRelayGrantUnavailable',
+            reason: String(error?.message || 'grant_read_failed').slice(0, 80),
+          }));
+        }
+      }
+    }
+
+    if (admissionProbe) {
+      if (grantState === 'allowed') return sendBody(res, 200, JSON.stringify({ admitted: true }), 'application/json; charset=utf-8');
+      if (grantState === 'pending') return sendBody(res, 202, JSON.stringify({ admitted: false }), 'application/json; charset=utf-8');
+      if (grantState === 'unavailable') return sendJson(res, 503, 'grant_unavailable');
+      return sendJson(res, 401, 'unauthorized');
+    }
+    if (grantState !== 'allowed') {
+      if (grantState === 'unavailable') return sendJson(res, 503, 'grant_unavailable');
       return sendJson(res, 401, 'unauthorized');
     }
 

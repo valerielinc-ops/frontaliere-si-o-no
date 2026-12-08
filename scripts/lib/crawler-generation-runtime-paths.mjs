@@ -19,6 +19,7 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/accumulator-byte-floor-guard.mjs',
   'scripts/lib/atomic-write-json.mjs',
   'scripts/lib/canonical-json-digest.mjs',
+  'scripts/lib/bounded-response-body.mjs',
   'scripts/lib/crawler-generation-contract.mjs',
   'scripts/lib/crawler-generation-group-ids.mjs',
   'scripts/lib/crawler-generation-ledger.mjs',
@@ -36,6 +37,8 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/prospector/country-inventory.mjs',
   'scripts/lib/slug-history-journal.mjs',
   'scripts/lib/slug-preservation-guard.mjs',
+  'scripts/lib/source-relay-admission.mjs',
+  'scripts/lib/source-relay-fetch.mjs',
   'scripts/lib/stable-stringify.mjs',
   'scripts/lib/target-swiss-locations.mjs',
 ]);
