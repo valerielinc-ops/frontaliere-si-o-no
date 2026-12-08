@@ -458,6 +458,10 @@ class JobupDetailNotFoundError extends Error {
   }
 }
 
+export function isJobupDetailNotFoundError(error) {
+  return error instanceof JobupDetailNotFoundError;
+}
+
 function isOfficialJobupDetailNotFound(status, html = '') {
   if (status !== 404) return false;
   const visibleHtml = String(html)
@@ -690,7 +694,7 @@ export function createJobupChFeedParser(config) {
       try {
         detail = await fetchJobupDetailDescription(link, { includePostingDate: publicationDateFromDetail });
       } catch (err) {
-        if (!(err instanceof JobupDetailNotFoundError)) throw err;
+        if (!isJobupDetailNotFoundError(err)) throw err;
         quarantine.reject(link, 'JobUp detail page returned its official not-found page');
         continue;
       }

@@ -288,6 +288,30 @@ describe('Fondation Soins Lausanne crawler parser (jobup.ch SERP)', () => {
       }
     });
 
+    it('quarantines only an officially unavailable JobUp detail and keeps valid siblings', async () => {
+      const retiredUuid = 'a0d80b13-2f2c-4262-b2ac-5a559bb9832f';
+      const retiredUrl = `https://www.jobup.ch/fr/emplois/detail/${retiredUuid}/`;
+      globalThis.fetch = vi.fn(async (url: any) => {
+        const requestUrl = String(url);
+        if (requestUrl.startsWith('https://r.jina.ai/')) {
+          return new Response(SAMPLE_SERP_HTML, { status: 200, headers: { 'content-type': 'text/html' } });
+        }
+        if (requestUrl === retiredUrl) {
+          return new Response(
+            '<!doctype html><html><body><p>La page que vous recherchez soit en pause café.</p></body></html>',
+            { status: 404 },
+          );
+        }
+        return new Response(JOBUP_DETAIL_HTML, { status: 200 });
+      }) as any;
+
+      const jobs = await fetchAllFondationSoinsLausanneJobs();
+
+      expect(jobs).toHaveLength(2);
+      expect(jobs.map((job: any) => job.url)).not.toContain(retiredUrl);
+      expect(jobs.every((job: any) => job.company === 'Fondation Soins Lausanne')).toBe(true);
+    });
+
     it('returns [] (no throw) when the Jina SERP fetch is unusable', async () => {
       globalThis.fetch = vi.fn(async (url: any) => {
         const u = String(url);
