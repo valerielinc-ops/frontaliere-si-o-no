@@ -325,7 +325,7 @@ describe('cf-observability-audit checks', () => {
 
   it.each([
     ['missing day', { workerLogSamplingBuckets: logBuckets.slice(1) }],
-    ['duplicate day', { workerLogSamplingBuckets: [...logBuckets.slice(1), logBuckets[1]] }],
+    ['duplicate day', { workerLogSamplingBuckets: [...logBuckets, logBuckets[0]] }],
     ['unexpected day', { workerLogSamplingExpectedDays: retirementDays.slice(1) }],
     ['missing interval', { workerLogSamplingBuckets: [{ ...logBuckets[0], sampleInterval: null }, ...logBuckets.slice(1)] }],
     ['invalid interval', { workerLogSamplingBuckets: [{ ...logBuckets[0], sampleInterval: 0.1 }, ...logBuckets.slice(1)] }],
