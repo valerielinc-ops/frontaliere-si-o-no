@@ -1,4 +1,4 @@
-/** Paid parent-service receipts, separate from the €1.99 child order emails. */
+/** Paid parent-service receipts, separate from the €2.99 child order emails. */
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION, timestampMillis } from './applicationConciergeConstants.js';
 import { ADMIN_QUEUE_URL, notificationNeedsRetry, sendOrderNotification } from './assistedApplicationNotifications.js';
 import { brandButton, brandParagraph, renderBrandedEmail } from './assistedApplicationEmailLayout.js';

@@ -191,7 +191,7 @@ beforeEach(() => {
     expires_at: 4102444800,
   }));
   stripeCheckoutSessionsRetrieve.mockImplementation(async (id?: string) => ({
-    id: id || 'cs_assisted_1', status: 'open', payment_status: 'unpaid', amount_total: 199, currency: 'eur',
+    id: id || 'cs_assisted_1', status: 'open', payment_status: 'unpaid', amount_total: 299, currency: 'eur',
     url: 'https://checkout.stripe.com/' + (id || 'cs_assisted_1'), expires_at: Math.floor(Date.now() / 1000) + 3600,
   }));
   assistedApplicationPaymentProvider.mockResolvedValue('stripe');
@@ -200,7 +200,7 @@ beforeEach(() => {
   }));
   retrieveSumUpCheckoutMock.mockImplementation(async (id: string) => {
     const entry = Object.entries(store.assisted_applications || {}).find(([, row]) => row.sumupCheckoutId === id);
-    return { id, checkout_reference: entry?.[0], amount: 1.99, currency: 'EUR', status: 'PENDING' };
+    return { id, checkout_reference: entry?.[0], amount: 2.99, currency: 'EUR', status: 'PENDING' };
   });
   applySumUpCheckoutMock.mockImplementation(async (checkout: { id: string; checkout_reference: string }) => {
     const row = store.assisted_applications[checkout.checkout_reference];
@@ -347,7 +347,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     Object.assign(store.assisted_applications[first.body.orderId], { paymentStatus: 'failed',
       paymentFailureReason: 'payment_not_confirmed', checkoutSessionStatus: 'failed' });
     retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'sumup_checkout_1', checkout_reference: first.body.orderId,
-      amount: 1.99, currency: 'EUR', status });
+      amount: 2.99, currency: 'EUR', status });
     const retry = await handleCreateAssistedApplicationCheckout(request());
     expect(retry).toEqual(first);
     expect(sumUpCheckoutCreate).toHaveBeenCalledOnce();
@@ -360,7 +360,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     const first = await handleCreateAssistedApplicationCheckout(request());
     retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'sumup_checkout_1', checkout_reference: first.body.orderId,
-      amount: 1.99, currency: 'EUR', status: 'PAID' });
+      amount: 2.99, currency: 'EUR', status: 'PAID' });
     const response = await handleCreateAssistedApplicationCheckout(request());
     expect(response.status).toBe(200);
     expect(response.body).not.toHaveProperty('checkoutId');
@@ -378,7 +378,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     const first = await handleCreateAssistedApplicationCheckout(request());
     retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'sumup_checkout_1', checkout_reference: first.body.orderId,
-      amount: 1.99, currency: 'EUR', status: 'EXPIRED' });
+      amount: 2.99, currency: 'EUR', status: 'EXPIRED' });
     sumUpCheckoutCreate.mockResolvedValueOnce({ id: 'sumup_checkout_2' });
     expect(await handleCreateAssistedApplicationCheckout(request())).toMatchObject({ status: 200, body: {
       orderId: 'order-2', checkoutId: 'sumup_checkout_2', paymentProvider: 'sumup',
@@ -391,7 +391,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     const first = await handleCreateAssistedApplicationCheckout(request());
     retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'sumup_checkout_1', checkout_reference: first.body.orderId,
-      amount: 1.99, currency: 'EUR', status });
+      amount: 2.99, currency: 'EUR', status });
     expect(await handleCreateAssistedApplicationCheckout(request())).toMatchObject({ status: 409, body: { ok: false } });
     expect(sumUpCheckoutCreate).toHaveBeenCalledOnce();
     expect(Object.keys(store.assisted_applications)).toHaveLength(1);
@@ -402,7 +402,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     const first = await handleCreateAssistedApplicationCheckout(request());
     Object.assign(store.assisted_applications[first.body.orderId], { sumupCheckoutId: 'renewed', checkoutAttempt: 2 });
-    retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'renewed', checkout_reference: first.body.orderId + '~sumup~2', amount: 1.99, currency: 'EUR', status: 'PENDING' });
+    retrieveSumUpCheckoutMock.mockResolvedValue({ id: 'renewed', checkout_reference: first.body.orderId + '~sumup~2', amount: 2.99, currency: 'EUR', status: 'PENDING' });
     expect(await handleCreateAssistedApplicationCheckout(request())).toMatchObject({ body: { orderId: first.body.orderId, checkoutId: 'renewed' } });
     expect(Object.values(store.assisted_application_checkout_requests)[0]).toMatchObject({ sumupCheckoutId: 'renewed', checkoutAttempt: 2 });
     expect(sumUpCheckoutCreate).toHaveBeenCalledOnce();
@@ -447,7 +447,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     const first = await handleCreateAssistedApplicationCheckout(request());
     stripeCheckoutSessionsRetrieve.mockImplementationOnce(async () => ({ id: 'cs_assisted_1', status: 'complete', payment_status: 'paid',
-      amount_total: 199, currency: 'eur', expires_at: Math.floor(Date.now() / 1000) + 3600 }));
+      amount_total: 299, currency: 'eur', expires_at: Math.floor(Date.now() / 1000) + 3600 }));
     const response = await handleCreateAssistedApplicationCheckout(request());
     expect(response.status).toBe(200);
     expect(response.body).not.toHaveProperty('checkoutId');
@@ -488,7 +488,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     await handleCreateAssistedApplicationCheckout(request());
     stripeCheckoutSessionsRetrieve.mockImplementationOnce(async () => ({ id: 'cs_assisted_1', status: 'open', payment_status: 'unpaid',
-      amount_total: 199, currency: 'eur', url: 'https://checkout.stripe.com/cs_assisted_1', expires_at: Math.floor(Date.now() / 1000) - 60 }));
+      amount_total: 299, currency: 'eur', url: 'https://checkout.stripe.com/cs_assisted_1', expires_at: Math.floor(Date.now() / 1000) - 60 }));
     stripeCheckoutSessionsCreate.mockImplementationOnce(async () => ({ id: 'cs_replacement', url: 'https://checkout.stripe.com/cs_replacement',
       expires_at: Math.floor(Date.now() / 1000) + 3600 }));
     expect(await handleCreateAssistedApplicationCheckout(request())).toMatchObject({ status: 200, body: {
@@ -533,7 +533,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     });
   });
 
-  it('creates a pending owner-bound order and fixes the Checkout amount at 199 EUR cents', async () => {
+  it('creates a pending owner-bound order and fixes the Checkout amount at 299 EUR cents', async () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
 
     const result = await handleCreateAssistedApplicationCheckout(request());
@@ -549,7 +549,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     expect(stripeCheckoutSessionsCreate).toHaveBeenCalledWith(expect.objectContaining({
       mode: 'payment',
       line_items: [{
-        price_data: expect.objectContaining({ currency: 'eur', unit_amount: 199 }),
+        price_data: expect.objectContaining({ currency: 'eur', unit_amount: 299 }),
         quantity: 1,
       }],
       metadata: expect.objectContaining({
@@ -808,7 +808,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
       data: {
         object: {
           id: 'cs_assisted_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           metadata: { product: 'assisted_application', orderId: first.body.orderId },
         },
@@ -816,7 +816,7 @@ describe('handleCreateAssistedApplicationCheckout', () => {
     }, { db: firestore, ts: '__webhook_timestamp__' });
 
     stripeCheckoutSessionsRetrieve.mockImplementationOnce(async () => ({ id: 'cs_assisted_1', status: 'complete', payment_status: 'unpaid',
-      amount_total: 199, currency: 'eur', expires_at: Math.floor(Date.now() / 1000) + 3600 }));
+      amount_total: 299, currency: 'eur', expires_at: Math.floor(Date.now() / 1000) + 3600 }));
     stripeCheckoutSessionsCreate.mockImplementationOnce(async () => ({
       id: 'cs_assisted_2',
       url: 'https://checkout.stripe.com/cs_assisted_2',
@@ -921,7 +921,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'cs_assisted_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'paid',
           customer_details: { email: 'candidate@example.com' },
@@ -952,7 +952,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'sumup_checkout_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'unpaid',
           metadata: {
@@ -975,7 +975,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'sumup_checkout_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'paid',
           metadata: {
@@ -1011,7 +1011,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'cs_assisted_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'paid',
           metadata: { product: 'assisted_application', orderId: 'order-1' },
@@ -1048,7 +1048,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'cs_stale_session',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'paid',
           metadata: { product: 'assisted_application', orderId: 'order-1' },
@@ -1154,7 +1154,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'cs_assisted_1',
-          amount_total: 199,
+          amount_total: 299,
           currency: 'eur',
           payment_status: 'paid',
           metadata: { product: 'assisted_application', orderId: 'order-1' },
@@ -1167,7 +1167,7 @@ describe('handleAssistedApplicationWebhookEvent', () => {
       data: {
         object: {
           id: 'ch_assisted_1',
-          amount: 199,
+          amount: 299,
           amount_refunded: 50,
           refunded: false,
           payment_intent: 'pi_assisted_1',

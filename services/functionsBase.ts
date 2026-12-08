@@ -12,7 +12,7 @@ export const SEND_CALCULATOR_REPORT_URL = `${FUNCTIONS_BASE}/sendCalculatorRepor
 /** Stripe Checkout Session creation for /consulenza/ one-time session payments. */
 export const CREATE_CONSULTING_CHECKOUT_URL = `${FUNCTIONS_BASE}/createConsultingCheckout`;
 
-/** Stripe Checkout Session creation for the €1.99 assisted-application flow. */
+/** Stripe Checkout Session creation for the €2.99 assisted-application flow. */
 export const CREATE_ASSISTED_APPLICATION_CHECKOUT_URL = `${FUNCTIONS_BASE}/createAssistedApplicationCheckout`;
 
 /** Authenticated endpoint that re-checks and resumes an unpaid assisted application. */

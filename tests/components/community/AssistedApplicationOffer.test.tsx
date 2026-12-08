@@ -37,7 +37,8 @@ vi.mock('@/services/i18n', () => ({
       'jobBoard.assisted.step3': 'La inviamo quando possibile',
       'jobBoard.assisted.transparency': 'Nessuna garanzia di assunzione.',
       'jobBoard.assisted.externalCta': 'Candidati da solo, gratis',
-      'jobBoard.assisted.paidCta': 'Delega l’invio — 1,99 €',
+      'jobBoard.assisted.paidCta': 'Delega l’invio',
+      'jobBoard.assisted.paidCtaWithPrice': 'Delega l’invio · {price}',
       'jobBoard.assisted.paidLoading': 'Apro il pagamento…',
       'jobBoard.assisted.priceNote': 'Pagamento unico · nessun abbonamento',
       'jobBoard.assisted.disclaimer': 'Privacy prima dell’upload.',
@@ -48,7 +49,7 @@ vi.mock('@/services/i18n', () => ({
 }));
 
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 199,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
 
@@ -79,12 +80,12 @@ describe('AssistedApplicationOffer', () => {
   it('shows one primary paid CTA, a clear free alternative, and records the price', () => {
     renderOffer();
 
-    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent('Delega l’invio — 1,99 €');
+    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent(/Delega l’invio · 2,99/);
     expect(screen.getByTestId('assisted-application-offer-external')).toHaveTextContent('Candidati da solo, gratis');
     expect(screen.getByText('Pagamento unico · nessun abbonamento')).toBeTruthy();
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_offer_viewed',
-      expect.objectContaining({ price_eur_cents: 199, jobId: 'job-42', companyId: 'company-acme' }),
+      expect.objectContaining({ price_eur_cents: 299, jobId: 'job-42', companyId: 'company-acme' }),
     );
   });
 
@@ -126,7 +127,7 @@ describe('AssistedApplicationOffer', () => {
     expect(screen.queryByTestId('assisted-application-steps-timeline')).toBeNull();
     expect(screen.queryByText('Nessuna garanzia di assunzione.')).toBeNull();
     expect(screen.getByRole('dialog')).toHaveAttribute('data-layout-variant', layoutVariant);
-    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent('Delega l’invio — 1,99 €');
+    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent(/Delega l’invio · 2,99/);
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_offer_viewed',
       expect.objectContaining({
@@ -211,7 +212,7 @@ describe('AssistedApplicationOffer', () => {
       copy_variant: 'handled_for_you',
       jobId: 'job-42',
       companyId: 'company-acme',
-      price_eur_cents: 199,
+      price_eur_cents: 299,
       trigger: 'offerwall_first',
     });
     document.body.style.overflow = '';

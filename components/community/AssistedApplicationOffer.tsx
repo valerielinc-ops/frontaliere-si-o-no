@@ -12,6 +12,7 @@ import {
   type AssistedApplicationJobDetails,
   type AssistedApplicationCopyVariant,
   type AssistedApplicationLayoutVariant,
+  type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
   getAssistedApplicationCountdownDisclosure,
 } from '@/services/assistedApplicationExperiment';
@@ -29,6 +30,9 @@ export interface AssistedApplicationOfferProps {
   layoutVariant?: AssistedApplicationLayoutVariant;
   /** False until the public Remote Config allowlist assigns the layout test. */
   layoutExperimentActive?: boolean;
+  /** Price message arm; the charged amount stays fixed across all four arms. */
+  priceVariant?: AssistedApplicationPriceVariant;
+  priceExperimentActive?: boolean;
   /** Show the owner-configurable notice when a countdown pricing treatment is active. */
   countdownDisclosureEnabled?: boolean;
   /** Real, localized job facts from the selected listing. */
@@ -60,6 +64,8 @@ export default function AssistedApplicationOffer({
   copyVariant = 'handled_for_you',
   layoutVariant = 'control',
   layoutExperimentActive = false,
+  priceVariant = 'control',
+  priceExperimentActive = false,
   countdownDisclosureEnabled = false,
   jobDetails,
   onChooseExternal,
@@ -78,6 +84,20 @@ export default function AssistedApplicationOffer({
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
   const zeroSpamText = t('jobBoard.assisted.benefit.zeroSpam');
+  const priceLocale = ({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' } as Record<string, string>)[locale]
+    || locale;
+  const formatPrice = (cents: number) => new Intl.NumberFormat(priceLocale, {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(cents / 100);
+  const currentPrice = formatPrice(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
+  const referencePrice = formatPrice(599);
+  const savingsAmount = formatPrice(599 - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
+  const discountMessage = priceVariant === 'discount_percent'
+    ? t('jobBoard.assisted.discount.percent')
+    : priceVariant === 'discount_savings'
+      ? t('jobBoard.assisted.discount.savings', { amount: savingsAmount })
+      : null;
   const jobPanelClass = layoutVariant === 'proposal_b'
     ? 'border border-accent/20 bg-accent-subtle/70'
     : layoutVariant === 'proposal_5'
@@ -109,6 +129,7 @@ export default function AssistedApplicationOffer({
       variant,
       copy_variant: copyVariant,
       ...(layoutExperimentActive ? { layout_variant: layoutVariant } : {}),
+      ...(priceExperimentActive ? { price_variant: priceVariant } : {}),
       jobId,
       companyId,
       price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
@@ -116,7 +137,7 @@ export default function AssistedApplicationOffer({
     });
     // Viewed once per job; the trigger is the one it opened with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, variant]);
+  }, [companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, priceExperimentActive, priceVariant, variant]);
 
   useEffect(() => {
     if (embedded) return undefined;
@@ -235,6 +256,26 @@ export default function AssistedApplicationOffer({
               data-testid="assisted-application-offer-actions"
             >
               {error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
+              {priceVariant !== 'control' && (
+                <p
+                  className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center leading-tight"
+                  data-testid="assisted-application-price-presentation"
+                  data-price-variant={priceVariant}
+                >
+                  <del className="text-sm tabular-nums text-muted">{referencePrice}</del>
+                  <span className="font-display text-xl font-semibold tabular-nums text-heading">{currentPrice}</span>
+                  {priceVariant === 'discount_reference' && (
+                    <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
+                      {t('jobBoard.assisted.discount.reference')}
+                    </span>
+                  )}
+                  {discountMessage && (
+                    <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
+                      {discountMessage}
+                    </span>
+                  )}
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => { void onChoosePaid(); }}
@@ -244,7 +285,9 @@ export default function AssistedApplicationOffer({
                 data-testid="assisted-application-offer-paid"
               >
                 {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {paidLoading ? t('jobBoard.assisted.paidLoading') : t('jobBoard.assisted.paidCta')}
+                {paidLoading ? t('jobBoard.assisted.paidLoading') : priceVariant === 'control'
+                  ? t('jobBoard.assisted.paidCtaWithPrice', { price: currentPrice })
+                  : t('jobBoard.assisted.paidCta')}
               </button>
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
               {countdownDisclosureEnabled && countdownDisclosure && (
