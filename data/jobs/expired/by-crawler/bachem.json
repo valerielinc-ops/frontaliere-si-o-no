@@ -4297,13 +4297,12 @@
     "slugByLocale": {
       "it": "laboratorio-tecnico-qc-ipc-a-100-bachem-ag-bubendorf",
       "en": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
-      "de": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
+      "de": "lab-technician-qc-ipc-a-100-bachem-bubendorf-9ea42f82",
       "fr": "lab-technician-qc-ipc-a-100-bachem-bubendorf"
     },
     "sector": "Biotecnologia / Farmaceutica",
     "expiredAt": "2026-10-20T21:27:05.005Z",
     "previousSlugs": [
-      "lab-technician-qc-ipc-a-100-bachem-bubendorf",
       "tecnico-di-laboratorio-qc-ipc-a-100-bachem-ag-bubendorf",
       "laboratorio-tecnico-qc-ipc-f-m-d-100-temporaneo-12-mesi-bachem-ag-bubendorf",
       "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-ag-bubendorf",
@@ -4322,7 +4321,7 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-9ea42f82",
         "tecnico-di-laboratorio-qc-ipc-a-100-bachem-ag-bubendorf",
         "laboratorio-tecnico-qc-ipc-f-m-d-100-temporaneo-12-mesi-bachem-ag-bubendorf",
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-ag-bubendorf",
@@ -4340,13 +4339,15 @@
       "en": [
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-ag-bubendorf",
         "lab-technician-qc-ipc-w-m-d-100-bachem-bubendorf",
-        "lab-technician-qc-raw-startings-bachem-bubendorf"
+        "lab-technician-qc-raw-startings-bachem-bubendorf",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf"
       ],
       "de": [
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-bubendorf",
         "lab-technician-qc-ipc-w-m-d-100-bachem-bubendorf",
         "lab-technician-qc-raw-startings-bachem-bubendorf",
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2"
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-9ea42f82"
       ],
       "fr": [
         "laboratorio-tecnico-qc-ipc-f-m-d-100-temporaneo-12-mesi-bachem-ag-bubendorf",
@@ -4356,7 +4357,8 @@
         "lab-technician-qc-raw-startings-bachem-bubendorf",
         "technicien-de-laboratoire-qc-ipc-a-100-bachem-ag-bubendorf",
         "technicien-de-laboratoire-qc-ipc-a-100-bachem-ag-bubendorf-e66106",
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2"
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf"
       ]
     },
     "postalCode": "4416",
@@ -4406,7 +4408,6 @@
     "canton": "BL",
     "previousSlugCantonByLocale": {
       "it": {
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf": "BL",
         "tecnico-di-laboratorio-qc-ipc-a-100-bachem-ag-bubendorf": "BL",
         "laboratorio-tecnico-qc-ipc-f-m-d-100-temporaneo-12-mesi-bachem-ag-bubendorf": "BL",
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-ag-bubendorf": "BL",
@@ -4419,7 +4420,8 @@
         "lab-technician-qc-raw-startings-bachem-bubendorf": "BL",
         "technicien-de-laboratoire-qc-raw-starts-bachem-ag-bubendorf": "BL",
         "lab-technician-qc-raw-startings-a-100-bachem-bubendorf": "BL",
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2": "BL"
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2": "BL",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-9ea42f82": "BL"
       },
       "en": {
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-ag-bubendorf": "BL",
@@ -4430,7 +4432,8 @@
         "lab-technician-qc-ipc-w-m-d-100-befristet-12-monate-bachem-bubendorf": "BL",
         "lab-technician-qc-ipc-w-m-d-100-bachem-bubendorf": "BL",
         "lab-technician-qc-raw-startings-bachem-bubendorf": "BL",
-        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2": "BL"
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-2": "BL",
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf-9ea42f82": "BL"
       },
       "fr": {
         "laboratorio-tecnico-qc-ipc-f-m-d-100-temporaneo-12-mesi-bachem-ag-bubendorf": "BL",
