@@ -2959,6 +2959,7 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'salario-minimo-argovia-cantone': { it: 'salario-minimo-argovia-cantone', en: 'minimum-wage-aargau-has-no-specific-legislation', de: 'mindestlohn-aargau-hat-keine-spezifische-regelung', fr: 'salaire-minimum-l-argovie-n-a-pas-de-reglementation-specifique' },
  'voto-diretto-svizzera-guida': { it: 'voto-diretto-svizzera-guida', en: 'direct-vote-switzerland-guide', de: 'direkte-abstimmung-schweiz-leitfaden', fr: 'vote-direct-suisse-guide' },
  'turgovia-voto-soglie-federali': { it: 'turgovia-voto-soglie-federali', en: 'thurgau-vote-federal-thresholds', de: 'thurgau-abstimmung-bundesregeln', fr: 'turgovie-vote-seuils-federaux' },
+ 'lpp-second-pillar-ages': { it: 'lpp-second-pillar-ages', en: 'lpp-rates-by-age-7-at-25-34-18-at-55', de: 'bvg-beitragssatze-nach-alter-7-bei-25-34-18-bei-55', fr: 'taux-lpp-selon-l-age-7-entre-25-et-34-ans-18-a-partir-de-55-ans' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

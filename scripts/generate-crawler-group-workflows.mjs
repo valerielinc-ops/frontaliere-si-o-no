@@ -4195,7 +4195,7 @@ function buildStandaloneCrossRepoWorkflow({
   const yaml = YAML.stringify(standalone, { lineWidth: 0 });
   const runtimeDependencyHeader = runtimePaths.length > 0
     ? [
-        ...runtimePaths.map((runtimePath) => `# - ${runtimePath}`),
+        ...[...runtimePaths].sort().map((runtimePath) => `# - ${runtimePath}`),
       ]
     : [];
   const portableWorkflowHeader = workflowFile === 'translate-pending.yml'
