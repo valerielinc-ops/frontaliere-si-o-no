@@ -106,11 +106,31 @@ jobs:
           INSTAGRAM_LOGIN_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_LOGIN_ACCESS_TOKEN }}
         run: |
           set -euo pipefail
-          node scripts/check-social-publish-readiness.mjs | tee readiness.txt
-          ACTIVATION_REQUIRED="$(node scripts/check-social-publish-readiness.mjs --activation-required-channels)"
-          echo "activation_required=$ACTIVATION_REQUIRED" >> "$GITHUB_OUTPUT"
-          ACTION_REQUIRED="$(node scripts/check-social-publish-readiness.mjs --action-required-channels)"
-          echo "action_required=$ACTION_REQUIRED" >> "$GITHUB_OUTPUT"
+          node scripts/check-social-publish-readiness.mjs --workflow-json > readiness.json
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+          import { actionableChannels, formatVerdictTable } from './scripts/lib/social-readiness.mjs';
+
+          const readiness = JSON.parse(readFileSync('readiness.json', 'utf8'));
+          const { verdicts, readyChannels, activationRequiredChannels, actionRequiredChannels } = readiness;
+          const actionable = actionableChannels(verdicts);
+          const lines = [
+            '─── social publish readiness ───',
+            formatVerdictTable(verdicts),
+            ...verdicts.filter((verdict) => verdict.probeNote)
+              .map((verdict) => `  ↳ ${verdict.channel}: ${verdict.probeNote}`),
+            actionable.length
+              ? `\n⚠️  ${actionable.length} channel(s) need work now: ${actionable.map((v) => v.channel).join(', ')}`
+              : '\n✅ every channel is waiting on a platform-side review — nothing to do here.',
+          ];
+          writeFileSync('readiness.txt', `${lines.join('\n')}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, [
+            `ready_channels=${readyChannels.join(' ')}`,
+            `activation_required=${activationRequiredChannels.join(' ')}`,
+            `action_required=${actionRequiredChannels.join(' ')}`,
+          ].join('\n') + '\n');
+          console.log(lines.join('\n'));
+          NODE
 
       # One issue per ready channel whose own posted ledger has not yet proved
       # activation. The title's first 60 chars are stable and carry the
@@ -126,7 +146,11 @@ jobs:
         run: |
           set -euo pipefail
           for CH in $ACTIVATION_REQUIRED_CHANNELS; do
-            REASON="$(node scripts/check-social-publish-readiness.mjs "--reason=$CH")"
+            REASON="$(CHANNEL="$CH" node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const { verdicts } = JSON.parse(readFileSync("readiness.json", "utf8"));
+              process.stdout.write(verdicts.find((verdict) => verdict.channel === process.env.CHANNEL)?.reason ?? "");
+            ')"
             node scripts/lib/github-issue-creator.mjs \
               --title "$CH publishing is unblocked — activate the poster" \
               --description "$(printf '%s\n' \
@@ -154,6 +178,29 @@ jobs:
               --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           done
 
+      # Resolve the activation alert only when the channel is still ready and
+      # its own recent-post ledger no longer requires activation.
+      - name: Resolve ready-channel activation after confirmed delivery
+        if: success() && steps.probe.outputs.ready_channels != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          READY_CHANNELS: ${{ steps.probe.outputs.ready_channels }}
+          ACTIVATION_REQUIRED_CHANNELS: ${{ steps.probe.outputs.activation_required }}
+        run: |
+          set -euo pipefail
+          for CH in $READY_CHANNELS; do
+            case " $ACTIVATION_REQUIRED_CHANNELS " in
+              *" $CH "*) continue ;;
+            esac
+            node scripts/lib/github-issue-creator.mjs --resolve \
+              --title "$CH publishing is unblocked — activate the poster" \
+              --reason completed \
+              --workflow "Social Publish Readiness Watch" \
+              --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done
+
       - name: Alert on setup or identity checks that need owner action (dedup, zero-Claude)
         if: steps.probe.outputs.action_required != ''
         env:
@@ -163,7 +210,11 @@ jobs:
         run: |
           set -euo pipefail
           for CH in $ACTION_REQUIRED_CHANNELS; do
-            REASON="$(node scripts/check-social-publish-readiness.mjs "--reason=$CH")"
+            REASON="$(CHANNEL="$CH" node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const { verdicts } = JSON.parse(readFileSync("readiness.json", "utf8"));
+              process.stdout.write(verdicts.find((verdict) => verdict.channel === process.env.CHANNEL)?.reason ?? "");
+            ')"
             node scripts/lib/github-issue-creator.mjs \
               --title "$CH publishing setup requires owner action — Meta identity or credentials" \
               --description "$(printf '%s\n' \

@@ -30,6 +30,7 @@
  *   node scripts/check-social-publish-readiness.mjs            # table
  *   node scripts/check-social-publish-readiness.mjs --json     # machine-readable
  *   node scripts/check-social-publish-readiness.mjs --json --actionable-only
+ *   node scripts/check-social-publish-readiness.mjs --workflow-json # one-probe monitor snapshot
  *   node scripts/check-social-publish-readiness.mjs --ready-channels   # names, space-separated
  *   node scripts/check-social-publish-readiness.mjs --activation-required-channels
  *   node scripts/check-social-publish-readiness.mjs --action-required-channels
@@ -88,6 +89,7 @@ function activationLedgers(verdicts) {
 async function main() {
   const args = process.argv.slice(2);
   const asJson = args.includes('--json');
+  const workflowJson = args.includes('--workflow-json');
   const actionableOnly = args.includes('--actionable-only');
   const readyOnly = args.includes('--ready-channels');
   const activationRequiredOnly = args.includes('--activation-required-channels');
@@ -131,6 +133,22 @@ async function main() {
   }
   const probes = { instagram };
   const all = classifyAll({ env, probes });
+
+  if (workflowJson) {
+    const ready = all.filter((verdict) => verdict.state === READY);
+    console.log(JSON.stringify({
+      checkedAt: new Date().toISOString(),
+      verdicts: all.map((verdict) => ({
+        ...verdict,
+        probeNote: probes[verdict.channel]?.note ?? null,
+      })),
+      readyChannels: ready.map((verdict) => verdict.channel),
+      activationRequiredChannels: readyChannelsNeedingActivation(all, activationLedgers(all))
+        .map((verdict) => verdict.channel),
+      actionRequiredChannels: instagramSetupActionChannels(all).map((verdict) => verdict.channel),
+    }, null, 2));
+    return;
+  }
 
   if (activationRequiredOnly) {
     console.log(readyChannelsNeedingActivation(all, activationLedgers(all))
