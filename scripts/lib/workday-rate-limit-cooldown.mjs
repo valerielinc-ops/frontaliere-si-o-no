@@ -23,8 +23,8 @@
  *     was a terminal 429, direct and via relay) records
  *     `{ tenant, firstRateLimitedAt, lastRateLimitedAt, consecutiveRuns,
  *        nextAttemptAfter }`;
- *   - the delay doubles with the series: 6 h, 12 h, 24 h, capped at 24 h, and a
- *     `Retry-After` longer than the step is honoured (also capped at 24 h);
+ *   - the delay doubles with the series: 6 h, 12 h, 24 h, 48 h, 96 h, then
+ *     7 days, and a longer `Retry-After` is honoured up to that same cap;
  *   - until `nextAttemptAfter` the next runs do NOT contact the tenant at all:
  *     the client waits when the deadline fits its short retry budget. Otherwise
  *     it soft-exits before any request, preserving the slice and recording
@@ -33,13 +33,20 @@
  *
  * Fail-open by construction: a missing, unparseable or inconsistent record
  * means "no cooldown" (the tenant is contacted as before), and a record can
- * never block a tenant for more than 24 h after its last contact.
+ * never block a tenant for more than 7 days after its last contact.
  */
 
 const HOUR_MS = 60 * 60 * 1000;
 
 /** Backoff per consecutive rate-limited run; the last step is also the cap. */
-export const WORKDAY_COOLDOWN_STEPS_MS = Object.freeze([6 * HOUR_MS, 12 * HOUR_MS, 24 * HOUR_MS]);
+export const WORKDAY_COOLDOWN_STEPS_MS = Object.freeze([
+  6 * HOUR_MS,
+  12 * HOUR_MS,
+  24 * HOUR_MS,
+  48 * HOUR_MS,
+  96 * HOUR_MS,
+  168 * HOUR_MS,
+]);
 export const WORKDAY_COOLDOWN_CAP_MS = WORKDAY_COOLDOWN_STEPS_MS[WORKDAY_COOLDOWN_STEPS_MS.length - 1];
 
 /** The run contacted the tenant and it closed in 429: a cooldown starts or grows. */
@@ -74,7 +81,7 @@ export function workdayCooldownDelayMs(consecutiveRuns, retryAfterMs = null) {
  * Validate a record read from a summary. Returns a clean copy or `null`.
  *
  * A record whose `lastRateLimitedAt` lies in the future (beyond clock skew) is
- * rejected: it would anchor the 24 h cap far ahead and silence the tenant.
+ * rejected: it would anchor the 7-day cap far ahead and silence the tenant.
  *
  * @param {unknown} raw
  * @param {number} [nowMs]

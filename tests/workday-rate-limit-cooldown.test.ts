@@ -99,11 +99,12 @@ afterEach(() => {
 });
 
 describe('Workday cross-run cooldown (#20279)', () => {
-  it('backs off 6 h, 12 h, 24 h, caps at 24 h and honours a longer Retry-After up to the cap', () => {
-    expect([1, 2, 3, 4, 9].map((n) => workdayCooldownDelayMs(n) / HOUR)).toEqual([6, 12, 24, 24, 24]);
+  it('backs off progressively to 7 days and honours a longer Retry-After up to the cap', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 9].map((n) => workdayCooldownDelayMs(n) / HOUR))
+      .toEqual([6, 12, 24, 48, 96, 168, 168, 168]);
     expect(workdayCooldownDelayMs(1, 10 * HOUR) / HOUR).toBe(10);
     expect(workdayCooldownDelayMs(1, 2 * 60 * 1000) / HOUR).toBe(6);
-    expect(workdayCooldownDelayMs(1, 90 * HOUR)).toBe(WORKDAY_COOLDOWN_CAP_MS);
+    expect(workdayCooldownDelayMs(1, 200 * HOUR)).toBe(WORKDAY_COOLDOWN_CAP_MS);
   });
 
   it('a tenant answering 429 on the first request enters a 6 h cooldown', async () => {
@@ -142,7 +143,7 @@ describe('Workday cross-run cooldown (#20279)', () => {
     });
   });
 
-  it.each([13_000, 74_000])('waits out the final %i ms and starts the request at the 24 h deadline', async (earlyMs) => {
+  it.each([13_000, 74_000])('waits out the final %i ms and starts the request at the cooldown deadline', async (earlyMs) => {
     const first = nextWorkdayCooldownRecord(null, { tenant: TENANT, nowMs: T0, retryAfterMs: 24 * HOUR });
     const due = Date.parse(first.nextAttemptAfter);
     const next = await runOnce(first, due - earlyMs, ok);
@@ -169,19 +170,19 @@ describe('Workday cross-run cooldown (#20279)', () => {
     });
   });
 
-  it('retries after expiry and grows 12 h then 24 h, never past the cap', async () => {
+  it('retries after expiry with progressive backoff, never past the cap', async () => {
     let record: Record = null;
     let now = T0;
     const delays: number[] = [];
-    for (let i = 0; i < 4; i += 1) {
+    for (let i = 0; i < 7; i += 1) {
       const run = await runOnce(record, now, tooMany);
       expect(run.requests).toBeGreaterThan(0);
       record = run.field;
       delays.push((Date.parse(record!.nextAttemptAfter) - now) / HOUR);
       now = Date.parse(record!.nextAttemptAfter) + 1000;
     }
-    expect(delays).toEqual([6, 12, 24, 24]);
-    expect(record!.consecutiveRuns).toBe(4);
+    expect(delays).toEqual([6, 12, 24, 48, 96, 168, 168]);
+    expect(record!.consecutiveRuns).toBe(7);
     expect(record!.firstRateLimitedAt).toBe(new Date(T0).toISOString());
   });
 
@@ -208,7 +209,7 @@ describe('Workday cross-run cooldown (#20279)', () => {
       nextAttemptAfter: new Date(T0 + 400 * HOUR).toISOString(),
       outcome: 'rate-limited',
     } as Record;
-    const run = await runOnce(corrupt, T0 + 25 * HOUR, ok);
+    const run = await runOnce(corrupt, T0 + 169 * HOUR, ok);
     expect(run.error).toBeNull();
     expect(run.requests).toBe(1);
   });
