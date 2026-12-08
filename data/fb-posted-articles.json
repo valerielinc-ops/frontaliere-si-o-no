@@ -2,24 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "balerna-2025-cifre-nere-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/balerna-2025-cifre-nere-frontalieri/",
-      "ts": "2026-05-07T20:13:02.902Z",
-      "seed": true
-    },
-    {
-      "id": "nuove-regole-scambio-informazioni-ader-enti-creditori",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/nuove-regole-scambio-informazioni-ader-enti-creditori/",
-      "ts": "2026-05-07T20:21:43.520Z",
-      "seed": true
-    },
-    {
-      "id": "varese-solidale-2026-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/varese-solidale-2026-frontalieri/",
-      "ts": "2026-05-07T20:30:40.069Z",
-      "seed": true
-    },
-    {
       "id": "festa-mamma-palazzo-lombardia-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/festa-mamma-palazzo-lombardia-2026/",
       "ts": "2026-05-07T20:39:28.784Z",
@@ -6693,6 +6675,57 @@
       "url": "https://frontaliereticino.ch/articoli-svizzera/basilea-voto-dati-cantone/",
       "ts": "2026-12-07T23:02:37.781Z",
       "fbPostId": "951226518080080_122133456915272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
+    },
+    {
+      "id": "turgovia-voto-soglie-federali",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/turgovia-voto-soglie-federali/",
+      "ts": "2026-12-08T08:21:14.281Z",
+      "fbPostId": "951226518080080_122133481593272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di valutare il tema.",
+      "copyCta": "Approfondisci il lavoro da remoto."
+    },
+    {
+      "id": "voto-diretto-svizzera-guida",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/voto-diretto-svizzera-guida/",
+      "ts": "2026-12-08T08:21:20.632Z",
+      "fbPostId": "951226518080080_122133481635272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
+    },
+    {
+      "id": "salario-minimo-argovia-cantone",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/salario-minimo-argovia-cantone/",
+      "ts": "2026-12-08T08:21:26.748Z",
+      "fbPostId": "951226518080080_122133481659272498",
       "copyMode": "codex",
       "copySlot": "article",
       "copyPromptVersion": "frontaliere-social-copy-v5",
