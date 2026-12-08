@@ -2,18 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "festa-mamma-palazzo-lombardia-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/festa-mamma-palazzo-lombardia-2026/",
-      "ts": "2026-05-07T20:39:28.784Z",
-      "seed": true
-    },
-    {
-      "id": "casse-malati-frontalieri-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/casse-malati-frontalieri-ticino/",
-      "ts": "2026-05-07T20:44:36.695Z",
-      "seed": true
-    },
-    {
       "id": "artekrea-open-days-varese-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/artekrea-open-days-varese-2026/",
       "ts": "2026-05-07T20:52:48.950Z",
@@ -6737,6 +6725,40 @@
       "copyAngleIntent": "both",
       "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
       "copyCta": "Consulta il riferimento sulla mobilità."
+    },
+    {
+      "id": "lpp-second-pillar-ages",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/lpp-second-pillar-ages/",
+      "ts": "2026-12-08T20:37:39.843Z",
+      "fbPostId": "951226518080080_122133522603272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
+    },
+    {
+      "id": "madesimo-grigioni-regole",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/madesimo-grigioni-regole/",
+      "ts": "2026-12-08T20:37:44.991Z",
+      "fbPostId": "951226518080080_122133522633272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di valutare il tema.",
+      "copyCta": "Approfondisci il lavoro da remoto."
     }
   ]
 }
