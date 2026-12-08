@@ -5383,23 +5383,24 @@
     "slugByLocale": {
       "it": "chauffeur-cat-ce-m-f-d-z-planzer-seewen",
       "en": "chauffeur-kat-ce-m-w-d-planzer-seewen",
-      "de": "chauffeur-kat-ce-m-w-d-planzer-seewen",
+      "de": "chauffeur-kat-ce-m-w-d-planzer-seewen-6eafd8bf",
       "fr": "chauffeur-cat-ce-h-f-d-z-planzer-seewen"
     },
     "sector": "Trasporti / Logistica",
     "expiredAt": "2026-11-13T21:20:57.543Z",
-    "previousSlugs": [
-      "chauffeur-kat-ce-m-w-d-planzer-seewen"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "chauffeur-kat-ce-m-w-d-planzer-seewen"
+        "chauffeur-kat-ce-m-w-d-planzer-seewen-6eafd8bf"
       ],
       "fr": [
         "chauffeur-kat-ce-m-w-d-planzer-seewen"
       ],
       "en": [
-        "chauffeur-cat-ce-m-f-d-z-planzer-seewen"
+        "chauffeur-cat-ce-m-f-d-z-planzer-seewen",
+        "chauffeur-kat-ce-m-w-d-planzer-seewen"
+      ],
+      "de": [
+        "chauffeur-kat-ce-m-w-d-planzer-seewen-6eafd8bf"
       ]
     },
     "postalCode": "4206",
@@ -5425,13 +5426,16 @@
     "canton": "SO",
     "previousSlugCantonByLocale": {
       "it": {
-        "chauffeur-kat-ce-m-w-d-planzer-seewen": "SO"
+        "chauffeur-kat-ce-m-w-d-planzer-seewen-6eafd8bf": "SO"
       },
       "fr": {
         "chauffeur-kat-ce-m-w-d-planzer-seewen": "SO"
       },
       "en": {
         "chauffeur-cat-ce-m-f-d-z-planzer-seewen": "SO"
+      },
+      "de": {
+        "chauffeur-kat-ce-m-w-d-planzer-seewen-6eafd8bf": "SO"
       }
     }
   },
@@ -5457,16 +5461,14 @@
     "slugByLocale": {
       "it": "consegna-del-pacchetto-m-f-d-planzer-bern",
       "en": "package-delivery-m-f-d-planzer-bern",
-      "de": "paketzusteller-m-w-d-planzer-bern",
+      "de": "paketzusteller-m-w-d-planzer-bern-87a04f96",
       "fr": "livraison-de-colis-h-f-d-planzer-bern"
     },
     "sector": "Trasporti / Logistica",
     "expiredAt": "2026-11-12T21:27:23.053Z",
-    "previousSlugs": [
-      "paketzusteller-m-w-d-planzer-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "paketzusteller-m-w-d-planzer-bern-87a04f96",
         "paketzusteller-m-w-d-planzer-bern"
       ],
       "en": [
@@ -5474,6 +5476,9 @@
       ],
       "fr": [
         "paketzusteller-m-w-d-planzer-bern"
+      ],
+      "de": [
+        "paketzusteller-m-w-d-planzer-bern-87a04f96"
       ]
     },
     "postalCode": "3004",
@@ -5496,15 +5501,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "paketzusteller-m-w-d-planzer-bern": "BE"
+        "paketzusteller-m-w-d-planzer-bern-87a04f96": "BE"
       },
       "en": {
         "paketzusteller-m-w-d-planzer-bern": "BE"
       },
       "fr": {
         "paketzusteller-m-w-d-planzer-bern": "BE"
+      },
+      "de": {
+        "paketzusteller-m-w-d-planzer-bern-87a04f96": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "paketzusteller-m-w-d-planzer-bern"
+    ]
   },
   {
     "slug": "it-software-engineer-backend-wms-m-w-d-planzer-dietikon-7743197b",
@@ -5558,6 +5569,9 @@
       ],
       "fr": [
         "it-software-engineer-backend-wms-m-w-d-planzer-dietikon"
+      ],
+      "it": [
+        "it-software-engineer-backend-wms-m-w-d-planzer-dietikon-7743197b"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5631,6 +5645,9 @@
       ],
       "fr": [
         "it-software-engineer-frontend-wms-m-w-d-planzer-dietikon"
+      ],
+      "it": [
+        "it-software-engineer-frontend-wms-m-w-d-planzer-dietikon-0ee17c98"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5680,7 +5697,8 @@
     "previousSlugsByLocale": {
       "it": [
         "chauffeur-kat-be-m-w-d-planzer-basel-flughafen-697948ec",
-        "chauffeur-cat-be-h-f-d-planzer-basel-flughafen"
+        "chauffeur-cat-be-h-f-d-planzer-basel-flughafen",
+        "chauffeur-cat-be-m-f-d-planzer-basel-flughafen-a71ec76c"
       ],
       "en": [
         "chauffeur-kat-be-m-w-d-planzer-basel-flughafen-697948ec",
@@ -5691,6 +5709,7 @@
       "fr": [
         "chauffeur-kat-be-m-w-d-planzer-basel-flughafen-697948ec",
         "chauffeur-cat-be-m-f-d-planzer-basel-flughafen",
+        "chauffeur-cat-be-h-f-d-planzer-basel-flughafen-24a91b97",
         "chauffeur-cat-be-h-f-d-planzer-basel-flughafen"
       ],
       "de": [
@@ -5916,11 +5935,13 @@
       "en": [
         "sachbearbeiter-wareneingang-m-w-d-planzer-villmergen-d82c61ee",
         "agent-en-reception-des-marchandises-h-f-d-planzer-villmergen",
+        "agent-in-receipt-of-goods-m-f-d-planzer-villmergen-eebfe9d3",
         "agent-in-receipt-of-goods-m-f-d-planzer-villmergen"
       ],
       "fr": [
         "sachbearbeiter-wareneingang-m-w-d-planzer-villmergen-d82c61ee",
         "agent-in-receipt-of-goods-m-f-d-planzer-villmergen",
+        "agent-en-reception-des-marchandises-h-f-d-planzer-villmergen-cd57496c",
         "agent-en-reception-des-marchandises-h-f-d-planzer-villmergen"
       ],
       "de": [
@@ -19050,6 +19071,9 @@
       "fr": [
         "sachbearbeiter-disposition-paket-m-w-d-planzer-bern-bbf5cff9",
         "sachbearbeiter-disposition-paket-m-w-d-planzer-bern"
+      ],
+      "de": [
+        "sachbearbeiter-disposition-paket-m-w-d-planzer-bern-bbf5cff9"
       ]
     },
     "postalCode": "3008",

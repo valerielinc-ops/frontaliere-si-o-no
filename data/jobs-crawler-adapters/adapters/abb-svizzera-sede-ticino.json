@@ -11,9 +11,11 @@
   ],
   "seedUrls": [
     "https://careers.abb/global/en/job/ABB1GLOBALJR00017046EXTERNALENGLOBAL/Sales-Specialist---French-speaking--80-100",
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00025145EXTERNALENGLOBAL/SAP-Autorization---User-Access-Manager-f-m-d--80-100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00026201EXTERNALENGLOBAL/Internship-in-Domain-Adaptation-for-Time-Series-Using-Deep-Learning--80-100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00031842EXTERNALENGLOBAL/Global-Division-Service-Care---Automation-Manager",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00036947EXTERNALENGLOBAL/R-D--Senior--Scientist---Medium-Voltage-High-Power-Magnetics",
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00041259EXTERNALENGLOBAL/Head-of-Innovation",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00043279EXTERNALENGLOBAL/Associate-Mechanical-Designer--f-m-d--80-100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00045269EXTERNALENGLOBAL/R-D-Senior-Hardware-Engineer--80---100----f-m-d",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00046744EXTERNALENGLOBAL/R-D-Engineer--f-m-d--80-100-_JR00046744-1",
@@ -49,18 +51,26 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054327EXTERNALENGLOBAL/Quality-Control-Technician-f-m-d--80-100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054668EXTERNALENGLOBAL/Procurement-Specialist-Electro-mechanical-components--80-100--_JR00054668-1",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054674EXTERNALENGLOBAL/Internship-in-Mechanical-Engineering-R-D-f-m-d--80-100",
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054718EXTERNALENGLOBAL/Product-Marketing-Chapter-Leader",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054787EXTERNALENGLOBAL/Finance-Data-Scientist-Specialist",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054884EXTERNALENGLOBAL/Global-Controller-Business-Line-Analytical",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054978EXTERNALENGLOBAL/Theoretical-Physicist---Applied-Mathematician---60---100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055163EXTERNALENGLOBAL/SCM-Manager-Traction-Switzerland",
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00055170EXTERNALENGLOBAL/Head-of-Integration--flexible-location-_JR00055170-2"
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00055170EXTERNALENGLOBAL/Head-of-Integration--flexible-location-_JR00055170-2",
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00055389EXTERNALENGLOBAL/Internship-in-Materials-for-Additive-Manufacturing-f-m-d--80-100"
   ],
   "notes": "Dedicated ABB crawler seeds from the careers.abb Phenom refineSearch API (country=Switzerland, CH-wide / all cantons), then resolves canonical careers.abb job detail URLs.",
-  "updatedAt": "2026-12-07T21:17:15.582Z",
+  "updatedAt": "2026-12-08T21:23:16.205Z",
   "seedMetaByUrl": {
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054884EXTERNALENGLOBAL/Global-Controller-Business-Line-Analytical": {
       "location": "Mannheim, Baden-Wurttemberg, Germany",
+      "canton": "AG",
+      "country": "CH",
+      "company": "ABB Svizzera (sede Ticino)",
+      "companyDomain": "abb.ch",
+      "contract": "Full-time"
+    },
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00041259EXTERNALENGLOBAL/Head-of-Innovation": {
+      "location": "Untersiggenthal, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
       "company": "ABB Svizzera (sede Ticino)",
@@ -347,14 +357,6 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054718EXTERNALENGLOBAL/Product-Marketing-Chapter-Leader": {
-      "location": "Quartino, Ticino, Switzerland",
-      "canton": "TI",
-      "country": "CH",
-      "company": "ABB Svizzera (sede Ticino)",
-      "companyDomain": "abb.ch",
-      "contract": "Full-time"
-    },
     "https://careers.abb/global/en/job/ABB1GLOBALJR00053873EXTERNALENGLOBAL/Process-Quality-Specialist--80-100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
@@ -413,6 +415,22 @@
     },
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055163EXTERNALENGLOBAL/SCM-Manager-Traction-Switzerland": {
       "location": "Untersiggenthal, Aargau, Switzerland",
+      "canton": "AG",
+      "country": "CH",
+      "company": "ABB Svizzera (sede Ticino)",
+      "companyDomain": "abb.ch",
+      "contract": "Full-time"
+    },
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00025145EXTERNALENGLOBAL/SAP-Autorization---User-Access-Manager-f-m-d--80-100": {
+      "location": "Baden-Daettwil, Aargau, Switzerland",
+      "canton": "AG",
+      "country": "CH",
+      "company": "ABB Svizzera (sede Ticino)",
+      "companyDomain": "abb.ch",
+      "contract": "Full-time"
+    },
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00055389EXTERNALENGLOBAL/Internship-in-Materials-for-Additive-Manufacturing-f-m-d--80-100": {
+      "location": "Baden-Daettwil, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
       "company": "ABB Svizzera (sede Ticino)",

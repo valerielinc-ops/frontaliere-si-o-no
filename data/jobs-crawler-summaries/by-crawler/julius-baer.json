@@ -1,7 +1,7 @@
 {
   "key": "julius-baer",
   "label": "Julius Baer",
-  "generatedAt": "2026-12-07T21:17:55.695Z",
+  "generatedAt": "2026-12-08T21:21:57.947Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://juliusbaer.wd3.myworkdayjobs.com/wday/cxs/juliusbaer/External",
     "firstRateLimitedAt": "2026-11-27T21:23:02.326Z",
-    "lastRateLimitedAt": "2026-12-07T21:17:55.700Z",
-    "consecutiveRuns": 8,
-    "nextAttemptAfter": "2026-12-08T21:17:55.700Z",
+    "lastRateLimitedAt": "2026-12-08T21:21:57.968Z",
+    "consecutiveRuns": 9,
+    "nextAttemptAfter": "2026-12-15T21:21:57.968Z",
     "outcome": "rate-limited"
   }
 }

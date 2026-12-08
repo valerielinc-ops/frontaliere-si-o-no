@@ -1,7 +1,7 @@
 {
   "crawlerKey": "modellstation-somosa",
-  "assembledAt": "2026-12-07T21:18:06.585Z",
-  "runId": "47919165215",
+  "assembledAt": "2026-12-08T21:19:05.955Z",
+  "runId": "48161487688",
   "jobs": [
     {
       "id": "modellstation-somosa-d93e007bb54a",
@@ -34,7 +34,7 @@
       "url": "https://www.somosa.ch/offene-stellen-detail/fachperson-medienwerkstatt-80",
       "source": "Modellstation SOMOSA Dedicated Parser (Contao)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:18:02.751Z",
+      "crawledAt": "2026-12-08T21:18:55.667Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:18:02.751Z",
+      "validThrough": "2027-01-20T21:18:55.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.somosa.ch/offene-stellen-detail/sozialpaedagogen-sozialpaedagoginnen-wg-a-80",
       "source": "Modellstation SOMOSA Dedicated Parser (Contao)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:18:02.195Z",
+      "crawledAt": "2026-12-08T21:18:55.189Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:18:02.195Z",
+      "validThrough": "2027-01-25T21:18:55.189Z",
       "validThroughSource": "last-observed-window"
     }
   ]
