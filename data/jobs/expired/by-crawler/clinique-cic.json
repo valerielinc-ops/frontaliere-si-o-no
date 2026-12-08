@@ -306,18 +306,25 @@
     "expiredAt": "2026-09-17T14:24:17.067Z",
     "previousSlugs": [
       "infirmier-ere-clinique-cic-clarens-clarens",
-      "infirmier-ere-clinique-cic-clarens"
+      "infirmier-ere-clinique-cic-clarens",
+      "infirmier-ere-clinique-cic-clarens-2"
     ],
     "previousSlugsByLocale": {
       "it": [
         "infirmier-ere-clinique-cic-clarens-dda93841",
-        "infirmier-ere-clinique-cic-clarens"
+        "infirmier-ere-clinique-cic-clarens",
+        "infirmier-ere-clinique-cic-clarens-2"
       ],
       "en": [
-        "infirmier-ere-clinique-cic-clarens"
+        "infirmier-ere-clinique-cic-clarens",
+        "infirmier-ere-clinique-cic-clarens-2"
       ],
       "de": [
         "infirmier-ere-clinique-cic-clarens-clarens",
+        "infirmier-ere-clinique-cic-clarens",
+        "infirmier-ere-clinique-cic-clarens-2"
+      ],
+      "fr": [
         "infirmier-ere-clinique-cic-clarens"
       ]
     },
@@ -349,7 +356,21 @@
         "firstSeenAt": "2026-08-18T10:27:23.677Z",
         "title": "Infirmier·ère"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "infirmier-ere-clinique-cic-clarens-2": "VD"
+      },
+      "en": {
+        "infirmier-ere-clinique-cic-clarens-2": "VD"
+      },
+      "de": {
+        "infirmier-ere-clinique-cic-clarens-2": "VD"
+      },
+      "fr": {
+        "infirmier-ere-clinique-cic-clarens": "VD"
+      }
+    }
   },
   {
     "slug": "assistente-tecnico-in-sterilizzazione-livello-2-clinique-cic-saxon-saxon",

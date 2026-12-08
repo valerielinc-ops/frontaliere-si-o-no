@@ -1,14 +1,11 @@
 {
-  "detailCandidates": 28,
-  "detailGone": 28,
-  "detailRejected": 0,
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-07T21:16:39.404Z",
-  "total": 0,
+  "generatedAt": "2026-12-08T21:16:17.863Z",
+  "total": 1,
   "discovered": 28,
-  "parsed": 0,
-  "lastFetchOutcome": "selector_miss",
+  "parsed": 1,
+  "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "schweizerhof-flims",
     "seedUrls": [
@@ -20,6 +17,18 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/?l=de"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/5642"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/18877"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/19090"
       },
       {
         "status": 200,
@@ -47,10 +56,6 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/19090"
-      },
-      {
-        "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/20185"
       },
       {
@@ -64,10 +69,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/7296"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/5642"
       },
       {
         "status": 200,
@@ -128,31 +129,82 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/20008"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/5699"
       }
     ],
     "listingTerminalStatus": 200,
     "listingCompletion": "complete",
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "[prospector:schweizerhof-flims] detail snapshot incompleto: 28/28 detail page(s) dropped (100% > 15%); refusing partial publication"
+    "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "source-extraction-failed",
-  "written": 0,
-  "newCount": 0,
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "newJobs": [],
+  "durationMs": 33944,
+  "avgDurationMs": 33944,
+  "durationHistory": [
+    33944
+  ],
+  "newJobs": [
+    {
+      "id": "schweizerhof-flims-f2f02441a96d",
+      "slug": "housekeeping-collaboratore-trice-m-w-d-schweizerhof-flims",
+      "company": "Schweizerhof",
+      "companyKey": "schweizerhof-flims",
+      "companyDomain": "romantikhotels.hcm4all.de",
+      "title": "Housekeeping-Mitarbeiter/in (m/w/d)",
+      "location": "Flims, Graubünden",
+      "canton": "GR",
+      "url": "https://romantikhotels.hcm4all.de/list/18877",
+      "source": "Schweizerhof Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:16:04.390Z",
+      "addressLocality": "Flims",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7017",
+      "streetAddress": "Rudi Dadens 1",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-20",
+      "postedDate": "2026-08-20",
+      "postingDateSource": "reported",
+      "applyUrl": "https://romantikhotels.hcm4all.de/list/18877",
+      "needsRetranslation": true,
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-07T21:16:04.390Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-29T21:15:02.870Z",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 19,
+        "completeness": 25
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
