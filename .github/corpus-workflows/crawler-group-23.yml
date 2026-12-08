@@ -15,6 +15,7 @@
 # - scripts/lib/crawler-slice-integrity.mjs
 # - scripts/lib/detail-failure-reuse-policy.mjs
 # - scripts/lib/global-data-pipeline-lease.mjs
+# - scripts/lib/is-invoked-directly.mjs
 # - scripts/lib/job-identity.mjs
 # - scripts/lib/job-match-key.mjs
 # - scripts/lib/job-url-key.mjs
@@ -26,6 +27,7 @@
 # - scripts/lib/source-relay-fetch.mjs
 # - scripts/lib/stable-stringify.mjs
 # - scripts/lib/target-swiss-locations.mjs
+# - scripts/lib/transient-fetch.mjs
 name: Crawler Group 23 (sparse cross-repo execution)
 run-name: crawler-generation-${{ inputs.generation_token || format('{0}-{1}', github.run_id, github.run_attempt) }}-group-23
 on:
@@ -526,6 +528,7 @@ jobs:
       - name: Wait for jobs source relay admission (capri-holdings)
         id: source_relay_admission
         if: steps.crawler_group_setup.outcome == 'success'
+        continue-on-error: true
         timeout-minutes: 3
         env:
           JOBS_SOURCE_RELAY_URL: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
@@ -2367,7 +2370,7 @@ jobs:
           printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch capri-holdings
         id: crawler-launch-capri-holdings
-        if: always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'
+        if: always() && steps.crawler_group_setup.outcome == 'success'
         continue-on-error: true
         env:
           SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-capri-holdings.txt

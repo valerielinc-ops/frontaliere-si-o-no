@@ -303,6 +303,7 @@ jobs:
       - name: Wait for jobs source relay admission (swiss-life, nvidia-zurich, lindt-spruengli)
         id: source_relay_admission
         if: steps.crawler_group_setup.outcome == 'success'
+        continue-on-error: true
         timeout-minutes: 3
         env:
           JOBS_SOURCE_RELAY_URL: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
@@ -1051,7 +1052,7 @@ jobs:
           printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch swiss-life
         id: crawler-launch-swiss-life
-        if: always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'
+        if: always() && steps.crawler_group_setup.outcome == 'success'
         continue-on-error: true
         env:
           SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-swiss-life.txt
@@ -2221,7 +2222,7 @@ jobs:
           printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch nvidia-zurich
         id: crawler-launch-nvidia-zurich
-        if: always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'
+        if: always() && steps.crawler_group_setup.outcome == 'success'
         continue-on-error: true
         env:
           SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-nvidia-zurich.txt
@@ -3176,7 +3177,7 @@ jobs:
           printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch lindt-spruengli
         id: crawler-launch-lindt-spruengli
-        if: always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'
+        if: always() && steps.crawler_group_setup.outcome == 'success'
         continue-on-error: true
         env:
           SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-lindt-spruengli.txt

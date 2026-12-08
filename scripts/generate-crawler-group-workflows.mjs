@@ -419,12 +419,13 @@ export function sourceRelayAuthStep(relaySlugs) {
   };
 }
 
-/** Fail the relay-bearing members closed until the pinned shadow run is admitted. */
-export function sourceRelayAdmissionStep(relaySlugs) {
+/** Fail required-relay groups closed; optional Workday-only groups keep direct crawl available. */
+export function sourceRelayAdmissionStep(relaySlugs, { hasRequiredRelay = true } = {}) {
   return {
     name: `Wait for jobs source relay admission (${relaySlugs.join(', ')})`,
     id: SOURCE_RELAY_ADMISSION_STEP_ID,
     if: "steps.crawler_group_setup.outcome == 'success'",
+    ...(hasRequiredRelay ? {} : { 'continue-on-error': true }),
     'timeout-minutes': 3,
     env: {
       JOBS_SOURCE_RELAY_URL: SOURCE_RELAY_URL,
@@ -2637,8 +2638,9 @@ function buildGroupWorkflowObject(
   // buildCrawlerLaunchShellBody), so the one-hour token is used fresh.
   const relayMembers = sourceRelayMembers(group.members);
   if (relayMembers.length > 0) {
+    const hasRequiredRelay = group.members.some((crawler) => SOURCE_RELAY_CRAWLER_SLUGS.includes(crawler.slug));
     steps.push(sourceRelayAuthStep(relayMembers.map((crawler) => crawler.slug)));
-    steps.push(sourceRelayAdmissionStep(relayMembers.map((crawler) => crawler.slug)));
+    steps.push(sourceRelayAdmissionStep(relayMembers.map((crawler) => crawler.slug), { hasRequiredRelay }));
   }
 
   for (const crawler of group.members) {
@@ -2651,7 +2653,7 @@ function buildGroupWorkflowObject(
       // `always()` prevents one failed launch step from skipping every later
       // launch. The setup sentinel keeps a genuine group bootstrap failure
       // from turning into N copies of the same crawler error.
-      if: SOURCE_RELAY_SLUG_SET.has(crawler.slug)
+      if: SOURCE_RELAY_CRAWLER_SLUGS.includes(crawler.slug)
         ? `always() && steps.crawler_group_setup.outcome == 'success' && steps.${SOURCE_RELAY_ADMISSION_STEP_ID}.outcome == 'success'`
         : "always() && steps.crawler_group_setup.outcome == 'success'",
       'continue-on-error': true,

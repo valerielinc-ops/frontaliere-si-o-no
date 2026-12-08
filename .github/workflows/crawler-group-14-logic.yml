@@ -3252,7 +3252,7 @@ jobs:
           printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch abbott
         id: crawler-launch-abbott
-        if: always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'
+        if: always() && steps.crawler_group_setup.outcome == 'success'
         continue-on-error: true
         env:
           SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-abbott.txt

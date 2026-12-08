@@ -1992,8 +1992,7 @@ describe('#6380 — one atomic commit per crawler group', () => {
       expect(results).toHaveLength(launchers.length);
       for (const step of launchers) {
         const slug = step.id.replace(/^crawler-launch-/u, '');
-        const requiresRelayAdmission = SOURCE_RELAY_CRAWLER_SLUGS.includes(slug)
-          || WORKDAY_RELAY_CRAWLER_SLUGS.includes(slug);
+        const requiresRelayAdmission = SOURCE_RELAY_CRAWLER_SLUGS.includes(slug);
         expect(step.if).toBe(requiresRelayAdmission
           ? "always() && steps.crawler_group_setup.outcome == 'success' && steps.source_relay_admission.outcome == 'success'"
           : "always() && steps.crawler_group_setup.outcome == 'success'");
@@ -2654,22 +2653,26 @@ describe('cross-repo crawler execution artifacts', () => {
     }
   }, CROSS_REPO_GENERATION_TIMEOUT);
 
-  it('hash-binda la closure import reale del finalizer in ogni artifact di gruppo', () => {
+  it('hash-binda la closure runtime degli entrypoint di gruppo e del client relay', () => {
     const { contract, outDir } = generateArtifacts();
-    const importClosure = collectRelativeImportClosure(repoRoot, 'scripts/crawler-group-generation-finalizer.mjs');
+    const runtimeRoots = [
+      'scripts/crawler-group-generation-finalizer.mjs',
+      // Executed as a Node command by the group workflow.
+      'scripts/lib/source-relay-admission.mjs',
+      // Imported by relay-enabled crawler scripts.
+      'scripts/lib/source-relay-fetch.mjs',
+      // Invoked by git-commit-data.sh; its full import closure is hash-bound.
+      'scripts/lib/global-data-pipeline-lease.mjs',
+    ];
+    const importClosure = [...new Set(runtimeRoots.flatMap((runtimeRoot) =>
+      collectRelativeImportClosure(repoRoot, runtimeRoot)))];
     // Only code is hash-bound. A data file reached by a static JSON import
     // (data/canton-municipalities.json through target-swiss-locations, since
     // #10145) is materialized by the `/*` bucket checkout instead: it must not
-    // fall in an excluded bucket, or the finalizer dies with ERR_MODULE_NOT_FOUND.
+    // fall in an excluded bucket, or its runtime entrypoint dies with ERR_MODULE_NOT_FOUND.
     const isHashBoundRuntimePath = (runtimePath: string) =>
       runtimePath.startsWith('scripts/') || runtimePath === 'functions/src/githubApiHeaders.js';
-    const expectedClosure = [
-      ...importClosure.filter(isHashBoundRuntimePath),
-      // The generated workflow also executes git-commit-data.sh, whose
-      // cross-repository serialization helper is a deliberate runtime path
-      // even though it is not imported by the finalizer.
-      'scripts/lib/global-data-pipeline-lease.mjs',
-    ].sort();
+    const expectedClosure = importClosure.filter(isHashBoundRuntimePath).sort();
     expect(expectedClosure).not.toContain('scripts/ci/crawler-generation-roster.json');
     const excludedFromCheckout = crossRepoCrawlerSparsePatterns()
       .filter((pattern) => pattern.startsWith('!/'))
@@ -2677,7 +2680,7 @@ describe('cross-repo crawler execution artifacts', () => {
     for (const dataPath of importClosure.filter((runtimePath) => !isHashBoundRuntimePath(runtimePath))) {
       const excluded = excludedFromCheckout.some((prefix) =>
         dataPath === prefix || (prefix.endsWith('/') && dataPath.startsWith(prefix)));
-      expect(excluded, `${dataPath} is imported by the finalizer but excluded from the crawler checkout`).toBe(false);
+      expect(excluded, `${dataPath} is required by a workflow runtime entrypoint but excluded from the crawler checkout`).toBe(false);
     }
 
     for (const artifact of contract.artifacts.filter((entry: any) => /^crawler-group-/.test(entry.file))) {
