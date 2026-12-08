@@ -1,7 +1,7 @@
 {
   "key": "benu",
   "label": "benu",
-  "generatedAt": "2026-12-07T21:23:06.913Z",
+  "generatedAt": "2026-12-08T21:23:26.851Z",
   "total": 9,
   "discovered": 10,
   "parsed": 9,
@@ -74,19 +74,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 16349,
-  "avgDurationMs": 16349,
+  "durationMs": 69918,
+  "avgDurationMs": 69918,
   "durationHistory": [
-    16349
+    69918
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "benu-fdc207c6f9c4",
-      "slug": "pharma-assistent-in-w-m-100-benu-zurich-altstetten-zurich-zurich-benu-ch",
+      "slug": "assistente-farmaceutico-m-f-100-benu-zurich-altstetten-benu-zurich",
       "company": "benu",
       "companyKey": "benu",
       "companyDomain": "job.benu.ch",
@@ -96,7 +97,7 @@
       "url": "https://job.benu.ch/de/jobs/8847986-pharma-assistent-in-w-m-100-benu-zurich-altstetten",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.511Z",
+      "crawledAt": "2026-12-08T21:22:07.098Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -114,24 +115,22 @@
       "postedDate": "2026-12-07T11:23:38+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://job.benu.ch/de/jobs/8847986-pharma-assistent-in-w-m-100-benu-zurich-altstetten",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-07T21:22:48.511Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:22:48.511Z",
+      "validThrough": "2027-03-07T21:22:07.098Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:22:48.511Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -146,7 +145,7 @@
       "url": "https://job.benu.ch/de/jobs/8505815-pharma-assistent-springer-w-m-60-80-benu-deutschschweiz",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.527Z",
+      "crawledAt": "2026-12-08T21:22:07.110Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -169,7 +168,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:22:48.527Z",
+      "validThrough": "2027-01-07T21:22:07.110Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -191,7 +190,7 @@
       "url": "https://job.benu.ch/de/jobs/8673824-pharma-assistent-w-m-60-benu-schwerzenbach",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.526Z",
+      "crawledAt": "2026-12-08T21:22:07.109Z",
       "addressLocality": "Schwerzenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -214,7 +213,7 @@
       "salaryMax": 66900,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:22:48.526Z",
+      "validThrough": "2027-02-03T21:22:07.109Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -236,7 +235,7 @@
       "url": "https://job.benu.ch/de/jobs/8780750-network-specialist-engineer-workplace-infrastructure-80-100-w-m-d",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.525Z",
+      "crawledAt": "2026-12-08T21:22:07.108Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -260,7 +259,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:22:48.525Z",
+      "validThrough": "2027-02-21T21:22:07.108Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -282,7 +281,7 @@
       "url": "https://job.benu.ch/de/jobs/8786501-verantwortlicher-apotheker-w-m-80-100-benu-rotkreuz-arkadenhof",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.521Z",
+      "crawledAt": "2026-12-08T21:22:07.106Z",
       "addressLocality": "Risch",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -305,7 +304,7 @@
       "postalCode": "6343",
       "streetAddress": "Risch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:22:48.521Z",
+      "validThrough": "2027-02-22T21:22:07.106Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -327,7 +326,7 @@
       "url": "https://job.benu.ch/de/jobs/8794703-space-planning-manager-w-m-d-mutterschaftsvertretung",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.519Z",
+      "crawledAt": "2026-12-08T21:22:07.104Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -350,7 +349,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:22:48.519Z",
+      "validThrough": "2027-02-23T21:22:07.104Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -372,7 +371,7 @@
       "url": "https://job.benu.ch/de/jobs/8829007-pharma-assistent-w-m-80-100-benu-murten",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.517Z",
+      "crawledAt": "2026-12-08T21:22:07.102Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -395,7 +394,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:22:48.517Z",
+      "validThrough": "2027-03-02T21:22:07.102Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -417,7 +416,7 @@
       "url": "https://job.benu.ch/de/jobs/8842632-category-manager-services-80-100-w-m",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.516Z",
+      "crawledAt": "2026-12-08T21:22:07.100Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -440,7 +439,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:22:48.516Z",
+      "validThrough": "2027-03-04T21:22:07.100Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -462,7 +461,7 @@
       "url": "https://job.benu.ch/de/jobs/7487075-sachbearbeiter-in-kreditoren-w-m-80",
       "source": "benu Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:48.503Z",
+      "crawledAt": "2026-12-08T21:22:07.093Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -485,7 +484,7 @@
       "salaryMax": 83200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:22:48.503Z",
+      "validThrough": "2027-01-07T21:22:07.093Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -496,5 +495,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
