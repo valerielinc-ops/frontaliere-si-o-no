@@ -132,7 +132,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Berechnen Sie die Steuergutschrift zur Vermeidung der Schweiz-Italien-Doppelbesteuerung und verstehen Sie die Entlastung für Ihre Steuererklärung.',
     },
     withholdingRates: {
-      title: 'Offizielle Quellensteuertabellen Tessin 2026',
+      title: 'Quellensteuer Tessin 2026',
       description: 'Öffnen Sie die offiziellen PDFs 2026 für die Tessiner Tabellen A, B, C und H. Gehalts- und Tarifbeispiele auf dieser Seite sind Schätzungen.',
     },
     newFrontierTaxSim: {
