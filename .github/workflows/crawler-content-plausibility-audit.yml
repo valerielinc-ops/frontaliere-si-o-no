@@ -217,12 +217,12 @@ jobs:
 
             Il tuo compito e' confermare o scartare i candidati, NON ri-scansionare il corpus.
 
-            **Input.** `job-content-shortlist.json` nella working directory. Campi per finding: `crawlerKey`, `jobId`, `title`, `url`, `codes`, `why`, `titleDescriptionOverlap`, `descriptionHead`. In cima: `crawlerVerdicts` con `level` (`crawler` = il crawler intero sembra puntare a una pagina che non e' una lista di lavori; `job` = record singoli dentro un crawler sano).
+            **Input.** `job-content-shortlist.json` nella working directory. I finding di record singoli hanno `crawlerKey`, `jobId`, `title`, `url`, `codes`, `why`, `titleDescriptionOverlap`, `descriptionHead`. Il verdetto aggregato `no-job-signal` non appartiene a un singolo annuncio: ha `sampledJobs`, una lista di `{jobId, slug, title, url, descriptionHead}` appaiati per record, senza un `title` o `url` singolare. In cima: `crawlerVerdicts` con `level` (`crawler` = il crawler intero sembra puntare a una pagina che non e' una lista di lavori; `job` = record singoli dentro un crawler sano).
 
             **Come verificare ogni candidato:**
-            1. Leggi il `title` e la `url`. **La `url` e' l'oracolo piu' forte**: se lo slug dell'URL descrive un lavoro vero ("...Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ...") ma il `title` e' altro, il parser sta prendendo il titolo dal posto sbagliato — difetto REALE e confermato.
+            1. Per un finding singolo, leggi il `title` e la `url` insieme. **La `url` e' l'oracolo piu' forte**: se lo slug dell'URL descrive un lavoro vero ("...Lehrstelle-als-Anlagen-und-Apparatebauerin-EFZ...") ma il `title` e' altro, il parser sta prendendo il titolo dal posto sbagliato — difetto REALE e confermato.
             2. `titleDescriptionOverlap` e' una CORROBORAZIONE, non una prova: vale 1.00 anche su `hotel-international`, dove titolo e descrizione sono sbagliati entrambi in modo coerente. Non scartare un candidato solo perche' l'overlap e' alto.
-            3. Per un verdetto `no-job-signal` guarda i titoli campionati: se sono lavori veri ma laconici → FALSO POSITIVO, scarta e dillo nel log.
+            3. Per un verdetto `no-job-signal`, verifica ogni coppia `title`/`url` in `sampledJobs` senza incrociare campioni diversi e applica a ciascuna la stessa regola dell'oracolo URL del punto 1. Se titolo e URL descrivono annunci veri coerenti ma laconici → FALSO POSITIVO, scarta e dillo nel log; se l'URL identifica un annuncio diverso dal titolo, e' un difetto reale del record; se URL e contenuti mostrano pagine non-job, il sospetto sul crawler resta valido.
             4. Se serve contesto: `node scripts/audit-job-content-plausibility.mjs --crawler=<chiave>`.
 
             **Falsi positivi da scartare senza aprire nulla** (il lessico e' legato apposta per evitarli, ma verifica): "Spa Therapist 80%", "Reservation Agent", "Newsletter Manager", "Datenschutzbeauftragte" sono lavori VERI. Un titolo e' sospetto per cosa DESCRIVE, non per le parole che contiene.
