@@ -23,7 +23,7 @@ import { carryForwardMarks } from './lib/job-mark-persistence.mjs';
 import { addPreviousSlugForLocale, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId, resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { localeMapsEqual } from './lib/locale-map-diff.mjs';
-import { buildUniqueSuffixOwnerMap, resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
+import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
 import { decontaminateEntries, decontaminateJobs } from './decontaminate-prev-slugs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -147,10 +147,9 @@ function buildSliceOwnershipIndex(sliceEntries) {
   );
   const ownersByEntry = new Map();
   for (const entry of entries) {
-    const owners = new Map(globallyUnique);
-    const sameSliceOwners = buildUniqueSuffixOwnerMap(sliceEntryJobs(entry));
-    for (const [hash, job] of sameSliceOwners) owners.set(hash, job);
-    ownersByEntry.set(entry, owners);
+    // Keep ownership global: a hash excluded as ambiguous across slices must
+    // not become unique again just because it has one owner in this slice.
+    ownersByEntry.set(entry, new Map(globallyUnique));
   }
   return { entries, ownersByEntry };
 }

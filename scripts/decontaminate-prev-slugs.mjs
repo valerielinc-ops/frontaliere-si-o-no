@@ -41,7 +41,7 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { cleanPreviousSlugsPerLocale, isSelfCanonicalPreviousSlug, pruneEmptyPreviousSlugLocaleBuckets } from './lib/dedicated-crawler-common.mjs';
 import { addPreviousSlugForLocale, promotePreviousSlugToLegacy } from './lib/dedicated-crawler-common.mjs';
-import { buildUniqueSuffixOwnerMap, resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
+import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { withGuardOff } from './lib/slug-preservation-guard.mjs';
 
@@ -244,14 +244,10 @@ export function decontaminateEntries(entries, {
   for (const entry of validEntries) {
     if (!sourceSet.has(entry)) continue;
     const owners = new Map(globallyUnique);
-    const sameSliceOwners = buildUniqueSuffixOwnerMap(entry.slice.jobs);
-    // A same-slice owner is stronger than a unique global fallback, but only
-    // when that hash occurs once in the slice. The old first-owner fallback
-    // made a same-hash pair depend on array order and could redirect a route
-    // to either sibling; ambiguity is evidence for no move, not a guess.
-    for (const [hash, job] of sameSliceOwners) {
-      owners.set(hash, job);
-    }
+    // `globallyUnique` is the complete owner index for every entry in this
+    // pass. Do not re-add hashes that it excluded as globally ambiguous from
+    // a per-slice uniqueness map: another crawler can own the same hash, and
+    // the local slice cannot prove which job owns the historical route.
 
     const entryPlans = collectRedirectPlans(entry.slice.jobs, owners, { sourceEntry: entry, ownerEntry });
     for (const plan of entryPlans) {
