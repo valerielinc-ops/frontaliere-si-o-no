@@ -30988,6 +30988,16 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     authorSlug: 'laura-bianchi',
     authorName: 'Laura Bianchi',
    },
+   {
+    id: 'cauzione-modulo-contestazione',
+    category: 'pratico',
+    date: '2026-12-08T22:10:50.264Z',
+    image: '/images/blog/article-100-848-firme-contro-il-controprogetto-sulle-pigioni.webp',
+    hasCalculator: true,
+    articleType: 'evergreen',
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
 ];
 
 const RAW_SWISS_ARTICLES: Article[] = [

@@ -13796,6 +13796,9 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Grisons : règles fiscales pour les travailleurs frontaliers',
     'blog.article.madesimo-grigioni-regole.excerpt': 'Accord signé le 23 décembre 2020, applicable à partir du 1er janvier 2024.',
     'blog.article.madesimo-grigioni-regole.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.poggiridenti-grigioni-regole.title': 'Poggiridenti et Grisons : règles pour le travailleur frontalier',
+    'blog.article.poggiridenti-grigioni-regole.excerpt': 'Poggiridenti est la localité italienne indiquée comme résidence, dans la province SO ; les Grisons sont la destination professionnelle.',
+    'blog.article.poggiridenti-grigioni-regole.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

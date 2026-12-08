@@ -13793,6 +13793,9 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Graubünden: Steuerregeln für Grenzgänger',
     'blog.article.madesimo-grigioni-regole.excerpt': 'Abkommen unterzeichnet am 23. Dezember 2020, anwendbar ab 1. Januar 2024.',
     'blog.article.madesimo-grigioni-regole.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.poggiridenti-grigioni-regole.title': 'Poggiridenti und Graubünden: Regeln für Grenzgänger',
+    'blog.article.poggiridenti-grigioni-regole.excerpt': 'Poggiridenti ist der für den Wohnsitz angegebene italienische Ort in der Provinz SO; Graubünden ist das Arbeitsziel.',
+    'blog.article.poggiridenti-grigioni-regole.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;

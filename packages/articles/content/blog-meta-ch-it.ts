@@ -8807,6 +8807,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.lpp-second-pillar-ages.title': 'Aliquote LPP per età: 7% a 25-34, 18% a 55+',
     'blog.article.lpp-second-pillar-ages.excerpt': 'La guida LPP indica aliquote 7%, 10%, 15%, 18% per fasce d’età su salario coordinato.',
     'blog.article.lpp-second-pillar-ages.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.cauzione-modulo-contestazione.title': 'Il diritto svizzero limita la cauzione a tre pigioni',
+    'blog.article.cauzione-modulo-contestazione.excerpt': 'Deposito massimo: tre pigioni su conto vincolato dell\'inquilino.',
+    'blog.article.cauzione-modulo-contestazione.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;
