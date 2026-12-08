@@ -452,7 +452,6 @@ import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
-import { employerTitleCandidates, type EmployerProfileLocale } from './employerProfilePagesPlugin';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { forceGc } from './shared/forceGc';
 import {
@@ -4759,12 +4758,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // employerProfilePagesPlugin is now registered immediately before this
  // plugin, and tests/build-plugin-order.test.ts derives that constraint from
  // these very imports so the next cross-plugin `await` is covered on sight.
- const emittedEmployerHubs = new Map<string, string>();
+ const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
  const emittedEmployerProfilesBySlug = new Map<string, EmittedEmployerProfile>();
  for (const emitted of await employerProfilesFlushed) {
  const m = /^(?:\/(en|de|fr))?\/aziende\/([^/]+)\/$/.exec(emitted.path);
  if (m) {
- if (emitted.indexable) emittedEmployerHubs.set(`${m[1] ?? 'it'}|${m[2]}`, emitted.path);
+ if (emitted.indexable) emittedEmployerHubs.set(`${m[1] ?? 'it'}|${m[2]}`, emitted);
  emittedEmployerProfilesBySlug.set(m[2], emitted);
  knownEmployerProfileSlugs.add(m[2]);
  }
@@ -4994,7 +4993,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // cannot drift apart. The reuse input keeps the hreflang/employer context,
  // while omitting only fragments refreshed before a cached page is reused.
  const employerHubSlug = companyHubSlugBuild(job.company, job.companyKey);
- const employerHubPath = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`) || '';
+ const employerHub = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`);
+ const employerHubPath = employerHub?.path ?? '';
+ const employerHubAnchor = employerHub?.title ?? employerHub?.label ?? '';
  const activeJobManifestInput = incrementalManifests
   ? {
    ...buildActiveJobPageInput({
@@ -5012,6 +5013,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    titleLocaleQualifier: titleLocaleQualifierForJob(job, locale),
    renderDateBucket: jobsSeoReuseBuildDay,
    }),
+   // The profile can gain or lose reported pay without this job changing.
+   ...(employerHub ? { employerHubAnchor } : {}),
    socialImage,
   }
  : null;
@@ -5722,28 +5725,10 @@ ${staticAnalyticsHtml}
  // wrote an indexable page at that exact path this build (see the map's
  // construction above); otherwise the ad keeps the two links it has today.
  //
- // The anchor mirrors the destination's own <title>
- // (`employerTitleCandidates` in employerProfilePagesPlugin.ts:
- // `{name}: {INTENT_PHRASE} {AND_WORD} {PAY_PHRASE}`), because anchor text is
- // a ranking signal for the TARGET and the target's phrase was re-derived from
- // GSC on 2026-08-07: brand-first, «offerte di lavoro» as the head phrase
- // (46 341 impr / 7 227 click in 90 d), «e stipendi» as the differentiator.
- //
- // That last token is doing real work HERE too. `anchorText` above points at
- // `/cerca-lavoro-<canton>/azienda-<slug>/` — the sibling that currently HOLDS
- // this brand demand ("eoc offerte di lavoro": 3 550 impr / 228 click at pos
- // 4.78, landing on the canton hub). Two links, on the same page, to two
- // different pages: the canton token differentiates one, the salary token the
- // other. Giving both the same phrase would aim two of our own URLs at one
- // query — the SERP cannibalisation brandCanonicalMap.ts (#1247) exists to
- // prevent.
- const hubPath = emittedEmployerHubs.get(`${locale}|${cSlugBanner}`);
- // Imported, not retyped: `employerTitleCandidates(locale, name)[0]` IS the
- // destination's longest <title> candidate. A second copy of those four strings
- // here would drift the first time either side is retuned on fresh GSC data.
- const hubAnchorText = employerTitleCandidates(locale as EmployerProfileLocale, job.company)[0];
- const hubLink = hubPath
- ? `<p class="cbl"><a href="${esc(hubPath)}">${esc(hubAnchorText)} &rarr;</a></p>`
+ // The producer supplies the composed title so the anchor reflects the
+ // destination's title budget and the pay evidence available on that page.
+ const hubLink = employerHubPath
+ ? `<p class="cbl"><a href="${esc(employerHubPath)}">${esc(employerHubAnchor)} &rarr;</a></p>`
  : '';
  return card + ctaLink + hubLink;
  })()}
@@ -13364,7 +13349,7 @@ ${staticAnalyticsHtml}
              return {
                company: j.company,
                companyIdentity,
-               companyHref: companyIdentity ? emittedEmployerHubs.get(`${entry.locale}|${companyIdentity}`) : undefined,
+               companyHref: companyIdentity ? emittedEmployerHubs.get(`${entry.locale}|${companyIdentity}`)?.path : undefined,
                location: j.location,
              };
            }),
