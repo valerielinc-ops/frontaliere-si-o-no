@@ -286,7 +286,7 @@ describe('Workday shared client compatibility', () => {
   // issue 5253), sulzer e lombard-odier (issue 9842) sono passati alla factory
   // `createWorkdaySwissParser`, che chiama già `extractWorkdayJobIdentity` e
   // non è un `*-job-parser.mjs`.
-  it('keeps all 13 direct parser consumers on the shared 15-call identity boundary', () => {
+  it('keeps all 13 direct parser consumers on the shared 16-call identity boundary', () => {
     const consumers = fs.readdirSync(PARSER_DIR)
       .filter((file) => file.endsWith('-job-parser.mjs'))
       .map((file) => ({ file, source: fs.readFileSync(path.join(PARSER_DIR, file), 'utf8') }))
@@ -299,7 +299,7 @@ describe('Workday shared client compatibility', () => {
     ), 0);
 
     expect(consumers).toHaveLength(13);
-    expect(callCount).toBe(15);
+    expect(callCount).toBe(16);
     for (const { file, source } of consumers) {
       expect(source, file).toMatch(/import\s*\{[\s\S]*extractWorkdayJobIdentity[\s\S]*\}\s*from '\.\/ats-clients\/workday-client\.mjs'/);
     }
