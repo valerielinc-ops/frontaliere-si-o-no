@@ -2956,6 +2956,9 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'voto-glarona-democrazia-diretta': { it: 'voto-glarona-democrazia-diretta', en: 'glarus-voting-democracy-guide', de: 'glarus-abstimmung-demokratie-anleitung', fr: 'vote-glaron-democratie-directe' },
  'voto-cantonale-soletta-guida': { it: 'voto-cantonale-soletta-guida', en: 'canton-vote-solothurn-guide', de: 'kantonales-wahlsystem-solothurn', fr: 'vote-cantonal-soleure-guide' },
  'basilea-voto-dati-cantone': { it: 'basilea-voto-dati-cantone', en: 'basel-vote-context-data', de: 'basel-stadt-abstimmung-daten', fr: 'bale-vote-donnees-contexte' },
+ 'salario-minimo-argovia-cantone': { it: 'salario-minimo-argovia-cantone', en: 'minimum-wage-aargau-has-no-specific-legislation', de: 'mindestlohn-aargau-hat-keine-spezifische-regelung', fr: 'salaire-minimum-l-argovie-n-a-pas-de-reglementation-specifique' },
+ 'voto-diretto-svizzera-guida': { it: 'voto-diretto-svizzera-guida', en: 'direct-vote-switzerland-guide', de: 'direkte-abstimmung-schweiz-leitfaden', fr: 'vote-direct-suisse-guide' },
+ 'turgovia-voto-soglie-federali': { it: 'turgovia-voto-soglie-federali', en: 'thurgau-vote-federal-thresholds', de: 'thurgau-abstimmung-bundesregeln', fr: 'turgovie-vote-seuils-federaux' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

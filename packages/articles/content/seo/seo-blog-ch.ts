@@ -111084,7 +111084,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "license": "https://openai.com/policies/terms-of-use/",
         "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
         "creditText": "frontaliereticino.ch",
-        "url": `${BASE_URL}/images/blog/article-accordo-commercio-elettronico-omc.webp`,
+        "url": `${BASE_URL}/images/blog/article-nidvaldo-attivita-costi.webp`,
         "width": 1200,
         "height": 675,
         "caption": "Immagine illustrativa pertinente al tema dell’articolo"
@@ -111217,6 +111217,123 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
       },
       "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
       "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/basilea-voto-dati-cantone/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-salario-minimo-argovia-cantone': {
+    title: 'Salario minimo: Argovia non ha normativa specifica',
+    description: 'In Svizzera non esiste salario minimo federale e Argovia non dispone di regola cantonale.',
+    keywords: 'frontalieri, ticino, svizzera, italia, salario, minimo, argovia, normativa',
+    ogTitle: 'Salario minimo: Argovia non ha normativa specifica',
+    ogDescription: 'In Svizzera non esiste salario minimo federale e Argovia non dispone di regola cantonale.',
+    canonicalPath: '/articoli-svizzera/salario-minimo-argovia-cantone/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Salario minimo: Argovia non ha normativa specifica",
+      "description": "In Svizzera non esiste salario minimo federale e Argovia non dispone di regola cantonale.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-salario-minimo-argovia-cantone.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-07T21:59:23+00:00",
+      "dateModified": "2026-12-07T21:59:23+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/salario-minimo-argovia-cantone/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-voto-diretto-svizzera-guida': {
+    title: 'Voto diretto svizzero: 4 date federali e 100 000 firme',
+    description: 'Ogni anno sono previste quattro date per le votazioni federali. Un’iniziativa popolare deve raccogliere 100\'000 firme entro 18 mesi.',
+    keywords: 'frontalieri, ticino, svizzera, italia, voto, diretto, svizzero, date',
+    ogTitle: 'Quattro date federali e soglie firme per iniziative in Svizzera',
+    ogDescription: 'Ogni anno sono previste quattro date per le votazioni federali.',
+    canonicalPath: '/articoli-svizzera/voto-diretto-svizzera-guida/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Voto diretto svizzero: 4 date federali e 100 000 firme",
+      "description": "Ogni anno sono previste quattro date per le votazioni federali. Un’iniziativa popolare deve raccogliere 100'000 firme entro 18 mesi.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-voto-diretto-svizzera-guida.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T01:00:21+00:00",
+      "dateModified": "2026-12-08T01:00:21+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/voto-diretto-svizzera-guida/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-turgovia-voto-soglie-federali': {
+    title: 'Voto in Turgovia: le soglie citate sono federali',
+    description: 'Nel quadro nazionale ci sono quattro date di voto federale all\'anno. L\'iniziativa popolare richiede 100\'000 firme in 18 mesi.',
+    keywords: 'frontalieri, ticino, svizzera, italia, voto, turgovia, soglie, citate',
+    ogTitle: 'Voto in Turgovia: soglie federali',
+    ogDescription: 'Nel quadro nazionale ci sono quattro date di voto federale all\'anno.',
+    canonicalPath: '/articoli-svizzera/turgovia-voto-soglie-federali/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Voto in Turgovia: le soglie citate sono federali",
+      "description": "Nel quadro nazionale ci sono quattro date di voto federale all'anno. L'iniziativa popolare richiede 100'000 firme in 18 mesi.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-turgovia-voto-soglie-federali.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T03:06:42+00:00",
+      "dateModified": "2026-12-08T03:06:42+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/turgovia-voto-soglie-federali/`,
       "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
     }
   },

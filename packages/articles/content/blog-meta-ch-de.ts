@@ -8795,6 +8795,15 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.basilea-voto-dati-cantone.title': 'Abstimmung in Basel-Stadt: Der Stimmzettel nennt keine lokalen Termine',
     'blog.article.basilea-voto-dati-cantone.excerpt': 'Die Übersicht nennt vier jährliche Termine für die Bundesabstimmung.',
     'blog.article.basilea-voto-dati-cantone.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.salario-minimo-argovia-cantone.title': 'Mindestlohn: Aargau hat keine spezifische Regelung',
+    'blog.article.salario-minimo-argovia-cantone.excerpt': 'In der Schweiz gibt es keinen eidgenössischen Mindestlohn, und Aargau verfügt über keine kantonale Regelung.',
+    'blog.article.salario-minimo-argovia-cantone.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.voto-diretto-svizzera-guida.title': 'Direkte Abstimmung: 4 Termine, 100 000 Unterschriften',
+    'blog.article.voto-diretto-svizzera-guida.excerpt': 'Jedes Jahr sind vier Termine für eidgenössische Abstimmungen vorgesehen.',
+    'blog.article.voto-diretto-svizzera-guida.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.turgovia-voto-soglie-federali.title': 'Abstimmung im Thurgau: Die genannten Schwellenwerte gelten auf Bundesebene',
+    'blog.article.turgovia-voto-soglie-federali.excerpt': 'Auf nationaler Ebene gibt es vier Termine für eidgenössische Abstimmungen pro Jahr.',
+    'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

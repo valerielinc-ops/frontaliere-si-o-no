@@ -8795,6 +8795,15 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.basilea-voto-dati-cantone.title': 'Vote in Basel-Stadt: the ballot does not indicate local dates',
     'blog.article.basilea-voto-dati-cantone.excerpt': 'The overview lists four annual dates for federal votes.',
     'blog.article.basilea-voto-dati-cantone.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.salario-minimo-argovia-cantone.title': 'Minimum wage: Aargau has no specific legislation',
+    'blog.article.salario-minimo-argovia-cantone.excerpt': 'There is no federal minimum wage in Switzerland, and Aargau has no cantonal rule.',
+    'blog.article.salario-minimo-argovia-cantone.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.voto-diretto-svizzera-guida.title': 'Swiss direct voting: 4 federal dates and 100 000 signatures',
+    'blog.article.voto-diretto-svizzera-guida.excerpt': 'Four dates are scheduled each year for federal votes.',
+    'blog.article.voto-diretto-svizzera-guida.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.turgovia-voto-soglie-federali.title': 'Voting in Thurgau: the cited thresholds are federal',
+    'blog.article.turgovia-voto-soglie-federali.excerpt': 'At the national level, there are four federal voting dates each year.',
+    'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;
