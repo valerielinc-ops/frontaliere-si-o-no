@@ -4,27 +4,27 @@
   "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6",
+  "sourceCommit": "08bc8795bc77574f5861a7198198d40af2362eef",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
     "sourceRef": "main",
-    "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6"
+    "sourceCommit": "08bc8795bc77574f5861a7198198d40af2362eef"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 720,
+  "crawlerCount": 721,
   "crawlerRosterCardinality": {
-    "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6",
+    "sourceCommit": "08bc8795bc77574f5861a7198198d40af2362eef",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 720
+    "crawlerCount": 721
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:922250ee7d788cfc340b68ef10ab46f9e2cfa48b1fa16f6e2cc6f71757640a0b",
+    "rosterDigest": "sha256:39e87d2f80fd64cdf2a431c37537ed6d7d1d68402f46ab7f4d138e9d3badcee7",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -369,6 +369,7 @@
     "scripts/update-kantonsspital-uri-jobs.mjs",
     "scripts/update-kellerhals-carrard-jobs.mjs",
     "scripts/update-kiabi-jobs.mjs",
+    "scripts/update-kidston-ch-jobs.mjs",
     "scripts/update-kispi-jobs.mjs",
     "scripts/update-kispi-sg-jobs.mjs",
     "scripts/update-kispi-zurich-jobs.mjs",
@@ -1365,8 +1366,8 @@
     {
       "file": "crawler-group-17.yml",
       "sourceLogic": "crawler-group-17-logic.yml",
-      "sourceSha256": "d7254386cdc1da4452f81710ddf2a9246e52475f040ed028792c394921d59b42",
-      "artifactSha256": "6d5f98eae6faa2d45348af21d7a61a91b6464506694d03364a0b09637a48ce38",
+      "sourceSha256": "1711833e359d1029d916754be65c4e979249915648fff94bdf7a8fc5f3b1806c",
+      "artifactSha256": "46fe5b8eb843277df22ca95a9c86edab9ce497167936489672976d7f20d35bd9",
       "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
       "members": [
         "siemens-healthineers",
@@ -1399,7 +1400,8 @@
         "badrutts-palace",
         "asile-des-aveugles",
         "technic-emplois",
-        "averecura-holding-ag"
+        "averecura-holding-ag",
+        "kidston-ch"
       ]
     },
     {

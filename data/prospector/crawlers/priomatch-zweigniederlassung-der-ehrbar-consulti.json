@@ -1,0 +1,27 @@
+{
+  "companyKey": "priomatch-zweigniederlassung-der-ehrbar-consulti",
+  "companyName": "prioMatch, Zweigniederlassung der Ehrbar Consulting GmbH",
+  "companyHost": "priomatch.ch",
+  "verifiedEmployerDomain": "priomatch.ch",
+  "platform": "medimatch.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://priomatch.ch/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Try and hire Bau & Handwerk Neu Schreiner EFZ (m/w/d) | Monteur in Muttenz gesucht Muttenz 100 % CHF 38–40 / Std. Jetzt bewerben",
+    "Try and hire Bau & Handwerk Gerüstbauer/in (m/w/d) | 100 % Bern Kallnach 100 % CHF 35–38 / Std. Jetzt bewerben",
+    "Temporär Bau & Handwerk Dachdecker/ Zimmermann (m/w/d) | Temporär in Muttenz Muttenz 100 % CHF 35–39 / Std. Jetzt bewerben",
+    "Try and hire Logistik & Transport Chauffeur C (m/w/d) mit Kranerfahrung | Möhlin AG Möhlin 100 % Jetzt bewerben",
+    "Festanstellung Industrie Betriebselektriker/in (m/w/d) in Laufen | 100% Festanstellung Laufen 100 % Jetzt bewerben"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-08T17:46:01.081Z",
+  "candidateKey": "priomatch-zweigniederlassung-der-ehrbar-consulting@muttenz"
+}

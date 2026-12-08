@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 720,
+  "crawlerCount": 721,
   "groups": {
     "10": [
       "atec-personal",
@@ -249,6 +249,7 @@
       "holmes-place",
       "imerys",
       "implenia",
+      "kidston-ch",
       "kispi",
       "klinik-arlesheim",
       "new-yorker",
@@ -1131,6 +1132,7 @@
     "kantonsspital-uri": "data/jobs/by-crawler/kantonsspital-uri.json",
     "kellerhals-carrard": "data/jobs/by-crawler/kellerhals-carrard.json",
     "kiabi": "data/jobs/by-crawler/kiabi.json",
+    "kidston-ch": "data/jobs/by-crawler/kidston-ch.json",
     "kispi": "data/jobs/by-crawler/kispi.json",
     "kispi-sg": "data/jobs/by-crawler/kispi-sg.json",
     "kispi-zurich": "data/jobs/by-crawler/kispi-zurich.json",
@@ -1496,5 +1498,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:922250ee7d788cfc340b68ef10ab46f9e2cfa48b1fa16f6e2cc6f71757640a0b"
+  "digest": "sha256:39e87d2f80fd64cdf2a431c37537ed6d7d1d68402f46ab7f4d138e9d3badcee7"
 }
