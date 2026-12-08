@@ -2008,6 +2008,8 @@ export type GoogleButtonRenderOptions = Partial<OneTapButtonOptions> & {
  attribution?: AuthAttributionContext | null;
 };
 
+const googleButtons = new WeakMap<HTMLElement, { key: string; onClick: () => void }>();
+
 export async function renderGoogleButton(
  container: HTMLElement,
  options?: GoogleButtonRenderOptions
@@ -2018,24 +2020,32 @@ export async function renderGoogleButton(
  }
 
  if (!container.isConnected) return;
+ const identity = window.google?.accounts?.id;
+ if (!identity) return;
  const { attribution, click_listener: clickListener, ...gisOptions } = options || {};
- window.google?.accounts?.id.renderButton(container, {
- type: 'standard',
- theme: 'outline',
- size: 'large',
- text: 'signin_with',
- shape: 'rectangular',
- logo_alignment: 'left',
- ...gisOptions,
- ...(attribution || clickListener
-  ? {
-   click_listener: () => {
-    if (attribution) setAuthAttributionContext(attribution);
-    clickListener?.();
-   },
-  }
-  : {}),
+ const key = JSON.stringify(gisOptions);
+ const onClick = () => {
+  if (attribution) setAuthAttributionContext(attribution);
+  clickListener?.();
+ };
+ const existing = googleButtons.get(container);
+ if (existing?.key === key && container.children.length > 0) {
+  existing.onClick = onClick;
+  return;
+ }
+ const record = { key, onClick };
+ container.replaceChildren();
+ identity.renderButton(container, {
+  type: 'standard',
+  theme: 'outline',
+  size: 'large',
+  text: 'signin_with',
+  shape: 'rectangular',
+  logo_alignment: 'left',
+  ...gisOptions,
+  click_listener: () => record.onClick(),
  });
+ googleButtons.set(container, record);
 }
 
 export async function renderGoogleButtonWithReadiness(
@@ -2044,7 +2054,6 @@ export async function renderGoogleButtonWithReadiness(
  readinessDelayMs = 450,
 ): Promise<boolean> {
  if (!container) return false;
- container.innerHTML = '';
  await renderGoogleButton(container, options);
  if (container.children.length > 0) return true;
  await new Promise((resolve) => window.setTimeout(resolve, readinessDelayMs));

@@ -7502,12 +7502,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return () => { observer.disconnect(); };
  }, [authResolved, selectedJob?.id, hasAccess, jobGate.ready, gateVariant, gateExperimentId, newsletterAutologinInFlight]);
 
- const googleGateContext = useRef({ selectedJob, pendingJob, gateVariant, gateExperimentId });
- useEffect(() => {
-  googleGateContext.current = { selectedJob, pendingJob, gateVariant, gateExperimentId };
- }, [selectedJob, pendingJob, gateVariant, gateExperimentId]);
-
- const renderedGoogleGates = useRef(new WeakMap<HTMLElement, Promise<void>>());
  useEffect(() => {
  // Wait for auth to resolve before rendering GIS buttons.
  // This ensures onAuthStateChanged listener is active, so when GIS
@@ -7529,16 +7523,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
 
  try {
- let rendering = renderedGoogleGates.current.get(buttonContainer);
- if (!rendering) {
- rendering = renderGoogleButton(buttonContainer, {
+ const job = surface === 'inline' ? selectedJob : pendingJob || selectedJob;
+ const context = job ? buildJobTrackingContext(job) : { jobSlug: null };
+ // Use renderGoogleButton directly (same approach as profile page).
+ await renderGoogleButton(buttonContainer, {
   theme: 'outline',
   size: 'large',
   text: 'signin_with',
   click_listener: () => {
-   const { selectedJob, pendingJob, gateVariant, gateExperimentId } = googleGateContext.current;
-   const job = surface === 'inline' ? selectedJob : pendingJob || selectedJob;
-   const context = job ? buildJobTrackingContext(job) : { jobSlug: null };
    const telemetry = {
     surface,
     method: 'google' as const,
@@ -7559,9 +7551,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
    });
   },
  });
- renderedGoogleGates.current.set(buttonContainer, rendering);
- }
- await rendering;
  if (cancelled) return;
  // Check if GIS rendered children (same readiness check as profile page)
  if (buttonContainer.children.length > 0) {
@@ -7570,12 +7559,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // GIS may need more time — check again after a short delay
  await new Promise(r => setTimeout(r, 500));
  if (cancelled) return;
- const ready = buttonContainer.children.length > 0;
- if (!ready) renderedGoogleGates.current.delete(buttonContainer);
- setReady(ready);
+ setReady(buttonContainer.children.length > 0);
  }
  } catch (error) {
- renderedGoogleGates.current.delete(buttonContainer);
  if (cancelled) return;
  setReady(false);
  reportCaughtError(error, 'jobBoard.renderGoogleButton');

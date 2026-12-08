@@ -996,17 +996,17 @@ const UserProfile: React.FC = () => {
  
  // Show One Tap prompt after a brief delay
  const oneTapTimer = setTimeout(() => {
- promptOneTap();
+ void promptOneTap().catch(error => reportCaughtError(error, 'profile.oneTapPrompt'));
  }, 1500);
  
  // Render the Google button in the container (wait for ref to be available)
  const buttonTimer = setTimeout(() => {
  if (googleButtonRef.current) {
- const rendered = renderGoogleButton(googleButtonRef.current, {
+ void renderGoogleButton(googleButtonRef.current, {
  theme: 'outline',
  size: 'large',
  text: 'signin_with',
- });
+ }).catch(error => reportCaughtError(error, 'profile.renderGoogleButton'));
  // Check if GIS button was rendered (has child elements)
  setTimeout(() => {
  if (googleButtonRef.current && googleButtonRef.current.children.length > 0) {
