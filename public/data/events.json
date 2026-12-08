@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:01:06.358Z",
+  "generatedAt": "2026-12-08T19:41:35.680Z",
   "totalEvents": 20033,
   "events": [
     {
@@ -5091,7 +5091,15 @@
       },
       "imageSourcePageUrl": "https://commons.wikimedia.org/wiki/File:Lake_Zurich_-_DPLA_-_616f7efa7b5ed71fb55b8fc4d83b8cae.jpg",
       "imageCopyrightNotice": "Public domain",
-      "imageAcquireLicensePage": "https://commons.wikimedia.org/wiki/File:Lake_Zurich_-_DPLA_-_616f7efa7b5ed71fb55b8fc4d83b8cae.jpg"
+      "imageAcquireLicensePage": "https://commons.wikimedia.org/wiki/File:Lake_Zurich_-_DPLA_-_616f7efa7b5ed71fb55b8fc4d83b8cae.jpg",
+      "description": "A Château-d’Oex, questo laboratorio presenta la tecnica del ritaglio artistico della carta con le forbici. Una specialista di questa pratica guida l’attività, della durata indicata di tre ore.",
+      "descriptionByLocale": {
+        "it": "A Château-d’Oex, questo laboratorio presenta la tecnica del ritaglio artistico della carta con le forbici. Una specialista di questa pratica guida l’attività, della durata indicata di tre ore.",
+        "en": "At Château-d'Oex, the workshop explores the craft of cutting designs from paper with scissors. An experienced paper-cutting practitioner guides the activity, which is listed as lasting three hours.",
+        "de": "In Château-d'Oex vermittelt der Workshop die Kunst des Scherenschnitts. Eine erfahrene Fachperson für Papierschnitt leitet die dreistündige Aktivität.",
+        "fr": "À Château-d'Oex, l’atelier porte sur l’art du papier découpé aux ciseaux. Une praticienne maîtrisant cette technique accompagne l’activité, annoncée pour une durée de trois heures."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:0b8aeeea27334328b409c0516dd4be08",
@@ -512964,7 +512972,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Riehen è in programma una mostra annuale di arte contemporanea legata alla Regionale. L’iniziativa fa parte di un forum artistico transfrontaliero che coinvolge l’area trinazionale.",
+      "descriptionByLocale": {
+        "it": "A Riehen è in programma una mostra annuale di arte contemporanea legata alla Regionale. L’iniziativa fa parte di un forum artistico transfrontaliero che coinvolge l’area trinazionale.",
+        "en": "Riehen hosts a recurring exhibition of contemporary art connected with the Regionale. The event forms part of a cross-border art forum for the trinational area.",
+        "de": "In Riehen findet eine jährlich wiederkehrende Ausstellung zeitgenössischer Kunst im Rahmen der Regionale statt. Sie gehört zu einem grenzüberschreitenden Kunstforum der trinationalen Region.",
+        "fr": "À Riehen, une exposition annuelle d’art contemporain s’inscrit dans le cadre de la Regionale. Elle fait partie d’un forum artistique transfrontalier couvrant l’espace trinational."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:34fbe45064a3409bb9001669f4b0d8c5",
@@ -810098,7 +810114,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare du Nord; cantone: BS; categoria: Altri eventi; partecipante: Eunoia Trio; data: 2027-04-23; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare du Nord; cantone: BS; categoria: Altri eventi; partecipante: Eunoia Trio; data: 2027-04-23; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Gare du Nord; canton: BS; category: Altri eventi; participant: Eunoia Trio; date: 2027-04-23; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Gare du Nord; kanton: BS; kategorie: Altri eventi; mitwirkender: Eunoia Trio; datum: 2027-04-23; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Gare du Nord; canton: BS; catégorie: Altri eventi; participant: Eunoia Trio; date: 2027-04-23; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ABtjNLa",
@@ -810671,7 +810695,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La performance è accessibile anche alle persone cieche e ipovedenti. Si svolge presso le Spot → Valère, a Sion.",
+      "descriptionByLocale": {
+        "it": "La performance è accessibile anche alle persone cieche e ipovedenti. Si svolge presso le Spot → Valère, a Sion.",
+        "en": "The performance is accessible to blind and visually impaired audience members. It takes place at le Spot → Valère in Sion.",
+        "de": "Die Aufführung ist auch für blinde und sehbehinderte Menschen zugänglich. Sie findet in Sion am Veranstaltungsort le Spot → Valère statt.",
+        "fr": "Le spectacle est accessible aux personnes aveugles et malvoyantes. Il a lieu au Spot → Valère, à Sion."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:94588",
@@ -811953,7 +811985,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La quinta edizione della festa del parco paesaggistico è dedicata alla musica e alla gastronomia. L’incontro si svolge nella sala comunale di Binn.",
+      "descriptionByLocale": {
+        "it": "La quinta edizione della festa del parco paesaggistico è dedicata alla musica e alla gastronomia. L’incontro si svolge nella sala comunale di Binn.",
+        "en": "The fifth edition of the landscape park festival features music and culinary fare. It takes place at the Gemeindesaal in Binn.",
+        "de": "Die fünfte Ausgabe des Landschaftsparkfests bietet Musik und Kulinarik. Veranstaltungsort ist der Gemeindesaal Binn.",
+        "fr": "Cette cinquième édition de la fête du parc paysager propose de la musique et de la gastronomie. Elle a lieu à la salle communale de Binn."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:2d5628356a0b46a190019aefed9c6c9b",
@@ -814648,7 +814688,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare du Nord; cantone: BS; categoria: Altri eventi; data: 2027-04-25; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare du Nord; cantone: BS; categoria: Altri eventi; data: 2027-04-25; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Gare du Nord; canton: BS; category: Altri eventi; date: 2027-04-25; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Gare du Nord; kanton: BS; kategorie: Altri eventi; datum: 2027-04-25; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Gare du Nord; canton: BS; catégorie: Altri eventi; date: 2027-04-25; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:644387b907e5442e9325dd7868b44b20",
@@ -816165,7 +816213,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il Nouvel Ensemble presenta un lavoro che interroga ciò che l’intelligenza artificiale può rivelare sul modo in cui vengono rappresentati gli Stati nazionali. La proposta immagina inni per paesi inesistenti e affronta il tema con umorismo ironico.",
+      "descriptionByLocale": {
+        "it": "Il Nouvel Ensemble presenta un lavoro che interroga ciò che l’intelligenza artificiale può rivelare sul modo in cui vengono rappresentati gli Stati nazionali. La proposta immagina inni per paesi inesistenti e affronta il tema con umorismo ironico.",
+        "en": "Nouvel Ensemble presents a work that considers what AI can reveal about how nation-states are represented. It pairs that question with the idea of anthems for imagined countries and an offbeat comic tone.",
+        "de": "Das Nouvel Ensemble präsentiert ein Stück über die Frage, was künstliche Intelligenz über unsere Vorstellungen von Nationalstaaten zeigen kann. Im Mittelpunkt stehen Hymnen für erfundene Länder; der Zugang ist von schrägem Humor geprägt.",
+        "fr": "Le Nouvel Ensemble propose une œuvre qui interroge ce que l’intelligence artificielle peut révéler de nos représentations des États-nations. Elle associe cette réflexion à des chants destinés à des nations fictives et à un humour décalé."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ar1GRYA",
@@ -817034,7 +817090,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il brano coreografico Mutuel riunisce quattro danzatrici collegate dalle trecce. Indaga il rapporto tra legame e autonomia al Théâtre L’Octogonne di Pully.",
+      "descriptionByLocale": {
+        "it": "Il brano coreografico Mutuel riunisce quattro danzatrici collegate dalle trecce. Indaga il rapporto tra legame e autonomia al Théâtre L’Octogonne di Pully.",
+        "en": "The dance piece Mutuel brings together four dancers connected through their braids. It considers the pull between closeness and personal freedom at Théâtre L’Octogonne in Pully.",
+        "de": "Das Tanzstück Mutuel verbindet vier Tanzende, deren Zöpfe sie miteinander verknüpfen. Es behandelt das Spannungsfeld von Verbundenheit und Selbstbestimmung am Théâtre L’Octogonne in Pully.",
+        "fr": "La pièce Mutuel réunit quatre danseuses reliées par leurs tresses. Elle explore le rapport entre attachement et autonomie au Théâtre L’Octogonne de Pully."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A2xpWAJ",
@@ -817226,7 +817290,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Gare du Nord, Drumvoice, Haize Lizarazu e il KlangLab Ensemble partecipano a un concerto organizzato attorno alla ricerca sul suono. La musica si sviluppa come un processo sonoro, presentato in forma di laboratorio.",
+      "descriptionByLocale": {
+        "it": "Al Gare du Nord, Drumvoice, Haize Lizarazu e il KlangLab Ensemble partecipano a un concerto organizzato attorno alla ricerca sul suono. La musica si sviluppa come un processo sonoro, presentato in forma di laboratorio.",
+        "en": "At Gare du Nord, Drumvoice, Haize Lizarazu and KlangLab Ensemble take part in a concert focused on sound. The music is framed as an exploratory sonic process, with the performance presented as a kind of laboratory.",
+        "de": "Im Gare du Nord gestalten Drumvoice, Haize Lizarazu und das KlangLab Ensemble ein Konzert mit Schwerpunkt auf Klang. Die musikalische Arbeit entfaltet sich als klanglicher Prozess in einer Laborform.",
+        "fr": "Au Gare du Nord, Drumvoice, Haize Lizarazu et le KlangLab Ensemble prennent part à un concert axé sur l’exploration sonore. La musique est envisagée comme un processus, dans une forme de laboratoire acoustique."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:c985fd60e01c4e27bf638de02151fe58",
@@ -817710,7 +817782,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Pfarreihaus di Kloten si tiene un incontro attorno a un caffè destinato ai familiari che si occupano di una persona bisognosa di assistenza. La proposta si rivolge ai parenti con responsabilità di cura.",
+      "descriptionByLocale": {
+        "it": "Al Pfarreihaus di Kloten si tiene un incontro attorno a un caffè destinato ai familiari che si occupano di una persona bisognosa di assistenza. La proposta si rivolge ai parenti con responsabilità di cura.",
+        "en": "Pfarreihaus in Kloten hosts a coffee gathering for relatives who care for someone. The meeting is intended for family members with caregiving responsibilities.",
+        "de": "Im Pfarreihaus in Kloten gibt es einen Kaffeetreff für Angehörige, die eine Person pflegen. Das Treffen richtet sich an Menschen mit Pflegeaufgaben in der Familie.",
+        "fr": "Au Pfarreihaus de Kloten se tient une rencontre autour d’un café destinée aux proches qui prennent soin d’une personne. Elle s’adresse aux membres de la famille ayant des responsabilités d’aide et de soins."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Abcv87c",
@@ -830531,7 +830611,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Event; data: 2027-05-22. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Event; data: 2027-05-22. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Fribourg; canton: FR; category: Event; date: 2027-05-22. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Fribourg; kanton: FR; kategorie: Event; datum: 2027-05-22. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Fribourg; canton: FR; catégorie: Event; date: 2027-05-22. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A4jbPnU",
@@ -859798,7 +859886,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Baden si esibiscono Bliss e Hörgerät. La descrizione segnala che Bliss si è preso una pausa sabbatica dopo molti anni di attività sul palco.",
+      "descriptionByLocale": {
+        "it": "A Baden si esibiscono Bliss e Hörgerät. La descrizione segnala che Bliss si è preso una pausa sabbatica dopo molti anni di attività sul palco.",
+        "en": "Bliss and Hörgerät are listed as performers at the event in Baden. The description notes that Bliss took a sabbatical after many years on stage.",
+        "de": "In Baden treten Bliss und Hörgerät bei der Veranstaltung auf. Die Beschreibung erwähnt, dass Bliss nach vielen Jahren auf der Bühne eine Auszeit genommen hat.",
+        "fr": "Bliss et Hörgerät figurent parmi les artistes de l’événement à Baden. Le descriptif indique que Bliss a pris une pause sabbatique après de nombreuses années sur scène."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:512e9e06b98a4e8690ff47416a2b6389",
