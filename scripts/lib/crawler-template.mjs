@@ -203,6 +203,11 @@ import {
   resolveProspectorFetch,
 } from './prospector/public-fetch-policy.mjs';
 import { assertFeedEndpointHost } from './feed-endpoint-guard.mjs';
+import {
+  AntiBotBlockError,
+  BrowserLaunchError,
+  NavigationTimeout,
+} from './ats-clients/playwright-runtime.mjs';
 
 // Re-export the shared transient-fetch primitives so existing importers of
 // crawler-template keep working and the ATS clients share one classifier.
@@ -1092,11 +1097,12 @@ export async function runStandardCrawlerPipeline(config) {
     // propagates. The fetchHtml layer has already exhausted its Jina clean-IP
     // fallback before re-throwing a connection-level error here, so this is the
     // last-resort guard after the proxy could not help either.
-    if (isConnectionLevelFetchError(err)) {
-      counts.lastFetchOutcome = 'connection_error';
+    const browserFetchFailed = err instanceof NavigationTimeout || err instanceof BrowserLaunchError;
+    if (browserFetchFailed || err instanceof AntiBotBlockError || isConnectionLevelFetchError(err)) {
+      counts.lastFetchOutcome = err instanceof AntiBotBlockError ? 'anti_bot_block' : 'connection_error';
       counts.abortKind = 'connection-level-fetch';
       console.log(
-        `\n⚠️ ${companyLabel}: connection-level fetch failure after retries + proxy fallback (${err.message}). Keeping existing jobs.`,
+        `\n⚠️ ${companyLabel}: source fetch failed (${counts.lastFetchOutcome}: ${err.message}). Keeping existing jobs.`,
       );
       await rewriteStoredJobsOnSoftExit();
       return;

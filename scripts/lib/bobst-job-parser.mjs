@@ -334,7 +334,7 @@ async function extractRows(page) {
 /**
  * Drive the Umantis paginated listing with Playwright and return raw rows.
  *
- * Errors are caught and degraded to `[]` so the larger crawler keeps moving.
+ * Fetch failures propagate to the standard runner with their original type.
  *
  * @param {object} [options]
  * @param {() => Promise<unknown>} [options._runtime] Test seam — replace the
@@ -355,25 +355,12 @@ async function fetchJobListings(options = {}) {
   const sleepMs =
     typeof options._sleepMs === 'number' ? options._sleepMs : ACTION_DELAY_MS;
 
-  let runtime;
-  try {
-    runtime = await runtimeFactory();
-  } catch (err) {
-    console.warn(
-      `   ⚠️ Bobst: could not load Playwright runtime (${err?.message || err}). Returning [].`,
-    );
-    return [];
-  }
-
   const {
     createBrowser,
     createPoliteContext,
     fetchWithRateLimit,
     closeAll,
-    AntiBotBlockError,
-    NavigationTimeout,
-    BrowserLaunchError,
-  } = runtime;
+  } = await runtimeFactory();
 
   console.log(`   Fetching from: ${UMANTIS_LISTING_URL}`);
 
@@ -454,30 +441,6 @@ async function fetchJobListings(options = {}) {
 
     console.log(`   ✅ Bobst Umantis returned ${out.length} unique vacancies.`);
     return out;
-  } catch (err) {
-    // fetch-failure-empty-ok: typed Playwright branches (anti-bot, navigation timeout, browser launch) are runner transients the pipeline does not soft-exit
-    if (AntiBotBlockError && err instanceof AntiBotBlockError) {
-      console.warn(
-        `   ⚠️ Bobst: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}). Returning [].`,
-      );
-      return [];
-    }
-    if (NavigationTimeout && err instanceof NavigationTimeout) {
-      console.warn(
-        `   ⚠️ Bobst: navigation timeout for ${err.url || UMANTIS_LISTING_URL}. Returning [].`,
-      );
-      return [];
-    }
-    if (BrowserLaunchError && err instanceof BrowserLaunchError) {
-      console.warn(
-        `   ⚠️ Bobst: browser launch failed (${err.message}). Returning [].`,
-      );
-      return [];
-    }
-    console.warn(
-      `   ⚠️ Bobst: unexpected scraper error (${err?.message || err}). Returning [].`,
-    );
-    return [];
   } finally {
     if (browser) {
       await closeAll(browser);

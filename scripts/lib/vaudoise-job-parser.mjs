@@ -235,7 +235,7 @@ async function extractRows(page) {
 
 /**
  * Drive the Softgarden listing with Playwright and return raw rows.
- * Errors are degraded to `[]` so the larger crawler keeps moving.
+ * Fetch failures propagate to the standard runner with their original type.
  *
  * @param {object} [options]
  * @param {() => Promise<unknown>} [options._runtime] Test seam.
@@ -244,25 +244,12 @@ async function extractRows(page) {
 async function fetchJobListings(options = {}) {
   const runtimeFactory = options._runtime || defaultRuntimeFactory;
 
-  let runtime;
-  try {
-    runtime = await runtimeFactory();
-  } catch (err) {
-    console.warn(
-      `   ⚠️ Vaudoise: could not load Playwright runtime (${err?.message || err}). Returning [].`,
-    );
-    return [];
-  }
-
   const {
     createBrowser,
     createPoliteContext,
     fetchWithRateLimit,
     closeAll,
-    AntiBotBlockError,
-    NavigationTimeout,
-    BrowserLaunchError,
-  } = runtime;
+  } = await runtimeFactory();
 
   console.log(`   Fetching from: ${SOFTGARDEN_LISTING_URL}`);
 
@@ -307,30 +294,6 @@ async function fetchJobListings(options = {}) {
       `   ✅ Vaudoise Softgarden returned ${out.length} cards (${swissOnly.length} Swiss).`,
     );
     return swissOnly;
-  } catch (err) {
-    // fetch-failure-empty-ok: typed Playwright branches (anti-bot, navigation timeout, browser launch) are runner transients the pipeline does not soft-exit
-    if (AntiBotBlockError && err instanceof AntiBotBlockError) {
-      console.warn(
-        `   ⚠️ Vaudoise: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}). Returning [].`,
-      );
-      return [];
-    }
-    if (NavigationTimeout && err instanceof NavigationTimeout) {
-      console.warn(
-        `   ⚠️ Vaudoise: navigation timeout for ${err.url || SOFTGARDEN_LISTING_URL}. Returning [].`,
-      );
-      return [];
-    }
-    if (BrowserLaunchError && err instanceof BrowserLaunchError) {
-      console.warn(
-        `   ⚠️ Vaudoise: browser launch failed (${err.message}). Returning [].`,
-      );
-      return [];
-    }
-    console.warn(
-      `   ⚠️ Vaudoise: unexpected scraper error (${err?.message || err}). Returning [].`,
-    );
-    return [];
   } finally {
     if (browser) {
       await closeAll(browser);

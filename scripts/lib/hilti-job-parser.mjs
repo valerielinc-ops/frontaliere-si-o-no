@@ -204,20 +204,7 @@ function pickJobPosting(ldBlocks = []) {
  * @param {import('playwright').BrowserContext} context
  */
 async function fetchListingRows(context) {
-  let page;
-  try {
-    page = await fetchWithRateLimit(context, CAREER_URL, { minDelayMs: 0 });
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`⚠️ Hilti listing anti-bot block: ${err.message}`);
-      return [];
-    }
-    if (err instanceof NavigationTimeout) {
-      console.warn(`⚠️ Hilti listing navigation timeout: ${err.message}`);
-      return [];
-    }
-    throw err;
-  }
+  const page = await fetchWithRateLimit(context, CAREER_URL, { minDelayMs: 0 });
 
   try {
     await page.waitForSelector('.card-job', {
@@ -356,10 +343,6 @@ async function fetchJobListings() {
       });
     }
     return listings;
-  } catch (err) {
-    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
-    console.warn(`⚠️ Hilti fetch failed: ${err?.message || err}`);
-    return [];
   } finally {
     if (browser) await closeAll(browser);
   }

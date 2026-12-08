@@ -476,20 +476,7 @@ async function safeClose(page) {
  * @returns {Promise<Array<{ title: string, href: string }>>}
  */
 async function fetchListingRows(context) {
-  let renderedPage;
-  try {
-    renderedPage = await fetchWithRateLimit(context, LISTING_URL, { minDelayMs: 0 });
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`⚠️ Heineken listing anti-bot block: ${err.message}`);
-      return [];
-    }
-    if (err instanceof NavigationTimeout) {
-      console.warn(`⚠️ Heineken listing navigation timeout: ${err.message}`);
-      return [];
-    }
-    throw err;
-  }
+  const renderedPage = await fetchWithRateLimit(context, LISTING_URL, { minDelayMs: 0 });
 
   try {
     await renderedPage.waitForSelector('a[href*="/job/heineken-switzerland/"]', {
@@ -537,20 +524,13 @@ async function fetchListingRows(context) {
  * same URL).
  */
 async function fetchListingRowsHttp() {
-  let html;
-  try {
-    html = await fetchHtml(LISTING_URL, {
-      headers: {
-        'User-Agent': BROWSER_UA,
-        Accept: 'text/html,application/xhtml+xml',
-        'Accept-Language': 'de,de-CH;q=0.9,en;q=0.8',
-      },
-    });
-  } catch (err) {
-    // fetch-failure-empty-ok: HTTP fallback runs inside the Playwright session catch of fetchAllHeinekenChJobs, which would swallow a throw anyway
-    console.warn(`⚠️ Heineken HTTP listing fallback failed: ${err?.message || err}`);
-    return [];
-  }
+  const html = await fetchHtml(LISTING_URL, {
+    headers: {
+      'User-Agent': BROWSER_UA,
+      Accept: 'text/html,application/xhtml+xml',
+      'Accept-Language': 'de,de-CH;q=0.9,en;q=0.8',
+    },
+  });
 
   const rows = [];
   const seen = new Set();
@@ -704,7 +684,15 @@ export async function fetchAllHeinekenChJobs() {
     browser = await createBrowser({ userAgent: BROWSER_UA });
     const context = await createPoliteContext(browser, { userAgent: BROWSER_UA });
 
-    let rows = await fetchListingRows(context);
+    let rows = [];
+    let browserListingError;
+    try {
+      rows = await fetchListingRows(context);
+    } catch (err) {
+      if (!(err instanceof AntiBotBlockError || err instanceof NavigationTimeout)) throw err;
+      browserListingError = err;
+      console.warn(`⚠️ Heineken browser listing failed: ${err.message}`);
+    }
     console.log(`  📋 Discovered ${rows.length} job links (Playwright)`);
 
     if (rows.length === 0) {
@@ -715,6 +703,7 @@ export async function fetchAllHeinekenChJobs() {
       // UA — retry once via plain HTTP before giving up.
       const httpRows = await fetchListingRowsHttp();
       if (httpRows.length === 0) {
+        if (browserListingError) throw browserListingError;
         console.warn('⚠️ No Heineken Switzerland job links found on listing page (Playwright + HTTP fallback both empty).');
         return [];
       }
@@ -757,10 +746,6 @@ export async function fetchAllHeinekenChJobs() {
 
     console.log(`\n📋 Total unique Heineken Switzerland jobs discovered: ${deduped.length}`);
     return deduped;
-  } catch (err) {
-    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
-    console.error(`❌ Heineken Switzerland Playwright discovery failed: ${err?.message || err}`);
-    return [];
   } finally {
     await closeAll(browser);
   }
