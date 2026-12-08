@@ -8804,6 +8804,9 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.turgovia-voto-soglie-federali.title': 'Vote en Thurgovie : les seuils cités sont fédéraux',
     'blog.article.turgovia-voto-soglie-federali.excerpt': 'À l’échelle nationale, il y a quatre dates de vote fédéral par an. L’initiative populaire exige 100\'000 signatures en 18 mois.',
     'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.lpp-second-pillar-ages.title': 'Taux LPP selon l’âge : 7 % entre 25 et 34 ans, 18 % à partir de 55 ans',
+    'blog.article.lpp-second-pillar-ages.excerpt': 'Le guide LPP indique des taux de 7 %, 10 %, 15 %, 18 % par tranche d’âge sur le salaire coordonné.',
+    'blog.article.lpp-second-pillar-ages.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;

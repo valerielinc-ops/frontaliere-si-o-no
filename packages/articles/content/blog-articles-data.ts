@@ -28774,7 +28774,7 @@ const RAW_ARTICLES_CHUNK_11: Article[] = [
  id: 'fine-scuole-ticino-2026',
  category: 'pratico',
  date: '2026-06-06T05:45:54.770Z',
- updatedAt: '2026-11-08',
+ updatedAt: '2026-12-08',
  image: '/images/blog/fine-scuole-ticino-2026.webp',
  hasCalculator: true,
  canton: ['TI'],
@@ -48933,6 +48933,17 @@ const RAW_ARTICLES_CHUNK_19: Article[] = [
  articleType: 'news',
  authorSlug: 'marco-ferrari',
  authorName: 'Marco Ferrari',
+ },
+ {
+ id: 'madesimo-grigioni-regole',
+ category: 'pratico',
+ date: '2026-12-08T07:15:02.532Z',
+ image: '/images/blog/article-madesimo-grigioni-regole.webp',
+ hasCalculator: true,
+ articleType: 'evergreen',
+ canton: ['GR'],
+ authorSlug: 'redazione',
+ authorName: 'Redazione Frontaliere Ticino',
  },
 ];
 

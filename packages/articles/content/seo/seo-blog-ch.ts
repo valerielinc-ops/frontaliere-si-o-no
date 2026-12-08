@@ -111338,6 +111338,45 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-lpp-second-pillar-ages': {
+    title: 'Aliquote LPP per età: 7% a 25-34, 18% a 55+ | Frontaliere Ticino',
+    description: 'La guida LPP indica aliquote 7%, 10%, 15%, 18% per fasce d’età su salario coordinato.',
+    keywords: 'frontalieri, ticino, svizzera, italia, aliquote, 25-34, indica, fasce',
+    ogTitle: 'Aliquote LPP per età: 7% a 25-34, 18% a 55+',
+    ogDescription: 'La guida LPP indica aliquote 7%, 10%, 15%, 18% per fasce d’età su salario coordinato.',
+    canonicalPath: '/articoli-svizzera/lpp-second-pillar-ages/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Aliquote LPP per età: 7% a 25-34, 18% a 55+",
+      "description": "La guida LPP indica aliquote 7%, 10%, 15%, 18% per fasce d’età su salario coordinato.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-dibattito-salario-minimo-5000.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T18:58:04+00:00",
+      "dateModified": "2026-12-08T18:58:04+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/laura-bianchi/#person",
+        "name": "Laura Bianchi",
+        "url": "https://frontaliereticino.ch/autori/laura-bianchi/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/lpp-second-pillar-ages/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;
