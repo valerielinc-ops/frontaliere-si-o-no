@@ -49,6 +49,11 @@ vi.mock('@/services/assistedApplicationExperiment', () => ({
       ? String(value)
       : null
   ),
+  normalizeAssistedApplicationPriceVariant: (value: unknown) => (
+    ['control', 'discount_reference', 'discount_percent', 'discount_savings'].includes(String(value))
+      ? String(value)
+      : null
+  ),
   trackAssistedApplicationEvent: mocks.trackEvent,
   shouldSuppressAssistedApplicationEvent: () => false,
 }));
