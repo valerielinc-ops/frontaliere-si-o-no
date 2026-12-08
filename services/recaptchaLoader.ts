@@ -6,7 +6,7 @@
  * out of the initial page load and away from Lighthouse / idle users.
  */
 
-import { isRecaptchaClientReady, type RecaptchaLikeWindow } from './recaptchaReady';
+import type { RecaptchaLikeWindow } from './recaptchaReady';
 
 const SCRIPT_ID = 'recaptcha-enterprise-loader';
 
@@ -24,7 +24,7 @@ export async function ensureRecaptchaLoaded(siteKey: string): Promise<void> {
     throw new Error('reCAPTCHA site key is missing');
   }
 
-  if (isRecaptchaClientReady(window as RecaptchaLikeWindow)) {
+  if (typeof (window as RecaptchaLikeWindow).grecaptcha?.enterprise?.ready === 'function') {
     return;
   }
 
@@ -48,12 +48,12 @@ export async function ensureRecaptchaLoaded(siteKey: string): Promise<void> {
     script.crossOrigin = 'anonymous';
     script.onload = () => resolve();
     script.onerror = () => {
-      loadPromise = null;
+      script.remove();
       reject(new Error('Failed to load reCAPTCHA script'));
     };
     document.head.appendChild(script);
   }).then(async () => {
-    await new Promise<void>((resolve) => {
+    await new Promise<void>((resolve, reject) => {
       const w = window as RecaptchaLikeWindow;
       if (w.grecaptcha?.enterprise?.ready) {
         w.grecaptcha.enterprise.ready(() => resolve());
@@ -62,18 +62,22 @@ export async function ensureRecaptchaLoaded(siteKey: string): Promise<void> {
       let tries = 0;
       const poll = () => {
         tries += 1;
-        if (isRecaptchaClientReady(window as RecaptchaLikeWindow)) {
-          (window as RecaptchaLikeWindow).grecaptcha!.enterprise!.ready!(() => resolve());
+        if (typeof w.grecaptcha?.enterprise?.ready === 'function') {
+          w.grecaptcha.enterprise.ready(() => resolve());
           return;
         }
         if (tries >= 50) {
-          resolve();
+          document.getElementById(SCRIPT_ID)?.remove();
+          reject(new Error('reCAPTCHA Enterprise did not initialize'));
           return;
         }
         setTimeout(poll, 100);
       };
       poll();
     });
+  }).catch((error: unknown) => {
+    loadPromise = null;
+    throw error;
   });
 
   return loadPromise;

@@ -46,12 +46,9 @@ async function getClient() {
   return cachedClient;
 }
 
-let cachedSiteKey = null;
 async function getSiteKey() {
-  if (cachedSiteKey) return cachedSiteKey;
   const fromRc = await getRemoteConfigValue('RECAPTCHA_SITE_KEY').catch(() => '');
-  cachedSiteKey = (fromRc || process.env.RECAPTCHA_SITE_KEY || '').trim();
-  return cachedSiteKey;
+  return (fromRc || process.env.RECAPTCHA_SITE_KEY || '').trim();
 }
 
 /**
