@@ -179,6 +179,37 @@ describe('Locarnese pharmacy duty parser', () => {
     ]);
   });
 
+  it('uses the unresolved last source row only to end the preceding duty', () => {
+    const html = `
+      <table>
+        <thead><tr><th>Data</th><th>Ora</th><th>Farmacia</th><th>Località</th></tr></thead>
+        <tbody>
+          <tr><td>28.12.2026</td><td>08:00</td><td>Delta</td><td>Locarno</td></tr>
+          <tr><td>01.01.2027</td><td>18:30</td><td>Amavita Ascona</td><td>Ascona</td></tr>
+        </tbody>
+      </table>`;
+    const { rows } = parseLocarneseDutyRows(html);
+    expect(resolveLocarnesePharmacyIdentity(rows[1], LOCARNESE_CATALOGUE)).toBeNull();
+
+    const result = buildLocarnesePharmacyDuties(
+      html,
+      LOCARNESE_REGION,
+      '2026-12-08T01:22:24.204Z',
+      LOCARNESE_CATALOGUE,
+    );
+
+    expect(result.skipped).toBe(0);
+    expect(result.unresolved).toEqual([]);
+    expect(result.duties).toEqual([
+      expect.objectContaining({
+        pharmacyId: 'ti-ofct-6600-farmacia-delta-locarno',
+        startsAt: '2026-12-28T07:00:00.000Z',
+        endsAt: '2027-01-01T17:30:00.000Z',
+      }),
+    ]);
+    expect(() => assertCompleteDutyResult(result, LOCARNESE_REGION)).not.toThrow();
+  });
+
   it('returns unresolved identities and emits no duty for unknown or ambiguous catalogue matches', () => {
     const row = {
       dateText: sourceDate(1),
@@ -200,6 +231,7 @@ describe('Locarnese pharmacy duty parser', () => {
         <tbody>
           <tr><td>${sourceDate(1)}</td><td>08:00</td><td>Farmacia Mistero</td><td>Losone</td></tr>
           <tr><td>${sourceDate(4)}</td><td>18:30</td><td>Centro</td><td>Losone</td></tr>
+          <tr><td>${sourceDate(8)}</td><td>08:00</td><td>Farmacia Mistero</td><td>Losone</td></tr>
         </tbody>
       </table>`;
     const ambiguousCatalogue = [
