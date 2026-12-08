@@ -2613,9 +2613,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-zuchwil-so",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-zuchwil-so",
-        "it": "pflegefachmann-frau-hf-medipersonal-zuchwil-so",
-        "en": "pflegefachmann-frau-hf-medipersonal-zuchwil-so",
-        "fr": "pflegefachmann-frau-hf-medipersonal-zuchwil-so"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-zuchwil-so",
+        "en": "registered-nurse-hf-medipersonal-zuchwil-so",
+        "fr": "infirmier-ere-diplome-e-es-medipersonal-zuchwil-so"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2656,7 +2656,6 @@
       "postedDate": "2026-12-07",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-zuchwil-i-2026-0112/",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2678,10 +2677,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-zuchwil"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-zuchwil-so"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-zuchwil-so"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-zuchwil"
+        "pflegefachmann-frau-hf-medipersonal-zuchwil",
+        "pflegefachmann-frau-hf-medipersonal-zuchwil-so"
       ]
     },
     {
@@ -2689,9 +2695,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-zuchwil-so",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-zuchwil-so",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so"
+        "it": "operatore-trice-sociosanitario-a-afc-medipersonal-zuchwil-so",
+        "en": "healthcare-specialist-efz-medipersonal-zuchwil-so",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-zuchwil-so"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2732,11 +2738,16 @@
       "postedDate": "2026-12-07",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-zuchwil-i-2026-0111/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so",
           "fachmann-frau-gesundheit-cfc-medipersonal-zuchwil"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-zuchwil-so"
         ]
       },
       "previousSlugs": [

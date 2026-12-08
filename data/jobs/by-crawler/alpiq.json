@@ -130,7 +130,7 @@
       "crawledAt": "2026-12-07T21:45:03.218Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
-      "retranslationAttempts": 63,
+      "retranslationAttempts": 64,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T21:45:03.218Z",
@@ -650,7 +650,31 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-07T21:45:03.230Z"
+      "firstSeenAt": "2026-12-07T21:45:03.230Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
+        ],
+        "en": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+        ],
+        "de": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+          "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten"
+        ],
+        "fr": [
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+        ]
+      },
+      "previousSlugs": [
+        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+        "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+        "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
+        "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+      ]
     },
     {
       "id": "alpiq-dc5e43985fb9",
