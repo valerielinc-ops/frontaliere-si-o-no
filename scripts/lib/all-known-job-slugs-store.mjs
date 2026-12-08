@@ -169,8 +169,8 @@ export function readAllKnownJobSlugs(rootDir = process.cwd()) {
  * order; callers that stream can release each parsed part before reading the
  * next, including during a legacy-to-sharded transition.
  *
- * In strict mode a missing whole store, an invalid part, or a shard missing
- * from the manifest aborts the scan instead of admitting unverified slugs.
+ * Strict mode requires a complete store: a valid standalone legacy map or
+ * the exact numbered shard set declared in a valid manifest.
  *
  * @param {string} [rootDir]
  * @param {{ strict?: boolean }} [options]
@@ -198,8 +198,8 @@ export function* iterateAllKnownJobSlugParts(rootDir = process.cwd(), { strict =
     const manifestFile = knownSlugsManifestFile(rootDir);
     try {
       const { shardCount } = JSON.parse(fs.readFileSync(manifestFile, 'utf-8'));
-      if (!Number.isSafeInteger(shardCount) || shardCount < 1 || shardCount > files.length) {
-        throw new Error('Invalid shard count or incomplete store');
+      if (!Number.isSafeInteger(shardCount) || shardCount < 1 || shardCount !== files.length) {
+        throw new Error('Known job slug shard count does not match the manifest');
       }
       const available = new Set(files);
       for (let index = 0; index < shardCount; index += 1) {
@@ -208,7 +208,7 @@ export function* iterateAllKnownJobSlugParts(rootDir = process.cwd(), { strict =
         }
       }
     } catch (error) {
-      if (error?.code !== 'ENOENT') {
+      if (error?.code !== 'ENOENT' || files.length > 0) {
         throw new Error(`Cannot validate known job slug manifest ${manifestFile}`, { cause: error });
       }
     }
