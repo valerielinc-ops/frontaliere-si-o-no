@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ritterschumacher-com",
-  "assembledAt": "2026-12-07T21:29:29.160Z",
-  "runId": "47919577234",
+  "assembledAt": "2026-12-08T21:21:52.864Z",
+  "runId": "48161891466",
   "jobs": [
     {
       "id": "ritterschumacher-com-c245dba08291",
@@ -34,7 +34,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/gesamtprojektleiterin-hochbau-chur-oder-engadin",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:29:25.041Z",
+      "crawledAt": "2026-12-08T21:21:49.203Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -54,10 +54,13 @@
       "applyUrl": "https://ritterschumacher.com/menschen/offene-stellen/gesamtprojektleiterin-hochbau-chur-oder-engadin",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch",
+        "gesamtprojektleiter-in-hochbau-chur-o-engadin-ritter-schumacher-ag-chur",
+        "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur",
+        "responsabile-generale-di-progetto-nel-settore-edile-coira-o-engadina-ritter-schumacher-ag-chur-oder-engadin"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur"
-        ],
         "it": [
           "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch",
           "gesamtprojektleiter-in-hochbau-chur-o-engadin-ritter-schumacher-ag-chur",
@@ -66,16 +69,13 @@
         "en": [
           "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur"
         ],
+        "de": [
+          "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur"
+        ],
         "fr": [
           "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur"
         ]
       },
-      "previousSlugs": [
-        "gesamtprojektleiter-in-hochbau-chur-oder-engadin-chur-oder-engadin-ritterschumacher-com-ch",
-        "gesamtprojektleiter-in-hochbau-chur-o-engadin-ritter-schumacher-ag-chur",
-        "gesamtprojektleiter-in-hochbau-chur-oder-engadin-ritter-schumacher-ag-chur",
-        "responsabile-generale-di-progetto-nel-settore-edile-coira-o-engadina-ritter-schumacher-ag-chur-oder-engadin"
-      ],
       "firstSeenAt": "2026-11-17T21:23:04.691Z",
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -91,7 +91,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:29:25.041Z",
+      "validThrough": "2027-02-16T21:21:49.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/fachspezialistin-bauphysik-und-energie-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:29:25.040Z",
+      "crawledAt": "2026-12-08T21:21:49.202Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -145,10 +145,12 @@
       "applyUrl": "https://ritterschumacher.com/menschen/offene-stellen/fachspezialistin-bauphysik-und-energie-chur",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch",
+        "fachspezialist-in-bauphysik-e-energie-chur-ritter-schumacher-ag-chur",
+        "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
-        ],
         "it": [
           "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch",
           "fachspezialist-in-bauphysik-e-energie-chur-ritter-schumacher-ag-chur"
@@ -156,15 +158,13 @@
         "en": [
           "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
         ],
+        "de": [
+          "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
+        ],
         "fr": [
           "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
         ]
       },
-      "previousSlugs": [
-        "fachspezialist-in-bauphysik-und-energie-chur-chur-ritterschumacher-com-ch",
-        "fachspezialist-in-bauphysik-e-energie-chur-ritter-schumacher-ag-chur",
-        "fachspezialist-in-bauphysik-und-energie-chur-ritter-schumacher-ag-chur"
-      ],
       "firstSeenAt": "2026-11-17T21:23:04.690Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -180,7 +180,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:29:25.040Z",
+      "validThrough": "2027-02-16T21:21:49.202Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,7 +214,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-arosa",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:29:25.039Z",
+      "crawledAt": "2026-12-08T21:21:49.201Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -234,24 +234,24 @@
       "applyUrl": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-arosa",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "bauleiter-in-arosa-arosa-ritterschumacher-com-ch",
+        "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
-        ],
         "it": [
           "bauleiter-in-arosa-arosa-ritterschumacher-com-ch"
         ],
         "en": [
           "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
         ],
+        "de": [
+          "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
+        ],
         "fr": [
           "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
         ]
       },
-      "previousSlugs": [
-        "bauleiter-in-arosa-arosa-ritterschumacher-com-ch",
-        "bauleiter-in-arosa-ritter-schumacher-ag-arosa"
-      ],
       "firstSeenAt": "2026-11-17T21:23:04.689Z",
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -267,7 +267,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:29:25.039Z",
+      "validThrough": "2027-02-16T21:21:49.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +301,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/projekt-und-bauleiterin-energetische-sanierungen-und-bestandsbauten-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:29:25.039Z",
+      "crawledAt": "2026-12-08T21:21:49.201Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -352,7 +352,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:29:25.039Z",
+      "validThrough": "2027-02-16T21:21:49.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +386,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-zuerichzentralschweiz",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:29:25.037Z",
+      "crawledAt": "2026-12-08T21:21:49.200Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -406,10 +406,12 @@
       "applyUrl": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-zuerichzentralschweiz",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch",
+        "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich",
+        "direttore-trice-lavori-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
-        ],
         "it": [
           "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch",
           "direttore-trice-lavori-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
@@ -417,15 +419,13 @@
         "en": [
           "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
         ],
+        "de": [
+          "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
+        ],
         "fr": [
           "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
         ]
       },
-      "previousSlugs": [
-        "bauleiter-in-zurich-zentralschweiz-zurich-zentralschweiz-ritterschumacher-com-ch",
-        "bauleiter-in-zurich-zentralschweiz-ritter-schumacher-ag-zurich",
-        "direttore-trice-lavori-zurich-zentralschweiz-ritter-schumacher-ag-zurich"
-      ],
       "firstSeenAt": "2026-11-17T21:23:04.688Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -441,7 +441,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:29:25.037Z",
+      "validThrough": "2027-02-16T21:21:49.200Z",
       "validThroughSource": "last-observed-window"
     }
   ]

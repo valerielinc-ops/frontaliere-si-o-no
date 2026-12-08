@@ -1,7 +1,7 @@
 {
   "key": "victorinox",
   "label": "Victorinox",
-  "generatedAt": "2026-12-07T21:28:23.639Z",
+  "generatedAt": "2026-12-08T21:16:59.087Z",
   "total": 11,
   "discovered": null,
   "parsed": 11,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 8807,
-  "avgDurationMs": 8807,
+  "durationMs": 30357,
+  "avgDurationMs": 30357,
   "durationHistory": [
-    8807
+    30357
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "victorinox-ca51440efd95",
-      "slug": "instandhaltungsmechaniker-hlk-gebaudetechnik-m-w-d-victorinox-ibach-schwyz",
+      "slug": "manutenzione-meccanica-hlk-building-technology-m-f-d-victorinox-ibach-schwyz",
       "company": "Victorinox",
       "companyKey": "victorinox",
       "companyDomain": "victorinox.com",
@@ -36,7 +37,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-instandhaltungsmechaniker-hlk-gebaudetechnik-m-w-d_279.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:05.267Z",
+      "crawledAt": "2026-12-08T21:16:19.681Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -55,23 +56,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://victorinox-career.talent-soft.com/stelle/stelle-instandhaltungsmechaniker-hlk-gebaudetechnik-m-w-d_279.aspx",
       "jobReqId": "2026-279",
+      "firstSeenAt": "2026-12-07T21:28:05.267Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:28:05.267Z",
+      "validThrough": "2027-03-08T21:16:19.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:28:05.267Z",
-      "_qualityScore": 82,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -87,7 +87,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-initiativbewerbung-delemont-m-w-d_211.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:28:11.071Z",
+      "crawledAt": "2026-12-08T21:16:25.954Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "streetAddress": "Delémont",
@@ -111,7 +111,7 @@
       "salaryMax": 91500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:28:11.071Z",
+      "validThrough": "2027-01-07T21:16:25.954Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-initiativbewerbung-ibach-m-w-d_209.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:10.531Z",
+      "crawledAt": "2026-12-08T21:16:25.380Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -158,7 +158,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:28:10.531Z",
+      "validThrough": "2027-01-07T21:16:25.380Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -181,7 +181,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-planificateur-de-production-60-70-h-f-d_266.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:28:09.836Z",
+      "crawledAt": "2026-12-08T21:16:24.732Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "streetAddress": "Delémont",
@@ -205,7 +205,7 @@
       "salaryMax": 64000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:28:09.836Z",
+      "validThrough": "2027-01-19T21:16:24.732Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -228,7 +228,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-trade-compliance-specialist-m-w-d_247.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:09.307Z",
+      "crawledAt": "2026-12-08T21:16:24.183Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -252,7 +252,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:28:09.307Z",
+      "validThrough": "2027-01-07T21:16:24.183Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -274,7 +274,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-polymechaniker-m-w-d_259.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:08.781Z",
+      "crawledAt": "2026-12-08T21:16:23.623Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -298,7 +298,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:28:08.781Z",
+      "validThrough": "2027-01-07T21:16:23.623Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -321,7 +321,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-polymechaniker-in-schleiftechnik-100-m-w-d_261.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:08.164Z",
+      "crawledAt": "2026-12-08T21:16:22.934Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -345,7 +345,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:28:08.164Z",
+      "validThrough": "2027-01-07T21:16:22.934Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -367,7 +367,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-projektleiter-elektroplanung-m-w-d_274.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:07.591Z",
+      "crawledAt": "2026-12-08T21:16:22.380Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -391,7 +391,7 @@
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:28:07.591Z",
+      "validThrough": "2027-02-15T21:16:22.380Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -414,7 +414,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-it-supporter-m-w-d_277.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:07.005Z",
+      "crawledAt": "2026-12-08T21:16:21.597Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -438,7 +438,7 @@
       "salaryMax": 127000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:28:07.005Z",
+      "validThrough": "2027-03-02T21:16:21.597Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -461,7 +461,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-master-data-koordinator-in-m-w-d_278.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:06.445Z",
+      "crawledAt": "2026-12-08T21:16:21.038Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -485,7 +485,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:28:06.445Z",
+      "validThrough": "2027-03-04T21:16:21.038Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -508,7 +508,7 @@
       "url": "https://victorinox-career.talent-soft.com/stelle/stelle-team-leader-customer-operations-europe-m-w-d-80-_276.aspx",
       "source": "Victorinox Dedicated Parser (Talentsoft)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:28:05.915Z",
+      "crawledAt": "2026-12-08T21:16:20.232Z",
       "addressLocality": "Ibach-Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Schmiedgasse 57",
@@ -532,7 +532,7 @@
       "salaryMax": 97200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:28:05.915Z",
+      "validThrough": "2027-02-25T21:16:20.232Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -543,5 +543,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
