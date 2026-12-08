@@ -266,8 +266,9 @@ async function requestGithubOidcToken({
  * Fetch one allowlisted source URL through Firebase when direct egress fails.
  * An unset JOBS_SOURCE_RELAY_URL is deliberately a no-op so local runs and
  * workflows without the second-step wiring retain their existing behavior.
- * A successful relay response is returned as { status, text } after bounded
- * body consumption, not as a live Response whose body could outlive the deadline.
+ * A relay response is returned as { status, text } after bounded body
+ * consumption, not as a live Response whose body could outlive the deadline.
+ * Upstream-marked responses may also carry their Retry-After hint.
  */
 export async function fetchSourceViaRelay(
   sourceUrl,
@@ -312,11 +313,19 @@ export async function fetchSourceViaRelay(
     }, deadline);
     // Set by the relay on responses whose status/body come from the source
     // itself, as opposed to the relay's own auth, cap or timeout errors.
-    const relayResult = (res, bodyText) => ({
-      status: res?.status,
-      text: bodyText,
-      ...(responseHeader(res, 'x-relay-source') === 'upstream' ? { upstream: true } : {}),
-    });
+    const relayResult = (res, bodyText) => {
+      const upstream = responseHeader(res, 'x-relay-source') === 'upstream';
+      const retryAfter = upstream ? responseHeader(res, 'retry-after') : null;
+      const boundedRetryAfter = typeof retryAfter === 'string' && retryAfter.trim().length <= 128
+        ? retryAfter.trim()
+        : '';
+      return {
+        status: res?.status,
+        text: bodyText,
+        ...(upstream ? { upstream: true } : {}),
+        ...(boundedRetryAfter ? { retryAfter: boundedRetryAfter } : {}),
+      };
+    };
     let response = await relayRequest();
     let text = await readRelayBody(response, deadline);
 

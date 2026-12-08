@@ -50,7 +50,7 @@ import { withSingleFlightLockAsync } from '../single-flight-lock.mjs';
 import { fetchSourceViaRelay } from '../source-relay-fetch.mjs';
 import { WORKDAY_COOLDOWN_ABORT_KIND } from '../crawler-fetch-outcome.mjs';
 import {
-  WORKDAY_COOLDOWN_CAP_MS,
+  WORKDAY_RETRY_AFTER_CAP_MS,
   checkWorkdayCooldown,
   noteWorkdayCooldownSkipped,
   workdayCooldownDeadlineMs,
@@ -102,7 +102,7 @@ export class WorkdayAuthError extends WorkdayApiError {
 export class WorkdayRateLimitError extends WorkdayApiError {
   /**
    * @param {string} url
-   * @param {{ consecutiveFailures: number, retryAfterMs: number, circuitOpen: boolean, retryExhausted?: boolean }} metadata
+   * @param {{ consecutiveFailures: number, retryAfterMs: number, retryAfterHintMs?: number|null, circuitOpen: boolean, retryExhausted?: boolean }} metadata
    */
   constructor(url, metadata) {
     const retryAfterMs = Math.max(0, Number(metadata?.retryAfterMs) || 0);
@@ -117,6 +117,10 @@ export class WorkdayRateLimitError extends WorkdayApiError {
     this.status = 429;
     this.retryable = false;
     this.retryAfterMs = retryAfterMs;
+    const retryAfterHintMs = metadata?.retryAfterHintMs;
+    this.retryAfterHintMs = typeof retryAfterHintMs === 'number' && Number.isFinite(retryAfterHintMs) && retryAfterHintMs > 0
+      ? Math.min(WORKDAY_RETRY_AFTER_CAP_MS, retryAfterHintMs)
+      : null;
     this.consecutiveFailures = consecutiveFailures;
     this.circuitOpen = Boolean(metadata?.circuitOpen);
     // Opening the bounded circuit is the terminal outcome of the same retry
@@ -511,12 +515,19 @@ async function fetchJsonWithRetry(url, options = {}) {
               fallbackErr?.retryAfter ?? fallbackErr?.response?.headers?.get?.('retry-after'),
               { capMs: retryAfterCapMs },
             );
+          const retryAfterHintMs = fallbackErr instanceof WorkdayRateLimitError
+            ? fallbackErr.retryAfterHintMs
+            : parseRetryAfterMs(
+              fallbackErr?.retryAfter ?? fallbackErr?.response?.headers?.get?.('retry-after'),
+              { capMs: WORKDAY_RETRY_AFTER_CAP_MS },
+            );
           throw new WorkdayRateLimitError(url, {
             consecutiveFailures: Math.max(
               DEFAULT_RATE_LIMIT_CIRCUIT_THRESHOLD,
               Number(fallbackErr?.consecutiveFailures) || 0,
             ),
             retryAfterMs: retryAfterMs ?? Math.max(0, Number(fallbackCooldownMs) || 0),
+            retryAfterHintMs,
             circuitOpen: true,
             retryExhausted: true,
           });
@@ -836,11 +847,16 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
       : retryAfterMs;
     rateLimitState.blockedUntil = Math.max(rateLimitState.blockedUntil, Date.now() + cooldownMs);
     // The in-run wait is capped at two minutes; the cross-run cooldown honours
-    // the vendor's full Retry-After (itself capped at 24 h).
-    const rawHint = parseRetryAfterMs(
-      err?.retryAfter ?? err?.response?.headers?.get?.('retry-after'),
-      { capMs: WORKDAY_COOLDOWN_CAP_MS },
-    );
+    // the vendor's full Retry-After (capped separately at 24 h).
+    let rawHint = null;
+    if (typeof err?.retryAfterHintMs === 'number' && Number.isFinite(err.retryAfterHintMs)) {
+      rawHint = Math.min(WORKDAY_RETRY_AFTER_CAP_MS, Math.max(0, err.retryAfterHintMs));
+    } else if (!(err instanceof WorkdayRateLimitError)) {
+      rawHint = parseRetryAfterMs(
+        err?.retryAfter ?? err?.response?.headers?.get?.('retry-after'),
+        { capMs: WORKDAY_RETRY_AFTER_CAP_MS },
+      );
+    }
     if (rawHint !== null) rateLimitState.retryAfterHintMs = Math.max(rateLimitState.retryAfterHintMs ?? 0, rawHint);
     rateLimitState.lastRateLimitUrl = err?.url || rateLimitState.lastRateLimitUrl;
     if (!err || typeof err !== 'object' || !rateLimitState.observedRateLimits.has(err)) {
@@ -859,6 +875,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     const error = new WorkdayRateLimitError(url || rateLimitState.lastRateLimitUrl, {
       consecutiveFailures: rateLimitState.consecutiveRateLimits,
       retryAfterMs: Math.max(0, rateLimitState.blockedUntil - Date.now()),
+      retryAfterHintMs: rateLimitState.retryAfterHintMs,
       circuitOpen: rateLimitState.consecutiveRateLimits >= circuitThreshold,
       retryExhausted: Boolean(sourceError?.retryExhausted || sourceError?.retryBudgetExhausted),
     });
@@ -955,6 +972,9 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
             // The relay (or the tenant behind it) is throttled too: the limit is
             // not the runner egress alone, so no further relay request of this
             // tenant. Surface the typed error and keep the direct circuit open.
+            if (result.upstream && typeof result.retryAfter === 'string') {
+              observeRateLimit({ status, retryAfter: result.retryAfter, url });
+            }
             stopTenant('HTTP 429');
             rateLimitState.consecutiveRateLimits = Math.max(rateLimitState.consecutiveRateLimits, circuitThreshold);
             throw rateLimitError(url, { retryExhausted: true });
@@ -1062,6 +1082,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
 
     const pending = rateLimitState.queue.then(run, run).then(
       (data) => {
+        rateLimitState.retryAfterHintMs = null;
         noteWorkdayRequestSucceeded(tenantKey(apiBase));
         return data;
       },

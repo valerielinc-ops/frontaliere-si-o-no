@@ -536,7 +536,14 @@ async function fetchAllowedTarget(initialTarget, {
       // The tenant's own rate limit, whatever its content type: surfaced as a
       // distinct, upstream-marked 429 so the caller stops instead of retrying.
       if (status === 429 && target.upstream === 'workday') {
-        return { kind: 'upstream_rate_limited', target };
+        const retryAfter = getResponseHeader(response, 'retry-after');
+        return {
+          kind: 'upstream_rate_limited',
+          target,
+          ...(typeof retryAfter === 'string' && retryAfter.trim().length <= 128
+            ? { retryAfter: retryAfter.trim() }
+            : {}),
+        };
       }
       if (!REDIRECT_STATUSES.has(status)) {
         const contentType = String(getResponseHeader(response, 'content-type') || '')
@@ -633,7 +640,10 @@ export function createJobsSourceRelayHandler({
     });
     if (result.kind === 'upstream_rate_limited') {
       logRelayRequest({ host: result.target.host, path: result.target.path, status: 429, caller });
-      return sendJson(res, 429, 'upstream_rate_limited', UPSTREAM_MARKER);
+      return sendJson(res, 429, 'upstream_rate_limited', {
+        ...UPSTREAM_MARKER,
+        ...(result.retryAfter ? { 'Retry-After': result.retryAfter } : {}),
+      });
     }
     if (result.kind === 'daily_cap') {
       logRelayRequest({ host: result.host, path: result.path, status: 429, caller });
