@@ -528,11 +528,14 @@ export async function fetchAllRocheJobs() {
     let location;
     let canton;
     if (officialJob) {
+      const rowCity = normalizeSpace(row?.city);
+      const rowState = normalizeSpace(row?.state);
+      const rowCountry = normalizeSpace(row?.country);
+      const hasConcreteCityState = Boolean(rowCity || rowState);
       const rowLocation = normalizeSpace(
-        [row?.city, row?.state, row?.country].filter(Boolean).join(', ')
-        || row?.cityStateCountry
-        || row?.cityState
-        || row?.location,
+        hasConcreteCityState
+          ? [rowCity, rowState, rowCountry].filter(Boolean).join(', ')
+          : row?.cityStateCountry || row?.cityState || row?.location || rowCountry,
       );
       canton = rocheSwissCanton(rowLocation);
       if (!canton) {
