@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amina-bank",
-  "assembledAt": "2026-12-07T21:52:03.002Z",
-  "runId": "47921652203",
+  "assembledAt": "2026-12-08T21:38:31.302Z",
+  "runId": "48163945876",
   "jobs": [
     {
       "id": "amina-bank-a9f3924e0030",
@@ -34,7 +34,7 @@
       "url": "https://amina.jobs.personio.com/job/2921707",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:51:57.002Z",
+      "crawledAt": "2026-12-08T21:38:25.035Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T21:51:57.002Z",
+      "validThrough": "2027-03-05T21:38:25.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://amina.jobs.personio.com/job/2840347",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:51:56.338Z",
+      "crawledAt": "2026-12-08T21:38:24.754Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -188,7 +188,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T21:51:56.338Z",
+      "validThrough": "2027-01-11T21:38:24.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "url": "https://amina.jobs.personio.com/job/2752820",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:51:55.966Z",
+      "crawledAt": "2026-12-08T21:38:24.318Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -311,7 +311,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-06T21:51:55.966Z",
+      "validThrough": "2027-01-07T21:38:24.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://amina.jobs.personio.com/job/2558847",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:51:55.300Z",
+      "crawledAt": "2026-12-08T21:38:23.761Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -412,7 +412,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-06T21:51:55.300Z",
+      "validThrough": "2027-01-07T21:38:23.761Z",
       "validThroughSource": "last-observed-window"
     }
   ]
