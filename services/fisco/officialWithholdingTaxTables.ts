@@ -1,94 +1,106 @@
 export type WithholdingTableLocale = 'it' | 'en' | 'de' | 'fr';
-export type WithholdingTableCode = 'A' | 'B' | 'C' | 'H';
+type WithholdingTableCode = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
+type LocalizedText = Readonly<Record<WithholdingTableLocale, string>>;
 
-export type OfficialWithholdingTaxTable = {
-  readonly year: number;
+type OfficialWithholdingTaxTable = {
   readonly code: WithholdingTableCode;
   readonly url: string;
-  readonly label: Readonly<Record<WithholdingTableLocale, string>>;
-  readonly detail: Readonly<Record<WithholdingTableLocale, string>>;
+  readonly label: LocalizedText;
+  readonly detail: LocalizedText;
+};
+
+type OfficialWithholdingTaxTableGroup = {
+  readonly id: string;
+  readonly label: LocalizedText;
+  readonly tables: readonly OfficialWithholdingTaxTable[];
 };
 
 export const OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL =
   'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte';
 
-// Published PDF links verified on the Canton Ticino's 2026 withholding-tax
-// tables page. Add a year only after its official table links are published.
-export const OFFICIAL_WITHHOLDING_TAX_TABLES_BY_YEAR = {
+const TAXPAYER_PROFILES = {
+  withoutHouseholdDependants: {
+    it: 'Contribuenti non coniugati che non vivono con figli o persone a carico.',
+    en: 'Single, divorced, separated or widowed taxpayers without dependants in their household.',
+    de: 'Ledige, geschiedene, getrennt lebende oder verwitwete Steuerpflichtige ohne unterhaltsberechtigte Personen im Haushalt.',
+    fr: 'Contribuables célibataires, divorcés, séparés ou veufs sans personne à charge dans le ménage.',
+  },
+  nonWorkingSpouse: {
+    it: 'Contribuenti coniugati con coniuge senza attività lucrativa.',
+    en: 'Married taxpayers whose spouse has no gainful employment.',
+    de: 'Verheiratete Steuerpflichtige mit nicht erwerbstätigem Ehepartner.',
+    fr: 'Contribuables mariés dont le conjoint n’exerce pas d’activité lucrative.',
+  },
+  workingSpouse: {
+    it: 'Contribuenti coniugati con coniuge che svolge attività lucrativa.',
+    en: 'Married taxpayers whose spouse is gainfully employed.',
+    de: 'Verheiratete Steuerpflichtige mit erwerbstätigem Ehepartner.',
+    fr: 'Contribuables mariés dont le conjoint exerce une activité lucrative.',
+  },
+  supportingHouseholdDependants: {
+    it: 'Contribuenti non coniugati che vivono con figli o persone a carico e li sostengono in modo essenziale.',
+    en: 'Single, divorced, separated or widowed taxpayers who live with and primarily support their dependants.',
+    de: 'Ledige, geschiedene, getrennt lebende oder verwitwete Steuerpflichtige, die mit unterhaltsberechtigten Personen zusammenleben und hauptsächlich für deren Unterhalt aufkommen.',
+    fr: 'Contribuables célibataires, divorcés, séparés ou veufs qui vivent avec des personnes à charge et subviennent principalement à leurs besoins.',
+  },
+} satisfies Record<string, LocalizedText>;
+
+function officialTable2026(
+  code: WithholdingTableCode,
+  detail: LocalizedText,
+): OfficialWithholdingTaxTable {
+  return {
+    code,
+    url: `https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_${code}_2026.pdf`,
+    label: {
+      it: `Tabella ${code} 2026 · PDF ufficiale`,
+      en: `Table ${code} 2026 · official PDF`,
+      de: `Tabelle ${code} 2026 · offizielles PDF`,
+      fr: `Barème ${code} 2026 · PDF officiel`,
+    },
+    detail,
+  };
+}
+
+// Published employee tariffs verified against the cantonal index.
+// Keep regime assignments with the PDFs so both renderers share the same labels.
+const OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR = {
   2026: [
     {
-      year: 2026,
-      code: 'A',
-      url: 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_A_2026.pdf',
+      id: 'ordinary',
       label: {
-        it: 'Tabella A 2026 · PDF ufficiale',
-        en: 'Table A 2026 · official PDF',
-        de: 'Tabelle A 2026 · offizielles PDF',
-        fr: 'Barème A 2026 · PDF officiel',
+        it: 'Dimoranti, residenti fiscali all’estero (incluso il rientro settimanale) e vecchi frontalieri fiscali',
+        en: 'Residents with a stay permit, foreign tax residents (including weekly commuters) and cross-border workers under the old tax regime',
+        de: 'Aufenthalter, im Ausland steuerlich Ansässige (einschließlich Wochenpendler) und Grenzgänger im alten Steuerregime',
+        fr: 'Titulaires d’une autorisation de séjour, résidents fiscaux à l’étranger (y compris les frontaliers à retour hebdomadaire) et anciens frontaliers fiscaux',
       },
-      detail: {
-        it: 'Contribuenti non coniugati che non vivono con figli o persone a carico.',
-        en: 'Single, divorced, separated or widowed taxpayers without dependants in their household.',
-        de: 'Ledige, geschiedene, getrennt lebende oder verwitwete Steuerpflichtige ohne unterhaltsberechtigte Personen im Haushalt.',
-        fr: 'Contribuables célibataires, divorcés, séparés ou veufs sans personne à charge dans le ménage.',
-      },
+      tables: [
+        officialTable2026('A', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable2026('B', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable2026('C', TAXPAYER_PROFILES.workingSpouse),
+        officialTable2026('H', TAXPAYER_PROFILES.supportingHouseholdDependants),
+      ],
     },
     {
-      year: 2026,
-      code: 'B',
-      url: 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_B_2026.pdf',
+      id: 'new-cross-border',
       label: {
-        it: 'Tabella B 2026 · PDF ufficiale',
-        en: 'Table B 2026 · official PDF',
-        de: 'Tabelle B 2026 · offizielles PDF',
-        fr: 'Barème B 2026 · PDF officiel',
+        it: 'Nuovi frontalieri fiscali secondo l’accordo Svizzera–Italia',
+        en: 'New cross-border workers under the Switzerland–Italy tax agreement',
+        de: 'Neue Grenzgänger nach dem Steuerabkommen Schweiz–Italien',
+        fr: 'Nouveaux frontaliers fiscaux selon l’accord Suisse–Italie',
       },
-      detail: {
-        it: 'Contribuenti coniugati con coniuge senza attività lucrativa.',
-        en: 'Married taxpayers whose spouse has no gainful employment.',
-        de: 'Verheiratete Steuerpflichtige mit nicht erwerbstätigem Ehepartner.',
-        fr: 'Contribuables mariés dont le conjoint n’exerce pas d’activité lucrative.',
-      },
-    },
-    {
-      year: 2026,
-      code: 'C',
-      url: 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_C_2026.pdf',
-      label: {
-        it: 'Tabella C 2026 · PDF ufficiale',
-        en: 'Table C 2026 · official PDF',
-        de: 'Tabelle C 2026 · offizielles PDF',
-        fr: 'Barème C 2026 · PDF officiel',
-      },
-      detail: {
-        it: 'Contribuenti coniugati con coniuge che svolge attività lucrativa.',
-        en: 'Married taxpayers whose spouse is gainfully employed.',
-        de: 'Verheiratete Steuerpflichtige mit erwerbstätigem Ehepartner.',
-        fr: 'Contribuables mariés dont le conjoint exerce une activité lucrative.',
-      },
-    },
-    {
-      year: 2026,
-      code: 'H',
-      url: 'https://www4.ti.ch/fileadmin/DFE/DC/DOC-IF/Aliquote_2026/Ticino_tabella_H_2026.pdf',
-      label: {
-        it: 'Tabella H 2026 · PDF ufficiale',
-        en: 'Table H 2026 · official PDF',
-        de: 'Tabelle H 2026 · offizielles PDF',
-        fr: 'Barème H 2026 · PDF officiel',
-      },
-      detail: {
-        it: 'Contribuenti non coniugati che sostengono in modo essenziale figli o persone a carico.',
-        en: 'Single, divorced, separated or widowed taxpayers who primarily support dependants.',
-        de: 'Ledige, geschiedene, getrennt lebende oder verwitwete Steuerpflichtige, die abhängige Personen hauptsächlich unterstützen.',
-        fr: 'Contribuables célibataires, divorcés, séparés ou veufs qui subviennent principalement aux besoins de personnes à charge.',
-      },
+      tables: [
+        officialTable2026('R', TAXPAYER_PROFILES.withoutHouseholdDependants),
+        officialTable2026('S', TAXPAYER_PROFILES.nonWorkingSpouse),
+        officialTable2026('T', TAXPAYER_PROFILES.workingSpouse),
+        officialTable2026('U', TAXPAYER_PROFILES.supportingHouseholdDependants),
+      ],
     },
   ],
-} as const satisfies Record<number, readonly OfficialWithholdingTaxTable[]>;
+} as const satisfies Record<number, readonly OfficialWithholdingTaxTableGroup[]>;
 
-export function getOfficialWithholdingTaxTables(year: number): readonly OfficialWithholdingTaxTable[] {
-  return OFFICIAL_WITHHOLDING_TAX_TABLES_BY_YEAR[
-    year as keyof typeof OFFICIAL_WITHHOLDING_TAX_TABLES_BY_YEAR
+export function getOfficialWithholdingTaxTableGroups(year: number): readonly OfficialWithholdingTaxTableGroup[] {
+  return OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR[
+    year as keyof typeof OFFICIAL_WITHHOLDING_TAX_GROUPS_BY_YEAR
   ] ?? [];
 }

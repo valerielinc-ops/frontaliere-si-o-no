@@ -966,10 +966,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  withholdingRates: {
  title: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
  h1: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
- description: 'Consulta i PDF ufficiali 2026 delle tabelle A, B, C e H dell’imposta alla fonte in Ticino. Gli importi e le percentuali del simulatore sono stime indicative.',
- keywords: 'tabelle imposta alla fonte 2026 ticino, tabella imposta alla fonte ticino 2026, tariffe ufficiali A B C H ticino, quellensteuer ticino 2026, imposta alla fonte frontalieri ticino',
+ description: 'PDF ufficiali dell’imposta alla fonte Ticino 2026: A/B/C/H e R/S/T/U per i nuovi frontalieri. Gli esempi del simulatore sono stime.',
+ keywords: 'tabelle imposta alla fonte 2026 ticino, tabella imposta alla fonte ticino 2026, tariffe ufficiali A B C H ticino, tariffe R S T U nuovi frontalieri, quellensteuer ticino 2026, imposta alla fonte frontalieri ticino',
  ogTitle: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
- ogDescription: 'Consulta i PDF ufficiali 2026 delle tabelle A, B, C e H del Ticino. Gli importi e le percentuali del simulatore sono stime indicative.',
+ ogDescription: 'PDF ufficiali dell’imposta alla fonte Ticino 2026: A/B/C/H e R/S/T/U per i nuovi frontalieri. Gli esempi del simulatore sono stime.',
  canonicalPath: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/',
  structuredData: [
  {
@@ -977,7 +977,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Tabelle ufficiali imposta alla fonte Ticino 2026",
  "url": `${BASE_URL}/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/`,
- "description": "Accesso ai PDF ufficiali 2026 delle tabelle A, B, C e H del Canton Ticino, con stime indicative del simulatore e FAQ fiscali.",
+ "description": "PDF ufficiali 2026 del Canton Ticino per i dipendenti assoggettati all’imposta alla fonte, inclusi i nuovi frontalieri fiscali, con esempi indicativi del simulatore.",
  "inLanguage": "it"
  },
  {
@@ -1009,7 +1009,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "La tabella dipende dal Comune italiano di residenza?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "No. La tabella svizzera dipende soprattutto da stato civile e figli. Il Comune italiano conta per la fiscalita italiana, non per la classe di imposta alla fonte Ticino."
+ "text": "Il Comune di residenza può contribuire a determinare lo status di frontaliere fiscale. All’interno del gruppo applicabile, il codice dipende dalla situazione familiare."
  }
  },
  {

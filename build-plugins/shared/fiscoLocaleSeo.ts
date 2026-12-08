@@ -79,7 +79,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     withholdingRates: {
       title: 'Official Ticino Withholding Tax Tables 2026',
-      description: 'Open the official 2026 PDFs for Ticino tables A, B, C and H. Salary and rate examples on this page are estimates, not official tariffs.',
+      description: 'Official Ticino withholding tax PDFs for 2026: A/B/C/H and R/S/T/U for new cross-border workers. Simulator examples are estimates.',
     },
     newFrontierTaxSim: {
       title: 'Tax Simulation for New Cross-Border Workers',
@@ -133,7 +133,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     withholdingRates: {
       title: 'Quellensteuer Tessin 2026',
-      description: 'Öffnen Sie die offiziellen PDFs 2026 für die Tessiner Tabellen A, B, C und H. Gehalts- und Tarifbeispiele auf dieser Seite sind Schätzungen.',
+      description: 'Offizielle Tessiner Quellensteuer-PDFs 2026: A/B/C/H und R/S/T/U für neue Grenzgänger. Die Rechnerbeispiele sind Schätzungen.',
     },
     newFrontierTaxSim: {
       title: 'Steuerberechnung für neue Grenzgänger',
@@ -187,7 +187,7 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
     },
     withholdingRates: {
       title: 'Barèmes officiels impôt à la source Tessin 2026',
-      description: 'Consultez les PDF officiels 2026 des barèmes A, B, C et H du Tessin. Les exemples de salaire et de taux présentés ici sont des estimations.',
+      description: 'PDF officiels 2026 des barèmes tessinois A/B/C/H et R/S/T/U pour les nouveaux frontaliers. Les exemples du simulateur sont des estimations.',
     },
     newFrontierTaxSim: {
       title: 'Simulation fiscale pour nouveaux frontaliers',
