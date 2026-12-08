@@ -52,6 +52,7 @@ import {
 } from './shared/jobCanonBridgePaths';
 import { parseExpiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import {
+  getExpiredOffensiveAliases,
   getExpiredRoutePrefixes,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
@@ -73,6 +74,7 @@ const STAGE_OPERATIONS = [
   'active-prefix-remove',
   'active-job',
   'expired-route',
+  'expired-offensive-alias',
 ] as const;
 const LOCALE_INDEX = new Map<JobCanonLocale, number>(JOB_CANON_LOCALES.map((locale, index) => [locale, index]));
 const WORKER_LOCALE_MASK = (1 << JOB_CANON_LOCALES.length) - 1;
@@ -1101,6 +1103,17 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
               clearStageBuffer(expiredRouteBuffer);
             }
           }
+          const expiredOffensiveAliases = getExpiredOffensiveAliases();
+          if (expiredOffensiveAliases) {
+            const aliasBuffer = newBuffer();
+            for (const [ledgerKey, target] of expiredOffensiveAliases) {
+              const parsed = parseExpiredRouteLedgerKey(ledgerKey);
+              if (!parsed || !LOCALE_INDEX.has(parsed.locale as JobCanonLocale)) continue;
+              pushRecord(aliasBuffer, 'expired-offensive-alias', parsed.slug, parsed.locale as JobCanonLocale, target);
+            }
+            flushAll(aliasBuffer);
+            clearStageBuffer(aliasBuffer);
+          }
           console.log(
             `[job-canon-redirect-map] active input: jobs=${activeJobCount}, currentPrefixes=${activePrefixRows}, `
             + `crossLocaleCandidates=${workerFlagsBySlug.size}, heap=${heapCheckpoints['active-prefixes-staged']}`,
@@ -1462,6 +1475,14 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
               if (Object.keys(entry.alias).length === 0) delete entry.alias;
             }
             entry[locale] = prefix;
+          });
+
+          forEachStagedLine(operationPath('expired-offensive-alias'), (slug, locale, target) => {
+            if (currentPrefixes.get(slug)?.[locale] !== undefined || unpublishedPrefixes.get(slug)?.has(locale)) return;
+            const entry = entryFor(bucket, slug);
+            const alias = (entry.alias ??= Object.create(null) as Partial<Record<JobCanonLocale, string>>);
+            alias[locale] = target;
+            delete entry[locale];
           });
 
           // Active prefixes were re-aligned above; what remains non-routable is
