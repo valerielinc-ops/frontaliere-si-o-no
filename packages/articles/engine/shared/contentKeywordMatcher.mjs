@@ -122,7 +122,14 @@ const SENTENCE_STARTERS = {
 
 const PERSONAL_TITLE = /(?:^|[^\p{L}\p{M}\p{N}])(?:Dr|Prof|Dott|Dott\.ssa|Mr|Mrs|Ms|M|Mme)\.$/u;
 
-function isAbbreviationContinuation(before, tail, after, period, locale, exampleIndex) {
+function isQuotedPersonalTitleContinuation(text, before, tail, after, period, locale) {
+  const closingQuotes = text.slice(period + 1, after);
+  const continuation = tail.match(/^[^\S\r\n]+(\p{Lu}[\p{L}\p{M}\p{N}'’-]*)/u)?.[1];
+  return /^[»”’"']+$/u.test(closingQuotes) && PERSONAL_TITLE.test(before)
+    && Boolean(continuation) && !SENTENCE_STARTERS[locale].has(continuation);
+}
+
+function isAbbreviationContinuation(text, before, tail, after, period, locale, exampleIndex) {
   const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{M}\p{N}]+)/u)?.[1];
   if (!continuation) return false;
   const sentenceStarter = SENTENCE_STARTERS[locale].has(continuation);
@@ -133,8 +140,9 @@ function isAbbreviationContinuation(before, tail, after, period, locale, example
     const introducedByComma = /,[^\S\r\n]*$/u.test(before.slice(0, exampleIndex + 1));
     return !sentenceStarter || (after === period + 1 && introducedByComma);
   }
-  return after === period + 1 && PERSONAL_TITLE.test(before)
-    && /^[^\S\r\n]+\p{Lu}/u.test(tail) && !sentenceStarter;
+  return (after === period + 1 && PERSONAL_TITLE.test(before)
+    && /^[^\S\r\n]+\p{Lu}/u.test(tail) && !sentenceStarter)
+    || isQuotedPersonalTitleContinuation(text, before, tail, after, period, locale);
 }
 
 function isAbbreviationPeriod(text, period, after, locale) {
@@ -148,7 +156,7 @@ function isAbbreviationPeriod(text, period, after, locale) {
     if (nextPart && introducing.test(before + nextPart)) return true;
   }
   const example = introducing.exec(before);
-  if (isAbbreviationContinuation(before, tail, after, period, locale, example?.index)) return true;
+  if (isAbbreviationContinuation(text, before, tail, after, period, locale, example?.index)) return true;
   return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
 }
 
