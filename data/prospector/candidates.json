@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-08T18:23:41.549Z",
+  "updatedAt": "2026-12-08T18:24:19.182Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -880229,12 +880229,12 @@
     },
     "kidston-people@zurich": {
       "key": "kidston-people@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-04T08:04:52.199Z",
-      "updatedAt": "2026-12-08T18:02:54.473Z",
+      "updatedAt": "2026-12-08T18:24:19.112Z",
       "name": "Kidston People GmbH",
       "city": "Zürich",
       "zip": "8002",
@@ -880925,7 +880925,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21414",
+      "promotionBranch": "prospector/promote-2026-12-08"
     },
     "kidston.ch": {
       "key": "kidston.ch",
