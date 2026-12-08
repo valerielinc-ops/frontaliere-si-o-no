@@ -1081,12 +1081,12 @@ export async function runStandardCrawlerPipeline(config) {
     const fetchResult = await fetchJobs({ existingJobs: companyExisting });
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
-    counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     if (err?.code === WORKDAY_COOLDOWN_ABORT_KIND) {
       counts.abortKind = WORKDAY_COOLDOWN_ABORT_KIND;
       console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
       return;
     }
+    counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is
