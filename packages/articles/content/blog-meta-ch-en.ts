@@ -8807,6 +8807,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.lpp-second-pillar-ages.title': 'LPP rates by age: 7% at 25-34, 18% at 55+',
     'blog.article.lpp-second-pillar-ages.excerpt': 'The LPP guide lists rates of 7%, 10%, 15%, 18% for age groups on the coordinated salary.',
     'blog.article.lpp-second-pillar-ages.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.cauzione-modulo-contestazione.title': 'Swiss law limits the security deposit to three months’ rent',
+    'blog.article.cauzione-modulo-contestazione.excerpt': 'Maximum deposit: three months’ rent in a blocked account in the tenant’s name.',
+    'blog.article.cauzione-modulo-contestazione.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;

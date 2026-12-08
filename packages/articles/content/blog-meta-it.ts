@@ -13795,6 +13795,9 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Grigioni: regole fiscali per frontalieri',
     'blog.article.madesimo-grigioni-regole.excerpt': 'Accordo firmato il 23 dicembre 2020, applicabile dal 1° gennaio 2024.',
     'blog.article.madesimo-grigioni-regole.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.poggiridenti-grigioni-regole.title': 'Poggiridenti e Grigioni: regole per il frontaliere',
+    'blog.article.poggiridenti-grigioni-regole.excerpt': 'Poggiridenti è la località italiana indicata per la residenza, in provincia SO; i Grigioni sono la destinazione lavorativa.',
+    'blog.article.poggiridenti-grigioni-regole.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;

@@ -8807,6 +8807,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.lpp-second-pillar-ages.title': 'BVG-Beitragssätze nach Alter: 7% bei 25-34, 18% bei 55+',
     'blog.article.lpp-second-pillar-ages.excerpt': 'Der BVG-Leitfaden nennt Beitragssätze von 7%, 10%, 15%, 18% für Altersgruppen, bezogen auf den koordinierten Lohn.',
     'blog.article.lpp-second-pillar-ages.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.cauzione-modulo-contestazione.title': 'Das Schweizer Recht begrenzt die Mietkaution auf drei Monatsmieten',
+    'blog.article.cauzione-modulo-contestazione.excerpt': 'Höchstens drei Monatsmieten als Kaution auf einem Sperrkonto des Mieters.',
+    'blog.article.cauzione-modulo-contestazione.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

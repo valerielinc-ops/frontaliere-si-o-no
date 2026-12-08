@@ -115629,6 +115629,45 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-poggiridenti-grigioni-regole': {
+    title: 'Poggiridenti e Grigioni: regole per il frontaliere',
+    description: 'Poggiridenti e Grigioni: requisiti di residenza e rientro, regole fiscali per nuovi e vecchi frontalieri e applicazione dell\'Accordo dal 2024.',
+    keywords: 'Poggiridenti, Grigioni, frontaliere, Nuovo Accordo Frontalieri, imposta alla fonte, doppia imposizione, permesso G, LAMal',
+    ogTitle: 'Poggiridenti-Grigioni: requisiti e imposte frontalieri',
+    ogDescription: 'Per chi vive a Poggiridenti e lavora nei Grigioni, il quadro fiscale dipende dai requisiti dell\'articolo 2 e dalla data di attività.',
+    canonicalPath: '/articoli-frontaliere/poggiridenti-grigioni-regole/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Poggiridenti e Grigioni: regole per il frontaliere",
+      "description": "Poggiridenti e Grigioni: requisiti di residenza e rientro, regole fiscali per nuovi e vecchi frontalieri e applicazione dell'Accordo dal 2024.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-poggiridenti-grigioni-regole.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T19:17:00+00:00",
+      "dateModified": "2026-12-08T19:17:00+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/marco-ferrari/#person",
+        "name": "Marco Ferrari",
+        "url": "https://frontaliereticino.ch/autori/marco-ferrari/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/poggiridenti-grigioni-regole/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_SEO_METADATA_5;

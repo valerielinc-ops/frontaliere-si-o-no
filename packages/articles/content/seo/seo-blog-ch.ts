@@ -111377,6 +111377,45 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-cauzione-modulo-contestazione': {
+    title: 'Il diritto svizzero limita la cauzione a tre pigioni',
+    description: 'Il CO art. 253 segg. disciplina gli affitti: cauzione massima di tre pigioni, modulo cantonale per la disdetta e contestazione entro 30 giorni.',
+    keywords: 'frontalieri, ticino, svizzera, italia, diritto, svizzero, limita, cauzione',
+    ogTitle: 'Il diritto svizzero limita la cauzione a tre pigioni',
+    ogDescription: 'Le regole federali indicate valgono in ogni cantone: deposito massimo tre pigioni, su conto vincolato dell\'inquilino; modulo cantonale ufficiale per la disdetta del locatore e contestazione entro 30 giorni all\'autorità di conciliazione.',
+    canonicalPath: '/articoli-svizzera/cauzione-modulo-contestazione/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Il diritto svizzero limita la cauzione a tre pigioni",
+      "description": "Il CO art. 253 segg. disciplina gli affitti: cauzione massima di tre pigioni, modulo cantonale per la disdetta e contestazione entro 30 giorni.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-100-848-firme-contro-il-controprogetto-sulle-pigioni.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-08T22:10:51+00:00",
+      "dateModified": "2026-12-08T22:10:51+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/cauzione-modulo-contestazione/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;

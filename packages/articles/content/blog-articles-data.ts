@@ -48945,6 +48945,17 @@ const RAW_ARTICLES_CHUNK_19: Article[] = [
  authorSlug: 'redazione',
  authorName: 'Redazione Frontaliere Ticino',
  },
+ {
+ id: 'poggiridenti-grigioni-regole',
+ category: 'pratico',
+ date: '2026-12-08T19:16:58.526Z',
+ image: '/images/blog/article-poggiridenti-grigioni-regole.webp',
+ hasCalculator: true,
+ articleType: 'evergreen',
+ canton: ['GR'],
+ authorSlug: 'marco-ferrari',
+ authorName: 'Marco Ferrari',
+ },
 ];
 
 const RAW_ARTICLES: Article[] = [

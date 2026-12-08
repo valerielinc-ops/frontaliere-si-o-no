@@ -13794,6 +13794,9 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.madesimo-grigioni-regole.title': 'Madesimo–Graubünden: tax rules for cross-border commuters',
     'blog.article.madesimo-grigioni-regole.excerpt': 'Agreement signed on December 23, 2020, applicable from January 1, 2024.',
     'blog.article.madesimo-grigioni-regole.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.poggiridenti-grigioni-regole.title': 'Poggiridenti and Graubünden: rules for cross-border workers',
+    'blog.article.poggiridenti-grigioni-regole.excerpt': 'Poggiridenti is the Italian locality indicated as the place of residence, in the province of SO; Graubünden is the work destination.',
+    'blog.article.poggiridenti-grigioni-regole.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;

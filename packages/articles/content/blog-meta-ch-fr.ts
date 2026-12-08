@@ -8807,6 +8807,9 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.lpp-second-pillar-ages.title': 'Taux LPP selon l’âge : 7 % entre 25 et 34 ans, 18 % à partir de 55 ans',
     'blog.article.lpp-second-pillar-ages.excerpt': 'Le guide LPP indique des taux de 7 %, 10 %, 15 %, 18 % par tranche d’âge sur le salaire coordonné.',
     'blog.article.lpp-second-pillar-ages.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.cauzione-modulo-contestazione.title': 'Le droit suisse limite la garantie de loyer à trois loyers',
+    'blog.article.cauzione-modulo-contestazione.excerpt': 'Dépôt maximal : trois loyers sur un compte bloqué du locataire.',
+    'blog.article.cauzione-modulo-contestazione.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;

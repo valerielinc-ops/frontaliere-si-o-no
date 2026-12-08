@@ -15,17 +15,17 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1338,
-      "6": 5064
+      "5": 1344,
+      "6": 5065
     },
-    "publishedCovers": 8083,
+    "publishedCovers": 8090,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
     "sourceRecordsMaterialized": 0,
     "generatedQueued": 87,
     "fallbackRepointed": 0,
-    "inferredRecords": 4976
+    "inferredRecords": 4977
   },
   "covers": {
     "139-frontalieri-ticino-special-olympics": {
@@ -224153,6 +224153,231 @@
         "provider": "openai-codex",
         "assetId": "article-zurigo-case-acquisto-78m",
         "imageUrl": "/images/blog/article-zurigo-case-acquisto-78m.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-assenze-scuola-cadenazzo": {
+      "cover": "/images/blog/article-assenze-scuola-cadenazzo.webp",
+      "hash": "76d4a587e92058c3d26e3aa04137d5d54a7f92a8bcbc92650f5c9d3e42cc596f",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ti",
+          "id": "assenze-scuola-cadenazzo",
+          "category": "pratico",
+          "date": "2026-12-08T10:47:52.607Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-assenze-scuola-cadenazzo.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-assenze-scuola-cadenazzo",
+        "imageUrl": "/images/blog/article-assenze-scuola-cadenazzo.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-civilla-portale-casa-gratis": {
+      "cover": "/images/blog/article-civilla-portale-casa-gratis.webp",
+      "hash": "977d939b8788c6697fcf96c40ad732b0ac0c371870f3a41990420fc9b9864ac9",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "civilla-portale-casa-gratis",
+          "category": "pratico",
+          "date": "2026-12-08T19:17:36.137Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-civilla-portale-casa-gratis.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-civilla-portale-casa-gratis",
+        "imageUrl": "/images/blog/article-civilla-portale-casa-gratis.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-documento-perdita-furto-obvaldo": {
+      "cover": "/images/blog/article-documento-perdita-furto-obvaldo.webp",
+      "hash": "bbd521d99e1043828bc085ad25ee167d65f4a5ccf9162493a6f90f4b8b9ae643",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ow",
+          "id": "documento-perdita-furto-obvaldo",
+          "category": "pratico",
+          "date": "2026-12-08T21:50:50.493Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-documento-perdita-furto-obvaldo.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-documento-perdita-furto-obvaldo",
+        "imageUrl": "/images/blog/article-documento-perdita-furto-obvaldo.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-ginevra-imposte-salari-compensazione": {
+      "cover": "/images/blog/article-ginevra-imposte-salari-compensazione.webp",
+      "hash": "4a5bd8c876147fc1b1451f9f28fc2170f9ed5077a9b3d3897a802acf9d6e1d96",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ge",
+          "id": "ginevra-imposte-salari-compensazione",
+          "category": "fiscale",
+          "date": "2026-12-08T19:34:42.836Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 6,
+      "evidence": "inferred",
+      "recordFile": null,
+      "inheritedFrom": null,
+      "action": "record-inferred",
+      "reason": "Copertina senza prova certa; conservata con record inferred senza credito.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": null,
+      "currentlyPublished": true,
+      "status": "no-credit"
+    },
+    "article-parco-naturale-sciaffusa-2028": {
+      "cover": "/images/blog/article-parco-naturale-sciaffusa-2028.webp",
+      "hash": "bdc8683fec00e500b8c3988f10bec2735c800b068b6dfcf00f02908c6dd34932",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sh",
+          "id": "parco-naturale-sciaffusa-2028",
+          "category": "novita",
+          "date": "2026-12-08T22:26:18.213Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-parco-naturale-sciaffusa-2028.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-parco-naturale-sciaffusa-2028",
+        "imageUrl": "/images/blog/article-parco-naturale-sciaffusa-2028.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-poggiridenti-grigioni-regole": {
+      "cover": "/images/blog/article-poggiridenti-grigioni-regole.webp",
+      "hash": "af4a959637566d97736525e76e7511426705ef02debfd1e24be0135133b5d079",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "poggiridenti-grigioni-regole",
+          "category": "pratico",
+          "date": "2026-12-08T19:16:58.526Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-poggiridenti-grigioni-regole.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-poggiridenti-grigioni-regole",
+        "imageUrl": "/images/blog/article-poggiridenti-grigioni-regole.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-police-etrangers-permessi-giura": {
+      "cover": "/images/blog/article-police-etrangers-permessi-giura.webp",
+      "hash": "5ed6d017ff8872f227c84f63c0ebff712971f6573fa5a119dd041b1cae7a96d4",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ju",
+          "id": "police-etrangers-permessi-giura",
+          "category": "pratico",
+          "date": "2026-12-08T21:00:59.429Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-police-etrangers-permessi-giura.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-08",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-police-etrangers-permessi-giura",
+        "imageUrl": "/images/blog/article-police-etrangers-permessi-giura.webp",
         "evidence": "generated-engine-record"
       }
     }
