@@ -4982,6 +4982,16 @@ const INBOUND_HUBS: Record<Locale, string[]> = {
   fr: ['fr/vivre-au-tessin/index.html', 'fr/vivre-au-tessin/communes-frontiere/index.html'],
 };
 
+// Archive links start at each localized home as well as the existing event
+// hubs. Keeping the hub list separate avoids adding a second events-hub link
+// to the homepages while still bringing archived details within four BFS hops.
+const HISTORICAL_ARCHIVE_INBOUND_PAGES: Record<Locale, string[]> = {
+  it: ['index.html', ...INBOUND_HUBS.it],
+  en: ['en/index.html', ...INBOUND_HUBS.en],
+  de: ['de/index.html', ...INBOUND_HUBS.de],
+  fr: ['fr/index.html', ...INBOUND_HUBS.fr],
+};
+
 /** Inject a localized "Eventi in Ticino" inbound link into an existing hub page
  * so the events hub for `locale` is reachable by BFS from `/` (depth ≤ 2).
  * Idempotent; silently skips a hub that doesn't exist or lacks an injection
@@ -5010,8 +5020,9 @@ function patchInboundLink(distDir: string, relIndex: string, locale: Locale): bo
 }
 
 /** Add a direct, localized entry to the historical event archive on an
- * already reachable section hub. The archive pages then link directly to
- * historical details, keeping those details within four BFS hops of `/`. */
+ * already reachable page, including each localized homepage. The archive
+ * pages then link directly to historical details, keeping those details
+ * within four BFS hops of `/`. */
 export function patchHistoricalEventsArchiveLink(
   distDir: string,
   relIndex: string,
@@ -5895,7 +5906,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const archiveReached: Locale[] = [];
       for (const locale of LOCALES) {
         const archivePath = historicalArchivePageCount > 0 ? historicalEventsArchivePath(locale) : null;
-        const archiveOk = INBOUND_HUBS[locale]
+        const archiveOk = HISTORICAL_ARCHIVE_INBOUND_PAGES[locale]
           .map((rel) => patchHistoricalEventsArchiveLink(distDir, rel, locale, archivePath))
           .some(Boolean);
         if (archiveOk && archivePath) archiveReached.push(locale);
