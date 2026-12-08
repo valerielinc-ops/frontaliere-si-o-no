@@ -6496,7 +6496,11 @@ export function postingDocumentIdentity(documentText, job = {}) {
   const titles = jobTitleCandidates(job);
   if (!titles.length || !text.trim()) return false;
   const company = String(job?.company || '').trim();
-  if (company && (!hasDistinctiveCompanyIdentity(company) || postingMatch(text, job) !== 'match')) return false;
+  const organization = String(job?.organization || '').trim();
+  const employer = company || organization;
+  if (!employer || !hasDistinctiveCompanyIdentity(employer)
+    || (company && organization && !sameEmployerFamily(organization, company))
+    || postingMatch(text, { ...job, company: employer }) !== 'match') return false;
   const numbers = (value) => (String(value || '').replace(/\b\d{1,3}(?:\s*[-–]\s*\d{1,3})?\s*%/g, ' ').match(/\d+/g) || []);
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 15)
     .some((line) => line.length <= 200 && titles.some(title => titleMatches(line, title)
