@@ -15,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import {
   DEFAULT_GA4_PROPERTY_ID,
   GA4_READONLY_SCOPE,
+  fetchRetry,
   ga4DateRange,
 } from '../lib/ga4-service-account.mjs';
 import {
@@ -226,11 +227,20 @@ export class GoogleDataClient {
     this.tokenPromise = null;
   }
 
+  async fetchWithRetry(url, init) {
+    try {
+      return await fetchRetry(url, init, 2, 0, this.fetchImpl);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`google api transport failed after 3 attempts: ${detail}`, { cause: error });
+    }
+  }
+
   async accessToken() {
     if (this.token && this.token.expiresAt > Date.now() + 60_000) return this.token.value;
     if (!this.tokenPromise) {
       this.tokenPromise = (async () => {
-        const response = await this.fetchImpl('https://oauth2.googleapis.com/token', {
+        const response = await this.fetchWithRetry('https://oauth2.googleapis.com/token', {
           method: 'POST',
           headers: { 'content-type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams({
@@ -253,7 +263,7 @@ export class GoogleDataClient {
   }
 
   async request(url, init = {}) {
-    const response = await this.fetchImpl(url, {
+    const response = await this.fetchWithRetry(url, {
       ...init,
       headers: {
         Authorization: `Bearer ${await this.accessToken()}`,
@@ -275,7 +285,7 @@ export class GoogleDataClient {
     if (filters.length === 1) structuredQuery.where = filters[0];
     if (filters.length > 1) structuredQuery.where = { compositeFilter: { op: 'AND', filters } };
     const parent = `projects/${this.serviceAccount.project_id}/databases/(default)/documents`;
-    const response = await this.fetchImpl(
+    const response = await this.fetchWithRetry(
       `https://firestore.googleapis.com/v1/${parent}:runQuery`,
       {
         method: 'POST',
