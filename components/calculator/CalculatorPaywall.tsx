@@ -17,7 +17,6 @@ import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import EmailInput, { validateEmailStrict } from '@/components/shared/EmailInput';
 import type { SimulationResult, SimulationInputs } from '../../types';
-import { generateCalculatorPdfReport, pdfBlobToBase64 } from '@/services/pdfReport';
 import {
   useAuth,
   getAuthEmail,
@@ -237,6 +236,7 @@ const CalculatorPaywall: React.FC<CalculatorPaywallProps> = ({ result, inputs, o
       } catch (registrationError) {
         reportCaughtError(registrationError, 'paywall.newsletterRegistration');
       }
+      const { generateCalculatorPdfReport, pdfBlobToBase64 } = await import('@/services/pdfReport');
       const pdfBlob = await generateCalculatorPdfReport({ result, inputs, locale }, trimmed);
       const pdfBase64 = await pdfBlobToBase64(pdfBlob);
       const resultSummary = {

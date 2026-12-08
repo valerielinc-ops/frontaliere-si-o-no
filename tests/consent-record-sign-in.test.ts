@@ -207,9 +207,12 @@ describe('every sign-in surface: current formula, displayed, and the real surfac
   });
 
   it('the newsletter popup button: surface newsletter_popup', async () => {
-    await auth.renderGoogleButton(document.createElement('div'), {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    await auth.renderGoogleButton(container, {
       attribution: { cta: 'newsletter_popup_social', component: 'NewsletterPopup' },
     });
+    container.remove();
     const renderButton = (window as any).google.accounts.id.renderButton as ReturnType<typeof vi.fn>;
     renderButton.mock.calls[renderButton.mock.calls.length - 1][1].click_listener();
     await gisCallback!({ credential: 'jwt', select_by: 'btn' });

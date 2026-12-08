@@ -952,9 +952,14 @@ export function isAppCheckActive(): boolean {
  * Ensure App Check is initialized before calling Cloud Functions.
  * Safe to call multiple times — no-ops if already initialized.
  */
+let appCheckInitPromise: Promise<void> | undefined;
+
 export async function ensureAppCheck(): Promise<void> {
  if (appCheck !== null) return;
- await initAppCheck();
+ appCheckInitPromise ??= initAppCheck().finally(() => {
+  appCheckInitPromise = undefined;
+ });
+ await appCheckInitPromise;
 }
 
 // Esporta istanze Firebase
