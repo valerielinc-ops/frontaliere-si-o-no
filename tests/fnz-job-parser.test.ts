@@ -8,7 +8,10 @@ import {
   buildFnzDescriptionFields,
   dropFnzFabricatedText,
 } from '../scripts/update-fnz-jobs.mjs';
-import { resetWorkdayImplicitRateLimitStateForTests } from '../scripts/lib/ats-clients/workday-client.mjs';
+import {
+  resetWorkdayImplicitRateLimitStateForTests,
+  WorkdayRateLimitCooldownError,
+} from '../scripts/lib/ats-clients/workday-client.mjs';
 import { isCantonOnlyLabel } from '../scripts/lib/target-swiss-locations.mjs';
 
 const fnzCrawlerSource = fs.readFileSync(
@@ -23,6 +26,17 @@ afterEach(() => {
 });
 
 describe('FNZ fetch boundary diagnostics', () => {
+  it('reports a cooldown before any request as its own abort cause', () => {
+    const tenant = 'https://example.wd1.myworkdayjobs.com/wday/cxs/example/careers';
+    const error = new WorkdayRateLimitCooldownError(`${tenant}/jobs`, {
+      tenant,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    });
+
+    expect(classifyFnzFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+  });
+
   it('does not turn a listing transport failure into an empty result', async () => {
     vi.stubEnv('JOBS_CRAWLER_RETRIES', '0');
     vi.stubGlobal('fetch', vi.fn(async () => {

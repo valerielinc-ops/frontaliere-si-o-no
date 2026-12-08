@@ -74,6 +74,14 @@ export const CRAWLER_TRANSPORT_FAILURE_OUTCOMES = new Set([
 
 export const WORKDAY_COOLDOWN_ABORT_KIND = 'workday-rate-limit-cooldown';
 
+/** Read the typed pre-request exit across all Workday crawler boundaries.
+ * @param {unknown} error
+ */
+export function isWorkdayCooldownError(error) {
+  return error !== null && typeof error === 'object'
+    && 'code' in error && error.code === WORKDAY_COOLDOWN_ABORT_KIND;
+}
+
 /**
  * Causes recorded by the process-exit summary guard for an early run.
  *

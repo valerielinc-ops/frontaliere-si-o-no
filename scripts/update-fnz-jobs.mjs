@@ -67,7 +67,12 @@ import {
   RETRYABLE_STATUS,
   WAF_IP_BLOCK_STATUS,
 } from './lib/transient-fetch.mjs';
-import { CRAWLER_ABORT_KINDS, CRAWLER_FETCH_OUTCOMES } from './lib/crawler-fetch-outcome.mjs';
+import {
+  CRAWLER_ABORT_KINDS,
+  CRAWLER_FETCH_OUTCOMES,
+  WORKDAY_COOLDOWN_ABORT_KIND,
+  isWorkdayCooldownError,
+} from './lib/crawler-fetch-outcome.mjs';
 import { resolveFnzSwissLocation } from './lib/fnz-job-parser.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
@@ -840,9 +845,10 @@ async function rewriteStoredJobsWithoutThinSource(storedJobs) {
  * Workday listing. A transport failure is not an empty Swiss source.
  *
  * @param {unknown} error
- * @returns {'retryable-http-response'|'connection-level-fetch'|null}
+ * @returns {'retryable-http-response'|'connection-level-fetch'|'workday-rate-limit-cooldown'|null}
  */
 export function classifyFnzFetchAbortKind(error) {
+  if (isWorkdayCooldownError(error)) return WORKDAY_COOLDOWN_ABORT_KIND;
   if (isRetryBudgetExhausted(error)) return 'retryable-http-response';
   if (isConnectionLevelFetchError(error)) return 'connection-level-fetch';
   return null;
@@ -874,7 +880,8 @@ async function main() {
     discoveredJobs = await fetchFnzJobs();
   } catch (err) {
     const abortKind = classifyFnzFetchAbortKind(err);
-    if (!abortKind) throw err;
+    // Send the deliberate pre-request exit to the shared summary/log boundary.
+    if (!abortKind || abortKind === WORKDAY_COOLDOWN_ABORT_KIND) throw err;
     summaryCounts.lastFetchOutcome = abortKind === 'retryable-http-response'
       ? 'exhausted_retry'
       : 'connection_error';

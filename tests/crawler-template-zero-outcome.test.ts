@@ -114,6 +114,7 @@ vi.mock('../scripts/lib/slug-truncate.mjs', () => ({
 
 import {
   evaluateAuthoritativeSnapshot,
+  exitCrawlerOnError,
   runStandardCrawlerPipeline,
 } from '../scripts/lib/crawler-template.mjs';
 import { markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
@@ -226,6 +227,21 @@ describe('parser-stamped zero: honoured by default, without runner wiring', () =
       lastFetchOutcome: null,
     });
     expectSliceUntouched();
+  });
+
+  it('records the cooldown for custom-main crawlers that exit through the shared boundary', () => {
+    const exit = vi.spyOn(process, 'exit').mockImplementation((code) => {
+      throw new Error(`exit:${code}`);
+    });
+    try {
+      const error = Object.assign(new Error('Workday cooldown; request deferred'), {
+        code: WORKDAY_COOLDOWN_ABORT_KIND,
+      });
+      expect(() => exitCrawlerOnError(error, 'Custom Workday crawler')).toThrow('exit:0');
+      expect(mocks.markCrawlerSummaryAbortKind).toHaveBeenCalledExactlyOnceWith(WORKDAY_COOLDOWN_ABORT_KIND);
+    } finally {
+      exit.mockRestore();
+    }
   });
 
   it('retains a prospector fetch receipt on an untyped zero without making it healthy', async () => {

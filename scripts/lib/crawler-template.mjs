@@ -151,6 +151,7 @@ import {
 import {
   CRAWLER_ABORT_KINDS,
   WORKDAY_COOLDOWN_ABORT_KIND,
+  isWorkdayCooldownError,
   CRAWLER_FETCH_OUTCOMES,
   fetchOutcomeAllowsStampedEmpty,
   isSuccessfulFilteredEmptyOutcome,
@@ -597,7 +598,7 @@ export function warnIfListingAtCap({ label, count, cap, total }) {
 }
 
 export function exitCrawlerOnError(err, label = 'crawler') {
-  if (err?.code === WORKDAY_COOLDOWN_ABORT_KIND) {
+  if (isWorkdayCooldownError(err)) {
     markCrawlerSummaryAbortKind(WORKDAY_COOLDOWN_ABORT_KIND);
     console.log(`\n⚠️ ${label}: ${err.message}. Keeping existing jobs.`);
     process.exit(0);
@@ -1081,7 +1082,7 @@ export async function runStandardCrawlerPipeline(config) {
     const fetchResult = await fetchJobs({ existingJobs: companyExisting });
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
-    if (err?.code === WORKDAY_COOLDOWN_ABORT_KIND) {
+    if (isWorkdayCooldownError(err)) {
       counts.abortKind = WORKDAY_COOLDOWN_ABORT_KIND;
       console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
       return;
