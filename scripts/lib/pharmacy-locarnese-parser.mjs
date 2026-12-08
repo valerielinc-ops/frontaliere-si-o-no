@@ -234,7 +234,8 @@ function dutyId(region, startsAt, pharmacyId) {
 
 /**
  * Builds verified/expired `PharmacyDuty`-shaped intervals for Locarnese.
- * Unresolved rows are returned in `unresolved` and never become duties.
+ * Rows with a complete interval and no unique identity are returned in
+ * `unresolved` and never become duties.
  * `catalogue` must be the current Ticino pharmacy catalogue; no anagraphic
  * values are copied from this source because the source does not publish
  * them in a stable, complete form.
@@ -257,47 +258,46 @@ export function buildLocarnesePharmacyDuties(
     return { duties, unresolved, skipped: parsed.skipped, warnings };
   }
 
-  const rowsWithMatches = parsed.rows.map((row) => {
-    const candidates = catalogueMapping(row);
-    const pharmacy = candidates.length === 1 ? candidates[0] : null;
-    if (!pharmacy) unresolved.push(unresolvedIdentity(row, region, candidates));
-    return { row, pharmacy, candidates };
-  });
-
   // Boundary markers are attached in source order. An out-of-order source
   // would make a later sort pair rows across an unknown gap, so reject the
   // complete sequence instead of manufacturing a plausible interval.
-  const nonChronological = rowsWithMatches.some((entry, index) => index > 0
-    && Date.parse(entry.row.startsAt) <= Date.parse(rowsWithMatches[index - 1].row.startsAt));
+  const nonChronological = parsed.rows.some((row, index) => index > 0
+    && Date.parse(row.startsAt) <= Date.parse(parsed.rows[index - 1].startsAt));
   if (nonChronological) {
     warnings.push(`${region.key}: source rows are not chronological; no duty intervals emitted`);
     return { duties, unresolved, skipped: parsed.skipped, warnings };
   }
 
-  for (let index = 0; index < rowsWithMatches.length - 1; index += 1) {
-    const current = rowsWithMatches[index];
-    const next = rowsWithMatches[index + 1];
-    if (next.row[MISSING_BOUNDARY]) {
+  for (let index = 0; index < parsed.rows.length - 1; index += 1) {
+    const current = parsed.rows[index];
+    const next = parsed.rows[index + 1];
+    if (next[MISSING_BOUNDARY]) {
       warnings.push(`${region.key}: missing duty boundary before row ${index + 1}`);
       continue;
     }
 
-    const startsAtMs = Date.parse(current.row.startsAt);
-    const endsAtMs = Date.parse(next.row.startsAt);
+    const startsAtMs = Date.parse(current.startsAt);
+    const endsAtMs = Date.parse(next.startsAt);
     if (!Number.isFinite(startsAtMs) || !Number.isFinite(endsAtMs) || endsAtMs <= startsAtMs) {
       warnings.push(`${region.key}: non-increasing duty boundary at row ${index + 1}`);
       continue;
     }
-    if (!current.pharmacy) continue;
+    // Only the start of an established interval needs a catalogue identity.
+    const candidates = catalogueMapping(current);
+    if (candidates.length !== 1) {
+      unresolved.push(unresolvedIdentity(current, region, candidates));
+      continue;
+    }
+    const [pharmacy] = candidates;
 
-    const endsAt = next.row.startsAt;
+    const endsAt = next.startsAt;
     const expired = endsAtMs <= fetchedAtMs;
     duties.push({
-      id: dutyId(region, current.row.startsAt, current.pharmacy.id),
-      pharmacyId: current.pharmacy.id,
+      id: dutyId(region, current.startsAt, pharmacy.id),
+      pharmacyId: pharmacy.id,
       coverageType: 'region',
       coverageName: region.name,
-      startsAt: current.row.startsAt,
+      startsAt: current.startsAt,
       endsAt,
       dutyType: 'day',
       status: expired ? 'expired' : 'verified',
