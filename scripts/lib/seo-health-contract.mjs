@@ -15,6 +15,8 @@
  * workflow shell step.  It also makes the live loop testable with fixtures.
  */
 
+import { isJobPartTimeLandingSlug } from '../../build-plugins/shared/jobPartTimeLandingSlugs.mjs';
+import { isJobBoardSectorHubPath } from '../../build-plugins/shared/jobSectorSlugs.mjs';
 import { isJobBoardDetailPath } from './job-board-detail-path.mjs';
 import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
 
@@ -258,7 +260,7 @@ const JOB_DETAIL_EDITORIAL_SLUGS = new Set([
 export function isJobDetailPath(value, base = SITE_ORIGIN) {
   const pathname = urlPath(value, base);
   if (!pathname) return false;
-  if (!isJobBoardDetailPath(pathname)) return false;
+  if (!isJobBoardDetailPath(pathname) || isJobBoardSectorHubPath(pathname)) return false;
   const parts = pathname.split('/').filter(Boolean);
   const sectionIndex = ['en', 'de', 'fr'].includes(parts[0]?.toLowerCase()) ? 1 : 0;
   if (parts.length !== sectionIndex + 2) return false;
@@ -267,7 +269,8 @@ export function isJobDetailPath(value, base = SITE_ORIGIN) {
     && slug !== 'alle'
     && !JOB_DETAIL_EXCLUDED_SLUG_RX.test(slug)
     && !JOB_DETAIL_FILTER_SLUG_RX.test(slug)
-    && !JOB_DETAIL_EDITORIAL_SLUGS.has(slug);
+    && !JOB_DETAIL_EDITORIAL_SLUGS.has(slug)
+    && !isJobPartTimeLandingSlug(slug);
 }
 
 /**

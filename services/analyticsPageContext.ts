@@ -1,3 +1,4 @@
+import { isJobBoardPartTimeLandingPath } from '../build-plugins/shared/jobPartTimeLandingSlugs.mjs';
 import { isJobBoardSectorHubPath as isSharedJobBoardSectorHubPath } from '../build-plugins/shared/jobSectorSlugs.mjs';
 import { classifyEventsPage } from '../scripts/lib/eventsSections.mjs';
 import { classifyEmployerLandingFeature } from '../scripts/lib/employerLandingSections.mjs';
@@ -173,14 +174,15 @@ export function deriveAnalyticsPageContext(inputPath: string): AnalyticsPageCont
  const tail = localPath.split('/').filter(Boolean).slice(1).join('/');
  const firstTail = tail.split('/')[0] || '';
  const isCompany = /^(azienda|company|unternehmen|entreprise)-/i.test(firstTail);
- const isSearch = /^(ricerca|search|suche|recherche)-/i.test(firstTail);
+ const isSearch = /^(ricerca|search|suche|recherche)-/i.test(firstTail) || isJobBoardPartTimeLandingPath(normalizedPath);
  const isSectorHub = isJobBoardSectorHubPath(normalizedPath);
+ const pageTemplate = !tail ? 'jobs_index' : isCompany ? 'jobs_company' : isSearch ? 'jobs_search' : isSectorHub ? 'jobs_sector' : 'job_detail';
  return {
  contentGroup: 'jobs',
- pageTemplate: !tail ? 'jobs_index' : isCompany ? 'jobs_company' : isSearch ? 'jobs_search' : isSectorHub ? 'jobs_sector' : 'job_detail',
+ pageTemplate,
  siteSection: 'jobs',
  contentLocale,
- routeFamily: !tail ? 'jobs_index' : isCompany ? 'jobs_company' : isSearch ? 'jobs_search' : isSectorHub ? 'jobs_sector' : 'job_detail',
+ routeFamily: pageTemplate,
  };
  }
 
