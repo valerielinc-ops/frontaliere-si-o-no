@@ -4,27 +4,27 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "cf607762d89c115f200890287a4c0a4ea9c46256",
-  "sourceCommitVerified": true,
+  "sourceCommit": "779050745c1ff5cdc08e3dc9213662e2d7032b27",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "cf607762d89c115f200890287a4c0a4ea9c46256"
+    "sourceCommit": "779050745c1ff5cdc08e3dc9213662e2d7032b27"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 721,
+  "crawlerCount": 722,
   "crawlerRosterCardinality": {
-    "sourceCommit": "cf607762d89c115f200890287a4c0a4ea9c46256",
+    "sourceCommit": "779050745c1ff5cdc08e3dc9213662e2d7032b27",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 721
+    "crawlerCount": 722
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:39e87d2f80fd64cdf2a431c37537ed6d7d1d68402f46ab7f4d138e9d3badcee7",
+    "rosterDigest": "sha256:fde640b843481f2958f7b83e053ce382d7b34ac0a4bdf610062453e4f0417e30",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -476,6 +476,7 @@
     "scripts/update-orell-fuessli-thalia-jobs.mjs",
     "scripts/update-oscam-castelrotto-jobs.mjs",
     "scripts/update-ottos-jobs.mjs",
+    "scripts/update-p3b-ch-jobs.mjs",
     "scripts/update-pallas-kliniken-jobs.mjs",
     "scripts/update-palliativklinik-jobs.mjs",
     "scripts/update-pantr-ch-jobs.mjs",
@@ -1250,8 +1251,8 @@
     {
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
-      "sourceSha256": "aad6ac5c637574b681ff69a4bb1321b8fc6c953c2d39059959ee2d0d67bb6fe7",
-      "artifactSha256": "20896dec9b8de67ecaf1db81e6e402fbbe2916c499df4bc156b4759cba3a342b",
+      "sourceSha256": "833a86adcb750b68f2543101c22798f86fb4164368444f83a88b9bec67bf5cfa",
+      "artifactSha256": "0244c44b07791a019f89fa25fe47e79e1345a04c22cb8790c0eec15d6b4b74c7",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "spruengli",
@@ -1284,7 +1285,8 @@
         "endeso",
         "abbott",
         "seiro",
-        "bankslm"
+        "bankslm",
+        "p3b-ch"
       ]
     },
     {
