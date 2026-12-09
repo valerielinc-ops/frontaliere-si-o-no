@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T22:43:22.623Z",
+  "generatedAt": "2026-12-09T23:47:18.892Z",
   "totalEvents": 20189,
   "events": [
     {
@@ -577579,7 +577579,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Bibliothèque Bellevaux si svolge un’attività di disegno condiviso. I partecipanti possono colorare insieme un disegno di grandi dimensioni.",
+      "descriptionByLocale": {
+        "it": "Alla Bibliothèque Bellevaux si svolge un’attività di disegno condiviso. I partecipanti possono colorare insieme un disegno di grandi dimensioni.",
+        "en": "Bellevaux Library hosts a shared drawing activity. Participants can add color to a large illustration together.",
+        "de": "In der Bibliothèque Bellevaux findet eine gemeinsame Zeichenaktivität statt. Dabei gestalten die Teilnehmenden zusammen eine großformatige Zeichnung mit Farbe.",
+        "fr": "La Bibliothèque Bellevaux accueille une activité de dessin collectif. Les participants peuvent mettre en couleur ensemble un dessin de grand format."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A4w7WfX",
@@ -584337,7 +584345,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La rappresentazione segue un ragazzo orfano cresciuto in una famiglia affidataria senza affetto, fino al suo arrivo in una terra magica e remota. Lo spettacolo è presentato al Theater Basel di Basilea.",
+      "descriptionByLocale": {
+        "it": "La rappresentazione segue un ragazzo orfano cresciuto in una famiglia affidataria senza affetto, fino al suo arrivo in una terra magica e remota. Lo spettacolo è presentato al Theater Basel di Basilea.",
+        "en": "The production follows an orphaned boy raised by an unloving foster family, whose journey leads him to a distant magical land. It is staged at Theater Basel in Basel.",
+        "de": "Ein verwaister Junge wächst in einer Pflegefamilie ohne Zuneigung auf und gelangt später in ein magisches, weit entferntes Land. Die Aufführung ist im Schauspielhaus des Theater Basel in Basel zu sehen.",
+        "fr": "La représentation raconte le parcours d’un garçon orphelin élevé par une famille d’accueil sans affection, jusqu’à son arrivée dans une contrée magique éloignée. Elle se joue au Theater Basel, à Bâle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:abade03c49694a518beebb361dabfdbc",
@@ -592447,7 +592463,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro offre uno spazio di conversazione sul lutto legato a diverse esperienze di perdita. Tra i temi figurano la morte di una persona cara o di un animale, la perdita del lavoro e un trasloco.",
+      "descriptionByLocale": {
+        "it": "L’incontro offre uno spazio di conversazione sul lutto legato a diverse esperienze di perdita. Tra i temi figurano la morte di una persona cara o di un animale, la perdita del lavoro e un trasloco.",
+        "en": "The gathering focuses on discussing grief connected with different kinds of loss. Topics include the death of someone close or a pet, losing a job, and moving house.",
+        "de": "Im Mittelpunkt steht der Austausch über Trauer nach unterschiedlichen Verlusterfahrungen. Dazu gehören etwa der Tod eines nahestehenden Menschen oder eines Tieres, der Verlust des Arbeitsplatzes und ein Umzug.",
+        "fr": "Cette rencontre aborde le deuil lié à différentes formes de perte. Les thèmes comprennent le décès d’un proche ou d’un animal, la perte d’un emploi et un déménagement."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:583254430b3f4378ae2e05252dbc552c",
@@ -609269,7 +609293,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Rifugio Letterario di Massagno, Bruno Giussani partecipa a un incontro sui suoi lavori recenti. I temi comprendono gli effetti dell’intelligenza artificiale sulla mente e la sovranità digitale europea.",
+      "descriptionByLocale": {
+        "it": "Al Rifugio Letterario di Massagno, Bruno Giussani partecipa a un incontro sui suoi lavori recenti. I temi comprendono gli effetti dell’intelligenza artificiale sulla mente e la sovranità digitale europea.",
+        "en": "At Il Rifugio Letterario in Massagno, Bruno Giussani discusses his recent writing on technology and society. The conversation considers artificial intelligence, independent thought and Europe’s digital sovereignty.",
+        "de": "Im Il Rifugio Letterario in Massagno spricht Bruno Giussani über seine neueren Publikationen zu Technologie und Gesellschaft. Dabei geht es um künstliche Intelligenz, die Eigenständigkeit des Denkens und Europas digitale Souveränität.",
+        "fr": "À Massagno, Bruno Giussani échange autour de ses publications récentes consacrées à la technologie et à la société. La discussion aborde l’intelligence artificielle, l’autonomie de la pensée et la souveraineté numérique européenne."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:721012c499084ff9ab8588ff412ef55b",
@@ -620438,7 +620470,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Ginevra si svolge un mercato di Natale presso Garage19 - Kugler. L’iniziativa riunisce bancarelle in un contesto creativo e festivo, con proposte per i regali.",
+      "descriptionByLocale": {
+        "it": "A Ginevra si svolge un mercato di Natale presso Garage19 - Kugler. L’iniziativa riunisce bancarelle in un contesto creativo e festivo, con proposte per i regali.",
+        "en": "A Christmas market takes place at Garage19 - Kugler in Geneva. Its stalls are presented in a creative, festive setting, with a focus on gift ideas.",
+        "de": "In Genf findet bei Garage19 - Kugler ein Weihnachtsmarkt statt. Die Veranstaltung verbindet Marktstände mit einem kreativen, festlichen Rahmen und bietet Anregungen für Geschenke.",
+        "fr": "Un marché de Noël se tient à Garage19 - Kugler, à Genève. Il réunit des stands dans un cadre créatif et festif, avec une place faite aux idées de cadeaux."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:marche-1312",
@@ -642695,7 +642735,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Nel nucleo di Neggio si tiene un mercato natalizio con bancarelle di artigianato e specialità gastronomiche, accompagnato dalla musica dal vivo dei Tacalà. Il programma include letture di storie e un laboratorio creativo per i bambini; è inoltre disponibile una navetta gratuita.",
+      "descriptionByLocale": {
+        "it": "Nel nucleo di Neggio si tiene un mercato natalizio con bancarelle di artigianato e specialità gastronomiche, accompagnato dalla musica dal vivo dei Tacalà. Il programma include letture di storie e un laboratorio creativo per i bambini; è inoltre disponibile una navetta gratuita.",
+        "en": "A Christmas market in Neggio’s village centre features stalls with handcrafted goods and food specialties, as well as live music by Tacalà. The programme includes story readings and a creative workshop for children, and a free shuttle is available.",
+        "de": "Im Dorfkern von Neggio findet ein Weihnachtsmarkt mit Ständen für handwerkliche Erzeugnisse und kulinarische Spezialitäten statt; Tacalà spielt dazu live. Zum Programm gehören Vorlesestunden und ein Kreativworkshop für Kinder; außerdem steht ein kostenloser Shuttle zur Verfügung.",
+        "fr": "Dans le centre du village de Neggio, un marché de Noël réunit des stands d’objets artisanaux et de spécialités culinaires, avec de la musique en direct par Tacalà. Le programme comprend des lectures d’histoires et un atelier créatif pour les enfants; une navette gratuite est également disponible."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:mikail-aslan-ensemble",
@@ -660453,7 +660501,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento di Capodanno si svolge presso Splash & Spa Tamaro. La serata è pensata per essere trascorsa in costume da bagno.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento di Capodanno si svolge presso Splash & Spa Tamaro. La serata è pensata per essere trascorsa in costume da bagno.",
+        "en": "The New Year’s Eve event takes place at Splash & Spa Tamaro. The evening is intended to be spent in swimwear.",
+        "de": "Die Silvesterveranstaltung findet im Splash & Spa Tamaro statt. Der Abend ist dafür vorgesehen, in Badebekleidung verbracht zu werden.",
+        "fr": "Le rendez-vous du Nouvel An se tient au Splash & Spa Tamaro. La soirée est prévue en tenue de bain."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:058127f9fe474cf9934427f598ee0743",
