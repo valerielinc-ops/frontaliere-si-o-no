@@ -32,6 +32,7 @@ import {
   type ImageCreditRecord,
 } from '../../packages/articles/engine/shared/imageCredits.mjs';
 import {
+  createGeneratedImageRecordValidator,
   GENERATED_IMAGE_PROMPT_VERSION,
   GENERATED_IMAGE_RESTRICTIONS,
 } from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
@@ -992,6 +993,59 @@ describe('createImageCreditReader', () => {
     const reader = createImageCreditReader(fs, CORPUS);
     for (let i = 0; i < 5; i++) reader.get(`/images/blog/${KEY}.webp`);
     expect(reads).toHaveLength(1);
+  });
+
+  it('prepares legacy registry lookups once for multiple generated covers', () => {
+    const legacyCredit = (assetId: string): ImageCreditRecord => {
+      const credit = JSON.parse(JSON.stringify(generatedArticleHero())) as ImageCreditRecord & { generated: any };
+      credit.cover = `/images/blog/${assetId}.webp`;
+      credit.generated.assetId = assetId;
+      credit.generated.imageUrl = credit.cover;
+      credit.generated.provider = 'gemini';
+      credit.generated.model = 'gemini-3.1-flash-image';
+      credit.generated.executorModel = 'gemini-3.1-flash-image';
+      credit.generated.licenseUrl = 'https://ai.google.dev/gemini-api/terms';
+      credit.commons.pageUrl = credit.generated.licenseUrl;
+      credit.licence.url = credit.generated.licenseUrl;
+      delete credit.generated.vision.contains_recognizable_foreground_person;
+      return credit;
+    };
+    const credits = [legacyCredit('legacy-test-cover-one'), legacyCredit('legacy-test-cover-two')];
+    let assetReads = 0;
+    const assets = new Proxy(credits.map((credit) => credit.generated), {
+      get(target, property, receiver) {
+        if (typeof property === 'string' && /^\d+$/.test(property)) assetReads += 1;
+        return Reflect.get(target, property, receiver);
+      },
+    });
+    const registry = {
+      schema: 1,
+      assetCount: assets.length,
+      legacyVision: {
+        schema: 0,
+        scope: 'article-hero',
+        promptVersion: GENERATED_IMAGE_PROMPT_VERSION,
+        restrictions: [...GENERATED_IMAGE_RESTRICTIONS],
+        assetIds: credits.map((credit) => credit.generated.assetId),
+      },
+      assets,
+    };
+    const files = Object.fromEntries(credits.map((credit) => [
+      `${CORPUS}/blog/${coverKey(credit.cover)}.json`,
+      JSON.stringify(credit),
+    ]));
+    const { fs, reads } = memFs(files);
+    const reader = createImageCreditReader(fs, CORPUS, { legacyVisionRegistries: [registry] });
+    const indexedReads = assetReads;
+
+    for (const credit of credits) {
+      expect(reader.get(credit.cover)).toEqual(credit);
+    }
+    expect(reads).toHaveLength(credits.length);
+    expect(assetReads).toBe(indexedReads);
+
+    const validateRegistryRecord = createGeneratedImageRecordValidator(registry);
+    expect(validateRegistryRecord({ ...credits[0].generated, credit: 'changed' }).valid).toBe(false);
   });
 
   it('drops — with a warning, never a throw — a record it must not publish', () => {

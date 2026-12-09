@@ -55,8 +55,8 @@
 import {
   isLicensedPhotoRecord,
   LICENSED_PHOTO_PROVIDERS,
+  createGeneratedImageRecordValidator,
   validateGeneratedImageRecord,
-  validateGeneratedImageRecordWithRegistry,
 } from './generatedImageRegistry.mjs';
 
 export const IMAGE_CREDIT_SCHEMA_VERSION = 1;
@@ -558,10 +558,14 @@ function checkDisplayString(value, where, max, errors) {
  * character, or `/images/`, which the engine would mistake for the hero path).
  *
  * @param {unknown} record
- * @param {{ legacyVisionRegistry?: unknown, legacyVisionRegistries?: readonly unknown[] }} [options]
+ * @param {{ legacyVisionRegistry?: unknown, legacyVisionRegistries?: readonly unknown[], legacyVisionRegistryValidators?: readonly ((record: unknown) => { valid: boolean, errors: string[] })[] }} [options]
  * @returns {ImageCreditValidation}
  */
-export function validateImageCreditRecord(record, { legacyVisionRegistry = null, legacyVisionRegistries = [] } = {}) {
+export function validateImageCreditRecord(record, {
+  legacyVisionRegistry = null,
+  legacyVisionRegistries = [],
+  legacyVisionRegistryValidators = [],
+} = {}) {
   /** @type {string[]} */
   const errors = [];
   if (!isPlainObject(record)) return { valid: false, errors: ['record must be an object'] };
@@ -601,9 +605,17 @@ export function validateImageCreditRecord(record, { legacyVisionRegistry = null,
         ...(legacyVisionRegistry === null || legacyVisionRegistry === undefined ? [] : [legacyVisionRegistry]),
         ...(Array.isArray(legacyVisionRegistries) ? legacyVisionRegistries : []),
       ];
-      const validations = registries.length
-        ? registries.map((registry) => validateGeneratedImageRecordWithRegistry(record.generated, registry))
-        : [validateGeneratedImageRecord(record.generated)];
+      const strictValidation = validateGeneratedImageRecord(record.generated);
+      const preparedValidators = Array.isArray(legacyVisionRegistryValidators)
+        ? legacyVisionRegistryValidators.filter((validator) => typeof validator === 'function')
+        : [];
+      const validations = strictValidation.valid
+        ? [strictValidation]
+        : preparedValidators.length
+          ? preparedValidators.map((validator) => validator(record.generated))
+          : registries.length
+            ? registries.map((registry) => createGeneratedImageRecordValidator(registry)(record.generated))
+            : [strictValidation];
       const generatedValidation = validations.find((validation) => validation.valid) || validations[0];
       if (!generatedValidation.valid) {
         errors.push(`generated record is invalid: ${generatedValidation.errors.join(', ')}`);
@@ -937,6 +949,9 @@ export function createImageCreditReader(fs, candidateDirs, options = {}) {
     ...(Array.isArray(options.legacyVisionRegistries) ? options.legacyVisionRegistries : []),
     ...readLegacyVisionRegistries(fs, options.legacyVisionRegistryRoot, warn),
   ];
+  const legacyVisionRegistryValidators = legacyVisionRegistries.map((registry) => (
+    createGeneratedImageRecordValidator(registry)
+  ));
   /** @type {Map<string, ImageCreditRecord | null>} */
   const cache = new Map();
 
@@ -964,6 +979,7 @@ export function createImageCreditReader(fs, candidateDirs, options = {}) {
       }
       const { valid, errors } = validateImageCreditRecord(parsed, {
         legacyVisionRegistries,
+        legacyVisionRegistryValidators,
       });
       if (!valid) {
         warn(`[image-credits] ${file}: invalid record (${errors.join('; ')}) — cover rendered without credit`);

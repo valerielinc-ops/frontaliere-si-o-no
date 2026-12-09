@@ -437,6 +437,49 @@ export function validateGeneratedImageRecordWithRegistry(record, registry, optio
   });
 }
 
+/**
+ * Prepare the exact-record and legacy-vision indexes for repeated checks
+ * against one registry snapshot. Callers should rebuild this validator after
+ * changing the registry.
+ */
+export function createGeneratedImageRecordValidator(registry, options = {}) {
+  const contract = legacyVisionContractForRegistry(registry);
+  const legacyVisionAssetIds = contract.valid ? contract.assetIds : [];
+  const legacyVisionAssetIdSet = new Set(legacyVisionAssetIds);
+  let assets = null;
+  if (Array.isArray(registry)) {
+    assets = registry;
+  } else if (isRecord(registry)
+    && registry.schema === GENERATED_IMAGE_SCHEMA_VERSION
+    && Array.isArray(registry.assets)
+    && (registry.assetCount === undefined || registry.assetCount === registry.assets.length)) {
+    assets = registry.assets;
+  }
+
+  const signaturesByAssetId = new Map();
+  for (const asset of assets || []) {
+    if (!isRecord(asset)) continue;
+    let signatures = signaturesByAssetId.get(asset.assetId);
+    if (!signatures) {
+      signatures = new Set();
+      signaturesByAssetId.set(asset.assetId, signatures);
+    }
+    signatures.add(stableRecordJson(asset));
+  }
+
+  return (record) => {
+    const exactRecord = isRecord(record)
+      && signaturesByAssetId.get(record.assetId)?.has(stableRecordJson(record));
+    return validateGeneratedImageRecord(record, {
+      ...options,
+      allowLegacyVision: true,
+      allowLegacyProviders: Boolean(exactRecord),
+      legacyVisionAssetIds,
+      legacyVisionAssetIdSet,
+    });
+  };
+}
+
 /** Return only explicitly listed, source-verified legacy generated records. */
 export function legacyVisionAssetIdsForRegistry(registry) {
   const contract = legacyVisionContractForRegistry(registry);
@@ -491,6 +534,7 @@ export function validateGeneratedImageRecord(record, {
   allowLegacyVision = false,
   allowLegacyProviders = false,
   legacyVisionAssetIds = [],
+  legacyVisionAssetIdSet = null,
 } = {}) {
   const errors = [];
   if (!isRecord(record)) return { valid: false, errors: ['record must be an object'] };
@@ -592,8 +636,9 @@ export function validateGeneratedImageRecord(record, {
     errors.push('restrictions do not contain the mandatory licensed-photo policy');
   }
   const legacyForegroundPersonSafe = allowLegacyVision
-    && Array.isArray(legacyVisionAssetIds)
-    && legacyVisionAssetIds.includes(record.assetId)
+    && (legacyVisionAssetIdSet instanceof Set
+      ? legacyVisionAssetIdSet.has(record.assetId)
+      : Array.isArray(legacyVisionAssetIds) && legacyVisionAssetIds.includes(record.assetId))
     && !isPhoto
     && matchesLegacyGeneratedVisionContract(record, {
       promptVersion: GENERATED_IMAGE_PROMPT_VERSION,
@@ -645,6 +690,7 @@ export function validateGeneratedImageRegistry(registry, { scope, allowLegacyVis
     errors.push(...legacyVisionContract.errors.map((error) => `registry ${error}`));
   }
   const legacyVisionAssetIds = legacyVisionContract?.valid ? legacyVisionContract.assetIds : [];
+  const legacyVisionAssetIdSet = new Set(legacyVisionAssetIds);
   const assetIds = new Set();
   const imageUrls = new Set();
   const hashesByScope = new Map();
@@ -656,6 +702,7 @@ export function validateGeneratedImageRegistry(registry, { scope, allowLegacyVis
       allowLegacyVision,
       allowLegacyProviders: true,
       legacyVisionAssetIds,
+      legacyVisionAssetIdSet,
     });
     if (!validation.valid) errors.push(`${record?.assetId || '<unknown>'}: ${validation.errors.join(', ')}`);
     if (assetIds.has(record?.assetId)) errors.push(`${record?.assetId || '<unknown>'}: duplicate assetId`);
