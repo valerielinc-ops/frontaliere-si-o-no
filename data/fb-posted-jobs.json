@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "yellowshark-a3a90d4fa002",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-berna/gestione-delle-applicazioni-servizi-cloud-80-100-yellowshark-ag-ittigen-be/",
-      "ts": "2026-10-06T19:08:14.739Z",
-      "fbPostId": "951226518080080_122127793605272498",
-      "scheduledFor": "2026-10-07T01:05:00.000Z",
-      "actualPublishedAt": "2026-10-07T01:05:00.000Z"
-    },
-    {
-      "id": "yellowshark-51ca9c56b1e5",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/tecnico-di-servizio-tecnico-automation-m-f-80-100-yellowshark-ag-aarau-ag/",
-      "ts": "2026-10-06T19:08:15.680Z",
-      "fbPostId": "951226518080080_122127793641272498",
-      "scheduledFor": "2026-10-06T22:05:00.000Z",
-      "actualPublishedAt": "2026-10-06T22:05:00.000Z"
-    },
-    {
-      "id": "yellowshark-229f80bf077e",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-zurigo/ingegnere-di-progettazione-ingegnere-meccanico-m-f-100-yellowshark-ag-uster-zh/",
-      "ts": "2026-10-06T19:08:16.059Z",
-      "fbPostId": "951226518080080_122127793623272498",
-      "scheduledFor": "2026-10-07T00:05:00.000Z",
-      "actualPublishedAt": "2026-10-07T00:05:00.000Z"
-    },
-    {
       "id": "yellowshark-5ec7ec039d84",
       "url": "https://frontaliereticino.ch/cerca-lavoro-turgovia/tecnico-di-servizio-macchine-e-impianti-m-f-100-yellowshark-ag-aadorf-tg/",
       "ts": "2026-10-06T19:08:17.268Z",
@@ -11905,6 +11881,60 @@
       "copyHook": "Un ruolo oltreconfine da leggere senza separarlo dal suo contesto.",
       "copyCta": "Approfondisci il profilo ricercato.",
       "actualPublishedAt": "2026-12-07T19:05:01.000Z"
+    },
+    {
+      "id": "company-s3tync",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-san-gallo/tecnico-a-specializzato-a-in-manutenzione-micarna-gruppe-flawil/",
+      "ts": "2026-12-09T00:20:18.098Z",
+      "fbPostId": "951226518080080_122133534147272498",
+      "scheduledFor": "2026-12-09T10:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-job-practical-a",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Un annuncio in Ticino: parti dalle competenze che la scheda dichiara.",
+      "copyCta": "Apri la scheda del ruolo."
+    },
+    {
+      "id": "richemont-6c5d128be6f6",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ginevra/orologio-emboyage-h-f-missione-temporanea-vacheron-constantin-plan-les-ouates/",
+      "ts": "2026-12-09T00:20:32.030Z",
+      "fbPostId": "951226518080080_122133534243272498",
+      "scheduledFor": "2026-12-09T16:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-job-practical-a",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Un annuncio in Ticino: parti dalle competenze che la scheda dichiara.",
+      "copyCta": "Apri la scheda del ruolo."
+    },
+    {
+      "id": "kanton-zuerich-8e28d28525c4",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-zurigo/objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-zurich/",
+      "ts": "2026-12-09T00:20:56.563Z",
+      "fbPostId": "951226518080080_122133534531272498",
+      "scheduledFor": "2026-12-09T23:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-job-practical-b",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Quali attività sono indicate per questo ruolo? La descrizione è il punto da verificare.",
+      "copyCta": "Verifica le competenze indicate."
     }
   ]
 }
