@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-09T02:21:52.712Z",
+  "generatedAt": "2026-12-09T20:26:21.210Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -32654,6 +32654,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T22:10:14.034Z"
     },
+    "guidle:A5QVLYa::24ffa90aa61149b7df01a65975c1211b017ab3f575914183d473e1807721a9b0": {
+      "id": "guidle:A5QVLYa",
+      "sourceDescriptionHash": "24ffa90aa61149b7df01a65975c1211b017ab3f575914183d473e1807721a9b0",
+      "description": "A Cumbel si tiene un incontro ricorrente dopo il lavoro. L’appuntamento si svolge nel Begegnungsraum Posta Veglia.",
+      "descriptionByLocale": {
+        "it": "A Cumbel si tiene un incontro ricorrente dopo il lavoro. L’appuntamento si svolge nel Begegnungsraum Posta Veglia.",
+        "en": "This recurring gathering in Cumbel is an after-work meeting. It takes place at the Begegnungsraum Posta Veglia.",
+        "de": "In Cumbel findet regelmäßig ein Treffen nach der Arbeit statt. Veranstaltungsort ist der Begegnungsraum Posta Veglia.",
+        "fr": "À Cumbel, cette rencontre récurrente a lieu après le travail. Elle se déroule au Begegnungsraum Posta Veglia."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:25.158Z"
+    },
     "guidle:A5RuS6g::7fd05ceba562a67b095ae437f8879a5905e394829f359f6474d5484a1901d73c": {
       "id": "guidle:A5RuS6g",
       "sourceDescriptionHash": "7fd05ceba562a67b095ae437f8879a5905e394829f359f6474d5484a1901d73c",
@@ -39948,6 +39962,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T12:17:19.546Z"
     },
+    "guidle:AbhVR8Y::95cd47240b7c76e56a5399dfeadd6dd8906cd6bbf0e337f18bbb937fd17bd6a6": {
+      "id": "guidle:AbhVR8Y",
+      "sourceDescriptionHash": "95cd47240b7c76e56a5399dfeadd6dd8906cd6bbf0e337f18bbb937fd17bd6a6",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kirchner Museum Davos; comune: Davos; cantone: GR; categoria: Altri eventi; data: 2026-11-18; ora: 16:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kirchner Museum Davos; comune: Davos; cantone: GR; categoria: Altri eventi; data: 2026-11-18; ora: 16:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kirchner Museum Davos; municipality: Davos; canton: GR; category: Altri eventi; date: 2026-11-18; time: 16:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kirchner Museum Davos; gemeinde: Davos; kanton: GR; kategorie: Altri eventi; datum: 2026-11-18; uhrzeit: 16:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kirchner Museum Davos; commune: Davos; canton: GR; catégorie: Altri eventi; date: 2026-11-18; heure: 16:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:05.635Z"
+    },
     "guidle:ABHwbPN::3063e7f30dcf22629f3c448898ac121aca704aa338be74449b24a495b5d3c221": {
       "id": "guidle:ABHwbPN",
       "sourceDescriptionHash": "3063e7f30dcf22629f3c448898ac121aca704aa338be74449b24a495b5d3c221",
@@ -44106,6 +44134,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:27:54.126Z"
     },
+    "guidle:AdCCXFh::a648518c8dca07c606da7a2ca88b396361c879ae3b2f3d4499c1f8bbb12f5d11": {
+      "id": "guidle:AdCCXFh",
+      "sourceDescriptionHash": "a648518c8dca07c606da7a2ca88b396361c879ae3b2f3d4499c1f8bbb12f5d11",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kloster der Dominikanerinnen; cantone: GR; categoria: Altri eventi; data: 2026-12-11; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kloster der Dominikanerinnen; cantone: GR; categoria: Altri eventi; data: 2026-12-11; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kloster der Dominikanerinnen; canton: GR; category: Altri eventi; date: 2026-12-11; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kloster der Dominikanerinnen; kanton: GR; kategorie: Altri eventi; datum: 2026-12-11; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kloster der Dominikanerinnen; canton: GR; catégorie: Altri eventi; date: 2026-12-11; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:17:08.011Z"
+    },
     "guidle:Adcf1Nr::d92b2b792ff2b7460adcb4d511f34cf510a83a683d050499e88483fe02afd518": {
       "id": "guidle:Adcf1Nr",
       "sourceDescriptionHash": "d92b2b792ff2b7460adcb4d511f34cf510a83a683d050499e88483fe02afd518",
@@ -46905,6 +46947,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:18:51.564Z"
+    },
+    "guidle:AEhukpk::ff539467893727ea46c85dcfe7ace35b15a779d0cba236930e452f8ad6ea31a8": {
+      "id": "guidle:AEhukpk",
+      "sourceDescriptionHash": "ff539467893727ea46c85dcfe7ace35b15a779d0cba236930e452f8ad6ea31a8",
+      "description": "Al Rümpeltum si tiene un appuntamento ricorrente di cucina condivisa il mercoledì. Le informazioni sul pasto previsto vengono pubblicate su Instagram.",
+      "descriptionByLocale": {
+        "it": "Al Rümpeltum si tiene un appuntamento ricorrente di cucina condivisa il mercoledì. Le informazioni sul pasto previsto vengono pubblicate su Instagram.",
+        "en": "This recurring community-kitchen gathering takes place at Rümpeltum on Wednesdays. Menu information is shared on Instagram.",
+        "de": "Im Rümpeltum gibt es mittwochs ein wiederkehrendes Angebot einer Küche für alle. Hinweise zum jeweiligen Essen stehen auf Instagram.",
+        "fr": "Le Rümpeltum accueille le mercredi un rendez-vous récurrent de cuisine collective. Le menu de chaque séance est indiqué sur Instagram."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:08.743Z"
     },
     "guidle:Aehunnw::3485a3a94cce1ee845426ab394796fa4babdbd2b205406f98bea27c38945d799": {
       "id": "guidle:Aehunnw",
@@ -49831,6 +49887,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T09:14:40.062Z"
+    },
+    "guidle:AfRNJ6e::5c6e720e07d0976c02cb507fd65393b3851c02ac86631e57632c2f53e21b8de1": {
+      "id": "guidle:AfRNJ6e",
+      "sourceDescriptionHash": "5c6e720e07d0976c02cb507fd65393b3851c02ac86631e57632c2f53e21b8de1",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Futurekids; comune: Nyon; cantone: VD; categoria: Altri eventi; data: 2026-11-12; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Futurekids; comune: Nyon; cantone: VD; categoria: Altri eventi; data: 2026-11-12; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Futurekids; municipality: Nyon; canton: VD; category: Altri eventi; date: 2026-11-12; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Futurekids; gemeinde: Nyon; kanton: VD; kategorie: Altri eventi; datum: 2026-11-12; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Futurekids; commune: Nyon; canton: VD; catégorie: Altri eventi; date: 2026-11-12; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:05.646Z"
     },
     "guidle:AfRThnB::3a7e6fb73959264d20dcd424ea77d528e5b6e0763fedddf24ed9c31f9bd56f5a": {
       "id": "guidle:AfRThnB",
@@ -54101,6 +54171,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T13:38:44.322Z"
+    },
+    "guidle:AHsDWtV::5244bfc3b67ae90540f70c6f337244b6500a00d84edcab17ebbfe17e57e439e6": {
+      "id": "guidle:AHsDWtV",
+      "sourceDescriptionHash": "5244bfc3b67ae90540f70c6f337244b6500a00d84edcab17ebbfe17e57e439e6",
+      "description": "Questo servizio offre sostegno a chi ha difficoltà con la lettura, la scrittura e la formulazione in tedesco standard. Può aiutare a comprendere o redigere lettere, compilare moduli, preparare una candidatura con curriculum e gestire scansioni, stampe e salvataggi su chiavetta USB.",
+      "descriptionByLocale": {
+        "it": "Questo servizio offre sostegno a chi ha difficoltà con la lettura, la scrittura e la formulazione in tedesco standard. Può aiutare a comprendere o redigere lettere, compilare moduli, preparare una candidatura con curriculum e gestire scansioni, stampe e salvataggi su chiavetta USB.",
+        "en": "The service assists people who need support reading, writing or phrasing text in standard German. Help can cover understanding or drafting letters, filling in forms, preparing an application with a CV, and scanning, printing or saving documents to a USB drive.",
+        "de": "Das Angebot unterstützt Menschen, denen Lesen, Schreiben oder Formulieren auf Hochdeutsch schwerfällt. Es umfasst Hilfe beim Verstehen und Verfassen von Briefen, beim Ausfüllen von Formularen, beim Erstellen einer Bewerbung samt Lebenslauf sowie beim Scannen, Drucken und Speichern auf einem USB-Stick.",
+        "fr": "Ce service accompagne les personnes qui ont besoin d’aide pour lire, écrire ou formuler des textes en allemand standard. L’aide peut porter sur la compréhension et la rédaction de lettres, le remplissage de formulaires, la préparation d’une candidature avec CV, ainsi que la numérisation, l’impression et l’enregistrement de documents sur clé USB."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:08.774Z"
     },
     "guidle:AHsikmL::7e78a96ab599b1b2b9d1d7464264de1354f1f46b029ccdcb3db3a55d72bbca31": {
       "id": "guidle:AHsikmL",
@@ -62306,6 +62390,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T18:32:21.856Z"
     },
+    "guidle:AmnytMr::731a5d84cfab26fe292f4f8e200c7709b735e065fc704f05886a3d133078ac10": {
+      "id": "guidle:AmnytMr",
+      "sourceDescriptionHash": "731a5d84cfab26fe292f4f8e200c7709b735e065fc704f05886a3d133078ac10",
+      "description": "L’appuntamento artistico ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento artistico ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+        "en": "This recurring art event focuses on intuitive drawing and painting. It takes place at Atelier Yoku.",
+        "de": "Das wiederkehrende Kunstangebot widmet sich intuitivem Gestalten, Zeichnen und Malen. Es findet im Atelier Yoku statt.",
+        "fr": "Ce rendez-vous artistique récurrent est consacré au dessin et à la peinture intuitifs. Il a lieu à l’Atelier Yoku."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:19:18.897Z"
+    },
     "guidle:AMPbY8G::0addf86af4f2a5fd62dccba92c0c256e47c329a292e26a442be4414db76010e5": {
       "id": "guidle:AMPbY8G",
       "sourceDescriptionHash": "0addf86af4f2a5fd62dccba92c0c256e47c329a292e26a442be4414db76010e5",
@@ -62935,6 +63033,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-08T18:17:31.870Z"
+    },
+    "guidle:AmxXLv7::97288cc18ca7d0f8e25b4897a3f5ed4ce2ca5470d873637995a2d7b1f053c43f": {
+      "id": "guidle:AmxXLv7",
+      "sourceDescriptionHash": "97288cc18ca7d0f8e25b4897a3f5ed4ce2ca5470d873637995a2d7b1f053c43f",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jugendanimation Zug; comune: Zug; cantone: ZG; categoria: Altri eventi; data: 2026-11-12; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jugendanimation Zug; comune: Zug; cantone: ZG; categoria: Altri eventi; data: 2026-11-12; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Jugendanimation Zug; municipality: Zug; canton: ZG; category: Altri eventi; date: 2026-11-12; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Jugendanimation Zug; gemeinde: Zug; kanton: ZG; kategorie: Altri eventi; datum: 2026-11-12; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Jugendanimation Zug; commune: Zug; canton: ZG; catégorie: Altri eventi; date: 2026-11-12; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:17:08.020Z"
     },
     "guidle:AMy2Xae::34a8f15412b3a39a0d9c10cff65ed6aa2a7aaca09b8559b586c78146daf4b0fa": {
       "id": "guidle:AMy2Xae",
@@ -65582,6 +65694,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T17:26:31.429Z"
     },
+    "guidle:AP78MWg::9f7c8206c17db7cc64ddb53ec27fa0f8a17f5e31ef4ae127b35af7458492c9b7": {
+      "id": "guidle:AP78MWg",
+      "sourceDescriptionHash": "9f7c8206c17db7cc64ddb53ec27fa0f8a17f5e31ef4ae127b35af7458492c9b7",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: PER 21; cantone: FR; categoria: Altri eventi; data: 2026-11-25; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: PER 21; cantone: FR; categoria: Altri eventi; data: 2026-11-25; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: PER 21; canton: FR; category: Altri eventi; date: 2026-11-25; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: PER 21; kanton: FR; kategorie: Altri eventi; datum: 2026-11-25; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: PER 21; canton: FR; catégorie: Altri eventi; date: 2026-11-25; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:17:25.386Z"
+    },
     "guidle:Ap7EQP7::268135e07619cca167403c13336ec0be5f1718240087f79f948eca46bd687d5e": {
       "id": "guidle:Ap7EQP7",
       "sourceDescriptionHash": "268135e07619cca167403c13336ec0be5f1718240087f79f948eca46bd687d5e",
@@ -65707,6 +65833,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-20T15:16:46.129Z"
+    },
+    "guidle:ApAardw::2b18cbcbeed56b35ed1f8c5919639176e268f30749a6fe4ff3252747d84e456e": {
+      "id": "guidle:ApAardw",
+      "sourceDescriptionHash": "2b18cbcbeed56b35ed1f8c5919639176e268f30749a6fe4ff3252747d84e456e",
+      "description": "L’appuntamento ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+        "en": "This recurring event centers on intuitive drawing and painting. It takes place at Atelier Yoku.",
+        "de": "Das wiederkehrende Angebot widmet sich dem intuitiven Zeichnen und Malen. Es findet im Atelier Yoku statt.",
+        "fr": "Ce rendez-vous récurrent est consacré au dessin et à la peinture intuitifs. Il se déroule à l’Atelier Yoku."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:19:33.167Z"
     },
     "guidle:ApAgMYs::76fc4af34215f7b045fe014bfc2119a53c54fdf39b9bfc5938da1fefcfd6838a": {
       "id": "guidle:ApAgMYs",
@@ -74038,6 +74178,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T15:17:17.275Z"
     },
+    "guidle:At65PB6::4adbf2903bb89c4277a1e9b28e969eccfd71a450ab1c6582b16f506fc6d800a6": {
+      "id": "guidle:At65PB6",
+      "sourceDescriptionHash": "4adbf2903bb89c4277a1e9b28e969eccfd71a450ab1c6582b16f506fc6d800a6",
+      "description": "L’incontro all’Alimentarium di Vevey riguarda diversi trattamenti della carne, tra cui cottura, essiccazione, affumicatura e stagionatura. Considera queste pratiche in relazione al ruolo della carne nell’alimentazione umana.",
+      "descriptionByLocale": {
+        "it": "L’incontro all’Alimentarium di Vevey riguarda diversi trattamenti della carne, tra cui cottura, essiccazione, affumicatura e stagionatura. Considera queste pratiche in relazione al ruolo della carne nell’alimentazione umana.",
+        "en": "The event at the Alimentarium in Vevey examines ways of processing meat, including cooking, drying, smoking and aging. It considers these methods in relation to meat’s longstanding role in human diets.",
+        "de": "Die Veranstaltung im Alimentarium in Vevey behandelt verschiedene Verfahren zur Verarbeitung von Fleisch, darunter Garen, Trocknen, Räuchern und Reifen. Sie stellt diese Methoden in den Zusammenhang mit der langjährigen Bedeutung von Fleisch in der menschlichen Ernährung.",
+        "fr": "À l’Alimentarium de Vevey, le rendez-vous porte sur plusieurs façons de transformer la viande, notamment par cuisson, séchage, fumage et maturation. Ces procédés sont abordés en lien avec la dauerhafte place de la viande dans l’alimentation humaine."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:19:12.681Z"
+    },
     "guidle:At6DREE::eb587eab931ea81df133072b7f08bb34dea75b7a0682e306c3a96bc2852204c4": {
       "id": "guidle:At6DREE",
       "sourceDescriptionHash": "eb587eab931ea81df133072b7f08bb34dea75b7a0682e306c3a96bc2852204c4",
@@ -80716,6 +80870,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T00:17:25.726Z"
     },
+    "guidle:AwdnTHe::b78903ae2fcfbff82e2d3f6ee7ea682e171b6a03d4998b1026a6e42a4e98cdf8": {
+      "id": "guidle:AwdnTHe",
+      "sourceDescriptionHash": "b78903ae2fcfbff82e2d3f6ee7ea682e171b6a03d4998b1026a6e42a4e98cdf8",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jugendanimation Zug; comune: Zug; cantone: ZG; categoria: Altri eventi; data: 2026-11-18; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jugendanimation Zug; comune: Zug; cantone: ZG; categoria: Altri eventi; data: 2026-11-18; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Jugendanimation Zug; municipality: Zug; canton: ZG; category: Altri eventi; date: 2026-11-18; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Jugendanimation Zug; gemeinde: Zug; kanton: ZG; kategorie: Altri eventi; datum: 2026-11-18; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Jugendanimation Zug; commune: Zug; canton: ZG; catégorie: Altri eventi; date: 2026-11-18; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:17:25.393Z"
+    },
     "guidle:AwDrirn::0f9508dee6c53a6c88bc2d221813d51c97f21493c4c6dc373024225350522eb4": {
       "id": "guidle:AwDrirn",
       "sourceDescriptionHash": "0f9508dee6c53a6c88bc2d221813d51c97f21493c4c6dc373024225350522eb4",
@@ -80841,6 +81009,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T15:15:12.614Z"
+    },
+    "guidle:AWewVRQ::45176d844ac45136ab358f2d73b9a456e10cb25e678f2ea8ae671eeda9db6a6b": {
+      "id": "guidle:AWewVRQ",
+      "sourceDescriptionHash": "45176d844ac45136ab358f2d73b9a456e10cb25e678f2ea8ae671eeda9db6a6b",
+      "description": "L’incontro offre supporto agli adulti che hanno difficoltà a usare un computer o un telefono cellulare. L’assistenza è disponibile in tedesco.",
+      "descriptionByLocale": {
+        "it": "L’incontro offre supporto agli adulti che hanno difficoltà a usare un computer o un telefono cellulare. L’assistenza è disponibile in tedesco.",
+        "en": "The session offers support to adults who have difficulty using a computer or mobile phone. Assistance is provided in German.",
+        "de": "Erwachsene erhalten Unterstützung bei Schwierigkeiten mit Computer oder Mobiltelefon. Die Hilfe wird auf Deutsch angeboten.",
+        "fr": "Ce rendez-vous propose une aide aux adultes qui rencontrent des difficultés avec un ordinateur ou un téléphone mobile. L’accompagnement est en allemand."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T20:18:31.905Z"
     },
     "guidle:AWfGDTj::f13c1ba7dfee2cabd673230a6c7f0c99917fd0cce46cbdc75e6fb77a8b0f06f1": {
       "id": "guidle:AWfGDTj",
@@ -225336,6 +225518,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T20:21:45.811Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:A4jPy3s::0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee": {
+      "id": "guidle:A4jPy3s",
+      "sourceDescriptionHash": "0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T20:20:39.552Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
