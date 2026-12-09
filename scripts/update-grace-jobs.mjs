@@ -311,6 +311,7 @@ async function discoverListings() {
           if (style.display === 'none'
             || style.visibility === 'hidden'
             || style.visibility === 'collapse'
+            || style.contentVisibility === 'hidden'
             || !Number.isFinite(opacity)
             || opacity <= 0) {
             return false;
