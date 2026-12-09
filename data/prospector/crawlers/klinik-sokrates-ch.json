@@ -1,0 +1,25 @@
+{
+  "companyKey": "klinik-sokrates-ch",
+  "companyName": "Gesundheitszentrum Sokrates AG",
+  "companyHost": "klinik-sokrates.ch",
+  "verifiedEmployerDomain": "klinik-sokrates.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://klinik-sokrates.ch/offene-stellen.html"
+  ],
+  "detailTemplate": "/files/Stelleninserate/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Fachfrau Hotellerie-Hauswirtschaft (50-60%) per sofort oder nach Vereinbarung",
+    "Dipl. Physiotherapeut/in (60%) per sofort oder nach Vereinbarung",
+    "Restaurantfachmann/-frau (40-60%) per sofort oder nach Vereinbarung"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:42:36.725Z",
+  "candidateKey": "gesundheitszentrum-sokrates@guttingen"
+}

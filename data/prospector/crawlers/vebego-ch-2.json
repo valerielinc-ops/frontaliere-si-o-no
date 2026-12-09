@@ -1,0 +1,24 @@
+{
+  "companyKey": "vebego-ch-2",
+  "companyName": "Vebego AG",
+  "companyHost": "vebego.ch",
+  "verifiedEmployerDomain": "vebego.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.vebego.ch/it/lavoro-e-carriera"
+  ],
+  "detailTemplate": "/it/lavoro-e-carriera/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Apprendistato presso Vebego",
+    "Il mondo del lavoro da Vebego"
+  ],
+  "canton": "TG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-09T20:40:51.782Z",
+  "candidateKey": "vebego@mauren-tg"
+}

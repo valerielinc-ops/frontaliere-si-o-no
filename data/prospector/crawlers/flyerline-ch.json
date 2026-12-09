@@ -1,0 +1,27 @@
+{
+  "companyKey": "flyerline-ch",
+  "companyName": "Flyerline Schweiz AG",
+  "companyHost": "flyerline.ch",
+  "verifiedEmployerDomain": "flyerline.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.flyerline.ch/de/uns/karriere.html"
+  ],
+  "detailTemplate": "/de/drucksachen/poster-und-plakate/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 12,
+  "sampleTitles": [
+    "A4 Poster und Plakate",
+    "A3 Poster und Plakate",
+    "A2 Poster und Plakate",
+    "A2+/B2 Poster und Plakate",
+    "A1 Poster und Plakate"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:41:37.631Z",
+  "candidateKey": "flyerline"
+}

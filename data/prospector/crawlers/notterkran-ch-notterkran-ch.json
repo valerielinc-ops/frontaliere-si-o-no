@@ -1,0 +1,24 @@
+{
+  "companyKey": "notterkran-ch-notterkran-ch",
+  "companyName": "Notterkran AG",
+  "companyHost": "notterkran.ch",
+  "verifiedEmployerDomain": "notterkran.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.notterkran.ch/de/jobs/jobs.php"
+  ],
+  "detailTemplate": "/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Ausbildung bei Notterkran",
+    "Jobs bei Notterkran"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:40:29.019Z",
+  "candidateKey": "notterkran@rickenbach-b-wil"
+}

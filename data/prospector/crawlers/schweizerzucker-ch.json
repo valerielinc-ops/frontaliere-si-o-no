@@ -1,0 +1,24 @@
+{
+  "companyKey": "schweizerzucker-ch",
+  "companyName": "Schweizer Zucker AG",
+  "companyHost": "schweizerzucker.ch",
+  "verifiedEmployerDomain": "schweizerzucker.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.schweizerzucker.ch/karriere"
+  ],
+  "detailTemplate": "/karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Die süsseste Arbeitgeberin der Schweiz. Neben einem schweizweit einzigartigen Arbeitsumfeld und modernen Sozialleistungen haben wir dir noch viele weitere Zücke",
+    "Dein süsser Start ins Berufsleben. Jedes Jahr bieten wir in vier Berufsfeldern einzigartige Lehrstellen an. Starte deine Karriere bei der süssesten Lehrmeisteri"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:41:01.393Z",
+  "candidateKey": "schweizer-zucker@frauenfeld"
+}

@@ -1,0 +1,24 @@
+{
+  "companyKey": "sulserpartner-ch",
+  "companyName": "Sulser & Partner AG",
+  "companyHost": "sulserpartner.ch",
+  "verifiedEmployerDomain": "sulserpartner.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.sulserpartner.ch/dienstleistungen-iv-stellen/jobcoaching"
+  ],
+  "detailTemplate": "/*/jobcoaching",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Jobcoaching",
+    "Jobcoaching"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:43:15.323Z",
+  "candidateKey": "sulser-partner@frauenfeld"
+}

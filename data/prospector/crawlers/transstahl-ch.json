@@ -1,0 +1,24 @@
+{
+  "companyKey": "transstahl-ch",
+  "companyName": "Transstahl AG",
+  "companyHost": "transstahl.ch",
+  "verifiedEmployerDomain": "transstahl.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.transstahl.ch/de/jobs"
+  ],
+  "detailTemplate": "/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Lastwagenchauffeur/ -in CE (100 %), Brügg (BE)",
+    "Chauffeur/-in Kat. CE (100 %), Dietikon (ZH)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:40:56.263Z",
+  "candidateKey": "transstahl@tagerwilen"
+}

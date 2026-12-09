@@ -1,0 +1,27 @@
+{
+  "companyKey": "augenzentrum-ono-ch-augenzentrum-ono-ch",
+  "companyName": "Augenzentrum ONO AG",
+  "companyHost": "augenzentrum-ono.ch",
+  "verifiedEmployerDomain": "augenzentrum-ono.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.augenzentrum-ono.ch/offene-stellen/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Facharzt/-ärztin für Anästhesie",
+    "Front Office Mitarbeiter/in",
+    "Facharzt/-ärztin für Ophthalmologie",
+    "Facharzt/-ärztin für Ophthalmologie",
+    "Orthoptist/in"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:43:49.402Z",
+  "candidateKey": "augenzentrum-ono@weinfelden"
+}
