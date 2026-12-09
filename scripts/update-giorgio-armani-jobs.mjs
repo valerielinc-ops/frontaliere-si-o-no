@@ -20,7 +20,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  *   2. Filter for Swiss jobs (country="Switzerland" or Swiss city names).
  *   3. Render each Swiss reqId's detail page and parse the hydrated
  *      `.joqReqDescription` for the full description.
- *   4. Merge into data/jobs.json (preserving existing data when 0 Swiss found).
+ *   4. Publish jobs, or archive the previous slice after a verified Swiss zero.
  *   5. Run locale fill + validation.
  *
  * Giorgio Armani S.p.A. is an Italian luxury fashion house with retail
@@ -62,6 +62,7 @@ import {
   parseGiorgioArmaniListingHtml,
   listingHasRenderedJobs,
   parseGiorgioArmaniJobDetail,
+  isValidJobPage,
   isGiorgioArmaniSwissJob,
   inferGiorgioArmaniCanton,
   inferGiorgioArmaniCategory,
@@ -70,6 +71,9 @@ import {
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { positiveIntFromEnv } from './lib/int-from-env.mjs';
+import { archiveRemovedJobsToSlice } from './lib/expired-jobs-archive.mjs';
+import { classifyCountryValue } from './lib/prospector/country-inventory.mjs';
+import { isChCountry } from './lib/ch-country-guard.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -180,62 +184,91 @@ async function waitForListingHydration(page) {
  *
  * Pagination is driven by clicking the `a.paginationArrow[aria-label="Next Page"]`
  * control (the SF SPA re-renders the same `tr.jobResultItem` table in place).
- * We stop when the arrow disappears/disables or the first-row title stops
- * changing (terminal page), with a hard MAX_LISTING_PAGES safety cap.
+ * A stalled transition and the safety cap are incomplete snapshots.
+ * Only an explicitly disabled Next Page control proves the end for a zero.
  */
 async function discoverAllListings(page) {
-  await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: BROWSER_TIMEOUT_MS });
+  const expected = new URL(CAREERS_URL);
+  const matchesListing = (rawUrl) => {
+    const url = new URL(rawUrl);
+    return url.origin === expected.origin && url.pathname === expected.pathname
+      && [...expected.searchParams].every(([key, value]) => {
+        const values = url.searchParams.getAll(key);
+        return values.length === 1 && values[0] === value;
+      });
+  };
+  const response = await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: BROWSER_TIMEOUT_MS });
+  if (response?.status() !== 200 || !matchesListing(response.url())) {
+    throw new Error(`Giorgio Armani listing source not verified (HTTP ${response?.status() ?? 'unknown'})`);
+  }
   const hydrated = await waitForListingHydration(page);
   if (!hydrated) throw new Error('Giorgio Armani listing did not hydrate in browser session');
 
   const byReqId = new Map();
+  const nextSelector = 'a.paginationArrow[aria-label="Next Page"]';
 
   for (let pageNum = 1; pageNum <= MAX_LISTING_PAGES; pageNum += 1) {
-    const html = await page.content();
-    const rows = parseGiorgioArmaniListingHtml(html);
-    for (const row of rows) {
-      if (!byReqId.has(row.reqId)) byReqId.set(row.reqId, row);
+    const snapshot = await page.evaluate((selector) => {
+      const arrows = document.querySelectorAll(selector);
+      return {
+        url: location.href,
+        html: document.documentElement.outerHTML,
+        rowMetadata: Array.from(document.querySelectorAll('tr.jobResultItem'), (row) =>
+          Array.from(row.querySelectorAll('.jobContentEM'), (span) => span.textContent.trim())),
+        arrowStates: Array.from(arrows, (arrow) =>
+          arrow.getAttribute('aria-disabled') === 'true' || arrow.classList.contains('disabled')),
+      };
+    }, nextSelector);
+    if (!matchesListing(snapshot.url)) throw new Error('Giorgio Armani listing changed source during pagination');
+    const rows = parseGiorgioArmaniListingHtml(snapshot.html);
+    if (!rows.length || rows.length !== snapshot.rowMetadata.length) {
+      throw new Error('Giorgio Armani listing rows were incomplete');
     }
-    const firstTitle = rows[0]?.title || '';
+    for (const [index, row] of rows.entries()) {
+      if (byReqId.has(row.reqId)) throw new Error('Giorgio Armani listing repeated a requisition during pagination');
+      const meta = snapshot.rowMetadata[index];
+      // The parser uses the last span. Require the documented row structure
+      // before treating that field as positive evidence of a foreign country.
+      const countryVerified = meta.length === 4 && meta[0] === row.reqId
+        && classifyCountryValue(row.country) !== 'unknown';
+      byReqId.set(row.reqId, { ...row, countryVerified });
+    }
     console.log(`  📄 Listing page ${pageNum}: ${rows.length} jobs (total unique so far: ${byReqId.size})`);
 
-    // Advance to the next page if a live "Next Page" arrow exists.
-    const advanced = await page.evaluate(() => {
-      const arrow = document.querySelector('a.paginationArrow[aria-label="Next Page"]');
-      if (!arrow) return false;
-      if (arrow.getAttribute('aria-disabled') === 'true' || arrow.classList.contains('disabled')) return false;
-      arrow.click();
-      return true;
-    }).catch(() => false);
+    if (snapshot.arrowStates.length > 1) throw new Error('Giorgio Armani listing pagination is ambiguous');
+    const [nextDisabled] = snapshot.arrowStates;
+    if (nextDisabled !== false) {
+      return { listings: [...byReqId.values()], pages: pageNum, terminalVerified: nextDisabled === true };
+    }
+    if (pageNum === MAX_LISTING_PAGES) break;
+    await page.locator(nextSelector).click({ timeout: BROWSER_TIMEOUT_MS });
 
-    if (!advanced) break;
-
-    // Wait for the table to re-render with a new first-row title (terminal
-    // page guard: if it never changes, stop to avoid spinning on the cap).
+    // Requisition IDs identify transitions even when job titles repeat.
     const startedWait = Date.now();
     let changed = false;
     while (Date.now() - startedWait < BROWSER_TIMEOUT_MS) {
       await page.waitForTimeout(800);
-      const nextFirst = parseGiorgioArmaniListingHtml(await page.content())[0]?.title || '';
-      if (nextFirst && nextFirst !== firstTitle) { changed = true; break; }
+      const nextFirst = parseGiorgioArmaniListingHtml(await page.content())[0]?.reqId;
+      if (nextFirst && !byReqId.has(nextFirst)) { changed = true; break; }
     }
-    if (!changed) break;
+    if (!changed) throw new Error('Giorgio Armani listing pagination did not advance');
   }
 
-  return [...byReqId.values()];
+  throw new Error('Giorgio Armani listing reached the pagination cap before its last page');
 }
 
 /** Render one detail page and return its hydrated HTML (or null on failure). */
 async function fetchDetailHtml(page, reqId) {
   try {
-    await page.goto(buildJobUrl(reqId), { waitUntil: 'domcontentloaded', timeout: BROWSER_TIMEOUT_MS });
+    const response = await page.goto(buildJobUrl(reqId), { waitUntil: 'domcontentloaded', timeout: BROWSER_TIMEOUT_MS });
+    if (response?.status() !== 200) return null;
     const started = Date.now();
     while (Date.now() - started < BROWSER_TIMEOUT_MS) {
       const html = await page.content();
-      if (/joqReqDescription/i.test(html)) return html;
+      if (/joqReqDescription/i.test(html) && isValidJobPage(html)) return html;
       await page.waitForTimeout(800);
     }
-    return await page.content();
+    return null;
   } catch (err) {
     console.warn(`  ⚠️  Failed to render detail for reqId ${reqId}: ${err.message}`);
     return null;
@@ -253,7 +286,7 @@ async function discoverSwissJobs(summaryCounts) {
   console.log('🔍 Rendering SuccessFactors listing with headless browser...');
   try {
     return await withBrowser(async (page) => {
-      const listings = await discoverAllListings(page);
+      const { listings, pages, terminalVerified } = await discoverAllListings(page);
       console.log(`📋 Discovered ${listings.length} total jobs across all pages.`);
       summaryCounts.discovered = listings.length;
       if (listings.length === 0) {
@@ -262,11 +295,24 @@ async function discoverSwissJobs(summaryCounts) {
         throw new Error('Giorgio Armani listing rendered 0 jobs');
       }
 
-      const swiss = listings.filter((l) => isGiorgioArmaniSwissJob(l.title, l.country));
+      const swiss = listings.filter((l) => isGiorgioArmaniSwissJob(l.title, l.country)
+        || isChCountry(l.country) || classifyCountryValue(l.country) === 'CH');
       console.log(`🇨🇭 ${swiss.length}/${listings.length} jobs match Swiss locations.`);
       summaryCounts.parsed = swiss.length;
       if (swiss.length === 0) {
+        if (!terminalVerified || listings.some((row) => !row.countryVerified)) {
+          summaryCounts.abortKind = 'source-extraction-failed';
+          console.warn('⚠️ Giorgio Armani zero is unverified: pagination or country evidence is missing.');
+          return null;
+        }
         summaryCounts.lastFetchOutcome = 'filtered_empty';
+        summaryCounts.swissEmptyProof = {
+          tenant: SF_COMPANY_ID,
+          listingUrl: CAREERS_URL,
+          pages,
+          foreignListings: listings.length,
+          terminal: 'next-page-disabled',
+        };
         return [];
       }
 
@@ -466,6 +512,11 @@ function writeGiorgioArmaniSummary({ counts, sliceJobs = [], diff = null }) {
     written: sliceJobs.length,
     lastFetchOutcome: counts.lastFetchOutcome,
     abortKind: counts.abortKind,
+    ...(counts.swissEmptyProof ? {
+      authoritativeEmptySnapshot: true,
+      authoritativeSnapshotVerified: true,
+      swissEmptyProof: counts.swissEmptyProof,
+    } : {}),
     newCount: summaryDiff.newJobs.length,
     updatedCount: summaryDiff.updatedJobs.length,
     removedCount: summaryDiff.removedJobs.length,
@@ -521,31 +572,15 @@ async function main() {
     return;
   }
 
-  if (discoveries.length === 0) {
-    // A complete listing with no Swiss roles is a legitimate filtered-empty
-    // observation (the common case — Armani usually has only IT roles). Keep
-    // existing data: do NOT call mergeJobs([]), which would drop the existing
-    // Swiss entries; write a filtered-empty heartbeat instead. If detail
-    // extraction failed, keep the fail-closed exit receipt and do not claim
-    // that the source was empty.
-    const filteredEmpty = summaryCounts.lastFetchOutcome === 'filtered_empty';
-    console.log(filteredEmpty
-      ? '\n⚠️  Rendered listing has 0 Swiss jobs. Preserving existing data.'
-      : '\n⚠️  No publishable Swiss job details were returned. Preserving existing data.');
-    const existingSwiss = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isTargetJob);
-    updateAdapterConfig(existingSwiss);
-    validateLocales();
-    if (filteredEmpty) {
-      writeGiorgioArmaniSummary({ counts: summaryCounts });
-    } else {
-      summaryCounts.abortKind ||= 'no-jobs-parsed';
-    }
-    console.log(filteredEmpty
-      ? '\n✅ Giorgio Armani crawler complete (0 Swiss jobs found, existing data preserved).'
-      : '\n⏩ Giorgio Armani update skipped — source extraction was incomplete.');
+  const authoritativeEmpty = discoveries.length === 0 && Boolean(summaryCounts.swissEmptyProof);
+  if (discoveries.length === 0 && !authoritativeEmpty) {
+    summaryCounts.abortKind ||= 'no-jobs-parsed';
     return;
   }
 
+  const priorSwissJobs = authoritativeEmpty
+    ? readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isTargetJob)
+    : [];
   const jobs = [];
   for (const disc of discoveries) {
     console.log(`  📄 Processing: ${disc.title} (${disc.reqId})`);
@@ -567,7 +602,10 @@ async function main() {
   // Write per-crawler slice and reassemble global dataset
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isTargetJob) : [];
-  writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs);
+  if (authoritativeEmpty && priorSwissJobs.length) {
+    archiveRemovedJobsToSlice(priorSwissJobs, COMPANY_KEY);
+  }
+  writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs, { skipShrinkGuard: authoritativeEmpty });
   writeGiorgioArmaniSummary({ counts: summaryCounts, sliceJobs: _sliceJobs, diff });
   await assembleJobsDataset();
 }
