@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-08T17:30:06.759Z",
+  "assembledAt": "2026-12-09T19:46:09.771Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -21134,14 +21134,13 @@
         "de": "La ferme des Pralies - Marché à la ferme",
         "fr": "La ferme des Pralies - Marché à la ferme"
       },
-      "startDate": "2026-08-07",
-      "endDate": "2026-12-26",
-      "startTime": "02:00",
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
       "category": "Event",
-      "venue": "La Ferme des Pralies",
+      "venue": "Arnex-sur-Nyon",
       "comune": "Arnex-sur-Nyon",
       "canton": "VD",
-      "url": "https://www.myswitzerland.com/de-ch/erlebnisse/veranstaltungen/la-ferme-des-pralies-marche-a-la-ferme/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/la-ferme-des-pralies-marche-a-la-ferme/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -21149,7 +21148,14 @@
         "lng": 6.1672308
       },
       "recurring": true,
-      "sourceDescriptionHash": "99e3e77cf06eedc217c0003b43fe4bb965b24d0e417de9f62935566b429716c3"
+      "sourceDescriptionHash": "99e3e77cf06eedc217c0003b43fe4bb965b24d0e417de9f62935566b429716c3",
+      "previousRoutes": [
+        {
+          "canton": "VD",
+          "comune": "Arnex-sur-Nyon",
+          "slug": "la-ferme-des-pralies-marche-a-la-ferme-2026-08-07"
+        }
+      ]
     },
     {
       "id": "myswitzerland:18d43c0bd8cc4de08bdfa62369f53c3c",
@@ -126341,24 +126347,21 @@
       },
       "startDate": "2026-12-31",
       "endDate": "2026-12-31",
-      "startTime": "19:00",
-      "category": "Theater",
-      "venue": "Bauschänzli",
+      "category": "Event",
+      "venue": "Zurich",
       "comune": "Zürich",
       "canton": "ZH",
-      "url": "https://www.myswitzerland.com/de-ch/erlebnisse/veranstaltungen/circus-conelli-2026-silvester-gala/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/circus-conelli-2026-silvester-gala/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "street": "Stadthausquai 2",
-        "postalCode": "8001",
-        "locality": "Zürich"
-      },
       "geo": {
         "lat": 47.3678569,
         "lng": 8.5423617
       },
       "recurring": false,
+      "performer": {
+        "name": "Circus Conelli"
+      },
       "sourceDescriptionHash": "9b7131dae123ae89790224d0cd2fc45523b43ddb5bf950210e2607b5e0c815f0"
     },
     {
@@ -286634,6 +286637,487 @@
         }
       ],
       "sourceDescriptionHash": "43606bffb2f8d4632e6629565300b3dbb9e8fc9f7244fa1e4a6f946ec9659f80"
+    },
+    {
+      "id": "myswitzerland:1be22b9dea6641e795bcb3d9c1b5462e",
+      "title": "Altstadt Swing",
+      "titleByLocale": {
+        "it": "Altstadt Swing",
+        "en": "Altstadt Swing",
+        "de": "Altstadt Swing",
+        "fr": "Altstadt Swing"
+      },
+      "startDate": "2027-09-24",
+      "endDate": "2027-09-24",
+      "startTime": "19:45",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/altstadt-swing-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4979016,
+        "lng": 8.7316697
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2ecdb3b462a316fd1b93dead7eb566e2d49e697fc8ab4d0c1469051a9b6f2efc"
+    },
+    {
+      "id": "myswitzerland:1b9b95027d0548958e504ecf54cf93ff",
+      "title": "Atelierabend Karin Thür",
+      "titleByLocale": {
+        "it": "Atelierabend Karin Thür",
+        "en": "Atelierabend Karin Thür",
+        "de": "Atelierabend Karin Thür",
+        "fr": "Atelierabend Karin Thür"
+      },
+      "startDate": "2027-03-12",
+      "endDate": "2027-03-12",
+      "category": "Event",
+      "venue": "Altstätten SG",
+      "comune": "Altstätten",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/atelierabend-karin-thuer/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3772178,
+        "lng": 9.539917
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Karin Thür"
+      },
+      "sourceDescriptionHash": "e602ddd3085fc063a6d858bb99d939f5c7579fac320bfcb724f1a41570fc53dd"
+    },
+    {
+      "id": "myswitzerland:1b8ce967708842c2ba97de7b1fc42d83",
+      "title": "Neujahrskonzert",
+      "titleByLocale": {
+        "it": "Neujahrskonzert",
+        "en": "Neujahrskonzert",
+        "de": "Neujahrskonzert",
+        "fr": "Neujahrskonzert"
+      },
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "category": "Event",
+      "venue": "Uster",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neujahrskonzert-5/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3465743,
+        "lng": 8.7166868
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Nina"
+        },
+        {
+          "name": "Johannes Schmid-Kunz"
+        }
+      ],
+      "sourceDescriptionHash": "a2530ef31ec0e48142e73c438299fe3f00373392e276c7f72485d7e597ad8513"
+    },
+    {
+      "id": "myswitzerland:1b6854b15969424cb9aa8c2833e3d215",
+      "title": "Neujahrskonzert",
+      "titleByLocale": {
+        "it": "Neujahrskonzert",
+        "en": "Neujahrskonzert",
+        "de": "Neujahrskonzert",
+        "fr": "Neujahrskonzert"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neujahrskonzert-4/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5534003,
+        "lng": 7.5528873
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Flöte"
+        },
+        {
+          "name": "Orgel"
+        }
+      ],
+      "sourceDescriptionHash": "5e3113f2f22b1bbae51997ad4b0439e8829415e73e0dfd4e9c69f8ad9dbf6703"
+    },
+    {
+      "id": "myswitzerland:1b58f01ae112493abdaf8ad50e282a99",
+      "title": "Cinema Staziun Lavin - EUROTRASH",
+      "titleByLocale": {
+        "it": "Cinema Staziun Lavin - EUROTRASH",
+        "en": "Cinema Staziun Lavin - EUROTRASH",
+        "de": "Cinema Staziun Lavin - EUROTRASH",
+        "fr": "Cinéma Staziun Lavin - EUROTRASH"
+      },
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-13",
+      "category": "Event",
+      "venue": "Lavin",
+      "comune": "Zernez",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cinema-staziun-lavin-eurotrash/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.769661,
+        "lng": 10.110927
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "9262c1f2ddefa3af278f24c1dd125d2214ff6c72af609be0d1213365355b5047"
+    },
+    {
+      "id": "myswitzerland:1b4b2c658afd4927a04f23cc5b2fad7b",
+      "title": "Bernhard Matinée",
+      "titleByLocale": {
+        "it": "Bernhard Matinée",
+        "en": "Bernhard Matinée",
+        "de": "Bernhard Matinée",
+        "fr": "Bernhard Matinée"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2027-06-20",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bernhard-matinee/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3649999,
+        "lng": 8.5468326
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Künstler"
+      },
+      "sourceDescriptionHash": "8c36cd0bd9a8ce80397ccf602699cc9464817f22c9916f0d34614b12ef95233f"
+    },
+    {
+      "id": "myswitzerland:1b46237e5e8446cb9596747e1ab530f6",
+      "title": "Capodanno | Splash & Spa Tamaro",
+      "titleByLocale": {
+        "it": "Capodanno | Splash & Spa Tamaro",
+        "en": "New Year's Eve Party | Splash & Spa Tamaro",
+        "de": "Silvesterparty | Splash & Spa Tamaro",
+        "fr": "Fête du Nouvel An | Splash & Spa Tamaro"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startTime": "19:00",
+      "category": "Event",
+      "venue": "Tamaro",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/capodanno-splash-spa-tamaro/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1262982,
+        "lng": 8.9208524
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Curiglia con Monteviasco",
+        "Maccagno con Pino e Veddasca",
+        "Valsolda"
+      ],
+      "sourceDescriptionHash": "d1f42abfc6670c1dc2cdb970109e5a592db1e7879c87512fe899cf4ad0814e10"
+    },
+    {
+      "id": "myswitzerland:1aa9eca2afd84b9b964b67aaab3268b7",
+      "title": "Orgelmatinée: \"Vom Himmel hoch\"",
+      "titleByLocale": {
+        "it": "Orgelmatinée: \"Vom Himmel hoch\"",
+        "en": "Orgelmatinée: \"Vom Himmel hoch\"",
+        "de": "Orgelmatinée: \"Vom Himmel hoch\"",
+        "fr": "Orgelmatinée: \"Vom Himmel hoch\""
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/orgelmatinee-vom-himmel-hoch/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5590699,
+        "lng": 7.5858628
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8ccc6de4c8f18cad052931e93a704f55dc051910209787c61ed6589f4f74ff3a"
+    },
+    {
+      "id": "myswitzerland:1a9484280a7c4def86edd65a9beb33b4",
+      "title": "ARXX",
+      "titleByLocale": {
+        "it": "ARXX",
+        "en": "ARXX",
+        "de": "ARXX",
+        "fr": "ARXX"
+      },
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-22",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/arxx/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3882889,
+        "lng": 8.5193377
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Arxx"
+        },
+        {
+          "name": "MUNA"
+        },
+        {
+          "name": "Fletcher"
+        },
+        {
+          "name": "Yungblud"
+        }
+      ],
+      "sourceDescriptionHash": "1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c"
+    },
+    {
+      "id": "myswitzerland:1a64a08266074b03a6002229fd68c2dc",
+      "title": "Save Pond Hockey",
+      "titleByLocale": {
+        "it": "Save Pond Hockey",
+        "en": "Save Pond Hockey",
+        "de": "Save Pond Hockey",
+        "fr": "Save Pond Hockey"
+      },
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "category": "Event",
+      "venue": "Zernez",
+      "comune": "Zernez",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/save-pond-hockey/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.666398,
+        "lng": 10.14355
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Livigno"
+      ],
+      "sourceDescriptionHash": "52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38"
+    },
+    {
+      "id": "myswitzerland:1a4cb4d08d504447a76c434be28c3ac9",
+      "title": "Back to the Roots w/ DJ Tarcis",
+      "titleByLocale": {
+        "it": "Back to the Roots w/ DJ Tarcis",
+        "en": "Back to the Roots w/ DJ Tarcis",
+        "de": "Back to the Roots w/ DJ Tarcis",
+        "fr": "Back to the Roots w/ DJ Tarcis"
+      },
+      "startDate": "2027-07-02",
+      "endDate": "2027-07-02",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/back-to-the-roots-w-dj-tarcis/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9383456,
+        "lng": 7.4424018
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "deb83a590a7396bbcc9c310f3dc8e95f2c578eb42dc6a3d7e20d1b10561c0ccc"
+    },
+    {
+      "id": "myswitzerland:19a8b9aefa6b483890f5508970d434b5",
+      "title": "Öffentliche Stadtführung | 11.07",
+      "titleByLocale": {
+        "it": "Öffentliche Stadtführung | 11.07",
+        "en": "Öffentliche Stadtführung | 11.07",
+        "de": "Öffentliche Stadtführung | 11.07",
+        "fr": "Öffentliche Stadtführung | 11.07"
+      },
+      "startDate": "2027-07-11",
+      "endDate": "2027-07-11",
+      "category": "Event",
+      "venue": "Willisau",
+      "comune": "Willisau",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/oeffentliche-stadtfuehrung-1107/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.121253,
+        "lng": 7.992457
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "04ccdc3cb78f1ae83ac11b84aefd58b71407059f992cb192d00e1f213f1b147f"
+    },
+    {
+      "id": "myswitzerland:190cca0e33414497a8ba8283d8548d85",
+      "title": "Cinematic Strings - Große Filmmusikgala",
+      "titleByLocale": {
+        "it": "Cinematic Strings - Große Filmmusikgala",
+        "en": "Cinematic Strings - Große Filmmusikgala",
+        "de": "Cinematic Strings - Große Filmmusikgala",
+        "fr": "Cinematic Strings - Große Filmmusikgala"
+      },
+      "startDate": "2028-03-05",
+      "endDate": "2028-03-05",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cinematic-strings-grosse-filmmusikgala/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9469477,
+        "lng": 7.4482397
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3dd717df0c0e3ec7d24a961e54c1fa4af7f561941f66cb1ba94d57cb39f15eb2"
+    },
+    {
+      "id": "myswitzerland:18ffbbb26ce247bdba25a3f8138d0889",
+      "title": "MAISON NEW YEARS BASH",
+      "titleByLocale": {
+        "it": "MAISON NEW YEARS BASH",
+        "en": "MAISON NEW YEARS BASH",
+        "de": "MAISON NEW YEARS BASH",
+        "fr": "MAISON NEW YEARS BASH"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/maison-new-years-bash/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9475165,
+        "lng": 7.4477016
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Welcome Drink"
+        },
+        {
+          "name": "Garderobe"
+        },
+        {
+          "name": "DJ-Sounds"
+        }
+      ],
+      "sourceDescriptionHash": "0ef5b8c66f6a70b304f07b5adde968411d84cba17231dd487f4831648aebe5ab"
+    },
+    {
+      "id": "myswitzerland:18f80a165b174fb886fed91d9d6bf395",
+      "title": "ARN&ARN - BROTHERS",
+      "titleByLocale": {
+        "it": "ARN&ARN - BROTHERS",
+        "en": "ARN&ARN - BROTHERS",
+        "de": "ARN&ARN - BROTHERS",
+        "fr": "ARN&ARN - BROTHERS"
+      },
+      "startDate": "2027-03-31",
+      "endDate": "2027-03-31",
+      "category": "Event",
+      "venue": "St. Gallen",
+      "comune": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/arnarn-brothers-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4273375,
+        "lng": 9.3742055
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3168686ae757953e56487e29011b654515944a392136ccd38514a92962d4b911"
+    },
+    {
+      "id": "myswitzerland:189798e8a34445d0beba0bcf545875a0",
+      "title": "Mama Strength - Rückbildung weitergedacht",
+      "titleByLocale": {
+        "it": "Mama Strength - Rückbildung weitergedacht",
+        "en": "Mama Strength - Rückbildung weitergedacht",
+        "de": "Mama Strength - Rückbildung weitergedacht",
+        "fr": "Mama Strength - Rückbildung weitergedacht"
+      },
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-12",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/mama-strength-rueckbildung-weitergedacht/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.479029,
+        "lng": 8.306541
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "403377e710897daa9d3ba7f7e1d50eec45832fb1be539b1274d097087dcfac9f"
+    },
+    {
+      "id": "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0",
+      "title": "SPINNING FOR BEGINNERS",
+      "titleByLocale": {
+        "it": "SPINNING FOR BEGINNERS",
+        "en": "SPINNING FOR BEGINNERS",
+        "de": "SPINNEN FÜR ANFÄNGER",
+        "fr": "LE FILATAGE POUR DÉBUTANTS"
+      },
+      "startDate": "2027-02-25",
+      "endDate": "2027-02-25",
+      "category": "Event",
+      "venue": "Münster (Goms)",
+      "comune": "Goms",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/spinning-for-beginners/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3178596,
+        "lng": 7.9874389
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec"
     }
   ]
 }
