@@ -77,8 +77,8 @@ export default function AssistedApplicationOffer({
   const { t } = useTranslation();
   const [locale] = useLocale();
   const priceDisclosure = useAssistedApplicationPriceDisclosure();
-  const displayedPriceVariant = priceDisclosure ? priceVariant : 'control';
-  const attributedPriceVariant = priceDisclosure && priceExperimentActive ? displayedPriceVariant : null;
+  const displayedPriceVariant = priceDisclosure && priceExperimentActive ? priceVariant : 'control';
+  const attributedPriceVariant = displayedPriceVariant !== 'control' ? displayedPriceVariant : null;
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
