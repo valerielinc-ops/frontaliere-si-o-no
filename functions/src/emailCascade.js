@@ -937,11 +937,9 @@ const RFC2822_MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'A
 
 // ── Transport-level ambiguity guard ──────────────────────────
 // fetch() throwing (network drop, DNS failure, or an AbortSignal firing
-// mid-request) means we never got an HTTP response at all. A provider can
-// also return 408 or 5xx after accepting work but before producing its ack.
-// Both cases are ambiguous: falling back to another provider could duplicate
-// a message that already went out. Every sendVia* fetch() call goes through
-// this wrapper, and HTTP failures use providerResponseError below.
+// mid-request) means we never got an HTTP response at all. Falling back
+// could duplicate a message that already went out. HTTP responses are
+// classified separately in sendSingle.
 async function fetchOrTagAmbiguous(url, opts) {
   try {
     return await fetch(url, opts);
@@ -952,14 +950,9 @@ async function fetchOrTagAmbiguous(url, opts) {
   }
 }
 
-/**
- * Build an HTTP rejection for a provider response. An HTTP response is a
- * definite provider outcome for this transport contract, so it remains
- * eligible for the existing fallback path; transport failures are the cases
- * that must be quarantined as ambiguous.
- */
+/** Keep the status available even when the response body could not be read. */
 function providerResponseError(provider, status, detail) {
-  return new Error(`${provider} ${status}: ${detail}`);
+  return Object.assign(new Error(`${provider} ${status}: ${detail}`), { providerHttpStatus: status });
 }
 
 /** Extract a durable string identifier from the provider response shape. */
@@ -1685,7 +1678,14 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
       } catch (err) {
         const deadlineExpired = dispatched && permission
           && (providerSignal?.aborted || Date.now() >= permission.deadlineAt);
-        const ambiguousDelivery = err.ambiguousDelivery || deadlineExpired;
+        const status = err.providerHttpStatus;
+        const definiteHttpRejection = status >= 400 && status < 500 && status !== 408;
+        // A provider can accept a send and then return 408 or 5xx. Keep the
+        // durable intent for bounded attempts with those responses. An
+        // explicit rejection still permits fallback if only its body timed out.
+        const ambiguousHttpResponse = permission && (status === 408 || (status >= 500 && status < 600));
+        const ambiguousDelivery = err.ambiguousDelivery || ambiguousHttpResponse
+          || (deadlineExpired && !definiteHttpRejection);
         if (!ambiguousDelivery) incrementCounter(provider.id, -1);
         if (err.beforeProviderAttemptFailed) throw err;
         errors.push(`[${provider.id}] ${err.message}`);
