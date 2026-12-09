@@ -80,7 +80,9 @@ function hasSelfCanonicalBridge(job) {
     const activeLocale = normalizedSlug(activeByLocale[locale]);
     if (slugs.some((slug) => {
       const normalized = normalizedSlug(slug);
-      return normalized === activeLocale || (locale === 'it' && normalized === masterSlug);
+      return normalized === activeLocale
+        || (locale === 'it' && normalized === masterSlug)
+        || (locale !== 'it' && !activeLocale && isSelfCanonicalPreviousSlug(job, locale, normalized));
     })) return true;
   }
 

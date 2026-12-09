@@ -5,6 +5,7 @@ import {
   LOCALES,
   cleanPreviousSlugsPerLocale,
   getPreviousSlugsForLocale,
+  isSelfCanonicalPreviousSlug,
   stableSlugHash,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { decontaminateEntries, decontaminateJobs } from '../scripts/decontaminate-prev-slugs.mjs';
@@ -73,6 +74,47 @@ describe('flat-only previous slug that is one locale active slug', () => {
     cleanPreviousSlugsPerLocale(record);
 
     expect(record.previousSlugs).toBeUndefined();
+    expect(record.previousSlugsByLocale).toBeUndefined();
+  });
+
+  it('drops master-fallback self bridges but preserves the old master after translation', () => {
+    const master = 'shared-master-route';
+    const untranslated = {
+      slug: master,
+      slugByLocale: { it: master },
+      previousSlugsByLocale: { en: [master], de: [master] },
+    };
+    expect(isSelfCanonicalPreviousSlug(untranslated, 'en', master)).toBe(true);
+
+    cleanPreviousSlugsPerLocale(untranslated);
+
+    expect(untranslated.previousSlugsByLocale).toBeUndefined();
+    expect(isSelfCanonicalPreviousSlug(untranslated, 'es', master)).toBe(false);
+
+    const partiallyTranslated = {
+      slug: master,
+      slugByLocale: { it: master, en: 'localized-en-route' },
+      previousSlugsByLocale: { en: [master], de: [master] },
+    };
+    expect(isSelfCanonicalPreviousSlug(partiallyTranslated, 'en', master)).toBe(false);
+
+    cleanPreviousSlugsPerLocale(partiallyTranslated);
+
+    expect(partiallyTranslated.previousSlugsByLocale).toEqual({ en: [master] });
+  });
+
+  it('detects and cleans a master-fallback self bridge in the ownership pass', () => {
+    const master = 'shared-master-route';
+    const record = {
+      id: 'fallback-job',
+      url: 'https://jobs.example.com/posting/fallback-job',
+      slug: master,
+      slugByLocale: { it: master },
+      previousSlugsByLocale: { en: [master] },
+    };
+
+    decontaminateJobs([record]);
+
     expect(record.previousSlugsByLocale).toBeUndefined();
   });
 

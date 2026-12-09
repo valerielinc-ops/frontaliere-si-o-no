@@ -9543,12 +9543,20 @@ function isLiveItalianMaster(job, slug) {
 export function isSelfCanonicalPreviousSlug(job, locale, slug) {
   const norm = normalizeSpace(String(slug || ''));
   if (!norm || !job || typeof job !== 'object') return false;
+  if (locale !== null && !LOCALES.includes(locale)) return false;
   // The master slug is always the Italian route, but it can also have been
   // the active route in another locale before that locale was translated.
   // A locale-aware bridge under en/de/fr must survive that transition.
   if ((locale === null || locale === 'it') && isLiveItalianMaster(job, norm)) return true;
   const active = job.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : {};
-  if (locale) return norm === normalizeSpace(active[locale] || '');
+  if (locale) {
+    const activeLocale = normalizeSpace(active[locale] || '');
+    if (activeLocale) return norm === activeLocale;
+    // When a locale has no explicit slug, the renderer serves the master
+    // route there. A bridge to that same fallback is self-canonical until
+    // the locale gets its own active route.
+    return isLiveItalianMaster(job, norm);
+  }
   return Object.values(active).some((value) => value && norm === normalizeSpace(String(value)));
 }
 
@@ -9572,11 +9580,11 @@ function materializeFlatOnlyRoute(job, slug) {
 }
 
 /**
- * Per-locale safety net: for each locale, strip previousSlugsByLocale entries
- * that match ONLY that same locale's active slug. Cross-locale matches are
- * preserved (e.g. old FR slug that matches current DE slug → keep for FR bridge).
- * The master slug is removed from the Italian bucket, but kept in en/de/fr
- * when it is the old active route for that locale. Also cleans legacy flat
+ * Per-locale safety net: strip previousSlugsByLocale entries that match that
+ * locale's effective active route. Cross-locale matches are preserved (e.g.
+ * old FR slug that matches current DE slug → keep for FR bridge). The master
+ * slug remains a valid en/de/fr bridge after that locale gets its own active
+ * slug, but is removed while it is still the locale's master fallback. Also cleans legacy flat
  * previousSlugs by removing entries that match the master slug or any locale
  * slug that has no locale-aware bucket.
  *
@@ -9607,7 +9615,7 @@ export function cleanPreviousSlugsPerLocale(job) {
       const activeSlug = normalizeSpace((job.slugByLocale || {})[locale] || '');
       const cleaned = arr.filter(s => {
         const norm = normalizeSpace(String(s));
-        // Remove if matches THIS locale's active slug (self-redirect)
+        // Remove if it matches THIS locale's explicit active slug.
         if (norm === activeSlug) {
           recordSlugMutation({
             jobId: job.id, locale, slug: norm, action: 'drop',
@@ -9616,8 +9624,17 @@ export function cleanPreviousSlugsPerLocale(job) {
           });
           return false;
         }
-        // The master slug is a live Italian route. For another locale it can
-        // still be the old active route whose bridge must be retained.
+        // The master is still the effective route for an untranslated locale.
+        if (locale !== 'it' && isSelfCanonicalPreviousSlug(job, locale, norm)) {
+          recordSlugMutation({
+            jobId: job.id, locale, slug: norm, action: 'drop',
+            source: 'dedicated-crawler-common.cleanPreviousSlugsPerLocale',
+            reason: 'matches-master-fallback',
+          });
+          return false;
+        }
+        // The master slug remains a live Italian route, even when replaced by
+        // a locale-specific Italian slug.
         if (locale === 'it' && isLiveItalianMaster(job, norm)) {
           recordSlugMutation({
             jobId: job.id, locale, slug: norm, action: 'drop',
