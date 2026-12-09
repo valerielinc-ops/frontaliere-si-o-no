@@ -822,7 +822,6 @@
         "de": []
       },
       "department": "Verpflegung",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "stv-leiterin-leiter-kuche-ksw-ch"
@@ -2308,7 +2307,7 @@
       "id": "ksw-245c6baa1cc4",
       "slug": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-24e4b2640d",
       "slugByLocale": {
-        "it": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-24e4b2640d",
+        "it": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur",
         "en": "nursing-professional-nursing-specialist-emergency-bed-station-kantonsspital-winterthur-ksw-winterthur",
         "de": "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch",
         "fr": "infirmiere-infirmiere-professionnelle-kantonsspital-winterthur-ksw-winterthur"
@@ -2356,13 +2355,11 @@
       "requirementsByLocale": {},
       "department": "Notfallzentrum",
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch",
-        "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur"
+        "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch",
-          "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur"
+          "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch"
         ]
       },
       "firstSeenAt": "2026-09-07T15:01:29.118Z",
@@ -6248,7 +6245,6 @@
         "de": []
       },
       "department": "Pflege Chirurgie",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch"

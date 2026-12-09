@@ -2781,9 +2781,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
-        "it": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
-        "en": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
-        "fr": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-region-unterseen-be",
+        "en": "nursing-professional-hf-medipersonal-region-unterseen-be",
+        "fr": "infirmier-ere-es-medipersonal-region-unterseen-be"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2823,7 +2823,6 @@
       "postedDate": "2026-12-08",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-unterseen-i-2026-0113/",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -2846,10 +2845,17 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-unterseen"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-unterseen"
+        "pflegefachmann-frau-hf-medipersonal-unterseen",
+        "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
       ]
     },
     {
@@ -2857,9 +2863,9 @@
       "slug": "fachmann-frau-betreuung-cfc-medipersonal-weinfelden-tg",
       "slugByLocale": {
         "de": "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
-        "it": "fachmann-frau-betreuung-cfc-medipersonal-weinfelden-tg",
-        "en": "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
-        "fr": "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg"
+        "it": "operatore-trice-socioassistenziale-afc-medipersonal-weinfelden-tg",
+        "en": "care-specialist-efz-medipersonal-weinfelden-tg",
+        "fr": "assistant-e-socio-educatif-ive-cfc-medipersonal-weinfelden-tg"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -2900,11 +2906,16 @@
       "postedDate": "2026-12-08",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-betreuung-efz-80-weinfelden-i-2026-0115/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
           "fachmann-frau-betreuung-cfc-medipersonal-weinfelden"
+        ],
+        "en": [
+          "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg"
+        ],
+        "fr": [
+          "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg"
         ]
       },
       "previousSlugs": [

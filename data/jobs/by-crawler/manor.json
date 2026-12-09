@@ -405,7 +405,6 @@
         "fr": "Employé·e de vente, articles ménagers 40 %"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-18c7814bfde3",
       "salaryMin": 29600,
       "salaryMax": 45400,
@@ -467,7 +466,6 @@
         "fr": "Employé·e en logistique/réception des marchandises 40 %"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-0e4f41553024",
       "salaryMin": 29400,
       "salaryMax": 44600,
@@ -529,7 +527,6 @@
         "fr": "Employé·e de service 60%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-01e74ed2309c",
       "salaryMin": 41400,
       "salaryMax": 51900,
@@ -1610,7 +1607,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-60-manor-ag-emmen",
         "en": "service-staff-60-manor-ag-emmen",
-        "de": "manor-mitarbeiter-in-service-60-emmen",
+        "de": "manor-mitarbeiter-in-service-60-emmen-evibbc",
         "fr": "employe-e-de-service-60-manor-ag-emmen"
       },
       "titleByLocale": {
@@ -1634,6 +1631,9 @@
           "manor-mitarbeiter-in-service-60-emmen"
         ],
         "fr": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "de": [
           "manor-mitarbeiter-in-service-60-emmen"
         ]
       },

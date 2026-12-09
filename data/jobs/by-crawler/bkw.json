@@ -6561,7 +6561,8 @@
         "chief-installer-in-high-voltage-lines-all-bkw-wimmis",
         "installateur-principal-en-lignes-haute-tension-toutes-bkw-wimmis",
         "capo-montatore-di-linee-ad-alta-tensione-tutte-bkw-wimmis",
-        "chefmonteur-in-hochspannungsleitungen-alle-bkw-ch"
+        "chefmonteur-in-hochspannungsleitungen-alle-bkw-ch",
+        "chefmonteur-in-hochspannungsleitungen-alle-bkw-ch-ckoieq"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6576,6 +6577,9 @@
         ],
         "fr": [
           "installateur-principal-en-lignes-haute-tension-toutes-bkw-wimmis"
+        ],
+        "de": [
+          "chefmonteur-in-hochspannungsleitungen-alle-bkw-ch-ckoieq"
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:27.730Z",
@@ -27522,7 +27526,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -27594,7 +27597,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -27738,7 +27740,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -27810,7 +27811,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
