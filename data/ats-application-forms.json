@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T17:17:04.267Z",
+  "updatedAt": "2026-12-09T19:32:11.391Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -2281,102 +2281,6 @@
           }
         ],
         "jobUrl": "https://app.ncoreplat.com/jobposition/814898/quality-assistant-mep-ch/csc-costruzioni-sa"
-      }
-    },
-    "teamtailor:axpo-group-36d3d23b48f2:788d068fd09f": {
-      "provider": "teamtailor",
-      "jobId": "axpo-group-36d3d23b48f2",
-      "jobSlug": "capo-montatore-trice-di-impianti-uw-us-m-f-d-ckw-luzern",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8567622-leitende-r-monteur-in-anlagen-uw-us-w-m-d",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://ckw.teamtailor.com/jobs/8567622-leitende-r-monteur-in-anlagen-uw-us-w-m-d/applications/new",
-        "jobUrl": "https://ckw.teamtailor.com/jobs/8567622-leitende-r-monteur-in-anlagen-uw-us-w-m-d",
-        "checkedAt": "2026-11-17T14:58:42.384Z",
-        "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
-        "fields": [
-          {
-            "label": "Mit welchem Geschlecht identifizierst du dich? Bei CKW schätzen wir Vielfalt und Inklusion. Um uns kontinuierlich bei der stetigen Sicherstellung einer vielfältigen Belegschaft zu unterstützen, bitten wir Bewerberinnen und Bewerber freundli",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Weiblich",
-              "Männlich",
-              "Divers"
-            ]
-          },
-          {
-            "label": "Wurde dir die Stelle von einem CKW/Axpo Group Mitarbeitenden empfohlen?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Ja",
-              "Nein"
-            ]
-          },
-          {
-            "label": "Nenne uns deine jährliche Salärerwartung in CHF für ein 100% Pensum inkl. allfälligen Bonuszahlungen",
-            "type": "number",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nenne uns deine Kündigungsfrist resp. deine Verfügbarkeit.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Vorname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Nachname",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "E-Mail",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Telefon",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Bewerbungsschreiben",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Ich habe die Datenschutzerklärung gelesen bin mit der Datenschutzerklärung einverstanden.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Ich bin damit einverstanden, dass meine Daten auch über eine konkrete Stellenbesetzung hinaus gespeichert werden und ich auf interessante Stellenangebote hingewiesen werde.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "CKW darf meine Telefonnummer für die Kommunikation per SMS im Zusammenhang mit der Personalbeschaffung verwenden.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
       }
     },
     "workable:debiopharm-da23c8b1f25f:341382b83ceb": {
@@ -10669,256 +10573,6 @@
             "type": "textarea",
             "required": true,
             "kind": "question"
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-ee043eb91b1d:577398eecca3": {
-      "provider": "lever",
-      "jobId": "sonarsource-ee043eb91b1d",
-      "jobSlug": "support-ingegnere-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/0104318d-b772-4696-aa3f-e41e3a5be35e",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/0104318d-b772-4696-aa3f-e41e3a5be35e/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/0104318d-b772-4696-aa3f-e41e3a5be35e",
-        "checkedAt": "2026-11-17T15:00:20.684Z",
-        "stage": "Support Engineer",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Databases administration",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "SQL",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Continuous integration (Jenkins, Azure, etc.)",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Programming/development (any language)",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Proxy (Apache, nginx, etc.)",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Containerization (Docker, kubernetes, etc.)",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Linux",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Windows",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "SCM (Git, GitLab, etc.)",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "Sonarqube",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
-          },
-          {
-            "label": "AI agents",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Novice",
-              "Intermediate",
-              "Expert"
-            ]
           },
           {
             "label": "What is your age range?",
@@ -20582,117 +20236,6 @@
         ]
       }
     },
-    "recruitee:climeworks-f8fefdcb2bc2:d238e2e85060": {
-      "provider": "recruitee",
-      "jobId": "climeworks-f8fefdcb2bc2",
-      "jobSlug": "human-resources-intern-recruiting-hr-projects-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/human-resources-intern-recruiting-hr-projects-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/human-resources-intern-recruiting-hr-projects-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/human-resources-intern-recruiting-hr-projects-80-100",
-        "checkedAt": "2026-11-18T14:38:06.391Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What is your highest educational qualification and when did you graduate? (Please indicate month and year)",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Transcript of Records, Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Our salaries during BSc & MSc are CHF 2,000 per month and after completion of MSc CHF 2,500 per month. Please confirm that you have taken note of this.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "greenhouse:proton-8308720f3fd4:1bae97184dbe": {
       "provider": "greenhouse",
       "jobId": "proton-8308720f3fd4",
@@ -27622,135 +27165,6 @@
           },
           {
             "label": "Yes, TSMG can contact me about future job opportunities for up to 10 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-7ad689b73129:705823273f0c": {
-      "provider": "lever",
-      "jobId": "sonarsource-7ad689b73129",
-      "jobSlug": "analisi-esperienza-product-manager-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/203dcd94-8e0a-490f-a8e5-71172f7eab20",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/203dcd94-8e0a-490f-a8e5-71172f7eab20/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/203dcd94-8e0a-490f-a8e5-71172f7eab20",
-        "checkedAt": "2026-11-19T14:46:03.540Z",
-        "stage": "Analysis Experience Product Manager",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Additional comments surrounding your application",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
             "type": "checkbox",
             "required": false,
             "kind": "consent"
@@ -38193,6 +37607,368 @@
           }
         ]
       }
+    },
+    "lever:sonarsource-99559439c18e:c75c9e4e297a": {
+      "provider": "lever",
+      "jobId": "sonarsource-99559439c18e",
+      "jobSlug": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch",
+      "jobUrl": "https://jobs.lever.co/sonarsource/d1dbbc04-1f2f-465b-bac6-0e77b9442973",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/d1dbbc04-1f2f-465b-bac6-0e77b9442973/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/d1dbbc04-1f2f-465b-bac6-0e77b9442973",
+        "checkedAt": "2026-12-09T19:32:09.082Z",
+        "stage": "Enterprise Account Executive - (Spanish and Italian Speaker)",
+        "fields": [
+          {
+            "label": "Which location are you applying for?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Geneva",
+              "London"
+            ]
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Are you eligible to work in this country or would you require sponsorship?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "I am eligible to work in this country (e.g., I am a local citizen or have a visa)",
+              "I require sponsorship"
+            ]
+          },
+          {
+            "label": "How long is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Are you willing to work from the office 3-4 days a week (5 days during the 1st onboarding month)?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No",
+              "N/A: I am applying for a remote position"
+            ]
+          },
+          {
+            "label": "Additional information",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-7f64b968751e:f231667c7720": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-7f64b968751e",
+      "jobSlug": "senior-ngs-bioinformatician-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1/",
+        "checkedAt": "2026-12-09T19:32:09.065Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorised to work in Switzerland?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you hold a PhD in bioinformatics, computational biologys, genomics or similar related field?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have at least 5 years experience analysing DNA or RNA sequencing (NGS) data?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you developed or maintained NGS data analysis pipelines yourself?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you used AI development tools effectively while making independent, well-reasoned technical decisions?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -38295,9 +38071,9 @@
     "ashby:mistral-ai-01b2b0d2cc89:82cf28a4b3c4": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
-      "attemptedAt": "2026-12-02T00:28:59.697Z",
-      "nextAttemptAt": "2026-12-09T00:28:59.786Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-09T19:32:09.083Z",
+      "nextAttemptAt": "2026-12-16T19:32:09.216Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -38312,9 +38088,9 @@
     "ashby:mistral-ai-c24d6a4a84d2:2133e2a3526a": {
       "provider": "ashby",
       "jobUrl": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
-      "attemptedAt": "2026-12-02T00:28:59.700Z",
-      "nextAttemptAt": "2026-12-09T00:28:59.785Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-09T19:32:09.217Z",
+      "nextAttemptAt": "2026-12-16T19:32:11.260Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -38337,9 +38113,9 @@
     "workable:debiopharm-60b50584043a:ad60971590e5": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/D4AF57DF23/apply",
-      "attemptedAt": "2026-12-02T00:28:59.673Z",
-      "nextAttemptAt": "2026-12-09T00:28:59.782Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-09T19:32:09.085Z",
+      "nextAttemptAt": "2026-12-16T19:32:09.232Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -38378,9 +38154,9 @@
     "workable:debiopharm-a0cab5a687f9:3d54056eb3ab": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/6024013BC6/apply",
-      "attemptedAt": "2026-12-02T00:28:59.699Z",
-      "nextAttemptAt": "2026-12-09T00:28:59.781Z",
-      "attemptCount": 3,
+      "attemptedAt": "2026-12-09T19:32:09.232Z",
+      "nextAttemptAt": "2026-12-16T19:32:11.389Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -38389,14 +38165,6 @@
       "jobUrl": "https://app.ncoreplat.com/jobposition/814898/quality-assistant-mep-ch/csc-costruzioni-sa",
       "attemptedAt": "2026-11-17T14:58:42.468Z",
       "nextAttemptAt": "2026-12-17T14:58:45.183Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "teamtailor:axpo-group-36d3d23b48f2:788d068fd09f": {
-      "provider": "teamtailor",
-      "jobUrl": "https://ckw.teamtailor.com/jobs/8567622-leitende-r-monteur-in-anlagen-uw-us-w-m-d",
-      "attemptedAt": "2026-11-17T14:58:42.384Z",
-      "nextAttemptAt": "2026-12-17T14:58:45.300Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -39013,14 +38781,6 @@
       "jobUrl": "https://jobs.lever.co/sonarsource/063c3fa2-788a-4e2b-b35e-80ff7b122739",
       "attemptedAt": "2026-11-17T15:00:18.331Z",
       "nextAttemptAt": "2026-12-17T15:00:25.617Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-ee043eb91b1d:577398eecca3": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/0104318d-b772-4696-aa3f-e41e3a5be35e",
-      "attemptedAt": "2026-11-17T15:00:20.684Z",
-      "nextAttemptAt": "2026-12-17T15:00:30.711Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -39912,14 +39672,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:climeworks-f8fefdcb2bc2:d238e2e85060": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/human-resources-intern-recruiting-hr-projects-80-100",
-      "attemptedAt": "2026-11-18T14:38:06.391Z",
-      "nextAttemptAt": "2026-12-18T14:38:06.744Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "greenhouse:proton-8308720f3fd4:1bae97184dbe": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5039890101",
@@ -40189,14 +39941,6 @@
       "jobUrl": "https://jobs.lever.co/tsmg/02eae261-cf13-4825-9dae-af459614141c/apply",
       "attemptedAt": "2026-11-18T14:38:33.784Z",
       "nextAttemptAt": "2026-12-18T14:38:46.898Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-7ad689b73129:705823273f0c": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/203dcd94-8e0a-490f-a8e5-71172f7eab20",
-      "attemptedAt": "2026-11-19T14:46:03.540Z",
-      "nextAttemptAt": "2026-12-19T14:46:06.256Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -40704,24 +40448,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:brack-alltron-recruitee-2822904:f3441c23a8ea": {
-      "provider": "recruitee",
-      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-beauty/c/new",
-      "attemptedAt": "2026-12-07T17:38:41.700Z",
-      "nextAttemptAt": "2026-12-14T17:38:42.157Z",
-      "attemptCount": 1,
-      "outcome": "gone",
-      "status": 404
-    },
-    "recruitee:brack-alltron-recruitee-2827916:3599846e504a": {
-      "provider": "recruitee",
-      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-household-living/c/new",
-      "attemptedAt": "2026-12-07T17:38:41.716Z",
-      "nextAttemptAt": "2026-12-14T17:38:42.157Z",
-      "attemptCount": 1,
-      "outcome": "gone",
-      "status": 404
-    },
     "recruitee:brack-alltron-recruitee-2828586:20673a92d4d6": {
       "provider": "recruitee",
       "jobUrl": "https://brackalltronag.recruitee.com/o/projektmanagerin-category-marketing-ai-automation/c/new",
@@ -40809,15 +40535,6 @@
       "nextAttemptAt": "2027-01-06T17:38:42.224Z",
       "attemptCount": 1,
       "outcome": "captured"
-    },
-    "recruitee:brack-alltron-recruitee-2847640:b9e79efc1160": {
-      "provider": "recruitee",
-      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-engineering-explore-on-site/c/new",
-      "attemptedAt": "2026-12-07T17:38:42.214Z",
-      "nextAttemptAt": "2026-12-14T17:38:42.224Z",
-      "attemptCount": 1,
-      "outcome": "gone",
-      "status": 404
     },
     "recruitee:brack-alltron-recruitee-2847641:2a3c913aa922": {
       "provider": "recruitee",
@@ -40960,6 +40677,22 @@
       "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810943-gruppenleiter-simulator-m-w-d",
       "attemptedAt": "2026-12-08T17:17:02.848Z",
       "nextAttemptAt": "2027-01-07T17:17:04.264Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-99559439c18e:c75c9e4e297a": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/d1dbbc04-1f2f-465b-bac6-0e77b9442973",
+      "attemptedAt": "2026-12-09T19:32:09.082Z",
+      "nextAttemptAt": "2027-01-08T19:32:11.255Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-7f64b968751e:f231667c7720": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1",
+      "attemptedAt": "2026-12-09T19:32:09.065Z",
+      "nextAttemptAt": "2027-01-08T19:32:11.261Z",
       "attemptCount": 1,
       "outcome": "captured"
     }
