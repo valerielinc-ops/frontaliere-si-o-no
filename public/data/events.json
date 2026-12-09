@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T20:08:28.825Z",
+  "generatedAt": "2026-12-09T20:36:37.981Z",
   "totalEvents": 20189,
   "events": [
     {
@@ -575221,11 +575221,6 @@
         {
           "canton": "TI",
           "comune": "Mendrisio",
-          "slug": "bertille-bak-voci-dalla-terra-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-07-07"
         },
         {
@@ -575242,6 +575237,11 @@
           "canton": "TI",
           "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Mendrisio",
+          "slug": "bertille-bak-voci-dalla-terra-2026-12-08"
         },
         {
           "canton": "TI",
@@ -576853,11 +576853,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "corpi-in-prestito-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "corpi-in-prestito-2026-09-16"
         },
         {
@@ -576874,6 +576869,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "corpi-in-prestito-2026-08-21"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "corpi-in-prestito-2026-12-08"
         },
         {
           "canton": "TI",
@@ -579265,7 +579265,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro all’Alimentarium di Vevey riguarda diversi trattamenti della carne, tra cui cottura, essiccazione, affumicatura e stagionatura. Considera queste pratiche in relazione al ruolo della carne nell’alimentazione umana.",
+      "descriptionByLocale": {
+        "it": "L’incontro all’Alimentarium di Vevey riguarda diversi trattamenti della carne, tra cui cottura, essiccazione, affumicatura e stagionatura. Considera queste pratiche in relazione al ruolo della carne nell’alimentazione umana.",
+        "en": "The event at the Alimentarium in Vevey examines ways of processing meat, including cooking, drying, smoking and aging. It considers these methods in relation to meat’s longstanding role in human diets.",
+        "de": "Die Veranstaltung im Alimentarium in Vevey behandelt verschiedene Verfahren zur Verarbeitung von Fleisch, darunter Garen, Trocknen, Räuchern und Reifen. Sie stellt diese Methoden in den Zusammenhang mit der langjährigen Bedeutung von Fleisch in der menschlichen Ernährung.",
+        "fr": "À l’Alimentarium de Vevey, le rendez-vous porte sur plusieurs façons de transformer la viande, notamment par cuisson, séchage, fumage et maturation. Ces procédés sont abordés en lien avec la dauerhafte place de la viande dans l’alimentation humaine."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:geneva-forum-2026-boot-camp-dedicated-impact",
@@ -580911,7 +580919,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+        "en": "This recurring event centers on intuitive drawing and painting. It takes place at Atelier Yoku.",
+        "de": "Das wiederkehrende Angebot widmet sich dem intuitiven Zeichnen und Malen. Es findet im Atelier Yoku statt.",
+        "fr": "Ce rendez-vous récurrent est consacré au dessin et à la peinture intuitifs. Il se déroule à l’Atelier Yoku."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:cda64e6c76824d1986abc4072a250261",
@@ -581024,11 +581040,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-20"
         },
         {
@@ -581045,6 +581056,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-25-2"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-08"
         },
         {
           "canton": "TI",
@@ -582079,7 +582095,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento artistico ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento artistico ricorrente è dedicato al disegno e alla pittura intuitivi. Si svolge presso l’Atelier Yoku.",
+        "en": "This recurring art event focuses on intuitive drawing and painting. It takes place at Atelier Yoku.",
+        "de": "Das wiederkehrende Kunstangebot widmet sich intuitivem Gestalten, Zeichnen und Malen. Es findet im Atelier Yoku statt.",
+        "fr": "Ce rendez-vous artistique récurrent est consacré au dessin et à la peinture intuitifs. Il a lieu à l’Atelier Yoku."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AEhukpk",
@@ -582121,7 +582145,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Rümpeltum si tiene un appuntamento ricorrente di cucina condivisa il mercoledì. Le informazioni sul pasto previsto vengono pubblicate su Instagram.",
+      "descriptionByLocale": {
+        "it": "Al Rümpeltum si tiene un appuntamento ricorrente di cucina condivisa il mercoledì. Le informazioni sul pasto previsto vengono pubblicate su Instagram.",
+        "en": "This recurring community-kitchen gathering takes place at Rümpeltum on Wednesdays. Menu information is shared on Instagram.",
+        "de": "Im Rümpeltum gibt es mittwochs ein wiederkehrendes Angebot einer Küche für alle. Hinweise zum jeweiligen Essen stehen auf Instagram.",
+        "fr": "Le Rümpeltum accueille le mercredi un rendez-vous récurrent de cuisine collective. Le menu de chaque séance est indiqué sur Instagram."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AmNr8xp",
@@ -583440,7 +583472,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro offre supporto agli adulti che hanno difficoltà a usare un computer o un telefono cellulare. L’assistenza è disponibile in tedesco.",
+      "descriptionByLocale": {
+        "it": "L’incontro offre supporto agli adulti che hanno difficoltà a usare un computer o un telefono cellulare. L’assistenza è disponibile in tedesco.",
+        "en": "The session offers support to adults who have difficulty using a computer or mobile phone. Assistance is provided in German.",
+        "de": "Erwachsene erhalten Unterstützung bei Schwierigkeiten mit Computer oder Mobiltelefon. Die Hilfe wird auf Deutsch angeboten.",
+        "fr": "Ce rendez-vous propose une aide aux adultes qui rencontrent des difficultés avec un ordinateur ou un téléphone mobile. L’accompagnement est en allemand."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:images-survivantes",
@@ -587405,11 +587445,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "sentimento-e-osservazione-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-16"
         },
         {
@@ -587436,6 +587471,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "sentimento-e-osservazione-2026-12-08"
         },
         {
           "canton": "TI",
@@ -588864,17 +588904,17 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "ugo-mulas-pietro-consagra-arnaldo-pomodoro-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "ugo-mulas-pietro-consagra-arnaldo-pomodoro-2026-09-25"
         },
         {
           "canton": "TI",
           "comune": "lugano",
           "slug": "ugo-mulas-pietro-consagra-arnaldo-pomodoro-2026-09-25"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "ugo-mulas-pietro-consagra-arnaldo-pomodoro-2026-12-08"
         },
         {
           "canton": "TI",
@@ -589250,11 +589290,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "umberto-boccioni-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "umberto-boccioni-2026-09-15"
         },
         {
@@ -589266,6 +589301,11 @@
           "canton": "TI",
           "comune": "lugano",
           "slug": "umberto-boccioni-2026-08-15"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "umberto-boccioni-2026-12-08"
         },
         {
           "canton": "TI",
@@ -589699,11 +589739,6 @@
         {
           "canton": "TI",
           "comune": "Bellinzona",
-          "slug": "uomo-e-ambiente-il-distruttore-2026-12-08"
-        },
-        {
-          "canton": "TI",
-          "comune": "Bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-25"
         },
         {
@@ -589715,6 +589750,11 @@
           "canton": "TI",
           "comune": "bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-16"
+        },
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "uomo-e-ambiente-il-distruttore-2026-12-08"
         },
         {
           "canton": "TI",
@@ -595815,7 +595855,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Questo servizio offre sostegno a chi ha difficoltà con la lettura, la scrittura e la formulazione in tedesco standard. Può aiutare a comprendere o redigere lettere, compilare moduli, preparare una candidatura con curriculum e gestire scansioni, stampe e salvataggi su chiavetta USB.",
+      "descriptionByLocale": {
+        "it": "Questo servizio offre sostegno a chi ha difficoltà con la lettura, la scrittura e la formulazione in tedesco standard. Può aiutare a comprendere o redigere lettere, compilare moduli, preparare una candidatura con curriculum e gestire scansioni, stampe e salvataggi su chiavetta USB.",
+        "en": "The service assists people who need support reading, writing or phrasing text in standard German. Help can cover understanding or drafting letters, filling in forms, preparing an application with a CV, and scanning, printing or saving documents to a USB drive.",
+        "de": "Das Angebot unterstützt Menschen, denen Lesen, Schreiben oder Formulieren auf Hochdeutsch schwerfällt. Es umfasst Hilfe beim Verstehen und Verfassen von Briefen, beim Ausfüllen von Formularen, beim Erstellen einer Bewerbung samt Lebenslauf sowie beim Scannen, Drucken und Speichern auf einem USB-Stick.",
+        "fr": "Ce service accompagne les personnes qui ont besoin d’aide pour lire, écrire ou formuler des textes en allemand standard. L’aide peut porter sur la compréhension et la rédaction de lettres, le remplissage de formulaires, la préparation d’une candidature avec CV, ainsi que la numérisation, l’impression et l’enregistrement de documents sur clé USB."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A3Cr4Hd",
@@ -597558,7 +597606,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Cumbel si tiene un incontro ricorrente dopo il lavoro. L’appuntamento si svolge nel Begegnungsraum Posta Veglia.",
+      "descriptionByLocale": {
+        "it": "A Cumbel si tiene un incontro ricorrente dopo il lavoro. L’appuntamento si svolge nel Begegnungsraum Posta Veglia.",
+        "en": "This recurring gathering in Cumbel is an after-work meeting. It takes place at the Begegnungsraum Posta Veglia.",
+        "de": "In Cumbel findet regelmäßig ein Treffen nach der Arbeit statt. Veranstaltungsort ist der Begegnungsraum Posta Veglia.",
+        "fr": "À Cumbel, cette rencontre récurrente a lieu après le travail. Elle se déroule au Begegnungsraum Posta Veglia."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AxhKq67",
@@ -603570,7 +603626,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kloster der Dominikanerinnen; cantone: GR; categoria: Altri eventi; data: 2026-12-11; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kloster der Dominikanerinnen; cantone: GR; categoria: Altri eventi; data: 2026-12-11; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kloster der Dominikanerinnen; canton: GR; category: Altri eventi; date: 2026-12-11; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kloster der Dominikanerinnen; kanton: GR; kategorie: Altri eventi; datum: 2026-12-11; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kloster der Dominikanerinnen; canton: GR; catégorie: Altri eventi; date: 2026-12-11; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AfD1XZC",
