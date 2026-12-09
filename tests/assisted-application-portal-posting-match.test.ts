@@ -730,6 +730,9 @@ describe('PinpointHQ New Application title and route binding', () => {
     expect(snapshot.links.some((link) => link.text === 'JOBS FINDEN')).toBe(false);
     expect(snapshot.buttons.some((button) => button.text === 'JOBS FINDEN')).toBe(false);
     expect(formControlLabels).toEqual(expect.arrayContaining(['JOBS FINDEN', 'BERUFSGRUPPE', 'COOKIES SETTINGS', 'Siemens']));
+    expect(snapshot.employerIdentityEvidenceText).toContain('Adecco Human Resources AG');
+    expect(snapshot.employerIdentityEvidenceText).not.toContain('Siemens');
+    expect(snapshot.employerIdentityEvidenceText).not.toContain('JOBS FINDEN');
     const formText = [
       snapshot.title,
       snapshot.text,
@@ -741,12 +744,16 @@ describe('PinpointHQ New Application title and route binding', () => {
       pageHeading,
       pageHeadings: [pageHeading],
       formControlLabels,
+      formEmployerEvidenceText: snapshot.employerIdentityEvidenceText,
     };
 
     expect(formPostingMatch(formText, fixture.job, options)).toBe('match');
 
     const otherEmployerText = formText.replace('BERUFSGRUPPE', 'BERUFSGRUPPE Siemens AG');
-    expect(formPostingMatch(otherEmployerText, fixture.job, options)).toBe('mismatch');
+    expect(formPostingMatch(otherEmployerText, fixture.job, {
+      ...options,
+      formEmployerEvidenceText: '',
+    })).toBe('mismatch');
 
     const overlappingIdentitySnapshot = await extractSnapshotFromDom(`<!doctype html><html>
       <head><title>Adecco Human Resources AG - Logistiker/in 100%</title></head>
@@ -761,6 +768,8 @@ describe('PinpointHQ New Application title and route binding', () => {
     const overlappingControlLabels = overlappingIdentitySnapshot.chromeControlLabels || [];
     expect(overlappingControlLabels).toContain('Siemens');
     expect(overlappingIdentitySnapshot.text).toContain('Siemens AG');
+    expect(overlappingIdentitySnapshot.employerIdentityEvidenceText).toContain('Siemens AG');
+    expect(overlappingIdentitySnapshot.employerIdentityEvidenceText.match(/\bSiemens\b/gu) || []).toHaveLength(1);
     const overlappingFormText = [
       overlappingIdentitySnapshot.title,
       overlappingIdentitySnapshot.text,
@@ -769,6 +778,7 @@ describe('PinpointHQ New Application title and route binding', () => {
     expect(formPostingMatch(overlappingFormText, fixture.job, {
       ...options,
       formControlLabels: overlappingControlLabels,
+      formEmployerEvidenceText: overlappingIdentitySnapshot.employerIdentityEvidenceText,
     })).toBe('mismatch');
   });
 });

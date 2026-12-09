@@ -1885,6 +1885,7 @@ function nativeQuestionText(value, counter = null) {
   // Keep the text of site chrome/search/cookie controls apart from `buttons`
   // and `links`: ordinary header anchors are deliberately excluded there.
   const chromeControlLabels = new Set();
+  const chromeControlElements = new Set();
   const addChromeControlLabel = (label) => {
     const text = clean(label);
     if (text && chromeControlLabels.size < 120) chromeControlLabels.add(text);
@@ -1892,6 +1893,7 @@ function nativeQuestionText(value, counter = null) {
   for (const element of document.querySelectorAll(`${BUTTONS}, input, select, textarea, [role="combobox"]`)) {
     if (!visible(element) || behindModal(element)
       || !(isSiteChromeControl(element) || isSiteGlobalSearchField(element) || cookieSurfaceFor(element))) continue;
+    chromeControlElements.add(element);
     const buttonLike = element.matches(BUTTONS);
     for (const label of buttonLike
       ? [buttonName(element), buttonAccessibleLabel(element)]
@@ -2129,6 +2131,54 @@ function nativeQuestionText(value, counter = null) {
     return foreign;
   })();
   const inApplicationScope = (item) => !item?.formId || !foreignFormIds.has(item.formId);
+  const employerIdentityEvidenceText = () => {
+    const parts = [];
+    let length = 0;
+    const chromeControlAncestors = new Set();
+    for (const control of chromeControlElements) {
+      for (let node = control.parentElement; node; node = node.parentElement) {
+        chromeControlAncestors.add(node);
+        if (node === document.body) break;
+      }
+    }
+    const append = (value) => {
+      if (!value || length >= 12_000) return;
+      const chunk = String(value).slice(0, 12_000 - length);
+      parts.push(chunk);
+      length += chunk.length;
+    };
+    const blockTextTags = new Set([
+      'ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'BR', 'DD', 'DIV', 'DL', 'DT', 'FIELDSET', 'FIGCAPTION',
+      'FIGURE', 'FOOTER', 'FORM', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HEADER', 'HR', 'LI', 'MAIN',
+      'NAV', 'OL', 'P', 'SECTION', 'TABLE', 'TR', 'UL',
+    ]);
+    const collect = (node) => {
+      if (length >= 12_000 || !node) return;
+      if (node.nodeType === 3) {
+        append(node.nodeValue || '');
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const element = node;
+      if (chromeControlElements.has(element) || element.matches('script, style, noscript, svg')) return;
+      const block = blockTextTags.has(element.tagName);
+      if (!chromeControlAncestors.has(element)) {
+        if (block) append('\n');
+        append(element.innerText || element.textContent || '');
+        if (block) append('\n');
+        return;
+      }
+      const style = window.getComputedStyle(element);
+      if (style.display === 'none' || ['hidden', 'collapse'].includes(style.visibility)) return;
+      if (block) append('\n');
+      for (const child of element.childNodes) collect(child);
+      if (block) append('\n');
+    };
+    collect(document.body);
+    const bodyText = parts.join('').replace(/\s+/gu, ' ').trim();
+    const bodySample = bodyText.length > 900 ? `${bodyText.slice(0, 300)} ${bodyText.slice(-600)}` : bodyText;
+    return `${String(document.title || '').trim()}\n${bodySample}`;
+  };
   return {
     url: location.href,
     pageMarker,
@@ -2144,6 +2194,7 @@ function nativeQuestionText(value, counter = null) {
     passwordVisible,
     errors,
     text: clean(document.body?.innerText || '').slice(0, 300) + ' ' + clean(document.body?.innerText || '').slice(-600),
+    employerIdentityEvidenceText: employerIdentityEvidenceText(),
   };
 }
 /* eslint-enable no-undef */
@@ -2291,9 +2342,10 @@ function isTurnstileFrame(url) {
 
 export async function extractFields(page, { listboxOptions = true, channelType = '', includeHidden = false } = {}) {
   const frames = page.frames();
-  const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], chromeControlLabels: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', frames: [] };
+  const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], chromeControlLabels: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', employerIdentityEvidenceText: '', frames: [] };
   const context = typeof page.context === 'function' ? page.context() : null;
   const pageMarkers = [];
+  const employerIdentityTexts = [];
   const effectiveChannelType = String(channelType || portalChannelTypes.get(context) || '').trim();
   for (const [index, frame] of frames.entries()) {
     if (index > 0 && isTurnstileFrame(frame.url())) {
@@ -2332,6 +2384,9 @@ export async function extractFields(page, { listboxOptions = true, channelType =
       });
     }
     result.fields.push(...snapshot.fields.map((field) => ({ ...field, frame: index })));
+    if (index === 0 || snapshot.fields.length > 0) {
+      employerIdentityTexts.push(snapshot.employerIdentityEvidenceText || '');
+    }
     result.buttons.push(...snapshot.buttons.map((button) => ({ ...button, frame: index })));
     result.links.push(...(snapshot.links || []).map((link) => ({ ...link, frame: index })));
     result.chromeControlLabels.push(...(snapshot.chromeControlLabels || []));
@@ -2346,6 +2401,7 @@ export async function extractFields(page, { listboxOptions = true, channelType =
     }
   }
   result.pageMarker = JSON.stringify(pageMarkers);
+  result.employerIdentityEvidenceText = employerIdentityTexts.filter(Boolean).join('\n');
   result.chromeControlLabels = [...new Set(result.chromeControlLabels)];
   if (!result.chromeControlLabels.length) delete result.chromeControlLabels;
   return result;

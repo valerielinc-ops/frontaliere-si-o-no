@@ -7163,6 +7163,7 @@ export function formPostingMatch(formText, job = {}, {
   formSections = [],
   formFieldLabels = [],
   formControlLabels = [],
+  formEmployerEvidenceText = '',
   postingRouteProof = null,
   applyUrl = '',
   diagnostics = null,
@@ -7190,7 +7191,7 @@ export function formPostingMatch(formText, job = {}, {
         }),
         // The line and the entity that made the text a conflict, with the reason (one entry per source: the page, each heading).
         conflictLines: () => [
-          withoutNonIdentityControlLabels(formText, formControlLabels, job),
+          withoutNonIdentityControlLabels(formEmployerEvidenceText || formText, formControlLabels, job),
           ...headingCandidates.map((heading) => withoutNonIdentityControlLabels(heading, formControlLabels, job)),
         ].flatMap((source) => {
           const found = {};
@@ -7293,7 +7294,11 @@ export function formPostingMatch(formText, job = {}, {
   const identityFormText = isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl })
     ? formIdentityTextWithoutUrls(formText).replace(/^\s*Header\s+Contact\s+Registration\s+info\s+Login\s+work\s*\.swiss\s*\r?\n?/gimu, '')
     : formIdentityTextWithoutUrls(formText);
-  const employerIdentityFormText = withoutNonIdentityControlLabels(identityFormText, formControlLabels, job);
+  const employerIdentitySourceText = String(formEmployerEvidenceText || formText);
+  const employerIdentityInputText = isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl })
+    ? formIdentityTextWithoutUrls(employerIdentitySourceText).replace(/^\s*Header\s+Contact\s+Registration\s+info\s+Login\s+work\s*\.swiss\s*\r?\n?/gimu, '')
+    : formIdentityTextWithoutUrls(employerIdentitySourceText);
+  const employerIdentityFormText = withoutNonIdentityControlLabels(employerIdentityInputText, formControlLabels, job);
   const rawFormTitleLine = identityFormText.split(/\r?\n/, 1)[0];
   const rawEmployerTitleLine = employerIdentityFormText.split(/\r?\n/, 1)[0];
   if ([...employerIdentityHeadingCandidates, rawEmployerTitleLine].some((heading) => hasUnexplainedEmployerCommaHeading(heading, job))) return 'unknown';
@@ -7501,7 +7506,7 @@ export function formPostingMatch(formText, job = {}, {
   })
     || (/\bhttps?:\/\//iu.test(formText)
       && !formTextMentionsEmployerHost(formText, job)
-      && namesAnotherEmployer(withoutNonIdentityControlLabels(formText, formControlLabels, job), job, {
+      && namesAnotherEmployer(employerIdentityFormText, job, {
         allowPostingLocation: allowBoundEmployerLocation,
         hostBrandWords,
       }))) return decide('employer_text_conflict');
@@ -13560,6 +13565,7 @@ export async function readPortalRequirements(ctx) {
         formSections: snapshot.fields.map(field => field.section),
         formFieldLabels: snapshot.fields.map(field => field.label),
         formControlLabels: nonIdentityControlLabels(snapshot),
+        formEmployerEvidenceText: snapshot.employerIdentityEvidenceText,
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
       });
@@ -14397,6 +14403,7 @@ export async function submitViaPortal(ctx) {
         formSections: current.fields.map(field => field.section),
         formFieldLabels: current.fields.map(field => field.label),
         formControlLabels: nonIdentityControlLabels(current),
+        formEmployerEvidenceText: current.employerIdentityEvidenceText,
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
         diagnostics: bindingDiag,
