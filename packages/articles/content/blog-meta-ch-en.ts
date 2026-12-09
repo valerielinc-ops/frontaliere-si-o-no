@@ -8810,6 +8810,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.cauzione-modulo-contestazione.title': 'Swiss law limits the security deposit to three months’ rent',
     'blog.article.cauzione-modulo-contestazione.excerpt': 'Maximum deposit: three months’ rent in a blocked account in the tenant’s name.',
     'blog.article.cauzione-modulo-contestazione.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.permessi-svizzera-durata-residenza.title': 'L, B and C permits in Switzerland: duration and requirements',
+    'blog.article.permessi-svizzera-durata-residenza.excerpt': 'L: short-term, up to one year. B: renewable residence permit.',
+    'blog.article.permessi-svizzera-durata-residenza.imageAlt': 'A Swiss town view illustrating the topic of residence permits.',
 };
 
 export default blogMetaChEn;

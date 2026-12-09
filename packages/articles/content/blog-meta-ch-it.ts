@@ -8810,6 +8810,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.cauzione-modulo-contestazione.title': 'Il diritto svizzero limita la cauzione a tre pigioni',
     'blog.article.cauzione-modulo-contestazione.excerpt': 'Deposito massimo: tre pigioni su conto vincolato dell\'inquilino.',
     'blog.article.cauzione-modulo-contestazione.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.permessi-svizzera-durata-residenza.title': 'Permessi L, B e C in Svizzera: durata e requisiti',
+    'blog.article.permessi-svizzera-durata-residenza.excerpt': 'L: breve durata, fino a un anno. B: permesso di dimora rinnovabile.',
+    'blog.article.permessi-svizzera-durata-residenza.imageAlt': 'Veduta urbana svizzera usata come immagine di contesto per i permessi di soggiorno.',
 };
 
 export default blogMetaChIt;

@@ -111416,6 +111416,40 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-permessi-svizzera-durata-residenza': {
+    title: 'Permessi L, B e C in Svizzera: durata e requisiti',
+    description: 'L: breve durata, fino a un anno. B: permesso di dimora rinnovabile. C: domicilio, di norma dopo 10 anni; 5 per UE/AELS.',
+    keywords: 'frontalieri, ticino, svizzera, italia, permessi, durata, requisiti, breve',
+    ogTitle: 'Permessi L, B e C: durata e requisiti in Svizzera',
+    ogDescription: 'L: breve durata, fino a un anno. B: permesso di dimora rinnovabile.',
+    canonicalPath: '/articoli-svizzera/permessi-svizzera-durata-residenza/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Permessi L, B e C in Svizzera: durata e requisiti",
+      "description": "L: breve durata, fino a un anno. B: permesso di dimora rinnovabile. C: domicilio, di norma dopo 10 anni; 5 per UE/AELS.",
+      "image": {
+        "@type": "ImageObject",
+        "url": `${BASE_URL}/images/blog/article-permessi-svizzera-durata-residenza.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Veduta urbana svizzera usata come immagine di contesto per i permessi di soggiorno."
+      },
+      "datePublished": "2026-12-08T23:05:56+00:00",
+      "dateModified": "2026-12-08T23:05:56+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/permessi-svizzera-durata-residenza/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;

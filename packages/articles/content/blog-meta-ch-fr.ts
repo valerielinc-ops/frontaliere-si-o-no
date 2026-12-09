@@ -8810,6 +8810,9 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.cauzione-modulo-contestazione.title': 'Le droit suisse limite la garantie de loyer à trois loyers',
     'blog.article.cauzione-modulo-contestazione.excerpt': 'Dépôt maximal : trois loyers sur un compte bloqué du locataire.',
     'blog.article.cauzione-modulo-contestazione.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.permessi-svizzera-durata-residenza.title': 'Permis L, B et C en Suisse : durée et conditions requises',
+    'blog.article.permessi-svizzera-durata-residenza.excerpt': 'L : courte durée, jusqu’à un an. B : permis de séjour renouvelable.',
+    'blog.article.permessi-svizzera-durata-residenza.imageAlt': 'Vue d\'une ville suisse illustrant le thème des permis de séjour.',
 };
 
 export default blogMetaChFr;

@@ -2961,6 +2961,7 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'turgovia-voto-soglie-federali': { it: 'turgovia-voto-soglie-federali', en: 'thurgau-vote-federal-thresholds', de: 'thurgau-abstimmung-bundesregeln', fr: 'turgovie-vote-seuils-federaux' },
  'lpp-second-pillar-ages': { it: 'lpp-second-pillar-ages', en: 'lpp-rates-by-age-7-at-25-34-18-at-55', de: 'bvg-beitragssatze-nach-alter-7-bei-25-34-18-bei-55', fr: 'taux-lpp-selon-l-age-7-entre-25-et-34-ans-18-a-partir-de-55-ans' },
  'cauzione-modulo-contestazione': { it: 'cauzione-modulo-contestazione', en: 'swiss-rent-deposit-notice-objection', de: 'mietkaution-kuendigung-anfechtung-schweiz', fr: 'caution-loyer-resiliation-contestation-suisse' },
+ 'permessi-svizzera-durata-residenza': { it: 'permessi-svizzera-durata-residenza', en: 'swiss-residence-permit-duration', de: 'schweizer-bewilligungen-dauer-wohnsitz', fr: 'permis-sejour-suisse-duree-residence' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

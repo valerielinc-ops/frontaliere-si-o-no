@@ -30998,6 +30998,16 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     authorSlug: 'redazione',
     authorName: 'Redazione Frontaliere Ticino',
    },
+   {
+    id: 'permessi-svizzera-durata-residenza',
+    category: 'pratico',
+    date: '2026-12-08T23:05:55.375Z',
+    image: '/images/blog/article-permessi-svizzera-durata-residenza.webp',
+    hasCalculator: true,
+    articleType: 'evergreen',
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
 ];
 
 const RAW_SWISS_ARTICLES: Article[] = [

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "source": "consolatoliechtenstein-art/frontaliere-articles",
-  "sourceCommit": "62c5d0e90af0476469ea7661d5c677aa81f32971",
-  "generatedAt": "2026-12-08",
+  "sourceCommit": "7fb302adab6538d92b988fe3f17148fd465620a1",
+  "generatedAt": "2026-12-09",
   "registries": {
     "packages/articles/content/blog-articles-data.ts": {
       "corpusPath": "content/blog-articles-data.ts",
@@ -11,16 +11,16 @@
     },
     "packages/articles/content/swiss-articles-data.ts": {
       "corpusPath": "content/swiss-articles-data.ts",
-      "articles": 2931,
-      "distinctImages": 2925
+      "articles": 2932,
+      "distinctImages": 2926
     }
   },
   "publishedArtifacts": {
     "cantonArticles": {
       "path": "public/canton-articles.json",
       "present": true,
-      "sha256": "5811b7c788a703269068a76cdc107f86da6f7a8582806ffe81b3349219700ecc",
-      "articleCount": 708
+      "sha256": "dafc41c65bf71ad95b79b3f3f7c7d3ef97ca1dc73537b3bdfdd8a40b4b1dcbbf",
+      "articleCount": 712
     }
   }
 }

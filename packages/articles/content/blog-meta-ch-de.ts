@@ -8810,6 +8810,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.cauzione-modulo-contestazione.title': 'Das Schweizer Recht begrenzt die Mietkaution auf drei Monatsmieten',
     'blog.article.cauzione-modulo-contestazione.excerpt': 'Höchstens drei Monatsmieten als Kaution auf einem Sperrkonto des Mieters.',
     'blog.article.cauzione-modulo-contestazione.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.permessi-svizzera-durata-residenza.title': 'L-, B- und C-Bewilligungen in der Schweiz: Dauer und Voraussetzungen',
+    'blog.article.permessi-svizzera-durata-residenza.excerpt': 'L: Kurzaufenthalt, bis zu einem Jahr. B: verlängerbare Aufenthaltsbewilligung.',
+    'blog.article.permessi-svizzera-durata-residenza.imageAlt': 'Stadtansicht aus der Schweiz als Kontext zum Thema Aufenthaltsbewilligungen.',
 };
 
 export default blogMetaChDe;
