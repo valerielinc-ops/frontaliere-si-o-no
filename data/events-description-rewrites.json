@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-09T00:25:27.716Z",
+  "generatedAt": "2026-12-09T01:32:06.643Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -57518,6 +57518,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T10:25:47.529Z"
     },
+    "guidle:AJxv5H9::6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946": {
+      "id": "guidle:AJxv5H9",
+      "sourceDescriptionHash": "6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Scala Wetzikon; cantone: ZH; categoria: Altri eventi; data: 2027-04-30; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Scala Wetzikon; cantone: ZH; categoria: Altri eventi; data: 2027-04-30; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Scala Wetzikon; canton: ZH; category: Altri eventi; date: 2027-04-30; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Scala Wetzikon; kanton: ZH; kategorie: Altri eventi; datum: 2027-04-30; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Scala Wetzikon; canton: ZH; catégorie: Altri eventi; date: 2027-04-30; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T01:17:24.120Z"
+    },
     "guidle:AJxxE1n::b3c89e02a8288c52c25d79bd4ee4cfae315d428a94a4133d99fa1af929bf0e43": {
       "id": "guidle:AJxxE1n",
       "sourceDescriptionHash": "b3c89e02a8288c52c25d79bd4ee4cfae315d428a94a4133d99fa1af929bf0e43",
@@ -73926,6 +73940,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T20:23:51.972Z"
     },
+    "guidle:At3vW8E::47240f1ab74c806f37e5a7e87eb70477e080636fb67b701bdf895742b62efd5f": {
+      "id": "guidle:At3vW8E",
+      "sourceDescriptionHash": "47240f1ab74c806f37e5a7e87eb70477e080636fb67b701bdf895742b62efd5f",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle de musique de La Chaux-de-Fonds; comune: La Chaux-de-Fonds; cantone: NE; categoria: Altri eventi; data: 2027-04-25; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle de musique de La Chaux-de-Fonds; comune: La Chaux-de-Fonds; cantone: NE; categoria: Altri eventi; data: 2027-04-25; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Salle de musique de La Chaux-de-Fonds; municipality: La Chaux-de-Fonds; canton: NE; category: Altri eventi; date: 2027-04-25; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Salle de musique de La Chaux-de-Fonds; gemeinde: La Chaux-de-Fonds; kanton: NE; kategorie: Altri eventi; datum: 2027-04-25; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Salle de musique de La Chaux-de-Fonds; commune: La Chaux-de-Fonds; canton: NE; catégorie: Altri eventi; date: 2027-04-25; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T01:17:03.257Z"
+    },
     "guidle:At41wXh::8bcc96ed44f517835a31aa4e78807942ffff35652df2a7c657365d335b4d2d4c": {
       "id": "guidle:At41wXh",
       "sourceDescriptionHash": "8bcc96ed44f517835a31aa4e78807942ffff35652df2a7c657365d335b4d2d4c",
@@ -80561,6 +80589,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T14:18:35.427Z"
+    },
+    "guidle:AwCB3Vk::85d87529e7b7579281bf69ee924162a8decfa5789775b59ea0008a8787fa7945": {
+      "id": "guidle:AwCB3Vk",
+      "sourceDescriptionHash": "85d87529e7b7579281bf69ee924162a8decfa5789775b59ea0008a8787fa7945",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Casino Theater Burgdorf; comune: Burgdorf; cantone: BE; categoria: Domande di società; data: 2027-04-25; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Casino Theater Burgdorf; comune: Burgdorf; cantone: BE; categoria: Domande di società; data: 2027-04-25; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Casino Theater Burgdorf; municipality: Burgdorf; canton: BE; category: Domande di società; date: 2027-04-25; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Casino Theater Burgdorf; gemeinde: Burgdorf; kanton: BE; kategorie: Domande di società; datum: 2027-04-25; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Casino Theater Burgdorf; commune: Burgdorf; canton: BE; catégorie: Domande di società; date: 2027-04-25; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T01:17:03.268Z"
     },
     "guidle:AwcggBs::36d904888d23706557728349e040986ab0238d1c8759ba6ef626ff4767491d72": {
       "id": "guidle:AwcggBs",
@@ -225476,8 +225518,8 @@
       "id": "guidle:A82WrEj",
       "sourceDescriptionHash": "72dfe514c5fc4be8f1f988e9459920dc1c8dbf909f54a65e1a71d1a89817eff4",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T22:25:23.403Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-09T01:27:08.877Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225971,8 +226013,8 @@
       "id": "guidle:AE963nR",
       "sourceDescriptionHash": "fff01e88fa5c20e517a4cd9a12bef01f7c1df594712d970c2e7a710c869b3dee",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T22:22:17.469Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-09T01:23:45.444Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226480,15 +226522,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AJxv5H9::6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946": {
-      "id": "guidle:AJxv5H9",
-      "sourceDescriptionHash": "6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-09T00:18:55.598Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ak5wUBJ::2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188": {
       "id": "guidle:Ak5wUBJ",
       "sourceDescriptionHash": "2bafba8b1047f157f3b837f8da160a8f4e2a32e3bf04cd81ac4800f7b0806188",
@@ -226538,8 +226571,8 @@
       "id": "guidle:AKkt1Qg",
       "sourceDescriptionHash": "72dfe514c5fc4be8f1f988e9459920dc1c8dbf909f54a65e1a71d1a89817eff4",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T22:21:34.957Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-09T01:23:00.284Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227479,15 +227512,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:At3vW8E::47240f1ab74c806f37e5a7e87eb70477e080636fb67b701bdf895742b62efd5f": {
-      "id": "guidle:At3vW8E",
-      "sourceDescriptionHash": "47240f1ab74c806f37e5a7e87eb70477e080636fb67b701bdf895742b62efd5f",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-09T00:20:30.248Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:At3xuUh::77c06947f7284cc048e3be773fcbf508a35492c411f42ac54d51755c315ea835": {
       "id": "guidle:At3xuUh",
       "sourceDescriptionHash": "77c06947f7284cc048e3be773fcbf508a35492c411f42ac54d51755c315ea835",
@@ -227881,15 +227905,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-12T23:39:34.331Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwCB3Vk::85d87529e7b7579281bf69ee924162a8decfa5789775b59ea0008a8787fa7945": {
-      "id": "guidle:AwCB3Vk",
-      "sourceDescriptionHash": "85d87529e7b7579281bf69ee924162a8decfa5789775b59ea0008a8787fa7945",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-09T00:19:40.237Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
