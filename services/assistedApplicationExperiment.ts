@@ -4,6 +4,7 @@ import { getConfigValue, getPublicConfigValue } from './firebase';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS as SHARED_ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
 import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
 import { isLikelyBot } from './botPatterns';
+import { useAssistedApplicationPriceDisclosure } from './assistedApplicationPriceDisclosure';
 import {
   ASSISTED_APPLICATION_COPY_EXPERIMENT_ID,
   ASSISTED_APPLICATION_COPY_VARIANTS as COPY_VARIANTS,
@@ -37,8 +38,6 @@ export const ASSISTED_APPLICATION_EXPERIMENT_RC_KEY = 'ASSISTED_APPLICATION_EXPE
  * description use one of these four message angles.
  */
 export const ASSISTED_APPLICATION_COPY_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_COPY_VARIANT';
-export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY = 'ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE';
-export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT = '';
 export const ASSISTED_APPLICATION_COPY_VARIANTS = COPY_VARIANTS as readonly [
   'control',
   'time_saved',
@@ -65,11 +64,6 @@ export const ASSISTED_APPLICATION_PRICE_VARIANTS = PRICE_VARIANTS as readonly [
 ];
 export type AssistedApplicationPriceVariant = (typeof ASSISTED_APPLICATION_PRICE_VARIANTS)[number];
 
-/** Read the public, owner-editable countdown disclosure with a truthful fallback. */
-export async function getAssistedApplicationCountdownDisclosure(): Promise<string> {
-  const remoteValue = await getPublicConfigValue(ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY).catch(() => null);
-  return String(remoteValue ?? ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT).trim().slice(0, 180);
-}
 export interface AssistedApplicationJobDetails {
   location: string | null;
   salary: string | null;
@@ -544,13 +538,14 @@ export interface AssistedApplicationPriceVariantResult {
 
 /** Resolve a sticky 25/25/25/25 price-message arm after public RC activation. */
 export function useAssistedApplicationPriceVariant(enabled = true): AssistedApplicationPriceVariantResult {
+  const canAssign = useAssistedApplicationPriceDisclosure() !== null && enabled;
   const [variant, setVariant] = useState<AssistedApplicationPriceVariant>('control');
-  const [ready, setReady] = useState(!enabled);
+  const [ready, setReady] = useState(!canAssign);
   const [active, setActive] = useState(false);
-  const [assignmentEnabled, setAssignmentEnabled] = useState(enabled);
+  const [assignmentEnabled, setAssignmentEnabled] = useState(canAssign);
 
   useEffect(() => {
-    if (!enabled) {
+    if (!canAssign) {
       setVariant('control');
       setReady(true);
       setActive(false);
@@ -580,13 +575,13 @@ export function useAssistedApplicationPriceVariant(enabled = true): AssistedAppl
 
     void assign();
     return () => { cancelled = true; };
-  }, [enabled]);
+  }, [canAssign]);
 
   return {
     experimentId: ASSISTED_APPLICATION_PRICE_EXPERIMENT_ID,
-    variant: assignmentEnabled === enabled ? variant : 'control',
-    ready: assignmentEnabled === enabled ? ready : !enabled,
-    active: assignmentEnabled === enabled ? active : false,
+    variant: canAssign && assignmentEnabled ? variant : 'control',
+    ready: !canAssign || (assignmentEnabled && ready),
+    active: canAssign && assignmentEnabled && active,
   };
 }
 
