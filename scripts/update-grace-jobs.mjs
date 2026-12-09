@@ -291,13 +291,12 @@ async function discoverListings() {
 
     const snapshot = await page.evaluate(({ profileUrl, companyName }) => {
       const expectedUrl = new URL(profileUrl);
-      const baseUrl = expectedUrl.origin;
       const normalizeHeading = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       const matchesProfileUrl = (url) => url.origin === expectedUrl.origin
         && url.pathname.replace(/\/$/, '') === expectedUrl.pathname;
       const profileUrlMatches = matchesProfileUrl(new URL(location.href));
-      const canonicalLinks = document.querySelectorAll('link[rel="canonical"]');
-      const canonicalMatches = Array.from(canonicalLinks).every((link) => {
+      const canonicalLinks = document.querySelectorAll('link[rel~="canonical"]');
+      const canonicalMatches = canonicalLinks.length === 1 && Array.from(canonicalLinks).every((link) => {
         try {
           return link.hasAttribute('href') && matchesProfileUrl(new URL(link.href));
         } catch {
@@ -308,25 +307,43 @@ async function discoverListings() {
         && getComputedStyle(node).visibility === 'visible';
       const expectedName = normalizeHeading(companyName);
       const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]');
-      const hasEmployerName = normalizeHeading(document.title) === expectedName
-        || Array.from(headings).some((heading) =>
-          isVisible(heading) && normalizeHeading(heading.innerText) === expectedName);
-      const profileContent = document.querySelectorAll('.companyProfileContent');
-      const profile = profileContent.length === 1 ? profileContent[0] : null;
-      const emptyProfile = profile && isVisible(profile)
-        && profile.innerText.replace(/\s+/g, ' ').trim() === 'There are no current openings at this company.';
+      const normalizedTitle = normalizeHeading(document.title);
+      const titleMatchesEmployer = normalizedTitle === expectedName
+        || normalizedTitle.startsWith(`${expectedName} `);
+      const headingMatchesEmployer = Array.from(headings).some((heading) =>
+        isVisible(heading) && normalizeHeading(heading.innerText) === expectedName);
+      const hasEmployerName = titleMatchesEmployer && headingMatchesEmployer;
+      const emptyStateText = 'There are no current openings at this company. Feel free to come back later.';
+      const visibleProfileContents = Array.from(document.querySelectorAll('.companyProfileContent'))
+        .filter(isVisible);
+      const emptyStateMatches = visibleProfileContents.filter((content) =>
+        content.innerText.replace(/\s+/g, ' ').trim() === emptyStateText);
+      const emptyProfile = emptyStateMatches.length === 1;
       const seen = new Set();
       const results = [];
-      const detailHrefRe = /\/jobs\/grace-la-margna-st-moritz-120155\/[^/?#]+-\d+(?:[?#].*)?$/i;
+      const detailPathRe = /^\/jobs\/grace-la-margna-st-moritz-120155\/[^/?#]+-\d+\/?$/i;
 
-      const candidateAnchors = Array.from(document.querySelectorAll('a[href*="/jobs/grace-la-margna-st-moritz-120155/"]'));
+      // Only links below Grace's own company path can represent her vacancies.
+      // Generic `/jobs/` links in the global navigation lead to search or other
+      // employers and must not turn an explicit company zero into an ambiguity.
+      const companyPathPrefix = `${expectedUrl.pathname.replace(/\/+$/, '').toLowerCase()}/`;
+      const candidateAnchors = Array.from(document.querySelectorAll('a[href]')).filter((anchor) => {
+        try {
+          const url = new URL(anchor.href, location.href);
+          const path = url.pathname.replace(/\/+$/, '').toLowerCase();
+          return path.startsWith(companyPathPrefix);
+        } catch {
+          return false;
+        }
+      });
       for (const a of candidateAnchors) {
         const href = a.getAttribute('href') || '';
         if (!href) continue;
-        // Normalize relative hrefs
-        const full = href.startsWith('http') ? href : `${baseUrl}${href}`;
+        const url = new URL(href, location.href);
+        const full = url.href;
         if (seen.has(full)) continue;
-        if (!detailHrefRe.test(full)) continue;
+        if (!detailPathRe.test(url.pathname)) continue;
+        if (url.origin !== expectedUrl.origin) continue;
         // Heuristic: link text should be non-empty and not a pagination/control link
         const title = (a.textContent || '').trim();
         if (!title) continue;
@@ -343,8 +360,10 @@ async function discoverListings() {
       }
       const jobsTab = document.querySelector('#companyProfileTabBar li[data-js-tab="jobs"]')
         || document.querySelector('[data-js-tab="jobs"]');
-      const hasVacancySignals = candidateAnchors.length > 0
-        || Boolean(profile?.querySelector('a[href*="/jobs/"], .job-item, .listing-item, [itemtype$="/JobPosting"]'));
+      const visibleVacancyMarkers = Array.from(
+        document.querySelectorAll('.job-item, .listing-item, [itemtype$="/JobPosting"]'),
+      ).some(isVisible);
+      const hasVacancySignals = candidateAnchors.length > 0 || visibleVacancyMarkers;
       return {
         listings: results,
         declaredTotalRaw: (jobsTab?.textContent || '').trim(),
