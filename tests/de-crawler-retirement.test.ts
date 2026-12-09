@@ -64,7 +64,7 @@ describe('retired foreign MPI AGE source (#6822)', () => {
     expect(health.crawlers).not.toHaveProperty(RETIRED_KEY);
     const key = 'de@umantis.com';
     const tombstone = candidates.rejectedTombstones[key];
-    expect(tombstone).toMatchObject({ tenantCoordinates: [{ tenantHost: 'mpi-age.de.umantis.com' }] });
+    expect(tombstone.tenantCoordinates).toContainEqual({ tenantHost: 'mpi-age.de.umantis.com' });
     expect(Number.isNaN(Date.parse(tombstone.rejectedAt))).toBe(false);
 
     // Exercise the persisted verdict in isolation, without mutating live data.
