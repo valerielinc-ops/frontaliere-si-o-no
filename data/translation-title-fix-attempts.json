@@ -1373,10 +1373,10 @@
       "lastAttemptAt": "2026-09-23T09:42:55.607Z"
     },
     "sintetica-2161482f648c|it|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T12:30:44.183Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:42:49.653Z",
       "source": "402bac20d06b",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "sintetica-4302b766b847|it|en": {
       "attempts": 1,
@@ -39836,8 +39836,8 @@
       "lastAttemptAt": "2026-10-04T23:26:33.836Z"
     },
     "bachem-82f262190840|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:58.124Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:42:58.054Z",
       "source": "f44674b41a17",
       "rung": "unserved"
     },
@@ -186931,10 +186931,10 @@
       "source": "131a2935023a"
     },
     "epfl-d3fbf1d979eb|en|de": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-11-23T09:34:20.536Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-09T12:42:42.577Z",
       "source": "3f8b3f401d5b",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "debiopharm-a0cab5a687f9|en|de": {
       "attempts": 1,
@@ -186975,10 +186975,10 @@
       "source": "3f83d21c4d99"
     },
     "epfl-d3fbf1d979eb|en|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-11-23T09:34:31.028Z",
+      "attempts": 6,
+      "lastAttemptAt": "2026-12-09T12:42:44.517Z",
       "source": "3f8b3f401d5b",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-nfu0mr|de|fr": {
       "attempts": 1,
@@ -254216,8 +254216,8 @@
       "source": "9720213fcd16"
     },
     "pwc-5c56d8a8c645|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:46.371Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:00.020Z",
       "source": "2e9bea3c43fb",
       "rung": "codex"
     },
@@ -254238,8 +254238,8 @@
       "source": "acbd97ee3c4a"
     },
     "pwc-5c56d8a8c645|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:48.375Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:42:55.105Z",
       "source": "2e9bea3c43fb",
       "rung": "codex"
     },
@@ -396247,10 +396247,10 @@
       "rung": "codex"
     },
     "galenica-ff4f960519a7|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:48.944Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:08.098Z",
       "source": "77e2eef66f3c",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "localsearch-954fbcf0af7b|de|en": {
       "attempts": 4,
@@ -444049,8 +444049,8 @@
       "rung": "myMemory"
     },
     "upd-1d36479dcff3|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:09.168Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:00.601Z",
       "source": "c3ab341c8e14",
       "rung": "codex"
     },
@@ -444109,8 +444109,8 @@
       "rung": "myMemory"
     },
     "upd-1d36479dcff3|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:08.923Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:42:48.280Z",
       "source": "c3ab341c8e14",
       "rung": "codex"
     },
@@ -444121,8 +444121,8 @@
       "rung": "myMemory"
     },
     "upd-1d36479dcff3|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:05.599Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:00.020Z",
       "source": "c3ab341c8e14",
       "rung": "codex"
     },
@@ -444331,16 +444331,16 @@
       "rung": "mozhiDdg"
     },
     "srg-ssr-a85dacdd7324|it|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:02.057Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:04.976Z",
       "source": "105b7cd06f21",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "srg-ssr-49b91deab641|fr|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:04.002Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:05.944Z",
       "source": "6035be39cfc7",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "privatklinik-wyss-d20b12a4f05d|de|it": {
       "attempts": 1,
@@ -444469,14 +444469,14 @@
       "rung": "myMemory"
     },
     "sunrise-sede-ticino-7f98ba3e5b26|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:21:06.415Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:06.970Z",
       "source": "497c47ac2234",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "benu-06ae3a5fcd95|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:08.897Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:08.991Z",
       "source": "566439b729b1",
       "rung": "myMemory"
     },
@@ -445075,20 +445075,20 @@
       "rung": "mozhiDdg"
     },
     "decathlon-48c296923c6b|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:07.092Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:13.003Z",
       "source": "7cee5ad7a059",
       "rung": "codex"
     },
     "decathlon-48c296923c6b|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:21:13.383Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:20.712Z",
       "source": "7cee5ad7a059",
       "rung": "codex"
     },
     "decathlon-48c296923c6b|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:21:21.250Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:43.010Z",
       "source": "7cee5ad7a059",
       "rung": "codex"
     },
@@ -445165,8 +445165,8 @@
       "rung": "codex"
     },
     "davos-klosters-bergbahnen-9cb9dd2e6945|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:21:13.383Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:20.713Z",
       "source": "40c32e136e52",
       "rung": "codex"
     },
@@ -445627,10 +445627,10 @@
       "rung": "mozhiDdg"
     },
     "seco-jobroom-904ed6f6-3dac-46f1-82a6-e1faa196f705|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:07.748Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:16.994Z",
       "source": "50e20d152b76",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "seco-jobroom-f85e95c5-02b2-4902-b71d-0693076f8461|de|fr": {
       "attempts": 1,
@@ -445753,8 +445753,8 @@
       "rung": "myMemory"
     },
     "stadt-zuerich-5f63689478ec|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:05.599Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:00.019Z",
       "source": "2212beaf1543",
       "rung": "codex"
     },
@@ -445771,8 +445771,8 @@
       "rung": "myMemory"
     },
     "stadt-zuerich-5f63689478ec|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:09.168Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:00.601Z",
       "source": "2212beaf1543",
       "rung": "codex"
     },
@@ -445879,8 +445879,8 @@
       "rung": "myMemory"
     },
     "stadt-zuerich-5f63689478ec|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:20:08.923Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:42:48.278Z",
       "source": "2212beaf1543",
       "rung": "codex"
     },
@@ -446341,10 +446341,10 @@
       "rung": "myMemory"
     },
     "postfinance-71680172d297|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:07.722Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:18.048Z",
       "source": "0c3bbc5a70a7",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "med-ipersonal-338ad8d22179|de|en": {
       "attempts": 1,
@@ -446413,8 +446413,8 @@
       "rung": "mozhiDdg"
     },
     "eth-zurich-f8eca00063bf|en|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:10.504Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:19.019Z",
       "source": "1e5385b01231",
       "rung": "codex"
     },
@@ -446437,10 +446437,10 @@
       "rung": "mozhiDdg"
     },
     "eth-zurich-fd30e07970d2|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:07.708Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:15.441Z",
       "source": "907c361af49b",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "hoch-health-fd410593edb9|de|it": {
       "attempts": 1,
@@ -447475,16 +447475,16 @@
       "rung": "mozhiDdg"
     },
     "yellowshark-82d2586a8a59|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:22:17.152Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:20.803Z",
       "source": "2890b16358d5",
       "rung": "unserved"
     },
     "yellowshark-b51289d05fcb|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:23:07.525Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:20.252Z",
       "source": "c795db41de65",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "yellowshark-2b04f707fce0|de|en": {
       "attempts": 1,
@@ -449233,8 +449233,8 @@
       "rung": "mozhiDdg"
     },
     "yellowshark-9726b2e24ae3|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-01T04:23:30.182Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-09T12:43:19.290Z",
       "source": "998d9405e9b2",
       "rung": "unserved"
     },
@@ -490897,14 +490897,14 @@
       "rung": "codex"
     },
     "volg-fenaco-c48a4836e8f0|fr|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:50.857Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:08.791Z",
       "source": "f9e1d12ef027",
       "rung": "codex"
     },
     "buehler-93b407683d54|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:58.128Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:16.891Z",
       "source": "e8114ad5b877",
       "rung": "unserved"
     },
@@ -490951,8 +490951,8 @@
       "rung": "codex"
     },
     "company-nvx9m5|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:48.375Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:05.996Z",
       "source": "c306417e0f09",
       "rung": "codex"
     },
@@ -490969,8 +490969,8 @@
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:48.375Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.166Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
@@ -491029,14 +491029,14 @@
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:46.371Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.010Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:46.372Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.010Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -491065,20 +491065,20 @@
       "rung": "codex"
     },
     "spital-zollikerberg-d348c5a2f7de|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.572Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.010Z",
       "source": "eb774de6dcfd",
       "rung": "codex"
     },
     "spital-zollikerberg-cf02e572f8c1|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.572Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.011Z",
       "source": "2a01a76ac846",
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:48.375Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.167Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -491101,20 +491101,20 @@
       "rung": "codex"
     },
     "spital-zollikerberg-d348c5a2f7de|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:59.445Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.167Z",
       "source": "eb774de6dcfd",
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:56.497Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:20.713Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:56.498Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:20.713Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -491137,8 +491137,8 @@
       "rung": "codex"
     },
     "spital-zollikerberg-d348c5a2f7de|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:56.498Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:20.713Z",
       "source": "eb774de6dcfd",
       "rung": "codex"
     },
@@ -491161,8 +491161,8 @@
       "rung": "codex"
     },
     "spital-zollikerberg-cf02e572f8c1|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:59.446Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.167Z",
       "source": "2a01a76ac846",
       "rung": "codex"
     },
@@ -491887,8 +491887,8 @@
       "rung": "codex"
     },
     "kanton-basel-landschaft-4e396df3b286|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.572Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.180Z",
       "source": "8a0f919fa6fb",
       "rung": "codex"
     },
@@ -491929,8 +491929,8 @@
       "rung": "codex"
     },
     "upd-4e42f484734c|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.573Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:31.180Z",
       "source": "f9fd3d986a79",
       "rung": "codex"
     },
@@ -492073,8 +492073,8 @@
       "rung": "codex"
     },
     "raiffeisen-3f48d715f3cd|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:06.615Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:39.636Z",
       "source": "4964c39b0679",
       "rung": "unserved"
     },
@@ -492139,10 +492139,10 @@
       "rung": "codex"
     },
     "kuehne-nagel-62cc4900a0fe|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:18:59.967Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:32.517Z",
       "source": "4fabfcd66f90",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "usz-b3b384dcee40|de|it": {
       "attempts": 1,
@@ -492679,8 +492679,8 @@
       "rung": "codex"
     },
     "jumbo-33e5d34e-cfc|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:07.625Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:44.564Z",
       "source": "61f0c4ffec7d",
       "rung": "unserved"
     },
@@ -493033,10 +493033,10 @@
       "rung": "codex"
     },
     "the-living-circle-18ef39fc2b2c|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.869Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:42.140Z",
       "source": "778c5a46d5bd",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "equans-494419dd902a|de|en": {
       "attempts": 2,
@@ -493045,22 +493045,22 @@
       "rung": "deepl"
     },
     "the-living-circle-8a939b626301|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.867Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:39.423Z",
       "source": "cf81dc40f13a",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "interdiscount-829ab73f-94f|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:03.859Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:40.169Z",
       "source": "2e17af366311",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "interdiscount-7cc90be8-c49|fr|de": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:02.609Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:35.073Z",
       "source": "4599638f726f",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "equans-a850c6e7ef92|de|fr": {
       "attempts": 1,
@@ -493189,8 +493189,8 @@
       "rung": "azure"
     },
     "luks-8bb49dc1069b|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:04.770Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:37.889Z",
       "source": "65aed0dbcc2b",
       "rung": "azure"
     },
@@ -493489,10 +493489,10 @@
       "rung": "codex"
     },
     "ubs-b30615530d9d|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:04.111Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:41.080Z",
       "source": "a6442f24296f",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "ubs-3434a3f59c64|de|en": {
       "attempts": 1,
@@ -493645,8 +493645,8 @@
       "rung": "codex"
     },
     "ubs-ce1e8a4d9281|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:17.478Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:46.926Z",
       "source": "f18b36ce56c6",
       "rung": "myMemory"
     },
@@ -493951,10 +493951,10 @@
       "rung": "codex"
     },
     "emmi-30c06aa10672|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:15.314Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:45.965Z",
       "source": "d401bd44fa1d",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "audemars-piguet-29b0ec092463|fr|de": {
       "attempts": 1,
@@ -494005,8 +494005,8 @@
       "rung": "codex"
     },
     "pictet-2c865a5a8711|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:14.475Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:48.493Z",
       "source": "4e6e2eed4bf9",
       "rung": "unserved"
     },
@@ -494161,16 +494161,16 @@
       "rung": "codex"
     },
     "zkb-9f0aa2196f66|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:14.784Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.998Z",
       "source": "d112c244ff42",
       "rung": "codex"
     },
     "sunrise-sede-ticino-830ae20eeb92|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:15.345Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:46.274Z",
       "source": "88ff45e88485",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "srg-ssr-84afdf84013a|de|fr": {
       "attempts": 1,
@@ -494215,10 +494215,10 @@
       "rung": "codex"
     },
     "ete-3aa4a10ebd35|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:15.388Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:44.199Z",
       "source": "456355de2129",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "srg-ssr-906ea8a4e891|de|it": {
       "attempts": 1,
@@ -494359,14 +494359,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:17.058Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:52.312Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:17.058Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:52.312Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -494377,8 +494377,8 @@
       "rung": "codex"
     },
     "company-iimgsh|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:17.058Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:52.312Z",
       "source": "172ce32ee936",
       "rung": "codex"
     },
@@ -494413,14 +494413,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:14.784Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:43.999Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:22.519Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:54.306Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -494431,8 +494431,8 @@
       "rung": "codex"
     },
     "company-iimgsh|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:22.519Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:54.306Z",
       "source": "172ce32ee936",
       "rung": "codex"
     },
@@ -494467,14 +494467,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:23.895Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:56.568Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:23.895Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:56.568Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -494491,8 +494491,8 @@
       "rung": "codex"
     },
     "company-fgkhdo|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:22.519Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:54.306Z",
       "source": "1135098bcd80",
       "rung": "codex"
     },
@@ -494521,8 +494521,8 @@
       "rung": "codex"
     },
     "company-iimgsh|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:23.896Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:56.569Z",
       "source": "172ce32ee936",
       "rung": "codex"
     },
@@ -494545,8 +494545,8 @@
       "rung": "codex"
     },
     "company-fgkhdo|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:23.896Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:56.569Z",
       "source": "1135098bcd80",
       "rung": "codex"
     },
@@ -494569,8 +494569,8 @@
       "rung": "codex"
     },
     "company-fgkhdo|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:17.059Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:52.313Z",
       "source": "1135098bcd80",
       "rung": "codex"
     },
@@ -494635,8 +494635,8 @@
       "rung": "codex"
     },
     "decathlon-8f4f8de79e37|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:22.519Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:54.306Z",
       "source": "94ca62556d71",
       "rung": "codex"
     },
@@ -494719,8 +494719,8 @@
       "rung": "codex"
     },
     "davos-klosters-bergbahnen-708b780574e3|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:32.914Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:54.307Z",
       "source": "024162b8b9a4",
       "rung": "codex"
     },
@@ -494755,8 +494755,8 @@
       "rung": "codex"
     },
     "decathlon-8f4f8de79e37|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:28.030Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:05.360Z",
       "source": "94ca62556d71",
       "rung": "codex"
     },
@@ -494815,8 +494815,8 @@
       "rung": "codex"
     },
     "decathlon-8f4f8de79e37|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:23.896Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:56.569Z",
       "source": "94ca62556d71",
       "rung": "codex"
     },
@@ -494887,8 +494887,8 @@
       "rung": "codex"
     },
     "vz-vermoegenszentrum-8e668557e4ae|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:35.224Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:08.040Z",
       "source": "bac637f6e6a3",
       "rung": "myMemory"
     },
@@ -494905,8 +494905,8 @@
       "rung": "codex"
     },
     "vz-vermoegenszentrum-662b55acdacd|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:40.723Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:04.750Z",
       "source": "0f37da80322f",
       "rung": "unserved"
     },
@@ -495205,8 +495205,8 @@
       "rung": "codex"
     },
     "company-biiss|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:32.915Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:04.757Z",
       "source": "1876e738df6c",
       "rung": "codex"
     },
@@ -495241,8 +495241,8 @@
       "rung": "codex"
     },
     "company-biiss|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:28.031Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:05.360Z",
       "source": "1876e738df6c",
       "rung": "codex"
     },
@@ -495289,8 +495289,8 @@
       "rung": "codex"
     },
     "company-biiss|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:33.540Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:10.373Z",
       "source": "1876e738df6c",
       "rung": "codex"
     },
@@ -495445,8 +495445,8 @@
       "rung": "codex"
     },
     "company-b65hml|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:36.178Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:07.081Z",
       "source": "60957e6821be",
       "rung": "myMemory"
     },
@@ -495703,8 +495703,8 @@
       "rung": "codex"
     },
     "company-d6fy44|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:28.031Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:05.360Z",
       "source": "07ab3fe8b9ea",
       "rung": "codex"
     },
@@ -495721,8 +495721,8 @@
       "rung": "codex"
     },
     "company-d6fy44|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:32.915Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:04.758Z",
       "source": "07ab3fe8b9ea",
       "rung": "codex"
     },
@@ -495799,8 +495799,8 @@
       "rung": "codex"
     },
     "company-d6fy44|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:33.541Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:10.373Z",
       "source": "07ab3fe8b9ea",
       "rung": "codex"
     },
@@ -495973,10 +495973,10 @@
       "rung": "codex"
     },
     "axa-svizzera-51a022accd9e|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:33.144Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:09.793Z",
       "source": "eec00971a26a",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "buergenstock-hotels-d8a2c0f8b29c|de|en": {
       "attempts": 1,
@@ -496015,8 +496015,8 @@
       "rung": "codex"
     },
     "axa-svizzera-1a814934d052|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:39.452Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:04.759Z",
       "source": "a95de9b2d6e4",
       "rung": "codex"
     },
@@ -496057,8 +496057,8 @@
       "rung": "codex"
     },
     "axa-svizzera-16f8b986b997|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:46.841Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:11.781Z",
       "source": "86576bb4379a",
       "rung": "unserved"
     },
@@ -496219,10 +496219,10 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-d5d7215cedbe|fr|de": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:38.619Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:46.275Z",
       "source": "5d285367ec5d",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "mcdonald-s-switzerland-d5d7215cedbe|fr|it": {
       "attempts": 1,
@@ -496261,8 +496261,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-d5d7215cedbe|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:39.849Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:43:46.275Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -496447,10 +496447,10 @@
       "rung": "codex"
     },
     "postfinance-865866ccb14f|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:40.044Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:14.379Z",
       "source": "19cfadbcddaa",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "pantr-ch-32a534e0707f|de|it": {
       "attempts": 1,
@@ -498277,10 +498277,10 @@
       "rung": "deepl"
     },
     "confederazione-ticino-4d54501d5378|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:39.971Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:12.440Z",
       "source": "4637f696b5f6",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "confederazione-ticino-355964cf0918|de|en": {
       "attempts": 1,
@@ -498307,20 +498307,20 @@
       "rung": "azure"
     },
     "posta-svizzera-centro-regionale-e8b8e01dcbcd|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:39.452Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:12.440Z",
       "source": "787911c892e5",
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-e8b8e01dcbcd|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:33.541Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:10.374Z",
       "source": "787911c892e5",
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-e8b8e01dcbcd|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:42.565Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:18.835Z",
       "source": "787911c892e5",
       "rung": "codex"
     },
@@ -498343,8 +498343,8 @@
       "rung": "google"
     },
     "posta-svizzera-centro-regionale-75fdb285e397|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:41.986Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:15.372Z",
       "source": "dec11d3714ef",
       "rung": "myMemory"
     },
@@ -498493,14 +498493,14 @@
       "rung": "azure"
     },
     "seco-jobroom-3ba607bb-e37e-46dc-aa12-a302591a6e41|it|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:47.390Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:20.748Z",
       "source": "ad0e453b09a0",
       "rung": "mozhiYandex"
     },
     "seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:55.804Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:19.107Z",
       "source": "2a0525ebe845",
       "rung": "unserved"
     },
@@ -498511,8 +498511,8 @@
       "rung": "google"
     },
     "seco-jobroom-07edaf91-0a03-4ea6-ab31-27c14131cb32|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:41.986Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:15.372Z",
       "source": "dec11d3714ef",
       "rung": "myMemory"
     },
@@ -498619,8 +498619,8 @@
       "rung": "azure"
     },
     "seco-jobroom-e0c953f8-954d-4090-962d-61aae9c3b1bf|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:55.327Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:44.803Z",
       "source": "2ed06d2fb998",
       "rung": "unserved"
     },
@@ -498781,8 +498781,8 @@
       "rung": "azure"
     },
     "seco-jobroom-ceae4145-b70e-41a9-b5d2-62e8166d2d9a|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:54.859Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:44.800Z",
       "source": "1c849d7ab4a9",
       "rung": "unserved"
     },
@@ -499387,8 +499387,8 @@
       "rung": "azure"
     },
     "eth-zurich-3d4cc8bed241|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:57.201Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:45.909Z",
       "source": "4cadb2368697",
       "rung": "unserved"
     },
@@ -501187,8 +501187,8 @@
       "rung": "azure"
     },
     "company-q29hs0|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:46.734Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:38.066Z",
       "source": "9132719f98d2",
       "rung": "codex"
     },
@@ -501391,20 +501391,20 @@
       "rung": "azure"
     },
     "stadt-zuerich-a18bae2f29e8|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:46.734Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:38.066Z",
       "source": "9766a91339e9",
       "rung": "codex"
     },
     "stadt-zuerich-a18bae2f29e8|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:58.381Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:10.374Z",
       "source": "9766a91339e9",
       "rung": "codex"
     },
     "stadt-zuerich-a18bae2f29e8|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:42.565Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:18.835Z",
       "source": "9766a91339e9",
       "rung": "codex"
     },
@@ -501613,20 +501613,20 @@
       "rung": "azure"
     },
     "stadt-zuerich-d3c9aaa96213|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:55.710Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:38.066Z",
       "source": "3b05f06aadca",
       "rung": "codex"
     },
     "stadt-zuerich-d3c9aaa96213|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:58.382Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:22.468Z",
       "source": "3b05f06aadca",
       "rung": "codex"
     },
     "stadt-zuerich-d3c9aaa96213|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:20:06.310Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:18.835Z",
       "source": "3b05f06aadca",
       "rung": "codex"
     },
@@ -501793,10 +501793,10 @@
       "rung": "azure"
     },
     "yellowshark-5ca447363fba|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-05T09:19:56.242Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-09T12:44:26.943Z",
       "source": "6d4856b303d2",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "denner-07eb73b231be|de|en": {
       "attempts": 1,
@@ -523969,10 +523969,10 @@
       "rung": "codex"
     },
     "concordia-f52039d14d47|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:56.302Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:48.279Z",
       "source": "f49e1cf1b47e",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "brack-alltron-recruitee-2847916|de|en": {
       "attempts": 1,
@@ -523981,22 +523981,22 @@
       "rung": "deepl"
     },
     "concordia-769f002d2980|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:55.887Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:49.245Z",
       "source": "e35e2b353dba",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "mcdonald-s-switzerland-5d9f134c9729|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:52.085Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
       "source": "5d285367ec5d",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "mcdonald-s-switzerland-241b71f1ddf9|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:52.085Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
       "source": "5d285367ec5d",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "concordia-efaf37149d73|de|it": {
       "attempts": 1,
@@ -524059,14 +524059,14 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2847542|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:03.287Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:57.408Z",
       "source": "aab2e944dc39",
       "rung": "unserved"
     },
     "brack-alltron-recruitee-2847547|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:03.019Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:57.047Z",
       "source": "c2ebfa136464",
       "rung": "unserved"
     },
@@ -524083,20 +524083,20 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-5d9f134c9729|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:00.966Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
     "mcdonald-s-switzerland-241b71f1ddf9|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:00.966Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
     "concordia-30b7a7c86512|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:55.560Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:42:55.105Z",
       "source": "1036ae0a0dd7",
       "rung": "codex"
     },
@@ -524131,8 +524131,8 @@
       "rung": "codex"
     },
     "concordia-30b7a7c86512|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:56.658Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:43:00.020Z",
       "source": "1036ae0a0dd7",
       "rung": "codex"
     },
@@ -524155,8 +524155,8 @@
       "rung": "codex"
     },
     "concordia-30b7a7c86512|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:43:59.041Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:43:00.601Z",
       "source": "1036ae0a0dd7",
       "rung": "codex"
     },
@@ -524233,8 +524233,8 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2847644|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:09.445Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:43:00.874Z",
       "source": "37ee8a7680a0",
       "rung": "unserved"
     },
@@ -524245,8 +524245,8 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2834132|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:02.560Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:43:05.994Z",
       "source": "bcec6f0a79bc",
       "rung": "codex"
     },
@@ -524263,10 +524263,10 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2847646|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:01.396Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:43:09.983Z",
       "source": "c0e09270b1c3",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "brack-alltron-recruitee-2847649|de|en": {
       "attempts": 1,
@@ -524389,10 +524389,10 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2857450|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:18.805Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:26.569Z",
       "source": "cbe5a79824a3",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "brack-alltron-recruitee-2847653|de|en": {
       "attempts": 1,
@@ -524455,8 +524455,8 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2847650|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:29.739Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:31.071Z",
       "source": "211878b78614",
       "rung": "unserved"
     },
@@ -524479,8 +524479,8 @@
       "rung": "codex"
     },
     "brack-alltron-recruitee-2833213|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:23.629Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:27.680Z",
       "source": "d2c53948f86b",
       "rung": "codex"
     },
@@ -524521,10 +524521,10 @@
       "rung": "codex"
     },
     "seco-jobroom-a70495fe-4b0a-43e2-bae3-07b209a39619|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:24.279Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:28.708Z",
       "source": "ee2de24342d2",
-      "rung": "deepl"
+      "rung": "googleCloud"
     },
     "brack-alltron-recruitee-2847641|de|fr": {
       "attempts": 1,
@@ -524605,10 +524605,10 @@
       "rung": "deepl"
     },
     "seco-jobroom-3d8bbb69-945c-4667-b3f6-97bbd717ec7c|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:21.164Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:22.746Z",
       "source": "f7e9c69027df",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "seco-jobroom-479243ff-86e4-46c7-ae0d-5f0efb0f17ce|de|fr": {
       "attempts": 1,
@@ -524677,16 +524677,16 @@
       "rung": "deepl"
     },
     "seco-jobroom-82e8e98c-23cb-4672-94bd-c399eaf857b3|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:25.482Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:22.750Z",
       "source": "8441f0848567",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "seco-jobroom-953dca0a-f5d5-4e36-aa76-09206cd5cfa6|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:25.414Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:22.749Z",
       "source": "77deb5aaea91",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "seco-jobroom-63a2644c-7c6a-497d-ade2-ef962caa6d4d|de|en": {
       "attempts": 1,
@@ -524713,8 +524713,8 @@
       "rung": "codex"
     },
     "seco-jobroom-658af634-c293-4ddf-8e5c-8e635a80321a|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:23.611Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:33.537Z",
       "source": "c61885b03d4e",
       "rung": "unserved"
     },
@@ -524749,10 +524749,10 @@
       "rung": "codex"
     },
     "seco-jobroom-63e249e2-b1f5-4add-831f-96f727ac0a35|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-07T09:44:28.274Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-09T12:44:31.591Z",
       "source": "99caa84eff08",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "seco-jobroom-fd59a142-382b-476d-8333-4fb088d0bc05|de|fr": {
       "attempts": 1,
@@ -535219,8 +535219,8 @@
       "rung": "codex"
     },
     "bachem-847bf4dc753a|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:17.908Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:48.477Z",
       "source": "5565e0171e06",
       "rung": "azure"
     },
@@ -535243,14 +535243,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-b5a5b7cbbeb9|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:19.800Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
       "source": "5d285367ec5d",
       "rung": "azure"
     },
     "mcdonald-s-switzerland-12d006f7bd74|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:19.800Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
       "source": "5d285367ec5d",
       "rung": "azure"
     },
@@ -535369,14 +535369,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-b5a5b7cbbeb9|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:31.626Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
     "mcdonald-s-switzerland-12d006f7bd74|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:31.626Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -535459,14 +535459,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-ddbb57c1c18e|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:38.952Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:50.199Z",
       "source": "5d285367ec5d",
       "rung": "azure"
     },
     "mcdonald-s-switzerland-ddbb57c1c18e|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:38.952Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -535489,8 +535489,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-eb7c7c0ba768|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:38.989Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:57.039Z",
       "source": "d272e1572e8e",
       "rung": "myMemory"
     },
@@ -535501,8 +535501,8 @@
       "rung": "codex"
     },
     "physioswiss-7bf4c8b08690|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:40.960Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:43:00.021Z",
       "source": "e82d5f14d65c",
       "rung": "codex"
     },
@@ -535513,8 +535513,8 @@
       "rung": "codex"
     },
     "physioswiss-acac36f97674|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:40.961Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:42:58.249Z",
       "source": "9bfe70d84867",
       "rung": "codex"
     },
@@ -535525,8 +535525,8 @@
       "rung": "codex"
     },
     "physioswiss-7bf4c8b08690|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:54:46.675Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:43:00.601Z",
       "source": "e82d5f14d65c",
       "rung": "codex"
     },
@@ -535885,14 +535885,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-7bc5030e3262|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:55:29.066Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:44:10.375Z",
       "source": "5d285367ec5d",
       "rung": "azure"
     },
     "mcdonald-s-switzerland-7bc5030e3262|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:55:29.066Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:44:10.375Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -536083,8 +536083,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-789221b84c4f|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-09T01:55:54.367Z",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-09T12:44:37.399Z",
       "source": "4131660ade36",
       "rung": "unserved"
     },
