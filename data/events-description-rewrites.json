@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-09T22:31:31.794Z",
+  "generatedAt": "2026-12-09T23:39:30.504Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -17127,6 +17127,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:36:42.088Z"
+    },
+    "ge-agenda:marche-noel-garage19-kugler::59c7b391f6bb0fc1ab6804d60dd3a54c9690b36ba4f0061b26c0ef260dad29e2": {
+      "id": "ge-agenda:marche-noel-garage19-kugler",
+      "sourceDescriptionHash": "59c7b391f6bb0fc1ab6804d60dd3a54c9690b36ba4f0061b26c0ef260dad29e2",
+      "description": "A Ginevra si svolge un mercato di Natale presso Garage19 - Kugler. L’iniziativa riunisce bancarelle in un contesto creativo e festivo, con proposte per i regali.",
+      "descriptionByLocale": {
+        "it": "A Ginevra si svolge un mercato di Natale presso Garage19 - Kugler. L’iniziativa riunisce bancarelle in un contesto creativo e festivo, con proposte per i regali.",
+        "en": "A Christmas market takes place at Garage19 - Kugler in Geneva. Its stalls are presented in a creative, festive setting, with a focus on gift ideas.",
+        "de": "In Genf findet bei Garage19 - Kugler ein Weihnachtsmarkt statt. Die Veranstaltung verbindet Marktstände mit einem kreativen, festlichen Rahmen und bietet Anregungen für Geschenke.",
+        "fr": "Un marché de Noël se tient à Garage19 - Kugler, à Genève. Il réunit des stands dans un cadre créatif et festif, avec une place faite aux idées de cadeaux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:26:45.863Z"
     },
     "ge-agenda:marche-noel-mont-blanc::575f7f9b281afb131f2ad9ffc6396d36a884c9be3799165e29a6b70b90f817a6": {
       "id": "ge-agenda:marche-noel-mont-blanc",
@@ -44750,6 +44764,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T14:17:11.583Z"
     },
+    "guidle:ADFbj9x::33e433eeff3fb4e3fde0544c36c2665efa05f7a8a48e50378ad7a045756f15a5": {
+      "id": "guidle:ADFbj9x",
+      "sourceDescriptionHash": "33e433eeff3fb4e3fde0544c36c2665efa05f7a8a48e50378ad7a045756f15a5",
+      "description": "Alla Bibliothèque Bellevaux si svolge un’attività di disegno condiviso. I partecipanti possono colorare insieme un disegno di grandi dimensioni.",
+      "descriptionByLocale": {
+        "it": "Alla Bibliothèque Bellevaux si svolge un’attività di disegno condiviso. I partecipanti possono colorare insieme un disegno di grandi dimensioni.",
+        "en": "Bellevaux Library hosts a shared drawing activity. Participants can add color to a large illustration together.",
+        "de": "In der Bibliothèque Bellevaux findet eine gemeinsame Zeichenaktivität statt. Dabei gestalten die Teilnehmenden zusammen eine großformatige Zeichnung mit Farbe.",
+        "fr": "La Bibliothèque Bellevaux accueille une activité de dessin collectif. Les participants peuvent mettre en couleur ensemble un dessin de grand format."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:21:10.001Z"
+    },
     "guidle:ADFbj9x::e8486009a7b59cff5be10abc12e0e9105bd314bc6485fa776e7297833512086d": {
       "id": "guidle:ADFbj9x",
       "sourceDescriptionHash": "e8486009a7b59cff5be10abc12e0e9105bd314bc6485fa776e7297833512086d",
@@ -56383,6 +56411,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T19:15:11.888Z"
+    },
+    "guidle:Ajb47GQ::433f49e333358d0f28156602abdfd0b466b7b8a51ec41b11cfe07fd38652f0f7": {
+      "id": "guidle:Ajb47GQ",
+      "sourceDescriptionHash": "433f49e333358d0f28156602abdfd0b466b7b8a51ec41b11cfe07fd38652f0f7",
+      "description": "L’incontro offre uno spazio di conversazione sul lutto legato a diverse esperienze di perdita. Tra i temi figurano la morte di una persona cara o di un animale, la perdita del lavoro e un trasloco.",
+      "descriptionByLocale": {
+        "it": "L’incontro offre uno spazio di conversazione sul lutto legato a diverse esperienze di perdita. Tra i temi figurano la morte di una persona cara o di un animale, la perdita del lavoro e un trasloco.",
+        "en": "The gathering focuses on discussing grief connected with different kinds of loss. Topics include the death of someone close or a pet, losing a job, and moving house.",
+        "de": "Im Mittelpunkt steht der Austausch über Trauer nach unterschiedlichen Verlusterfahrungen. Dazu gehören etwa der Tod eines nahestehenden Menschen oder eines Tieres, der Verlust des Arbeitsplatzes und ein Umzug.",
+        "fr": "Cette rencontre aborde le deuil lié à différentes formes de perte. Les thèmes comprennent le décès d’un proche ou d’un animal, la perte d’un emploi et un déménagement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:27:14.302Z"
     },
     "guidle:AjbHBFf::2631f3af8d365968a6b8adff39675f7e9358c0093e14d4a1499963fd471719d8": {
       "id": "guidle:AjbHBFf",
@@ -81598,6 +81640,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T23:14:50.633Z"
     },
+    "guidle:AwAKETE::5d7bb8d5c6e5f6e2e9b400ce6ad610c33c80645ca45d959aa930a438d121d1de": {
+      "id": "guidle:AwAKETE",
+      "sourceDescriptionHash": "5d7bb8d5c6e5f6e2e9b400ce6ad610c33c80645ca45d959aa930a438d121d1de",
+      "description": "La rappresentazione segue un ragazzo orfano cresciuto in una famiglia affidataria senza affetto, fino al suo arrivo in una terra magica e remota. Lo spettacolo è presentato al Theater Basel di Basilea.",
+      "descriptionByLocale": {
+        "it": "La rappresentazione segue un ragazzo orfano cresciuto in una famiglia affidataria senza affetto, fino al suo arrivo in una terra magica e remota. Lo spettacolo è presentato al Theater Basel di Basilea.",
+        "en": "The production follows an orphaned boy raised by an unloving foster family, whose journey leads him to a distant magical land. It is staged at Theater Basel in Basel.",
+        "de": "Ein verwaister Junge wächst in einer Pflegefamilie ohne Zuneigung auf und gelangt später in ein magisches, weit entferntes Land. Die Aufführung ist im Schauspielhaus des Theater Basel in Basel zu sehen.",
+        "fr": "La représentation raconte le parcours d’un garçon orphelin élevé par une famille d’accueil sans affection, jusqu’à son arrivée dans une contrée magique éloignée. Elle se joue au Theater Basel, à Bâle."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:20:56.840Z"
+    },
     "guidle:AwbG1DS::d8f28f4da72a5ec0c23d56965046416b2f431d9d1585ef7b0edd469c0870c76b": {
       "id": "guidle:AwbG1DS",
       "sourceDescriptionHash": "d8f28f4da72a5ec0c23d56965046416b2f431d9d1585ef7b0edd469c0870c76b",
@@ -102723,6 +102779,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-26T06:15:50.130Z"
+    },
+    "myswitzerland:1b46237e5e8446cb9596747e1ab530f6::d1f42abfc6670c1dc2cdb970109e5a592db1e7879c87512fe899cf4ad0814e10": {
+      "id": "myswitzerland:1b46237e5e8446cb9596747e1ab530f6",
+      "sourceDescriptionHash": "d1f42abfc6670c1dc2cdb970109e5a592db1e7879c87512fe899cf4ad0814e10",
+      "description": "L’appuntamento di Capodanno si svolge presso Splash & Spa Tamaro. La serata è pensata per essere trascorsa in costume da bagno.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento di Capodanno si svolge presso Splash & Spa Tamaro. La serata è pensata per essere trascorsa in costume da bagno.",
+        "en": "The New Year’s Eve event takes place at Splash & Spa Tamaro. The evening is intended to be spent in swimwear.",
+        "de": "Die Silvesterveranstaltung findet im Splash & Spa Tamaro statt. Der Abend ist dafür vorgesehen, in Badebekleidung verbracht zu werden.",
+        "fr": "Le rendez-vous du Nouvel An se tient au Splash & Spa Tamaro. La soirée est prévue en tenue de bain."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:31:05.209Z"
     },
     "myswitzerland:1b482a39a8ad43d2ba4dbad31965bf14::237933bf69b47f7e8f92b6895d381cac73493a46ab8fbfb1f241abff2fcaa9cf": {
       "id": "myswitzerland:1b482a39a8ad43d2ba4dbad31965bf14",
@@ -225826,6 +225896,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:23:50.332Z"
     },
+    "tio-agenda:65347::8abface658276d921e46044e068f64566dee5b0d6926c8c806d685fc6bd19ff0": {
+      "id": "tio-agenda:65347",
+      "sourceDescriptionHash": "8abface658276d921e46044e068f64566dee5b0d6926c8c806d685fc6bd19ff0",
+      "description": "Al Rifugio Letterario di Massagno, Bruno Giussani partecipa a un incontro sui suoi lavori recenti. I temi comprendono gli effetti dell’intelligenza artificiale sulla mente e la sovranità digitale europea.",
+      "descriptionByLocale": {
+        "it": "Al Rifugio Letterario di Massagno, Bruno Giussani partecipa a un incontro sui suoi lavori recenti. I temi comprendono gli effetti dell’intelligenza artificiale sulla mente e la sovranità digitale europea.",
+        "en": "At Il Rifugio Letterario in Massagno, Bruno Giussani discusses his recent writing on technology and society. The conversation considers artificial intelligence, independent thought and Europe’s digital sovereignty.",
+        "de": "Im Il Rifugio Letterario in Massagno spricht Bruno Giussani über seine neueren Publikationen zu Technologie und Gesellschaft. Dabei geht es um künstliche Intelligenz, die Eigenständigkeit des Denkens und Europas digitale Souveränität.",
+        "fr": "À Massagno, Bruno Giussani échange autour de ses publications récentes consacrées à la technologie et à la société. La discussion aborde l’intelligence artificielle, l’autonomie de la pensée et la souveraineté numérique européenne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:33:59.054Z"
+    },
     "tio-agenda:65350::e7eb5eace69161520008c0cb83ed15642fe1a3dafbe154936cf1c5bdd8b19a3d": {
       "id": "tio-agenda:65350",
       "sourceDescriptionHash": "e7eb5eace69161520008c0cb83ed15642fe1a3dafbe154936cf1c5bdd8b19a3d",
@@ -225839,6 +225923,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:45:30.353Z"
+    },
+    "tio-agenda:65352::44d68e7c6c1df63c05f5620dac37495f3e491fc8de5cccb85a05f9ed0ce08353": {
+      "id": "tio-agenda:65352",
+      "sourceDescriptionHash": "44d68e7c6c1df63c05f5620dac37495f3e491fc8de5cccb85a05f9ed0ce08353",
+      "description": "Nel nucleo di Neggio si tiene un mercato natalizio con bancarelle di artigianato e specialità gastronomiche, accompagnato dalla musica dal vivo dei Tacalà. Il programma include letture di storie e un laboratorio creativo per i bambini; è inoltre disponibile una navetta gratuita.",
+      "descriptionByLocale": {
+        "it": "Nel nucleo di Neggio si tiene un mercato natalizio con bancarelle di artigianato e specialità gastronomiche, accompagnato dalla musica dal vivo dei Tacalà. Il programma include letture di storie e un laboratorio creativo per i bambini; è inoltre disponibile una navetta gratuita.",
+        "en": "A Christmas market in Neggio’s village centre features stalls with handcrafted goods and food specialties, as well as live music by Tacalà. The programme includes story readings and a creative workshop for children, and a free shuttle is available.",
+        "de": "Im Dorfkern von Neggio findet ein Weihnachtsmarkt mit Ständen für handwerkliche Erzeugnisse und kulinarische Spezialitäten statt; Tacalà spielt dazu live. Zum Programm gehören Vorlesestunden und ein Kreativworkshop für Kinder; außerdem steht ein kostenloser Shuttle zur Verfügung.",
+        "fr": "Dans le centre du village de Neggio, un marché de Noël réunit des stands d’objets artisanaux et de spécialités culinaires, avec de la musique en direct par Tacalà. Le programme comprend des lectures d’histoires et un atelier créatif pour les enfants; une navette gratuite est également disponible."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T23:31:57.565Z"
     },
     "tio-agenda:65358::a7cb06caffa1b1415275ddceb74272204f56e3cc7b5a7a0341f4fec3301b8a3e": {
       "id": "tio-agenda:65358",
@@ -226407,15 +226505,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:marche-noel-garage19-kugler::59c7b391f6bb0fc1ab6804d60dd3a54c9690b36ba4f0061b26c0ef260dad29e2": {
-      "id": "ge-agenda:marche-noel-garage19-kugler",
-      "sourceDescriptionHash": "59c7b391f6bb0fc1ab6804d60dd3a54c9690b36ba4f0061b26c0ef260dad29e2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:44:42.985Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:mary-anning-institut-florimont::c9d59e551bcb4181eb3397018b0fceb432c55a6dd943328fe81b2ae55fb27bb3": {
       "id": "ge-agenda:mary-anning-institut-florimont",
       "sourceDescriptionHash": "c9d59e551bcb4181eb3397018b0fceb432c55a6dd943328fe81b2ae55fb27bb3",
@@ -226546,8 +226635,8 @@
       "id": "ge-agenda:recette-secrete-noel-piste-famille-vieille-ville-geneve",
       "sourceDescriptionHash": "a717789cc70ee85286f2c62411820a507b38a4743734e1ffceaea8fa2ed51d4c",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:27:14.265Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:22:14.133Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227104,8 +227193,8 @@
       "id": "guidle:A7wp9Jf",
       "sourceDescriptionHash": "4b9b7a76af92232d4cbb690fa15e14b14e550f687480fdb9eff19ef23dcd62f1",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:32:56.014Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:29:02.085Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227355,9 +227444,9 @@
     "guidle:AbTmQ4K::ebd94c4f454c434f1599a8696d40818e90311f34be3760b0afe6485e54bff9a1": {
       "id": "guidle:AbTmQ4K",
       "sourceDescriptionHash": "ebd94c4f454c434f1599a8696d40818e90311f34be3760b0afe6485e54bff9a1",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:46:59.721Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:29:08.136Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227511,15 +227600,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-29T21:32:25.606Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ADFbj9x::33e433eeff3fb4e3fde0544c36c2665efa05f7a8a48e50378ad7a045756f15a5": {
-      "id": "guidle:ADFbj9x",
-      "sourceDescriptionHash": "33e433eeff3fb4e3fde0544c36c2665efa05f7a8a48e50378ad7a045756f15a5",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:26:31.970Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227761,8 +227841,8 @@
       "id": "guidle:AFi5Csj",
       "sourceDescriptionHash": "50952f761b81c52f18a057db0effb15c8398353cbb11105138b66b8ad2958219",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:39:54.568Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:26:41.484Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227877,9 +227957,9 @@
     "guidle:AgNgaFU::79dbd9fc06561c71cbbfb0a8ae8a951e0407209c5d7ce52cbdfd823ea260f938": {
       "id": "guidle:AgNgaFU",
       "sourceDescriptionHash": "79dbd9fc06561c71cbbfb0a8ae8a951e0407209c5d7ce52cbdfd823ea260f938",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:37:51.364Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:28:07.603Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227977,8 +228057,8 @@
       "id": "guidle:AhDwLTf",
       "sourceDescriptionHash": "530e65861735e05f8cf6c07a2ca3ab5d34b88253c670614167e69b74061c3e3d",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:38:46.959Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:25:32.555Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228058,8 +228138,8 @@
       "id": "guidle:AiBMUqG",
       "sourceDescriptionHash": "0c9bbae3d40cfb893e5af044cd777b7d9f10e531000b8a9ac728e70ed8fd01d5",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:49:25.190Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:33:33.707Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228126,15 +228206,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ajb47GQ::433f49e333358d0f28156602abdfd0b466b7b8a51ec41b11cfe07fd38652f0f7": {
-      "id": "guidle:Ajb47GQ",
-      "sourceDescriptionHash": "433f49e333358d0f28156602abdfd0b466b7b8a51ec41b11cfe07fd38652f0f7",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:36:56.472Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AjFcWrv::2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869": {
       "id": "guidle:AjFcWrv",
       "sourceDescriptionHash": "2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869",
@@ -228183,9 +228254,9 @@
     "guidle:AjUBgd3::d79d8eab1fffe02f50bee982fed340ca7c061656eae0915242ff0721ddd4c3b3": {
       "id": "guidle:AjUBgd3",
       "sourceDescriptionHash": "d79d8eab1fffe02f50bee982fed340ca7c061656eae0915242ff0721ddd4c3b3",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:23:16.958Z",
+      "code": "sentence-count",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:25:12.842Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228715,8 +228786,8 @@
       "id": "guidle:AntxVYT",
       "sourceDescriptionHash": "30c1190732eb4a6f5fdf3bfb43a84a08612f6084279c333983adf93e425f4645",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:33:20.807Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:19:11.766Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228993,9 +229064,9 @@
     "guidle:ARf36Bs::e69c080cccfe79e77ba8e249aa095c7d0a41c3639a00b2580627c190959d8092": {
       "id": "guidle:ARf36Bs",
       "sourceDescriptionHash": "e69c080cccfe79e77ba8e249aa095c7d0a41c3639a00b2580627c190959d8092",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:27:09.929Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:21:48.070Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229012,8 +229083,8 @@
       "id": "guidle:ArK6tLp",
       "sourceDescriptionHash": "ae36c76e26fa7a870c0ebd184b08e5e2b01a7ebec92a0a5dc7d14b378ef40f91",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:41:46.072Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:29:34.487Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229327,8 +229398,8 @@
       "id": "guidle:Att81LZ",
       "sourceDescriptionHash": "438050b148305234ecc9dc9df3a9b56faf34b1179a8e47cf784c87e65a76dbcc",
       "code": "sentence-count",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:22:44.383Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:24:21.966Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229363,8 +229434,8 @@
       "id": "guidle:Au2PA8B",
       "sourceDescriptionHash": "07291e99c184f7226e81891e81a8d893b7a4c280f25bad7821eb3bc001349349",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:34:02.425Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:30:14.979Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229552,8 +229623,8 @@
       "id": "guidle:AVnJFge",
       "sourceDescriptionHash": "7640dab89024158c070f8fda6657f20f1eb322fbe6bca48b1cf1a77b42ad286b",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:42:24.853Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:35:01.719Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229626,15 +229697,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T18:40:12.170Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwAKETE::5d7bb8d5c6e5f6e2e9b400ce6ad610c33c80645ca45d959aa930a438d121d1de": {
-      "id": "guidle:AwAKETE",
-      "sourceDescriptionHash": "5d7bb8d5c6e5f6e2e9b400ce6ad610c33c80645ca45d959aa930a438d121d1de",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:29:50.627Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229849,8 +229911,8 @@
       "id": "guidle:AXEd1HK",
       "sourceDescriptionHash": "3e3b09e99d82bd0223b47215d5d9f7f89f77dd1bb2897b4fb769155ca0149557",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:32:07.351Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:27:29.792Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230002,8 +230064,8 @@
       "id": "guidle:AyhAPp1",
       "sourceDescriptionHash": "ece22ebd53c82a5db7002e04ecd4dcdab3c453f3a35efaa8d6e177cff85916e7",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:30:08.750Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:20:53.474Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230064,9 +230126,9 @@
     "guidle:AZ9rqKa::ca92add078f19e617485b798023b0c87cd723a7182ba37fb3ff969bfbd757168": {
       "id": "guidle:AZ9rqKa",
       "sourceDescriptionHash": "ca92add078f19e617485b798023b0c87cd723a7182ba37fb3ff969bfbd757168",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:29:21.990Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:19:58.233Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230110,8 +230172,8 @@
       "id": "guidle:AZyc4m6",
       "sourceDescriptionHash": "c34180d28f70e0d765e0730cfb114c65d4f5f64a059dd49b800dc9aa6a41e7dc",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:20:13.985Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:21:58.862Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230544,15 +230606,6 @@
       "code": "new-number",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-09T22:25:53.895Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:1b46237e5e8446cb9596747e1ab530f6::d1f42abfc6670c1dc2cdb970109e5a592db1e7879c87512fe899cf4ad0814e10": {
-      "id": "myswitzerland:1b46237e5e8446cb9596747e1ab530f6",
-      "sourceDescriptionHash": "d1f42abfc6670c1dc2cdb970109e5a592db1e7879c87512fe899cf4ad0814e10",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:49:09.007Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235434,21 +235487,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:65347::8abface658276d921e46044e068f64566dee5b0d6926c8c806d685fc6bd19ff0": {
-      "id": "tio-agenda:65347",
-      "sourceDescriptionHash": "8abface658276d921e46044e068f64566dee5b0d6926c8c806d685fc6bd19ff0",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:46:24.912Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:65348::a58b2bd035b18f1174d58f3d016a624d14d143e74d904ac8ec24f4e3e141b96f": {
       "id": "tio-agenda:65348",
       "sourceDescriptionHash": "a58b2bd035b18f1174d58f3d016a624d14d143e74d904ac8ec24f4e3e141b96f",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:45:45.374Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:27:39.560Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235456,17 +235500,8 @@
       "id": "tio-agenda:65349",
       "sourceDescriptionHash": "f019e5e2959487c4246a9cd65b0a60c2b3c68e1d054660a4ba3390503d46967d",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:23:28.503Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65352::44d68e7c6c1df63c05f5620dac37495f3e491fc8de5cccb85a05f9ed0ce08353": {
-      "id": "tio-agenda:65352",
-      "sourceDescriptionHash": "44d68e7c6c1df63c05f5620dac37495f3e491fc8de5cccb85a05f9ed0ce08353",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:50:21.696Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:25:10.153Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235474,8 +235509,8 @@
       "id": "tio-agenda:65361",
       "sourceDescriptionHash": "a33225ceea797a62b3c0c14fa07f5140870b89925e24e39883c6e471413bb2a7",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:48:27.317Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:32:29.834Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235483,8 +235518,8 @@
       "id": "tio-agenda:65364",
       "sourceDescriptionHash": "9021ddb360ac2435d4b91a8e1574eae2005999c5abd032a6f35261532d61225f",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:37:27.239Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:24:33.364Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235492,8 +235527,8 @@
       "id": "tio-agenda:65373",
       "sourceDescriptionHash": "4ba5d2d403a25523b83acb63810420082836a5568456c2dd7ccbccdc8ac228b4",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:41:56.589Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:21:11.890Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235501,8 +235536,8 @@
       "id": "tio-agenda:65374",
       "sourceDescriptionHash": "078e30a7fb0414a5f79bdee250fe93bd82cbbe3fbb3b06bd828a29868b8e43f8",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:45:01.134Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:28:50.684Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235510,8 +235545,8 @@
       "id": "tio-agenda:65376",
       "sourceDescriptionHash": "33745aff915bc758fef66c67bb748ea3064d7fcc6ce67ab5d2340f46d9b67a41",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T21:40:24.652Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-09T23:30:01.663Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
