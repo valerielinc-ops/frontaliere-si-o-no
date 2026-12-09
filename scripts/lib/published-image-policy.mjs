@@ -139,6 +139,13 @@ function cdnPrefixForPath(pathname) {
  */
 export function checkPublishedImageUrl(
   imageUrl,
+  options = {},
+) {
+  return checkPublishedImageUrlIndexed(imageUrl, options);
+}
+
+function checkPublishedImageUrlIndexed(
+  imageUrl,
   {
     records = [],
     imageCreditReader = null,
@@ -148,6 +155,7 @@ export function checkPublishedImageUrl(
     legacyVisionRegistry = null,
     legacyVisionRegistryForRecord = null,
   } = {},
+  indexes = null,
 ) {
   const url = asAbsoluteHttpsUrl(imageUrl);
   if (!url) return failure('not-https-url', imageUrl);
@@ -166,7 +174,7 @@ export function checkPublishedImageUrl(
     || pathname.startsWith('/images/authors/')
     || pathname.startsWith('/images/places/');
   if (generatedPrefix) {
-    const record = recordsByPath(records).get(pathname);
+    const record = (indexes?.records || recordsByPath(records)).get(pathname);
     const registry = typeof legacyVisionRegistryForRecord === 'function'
       ? legacyVisionRegistryForRecord(record)
       : null;
@@ -174,7 +182,7 @@ export function checkPublishedImageUrl(
   }
 
   if (pathname.startsWith('/images/blog/')) {
-    const generatedRecord = recordsByPath(generatedBlogRecords).get(pathname);
+    const generatedRecord = (indexes?.generatedBlogRecords || recordsByPath(generatedBlogRecords)).get(pathname);
     if (generatedRecord) {
       return validGeneratedRecord(imageUrl, generatedRecord, pathname, legacyVisionRegistry);
     }
@@ -205,11 +213,15 @@ export function checkPublishedImageUrl(
 
 /** Check the explicit site-owned exception list used by the OG build gate. */
 export function checkOwnedOgImage(imageUrl, options = {}) {
+  return checkOwnedOgImageIndexed(imageUrl, options);
+}
+
+function checkOwnedOgImageIndexed(imageUrl, options = {}, indexes = null) {
   const value = String(imageUrl || '');
   if (SITE_OWNED_OG_IMAGE_ALLOWLIST.some((prefix) => value === prefix || value.startsWith(prefix))) {
     return { valid: true, source: 'site-owned-og-allowlist', url: value };
   }
-  return checkPublishedImageUrl(value, options);
+  return checkPublishedImageUrlIndexed(value, options, indexes);
 }
 
 function readRegistryFile(filePath, {
@@ -365,6 +377,11 @@ export function loadPublishedImagePolicy({
   }
   const ogRecords = [...records, ...blogRegistryResult.records, ...publishedBlogEvidence.records];
   const generatedBlogRecords = ogRecords.filter((record) => record?.scope === 'article-hero');
+  const checkIndexes = { records: recordsByPath(records) };
+  const ogIndexes = {
+    records: recordsByPath(ogRecords),
+    generatedBlogRecords: recordsByPath(generatedBlogRecords),
+  };
 
   const imageCreditReader = createImageCreditReader(
     fs,
@@ -374,22 +391,22 @@ export function loadPublishedImagePolicy({
     ],
     { warn, legacyVisionRegistryRoot: root },
   );
-  const check = (imageUrl, options = {}) => checkPublishedImageUrl(imageUrl, {
+  const check = (imageUrl, options = {}) => checkPublishedImageUrlIndexed(imageUrl, {
     ...options,
     records,
     imageCreditReader,
     legacyVisionRegistryForRecord: (record) => record && registryByRecord.get(record),
     // Never for an uploader, whatever the caller passes.
     inferredCovers: null,
-  });
+  }, checkIndexes);
   const inferredCovers = loadInferredCoverDecisions({ root });
-  const checkOg = (imageUrl) => checkOwnedOgImage(imageUrl, {
+  const checkOg = (imageUrl) => checkOwnedOgImageIndexed(imageUrl, {
     records: ogRecords,
     imageCreditReader,
     inferredCovers,
     generatedBlogRecords,
     legacyVisionRegistry,
     legacyVisionRegistryForRecord: (record) => record && registryByRecord.get(record),
-  });
+  }, ogIndexes);
   return { records, imageCreditReader, registryErrors, check, checkOg };
 }
