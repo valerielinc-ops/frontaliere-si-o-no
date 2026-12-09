@@ -303,8 +303,21 @@ async function discoverListings() {
           return false;
         }
       });
-      const isVisible = (node) => node.getClientRects().length > 0
-        && getComputedStyle(node).visibility === 'visible';
+      const isVisible = (node) => {
+        if (!node || node.getClientRects().length === 0) return false;
+        for (let current = node; current instanceof Element; current = current.parentElement) {
+          const style = getComputedStyle(current);
+          const opacity = Number.parseFloat(style.opacity);
+          if (style.display === 'none'
+            || style.visibility === 'hidden'
+            || style.visibility === 'collapse'
+            || !Number.isFinite(opacity)
+            || opacity <= 0) {
+            return false;
+          }
+        }
+        return true;
+      };
       const expectedName = normalizeHeading(companyName);
       const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]');
       const normalizedTitle = normalizeHeading(document.title);
