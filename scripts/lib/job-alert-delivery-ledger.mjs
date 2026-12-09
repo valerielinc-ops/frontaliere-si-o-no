@@ -32,7 +32,7 @@ import {
   removeDeliveryLedgerJobs,
 } from './alert-sent-jobs.mjs';
 
-export const DELIVERY_OUTCOMES = Object.freeze(['accepted', 'ambiguous', 'failed']);
+export const DELIVERY_OUTCOMES = Object.freeze(['accepted', 'ambiguous', 'failed', 'not-sent']);
 
 /**
  * L'intent e' ammesso? Stessa decisione della vecchia transazione di
@@ -75,7 +75,8 @@ export function computeProviderIntent(current, { jobs, keys, claimId, provider, 
 /**
  * Campi del finalize di un tentativo: `accepted` avanza sentJobIds e toglie il
  * marcatore, `failed` lo toglie per un retry sicuro, `ambiguous` lo mantiene
- * bloccante. Rifiuta (lancia) negli stessi casi della vecchia transazione.
+ * bloccante e `not-sent` lo rimuove solo se il provider non e' stato chiamato.
+ * Rifiuta (lancia) negli stessi casi della vecchia transazione.
  *
  * `acceptedExtraFields` (perf-plan PR 4a) viene fuso nell'unico update di un invio
  * accettato: `lastMatchedAt`, `matchCount`, `cadence_scheduled_for`, i campi di
@@ -133,11 +134,20 @@ export function computeDeliveryFinalize(current, {
     };
   }
 
+  if (state === 'not-sent' && !entries.every((entry) =>
+    entry?.reason === 'provider-attempt-intent' && entry.provider === provider.provider
+  )) {
+    throw new Error('Job-alert delivery does not own the pre-dispatch intent for this provider.');
+  }
   const fields = {
     deliveryLedger: removeDeliveryLedgerJobs(ledger, jobs),
     deliveryLastOutcome: state,
     deliveryLastOutcomeAt: now,
-    deliveryLastOutcomeReason: state === 'accepted' ? 'provider-acknowledged' : 'provider-rejected',
+    deliveryLastOutcomeReason: {
+      accepted: 'provider-acknowledged',
+      failed: 'provider-rejected',
+      'not-sent': 'consent-proof-unavailable-before-dispatch',
+    }[state],
   };
   if (state === 'accepted') {
     fields.sentJobIds = mergeSentJobs(normalizeSentMap(data.sentJobIds), jobs, now, DEDUP_WINDOW_MS);
