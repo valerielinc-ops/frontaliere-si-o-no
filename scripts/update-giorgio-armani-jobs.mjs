@@ -185,7 +185,7 @@ async function waitForListingHydration(page) {
  * Pagination is driven by clicking the `a.paginationArrow[aria-label="Next Page"]`
  * control (the SF SPA re-renders the same `tr.jobResultItem` table in place).
  * A stalled transition and the safety cap are incomplete snapshots.
- * Only an explicitly disabled Next Page control proves the end for a zero.
+ * Only an explicitly disabled Next Page control proves a complete listing.
  */
 async function discoverAllListings(page) {
   const expected = new URL(CAREERS_URL);
@@ -215,8 +215,10 @@ async function discoverAllListings(page) {
         html: document.documentElement.outerHTML,
         rowMetadata: Array.from(document.querySelectorAll('tr.jobResultItem'), (row) =>
           Array.from(row.querySelectorAll('.jobContentEM'), (span) => span.textContent.trim())),
-        arrowStates: Array.from(arrows, (arrow) =>
-          arrow.getAttribute('aria-disabled') === 'true' || arrow.classList.contains('disabled')),
+        arrowStates: Array.from(arrows, (arrow) => ({
+          ariaDisabled: arrow.getAttribute('aria-disabled'),
+          disabledClass: arrow.classList.contains('disabled'),
+        })),
       };
     }, nextSelector);
     if (!matchesListing(snapshot.url)) throw new Error('Giorgio Armani listing changed source during pagination');
@@ -235,10 +237,22 @@ async function discoverAllListings(page) {
     }
     console.log(`  📄 Listing page ${pageNum}: ${rows.length} jobs (total unique so far: ${byReqId.size})`);
 
-    if (snapshot.arrowStates.length > 1) throw new Error('Giorgio Armani listing pagination is ambiguous');
-    const [nextDisabled] = snapshot.arrowStates;
-    if (nextDisabled !== false) {
-      return { listings: [...byReqId.values()], pages: pageNum, terminalVerified: nextDisabled === true };
+    const nextControlCount = snapshot.arrowStates.length;
+    if (nextControlCount !== 1) {
+      console.warn(`⚠️ Giorgio Armani listing pagination is unverified: found ${nextControlCount} Next Page controls.`);
+      return null;
+    }
+    const [next] = snapshot.arrowStates;
+    if (![null, 'false', 'true'].includes(next.ariaDisabled)) {
+      console.warn('⚠️ Giorgio Armani listing pagination has an unknown Next Page state.');
+      return null;
+    }
+    if (next.ariaDisabled === 'true' || next.disabledClass) {
+      return {
+        listings: [...byReqId.values()],
+        pages: pageNum,
+        terminalNextPage: { controlCount: nextControlCount, ...next },
+      };
     }
     if (pageNum === MAX_LISTING_PAGES) break;
     await page.locator(nextSelector).click({ timeout: BROWSER_TIMEOUT_MS });
@@ -286,7 +300,12 @@ async function discoverSwissJobs(summaryCounts) {
   console.log('🔍 Rendering SuccessFactors listing with headless browser...');
   try {
     return await withBrowser(async (page) => {
-      const { listings, pages, terminalVerified } = await discoverAllListings(page);
+      const listing = await discoverAllListings(page);
+      if (!listing) {
+        summaryCounts.abortKind = 'source-extraction-failed';
+        return null;
+      }
+      const { listings, pages, terminalNextPage } = listing;
       console.log(`📋 Discovered ${listings.length} total jobs across all pages.`);
       summaryCounts.discovered = listings.length;
       if (listings.length === 0) {
@@ -300,9 +319,9 @@ async function discoverSwissJobs(summaryCounts) {
       console.log(`🇨🇭 ${swiss.length}/${listings.length} jobs match Swiss locations.`);
       summaryCounts.parsed = swiss.length;
       if (swiss.length === 0) {
-        if (!terminalVerified || listings.some((row) => !row.countryVerified)) {
+        if (listings.some((row) => !row.countryVerified)) {
           summaryCounts.abortKind = 'source-extraction-failed';
-          console.warn('⚠️ Giorgio Armani zero is unverified: pagination or country evidence is missing.');
+          console.warn('⚠️ Giorgio Armani zero is unverified: country evidence is missing.');
           return null;
         }
         summaryCounts.lastFetchOutcome = 'filtered_empty';
@@ -311,7 +330,7 @@ async function discoverSwissJobs(summaryCounts) {
           listingUrl: CAREERS_URL,
           pages,
           foreignListings: listings.length,
-          terminal: 'next-page-disabled',
+          terminalNextPage,
         };
         return [];
       }
