@@ -31,10 +31,11 @@ function getMatcher() {
   try {
     const read = (name) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, name), 'utf8'));
     const cantonSlugFile = read('canton-url-slugs.json');
-    ({ isJobBoardPartTimeLandingPath } = createJobPartTimeLandingMatcher(cantonSlugFile));
+    const municipalitiesFile = read('canton-municipalities.json');
+    ({ isJobBoardPartTimeLandingPath } = createJobPartTimeLandingMatcher(cantonSlugFile, municipalitiesFile));
     matcher = createJobBoardDetailPathMatcher({
       cantonSlugFile,
-      municipalitiesFile: read('canton-municipalities.json'),
+      municipalitiesFile,
     });
   } catch (error) {
     if (error?.code !== 'ENOENT') throw error;

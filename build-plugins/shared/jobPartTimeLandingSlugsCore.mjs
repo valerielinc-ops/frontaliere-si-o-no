@@ -15,12 +15,13 @@ export const LEGACY_JOB_PART_TIME_LANDING_SLUGS = Object.freeze({
  * Bind the part-time landing contract to the canonical canton registry.
  * The sitemap adapter can load that registry lazily in sparse checkouts.
  * @param {any} cantonSlugFile
+ * @param {any} municipalitiesFile
  */
-export function createJobPartTimeLandingMatcher(cantonSlugFile) {
+export function createJobPartTimeLandingMatcher(cantonSlugFile, municipalitiesFile) {
   const { cantons } = cantonSlugFile;
   const { resolveCantonFromSection } = createCantonResolvers({
     cantonSlugFile,
-    municipalitiesFile: {},
+    municipalitiesFile,
   });
 
   /**
