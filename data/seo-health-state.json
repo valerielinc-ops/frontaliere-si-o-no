@@ -1,48 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-08T15:35:29.966Z",
-  "findings": {
-    "sitemap-noindex|https://frontaliereticino.ch/cerca-lavoro-berna/mansioni-richieste-hirslanden-klinik-search-a0f5e9/": {
-      "code": "sitemap-noindex",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-berna/mansioni-richieste-hirslanden-klinik-search-a0f5e9/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-08T15:35:29.966Z",
-      "lastSeenAt": "2026-12-08T15:35:29.966Z",
-      "detail": null
-    },
-    "jobposting-missing|https://frontaliereticino.ch/cerca-lavoro-berna/mansioni-richieste-hirslanden-klinik-search-a0f5e9/": {
-      "code": "jobposting-missing",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-berna/mansioni-richieste-hirslanden-klinik-search-a0f5e9/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-08T15:35:29.966Z",
-      "lastSeenAt": "2026-12-08T15:35:29.966Z",
-      "detail": null
-    },
-    "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-schwyz/energy/": {
-      "code": "jobposting-missing",
-      "url": "https://frontaliereticino.ch/en/find-jobs-schwyz/energy/",
-      "consecutiveRuns": 4,
-      "firstSeenAt": "2026-12-05T13:27:06.006Z",
-      "lastSeenAt": "2026-12-08T15:35:29.966Z",
-      "detail": null
-    },
-    "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/": {
-      "code": "jobposting-missing",
-      "url": "https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/",
-      "consecutiveRuns": 4,
-      "firstSeenAt": "2026-12-05T13:27:06.006Z",
-      "lastSeenAt": "2026-12-08T15:35:29.966Z",
-      "detail": null
-    },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch:8443/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch:8443/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-08T15:35:29.966Z",
-      "lastSeenAt": "2026-12-08T15:35:29.966Z",
-      "detail": "edge=503 count=1 live=503 surface=other"
-    }
-  },
-  "cleanRuns": 0,
-  "lastActionable": true
+  "lastRunAt": "2026-12-09T18:00:14.808Z",
+  "findings": {},
+  "cleanRuns": 1,
+  "lastActionable": false
 }
