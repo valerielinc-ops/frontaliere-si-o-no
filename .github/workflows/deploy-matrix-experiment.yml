@@ -678,16 +678,6 @@ jobs:
           restore-keys: |
             bench-${{ inputs.chain }}-${{ matrix.variant }}-${{ matrix.locale }}-
 
-      - name: Restore previous incremental manifest
-        if: inputs.chain == '' || steps.bench-incremental-manifest-cache.outputs.cache-matched-key == ''
-        id: incremental-manifest-cache
-        uses: actions/cache/restore@v6
-        with:
-          path: .cache/incremental-manifest
-          key: incremental-manifest-${{ matrix.locale }}-${{ github.run_id }}
-          restore-keys: |
-            incremental-manifest-${{ matrix.locale }}-
-
       # Share the production cache-key fingerprint so a changed renderer does
       # not download stale benchmark or production HTML packs.
       - name: Fingerprint jobs SEO renderer for HTML cache
@@ -695,6 +685,29 @@ jobs:
         id: jobs-seo-html-fingerprint
         shell: bash
         run: node scripts/ci/jobs-seo-html-cache-fingerprint.mjs >> "$GITHUB_OUTPUT"
+
+      - name: Restore production jobs SEO cache pair
+        if: env.JOBS_SEO_REUSE == '1' && steps.bench-incremental-manifest-cache.outputs.cache-matched-key == ''
+        id: production-jobs-seo-pair
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            .cache/incremental-html
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+          key: jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}-complete
+          restore-keys: |
+            jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-
+
+      - name: Restore previous incremental manifest
+        if: steps.bench-incremental-manifest-cache.outputs.cache-matched-key == '' && steps.production-jobs-seo-pair.outputs.cache-matched-key == ''
+        id: incremental-manifest-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/incremental-manifest
+          key: incremental-manifest-${{ matrix.locale }}-${{ github.run_id }}
+          restore-keys: |
+            incremental-manifest-${{ matrix.locale }}-
 
       - name: Hash restored incremental manifest
         if: env.JOBS_SEO_REUSE == '1'
@@ -706,7 +719,7 @@ jobs:
           locale: ${{ matrix.locale }}
 
       - name: Restore chained jobs SEO HTML cache
-        if: env.JOBS_SEO_REUSE == '1' && inputs.chain != '' && steps.previous-manifest-key.outputs.digest != ''
+        if: env.JOBS_SEO_REUSE == '1' && inputs.chain != '' && steps.previous-manifest-key.outputs.digest != '' && steps.production-jobs-seo-pair.outputs.cache-matched-key == ''
         id: bench-jobs-seo-html-cache
         uses: actions/cache/restore@v6
         with:
@@ -716,7 +729,7 @@ jobs:
           key: bench-${{ inputs.chain }}-${{ matrix.variant }}-${{ matrix.locale }}-${{ steps.previous-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
 
       - name: Restore previous jobs SEO HTML cache
-        if: env.JOBS_SEO_REUSE == '1' && steps.previous-manifest-key.outputs.digest != '' && (inputs.chain == '' || steps.bench-jobs-seo-html-cache.outputs.cache-matched-key == '')
+        if: env.JOBS_SEO_REUSE == '1' && steps.previous-manifest-key.outputs.digest != '' && steps.production-jobs-seo-pair.outputs.cache-matched-key == '' && (inputs.chain == '' || steps.bench-jobs-seo-html-cache.outputs.cache-matched-key == '')
         id: jobs-seo-html-cache
         uses: actions/cache/restore@v6
         with:
@@ -732,6 +745,7 @@ jobs:
           BENCH_MANIFEST_KEY: ${{ steps.bench-incremental-manifest-cache.outputs.cache-matched-key }}
           PROD_MANIFEST_KEY: ${{ steps.incremental-manifest-cache.outputs.cache-matched-key }}
           BENCH_HTML_KEY: ${{ steps.bench-jobs-seo-html-cache.outputs.cache-matched-key }}
+          PROD_PAIR_KEY: ${{ steps.production-jobs-seo-pair.outputs.cache-matched-key }}
           PROD_HTML_KEY: ${{ steps.jobs-seo-html-cache.outputs.cache-matched-key }}
         shell: bash
         run: |
@@ -747,6 +761,7 @@ jobs:
             echo "| bench incremental manifest | \`$(key_or_none "$BENCH_MANIFEST_KEY")\` |"
             echo "| production incremental manifest fallback | \`$(key_or_none "$PROD_MANIFEST_KEY")\` |"
             echo "| bench jobs SEO HTML | \`$(key_or_none "$BENCH_HTML_KEY")\` |"
+            echo "| production jobs SEO cache pair | \`$(key_or_none "$PROD_PAIR_KEY")\` |"
             echo "| production jobs SEO HTML fallback | \`$(key_or_none "$PROD_HTML_KEY")\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
