@@ -5,6 +5,7 @@ import {
   SECTION_LEGACY_TI,
   TI_LEGACY_CITY_HUB_SLUGS,
 } from '../../build-plugins/shared/cantonResolvers.mjs';
+import { createJobPartTimeLandingMatcher } from '../../build-plugins/shared/jobPartTimeLandingSlugsCore.mjs';
 import { isJobBoardSectorHubPath } from '../../build-plugins/shared/jobSectorSlugs.mjs';
 import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import {
@@ -17,6 +18,7 @@ export { JOB_BOARD_DETAIL_PATH_RE, parseJobBoardDetailPath };
 
 const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data');
 let matcher;
+let isJobBoardPartTimeLandingPath;
 
 /**
  * Sparse-checkout adapter for tools that need the route helper without the
@@ -28,8 +30,10 @@ function getMatcher() {
   if (matcher !== undefined) return matcher;
   try {
     const read = (name) => JSON.parse(fs.readFileSync(path.join(DATA_DIR, name), 'utf8'));
+    const cantonSlugFile = read('canton-url-slugs.json');
+    ({ isJobBoardPartTimeLandingPath } = createJobPartTimeLandingMatcher(cantonSlugFile));
     matcher = createJobBoardDetailPathMatcher({
-      cantonSlugFile: read('canton-url-slugs.json'),
+      cantonSlugFile,
       municipalitiesFile: read('canton-municipalities.json'),
     });
   } catch (error) {
@@ -98,6 +102,8 @@ export function isJobBoardSitemapDetailPath(input) {
   if (!isJobBoardDetailPath(input)) return false;
   if (JOB_BOARD_COMPANY_HUB_PATH_RX.test(input)) return false;
   if (isJobBoardSectorHubPath(input)) return false;
+  // Stale-route cleanup must have the registry before it can exclude editorial landings.
+  if (!isJobBoardPartTimeLandingPath || isJobBoardPartTimeLandingPath(input)) return false;
   const slug = String(input).split('/').filter(Boolean).at(-1)?.toLowerCase() || '';
   return (
     !NON_DETAIL_EXACT_SLUGS.has(slug) &&
