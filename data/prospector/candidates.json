@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-09T21:15:49.998Z",
+  "updatedAt": "2026-12-09T21:16:22.923Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -1181349,12 +1181349,12 @@
     },
     "p3b@bern": {
       "key": "p3b@bern",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T18:28:15.648Z",
-      "updatedAt": "2026-12-09T20:53:37.064Z",
+      "updatedAt": "2026-12-09T21:16:22.866Z",
       "name": "p3b ag",
       "city": "Bern",
       "zip": "3004",
@@ -1181841,7 +1181841,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21489",
+      "promotionBranch": "prospector/promote-2026-12-09"
     },
     "p3b@lohn-ammannsegg": {
       "key": "p3b@lohn-ammannsegg",
