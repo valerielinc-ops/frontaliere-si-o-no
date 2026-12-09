@@ -9527,10 +9527,12 @@ function isLiveItalianMaster(job, slug) {
 /**
  * Would `cleanPreviousSlugsPerLocale()` drop this previous slug from `job`?
  *
- * A locale-attributed entry is dropped when it equals that locale's active
- * slug, or when the Italian bucket equals the master slug; an unattributed
- * (flat-only) entry is dropped when it equals the master slug or any active
- * locale slug. Writers that carry bridges forward must ask this before adding
+ * A locale-attributed entry is redundant when it equals that locale's
+ * effective active slug, including the master fallback for a live listing.
+ * The master can also already be served under the Italian prefix. A flat
+ * candidate can overlap any active locale and is handled separately by the
+ * cleaner, which preserves its non-overlapping routes. Writers that carry
+ * bridges forward must ask this before adding
  * one: a bridge the cleaner removes on the next pass can never be persisted,
  * so treating it as missing makes the writer non-idempotent (translate-pending
  * run 37723588903: 1065 such bridges kept the scatter parity gate red).
@@ -9543,13 +9545,18 @@ function isLiveItalianMaster(job, slug) {
 export function isSelfCanonicalPreviousSlug(job, locale, slug) {
   const norm = normalizeSpace(String(slug || ''));
   if (!norm || !job || typeof job !== 'object') return false;
-  // The master slug is always the Italian route, but it can also have been
-  // the active route in another locale before that locale was translated.
-  // A locale-aware bridge under en/de/fr must survive that transition.
-  if ((locale === null || locale === 'it') && isLiveItalianMaster(job, norm)) return true;
   const active = job.slugByLocale && typeof job.slugByLocale === 'object' ? job.slugByLocale : {};
-  if (locale) return norm === normalizeSpace(active[locale] || '');
-  return Object.values(active).some((value) => value && norm === normalizeSpace(String(value)));
+  if (locale === null) {
+    return isLiveItalianMaster(job, norm)
+      || Object.values(active).some((value) => value && norm === normalizeSpace(String(value)));
+  }
+  if (!LOCALES.includes(locale)) return false;
+  const activeLocale = normalizeSpace(active[locale] || '');
+  if (activeLocale === norm) return true;
+  // Live job pages use the master when a locale has no explicit slug. The
+  // expired archive has no equivalent fallback outside Italian.
+  return (locale === 'it' || (!activeLocale && !job.expiredAt))
+    && isLiveItalianMaster(job, norm);
 }
 
 /**
@@ -9573,10 +9580,10 @@ function materializeFlatOnlyRoute(job, slug) {
 
 /**
  * Per-locale safety net: for each locale, strip previousSlugsByLocale entries
- * that match ONLY that same locale's active slug. Cross-locale matches are
+ * that match that locale's effective active slug. Cross-locale matches are
  * preserved (e.g. old FR slug that matches current DE slug → keep for FR bridge).
- * The master slug is removed from the Italian bucket, but kept in en/de/fr
- * when it is the old active route for that locale. Also cleans legacy flat
+ * A master fallback becomes a historical en/de/fr route when that locale
+ * gets its own slug. Also cleans legacy flat
  * previousSlugs by removing entries that match the master slug or any locale
  * slug that has no locale-aware bucket.
  *
@@ -9607,26 +9614,13 @@ export function cleanPreviousSlugsPerLocale(job) {
       const activeSlug = normalizeSpace((job.slugByLocale || {})[locale] || '');
       const cleaned = arr.filter(s => {
         const norm = normalizeSpace(String(s));
-        // Remove if matches THIS locale's active slug (self-redirect)
-        if (norm === activeSlug) {
-          recordSlugMutation({
-            jobId: job.id, locale, slug: norm, action: 'drop',
-            source: 'dedicated-crawler-common.cleanPreviousSlugsPerLocale',
-            reason: 'matches-active-locale',
-          });
-          return false;
-        }
-        // The master slug is a live Italian route. For another locale it can
-        // still be the old active route whose bridge must be retained.
-        if (locale === 'it' && isLiveItalianMaster(job, norm)) {
-          recordSlugMutation({
-            jobId: job.id, locale, slug: norm, action: 'drop',
-            source: 'dedicated-crawler-common.cleanPreviousSlugsPerLocale',
-            reason: 'matches-master',
-          });
-          return false;
-        }
-        return true;
+        if (!isSelfCanonicalPreviousSlug(job, locale, norm)) return true;
+        recordSlugMutation({
+          jobId: job.id, locale, slug: norm, action: 'drop',
+          source: 'dedicated-crawler-common.cleanPreviousSlugsPerLocale',
+          reason: norm === activeSlug ? 'matches-active-locale' : 'matches-master',
+        });
+        return false;
       });
       if (cleaned.length === 0) {
         delete job.previousSlugsByLocale[locale];
