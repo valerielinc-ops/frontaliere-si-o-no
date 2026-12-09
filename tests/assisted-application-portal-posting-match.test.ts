@@ -719,6 +719,7 @@ describe('PinpointHQ New Application title and route binding', () => {
           <a href="/jobs">JOBS FINDEN</a>
           <a href="/jobs/categories">BERUFSGRUPPE</a>
           <a href="/cookies">COOKIES SETTINGS</a>
+          <a href="/siemens">Siemens</a>
         </nav></header>
         <main>
           <h1>Adecco Human Resources AG - Logistiker/in 100%</h1>
@@ -728,7 +729,7 @@ describe('PinpointHQ New Application title and route binding', () => {
     const formControlLabels = snapshot.chromeControlLabels || [];
     expect(snapshot.links.some((link) => link.text === 'JOBS FINDEN')).toBe(false);
     expect(snapshot.buttons.some((button) => button.text === 'JOBS FINDEN')).toBe(false);
-    expect(formControlLabels).toEqual(expect.arrayContaining(['JOBS FINDEN', 'BERUFSGRUPPE', 'COOKIES SETTINGS']));
+    expect(formControlLabels).toEqual(expect.arrayContaining(['JOBS FINDEN', 'BERUFSGRUPPE', 'COOKIES SETTINGS', 'Siemens']));
     const formText = [
       snapshot.title,
       snapshot.text,
@@ -752,8 +753,8 @@ describe('PinpointHQ New Application title and route binding', () => {
       <body>
         <header><nav><a href="/siemens">Siemens</a></nav></header>
         <main>
-          <h1>Adecco Human Resources AG - Logistiker/in 100%</h1>
           <p>Siemens AG</p>
+          <h1>Adecco Human Resources AG - Logistiker/in 100%</h1>
           <form><label>Vorname<input name="given-name"></label><label>Nachname<input name="family-name"></label></form>
         </main>
       </body></html>`, url);

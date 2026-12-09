@@ -7110,30 +7110,28 @@ function withoutNonIdentityControlLabels(text, controlLabels, job = {}) {
   const removableLabelWords = new Set(removableLabels
     .flatMap((label) => normalizeWords(label).split(' ')).filter(Boolean));
   const orderedLabels = removableLabels.sort((left, right) => right.length - left.length);
+  const escapeRegex = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const legalFormAlternation = [...LEGAL_FORM_TOKENS]
+    .sort((left, right) => right.length - left.length)
+    .map(escapeRegex)
+    .join('|');
+  const legalFormBeforePattern = new RegExp(`(?:^|[\\s\\p{P}\\p{S}])(?:${legalFormAlternation})[\\s\\p{P}\\p{S}]*$`, 'iu');
+  const legalFormAfterPattern = new RegExp(`^[\\s\\p{P}\\p{S}]*(?:${legalFormAlternation})(?=$|[\\s\\p{P}\\p{S}])`, 'iu');
   const result = String(text || '').split(/\r?\n/u).map((originalLine) => {
     let filteredLine = originalLine;
     for (const label of orderedLabels) {
       const words = label.split(/\s+/u).filter(Boolean);
       if (!words.length) continue;
-      const escape = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${words.map(escape).join('[\\s\\p{P}\\p{S}]+')}(?![\\p{L}\\p{N}])`, 'giu');
+      const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${words.map(escapeRegex).join('[\\s\\p{P}\\p{S}]+')}(?![\\p{L}\\p{N}])`, 'giu');
       filteredLine = filteredLine.replace(pattern, (match, offset, source) => {
-        // A label can also share its text with a real employer identity in
-        // the page body («Siemens» navigation beside «Siemens AG»). Inspect
-        // the matched span's local context before removing it so the body
-        // occurrence keeps the legal form that makes it positive evidence.
-        const context = source.slice(Math.max(0, offset - 96), Math.min(source.length, offset + match.length + 96));
-        const contextWithoutOurIdentity = context.replace(/[\p{L}\p{N}]+/gu, (word) =>
-          ownWords.has(normalizeWords(word)) ? ' ' : word);
-        const localEvidence = {};
-        const localConflict = namesAnotherEmployer(contextWithoutOurIdentity, job, { evidence: localEvidence });
-        const entityWords = normalizeWords(localEvidence.entity || '').split(' ').filter(Boolean);
-        const overlapsIdentityEvidence = [...normalizeWords(label).split(' ').filter(Boolean)]
-          .some((word) => entityWords.includes(word));
-        const independentlyIdentifiesEmployer = localConflict
-          && localEvidence.reason !== 'name_next_to_ours'
-          && overlapsIdentityEvidence;
-        return independentlyIdentifiesEmployer ? match : ' ';
+        // A chrome label may repeat the first word of a real legal identity.
+        // Protect only this occurrence when its adjacent source span contains
+        // the legal form («Siemens» in the header is removed, «Siemens AG» in
+        // the body remains); never infer that from a reconstructed text line.
+        const before = collapseDottedLegalForms(source.slice(Math.max(0, offset - 48), offset));
+        const after = collapseDottedLegalForms(source.slice(offset + match.length, offset + match.length + 48));
+        const adjacentLegalForm = legalFormBeforePattern.test(before) || legalFormAfterPattern.test(after);
+        return adjacentLegalForm ? match : ' ';
       });
     }
 
