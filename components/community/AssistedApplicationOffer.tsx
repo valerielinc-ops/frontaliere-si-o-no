@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
@@ -74,6 +74,7 @@ export default function AssistedApplicationOffer({
   trigger,
   externalLabel,
 }: AssistedApplicationOfferProps) {
+  const viewedOfferJobsRef = useRef(new Set<string>());
   const { t } = useTranslation();
   const [locale] = useLocale();
   const priceDisclosure = useAssistedApplicationPriceDisclosure();
@@ -119,6 +120,8 @@ export default function AssistedApplicationOffer({
   const conciergeHref = getApplicationConciergePath(locale);
 
   useEffect(() => {
+    if (viewedOfferJobsRef.current.has(jobId)) return;
+    viewedOfferJobsRef.current.add(jobId);
     trackAssistedApplicationEvent('assisted_application_offer_viewed', {
       variant,
       copy_variant: copyVariant,

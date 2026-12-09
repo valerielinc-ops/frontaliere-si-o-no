@@ -2,12 +2,23 @@ import { useEffect, useState } from 'react';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/functions/src/assistedApplicationConstants.js';
 
 interface AssistedApplicationPriceDisclosure {
+  evidenceId: string;
   referencePriceEurCents: number;
   sourceUrl: string;
   expiresAt: string;
 }
 
-// Populate only once the owner has documented the actual reference price and promotion deadline.
+interface VerifiedPriceEvidence {
+  referencePriceEurCents: number;
+  sourceUrl: string;
+}
+
+// An offer can be enabled only through a curated record binding the exact
+// historical price to the document that proves it. Keep this empty until the
+// owner supplies verifiable evidence; HTTPS syntax alone is not proof.
+const approvedPriceEvidence: ReadonlyMap<string, VerifiedPriceEvidence> = new Map<string, VerifiedPriceEvidence>();
+
+// Populate only after adding the matching source and price to the evidence registry above.
 const approvedOffer: { readonly priceDisclosure: AssistedApplicationPriceDisclosure | null } = {
   priceDisclosure: null,
 };
@@ -21,8 +32,22 @@ export function isTruthfulAssistedApplicationPriceDisclosure(
     || disclosure.referencePriceEurCents <= ASSISTED_APPLICATION_PRICE_EUR_CENTS
   ) return false;
 
+  const evidence = approvedPriceEvidence.get(disclosure.evidenceId);
+  if (
+    !evidence
+    || evidence.referencePriceEurCents !== disclosure.referencePriceEurCents
+    || evidence.sourceUrl !== disclosure.sourceUrl
+  ) return false;
+
   try {
-    if (new URL(disclosure.sourceUrl).protocol !== 'https:') return false;
+    const source = new URL(disclosure.sourceUrl);
+    if (
+      source.protocol !== 'https:'
+      || !source.hostname
+      || source.username
+      || source.password
+      || source.href !== disclosure.sourceUrl
+    ) return false;
   } catch {
     return false;
   }
