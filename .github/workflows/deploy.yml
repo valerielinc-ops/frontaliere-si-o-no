@@ -953,7 +953,7 @@ jobs:
           MANIFEST_MATCHED_KEY: ${{ steps.incremental-manifest-cache.outputs.cache-matched-key }}
           # L'annotazione ha senso solo dove il riuso è atteso: su `main` una
           # run precedente esiste quasi sempre, quindi «niente manifest» è o il
-          # primo giro dopo l'abilitazione o uno SFRATTO dal tetto di 10 GiB.
+          # primo giro dopo l'abilitazione o una cache rimossa dal pool.
           # Su un ref di esperimento/dispatch il miss è la norma e un warning
           # sarebbe solo rumore.
           MANIFEST_ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
@@ -974,7 +974,7 @@ jobs:
             # non lasciava NESSUN segnale visibile fuori dal log dello step.
             if [ "${MANIFEST_ON_MAIN}" = "true" ]; then
               if [ -z "${MANIFEST_MATCHED_KEY}" ]; then
-                echo "::warning title=Incremental manifest assente (${MANIFEST_LOCALE})::Nessuna cache per il prefisso '${MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure SFRATTO dal tetto di 10 GiB del pool cache Actions. Questo leg ricostruisce tutto senza riuso incrementale (INCREMENTAL_MANIFEST e JOBS_SEO_REUSE non hanno nulla da riusare)."
+                echo "::warning title=Incremental manifest assente (${MANIFEST_LOCALE})::Nessuna cache per il prefisso '${MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure cache rimossa dal pool Actions. Questo leg ricostruisce tutto senza riuso incrementale (INCREMENTAL_MANIFEST e JOBS_SEO_REUSE non hanno nulla da riusare)."
               else
                 echo "::warning title=Incremental manifest incompleto (${MANIFEST_LOCALE})::Cache '${MANIFEST_MATCHED_KEY}' ripristinata (prefisso cercato '${MANIFEST_RESTORE_KEY}') ma senza ${MANIFEST_LOCALE}.jsonl: lo snapshot esiste e non contiene questo locale. Questo leg ricostruisce tutto senza riuso incrementale."
               fi
@@ -998,8 +998,7 @@ jobs:
         shell: bash
         # Stesso difetto di osservabilita' del manifest incrementale qui sopra,
         # stesso file, stessa cache evictabile: anche questo manifest vive nel
-        # pool da 10 GiB e sparisce per sfratto senza lasciare un segnale fuori
-        # dal log dello step. Il rimedio e' lo stesso, non una variante.
+        # pool Actions e puo' sparire senza un segnale fuori dal log dello step.
         env:
           CONTENT_MANIFEST_RESTORE_KEY: deploy-content-manifest-
           CONTENT_MANIFEST_ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
@@ -1012,7 +1011,7 @@ jobs:
             echo "[file-delta] no previous manifest (first run after enabling / cache miss)"
             echo "[file-delta] restore-key=${CONTENT_MANIFEST_RESTORE_KEY}"
             if [ "${CONTENT_MANIFEST_ON_MAIN}" = "true" ]; then
-              echo "::warning title=Content manifest assente (it)::Nessuna cache per il prefisso '${CONTENT_MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure SFRATTO dal tetto di 10 GiB del pool cache Actions. deploy-file-delta non puo' diffare le modifiche HTML in place su questo giro."
+              echo "::warning title=Content manifest assente (it)::Nessuna cache per il prefisso '${CONTENT_MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure cache rimossa dal pool Actions. deploy-file-delta non puo' diffare le modifiche HTML in place su questo giro."
             fi
           fi
 
@@ -2151,6 +2150,7 @@ jobs:
       # the key just saved is really present on this ref, only touches this ref
       # and this locale's prefix, and never fails the build.
       - name: Prune superseded jobs SEO HTML caches of this locale
+        id: jobs-seo-html-prune
         if: >-
           ${{ always() && env.JOBS_SEO_REUSE == '1' &&
               (steps.jobs-seo-html-save.outcome == 'success' ||
@@ -3172,8 +3172,8 @@ jobs:
       # Telemetry only. It sits just BEFORE the incremental-manifest save, which must
       # stay the final step of the job (tests/deploy-workflow.test.ts), so the figure
       # excludes this leg's own new manifest entry (a few MB).
-      # The 10 GiB pool evicts the least recently used entry, and on 2026-11-14
-      # (9.73 GB in 93 entries) that regularly removed `incremental-manifest-*`,
+      # The pool evicts least recently used entries. On 2026-11-14, the
+      # 10 GiB limit regularly removed `incremental-manifest-*`,
       # `og-jobs-*` and `deploy-content-manifest-*` before the next build. Without
       # a per-build measurement the eviction is only visible as a warning on the
       # leg that already lost its cache. This writes the occupancy per key family
@@ -3191,6 +3191,12 @@ jobs:
             --jq '[.active_caches_size_in_bytes, .active_caches_count] | @tsv')" || exit 0
           used_bytes="${usage%%$'\t'*}"; count="${usage##*$'\t'}"
           used_gib="$(awk -v b="$used_bytes" 'BEGIN { printf "%.2f", b / 1073741824 }')"
+          cache_limit_gib="$(gh api "repos/${GITHUB_REPOSITORY}/actions/cache/storage-limit" \
+            --jq '.max_cache_size_gb')" || cache_limit_gib=""
+          limit_label="limit unavailable"
+          if [[ "$cache_limit_gib" =~ ^[1-9][0-9]*$ ]]; then
+            limit_label="${cache_limit_gib} GiB limit"
+          fi
           table="$(gh api --paginate --slurp -X GET "repos/${GITHUB_REPOSITORY}/actions/caches" -f per_page=100 \
             | jq -r '[.[].actions_caches[]]
                 | map({family: (.key | sub("-([0-9a-f]{7,}|[0-9]+)(-.*)?$"; "")),
@@ -3202,7 +3208,7 @@ jobs:
                 | "| `\(.family)` | \(.scope) | \(.n) | \(.mib) |"')" || table=""
           {
             echo "### Actions cache pool after build-locale (${{ matrix.locale }})"
-            echo "${used_gib} GiB of 10 GiB used in ${count} entries."
+            echo "${used_gib} GiB used in ${count} entries (${limit_label})."
             if [ -n "$table" ]; then
               echo
               echo "| key family | scope | entries | MiB |"
@@ -3210,17 +3216,21 @@ jobs:
               echo "$table"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-          if awk -v b="$used_bytes" 'BEGIN { exit !(b / 1073741824 >= 9.0) }'; then
-            echo "::warning title=Cache pool near the 10 GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: least recently used entries (incremental-manifest-*, og-jobs-*) are about to be evicted."
+          if [[ "$cache_limit_gib" =~ ^[1-9][0-9]*$ ]] &&
+              awk -v b="$used_bytes" -v limit="$cache_limit_gib" 'BEGIN { exit !(b / 1073741824 >= 0.9 * limit) }'; then
+            echo "::warning title=Cache pool near the ${cache_limit_gib} GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: new entries may evict least recently used caches."
           fi
 
       # Save the current shadow snapshot only after the report and history row:
       # the run-specific key is unique, while restore-keys above picks the
-      # newest prior snapshot on the next run for this locale. Keep this as the
-      # final step in the job: provenance has already captured every
-      # publish-critical outcome, while this cache is only a later-run hint.
+      # newest prior snapshot on the next run for this locale. With HTML reuse
+      # enabled, publish the manifest only if its exact HTML cache is listed:
+      # a manifest from a failed render/saving run can shadow a usable pair.
+      # Keep this as the final step after the publish provenance is captured.
       - name: Save incremental manifest cache
-        if: always() && steps.current-manifest-key.outputs.present == 'true'
+        if: >-
+          ${{ always() && steps.current-manifest-key.outputs.present == 'true' &&
+              (env.JOBS_SEO_REUSE != '1' || steps.jobs-seo-html-prune.outputs.keep_present == 'true') }}
         uses: actions/cache/save@v6
         with:
           path: .cache/incremental-manifest

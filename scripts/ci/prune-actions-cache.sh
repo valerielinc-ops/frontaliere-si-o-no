@@ -61,6 +61,11 @@ if [ "$found_keep" -ne 1 ]; then
   exit 0
 fi
 
+# The HTML manifest publisher uses this to avoid pairing with a missing save.
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'keep_present=true\n' >> "$GITHUB_OUTPUT" || exit 0
+fi
+
 deleted=0; freed=0
 while IFS=$'\t' read -r id key size; do
   [ -n "${id:-}" ] || continue
