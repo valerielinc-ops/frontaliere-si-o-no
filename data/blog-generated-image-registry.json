@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "cdnPrefix": "/images/blog/",
-  "assetCount": 1346,
-  "generatedAt": "2026-12-08T22:53:54.395Z",
+  "assetCount": 1348,
+  "generatedAt": "2026-12-09T02:48:41.896Z",
   "assets": [
     {
       "schema": 1,
@@ -57640,6 +57640,92 @@
         "is_photograph": false,
         "is_topic_relevant": true,
         "notes": "Generic administrative building scene relevant to permits and public services; no readable signage, people, logos, or other forbidden elements."
+      }
+    },
+    {
+      "schema": 1,
+      "assetId": "article-eventi-vaud-economie-locali",
+      "kind": "generated",
+      "provider": "openai-codex",
+      "model": "gpt-image-2",
+      "executorModel": "gpt-6-luna",
+      "promptVersion": "frontaliereticino.generated-image-policy.v1",
+      "promptHash": "bf56370c6030bcd629ab36e3395f83d47e39413ee4e27aeacc8efb7460cf814b",
+      "license": "generated-provider",
+      "licenseUrl": "https://openai.com/policies/terms-of-use/",
+      "credit": "frontaliereticino.ch",
+      "sha256": "3c6e2c7bd54ab39af96844e6101544fdcafb07d300aaf331a58b3ea32aca932a",
+      "bytes": 163524,
+      "width": 1200,
+      "height": 675,
+      "format": "webp",
+      "generatedAt": "2026-12-08T23:37:03.362Z",
+      "verifiedAt": "2026-12-08T23:37:11.958Z",
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "scope": "article-hero",
+      "imageUrl": "/images/blog/article-eventi-vaud-economie-locali.webp",
+      "area": "Swiss border region",
+      "season": "all seasons",
+      "variant": "article hero",
+      "vision": {
+        "ok": true,
+        "contains_text": false,
+        "contains_logo": false,
+        "contains_recognizable_face": false,
+        "contains_recognizable_foreground_person": false,
+        "looks_like_specific_real_event": false,
+        "is_photograph": false,
+        "is_topic_relevant": true,
+        "notes": "Generic photorealistic illustration of visitors arriving at an evening cultural event in a Swiss town; no readable text, logos, or identifiable people."
+      }
+    },
+    {
+      "schema": 1,
+      "assetId": "article-thun-aumenti-salari-personale",
+      "kind": "generated",
+      "provider": "openai-codex",
+      "model": "gpt-image-2",
+      "executorModel": "gpt-6-luna",
+      "promptVersion": "frontaliereticino.generated-image-policy.v1",
+      "promptHash": "64ea96ecdda3cdc73d9bd4d03d84d375c0d43eff0c2eb805168a756be5664af4",
+      "license": "generated-provider",
+      "licenseUrl": "https://openai.com/policies/terms-of-use/",
+      "credit": "frontaliereticino.ch",
+      "sha256": "850e92abc6310640d58ec98b0f5b2fb85a507e0c3c23d7573d0c2f56055ce4a7",
+      "bytes": 181446,
+      "width": 1200,
+      "height": 675,
+      "format": "webp",
+      "generatedAt": "2026-12-09T00:19:42.733Z",
+      "verifiedAt": "2026-12-09T00:20:02.447Z",
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "scope": "article-hero",
+      "imageUrl": "/images/blog/article-thun-aumenti-salari-personale.webp",
+      "area": "Swiss border region",
+      "season": "all seasons",
+      "variant": "article hero",
+      "vision": {
+        "ok": true,
+        "contains_text": false,
+        "contains_logo": false,
+        "contains_recognizable_face": false,
+        "contains_recognizable_foreground_person": false,
+        "looks_like_specific_real_event": false,
+        "is_photograph": false,
+        "is_topic_relevant": true,
+        "notes": "Generic synthetic illustration of a municipal office with anonymous staff arriving."
       }
     }
   ],
