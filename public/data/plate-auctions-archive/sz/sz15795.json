@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sz-1587",
+      "id": "sz-1633",
       "sourceKey": "SZ",
-      "sourceRecordId": "1587",
+      "sourceRecordId": "1633",
       "canton": "Svitto",
       "platePrefix": "SZ",
       "plateNumber": "15795",
@@ -12,20 +12,20 @@
       "listingType": "auction",
       "vehicleType": "car",
       "auctionStatus": "closed",
-      "currentBidChf": 500,
+      "currentBidChf": 400,
       "startingPriceChf": 150,
       "bidCount": 9,
       "minimumIncrementChf": 10,
-      "endsAt": "2026-10-13T20:00:00.000Z",
-      "closedAt": "2026-10-13T20:00:00.000Z",
+      "endsAt": "2026-12-08T21:00:00.000Z",
+      "closedAt": "2026-12-08T21:00:00.000Z",
       "officialAuctionUrl": "https://cariegov.sz.ch/ecari-auction/ui/app/init",
-      "officialDetailUrl": "https://cariegov.sz.ch/ecari-auction/ui/app/details/app?id=1587",
-      "sourceFetchedAt": "2026-10-13T17:47:05.843Z",
-      "lastVerifiedAt": "2026-10-13T17:47:05.843Z",
-      "firstSeenAt": "2026-09-30T11:47:05.792Z",
-      "lastSeenAt": "2026-10-13T17:47:05.843Z",
+      "officialDetailUrl": "https://cariegov.sz.ch/ecari-auction/ui/app/details/app?id=1633",
+      "sourceFetchedAt": "2026-12-08T17:47:05.935Z",
+      "lastVerifiedAt": "2026-12-08T17:47:05.935Z",
+      "firstSeenAt": "2026-11-25T11:47:06.557Z",
+      "lastSeenAt": "2026-12-08T17:47:05.935Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "7ba2a404e633"
+      "rawSnapshotHash": "8dea08a7ef74"
     }
   ]
 }

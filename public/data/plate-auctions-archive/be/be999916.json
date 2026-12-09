@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231833",
+      "sourceKey": "BE",
+      "sourceRecordId": "231833",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "999916",
+      "normalizedPlate": "BE999916",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 490,
+      "bidCount": 1,
+      "endsAt": "2026-12-09T20:00:00.000Z",
+      "closedAt": "2026-12-09T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231833",
+      "sourceFetchedAt": "2026-12-09T03:49:24.528Z",
+      "lastVerifiedAt": "2026-12-09T03:49:24.528Z",
+      "firstSeenAt": "2026-12-03T07:17:18.922Z",
+      "lastSeenAt": "2026-12-09T03:49:24.528Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "704578604132"
+    }
+  ]
+}

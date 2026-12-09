@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43898",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43898",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "92192",
+      "normalizedPlate": "ZH92192",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 2020,
+      "bidCount": 79,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43898",
+      "sourceFetchedAt": "2026-12-09T03:51:02.214Z",
+      "lastVerifiedAt": "2026-12-09T03:51:02.214Z",
+      "firstSeenAt": "2026-12-03T07:18:33.790Z",
+      "lastSeenAt": "2026-12-09T03:51:02.214Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "d7348fcaab58"
+    }
+  ]
+}

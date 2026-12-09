@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "so-3432",
+      "sourceKey": "SO",
+      "sourceRecordId": "3432",
+      "canton": "Soletta",
+      "platePrefix": "SO",
+      "plateNumber": "12088",
+      "normalizedPlate": "SO12088",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 220,
+      "startingPriceChf": 200,
+      "bidCount": 2,
+      "minimumIncrementChf": 20,
+      "endsAt": "2026-12-09T16:00:00.000Z",
+      "closedAt": "2026-12-09T16:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.so.ch/ecari-auction/ui/app/init?locale=de_CH",
+      "officialDetailUrl": "https://eauktion.so.ch/ecari-auction/ui/app/details/app?id=3432&locale=de_CH",
+      "sourceFetchedAt": "2026-12-09T03:50:01.009Z",
+      "lastVerifiedAt": "2026-12-09T03:50:01.009Z",
+      "firstSeenAt": "2026-12-03T07:17:53.783Z",
+      "lastSeenAt": "2026-12-09T03:50:01.009Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "95865b063d46"
+    }
+  ]
+}

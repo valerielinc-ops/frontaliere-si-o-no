@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231837",
+      "sourceKey": "BE",
+      "sourceRecordId": "231837",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "127",
+      "normalizedPlate": "BE127",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 40000,
+      "bidCount": 65,
+      "endsAt": "2026-12-09T20:00:00.000Z",
+      "closedAt": "2026-12-09T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231837",
+      "sourceFetchedAt": "2026-12-09T03:49:24.528Z",
+      "lastVerifiedAt": "2026-12-09T03:49:24.528Z",
+      "firstSeenAt": "2026-12-03T07:17:18.922Z",
+      "lastSeenAt": "2026-12-09T03:49:24.528Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "8563fb8aca88"
+    }
+  ]
+}

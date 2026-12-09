@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109852",
+      "sourceKey": "TG",
+      "sourceRecordId": "109852",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "18864",
+      "normalizedPlate": "TG18864",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 610,
+      "bidCount": 2,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109852",
+      "sourceFetchedAt": "2026-12-09T03:50:29.672Z",
+      "lastVerifiedAt": "2026-12-09T03:50:29.672Z",
+      "firstSeenAt": "2026-11-25T08:32:10.287Z",
+      "lastSeenAt": "2026-12-09T03:50:29.672Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "41c481ad957b"
+    }
+  ]
+}
