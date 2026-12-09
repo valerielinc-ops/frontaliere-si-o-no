@@ -13138,9 +13138,9 @@
       "slug": "treuhander-in-bp-ipersonal-ag-st-gallen-sg",
       "slugByLocale": {
         "de": "treuhander-in-bp-ipersonal-ag-st-gallen-sg",
-        "it": "treuhander-in-bp-ipersonal-ag-st-gallen-sg",
-        "en": "treuhander-in-bp-ipersonal-ag-st-gallen-sg",
-        "fr": "treuhander-in-bp-ipersonal-ag-st-gallen-sg"
+        "it": "fiduciario-fiduciaria-bp-ipersonal-ag-st-gallen-sg",
+        "en": "fiduciary-specialist-bp-ipersonal-ag-st-gallen-sg",
+        "fr": "agent-fiduciaire-agente-fiduciaire-bf-ipersonal-ag-st-gallen-sg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13181,7 +13181,6 @@
       "postedDate": "2026-12-08",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/treuhaender-in-bp-50-100-st-gallen-i-2026-0114/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13199,16 +13198,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:59:05.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:59:05.803Z"
+      "firstSeenAt": "2026-12-08T21:59:05.803Z",
+      "previousSlugs": [
+        "treuhander-in-bp-ipersonal-ag-st-gallen-sg"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "treuhander-in-bp-ipersonal-ag-st-gallen-sg"
+        ],
+        "fr": [
+          "treuhander-in-bp-ipersonal-ag-st-gallen-sg"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-16f331a18a02",
       "slug": "sanitarinstallateur-in-cfc-ipersonal-ag-region-davos-platz-gr",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr",
-        "it": "sanitarinstallateur-in-cfc-ipersonal-ag-region-davos-platz-gr",
-        "en": "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr",
-        "fr": "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr"
+        "it": "installatore-installatrice-di-impianti-sanitari-efz-ipersonal-ag-region-davos-platz-gr",
+        "en": "plumbing-installer-efz-ipersonal-ag-region-davos-platz-gr",
+        "fr": "installateur-installatrice-sanitaire-cfc-ipersonal-ag-region-davos-platz-gr"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13248,7 +13258,6 @@
       "postedDate": "2026-12-08",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-davos-platz-i-2026-0116/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13271,6 +13280,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr"
+        ],
+        "en": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-efz-ipersonal-ag-region-davos-platz-gr"
         ]
       },
       "previousSlugs": [
@@ -13282,9 +13297,9 @@
       "slug": "luftungsanlagenbauer-in-cfc-ipersonal-ag-region-davos-platz-gr",
       "slugByLocale": {
         "de": "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr",
-        "it": "luftungsanlagenbauer-in-cfc-ipersonal-ag-region-davos-platz-gr",
-        "en": "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr",
-        "fr": "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr"
+        "it": "costruttore-costruttrice-di-impianti-di-ventilazione-efz-ipersonal-ag-region-davos-platz-gr",
+        "en": "ventilation-system-installer-efz-ipersonal-ag-region-davos-platz-gr",
+        "fr": "constructeur-constructrice-d-installations-de-ventilation-cfc-ipersonal-ag-region-davos-platz-gr"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13324,7 +13339,6 @@
       "postedDate": "2026-12-08",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/lueftungsanlagenbauer-in-efz-100-davos-platz-i-2026-0117/",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -13346,6 +13360,12 @@
       "firstSeenAt": "2026-12-08T21:59:05.200Z",
       "previousSlugsByLocale": {
         "it": [
+          "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr"
+        ],
+        "en": [
+          "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr"
+        ],
+        "fr": [
           "luftungsanlagenbauer-in-efz-ipersonal-ag-region-davos-platz-gr"
         ]
       },

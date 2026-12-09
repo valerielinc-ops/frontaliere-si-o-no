@@ -130,7 +130,7 @@
       "crawledAt": "2026-12-08T21:37:12.465Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
-      "retranslationAttempts": 68,
+      "retranslationAttempts": 69,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:37:12.465Z",
@@ -457,7 +457,10 @@
       "id": "alpiq-4973c3125be5",
       "slug": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
       "slugByLocale": {
-        "en": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
+        "en": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+        "it": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+        "de": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+        "fr": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -597,7 +600,10 @@
       "id": "alpiq-87ea11228d7f",
       "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
       "slugByLocale": {
-        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
+        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+        "it": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+        "de": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+        "fr": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -883,7 +889,6 @@
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
       "crawledAt": "2026-12-08T21:37:12.477Z",
-      "needsRetranslation": true,
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T21:37:12.477Z",
       "validThroughSource": "last-observed-window",
