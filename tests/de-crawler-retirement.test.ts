@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { upsertCandidate } from '../scripts/lib/prospector/candidate-store.mjs';
 
 const ROOT = process.cwd();
 const readJson = <T>(relativePath: string): T =>
@@ -54,18 +55,30 @@ describe('retired foreign MPI AGE source (#6822)', () => {
     const roster = readJson<{ primarySlices: Record<string, string> }>('scripts/ci/crawler-generation-roster.json');
     const health = readJson<{ crawlers: Record<string, unknown> }>('data/crawler-health.json');
     const candidates = readJson<{
-      candidates: Record<string, { status: string; country: string; reason?: string }>;
+      rejectedTombstones: Record<string, { rejectedAt: string; tenantCoordinates: Array<{ tenantHost: string }> }>;
     }>('data/prospector/candidates.json');
 
     expect(manifest.manifest.some(({ slug }) => slug === RETIRED_KEY)).toBe(false);
     expect(assignments.groups.flat()).not.toContain(RETIRED_KEY);
     expect(roster.primarySlices).not.toHaveProperty(RETIRED_KEY);
     expect(health.crawlers).not.toHaveProperty(RETIRED_KEY);
-    expect(candidates.candidates['de@umantis.com']).toMatchObject({
-      status: 'rejected',
-      country: 'DE',
-    });
-    expect(candidates.candidates['de@umantis.com'].reason).toContain('outside Swiss scope');
+    const key = 'de@umantis.com';
+    const tombstone = candidates.rejectedTombstones[key];
+    expect(tombstone).toMatchObject({ tenantCoordinates: [{ tenantHost: 'mpi-age.de.umantis.com' }] });
+    expect(Number.isNaN(Date.parse(tombstone.rejectedAt))).toBe(false);
+
+    // Exercise the persisted verdict in isolation, without mutating live data.
+    const store = { version: 1, updatedAt: null, candidates: {}, rejectedTombstones: { [key]: tombstone } };
+    expect(upsertCandidate(store, {
+      key, name: 'MPI AGE', platform: 'umantis.com', tenantHost: 'mpi-age.de.umantis.com',
+      careersUrl: 'https://mpi-age.de.umantis.com/',
+    }, 'tenant:umantis.com')).toEqual({ key, created: false });
+    expect(Object.keys(store.candidates)).toHaveLength(0);
+
+    expect(upsertCandidate(store, {
+      key, name: 'Other Employer', domain: 'other-employer.ch', platform: 'umantis.com',
+      tenantHost: 'other-employer.de.umantis.com', careersUrl: 'https://other-employer.de.umantis.com/',
+    }, 'tenant:umantis.com')).toEqual({ key: 'other-employer.ch', created: true });
 
     for (const relativePath of RETIRED_SOURCE_FILES) {
       expect(existsSync(resolve(ROOT, relativePath)), relativePath).toBe(false);
