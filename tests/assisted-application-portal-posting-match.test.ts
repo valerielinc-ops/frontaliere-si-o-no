@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { JSDOM } from 'jsdom';
 import {
   applicationEntryControls,
   formPostingMatch,
@@ -6,6 +7,39 @@ import {
   namesAnotherEmployer,
   resolvedPostingUrlForIdentity,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { extractFields as extractPortalFields, extractFieldsInPage } from '../scripts/assisted-application/lib/portal/fields.mjs';
+
+afterEach(() => vi.unstubAllGlobals());
+
+async function extractSnapshotFromDom(html: string, url: string) {
+  const { window } = new JSDOM(html, { url });
+  Object.defineProperty(window.HTMLElement.prototype, 'innerText', {
+    configurable: true,
+    get() { return this.textContent || ''; },
+  });
+  window.Element.prototype.getBoundingClientRect = () => ({
+    width: 20, height: 20, top: 0, left: 0, right: 20, bottom: 20, x: 0, y: 0,
+  } as DOMRect);
+  vi.stubGlobal('window', window);
+  vi.stubGlobal('document', window.document);
+  vi.stubGlobal('location', window.location);
+  vi.stubGlobal('CSS', { escape: (value: string) => String(value).replace(/["\\\]]/g, '\\$&') });
+  const frame = {
+    url: () => url,
+    evaluate: async (source: (args?: Record<string, unknown>) => unknown, args?: Record<string, unknown>) =>
+      source === extractFieldsInPage ? source(args) : null,
+  };
+  try {
+    return await extractPortalFields({
+      url: () => url,
+      frames: () => [frame],
+      context: () => null,
+    }, { listboxOptions: false });
+  } finally {
+    vi.unstubAllGlobals();
+    window.close();
+  }
+}
 
 describe('application form posting identity', () => {
   it('keeps the opened posting URL when legacy context has no saved posting URL', () => {
@@ -667,5 +701,73 @@ describe('PinpointHQ New Application title and route binding', () => {
     expect(namesAnotherEmployer('MUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
     expect(namesAnotherEmployer('Welcome\nMUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
     expect(namesAnotherEmployer('Welcome\nÜBER EXAMPLEBAU', { company: 'Examplebau GmbH', title: 'Kranführer' })).toBe(false);
+  });
+
+  it('ignores Adecco navigation and cookie controls while rejecting another employer', async () => {
+    const url = 'https://careers.example.test/application/new';
+    const fixture = {
+      job: {
+        company: 'Adecco Human Resources AG',
+        title: 'Logistiker/in 100%',
+        sourceTitle: 'Logistiker/in 100%',
+      },
+    };
+    const snapshot = await extractSnapshotFromDom(`<!doctype html><html>
+      <head><title>Adecco Human Resources AG - Logistiker/in 100%</title></head>
+      <body>
+        <header><nav>
+          <a href="/jobs">JOBS FINDEN</a>
+          <a href="/jobs/categories">BERUFSGRUPPE</a>
+          <a href="/cookies">COOKIES SETTINGS</a>
+        </nav></header>
+        <main>
+          <h1>Adecco Human Resources AG - Logistiker/in 100%</h1>
+          <form><label>Vorname<input name="given-name"></label><label>Nachname<input name="family-name"></label></form>
+        </main>
+      </body></html>`, url);
+    const formControlLabels = snapshot.chromeControlLabels || [];
+    expect(snapshot.links.some((link) => link.text === 'JOBS FINDEN')).toBe(false);
+    expect(snapshot.buttons.some((button) => button.text === 'JOBS FINDEN')).toBe(false);
+    expect(formControlLabels).toEqual(expect.arrayContaining(['JOBS FINDEN', 'BERUFSGRUPPE', 'COOKIES SETTINGS']));
+    const formText = [
+      snapshot.title,
+      snapshot.text,
+      'https://apply.workable.com/tenant-name/j/123',
+    ].join('\n');
+    const pageHeading = snapshot.title;
+    const options = {
+      pageUrl: url,
+      pageHeading,
+      pageHeadings: [pageHeading],
+      formControlLabels,
+    };
+
+    expect(formPostingMatch(formText, fixture.job, options)).toBe('match');
+
+    const otherEmployerText = formText.replace('BERUFSGRUPPE', 'BERUFSGRUPPE Siemens AG');
+    expect(formPostingMatch(otherEmployerText, fixture.job, options)).toBe('mismatch');
+
+    const overlappingIdentitySnapshot = await extractSnapshotFromDom(`<!doctype html><html>
+      <head><title>Adecco Human Resources AG - Logistiker/in 100%</title></head>
+      <body>
+        <header><nav><a href="/siemens">Siemens</a></nav></header>
+        <main>
+          <h1>Adecco Human Resources AG - Logistiker/in 100%</h1>
+          <p>Siemens AG</p>
+          <form><label>Vorname<input name="given-name"></label><label>Nachname<input name="family-name"></label></form>
+        </main>
+      </body></html>`, url);
+    const overlappingControlLabels = overlappingIdentitySnapshot.chromeControlLabels || [];
+    expect(overlappingControlLabels).toContain('Siemens');
+    expect(overlappingIdentitySnapshot.text).toContain('Siemens AG');
+    const overlappingFormText = [
+      overlappingIdentitySnapshot.title,
+      overlappingIdentitySnapshot.text,
+      'https://apply.workable.com/tenant-name/j/123',
+    ].join('\n');
+    expect(formPostingMatch(overlappingFormText, fixture.job, {
+      ...options,
+      formControlLabels: overlappingControlLabels,
+    })).toBe('mismatch');
   });
 });

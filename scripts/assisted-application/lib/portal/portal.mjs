@@ -241,6 +241,21 @@ async function extractFields(page, options) {
   return context ? verifiedUmantisApplicantAddressSnapshot(snapshot, page.url(), context) : snapshot;
 }
 
+function nonIdentityControlLabels(snapshot) {
+  const controls = [
+    ...(snapshot?.fields || []),
+    ...(snapshot?.buttons || []),
+    ...(snapshot?.links || []),
+  ];
+  const labels = controls
+    .filter((control) => control?.chrome === true || control?.cookieSurface)
+    .flatMap((control) => [control.label, control.text, control.ariaLabel, control.title]);
+  // The field extractor keeps site chrome anchors in this separate channel;
+  // its actionable `links` list intentionally omits them.
+  labels.push(...(snapshot?.chromeControlLabels || []));
+  return [...new Set(labels.map((label) => String(label || '').trim()).filter(Boolean))];
+}
+
 const portalChallengePresent = (state) => Boolean(
   state?.interstitial || state?.turnstile || state?.recaptcha || state?.hcaptcha,
 );
@@ -7068,6 +7083,75 @@ function formIdentityTextWithoutUrls(formText) {
   return String(formText || '').replace(/\bhttps?:\/\/[^\s"'<>]+/giu, '');
 }
 
+function withoutNonIdentityControlLabels(text, controlLabels, job = {}) {
+  const lineKey = (line) => normalizeWords(String(line || '')
+    .replace(/^\s*(?:[*＊]\s*|[•◦‣⁃·▪▫●○–—-]\s+)/u, '')).trim();
+  const labels = [...new Set((Array.isArray(controlLabels) ? controlLabels : [])
+    .map((label) => String(label || '').normalize('NFKC').trim()).filter((label) => label && lineKey(label)))];
+  if (!labels.length) return String(text || '');
+
+  // A site header can repeat the employer's own brand as a link. Preserve an
+  // exact control label made only from the employer's identity words; remove
+  // the other chrome labels before they can be interpreted as an employer.
+  const ownWords = new Set([
+    ...companyIdentityWords(job.company),
+    ...(sameEmployerFamily(job.organization, job.company) ? companyIdentityWords(job.organization) : []),
+  ]);
+  const isOwnEmployerLabel = (line) => {
+    const words = lineKey(line).split(' ').filter(Boolean);
+    return words.length > 0 && words.every((word) => ownWords.has(word)
+      || NOT_A_NAME.has(word) || EMPLOYER_KIND_WORDS.has(word));
+  };
+  const removableLabels = labels.filter((label) => !isOwnEmployerLabel(label)
+    // A chrome control can also carry a real employer name (for example a
+    // linked logo). Keep labels that independently satisfy the existing
+    // employer-conflict guard; only surrounding UI copy is discarded.
+    && !namesAnotherEmployer(label, job));
+  const removableLabelWords = new Set(removableLabels
+    .flatMap((label) => normalizeWords(label).split(' ')).filter(Boolean));
+  const orderedLabels = removableLabels.sort((left, right) => right.length - left.length);
+  const result = String(text || '').split(/\r?\n/u).map((originalLine) => {
+    let filteredLine = originalLine;
+    for (const label of orderedLabels) {
+      const words = label.split(/\s+/u).filter(Boolean);
+      if (!words.length) continue;
+      const escape = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${words.map(escape).join('[\\s\\p{P}\\p{S}]+')}(?![\\p{L}\\p{N}])`, 'giu');
+      filteredLine = filteredLine.replace(pattern, (match, offset, source) => {
+        // A label can also share its text with a real employer identity in
+        // the page body («Siemens» navigation beside «Siemens AG»). Inspect
+        // the matched span's local context before removing it so the body
+        // occurrence keeps the legal form that makes it positive evidence.
+        const context = source.slice(Math.max(0, offset - 96), Math.min(source.length, offset + match.length + 96));
+        const contextWithoutOurIdentity = context.replace(/[\p{L}\p{N}]+/gu, (word) =>
+          ownWords.has(normalizeWords(word)) ? ' ' : word);
+        const localEvidence = {};
+        const localConflict = namesAnotherEmployer(contextWithoutOurIdentity, job, { evidence: localEvidence });
+        const entityWords = normalizeWords(localEvidence.entity || '').split(' ').filter(Boolean);
+        const overlapsIdentityEvidence = [...normalizeWords(label).split(' ').filter(Boolean)]
+          .some((word) => entityWords.includes(word));
+        const independentlyIdentifiesEmployer = localConflict
+          && localEvidence.reason !== 'name_next_to_ours'
+          && overlapsIdentityEvidence;
+        return independentlyIdentifiesEmployer ? match : ' ';
+      });
+    }
+
+    // Filtering may remove a weak neighbour signal only when that neighbour
+    // is part of the chrome label itself. Keep every other line whose real
+    // employer-conflict evidence would otherwise disappear.
+    const originalEvidence = {};
+    const originalConflict = namesAnotherEmployer(originalLine, job, { evidence: originalEvidence });
+    const filteredConflict = namesAnotherEmployer(filteredLine, job);
+    const evidenceIsOnlyControlCopy = originalEvidence.reason === 'name_next_to_ours'
+      && [...normalizeWords(originalEvidence.entity || '').split(' next to ')[0].split(' ')]
+        .some((word) => removableLabelWords.has(word));
+    if (originalConflict && !filteredConflict && !evidenceIsOnlyControlCopy) return originalLine;
+    return filteredLine.replace(/[\t ]+/gu, ' ').trim();
+  }).join('\n');
+  return result;
+}
+
 export function formPostingMatch(formText, job = {}, {
   postingMatched = false,
   postingEntry = false,
@@ -7080,6 +7164,7 @@ export function formPostingMatch(formText, job = {}, {
   pageHeadings = undefined,
   formSections = [],
   formFieldLabels = [],
+  formControlLabels = [],
   postingRouteProof = null,
   applyUrl = '',
   diagnostics = null,
@@ -7106,7 +7191,10 @@ export function formPostingMatch(formText, job = {}, {
           postingEntry, applicationEntry, postingMatched,
         }),
         // The line and the entity that made the text a conflict, with the reason (one entry per source: the page, each heading).
-        conflictLines: () => [formText, ...headingCandidates].flatMap((source) => {
+        conflictLines: () => [
+          withoutNonIdentityControlLabels(formText, formControlLabels, job),
+          ...headingCandidates.map((heading) => withoutNonIdentityControlLabels(heading, formControlLabels, job)),
+        ].flatMap((source) => {
           const found = {};
           return namesAnotherEmployer(source, job, {
             allowPostingLocation: true,
@@ -7115,7 +7203,9 @@ export function formPostingMatch(formText, job = {}, {
           })
             ? [`${found.reason}: «${found.entity}» in «${found.line}»`] : [];
         }),
-        conflictHeadings: () => headingCandidates.filter((heading) => namesAnotherEmployer(heading, job, { allowPostingLocation: true, hostBrandWords })),
+        conflictHeadings: () => headingCandidates
+          .map((heading) => withoutNonIdentityControlLabels(heading, formControlLabels, job))
+          .filter((heading) => heading && namesAnotherEmployer(heading, job, { allowPostingLocation: true, hostBrandWords })),
       });
     }
     return 'mismatch';
@@ -7124,6 +7214,9 @@ export function formPostingMatch(formText, job = {}, {
     pageHeading,
     ...(Array.isArray(pageHeadings) ? pageHeadings : []),
   ].map((line) => String(line || '').trim()).filter(Boolean))];
+  const employerIdentityHeadingCandidates = headingCandidates
+    .map((heading) => withoutNonIdentityControlLabels(heading, formControlLabels, job))
+    .filter(Boolean);
   // Document titles often append posting metadata (`Role, Frauenfeld |
   // employer`). When the browser supplied one visible H1, use that bounded
   // heading for role classification instead of treating the metadata as a
@@ -7202,8 +7295,10 @@ export function formPostingMatch(formText, job = {}, {
   const identityFormText = isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl })
     ? formIdentityTextWithoutUrls(formText).replace(/^\s*Header\s+Contact\s+Registration\s+info\s+Login\s+work\s*\.swiss\s*\r?\n?/gimu, '')
     : formIdentityTextWithoutUrls(formText);
+  const employerIdentityFormText = withoutNonIdentityControlLabels(identityFormText, formControlLabels, job);
   const rawFormTitleLine = identityFormText.split(/\r?\n/, 1)[0];
-  if ([...headingCandidates, rawFormTitleLine].some((heading) => hasUnexplainedEmployerCommaHeading(heading, job))) return 'unknown';
+  const rawEmployerTitleLine = employerIdentityFormText.split(/\r?\n/, 1)[0];
+  if ([...employerIdentityHeadingCandidates, rawEmployerTitleLine].some((heading) => hasUnexplainedEmployerCommaHeading(heading, job))) return 'unknown';
   const ambiguousBrandHeading = [...headingCandidates, rawFormTitleLine]
     .some((heading) => heading.split(PHRASE_END_RE).some((segment) => {
       const normalized = normalizeWords(segment);
@@ -7212,7 +7307,7 @@ export function formPostingMatch(formText, job = {}, {
     }));
   const verifiedFormBinding = postingBinding.status === POSTING_BINDING_STATUS.BOUND || paidTalentSoftPostingBound;
   const allowAmbiguousStageHeading = Boolean(verifiedFormBinding);
-  const employerHeadingCandidates = headingCandidates
+  const employerHeadingCandidates = employerIdentityHeadingCandidates
     .map((heading) => employerIdentityHeadingText(heading, { allowAmbiguous: allowAmbiguousStageHeading }))
     .filter(Boolean);
   const formIdentityText = headingCandidates.reduce((text, heading) => {
@@ -7225,9 +7320,9 @@ export function formPostingMatch(formText, job = {}, {
   // erase the boundary that proves a location-before-employer title. A first
   // line made only of generic stage headings («My Information», «Review»)
   // carries no employer identity at all and is never raw evidence of one.
-  const genericOnlyTitleLine = Boolean(rawFormTitleLine.trim())
-    && !employerIdentityHeadingText(rawFormTitleLine, { allowAmbiguous: allowAmbiguousStageHeading });
-  const employerIdentityLines = identityFormText.split(/\r?\n/);
+  const genericOnlyTitleLine = Boolean(rawEmployerTitleLine.trim())
+    && !employerIdentityHeadingText(rawEmployerTitleLine, { allowAmbiguous: allowAmbiguousStageHeading });
+  const employerIdentityLines = employerIdentityFormText.split(/\r?\n/);
   const employerIdentityText = genericOnlyTitleLine
     ? ['', ...employerIdentityLines.slice(1)].join('\n')
     : [stripGenericStageTitleSegments(employerIdentityLines[0]), ...employerIdentityLines.slice(1)].join('\n');
@@ -7259,11 +7354,15 @@ export function formPostingMatch(formText, job = {}, {
   const employerTextWithoutNativeQuestionLines = withoutNativeQuestionLines(employerText);
   const direct = postingMatch(withoutNativeQuestionLines(postingEvidenceText), job, pageUrl);
   const rawDirect = postingMatch(withoutNativeQuestionLines(formText), job, pageUrl);
-  const formTitleLine = genericOnlyTitleLine ? '' : stripGenericStageTitleSegments(rawFormTitleLine);
+  const formTitleLine = genericOnlyTitleLine ? '' : stripGenericStageTitleSegments(rawEmployerTitleLine);
   const headingConflict = [...employerHeadingCandidates, formTitleLine].filter(Boolean)
-    .some((headingText) => namesAnotherEmployer(headingText, job, { allowPostingLocation: postingLocationBound, hostBrandWords }));
-  const talentSoftAlias = talentSoftEmployerAliasMatches(identityFormText, job, pageUrl);
-  const heading = rawFormTitleLine;
+    .some((headingText) => namesAnotherEmployer(
+      withoutNonIdentityControlLabels(headingText, formControlLabels, job),
+      job,
+      { allowPostingLocation: postingLocationBound, hostBrandWords },
+    ));
+  const talentSoftAlias = talentSoftEmployerAliasMatches(employerIdentityFormText, job, pageUrl);
+  const heading = rawEmployerTitleLine;
   const umantisPostingPair = isUmantisPostingEntry({
     applyUrl: formApplicationUrl,
     postingUrl: umantisPairPostingUrl,
@@ -7301,9 +7400,12 @@ export function formPostingMatch(formText, job = {}, {
   const allowBoundEmployerLocation = postingLocationBound
     || (direct === 'match' && [formPostingUrl, applyUrl, paidPostingUrl]
       .some((url) => Boolean(url) && samePostingAddress(pageUrl, url)));
-  const employerConflictText = (sameBoundPosting || isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl }))
+  const employerConflictSourceText = (sameBoundPosting || isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl }))
     ? boundPostingConflictText(employerTextWithoutNativeQuestionLines, job, { pageUrl, postingUrl: formPostingUrl })
     : employerTextWithoutNativeQuestionLines;
+  // Apply the control-label filter after bound-posting normalization too, so
+  // every employer-conflict guard reads the same identity-only evidence.
+  const employerConflictText = withoutNonIdentityControlLabels(employerConflictSourceText, formControlLabels, job);
   const boundPinpointApplication = bound && isPinpointPostingEntry({ applyUrl: pageUrl, postingUrl: postingUrl || paidPostingUrl });
   if (headingConflict && !trustedUmantisApplication && !sameBoundPosting && !successFactorsBound) return decide('heading_conflict');
   if (direct === 'match' && !talentSoftAlias
@@ -7326,7 +7428,7 @@ export function formPostingMatch(formText, job = {}, {
   // A known alternate employer name must still be tied to the paid TalentSoft
   // requisition when the page has no requisition ID. Mutable `postingUrl` is
   // never proof.
-  if (direct === 'match' && hasEquivalentEmployerNameHeading(identityFormText, job, headingCandidates)) {
+  if (direct === 'match' && hasEquivalentEmployerNameHeading(employerIdentityFormText, job, employerIdentityHeadingCandidates)) {
     if (!talentSoftPageIdentity && postingBinding.status !== POSTING_BINDING_STATUS.BOUND && !paidTalentSoftPostingBound) return decide('equivalent_employer_unbound');
   }
   // A source-backed SuccessFactors module must still carry the requisition
@@ -7376,7 +7478,11 @@ export function formPostingMatch(formText, job = {}, {
   // exact, and an apply route still goes through the employer-conflict guard.
   if (bound && samePostingAddress(pageUrl, formPostingUrl)) {
     if (roleHeading === 'mismatch') return decide('bound_route_role_heading_mismatch');
-    if (namesAnotherEmployer(boundPostingConflictText(employerText, job, { pageUrl, postingUrl: formPostingUrl }), job, {
+    if (namesAnotherEmployer(withoutNonIdentityControlLabels(
+      boundPostingConflictText(employerText, job, { pageUrl, postingUrl: formPostingUrl }),
+      formControlLabels,
+      job,
+    ), job, {
       allowPostingLocation: true,
       hostBrandWords,
     })) return decide('bound_route_employer_conflict');
@@ -7397,7 +7503,7 @@ export function formPostingMatch(formText, job = {}, {
   })
     || (/\bhttps?:\/\//iu.test(formText)
       && !formTextMentionsEmployerHost(formText, job)
-      && namesAnotherEmployer(formText, job, {
+      && namesAnotherEmployer(withoutNonIdentityControlLabels(formText, formControlLabels, job), job, {
         allowPostingLocation: allowBoundEmployerLocation,
         hostBrandWords,
       }))) return decide('employer_text_conflict');
@@ -13455,6 +13561,7 @@ export async function readPortalRequirements(ctx) {
         pageHeadings,
         formSections: snapshot.fields.map(field => field.section),
         formFieldLabels: snapshot.fields.map(field => field.label),
+        formControlLabels: nonIdentityControlLabels(snapshot),
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
       });
@@ -14291,6 +14398,7 @@ export async function submitViaPortal(ctx) {
         pageHeadings,
         formSections: current.fields.map(field => field.section),
         formFieldLabels: current.fields.map(field => field.label),
+        formControlLabels: nonIdentityControlLabels(current),
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
         diagnostics: bindingDiag,
