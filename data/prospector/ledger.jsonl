@@ -84638,3 +84638,6 @@
 {"eventType":"candidate_attempt","key":"safeguard-global@luzern","status":"validated","outcome":"weak","at":"2026-12-09T21:14:52.502Z","runId":"48354782974","runAttempt":1,"phase":"validate","eventId":"1dda6b2b256178a85eb4ebbe"}
 {"eventType":"candidate_attempt","key":"agrimpuls@brugg-ag","status":"validated","outcome":"weak","at":"2026-12-09T21:15:06.680Z","runId":"48354782974","runAttempt":1,"phase":"validate","eventId":"7d4d574f8d94f8ccec7ce000"}
 {"eventType":"phase_finished","at":"2026-12-09T21:15:07.560Z","outcome":"complete","durationMs":1480878,"inputCount":65,"successCount":17,"retryCount":48,"runId":"48354782974","runAttempt":1,"phase":"validate","eventId":"ce92df9ccfdedea106a06bf8"}
+{"eventType":"phase_started","at":"2026-12-09T21:15:46.664Z","runId":"48354782974","runAttempt":1,"phase":"promote","eventId":"d53cb658a47847d242b8a94e"}
+{"eventType":"candidate_transition","key":"kidston-people@zurich","from":"promoting","to":"awaiting_first_crawl","at":"2026-12-09T21:15:49.870Z","runId":"48354782974","runAttempt":1,"phase":"promote","eventId":"adc7c08f9bd9683d4480e7c1"}
+{"eventType":"candidate_transition","key":"kidston-people@zurich","from":"awaiting_first_crawl","to":"production","at":"2026-12-09T21:15:49.915Z","runId":"48354782974","runAttempt":1,"phase":"promote","eventId":"07830d58bc3ba205259b0631"}
