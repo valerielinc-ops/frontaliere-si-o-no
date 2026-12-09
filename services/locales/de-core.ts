@@ -918,7 +918,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.paidCta': 'Einreichung delegieren',
  'jobBoard.assisted.paidCtaWithPrice': 'Einreichung delegieren · {price}',
  'jobBoard.assisted.discount.reference': 'Regulärer Preis',
- 'jobBoard.assisted.discount.percent': '50 % Rabatt',
+ 'jobBoard.assisted.discount.percent': '{amount} Rabatt',
  'jobBoard.assisted.discount.savings': 'Du sparst {amount}',
  'jobBoard.assisted.paidLoading': 'Zahlung wird geöffnet…',
  'jobBoard.assisted.priceNote': 'Einmalige Zahlung · kein Abonnement',

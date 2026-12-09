@@ -918,7 +918,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.paidCta': 'Déléguer l’envoi',
  'jobBoard.assisted.paidCtaWithPrice': 'Déléguer l’envoi · {price}',
  'jobBoard.assisted.discount.reference': 'Prix habituel',
- 'jobBoard.assisted.discount.percent': '−50 %',
+ 'jobBoard.assisted.discount.percent': '{amount} de réduction',
  'jobBoard.assisted.discount.savings': 'Économisez {amount}',
  'jobBoard.assisted.paidLoading': 'Ouverture du paiement…',
  'jobBoard.assisted.priceNote': 'Paiement unique · sans abonnement',

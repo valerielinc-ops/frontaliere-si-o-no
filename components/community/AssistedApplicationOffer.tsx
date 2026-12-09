@@ -94,10 +94,11 @@ export default function AssistedApplicationOffer({
   let discountMessage: string | null = null;
   if (promotion && displayedPriceVariant === 'discount_percent') {
     const savingsRatio = 1 - ASSISTED_APPLICATION_PRICE_EUR_CENTS / promotion.referencePriceEurCents;
-    discountMessage = new Intl.NumberFormat(priceLocale, {
+    const amount = new Intl.NumberFormat(priceLocale, {
       style: 'percent',
       maximumFractionDigits: 2,
-    }).format(-savingsRatio);
+    }).format(savingsRatio);
+    discountMessage = t('jobBoard.assisted.discount.percent', { amount });
   } else if (promotion && displayedPriceVariant === 'discount_savings') {
     const savingsAmount = formatPrice(promotion.referencePriceEurCents - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
     discountMessage = t('jobBoard.assisted.discount.savings', { amount: savingsAmount });

@@ -915,7 +915,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.paidCta': 'Delegate the submission',
  'jobBoard.assisted.paidCtaWithPrice': 'Delegate the submission · {price}',
  'jobBoard.assisted.discount.reference': 'Regular price',
- 'jobBoard.assisted.discount.percent': '50% off',
+ 'jobBoard.assisted.discount.percent': '{amount} off',
  'jobBoard.assisted.discount.savings': 'You save {amount}',
  'jobBoard.assisted.paidLoading': 'Opening payment…',
  'jobBoard.assisted.priceNote': 'One-time payment · no subscription',
