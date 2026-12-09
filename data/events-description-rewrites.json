@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-09T21:54:59.115Z",
+  "generatedAt": "2026-12-09T22:31:31.794Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -18010,6 +18010,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T13:24:50.384Z"
     },
+    "ge-agenda:milonga-brava-emilia-andrada::3ad8605dfb1daa90a7ad219d63fd4c63230100ce982e6cdd2852662e83bb4d7b": {
+      "id": "ge-agenda:milonga-brava-emilia-andrada",
+      "sourceDescriptionHash": "3ad8605dfb1daa90a7ad219d63fd4c63230100ce982e6cdd2852662e83bb4d7b",
+      "description": "A Ginevra è previsto un appuntamento di tango con un momento dedicato alla tecnica, guidato da Emilia Andrada. La serata comprende una milonga con DJ e occasioni per ballare e incontrarsi.",
+      "descriptionByLocale": {
+        "it": "A Ginevra è previsto un appuntamento di tango con un momento dedicato alla tecnica, guidato da Emilia Andrada. La serata comprende una milonga con DJ e occasioni per ballare e incontrarsi.",
+        "en": "The Geneva event combines a tango technique session led by Emilia Andrada with a milonga featuring DJ Emilia. Dancing and social exchange are also part of the program.",
+        "de": "In Genf verbindet der Anlass eine Tango-Technikeinheit mit einer Milonga, bei der Emilia Andrada als DJ auflegt. Tanzen und Begegnungen stehen ebenfalls auf dem Programm.",
+        "fr": "À Genève, le programme associe un atelier de technique tango animé par Emilia Andrada et une milonga avec DJ Emilia. La danse et les échanges font partie de la soirée."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:22:09.923Z"
+    },
     "ge-agenda:milonga-brava-emilia-pre-party-sueno-azul-tango-marathon::ec04ae9571ac465a8102fd4629db551c911bec2d3e178155b99c0b504dc5ca26": {
       "id": "ge-agenda:milonga-brava-emilia-pre-party-sueno-azul-tango-marathon",
       "sourceDescriptionHash": "ec04ae9571ac465a8102fd4629db551c911bec2d3e178155b99c0b504dc5ca26",
@@ -25584,6 +25598,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T10:16:30.496Z"
     },
+    "ge-agenda:tchoukball-geneva-indoors::f16a21e242cb6831fd434327b2a8d25c43f791c8a13bbd77b777118b056dd770": {
+      "id": "ge-agenda:tchoukball-geneva-indoors",
+      "sourceDescriptionHash": "f16a21e242cb6831fd434327b2a8d25c43f791c8a13bbd77b777118b056dd770",
+      "description": "Una competizione di tchoukball riunisce a Ginevra rappresentative nazionali. Tra i partecipanti figurano squadre svizzere e provenienti da altri paesi.",
+      "descriptionByLocale": {
+        "it": "Una competizione di tchoukball riunisce a Ginevra rappresentative nazionali. Tra i partecipanti figurano squadre svizzere e provenienti da altri paesi.",
+        "en": "Geneva hosts a tchoukball competition involving national teams. Participants include teams from Switzerland and other countries.",
+        "de": "Genf ist Austragungsort eines Tchoukball-Wettbewerbs mit Nationalmannschaften. Dazu gehören Teams aus der Schweiz und anderen Ländern.",
+        "fr": "Genève accueille une compétition de tchoukball réunissant des équipes nationales. Des formations suisses et d’autres pays y participent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:19:16.737Z"
+    },
     "ge-agenda:telemann-quatuors-parisiens-art-conversation::4b7bcdbeb2a076b7e78af662d8d860cf1e081f9b0da3c887836ad0614c651cc4": {
       "id": "ge-agenda:telemann-quatuors-parisiens-art-conversation",
       "sourceDescriptionHash": "4b7bcdbeb2a076b7e78af662d8d860cf1e081f9b0da3c887836ad0614c651cc4",
@@ -31561,6 +31589,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T14:19:00.315Z"
+    },
+    "guidle:A4jPy3s::0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee": {
+      "id": "guidle:A4jPy3s",
+      "sourceDescriptionHash": "0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee",
+      "description": "Gli atelier creativi al Centre Manor Vevey sono associati a Miss G e rivolti a bambini e adulti. Il pop-up propone un ambiente giocoso e colorato in cui l’immaginazione ha un ruolo centrale.",
+      "descriptionByLocale": {
+        "it": "Gli atelier creativi al Centre Manor Vevey sono associati a Miss G e rivolti a bambini e adulti. Il pop-up propone un ambiente giocoso e colorato in cui l’immaginazione ha un ruolo centrale.",
+        "en": "Creative workshops at Centre Manor Vevey are associated with Miss G and intended for children and adults. The pop-up offers a playful, colourful setting with imagination at its focus.",
+        "de": "Die kreativen Workshops im Centre Manor Vevey sind mit Miss G verbunden und richten sich an Kinder und Erwachsene. Der Pop-up-Bereich ist spielerisch und farbenfroh gestaltet, wobei die Fantasie im Mittelpunkt steht.",
+        "fr": "Les ateliers créatifs du Centre Manor Vevey sont associés à Miss G et s’adressent aux enfants comme aux adultes. Le pop-up propose un cadre coloré et ludique qui met la créativité au premier plan."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:21:48.170Z"
     },
     "guidle:A4KDvbN::01fb054d344117a0667bf3b617dba9f7b92391f17e6b2ccb87e15c2f61848aa8": {
       "id": "guidle:A4KDvbN",
@@ -101198,6 +101240,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T13:26:22.332Z"
     },
+    "myswitzerland:189798e8a34445d0beba0bcf545875a0::403377e710897daa9d3ba7f7e1d50eec45832fb1be539b1274d097087dcfac9f": {
+      "id": "myswitzerland:189798e8a34445d0beba0bcf545875a0",
+      "sourceDescriptionHash": "403377e710897daa9d3ba7f7e1d50eec45832fb1be539b1274d097087dcfac9f",
+      "description": "A Baden l’attività integra il recupero dopo il parto con esercizi funzionali di forza. Il lavoro coinvolge pavimento pelvico, tronco, schiena e postura, con un accompagnamento professionale.",
+      "descriptionByLocale": {
+        "it": "A Baden l’attività integra il recupero dopo il parto con esercizi funzionali di forza. Il lavoro coinvolge pavimento pelvico, tronco, schiena e postura, con un accompagnamento professionale.",
+        "en": "In Baden, the session links postnatal recovery with functional strength exercises. Its focus includes the pelvic floor, core muscles, back, and posture, with professional guidance.",
+        "de": "In Baden wird die Rückbildung mit funktionellem Krafttraining verbunden. Dabei werden Beckenboden, Rumpf, Rücken und Körperhaltung einbezogen; die Anleitung erfolgt professionell.",
+        "fr": "À Baden, la séance associe la récupération après l’accouchement à des exercices de renforcement fonctionnel. Le travail porte sur le plancher pelvien, le tronc, le dos et la posture, avec un encadrement professionnel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:22:09.930Z"
+    },
     "myswitzerland:1898143201634785b402a22fa3996dc9::99ce5841a3246b49588d5640b569e6bd38aef88d62c26c210ee3dfc22a0ea488": {
       "id": "myswitzerland:1898143201634785b402a22fa3996dc9",
       "sourceDescriptionHash": "99ce5841a3246b49588d5640b569e6bd38aef88d62c26c210ee3dfc22a0ea488",
@@ -101394,6 +101450,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T17:25:35.424Z"
     },
+    "myswitzerland:18f80a165b174fb886fed91d9d6bf395::3168686ae757953e56487e29011b654515944a392136ccd38514a92962d4b911": {
+      "id": "myswitzerland:18f80a165b174fb886fed91d9d6bf395",
+      "sourceDescriptionHash": "3168686ae757953e56487e29011b654515944a392136ccd38514a92962d4b911",
+      "description": "A St. Gallen, Matthias e Nico Arn si presentano insieme come fratelli. Dopo molti anni con percorsi separati, tornano a condividere il palco.",
+      "descriptionByLocale": {
+        "it": "A St. Gallen, Matthias e Nico Arn si presentano insieme come fratelli. Dopo molti anni con percorsi separati, tornano a condividere il palco.",
+        "en": "Matthias and Nico Arn appear together in St. Gallen as brothers. After many years on separate paths, they are back onstage together.",
+        "de": "Der Auftritt in St. Gallen bringt Matthias und Nico Arn als Brüder auf eine gemeinsame Bühne. Nach vielen Jahren mit getrennten Wegen treten sie wieder zusammen auf.",
+        "fr": "À St. Gallen, Matthias et Nico Arn se retrouvent sur scène en tant que frères. Après de nombreuses années sur des chemins distincts, ils se produisent de nouveau ensemble."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:23:06.814Z"
+    },
     "myswitzerland:18fa06a25ffa4bdbaba24e13a02d93d1::619331616aaf0a57f3ed6861661385a6e72a6d29eb043608ca06741b5952c233": {
       "id": "myswitzerland:18fa06a25ffa4bdbaba24e13a02d93d1",
       "sourceDescriptionHash": "619331616aaf0a57f3ed6861661385a6e72a6d29eb043608ca06741b5952c233",
@@ -101407,6 +101477,34 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T03:27:52.069Z"
+    },
+    "myswitzerland:18ffbbb26ce247bdba25a3f8138d0889::0ef5b8c66f6a70b304f07b5adde968411d84cba17231dd487f4831648aebe5ab": {
+      "id": "myswitzerland:18ffbbb26ce247bdba25a3f8138d0889",
+      "sourceDescriptionHash": "0ef5b8c66f6a70b304f07b5adde968411d84cba17231dd487f4831648aebe5ab",
+      "description": "L’evento di fine anno si svolge al Maison, a Bern. Sono previsti un drink di benvenuto, guardaroba e musica da DJ.",
+      "descriptionByLocale": {
+        "it": "L’evento di fine anno si svolge al Maison, a Bern. Sono previsti un drink di benvenuto, guardaroba e musica da DJ.",
+        "en": "The New Year celebration takes place at Maison in Bern. The programme includes a welcome drink, cloakroom service and DJ music.",
+        "de": "In Bern wird der Jahreswechsel im Maison begangen. Zum Angebot gehören ein Begrüssungsgetränk, eine Garderobe und DJ-Musik.",
+        "fr": "La soirée de fin d’année se déroule à Maison, à Berne. Elle prévoit un verre de bienvenue, un vestiaire et de la musique assurée par un DJ."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:20:51.078Z"
+    },
+    "myswitzerland:190cca0e33414497a8ba8283d8548d85::3dd717df0c0e3ec7d24a961e54c1fa4af7f561941f66cb1ba94d57cb39f15eb2": {
+      "id": "myswitzerland:190cca0e33414497a8ba8283d8548d85",
+      "sourceDescriptionHash": "3dd717df0c0e3ec7d24a961e54c1fa4af7f561941f66cb1ba94d57cb39f15eb2",
+      "description": "Il programma musicale a Berna riunisce melodie legate al cinema e alla televisione. I brani sono proposti in arrangiamenti per orchestra d’archi.",
+      "descriptionByLocale": {
+        "it": "Il programma musicale a Berna riunisce melodie legate al cinema e alla televisione. I brani sono proposti in arrangiamenti per orchestra d’archi.",
+        "en": "The event in Bern features melodies associated with film and television. They are presented in arrangements for string orchestra.",
+        "de": "In Bern erklingen Melodien aus Film und Fernsehen. Sie werden in Arrangements für Streichorchester aufgeführt.",
+        "fr": "À Berne, le programme réunit des mélodies issues du cinéma et de la télévision. Elles sont interprétées dans des arrangements pour orchestre à cordes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:21:48.156Z"
     },
     "myswitzerland:190eb435614f487684876b36c5c38c21::1f965ff9be6a990a29775a79e6b84ea3f72e3df0804906eb8d52968a672d2311": {
       "id": "myswitzerland:190eb435614f487684876b36c5c38c21",
@@ -101701,6 +101799,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T17:15:54.363Z"
+    },
+    "myswitzerland:19a8b9aefa6b483890f5508970d434b5::04ccdc3cb78f1ae83ac11b84aefd58b71407059f992cb192d00e1f213f1b147f": {
+      "id": "myswitzerland:19a8b9aefa6b483890f5508970d434b5",
+      "sourceDescriptionHash": "04ccdc3cb78f1ae83ac11b84aefd58b71407059f992cb192d00e1f213f1b147f",
+      "description": "A Willisau, una visita guidata consente di conoscere il centro storico della città. Il percorso comprende anche la salita al campanile della chiesa.",
+      "descriptionByLocale": {
+        "it": "A Willisau, una visita guidata consente di conoscere il centro storico della città. Il percorso comprende anche la salita al campanile della chiesa.",
+        "en": "A guided walk in Willisau focuses on the town’s historic centre. A climb up the church tower is also part of the tour.",
+        "de": "Eine öffentliche Führung in Willisau führt durch den historischen Stadtkern. Zum Programm gehört auch der Aufstieg auf den Kirchturm.",
+        "fr": "La visite guidée publique à Willisau fait découvrir son quartier ancien. Le parcours prévoit également l’ascension du clocher de l’église."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:24:23.480Z"
     },
     "myswitzerland:19b43665ea22430d93a7b67484adefb3::058a9326ad44cad1ebddc31b344b38ebe469978ba97ec1316666db3cb5ef2493": {
       "id": "myswitzerland:19b43665ea22430d93a7b67484adefb3",
@@ -102038,6 +102150,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T16:28:56.645Z"
     },
+    "myswitzerland:1a4cb4d08d504447a76c434be28c3ac9::deb83a590a7396bbcc9c310f3dc8e95f2c578eb42dc6a3d7e20d1b10561c0ccc": {
+      "id": "myswitzerland:1a4cb4d08d504447a76c434be28c3ac9",
+      "sourceDescriptionHash": "deb83a590a7396bbcc9c310f3dc8e95f2c578eb42dc6a3d7e20d1b10561c0ccc",
+      "description": "L’appuntamento è previsto a Berna. La scheda associa DJ Tarcis all’evento.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è previsto a Berna. La scheda associa DJ Tarcis all’evento.",
+        "en": "The event is scheduled in Bern. Its listing names DJ Tarcis.",
+        "de": "Die Veranstaltung ist in Bern geplant. In der Ankündigung wird DJ Tarcis genannt.",
+        "fr": "L’événement est prévu à Berne. La notice mentionne DJ Tarcis."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:24:48.436Z"
+    },
     "myswitzerland:1a514a8aff4f4b06bf03e9f14ef54a79::f5f25301033e87dfe08a46440dffa6784e8169d2968a81b360f2de3c4c972002": {
       "id": "myswitzerland:1a514a8aff4f4b06bf03e9f14ef54a79",
       "sourceDescriptionHash": "f5f25301033e87dfe08a46440dffa6784e8169d2968a81b360f2de3c4c972002",
@@ -102275,6 +102401,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T08:43:51.801Z"
+    },
+    "myswitzerland:1aa9eca2afd84b9b964b67aaab3268b7::8ccc6de4c8f18cad052931e93a704f55dc051910209787c61ed6589f4f74ff3a": {
+      "id": "myswitzerland:1aa9eca2afd84b9b964b67aaab3268b7",
+      "sourceDescriptionHash": "8ccc6de4c8f18cad052931e93a704f55dc051910209787c61ed6589f4f74ff3a",
+      "description": "A Basilea, Stefan Kießling, proveniente da Lipsia, esegue brani natalizi per organo di Bach e Buxtehude. In seguito è prevista una presentazione dell’organo dalla tribuna.",
+      "descriptionByLocale": {
+        "it": "A Basilea, Stefan Kießling, proveniente da Lipsia, esegue brani natalizi per organo di Bach e Buxtehude. In seguito è prevista una presentazione dell’organo dalla tribuna.",
+        "en": "In Basel, Stefan Kießling from Leipzig performs Christmas organ works by Bach and Buxtehude. The programme is followed by a presentation of the organ from the gallery.",
+        "de": "Stefan Kießling aus Leipzig gestaltet in Basel eine Matinée mit weihnachtlicher Orgelmusik von Bach und Buxtehude. Anschließend wird die Orgel auf der Empore vorgestellt.",
+        "fr": "À Bâle, Stefan Kießling, venu de Leipzig, interprète des œuvres de Noël pour orgue de Bach et Buxtehude. Une présentation de l’instrument depuis la tribune suit le concert."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:20:33.180Z"
     },
     "myswitzerland:1abbde812b424c61be1a0fa5348a6458::4712018f80e2550b17d7d7a981d8ba0bfa7368fc1ed256cada20bdcd8532972a": {
       "id": "myswitzerland:1abbde812b424c61be1a0fa5348a6458",
@@ -102612,6 +102752,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T09:16:01.513Z"
     },
+    "myswitzerland:1b4b2c658afd4927a04f23cc5b2fad7b::8c36cd0bd9a8ce80397ccf602699cc9464817f22c9916f0d34614b12ef95233f": {
+      "id": "myswitzerland:1b4b2c658afd4927a04f23cc5b2fad7b",
+      "sourceDescriptionHash": "8c36cd0bd9a8ce80397ccf602699cc9464817f22c9916f0d34614b12ef95233f",
+      "description": "La Bernhard Matinée è un appuntamento ricorrente a Zurigo. Ogni mese presenta ospiti per conversazioni e una persona diversa alla conduzione.",
+      "descriptionByLocale": {
+        "it": "La Bernhard Matinée è un appuntamento ricorrente a Zurigo. Ogni mese presenta ospiti per conversazioni e una persona diversa alla conduzione.",
+        "en": "Bernhard Matinée is a recurring event in Zurich. It features guests for conversation and a different moderator each month.",
+        "de": "Die Bernhard Matinée ist eine wiederkehrende Veranstaltung in Zürich. Monatlich gibt es Gesprächsgäste und eine andere Person übernimmt die Moderation.",
+        "fr": "La Bernhard Matinée est un rendez-vous récurrent à Zurich. Des invités prennent part à des échanges, avec une personne différente à l’animation chaque mois."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:18:14.350Z"
+    },
     "myswitzerland:1b4d38a11c6e4eb4b30d1adb3e81704f::d40f21792b796358f66c055b375ed3254f0c4fa4439b088f3f1c779376e87fbc": {
       "id": "myswitzerland:1b4d38a11c6e4eb4b30d1adb3e81704f",
       "sourceDescriptionHash": "d40f21792b796358f66c055b375ed3254f0c4fa4439b088f3f1c779376e87fbc",
@@ -102695,6 +102849,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T07:16:11.261Z"
+    },
+    "myswitzerland:1b58f01ae112493abdaf8ad50e282a99::9262c1f2ddefa3af278f24c1dd125d2214ff6c72af609be0d1213365355b5047": {
+      "id": "myswitzerland:1b58f01ae112493abdaf8ad50e282a99",
+      "sourceDescriptionHash": "9262c1f2ddefa3af278f24c1dd125d2214ff6c72af609be0d1213365355b5047",
+      "description": "A Lavin è in programma una proiezione incentrata su una madre gravemente malata e suo figlio. Il loro viaggio mette in relazione passato e presente e attraversa sentimenti di affetto e durezza.",
+      "descriptionByLocale": {
+        "it": "A Lavin è in programma una proiezione incentrata su una madre gravemente malata e suo figlio. Il loro viaggio mette in relazione passato e presente e attraversa sentimenti di affetto e durezza.",
+        "en": "The Lavin screening presents a story centered on a mother near the end of her life and her son. Their journey brings earlier and current times into connection, alongside tenderness and harshness.",
+        "de": "In Lavin viene proiettato un film su una madre gravemente malata e suo figlio. Un viaggio comune collega esperienze passate e presenti e affronta tanto l’affetto quanto la durezza.",
+        "fr": "À Lavin, une projection présente l’histoire d’une mère en fin de vie et de son fils. Leur voyage fait se répondre différentes périodes et aborde à la fois l’affection et la dureté."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:22:09.939Z"
     },
     "myswitzerland:1b58f9d6638846c69627e578e81641dd::f59524205b45413f003a9c883776adf828c55f8e076fccd08c03101ff92ff58f": {
       "id": "myswitzerland:1b58f9d6638846c69627e578e81641dd",
@@ -102836,6 +103004,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:15:09.323Z"
     },
+    "myswitzerland:1b8ce967708842c2ba97de7b1fc42d83::a2530ef31ec0e48142e73c438299fe3f00373392e276c7f72485d7e597ad8513": {
+      "id": "myswitzerland:1b8ce967708842c2ba97de7b1fc42d83",
+      "sourceDescriptionHash": "a2530ef31ec0e48142e73c438299fe3f00373392e276c7f72485d7e597ad8513",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Uster; cantone: ZH; categoria: Event; partecipante: Nina; data: 2027-01-02. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Uster; cantone: ZH; categoria: Event; partecipante: Nina; data: 2027-01-02. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Uster; canton: ZH; category: Event; participant: Nina; date: 2027-01-02. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Uster; kanton: ZH; kategorie: Event; mitwirkender: Nina; datum: 2027-01-02. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Uster; canton: ZH; catégorie: Event; participant: Nina; date: 2027-01-02. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:17:51.444Z"
+    },
     "myswitzerland:1b954824900044b893d3d18eefbc6278::3d7877642417f13334484de8a845e945ef7546fa71cbb190fecf1bac219d1325": {
       "id": "myswitzerland:1b954824900044b893d3d18eefbc6278",
       "sourceDescriptionHash": "3d7877642417f13334484de8a845e945ef7546fa71cbb190fecf1bac219d1325",
@@ -102863,6 +103045,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T06:28:03.943Z"
+    },
+    "myswitzerland:1b9b95027d0548958e504ecf54cf93ff::e602ddd3085fc063a6d858bb99d939f5c7579fac320bfcb724f1a41570fc53dd": {
+      "id": "myswitzerland:1b9b95027d0548958e504ecf54cf93ff",
+      "sourceDescriptionHash": "e602ddd3085fc063a6d858bb99d939f5c7579fac320bfcb724f1a41570fc53dd",
+      "description": "La serata con Karin Thür ad Altstätten ruota attorno alla creazione artistica in atelier. Sono previsti la visione di immagini, sculture e installazioni, un’intervista, uno scambio di idee e un aperitivo.",
+      "descriptionByLocale": {
+        "it": "La serata con Karin Thür ad Altstätten ruota attorno alla creazione artistica in atelier. Sono previsti la visione di immagini, sculture e installazioni, un’intervista, uno scambio di idee e un aperitivo.",
+        "en": "The Altstätten event featuring Karin Thür explores artistic work in a studio setting. Its programme includes viewing images, sculptures and installations, an interview, an exchange of ideas and an aperitif.",
+        "de": "Die Veranstaltung mit Karin Thür in Altstätten widmet sich künstlerischer Arbeit im Atelier. Gezeigt und besprochen werden Bilder, Skulpturen und Installationen; außerdem gehören ein Interview, ein Austausch und ein Apéro zum Programm.",
+        "fr": "La rencontre avec Karin Thür à Altstätten porte sur la création artistique en atelier. Des images, des sculptures et des installations sont présentées et abordées lors d’un entretien et d’un échange, avec un apéritif."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:22:24.815Z"
     },
     "myswitzerland:1ba448a9b04f40eaae24757c7487c69b::2d4cf3a610489f77408b168c8c1953b4ce38ad80dbe5984b36384cc5cd4b5546": {
       "id": "myswitzerland:1ba448a9b04f40eaae24757c7487c69b",
@@ -225699,6 +225895,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:48:08.747Z"
+    },
+    "tio-agenda:65377::07c67cb75cd782211513d2e87fc3622b26b26c0c3a5607199777669f9dd5880d": {
+      "id": "tio-agenda:65377",
+      "sourceDescriptionHash": "07c67cb75cd782211513d2e87fc3622b26b26c0c3a5607199777669f9dd5880d",
+      "description": "Il vernissage presenta una ricerca artistica sviluppata attraverso materiali diversi e processi di trasformazione. Le opere descritte includono olio motore, piante invasive, lastre offset ossidate e catene rielaborate, intrecciando materia, memoria e cambiamento sociale.",
+      "descriptionByLocale": {
+        "it": "Il vernissage presenta una ricerca artistica sviluppata attraverso materiali diversi e processi di trasformazione. Le opere descritte includono olio motore, piante invasive, lastre offset ossidate e catene rielaborate, intrecciando materia, memoria e cambiamento sociale.",
+        "en": "The opening presents an artistic inquiry developed through varied materials and processes of transformation. The works described include motor oil, invasive plants, oxidized offset plates and reworked chains, connecting material processes with memory and social change.",
+        "de": "Bei der Eröffnung wird eine künstlerische Auseinandersetzung mit unterschiedlichen Materialien und deren Umwandlung vorgestellt. Zu den beschriebenen Arbeiten gehören Motoröl, invasive Pflanzen, oxidierte Offsetplatten und neu bearbeitete Ketten; dabei verbinden sich materielle Prozesse mit Erinnerung und gesellschaftlichem Wandel.",
+        "fr": "Le vernissage présente une démarche artistique qui s’appuie sur des matériaux variés et leur transformation. Parmi les œuvres décrites figurent de l’huile moteur, des plantes invasives, des plaques offset oxydées et des chaînes retravaillées, qui relient les processus matériels à la mémoire et aux changements sociaux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-09T22:21:01.674Z"
     }
   },
   "rejections": {
@@ -226701,15 +226911,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A4jPy3s::0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee": {
-      "id": "guidle:A4jPy3s",
-      "sourceDescriptionHash": "0437bf226fe0d613c02b67a1799a92e170c607112f1485aeee691461bb0bf7ee",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T20:20:39.552Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A4KwEHX::2e8bee52ef79a32b222315f510f4e44beafd619fb1c5118c0d04819e28d02d07": {
       "id": "guidle:A4KwEHX",
       "sourceDescriptionHash": "2e8bee52ef79a32b222315f510f4e44beafd619fb1c5118c0d04819e28d02d07",
@@ -227232,6 +227433,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:Acfb5tW::13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14": {
+      "id": "guidle:Acfb5tW",
+      "sourceDescriptionHash": "13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14",
+      "code": "source-ngram-8",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:26:13.101Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AcktdPh::282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689": {
       "id": "guidle:AcktdPh",
       "sourceDescriptionHash": "282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689",
@@ -227580,6 +227790,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-12T23:31:22.018Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AfSUcQH::4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae": {
+      "id": "guidle:AfSUcQH",
+      "sourceDescriptionHash": "4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:23:23.962Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228471,6 +228690,15 @@
       "code": "sentence-count",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T22:17:39.906Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AnRm1du::0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b": {
+      "id": "guidle:AnRm1du",
+      "sourceDescriptionHash": "0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b",
+      "code": "markup",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:22:15.614Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229932,6 +230160,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "lu-stadt-agenda:7835062::56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5": {
+      "id": "lu-stadt-agenda:7835062",
+      "sourceDescriptionHash": "56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:19:10.707Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "myswitzerland:0001d480fd814d9a87fb11903e62b925::26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332": {
       "id": "myswitzerland:0001d480fd814d9a87fb11903e62b925",
       "sourceDescriptionHash": "26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332",
@@ -230265,6 +230502,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0::598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec": {
+      "id": "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0",
+      "sourceDescriptionHash": "598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:23:09.184Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "myswitzerland:18ac400423564330a5bb3086de2fab8a::8ee6b437296f2a7d73f691b0a9f2b86904acc06bd130e21fc98f0c7880035942": {
       "id": "myswitzerland:18ac400423564330a5bb3086de2fab8a",
       "sourceDescriptionHash": "8ee6b437296f2a7d73f691b0a9f2b86904acc06bd130e21fc98f0c7880035942",
@@ -230280,6 +230526,24 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T00:38:35.232Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "myswitzerland:1a64a08266074b03a6002229fd68c2dc::52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38": {
+      "id": "myswitzerland:1a64a08266074b03a6002229fd68c2dc",
+      "sourceDescriptionHash": "52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:20:09.344Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "myswitzerland:1a9484280a7c4def86edd65a9beb33b4::1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c": {
+      "id": "myswitzerland:1a9484280a7c4def86edd65a9beb33b4",
+      "sourceDescriptionHash": "1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:25:53.895Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235248,6 +235512,15 @@
       "code": "new-number",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-09T21:40:24.652Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "tio-agenda:65379::718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392": {
+      "id": "tio-agenda:65379",
+      "sourceDescriptionHash": "718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-09T22:20:02.115Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
