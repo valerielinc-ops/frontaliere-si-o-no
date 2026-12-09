@@ -43,6 +43,7 @@ import { NEWSLETTER_PREFERENCES_NOINDEX_TARGET_MARKER } from '../../build-plugin
 import { CURRENCY_WIDGET_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/currencyWidgetNoindexTargetMarker.mjs';
 import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
 import { SECTION_LEGACY_TI } from '../../build-plugins/shared/cantonResolvers.mjs';
+import { getJobPartTimeLandingSlug } from '../../build-plugins/shared/jobPartTimeLandingSlugs.mjs';
 import { PLATE_AUCTION_BASE_BY_LOCALE } from '../lib/plateAuctionSections.mjs';
 import {
   WEEKLY_EMPLOYERS_CITIES,
@@ -257,28 +258,25 @@ const EDITORIAL_BRIDGE_SLUGS_BY_SECTION = (() => {
         it: [
           `offerte-di-lavoro-${cantonSlug}-oggi`,
           `infermieri-in-${cantonSlug}`,
-          `lavoro-part-time-${cantonSlug}`,
           ...careBases.it.map((base) => `${base}-${cantonSlug}`),
         ],
         en: [
           `${cantonSlug}-jobs-today`,
           `nurses-in-${cantonSlug}`,
-          `part-time-jobs-${cantonSlug}`,
           ...careBases.en.map((base) => `${base}-${cantonSlug}-jobs`),
         ],
         de: [
           `jobs-${cantonSlug}-heute`,
           `pflege-jobs-${nurseDePreposition}-${cantonSlug}`,
-          `teilzeit-jobs-${cantonSlug}`,
           ...careBases.de.map((base) => `${base}-${cantonSlug}-jobs`),
         ],
         fr: [
           `offres-emploi-${cantonSlug}-aujourdhui`,
           `infirmiers-${nurseFrPreposition}-${cantonSlug}`,
-          `emploi-temps-partiel-${cantonSlug}`,
           ...careBases.fr.map((base) => `${base}-${cantonSlug}`),
         ],
       }[locale]);
+      slugsForRoute.add(getJobPartTimeLandingSlug(locale, canton));
       if (canton === 'TI') for (const slug of intentSlugs[locale]) slugsForRoute.add(slug);
       routes.set(section, slugsForRoute);
     }

@@ -11,6 +11,13 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
+import {
+ getJobPartTimeLandingSlug,
+ isJobPartTimeLandingSlug,
+ LEGACY_JOB_PART_TIME_LANDING_SLUGS,
+} from './shared/jobPartTimeLandingSlugs.mjs';
+
+export { getJobPartTimeLandingSlug };
 
 type CantonSlugEntry = { it: string; en: string; de: string; fr: string; dePrefix?: string };
 type CantonMunicipalitiesFile = {
@@ -151,32 +158,8 @@ const JOB_NURSES_HUB_SLUGS_BY_CANTON: Record<string, Record<JobLandingLocale, st
  return out;
 })();
 
-const JOB_PART_TIME_LANDING_SLUGS_BY_CANTON: Record<string, Record<JobLandingLocale, string>> = (() => {
- const out: Record<string, Record<JobLandingLocale, string>> = {
-  TI: { it: 'lavoro-part-time-ticino', en: 'part-time-jobs-ticino', de: 'teilzeit-jobs-tessin', fr: 'emploi-temps-partiel-tessin' },
-  GR: { it: 'lavoro-part-time-grigioni', en: 'part-time-jobs-graubunden', de: 'teilzeit-jobs-graubunden', fr: 'emploi-temps-partiel-grisons' },
-  VS: { it: 'lavoro-part-time-vallese', en: 'part-time-jobs-valais', de: 'teilzeit-jobs-wallis', fr: 'emploi-temps-partiel-valais' },
- };
- for (const code of Object.keys(CANTON_SLUG_LOCALE)) {
-  if (out[code]) continue;
-  const slugs = CANTON_SLUG_LOCALE[code];
-  out[code] = {
-   it: `lavoro-part-time-${slugs.it}`,
-   en: `part-time-jobs-${slugs.en}`,
-   de: `teilzeit-jobs-${slugs.de}`,
-   fr: `emploi-temps-partiel-${slugs.fr}`,
-  };
- }
- return out;
-})();
-
-// Backward-compatible exports: TI defaults
-export const JOB_PART_TIME_LANDING_SLUGS: Record<JobLandingLocale, string> = {
- it: 'lavoro-part-time',
- en: 'part-time-jobs',
- de: 'teilzeit-jobs',
- fr: 'emploi-temps-partiel',
-};
+// Backward-compatible export for the legacy short-form aliases.
+export const JOB_PART_TIME_LANDING_SLUGS: Record<JobLandingLocale, string> = LEGACY_JOB_PART_TIME_LANDING_SLUGS;
 
 export const JOB_TODAY_LANDING_SLUGS = JOB_TODAY_LANDING_SLUGS_BY_CANTON['TI'];
 
@@ -191,13 +174,6 @@ export function getJobTodayLandingSlug(locale: JobLandingLocale, canton: string 
 // Phase 8d editorial slot pages without rebuilding the lookup table.
 export function getJobNursesHubSlug(locale: JobLandingLocale, canton: string = 'TI'): string {
  const slugs = JOB_NURSES_HUB_SLUGS_BY_CANTON[canton] || JOB_NURSES_HUB_SLUGS;
- return slugs[locale];
-}
-
-// Phase 8 sub-PR (d) helper accessor — TI defaults preserved; non-TI/GR/VS
-// cantons return the short slug (`lavoro-part-time` / `part-time-jobs` / …).
-export function getJobPartTimeLandingSlug(locale: JobLandingLocale, canton: string = 'TI'): string {
- const slugs = JOB_PART_TIME_LANDING_SLUGS_BY_CANTON[canton] || JOB_PART_TIME_LANDING_SLUGS_BY_CANTON['TI'];
  return slugs[locale];
 }
 
@@ -1747,7 +1723,7 @@ function resolveRecencyDescriptor(slug: string): { kind: 'recency'; variant: 'la
 export const LEGACY_SHORT_FORM_SLUGS_BY_SLOT = {
  today: { it: 'oggi', en: 'today', de: 'heute', fr: 'aujourdhui' },
  nurses: { it: 'infermieri', en: 'nurses', de: 'pflege-jobs', fr: 'infirmiers' },
- partTime: { it: 'lavoro-part-time', en: 'part-time-jobs', de: 'teilzeit-jobs', fr: 'emploi-temps-partiel' },
+ partTime: LEGACY_JOB_PART_TIME_LANDING_SLUGS,
  clinics: { it: 'cliniche', en: 'clinics', de: 'kliniken', fr: 'cliniques' },
  careHomes: { it: 'case-anziani', en: 'care-homes', de: 'altersheime', fr: 'maisons-retraite' },
  oss: { it: 'oss', en: 'healthcare-assistants', de: 'pflegeassistenz', fr: 'oss' },
@@ -1777,11 +1753,7 @@ export function resolveEditorialJobLandingDescriptor(value: string): EditorialLa
  }
  const intentKey = resolveJobIntentKeyBySlug(slug);
  if (intentKey) return { kind: 'intent', intentKey };
- // Scan ALL canton variants for the nurses-hub and part-time slugs
- // (long-form per canton post-2026-05-18). The matcher also recognises
- // legacy short-form aliases (`infermieri`, `lavoro-part-time`, …) so
- // historical URLs continue to route through the SPA redirect → canton
- // canonical → static page.
+ // Recognise the long-form nurses hubs and their historical short aliases.
  const nursesSlugSet = new Set<string>();
  for (const cantonSlugs of Object.values(JOB_NURSES_HUB_SLUGS_BY_CANTON)) {
  for (const localeSlug of Object.values(cantonSlugs)) nursesSlugSet.add(localeSlug);
@@ -1790,12 +1762,7 @@ export function resolveEditorialJobLandingDescriptor(value: string): EditorialLa
  if (nursesSlugSet.has(slug) || slug === 'lavoro-infermieri') {
  return { kind: 'nurses-hub' };
  }
- const partTimeSlugSet = new Set<string>();
- for (const cantonSlugs of Object.values(JOB_PART_TIME_LANDING_SLUGS_BY_CANTON)) {
- for (const localeSlug of Object.values(cantonSlugs)) partTimeSlugSet.add(localeSlug);
- }
- for (const legacySlug of Object.values(LEGACY_SHORT_FORM_SLUGS_BY_SLOT.partTime)) partTimeSlugSet.add(legacySlug);
- if (partTimeSlugSet.has(slug)) {
+ if (isJobPartTimeLandingSlug(slug)) {
  return { kind: 'part-time' };
  }
  const careClusterKey = findCareClusterKeyBySlug(slug);
@@ -2641,14 +2608,7 @@ export function buildJobPartTimeLandingModel(options: {
  const latestJobsPartTime = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12), feedJobsPartTime);
  return {
  kind: 'part-time',
- // Phase 8 sub-PR (d): the canton-aware table is the single source of
- // truth. TI/GR/VS rows preserve the legacy long-form (`lavoro-part-time-
- // ticino`) byte-identically; non-TI cantons collapse to the short form
- // (`lavoro-part-time`) because the canton is encoded in the section
- // segment. `JOB_PART_TIME_LANDING_SLUGS` is kept as a backward-compatible
- // short-form export and must NOT be consulted from the model — using it
- // for TI would silently change the indexed URL.
- slug: (JOB_PART_TIME_LANDING_SLUGS_BY_CANTON[cantonCode] || JOB_PART_TIME_LANDING_SLUGS_BY_CANTON['TI'])[locale],
+ slug: getJobPartTimeLandingSlug(locale, cantonCode),
  title: copy.title,
  heading: copy.heading,
  description: copy.description(matches.length),
