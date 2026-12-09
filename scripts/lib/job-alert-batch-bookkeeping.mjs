@@ -236,7 +236,7 @@ export function createBatchBookkeeper({
   }, { maxItems, windowMs, ...timers });
 
   /**
-   * Finalize di un tentativo (`accepted`, `failed`, `ambiguous`) e, per
+   * Finalize di un tentativo (`accepted`, `failed`, `ambiguous`, `not-sent`) e, per
    * `accepted`, le scritture accessorie (`campaign_deliveries`) nello stesso
    * commit. Sostituisce `finalizeJobAlertDeliveryAttempt`.
    *

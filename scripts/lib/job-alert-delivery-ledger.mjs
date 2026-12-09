@@ -32,7 +32,7 @@ import {
   removeDeliveryLedgerJobs,
 } from './alert-sent-jobs.mjs';
 
-export const DELIVERY_OUTCOMES = Object.freeze(['accepted', 'ambiguous', 'failed']);
+export const DELIVERY_OUTCOMES = Object.freeze(['accepted', 'ambiguous', 'failed', 'not-sent']);
 
 /**
  * L'intent e' ammesso? Stessa decisione della vecchia transazione di
@@ -133,11 +133,20 @@ export function computeDeliveryFinalize(current, {
     };
   }
 
+  if (state === 'not-sent' && !entries.every((entry) =>
+    entry?.reason === 'provider-attempt-intent' && entry.provider === provider.provider
+  )) {
+    throw new Error('Job-alert delivery does not own the pre-dispatch intent for this provider.');
+  }
   const fields = {
     deliveryLedger: removeDeliveryLedgerJobs(ledger, jobs),
     deliveryLastOutcome: state,
     deliveryLastOutcomeAt: now,
-    deliveryLastOutcomeReason: state === 'accepted' ? 'provider-acknowledged' : 'provider-rejected',
+    deliveryLastOutcomeReason: {
+      accepted: 'provider-acknowledged',
+      failed: 'provider-rejected',
+      'not-sent': 'consent-proof-unavailable-before-dispatch',
+    }[state],
   };
   if (state === 'accepted') {
     fields.sentJobIds = mergeSentJobs(normalizeSentMap(data.sentJobIds), jobs, now, DEDUP_WINDOW_MS);

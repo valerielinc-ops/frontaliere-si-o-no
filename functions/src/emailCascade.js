@@ -1620,23 +1620,25 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
       // request. Keep this outside the provider-error catch: a failed intent
       // write is not a provider rejection and must never fall through to the
       // next provider.
+      let permission = null;
+      let providerSignal = signal;
+      let dispatched = false;
       if (typeof beforeProviderAttempt === 'function') {
-        let maySend;
         try {
-          maySend = await beforeProviderAttempt(email, provider.id);
+          const maySend = await beforeProviderAttempt(email, provider.id);
+          if (maySend === false) {
+            incrementCounter(provider.id, -1);
+            return { skipped: true, provider: provider.id };
+          }
+          if (maySend !== true) {
+            if (!maySend || !Number.isSafeInteger(maySend.deadlineAt) || typeof maySend.onExpired !== 'function') {
+              throw new Error('The pre-provider callback must return a boolean or a deadline with cleanup.');
+            }
+            permission = maySend;
+          }
         } catch (err) {
           incrementCounter(provider.id, -1);
-          const persistenceError = new Error('Could not persist the delivery intent before provider send.', { cause: err });
-          persistenceError.beforeProviderAttemptFailed = true;
-          throw persistenceError;
-        }
-        if (maySend === false) {
-          incrementCounter(provider.id, -1);
-          return { skipped: true, provider: provider.id };
-        }
-        if (maySend !== true) {
-          incrementCounter(provider.id, -1);
-          const persistenceError = new Error('The pre-provider callback must return an explicit boolean.');
+          const persistenceError = new Error('Could not establish permission before provider send.', { cause: err });
           persistenceError.beforeProviderAttemptFailed = true;
           throw persistenceError;
         }
@@ -1652,16 +1654,42 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
         // preferred/first provider) — matters when the cascade falls back to a
         // different provider with a different scheduledSend capability/lookahead.
         const resolved = resolveScheduledAt(email, provider);
-        const result = await SEND_FNS[provider.id](email, resolved, signal, mailerooAliasApiKey);
+        if (permission) {
+          const remainingMs = permission.deadlineAt - Date.now();
+          if (remainingMs <= 0) {
+            try {
+              await permission.onExpired();
+            } catch (cause) {
+              const error = new Error('Could not release the expired provider intent.', { cause });
+              error.beforeProviderAttemptFailed = true;
+              throw error;
+            }
+            incrementCounter(provider.id, -1);
+            return { skipped: true, provider: provider.id };
+          }
+          const deadlineSignal = AbortSignal.timeout(remainingMs);
+          providerSignal = signal ? AbortSignal.any([signal, deadlineSignal]) : deadlineSignal;
+        }
+        dispatched = true;
+        const result = await SEND_FNS[provider.id](email, resolved, providerSignal, mailerooAliasApiKey);
         const providerAcceptedAt = new Date();
+        // Some providers swallow an aborted response-body read. Use the same
+        // deadline for the acknowledgement and the transport.
+        if (permission && (providerSignal?.aborted || providerAcceptedAt.getTime() >= permission.deadlineAt)) {
+          throw new Error('Provider acknowledgement arrived after the attempt deadline.');
+        }
         recordRealSent(provider.id);
         const outcome = { ...result, scheduledFor: resolved ? resolved.toISOString() : null };
         providerAcceptanceTimes.set(outcome, providerAcceptedAt);
         return outcome;
       } catch (err) {
-        if (!err.ambiguousDelivery) incrementCounter(provider.id, -1);
+        const deadlineExpired = dispatched && permission
+          && (providerSignal?.aborted || Date.now() >= permission.deadlineAt);
+        const ambiguousDelivery = err.ambiguousDelivery || deadlineExpired;
+        if (!ambiguousDelivery) incrementCounter(provider.id, -1);
+        if (err.beforeProviderAttemptFailed) throw err;
         errors.push(`[${provider.id}] ${err.message}`);
-        if (err.ambiguousDelivery) {
+        if (ambiguousDelivery) {
           // The provider may have already accepted/delivered this message —
           // falling back to another provider here risks a second delivery
           // (#4911). Stop the cascade for this email instead of guessing.
@@ -1781,10 +1809,16 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
 /** @typedef {Error & {provider?: string|null, ambiguousDelivery?: boolean, ack?: 'identified'|'unidentifiable'}} EmailCascadeAmbiguousError */
 
 /** A send failure, or the original item if no provider was configured. */
-/** @typedef {EmailCascadeItem & {error?: string, provider?: string|null, ambiguousDelivery?: boolean, ambiguousPersistFailed?: boolean}} EmailCascadeFailure */
+/** @typedef {EmailCascadeItem & {error?: string, provider?: string|null, ambiguousDelivery?: boolean, ambiguousPersistFailed?: boolean, beforeProviderAttemptFailed?: boolean}} EmailCascadeFailure */
 
 /** Per-provider counts included in the batch summary. */
 /** @typedef {{identified: number, ambiguous: number, persistFailed: number}} EmailCascadeProviderStats */
+
+/**
+ * A boolean permits or declines dispatch. A deadline also bounds the provider
+ * attempt and supplies the cleanup to run if it expires before dispatch.
+ * @typedef {boolean | {deadlineAt: number, onExpired: () => void|Promise<unknown>}} EmailCascadeAttemptPermission
+ */
 
 /**
  * Options accepted by the batch sender. Named callback types keep the
@@ -1798,7 +1832,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @property {string|string[]} [forceProvider]
  * @property {(item: EmailCascadeItem, result: EmailCascadeSendResult, providerAcceptedAt: Date) => void|Promise<void>} [onSent]
  * @property {(item: EmailCascadeItem, error: EmailCascadeAmbiguousError) => void|Promise<void>} [onAmbiguous]
- * @property {(item: EmailCascadeItem, provider: string) => boolean|Promise<boolean>} [beforeProviderAttempt]
+ * @property {(item: EmailCascadeItem, provider: string) => EmailCascadeAttemptPermission|Promise<EmailCascadeAttemptPermission>} [beforeProviderAttempt]
  * @property {string} [mailerooAliasApiKey] - Dedicated key for assisted application alias sends.
  * @property {(payload: Record<string, unknown>, provider: string) => void} [finalizeForProvider]
  * @property {AbortSignal} [signal]
@@ -1842,9 +1876,10 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @param {(item: EmailCascadeItem, error: EmailCascadeAmbiguousError) => void|Promise<void>} [opts.onAmbiguous]
  *   Called for transport ambiguity and accepted 2xx responses without a durable
  *   message ID. New queue claims pause while it runs; a write failure stops the run.
- * @param {(item: EmailCascadeItem, provider: string) => boolean|Promise<boolean>} [opts.beforeProviderAttempt]
- *   Awaited before each provider request. Return false to skip a recipient whose
- *   durable intent already exists; a rejection stops new queue claims.
+ * @param {(item: EmailCascadeItem, provider: string) => EmailCascadeAttemptPermission|Promise<EmailCascadeAttemptPermission>} [opts.beforeProviderAttempt]
+ *   Awaited before each provider request. Return false to skip dispatch, or
+ *   return a deadline with cleanup to bound the attempt. A rejection stops
+ *   new queue claims.
  * @param {Function} [opts.finalizeForProvider] - Called just before sending, once
  *   the provider is chosen: (payload, providerId) => void. May mutate the payload
  *   (e.g. swap the subject for that provider). Must not throw.
@@ -1948,7 +1983,7 @@ export async function sendEmailCascade(emails, opts = {}) {
           : null;
         const result = await sendSingleThrottled(item.payload, forceProvider, _lastSend, delayMs, finalizeForProvider, beforeAttempt, signal, adaptiveThrottle, providerMinIntervalMs, mailerooAliasApiKey);
         if (result?.skipped) {
-          if (!quiet) console.log(`⏭️  [${i + 1}/${emails.length}] durable delivery intent already exists; skipped`);
+          if (!quiet) console.log(`⏭️  [${i + 1}/${emails.length}] provider attempt declined by pre-dispatch guard; skipped`);
           continue;
         }
         const outcome = { ...item, ...result };
@@ -1996,6 +2031,7 @@ export async function sendEmailCascade(emails, opts = {}) {
           error: err.message,
           provider: err.provider || null,
           ambiguousDelivery: !!err.ambiguousDelivery,
+          ...(err.beforeProviderAttemptFailed ? { beforeProviderAttemptFailed: true } : {}),
         };
         if (err.ambiguousDelivery && typeof onAmbiguous === 'function') {
           if (!await quarantineAmbiguous(item, err)) {

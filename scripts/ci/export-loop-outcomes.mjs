@@ -1430,6 +1430,8 @@ export function buildL4OutcomeLedger({
     checkOrAllowNotTrue: 0, invalidVersion: 0, missingBasis: 0,
     invalidCheckedAt: 0, invalidSentAt: 0, outsideWindow: 0, other: 0,
   };
+  // Daily counts and direction only. No exact timestamps or record identifiers.
+  const consentOutsideWindowBySendDay = {};
   // Diagnostic split for rows whose alert id cannot be proven against the
   // consent/delivery ledger. It never attributes a row.
   const noConsentedAlertCauses = {
@@ -1634,7 +1636,15 @@ export function buildL4OutcomeLedger({
         noConsentedAlertCauses.consentNotAllowed += 1;
       } else {
         unattributedDeliveryReasons.missingConsentEvidence += 1;
-        missingConsentEvidenceReasons[missingDeliveryConsentReason(data, sentAt)] += 1;
+        const proofReason = missingDeliveryConsentReason(data, sentAt);
+        missingConsentEvidenceReasons[proofReason] += 1;
+        if (proofReason === 'outsideWindow') {
+          const checkedAt = toMillis(first(data, ['consent_checked_at', 'consentCheckedAt']));
+          const day = sendDay(sentAt);
+          const counts = consentOutsideWindowBySendDay[day] ??= { proofTooEarly: 0, proofTooLate: 0 };
+          if (checkedAt < sentAt) counts.proofTooEarly += 1;
+          else counts.proofTooLate += 1;
+        }
         noConsentedAlertCauses.missingConsentEvidence += 1;
       }
       continue;
@@ -1754,6 +1764,7 @@ export function buildL4OutcomeLedger({
       unattributedDeliveries,
       unattributedDeliveryReasons,
       missingConsentEvidenceReasons,
+      consentOutsideWindowBySendDay,
       noConsentedAlertCauses,
       unattributedDeliveryShapes,
       deliveryRows: deliveryRowCount,

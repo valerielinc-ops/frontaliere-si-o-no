@@ -109,7 +109,7 @@ import {
   removeDeliveryLedgerJobs,
   DEDUP_WINDOW_MS,
 } from './lib/alert-sent-jobs.mjs';
-import { computeDeliveryFinalize, computeProviderIntent, deliveryFinalizeAlreadyApplied } from './lib/job-alert-delivery-ledger.mjs';
+import { computeDeliveryFinalize, computeProviderIntent, DELIVERY_OUTCOMES, deliveryFinalizeAlreadyApplied } from './lib/job-alert-delivery-ledger.mjs';
 import { buildAlertInventory } from './lib/job-alert-inventory.mjs';
 import { createBatchBookkeeper, ledgerContext } from './lib/job-alert-batch-bookkeeping.mjs';
 import { L4_DELIVERY_CONSENT_WINDOW_MS } from './lib/l4-alert-delivery-contract.mjs';
@@ -992,29 +992,31 @@ async function getFirestoreAdmin() {
   return _db;
 }
 
-function hasFreshJobAlertConsentProof(proof, nowMs) {
+const JOB_ALERT_PROVIDER_ATTEMPT_MS = 30_000;
+
+function hasFreshJobAlertConsentProof(proof, nowMs, reserveMs = 0) {
   if (proof?.allowed !== true || typeof proof.basis !== 'string' || proof.basis.trim() === '') return false;
   const checkedAtMs = Date.parse(String(proof.checkedAt || ''));
   return Number.isFinite(checkedAtMs)
-    && Math.abs(nowMs - checkedAtMs) <= L4_DELIVERY_CONSENT_WINDOW_MS;
+    && checkedAtMs <= nowMs
+    && nowMs + reserveMs - checkedAtMs <= L4_DELIVERY_CONSENT_WINDOW_MS;
 }
 
 /**
  * Ensure the proof written into a job-alert delivery record is still inside
  * the same bounded window enforced by the L4 exporter. Most items keep the
- * audience scan's proof; only a long-running batch rereads the authoritative
- * alert, subscriber and channel documents immediately before its provider
- * intent. A missing or changed source fails closed and never manufactures a
- * timestamp from `sent_at`.
+ * audience scan's proof. After persisting the intent, reserve time for the
+ * provider attempt and reread the authoritative documents only when needed.
+ * A missing or changed source fails closed.
  */
-export async function ensureJobAlertConsentProof(item, { db = null, nowMs = Date.now() } = {}) {
+export async function ensureJobAlertConsentProof(item, { db = null, nowMs = Date.now(), reserveMs = 0 } = {}) {
   if (item?.meta?.isOperatorVerification) return true;
   const email = String(item?.recipient?.email || '').trim().toLowerCase();
   const alertId = String(item?.meta?.alertId || '').trim();
   if (!email || !alertId || alertId.includes('/')) return false;
 
   const currentMs = Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
-  if (hasFreshJobAlertConsentProof(item.meta?.consentProof, currentMs)) return true;
+  if (hasFreshJobAlertConsentProof(item.meta?.consentProof, currentMs, reserveMs)) return true;
 
   try {
     const firestore = db || await getFirestoreAdmin();
@@ -1875,9 +1877,32 @@ async function persistJobAlertProviderAttempt(item, provider) {
   return batchBookkeeper.requestIntent(item, provider);
 }
 
-async function beforeJobAlertProviderAttempt(item, provider) {
-  if (!await ensureJobAlertConsentProof(item)) return false;
-  return persistJobAlertProviderAttempt(item, provider);
+async function beforeJobAlertProviderAttempt(item, provider, onBlocked) {
+  if (item.meta?.isOperatorVerification) return true;
+  if (!await persistJobAlertProviderAttempt(item, provider)) {
+    onBlocked?.();
+    return false;
+  }
+
+  const releaseUnsentIntent = async () => {
+    if (!await finalizeJobAlertDeliveryAttempt(item, 'not-sent', { provider })) {
+      throw new Error('Job-alert pre-dispatch intent was not released.');
+    }
+    onBlocked?.();
+    return false;
+  };
+  if (!await ensureJobAlertConsentProof(item, { reserveMs: JOB_ALERT_PROVIDER_ATTEMPT_MS })) {
+    return releaseUnsentIntent();
+  }
+  const nowMs = Date.now();
+  // A slow consent read can also consume the time needed by the provider.
+  if (!hasFreshJobAlertConsentProof(item.meta?.consentProof, nowMs, JOB_ALERT_PROVIDER_ATTEMPT_MS)) {
+    return releaseUnsentIntent();
+  }
+  return {
+    deadlineAt: nowMs + JOB_ALERT_PROVIDER_ATTEMPT_MS,
+    onExpired: releaseUnsentIntent,
+  };
 }
 
 async function persistJobAlertProviderAttemptTx(item, provider) {
@@ -1905,7 +1930,8 @@ async function persistJobAlertProviderAttemptTx(item, provider) {
 /**
  * Finalize only the attempt that owns every rendered job. An accepted outcome
  * advances sentJobIds and clears the marker atomically; a definite rejection
- * clears it for a safe retry; an unknown outcome stays retry-blocking.
+ * or a proven lack of dispatch clears it for a safe retry. An unknown
+ * outcome stays retry-blocking.
  */
 async function finalizeJobAlertDeliveryAttempt(item, outcome, provider = {}, options = {}) {
   if (!BATCH_BOOKKEEPING_ENABLED) {
@@ -1928,7 +1954,7 @@ async function finalizeJobAlertDeliveryAttemptTx(item, outcome, provider = {}, p
   const db = await getFirestoreAdmin();
   const now = Date.now();
   const state = String(outcome || '').trim().toLowerCase();
-  if (!['accepted', 'ambiguous', 'failed'].includes(state)) {
+  if (!DELIVERY_OUTCOMES.includes(state)) {
     throw new Error(`Unsupported job-alert delivery outcome: ${outcome}`);
   }
   // Un solo update per alert inviato (perf-plan PR 4a): i campi che prima
@@ -1991,7 +2017,7 @@ async function finalizeDefiniteFailuresFromCascadeError(error) {
         const db = await getFirestoreAdmin();
         await finalizeDiscoveryDelivery(db, item.recipient?.email, item.meta.discoveryClaim, item, true);
       }
-      await finalizeJobAlertDeliveryAttempt(item, 'failed', item);
+      if (!item.beforeProviderAttemptFailed) await finalizeJobAlertDeliveryAttempt(item, 'failed', item);
     } catch (cleanupError) {
       // Keep the durable attempt marker in place if cleanup itself cannot be
       // proved. The original cascade error remains the run's failure reason.
@@ -2106,7 +2132,7 @@ async function sendBatch(emails) {
     await finalizeDefiniteFailuresFromCascadeError(error);
     await finalizeUnattemptedDiscoveryClaims(cascadeEmails, error?.partialResult, 'cascade-aborted-before-provider');
     const definitePartialFailures = Array.isArray(error?.partialResult?.failed)
-      ? error.partialResult.failed.filter((item) => item?.ambiguousDelivery !== true)
+      ? error.partialResult.failed.filter((item) => item?.ambiguousDelivery !== true && !item?.beforeProviderAttemptFailed)
       : [];
     if (definitePartialFailures.length > 0) {
       try {
@@ -2567,11 +2593,8 @@ async function processRetryQueue(db) {
       providerMinIntervalMs: BULK_PROVIDER_MIN_INTERVAL_MS,
       onSent: onSentComposed,
       onAmbiguous: onAmbiguousComposed,
-      beforeProviderAttempt: async (item, provider) => {
-        const allowed = await beforeJobAlertProviderAttempt(item, provider);
-        if (!allowed) blockedBeforeProviderKeys.add(jobAlertDeliveryKey(item));
-        return allowed;
-      },
+      beforeProviderAttempt: (item, provider) =>
+        beforeJobAlertProviderAttempt(item, provider, () => blockedBeforeProviderKeys.add(jobAlertDeliveryKey(item))),
       quiet: true,
     });
   } catch (error) {
@@ -2758,10 +2781,9 @@ async function processRetryQueue(db) {
         console.log(`   🔄 Retry failed for alert ${data.alertId} — attempt ${newCount}/${MAX_RETRY_COUNT}, will retry tomorrow`);
       }
     } else if (blockedBeforeProviderKeys.has(deliveryKey)) {
-      // Another live attempt owns the alert/job ledger. Leave this definite
-      // failure row untouched so that owner can either accept it or release it
-      // for a later retry.
-      console.log(`   ⏳ Retry left pending for alert ${data.alertId}; provider attempt is owned by another run`);
+      // A claim conflict or unresolved consent blocked dispatch. Leave the
+      // retry row pending so the next run can apply its normal checks.
+      console.log(`   ⏳ Retry left pending for alert ${data.alertId}; dispatch was declined`);
     } else if (!retryRepresentedKeys.has(deliveryKey)) {
       try {
         await ref.update({
