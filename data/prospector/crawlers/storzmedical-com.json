@@ -1,0 +1,26 @@
+{
+  "companyKey": "storzmedical-com",
+  "companyName": "Storz Medical AG",
+  "companyHost": "storzmedical.com",
+  "verifiedEmployerDomain": "storzmedical.com",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+  ],
+  "detailTemplate": "/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Logistiker - 100 % (m/w/d)",
+    "Servicetechniker/in in der Medizintechnik – 100% (w/m/d)",
+    "Application Specialist (Schwerpunkt Urologie) - m/w/d (100%)",
+    "Logistik Lernende"
+  ],
+  "canton": "TG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-10T21:20:41.575Z",
+  "candidateKey": "storz-medical@tagerwilen"
+}
