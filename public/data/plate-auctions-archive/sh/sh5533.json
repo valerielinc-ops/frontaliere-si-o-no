@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sh-69686",
+      "id": "sh-69931",
       "sourceKey": "SH",
-      "sourceRecordId": "69686",
+      "sourceRecordId": "69931",
       "canton": "Sciaffusa",
       "platePrefix": "SH",
       "plateNumber": "5533",
@@ -14,16 +14,16 @@
       "auctionStatus": "closed",
       "currentBidChf": 100,
       "bidCount": 0,
-      "endsAt": "2026-10-28T21:00:00.000Z",
-      "closedAt": "2026-10-28T21:00:00.000Z",
+      "endsAt": "2026-12-09T21:00:00.000Z",
+      "closedAt": "2026-12-09T21:00:00.000Z",
       "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
-      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69686",
-      "sourceFetchedAt": "2026-10-28T17:47:05.604Z",
-      "lastVerifiedAt": "2026-10-28T17:47:05.604Z",
-      "firstSeenAt": "2026-10-22T04:43:40.272Z",
-      "lastSeenAt": "2026-10-28T17:47:05.604Z",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69931",
+      "sourceFetchedAt": "2026-12-09T20:53:57.148Z",
+      "lastVerifiedAt": "2026-12-09T20:53:57.148Z",
+      "firstSeenAt": "2026-12-03T07:17:51.746Z",
+      "lastSeenAt": "2026-12-09T20:53:57.148Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "9e9503d14434"
+      "rawSnapshotHash": "bba5f6ba09de"
     }
   ]
 }

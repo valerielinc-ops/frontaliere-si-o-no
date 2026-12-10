@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sh-69640",
+      "id": "sh-69921",
       "sourceKey": "SH",
-      "sourceRecordId": "69640",
+      "sourceRecordId": "69921",
       "canton": "Sciaffusa",
       "platePrefix": "SH",
       "plateNumber": "74400",
@@ -14,16 +14,16 @@
       "auctionStatus": "closed",
       "currentBidChf": 300,
       "bidCount": 0,
-      "endsAt": "2026-10-21T20:00:00.000Z",
-      "closedAt": "2026-10-21T20:00:00.000Z",
-      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/",
-      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69640",
-      "sourceFetchedAt": "2026-10-21T11:48:27.823Z",
-      "lastVerifiedAt": "2026-10-21T11:48:27.823Z",
-      "firstSeenAt": "2026-10-15T04:44:13.382Z",
-      "lastSeenAt": "2026-10-21T11:48:27.823Z",
+      "endsAt": "2026-12-09T21:00:00.000Z",
+      "closedAt": "2026-12-09T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69921",
+      "sourceFetchedAt": "2026-12-09T20:53:57.148Z",
+      "lastVerifiedAt": "2026-12-09T20:53:57.148Z",
+      "firstSeenAt": "2026-12-03T07:17:51.746Z",
+      "lastSeenAt": "2026-12-09T20:53:57.148Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "e6c9fc685619"
+      "rawSnapshotHash": "8ebcbf73404e"
     }
   ]
 }
