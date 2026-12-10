@@ -3211,6 +3211,11 @@
           "impressions": 1
         },
         {
+          "query": "emploi aide soignante",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "emploi aide soignante suisse",
           "clicks": 0,
           "impressions": 1
@@ -3259,14 +3264,9 @@
           "query": "aide soignante suisse",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "aide-soignant en suisse",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 33,
+      "totalImpressions": 34,
       "totalClicks": 2,
       "topQuery": "aide soignante en suisse",
       "title": "Aides soignants",
@@ -55226,6 +55226,69 @@
         "en": "/en/find-jobs-aargau/mitarbeiter-in-innendienst-fur-die-generalagentur-wil-axa-arbeitsort-wil-got4tu",
         "de": "/de/jobs-im-st-gallen/mitarbeiter-in-innendienst-fur-die-generalagentur-wil-axa-arbeitsort-wil-got4tu",
         "fr": "/fr/trouver-emploi-argovie/mitarbeiter-in-innendienst-fur-die-generalagentur-wil-axa-arbeitsort-wil-got4tu"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+      "locale": "de",
+      "path": "/de/jobs-im-thurgau/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld/",
+      "observedPaths": {
+        "de": "/de/jobs-im-thurgau/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld/"
+      },
+      "queries": [
+        {
+          "query": "spital frauenfeld offene stellen",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "stgag stellen",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "spital frauenfeld offene stellen",
+      "title": "Mitarbeiter in pflege spital thurgau stgag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Frauenfeld",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "en": "mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "de": "mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "fr": "mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-turgovia/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "en": "/en/find-jobs-thurgau/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "de": "/de/jobs-im-thurgau/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld",
+        "fr": "/fr/trouver-emploi-thurgovie/mitarbeiter-in-pflege-spital-thurgau-stgag-frauenfeld"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

@@ -4338,10 +4338,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio",
+        "it": "apprendista-impiegato-di-commercio-afc-sintetica",
         "en": "apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio",
-        "de": "apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio",
-        "fr": "apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio"
+        "de": "lernende-r-angestellter-di-commercio-afc-sintetica-sa-mendrisio",
+        "fr": "apprenti-e-employe-di-commercio-afc-sintetica-sa-mendrisio"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio",
@@ -4349,12 +4349,13 @@
         "de": "/de/jobs-im-tessin/apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio",
         "fr": "/fr/trouver-emploi-tessin/apprentice-employee-di-commercio-afc-sintetica-sa-mendrisio"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://app.ncoreplat.com/jobposition/821069/apprendista-impiegato-di-commercio-afc-ch/sintetica",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -13828,28 +13829,28 @@
       "queries": [
         {
           "query": "case anziani ticino offerte di lavoro",
-          "clicks": 126,
-          "impressions": 1530
+          "clicks": 128,
+          "impressions": 1547
         },
         {
           "query": "offerte di lavoro casa di riposo svizzera",
           "clicks": 107,
-          "impressions": 983
+          "impressions": 989
         },
         {
           "query": "offerte lavoro casa di riposo svizzera",
           "clicks": 90,
-          "impressions": 926
+          "impressions": 928
         },
         {
           "query": "case anziani lugano posti di lavoro",
           "clicks": 44,
-          "impressions": 497
+          "impressions": 500
         },
         {
           "query": "offerte lavoro casa anziani ticino",
           "clicks": 33,
-          "impressions": 313
+          "impressions": 316
         },
         {
           "query": "casa anziani comunale bellinzona offerte di lavoro",
@@ -13859,7 +13860,7 @@
         {
           "query": "offerte di lavoro casa anziani ticino",
           "clicks": 37,
-          "impressions": 301
+          "impressions": 303
         },
         {
           "query": "casa anziani chiasso lavoro",
@@ -13874,7 +13875,7 @@
         {
           "query": "casa anziani offerte di lavoro",
           "clicks": 10,
-          "impressions": 150
+          "impressions": 153
         },
         {
           "query": "casa anziani mendrisio lavoro",
@@ -13904,31 +13905,31 @@
         {
           "query": "concorso casa anziani bellinzona",
           "clicks": 6,
-          "impressions": 57
+          "impressions": 58
         },
         {
           "query": "casa anziani giornico lavoro",
           "clicks": 6,
-          "impressions": 42
+          "impressions": 43
+        },
+        {
+          "query": "offerte di lavoro presso casa anziani comunale",
+          "clicks": 8,
+          "impressions": 30
         },
         {
           "query": "offerte di lavoro centri diurni ticino",
           "clicks": 1,
-          "impressions": 28
+          "impressions": 29
         },
         {
           "query": "assistente di cura ticino lavoro",
           "clicks": 0,
           "impressions": 26
-        },
-        {
-          "query": "offerte di lavoro presso casa anziani comunale",
-          "clicks": 7,
-          "impressions": 25
         }
       ],
-      "totalImpressions": 6519,
-      "totalClicks": 591,
+      "totalImpressions": 6564,
+      "totalClicks": 594,
       "topQuery": "case anziani ticino offerte di lavoro",
       "title": "Case anziani",
       "titleByLocale": {
