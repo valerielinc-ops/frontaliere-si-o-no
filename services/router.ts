@@ -4422,7 +4422,7 @@ export function getSeoSection(route: AppRoute): string {
 }
 
 /** Check if path is a locale root (/, /en/, /de/, /fr/) — these are canonical homepage URLs */
-function isLocaleRoot(path: string): boolean {
+export function isLocaleRoot(path: string): boolean {
  return path === '/' || /^\/(?:en|de|fr)\/?$/.test(path);
 }
 

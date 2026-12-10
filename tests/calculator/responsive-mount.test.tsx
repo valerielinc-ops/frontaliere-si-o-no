@@ -18,9 +18,24 @@ vi.mock('@/components/calculator/ResultsView', () => ({ ResultsView: () => <div 
 vi.mock('@/components/shared/DesktopTopBanner', () => ({ default: () => null }));
 vi.mock('@/components/shared/AdSenseBanner', () => ({ default: () => null }));
 
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllMocks(); history.replaceState(null, '', '/'); });
 
 describe('calculator responsive mounting', () => {
+ it.each([false, true])('shows the salary controls before the job link on the dedicated index (desktop=%s)', async desktop => {
+  history.replaceState(null, '', '/calcola-stipendio/');
+  viewport.desktop = desktop;
+  const { container } = render(<CalcolatoreTabContent />);
+  const controls = await screen.findByTestId(desktop ? 'desktop-input' : 'mobile-calculator');
+  const jobs = container.querySelector('a[href="/cerca-lavoro-ticino/"]')!;
+  expect(controls.compareDocumentPosition(jobs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ });
+
+ it('links the homepage to the dedicated calculator index', () => {
+  history.replaceState(null, '', '/');
+  const { container } = render(<CalcolatoreTabContent />);
+  expect(container.querySelector('a[href="/calcola-stipendio/"]')).toHaveAccessibleName();
+ });
+
  it('keeps the desktop calculation subtree unmounted on mobile and restores it on resize', async () => {
   viewport.desktop = false;
   const { rerender } = render(<CalcolatoreTabContent />);

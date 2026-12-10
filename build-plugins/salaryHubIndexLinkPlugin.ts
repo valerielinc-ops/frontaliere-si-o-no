@@ -104,9 +104,8 @@ export function renderSalaryIndexLinkBlock(target: InjectionTarget): string {
 /**
  * Pure injector — exported for unit tests.
  *
- * Inserts `block` immediately after the opening `<main …>` tag so the link
- * is visible early in the document order (good for both BFS and AdSense).
- * Falls back to before `</main>` then before `</body>` for synthetic /
+ * Appends the index link inside the main area after the calculator entry.
+ * Falls back to before `</body>` for synthetic /
  * mis-shapen HTML. Idempotent via the `data-salary-scenarios-link` marker.
  */
 export type InjectionOutcome = 'inserted' | 'duplicate' | 'no-anchor';
@@ -117,14 +116,6 @@ export function injectSalaryIndexLink(
 ): { html: string; outcome: InjectionOutcome } {
   if (html.includes('data-salary-scenarios-link')) {
     return { html, outcome: 'duplicate' };
-  }
-  const mainOpen = html.match(/<main\b[^>]*>/);
-  if (mainOpen && mainOpen.index !== undefined) {
-    const insertAt = mainOpen.index + mainOpen[0].length;
-    return {
-      html: html.slice(0, insertAt) + block + html.slice(insertAt),
-      outcome: 'inserted',
-    };
   }
   if (html.includes('</main>')) {
     return {

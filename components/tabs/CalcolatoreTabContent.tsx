@@ -6,8 +6,9 @@ import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
 import { useTranslation, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analyticsProxy';
-import { pushRoute } from '@/services/router';
-import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
+import { isLocaleRoot, pushRoute } from '@/services/router';
+import { calculatorEntryCopy } from '@/services/calculatorEntryCopy';
+import { calculatorIndexPath, isCalculatorIndexPath } from '@/services/calculatorIndexPath';
 import type { ActiveTab, CalcolatoreSubTab, BlogArticleId } from '@/services/router';
 import { Briefcase } from 'lucide-react';
 import {
@@ -69,7 +70,7 @@ export default function CalcolatoreTabContent() {
  showDeferredHomeWidgets, seoLanding, userProfile, authUser,
  setActiveTab, setBlogArticle, navigateTo,
  } = useTabContent();
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const onCalculatorIndex = isCalculatorIndexPath(window.location.pathname);
  const hasPrerenderedHomepageFaq = onCalculatorIndex && document.getElementById('hp-faq-visible') !== null;
  // Hidden desktop results still ran charts/effects on every mobile salary edit.
@@ -79,6 +80,71 @@ export default function CalcolatoreTabContent() {
   calcolatoreSubTab === 'calculator' && seoLanding !== 'new-frontier-over20km' && seoLanding !== 'seasonal-vs-annual-naspi');
 
  if (calcolatoreSubTab === 'calculator') {
+ const calculatorControls = (<>
+ {/* Mobile: Results-first bottom-sheet layout.
+   CLS fix (2026-05-12): the Suspense fallback MUST match the real
+   MobileCalcLayout height. Previously used SkeletonInputCard (~750px
+   tall desktop form skeleton) which created a ~440px upward layout
+   shift the moment the mobile-calc chunk arrived — root cause of the
+   home@mobile CLS=1.05 regression (CrUX, 28-day rolling). The compact
+   SkeletonMobileCalc mirrors the real component (~260px). */}
+ <div className={`md:hidden transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
+ {isDesktopViewport === false && (
+ <Suspense fallback={<SkeletonMobileCalc />}>
+ <MobileCalcLayout
+ inputs={inputs}
+ setInputs={setInputs}
+ onCalculate={handleCalculate}
+ result={result}
+ renderResultView={(focusArea, onProfileTagClick) =>
+ result ? (
+ <Suspense fallback={<ResultsPaneFallback />}>
+ <ResultsView result={result} inputs={inputs} focusArea={focusArea ?? null} onProfileTagClick={onProfileTagClick} />
+ </Suspense>
+ ) : null
+ }
+ renderInputCard={(focusField, focusRequestId) => (
+ <Suspense fallback={<SkeletonInputCard />}>
+ <InputCard
+ exchangeRate={exchangeRate}
+ inputs={inputs}
+ setInputs={setInputs}
+ onCalculate={handleCalculate}
+ focusField={focusField}
+ focusRequestId={focusRequestId}
+ />
+ </Suspense>
+ )}
+ />
+ </Suspense>
+ )}
+ </div>
+
+ {/* Desktop: side-by-side layout. Form holds 4/12 (33%) across all desktop
+     tiers — it was xl:col-span-3 (25%), but on desktop the calculator now
+     always sits inside the side-rail grid (sideRailEligible), so 25% squeezed
+     the form below the width its CHF income input + steppers need and clipped
+     them on narrower desktops. 4/12 keeps the form usable; results take 8/12,
+     still ample for the dual Svizzera|Italia comparison. */}
+ <div className="hidden md:grid grid-cols-12 gap-6 h-full">
+ {isDesktopViewport === true && (
+ <>
+ <div className="md:col-span-4 lg:col-span-4 xl:col-span-4 h-full">
+ <Suspense fallback={<SkeletonInputCard />}>
+ <InputCard exchangeRate={exchangeRate} inputs={inputs} setInputs={setInputs} onCalculate={handleCalculate} result={result} />
+ </Suspense>
+ </div>
+ <div className={`md:col-span-8 lg:col-span-8 xl:col-span-8 h-full transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
+ {result && (
+ <Suspense fallback={<ResultsPaneFallback />}>
+ <ResultsView result={result} inputs={inputs} />
+ </Suspense>
+ )}
+ </div>
+ </>
+ )}
+ </div>
+ </>);
  return (
  <>
  {/* Dedicated desktop top-banner (GPT/GAM leaderboard) above the H1 —
@@ -101,7 +167,8 @@ export default function CalcolatoreTabContent() {
  {t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title')}
  </h1>
  <p className="text-sm text-muted mb-4">
- {t('seoContent.calculator.subtitle')}
+ {onCalculatorIndex ? calculatorEntryCopy[locale].intro : t('seoContent.calculator.subtitle')}
+ {isLocaleRoot(window.location.pathname) && <> {' '}<a className="font-semibold text-link underline" href={calculatorIndexPath(locale)}>{calculatorEntryCopy[locale].link}</a></>}
  </p>
 
  {/* Regime scope (issue #4545 follow-up). The engine is hardwired to the
@@ -116,6 +183,8 @@ export default function CalcolatoreTabContent() {
  <p className="text-xs text-muted mb-4 border-l-2 border-edge pl-3" data-testid="calculator-regime-scope">
  {t('calculator.regimeScope.notice')}
  </p>
+
+ {onCalculatorIndex && calculatorControls}
 
  {/* Above-the-fold job-board onward-nav CTA (follow-up #2814; same intent as
      the static data pages' renderAboveFoldJobCta shipped in #2798). Rendered at
@@ -188,69 +257,7 @@ export default function CalcolatoreTabContent() {
  )}
  </SilentErrorBoundary>
 
- {/* Mobile: Results-first bottom-sheet layout.
-   CLS fix (2026-05-12): the Suspense fallback MUST match the real
-   MobileCalcLayout height. Previously used SkeletonInputCard (~750px
-   tall desktop form skeleton) which created a ~440px upward layout
-   shift the moment the mobile-calc chunk arrived — root cause of the
-   home@mobile CLS=1.05 regression (CrUX, 28-day rolling). The compact
-   SkeletonMobileCalc mirrors the real component (~260px). */}
- <div className={`md:hidden transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
- {isDesktopViewport === false && (
- <Suspense fallback={<SkeletonMobileCalc />}>
- <MobileCalcLayout
- inputs={inputs}
- setInputs={setInputs}
- onCalculate={handleCalculate}
- result={result}
- renderResultView={(focusArea, onProfileTagClick) =>
- result ? (
- <Suspense fallback={<ResultsPaneFallback />}>
- <ResultsView result={result} inputs={inputs} focusArea={focusArea ?? null} onProfileTagClick={onProfileTagClick} />
- </Suspense>
- ) : null
- }
- renderInputCard={(focusField, focusRequestId) => (
- <Suspense fallback={<SkeletonInputCard />}>
- <InputCard
- exchangeRate={exchangeRate}
- inputs={inputs}
- setInputs={setInputs}
- onCalculate={handleCalculate}
- focusField={focusField}
- focusRequestId={focusRequestId}
- />
- </Suspense>
- )}
- />
- </Suspense>
- )}
- </div>
-
- {/* Desktop: side-by-side layout. Form holds 4/12 (33%) across all desktop
-     tiers — it was xl:col-span-3 (25%), but on desktop the calculator now
-     always sits inside the side-rail grid (sideRailEligible), so 25% squeezed
-     the form below the width its CHF income input + steppers need and clipped
-     them on narrower desktops. 4/12 keeps the form usable; results take 8/12,
-     still ample for the dual Svizzera|Italia comparison. */}
- <div className="hidden md:grid grid-cols-12 gap-6 h-full">
- {isDesktopViewport === true && (
- <>
- <div className="md:col-span-4 lg:col-span-4 xl:col-span-4 h-full">
- <Suspense fallback={<SkeletonInputCard />}>
- <InputCard exchangeRate={exchangeRate} inputs={inputs} setInputs={setInputs} onCalculate={handleCalculate} result={result} />
- </Suspense>
- </div>
- <div className={`md:col-span-8 lg:col-span-8 xl:col-span-8 h-full transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
- {result && (
- <Suspense fallback={<ResultsPaneFallback />}>
- <ResultsView result={result} inputs={inputs} />
- </Suspense>
- )}
- </div>
- </>
- )}
- </div>
+ {!onCalculatorIndex && calculatorControls}
 
  {/* Mobile: widgets below results — stable outer div prevents CLS during skeleton→real swap.
      min-h-[192px] reserves space so the page doesn't shift when the skeleton first shows
