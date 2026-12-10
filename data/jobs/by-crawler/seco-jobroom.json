@@ -9677,7 +9677,6 @@
       "validThrough": "2027-02-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-07T21:41:02.855Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -9695,8 +9694,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-07T21:50:26.713Z",
-      "retranslationAttempts": 1
+      "translationHoldSince": "2026-12-07T21:50:26.713Z"
     },
     {
       "id": "seco-jobroom-86ed2fde-aaab-4188-b569-073ae6813605",
