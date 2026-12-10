@@ -417,7 +417,7 @@ function detectPersistentFailures(history, currentFailedUrls) {
 }
 
 // ── Email Alert via cascade ─────────────────────────────────
-async function sendEmailAlert({ results, failedPages, persistentFailures, sample }) {
+async function sendEmailAlert({ results, failedPages, persistentFailures, sample, inspected }) {
   // Cascade-routed (2026-07-16, was a direct Resend fetch) — pacing +
   // fallback if Resend alone is exhausted (sibling-pattern sweep, same class
   // of bug as the direct Resend bypasses fixed elsewhere in this task). This
@@ -764,7 +764,7 @@ async function main() {
     await triggerRedeploy(failedPages);
 
     // Send email alert
-    await sendEmailAlert({ results, failedPages, persistentFailures, sample });
+    await sendEmailAlert({ results, failedPages, persistentFailures, sample, inspected: discovery.inspected });
   } else if (failedPages.length > 0 && DRY_RUN) {
     log('ℹ️', 'DRY RUN — would create GitHub issue + send email + trigger redeploy');
   }

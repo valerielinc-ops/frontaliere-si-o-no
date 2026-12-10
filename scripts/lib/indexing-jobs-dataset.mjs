@@ -220,7 +220,8 @@ export function inspectPublishedJob(res, now = new Date()) {
     const postings = extractJobPostingNodes(html).filter(posting => posting['@type'] === 'JobPosting');
     if (postings.length !== 1 || postings[0].url !== res.url) return { verdict: 'not-job' };
   }
-  if (jobPostingValidThroughDays(html).some((v) => Number.isFinite(Date.parse(v)) && Date.parse(v) < now.getTime())) {
+  const nowMs = now.getTime();
+  if (jobPostingValidThroughDays(html).some((v) => Number.isFinite(Date.parse(v)) && Date.parse(v) < nowMs)) {
     return { verdict: 'not-job' };
   }
   return { verdict: 'ok', seed };
