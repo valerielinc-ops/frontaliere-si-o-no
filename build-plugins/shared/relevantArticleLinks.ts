@@ -1,3 +1,5 @@
+import { HOSPITALITY_CHEF_TITLE } from '../../scripts/lib/culinary-role.mjs';
+
 /**
  * Reverse links (F6.3c, O3): job pages, profession/career landings → recent
  * articles that are actually relevant to the page.
@@ -151,7 +153,7 @@ export const TOPIC_GROUPS: readonly TopicGroup[] = [
     id: 'hospitality',
     stems: [
       'cuoco', 'cuochi', 'cucina', 'ristorant', 'ristorazion', 'cameriere', 'camerieri', 'albergh', 'hotel', 'gastro',
-      'koch ', 'koeche', 'kellner', 'restaurant', 'serveur', 'cuisinier', 'barista', 'pizzaiol', 'chef ',
+      'koch ', 'koeche', 'kellner', 'restaurant', 'serveur', 'cuisinier', 'barista', 'pizzaiol',
       'hotellerie', 'hospitality', 'catering',
     ],
   },
@@ -235,6 +237,10 @@ export function topicGroupsOf(text: string, exclude: ReadonlySet<string> = new S
   const out = new Set<string>();
   for (const g of TOPIC_GROUPS) {
     if (exclude.has(g.id)) continue;
+    if (g.id === 'hospitality' && HOSPITALITY_CHEF_TITLE.test(text)) {
+      out.add(g.id);
+      continue;
+    }
     for (const stem of g.stems) {
       // Stems ending in a space are whole words; others are word-start prefixes.
       const needle = stem.endsWith(' ') ? ` ${stem}` : ` ${stem}`;

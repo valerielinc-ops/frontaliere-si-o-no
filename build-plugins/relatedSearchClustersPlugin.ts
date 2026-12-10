@@ -1,3 +1,4 @@
+import { HOSPITALITY_CHEF_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { localizedJobDisplayTitle } from '../scripts/lib/job-title-identity.mjs';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { isPaginationSitemapEligible, paginationRobots } from './shared/paginationIndexPolicy';
@@ -3699,7 +3700,7 @@ function detectSectorLabel(keyword: string, locale: Locale): string | null {
     return locale === 'it' ? 'logistica e trasporti' : locale === 'en' ? 'logistics and transport' : locale === 'de' ? 'Logistik und Transport' : 'logistique et transport';
   }
   // Hospitality / restaurants.
-  if (/(cuoc|chef|cameri|hotel|ristor|gastro|restaur|kellner|serveur)/.test(k)) {
+  if (HOSPITALITY_CHEF_TITLE.test(k) || /(cuoc|cameri|hotel|ristor|gastro|restaur|kellner|serveur)/.test(k)) {
     return locale === 'it' ? 'ristorazione e ospitalità' : locale === 'en' ? 'hospitality' : locale === 'de' ? 'Gastronomie und Hotellerie' : 'restauration et hôtellerie';
   }
   // Construction / manual.

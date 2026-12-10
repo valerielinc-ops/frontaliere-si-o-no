@@ -59,6 +59,7 @@ describe('nursingLandingsPlugin uses canonical employer cards', () => {
     const html = mod.renderNursingEmployerGridForTest('nurses', 'it', FIXTURE_SNAPSHOT);
     for (const m of CANONICAL_EMPLOYER_MARKERS) expect(html).toMatch(m);
     expect(html).toContain('Migros Ticino');
+    expect(html).toContain('href="/cerca-lavoro-ticino/infermieri/"');
   });
 });
 

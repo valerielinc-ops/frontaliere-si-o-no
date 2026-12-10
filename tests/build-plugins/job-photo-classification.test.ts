@@ -9,6 +9,15 @@ import {
 } from '../../build-plugins/shared/jobOgImageVersion.mjs';
 
 describe('classifyJobPhoto', () => {
+  it('uses a culinary or hospitality role qualifier before selecting a chef photo', () => {
+    expect(selectJobOgPhoto({ title: 'Chef de projet' }, 'chef-de-projet')).toEqual({
+      photoKey: 'office',
+      urlPhotoKey: 'office',
+    });
+    expect(classifyJobPhoto({ title: 'Chef de Partie' })).toBe('hospitality');
+    expect(classifyJobPhoto({ title: 'Köchin EFZ' })).toBe('hospitality');
+  });
+
   it('uses the occupation in Italian title before the employer sector', () => {
     const job = {
       category: 'Sanità / Ospedali',

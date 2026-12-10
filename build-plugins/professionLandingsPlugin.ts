@@ -109,6 +109,7 @@ import {
   renderEmployerCardListHtml,
   type EmployerCardEmployer,
 } from './shared/employerCardHtml';
+import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { renderProfessionJobsLocationSummary } from './shared/professionJobsLocationSummary';
 import { renderProfessionJobOfferInsights } from './shared/professionJobOfferInsights';
 import {
@@ -308,6 +309,7 @@ function renderEmployerGrid(
   id: ProfessionId,
   copy: CopyView,
   locale: ProfessionLocale,
+  profileSlugs?: ReadonlySet<string>,
 ): string {
   // Prefer live aggregate employers; fall back to PROFESSION_FACTS curated list
   // when the aggregate found < 3 (sparse profession in the dataset).
@@ -316,15 +318,12 @@ function renderEmployerGrid(
     ? snapshot.topEmployers.map((e) => ({ name: e.name, count: e.count }))
     : PROFESSION_FACTS[id].topEmployers.slice(0, 6).map((n) => ({ name: n, count: null }));
 
-  const items = rows.map((r) => ({
-    employer: {
-      name: r.name,
-      openings: r.count ?? undefined,
-    } satisfies EmployerCardEmployer,
-    // Crawlable job-board root, never a robots-disallowed `?q=` URL
-    // (rel="nofollow" banned on internal links — see no-internal-nofollow test).
-    href: buildJobBoardUrl(locale),
-  }));
+  const items = rows.map((r) => {
+    return {
+      employer: { name: r.name, openings: r.count ?? undefined } satisfies EmployerCardEmployer,
+      href: employerProfileHref(r.name, locale, profileSlugs) ?? buildProfessionAllJobsUrl(id, locale),
+    };
+  });
 
   const listHtml = renderEmployerCardListHtml(items, {
     locale,
@@ -490,6 +489,7 @@ function renderPage(opts: {
   dateStamp: string;
   distDir?: string;
   snapshot: ProfessionJobsSnapshot;
+  profileSlugs?: ReadonlySet<string>;
   /**
    * Locales whose landing for THIS profession the build will actually write.
    * The `MIN_INDEXABLE_WORDS` floor below is evaluated per (profession,
@@ -614,7 +614,7 @@ function renderPage(opts: {
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(calculatorUrl)}" class="s-cta">${esc(copy.primaryCtaLabel)} →</a></div>`;
 
   const featuredHtml = renderFeaturedJobs(id, locale, snapshot, copyView);
-  const employerGridHtml = renderEmployerGrid(snapshot, id, copyView, locale);
+  const employerGridHtml = renderEmployerGrid(snapshot, id, copyView, locale, opts.profileSlugs);
   const locationSummaryHtml = renderProfessionJobsLocationSummary(
     locale,
     snapshot.jobs ?? snapshot.featured,
@@ -814,6 +814,7 @@ export async function emitProfessionLandingPages(opts: {
     now,
   );
 
+  const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
   const collector = new WriteCollector({
     distDir,
     pluginName: 'professionLandingsPlugin',
@@ -872,7 +873,7 @@ export async function emitProfessionLandingPages(opts: {
     const eligibleLocales = new Set<string>(
       PROFESSION_LOCALES.filter(
         (alt) =>
-          renderPage({ locale: alt, id, dateStamp, distDir, snapshot: snapshots[id] })
+          renderPage({ locale: alt, id, dateStamp, distDir, profileSlugs, snapshot: snapshots[id] })
             .wordCount >= MIN_INDEXABLE_WORDS,
       ),
     );
@@ -896,6 +897,7 @@ export async function emitProfessionLandingPages(opts: {
         dateStamp,
         distDir,
         snapshot: snapshots[id],
+        profileSlugs,
         eligibleLocales,
       });
 

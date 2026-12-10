@@ -77,6 +77,7 @@ import {
   buildNursingLandingCopy,
   type NursingLandingComposedCopy,
 } from './nursingLandingsCopy';
+import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { buildSectorHubPath, type SectorHubKey } from './jobSectorLanding';
 import {
   aggregateNursingJobs,
@@ -310,16 +311,17 @@ function renderEmployerGrid(
   snapshot: NursingJobsSnapshot,
   copy: NursingLandingComposedCopy,
   locale: NursingLocale,
+  id: NursingLandingId,
+  profileSlugs?: ReadonlySet<string>,
 ): string {
-  const items = snapshot.topEmployers.map((e) => ({
-    employer: {
-      name: e.name,
-      openings: e.count ?? undefined,
-    } satisfies EmployerCardEmployer,
-    // Crawlable job-board root, never a robots-disallowed `?q=` URL
-    // (rel="nofollow" banned on internal links — see no-internal-nofollow test).
-    href: buildJobBoardUrl(locale),
-  }));
+  const sector = CTA_SECTOR[id];
+  const sectorHref = sector ? buildSectorHubPath(locale, sector) : buildJobBoardUrl(locale);
+  const items = snapshot.topEmployers.map((e) => {
+    return {
+      employer: { name: e.name, openings: e.count } satisfies EmployerCardEmployer,
+      href: employerProfileHref(e.name, locale, profileSlugs) ?? sectorHref,
+    };
+  });
 
   const listHtml = renderEmployerCardListHtml(items, {
     locale,
@@ -349,7 +351,7 @@ export function renderNursingEmployerGridForTest(
     fresh30Count: 0,
     medianSalaryChf: null,
   });
-  return renderEmployerGrid(snapshot as NursingJobsSnapshot, copy, locale);
+  return renderEmployerGrid(snapshot as NursingJobsSnapshot, copy, locale, id);
 }
 
 // ── Page assembly ────────────────────────────────────────────────────────────
@@ -360,6 +362,7 @@ function renderPage(opts: {
   dateStamp: string;
   distDir?: string;
   snapshot: NursingJobsSnapshot;
+  profileSlugs?: ReadonlySet<string>;
   /**
    * Locales whose page for THIS landing `id` the build will actually write.
    * The `MIN_INDEXABLE_WORDS` floor below is evaluated per locale (and per
@@ -474,7 +477,7 @@ function renderPage(opts: {
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(calculatorUrl)}" class="s-cta">${esc(copy.shell.primaryCtaLabel)} →</a></div>`;
 
   const featuredHtml = renderFeaturedJobs(id, locale, snapshot, copy);
-  const employerGridHtml = renderEmployerGrid(snapshot, copy, locale);
+  const employerGridHtml = renderEmployerGrid(snapshot, copy, locale, id, opts.profileSlugs);
   const dividerHtml = renderApprofondisciDivider(copy.shell.approfondisciHeading);
 
   const requirementsIndex = NURSING_REQUIREMENTS_SECTION_INDEX[id][locale];
@@ -630,6 +633,7 @@ export function nursingLandingsPlugin(rootDir: string): Plugin {
 
       // Aggregate live jobs per nursing landing once. Module-level cached.
       const snapshots = aggregateNursingJobs(rootDir);
+      const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
 
       const collector = new WriteCollector({
         distDir,
@@ -651,7 +655,7 @@ export function nursingLandingsPlugin(rootDir: string): Plugin {
         const eligibleLocales = new Set<string>(
           NURSING_LOCALES.filter(
             (locale) =>
-              renderPage({ locale, id, dateStamp, distDir, snapshot: snapshots[id] }).wordCount >=
+              renderPage({ locale, id, dateStamp, distDir, snapshot: snapshots[id], profileSlugs }).wordCount >=
               MIN_INDEXABLE_WORDS,
           ),
         );
@@ -675,6 +679,7 @@ export function nursingLandingsPlugin(rootDir: string): Plugin {
             dateStamp,
             distDir,
             snapshot: snapshots[id],
+            profileSlugs,
             eligibleLocales,
           });
 

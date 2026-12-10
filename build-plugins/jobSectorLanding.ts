@@ -23,6 +23,7 @@ import { firstParsableMs } from './shared/firstParsableDate';
 import { assertLocaleTablesComplete, findMissingLocaleTableEntries } from './shared/localeTableCompleteness';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_SRC } from './shared/architectTechQualifier';
+import { CULINARY_ROLE_TITLE, hospitalityRoleOr } from '../scripts/lib/culinary-role.mjs';
 
 export * from './shared/jobSectorPaths';
 
@@ -454,7 +455,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   informatica:
     /\binformatic|\binformatik|\binformatique|\b(?:IT|ICT|TIC)[ /-]+(?:support|business|card|category|project|service|system|administrator|admin|analyst|engineer|architect|manager|specialist|operations|operation|infrastructure|network|security|software|data|application|database|cloud)\b|software|developer|programmat|devops|full[ -]?stack|front[ -]?end|back[ -]?end|database|cloud|network[ -](?:engineer|ingegnere|administrator|admin|architect|architetto|specialist)|cybersecurity|cyber[ -]security|information[ -]security|data[ -](?:engineer|scientist|analyst|platform)|system[ -](?:engineer|ingegnere|administrator|admin)|business[ -](?:system|analyst)|enterprise[ -]application|\bsap\b|\berp\b/i,
   ristorazione:
-    /ristora|ristoratore|ristorant|cuoc[ho]|cameri[eè]r|chef|sous[ -]chef|gastronom|hospitality|food[ -]service|restaurant|kellner|koch|k[oö]chin|service[ -]de[ -]table|cuisinier|serveur|waiter|waitress|bistro|pizzeri/i,
+    hospitalityRoleOr(/ristora|cameri[eè]r|gastronom|hospitality|food[ -]service|restaurant|kellner|service[ -]de[ -]table|serveur|waiter|waitress|bistro|pizzeri/i),
   // The `operatore[ -]socio[ -]sanitar` literals required a single space (or
   // hyphen) at both joins, so the two spellings Ticinese employers actually
   // publish were both invisible and the hub read 0 with real inventory live
@@ -528,7 +529,7 @@ export const SECTOR_MATCHERS: Record<SectorHubKey, RegExp> = {
   farmaceutica: /\bfarmaceutic|\bpharma\b|\bpharmaceutical|\bpharmazeutisch|\bpharmaceutique|\bbiotech|\bgmp\b|\bqualit[aà][ -]farmac/i,
   chimica: /\bchimic|\bchemie\b|\bchemical\b|\bchimie\b|\bchemiker|\bchemist\b|\blaborant|\bchemielaborant/i,
   food: /\bfood\b|\balimentar|\blebensmittel|\bagroaliment|\bagro[ -]food|\bproduzione[ -]alimentar|\bindustria[ -]alimentar/i,
-  cuochi: /\bcuoc[ho]\b|\bchef\b|\bk[oö]ch|\bcook\b|\bcuisinier\b|\bsous[ -]chef\b|\bcommis[ -]de[ -]cuisine\b|\bcapocuoc/i,
+  cuochi: CULINARY_ROLE_TITLE,
   // The `impiegat/collaborat … ristorazione` alternative catches the official
   // Swiss job-title forms EOC uses ("Impiegato/a della ristorazione",
   // "Collaboratore/trice di ristorazione") that carry no camerier/kellner/waiter
@@ -731,6 +732,8 @@ const ENERGY_SECTOR_METADATA_RE = /^\s*(?:energia|energy|energie|énergie)\b/i;
  */
 function jobMatchesSectorCanonical(job: SectorCountableJob, sector: SectorHubKey): boolean {
   const pattern = SECTOR_MATCHERS[sector];
+  // A category or tag can describe the whole establishment, including its service staff.
+  if (sector === 'cuochi') return pattern.test(job.title ?? '');
   const canonicalSignalParts: string[] = [];
   if (job.title) canonicalSignalParts.push(String(job.title));
   if (job.category) canonicalSignalParts.push(String(job.category));
@@ -791,6 +794,8 @@ function jobMatchesSectorLocaleSignal(
   sector: SectorHubKey,
   locale?: JobBoardLocale,
 ): boolean {
+  // As on the profession landing, a machine translation cannot establish the occupation.
+  if (sector === 'cuochi') return false;
   const pattern = SECTOR_MATCHERS[sector];
 
   if (job.titleByLocale) {
