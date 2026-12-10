@@ -15,6 +15,7 @@ import {
   getOfficialWithholdingTaxTableGroups,
   OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
   WITHHOLDING_CODE_GUIDE_SLUGS,
+  withholdingCodeGuideLink,
 } from '../services/fisco/officialWithholdingTaxTables';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
@@ -298,6 +299,13 @@ function getNetForScenario(data: ScenarioDataMap, salary: number, type: 'NEW' | 
   return fmtCHF(r.itResident.netIncomeAnnual);
 }
 
+const WITHHOLDING_REGIMES: Record<Locale, string> = {
+  it: 'Il Cantone assegna A/B/C/H al gruppo ordinario e R/S/T/U ai nuovi frontalieri fiscali secondo l’accordo Svizzera–Italia. All’interno di ciascun gruppo, il codice dipende dalla situazione familiare.',
+  en: 'Canton Ticino uses A/B/C/H for the ordinary group and R/S/T/U for new cross-border workers under the Switzerland–Italy tax agreement. The applicable code within each group depends on household circumstances.',
+  de: 'Der Kanton Tessin verwendet A/B/C/H für den ordentlichen Tarif und R/S/T/U für neue Grenzgänger nach dem Steuerabkommen Schweiz–Italien. Der Code innerhalb der jeweiligen Gruppe richtet sich nach den Familienverhältnissen.',
+  fr: 'Le canton du Tessin utilise A/B/C/H pour le régime ordinaire et R/S/T/U pour les nouveaux frontaliers fiscaux selon l’accord Suisse–Italie. Le code au sein de chaque groupe dépend de la situation familiale.',
+};
+
 export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
   // ── Article 1: Complete guide ──────────────────────────────────
   {
@@ -327,7 +335,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       if (locale === 'it') return `
         <p>Lo stipendio netto di un frontaliere in Ticino dipende da cinque variabili principali: il reddito lordo annuo, lo status di vecchio o nuovo frontaliere, lo stato civile, il numero di figli a carico e la distanza del domicilio dal confine svizzero. In questa guida analizziamo ogni fattore e forniamo esempi concreti con dati calcolati per il 2026.</p>
         <h2>Come funziona la tassazione dei frontalieri</h2>
-        <p>I frontalieri in Ticino sono soggetti all'imposta alla fonte, calcolata direttamente sulla busta paga secondo le tabelle cantonali (A per single, B per sposati con coniuge non lavoratore, C per sposati con coniuge lavoratore, H per genitori single). L'aliquota è progressiva e varia in base al reddito e alla situazione familiare.</p>
+        <p>${WITHHOLDING_REGIMES[locale]}</p>
         <p>Per il 2026, un frontaliere single con CHF 60'000 lordi percepisce circa CHF ${net60} netti. Con CHF 80'000 il netto sale a circa CHF ${net80}, mentre con CHF 100'000 raggiunge circa CHF ${net100}.</p>
         <h2>Contributi sociali obbligatori</h2>
         <p>Prima dell'imposta alla fonte, il datore di lavoro trattiene i contributi sociali obbligatori: AVS/AI/IPG (5,3%), assicurazione disoccupazione AD (1,1%), infortuni LAINF (0,7%), indennità giornaliera malattia IJM (0,8%) e previdenza professionale LPP (dal 3,5% al 9% in base all'età). Questi contributi riducono il reddito imponibile.</p>
@@ -338,18 +346,18 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       return `
         <p>A cross-border worker's net salary in Ticino depends on five main variables: gross annual income, old or new frontier status, marital status, number of dependent children, and distance from the Swiss border. This guide analyzes each factor with calculated examples for 2026.</p>
         <h2>How cross-border taxation works</h2>
-        <p>Cross-border workers in Ticino are subject to withholding tax, calculated directly on the payslip according to cantonal tables (A for single, B for married with non-working spouse, C for married with working spouse, H for single parents). The rate is progressive and varies based on income and family situation.</p>
+        <p>${WITHHOLDING_REGIMES.en}</p>
         <p>For 2026, a single cross-border worker earning CHF 60,000 gross receives approximately CHF ${net60} net. At CHF 80,000 the net rises to approximately CHF ${net80}, while at CHF 100,000 it reaches approximately CHF ${net100}.</p>`;
     },
     faqItems: (locale, data) => {
       const net80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
       if (locale === 'it') return [
         { q: 'Quanto guadagna netto un frontaliere con CHF 80\'000 lordi?', a: `Un frontaliere single con CHF 80'000 lordi annui percepisce circa CHF ${net80} netti all'anno nel 2026.` },
-        { q: 'Quale tabella fiscale si applica ai frontalieri in Ticino?', a: 'Si applica la tabella A per i single, B per i coniugati con coniuge non lavoratore, C per coniugati con coniuge lavoratore, e H per i genitori single.' },
+        { q: 'Quale tabella fiscale si applica ai frontalieri in Ticino?', a: WITHHOLDING_REGIMES[locale] },
       ];
       return [
         { q: 'How much does a cross-border worker earn net with CHF 80,000 gross?', a: `A single cross-border worker with CHF 80,000 gross annual income earns approximately CHF ${net80} net per year in 2026.` },
-        { q: 'Which tax table applies to cross-border workers in Ticino?', a: 'Table A applies to single workers, B for married with non-working spouse, C for married with working spouse, and H for single parents.' },
+        { q: 'Which tax table applies to cross-border workers in Ticino?', a: WITHHOLDING_REGIMES.en },
       ];
     },
     relatedScenarioFilter: (s) => s.maritalStatus === 'SINGLE' && s.children === 0 && s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM',
@@ -667,8 +675,8 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       fr: 'Marié ou célibataire: l\'impact sur les impôts du frontalier',
     },
     descriptions: {
-      it: 'Come lo stato civile influisce sulle tasse e sullo stipendio netto di un frontaliere. Confronto tra tabella A e tabella B con simulazioni reali.',
-      en: 'How marital status affects taxes and net salary for cross-border workers. Comparison between table A and table B with real simulations.',
+      it: 'Come il matrimonio incide su imposte e stipendio netto. Esempi per nuovi frontalieri e confronto dei codici per famiglie con uno o due redditi.',
+      en: 'How marital status affects taxes and net salary for cross-border workers. Examples for new cross-border workers and codes for single- and dual-income households.',
       de: 'Wie der Familienstand die Steuern und das Nettogehalt eines Grenzgängers beeinflusst.',
       fr: 'Comment l\'état civil affecte les impôts et le salaire net d\'un frontalier.',
     },
@@ -676,25 +684,25 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       const single80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
       const married80 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 0);
       if (locale === 'it') return `
-        <p>Lo stato civile è il secondo fattore più importante (dopo il reddito) nella determinazione dell'imposta alla fonte di un frontaliere in Ticino. Un lavoratore sposato con coniuge non lavoratore beneficia della tabella B, con aliquote sensibilmente più basse della tabella A applicata ai single.</p>
-        <h2>Tabella A vs Tabella B: il confronto</h2>
-        <p>Con CHF 80'000 lordi, un frontaliere single (tabella A) percepisce circa CHF ${single80} netti annui. Un frontaliere sposato con coniuge non lavoratore (tabella B) con lo stesso reddito percepisce circa CHF ${married80} netti — una differenza significativa dovuta alla deduzione per il coniuge a carico.</p>
+        <p>${WITHHOLDING_REGIMES[locale]}</p>
+        <h2>Esempio di netto per single e coppia con un solo reddito</h2>
+        <p>Con CHF 80'000 lordi, il simulatore stima per un nuovo frontaliere single senza figli circa CHF ${single80} netti annui. Per un nuovo frontaliere sposato con coniuge senza reddito e senza figli, a parità di lordo, la stima è circa CHF ${married80} netti annui.</p>
         <h2>Quando entrambi i coniugi lavorano</h2>
-        <p>Se entrambi i coniugi lavorano, si applica la tabella C. Le aliquote sono più vicine alla tabella A, perché il sistema tiene conto del reddito familiare complessivo. In pratica, due coniugi con tabella C pagano complessivamente un'imposta simile a due single con tabella A.</p>
+        <p>Se entrambi i coniugi lavorano, la lettera è C nel regime ordinario e T nel regime dei nuovi frontalieri fiscali. Il datore di lavoro può verificare il codice applicato al cedolino.</p>
         <h2>L'effetto in Italia (IRPEF)</h2>
         <p>Per i nuovi frontalieri, lo stato civile influisce anche sulla tassazione IRPEF italiana: i coniugati con figli possono beneficiare di detrazioni per carichi di famiglia che riducono l'imposta netta dovuta in Italia.</p>`;
       return `
-        <p>Marital status is the second most important factor (after income) in determining a cross-border worker's withholding tax in Ticino. A married worker with a non-working spouse benefits from table B, with significantly lower rates than table A applied to singles.</p>
-        <h2>Table A vs Table B: the comparison</h2>
-        <p>With CHF 80,000 gross, a single cross-border worker (table A) earns approximately CHF ${single80} net per year. A married worker with non-working spouse (table B) earns approximately CHF ${married80} net.</p>`;
+        <p>${WITHHOLDING_REGIMES.en}</p>
+        <h2>Net pay example for a single worker and a single-income couple</h2>
+        <p>With CHF 80,000 gross, the simulator estimates that a new single cross-border worker without children earns approximately CHF ${single80} net per year. For a new married cross-border worker with a non-working spouse and no children, it estimates approximately CHF ${married80} net.</p>`;
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [
-        { q: 'Conviene sposarsi per pagare meno tasse come frontaliere?', a: 'Se il coniuge non lavora, il passaggio dalla tabella A alla B riduce significativamente l\'imposta alla fonte. Se entrambi lavorano, il beneficio è minore (tabella C).' },
+        { q: 'Quale gruppo di tariffe verifico dopo il matrimonio?', a: WITHHOLDING_REGIMES[locale] },
         { q: 'Come comunico il cambio di stato civile al datore di lavoro?', a: 'Devi presentare il certificato di matrimonio (o divorzio) al datore di lavoro, che aggiornerà la tabella fiscale dalla busta paga successiva.' },
       ];
       return [
-        { q: 'Is it worth getting married to pay less tax as a cross-border worker?', a: 'If your spouse doesn\'t work, switching from table A to B significantly reduces withholding tax. If both work, the benefit is smaller (table C).' },
+        { q: 'Which tariff group should I check after getting married?', a: WITHHOLDING_REGIMES.en },
         { q: 'How do I notify my employer of a change in marital status?', a: 'You need to present a marriage (or divorce) certificate to your employer, who will update the tax table from the next payslip.' },
       ];
     },
@@ -774,14 +782,8 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       de: 'Steuerratgeber für Grenzgänger: Quellensteuer Tessin, neues Abkommen Italien-Schweiz, alte vs neue Grenzgänger, Doppelbesteuerung und Abzüge.',
       fr: 'Guide fiscal pour frontaliers : impôt à la source au Tessin, nouvel accord Italie-Suisse, anciens vs nouveaux frontaliers, double imposition et déductions.',
     },
-    body: (locale, data) => {
-      const example80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
-      const siblingWithholding: Record<Locale, string> = {
-        it: `${ARTICLE_PREFIX.it}/imposta-alla-fonte-ticino-tabelle-a-b-c-h/`,
-        en: `${ARTICLE_PREFIX.en}/withholding-tax-ticino-tables-a-b-c-h/`,
-        de: `${ARTICLE_PREFIX.de}/quellensteuer-tessin-tabellen-a-b-c-h/`,
-        fr: `${ARTICLE_PREFIX.fr}/impot-source-tessin-baremes-a-b-c-h/`,
-      };
+    body: (locale) => {
+      const withholdingGuide = withholdingCodeGuideLink(locale);
       const siblingOldNew: Record<Locale, string> = {
         it: `${ARTICLE_PREFIX.it}/nuovo-vs-vecchio-frontaliere-differenze-fiscali/`,
         en: `${ARTICLE_PREFIX.en}/new-vs-old-crossborder-worker-tax-differences/`,
@@ -804,7 +806,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       if (locale === 'it') return `
         <p>La tassazione dei frontalieri Ticino-Italia si basa su tre pilastri: l'imposta alla fonte in Ticino trattenuta dal datore di lavoro svizzero, il Nuovo Accordo fiscale Italia-Svizzera applicabile dal 2024 e la Convenzione contro le doppie imposizioni del 1976. Questa guida raccoglie i concetti chiave e rimanda agli approfondimenti dedicati.</p>
         <h2>Imposta alla fonte: chi la applica e come</h2>
-        <p>L'imposta alla fonte sul reddito da lavoro viene trattenuta esclusivamente in Svizzera: il datore di lavoro applica una delle tabelle cantonali (A per i single, B per i coniugati con coniuge non lavoratore, C per i coniugi entrambi occupati, H per i genitori single) in base allo stato civile e al numero di figli. Le aliquote sono stabilite dall'Amministrazione federale delle contribuzioni (AFC/ESTV) insieme alle amministrazioni cantonali. Con CHF 80'000 lordi, un nuovo frontaliere single entro 20 km dal confine percepisce circa CHF ${example80} netti annui — il dettaglio tabella per tabella è nella guida <a href="${siblingWithholding.it}">imposta alla fonte in Ticino</a>.</p>
+        <p>${WITHHOLDING_REGIMES[locale]} <a href="${withholdingGuide.href}">${withholdingGuide.label}</a>.</p>
         <h2>Nuovo Accordo Italia-Svizzera: vecchi e nuovi frontalieri</h2>
         <p>Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva. Per i nuovi frontalieri che soddisfano i requisiti territoriali e di rientro dell’accordo, la Svizzera applica l’80% dell’ordinaria imposta alla fonte e l’Italia tassa il reddito riconoscendo il credito per le imposte svizzere. L’80% non è una ripartizione del reddito tra Stati. Chi vive fuori dalla fascia dei Comuni ammessi non beneficia automaticamente di questa aliquota ridotta. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte: AFC, accordo e FAQ</a>.</p>
         <h2>Doppia imposizione: come viene evitata</h2>
@@ -816,7 +818,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       if (locale === 'en') return `
         <p>Cross-border worker taxation between Ticino and Italy rests on three pillars: withholding tax deducted by the Swiss employer, the new Italy-Switzerland tax agreement applicable from 2024, and the 1976 double-taxation treaty. This hub page collects the core concepts and links to the in-depth guides.</p>
         <h2>Withholding tax: who applies it and how</h2>
-        <p>Withholding tax on employment income is deducted exclusively in Switzerland: the employer applies one of the cantonal tables (A for singles, B for married with a non-working spouse, C for dual-income couples, H for single parents) based on marital status and number of children. Rates are set by the Federal Tax Administration (AFC/ESTV) together with cantonal authorities. With CHF 80,000 gross, a new single cross-border worker within 20 km of the border earns approximately CHF ${example80} net per year — see the full table-by-table breakdown in the <a href="${siblingWithholding.en}">Ticino withholding tax guide</a>.</p>
+        <p>${WITHHOLDING_REGIMES[locale]} <a href="${withholdingGuide.href}">${withholdingGuide.label}</a>.</p>
         <h2>New Italy-Switzerland Agreement: old vs new cross-border workers</h2>
         <p>Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation. For new workers meeting the agreement’s residence and return requirements, Switzerland levies 80% of the ordinary withholding tax and Italy taxes the income with credit for Swiss tax. The 80% is not an allocation of income between countries. Residence outside the qualifying municipality zone does not automatically qualify for the reduced Swiss rate. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Source: FTA agreement and FAQ</a>.</p>
         <h2>Double taxation: how it's avoided</h2>
@@ -828,7 +830,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       if (locale === 'de') return `
         <p>Die Besteuerung von Grenzgängern zwischen Tessin und Italien beruht auf drei Säulen: der vom Schweizer Arbeitgeber einbehaltenen Quellensteuer, dem seit 2024 geltenden neuen Steuerabkommen Italien-Schweiz und dem Doppelbesteuerungsabkommen von 1976. Diese Übersichtsseite bündelt die zentralen Begriffe und verlinkt auf die vertiefenden Ratgeber.</p>
         <h2>Quellensteuer: wer sie anwendet und wie</h2>
-        <p>Die Quellensteuer auf Erwerbseinkommen wird ausschliesslich in der Schweiz erhoben: Der Arbeitgeber wendet eine der kantonalen Tabellen an (A für Ledige, B für Verheiratete mit nichterwerbstätigem Ehepartner, C für Doppelverdiener-Ehepaare, H für Alleinerziehende), abhängig von Zivilstand und Kinderzahl. Die Tarife werden von der Eidgenössischen Steuerverwaltung (ESTV) zusammen mit den kantonalen Behörden festgelegt. Bei CHF 80'000 brutto erzielt ein neuer lediger Grenzgänger innerhalb von 20 km zur Grenze rund CHF ${example80} netto pro Jahr — die vollständige Tabellenübersicht finden Sie im <a href="${siblingWithholding.de}">Ratgeber Quellensteuer Tessin</a>.</p>
+        <p>${WITHHOLDING_REGIMES[locale]} <a href="${withholdingGuide.href}">${withholdingGuide.label}</a>.</p>
         <h2>Neues Abkommen Italien-Schweiz: alte und neue Grenzgänger</h2>
         <p>Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung. Bei neuen Grenzgängern, die Wohnsitz- und Rückkehrvoraussetzungen des Abkommens erfüllen, erhebt die Schweiz 80% der ordentlichen Quellensteuer; Italien besteuert das Einkommen unter Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung des Einkommens zwischen den Staaten. Ein Wohnsitz ausserhalb der zugelassenen Gemeinden berechtigt nicht automatisch zum reduzierten Schweizer Satz. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Quelle: ESTV, Abkommen und FAQ</a>.</p>
         <h2>Doppelbesteuerung: wie sie vermieden wird</h2>
@@ -840,7 +842,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       return `
         <p>La fiscalité des frontaliers entre le Tessin et l'Italie repose sur trois piliers : l'impôt à la source retenu par l'employeur suisse, le nouvel accord fiscal Italie-Suisse applicable depuis 2024, et la convention contre les doubles impositions de 1976. Cette page centralise les concepts clés et renvoie vers les guides approfondis.</p>
         <h2>Impôt à la source : qui l'applique et comment</h2>
-        <p>L'impôt à la source sur le revenu du travail est prélevé exclusivement en Suisse : l'employeur applique l'un des barèmes cantonaux (A pour les célibataires, B pour les mariés avec conjoint sans activité, C pour les couples à double revenu, H pour les parents seuls), selon l'état civil et le nombre d'enfants. Les taux sont fixés par l'Administration fédérale des contributions (AFC/ESTV) avec les autorités cantonales. Avec CHF 80'000 bruts, un nouveau frontalier célibataire résidant à moins de 20 km de la frontière perçoit environ CHF ${example80} nets par an — le détail barème par barème figure dans le <a href="${siblingWithholding.fr}">guide de l'impôt à la source au Tessin</a>.</p>
+        <p>${WITHHOLDING_REGIMES[locale]} <a href="${withholdingGuide.href}">${withholdingGuide.label}</a>.</p>
         <h2>Nouvel accord Italie-Suisse : anciens et nouveaux frontaliers</h2>
         <p>Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse. Pour les nouveaux frontaliers remplissant les conditions de résidence et de retour de l’accord, la Suisse prélève 80% de l’impôt à la source ordinaire et l’Italie impose le revenu avec un crédit pour l’impôt suisse. Les 80% ne sont pas une répartition du revenu entre États. Une résidence hors des communes admises ne donne pas automatiquement droit au taux suisse réduit. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Source : AFC, accord et FAQ</a>.</p>
         <h2>Double imposition : comment elle est évitée</h2>
