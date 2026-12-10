@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
 import {
   EVERGREEN_ARTICLES,
   generateArticleHtml,
@@ -122,13 +123,16 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     const prefix = locale === 'it' ? '' : `/${locale}`;
     const { fisco, withholdingRates } = SLUG_TABLES[locale];
     expect(html).toContain(`href="${prefix}/${fisco}/${withholdingRates}/"`);
-    expect(html).toContain(`rel="canonical" href="https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}"`);
+    const { document } = new JSDOM(html).window;
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      `https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}`,
+    );
     for (const code of ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U']) {
       expect(html).toContain(`<strong>${code}</strong>`);
     }
     const faq = article.faqItems(locale, EMPTY_DATA)[0];
-    expect(faq.a).toContain(' C ');
-    expect(faq.a).toContain(' T ');
+    expect(faq.a).toMatch(/\bC\b/);
+    expect(faq.a).toMatch(/\bT\b/);
     expect(html).toContain(faq.q);
   });
 
