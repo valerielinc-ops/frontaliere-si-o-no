@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-10T04:32:03.172Z",
+  "generatedAt": "2026-12-10T05:22:37.209Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -50559,6 +50559,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T13:40:21.660Z"
+    },
+    "guidle:AfSUcQH::4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae": {
+      "id": "guidle:AfSUcQH",
+      "sourceDescriptionHash": "4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Etoile Blanche Restaurant; cantone: VD; categoria: Altri eventi; partecipante: DJ; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Etoile Blanche Restaurant; cantone: VD; categoria: Altri eventi; partecipante: DJ; data: 2026-12-10; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Etoile Blanche Restaurant; canton: VD; category: Altri eventi; participant: DJ; date: 2026-12-10; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Etoile Blanche Restaurant; kanton: VD; kategorie: Altri eventi; mitwirkender: DJ; datum: 2026-12-10; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Etoile Blanche Restaurant; canton: VD; catégorie: Altri eventi; participant: DJ; date: 2026-12-10; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T05:17:39.236Z"
     },
     "guidle:AFSuDkn::da1a3488185d4ccdad4f832e2cac9a776b98b2fdc66f4e555011b1e58b32ce71": {
       "id": "guidle:AFSuDkn",
@@ -228231,15 +228245,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-12T23:31:22.018Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AfSUcQH::4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae": {
-      "id": "guidle:AfSUcQH",
-      "sourceDescriptionHash": "4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae",
-      "code": "new-date-or-price",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-10T04:25:43.904Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
