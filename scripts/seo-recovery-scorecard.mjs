@@ -2,6 +2,7 @@
 /** December 2026 recovery plan. The weekly artifact contains only Search Console data. */
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
+import launchBaseline from './data/seo-recovery-launch-20261207.json' with { type: 'json' };
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
 import { selectGscRecoveryWindows, fetchGscSearchAnalyticsRows } from './lib/gsc-recovery-source.mjs';
@@ -12,7 +13,8 @@ import { buildReportBodies, landingDataQuality } from './landing-value-report.mj
 
 const reference = {
   peak: { start: '2026-09-09', end: '2026-10-06', webClicks: 68230, jobListingClicks: 38176, jobListingImpressions: 1028085 },
-  launch: { start: '2026-11-10', end: '2026-12-07', webClicks: 42658, jobListingClicks: 19270, jobListingImpressions: 471923 },
+  launch: { ...launchBaseline.window, webClicks: launchBaseline.property.clicks,
+    jobListingClicks: launchBaseline.jobListing.clicks, jobListingImpressions: launchBaseline.jobListing.impressions },
 };
 export const COHORTS = {
   profession: ['/cerca-lavoro-ticino/cuochi/', '/cerca-lavoro-ticino/infermieri/', '/lavoro-ticino-autista/', '/lavoro-ticino-infermiere/'],
@@ -112,7 +114,8 @@ export async function collectScorecard({ token, today = gscCalendarDay(), ga4Tok
   const measured = new Map();
   for (const window of Object.values(windows)) {
     if (measured.has(window.end)) continue;
-    measured.set(window.end, { ...await measure(token, window),
+    const gsc = window.end === launchBaseline.window.end ? launchBaseline : await measure(token, window);
+    measured.set(window.end, { ...gsc,
       ...(ga4Token ? { organicJobHandoffs: await handoffs(ga4Token, window) } : {}) });
   }
   const periods = Object.fromEntries(Object.entries(windows).map(([key, window]) => [key, measured.get(window.end)]));

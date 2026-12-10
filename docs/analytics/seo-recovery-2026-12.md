@@ -1,6 +1,6 @@
 # Recupero organico a 30, 60 e 90 giorni
 
-Il monitor SEO CTR archivia ogni domenica il file GSC `gsc-recovery-scorecard.json` per 90 giorni. La proprietà dominio usa la ricerca Web e le date di Search Console in America/Los_Angeles. Il report confronta gli ultimi 28 giorni finalizzati con i 28 precedenti e con il 10 novembre–7 dicembre 2026. La verifica richiede giorni Google finali per entrambe le finestre mobili.
+Il monitor SEO CTR archivia ogni domenica il file GSC `gsc-recovery-scorecard.json` per 90 giorni. La proprietà dominio usa la ricerca Web e le date di Search Console in America/Los_Angeles. Il report confronta gli ultimi 28 giorni finalizzati con i 28 precedenti e con il 10 novembre–7 dicembre 2026. Il riferimento iniziale GSC è conservato in `scripts/data/seo-recovery-launch-20261207.json` per restare riproducibile oltre la conservazione di Google. La verifica richiede giorni Google finali per entrambe le finestre mobili.
 
 Il riferimento dal 9 settembre al 6 ottobre era 68.230 clic Web, poi scesi a 42.658. Al giorno 30 verificare i controlli e la domanda stagionale. Al giorno 60 il traguardo proposto è 49.051 clic e al giorno 90 è 55.444. Il recupero completo richiede 68.230 clic. Per dichiarare una successiva crescita controllare due periodi senza sovrapposizione sopra quel valore.
 
