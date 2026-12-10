@@ -31,6 +31,7 @@ import {
   generateFuelArchivePages,
   generateFuelDailyPages,
 } from '../build-plugins/fuelDailyPagesPlugin';
+import { buildFuelIndexPath } from '../build-plugins/fuelStationIndexPages';
 import { htmlHasIndexableRobots } from '../build-plugins/shared/incrementalHtmlReuse.mjs';
 import { hasSelfCanonical } from '../build-plugins/shared/sitemapCanonicalContract';
 import { createAuditor as createTextHtmlRatioAuditor } from '../scripts/audit-text-html-ratio.mjs';
@@ -889,6 +890,57 @@ describe('fuel-daily page generation — observation date', () => {
     expect(html).toContain('il confronto richiede almeno due snapshot giornalieri');
     expect(html).not.toContain('Il delta rispetto a ieri è stabile');
     expect(html).not.toContain('stabile vs ieri');
+  });
+});
+
+describe('regional fuel pages — Swiss comparison', () => {
+  const now = new Date();
+  const observedAt = new Date(now.getTime() - 3 * 86400000).toISOString();
+  const source = 'tcs-benzinpreis-cloud-function';
+  const station = {
+    id: 'ticino', name: 'Test Lugano', address: 'Via Test 1, 6900 Lugano', source, observedAt,
+    priceStatus: { sp95: 'available', diesel: 'available' },
+    sp95PriceChf: 1.80, dieselPriceChf: 2.10, dieselSource: 'api' as const,
+  };
+  const swiss = {
+    scope: 'national', country: 'CH',
+    observedAt, source: { sourceId: source, timestampKind: 'retrieved-snapshot', observedAt },
+    stations: [
+      station,
+      { ...station, id: 'bern', address: 'Test 1, 3000 Bern', sp95PriceChf: 2.00, dieselPriceChf: 2.30 },
+      { ...station, id: 'estimated', address: 'Test 2, 3000 Bern', sp95PriceChf: null, dieselPriceChf: 3.00, dieselSource: 'derived' as const },
+      { ...station, id: 'older', observedAt: new Date(now.getTime() - 5 * 86400000).toISOString(), sp95PriceChf: 3, dieselPriceChf: 3 },
+      { ...station, id: 'missing', priceStatus: { sp95: 'unavailable', diesel: 'unavailable' } },
+      { ...station, id: 'inventory', source: 'openstreetmap-amenity-fuel' },
+    ],
+  };
+  const pages = (national?: typeof swiss) => generateFuelDailyPages({
+    rootDir: '/tmp/frontaliere-fuel-comparison-test', dataset: { ...DATASET, national }, today: now,
+  });
+
+  it('presents the dated national sample separately from the regional prices in all locales', () => {
+    const html = pages(swiss);
+    const date = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(observedAt));
+    for (const locale of FUEL_DAILY_LOCALES) {
+      for (const fuel of FUEL_TYPES) {
+        const page = html[buildFuelTodayPath(locale, fuel)];
+        const comparison = page.match(/<section aria-labelledby="fuelSwissComparison"[\s\S]*?<\/section>/)?.[0];
+        expect(comparison).toBeTruthy();
+        expect(comparison).toContain(date);
+        expect(comparison).toMatch(fuel === 'diesel' ? /2[.,]200 CHF\/l/ : /1[.,]900 CHF\/l/);
+        expect(comparison).toContain(buildFuelIndexPath(locale, fuel, 'swissStations'));
+        expect(page.indexOf('fuelSwissComparison')).toBeLessThan(page.indexOf('id="stations"'));
+        expect(html[buildFuelTodayPath(locale, fuel, 'lugano')]).not.toContain('fuelSwissComparison');
+      }
+    }
+    expect(html[buildFuelTodayPath('it', 'diesel')]).toContain('Prezzo del gasolio (diesel) in Svizzera');
+  });
+
+  it('withholds national price claims for legacy, foreign, unknown and undated source coverage', () => {
+    for (const national of [undefined, { ...swiss, country: 'IT' }, { ...swiss, scope: 'border' },
+      { ...swiss, source: { ...swiss.source, observedAt: 'unknown' } }, { ...swiss, stations: [] }]) {
+      expect(pages(national)[buildFuelTodayPath('it', 'diesel')]).not.toContain('fuelSwissComparison');
+    }
   });
 });
 
