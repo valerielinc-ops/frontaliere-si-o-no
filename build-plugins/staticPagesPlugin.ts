@@ -4173,9 +4173,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // becomes a depth-1 → tutti (2) → article (3) crawl path, mirroring the
  // frontaliere index. Locale slugs from ARTICLE_SECTIONS.svizzera.indexSlug.
  const isSvizzeraArticlesIndex = SVIZZERA_ARTICLES_INDEX_RX.test(canonicalPath);
- const isCalcStipendioIndex =
-   /^\/(calcola-stipendio|calculate-salary|gehalt-berechnen|calculer-salaire)\/?$/.test(canonicalPath) ||
-   /^\/(en|de|fr)\/(calcola-stipendio|calculate-salary|gehalt-berechnen|calculer-salaire)\/?$/.test(canonicalPath);
+ const calculatorLocale = calculatorLocaleForPath(canonicalPath);
+ const isCalcStipendioIndex = calculatorLocale !== null;
  // Don't seed editorialBlocks with seoData.desc — it's already rendered
  // in the gray subtitle <p> above the editorial div. Duplicating it wastes
  // the most valuable content slot and signals thin/boilerplate to crawlers.
@@ -5401,16 +5400,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // (frontaliere context prose paragraphs, sources line, FAQ collapsible).
  // For TI these are byte-identical to the previous inline strings.
  for (const block of tiHubBlocks.slice(leadingCount)) editorialBlocks.push(block);
- } else if (isCalcStipendioIndex) {
+ } else if (calculatorLocale) {
  // Submit the existing URL-state contract before the interactive controls hydrate.
  // Salary and household details are entered directly in the calculator.
- const calculatorLocale = calculatorLocaleForPath(canonicalPath);
- if (calculatorLocale) {
-   const copy = calculatorEntryCopy[calculatorLocale];
-   editorialBlocks.push(
+ const copy = calculatorEntryCopy[calculatorLocale];
+ editorialBlocks.push(
      `<p>${esc(copy.intro)}</p><form method="get" action="${calculatorIndexPath(calculatorLocale)}"><button type="submit" name="tipo" value="NEW" class="rounded-lg bg-accent px-4 py-3 font-semibold text-on-accent">${esc(copy.start)}</button></form><noscript><a href="${SCENARIO_INDEX_PATH[calculatorLocale]}" class="text-link underline">${esc(copy.examples)}</a></noscript>`,
-   );
- }
+ );
  // Curated-scenario navigator — closes the orphan-graph for every
  // hand-curated calcola-stipendio landing page in seo-landing.ts
  // (stipendio-netto-40000-chf, confronto-permesso-g-vs-b-entro-20km,
