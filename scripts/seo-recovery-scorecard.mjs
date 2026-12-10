@@ -2,6 +2,7 @@
 /** December 2026 recovery plan. The weekly artifact contains only Search Console data. */
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
+import { SECTION_LEGACY_TI_PATH } from '../build-plugins/shared/cantonResolvers.mjs';
 import launchBaseline from './data/seo-recovery-launch-20261207.json' with { type: 'json' };
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
@@ -17,9 +18,9 @@ const reference = {
     jobListingClicks: launchBaseline.jobListing.clicks, jobListingImpressions: launchBaseline.jobListing.impressions },
 };
 export const COHORTS = {
-  profession: ['/cerca-lavoro-ticino/cuochi/', '/cerca-lavoro-ticino/infermieri/', '/lavoro-ticino-autista/', '/lavoro-ticino-infermiere/'],
-  employer: ['/cerca-lavoro-ticino/azienda-eoc-ente-ospedaliero-cantonale/'],
-  jobControl: ['/lavoro-ticino-ostetrica/', '/cerca-lavoro-ticino/case-anziani/'],
+  profession: [`${SECTION_LEGACY_TI_PATH.it}cuochi/`, `${SECTION_LEGACY_TI_PATH.it}infermieri/`, '/lavoro-ticino-autista/', '/lavoro-ticino-infermiere/'],
+  employer: [`${SECTION_LEGACY_TI_PATH.it}azienda-eoc-ente-ospedaliero-cantonale/`],
+  jobControl: ['/lavoro-ticino-ostetrica/', `${SECTION_LEGACY_TI_PATH.it}case-anziani/`],
   taxTables: ['/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/', '/guida-frontaliere/imposta-alla-fonte-ticino-tabelle-a-b-c-h/'],
   simulator: ['/', '/calcola-stipendio/'],
   fuel: ['/prezzi-benzina/oggi/', '/prezzi-diesel/oggi/'],
