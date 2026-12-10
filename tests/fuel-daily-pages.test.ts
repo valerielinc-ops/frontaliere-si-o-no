@@ -924,12 +924,12 @@ describe('regional fuel pages — Swiss comparison', () => {
     for (const locale of FUEL_DAILY_LOCALES) {
       for (const fuel of FUEL_TYPES) {
         const page = html[buildFuelTodayPath(locale, fuel)];
-        const comparison = page.match(/<section aria-labelledby="fuelSwissComparison"[\s\S]*?<\/section>/)?.[0];
+        const comparison = page.match(/<section aria-labelledby=fuelSwissComparison\b[\s\S]*?<\/section>/)?.[0];
         expect(comparison).toBeTruthy();
         expect(comparison).toContain(date);
         expect(comparison).toMatch(fuel === 'diesel' ? /2[.,]200 CHF\/l/ : /1[.,]900 CHF\/l/);
         expect(comparison).toContain(buildFuelIndexPath(locale, fuel, 'swissStations'));
-        expect(page.indexOf('fuelSwissComparison')).toBeLessThan(page.indexOf('id="stations"'));
+        expect(page.indexOf('fuelSwissComparison')).toBeLessThan(page.indexOf('id=stations'));
         expect(html[buildFuelTodayPath(locale, fuel, 'lugano')]).not.toContain('fuelSwissComparison');
       }
     }
