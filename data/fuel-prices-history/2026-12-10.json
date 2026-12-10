@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T23:25:38.451Z",
+  "zones": {
+    "chiasso": {
+      "diesel": 2.128,
+      "benzina": 1.772
+    },
+    "mendrisio": {
+      "diesel": 2.13,
+      "benzina": 1.77
+    },
+    "lugano": {
+      "diesel": 1.988,
+      "benzina": 1.688
+    },
+    "bellinzona": {
+      "diesel": 1.986,
+      "benzina": 1.686
+    },
+    "locarno": {
+      "diesel": 2.07,
+      "benzina": 1.68
+    }
+  },
+  "regional": {
+    "diesel": 2.101,
+    "benzina": 1.749
+  },
+  "diesel": {
+    "source": "api",
+    "realCoveragePct": 94,
+    "realStationCount": 79,
+    "totalStationCount": 84
+  },
+  "italianCities": {
+    "como": {
+      "benzina": 1.891,
+      "diesel": 2.173,
+      "stationCount": 16,
+      "dieselStationCount": 16
+    },
+    "varese": {
+      "benzina": 1.895,
+      "diesel": 2.173,
+      "stationCount": 26,
+      "dieselStationCount": 26
+    },
+    "luino": {
+      "benzina": 1.879,
+      "diesel": 2.159,
+      "stationCount": 2,
+      "dieselStationCount": 2
+    },
+    "lavena-ponte-tresa": {
+      "benzina": null,
+      "diesel": null,
+      "stationCount": 0,
+      "dieselStationCount": 0
+    },
+    "gallarate": {
+      "benzina": 1.882,
+      "diesel": 2.165,
+      "stationCount": 21,
+      "dieselStationCount": 21
+    },
+    "cantu": {
+      "benzina": 1.851,
+      "diesel": 2.162,
+      "stationCount": 12,
+      "dieselStationCount": 12
+    },
+    "saronno": {
+      "benzina": 1.89,
+      "diesel": 2.173,
+      "stationCount": 15,
+      "dieselStationCount": 15
+    },
+    "menaggio": {
+      "benzina": 1.919,
+      "diesel": 2.228,
+      "stationCount": 1,
+      "dieselStationCount": 1
+    },
+    "porto-ceresio": {
+      "benzina": null,
+      "diesel": null,
+      "stationCount": 0,
+      "dieselStationCount": 0
+    },
+    "lecco": {
+      "benzina": null,
+      "diesel": null,
+      "stationCount": 0,
+      "dieselStationCount": 0
+    },
+    "sondrio": {
+      "benzina": 1.865,
+      "diesel": 2.166,
+      "stationCount": 8,
+      "dieselStationCount": 6
+    },
+    "tirano": {
+      "benzina": 1.939,
+      "diesel": 2.199,
+      "stationCount": 1,
+      "dieselStationCount": 1
+    },
+    "chiavenna": {
+      "benzina": 1.898,
+      "diesel": 2.182,
+      "stationCount": 3,
+      "dieselStationCount": 2
+    },
+    "morbegno": {
+      "benzina": 1.885,
+      "diesel": 2.165,
+      "stationCount": 1,
+      "dieselStationCount": 1
+    },
+    "cernobbio": {
+      "benzina": null,
+      "diesel": null,
+      "stationCount": 0,
+      "dieselStationCount": 0
+    }
+  },
+  "stations": {
+    "piccadilly-via-s-gottardo": {
+      "diesel": 2.1,
+      "benzina": 1.72
+    },
+    "silo-via-emilio-bossi": {
+      "diesel": 2.09,
+      "benzina": 1.72
+    },
+    "piccadilly-via-tinelle": {
+      "diesel": 2.08,
+      "benzina": 1.74
+    },
+    "avia-via-casate": {
+      "diesel": 2.14,
+      "benzina": 1.77
+    },
+    "bp-via-adorna": {
+      "diesel": 2.13,
+      "benzina": 1.77
+    },
+    "agrola-via-cantonal": {
+      "diesel": 2.11,
+      "benzina": 1.76
+    },
+    "ecsa-via-gaggiolo": {
+      "diesel": 2.13,
+      "benzina": 1.76
+    },
+    "ecsa-via-colombera": {
+      "diesel": 2.06,
+      "benzina": 1.74
+    },
+    "eni-via-cantonale": {
+      "diesel": 2.13,
+      "benzina": 1.74
+    },
+    "ruedirussel-via-cantonale": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "righetti-via-pian-scairolo": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "avia-via-pian-scairolo": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "gioia-str-cantonale": {
+      "diesel": 2.1,
+      "benzina": 1.68
+    },
+    "eni-autostrada-coldrerio": {
+      "diesel": 2.13,
+      "benzina": 1.77
+    },
+    "righetti-via-circonvallazione": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "bp-via-maestri-comacini": {
+      "diesel": 2.14,
+      "benzina": 1.79
+    },
+    "bp-via-del-breggia": {
+      "diesel": 2.16,
+      "benzina": 1.79
+    },
+    "eni-via-comacini": {
+      "diesel": 2.14,
+      "benzina": 1.79
+    },
+    "eni-via-como": {
+      "diesel": 2.14,
+      "benzina": 1.79
+    },
+    "piccadilly-via-cantonale": {
+      "diesel": 2.13,
+      "benzina": 1.74
+    },
+    "eni-strada-per-gandria": {
+      "diesel": 2.27,
+      "benzina": 1.97
+    },
+    "agrola-via-arch-a-da-ponte": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "bp-via-cantonale": {
+      "diesel": 2.02,
+      "benzina": 1.71
+    },
+    "coop-via-pian-scairolo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "orcam-via-carlo-maderno": {
+      "diesel": 2.13,
+      "benzina": 1.77
+    },
+    "coop-via-sonvico": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "agrola-via-san-gottardo": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "euro-via-monte-ceneri": {
+      "diesel": 1.99,
+      "benzina": 1.68
+    },
+    "piccadilly-via-san-gottardo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "eni-via-pian-scairolo-autosvincolo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "etzelpark-via-cantonale": {
+      "diesel": 2,
+      "benzina": 1.7
+    },
+    "piccadilly-via-franco-zorzi": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
+    "socar-strada-cantonale": {
+      "diesel": 2.19,
+      "benzina": 1.79
+    },
+    "coop-via-san-gottardo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "eni-via-san-gottardo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "eni-via-motta": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "garage-viale-c-olgiati": {
+      "diesel": 2.09,
+      "benzina": 1.69
+    },
+    "coop-via-monte-ceneri": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "ecsa-via-cantonale": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "eni-via-ciani": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "eni-via-del-breggia": {
+      "diesel": 2.16,
+      "benzina": 1.79
+    },
+    "avia-via-gaggiolo": {
+      "diesel": 2.13,
+      "benzina": 1.77
+    },
+    "migrol-via-lugano": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "avia-via-campagna-adorna": {
+      "benzina": 1.77
+    },
+    "real-via-tinelle": {
+      "diesel": 2.13,
+      "benzina": 1.79
+    },
+    "texon-via-cantonale": {
+      "diesel": 2.01,
+      "benzina": 1.69
+    },
+    "shell-via-la-sguancia": {
+      "diesel": 2.21,
+      "benzina": 1.69
+    },
+    "ecsa-via-valmara": {
+      "diesel": 1.99,
+      "benzina": 1.67
+    },
+    "ruedirussel-via-san-gottardo": {
+      "diesel": 2,
+      "benzina": 1.67
+    },
+    "techauto-via-valle-maggia": {
+      "diesel": 2.12,
+      "benzina": 1.67
+    },
+    "anfra-via-cantonale": {
+      "diesel": 2.09,
+      "benzina": 1.69
+    },
+    "eni-via-gaggiolo": {
+      "diesel": 2.13,
+      "benzina": 1.8
+    },
+    "euro-via-cantonale": {
+      "diesel": 2.12,
+      "benzina": 1.69
+    },
+    "eni-cassinone": {
+      "diesel": 2.05,
+      "benzina": 1.72
+    },
+    "eni-via-marcetto": {
+      "diesel": 2.14,
+      "benzina": 1.8
+    },
+    "independent-dorfstrasse-3906-saas-fee": {
+      "diesel": 2.18,
+      "benzina": 1.79
+    },
+    "patoil-saastalstrasse": {
+      "diesel": 2.2,
+      "benzina": 1.8
+    },
+    "ecsa-via-r-leoncavallo": {
+      "diesel": 1.99,
+      "benzina": 1.69
+    },
+    "avia-via-cantonale": {
+      "diesel": 2.11,
+      "benzina": 1.71
+    },
+    "migrol-via-valmaggina": {
+      "benzina": 1.71
+    },
+    "tamoil-fuergangen": {
+      "diesel": 2.22,
+      "benzina": 1.82
+    },
+    "coop-nagereija": {
+      "diesel": 2.32,
+      "benzina": 1.94
+    },
+    "fahrzeug-furkastrasse": {
+      "diesel": 2.32,
+      "benzina": 1.94
+    },
+    "agrola-nufenenstrasse": {
+      "diesel": 2.3,
+      "benzina": 1.98
+    },
+    "eni-via-vallemaggia": {
+      "diesel": 2.01,
+      "benzina": 1.68
+    },
+    "coop-via-locarno": {
+      "diesel": 2.02,
+      "benzina": 1.69
+    },
+    "bp-furkastrasse": {
+      "diesel": 2.21,
+      "benzina": 1.82
+    },
+    "laposte-schinerstrasse": {
+      "diesel": 2.38,
+      "benzina": 1.85
+    },
+    "ikas-furkastrasse": {
+      "diesel": 2.34,
+      "benzina": 1.96
+    },
+    "eni-via-principala": {
+      "diesel": 2.24,
+      "benzina": 1.84
+    },
+    "socar-strada-del-pass": {
+      "diesel": 2.24,
+      "benzina": 1.84
+    },
+    "terretaz-curtins": {
+      "diesel": 2.19,
+      "benzina": 1.78
+    },
+    "bosch-via-charels-suot": {
+      "benzina": 1.79
+    },
+    "eni-roeven": {
+      "diesel": 2.19,
+      "benzina": 1.79
+    },
+    "avia-via-maistra": {
+      "diesel": 2.2,
+      "benzina": 1.8
+    },
+    "dosch-julierstrasse": {
+      "diesel": 2.22,
+      "benzina": 1.86
+    }
+  }
+}
