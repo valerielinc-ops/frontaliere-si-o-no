@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-10T03:29:00.633Z",
+  "generatedAt": "2026-12-10T04:32:03.172Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -42509,6 +42509,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T21:19:27.359Z"
+    },
+    "guidle:Acfb5tW::13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14": {
+      "id": "guidle:Acfb5tW",
+      "sourceDescriptionHash": "13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14",
+      "description": "La conferenza tratta il successo del genere letterario romance, spesso oggetto di critiche. Si svolge presso la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+      "descriptionByLocale": {
+        "it": "La conferenza tratta il successo del genere letterario romance, spesso oggetto di critiche. Si svolge presso la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+        "en": "The lecture considers the success of romance as a literary genre that has often faced criticism. It takes place at the Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+        "de": "Der Vortrag befasst sich mit dem Erfolg der Romance als literarischer Gattung, die häufig abgewertet wurde. Er findet in der Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB) statt.",
+        "fr": "La conférence examine le succès de la romance, un genre littéraire souvent malmené. Elle se tient à la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB)."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T04:27:27.208Z"
     },
     "guidle:AcfT4DG::5148f57d6ff010ce3c9abd8fde2e093090b6a7cb94b7e3b9f9450b6c795e39d8": {
       "id": "guidle:AcfT4DG",
@@ -226204,6 +226218,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-10T03:18:00.125Z"
     },
+    "tio-agenda:65349::f019e5e2959487c4246a9cd65b0a60c2b3c68e1d054660a4ba3390503d46967d": {
+      "id": "tio-agenda:65349",
+      "sourceDescriptionHash": "f019e5e2959487c4246a9cd65b0a60c2b3c68e1d054660a4ba3390503d46967d",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jazz in Bess; comune: Lugano; cantone: TI; categoria: musica; partecipante: Eva Bagutti; data: 2026-12-09; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jazz in Bess; comune: Lugano; cantone: TI; categoria: musica; partecipante: Eva Bagutti; data: 2026-12-09; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Jazz in Bess; municipality: Lugano; canton: TI; category: musica; participant: Eva Bagutti; date: 2026-12-09; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Jazz in Bess; gemeinde: Lugano; kanton: TI; kategorie: musica; mitwirkender: Eva Bagutti; datum: 2026-12-09; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Jazz in Bess; commune: Lugano; canton: TI; catégorie: musica; participant: Eva Bagutti; date: 2026-12-09; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T04:18:02.181Z"
+    },
     "tio-agenda:65350::e7eb5eace69161520008c0cb83ed15642fe1a3dafbe154936cf1c5bdd8b19a3d": {
       "id": "tio-agenda:65350",
       "sourceDescriptionHash": "e7eb5eace69161520008c0cb83ed15642fe1a3dafbe154936cf1c5bdd8b19a3d",
@@ -227873,15 +227901,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Acfb5tW::13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14": {
-      "id": "guidle:Acfb5tW",
-      "sourceDescriptionHash": "13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-10T01:25:50.882Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AcktdPh::282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689": {
       "id": "guidle:AcktdPh",
       "sourceDescriptionHash": "282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689",
@@ -228219,8 +228238,8 @@
       "id": "guidle:AfSUcQH",
       "sourceDescriptionHash": "4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-10T01:24:12.813Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-10T04:25:43.904Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229082,9 +229101,9 @@
     "guidle:AnRm1du::0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b": {
       "id": "guidle:AnRm1du",
       "sourceDescriptionHash": "0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-10T01:23:21.341Z",
+      "code": "markup",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-10T04:24:26.717Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235682,15 +235701,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-26T09:47:41.496Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65349::f019e5e2959487c4246a9cd65b0a60c2b3c68e1d054660a4ba3390503d46967d": {
-      "id": "tio-agenda:65349",
-      "sourceDescriptionHash": "f019e5e2959487c4246a9cd65b0a60c2b3c68e1d054660a4ba3390503d46967d",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-10T03:23:26.168Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

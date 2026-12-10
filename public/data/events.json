@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:41:01.106Z",
+  "generatedAt": "2026-12-10T04:43:55.714Z",
   "totalEvents": 20189,
   "events": [
     {
@@ -576679,7 +576679,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jazz in Bess; comune: Lugano; cantone: TI; categoria: musica; partecipante: Eva Bagutti; data: 2026-12-09; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Jazz in Bess; comune: Lugano; cantone: TI; categoria: musica; partecipante: Eva Bagutti; data: 2026-12-09; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Jazz in Bess; municipality: Lugano; canton: TI; category: musica; participant: Eva Bagutti; date: 2026-12-09; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Jazz in Bess; gemeinde: Lugano; kanton: TI; kategorie: musica; mitwirkender: Eva Bagutti; datum: 2026-12-09; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Jazz in Bess; commune: Lugano; canton: TI; catégorie: musica; participant: Eva Bagutti; date: 2026-12-09; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:concours-hippique-international-geneve-100",
@@ -594441,7 +594449,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La conferenza tratta il successo del genere letterario romance, spesso oggetto di critiche. Si svolge presso la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+      "descriptionByLocale": {
+        "it": "La conferenza tratta il successo del genere letterario romance, spesso oggetto di critiche. Si svolge presso la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+        "en": "The lecture considers the success of romance as a literary genre that has often faced criticism. It takes place at the Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB).",
+        "de": "Der Vortrag befasst sich mit dem Erfolg der Romance als literarischer Gattung, die häufig abgewertet wurde. Er findet in der Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB) statt.",
+        "fr": "La conférence examine le succès de la romance, un genre littéraire souvent malmené. Elle se tient à la Bibliothèque cantonale et universitaire (BCU) / Kantons- und Universitätsbibliothek (KUB)."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:083e3fc8e1d14c8aaf08ab0db783ff86",
