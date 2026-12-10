@@ -10,6 +10,12 @@
  */
 
 import type { SimulationResult } from '../types';
+import { SLUG_TABLES } from '../services/routeSlugs.data';
+import {
+  getOfficialWithholdingTaxTableGroups,
+  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+  WITHHOLDING_CODE_GUIDE_SLUGS,
+} from '../services/fisco/officialWithholdingTaxTables';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
@@ -404,54 +410,70 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
   // ── Article 3: Tax tables explained ──────────────────────────
   {
     id: 'tabelle-imposta-fonte-ticino',
-    slugs: {
-      it: 'imposta-alla-fonte-ticino-tabelle-a-b-c-h',
-      en: 'withholding-tax-ticino-tables-a-b-c-h',
-      de: 'quellensteuer-tessin-tabellen-a-b-c-h',
-      fr: 'impot-source-tessin-baremes-a-b-c-h',
-    },
+    slugs: WITHHOLDING_CODE_GUIDE_SLUGS,
     titles: {
-      it: 'Imposta alla fonte Ticino: tabelle 2026',
-      en: 'Ticino withholding tax 2026: tables A, B, C, H explained',
-      de: 'Quellensteuer Tessin 2026: Tabellen A, B, C, H erklärt',
-      fr: 'Impôt à la source Tessin 2026: barèmes A, B, C, H expliqués',
+      it: 'Quale codice per l’imposta alla fonte in Ticino nel 2026?',
+      en: 'Which Ticino withholding tax code applies to my payslip?',
+      de: 'Welcher Quellensteuertarif gilt für mich im Tessin?',
+      fr: 'Quel code d’impôt à la source figure sur ma fiche de paie ?',
     },
     descriptions: {
-      it: 'Tabelle A, B, C e H dell\'imposta alla fonte Ticino 2026: aliquote, stato civile, figli e calcolo del netto per frontalieri.',
-      en: 'Guide to Ticino withholding tax tables: table A (single), B (married), C (married working spouse), H (single parents). Practical 2026 examples.',
-      de: 'Leitfaden zu den Quellensteuertabellen im Tessin: Tabelle A (ledig), B (verheiratet), C (verheiratet mit arbeitendem Ehepartner), H (alleinerziehend). Praktische Beispiele 2026.',
-      fr: 'Guide des barèmes de l\'impôt à la source au Tessin: barème A (célibataire), B (marié), C (marié conjoint actif), H (parent seul). Exemples pratiques 2026.',
+      it: 'Individua il codice del cedolino in base al regime fiscale e alla famiglia. Confronta A/B/C/H con R/S/T/U per i nuovi frontalieri.',
+      en: 'Identify your payslip code by tax regime and household. Compare A/B/C/H with R/S/T/U for new cross-border workers in Ticino.',
+      de: 'Bestimmen Sie Ihren Tarifcode nach Steuerstatus und Haushalt. Vergleichen Sie A/B/C/H mit R/S/T/U für neue Grenzgänger im Tessin.',
+      fr: 'Identifiez le code du barème selon votre régime fiscal et votre foyer. Comparez A/B/C/H avec R/S/T/U pour les nouveaux frontaliers au Tessin.',
     },
-    body: (locale, data) => {
-      const singleNet80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
-      const marriedNet80 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 0);
-      if (locale === 'it') return `
-        <p>L'imposta alla fonte è il principale prelievo fiscale che ogni frontaliere in Ticino trova sulla busta paga. Viene calcolata dal datore di lavoro secondo tabelle cantonali che tengono conto dello stato civile, del numero di figli e del reddito annuo. Comprendere quale tabella si applica è fondamentale per prevedere il proprio stipendio netto.</p>
-        <h2>Tabella A — Lavoratori single senza figli</h2>
-        <p>La tabella A si applica ai lavoratori single senza figli a carico. È la tabella con le aliquote più alte per redditi medio-bassi. Con CHF 80'000 lordi, un frontaliere single con tabella A percepisce circa CHF ${singleNet80} netti.</p>
-        <h2>Tabella B — Coniugati con coniuge non lavoratore</h2>
-        <p>La tabella B si applica ai lavoratori sposati il cui coniuge non ha un reddito proprio. Le aliquote sono sensibilmente più basse della tabella A, soprattutto per redditi medi. Con CHF 80'000 lordi in tabella B, il netto annuo sale a circa CHF ${marriedNet80}.</p>
-        <h2>Tabella C — Coniugati con coniuge lavoratore</h2>
-        <p>La tabella C si applica quando entrambi i coniugi lavorano. Le aliquote sono simili alla tabella A ma tengono conto del doppio reddito familiare. In pratica, l'aliquota è leggermente superiore alla tabella B.</p>
-        <h2>Tabella H — Genitori single</h2>
-        <p>La tabella H si applica ai genitori single con figli a carico. Le aliquote sono intermedie tra A e B, riconoscendo il carico familiare senza il beneficio del matrimonio.</p>`;
-      return `
-        <p>Withholding tax is the main tax deduction that every cross-border worker in Ticino sees on their payslip. It is calculated by the employer according to cantonal tables that take into account marital status, number of children, and annual income.</p>
-        <h2>Table A — Single workers without children</h2>
-        <p>Table A applies to single workers without dependent children. It has the highest rates for low-medium incomes. With CHF 80,000 gross, a single cross-border worker under table A earns approximately CHF ${singleNet80} net.</p>
-        <h2>Table B — Married with non-working spouse</h2>
-        <p>Table B applies to married workers whose spouse has no income. Rates are significantly lower than table A, especially for medium incomes. With CHF 80,000 gross under table B, annual net rises to approximately CHF ${marriedNet80}.</p>`;
+    body: (locale) => {
+      const copy = {
+        it: {
+          intro: 'Leggi la lettera sul cedolino. Individua prima il tuo regime fiscale, poi verifica la situazione familiare nella relativa lista. Per esempio, se entrambi i coniugi lavorano, cerca C nel gruppo ordinario e T nel gruppo dei nuovi frontalieri fiscali.',
+          rates: 'Consulta le aliquote 2026 del Ticino nel PDF del tuo codice',
+          source: 'Come il Cantone Ticino assegna le tabelle',
+        },
+        en: {
+          intro: 'Find the letter on your payslip. First identify your tax regime, then match your household to the corresponding list. For example, married couples with two working spouses use C in the ordinary group and T under the new cross-border worker regime.',
+          rates: 'Look up your 2026 Ticino rate in the PDF for your code',
+          source: 'How Canton Ticino assigns withholding tax tables',
+        },
+        de: {
+          intro: 'Suchen Sie den Buchstaben auf Ihrer Lohnabrechnung. Bestimmen Sie zuerst Ihren Steuerstatus und dann Ihre Familiensituation in der passenden Liste. Sind beide Ehepartner erwerbstätig, gilt im ordentlichen Tarif C und für neue Grenzgänger T.',
+          rates: 'Den Tessiner Steuersatz 2026 im PDF für Ihren Tarifcode nachschlagen',
+          source: 'Tarifzuordnung des Kantons Tessin',
+        },
+        fr: {
+          intro: 'Repérez la lettre sur votre fiche de paie. Identifiez d’abord votre régime fiscal, puis votre situation familiale dans la liste correspondante. Par exemple, pour deux conjoints qui travaillent, le code est C au barème ordinaire et T pour les nouveaux frontaliers fiscaux.',
+          rates: 'Consulter le taux tessinois 2026 dans le PDF correspondant à votre code',
+          source: 'Attribution des barèmes par le canton du Tessin',
+        },
+      }[locale];
+      const groups = getOfficialWithholdingTaxTableGroups(2026).map(group => {
+        const profiles = group.tables.map(table =>
+          `<li><strong>${table.code}</strong> — ${table.detail[locale]}</li>`,
+        ).join('');
+        return `<h2>${group.label[locale]}</h2><ul>${profiles}</ul>`;
+      }).join('');
+      const { fisco, withholdingRates } = SLUG_TABLES[locale];
+      const ratesPath = `${locale === 'it' ? '' : '/' + locale}/${fisco}/${withholdingRates}/`;
+      return `<p>${copy.intro}</p>${groups}<p><a href="${ratesPath}">${copy.rates}</a></p><p><a href="${OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL}">${copy.source}</a></p>`;
     },
-    faqItems: (locale, _data) => {
-      if (locale === 'it') return [
-        { q: 'Come faccio a sapere quale tabella fiscale si applica a me?', a: 'La tabella dipende dal tuo stato civile: A per single, B per sposato con coniuge non lavoratore, C per sposato con coniuge lavoratore, H per genitore single. Il datore di lavoro la applica automaticamente.' },
-        { q: 'Posso passare da tabella A a tabella B?', a: 'Sì, se ti sposi e il tuo coniuge non lavora, passi automaticamente dalla tabella A alla B. Devi comunicare il cambio di stato civile al datore di lavoro.' },
-      ];
-      return [
-        { q: 'How do I know which tax table applies to me?', a: 'The table depends on your marital status: A for single, B for married with non-working spouse, C for married with working spouse, H for single parent. Your employer applies it automatically.' },
-        { q: 'Can I switch from table A to table B?', a: 'Yes, if you get married and your spouse doesn\'t work, you automatically switch from table A to B. You need to notify your employer of the change.' },
-      ];
-    },
+    faqItems: (locale) => [{
+      it: {
+        q: 'Come verifico il codice se il mio coniuge inizia a lavorare?',
+        a: 'Comunica il cambiamento al datore di lavoro e verifica il codice sul cedolino. Per i coniugati con entrambi i coniugi attivi il Cantone indica C nel gruppo ordinario e T per i nuovi frontalieri fiscali.',
+      },
+      en: {
+        q: 'How do I check my code when my spouse starts work?',
+        a: 'Tell your employer about the change and check the code on your payslip. Canton Ticino lists C for married dual earners in the ordinary group and T for new cross-border workers.',
+      },
+      de: {
+        q: 'Wie prüfe ich den Tarifcode, wenn mein Ehepartner eine Arbeit aufnimmt?',
+        a: 'Melden Sie die Änderung Ihrem Arbeitgeber und prüfen Sie den Code auf der Lohnabrechnung. Für Ehepaare mit zwei Erwerbseinkommen nennt der Kanton im ordentlichen Tarif C und für neue Grenzgänger T.',
+      },
+      fr: {
+        q: 'Comment vérifier mon code si mon conjoint commence à travailler ?',
+        a: 'Informez votre employeur du changement et vérifiez le code sur votre fiche de paie. Le canton indique C pour les couples mariés à deux revenus au barème ordinaire et T pour les nouveaux frontaliers fiscaux.',
+      },
+    }[locale]],
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.frontierType === 'NEW',
   },
 
@@ -879,10 +901,10 @@ const ARTICLE_H1_TITLES: Record<string, Record<Locale, string>> = {
     fr: 'Anciens et nouveaux frontaliers : comparer la fiscalité',
   },
   'tabelle-imposta-fonte-ticino': {
-    it: 'Tabelle dell’imposta alla fonte in Ticino per il 2026',
-    en: '2026 Ticino withholding tax tables: A, B, C and H',
-    de: 'Quellensteuer Tessin 2026: Tarife A, B, C und H',
-    fr: 'Barèmes tessinois 2026 : impôt à la source A, B, C et H',
+    it: 'Come leggere il codice di imposta alla fonte sul cedolino',
+    en: 'Read the withholding tax code on your Ticino payslip',
+    de: 'So lesen Sie den Tarifcode auf Ihrer Tessiner Lohnabrechnung',
+    fr: 'Lire le code du barème tessinois sur sa fiche de salaire',
   },
   'impatto-figli-stipendio-frontaliere': {
     it: 'Quanto cambiano le imposte con i figli a carico',
@@ -1058,9 +1080,12 @@ export function generateArticleHtml(
     fr: { scenarios: 'Comparer les exemples', calculator: 'Calculez votre salaire net personnalisé', openCalculator: 'Ouvrir le calculateur' },
   };
   const sectionCopy = sectionLabels[locale];
+  const scenarioSection = related.length && !isDistanceGuide
+    ? `<section class="guide-dossier-compare"><h2>${sectionCopy.scenarios}</h2>${scenarioGrid(related, locale)}</section>`
+    : '';
+  const guideFirst = article.id === 'tabelle-imposta-fonte-ticino';
   const articleContent = `
-        ${related.length && !isDistanceGuide ? `<section class="guide-dossier-compare"><h2>${sectionCopy.scenarios}</h2>${scenarioGrid(related, locale)}</section>` : ''}
-        ${articleBodyHtml}
+        ${guideFirst ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
         ${methodologyBlock}
         <div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div>
         <div class="cta-box">
