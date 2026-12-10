@@ -28,12 +28,14 @@ describe('calculator responsive mounting', () => {
   const controls = await screen.findByTestId(desktop ? 'desktop-input' : 'mobile-calculator');
   const jobs = container.querySelector('a[href="/cerca-lavoro-ticino/"]')!;
   expect(controls.compareDocumentPosition(jobs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
  });
 
- it('links the homepage to the dedicated calculator index', () => {
+ it('links the homepage to the dedicated calculator index', async () => {
   history.replaceState(null, '', '/');
   const { container } = render(<CalcolatoreTabContent />);
   expect(container.querySelector('a[href="/calcola-stipendio/"]')).toHaveAccessibleName();
+  await waitFor(() => expect(viewport.setInputs).toHaveBeenCalled());
  });
 
  it('keeps the desktop calculation subtree unmounted on mobile and restores it on resize', async () => {
