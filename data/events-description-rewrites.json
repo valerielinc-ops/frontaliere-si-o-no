@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-09T23:39:30.504Z",
+  "generatedAt": "2026-12-10T00:30:18.273Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -90362,6 +90362,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-17T22:16:19.175Z"
     },
+    "lu-stadt-agenda:7835062::56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5": {
+      "id": "lu-stadt-agenda:7835062",
+      "sourceDescriptionHash": "56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5",
+      "description": "Il servizio di animazione di quartiere Fluhmühle-Lindenstrasse partecipa a un’iniziativa delle finestre dell’Avvento a Reussbühl. L’incontro offre un’occasione di scambio nel periodo natalizio.",
+      "descriptionByLocale": {
+        "it": "Il servizio di animazione di quartiere Fluhmühle-Lindenstrasse partecipa a un’iniziativa delle finestre dell’Avvento a Reussbühl. L’incontro offre un’occasione di scambio nel periodo natalizio.",
+        "en": "The Fluhmühle-Lindenstrasse community outreach team is participating in an Advent window event in Reussbühl. The gathering offers an opportunity for conversation in the Christmas season.",
+        "de": "Die Quartierarbeit Fluhmühle-Lindenstrasse ist Teil eines Adventsfensters in Reussbühl. Der Anlass bietet Gelegenheit zum Austausch und steht im Zeichen der Weihnachtszeit.",
+        "fr": "L’équipe de travail de quartier Fluhmühle-Lindenstrasse participe à une initiative des fenêtres de l’Avent à Reussbühl. Cette rencontre permet des échanges pendant la période de Noël."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T00:19:43.270Z"
+    },
     "lu-stadt-agenda:7855270::f15a553ff8383b69508bfde50330dfa0e09056c4b8e2669b3e04d92278a7a34d": {
       "id": "lu-stadt-agenda:7855270",
       "sourceDescriptionHash": "f15a553ff8383b69508bfde50330dfa0e09056c4b8e2669b3e04d92278a7a34d",
@@ -101142,6 +101156,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T15:48:27.294Z"
     },
+    "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0::598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec": {
+      "id": "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0",
+      "sourceDescriptionHash": "598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec",
+      "description": "A Münster, nel comune di Goms, l’attività presenta diversi tipi di filatoio e il loro uso per filare. È un’iniziativa introduttiva a questa pratica.",
+      "descriptionByLocale": {
+        "it": "A Münster, nel comune di Goms, l’attività presenta diversi tipi di filatoio e il loro uso per filare. È un’iniziativa introduttiva a questa pratica.",
+        "en": "The session in Münster (Goms) introduces spinning with several kinds of spinning wheel. It offers beginners an opportunity to learn about the craft.",
+        "de": "In Münster (Goms) wird das Spinnen mit verschiedenen Spinnrädern vorgestellt. Die Veranstaltung bietet einen Einstieg in die Arbeit am Spinnrad.",
+        "fr": "À Münster, dans la commune de Goms, l’activité présente plusieurs types de rouets et leur usage pour filer. Elle constitue une initiation à cette pratique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T00:18:14.017Z"
+    },
     "myswitzerland:1859fa0c226a43619702d9d99387e260::a1bab5ad43984fdf7a6a2fe3ef61336a9e0c28f3016268bae5c2f68fcce546b9": {
       "id": "myswitzerland:1859fa0c226a43619702d9d99387e260",
       "sourceDescriptionHash": "a1bab5ad43984fdf7a6a2fe3ef61336a9e0c28f3016268bae5c2f68fcce546b9",
@@ -102290,6 +102318,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T19:17:23.581Z"
     },
+    "myswitzerland:1a64a08266074b03a6002229fd68c2dc::52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38": {
+      "id": "myswitzerland:1a64a08266074b03a6002229fd68c2dc",
+      "sourceDescriptionHash": "52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38",
+      "description": "A Zernez si svolge un torneo di hockey all’aperto su ghiaccio naturale. L’evento accoglie squadre aziendali e amatoriali e pone l’accento sul fair play.",
+      "descriptionByLocale": {
+        "it": "A Zernez si svolge un torneo di hockey all’aperto su ghiaccio naturale. L’evento accoglie squadre aziendali e amatoriali e pone l’accento sul fair play.",
+        "en": "The event centers on an outdoor hockey competition played on natural ice in Zernez. Company and recreational teams are part of its format, which emphasizes fair play.",
+        "de": "In Zernez wird auf Natureis ein Hockeyturnier unter freiem Himmel ausgetragen. Das Format richtet sich an Firmen- und Freizeitmannschaften und verbindet den Wettkampf mit Fairplay.",
+        "fr": "À Zernez, le programme comprend une compétition de hockey en plein air sur glace naturelle. Les équipes d’entreprise comme les formations de loisir sont concernées, dans un esprit de fair-play."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T00:19:15.525Z"
+    },
     "myswitzerland:1a667761924041c58ddc1cc4be1a58ae::cea290b937e078f05de7781c4ac506e46635eae60a329ac8eb9258bf5d1a2f54": {
       "id": "myswitzerland:1a667761924041c58ddc1cc4be1a58ae",
       "sourceDescriptionHash": "cea290b937e078f05de7781c4ac506e46635eae60a329ac8eb9258bf5d1a2f54",
@@ -102415,6 +102457,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T22:10:10.431Z"
+    },
+    "myswitzerland:1a9484280a7c4def86edd65a9beb33b4::1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c": {
+      "id": "myswitzerland:1a9484280a7c4def86edd65a9beb33b4",
+      "sourceDescriptionHash": "1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c",
+      "description": "L’evento a Zurigo elenca ARXX, MUNA, Fletcher e Yungblud tra gli interpreti. ARXX è un duo pop queer originario di Brighton.",
+      "descriptionByLocale": {
+        "it": "L’evento a Zurigo elenca ARXX, MUNA, Fletcher e Yungblud tra gli interpreti. ARXX è un duo pop queer originario di Brighton.",
+        "en": "The event in Zurich lists ARXX, MUNA, Fletcher and Yungblud among its performers. ARXX is a queer pop duo from Brighton.",
+        "de": "Für die Veranstaltung in Zürich sind ARXX, MUNA, Fletcher und Yungblud als Acts aufgeführt. ARXX ist ein queeres Popduo aus Brighton.",
+        "fr": "L’événement à Zurich mentionne ARXX, MUNA, Fletcher et Yungblud parmi les artistes programmés. ARXX est un duo pop queer originaire de Brighton."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T00:19:24.156Z"
     },
     "myswitzerland:1a95b02b463649b2b0b443618215a1c7::1c12b8b206e565658a927f825898c4aa4855ec222acf043c9d275db6bb553f48": {
       "id": "myswitzerland:1a95b02b463649b2b0b443618215a1c7",
@@ -226007,6 +226063,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T22:21:01.674Z"
+    },
+    "tio-agenda:65379::718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392": {
+      "id": "tio-agenda:65379",
+      "sourceDescriptionHash": "718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392",
+      "description": "Al Bar Incontro di Muralto è in programma un concerto jazz. Sassofono, chitarra, basso e batteria compongono un quartetto con influenze di jazz funk e spazio all’improvvisazione.",
+      "descriptionByLocale": {
+        "it": "Al Bar Incontro di Muralto è in programma un concerto jazz. Sassofono, chitarra, basso e batteria compongono un quartetto con influenze di jazz funk e spazio all’improvvisazione.",
+        "en": "Bar Incontro in Muralto is hosting a jazz concert. The quartet combines saxophone, guitar, bass and drums, drawing on funky jazz and improvisation.",
+        "de": "Im Bar Incontro in Muralto findet ein Jazzkonzert statt. Saxofon, Gitarre, Bass und Schlagzeug verbinden sich zu einem Quartett mit Funk-Jazz-Einflüssen und Improvisation.",
+        "fr": "Le Bar Incontro, à Muralto, accueille un concert de jazz. Saxophone, guitare, basse et batterie forment un quatuor marqué par le jazz funk et l’improvisation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-10T00:18:50.559Z"
     }
   },
   "rejections": {
@@ -230222,15 +230292,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "lu-stadt-agenda:7835062::56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5": {
-      "id": "lu-stadt-agenda:7835062",
-      "sourceDescriptionHash": "56be13617f05169a3f02babde433c1aabb867ef2efc0ad53c3bae243d8099fc5",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:19:10.707Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:0001d480fd814d9a87fb11903e62b925::26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332": {
       "id": "myswitzerland:0001d480fd814d9a87fb11903e62b925",
       "sourceDescriptionHash": "26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332",
@@ -230564,15 +230625,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0::598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec": {
-      "id": "myswitzerland:1850060cad664ea9a18b7cce2eb12ad0",
-      "sourceDescriptionHash": "598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:23:09.184Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:18ac400423564330a5bb3086de2fab8a::8ee6b437296f2a7d73f691b0a9f2b86904acc06bd130e21fc98f0c7880035942": {
       "id": "myswitzerland:18ac400423564330a5bb3086de2fab8a",
       "sourceDescriptionHash": "8ee6b437296f2a7d73f691b0a9f2b86904acc06bd130e21fc98f0c7880035942",
@@ -230588,24 +230640,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T00:38:35.232Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:1a64a08266074b03a6002229fd68c2dc::52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38": {
-      "id": "myswitzerland:1a64a08266074b03a6002229fd68c2dc",
-      "sourceDescriptionHash": "52a69da7331152e9283057e2dda210ce1118ac9c1556d7dd3512e58bbce14b38",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:20:09.344Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:1a9484280a7c4def86edd65a9beb33b4::1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c": {
-      "id": "myswitzerland:1a9484280a7c4def86edd65a9beb33b4",
-      "sourceDescriptionHash": "1b00044893080de0928f887e24d528720cace4e825e3dbd075bb6f5c5cbe2d4c",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:25:53.895Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235547,15 +235581,6 @@
       "code": "new-number",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-12-09T23:30:01.663Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65379::718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392": {
-      "id": "tio-agenda:65379",
-      "sourceDescriptionHash": "718744d20225b741da4f4189b1eaae224cebe69f5b30e16e1a4ecaf0f3752392",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:20:02.115Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
