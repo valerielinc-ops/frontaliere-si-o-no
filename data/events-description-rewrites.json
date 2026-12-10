@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-10T00:30:18.273Z",
+  "generatedAt": "2026-12-10T01:30:31.300Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -227595,9 +227595,9 @@
     "guidle:Acfb5tW::13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14": {
       "id": "guidle:Acfb5tW",
       "sourceDescriptionHash": "13f7530f7eb47fc94d353da467186f34045589ac3bc0bff39322fdbc352e2f14",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:26:13.101Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-10T01:25:50.882Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227946,9 +227946,9 @@
     "guidle:AfSUcQH::4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae": {
       "id": "guidle:AfSUcQH",
       "sourceDescriptionHash": "4e5e13d8df612e6e1dc986e1cc4470980b143e03b4f64589b1a2d7af198303ae",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:23:23.962Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-10T01:24:12.813Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228837,9 +228837,9 @@
     "guidle:AnRm1du::0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b": {
       "id": "guidle:AnRm1du",
       "sourceDescriptionHash": "0659b46f646f764a6c24e80cad463e787c1e8d512b8dc0bddfc5a7e88ba7769b",
-      "code": "markup",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-09T22:22:15.614Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-10T01:23:21.341Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
