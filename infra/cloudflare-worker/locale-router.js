@@ -62,6 +62,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import { WEEKLY_EMPLOYERS_LEGACY_REDIRECTS } from '../../build-plugins/shared/weeklyEmployersRoutes.mjs';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
   NEW_JOBS_SITEMAP_PATH,
@@ -2503,6 +2504,11 @@ export const EDGE_LEGACY_GONE_PATHS = Object.freeze({
   '/calcolatore-5x1000/': null,
 });
 
+const DOMAIN_LEGACY_REDIRECTS = Object.freeze({
+  ...PHARMACY_DUTY_CITY_REDIRECTS,
+  ...WEEKLY_EMPLOYERS_LEGACY_REDIRECTS,
+});
+
 function lookupLegacyTable(pathname, table) {
   const own = (key) => Object.prototype.hasOwnProperty.call(table, key);
   // Like lookupRetired, accept URL-shaped encoded keys in generated maps:
@@ -2532,8 +2538,7 @@ function lookupLegacyTable(pathname, table) {
  * makes the HTTP contract testable without relying on a live Cloudflare zone.
  */
 export function apexLegacyResponse(url) {
-  // Domain-owned regional-duty aliases retain their own exact inventory.
-  const redirect = lookupLegacyTable(url.pathname, PHARMACY_DUTY_CITY_REDIRECTS)
+  const redirect = lookupLegacyTable(url.pathname, DOMAIN_LEGACY_REDIRECTS)
     ?? lookupLegacyTable(url.pathname, EDGE_LEGACY_REDIRECTS);
   if (redirect !== undefined) {
     return new Response(null, {
