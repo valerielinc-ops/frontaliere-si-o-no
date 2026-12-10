@@ -43,6 +43,7 @@ import { readFileSync } from 'node:fs';
 import { createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { CDN_ASSET_ORIGIN } from '../../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import { jobSitemapLastmodDay } from './job-sitemap-lastmod.mjs';
+import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 import { isJobDetailCandidate, judgeLive } from './indexing-jobs-planner.mjs';
 
 export const DATASET_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -199,20 +200,30 @@ function jobPostingValidThroughDays(html) {
  * @returns {'ok'|'not-job'|'not-live'|'transient'}
  */
 export function judgeDatasetLive(res, { id = null, now = new Date() } = {}) {
-  if (res.status === 404 || res.status === 410) return 'not-live';
+  const page = inspectPublishedJob(res, now);
+  if (page.verdict !== 'ok') return page.verdict;
+  return isJobId(id) && page.seed.id === id ? 'ok' : 'not-job';
+}
+
+/** Read the site's active-detail seed. A retained archive can serve 200,
+ * index, and historical JobPosting. Only active pages carry __JOB_SEED__. */
+export function inspectPublishedJob(res, now = new Date()) {
+  if (res.status === 404 || res.status === 410) return { verdict: 'not-live' };
   const base = judgeLive('URL_UPDATED', res);
-  if (base !== 'ok') return base;
+  if (base !== 'ok') return { verdict: base };
   const html = res.html || '';
-  if (!isJobId(id)) return 'not-job';
   const seed = parseJobSeed(html);
-  if (!seed) return 'not-job';
-  // Exact match on the seed's own top-level id: a substring test would accept
-  // `job-1234` for `job-123`, or an `"id"` nested in another field, i.e. the
-  // active page of ANOTHER job reached through a stale slug or route.
-  if (seed.id !== id) return 'not-job';
-  const nowMs = now.getTime();
-  if (jobPostingValidThroughDays(html).some((v) => Number.isFinite(Date.parse(v)) && Date.parse(v) < nowMs)) return 'not-job';
-  return 'ok';
+  if (!isJobId(seed?.id)) return { verdict: 'not-job' };
+  // A generated compatibility bridge can seed the destination job. Only the
+  // public canonical detail URL may consume an update or enter the live sample.
+  if (res.url) {
+    const postings = extractJobPostingNodes(html).filter(posting => posting['@type'] === 'JobPosting');
+    if (postings.length !== 1 || postings[0].url !== res.url) return { verdict: 'not-job' };
+  }
+  if (jobPostingValidThroughDays(html).some((v) => Number.isFinite(Date.parse(v)) && Date.parse(v) < now.getTime())) {
+    return { verdict: 'not-job' };
+  }
+  return { verdict: 'ok', seed };
 }
 
 async function fetchJson(url, fetchImpl, timeoutMs) {

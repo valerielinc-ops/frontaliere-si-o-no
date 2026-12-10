@@ -64,7 +64,10 @@ import {
   CLICK_DROP_DIFFERENTIAL_THRESHOLD,
   RICH_SHARE_THRESHOLD,
 } from './lib/job-rich-result-guard.mjs';
-import { isJobDetailCandidate, parseJobSitemapIndex, parseSitemapUrlset, judgeLive } from './lib/indexing-jobs-planner.mjs';
+import { isJobDetailCandidate, parseJobSitemapIndex, parseSitemapUrlset, urlLocale } from './lib/indexing-jobs-planner.mjs';
+
+import { inspectPublishedJob } from './lib/indexing-jobs-dataset.mjs';
+import { jobDiscoverySnapshot } from './lib/job-discovery-snapshot.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://frontaliereticino.ch';
@@ -300,13 +303,13 @@ async function loadLiveJobDetailUrls() {
   } catch { return []; }
 }
 
-/** True when the page is served right now as an indexable job page with JobPosting. */
-async function isLiveJobPage(url) {
+/** Distinguish active job-detail pages from archives and transport errors. */
+async function fetchPublishedJob(url) {
   try {
     const res = await fetchWithTimeout(url, { ...SITE_FETCH, redirect: 'manual' });
     const html = res.status === 200 ? await res.text() : '';
-    return judgeLive('URL_UPDATED', { status: res.status, html }) === 'ok';
-  } catch { return false; }
+    return inspectPublishedJob({ status: res.status, html, url });
+  } catch { return { verdict: 'transient' }; }
 }
 
 // ── Analysis ────────────────────────────────────────────────
@@ -427,7 +430,7 @@ async function sendEmailAlert({ results, failedPages, persistentFailures, sample
     return;
   }
 
-  const failRate = sample.length > 0 ? results.FAIL / sample.length : 0;
+  const failRate = inspected > 0 ? results.FAIL / inspected : 0;
   const hasPersistent = persistentFailures.length > 0;
 
   // Only send if fail rate exceeds threshold or there are persistent failures
@@ -521,7 +524,7 @@ async function triggerRedeploy(failedPages) {
 }
 
 // ── Step Summary ────────────────────────────────────────────
-function writeStepSummary({ results, sample, failedPages, warnPages, persistentFailures, history }) {
+function writeStepSummary({ results, sample, inspected, failedPages, warnPages, persistentFailures, history }) {
   if (!process.env.GITHUB_STEP_SUMMARY) return;
 
   const lines = [
@@ -535,7 +538,7 @@ function writeStepSummary({ results, sample, failedPages, warnPages, persistentF
     `| 🕒 STALE | ${results.STALE} |`,
     `| ❓ UNKNOWN | ${results.UNKNOWN} |`,
     '',
-    `**Inspected**: ${sample.length} pages (from ${MAX_ANALYTICS_PAGES} with impressions)`,
+    `**Inspected**: ${inspected} of ${sample.length} selected pages (top Search Console pages and live sitemaps)`,
     '',
   ];
 
@@ -563,7 +566,7 @@ function writeStepSummary({ results, sample, failedPages, warnPages, persistentF
     lines.push('');
   }
 
-  const failRate = sample.length > 0 ? results.FAIL / sample.length : 0;
+  const failRate = inspected > 0 ? results.FAIL / inspected : 0;
   if (results.FAIL > 0) {
     lines.push(`> ⚠️ **Fail rate: ${(failRate * 100).toFixed(1)}%** — ${persistentFailures?.length > 0 ? 'PERSISTENT issues detected, escalated' : 'GitHub issue created'}`);
   } else {
@@ -619,6 +622,7 @@ async function main() {
   }
   log('🔍', `Inspecting ${sample.length} pages (${fixed.length} fixed from ${topPages.length} with impressions, ${sample.length - fixed.length} random of ${randomPool.length} live)...\n`);
   const richRows = [];
+  const discoveryRows = [];
 
   const results = { PASS: 0, FAIL: 0, WARN: 0, STALE: 0, UNKNOWN: 0 };
   const failedPages = [];
@@ -627,9 +631,25 @@ async function main() {
   const jobRichResultRegressions = [];
 
   for (const pageUrl of sample) {
-    const liveJob = await isLiveJobPage(pageUrl);
+    const page = await fetchPublishedJob(pageUrl);
+    const liveJob = page.verdict === 'ok';
     const result = await inspectUrl(accessToken, siteUrl, pageUrl);
 
+    // Do not store the full seed (contains job copy and arbitrary ATS URLs).
+    discoveryRows.push({
+      url: pageUrl,
+      sample: fixedSet.has(pageUrl) ? 'top' : 'sitemap',
+      locale: urlLocale(pageUrl),
+      pageState: page.verdict,
+      id: page.seed?.id ?? null,
+      employer: page.seed?.company ?? null,
+      canton: page.seed?.canton ?? null,
+      catalogFirstSeenAt: page.seed?.firstSeenAt ?? null,
+      indexVerdict: result.error ? null : result.verdict,
+      inspectionError: result.error || null,
+      lastCrawlTime: result.crawlTime ?? null,
+      hasJobPosting: result.error ? null : result.hasJobs,
+    });
     if (result.error === 'quota') {
       log('⚠️', 'API quota reached — stopping');
       break;
@@ -693,12 +713,20 @@ async function main() {
   console.log(`  ❓ UNKNOWN: ${results.UNKNOWN}`);
   console.log(`${'═'.repeat(60)}\n`);
 
+  const discovery = jobDiscoverySnapshot(sample.length, discoveryRows, new Date().toISOString());
+  const discoveryPath = process.env.GSC_JOB_DISCOVERY_OUT;
+  if (discoveryPath) writeFileSync(discoveryPath, JSON.stringify(discovery, null, 2));
+  log('🔎', `Active jobs confirmed indexed at observation: ${discovery.indexedActive}/${discovery.activeWithKnownVerdict} with known verdict; inspected ${discovery.inspected}/${sample.length} selected`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n## Active job discovery\n\n${discovery.indexedActive} indexed at observation / ${discovery.activeWithKnownVerdict} active job pages with known index verdict. ${discovery.activeUnknown} active with unknown verdict; ${discovery.skipped} URLs skipped. See job-discovery-cohorts for employers, cantons, locales and sample source.\n`);
+  }
+
   // Save history for trend tracking (with failed URLs for persistence detection)
   const history = loadHistory();
   const currentFailedUrls = failedPages.map(p => p.url);
   history.runs.push({
     date: new Date().toISOString().split('T')[0],
-    inspected: sample.length,
+    inspected: discovery.inspected,
     ...results,
     failedUrls: currentFailedUrls,
   });
@@ -724,7 +752,7 @@ async function main() {
   }
 
   // Write GitHub Step Summary
-  writeStepSummary({ results, sample, failedPages, warnPages, persistentFailures, history, jobRichResultRegressions });
+  writeStepSummary({ results, sample, inspected: discovery.inspected, failedPages, warnPages, persistentFailures, history, jobRichResultRegressions });
 
   // Act on failures
   if (failedPages.length > 0 && !DRY_RUN) {

@@ -77,7 +77,7 @@ import {
   judgeLive,
   spentOn,
 } from './lib/indexing-jobs-planner.mjs';
-import { loadDatasetJobEntries, mergeJobSources, judgeDatasetLive } from './lib/indexing-jobs-dataset.mjs';
+import { loadDatasetJobEntries, mergeJobSources, judgeDatasetLive, inspectPublishedJob } from './lib/indexing-jobs-dataset.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const DEFAULT_MAX = 15;
@@ -172,7 +172,12 @@ async function liveCheck(type, url, item = {}) {
     // A URL only the dataset knows must be the ACTIVE page of its job, not
     // just any 200 carrying JobPosting (see judgeDatasetLive).
     if (item.source === 'dataset' && type === 'URL_UPDATED') {
-      return judgeDatasetLive({ status: res.status, html }, { id: item.id });
+      return judgeDatasetLive({ status: res.status, html, url }, { id: item.id });
+    }
+    if (type === 'URL_UPDATED') {
+      const { verdict } = inspectPublishedJob({ status: res.status, html, url });
+      // Sitemap-only 404s retain the existing not-job retry policy.
+      return verdict === 'not-live' ? 'not-job' : verdict;
     }
     return judgeLive(type, { status: res.status, html });
   } catch {
