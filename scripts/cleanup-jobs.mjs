@@ -52,6 +52,7 @@ import { reportBlockingLocaleSlots } from './lib/job-locale-slot-prep-report.mjs
 import { MIN_REPAIRED_DESCRIPTION_CHARS, repairShortDescriptions } from './lib/job-locale-slot-repair.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { readJsonArrayFile } from './lib/streaming-json-array.mjs';
+import { luganoCompetitionDeadline } from './lib/citta-di-lugano-competition-source.mjs';
 import { jobLastObservedAtMs, timestampMs } from './lib/job-observation-heartbeat.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -126,6 +127,11 @@ function ageVerdict(job, nowMs, { sliceObservedAtMs = null } = {}) {
     lastObservedMs,
     fallback,
   };
+}
+
+function hasClosedLuganoCompetition(job, swissDate) {
+  const deadline = luganoCompetitionDeadline(job);
+  return Boolean(deadline && deadline < swissDate);
 }
 
 function logHeartbeatlessAge(counts) {
@@ -648,7 +654,18 @@ async function main() {
       const now = Date.now();
       const sliceObservedAtMs = timestampMs(sliceData?.assembledAt);
       const heartbeatless = { aged: 0, unknown: 0, pruned: 0 };
+      const swissDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(now);
+      const deadlineRemoved = [];
       let kept = hardenedJobs.filter((job) => {
+        if (hasClosedLuganoCompetition(job, swissDate)) {
+          deadlineRemoved.push({
+            job,
+            id: resolveJobDiffKey(job),
+            reason: 'Lugano competition deadline passed',
+            definitive: true,
+          });
+          return false;
+        }
         const verdict = ageVerdict(job, now, { sliceObservedAtMs });
         if (verdict.fallback) {
           if (verdict.lastObservedMs === null) heartbeatless.unknown++;
@@ -658,7 +675,8 @@ async function main() {
         return !verdict.stale;
       });
       logHeartbeatlessAge(heartbeatless);
-      const agePruned = hardenedJobs.length - kept.length;
+      const agePruned = hardenedJobs.length - kept.length - deadlineRemoved.length;
+      if (deadlineRemoved.length) console.log(`🗓️  Removed ${deadlineRemoved.length} Lugano competitions past their published deadline.`);
       if (agePruned > 0) console.log(`🗓️  Removed ${agePruned} stale jobs (> ${STALE_DAYS} days) from slice.`);
 
       // URL validation (honors JOBS_SKIP_URL_VALIDATION for tests + scoped runs)
@@ -767,8 +785,9 @@ async function main() {
         const envelope = (sliceData && typeof sliceData === 'object' && !Array.isArray(sliceData))
           ? { ...sliceData, jobs: kept, assembledAt: new Date().toISOString() }
           : kept;
-        writeJson(slicePath, envelope, { housekeepingProof: urlRemoved });
-        writeHousekeepingProofFile(slicePath, urlRemoved, {
+        const housekeepingProof = [...deadlineRemoved, ...urlRemoved];
+        writeJson(slicePath, envelope, { housekeepingProof });
+        writeHousekeepingProofFile(slicePath, housekeepingProof, {
           baseRaw: sliceRaw,
           candidateRaw: fs.readFileSync(slicePath, 'utf8'),
         });
@@ -854,7 +873,12 @@ async function main() {
   const afterAgePrune = [];
   const heartbeatless = { aged: 0, unknown: 0, pruned: 0 };
 
+  const swissDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(now);
   for (const job of scopedJobs) {
+    if (hasClosedLuganoCompetition(job, swissDate)) {
+      ageRemoved.push({ id: job.id, url: job.url, reason: 'Lugano competition deadline passed' });
+      continue;
+    }
     const verdict = ageVerdict(job, now);
     if (verdict.fallback) {
       if (verdict.lastObservedMs === null) heartbeatless.unknown++;
@@ -875,9 +899,9 @@ async function main() {
   logHeartbeatlessAge(heartbeatless);
 
   if (ageRemoved.length > 0) {
-    console.log(`\n🗓️  Rimossi ${ageRemoved.length} job più vecchi di ${STALE_DAYS} giorni:`);
+    console.log(`\n🗓️  Rimossi ${ageRemoved.length} job scaduti o più vecchi di ${STALE_DAYS} giorni:`);
     for (const r of ageRemoved.slice(0, 20)) {
-      console.log(`   - ${r.id} (last observed: ${r.lastObservedAt})`);
+      console.log(`   - ${r.id} (${r.lastObservedAt ? `last observed: ${r.lastObservedAt}` : r.reason})`);
     }
     if (ageRemoved.length > 20) console.log(`   … +${ageRemoved.length - 20} altri`);
   }

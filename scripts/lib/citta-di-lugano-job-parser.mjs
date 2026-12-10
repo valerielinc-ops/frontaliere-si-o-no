@@ -16,6 +16,8 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
  * Exports: parseListingPage, parseDetailPage, buildJob, stripHtml, normalizeSpace
  */
 
+import { officialCompetitionDocumentUrl } from './citta-di-lugano-competition-source.mjs';
+import { normalizeSourceExpiryDate } from './source-expiry-date.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { decode as decodeHTML } from 'html-entities';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
@@ -23,7 +25,6 @@ import { stripScriptsAndStyles } from './crawler-template.mjs';
 import { crawledAtFromObservation } from './source-crawl-observation.mjs';
 
 const HQ = getCompanyDefaults('citta-di-lugano');
-const CITTA_DI_LUGANO_CONCORSI_URL = 'https://www.lugano.ch/la-mia-citta/amministrazione/albo-comunale/concorsi.html';
 const ITALIAN_MONTHS = Object.freeze({
   gennaio: 1,
   febbraio: 2,
@@ -38,22 +39,6 @@ const ITALIAN_MONTHS = Object.freeze({
   novembre: 11,
   dicembre: 12,
 });
-
-function officialCompetitionDocumentUrl(value = '') {
-  try {
-    const url = new URL(decodeHTML(String(value || '').trim()), CITTA_DI_LUGANO_CONCORSI_URL);
-    if (url.protocol !== 'https:' || !['lugano.ch', 'www.lugano.ch'].includes(url.host)) return '';
-    // The CMS names current files Allegato1.pdf. The unid identifies the
-    // competition document. Older links use a unique filename in the path.
-    if (/\/downloadConcorsi$/i.test(url.pathname)
-      && /^[a-z0-9]+$/i.test(url.searchParams.get('unid') || '')
-      && /\.pdf$/i.test(url.searchParams.get('name') || '')) return url.href;
-    if (/\/downloadConcorsi\/[^/]+\.pdf$/i.test(url.pathname)) return url.href;
-  } catch {
-    // Malformed source URL.
-  }
-  return '';
-}
 
 /* ── Text helpers ──────────────────────────────────────────── */
 
@@ -194,7 +179,9 @@ export function parseListingPage(html) {
     if (!title || title.length < 5 || isGenericCompetitionTitle(title)) continue;
 
     // Extract deadline
-    const deadline = parseSwissDate(visibleText);
+    const dates = [...visibleText.matchAll(/\bscadenza[\s:|]*(\d{1,2}(?:\.\d{1,2}\.|\s+[a-zàèéìòù]+\s+)\d{4})\b/gi)]
+      .map(([, value]) => normalizeSourceExpiryDate(parseSwissDate(value)));
+    const deadline = dates.length === 1 ? dates[0] : '';
 
     if (seen.has(title)) continue;
     seen.add(title);

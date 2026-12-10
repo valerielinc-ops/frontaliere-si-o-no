@@ -1,3 +1,4 @@
+import { luganoCompetitionDeadline } from './citta-di-lugano-competition-source.mjs';
 import {
   CANTON_CAPITAL_ADDRESSES,
   COMPANY_HQ_ADDRESSES,
@@ -224,11 +225,10 @@ export function resolveActiveJobPostingDeadline(job, now = new Date()) {
   const storedSource = job?.validThroughSource === 'last-observed-window'
     || job?.validThroughSource === 'job-type-cap';
   const buildClockFallback = job?.validThroughSource === 'build-clock-fallback';
-  const explicit = storedSource || buildClockFallback
-    ? null
-    : resolveSourceDeadline(job?.validThrough, clock);
-  const sourceDate = job?.validThrough ? new Date(String(job.validThrough)) : null;
-  const dateOnly = typeof job?.validThrough === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(job.validThrough.trim());
+  const sourceValue = luganoCompetitionDeadline(job) || (storedSource || buildClockFallback ? '' : job?.validThrough);
+  const explicit = resolveSourceDeadline(sourceValue, clock);
+  const sourceDate = sourceValue ? new Date(String(sourceValue)) : null;
+  const dateOnly = typeof sourceValue === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(sourceValue.trim());
   const todayStart = Date.UTC(clock.getUTCFullYear(), clock.getUTCMonth(), clock.getUTCDate());
   const sourceDeadlineStillOpen = sourceDate && Number.isFinite(sourceDate.getTime())
     && (dateOnly ? sourceDate.getTime() >= todayStart : sourceDate.getTime() > clock.getTime());
