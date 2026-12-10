@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:40:55.558Z",
+  "generatedAt": "2026-12-10T02:50:37.538Z",
   "totalEvents": 20189,
   "events": [
     {
@@ -596726,7 +596726,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Valais in Research è un appuntamento alla Mediathek Wallis, nel Canton Vallese. Il nome di Nick Zenzünen è collegato all’evento.",
+      "descriptionByLocale": {
+        "it": "Valais in Research è un appuntamento alla Mediathek Wallis, nel Canton Vallese. Il nome di Nick Zenzünen è collegato all’evento.",
+        "en": "Valais in Research is an event at Mediathek Wallis in the canton of Valais. Nick Zenzünen is associated with the event.",
+        "de": "Valais in Research ist eine Veranstaltung in der Mediathek Wallis im Kanton Wallis. Nick Zenzünen wird mit der Veranstaltung in Verbindung gebracht.",
+        "fr": "À la Mediathek Wallis, l’événement porte le titre Valais in Research. Le nom de Nick Zenzünen y est également rattaché."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:5eba16cdf04244feaf727b6272ca037b",
