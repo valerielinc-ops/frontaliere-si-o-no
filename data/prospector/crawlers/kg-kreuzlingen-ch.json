@@ -1,0 +1,27 @@
+{
+  "companyKey": "kg-kreuzlingen-ch",
+  "companyName": "Kunststoff-Packungen AG",
+  "companyHost": "kg-kreuzlingen.ch",
+  "verifiedEmployerDomain": "kg-kreuzlingen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.kg-kreuzlingen.ch/unternehmen-jobs-downloads/stellenangebote/"
+  ],
+  "detailTemplate": "/fileadmin/user_upload/Stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 7,
+  "sampleTitles": [
+    "Polymechaniker / Werkzeugservice (w/m/d)",
+    "Abteilungsleiter Blaserei BL / Spritzblaserei SB (w/m/d)",
+    "Betriebs-Mechaniker (w/m/d)",
+    "Einrichter / Kunststoffverarbeiter (w/m/d)",
+    "Produktionshelferin (Wechselschicht) (w/m/d)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:43:14.087Z",
+  "candidateKey": "kunststoff-packungen@kreuzlingen"
+}

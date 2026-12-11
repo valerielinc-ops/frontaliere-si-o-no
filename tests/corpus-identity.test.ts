@@ -127,8 +127,7 @@ describe('corpus identity: the one place that names the corpus account', () => {
 });
 
 describe('everything on the site derives from the identity', () => {
-  it('API default base, pause repository and PAT key follow the JSON', async () => {
-    expect(DEFAULT_ARTICLES_API_BASE).toBe(identity.pagesBase);
+  it('pause repository and PAT key follow the JSON', async () => {
     expect(CORPUS_REPOSITORY).toBe(identity.fullName);
 
     const calls: string[] = [];
@@ -157,10 +156,8 @@ describe('everything on the site derives from the identity', () => {
     await expect(resolveCorpusGitHubPat({})).rejects.toThrow('corpus_server_remote_config_auth_unavailable');
   });
 
-  it('keeps the browser-safe default free of the Node-only module', () => {
-    const source = read('scripts/lib/articles-api-default-base.mjs');
-    expect(source).toContain('./corpus-identity.json');
-    expect(source).not.toMatch(/from '\.\/corpus-identity\.mjs'/u);
+  it('keeps the browser-safe API default free of runtime dependencies', () => {
+    expect(read('scripts/lib/articles-api-default-base.mjs')).not.toMatch(/^\s*import\b/mu);
   });
 });
 
@@ -197,12 +194,12 @@ describe('parity for constants that cannot import the identity', () => {
     expect(copies[0]).toBe(copies[1]);
   });
 
-  it('the Cloudflare Worker owns the corpus Pages owner and derives the injected Pages base from it', async () => {
+  it('the Cloudflare Worker uses the corpus Pages owner and the shared API read endpoint', async () => {
     expect(read('infra/cloudflare-worker/locale-router.js'))
       .toContain(`export const CORPUS_PAGES_OWNER = '${identity.owner}';`);
     const router = await import('../infra/cloudflare-worker/locale-router.js');
     expect(router.CORPUS_PAGES_OWNER).toBe(identity.owner);
-    expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(identity.pagesBase);
+    expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(DEFAULT_ARTICLES_API_BASE);
   });
 
   it('section-shard-owners.json: editorial sections use the identity owner, job sections stay on valerielinc-ops', () => {

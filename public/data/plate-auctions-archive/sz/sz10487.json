@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sz-1628",
+      "sourceKey": "SZ",
+      "sourceRecordId": "1628",
+      "canton": "Svitto",
+      "platePrefix": "SZ",
+      "plateNumber": "10487",
+      "normalizedPlate": "SZ10487",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 650,
+      "startingPriceChf": 200,
+      "bidCount": 12,
+      "minimumIncrementChf": 10,
+      "endsAt": "2026-12-08T21:00:00.000Z",
+      "closedAt": "2026-12-08T21:00:00.000Z",
+      "officialAuctionUrl": "https://cariegov.sz.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://cariegov.sz.ch/ecari-auction/ui/app/details/app?id=1628",
+      "sourceFetchedAt": "2026-12-08T17:47:05.935Z",
+      "lastVerifiedAt": "2026-12-08T17:47:05.935Z",
+      "firstSeenAt": "2026-11-25T11:47:06.557Z",
+      "lastSeenAt": "2026-12-08T17:47:05.935Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "9423b494f59f"
+    }
+  ]
+}
