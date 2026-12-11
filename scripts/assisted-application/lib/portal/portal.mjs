@@ -5744,6 +5744,10 @@ function postingLocationSuffixWords(formText, ours, locationWords) {
   return neutral;
 }
 
+function postingLocationNames(job = {}) {
+  return [job.location, job.addressLocality, job.city, job.workplace];
+}
+
 const NAVIGATION_TITLE_LINE_RE = /^(?:(?:open|close)(?: main)? navigation(?: menu)?|(?:open|close) menu|(?:main )?menu|navigation menu|skip(?: to)? (?:main )?(?:content|navigation)|jump to (?:main )?content|(?:salta|vai) al contenuto(?: (?:principale|generale))?|(?:weiter )?zum (?:haupt)?inhalt(?: springen)?|(?:springe|springen) zum (?:haupt)?inhalt|(?:aller|passer) au contenu(?: principal)?|accéder au contenu(?: principal)?)[.!…:]*$/i;
 // Split compact title lines only on visual title separators. Commas and full
 // stops also occur in ordinary prose («Bank Cler, giovane affiliata…») and
@@ -6042,12 +6046,7 @@ export function namesAnotherEmployer(formText, job = {}, {
   const ourKinds = employerKindsOf([...ours]);
   const text = withoutLegalNoticeLines(formText, job).replace(EMAIL_ADDRESS_RE, ' ');
   const postingLocationWords = allowPostingLocation
-    ? new Set([
-      ...nameWords(job.location),
-      ...nameWords(job.addressLocality),
-      ...nameWords(job.city),
-      ...nameWords(job.workplace),
-    ])
+    ? new Set(postingLocationNames(job).flatMap(nameWords))
     : new Set();
   const knownOtherWordSet = new Set((Array.isArray(job.otherEmployerNames) ? job.otherEmployerNames : [])
     .flatMap((name) => nameWords(name)));
@@ -6337,6 +6336,108 @@ function boundPostingConflictText(formText, job, { pageUrl = '', postingUrl = ''
     .replace(/\b(?:Stellendetails|STZH)\b/giu, ' ');
 }
 
+// Oerlikon's public posting address includes the requisition and locale.
+// Only the saved posting can establish identity, even when the visible text
+// also describes other employers in the group.
+function oerlikonPostingAddress(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return url.hostname === 'careers.oerlikon.com' && /^\/job(?:\/|$)/u.test(url.pathname) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function stripOerlikonRoleMarkers(value) {
+  return String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '')
+    .replace(/\(\s*(?:gn|[mwdfxhae]|m\s*\/\s*[wf]\s*\/\s*d|h\s*\/\s*f|f\s*\/\s*h|w\s*\/\s*m)\s*\)/giu, ' ')
+    .replace(/\b(?:m\s*\/\s*[wf]\s*\/\s*d|h\s*\/\s*f|f\s*\/\s*h|w\s*\/\s*m)\b/giu, ' ')
+    .replace(/\/\s*-?\s*(?:in|e|innen)(?=\s*(?:$|[|:\r\n—–·•]|\s-\s|\d{1,3}\s*%))/giu, ' ')
+    .replace(/\b\d{1,3}(?:\s*[-–]\s*\d{1,3})?\s*%/gu, ' ');
+}
+
+function oerlikonDocumentTitleMatches(pageTitle, roleTitles, job, hostBrandWords) {
+  const normalize = (segment) => normalizeWords(segment).trim();
+  const employerWords = new Set([...companyIdentityWords(job.company), ...companyIdentityWords(job.organization)]);
+  const employerChrome = new Set([...employerWords, ...hostBrandWords]);
+  const locationNames = postingLocationNames(job);
+  const locationWords = postingLocationSuffixWords(pageTitle, employerWords, new Set(locationNames.flatMap(nameWords)));
+  const roleWords = new Set([...roleTitles].flatMap((title) => title.split(' ')));
+  const isMetadata = (segment) => {
+    const words = segment.split(' ');
+    // The title can show just the city even when the saved location also
+    // includes the canton. Require proof for every word actually shown.
+    if (words.every((word) => locationWords.has(word))) return true;
+    return words.every((word) => !roleWords.has(word)
+      && (employerChrome.has(word) || NOT_A_NAME.has(word) || FORM_CHROME_WORDS.has(word)));
+  };
+  const segments = stripOerlikonRoleMarkers(pageTitle).split(/\s*[|\r\n–—·•,:/]\s*|\s+-\s+/u)
+    .map(normalize).filter(Boolean);
+  // Peel only outside metadata. Keep punctuation-separated words inside
+  // the role together («Director - Finance», «R&D | Operations»).
+  while (segments.length && isMetadata(segments[0])) segments.shift();
+  while (segments.length && isMetadata(segments.at(-1))) segments.pop();
+  if (!segments.length) return true;
+  const role = segments.join(' ');
+  // Oerlikon's requisition document titles append «Job Details» to the H1.
+  return roleTitles.has(role) || roleTitles.has(role.replace(/ job details$/u, ''));
+}
+
+// Official brand names may be mentioned in the job description on this
+// tenant. Normalize whole brand mentions only in the body; a different
+// company in a title or a hiring declaration still carries its own identity.
+const OERLIKON_BODY_BRAND_RE = /(?<![\p{L}\p{N}])(?:OC\s+Oerlikon\s+(?:Corporation|Management)|Oerlikon\s+(?:Balzers|Metco|AM|Additive\s+Manufacturing|HRSflow|Surface\s+Solutions|Group))(?![\p{L}\p{N}])/giu;
+const OERLIKON_BODY_EMPLOYER_LABEL_RE = /^\s*(?:hiring organization|employer|company|arbeitgeber|unternehmen|employeur|entreprise|datore di lavoro|azienda)\s*:\s*(\S.*)$/iu;
+
+function oerlikonBodyEmployerConflict(line, company) {
+  const isGroupEmployer = (name) => {
+    if (sameEmployerFamily(name, company)) return true;
+    const [brand, ...suffix] = collapseDottedLegalForms(name.replace(OERLIKON_BODY_BRAND_RE, 'Oerlikon'))
+      .trim().replace(/\.$/u, '').split(/\s+/u);
+    return brand.toLowerCase() === 'oerlikon' && suffix.every((word) => LEGAL_FORM_TOKENS.has(word));
+  };
+  const declaredEmployer = OERLIKON_BODY_EMPLOYER_LABEL_RE.exec(line)?.[1];
+  if (declaredEmployer) return !isGroupEmployer(declaredEmployer);
+  // A detached legal name carries employer evidence even without adjacent
+  // words from the selected employer. Check each separate name.
+  return line.split(EMPLOYER_TITLE_SEPARATOR_RE).some((segment) => {
+    const legalName = collapseDottedLegalForms(segment).trim().replace(/\.$/u, '');
+    const tokens = legalName.split(/\s+/u);
+    return tokens.length >= 2 && LEGAL_FORM_TOKENS.has(tokens.at(-1))
+      && tokens.every((token) => /^(?:[\p{Lu}\p{N}][\p{L}\p{N}'’.-]*|&|de|di|du|von)$/u.test(token))
+      && !isGroupEmployer(legalName);
+  });
+}
+
+function oerlikonPostingIdentity({ pageUrl, paidPostingUrl, pageTitle, pageHeading, pageBody, job }) {
+  const page = oerlikonPostingAddress(pageUrl);
+  if (!page) return null;
+  if (page.origin !== 'https://careers.oerlikon.com' || page.username || page.password || page.search || page.hash
+    || !/^\/job\/[^/]+\/[0-9]+-[a-z]{2}_[a-z]{2}\/?$/iu.test(page.pathname)) return 'unknown';
+  if (!paidPostingUrl) return 'unknown';
+  if (!samePostingAddress(page.href, paidPostingUrl)) return 'mismatch';
+  // observedPostingTitle may have been collected from this very page. It
+  // cannot independently corroborate the title selected on the order.
+  const expectedJob = { ...job, observedPostingTitle: '' };
+  const normalizedRole = (value) => normalizeWords(stripOerlikonRoleMarkers(value)).trim();
+  const roleTitles = new Set(jobTitleCandidates(expectedJob).map(normalizedRole).filter(Boolean));
+  if (!companyIdentityWords(job.company).includes('oerlikon') || !roleTitles.size || !pageHeading) return 'unknown';
+  const hostBrandWords = postingHostBrandWords({ pageUrl, paidPostingUrl, job: expectedJob });
+  // The tenant wraps the native job title and its «Job Title:» label in one H1.
+  const headingRole = stripOerlikonRoleMarkers(pageHeading).replace(/^\s*job title\s*:\s*/iu, '');
+  if (!roleTitles.has(normalizeWords(headingRole).trim())
+    || (job.organization && !sameEmployerFamily(job.organization, job.company))
+    || !oerlikonDocumentTitleMatches(pageTitle, roleTitles, expectedJob, hostBrandWords)) return 'mismatch';
+  const bodyLines = formIdentityTextWithoutUrls(pageBody).split(/\r?\n/u);
+  if (bodyLines.some((line) => oerlikonBodyEmployerConflict(line, job.company))) return 'mismatch';
+  const normalizedBody = bodyLines.map((line) => line.replace(OERLIKON_BODY_BRAND_RE, 'Oerlikon')).join('\n');
+  if (namesAnotherEmployer(`${pageTitle || ''}\n${normalizedBody}`, expectedJob, {
+    allowPostingLocation: true,
+    hostBrandWords,
+  })) return 'mismatch';
+  return 'match';
+}
+
 /**
  * A company match alone can describe a careers landing page with an unrelated
  * single Apply control. Trust that control for a generic ATS form only when
@@ -6348,10 +6449,15 @@ export function hasVacancySpecificPostingEvidence(pageText, job = {}, {
   pageTitle = '',
   pageHeading = '',
   postingUrl = '',
+  paidPostingUrl = '',
   postingRouteProof = null,
   vacancyIdentityContexts = [],
   uniqueApplicationEntryProven = false,
 } = {}) {
+  const oerlikonIdentity = oerlikonPostingIdentity({
+    pageUrl, paidPostingUrl, pageTitle, pageHeading, pageBody: pageText, job,
+  });
+  if (oerlikonIdentity !== null) return oerlikonIdentity === 'match';
   const sourceText = `${pageTitle}\n${pageText}`;
   const contexts = Array.isArray(vacancyIdentityContexts)
     ? vacancyIdentityContexts.filter((context) => typeof context === 'string' && context.trim() && context.length <= 700)
@@ -6402,10 +6508,10 @@ export function hasVacancySpecificPostingEvidence(pageText, job = {}, {
 /** Permit the agent to open an Apply control only on the selected posting. */
 export function applicationEntryMatchesSelectedPosting({
   pageText = '', pageTitle = '', pageHeading = '', pageUrl = '', postingUrl = '', postingRouteProof = null,
-  vacancyIdentityContexts = [], uniqueApplicationEntryProven = false, job = {}, applyUrl = '',
+  paidPostingUrl = '', vacancyIdentityContexts = [], uniqueApplicationEntryProven = false, job = {}, applyUrl = '',
 } = {}) {
   return hasVacancySpecificPostingEvidence(pageText, job, {
-    pageUrl, pageTitle, pageHeading, postingUrl, postingRouteProof,
+    pageUrl, pageTitle, pageHeading, postingUrl, paidPostingUrl, postingRouteProof,
     vacancyIdentityContexts, uniqueApplicationEntryProven,
   })
     || (isWorkdayTenantUrl(applyUrl) && sameWorkdayJobRoute(workdayJobRoute(pageUrl), workdayJobRoute(applyUrl)))
@@ -7078,6 +7184,7 @@ export function formPostingMatch(formText, job = {}, {
   paidPostingUrl = '',
   pageHeading = '',
   pageHeadings = undefined,
+  publicPostingEntry = false,
   formSections = [],
   formFieldLabels = [],
   postingRouteProof = null,
@@ -7124,6 +7231,17 @@ export function formPostingMatch(formText, job = {}, {
     pageHeading,
     ...(Array.isArray(pageHeadings) ? pageHeadings : []),
   ].map((line) => String(line || '').trim()).filter(Boolean))];
+  if (publicPostingEntry) {
+    const [pageTitle, ...bodyLines] = String(formText || '').split(/\r?\n/);
+    const oerlikonIdentity = oerlikonPostingIdentity({
+      pageUrl, paidPostingUrl, pageTitle,
+      pageHeading: headingCandidates.length === 1 ? headingCandidates[0] : '',
+      pageBody: bodyLines.join('\n'),
+      job,
+    });
+    if (oerlikonIdentity === 'mismatch') return decide('oerlikon_posting_identity_conflict');
+    if (oerlikonIdentity !== null) return oerlikonIdentity;
+  }
   // Document titles often append posting metadata (`Role, Frauenfeld |
   // employer`). When the browser supplied one visible H1, use that bounded
   // heading for role classification instead of treating the metadata as a
@@ -13338,6 +13456,7 @@ export async function readPortalRequirements(ctx) {
         pageTitle: sourceTitle,
         pageHeading: sourcePostingHeading,
         postingUrl: resolvedPostingUrlForIdentity(ctx.postingUrl, page.url()),
+        paidPostingUrl: ctx.postingUrl,
         postingRouteProof: ctx.postingRouteProof,
         vacancyIdentityContexts: currentVacancyIdentityContexts(snapshot),
         uniqueApplicationEntryProven: sourceApplicationEntryProven,
@@ -14183,6 +14302,7 @@ export async function submitViaPortal(ctx) {
         pageTitle: postingTitle,
         pageHeading: postingHeading,
         postingUrl: resolvedPostingUrlForIdentity(ctx.postingUrl, postingUrl),
+        paidPostingUrl: ctx.postingUrl,
         postingRouteProof: ctx.postingRouteProof,
         vacancyIdentityContexts: currentVacancyIdentityContexts(snapshot),
         uniqueApplicationEntryProven: initialApplicationEntryProven,
@@ -14279,6 +14399,14 @@ export async function submitViaPortal(ctx) {
       // `unknown` even though the form is the entry's exact destination.
       const formPostingMatched = applicationEntry || enteredFromMatchingPosting || sameSelectedPosting;
       const bindingDiag = {};
+      // On the public posting we may use the selected route to recognize an
+      // Apply entry. A mounted form keeps the ordinary employer checks.
+      const publicPostingEntry = oerlikonPostingAddress(pageUrl) !== null
+        && !applicationEntry && current.fields.length === 0
+        && applicationEntryControls(current, {
+          applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl, job: portalJob,
+          allowSingleExternalApplicationEntry: true,
+        }).length === 1;
       const result = formPostingMatch(seen, portalJob, {
         postingMatched: formPostingMatched,
         postingEntry: enteredFromMatchingPosting,
@@ -14289,6 +14417,7 @@ export async function submitViaPortal(ctx) {
         paidPostingUrl: ctx.postingUrl || '',
         pageHeading,
         pageHeadings,
+        publicPostingEntry,
         formSections: current.fields.map(field => field.section),
         formFieldLabels: current.fields.map(field => field.label),
         postingRouteProof: ctx.postingRouteProof,
@@ -14728,6 +14857,7 @@ export async function submitViaPortal(ctx) {
             pageTitle: targetPageTitle,
             pageHeading: await postingMainHeading(targetPage),
             postingUrl,
+            paidPostingUrl: ctx.postingUrl,
             postingRouteProof: ctx.postingRouteProof,
             vacancyIdentityContexts: currentVacancyIdentityContexts(targetSnapshot),
             uniqueApplicationEntryProven: selectedEntryMatches,

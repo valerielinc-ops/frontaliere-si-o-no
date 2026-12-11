@@ -7704,7 +7704,6 @@
           "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-07-10T12:09:07.580Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -7723,8 +7722,7 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:37:55.133Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "etat-de-fribourg-c4ce61da40d9",

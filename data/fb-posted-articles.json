@@ -2,24 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "artekrea-open-days-varese-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/artekrea-open-days-varese-2026/",
-      "ts": "2026-05-07T20:52:48.950Z",
-      "seed": true
-    },
-    {
-      "id": "sanremo-eurovision-campione-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/sanremo-eurovision-campione-2026/",
-      "ts": "2026-05-07T20:58:13.110Z",
-      "seed": true
-    },
-    {
-      "id": "morbio-inferiore-raccolta-vegetali-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/morbio-inferiore-raccolta-vegetali-2026/",
-      "ts": "2026-05-07T21:05:25.795Z",
-      "seed": true
-    },
-    {
       "id": "centromedico-bellinzona-frontalieri",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/centromedico-bellinzona-frontalieri/",
       "ts": "2026-05-07T21:11:01.922Z",
@@ -6759,6 +6741,57 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di valutare il tema.",
       "copyCta": "Approfondisci il lavoro da remoto."
+    },
+    {
+      "id": "permessi-svizzera-durata-residenza",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/permessi-svizzera-durata-residenza/",
+      "ts": "2026-12-09T05:57:47.798Z",
+      "fbPostId": "951226518080080_122133552351272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
+    },
+    {
+      "id": "cauzione-modulo-contestazione",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/cauzione-modulo-contestazione/",
+      "ts": "2026-12-09T05:57:54.884Z",
+      "fbPostId": "951226518080080_122133552387272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di valutare il tema.",
+      "copyCta": "Approfondisci il lavoro da remoto."
+    },
+    {
+      "id": "poggiridenti-grigioni-regole",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/poggiridenti-grigioni-regole/",
+      "ts": "2026-12-09T05:58:00.336Z",
+      "fbPostId": "951226518080080_122133552423272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
     }
   ]
 }

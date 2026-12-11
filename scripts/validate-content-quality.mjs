@@ -14,6 +14,8 @@
 
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import { join, extname } from 'path';
+import { isJobPartTimeLandingSlug } from '../build-plugins/shared/jobPartTimeLandingSlugs.mjs';
+import { isJobBoardSectorHubPath } from '../build-plugins/shared/jobSectorSlugs.mjs';
 import { JOB_BOARD_SECTION_RX } from './lib/jobBoardSections.mjs';
 import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 
@@ -70,6 +72,7 @@ function isJobPage(path) {
 function isIndividualJobPage(path) {
   if (!isJobPage(path)) return false;
   const slug = path.split('/').pop() || '';
+  if (isJobPartTimeLandingSlug(slug.toLowerCase()) || isJobBoardSectorHubPath(path)) return false;
   // Company pages (azienda-*, company-*, unternehmen-*, entreprise-*)
   if (/^(azienda|company|unternehmen|entreprise)-/.test(slug)) return false;
   // Search/filter pages (ricerca-*, search-*, suche-*, recherche-*)
@@ -78,7 +81,7 @@ function isIndividualJobPage(path) {
   if (/^(categoria|category|kategorie|categorie)-/.test(slug)) return false;
   // Pagination pages (pagina-N, page-N, seite-N)
   if (/^(pagina|page|seite)-\d+$/.test(slug)) return false;
-  // Filter combo pages (lavoro-part-time, part-time-jobs, teilzeit-jobs, emploi-partiel, etc.)
+  // Other filter combinations, which are not reserved editorial landing slugs.
   if (/^(lavoro|jobs?|stellen|emploi|offerte)-(part-time|full-time|tempo-pieno|teilzeit|vollzeit|temps-partiel|temps-plein)/.test(slug)) return false;
   // Editorial hub pages (offerte-oggi, foglio-ufficiale, nurses hub, care clusters)
   const editorialSlugs = [

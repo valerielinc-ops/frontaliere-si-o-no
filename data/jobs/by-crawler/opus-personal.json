@@ -471,7 +471,6 @@
           "monteur-de-stores-monteur-de-service-h-f-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-14T09:35:35.431Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -488,8 +487,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:45:21.946Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "opus-personal-52181db68ccf",
@@ -3420,7 +3418,6 @@
           "installation-sanitaire-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-sz-schwyz"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-14T09:35:35.416Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -3437,8 +3434,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:45:21.930Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "opus-personal-f193ba4cd6e6",
@@ -3696,7 +3692,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "lattoniere-a-afc-cfp-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-sz-schwyz",
         "sheet-metal-worker-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-sz-schwyz",
@@ -3756,8 +3751,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:45:21.928Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-14T09:35:35.415Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2026-10-14T09:35:35.415Z"
     },
     {
       "id": "opus-personal-2988ae2104a7",

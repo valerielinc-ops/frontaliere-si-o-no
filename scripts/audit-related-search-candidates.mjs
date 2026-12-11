@@ -37,6 +37,7 @@ import { serializeCandidatesFile } from './lib/related-search-serialize.mjs';
 import { demandCandidate, shouldAdmitCandidate, toStoredCandidate } from './lib/related-search-admission.mjs';
 import { RELATED_SEARCH_JUNK_TERMS, isJunkSearchKeyword } from '../services/relatedSearchJunkTerms.mjs';
 import { SECTION_LEGACY_TI as SECTION_SLUG } from '../build-plugins/shared/cantonResolvers.mjs';
+import { isJobPartTimeLandingSlug } from '../build-plugins/shared/jobPartTimeLandingSlugs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JOBS_PATH = path.join(ROOT, 'data', 'jobs.json');
@@ -89,13 +90,6 @@ const NURSES_HUB_SLUGS = new Set([
   'infermieri-in-grigioni', 'nurses-in-graubunden', 'pflege-jobs-in-graubunden', 'infirmiers-aux-grisons',
   'infermieri-in-vallese', 'nurses-in-valais', 'pflege-jobs-im-wallis', 'infirmiers-en-valais',
   'lavoro-infermieri-ticino', 'lavoro-infermieri',
-]);
-
-const PART_TIME_HUB_SLUGS = new Set([
-  'lavoro-part-time', 'part-time-jobs', 'teilzeit-jobs', 'emploi-temps-partiel',
-  'lavoro-part-time-ticino', 'part-time-jobs-ticino', 'teilzeit-jobs-tessin', 'emploi-temps-partiel-tessin',
-  'lavoro-part-time-grigioni', 'part-time-jobs-graubunden', 'teilzeit-jobs-graubunden', 'emploi-temps-partiel-grisons',
-  'lavoro-part-time-vallese', 'part-time-jobs-valais', 'teilzeit-jobs-wallis', 'emploi-temps-partiel-valais',
 ]);
 
 const OFFICIAL_GAZETTE_SLUGS = new Set([
@@ -328,7 +322,7 @@ function detectEditorialCollision(bareSlug, locale) {
   if (!bareSlug) return null;
   if (RECENCY_TODAY_SLUGS.has(bareSlug)) return 'today';
   if (NURSES_HUB_SLUGS.has(bareSlug)) return 'nurses-hub';
-  if (PART_TIME_HUB_SLUGS.has(bareSlug)) return 'part-time';
+  if (isJobPartTimeLandingSlug(bareSlug)) return 'part-time';
   if (OFFICIAL_GAZETTE_SLUGS.has(bareSlug)) return 'official-gazette';
   // last-3-days / since-yesterday recency
   if (/^(last-3-days|negli-ultimi-3-giorni|letzte-3-tage|derniers-3-jours|since-yesterday|da-ieri|seit-gestern|depuis-hier)/.test(bareSlug)) return 'recency';
