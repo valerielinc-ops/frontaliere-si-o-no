@@ -108,6 +108,22 @@ data/orphan-enriched-data/part-*.json merge=orphan-enriched-shard
 data/jobs-stats-history/????-??-??.json merge=job-stats-history-shard
 data/jobs-stats-history/????-??.json merge=job-stats-history-shard
 
+# The article sync copies these validated API snapshots verbatim. Concurrent
+# edits must conflict even when a line merge could combine different releases.
+/public/data/border-wait-ranking.json -merge
+/public/canton-articles.json -merge
+/public/news-ticker-live.json -merge
+/public/rss.xml -merge
+/public/rss-it.xml -merge
+/public/rss-en.xml -merge
+/public/rss-de.xml -merge
+/public/rss-fr.xml -merge
+/public/rss-svizzera.xml -merge
+/public/rss-svizzera-it.xml -merge
+/public/rss-svizzera-en.xml -merge
+/public/rss-svizzera-de.xml -merge
+/public/rss-svizzera-fr.xml -merge
+
 # Synthetic PDF fixtures are binary test artifacts; preserve their exact byte
 # offsets and keep Git whitespace checks from parsing xref rows as source text.
 tests/fixtures/pdf/*.pdf binary
