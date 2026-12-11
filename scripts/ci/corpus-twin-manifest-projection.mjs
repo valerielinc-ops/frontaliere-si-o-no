@@ -7,12 +7,12 @@
  */
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import {
   declaredTwinPaths,
   identicalTwinEntries,
 } from './corpus-ahead-check.mjs';
 import { cancelReaderWithDeadline, readBoundedResponseBytes } from '../lib/bounded-response-body.mjs';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { requestGithubOidcToken } from '../lib/source-relay-fetch.mjs';
 
 const SOURCE_SHA = /^[0-9a-f]{40}$/;
@@ -150,7 +150,7 @@ async function run(args) {
   throw new Error('Usage: project-envelope < envelope.json | materialize <output-manifest>');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   run(process.argv.slice(2)).catch((error) => {
     console.error(`corpus-twin-manifest-projection: ${error.message}`);
     process.exitCode = 1;
