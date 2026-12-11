@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gl-1679",
+      "sourceKey": "GL",
+      "sourceRecordId": "1679",
+      "canton": "Glarona",
+      "platePrefix": "GL",
+      "plateNumber": "656",
+      "normalizedPlate": "GL656",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 200,
+      "closedAt": "2026-12-10T14:29:28.519Z",
+      "officialAuctionUrl": "https://www.gl.ch/verwaltung/sicherheit-und-justiz/justiz/strassenverkehrsamt/strassenverkehr/kontrollschilder/wunschkontrollschilder.html/450",
+      "officialDetailUrl": "https://eschild.gl.ch/api/v1/plate",
+      "sourceFetchedAt": "2026-12-10T14:29:28.519Z",
+      "lastVerifiedAt": "2026-12-10T14:29:28.519Z",
+      "firstSeenAt": "2026-11-19T20:35:39.301Z",
+      "lastSeenAt": "2026-12-10T14:29:28.519Z",
+      "sourceCategory": "fixed-price-api",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "99f84d30a00b"
+    }
+  ]
+}
