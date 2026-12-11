@@ -1,0 +1,27 @@
+{
+  "companyKey": "skybris-ch-skybris-ch",
+  "companyName": "skybris gmbh",
+  "companyHost": "skybris.ch",
+  "verifiedEmployerDomain": "skybris.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://skybris.ch/de/jobs"
+  ],
+  "detailTemplate": "/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 31,
+  "sampleTitles": [
+    "Details ansehen →",
+    "Details ansehen →",
+    "Details ansehen →",
+    "Details ansehen →",
+    "Details ansehen →"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:46:38.270Z",
+  "candidateKey": "skybris@horn"
+}

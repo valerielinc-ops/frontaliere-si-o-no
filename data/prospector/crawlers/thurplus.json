@@ -1,0 +1,26 @@
+{
+  "companyKey": "thurplus",
+  "companyName": "Thurplus",
+  "companyHost": "thurplus.ch",
+  "verifiedEmployerDomain": "thurplus.ch",
+  "platform": "umantis.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.thurplus.ch/ueber-thurplus/jobs/offene-stellen.html/90"
+  ],
+  "detailTemplate": "/ueber-thurplus/jobs/offene-stellen/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Projektleiter:in Netz und Anlagen",
+    "Lehrstelle Netzelektriker:in EFZ Fachrichtung Energie 2027",
+    "Geschäftsleiter:in Thurplus",
+    "Leiter:in Digitalisierung, IT & OT"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:40:42.053Z",
+  "candidateKey": "thurplus@frauenfeld"
+}

@@ -5401,9 +5401,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
-        "en": "apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
-        "de": "apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
+        "it": "apprendista-operatore-di-edifici-e-infrastrutture-afc-sintetica",
+        "en": "apprentice-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
+        "de": "lernende-r-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
         "fr": "apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio"
       },
       "localePaths": {
@@ -5412,12 +5412,13 @@
         "de": "/de/jobs-im-tessin/apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio",
         "fr": "/fr/trouver-emploi-tessin/apprenti-e-operatore-di-edifici-e-infrastrutture-afc-sintetica-sa-mendrisio"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://app.ncoreplat.com/jobposition/821070/apprendista-operatore-di-edifici-e-infrastrutture-afc-ch/sintetica",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -55830,10 +55831,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "med-praxisassistenten-in-stgag-ch",
-        "en": "med-praxisassistenten-in-stgag-ch",
+        "it": "assistente-medico-ambulatoriale-spital-thurgau-stgag-stein-am-rhein",
+        "en": "medical-practice-assistant-spital-thurgau-stgag-stein-am-rhein",
         "de": "med-praxisassistenten-in-stgag-ch",
-        "fr": "med-praxisassistenten-in-stgag-ch"
+        "fr": "assistant-e-medical-e-spital-thurgau-stgag-stein-am-rhein"
       },
       "localePaths": {
         "it": "/cerca-lavoro-sciaffusa/med-praxisassistenten-in-stgag-ch",
@@ -55847,6 +55848,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },
@@ -63768,6 +63770,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+      "locale": "it",
+      "path": "/cerca-lavoro-argovia/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-argovia/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen/"
+      },
+      "queries": [
+        {
+          "query": "polimeccanico",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "polimeccanico",
+      "title": "Polimeccanico tecnologia delle macchine degli impianti sta personal ag zofingen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "en": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "de": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "fr": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-argovia/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "en": "/en/find-jobs-aargau/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "de": "/de/jobs-im-aargau/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen",
+        "fr": "/fr/trouver-emploi-argovie/polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {

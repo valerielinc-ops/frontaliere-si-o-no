@@ -1,0 +1,26 @@
+{
+  "companyKey": "val-de-travers-ch",
+  "companyName": "Tribunal régional du Littoral et du Val-de-Travers",
+  "companyHost": "val-de-travers.ch",
+  "verifiedEmployerDomain": "val-de-travers.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.val-de-travers.ch/page/offres-demploi"
+  ],
+  "detailTemplate": "/sites/default/files/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Employé·e de voirie à 100%",
+    "Apprenti·e forestier·ère-bûcheron·ne",
+    "Garde-bains à 50% (CDD)",
+    "Garde-bains auxiliaires (saison estivale)"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-10T21:09:14.559Z",
+  "candidateKey": "tribunal-regional-du-littoral-et-du-val-de-travers@neuchatel"
+}
