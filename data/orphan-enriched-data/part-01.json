@@ -12945,10 +12945,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "de": "mobelschreiner-m-w-chur-gr-yellowshark-ch",
         "it": "carpenter-per-mobili-m-f-yellowshark-ag-chur",
-        "en": "carpenter-per-mobili-m-f-yellowshark-ag-chur",
-        "de": "carpenter-per-mobili-m-f-yellowshark-ag-chur",
-        "fr": "carpenter-per-mobili-m-f-yellowshark-ag-chur"
+        "en": "furniture-carpenter-m-f-yellowshark-ag-chur",
+        "fr": "charpentier-de-meubles-h-f-yellowshark-ag-chur"
       },
       "localePaths": {
         "it": "/cerca-lavoro-grigioni/carpenter-per-mobili-m-f-yellowshark-ag-chur",
@@ -12956,12 +12956,13 @@
         "de": "/de/jobs-im-graubunden/carpenter-per-mobili-m-f-yellowshark-ag-chur",
         "fr": "/fr/trouver-emploi-grisons/carpenter-per-mobili-m-f-yellowshark-ag-chur"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://jobs.yellowshark.com/job/sa056945",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -18126,9 +18127,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "de": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "fr": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        "en": "insurance-consultant-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292",
+        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292",
+        "fr": "consultant-en-assurance-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292"
       },
       "localePaths": {
         "it": "/cerca-lavoro-grigioni/consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
@@ -18142,6 +18143,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -47282,7 +47284,7 @@
         {
           "query": "full time jobs near me",
           "clicks": 0,
-          "impressions": 26
+          "impressions": 27
         },
         {
           "query": "jobs in locarno",
@@ -47335,7 +47337,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 57,
+      "totalImpressions": 58,
       "totalClicks": 0,
       "topQuery": "full time jobs near me",
       "title": "locarno",
@@ -47440,9 +47442,14 @@
           "query": "je cherche des offres au tessin",
           "clicks": 0,
           "impressions": 1
+        },
+        {
+          "query": "offre d emploi tessin",
+          "clicks": 0,
+          "impressions": 1
         }
       ],
-      "totalImpressions": 62,
+      "totalImpressions": 63,
       "totalClicks": 0,
       "topQuery": "agence pour l emploi locarno",
       "title": "locarno",
@@ -47489,7 +47496,7 @@
         {
           "query": "lavoro locarno",
           "clicks": 0,
-          "impressions": 29
+          "impressions": 30
         },
         {
           "query": "offerte di lavoro locarno negli ultimi 3 giorni",
@@ -47504,27 +47511,27 @@
         {
           "query": "offerte di lavoro locarno",
           "clicks": 0,
-          "impressions": 18
+          "impressions": 19
         },
         {
           "query": "cerco lavoro locarno",
           "clicks": 0,
-          "impressions": 17
+          "impressions": 18
         },
         {
           "query": "offerte lavoro locarno",
           "clicks": 0,
-          "impressions": 11
+          "impressions": 15
         },
         {
           "query": "cerco lavoro a locarno",
           "clicks": 0,
-          "impressions": 8
+          "impressions": 9
         },
         {
           "query": "locarno lavoro",
           "clicks": 0,
-          "impressions": 8
+          "impressions": 9
         },
         {
           "query": "addetto alle vendite bellinzona",
@@ -47532,12 +47539,12 @@
           "impressions": 7
         },
         {
-          "query": "addetto alle vendite lugano",
+          "query": "lavoro a locarno",
           "clicks": 0,
-          "impressions": 6
+          "impressions": 7
         },
         {
-          "query": "lavoro a locarno",
+          "query": "addetto alle vendite lugano",
           "clicks": 0,
           "impressions": 6
         },
@@ -47559,17 +47566,17 @@
         {
           "query": "locarno offerte di lavoro",
           "clicks": 0,
-          "impressions": 4
+          "impressions": 5
         },
         {
           "query": "offerte di lavoro a locarno",
           "clicks": 0,
-          "impressions": 4
+          "impressions": 5
         },
         {
           "query": "offerte di lavoro locarnese",
           "clicks": 0,
-          "impressions": 4
+          "impressions": 5
         },
         {
           "query": "offerte lavoro locarnese",
@@ -47587,7 +47594,7 @@
           "impressions": 3
         }
       ],
-      "totalImpressions": 224,
+      "totalImpressions": 238,
       "totalClicks": 5,
       "topQuery": "lavoro locarno",
       "title": "locarno",
@@ -49368,7 +49375,7 @@
           "impressions": 15
         }
       ],
-      "totalImpressions": 1210,
+      "totalImpressions": 1212,
       "totalClicks": 0,
       "topQuery": "stellen lugano",
       "title": "lugano",
@@ -49427,7 +49434,7 @@
         {
           "query": "job offers",
           "clicks": 0,
-          "impressions": 56
+          "impressions": 58
         },
         {
           "query": "jobs lugano",
@@ -49437,12 +49444,12 @@
         {
           "query": "lugano jobs",
           "clicks": 1,
-          "impressions": 45
+          "impressions": 46
         },
         {
           "query": "jobs in lugano",
           "clicks": 0,
-          "impressions": 29
+          "impressions": 30
         },
         {
           "query": "emploi lugano",
@@ -49460,6 +49467,11 @@
           "impressions": 17
         },
         {
+          "query": "job lugano",
+          "clicks": 0,
+          "impressions": 17
+        },
+        {
           "query": "lavoro ticino",
           "clicks": 0,
           "impressions": 17
@@ -49467,21 +49479,16 @@
         {
           "query": "recrutement lugano",
           "clicks": 0,
+          "impressions": 17
+        },
+        {
+          "query": "lugano job",
+          "clicks": 0,
           "impressions": 16
         },
         {
           "query": "jobs in ticino",
           "clicks": 2,
-          "impressions": 15
-        },
-        {
-          "query": "job lugano",
-          "clicks": 0,
-          "impressions": 15
-        },
-        {
-          "query": "lugano job",
-          "clicks": 0,
           "impressions": 15
         },
         {
@@ -49500,17 +49507,17 @@
           "impressions": 9
         },
         {
+          "query": "lavoro lugano",
+          "clicks": 0,
+          "impressions": 9
+        },
+        {
           "query": "jobs lugano switzerland",
           "clicks": 1,
           "impressions": 8
-        },
-        {
-          "query": "homeoffice jobs lugano",
-          "clicks": 0,
-          "impressions": 8
         }
       ],
-      "totalImpressions": 1076,
+      "totalImpressions": 1105,
       "totalClicks": 6,
       "topQuery": "full time jobs near me",
       "title": "lugano",
@@ -49559,22 +49566,22 @@
         {
           "query": "recrutement lugano",
           "clicks": 0,
-          "impressions": 90
+          "impressions": 91
         },
         {
           "query": "offre d'emploi tessin",
           "clicks": 0,
-          "impressions": 43
+          "impressions": 44
         },
         {
           "query": "offre d'emploi lugano",
           "clicks": 0,
-          "impressions": 40
+          "impressions": 42
         },
         {
           "query": "emploi lugano",
           "clicks": 0,
-          "impressions": 32
+          "impressions": 35
         },
         {
           "query": "agence de recrutement lugano",
@@ -49592,14 +49599,19 @@
           "impressions": 12
         },
         {
-          "query": "agence pour l emploi lugano",
+          "query": "agence d'intérim à lugano",
           "clicks": 0,
-          "impressions": 6
+          "impressions": 7
         },
         {
           "query": "agence de recrutement tessin",
           "clicks": 0,
-          "impressions": 5
+          "impressions": 6
+        },
+        {
+          "query": "agence pour l emploi lugano",
+          "clicks": 0,
+          "impressions": 6
         },
         {
           "query": "je cherche des offres au tessin",
@@ -49612,12 +49624,17 @@
           "impressions": 4
         },
         {
-          "query": "agence d'intérim à lugano",
+          "query": "agence de placement lugano",
           "clicks": 0,
           "impressions": 3
         },
         {
           "query": "offre d emploi tessin",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "stellenangebot lugano",
           "clicks": 0,
           "impressions": 3
         },
@@ -49640,19 +49657,9 @@
           "query": "offre emploi",
           "clicks": 0,
           "impressions": 2
-        },
-        {
-          "query": "stellenangebot lugano",
-          "clicks": 0,
-          "impressions": 2
-        },
-        {
-          "query": "agence de placement lugano",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 418,
+      "totalImpressions": 433,
       "totalClicks": 0,
       "topQuery": "je vise un emploi à lugano",
       "title": "lugano",
@@ -49696,7 +49703,7 @@
         {
           "query": "frontaliere ticino offerte di lavoro",
           "clicks": 4,
-          "impressions": 116
+          "impressions": 117
         },
         {
           "query": "lavoro ticino",
@@ -49706,7 +49713,7 @@
         {
           "query": "lavoro",
           "clicks": 0,
-          "impressions": 12
+          "impressions": 13
         },
         {
           "query": "offerte di lavoro lugano negli ultimi 3 giorni",
@@ -49739,12 +49746,12 @@
           "impressions": 7
         },
         {
-          "query": "lugano lavoro",
+          "query": "offerte di lavoro canton ticino per frontalieri",
           "clicks": 0,
-          "impressions": 6
+          "impressions": 7
         },
         {
-          "query": "offerte di lavoro canton ticino per frontalieri",
+          "query": "lugano lavoro",
           "clicks": 0,
           "impressions": 6
         },
@@ -49774,6 +49781,11 @@
           "impressions": 4
         },
         {
+          "query": "lavoro a lugano per italiani",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
           "query": "lavoro lugano da ieri",
           "clicks": 0,
           "impressions": 4
@@ -49787,14 +49799,9 @@
           "query": "offerte lavoro lugano per italiani",
           "clicks": 0,
           "impressions": 4
-        },
-        {
-          "query": "lugano offerte di lavoro",
-          "clicks": 1,
-          "impressions": 3
         }
       ],
-      "totalImpressions": 415,
+      "totalImpressions": 429,
       "totalClicks": 8,
       "topQuery": "frontaliere ticino offerte di lavoro",
       "title": "lugano",
@@ -56261,6 +56268,69 @@
         "en": "/en/find-jobs-ticino/mitarbeiter-reinigung-100-rapelli-orior-food-ag-stabio",
         "de": "/de/jobs-im-tessin/mitarbeiter-reinigung-100-rapelli-orior-food-ag-stabio",
         "fr": "/fr/trouver-emploi-tessin/mitarbeiter-reinigung-100-rapelli-orior-food-ag-stabio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz/"
+      },
+      "queries": [
+        {
+          "query": "job suchen winterthur",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "job winterthur",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "job suchen winterthur",
+      "title": "Mitarbeiter verkauf aemrbz",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "ALDI SUISSE",
+      "companyKey": "aldi-suisse",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "en": "mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "de": "mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "fr": "mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "en": "/en/find-jobs-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "de": "/de/jobs-im-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz",
+        "fr": "/fr/trouver-emploi-zurich/mitarbeiter-verkauf-m-w-d-aldi-suisse-aemrbz"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -66886,6 +66956,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "provence",
+      "locale": "en",
+      "path": "/en/find-jobs-vaud/provence/",
+      "observedPaths": {
+        "en": "/en/find-jobs-vaud/provence/"
+      },
+      "queries": [
+        {
+          "query": "job canton vaud",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "job canton vaud",
+      "title": "Provence",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "provence",
+        "en": "provence",
+        "de": "provence",
+        "fr": "provence"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vaud/provence",
+        "en": "/en/find-jobs-vaud/provence",
+        "de": "/de/jobs-im-waadt/provence",
+        "fr": "/fr/trouver-emploi-vaud/provence"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -99225,6 +99352,64 @@
         "en": "/en/find-jobs-ticino/verwaltungshelfer-in-70-90-eoc-ente-ospedaliero-cantonale-mendrisio",
         "de": "/de/jobs-im-tessin/verwaltungshelfer-in-70-90-eoc-ente-ospedaliero-cantonale-mendrisio",
         "fr": "/fr/trouver-emploi-tessin/verwaltungshelfer-in-70-90-eoc-ente-ospedaliero-cantonale-mendrisio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+      "locale": "de",
+      "path": "/de/jobs-im-tessin/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97/",
+      "observedPaths": {
+        "de": "/de/jobs-im-tessin/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97/"
+      },
+      "queries": [
+        {
+          "query": "jobs im tessin",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "jobs im tessin",
+      "title": "Verwaltungsmitarbeiter feey97",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "EOC – Ente Ospedaliero Cantonale",
+      "companyKey": "eoc-ente-ospedaliero-cantonale",
+      "location": "Bellinzona",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "en": "verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "de": "verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "fr": "verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "en": "/en/find-jobs-ticino/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "de": "/de/jobs-im-tessin/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97",
+        "fr": "/fr/trouver-emploi-tessin/verwaltungsmitarbeiter-eoc-ente-ospedaliero-cantonale-bellinzona-feey97"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

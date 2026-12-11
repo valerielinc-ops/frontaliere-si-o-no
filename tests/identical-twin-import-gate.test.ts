@@ -6,6 +6,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { declaredTwinPaths, identicalTwinEntries } from '@/scripts/ci/corpus-ahead-check.mjs';
+import { fetchProjection, projectManifest, validateProjection } from '@/scripts/ci/corpus-twin-manifest-projection.mjs';
 import { splitIntroducedHazards, transportPathsAtBase } from '@/scripts/ci/identical-twin-import-gate.mjs';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -138,6 +139,110 @@ describe('ambito condiviso con corpus-ahead-check', () => {
       'scripts/ci/c.mjs',
       'scripts/lib/b.mjs',
     ]);
+  });
+});
+
+describe('corpus twin manifest projection', () => {
+  const sha = '01'.repeat(20);
+  const path = 'scripts/ci/site.mjs';
+  const adapted = 'scripts/ci/adapted.mjs';
+  const source = {
+    files: [
+      { path: 'private/first.mjs', sitePath: path, mode: 'identical', baseline: { corpus: 'private' } },
+      { path: adapted, sitePath: '', mode: 'adapted' },
+      { path: 'private/second.mjs', sitePath: path, mode: 'identical' },
+      { path: 'private/only.mjs', mode: 'corpus-only' },
+      { path: 'private/pending.mjs', mode: 'corpus-only-pending' },
+    ],
+  };
+  const publicPaths = new Set([path, adapted]);
+
+  it('preserves declared paths and ordered identical rows while exposing only public paths', () => {
+    const projection = projectManifest(source, sha, publicPaths);
+    expect(identicalTwinEntries(projection)).toEqual(identicalTwinEntries(source));
+    expect(declaredTwinPaths(projection, ['transport.mjs'])).toEqual(declaredTwinPaths(source, ['transport.mjs']));
+    expect(projection).toEqual({
+      sourceSha: sha,
+      files: [{ path, mode: 'identical' }, { path, mode: 'identical' }, { path: adapted, mode: 'declared' }],
+    });
+  });
+
+  it('fails export when a gate input cannot be included as a public path', () => {
+    expect(() => projectManifest(source, sha, new Set([path]))).toThrow('absent from public origin/main');
+  });
+
+  it.each(['', '../bad.mjs', '/bad.mjs', 'a//b.mjs', 'a/.git/config', 'x/./bad.mjs', 'a\\b.mjs', 'a\nb.mjs'])(
+    'rejects an unsafe path %j',
+    (unsafe) => {
+      expect(() => validateProjection({ sourceSha: sha, files: [{ path: unsafe, mode: 'identical' }] })).toThrow(
+        'Invalid projected site path or mode',
+      );
+    },
+  );
+
+  it('rejects missing identity, empty scope, raw manifest rows and unsupported modes', () => {
+    const validFile = { path, mode: 'identical' };
+    expect(() => validateProjection({ sourceSha: '01', files: [validFile] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [validFile, source.files[0]] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [validFile, { path: adapted, mode: 'adapted' }] })).toThrow();
+  });
+});
+
+describe('live manifest relay', () => {
+  const origin = 'https://ci-corpus.frontaliereticino.ch';
+  const env = {
+    ACTIONS_ID_TOKEN_REQUEST_URL: 'https://pipelinesghubeus22.actions.githubusercontent.com/request?api-version=2.0',
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'request-credential',
+  };
+  const jwt = 'header.payload.signature';
+  const projection = {
+    sourceSha: 'ab'.repeat(20),
+    files: [{ path: 'scripts/ci/twin.mjs', mode: 'identical' }],
+  };
+  const noStore = { 'Cache-Control': 'no-store' };
+  const requestWith = (relayResponse: Response) =>
+    vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ value: jwt }))
+      .mockResolvedValueOnce(relayResponse);
+
+  it('sends separate credentials to approved origins, with fixed audience and no redirects or caching', async () => {
+    const request = requestWith(Response.json(projection, { headers: noStore }));
+    await expect(fetchProjection({ request, env })).resolves.toEqual(projection);
+
+    const [[tokenUrl, tokenInit], [relayUrl, relayInit]] = request.mock.calls;
+    expect(String(tokenUrl)).toBe(`${env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encodeURIComponent(origin)}`);
+    expect(tokenInit).toMatchObject({
+      redirect: 'error',
+      cache: 'no-store',
+      headers: { Authorization: 'bearer request-credential' },
+      signal: expect.any(AbortSignal),
+    });
+    expect(relayUrl).toBe(`${origin}/twin-manifest-projection.json`);
+    expect(relayInit).toMatchObject({
+      redirect: 'error',
+      cache: 'no-store',
+      headers: { Authorization: `Bearer ${jwt}`, 'Cache-Control': 'no-cache, no-store' },
+      signal: tokenInit?.signal,
+    });
+  });
+
+  it('rejects an untrusted token endpoint before any request', async () => {
+    const request = vi.fn<typeof fetch>();
+    await expect(fetchProjection({
+      request,
+      env: { ...env, ACTIONS_ID_TOKEN_REQUEST_URL: 'https://pipelines.actions.githubusercontent.com.example.org/request' },
+    })).rejects.toThrow('github_oidc_request_url_not_allowed');
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [() => Response.json(projection), 'must send Cache-Control: no-store'],
+    [() => new Response('moved', { status: 302 }), 'returned HTTP 302'],
+    [() => new Response('broken', { headers: noStore }), 'contains invalid JSON'],
+    [() => new Response('x'.repeat(65_537), { headers: noStore }), 'exceeds the size limit'],
+  ] as const)('fails closed for invalid relay responses', async (response, error) => {
+    await expect(fetchProjection({ request: requestWith(response()), env })).rejects.toThrow(error);
   });
 });
 
@@ -299,7 +404,7 @@ describe('tests.yml', () => {
   it('il cancello e\' nel roster dei gate indipendenti, solo su PR e merge queue', () => {
     expect(workflow).toContain('expected_labels+=(twin-imports)');
     expect(workflow).toContain(
-      `start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
+      `start_gate twin-imports 'node scripts/ci/corpus-twin-manifest-projection.mjs materialize "$RUNNER_TEMP/twin-import-manifest.json" && node scripts/ci/identical-twin-import-gate.mjs --manifest "$RUNNER_TEMP/twin-import-manifest.json" \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
     );
     expect(workflow).toContain(
       'TWIN_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}',

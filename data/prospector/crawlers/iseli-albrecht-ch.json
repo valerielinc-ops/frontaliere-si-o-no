@@ -1,0 +1,24 @@
+{
+  "companyKey": "iseli-albrecht-ch",
+  "companyName": "Iseli + Albrecht AG",
+  "companyHost": "iseli-albrecht.ch",
+  "verifiedEmployerDomain": "iseli-albrecht.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.iseli-albrecht.ch/ueber-uns/jobs/"
+  ],
+  "detailTemplate": "/ueber-uns/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Mehr erfahren",
+    "Mehr erfahren"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:43:37.248Z",
+  "candidateKey": "iseli-albrecht@weinfelden"
+}

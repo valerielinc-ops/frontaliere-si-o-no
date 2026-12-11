@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43891",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43891",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "75843",
+      "normalizedPlate": "ZH75843",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 500,
+      "bidCount": 17,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43891",
+      "sourceFetchedAt": "2026-12-09T03:51:02.214Z",
+      "lastVerifiedAt": "2026-12-09T03:51:02.214Z",
+      "firstSeenAt": "2026-12-03T07:18:33.790Z",
+      "lastSeenAt": "2026-12-09T03:51:02.214Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "b6d50e7571dd"
+    }
+  ]
+}

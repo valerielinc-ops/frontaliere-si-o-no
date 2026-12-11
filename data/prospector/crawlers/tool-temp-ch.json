@@ -1,0 +1,24 @@
+{
+  "companyKey": "tool-temp-ch",
+  "companyName": "TOOL-TEMP AG",
+  "companyHost": "tool-temp.ch",
+  "verifiedEmployerDomain": "tool-temp.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://tool-temp.ch/firma/jobs/"
+  ],
+  "detailTemplate": "/firma/jobs/detail/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Zu den Details Leiter Baugruppenmontage (w/m/d)",
+    "Zu den Details Tecnico Commerciale Esterno – Macchinari Industriali (m/f)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:41:02.775Z",
+  "candidateKey": "tool-temp@sulgen"
+}
