@@ -11,9 +11,49 @@ const MIGROS_SERVICE_COUNTER_TRANSLATIONS = {
   fr: 'Vendeur·euse au comptoir de boucherie',
 };
 
+// Job-Room sometimes tags the entire advertisement as German while the title
+// supplied by the employer is Italian. Only these complete, unqualified role
+// names have an unambiguous translation. Never infer one from a substring.
+const SECO_ITALIAN_ROLES = new Map([
+  ['cuoco', {
+    titles: { it: 'Cuoco', de: 'Koch', en: 'Cook', fr: 'Cuisinier' },
+    corrupt: { it: ['kaley cuoco'], de: ['cuo'], en: ['cuo'], fr: ['cuo', 'cook'] },
+  }],
+  ['infermiere', {
+    titles: { it: 'Infermiere', de: 'Pflegefachperson', en: 'Nurse', fr: 'Infirmier' },
+    corrupt: { it: ['inferiore'], en: ['inferred'], fr: ['inféré'] },
+  }],
+]);
+
+export const SECO_JOBROOM_KEY = 'seco-jobroom';
+
+export function originalSecoRoleTitles(title) {
+  return SECO_ITALIAN_ROLES.get(normalizeTitleForMatch(title))?.titles;
+}
+
+function repairSecoRoleTitlesInPlace(job) {
+  if (job.companyKey !== SECO_JOBROOM_KEY) return 0;
+  const roleKey = normalizeTitleForMatch(job.title);
+  const role = SECO_ITALIAN_ROLES.get(roleKey);
+  if (!role) return 0;
+  const slots = job.titleByLocale ??= {};
+  if (typeof slots !== 'object' || Array.isArray(slots)) return 0;
+  let changed = 0;
+  for (const [locale, translation] of Object.entries(role.titles)) {
+    const prior = slots[locale];
+    if (prior === translation) continue;
+    if (prior != null && typeof prior !== 'string') continue;
+    const current = normalizeTitleForMatch(prior);
+    if (current && current !== roleKey && !role.corrupt[locale]?.includes(current)) continue;
+    slots[locale] = translation;
+    changed++;
+  }
+  return changed;
+}
+
 export function repairJobTitleSemanticsInPlace(job) {
   if (!job || typeof job !== 'object') return 0;
-  let changed = repairMigrosServiceCounterTitleInPlace(job);
+  let changed = repairMigrosServiceCounterTitleInPlace(job) + repairSecoRoleTitlesInPlace(job);
   // sourceLang describes the body; a borrowed source title may have a different
   // effective language. An original Crew must not be hidden by that locale slot.
   const originalTitle = String(job.title || '').trim();
