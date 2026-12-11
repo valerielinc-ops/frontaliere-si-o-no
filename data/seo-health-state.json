@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-10T19:48:08.525Z",
+  "lastRunAt": "2026-12-11T21:00:52.748Z",
   "findings": {
-    "cloudflare-5xx-unverified|source:cloudflare-5xx-unverified": {
-      "code": "cloudflare-5xx-unverified",
-      "url": "source:cloudflare-5xx-unverified",
+    "cloudflare-5xx-persistent|https://gh-nanako.frontaliereticino.ch/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://gh-nanako.frontaliereticino.ch/",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-10T19:48:08.525Z",
-      "lastSeenAt": "2026-12-10T19:48:08.525Z",
-      "detail": "count=205 sampled-out-or-unprobed; no live recovery asserted"
+      "firstSeenAt": "2026-12-11T21:00:52.748Z",
+      "lastSeenAt": "2026-12-11T21:00:52.748Z",
+      "detail": "edge=502 count=2 live=502 surface=github-webhook-nanako"
     }
   },
   "cleanRuns": 0,
