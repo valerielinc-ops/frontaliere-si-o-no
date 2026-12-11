@@ -9177,7 +9177,7 @@
       "id": "sta-6d5d204f0470",
       "slug": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed",
       "slugByLocale": {
-        "it": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed",
+        "it": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich",
         "en": "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich",
         "de": "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
         "fr": "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich"
@@ -9227,15 +9227,13 @@
         "schreiner-in-per-service-e-reparatureinsatze-sta-personal-ag-zurich",
         "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
         "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich-zurich",
-        "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich-zurich",
-        "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich"
+        "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
           "schreiner-in-per-service-e-reparatureinsatze-sta-personal-ag-zurich",
-          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
-          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich"
+          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich"
         ],
         "en": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
@@ -113429,11 +113427,35 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23"
+        ],
+        "en": [
+          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau"
+        ],
+        "de": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden"
+        ],
+        "fr": [
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
+        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
+        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
+        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
+        "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
+        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
+        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau",
+        "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
+        "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
+        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
+        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -134313,17 +134335,17 @@
       "companyDomain": "sta.jobs",
       "title": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
       "titleByLocale": {
-        "it": "Anlagen- e Apparatebauer/in con TIG- e Orbitalschweissen",
-        "en": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
+        "it": "Costruttore/costruttrice di impianti e apparecchiature con saldatura TIG e orbitale",
+        "en": "Plant and Apparatus Fabricator with TIG and Orbital Welding",
         "de": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
-        "fr": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen"
+        "fr": "Constructeur/constructrice d’installations et d’appareils avec soudage TIG et orbital"
       },
       "description": "Präzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\nAnforderungen\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\nAngebot\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
       "descriptionByLocale": {
-        "it": "Precisi componenti in acciaio inossidabile di lavoro e di unione sono al centro di questo compito impegnativo. L'azienda si concentra sulle tecnologie moderne e attribuisce grande importanza alla qualità e alla responsabilità personale. Per il nostro cliente stiamo cercando un\nAttività\n- Preparare raccordi e tubazioni per la fabbricazione\n- Cornici, tubazioni e componenti vegetali con saldatura TIG\n- Collegare i componenti dell'acciaio inossidabile precisamente per mezzo di saldatura orbitale\n- Eseguire il lavoro secondo la pianificazione e garantire standard di qualità richiesti\nRequisiti\n- Formazione completa come produttore di impianti e apparecchi o equivalente\n- Esperienza nella saldatura TIG e ideale nella saldatura orbitale\n- Sicuro nella lettura e nell'attuazione di piani tecnici\n- Metodo di lavoro indipendente, preciso e di qualità\nOfferta\n- Lavori in cantiere e costruzione di impianti\n- Produzione di alta qualità con processo di saldatura moderno\n- Un sacco di responsabilità personale nell'uso quotidiano\n- Prospettive a lungo termine in un'azienda specializzata",
-        "en": "Precise working and joining stainless steel components are at the heart of this challenging task. The company focuses on modern technologies and attaches great importance to quality and personal responsibility. For our client we are looking for a\nActivities\n- Prepare fittings and pipelines for manufacture\n- Frames, piping and plant components with TIG welding\n- Connect stainless steel components precisely by means of orbital welding\n- Perform work according to plan and ensure required quality standards\nRequirements\n- Completed training as plant and apparatus manufacturer or equivalent\n- Experience in TIG welding and ideally in orbital welding\n- Safe in reading and implementing technical plans\n- Independent, exact and quality-conscious working method\nOffer\n- Demanding work in pipeline and plant construction\n- High-quality production with modern welding process\n- A lot of personal responsibility in daily use\n- Long-term perspective in a specialized company",
-        "de": "Präzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\nAnforderungen\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\nAngebot\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
-        "fr": "Le travail précis et l'assemblage de composants en acier inoxydable sont au cœur de cette tâche difficile. L'entreprise se concentre sur les technologies modernes et attache une grande importance à la qualité et à la responsabilité personnelle. Pour notre client, nous cherchons\nActivités\n- Préparer les raccords et les pipelines pour la fabrication\n- Structures, tuyauteries et composants végétaux avec soudure TIG\n- Connecter les composants en acier inoxydable précisément au moyen du soudage orbital\n- Effectuer le travail selon le plan et assurer les normes de qualité requises\nExigences\n- Formation complète en tant que fabricant d'installations et d'appareils ou équivalent\n- Expérience en soudage TIG et idéalement en soudage orbital\n- Sécurité dans la lecture et la mise en œuvre des plans techniques\n- Méthode de travail indépendante, exacte et soucieuse de la qualité\nOffre\n- Demande de travaux dans la construction de pipelines et d'usines\n- Production de haute qualité avec procédé de soudage moderne\n- Beaucoup de responsabilité personnelle dans l'utilisation quotidienne\n- Perspectives à long terme dans une entreprise spécialisée"
+        "it": "Designazione delle merci\n\nIl lavoro con precisione e la connessione dei componenti in acciaio inossidabile sono al centro di questo impegnativo compito. L'azienda si affida alle moderne tecnologie e attribuisce grande importanza alla qualità e alla responsabilità personale.\n\nAttività\n\n- Preparazione di raccordi e tubi per la produzione\n- Telai, condotte e componenti di sistema saldati con TIG\n- Collegare i componenti in acciaio inossidabile con precisione mediante saldatura orbitale\n- Eseguire il lavoro secondo il piano e garantire gli standard di qualità richiesti\n\nRequisiti\n\n- Formazione completa come costruttore di impianti o comparabili\n- Esperienza nella saldatura TIG e idealmente nella saldatura orbitale\n- Sicurezza nella lettura e nell'attuazione dei piani tecnici\n- Metodi di lavoro autonomi, accurati e consapevoli della qualità\n\nOfferta\n\n- Lavori di ricerca in pipeline e impiantistica\n- Produzione di alta qualità con moderno processo di saldatura\n- Molte responsabilità personali nell'uso quotidiano\n- Prospettive a lungo termine in un'azienda specializzata",
+        "en": "Description\n\nPrecisely-Sized work and the connection of stainless steel components are the focus of this demanding task. The company relies on modern technologies and attaches great importance to quality and personal responsibility. For our client we are looking for a\n\nActivities\n\n- Prepare fittings and pipes for production\n- Weld frames, pipelines and system components with TIG\n- Connect stainless steel components precisely by means of orbital welding\n- Perform work according to plan and ensure required quality standards\n\nRequirements\n\n- Completed training as plant and plant builder or comparable\n- Experience in TIG welding and ideally in orbital welding\n- Safe in reading and implementing technical plans\n- Self-employed, accurate and quality-conscious working methods\n\nOffer\n\n- Demanding work in pipeline and plant engineering\n- High-quality production with modern welding process\n- Lots of personal responsibility in daily use\n- Long-term perspective in a specialized firm",
+        "de": "Beschreibung\n\nPräzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\n\nAnforderungen\n\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\n\nAngebot\n\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
+        "fr": "Désignation des marchandises\n\nLe travail précis et la connexion des composants en acier inoxydable sont au cœur de cette tâche exigeante. L'entreprise s'appuie sur des technologies modernes et attache une grande importance à la qualité et à la responsabilité personnelle.\n\nActivités\n\n- Préparer les raccords et tuyaux pour la production\n- Montures de soudure, pipelines et composants système avec TIG\n- Raccordez les composants en acier inoxydable précisément par soudage orbital\n- Effectuer des travaux selon le plan et assurer les normes de qualité requises\n\nBesoins\n\n- Formation complète en tant que constructeur d'usines ou de centrales ou comparable\n- Expérience en soudage TIG et idéalement en soudage orbital\n- Sécurité dans la lecture et la mise en œuvre des plans techniques\n- Méthodes de travail indépendantes, précises et soucieuses de la qualité\n\nOffre\n\n- Demande de travaux en génie des pipelines et des usines\n- Production de haute qualité avec procédé de soudage moderne\n- Beaucoup de responsabilité personnelle dans l'utilisation quotidienne\n- Perspectives à long terme dans une entreprise spécialisée"
       },
       "location": "Zürich, Zürich",
       "canton": "ZH",
@@ -134408,7 +134430,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:15:02.730Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-01T15:01:29.524Z"
+      "translationHoldReleasedAt": "2026-11-01T15:01:29.524Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-862c41ed418c",
@@ -149563,17 +149586,17 @@
       "companyDomain": "sta.jobs",
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
-        "it": "Maler/in per Einsatz im schönen Sörenberg",
-        "en": "Painter for assignment in beautiful Sörenberg",
+        "it": "Imbianchino/a per un impiego nella splendida Sörenberg",
+        "en": "Painter for work in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
-        "fr": "Peintre pour mission dans le beau Sörenberg"
+        "fr": "Peintre pour une mission dans le magnifique Sörenberg"
       },
       "description": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
       "descriptionByLocale": {
-        "it": "Lavori presso clienti privati e realizzi in modo pulito nuovi edifici e ristrutturazioni. Lavori di verniciatura e verniciatura nonché superfici decorative fanno parte di questo. L'azienda offre compiti di versatile e buone condizioni di lavoro. Per il nostro cliente stiamo cercando un\nAttività\n- Lavori di pittura dei clienti presso clienti privati\n- Oggetti nuovi e di ristrutturazione\n- Pittura e spruzzatura\n- Lavori decorativi\nRequisiti\n- Completato l'insegnamento come pittore\n- Pratica professionale fondata\n- Metodi di lavoro precisi e specifici\n- Comportamento di tipo \"cliente\"\n- Vantaggio del passaggio B del conducente\nOfferta\nUna vasta gamma di compiti in un'azienda a conduzione familiare e buone condizioni di lavoro sono solo due dei motivi per scegliere questa azienda.",
-        "en": "You work at private customers and cleanly implement new buildings and renovations. Paint and spray work as well as decorative surfaces are part of this. The company offers you versatile tasks and good employment conditions. For our client we are looking for a\nActivities\n- Customer painting work at private customers\n- New and renovation objects\n- Painting and spraying\n- Decorative works\nRequirements\n- Completed teaching as a painter\n- Well-founded professional practice\n- Exact and specific working methods\n- Customer-friendly behaviour\n- Driver's pass B advantage\nOffer\nA wide range of tasks in a family-run company and good employment conditions are just two of the reasons for choosing this company.",
-        "de": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
-        "fr": "Vous travaillez chez des clients privés et vous implémentez de nouveaux bâtiments et rénovations. Peinture et pulvérisation ainsi que des surfaces décoratives font partie de cette. L'entreprise vous offre des tâches polyvalentes et de bonnes conditions d'emploi.\nActivités\n- Travaux de peinture auprès de clients privés\n- Objets neufs et de rénovation\n- Peinture et pulvérisation\n- Ouvrages décoratifs\nBesoins\n- Enseignement achevé comme peintre\n- Pratique professionnelle bien fondée\n- Méthodes de travail exactes et spécifiques\n- Comportement favorable aux clients\n- Avantage du conducteur en dessous de B\nOffre\nUne large gamme de tâches dans une entreprise familiale et de bonnes conditions d'emploi ne sont que deux des raisons pour lesquelles cette entreprise est choisie."
+        "it": "Designazione delle merci\n\nLavori presso clienti privati e realizzi in modo pulito nuovi edifici e ristrutturazioni. Lavori di verniciatura e verniciatura nonché superfici decorative fanno parte di questo. L'azienda offre compiti di versatile e buone condizioni di lavoro. Per il nostro cliente stiamo cercando un\n\nAttività\n\n- Lavori di pittura dei clienti presso clienti privati\n- Oggetti nuovi e di ristrutturazione\n- Pittura e spruzzatura\n- Lavori decorativi\n\nRequisiti\n\n- Completato l'insegnamento come pittore\n- Pratica professionale fondata\n- Metodi di lavoro precisi e specifici\n- Comportamento di tipo \"cliente\"\n- Vantaggio del passaggio B del conducente\n\nOfferta\n\n- Una vasta gamma di compiti in un'azienda a conduzione familiare e buone condizioni di lavoro sono solo due dei motivi per scegliere questa azienda.",
+        "en": "Description\n\nYou work at private customers and cleanly implement new buildings and renovations. Paint and spray work as well as decorative surfaces are part of this. The company offers you versatile tasks and good employment conditions. For our client we are looking for a\n\nActivities\n\n- Customer painting work at private customers\n- New and renovation objects\n- Painting and spraying\n- Decorative works\n\nRequirements\n\n- Completed teaching as a painter\n- Well-founded professional practice\n- Exact and specific working methods\n- Customer-friendly behaviour\n- Driver's pass B advantage\n\nOffer\n\n- A wide range of tasks in a family-run company and good employment conditions are just two of the reasons for choosing this company.",
+        "de": "Beschreibung\n\nDu arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\n\nAnforderungen\n\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\n\nAngebot\n\n- Ein vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
+        "fr": "Désignation des marchandises\n\nVous travaillez chez des clients privés et vous implémentez de nouveaux bâtiments et rénovations. Peinture et pulvérisation ainsi que des surfaces décoratives font partie de cette. L'entreprise vous offre des tâches polyvalentes et de bonnes conditions d'emploi.\n\nActivités\n\n- Travaux de peinture auprès de clients privés\n- Objets neufs et de rénovation\n- Peinture et pulvérisation\n- Ouvrages décoratifs\n\nBesoins\n\n- Enseignement achevé comme peintre\n- Pratique professionnelle bien fondée\n- Méthodes de travail exactes et spécifiques\n- Comportement favorable aux clients\n- Avantage du conducteur en dessous de B\n\nOffre\n\n- Une large gamme de tâches dans une entreprise familiale et de bonnes conditions d'emploi ne sont que deux des raisons pour lesquelles cette entreprise est choisie."
       },
       "location": "Willisau, Luzern",
       "canton": "LU",
@@ -149638,7 +149661,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.660Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-c36303d616b8",
