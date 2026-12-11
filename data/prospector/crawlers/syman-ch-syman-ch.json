@@ -1,0 +1,27 @@
+{
+  "companyKey": "syman-ch-syman-ch",
+  "companyName": "Syman SA",
+  "companyHost": "syman.ch",
+  "verifiedEmployerDomain": "syman.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.syman.ch/posti-vacanti-lavoro-fisso"
+  ],
+  "detailTemplate": "/posti-vacanti-fissi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 30,
+  "sampleTitles": [
+    "RESPONSABILE DEL PERSONALE",
+    "GERENTE (patente cantonale di esercente)",
+    "INGEGNERE MECCANICO E/O DISEGNATORE MECCANICO",
+    "INGEGNERE CIVILE",
+    "ADDETTO AL REPARTO MONTAGGI"
+  ],
+  "canton": "TI",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-10T21:03:01.067Z",
+  "candidateKey": "syman@mendrisio"
+}
