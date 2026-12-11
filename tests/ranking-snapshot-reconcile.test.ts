@@ -5,24 +5,7 @@ import path from 'node:path';
 import { expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname, '..');
-const RANKING = 'public/data/border-wait-ranking.json';
 const RECONCILE = path.join(ROOT, 'scripts/ci/reconcile-data-refresh-main.mjs');
-
-it('uses whole-file merges for the article sync raw snapshots only', () => {
-  const feeds = ['rss', 'rss-svizzera'].flatMap((name) =>
-    ['', '-it', '-en', '-de', '-fr'].map((locale) => `public/${name}${locale}.xml`),
-  );
-  const snapshots = [RANKING, 'public/canton-articles.json', 'public/news-ticker-live.json', ...feeds];
-  const otherPaths = ['public/data/daily-brief.json', 'public/sitemap-blog.xml', 'public/rss-unrelated.xml'];
-  const attrs = execFileSync('git', ['check-attr', 'merge', '--', ...snapshots, ...otherPaths], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  }).trim().split('\n');
-  expect(attrs).toEqual([
-    ...snapshots.map((file) => `${file}: merge: unset`),
-    ...otherPaths.map((file) => `${file}: merge: unspecified`),
-  ]);
-});
 
 it.each([true, false])('reconciles a ranking refresh with concurrent chart edit=%s', (concurrent) => {
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'ranking-snapshot-reconcile-'));
@@ -46,18 +29,35 @@ it.each([true, false])('reconciles a ranking refresh with concurrent chart edit=
   }, null, 2)}\n`;
   try {
     git('init', '-qb', 'main');
-    fs.mkdirSync(path.join(repo, 'public/data'), { recursive: true });
-    const chart = path.join(repo, RANKING);
+    const chart = path.join(repo, 'public/data/border-wait-ranking.json');
+    const ranking = path.relative(repo, chart);
+    fs.mkdirSync(path.dirname(chart), { recursive: true });
     fs.writeFileSync(chart, snapshot(2, 3));
-    fs.writeFileSync(path.join(repo, '.gitattributes'), `/${RANKING} merge=text\n`);
+    fs.writeFileSync(path.join(repo, '.gitattributes'), `/${ranking} merge=text\n`);
     const base = commit('base using a text merge driver');
 
     fs.copyFileSync(path.join(ROOT, '.gitattributes'), path.join(repo, '.gitattributes'));
     if (concurrent) fs.writeFileSync(chart, snapshot(10, 3));
     const main = commit('install main attribute and optionally update ranking');
-    expect(git('check-attr', '--source', main, 'merge', '--', RANKING, 'public/data/daily-brief.json')).toBe(
-      `${RANKING}: merge: unset\npublic/data/daily-brief.json: merge: unspecified`,
+    const feeds = ['rss', 'rss-svizzera'].flatMap((name) =>
+      ['', '-it', '-en', '-de', '-fr'].map((locale) => path.join(repo, `public/${name}${locale}.xml`)),
     );
+    const snapshots = [
+      chart,
+      path.join(repo, 'public/canton-articles.json'),
+      path.join(repo, 'public/news-ticker-live.json'),
+      ...feeds,
+    ].map((file) => path.relative(repo, file));
+    const unrelated = [
+      path.join(repo, 'public/data/daily-brief.json'),
+      path.join(repo, 'public/sitemap-blog.xml'),
+      path.join(repo, 'public/rss-unrelated.xml'),
+    ].map((file) => path.relative(repo, file));
+    const attrs = git('check-attr', '--source', main, 'merge', '--', ...snapshots, ...unrelated);
+    expect(attrs.split('\n')).toEqual([
+      ...snapshots.map((file) => `${file}: merge: unset`),
+      ...unrelated.map((file) => `${file}: merge: unspecified`),
+    ]);
 
     git('checkout', '-qb', 'refresh', base);
     // This pending branch still carries the old text merge driver.
@@ -65,16 +65,16 @@ it.each([true, false])('reconciles a ranking refresh with concurrent chart edit=
     const refresh = commit('refresh a different ranking row');
     const result = spawnSync(process.execPath, [
       RECONCILE, '--base', base, '--main', main, '--refresh-base', base,
-      '--path', RANKING, '--message', 'reconcile open ranking PR',
+      '--path', ranking, '--message', 'reconcile open ranking PR',
     ], { cwd: repo, env, encoding: 'utf8' });
 
     if (concurrent) {
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain(`Refresh snapshot is based on older main content for: ${RANKING}`);
+      expect(result.stderr).toContain(`Refresh snapshot is based on older main content for: ${ranking}`);
       expect(git('rev-parse', 'HEAD')).toBe(refresh);
     } else {
       expect(result.status, result.stderr).toBe(0);
-      expect(git('show', `HEAD:${RANKING}`)).toBe(snapshot(2, 20).trim());
+      expect(git('show', `HEAD:${ranking}`)).toBe(snapshot(2, 20).trim());
     }
   } finally {
     fs.rmSync(repo, { recursive: true, force: true });
