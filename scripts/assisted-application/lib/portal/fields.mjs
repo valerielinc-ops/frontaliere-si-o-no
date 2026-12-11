@@ -1882,6 +1882,23 @@ function nativeQuestionText(value, counter = null) {
   };
   const openModal = [...document.querySelectorAll('[aria-modal="true"]')].find(visible) || null;
   const behindModal = (element) => Boolean(openModal) && !openModal.contains(element) && hiddenFromPeople(element);
+  // Keep the text of site chrome/search/cookie controls apart from `buttons`
+  // and `links`: ordinary header anchors are deliberately excluded there.
+  const chromeControlLabels = new Set();
+  const addChromeControlLabel = (label) => {
+    const text = clean(label);
+    if (text && chromeControlLabels.size < 120) chromeControlLabels.add(text);
+  };
+  for (const element of document.querySelectorAll(`${BUTTONS}, input, select, textarea, [role="combobox"]`)) {
+    if (!visible(element) || behindModal(element)
+      || !(isSiteChromeControl(element) || isSiteGlobalSearchField(element) || cookieSurfaceFor(element))) continue;
+    const buttonLike = element.matches(BUTTONS);
+    for (const label of buttonLike
+      ? [buttonName(element), buttonAccessibleLabel(element)]
+      : [labelFor(element), element.getAttribute('aria-label'), element.getAttribute('title'), element.getAttribute('placeholder')]) {
+      addChromeControlLabel(label);
+    }
+  }
   // Text around an external Apply link comes first from a bounded job card.
   // Never collect a form, dialog, or an entire listing page as vacancy
   // evidence. Action toolbars wrapped in `<ul><li><a>Apply</a></li></ul>`
@@ -2120,6 +2137,7 @@ function nativeQuestionText(value, counter = null) {
     fields: foreignFormIds.size ? fields.filter(inApplicationScope) : fields,
     buttons: foreignFormIds.size ? buttons.filter(inApplicationScope) : buttons,
     links,
+    ...(chromeControlLabels.size ? { chromeControlLabels: [...chromeControlLabels] } : {}),
     ...(pinpointApplicantBinding ? { pinpointApplicationBinding: pinpointApplicantBinding } : {}),
     dialogs: [...document.querySelectorAll(DIALOG_SELECTOR)].filter(visible).map(dialog => dialogMeta(dialog)),
     captcha,
@@ -2273,7 +2291,7 @@ function isTurnstileFrame(url) {
 
 export async function extractFields(page, { listboxOptions = true, channelType = '', includeHidden = false } = {}) {
   const frames = page.frames();
-  const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', frames: [] };
+  const result = { url: page.url(), pageMarker: '', workdayApplicationSurface: false, fields: [], buttons: [], links: [], chromeControlLabels: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '', frames: [] };
   const context = typeof page.context === 'function' ? page.context() : null;
   const pageMarkers = [];
   const effectiveChannelType = String(channelType || portalChannelTypes.get(context) || '').trim();
@@ -2316,6 +2334,7 @@ export async function extractFields(page, { listboxOptions = true, channelType =
     result.fields.push(...snapshot.fields.map((field) => ({ ...field, frame: index })));
     result.buttons.push(...snapshot.buttons.map((button) => ({ ...button, frame: index })));
     result.links.push(...(snapshot.links || []).map((link) => ({ ...link, frame: index })));
+    result.chromeControlLabels.push(...(snapshot.chromeControlLabels || []));
     result.dialogs.push(...(snapshot.dialogs || []).map((dialog) => ({ ...dialog, frame: index })));
     result.captcha ||= snapshot.captcha;
     result.passwordVisible ||= snapshot.passwordVisible;
@@ -2327,5 +2346,7 @@ export async function extractFields(page, { listboxOptions = true, channelType =
     }
   }
   result.pageMarker = JSON.stringify(pageMarkers);
+  result.chromeControlLabels = [...new Set(result.chromeControlLabels)];
+  if (!result.chromeControlLabels.length) delete result.chromeControlLabels;
   return result;
 }
