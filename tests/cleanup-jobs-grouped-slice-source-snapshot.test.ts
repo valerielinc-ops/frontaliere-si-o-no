@@ -96,6 +96,37 @@ describe('grouped crawler slice housekeeping', () => {
     expect(written.jobs[0].id).toBe('bucherer-test-855');
   });
 
+  it('archives a closed Lugano competition despite a recent crawl and preserves its route', async () => {
+    const dir = makeTempDir();
+    const crawlerKey = 'citta-di-lugano';
+    const slicePath = path.join(dir, `${crawlerKey}.json`);
+    const expiredDir = path.join(dir, 'expired');
+    const fetchPreloadPath = path.join(dir, 'fail-on-fetch.mjs');
+    fs.writeFileSync(fetchPreloadPath, "globalThis.fetch = () => { throw new Error('unexpected URL probe'); };");
+    const jobs = [
+      { slug: 'impiegati-lugano', url: 'https://www.lugano.ch/downloadConcorsi/impiegati.pdf', deadline: daysAgo(2).slice(0, 10) },
+      { slug: 'operai-lugano', url: 'https://www.lugano.ch/downloadConcorsi/operai.pdf', deadline: daysAgo(-2).slice(0, 10) },
+      { slug: 'apprendisti-lugano', url: 'https://example.org/downloadConcorsi/apprendisti.pdf', deadline: daysAgo(2).slice(0, 10) },
+    ].map((job) => ({
+      ...job,
+      id: job.slug,
+      title: job.slug,
+      company: 'Città di Lugano',
+      companyKey: crawlerKey,
+      location: 'Lugano',
+      crawledAt: daysAgo(0),
+      validThrough: daysAgo(-30),
+      validThroughSource: 'last-observed-window',
+    }));
+    fs.writeFileSync(slicePath, JSON.stringify({ crawlerKey, jobs }));
+    const result = await runCleanup(slicePath, expiredDir, fetchPreloadPath, path.join(dir, 'fetch-called'), crawlerKey);
+    expect(result.code, result.output).toBe(0);
+    const active = JSON.parse(fs.readFileSync(slicePath, 'utf8'));
+    expect(active.jobs.map((job: { slug: string }) => job.slug)).toEqual(['operai-lugano', 'apprendisti-lugano']);
+    const expired = JSON.parse(fs.readFileSync(path.join(expiredDir, `${crawlerKey}.json`), 'utf8'));
+    expect(expired).toEqual([expect.objectContaining({ slug: 'impiegati-lugano' })]);
+  });
+
   it('keeps a fresh crawler observation when a generic probe returns a definitive 404', async () => {
     const dir = makeTempDir();
     const slicePath = path.join(dir, 'cippatrasporti.json');
