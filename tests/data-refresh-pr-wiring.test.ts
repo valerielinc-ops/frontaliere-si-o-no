@@ -72,6 +72,15 @@ describe('protected data refreshes publish through pull requests', () => {
     expect(rerender).toContain('workflow_run:');
   });
 
+  it('detects and stages ranking snapshot changes in the corpus sync PR', () => {
+    const sync = read('.github/workflows/sync-articles-sitemaps.yml');
+    const files = sync.match(/^\s*FILES=\(([\s\S]*?)^\s*\)/m)?.[1]?.trim().split(/\s+/);
+    const publisher = sync.match(/bash scripts\/lib\/open-data-refresh-pr\.sh([\s\S]*?)--branch chore\/sync-articles-sitemaps/)?.[1];
+
+    expect(files).toContain('public/data/border-wait-ranking.json');
+    expect(publisher).toMatch(/^\s*--path public\/data\/border-wait-ranking\.json \\$/m);
+  });
+
   it('keeps the shared publisher on the PR path, never main', () => {
     const helper = read('scripts/lib/open-data-refresh-pr.sh');
     expect(helper).toContain('gh pr create');

@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 import {
   loadArticleBodyApi,
   resetArticleBodyApiForTests,
@@ -11,7 +12,7 @@ const META: { title: string; excerpt: string; imageAlt: string | null } = {
   title: 'Titolo verificato', excerpt: 'Estratto verificato', imageAlt: 'Alt verificato',
 };
 const TRANSLATIONS = { body1: 'Uno.', body2: 'Due.', body3: 'Tre.', faq: '[{"question":"D?","answer":"R."}]' };
-const BASE = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
+const BASE = DEFAULT_ARTICLES_API_BASE;
 
 async function revision(
   locale: ArticleBodyApiLocale,

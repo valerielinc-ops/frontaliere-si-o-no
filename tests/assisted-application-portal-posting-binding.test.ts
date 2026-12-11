@@ -1,7 +1,85 @@
 import { describe, expect, it } from 'vitest';
-import { formPostingMatch, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { applicationEntryControls, formPostingMatch, hasVacancySpecificPostingEvidence, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 describe('portal form binding identity', () => {
+  it('accepts a related group employer in the body of the selected Oerlikon posting', () => {
+    const paidPostingUrl = 'https://careers.oerlikon.com/job/Process-Engineer/12345-en_US/';
+    const job = {
+      title: 'Process Engineer', company: 'Oerlikon Surface Solutions AG', organization: 'Oerlikon Surface Solutions AG',
+    };
+    const apply = { text: 'Apply now', frame: 0 };
+    const buttons = [{ text: 'Job Alerts Link', frame: 0 }, apply];
+    const text = 'Process Engineer\nOerlikon Balzers AG\nJob Alerts Link\nApply now';
+    const options = { pageUrl: paidPostingUrl, postingUrl: paidPostingUrl, paidPostingUrl, pageHeading: job.title };
+
+    expect(applicationEntryControls({ fields: [], buttons, url: paidPostingUrl }, {
+      applyUrl: paidPostingUrl, postingUrl: paidPostingUrl, job, allowSingleExternalApplicationEntry: true,
+    })).toEqual([apply]);
+    expect(hasVacancySpecificPostingEvidence(text, job, { ...options, pageTitle: job.title })).toBe(true);
+    expect(formPostingMatch(text, job, { ...options, publicPostingEntry: true })).toBe('match');
+    expect(formPostingMatch(text, job, options)).not.toBe('match');
+  });
+
+  it('requires the saved Oerlikon requisition and checks visible identity against the order', () => {
+    const paidPostingUrl = 'https://careers.oerlikon.com/job/Process-Engineer/12345-en_US/';
+    const job = { title: 'Process Engineer', company: 'Oerlikon Surface Solutions AG' };
+    const options = { pageUrl: paidPostingUrl, postingUrl: paidPostingUrl, paidPostingUrl,
+      pageHeading: job.title, publicPostingEntry: true };
+    const text = 'Process Engineer\nOerlikon Balzers AG\nJob Alerts Link\nApply now';
+
+    expect(formPostingMatch(text, job, {
+      ...options, pageUrl: paidPostingUrl.replace('12345', '54321'),
+    })).toBe('mismatch');
+    expect(formPostingMatch(text, job, { ...options, paidPostingUrl: '' })).toBe('unknown');
+    expect(formPostingMatch(text, job, { ...options, pageUrl: `${paidPostingUrl}?jobId=54321` })).toBe('unknown');
+    expect(formPostingMatch(text, { ...job, observedPostingTitle: 'Other Role' }, {
+      ...options, pageHeading: 'Other Role',
+    })).toBe('mismatch');
+    expect(formPostingMatch(text, job, { ...options, pageHeadings: ['Other Role'] })).toBe('unknown');
+    expect(formPostingMatch(`Other Role\n${text}`, job, options)).toBe('mismatch');
+    expect(formPostingMatch(`Process Engineer | Oerlikon Balzers AG\n${text}`, job, options)).toBe('mismatch');
+  });
+
+  it.each([
+    ['Director - Finance', 'Director - Finance (gn) Job Details | Oerlikon', 'Pfäffikon'],
+    ['R&D | Operations', 'R&D | Operations (m/w/d) Job Details | Oerlikon', 'Pfäffikon'],
+    ['Field Service Technician', 'Field Service Technician, Pfäffikon | Oerlikon', 'Pfäffikon'],
+    ['Field Service Technician', 'Field Service Technician | Winterthur | Oerlikon', 'Winterthur, Canton Zurich'],
+  ])('keeps the selected Oerlikon role %s with native title metadata', (title, pageTitle, location) => {
+    const paidPostingUrl = 'https://careers.oerlikon.com/job/Selected-role/12345-en_US/';
+    const job = { title, company: 'Oerlikon Surface Solutions AG', location };
+    const options = { pageUrl: paidPostingUrl, paidPostingUrl, pageHeading: `Job Title: ${title}`, publicPostingEntry: true };
+    const body = 'Oerlikon Balzers AG\nOerlikon Metco coating systems\nJob Alerts Link\nApply now';
+    expect(formPostingMatch(`${pageTitle}\n${body}`, job, options)).toBe('match');
+    expect(hasVacancySpecificPostingEvidence(body, job, { ...options, pageTitle })).toBe(true);
+    expect(formPostingMatch(`${pageTitle.replace(' | Oerlikon', ', Geneva | Oerlikon')}\n${body}`, job, options))
+      .toBe('mismatch');
+  });
+
+  it.each([':', '/', ' - ', '|'])('rejects a second role joined by %s on the selected Oerlikon requisition', (separator) => {
+    const paidPostingUrl = 'https://careers.oerlikon.com/job/Senior-Manager/12345-en_US/';
+    const job = { title: 'Senior Manager', company: 'Oerlikon Surface Solutions AG' };
+    const options = { pageUrl: paidPostingUrl, paidPostingUrl, pageHeading: job.title, publicPostingEntry: true };
+    const body = 'Job Alerts Link\nApply now';
+    const pageTitle = `Manager${separator}Senior Manager Job Details | Oerlikon`;
+    expect(formPostingMatch(`${pageTitle}\n${body}`, job, options)).toBe('mismatch');
+    expect(hasVacancySpecificPostingEvidence(body, job, { ...options, pageTitle })).toBe(false);
+  });
+
+  it.each([
+    'Acme Precision AG',
+    'Oerlikon Balzers AG | Acme Precision AG',
+    'Employer: Acme Precision',
+  ])('rejects a separate employer declaration on the selected Oerlikon posting: %s', (declaration) => {
+    const paidPostingUrl = 'https://careers.oerlikon.com/job/Process-Engineer/12345-en_US/';
+    const job = { title: 'Process Engineer', company: 'Oerlikon Surface Solutions AG' };
+    const options = { pageUrl: paidPostingUrl, paidPostingUrl, pageHeading: job.title, publicPostingEntry: true };
+    const pageTitle = 'Process Engineer Job Details | Oerlikon';
+    const body = `Oerlikon Balzers AG\n${declaration}\nJob Alerts Link\nApply now`;
+    expect(formPostingMatch(`${pageTitle}\n${body}`, job, options)).toBe('mismatch');
+    expect(hasVacancySpecificPostingEvidence(body, job, { ...options, pageTitle })).toBe(false);
+  });
+
   it('uses the exact employer-site application entry as the binding discriminator', () => {
     const applicationUrl = 'https://apply.example.test/forms/selected-role';
     const job = { company: 'Example Employer', title: 'Payroll Specialist' };
