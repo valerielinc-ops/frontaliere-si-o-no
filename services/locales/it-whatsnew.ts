@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31026.title': "Carburanti in Svizzera",
+  'whatsNew.v31026.fuelPrices.title': "Confronto dei prezzi tra Ticino e Svizzera",
+  'whatsNew.v31026.fuelPrices.desc': "Le pagine benzina e diesel del Ticino mostrano anche la media del campione nazionale TCS, la data di rilevazione e le stazioni per cantone.",
   'whatsNew.v31025.title': "CV e proposte nel profilo",
  'whatsNew.v31025.candidateProfile.title': "Il profilo per le tue candidature",
  'whatsNew.v31025.candidateProfile.desc': "Salva il CV e le risposte verificate nel profilo. Consulta le offerte pertinenti e scegli se ricevere proposte via email.",

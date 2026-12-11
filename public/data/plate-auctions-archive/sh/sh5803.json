@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "sh-69912",
+      "sourceKey": "SH",
+      "sourceRecordId": "69912",
+      "canton": "Sciaffusa",
+      "platePrefix": "SH",
+      "plateNumber": "5803",
+      "normalizedPlate": "SH5803",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 750,
+      "bidCount": 1,
+      "endsAt": "2026-12-09T21:00:00.000Z",
+      "closedAt": "2026-12-09T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69912",
+      "sourceFetchedAt": "2026-12-09T20:53:57.148Z",
+      "lastVerifiedAt": "2026-12-09T20:53:57.148Z",
+      "firstSeenAt": "2026-12-03T07:17:51.746Z",
+      "lastSeenAt": "2026-12-09T20:53:57.148Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "2e158ad840e4"
+    }
+  ]
+}
