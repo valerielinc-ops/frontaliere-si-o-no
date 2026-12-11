@@ -32,6 +32,7 @@
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
+import { injectBlockBeforeMainClose, type InjectionOutcome } from './shared/injectAfterMain';
 import {
   CALC_HUB_PATH,
   SCENARIO_INDEX_PATH,
@@ -104,41 +105,13 @@ export function renderSalaryIndexLinkBlock(target: InjectionTarget): string {
 /**
  * Pure injector — exported for unit tests.
  *
- * Inserts `block` immediately after the opening `<main …>` tag so the link
- * is visible early in the document order (good for both BFS and AdSense).
- * Falls back to before `</main>` then before `</body>` for synthetic /
- * mis-shapen HTML. Idempotent via the `data-salary-scenarios-link` marker.
+ * Appends the index link inside the main area after the calculator entry.
  */
-export type InjectionOutcome = 'inserted' | 'duplicate' | 'no-anchor';
-
 export function injectSalaryIndexLink(
   html: string,
   block: string,
 ): { html: string; outcome: InjectionOutcome } {
-  if (html.includes('data-salary-scenarios-link')) {
-    return { html, outcome: 'duplicate' };
-  }
-  const mainOpen = html.match(/<main\b[^>]*>/);
-  if (mainOpen && mainOpen.index !== undefined) {
-    const insertAt = mainOpen.index + mainOpen[0].length;
-    return {
-      html: html.slice(0, insertAt) + block + html.slice(insertAt),
-      outcome: 'inserted',
-    };
-  }
-  if (html.includes('</main>')) {
-    return {
-      html: html.replace('</main>', `${block}</main>`),
-      outcome: 'inserted',
-    };
-  }
-  if (html.includes('</body>')) {
-    return {
-      html: html.replace('</body>', `${block}</body>`),
-      outcome: 'inserted',
-    };
-  }
-  return { html, outcome: 'no-anchor' };
+  return injectBlockBeforeMainClose(html, block, 'data-salary-scenarios-link');
 }
 
 interface PatchResult {

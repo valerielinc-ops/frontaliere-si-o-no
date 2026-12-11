@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+ 'whatsNew.v31028.salaryEntry.title': "Net salary simulation",
+ 'whatsNew.v31028.salaryEntry.desc': "Open the simulator from the home page and enter your gross annual salary. You can also browse the worked examples without JavaScript.",
+
   'whatsNew.v31025.title': "CV and job matches in your profile",
  'whatsNew.v31025.candidateProfile.title': "Your application profile",
  'whatsNew.v31025.candidateProfile.desc': "Save your CV and verified answers in your profile. See relevant jobs and choose whether to receive proposal emails.",

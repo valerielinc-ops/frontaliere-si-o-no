@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+ 'whatsNew.v31028.salaryEntry.title': "Simulazione dello stipendio netto",
+ 'whatsNew.v31028.salaryEntry.desc': "Apri il simulatore dalla home e inserisci subito il lordo annuo. Gli esempi per confrontare i regimi restano consultabili anche senza JavaScript.",
+
   'whatsNew.v31025.title': "CV e proposte nel profilo",
  'whatsNew.v31025.candidateProfile.title': "Il profilo per le tue candidature",
  'whatsNew.v31025.candidateProfile.desc': "Salva il CV e le risposte verificate nel profilo. Consulta le offerte pertinenti e scegli se ricevere proposte via email.",

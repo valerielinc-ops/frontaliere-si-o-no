@@ -64,14 +64,15 @@ describe('injectSalaryIndexLink — pure injector', () => {
   const MARKER = 'data-salary-scenarios-link';
   const BLOCK = `<aside ${MARKER} data-test></aside>`;
 
-  it('inserts the block immediately after <main …> when present', () => {
-    const html = '<!doctype html><html><body><main id="main"></main></body></html>';
+  it('keeps the calculator entry ahead of the scenario index inside main', () => {
+    const html = '<!doctype html><html><body><main id="main"><h1>Calcola</h1><form></form></main></body></html>';
     const { html: out, outcome } = injectSalaryIndexLink(html, BLOCK);
     expect(outcome).toBe('inserted');
     expect(out).toContain(MARKER);
-    const mainOpen = out.indexOf('<main id="main">');
+    const entryEnds = out.indexOf('</form>');
+    expect(entryEnds).toBeGreaterThan(-1);
     const blockAt = out.indexOf(MARKER);
-    expect(blockAt).toBeGreaterThan(mainOpen);
+    expect(blockAt).toBeGreaterThan(entryEnds);
     expect(blockAt).toBeLessThan(out.indexOf('</main>'));
   });
 
