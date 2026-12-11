@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
 import {
   EVERGREEN_ARTICLES,
   generateArticleHtml,
@@ -6,6 +7,8 @@ import {
 } from '../../build-plugins/salaryHubArticles';
 import { buildFullPath, type SalaryHubScenario } from '../../build-plugins/salaryHubScenarios';
 import type { SimulationResult } from '../../types';
+import { withholdingCodeGuideLink } from '../../services/fisco/officialWithholdingTaxTables';
+import { SLUG_TABLES } from '../../services/routeSlugs.data';
 import { META_DESCRIPTION_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 
 // generateArticleHtml resolves SPA entry assets from `distDir`, but
@@ -110,8 +113,27 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     const html = generateArticleHtml(article, 'it', EMPTY_DATA, NO_DIST);
     const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
 
-    expect(title).toContain('Imposta alla fonte Ticino: tabelle 2026');
+    expect(title).toContain('Quale codice');
     expect(title.length).toBeLessThanOrEqual(60);
+  });
+
+  it.each(LOCALES)('connects the regime-specific guide to the rates in %s', (locale) => {
+    const article = EVERGREEN_ARTICLES.find((candidate) => candidate.id === 'tabelle-imposta-fonte-ticino')!;
+    const html = generateArticleHtml(article, locale, EMPTY_DATA, NO_DIST);
+    const prefix = locale === 'it' ? '' : `/${locale}`;
+    const { fisco, withholdingRates } = SLUG_TABLES[locale];
+    expect(html).toContain(`href="${prefix}/${fisco}/${withholdingRates}/"`);
+    const { document } = new JSDOM(html).window;
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      `https://frontaliereticino.ch${withholdingCodeGuideLink(locale).href}`,
+    );
+    for (const code of ['A', 'B', 'C', 'H', 'R', 'S', 'T', 'U']) {
+      expect(html).toContain(`<strong>${code}</strong>`);
+    }
+    const faq = article.faqItems(locale, EMPTY_DATA)[0];
+    expect(faq.a).toMatch(/\bC\b/);
+    expect(faq.a).toMatch(/\bT\b/);
+    expect(html).toContain(faq.q);
   });
 
   it('omits the description field instead of emitting "" for a blank locale entry', () => {

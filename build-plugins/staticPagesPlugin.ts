@@ -158,6 +158,7 @@ const WITHHOLDING_TABLES_STATIC_COPY: Record<WithholdingTableLocale, {
 
 function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale): string {
  const copy = WITHHOLDING_TABLES_STATIC_COPY[locale];
+ const guide = withholdingCodeGuideLink(locale);
  const tableGroups = getOfficialWithholdingTaxTableGroups(2026).map((group) => {
   const titleId = `official-withholding-tables-${group.id}`;
   const tableLinks = group.tables.map((table) =>
@@ -166,7 +167,7 @@ function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale): str
   return `<h3 id="${titleId}" class="mt-4 text-base font-semibold text-heading">${esc(group.label[locale])}</h3><ul aria-labelledby="${titleId}" class="s-2u1Hmp">${tableLinks}</ul>`;
  }).join('');
 
- return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(copy.heading)}</h2><p class="s-F2hp6o">${esc(copy.intro)}</p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
+ return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(copy.heading)}</h2><p class="s-F2hp6o">${esc(copy.intro)}</p><p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(guide.href)}">${esc(guide.label)}</a></p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
 }
 
 // FAQ-hub path builder — the ONE source of the four hub slugs (router-safe
@@ -245,6 +246,7 @@ import { resolveGuideLocaleSeoByPath } from './shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
 import {
  getOfficialWithholdingTaxTableGroups,
+ withholdingCodeGuideLink,
  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
  type WithholdingTableLocale,
 } from '../services/fisco/officialWithholdingTaxTables';
