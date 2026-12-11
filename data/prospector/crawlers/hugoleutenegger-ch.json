@@ -1,0 +1,25 @@
+{
+  "companyKey": "hugoleutenegger-ch",
+  "companyName": "Hugo Leutenegger AG",
+  "companyHost": "karriere.hugoleutenegger.ch",
+  "verifiedEmployerDomain": "hugoleutenegger.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://karriere.hugoleutenegger.ch/offene-stellen"
+  ],
+  "detailTemplate": "/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Mehr erfahren",
+    "Mehr erfahren",
+    "Mehr erfahren"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:46:44.503Z",
+  "candidateKey": "hugo-leutenegger@bettwiesen"
+}
