@@ -22,8 +22,8 @@ afterEach(() => {
 });
 
 describe('articles API default base', () => {
-  it('is the corpus Pages origin, without a trailing slash and without a query', () => {
-    expect(DEFAULT_ARTICLES_API_BASE).toBe('https://consolatoliechtenstein-art.github.io/frontaliere-articles');
+  it('is the published CDN API base, without a trailing slash or a query', () => {
+    expect(DEFAULT_ARTICLES_API_BASE).toBe('https://cdn.frontaliereticino.ch/edge/articles-api');
   });
 
   it.each(READERS_WITH_DEFAULT)('%s takes the default from the shared constant, not from a literal', (file) => {
@@ -57,12 +57,8 @@ describe('articles API default base', () => {
   });
 
   it('keeps the Worker injection and alias lookup aligned with the default', async () => {
-    // The Worker derives the API base from its single owner constant: the value
-    // must equal the shared default, and the registry read must use it.
     const router = await import('../infra/cloudflare-worker/locale-router.js');
     expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(DEFAULT_ARTICLES_API_BASE);
-    expect(router.ARTICLES_API_BASE_INJECTED_URL)
-      .toBe(`https://${router.CORPUS_PAGES_OWNER}.github.io/frontaliere-articles`);
     const worker = read('infra/cloudflare-worker/locale-router.js');
     expect(worker).toContain('fetch(`${ARTICLES_API_BASE_INJECTED_URL}/slugs.json`');
   });
