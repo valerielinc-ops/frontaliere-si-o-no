@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gl-1685",
+      "sourceKey": "GL",
+      "sourceRecordId": "1685",
+      "canton": "Glarona",
+      "platePrefix": "GL",
+      "plateNumber": "27400",
+      "normalizedPlate": "GL27400",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 250,
+      "closedAt": "2026-12-09T20:53:47.859Z",
+      "officialAuctionUrl": "https://www.gl.ch/verwaltung/sicherheit-und-justiz/justiz/strassenverkehrsamt/strassenverkehr/kontrollschilder/wunschkontrollschilder.html/450",
+      "officialDetailUrl": "https://eschild.gl.ch/api/v1/plate",
+      "sourceFetchedAt": "2026-12-09T20:53:47.859Z",
+      "lastVerifiedAt": "2026-12-09T20:53:47.859Z",
+      "firstSeenAt": "2026-11-20T20:19:37.289Z",
+      "lastSeenAt": "2026-12-09T20:53:47.859Z",
+      "sourceCategory": "fixed-price-api",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "0e5d504174ae"
+    }
+  ]
+}

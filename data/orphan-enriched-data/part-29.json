@@ -3283,7 +3283,7 @@
         {
           "query": "apprendistato ticino",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 10
         },
         {
           "query": "offerte lavoro parrucchiere turgovia",
@@ -3297,6 +3297,11 @@
         },
         {
           "query": "apprendistato ticino",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "posti di apprendistato kv",
           "clicks": 0,
           "impressions": 4
         },
@@ -3364,14 +3369,9 @@
           "query": "offerte di lavoro canton ticino per frontalieri",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "in luzern",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 95,
+      "totalImpressions": 100,
       "totalClicks": 2,
       "topQuery": "apprendistato ticino posti liberi",
       "title": "Apprendistato",
@@ -53111,6 +53111,63 @@
       ]
     },
     {
+      "slug": "marbach",
+      "locale": "en",
+      "path": "/en/find-jobs-st-gallen/marbach/",
+      "observedPaths": {
+        "en": "/en/find-jobs-st-gallen/marbach/"
+      },
+      "queries": [
+        {
+          "query": "where can i apply for welder jobs in switzerland in st gallen with shift allowance",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "where can i apply for welder jobs in switzerland in st gallen with shift allowance",
+      "title": "Marbach",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "marbach",
+        "en": "marbach",
+        "de": "marbach",
+        "fr": "marbach"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/marbach",
+        "en": "/en/find-jobs-st-gallen/marbach",
+        "de": "/de/jobs-im-st-gallen/marbach",
+        "fr": "/fr/trouver-emploi-saint-gall/marbach"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "market-direktor-ubs-ticino-99ea20",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/market-direktor-ubs-ticino-99ea20",
@@ -74470,6 +74527,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "schattdorf",
+      "locale": "de",
+      "path": "/de/jobs-in-uri/schattdorf/",
+      "observedPaths": {
+        "de": "/de/jobs-in-uri/schattdorf/"
+      },
+      "queries": [
+        {
+          "query": "recrutement altdorf ur",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "recrutement altdorf ur",
+      "title": "Schattdorf",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "schattdorf",
+        "en": "schattdorf",
+        "de": "schattdorf",
+        "fr": "schattdorf"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-uri/schattdorf",
+        "en": "/en/find-jobs-uri/schattdorf",
+        "de": "/de/jobs-im-uri/schattdorf",
+        "fr": "/fr/trouver-emploi-uri/schattdorf"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -97189,10 +97303,10 @@
         "fr": "verkaufer-in-im-stundenlohn-denner-3"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-lucerna/verkaufer-in-im-stundenlohn-denner-3",
-        "en": "/en/find-jobs-lucerne/verkaufer-in-im-stundenlohn-denner-3",
-        "de": "/de/jobs-in-luzern/verkaufer-in-im-stundenlohn-denner-3",
-        "fr": "/fr/trouver-emploi-lucerne/verkaufer-in-im-stundenlohn-denner-3"
+        "it": "/cerca-lavoro-argovia/verkaufer-in-im-stundenlohn-denner-3",
+        "en": "/en/find-jobs-aargau/verkaufer-in-im-stundenlohn-denner-3",
+        "de": "/de/jobs-im-aargau/verkaufer-in-im-stundenlohn-denner-3",
+        "fr": "/fr/trouver-emploi-argovie/verkaufer-in-im-stundenlohn-denner-3"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

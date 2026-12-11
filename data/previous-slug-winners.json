@@ -25623,11 +25623,11 @@
     "canton": "LU"
   },
   "LU::it::bauarbeiter-in-fur-erdsondenbohrungen-sursee-luzern-fachkraft-ch": {
-    "winnerJobIdentifier": "fachkraft-a834a72300a0",
-    "winnerCanonical": "operaio-a-edile-per-perforazioni-di-sonde-geotermiche-fachkraft-ch-gmbh-sursee-luzern",
-    "decidedAt": "2026-11-20T00:00:00.000Z",
-    "lastSeenAt": "2026-12-03T00:00:00.000Z",
-    "score": 0.2353,
+    "winnerJobIdentifier": "fachkraft-e1f8a3033da5",
+    "winnerCanonical": "bauarbeiter-in-per-erdsondenbohrungen-fachkraft-ch-gmbh-sursee",
+    "decidedAt": "2026-12-09T00:00:00.000Z",
+    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "score": 0.6,
     "candidatesCount": 1,
     "canton": "LU"
   },
@@ -52165,10 +52165,10 @@
   },
   "ZH::en::elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige": {
     "winnerJobIdentifier": "fachkraft-e3e0916316b6",
-    "winnerCanonical": "electrical-installer-project-manager-mit-verantwortung-fur-vielseitige-installationsprojekte-fachkraft-ch-gmbh-zurich",
+    "winnerCanonical": "electrical-installer-project-manager-responsible-for-diverse-installation-projects-fachkraft-ch-gmbh-zurich",
     "decidedAt": "2026-12-09T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.25,
+    "score": 0,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -55099,10 +55099,10 @@
   },
   "ZH::fr::elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige": {
     "winnerJobIdentifier": "fachkraft-e3e0916316b6",
-    "winnerCanonical": "installateur-trice-electricien-ne-chef-de-projet-mit-verantwortung-fur-vielseitige-installationsprojekte-fachkraft-ch",
+    "winnerCanonical": "installateur-electricien-installatrice-electricienne-chef-fe-de-projet-avec-responsabilite-pour-des-projets-d",
     "decidedAt": "2026-12-09T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.2353,
+    "score": 0,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -59779,10 +59779,10 @@
   },
   "ZH::it::elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige": {
     "winnerJobIdentifier": "fachkraft-e3e0916316b6",
-    "winnerCanonical": "installatore-trice-elettrico-a-in-responsabile-di-progetto-con-verantwortung-per-vielseitige-installationsprojekte-fachkraft-ch-gmbh-zurich",
+    "winnerCanonical": "installatore-installatrice-elettrico-a-responsabile-di-progetto-con-responsabilita-per-progetti-di-installazione-diversificati-205c10323c",
     "decidedAt": "2026-12-09T00:00:00.000Z",
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
-    "score": 0.1429,
+    "score": 0,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -60819,6 +60819,15 @@
     "lastSeenAt": "2026-12-09T00:00:00.000Z",
     "score": 0.4706,
     "candidatesCount": 1,
+    "canton": "ZH"
+  },
+  "ZH::it::installatore-installatrice-elettrico-a-responsabile-di-progetto-con-responsabilita-per-progetti-di-installazione": {
+    "winnerJobIdentifier": "fachkraft-e3e0916316b6",
+    "winnerCanonical": "installatore-installatrice-elettrico-a-responsabile-di-progetto-con-responsabilita-per-progetti-di-installazione-diversificati-205c10323c",
+    "decidedAt": "2026-12-09T00:00:00.000Z",
+    "lastSeenAt": "2026-12-09T00:00:00.000Z",
+    "score": 0.8571,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64": {
