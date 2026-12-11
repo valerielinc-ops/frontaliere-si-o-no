@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { DatasetReadError } from './shared/readJobsDatasetStrict';
+import { filterRetiredJobPostings } from '../scripts/lib/retired-job-postings.mjs';
 import type { Plugin } from 'vite';
 import {
   buildSlimExpiredEntry,
@@ -34,6 +35,7 @@ export function expiredJobsSplitPlugin(rootDir: string): Plugin {
       throw new DatasetReadError('expired-jobs-split', expiredJobsPath, err);
     }
     if (!Array.isArray(entries)) return 0;
+    entries = filterRetiredJobPostings(entries);
 
     const dataDir = path.resolve(outDir, 'data');
     if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });

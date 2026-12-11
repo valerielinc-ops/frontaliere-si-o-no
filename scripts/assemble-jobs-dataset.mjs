@@ -125,6 +125,7 @@ import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { readExpiredSliceRows, rebalanceOversizeExpiredSlices } from './lib/expired-slice-store.mjs';
 import { createExpiredDescriptionSpill, withoutDescriptions } from './lib/expired-description-spill.mjs';
+import { filterRetiredJobPostings, isRetiredJobPosting } from './lib/retired-job-postings.mjs';
 import { startHeapPhase } from './lib/heap-phase-monitor.mjs';
 import { hydrateWorkdayCooldown, workdayCooldownSummaryField } from './lib/workday-rate-limit-cooldown.mjs';
 import { alignSummaryWithPublishedSlice, publishedSliceFor, recordPublishedSlice } from './lib/crawler-summary-partition.mjs';
@@ -3930,6 +3931,13 @@ async function assembleJobs({ projectionOnly = false } = {}) {
   const sliceFiles = listSliceFiles(JOBS_SLICES_DIR);
 
   if (sliceFiles.length === 0) {
+    const existingJobs = jobsFromJson(readJson(DATA_JOBS, []));
+    const retainedJobs = filterRetiredJobPostings(existingJobs);
+    if (retainedJobs.length !== existingJobs.length) {
+      console.log(`  🧹 Retired posting filter: removed ${existingJobs.length - retainedJobs.length} from existing active output`);
+      finishAssemblyTiming();
+      return retainedJobs;
+    }
     console.log('ℹ️  No per-crawler job slices found — data/jobs.json left unchanged.');
     finishAssemblyTiming();
     return null;
@@ -3951,7 +3959,8 @@ async function assembleJobs({ projectionOnly = false } = {}) {
     }
     // Keep an unverified posting in its raw slice for future proof, but keep
     // it out of deduplication so it cannot absorb a verified live posting.
-    slice.jobs = slice.jobs.filter((job) => !isEmployerAttributionHeld(job));
+    slice.jobs = filterRetiredJobPostings(slice.jobs)
+      .filter((job) => !isEmployerAttributionHeld(job));
     slices.push(slice);
     console.log(`  📄 ${path.basename(slicePath)}: ${slice.jobs.length} jobs (assembledAt: ${slice.assembledAt || '?'})`);
   }
@@ -4013,7 +4022,7 @@ async function assembleJobs({ projectionOnly = false } = {}) {
   const existing = jobsFromJson(readJson(DATA_JOBS, []));
   const baseline = existing.filter((job) => {
     const key = String(job.companyKey || '').toLowerCase();
-    return !migratedKeys.has(key);
+    return !migratedKeys.has(key) && !isRetiredJobPosting(job);
   });
 
   if (migratedKeys.size < (existing.length > 0 ? 1 : 0)) {
@@ -4439,7 +4448,9 @@ async function assembleJobs({ projectionOnly = false } = {}) {
   // downstream consumers (newsletter, jobsSeoPagesPlugin, GSC orphan
   // tracking) propagate them to production. See scripts/lib/fixture-data-filter.mjs.
   const finishPostFilterTiming = startPipelinePhase('jobs-dataset', 'post-filter normalization and assembly output');
-  const cleaned = filterFixtureJobs(swissValidated, 'assemble-jobs-dataset');
+  const cleaned = filterRetiredJobPostings(
+    filterFixtureJobs(swissValidated, 'assemble-jobs-dataset'),
+  );
 
   // Existing slices can predate the write-time funnel above. Normalize the
   // assembled copy as well, so a deploy repairs already-published jobs before
@@ -4755,8 +4766,9 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
     // absent (for example during a partial crawler rollout). Keep it in the
     // normal return path so the caller repairs route ownership against the
     // active dataset and persists the repaired archive below.
-    normalizeExpiredAtEntries(legacyEntries, { source: 'assemble/legacy-aggregate' });
-    const collapsedLegacy = collapseDuplicateRouteEntries(legacyEntries, {
+    const retainedLegacyEntries = filterRetiredJobPostings(legacyEntries);
+    normalizeExpiredAtEntries(retainedLegacyEntries, { source: 'assemble/legacy-aggregate' });
+    const collapsedLegacy = collapseDuplicateRouteEntries(retainedLegacyEntries, {
       source: 'assemble-jobs-dataset/expired-legacy',
       repairUnprovenCollisions: true,
     });
@@ -4810,6 +4822,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
       source: `assemble/${path.basename(slicePath)}`,
     });
     for (const entry of entries) {
+      if (isRetiredJobPosting(entry)) continue;
       if (!entry.slug) continue;
       if (entry.sourceIdentity && entry.employerAttribution) {
         const owners = projectedArchiveIdentities.get(entry.sourceIdentity) || [];
@@ -4835,6 +4848,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   if (Array.isArray(existingAgg)) {
     normalizeExpiredAtEntries(existingAgg, { source: 'assemble/existing-aggregate' });
     for (const entry of existingAgg) {
+      if (isRetiredJobPosting(entry)) continue;
       // The owning slice's evidence supersedes a cached copy of this posting.
       // Move its historical routes even when the cache still has an older slug.
       if (!entry.slug) continue;
@@ -4871,7 +4885,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
       repairUnprovenCollisions: true,
     },
   );
-  let assembled = collapsedExpired.entries;
+  let assembled = filterRetiredJobPostings(collapsedExpired.entries);
   if (assembled.length > EXPIRED_JOBS_CAP) {
     assembled = assembled.slice(0, EXPIRED_JOBS_CAP);
   }
@@ -4892,9 +4906,10 @@ export function persistExpiredArchive(entries, {
   aggregatePath = DATA_EXPIRED,
   publicPath = PUBLIC_EXPIRED,
 } = {}) {
-  writeJson(aggregatePath, entries, { streamArray: true });
+  const publishableEntries = filterRetiredJobPostings(entries);
+  writeJson(aggregatePath, publishableEntries, { streamArray: true });
   fs.mkdirSync(path.dirname(publicPath), { recursive: true });
-  writeJson(publicPath, entries, { streamArray: true });
+  writeJson(publicPath, publishableEntries, { streamArray: true });
 }
 
 /* ── Auto slug-history tracking ────────────────────────────────────── */

@@ -55,6 +55,7 @@ import {
   writeHousekeepingProofFile,
 } from './lib/crawler-slice-integrity.mjs';
 import { decontaminateJobs, decontaminateSliceDirectory } from './decontaminate-prev-slugs.mjs';
+import { filterRetiredJobPostings } from './lib/retired-job-postings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1488,8 +1489,12 @@ if (isDirectRun) {
   console.log('');
 
   // ── Load data ──
-  const activeJobs = readJson(DATA_JOBS, []);
-  const expiredJobs = readJson(DATA_EXPIRED, []);
+  const activeJobsRaw = readJson(DATA_JOBS, []);
+  const expiredJobsRaw = readJson(DATA_EXPIRED, []);
+  const activeJobs = filterRetiredJobPostings(activeJobsRaw);
+  const expiredJobs = filterRetiredJobPostings(expiredJobsRaw);
+  const retiredActiveCount = activeJobsRaw.length - activeJobs.length;
+  const retiredExpiredCount = expiredJobsRaw.length - expiredJobs.length;
   const orphanSlugs = readJson(DATA_ORPHAN_SLUGS, []);
   // Sharded under data/orphan-enriched-data/ (#4248) — the monolith crossed
   // GitHub's 100 MB per-blob push limit and blocked every sync push.
@@ -1540,15 +1545,15 @@ if (isDirectRun) {
       ...orphanResult.updatedJobs,
     ]);
 
-    const hasExpiredCleanup = expiredResult.reconciledIds?.size > 0;
+    const hasExpiredCleanup = expiredResult.reconciledIds?.size > 0 || retiredExpiredCount > 0;
 
     const hasOwnershipCleanup = activeOwnership.moved > 0
       || activeOwnership.emptyLocaleBucketsPruned > 0
       || sliceOwnership.moved > 0
       || sliceOwnership.emptyLocaleBucketsPruned > 0;
 
-    if (allUpdatedJobs.size > 0 || hasExpiredCleanup || hasOwnershipCleanup) {
-      if (allUpdatedJobs.size > 0 || activeOwnership.moved > 0 || activeOwnership.emptyLocaleBucketsPruned > 0) {
+    if (allUpdatedJobs.size > 0 || hasExpiredCleanup || hasOwnershipCleanup || retiredActiveCount > 0) {
+      if (allUpdatedJobs.size > 0 || activeOwnership.moved > 0 || activeOwnership.emptyLocaleBucketsPruned > 0 || retiredActiveCount > 0) {
         // Write active jobs (only if previousSlugs changed)
         writeJson(DATA_JOBS, activeJobs);
         writeJson(PUBLIC_JOBS, activeJobs);
