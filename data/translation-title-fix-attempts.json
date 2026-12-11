@@ -31844,16 +31844,16 @@
       "lastAttemptAt": "2026-10-04T17:11:28.447Z"
     },
     "gesundheitszentrum-fricktal-c250bb95783f|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:14.208Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:06.786Z",
       "source": "2663518e30be",
-      "rung": "azure"
+      "rung": "codex"
     },
     "gesundheitszentrum-fricktal-c250bb95783f|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:14.326Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:10.892Z",
       "source": "2663518e30be",
-      "rung": "azure"
+      "rung": "codex"
     },
     "gesundheitszentrum-fricktal-c250bb95783f|de|it": {
       "attempts": 6,
@@ -37821,16 +37821,16 @@
       "lastAttemptAt": "2026-10-04T23:14:04.340Z"
     },
     "gesundheitszentrum-fricktal-f233a1a05822|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:15.525Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:06.787Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "gesundheitszentrum-fricktal-f233a1a05822|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:15.653Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:10.894Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "gesundheitszentrum-fricktal-7066cac2481f|de|en": {
       "attempts": 2,
@@ -42171,10 +42171,10 @@
       "lastAttemptAt": "2026-10-05T08:05:38.111Z"
     },
     "bucherer-11a67c0b1b8b|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:15.995Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:07.297Z",
       "source": "d406f4e3f0d1",
-      "rung": "deepl"
+      "rung": "azure"
     },
     "bucherer-16478c9c28ca|fr|en": {
       "attempts": 1,
@@ -98173,10 +98173,10 @@
       "lastAttemptAt": "2026-10-07T02:51:37.239Z"
     },
     "gesundheitszentrum-fricktal-f233a1a05822|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:16.113Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:12.101Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "gesundheitszentrum-fricktal-7066cac2481f|de|it": {
       "attempts": 2,
@@ -99901,10 +99901,10 @@
       "lastAttemptAt": "2026-10-07T02:59:29.647Z"
     },
     "bucherer-11a67c0b1b8b|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:20.785Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:10.973Z",
       "source": "d406f4e3f0d1",
-      "rung": "codex"
+      "rung": "azure"
     },
     "usz-d8bec40b674d|de|en": {
       "attempts": 1,
@@ -162124,10 +162124,10 @@
       "lastAttemptAt": "2026-10-09T02:34:30.354Z"
     },
     "gesundheitszentrum-fricktal-faf89d617985|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:16.113Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:06.787Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "brefispersonal-4e3066c425b5|de|en": {
       "attempts": 1,
@@ -162142,10 +162142,10 @@
       "lastAttemptAt": "2026-10-09T02:34:35.039Z"
     },
     "gesundheitszentrum-fricktal-faf89d617985|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:16.113Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:12.102Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "fachkraft-8a26f91e784c|de|it": {
       "attempts": 1,
@@ -162177,10 +162177,10 @@
       "lastAttemptAt": "2026-10-09T02:34:38.777Z"
     },
     "gesundheitszentrum-fricktal-faf89d617985|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:16.113Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:30:10.895Z",
       "source": "3e35dcf37ab8",
-      "rung": "azure"
+      "rung": "codex"
     },
     "brefispersonal-4e3066c425b5|de|fr": {
       "attempts": 1,
@@ -438643,8 +438643,8 @@
       "rung": "myMemory"
     },
     "seco-jobroom-606a7d93-ae8a-41ae-8a1e-2184fbfc9aac|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-03T13:27:27.953Z",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-11T16:31:10.653Z",
       "source": "7b6449425102",
       "rung": "unserved"
     },
@@ -519529,8 +519529,8 @@
       "rung": "codex"
     },
     "sulzer-d4bcfedf32ea|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:08.911Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:13.676Z",
       "source": "7c9240d94dbd",
       "rung": "unserved"
     },
@@ -519637,8 +519637,8 @@
       "rung": "codex"
     },
     "equans-29a46727362d|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:15.678Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:06.788Z",
       "source": "469804c301a7",
       "rung": "codex"
     },
@@ -519937,10 +519937,10 @@
       "rung": "codex"
     },
     "sunrise-sede-ticino-43b3277a0af6|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:13.618Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:00.867Z",
       "source": "5a24d0698df8",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "skyguide-sa-e915670caf86|en|de": {
       "attempts": 1,
@@ -520069,10 +520069,10 @@
       "rung": "codex"
     },
     "bucherer-11a67c0b1b8b|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:12.098Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:12.103Z",
       "source": "d406f4e3f0d1",
-      "rung": "deepl"
+      "rung": "codex"
     },
     "hess-carrosserie-eeb66f6af686|de|en": {
       "attempts": 1,
@@ -520327,8 +520327,8 @@
       "rung": "codex"
     },
     "sbb-86f710880da0|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:25.839Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:13.780Z",
       "source": "49adeb241a13",
       "rung": "unserved"
     },
@@ -520933,8 +520933,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-61e22a320a17|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:23.611Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:31:09.817Z",
       "source": "c61885b03d4e",
       "rung": "unserved"
     },
@@ -521107,22 +521107,22 @@
       "rung": "codex"
     },
     "komax-f833a5b1b02c|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:18.907Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:31:02.244Z",
       "source": "2ab5b10a536b",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "komax-f0450f3c5f07|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:18.593Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:31:02.957Z",
       "source": "d95eb1ef9a43",
-      "rung": "deepl"
+      "rung": "myMemory"
     },
     "company-wjxqwc|fr|de": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:29.309Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:31:07.148Z",
       "source": "6d03e1043a6b",
-      "rung": "deepl"
+      "rung": "google"
     },
     "company-hwnqgu|de|it": {
       "attempts": 1,
@@ -521173,8 +521173,8 @@
       "rung": "codex"
     },
     "stadt-zuerich-390f7ba51fea|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:18.216Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:31:00.807Z",
       "source": "3029dd60669f",
       "rung": "codex"
     },
@@ -521341,8 +521341,8 @@
       "rung": "codex"
     },
     "company-wjxqwc|fr|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:34.207Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:32:06.052Z",
       "source": "6d03e1043a6b",
       "rung": "unserved"
     },
@@ -521371,8 +521371,8 @@
       "rung": "codex"
     },
     "stadt-zuerich-390f7ba51fea|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:20.785Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:58.493Z",
       "source": "3029dd60669f",
       "rung": "codex"
     },
@@ -521395,8 +521395,8 @@
       "rung": "codex"
     },
     "stadt-zuerich-390f7ba51fea|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-07T09:44:23.656Z",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-11T16:30:58.397Z",
       "source": "3029dd60669f",
       "rung": "codex"
     },
@@ -535219,8 +535219,8 @@
       "rung": "codex"
     },
     "bachem-847bf4dc753a|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:48.477Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:07.325Z",
       "source": "5565e0171e06",
       "rung": "azure"
     },
@@ -535243,16 +535243,16 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-b5a5b7cbbeb9|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:29:59.243Z",
       "source": "5d285367ec5d",
-      "rung": "azure"
+      "rung": "codex"
     },
     "mcdonald-s-switzerland-12d006f7bd74|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:50.198Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:29:59.243Z",
       "source": "5d285367ec5d",
-      "rung": "azure"
+      "rung": "codex"
     },
     "posta-svizzera-centro-regionale-22e3bbd9ecbe|de|it": {
       "attempts": 1,
@@ -535369,14 +535369,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-b5a5b7cbbeb9|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:06.410Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
     "mcdonald-s-switzerland-12d006f7bd74|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:06.410Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -535459,14 +535459,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-ddbb57c1c18e|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:50.199Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:29:59.243Z",
       "source": "5d285367ec5d",
-      "rung": "azure"
+      "rung": "codex"
     },
     "mcdonald-s-switzerland-ddbb57c1c18e|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:58.057Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:06.410Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -535489,8 +535489,8 @@
       "rung": "codex"
     },
     "posta-svizzera-centro-regionale-eb7c7c0ba768|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:42:57.039Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:07.682Z",
       "source": "d272e1572e8e",
       "rung": "myMemory"
     },
@@ -535501,8 +535501,8 @@
       "rung": "codex"
     },
     "physioswiss-7bf4c8b08690|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:43:00.021Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:12.102Z",
       "source": "e82d5f14d65c",
       "rung": "codex"
     },
@@ -535525,8 +535525,8 @@
       "rung": "codex"
     },
     "physioswiss-7bf4c8b08690|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:43:00.601Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:10.896Z",
       "source": "e82d5f14d65c",
       "rung": "codex"
     },
@@ -535885,14 +535885,14 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-7bc5030e3262|fr|de": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:44:10.375Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:06.410Z",
       "source": "5d285367ec5d",
-      "rung": "azure"
+      "rung": "codex"
     },
     "mcdonald-s-switzerland-7bc5030e3262|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:44:10.375Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:30:06.410Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -536083,8 +536083,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-789221b84c4f|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-09T12:44:37.399Z",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-11T16:32:06.614Z",
       "source": "4131660ade36",
       "rung": "unserved"
     },
