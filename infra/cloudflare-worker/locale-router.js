@@ -5199,10 +5199,10 @@ export function stripStaleAssetIntegrity(request, response) {
 // apex HTML it already rewrites; the script only sets the global when nothing
 // defined it before, so a second injection is harmless. With
 // the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
-// runs and the pipeline is byte-identical to the one above. The configured
-// origin is deployed by the corpus publish-api workflow.
+// runs and the pipeline is byte-identical to the one above. The published
+// JSON read endpoint is on the CDN, separate from the corpus Pages host.
 export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
-export const ARTICLES_API_BASE_INJECTED_URL = `https://${EDITORIAL_PROJECT_PAGES_HOST}/frontaliere-articles`;
+export const ARTICLES_API_BASE_INJECTED_URL = `${CDN_BASE}/edge/articles-api`;
 const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
 
 let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;
