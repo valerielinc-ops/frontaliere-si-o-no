@@ -1,0 +1,27 @@
+{
+  "companyKey": "h2r-ch",
+  "companyName": "H2R SA",
+  "companyHost": "h2r.ch",
+  "verifiedEmployerDomain": "h2r.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.h2r.ch/job/search/immobilier/924"
+  ],
+  "detailTemplate": "/job/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 11,
+  "sampleTitles": [
+    "Electricien de montage (H/F) Publication 12.05.2026 Emplacement Région franches-montagnes Type de poste Temporaire Taux d’activité 100 % Voir le poste",
+    "Installateur sanitaire (H/F) Publication 26.10.2026 Emplacement Région montagnes neuchâteloises Type de poste Temporaire Taux d’activité 100 % Voir le poste",
+    "Installateur électricien (H/F) Publication 27.10.2026 Emplacement Région Val-de-Travers Type de poste Temporaire Taux d’activité 100 % Voir le poste",
+    "Installateur électricien (H/F) Publication 29.10.2026 Emplacement Région Vully Type de poste Temporaire Taux d’activité 100 % Voir le poste",
+    "Mécanicien faiseur d’étampes (H/F) Publication 03.11.2026 Emplacement Région montagnes neuchâteloises Type de poste Fixe Taux d’activité 100 % Voir le poste"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-11T22:15:00.046Z",
+  "candidateKey": "h2r@neuchatel"
+}

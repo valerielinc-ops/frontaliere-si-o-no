@@ -1,0 +1,26 @@
+{
+  "companyKey": "vanguart-com",
+  "companyName": "Manufacture Vanguart SA",
+  "companyHost": "vanguart.com",
+  "verifiedEmployerDomain": "vanguart.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://vanguart.com/careers/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Responsable atelier assemblage",
+    "Constructeur·trice habillage senior",
+    "Administrateur·trice système",
+    "Constructeur·trice mouvements senior"
+  ],
+  "canton": "NE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-11T22:16:21.043Z",
+  "candidateKey": "manufacture-vanguart@la-chaux-de-fonds"
+}

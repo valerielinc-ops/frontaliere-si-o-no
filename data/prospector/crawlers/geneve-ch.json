@@ -1,0 +1,27 @@
+{
+  "companyKey": "geneve-ch",
+  "companyName": "Bibliothèque de Genève Bastions, Ville de Genève",
+  "companyHost": "geneve.ch",
+  "verifiedEmployerDomain": "geneve.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.geneve.ch/autorites-administration/administration-municipale/travailler-ville-geneve/offres-emploi"
+  ],
+  "detailTemplate": "/administration-municipale/offres-emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 12,
+  "sampleTitles": [
+    "Chargé ou Chargée de recherche Numismatique à 80%",
+    "Agents / Appointés ou Agentes / Appointées de police municipale à 100%",
+    "Administrateur ou Administratrice, adjoint ou adjointe de direction à 100%",
+    "Développeur ou Développeuse logiciel et intégration à 100%",
+    "Chargé ou Chargée de projets en aménagement et mobilier scolaire à 100%"
+  ],
+  "canton": "GE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-11T22:11:03.651Z",
+  "candidateKey": "bibliotheque-de-geneve-bastions-ville-de-geneve@geneve"
+}
