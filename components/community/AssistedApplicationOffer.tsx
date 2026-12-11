@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
@@ -14,8 +14,8 @@ import {
   type AssistedApplicationLayoutVariant,
   type AssistedApplicationPriceVariant,
   type AssistedApplicationVariant,
-  getAssistedApplicationCountdownDisclosure,
 } from '@/services/assistedApplicationExperiment';
+import { useAssistedApplicationPriceDisclosure } from '@/services/assistedApplicationPriceDisclosure';
 
 export interface AssistedApplicationOfferProps {
   jobId: string;
@@ -74,9 +74,12 @@ export default function AssistedApplicationOffer({
   trigger,
   externalLabel,
 }: AssistedApplicationOfferProps) {
+  const viewedOfferJobsRef = useRef(new Set<string>());
   const { t } = useTranslation();
   const [locale] = useLocale();
-  const [countdownDisclosure, setCountdownDisclosure] = useState('');
+  const priceDisclosure = useAssistedApplicationPriceDisclosure();
+  const displayedPriceVariant = priceDisclosure && priceExperimentActive ? priceVariant : 'control';
+  const attributedPriceVariant = displayedPriceVariant !== 'control' ? displayedPriceVariant : null;
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
@@ -88,13 +91,19 @@ export default function AssistedApplicationOffer({
     currency: 'EUR',
   }).format(cents / 100);
   const currentPrice = formatPrice(ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-  const referencePrice = formatPrice(599);
-  const savingsAmount = formatPrice(599 - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
-  const discountMessage = priceVariant === 'discount_percent'
-    ? t('jobBoard.assisted.discount.percent')
-    : priceVariant === 'discount_savings'
-      ? t('jobBoard.assisted.discount.savings', { amount: savingsAmount })
-      : null;
+  const promotion = displayedPriceVariant !== 'control' ? priceDisclosure : null;
+  let discountMessage: string | null = null;
+  if (promotion && displayedPriceVariant === 'discount_percent') {
+    const savingsRatio = 1 - ASSISTED_APPLICATION_PRICE_EUR_CENTS / promotion.referencePriceEurCents;
+    const amount = new Intl.NumberFormat(priceLocale, {
+      style: 'percent',
+      maximumFractionDigits: 2,
+    }).format(savingsRatio);
+    discountMessage = t('jobBoard.assisted.discount.percent', { amount });
+  } else if (promotion && displayedPriceVariant === 'discount_savings') {
+    const savingsAmount = formatPrice(promotion.referencePriceEurCents - ASSISTED_APPLICATION_PRICE_EUR_CENTS);
+    discountMessage = t('jobBoard.assisted.discount.savings', { amount: savingsAmount });
+  }
   const jobPanelClass = layoutVariant === 'proposal_b'
     ? 'border border-accent/20 bg-accent-subtle/70'
     : layoutVariant === 'proposal_5'
@@ -111,19 +120,13 @@ export default function AssistedApplicationOffer({
   const conciergeHref = getApplicationConciergePath(locale);
 
   useEffect(() => {
-    let cancelled = false;
-    void getAssistedApplicationCountdownDisclosure().then((value) => {
-      if (!cancelled) setCountdownDisclosure(value);
-    });
-    return () => { cancelled = true; };
-  }, []);
-
-  useEffect(() => {
+    if (viewedOfferJobsRef.current.has(jobId)) return;
+    viewedOfferJobsRef.current.add(jobId);
     trackAssistedApplicationEvent('assisted_application_offer_viewed', {
       variant,
       copy_variant: copyVariant,
       ...(layoutExperimentActive ? { layout_variant: layoutVariant } : {}),
-      ...(priceExperimentActive ? { price_variant: priceVariant } : {}),
+      ...(attributedPriceVariant ? { price_variant: attributedPriceVariant } : {}),
       jobId,
       companyId,
       price_eur_cents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
@@ -131,7 +134,7 @@ export default function AssistedApplicationOffer({
     });
     // Viewed once per job; the trigger is the one it opened with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, priceExperimentActive, priceVariant, variant]);
+  }, [attributedPriceVariant, companyId, copyVariant, jobId, layoutExperimentActive, layoutVariant, variant]);
 
   useEffect(() => {
     if (embedded) return undefined;
@@ -250,15 +253,15 @@ export default function AssistedApplicationOffer({
               data-testid="assisted-application-offer-actions"
             >
               {error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
-              {priceVariant !== 'control' && (
+              {promotion && (
                 <p
                   className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center leading-tight"
                   data-testid="assisted-application-price-presentation"
-                  data-price-variant={priceVariant}
+                  data-price-variant={displayedPriceVariant}
                 >
-                  <del className="text-sm tabular-nums text-muted">{referencePrice}</del>
+                  <del className="text-sm tabular-nums text-muted">{formatPrice(promotion.referencePriceEurCents)}</del>
                   <span className="font-display text-xl font-semibold tabular-nums text-heading">{currentPrice}</span>
-                  {priceVariant === 'discount_reference' && (
+                  {displayedPriceVariant === 'discount_reference' && (
                     <span className="rounded-full bg-accent-subtle px-2 py-1 text-xs font-semibold text-accent">
                       {t('jobBoard.assisted.discount.reference')}
                     </span>
@@ -279,15 +282,22 @@ export default function AssistedApplicationOffer({
                 data-testid="assisted-application-offer-paid"
               >
                 {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {paidLoading ? t('jobBoard.assisted.paidLoading') : priceVariant === 'control'
+                {paidLoading ? t('jobBoard.assisted.paidLoading') : displayedPriceVariant === 'control'
                   ? t('jobBoard.assisted.paidCtaWithPrice', { price: currentPrice })
                   : t('jobBoard.assisted.paidCta')}
               </button>
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
-              {countdownDisclosure && (
-                <p className="text-center text-xs leading-snug text-subtle" data-testid="assisted-application-countdown-disclosure">
-                  {countdownDisclosure}
-                </p>
+              {promotion && (
+                <time
+                  dateTime={promotion.expiresAt}
+                  className="block text-center text-xs leading-snug text-subtle"
+                  data-testid="assisted-application-countdown-disclosure"
+                >
+                  {new Intl.DateTimeFormat(priceLocale, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  }).format(new Date(promotion.expiresAt))}
+                </time>
               )}
               <a
                 href={conciergeHref}
