@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bs-motorcycle-5800",
+      "sourceKey": "BS",
+      "sourceRecordId": "motorcycle-5800",
+      "canton": "Basilea Città",
+      "platePrefix": "BS",
+      "plateNumber": "5800",
+      "normalizedPlate": "BS5800",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1000,
+      "closedAt": "2026-12-10T14:29:01.692Z",
+      "officialAuctionUrl": "https://www.bs.ch/themen/mobilitaet/kontrollschilder/wunschkontrollschilder",
+      "officialDetailUrl": "https://media.bs.ch/original_file/f2dc7495aa1d482a3db14dae5aca769b69cca7a7/wuko-mr-38.pdf",
+      "sourceFetchedAt": "2026-12-10T14:29:01.692Z",
+      "lastVerifiedAt": "2026-12-10T14:29:01.692Z",
+      "firstSeenAt": "2026-09-15T06:58:46.295Z",
+      "lastSeenAt": "2026-12-10T14:29:01.692Z",
+      "sourceCategory": "fixed-price-order",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "c3a750c65978"
+    }
+  ]
+}
