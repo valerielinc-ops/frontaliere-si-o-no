@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ai-9996",
+      "sourceKey": "AI",
+      "sourceRecordId": "9996",
+      "canton": "Appenzello Interno",
+      "platePrefix": "AI",
+      "plateNumber": "9996",
+      "normalizedPlate": "AI9996",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1200,
+      "closedAt": "2026-12-10T14:28:53.445Z",
+      "officialAuctionUrl": "https://ai.ch/themen/mobilitaet-und-verkehr/strassenverkehr/kontrollschilder#liste-freie-kontrollschilder",
+      "officialDetailUrl": "https://ai.ch/api/download?url=https%3A%2F%2Fai-api.webcloud7.ch%2Fthemen%2Fmobilitaet-und-verkehr%2Fstrassenverkehr%2Fkontrollschilder%2F9693498c59b643d8a370fe697fb4c573%2Fliste-freie-auto-kontrollschilder%2F%40%40download%2Ffile%2FFreie%2520Auto-Kontrollschilder.pdf%3F_t%3D1793612302790&filename=Freie%20Auto-Kontrollschilder.pdf",
+      "sourceFetchedAt": "2026-12-10T14:28:53.445Z",
+      "lastVerifiedAt": "2026-12-10T14:28:53.445Z",
+      "firstSeenAt": "2026-11-02T15:47:09.825Z",
+      "lastSeenAt": "2026-12-10T14:28:53.445Z",
+      "sourceCategory": "fixed-price-price-group",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "ccf451300084"
+    }
+  ]
+}
