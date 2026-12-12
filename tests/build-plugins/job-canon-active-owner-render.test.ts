@@ -10,7 +10,7 @@ import { makeKey, saveWinners } from '../../services/previousSlugWinners';
 
 vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
-  return { ...actual, ALL_CANTON_CODES: ['TI', 'BE'] };
+  return { ...actual, ALL_CANTON_CODES: ['TI', 'BE', 'SG'] };
 });
 
 const description = 'Unsere Verwaltung sucht eine erfahrene Fachperson für das Dossiermanagement. Das Team arbeitet eng mit der Personalabteilung zusammen und begleitet die Mitarbeitenden im gesamten Bewerbungsprozess. Die Aufgaben umfassen die Planung, die Bearbeitung von Anfragen, die administrative Unterstützung und die Zusammenarbeit mit verschiedenen internen Stellen.';

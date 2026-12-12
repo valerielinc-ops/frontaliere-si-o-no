@@ -5,9 +5,9 @@
     "varese-ats-2026-2027",
     "vco-asl-2026"
   ],
-  "_fetchedAt": "2026-12-11T21:22:30.006Z",
-  "_attemptedAt": "2026-12-11T21:22:30.006Z",
-  "_lastSuccessfulFetchAt": "2026-12-11T21:22:30.006Z",
+  "_fetchedAt": "2026-12-12T20:03:56.644Z",
+  "_attemptedAt": "2026-12-12T20:03:56.644Z",
+  "_lastSuccessfulFetchAt": "2026-12-12T20:03:56.644Z",
   "_timezone": "Europe/Rome",
   "_scope": {
     "country": "IT",
@@ -32,7 +32,7 @@
       "province": "CO",
       "sourceKey": "como-ats-2026-2027",
       "sourceUrl": "https://www.comune.merone.co.it/novita/comunicati_stampa/novita_138.html",
-      "fetchedAt": "2026-12-11T21:22:30.006Z",
+      "fetchedAt": "2026-12-12T20:03:56.644Z",
       "dutyCount": 76,
       "observedDutyCount": 76,
       "freshness": "fresh",
@@ -50,7 +50,7 @@
       "province": "VA",
       "sourceKey": "varese-ats-2026-2027",
       "sourceUrl": "https://comune.marchirolo.varese.it/Dettaglionews?IDNews=400586",
-      "fetchedAt": "2026-12-11T21:22:30.006Z",
+      "fetchedAt": "2026-12-12T20:03:56.644Z",
       "dutyCount": 92,
       "observedDutyCount": 92,
       "freshness": "fresh",
@@ -68,7 +68,7 @@
       "province": "VB",
       "sourceKey": "vco-asl-2026",
       "sourceUrl": "https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf?x88295=",
-      "fetchedAt": "2026-12-11T21:22:30.006Z",
+      "fetchedAt": "2026-12-12T20:03:56.644Z",
       "dutyCount": 7,
       "observedDutyCount": 7,
       "freshness": "fresh",
@@ -92,7 +92,7 @@
     "version": 1,
     "timezone": "Europe/Rome",
     "state": "fresh",
-    "evaluatedAt": "2026-12-11T21:22:30.006Z",
+    "evaluatedAt": "2026-12-12T20:03:56.644Z",
     "scope": {
       "country": "IT",
       "provinces": [
@@ -104,13 +104,13 @@
     "snapshots": {
       "duties": {
         "path": "data/pharmacy-duties-italy.json",
-        "sha256": "e3a3a3edb5b61c1cd27bf88d8b3ec51f95badab3e6d7aedcb94389c784d22c93",
-        "fetchedAt": "2026-12-11T21:22:30.006Z"
+        "sha256": "f66b5565498ba6fbd3dc27c0f233750ee65d7037ee0ece15876e63277aa737b6",
+        "fetchedAt": "2026-12-12T20:03:56.644Z"
       },
       "status": {
         "path": "data/pharmacy-duties-italy-status.json",
-        "sha256": "0275f4e0f0279dadb7d73f5d1bcc7b822306d1dd44d20a26b8dab3bbe8b2c212",
-        "fetchedAt": "2026-12-11T21:22:30.006Z"
+        "sha256": "9bc2bb874be50b7a92951719f5858c43bd8508a364d9b44314971365bb8f4364",
+        "fetchedAt": "2026-12-12T20:03:56.644Z"
       }
     },
     "provinces": {
@@ -118,7 +118,7 @@
         "province": "CO",
         "sourceKey": "como-ats-2026-2027",
         "sourceUrl": "https://www.comune.merone.co.it/novita/comunicati_stampa/novita_138.html",
-        "fetchedAt": "2026-12-11T21:22:30.006Z",
+        "fetchedAt": "2026-12-12T20:03:56.644Z",
         "dutyCount": 76,
         "observedDutyCount": 76,
         "freshness": "fresh",
@@ -136,7 +136,7 @@
         "province": "VA",
         "sourceKey": "varese-ats-2026-2027",
         "sourceUrl": "https://comune.marchirolo.varese.it/Dettaglionews?IDNews=400586",
-        "fetchedAt": "2026-12-11T21:22:30.006Z",
+        "fetchedAt": "2026-12-12T20:03:56.644Z",
         "dutyCount": 92,
         "observedDutyCount": 92,
         "freshness": "fresh",
@@ -154,7 +154,7 @@
         "province": "VB",
         "sourceKey": "vco-asl-2026",
         "sourceUrl": "https://www.aslvco.it/wp-content/uploads/2025/12/2968938.pdf?x88295=",
-        "fetchedAt": "2026-12-11T21:22:30.006Z",
+        "fetchedAt": "2026-12-12T20:03:56.644Z",
         "dutyCount": 7,
         "observedDutyCount": 7,
         "freshness": "fresh",
@@ -169,6 +169,6 @@
         "fetchedVia": "vco-mirror"
       }
     },
-    "releaseId": "pharmacy-italy-v1-92b95b074b93b273344eed9ed45ef423c1518a605ca029d82955e4abacfcaf50"
+    "releaseId": "pharmacy-italy-v1-0c395dc5abedc9c2434f626a0cefe8cc755404d6f0882d37b8c39ec27ce51f03"
   }
 }
