@@ -52,7 +52,8 @@ import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderBridgePageProse, type BridgePageKind } from './shared/bridgePageProse';
 import type { Locale } from '../services/i18n';
 import { isUnshippablePath, unshippableSectionPrefixes } from './shared/unshippableSections';
-import { getSafeDistPageTargets, isDistPathOverFilesystemLimits } from './shared/distPathSafety';
+import { articleRouteFromFlatPath, emitArticleFlatBridge } from './shared/articleFlatPath';
+import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 
@@ -359,6 +360,18 @@ export function legacyAliasPlugin(rootDir: string): Plugin {
         if (!shouldEmitLocale(entry.locale)) { skippedNotEmitted++; continue; }
         if (isDistPathOverFilesystemLimits(entry.orphanPath)) {
           skippedFilesystemLimitPaths++;
+          continue;
+        }
+        // The .html alias is the physical twin of an article, so it must use
+        // the exact-file noindex bridge instead of the usual indexable alias.
+        if (articleRouteFromFlatPath(entry.orphanPath)) {
+          if (!isSafeDistPath(entry.orphanPath)) { skippedUnsafePath++; continue; }
+          if (entry.kind !== 'matched') { skipped++; continue; }
+          const result = emitArticleFlatBridge(
+            distDir, entry.orphanPath, entry.canonicalPath, unshippablePrefixes, 'legacy-alias',
+          );
+          if (result === 'written') emitted++;
+          else skipped++;
           continue;
         }
         const safeTargets = getSafeDistPageTargets(distDir, entry.orphanPath);
