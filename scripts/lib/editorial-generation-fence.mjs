@@ -17,6 +17,7 @@ const PAGE_INTENT_FIELDS = [
   'repositoryId', 'sourceRunId', 'sourceRunAttempt', 'sourceSha', 'publisherRunId',
   'publisherRunAttempt', 'publisherSha', 'artifactId', 'artifactDigest', 'buildId',
 ];
+const PAGE_INTENT_RECORD_FIELDS = ['schemaVersion', 'state', 'identity', 'createdAtMs'];
 const pageIntentRef = db => db.collection('ciEditorialPagesIntents').doc('frontaliere-site');
 const editorialScopes = locales => locales.map(locale => ({ section: SECTION, locale }));
 
@@ -56,9 +57,7 @@ function isTerminalCdnTransition(record, backend, buildId) {
     && exactBuildId(record.previousBuildId) && record.previousBuildId <= attempt.buildId;
 }
 
-/** Reserve an unresolved intent before any external Pages operation can be considered. */
-export async function reserveEditorialPagesIntent(binding, { db, readGeneration, signal } = {}) {
-  signal?.throwIfAborted();
+function exactPagesIntentIdentity(binding) {
   const idFields = ['sourceRunId', 'sourceRunAttempt', 'publisherRunId', 'publisherRunAttempt', 'artifactId'];
   if (!binding || Object.keys(binding).length !== PAGE_INTENT_FIELDS.length
     || !PAGE_INTENT_FIELDS.every(field => Object.hasOwn(binding, field) && typeof binding[field] === 'string')
@@ -69,7 +68,13 @@ export async function reserveEditorialPagesIntent(binding, { db, readGeneration,
     || !/^[a-f0-9]{64}$/u.test(binding.artifactDigest)) {
     throw new Error('Invalid editorial Pages intent binding');
   }
-  const identity = Object.fromEntries(PAGE_INTENT_FIELDS.map(field => [field, binding[field]]));
+  return Object.fromEntries(PAGE_INTENT_FIELDS.map(field => [field, binding[field]]));
+}
+
+/** Reserve an unresolved intent before any external Pages operation can be considered. */
+export async function reserveEditorialPagesIntent(binding, { db, readGeneration, signal } = {}) {
+  signal?.throwIfAborted();
+  const identity = exactPagesIntentIdentity(binding);
   const lease = await acquireShardWriterLeases(editorialScopes(LOCALES), {
     db, signal, policy: 'skip', owner: `editorial:pages:${identity.buildId}:${randomUUID()}`,
   });
@@ -100,6 +105,48 @@ export async function reserveEditorialPagesIntent(binding, { db, readGeneration,
   } finally {
     await releaseShardWriterLeases(lease);
   }
+}
+
+function isNativePagesDeploymentId(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/u.test(value)
+    && value === value.trim();
+}
+
+/** Read the exact pending intent for native status reconciliation. */
+export function readEditorialPagesSubmission(binding, options) {
+  return reconcileEditorialPagesSubmission(binding, options);
+}
+
+/** Persist the native ID only after the caller proves the provider response belongs to this intent. */
+export function bindEditorialPagesSubmission(binding, deploymentId, options) {
+  if (!isNativePagesDeploymentId(deploymentId)) throw new Error('Invalid native Pages deployment ID');
+  return reconcileEditorialPagesSubmission(binding, options, deploymentId);
+}
+
+async function reconcileEditorialPagesSubmission(binding, { db, signal }, deploymentId) {
+  const identity = exactPagesIntentIdentity(binding);
+  signal?.throwIfAborted();
+  return db.runTransaction(async tx => {
+    const ref = pageIntentRef(db);
+    const snapshot = await tx.get(ref);
+    signal?.throwIfAborted();
+    const record = snapshot.exists ? snapshot.data() : null;
+    const hasId = record && Object.hasOwn(record, 'deploymentId');
+    const fields = hasId ? [...PAGE_INTENT_RECORD_FIELDS, 'deploymentId'] : PAGE_INTENT_RECORD_FIELDS;
+    if (!hasExactFields(record, fields) || record.schemaVersion !== 1 || record.state !== 'unresolved'
+      || !Number.isSafeInteger(record.createdAtMs) || record.createdAtMs < 1
+      || !hasExactFields(record.identity, PAGE_INTENT_FIELDS)
+      || PAGE_INTENT_FIELDS.some(field => record.identity[field] !== identity[field])
+      || (hasId && !isNativePagesDeploymentId(record.deploymentId))) {
+      throw new Error('No matching unresolved Pages intent');
+    }
+    if (hasId && deploymentId !== undefined && record.deploymentId !== deploymentId) {
+      throw new Error('Pages intent already binds a different native deployment ID');
+    }
+    if (!hasId && deploymentId !== undefined) tx.update(ref, { deploymentId });
+    const boundId = record.deploymentId ?? deploymentId;
+    return boundId === undefined ? { status: 'held-unbound' } : { status: 'held-bound', deploymentId: boundId };
+  });
 }
 
 /**
