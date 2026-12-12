@@ -1,3 +1,4 @@
+import type { JobCanonAliasAdmission } from './jobCanonActiveOwners';
 import {
   buildCanonicalJobDetailPath,
 } from './jobDetailPath';
@@ -679,6 +680,8 @@ export function buildActiveJobBridgePathPlan(
     /** Every active bridge candidate must pass the producer's path and ownership checks. */
     canEmitBridgePath?: (locale: JobCanonLocale, path: string) => boolean;
     admitPreviousJobAlias?: AdmitPreviousJobAlias;
+    admitsHistoricalAlias?: JobCanonAliasAdmission;
+    admitsEarlyBridge?: (route: string, job: ActiveJobSlugMapRow) => boolean;
     /** The current canonical page for this locale/route is emitted by this build. */
     isActivePageEmitted?: (locale: JobCanonLocale, canton: string, slug: string) => boolean;
     /** Exact owner check for active-job legacy TI bridges (suppresses losing duplicate active jobs). */
@@ -689,6 +692,7 @@ export function buildActiveJobBridgePathPlan(
   const { reservedHubSlugs } = options;
   const workerWouldRecover = options.workerWouldRecover ?? (() => false);
   const canEmitBridgePath = options.canEmitBridgePath ?? (() => true);
+  const admitsHistoricalAlias = options.admitsHistoricalAlias ?? (() => true);
   const isActivePageEmitted = options.isActivePageEmitted ?? (() => true);
   const isActivePageOwner = options.isActivePageOwner
     ?? ((locale: JobCanonLocale, canton: string, slug: string) => isActivePageEmitted(locale, canton, slug));
@@ -738,6 +742,7 @@ export function buildActiveJobBridgePathPlan(
     locale: JobCanonLocale;
     oldSlug: string;
     candidates: CandidateInput[];
+    mirrorCandidates: CandidateInput[];
   }>();
 
   for (const job of jobs) {
@@ -757,17 +762,29 @@ export function buildActiveJobBridgePathPlan(
         return;
       }
       if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
+      const sourcePath = buildCanonicalJobDetailPath(locale, job, oldSlug, canton);
+      const targetPath = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
+      const admitsNative = admitsHistoricalAlias(locale, oldSlug, targetPath, sourcePath);
+      const admitsMirror = options.admitsHistoricalAlias && canton !== 'TI'
+        && !isCompanyHubNamespaceSlug(oldSlug, locale)
+        && admitsHistoricalAlias(locale, oldSlug, targetPath, buildCanonicalJobDetailPath(locale, 'TI', oldSlug));
+      if (!admitsNative && !admitsMirror) return;
       stats.previousSlugClaims += 1;
       const key = previousSlugWinnerKey(canton, locale, oldSlug);
-      const group = claimantGroups.get(key);
+      let group = claimantGroups.get(key);
+      if (!group) {
+        group = { canton, locale, oldSlug, candidates: [], mirrorCandidates: [] };
+        claimantGroups.set(key, group);
+      }
       const candidate = { jobIdentifier: identifier || currentSlug, canonicalSlug: currentSlug };
-      if (group) group.candidates.push(candidate);
-      else claimantGroups.set(key, { canton, locale, oldSlug, candidates: [candidate] });
+      if (admitsNative) group.candidates.push(candidate);
+      if (admitsMirror) group.mirrorCandidates.push(candidate);
     });
   }
 
   const resolvedWinners: WinnersFile = { ...options.winners };
   const winnerByClaimKey = new Map<string, string>();
+  const winnerByMirrorKey = new Map<string, string>();
   const multiClaimantWinnerByKey = new Map<string, string>();
   const now = new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z';
   let previousSlugCandidatesCount = 0;
@@ -775,6 +792,12 @@ export function buildActiveJobBridgePathPlan(
   for (const [key, group] of claimantGroups) {
     previousSlugCandidatesCount += group.candidates.length;
     if (group.candidates.length > 1) multiClaimantKeys += 1;
+    // The persisted key predates exact-path arbitration and is shared by
+    // both legacy destinations. An independently admitted TI mirror cannot
+    // inherit a different native winner on a later build.
+    const hasIndependentMirror = group.mirrorCandidates.length > 0
+      && (group.mirrorCandidates.length !== group.candidates.length
+        || group.mirrorCandidates.some((candidate, index) => candidate !== group.candidates[index]));
     const winner = resolveWinner(
       resolvedWinners,
       group.canton,
@@ -782,7 +805,20 @@ export function buildActiveJobBridgePathPlan(
       group.oldSlug,
       group.candidates,
       now,
+      { persist: !hasIndependentMirror },
     );
+    if (group.mirrorCandidates.length > 0) {
+      const mirrorWinner = resolveWinner(
+        resolvedWinners,
+        group.canton,
+        group.locale,
+        group.oldSlug,
+        group.mirrorCandidates,
+        now,
+        { persist: hasIndependentMirror },
+      );
+      if (mirrorWinner) winnerByMirrorKey.set(key, mirrorWinner.winnerJobIdentifier);
+    }
     if (winner) {
       winnerByClaimKey.set(key, winner.winnerJobIdentifier);
       if (group.candidates.length > 1) {
@@ -814,12 +850,14 @@ export function buildActiveJobBridgePathPlan(
       if (locale !== 'it' && currentByLocale[locale] !== italianSlug) {
         const localeAliasPath = buildCanonicalJobDetailPath(locale, job, italianSlug, canton);
         const localeAliasKey = `${locale}\u0000${normalizedPathKey(localeAliasPath)}`;
-        if (!activeJobDirs.has(normalizedPathKey(localeAliasPath))) claimedPaths.add(localeAliasKey);
+        if (options.admitsEarlyBridge?.(localeAliasPath, job) !== false
+            && !activeJobDirs.has(normalizedPathKey(localeAliasPath))) claimedPaths.add(localeAliasKey);
       }
       if (canton === 'TI' || isCompanyHubNamespaceSlug(italianSlug, locale)) continue;
       const legacyTiPath = buildCanonicalJobDetailPath(locale, 'TI', italianSlug);
       const legacyTiKey = `${locale}\u0000${normalizedPathKey(legacyTiPath)}`;
-      if (activeJobDirs.has(normalizedPathKey(legacyTiPath))) continue;
+      if (options.admitsEarlyBridge?.(legacyTiPath, job) === false
+          || activeJobDirs.has(normalizedPathKey(legacyTiPath))) continue;
       activeLegacyTiBridgeDirs.add(legacyTiKey);
       // The active current-slug TI page is emitted in IT. Other locales leave
       // this request to the Worker but still reserve the path from old-slug mirrors.
@@ -843,12 +881,15 @@ export function buildActiveJobBridgePathPlan(
       if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
       const winnerKey = previousSlugWinnerKey(canton, locale, oldSlug);
       const winnerId = winnerByClaimKey.get(winnerKey);
-      if (winnerId && winnerId !== (jobIdentifier || currentSlug)) {
-        stats.previousSlugNonWinnerClaims += 1;
-        return;
-      }
+      const mirrorWinnerId = options.admitsHistoricalAlias ? winnerByMirrorKey.get(winnerKey) : winnerId;
+      const candidateId = jobIdentifier || currentSlug;
+      const isNativeWinner = !winnerId || winnerId === candidateId;
+      const isMirrorWinner = !mirrorWinnerId || mirrorWinnerId === candidateId;
+      if (!isNativeWinner) stats.previousSlugNonWinnerClaims += 1;
+      if (!isNativeWinner && !isMirrorWinner) return;
 
       const oldPath = buildCanonicalJobDetailPath(locale, job, oldSlug, canton);
+      const targetPath = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
       const oldPathKey = normalizedPathKey(oldPath);
       // An active page on the old path skips the bridge AND the legacy TI mirror, exactly like the
       // emitter does; the check must not depend on canEmitBridgePath (a claimed path is not emittable).
@@ -859,12 +900,13 @@ export function buildActiveJobBridgePathPlan(
         stats.previousSlugActivePathCollisions += 1;
         return;
       }
-      if (canEmitBridgePath(locale, oldPath)) {
+      if (isNativeWinner && admitsHistoricalAlias(locale, oldSlug, targetPath, oldPath)
+          && canEmitBridgePath(locale, oldPath)) {
         bridgeByPath.set(`${locale}\u0000${oldPathKey}`, {
           path: oldPath,
           locale,
           slug: oldSlug,
-          targetPath: buildCanonicalJobDetailPath(locale, job, currentSlug, canton),
+          targetPath,
           kind: 'previousSlug',
           canton,
           sourceJobIdentifier: jobIdentifier,
@@ -872,9 +914,9 @@ export function buildActiveJobBridgePathPlan(
         claimedPaths.add(`${locale}\u0000${oldPathKey}`);
       }
 
-      if (canton !== 'TI' && !isCompanyHubNamespaceSlug(oldSlug, locale)) {
+      if (isMirrorWinner && canton !== 'TI' && !isCompanyHubNamespaceSlug(oldSlug, locale)) {
         const mirrorPath = buildCanonicalJobDetailPath(locale, 'TI', oldSlug);
-        if (!canEmitBridgePath(locale, mirrorPath)) return;
+        if (!admitsHistoricalAlias(locale, oldSlug, targetPath, mirrorPath) || !canEmitBridgePath(locale, mirrorPath)) return;
         const mirrorKey = normalizedPathKey(mirrorPath);
         const mirrorMapKey = `${locale}\u0000${mirrorKey}`;
         if (
@@ -887,7 +929,7 @@ export function buildActiveJobBridgePathPlan(
           path: mirrorPath,
           locale,
           slug: oldSlug,
-          targetPath: buildCanonicalJobDetailPath(locale, job, currentSlug, canton),
+          targetPath,
           kind: 'legacyTiMirror',
           canton,
           sourceJobIdentifier: jobIdentifier,
@@ -940,7 +982,9 @@ export function buildActiveJobBridgePathPlan(
           stats.crossLocaleWorkerRecovered += 1;
           continue;
         }
-        if (!canEmitBridgePath(baseLocale, bridgePath)) continue;
+        const targetPath = buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton);
+        if (!admitsHistoricalAlias(baseLocale, foreignSlug, targetPath, bridgePath)
+            || !canEmitBridgePath(baseLocale, bridgePath)) continue;
         if (claimedPaths.has(pathMapKey)) {
           stats.crossLocaleAlreadyClaimed += 1;
           continue;
@@ -949,7 +993,7 @@ export function buildActiveJobBridgePathPlan(
           path: bridgePath,
           locale: baseLocale,
           slug: foreignSlug,
-          targetPath: buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton),
+          targetPath,
           kind: 'crossLocale',
           canton,
           sourceJobIdentifier: String(job.id || job.slug || ''),
@@ -1103,6 +1147,7 @@ export function emitActiveJobCanonAliases(
     canWriteCrossLocalePath?: (path: string) => boolean;
     admitPreviousJobAlias?: AdmitPreviousJobAlias;
     admitDestination?: AdmitActiveAliasDestination;
+    admitsEarlyBridge?: JobCanonAliasAdmission;
     emitAlias: (slug: string, locale: JobCanonLocale, targetPath: string) => void;
     onHeapSample?: (phase?: string) => void;
   },
@@ -1167,7 +1212,10 @@ export function emitActiveJobCanonAliases(
     const italianSlug = typeof job.slug === 'string' ? job.slug : '';
     if (italianSlug && isInBucket(italianSlug) && canton !== 'TI') {
       for (const locale of JOB_CANON_LOCALES) {
-        if (!isCompanyHubNamespaceSlug(italianSlug, locale)) {
+        if (isCompanyHubNamespaceSlug(italianSlug, locale)) continue;
+        const target = buildCanonicalJobDetailPath(locale, job, localizedActiveJobSlug(job, locale), canton);
+        const sourcePath = buildCanonicalJobDetailPath(locale, 'TI', italianSlug);
+        if (options.admitsEarlyBridge?.(locale, italianSlug, target, sourcePath) !== false) {
           legacyTiCurrentSlugs.get(locale)!.add(italianSlug);
         }
       }
@@ -1176,7 +1224,11 @@ export function emitActiveJobCanonAliases(
     // cross-locale reconciliation phase when the job itself belongs to TI.
     if (italianSlug && isInBucket(italianSlug) && canton === 'TI') {
       for (const locale of JOB_CANON_LOCALES) {
-        if (locale !== 'it' && localizedActiveJobSlug(job, locale) !== italianSlug) {
+        const currentSlug = localizedActiveJobSlug(job, locale);
+        if (locale === 'it' || currentSlug === italianSlug) continue;
+        const target = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
+        const sourcePath = buildCanonicalJobDetailPath(locale, 'TI', italianSlug);
+        if (options.admitsEarlyBridge?.(locale, italianSlug, target, sourcePath) !== false) {
           claimedTiBridgeSlugs.get(locale)!.add(italianSlug);
         }
       }
@@ -1186,6 +1238,8 @@ export function emitActiveJobCanonAliases(
       const currentSlug = localizedActiveJobSlug(job, locale);
       if (!currentSlug || oldSlug === currentSlug || options.reservedHubSlugs.has(oldSlug)) return;
       if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
+      const targetPath = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
+      if (options.admitDestination?.(locale, oldSlug, targetPath) === false) return;
       recordClaim(canton, locale, oldSlug, {
         jobIdentifier: identifier || currentSlug,
         canonicalSlug: currentSlug,
@@ -1274,6 +1328,7 @@ export function emitActiveJobCanonAliases(
       const winnerId = winnerByCanton.get(canton)?.get(locale)?.get(oldSlug);
       if (winnerId && winnerId !== (identifier || currentSlug)) return;
       const targetPath = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
+      if (options.admitDestination?.(locale, oldSlug, targetPath) === false) return;
       if (canton === 'TI') {
         tiBridgeTargetIds.get(locale)!.set(oldSlug, internTarget(targetPath));
       } else {
@@ -1326,12 +1381,10 @@ export function emitActiveJobCanonAliases(
         if (workerWouldRecover(baseLocale, foreignSlug, bridgePath)) return;
         if (!canWriteCrossLocalePath(bridgePath)) return;
         if (claimedTiBridgeSlugs.get(baseLocale)!.has(foreignSlug)) return;
+        const targetPath = buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton);
+        if (options.admitDestination?.(baseLocale, foreignSlug, targetPath) === false) return;
         claimedTiBridgeSlugs.get(baseLocale)!.add(foreignSlug);
-        recordDestination(
-          baseLocale,
-          foreignSlug,
-          buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton),
-        );
+        recordDestination(baseLocale, foreignSlug, targetPath);
       };
       for (const otherLocale of JOB_CANON_LOCALES) {
         if (otherLocale === baseLocale) continue;

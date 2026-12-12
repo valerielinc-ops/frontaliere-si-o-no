@@ -1,0 +1,105 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { it, expect, vi } from 'vitest';
+import { captureJobCanonActiveOwners, jobCanonOwnerHandoff } from '../../build-plugins/shared/jobCanonActiveOwners';
+import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
+import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
+import { makeKey, saveWinners } from '../../services/previousSlugWinners';
+
+vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
+  return { ...actual, ALL_CANTON_CODES: ['TI', 'BE'] };
+});
+
+const description = 'Unsere Verwaltung sucht eine erfahrene Fachperson für das Dossiermanagement. Das Team arbeitet eng mit der Personalabteilung zusammen und begleitet die Mitarbeitenden im gesamten Bewerbungsprozess. Die Aufgaben umfassen die Planung, die Bearbeitung von Anfragen, die administrative Unterstützung und die Zusammenarbeit mit verschiedenen internen Stellen.';
+const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
+const route = (slug: string) => buildCanonicalJobDetailPath('de', 'BE', slug);
+const preparedJob = (id: string, slug: string, url: string, title: string) => ({
+  id, slug, url, title,
+  titleByLocale: { it: title, de: title, en: title, fr: title },
+  slugByLocale: { de: slug, it: 'it-' + slug, en: 'en-' + slug, fr: 'fr-' + slug },
+  company: 'Owner Admission Example AG',
+  companyKey: 'owner-admission-example',
+  location: 'Bern',
+  canton: 'BE',
+  addressLocality: 'Bern',
+  postalCode: '3011',
+  streetAddress: 'Marktgasse 1',
+  streetAddressSource: 'listing-source',
+  description, descriptionByLocale: { it: description, de: description, en: description, fr: description },
+  datePosted: daysAgo(2), crawledAt: daysAgo(1), postingDateSource: 'reported',
+  employmentType: 'FULL_TIME',
+  salaryMin: 70000, salaryMax: 90000,
+});
+
+it('writes the admitted exact bridge and the exact restored archive in the stock SSG callback', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-owner-render-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const old = 'protected-be-previous';
+  const owner = preparedJob('z-owner', 'owner-canonical', 'https://ats.example/job/1420504833/', 'Verwaltungsleitung Original');
+  const rival = {
+    ...preparedJob('a-rival', 'rival-canonical', 'https://ats.example/job/1382572533/', 'Buchhaltungsleitung Konkurrent'),
+    previousSlugsByLocale: { de: [old] },
+  };
+  const archived = {
+    ...preparedJob('z-archive', 'protected-archive-bern', 'https://ats.example/job/1482572533/', 'Leitung Originalarchiv'),
+    datePosted: daysAgo(18), crawledAt: daysAgo(6), expiredAt: daysAgo(2),
+  };
+  const archiveRival = {
+    ...preparedJob('a-archive-rival', 'archive-rival-canonical', archived.url, 'Leitung Fremdarchiv'),
+    previousSlugsByLocale: { de: [archived.slug] },
+  };
+  const source = 'a'.repeat(40);
+  const generation = '123456789';
+  try {
+    fs.mkdirSync(data);
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    const jobs = [{ ...owner, previousSlugsByLocale: { de: [old] } }, rival, archiveRival];
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(jobs));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archived]));
+    writeAllKnownJobSlugs({ [archived.slug]: { de: route(archived.slug) } }, root);
+    saveWinners(path.join(data, 'previous-slug-winners.json'), {
+      [makeKey('BE', 'de', old)]: {
+        canton: 'BE', winnerJobIdentifier: rival.id, winnerCanonical: rival.slug,
+        candidatesCount: 2, score: 1, decidedAt: daysAgo(1), lastSeenAt: daysAgo(1),
+      },
+    });
+    const raw = path.join(root, 'source-fixture.json');
+    fs.writeFileSync(raw, JSON.stringify([
+      { ...owner, slugByLocale: { de: old } },
+      { ...rival, canton: 'SG', slugByLocale: { de: old } },
+      { ...archived, expiredAt: undefined },
+    ]));
+    const snapshot = captureJobCanonActiveOwners([raw], source, generation, 'b'.repeat(40));
+    fs.writeFileSync(path.join(root, jobCanonOwnerHandoff), snapshot);
+    vi.stubEnv('BUILD_LOCALE', 'de');
+    vi.stubEnv('GITHUB_SHA', source);
+    vi.stubEnv('DEPLOY_BUILD_ID', generation);
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_REQUIRED', '1');
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_SHA256', createHash('sha256').update(snapshot).digest('hex'));
+    const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    const read = (slug: string): string => fs.readFileSync(path.join(dist, route(slug), 'index.html'), 'utf8');
+    const previousHtml = read(old);
+    expect(previousHtml).toContain(`href="https://frontaliereticino.ch${route(owner.slug)}"`);
+    expect(previousHtml).not.toContain(rival.title);
+    const archiveHtml = read(archived.slug);
+    expect(archiveHtml).toContain(`href="https://frontaliereticino.ch${route(archived.slug)}"`);
+    expect(archiveHtml).toContain(archived.title);
+    expect(archiveHtml).not.toContain(archiveRival.title);
+  } finally {
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 300_000);
