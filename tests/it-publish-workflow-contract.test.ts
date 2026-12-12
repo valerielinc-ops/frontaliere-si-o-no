@@ -32,6 +32,7 @@ const publisherEntrypoints = [
   'scripts/ci/list-live-shard-sections.mjs',
   'scripts/ci/job-canon-vacancy-post-push.mjs',
   'scripts/ci/record-job-canon-vacancy-pack.mjs',
+  'scripts/ci/record-job-canon-vacancy-final-projection.mjs',
   'scripts/ci/record-job-canon-vacancy-upload.mjs',
   'scripts/ci/report-shard-push-failure.mjs',
   'scripts/ci/section-shard-purge-urls.mjs',
@@ -120,6 +121,31 @@ describe('deploy IT build-to-publish handoff', () => {
     expect(checkout.with.ref).toBe('${{ github.sha }}');
     expect(missing).toEqual([]);
     expect(closure.has('services/publicConfigConstants.mjs')).toBe(true);
+  });
+
+  it('projects the selected vacancy metadata from actual successful native locale and batch uploads', () => {
+    const projection = 'Project selected exact vacancies from finalized native section manifests';
+    const upload = 'Upload selected final native vacancy metadata';
+    for (const [steps, tag, stem] of [
+      [finalizeSteps, 'it', 'upload-it-shard-batch-'],
+      [publish.jobs['publish-nonit-shards'].steps, 'nonit', 'upload-shard-batch-'],
+    ] as const) {
+      const recorder = namedStep(steps, projection)!;
+      const sender = namedStep(steps, upload)!;
+      expect(recorder.if).toContain(`steps.upload-section-manifest-${tag}.outcome == 'success'`);
+      expect(recorder.if).toContain(`steps.upload-section-manifest-${tag}-retry.outcome == 'success'`);
+      expect(recorder.env.VACANCY_MANIFEST_UPLOAD_OUTPUT).toContain(
+        `steps.upload-section-manifest-${tag}-retry.outputs || steps.upload-section-manifest-${tag}.outputs`,
+      );
+      for (let batch = 1; batch <= 6; batch++) {
+        expect(recorder.env.VACANCY_BATCH_UPLOAD_OUTPUTS).toContain(
+          `steps.${stem}${batch}-retry.outputs || steps.${stem}${batch}.outputs`,
+        );
+      }
+      expect(sender.if).toContain("steps.vacancy-final-projection.outputs.has_projection == 'true'");
+      expect(sender.with.name).toMatch(/^job-canon-vacancy-final-/);
+      expect(sender.with.name).toContain('${{ github.run_id }}-${{ github.run_attempt }}');
+    }
   });
 
   it('builds the IT plan from the canonical full-deploy section order and fails closed on an empty result', () => {

@@ -83,6 +83,16 @@ function allowedEntry(allowed, job, stepName) {
 }
 
 const IMMUTABLE_SIDECARS = {
+  'publish-nonit-shards/upload-vacancy-final-nonit': {
+    name: 'job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
+  'finalize-it-publish/upload-vacancy-final-it': {
+    name: 'job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
   'publish/upload-vacancy-native-inputs': {
     name: 'job-canon-vacancy-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}',
     path: '${{ runner.temp }}/job-canon-vacancy-native-inputs/',

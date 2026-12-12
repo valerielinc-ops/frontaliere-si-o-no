@@ -18,8 +18,7 @@ function requireThat(value, problem) {
   if (!value) throw new Error(problem);
 }
 
-function exactJob(jobs, label, publisher) {
-  const name = label.startsWith('it-') ? `Push IT section group (${label.slice(3)})` : `Publish non-IT shard tail (${label})`;
+function exactJob(jobs, name, publisher) {
   const matches = jobs.filter(job => job.name === name && job.status === 'completed' && job.conclusion === 'success'
     && job.head_sha === publisher.publisherSha && job.run_id === Number(publisher.publisherRunId)
     && job.run_attempt === Number(publisher.publisherRunAttempt));
@@ -72,12 +71,12 @@ async function main(env) {
   const artifacts = decode(rawArtifacts, 'native scoped artifact listing').flatMap(page => page.artifacts);
   const jobs = decode(rawJobs, 'native publisher attempt jobs').flatMap(page => page.jobs);
 
-  const findArtifact = name => {
+  const findArtifact = (name, compact = true) => {
     const candidates = artifacts.filter(artifact => artifact.name === name && artifact.expired === false);
     requireThat(candidates.length === 1, 'Expected unique exact-attempt vacancy artifact');
     const artifact = candidates[0];
     requireThat(Number.isSafeInteger(artifact.id) && artifact.id > 0 && Number.isSafeInteger(artifact.size_in_bytes)
-      && artifact.size_in_bytes > 0 && artifact.size_in_bytes <= 262144 && /^sha256:[a-f0-9]{64}$/.test(artifact.digest)
+      && artifact.size_in_bytes > 0 && (!compact || artifact.size_in_bytes <= 262144) && /^sha256:[a-f0-9]{64}$/.test(artifact.digest)
       && artifact.workflow_run?.id === Number(publisher.publisherRunId)
       && artifact.workflow_run.repository_id === repositoryId && artifact.workflow_run.head_sha === publisher.publisherSha,
     'Native vacancy artifact identity or metadata size differs');
@@ -113,7 +112,8 @@ async function main(env) {
     for (const row of receiptNames) {
       const label = row.name.slice('job-canon-vacancy-upload-'.length, -suffix.length);
       requireThat(/^(?:it-(?:zurigo|svizzera|small-[1-4])|en|de|fr)$/.test(label), 'Unapproved vacancy witness group');
-      const job = exactJob(jobs, label, publisher);
+      const name = label.startsWith('it-') ? `Push IT section group (${label.slice(3)})` : `Publish non-IT shard tail (${label})`;
+      const job = exactJob(jobs, name, publisher);
       const uploadRecord = findArtifact(row.name);
       stepUploadTime(job, uploadRecord, 'Upload exact vacancy native upload identity');
       const uploadZip = await inspectZip(uploadRecord);
@@ -138,10 +138,65 @@ async function main(env) {
       }
     }
     const inputs = admitNativeVacancyInputs({ planSha256: env.VACANCY_PLAN_SHA256, planBytes, scopeBytes, publisher, evidence: seenEvidence });
+    const plan = decode(planBytes, 'same-attempt native vacancy plan');
+    const sectionsByLocale = new Map();
+    for (const entry of plan.sections) {
+      const subset = sectionsByLocale.get(entry.locale) ?? [];
+      subset.push(entry);
+      sectionsByLocale.set(entry.locale, subset);
+    }
+    const finalEvidence = [];
+    for (const [locale, sections] of sectionsByLocale) {
+      const jobName = locale === 'it' ? 'Finalize IT section manifests and Pages artifact' : `Publish non-IT shard tail (${locale})`;
+      const job = exactJob(jobs, jobName, publisher);
+      const compact = findArtifact('job-canon-vacancy-final-' + locale + suffix);
+      stepUploadTime(job, compact, 'Upload selected final native vacancy metadata');
+      const zip = await inspectZip(compact);
+      requireThat(zip.members.length === 1 && zip.members[0] === 'projection.json', 'Wrong exact final projection roster');
+      const raw = await zip.member('projection.json');
+      const { projection, nativeManifest } = decode(raw, 'exact final native vacancy projection');
+      const manifestName = 'section-page-manifest-' + locale + '-' + publisher.publisherRunId;
+      requireThat(projection?.kind === 'job-canon-vacancy-final-native-projection-v1' && projection.locale === locale
+        && Object.keys(publisher).every(field => projection[field] === publisher[field])
+        && projection.planSha256 === env.VACANCY_PLAN_SHA256 && projection.scopeSha256 === plan.scopeSha256
+        && projection.finalManifestName === manifestName && sha.test(projection.finalManifestSha256)
+        && Array.isArray(projection.entries) && projection.entries.length === sections.length,
+      'Unadmitted final native vacancy projection');
+      const parentManifest = findArtifact(manifestName, false);
+      const manifestUpload = locale === 'it' ? 'Upload IT section content manifest' : 'Upload non-IT section content manifest';
+      stepUploadTime(job, parentManifest, manifestUpload);
+      requireThat(nativeManifest?.id === String(parentManifest.id) && parentManifest.digest === 'sha256:' + nativeManifest.digest,
+        'Final locale manifest conflicts with native upload output');
+      const selected = new Map(sections.map(section => [section.section, section]));
+      for (const row of projection.entries) {
+        requireThat(selected.get(row.section)?.prefix === row.prefix
+          && Number.isSafeInteger(row.artifactBatch) && row.artifactBatch > 0 && row.artifactBatch <= 6
+          && sha.test(row.finalSectionSha256),
+        'Unselected final native vacancy section or batch');
+        selected.delete(row.section);
+        const original = seenEvidence.find(item => item.sectionLocale === row.section + '-' + locale);
+        const witness = decode(original.witnessRaw, 'same-attempt packed exact vacancy witness');
+        const custody = decode(original.custodyRaw, 'same-attempt Git custody');
+        const key = page => JSON.stringify([page.target, page.member, page.bodySha256]);
+        requireThat(witness.parentManifestSha256 === row.originalManifestSha256 && witness.parentTarSha256 === row.tarSha256
+          && row.sourcePathLayout === custody.receipt.layout && Array.isArray(row.pages)
+          && JSON.stringify(row.pages.map(key).sort()) === JSON.stringify(witness.evidence.map(key).sort()),
+        'Final native vacancy section disagrees with selected Git/TAR evidence');
+        const batchName = `shard-batch-${row.artifactBatch}-dist-${locale}-${publisher.publisherRunId}`;
+        requireThat(row.batchArtifactName === batchName, 'Wrong final native vacancy batch name');
+        const batch = findArtifact(batchName, false);
+        const batchUpload = `Upload shard batch ${row.artifactBatch} dist for post-deploy validation`;
+        stepUploadTime(job, batch, batchUpload);
+        requireThat(row.batchArtifactId === String(batch.id) && batch.digest === 'sha256:' + row.batchArtifactSha256,
+          'Final native batch conflicts with native upload output');
+      }
+      finalEvidence.push({ locale, transportArtifactId: String(compact.id), transportSha256: compact.digest.slice('sha256:'.length),
+        projectionSha256: digest(raw), projectionBase64: raw.toString('base64') });
+    }
     const output = path.join(env.RUNNER_TEMP, 'job-canon-vacancy-native-inputs');
     await mkdir(output, { mode: 0o700, recursive: true });
     await Promise.all([
-      writeFile(path.join(output, 'inputs.json'), JSON.stringify(inputs) + '\n', { mode: 0o600, flag: 'wx' }),
+      writeFile(path.join(output, 'inputs.json'), JSON.stringify({ ...inputs, kind: 'job-canon-vacancy-native-inputs-v2', finalEvidence }) + '\n', { mode: 0o600, flag: 'wx' }),
       writeFile(path.join(output, 'scope.json'), scopeBytes, { mode: 0o600, flag: 'wx' }),
     ]);
   } finally {
