@@ -59,6 +59,7 @@ vi.mock('@/components/calculator/ConsultingCTA', () => ({ ConsultingCTA: () => n
 
 import BlogArticles from '@/components/community/BlogArticles';
 import NavigationContext, { type NavigationContextType } from '@/services/NavigationContext';
+import { stashStaticArticleFallback, __resetStaticArticleFallback } from '@/services/staticArticleFallback';
 
 function translate(key: string): string {
   return fixture.translations[key] ?? key;
@@ -83,10 +84,50 @@ beforeEach(() => {
   });
 });
 
+const entryUrl = window.location.href;
+const entryLang = document.documentElement.lang;
+
 afterEach(() => {
   cleanup();
+  __resetStaticArticleFallback();
+  for (const el of document.querySelectorAll('[data-fixture-static-article]')) el.remove();
+  window.history.replaceState(null, '', entryUrl);
+  document.documentElement.lang = entryLang;
   vi.unstubAllGlobals();
 });
+
+function mountStaticArticleFixture(options: { wrongPath?: boolean; thin?: boolean; wrongLocale?: boolean; wrongCanonical?: boolean; duplicateCanonical?: boolean; missingCanonical?: boolean; hidden?: boolean; replacedOwner?: boolean; emptiedOwner?: boolean } = {}) {
+  const path = `/articoli-frontaliere/${fixture.id}/`;
+  window.history.replaceState(null, '', path);
+  document.documentElement.lang = options.wrongLocale ? 'fr' : 'it';
+  const link = document.createElement('link');
+  link.rel = 'canonical';
+  link.href = options.wrongCanonical ? `/articoli-frontaliere/${fixture.nextId}/` : path;
+  link.dataset.fixtureStaticArticle = 'true';
+  if (!options.missingCanonical) document.head.append(link);
+  const duplicate = options.duplicateCanonical ? link.cloneNode(true) : null;
+  if (duplicate) document.head.append(duplicate);
+  const main = document.createElement('main');
+  main.className = 'seo-static-content';
+  main.hidden = options.hidden ?? false;
+  main.dataset.fixtureStaticArticle = 'true';
+  main.innerHTML = `
+    <article class="ft-blog-article">
+      <h1>Articolo statico pubblicato</h1>
+      <section><p>${options.thin ? '…' : 'Il testo pubblicato resta leggibile con il titolo e la fonte originali. '.repeat(6)}</p></section>
+    </article>`;
+  document.body.append(main);
+  stashStaticArticleFallback(main, options.wrongPath ? `/articoli-frontaliere/${fixture.nextId}/` : path);
+  // Simulate the SPA head writer. It can repair metadata for navigation,
+  // but those changes cannot prove the identity of the original snapshot.
+  link.href = path;
+  document.head.append(link);
+  duplicate?.parentNode?.removeChild(duplicate);
+  document.documentElement.lang = 'it';
+  if (options.replacedOwner) main.replaceWith(main.cloneNode(true));
+  if (options.emptiedOwner) main.querySelector('section')?.replaceChildren('…');
+  return main;
+}
 
 describe('article CTAs after asynchronous body loading', () => {
   it('does not paint the previous article title or body while a new identity is loading', async () => {
@@ -141,6 +182,67 @@ describe('article CTAs after asynchronous body loading', () => {
     expect(getByRole('button', { name: 'Riprova' })).toBeTruthy();
     expect(onArticleReady).toHaveBeenCalledWith('fixture-static-owner');
     expect(container.textContent).not.toContain('Titolo compilato obsoleto');
+  });
+
+  it.each([
+    { status: 'error', reason: 'network', authoritative: true },
+    { status: 'missing' },
+  ])('keeps the owned published body when the authoritative API reports $status', async (result) => {
+    const main = mountStaticArticleFixture();
+    fixture.translations[`blog.article.${fixture.id}.body1`] = 'Corpo compilato obsoleto';
+    fixture.loadBody.mockResolvedValue(result);
+    const onArticleReady = vi.fn();
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const { container, queryByRole } = render(
+      <NavigationContext.Provider value={nav}>
+        <BlogArticles
+          selectedArticle={fixture.id as never}
+          section="frontaliere"
+          articleReadyKey="fixture-static-owner"
+          onArticleReady={onArticleReady}
+          deferUntilArticleReady
+        />
+      </NavigationContext.Provider>,
+    );
+
+    await act(async () => { await Promise.resolve(); });
+    expect(fixture.loadBody).toHaveBeenCalled();
+    expect(main.isConnected).toBe(true);
+    expect(main.textContent).toContain('Il testo pubblicato resta leggibile');
+    expect(onArticleReady).not.toHaveBeenCalled();
+    expect(queryByRole('alert')).toBeNull();
+    expect(container.textContent).not.toContain('Corpo compilato obsoleto');
+  });
+
+  it.each([
+    { wrongPath: true },
+    { wrongCanonical: true },
+    { duplicateCanonical: true },
+    { missingCanonical: true },
+    { wrongLocale: true },
+    { thin: true },
+    { hidden: true },
+    { replacedOwner: true },
+    { emptiedOwner: true },
+  ])('keeps the retry alert when the static HTML lacks article proof: %j', async (options) => {
+    mountStaticArticleFixture(options);
+    fixture.loadBody.mockResolvedValue({ status: 'missing' });
+    const onArticleReady = vi.fn();
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const view = render(
+      <NavigationContext.Provider value={nav}>
+        <BlogArticles
+          selectedArticle={fixture.id as never}
+          section="frontaliere"
+          articleReadyKey="fixture-static-owner"
+          onArticleReady={onArticleReady}
+          deferUntilArticleReady
+        />
+      </NavigationContext.Provider>,
+    );
+    expect((await view.findByRole('alert')).textContent).toContain('Il testo di questo articolo non è disponibile');
+    expect(view.getByRole('button', { name: 'Riprova' })).toBeTruthy();
+    expect(onArticleReady).toHaveBeenCalledWith('fixture-static-owner');
   });
 
   it('does not release a deferred static snapshot while the article body is loading', async () => {
