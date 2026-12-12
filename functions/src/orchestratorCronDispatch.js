@@ -34,6 +34,8 @@
  * helpers and dispatch function remain exported through this adapter.
  */
 
+import { createSharedCrawlerFence, controlPath } from './crawlerAuthorityFence.js';
+import { normalizeOrchestratorSlot } from './lib/orchestratorSlot.js';
 import {
   CLAIM_COLLECTION as SHARED_CLAIM_COLLECTION,
   CLAIM_LEASE_MS as SHARED_CLAIM_LEASE_MS,
@@ -83,3 +85,29 @@ export async function dispatchOrchestrator(options = {}) {
 }
 
 export { createFirestoreClaimStore };
+
+
+const cloudEndpoint = 'https://api.github.com/repos/valerielinc-ops/frontaliere-si-o-no/actions/workflows/orchestrate-crawlers.yml/dispatches';
+
+/** The scheduled entrypoint keeps the legacy lane until the shared fence is explicitly provisioned. */
+export async function dispatchScheduledOrchestrator({
+  scheduledAt, mode, configuration, getDb,
+  createClaims = createFirestoreClaimStore, dispatch = dispatchOrchestrator, post = fetch, now = Date.now,
+}) {
+  if (mode === undefined || mode === '' || mode === 'legacy') {
+    const claimStore = await createClaims({
+      blockedByAuthority: async (tx, db) => (await tx.get(db.collection(CLAIM_COLLECTION).doc(controlPath))).exists,
+    });
+    return dispatch({ scheduledAt, claimStore, now });
+  }
+  if (mode !== 'shared-fence') throw new Error('Invalid crawler authority mode');
+  const { corpusCodeCommit, siteCodeCommit, windowMs } = configuration ?? {};
+  if (!Number.isSafeInteger(windowMs) || windowMs <= 0 || windowMs > 86_400_000
+      || typeof corpusCodeCommit !== 'string' || !/^[a-f0-9]{40}$/.test(corpusCodeCommit)
+      || typeof siteCodeCommit !== 'string' || !/^[a-f0-9]{40}$/.test(siteCodeCommit)) {
+    throw new Error('Invalid crawler fence configuration');
+  }
+  const expiry = +normalizeOrchestratorSlot(scheduledAt) + windowMs;
+  const fence = createSharedCrawlerFence({ db: getDb(), source: { corpusCodeCommit, siteCodeCommit }, now });
+  return dispatch({ scheduledAt, now, ...fence.cloudTransport(expiry, post, cloudEndpoint) });
+}
