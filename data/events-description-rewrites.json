@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-12T01:00:11.340Z",
+  "generatedAt": "2026-12-12T02:09:29.707Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -34390,6 +34390,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T21:19:37.050Z"
     },
+    "guidle:A6XGs5K::0897443346acc19a2ea3b6b9a81bcfe412e5d55f965161a2952e1a328c1f1a9a": {
+      "id": "guidle:A6XGs5K",
+      "sourceDescriptionHash": "0897443346acc19a2ea3b6b9a81bcfe412e5d55f965161a2952e1a328c1f1a9a",
+      "description": "L’incontro propone karaoke e un quiz come attività centrali. Si svolge al Captain Cook.",
+      "descriptionByLocale": {
+        "it": "L’incontro propone karaoke e un quiz come attività centrali. Si svolge al Captain Cook.",
+        "en": "The event brings together karaoke and quiz activities. It takes place at Captain Cook.",
+        "de": "Bei der Veranstaltung gehören Karaoke und ein Quiz zum Programm. Sie findet im Captain Cook statt.",
+        "fr": "La soirée associe des séquences de karaoké à un quiz. Elle a lieu au Captain Cook."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:37:03.045Z"
+    },
     "guidle:A6XGs5K::c418d786666e8c197cb868238ae80474ef9422b26d7fb05d0812980d9af31f9d": {
       "id": "guidle:A6XGs5K",
       "sourceDescriptionHash": "c418d786666e8c197cb868238ae80474ef9422b26d7fb05d0812980d9af31f9d",
@@ -35467,6 +35481,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T09:20:17.894Z"
+    },
+    "guidle:A84sQHd::a871b6b7c3e9d46e9f4974789da965a5a29f98bf896e7b28f0910a3513c4b88b": {
+      "id": "guidle:A84sQHd",
+      "sourceDescriptionHash": "a871b6b7c3e9d46e9f4974789da965a5a29f98bf896e7b28f0910a3513c4b88b",
+      "description": "Al mudac è proposta una visita guidata dedicata alle mostre temporanee. Il percorso offre spunti di lettura e informazioni per approfondirne i contenuti.",
+      "descriptionByLocale": {
+        "it": "Al mudac è proposta una visita guidata dedicata alle mostre temporanee. Il percorso offre spunti di lettura e informazioni per approfondirne i contenuti.",
+        "en": "At mudac, a guided museum visit focuses on temporary exhibitions. The tour offers interpretive perspectives and information about their themes.",
+        "de": "Im mudac findet eine kommentierte Führung durch temporäre Ausstellungen statt. Sie vermittelt Deutungsansätze und zusätzliche Informationen zu deren Themen.",
+        "fr": "Au mudac, une visite guidée est consacrée aux expositions temporaires. Elle propose des repères d’interprétation et des informations sur leurs thèmes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:43:17.601Z"
     },
     "guidle:A85snnr::ed1fdf14d812b29d46aab0afe2f1dcebb5295e9d1fe06703399bc56dd252b2a0": {
       "id": "guidle:A85snnr",
@@ -43126,6 +43154,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-22T16:19:54.359Z"
     },
+    "guidle:ACjePne::c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166": {
+      "id": "guidle:ACjePne",
+      "sourceDescriptionHash": "c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166",
+      "description": "Al Château de Prangins, una visita guidata presenta le esposizioni temporanee dedicate a Swiss Press e World Press Photo 26. Il percorso affronta la fotografia di stampa con il supporto di una figura di mediazione culturale.",
+      "descriptionByLocale": {
+        "it": "Al Château de Prangins, una visita guidata presenta le esposizioni temporanee dedicate a Swiss Press e World Press Photo 26. Il percorso affronta la fotografia di stampa con il supporto di una figura di mediazione culturale.",
+        "en": "At Château de Prangins, a guided visit presents the temporary exhibitions connected with Swiss Press and World Press Photo 26. It explores press photography with support from a cultural mediator.",
+        "de": "Eine Führung im Château de Prangins stellt die temporären Ausstellungen zu Swiss Press sowie World Press Photo 26 vor. Im Mittelpunkt steht die Pressefotografie, begleitet von kultureller Vermittlung.",
+        "fr": "Au Château de Prangins, une visite guidée présente les expositions temporaires liées à Swiss Press et à World Press Photo 26. Elle aborde la photographie de presse avec une médiation culturelle."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:41:47.576Z"
+    },
     "guidle:ACJfVpw::cbb0754d69937bdd3bffe7ff92d52b11c7d7bda58f3078af9ea9eddaf178fbe5": {
       "id": "guidle:ACJfVpw",
       "sourceDescriptionHash": "cbb0754d69937bdd3bffe7ff92d52b11c7d7bda58f3078af9ea9eddaf178fbe5",
@@ -50322,6 +50364,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T08:28:03.733Z"
     },
+    "guidle:AfJa9Gx::9356210a6abd0d80b14bea15e8e86f2523b37d377b0dd83c5a45c60856169814": {
+      "id": "guidle:AfJa9Gx",
+      "sourceDescriptionHash": "9356210a6abd0d80b14bea15e8e86f2523b37d377b0dd83c5a45c60856169814",
+      "description": "A Lugano, RANDOM è associato alla categoria degli altri eventi. Le informazioni collegate presentano un calendario con appuntamenti soprattutto musicali e un incontro di discussione.",
+      "descriptionByLocale": {
+        "it": "A Lugano, RANDOM è associato alla categoria degli altri eventi. Le informazioni collegate presentano un calendario con appuntamenti soprattutto musicali e un incontro di discussione.",
+        "en": "In Lugano, RANDOM is listed under the other-events category. The associated calendar covers mostly music events, as well as a discussion-based event.",
+        "de": "RANDOM ist in Lugano der Kategorie sonstige Veranstaltungen zugeordnet. Der zugehörige Veranstaltungskalender enthält vor allem Musiktermine und außerdem einen Gesprächsbeitrag.",
+        "fr": "À Lugano, RANDOM relève de la catégorie des autres événements. Le calendrier associé présente surtout des rendez-vous musicaux, ainsi qu’une activité de discussion."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:43:06.234Z"
+    },
     "guidle:AFJDVTW::fe9f67249de15193054d95ae24a773f3f0b1b875978113b357621e1163f6ae5c": {
       "id": "guidle:AFJDVTW",
       "sourceDescriptionHash": "fe9f67249de15193054d95ae24a773f3f0b1b875978113b357621e1163f6ae5c",
@@ -52113,6 +52169,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:24:24.167Z"
+    },
+    "guidle:AGfmYQW::6b2863b814d4859a5f39e97ba1e80c28c5170e0fe809b5f0abaee269974ababb": {
+      "id": "guidle:AGfmYQW",
+      "sourceDescriptionHash": "6b2863b814d4859a5f39e97ba1e80c28c5170e0fe809b5f0abaee269974ababb",
+      "description": "La visita guidata si svolge al Museum für Gestaltung Zürich, Toni-Areal. L’esposizione esplora luce, colore e materialità.",
+      "descriptionByLocale": {
+        "it": "La visita guidata si svolge al Museum für Gestaltung Zürich, Toni-Areal. L’esposizione esplora luce, colore e materialità.",
+        "en": "The guided tour takes place at Museum für Gestaltung Zürich, Toni-Areal. The exhibition explores light, color, and materiality.",
+        "de": "Die Führung findet im Museum für Gestaltung Zürich, Toni-Areal, statt. In der Ausstellung stehen Licht, Farbe und Materialität im Mittelpunkt.",
+        "fr": "La visite guidée a lieu au Museum für Gestaltung Zürich, Toni-Areal. L’exposition explore la lumière, la couleur et la matérialité."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:37:31.215Z"
     },
     "guidle:AggaLCq::887e71036cbd46f351ce7c798b454836af79825edaa92f32d4591e4751dbd04e": {
       "id": "guidle:AggaLCq",
@@ -60948,6 +61018,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-23T13:29:20.644Z"
     },
+    "guidle:AKT9ViJ::0b8b4319e4d6c9fa175e01a05398160e6015fd4d3e00f94453bb90b17b370fbe": {
+      "id": "guidle:AKT9ViJ",
+      "sourceDescriptionHash": "0b8b4319e4d6c9fa175e01a05398160e6015fd4d3e00f94453bb90b17b370fbe",
+      "description": "Il centro parrocchiale St. Gabriel di Schwerzenbach ospita un appuntamento dedicato alla cucina. Persone del comune preparano ogni mese pasti per altri residenti.",
+      "descriptionByLocale": {
+        "it": "Il centro parrocchiale St. Gabriel di Schwerzenbach ospita un appuntamento dedicato alla cucina. Persone del comune preparano ogni mese pasti per altri residenti.",
+        "en": "The St. Gabriel parish centre in Schwerzenbach hosts a gathering focused on cooking. Residents of the municipality prepare meals each month for other local people.",
+        "de": "Im römisch-katholischen Pfarreizentrum St. Gabriel in Schwerzenbach steht das Kochen im Mittelpunkt eines Anlasses. Menschen aus der Gemeinde bereiten monatlich Mahlzeiten für andere Ortsansässige zu.",
+        "fr": "Le centre paroissial catholique romain St. Gabriel de Schwerzenbach accueille un rendez-vous consacré à la cuisine. Des habitants de la commune préparent chaque mois des repas pour d’autres personnes du village."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:29:05.934Z"
+    },
     "guidle:AkTAkGb::83793510748f670dc3b036212006d5f971c1fdf2373dd28bace5803479b9ffbe": {
       "id": "guidle:AkTAkGb",
       "sourceDescriptionHash": "83793510748f670dc3b036212006d5f971c1fdf2373dd28bace5803479b9ffbe",
@@ -63719,6 +63803,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T21:24:59.165Z"
+    },
+    "guidle:AmNdxCc::9524c1314f3f5127f4f851432d95fadd362434528c8eeba74dd98742ac84291d": {
+      "id": "guidle:AmNdxCc",
+      "sourceDescriptionHash": "9524c1314f3f5127f4f851432d95fadd362434528c8eeba74dd98742ac84291d",
+      "description": "Al Schulhaus Sali di Lucerna, questo programma ricorrente propone attività per bambini francofoni. Le sessioni comprendono lavori creativi, canzoni, giochi e letture.",
+      "descriptionByLocale": {
+        "it": "Al Schulhaus Sali di Lucerna, questo programma ricorrente propone attività per bambini francofoni. Le sessioni comprendono lavori creativi, canzoni, giochi e letture.",
+        "en": "This recurring programme at Schulhaus Sali in Lucerne offers activities for French-speaking children. Sessions include creative projects, songs, games and reading.",
+        "de": "Die wiederkehrende Reihe im Schulhaus Sali in Luzern richtet sich an französischsprachige Kinder. Zum Programm gehören kreatives Gestalten, Lieder, Spiele und Lesungen.",
+        "fr": "Cette série récurrente au Schulhaus Sali à Lucerne propose des activités aux enfants francophones. Les séances réunissent des travaux créatifs, des chansons, des jeux et des lectures."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:33:53.563Z"
     },
     "guidle:AmNeiEA::1a581f777d125fd7c7075d6b4ab7120d8dc8aa4c38f0b2b3c71bb09be71db884": {
       "id": "guidle:AmNeiEA",
@@ -67317,6 +67415,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-20T15:17:17.353Z"
+    },
+    "guidle:AP8XkPM::8ed1268aae8ca61d37faede425321d95e6721f63841bf68a3fbf8462616848a2": {
+      "id": "guidle:AP8XkPM",
+      "sourceDescriptionHash": "8ed1268aae8ca61d37faede425321d95e6721f63841bf68a3fbf8462616848a2",
+      "description": "Al Schulmuseum Friedrichshafen, una visita guidata in costume ripercorre le tradizioni natalizie del passato. Una guida interpreta una maestra di un’altra epoca e racconta come si celebrava il Natale.",
+      "descriptionByLocale": {
+        "it": "Al Schulmuseum Friedrichshafen, una visita guidata in costume ripercorre le tradizioni natalizie del passato. Una guida interpreta una maestra di un’altra epoca e racconta come si celebrava il Natale.",
+        "en": "At Schulmuseum Friedrichshafen, a costumed museum tour explores Christmas customs of the past. A guide portrays a teacher from an earlier era while describing how the holiday was celebrated.",
+        "de": "Im Schulmuseum Friedrichshafen widmet sich eine kostümierte Führung früheren Weihnachtsbräuchen. Eine Museumsführerin tritt als Lehrerin aus vergangener Zeit auf und erläutert, wie das Fest damals begangen wurde.",
+        "fr": "Au Schulmuseum Friedrichshafen, une visite costumée évoque les traditions de Noël d’autrefois. La guide incarne une enseignante d’une époque passée et explique comment la fête était célébrée."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:41:25.101Z"
     },
     "guidle:Ap8ZUy9::2fbb5686d303090d9f57d591aa16140580f026527cb4135184af2cc48c4c2447": {
       "id": "guidle:Ap8ZUy9",
@@ -89018,6 +89130,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T14:15:41.088Z"
     },
+    "guidle:AZ9rqKa::4657704a637d7208faf5d6633db4002edc5d435f395c466710511232918a2439": {
+      "id": "guidle:AZ9rqKa",
+      "sourceDescriptionHash": "4657704a637d7208faf5d6633db4002edc5d435f395c466710511232918a2439",
+      "description": "Il Bernapark Museum - Kunstraum Thomas Demarmels di Stettlen ospita una mostra collettiva con Gabriela Feldmann, Brigitte Hunziker ed Eugen Perez. La rassegna accosta fotografia e scultura.",
+      "descriptionByLocale": {
+        "it": "Il Bernapark Museum - Kunstraum Thomas Demarmels di Stettlen ospita una mostra collettiva con Gabriela Feldmann, Brigitte Hunziker ed Eugen Perez. La rassegna accosta fotografia e scultura.",
+        "en": "The Bernapark Museum - Kunstraum Thomas Demarmels in Stettlen presents a group exhibition featuring Gabriela Feldmann, Brigitte Hunziker, and Eugen Perez. It brings photography and sculpture together.",
+        "de": "Im Bernapark Museum - Kunstraum Thomas Demarmels in Stettlen findet eine Gruppenausstellung mit Gabriela Feldmann, Brigitte Hunziker und Eugen Perez statt. Die Schau bringt Fotografie und Skulptur zusammen.",
+        "fr": "Les artistes Gabriela Feldmann, Brigitte Hunziker et Eugen Perez sont réunis dans une exposition collective au Bernapark Museum - Kunstraum Thomas Demarmels, à Stettlen. La présentation associe la photographie à la sculpture."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:50:19.784Z"
+    },
     "guidle:AZ9rqKa::ca92add078f19e617485b798023b0c87cd723a7182ba37fb3ff969bfbd757168": {
       "id": "guidle:AZ9rqKa",
       "sourceDescriptionHash": "ca92add078f19e617485b798023b0c87cd723a7182ba37fb3ff969bfbd757168",
@@ -91075,6 +91201,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T07:16:29.289Z"
+    },
+    "lu-stadt-agenda:7694134::a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6": {
+      "id": "lu-stadt-agenda:7694134",
+      "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
+      "description": "L’incontro a Ebikon propone esercizi di Qi Gong in gruppo, con movimenti lenti e fluidi per allenare stabilità, equilibrio, coordinazione e concentrazione. È aperto alle persone interessate e non richiede particolari capacità sportive; servono scarpe comode e abiti adatti alle condizioni meteo.",
+      "descriptionByLocale": {
+        "it": "L’incontro a Ebikon propone esercizi di Qi Gong in gruppo, con movimenti lenti e fluidi per allenare stabilità, equilibrio, coordinazione e concentrazione. È aperto alle persone interessate e non richiede particolari capacità sportive; servono scarpe comode e abiti adatti alle condizioni meteo.",
+        "en": "The session in Ebikon features group Qi Gong exercises with slow, fluid movements to practise steadiness, balance, coordination and concentration. It is open to interested participants and requires no particular athletic ability; comfortable shoes and weather-appropriate clothing are needed.",
+        "de": "Bei dem Angebot in Ebikon werden langsame, fließende Qi-Gong-Bewegungen in der Gruppe ausgeführt, die Standfestigkeit, Gleichgewicht, Koordination und Konzentration fördern. Es ist für Interessierte ohne besondere sportliche Voraussetzungen geeignet; bequeme Schuhe und wettergerechte Kleidung sind erforderlich.",
+        "fr": "La séance à Ebikon propose des exercices de Qi Gong en groupe, avec des mouvements lents et souples qui travaillent la stabilité, l’équilibre, la coordination et la concentration. Elle est ouverte aux personnes intéressées sans aptitude sportive particulière ; des chaussures confortables et des vêtements adaptés à la météo sont nécessaires."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:52:28.894Z"
     },
     "lu-stadt-agenda:7694293::efca251af211407c73e0e88da6d745f986c0a36f72f7b6b385566b692983b299": {
       "id": "lu-stadt-agenda:7694293",
@@ -153291,6 +153431,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T10:16:02.347Z"
+    },
+    "myswitzerland:899379ab172c4e6aacc767879727c59a::40af6646118cd25e4c0cbc38f045d7f62f418a09ae05e0061519f73d3ede78cf": {
+      "id": "myswitzerland:899379ab172c4e6aacc767879727c59a",
+      "sourceDescriptionHash": "40af6646118cd25e4c0cbc38f045d7f62f418a09ae05e0061519f73d3ede78cf",
+      "description": "A Stoos si svolge un evento dedicato alle stelle, ai pianeti e all’universo. L’iniziativa è pensata come un’attività per le famiglie.",
+      "descriptionByLocale": {
+        "it": "A Stoos si svolge un evento dedicato alle stelle, ai pianeti e all’universo. L’iniziativa è pensata come un’attività per le famiglie.",
+        "en": "An event in Stoos focuses on stars, planets and the universe. It is presented as a family-oriented activity.",
+        "de": "In Stoos dreht sich eine Veranstaltung um Sterne, Planeten und das Weltall. Sie ist als Aktivität für Familien angelegt.",
+        "fr": "À Stoos, une manifestation porte sur les étoiles, les planètes et l’univers. Elle est conçue comme une activité destinée aux familles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T02:00:06.584Z"
     },
     "myswitzerland:8999a81c5a784a31a8b60d20d6912c06::259a4689578aa33370a7d79531344353a5c5c19a60d234cf0cae20f0a332e9d2": {
       "id": "myswitzerland:8999a81c5a784a31a8b60d20d6912c06",
@@ -226750,6 +226904,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T03:45:30.861Z"
     },
+    "tio-agenda:65312::09bcc4c917ded64220fd6b5fd63b224e36426f9c56ae9dce95450c320f6d1761": {
+      "id": "tio-agenda:65312",
+      "sourceDescriptionHash": "09bcc4c917ded64220fd6b5fd63b224e36426f9c56ae9dce95450c320f6d1761",
+      "description": "Il programma comprende brani per orchestra e una rapsodia per pianoforte e orchestra. L’appuntamento si tiene nella Sala Teatro del Lac, a Lugano.",
+      "descriptionByLocale": {
+        "it": "Il programma comprende brani per orchestra e una rapsodia per pianoforte e orchestra. L’appuntamento si tiene nella Sala Teatro del Lac, a Lugano.",
+        "en": "The programme includes orchestral pieces and a rhapsody for piano and orchestra. The concert takes place in the Sala Teatro at Lac in Lugano.",
+        "de": "Das Programm umfasst Orchesterstücke sowie eine Rhapsodie für Klavier und Orchester. Das Konzert findet im Sala Teatro des Lac in Lugano statt.",
+        "fr": "Le programme comprend des pièces pour orchestre ainsi qu’une rhapsodie pour piano et orchestre. Le concert a lieu dans la Sala Teatro de Lac, à Lugano."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:55:00.502Z"
+    },
     "tio-agenda:65313::dc82db72679e8943e87ab8625534aacd8b2d64cb794390787547f238a40ab8bb": {
       "id": "tio-agenda:65313",
       "sourceDescriptionHash": "dc82db72679e8943e87ab8625534aacd8b2d64cb794390787547f238a40ab8bb",
@@ -227548,6 +227716,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-12T00:33:10.381Z"
     },
+    "tio-agenda:65390::2ef0ae6739029e9116bed3ac7b5e62a88bf18bf9f9d321632f684b6ab02ea0c9": {
+      "id": "tio-agenda:65390",
+      "sourceDescriptionHash": "2ef0ae6739029e9116bed3ac7b5e62a88bf18bf9f9d321632f684b6ab02ea0c9",
+      "description": "Al Temus club di Agno si svolge una serata musicale rivolta a un pubblico dai 30 anni in su. La selezione accosta successi di ieri e di oggi, con René La Bulgara tra i protagonisti.",
+      "descriptionByLocale": {
+        "it": "Al Temus club di Agno si svolge una serata musicale rivolta a un pubblico dai 30 anni in su. La selezione accosta successi di ieri e di oggi, con René La Bulgara tra i protagonisti.",
+        "en": "Temus club in Agno hosts a music night aimed at guests over 30. Its selection combines earlier hits with current successes, with René La Bulgara featured.",
+        "de": "Im Temus club in Agno findet ein Musikabend für Gäste über 30 statt. Die Auswahl verbindet Hits aus früheren Jahren mit aktuellen Erfolgen und umfasst einen Auftritt von René La Bulgara.",
+        "fr": "Le Temus club d’Agno accueille une soirée musicale destinée aux personnes de plus de 30 ans. La sélection associe des succès d’hier et d’aujourd’hui, avec René La Bulgara au programme."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T01:43:37.747Z"
+    },
     "tio-agenda:65392::6ac7b2c0daaad6153045124a922fdadbfb14c9adaf4558a230d2ab399bdea3b4": {
       "id": "tio-agenda:65392",
       "sourceDescriptionHash": "6ac7b2c0daaad6153045124a922fdadbfb14c9adaf4558a230d2ab399bdea3b4",
@@ -227623,7 +227805,7 @@
       "sourceDescriptionHash": "69c226b74af60752c10eeea77628d465969ebdacdbca50e7b341a044a2586b68",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:21:15.963Z",
+      "lastAttemptAt": "2026-12-12T01:28:28.106Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227812,7 +227994,7 @@
       "sourceDescriptionHash": "478aeff4347fda4731b3e59f858170abc34f1c9b3f80d4e7a4b46f4f777bb123",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:27:58.421Z",
+      "lastAttemptAt": "2026-12-12T01:37:39.598Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228640,7 +228822,7 @@
       "sourceDescriptionHash": "b19aa9e867649700eebf7c801021d9429acc2f365d1991177ffd345a0a9d34d7",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:26:27.227Z",
+      "lastAttemptAt": "2026-12-12T01:34:03.783Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228676,7 +228858,7 @@
       "sourceDescriptionHash": "392b6b36baefa3130ae92b2e05ac532e0f155d06e94aec02760a92e281186db6",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:21:47.482Z",
+      "lastAttemptAt": "2026-12-12T01:28:44.124Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228713,15 +228895,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-13T16:43:18.898Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A6XGs5K::0897443346acc19a2ea3b6b9a81bcfe412e5d55f965161a2952e1a328c1f1a9a": {
-      "id": "guidle:A6XGs5K",
-      "sourceDescriptionHash": "0897443346acc19a2ea3b6b9a81bcfe412e5d55f965161a2952e1a328c1f1a9a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:29:36.292Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228785,15 +228958,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-09T01:27:08.877Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A84sQHd::a871b6b7c3e9d46e9f4974789da965a5a29f98bf896e7b28f0910a3513c4b88b": {
-      "id": "guidle:A84sQHd",
-      "sourceDescriptionHash": "a871b6b7c3e9d46e9f4974789da965a5a29f98bf896e7b28f0910a3513c4b88b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:35:11.870Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228892,7 +229056,7 @@
       "sourceDescriptionHash": "ee797d1997870b2223520e372daf4bb33b280959a2e7a7f1bca41570dd8c47cb",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:53:55.796Z",
+      "lastAttemptAt": "2026-12-12T02:03:12.348Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228919,7 +229083,7 @@
       "sourceDescriptionHash": "29202261a4d3fdcffba5cf58e6fc067d823cf9ad51089a3152063511ce44d596",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:49:24.370Z",
+      "lastAttemptAt": "2026-12-12T01:59:03.032Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229121,15 +229285,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ACjePne::c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166": {
-      "id": "guidle:ACjePne",
-      "sourceDescriptionHash": "c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:33:43.212Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AcktdPh::282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689": {
       "id": "guidle:AcktdPh",
       "sourceDescriptionHash": "282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689",
@@ -229232,9 +229387,9 @@
     "guidle:ADMUwXQ::fbcaff656e8167aca8e62981753f3002ae9eb934686d36b6c9867779b95a2c8b": {
       "id": "guidle:ADMUwXQ",
       "sourceDescriptionHash": "fbcaff656e8167aca8e62981753f3002ae9eb934686d36b6c9867779b95a2c8b",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:25:40.757Z",
+      "lastAttemptAt": "2026-12-12T01:33:02.064Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229445,15 +229600,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AfJa9Gx::9356210a6abd0d80b14bea15e8e86f2523b37d377b0dd83c5a45c60856169814": {
-      "id": "guidle:AfJa9Gx",
-      "sourceDescriptionHash": "9356210a6abd0d80b14bea15e8e86f2523b37d377b0dd83c5a45c60856169814",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:34:14.093Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AFjgF6a::ed1763a762af4de75e7fc11232625a7e59b0c4ee91bce60f439ae115dc75ec27": {
       "id": "guidle:AFjgF6a",
       "sourceDescriptionHash": "ed1763a762af4de75e7fc11232625a7e59b0c4ee91bce60f439ae115dc75ec27",
@@ -229544,15 +229690,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AGfmYQW::6b2863b814d4859a5f39e97ba1e80c28c5170e0fe809b5f0abaee269974ababb": {
-      "id": "guidle:AGfmYQW",
-      "sourceDescriptionHash": "6b2863b814d4859a5f39e97ba1e80c28c5170e0fe809b5f0abaee269974ababb",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:29:34.040Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AggxPNp::2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869": {
       "id": "guidle:AggxPNp",
       "sourceDescriptionHash": "2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869",
@@ -229630,7 +229767,7 @@
       "sourceDescriptionHash": "ded252584a3ed8982da10e64a105ed30bc244f24686ca5ca3d88d42a8e8b5ad6",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:26:21.646Z",
+      "lastAttemptAt": "2026-12-12T01:33:54.543Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229684,7 +229821,7 @@
       "sourceDescriptionHash": "956ecc5ae34556ae5183503d631a0658422a74d139586949da194618ba575acf",
       "code": "new-date-or-price",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:25:23.691Z",
+      "lastAttemptAt": "2026-12-12T01:33:09.861Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229756,7 +229893,7 @@
       "sourceDescriptionHash": "81ec3d207f2c732dcec69c0a456f85454c470559978be26f4681d73ecba77783",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:42:50.639Z",
+      "lastAttemptAt": "2026-12-12T01:52:31.869Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229985,15 +230122,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AKT9ViJ::0b8b4319e4d6c9fa175e01a05398160e6015fd4d3e00f94453bb90b17b370fbe": {
-      "id": "guidle:AKT9ViJ",
-      "sourceDescriptionHash": "0b8b4319e4d6c9fa175e01a05398160e6015fd4d3e00f94453bb90b17b370fbe",
-      "code": "sentence-count",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:22:11.670Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Akta3jB::a79ac6f53a49ce52127bb22d34f5a9465f0cc22dcc9acf720cbd9bec2fb39c73": {
       "id": "guidle:Akta3jB",
       "sourceDescriptionHash": "a79ac6f53a49ce52127bb22d34f5a9465f0cc22dcc9acf720cbd9bec2fb39c73",
@@ -230207,15 +230335,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T13:07:25.938Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AmNdxCc::9524c1314f3f5127f4f851432d95fadd362434528c8eeba74dd98742ac84291d": {
-      "id": "guidle:AmNdxCc",
-      "sourceDescriptionHash": "9524c1314f3f5127f4f851432d95fadd362434528c8eeba74dd98742ac84291d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:24:55.874Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230435,15 +230554,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AP8XkPM::8ed1268aae8ca61d37faede425321d95e6721f63841bf68a3fbf8462616848a2": {
-      "id": "guidle:AP8XkPM",
-      "sourceDescriptionHash": "8ed1268aae8ca61d37faede425321d95e6721f63841bf68a3fbf8462616848a2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:32:02.025Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:APa3Vde::a00b41e03c947eb1be6d947c18ccc1f14d3b2004bc4c649b88d1a52ac861abfb": {
       "id": "guidle:APa3Vde",
       "sourceDescriptionHash": "a00b41e03c947eb1be6d947c18ccc1f14d3b2004bc4c649b88d1a52ac861abfb",
@@ -230564,9 +230674,9 @@
     "guidle:AqA8ptY::0f9241c74cb9acc1cada741c848ac125a3452adb3e286d47c6aa3b04637a9e67": {
       "id": "guidle:AqA8ptY",
       "sourceDescriptionHash": "0f9241c74cb9acc1cada741c848ac125a3452adb3e286d47c6aa3b04637a9e67",
-      "code": "new-number",
+      "code": "source-ngram-8",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:30:31.027Z",
+      "lastAttemptAt": "2026-12-12T01:38:30.111Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230629,7 +230739,7 @@
       "sourceDescriptionHash": "838226a801f9a6b94a206c1a2a3c658ddc779eb9a0f7bd4bf73d4d18f52797c4",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:22:57.091Z",
+      "lastAttemptAt": "2026-12-12T01:29:46.522Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230728,7 +230838,7 @@
       "sourceDescriptionHash": "e117b436fa84db63085d3993e796eb9c0cabf4d6cf9f2d31c93a98f5bb6dcd97",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:41:54.785Z",
+      "lastAttemptAt": "2026-12-12T01:51:33.283Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230834,9 +230944,9 @@
     "guidle:AsdSN24::a6a08f6f4cb23e2fe61a28f60717247a54c92f142299d42ab9c55854b74e2e94": {
       "id": "guidle:AsdSN24",
       "sourceDescriptionHash": "a6a08f6f4cb23e2fe61a28f60717247a54c92f142299d42ab9c55854b74e2e94",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:24:08.346Z",
+      "lastAttemptAt": "2026-12-12T01:35:09.847Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230852,9 +230962,9 @@
     "guidle:AsHgN5U::91908fd68688584c93cdf810b478f4047d9d656f8de17ee3e10b2c438ce18588": {
       "id": "guidle:AsHgN5U",
       "sourceDescriptionHash": "91908fd68688584c93cdf810b478f4047d9d656f8de17ee3e10b2c438ce18588",
-      "code": "new-name",
+      "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:34:31.178Z",
+      "lastAttemptAt": "2026-12-12T01:42:28.904Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231061,7 +231171,7 @@
       "sourceDescriptionHash": "7f9c4b34dd3c85f1a8621ffdb20dfc1b09bf028dd640d039b823fa311ceb2798",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:24:07.124Z",
+      "lastAttemptAt": "2026-12-12T01:31:58.978Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231295,7 +231405,7 @@
       "sourceDescriptionHash": "6db82d8e5a6720665860b5efb81dbe526ffdd4612be526e752b7c4051167c349",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:30:27.196Z",
+      "lastAttemptAt": "2026-12-12T01:37:49.273Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231349,7 +231459,7 @@
       "sourceDescriptionHash": "a85aaee4d6b2c58bc8d720bff293b6f9f0aca311f6c7f1082b3e619cd4b04513",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:37:34.365Z",
+      "lastAttemptAt": "2026-12-12T01:46:13.392Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231394,7 +231504,7 @@
       "sourceDescriptionHash": "332f0182adddf0216696c9c92bd740b7083f85c2bcf652ff18f6badc530d4eac",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:31:17.443Z",
+      "lastAttemptAt": "2026-12-12T01:38:36.450Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231466,7 +231576,7 @@
       "sourceDescriptionHash": "f71c3395377ec2aac99b48d0b2ca52e3bb1d45d5e8a4f266481c91244684c51a",
       "code": "new-date-or-price",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:33:54.497Z",
+      "lastAttemptAt": "2026-12-12T01:41:43.329Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231785,15 +231895,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AZ9rqKa::4657704a637d7208faf5d6633db4002edc5d435f395c466710511232918a2439": {
-      "id": "guidle:AZ9rqKa",
-      "sourceDescriptionHash": "4657704a637d7208faf5d6633db4002edc5d435f395c466710511232918a2439",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:40:54.541Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AZBxHB4::3bab54c718696da83183cd75d18bea35a6bda8a60599b29fa8e134f86c3aa8d8": {
       "id": "guidle:AZBxHB4",
       "sourceDescriptionHash": "3bab54c718696da83183cd75d18bea35a6bda8a60599b29fa8e134f86c3aa8d8",
@@ -231863,15 +231964,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T18:19:26.397Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "lu-stadt-agenda:7694134::a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6": {
-      "id": "lu-stadt-agenda:7694134",
-      "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:43:14.161Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234076,7 +234168,7 @@
       "sourceDescriptionHash": "0fedfe28c8b98a3c2828af4ede1dd263cafe5d9156910da1b8f138d56cd8c91b",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:41:29.516Z",
+      "lastAttemptAt": "2026-12-12T01:46:27.304Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234095,15 +234187,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T18:23:47.669Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:899379ab172c4e6aacc767879727c59a::40af6646118cd25e4c0cbc38f045d7f62f418a09ae05e0061519f73d3ede78cf": {
-      "id": "myswitzerland:899379ab172c4e6aacc767879727c59a",
-      "sourceDescriptionHash": "40af6646118cd25e4c0cbc38f045d7f62f418a09ae05e0061519f73d3ede78cf",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:50:41.591Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236765,9 +236848,9 @@
     "tio-agenda:64220::290c10f92ac16e69041d1606f6b87a17ddca58860e5b574656fa06019e132098": {
       "id": "tio-agenda:64220",
       "sourceDescriptionHash": "290c10f92ac16e69041d1606f6b87a17ddca58860e5b574656fa06019e132098",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:42:55.251Z",
+      "lastAttemptAt": "2026-12-12T01:47:31.541Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237127,7 +237210,7 @@
       "sourceDescriptionHash": "a6d656a3b299cf9a9f07667da24b7e28179450a39ebce95f0f1db41e601b26c8",
       "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:43:49.758Z",
+      "lastAttemptAt": "2026-12-12T01:48:17.834Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237149,21 +237232,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "tio-agenda:65312::09bcc4c917ded64220fd6b5fd63b224e36426f9c56ae9dce95450c320f6d1761": {
-      "id": "tio-agenda:65312",
-      "sourceDescriptionHash": "09bcc4c917ded64220fd6b5fd63b224e36426f9c56ae9dce95450c320f6d1761",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:45:21.194Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "tio-agenda:65353::25b0b5374f351115935604a288e4ad6ae1fb9965bf30fe3aa91e70a3b1569764": {
       "id": "tio-agenda:65353",
       "sourceDescriptionHash": "25b0b5374f351115935604a288e4ad6ae1fb9965bf30fe3aa91e70a3b1569764",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:39:58.465Z",
+      "lastAttemptAt": "2026-12-12T01:48:18.049Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237172,7 +237246,7 @@
       "sourceDescriptionHash": "e9e521fe0a6d1caab877a60d423bbd0181466a02a804375bf3f97aacbd623dd0",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:29:04.195Z",
+      "lastAttemptAt": "2026-12-12T01:38:31.437Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237181,16 +237255,7 @@
       "sourceDescriptionHash": "868c0c001387be75d4851eb9f57bd7843975f6a65690bee483c2bdf1836264a5",
       "code": "new-number",
       "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:44:16.775Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65390::2ef0ae6739029e9116bed3ac7b5e62a88bf18bf9f9d321632f684b6ab02ea0c9": {
-      "id": "tio-agenda:65390",
-      "sourceDescriptionHash": "2ef0ae6739029e9116bed3ac7b5e62a88bf18bf9f9d321632f684b6ab02ea0c9",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T00:37:43.220Z",
+      "lastAttemptAt": "2026-12-12T01:53:51.174Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
