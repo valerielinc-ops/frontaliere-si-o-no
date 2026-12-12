@@ -3206,7 +3206,19 @@ jobs:
       - name: Upload attempt-bound editorial marker exclusion
         id: upload-editorial-marker-exclusion
         continue-on-error: true
-        if: ${{ !cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success' }}
+        if: (!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success')
+        uses: actions/upload-artifact@v7
+        with:
+          name: editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/editorial-marker-exclusion.json
+          retention-days: 8
+          if-no-files-found: error
+          overwrite: false
+
+      - name: Retry upload attempt-bound editorial marker exclusion
+        id: upload-editorial-marker-exclusion-retry
+        continue-on-error: true
+        if: (!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success') && steps.upload-editorial-marker-exclusion.outcome == 'failure'
         uses: actions/upload-artifact@v7
         with:
           name: editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}

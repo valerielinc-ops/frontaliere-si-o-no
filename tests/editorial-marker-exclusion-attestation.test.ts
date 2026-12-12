@@ -149,11 +149,17 @@ test('the source workflow captures only after successful SSG and uploads exactly
   expect(steps[writerIndex].run).toContain('write-editorial-marker-exclusion.mjs attest');
   expect(steps[writerIndex + 1]).toMatchObject({
     'continue-on-error': true,
-    if: "\${{ !cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success' }}",
+    if: "(!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success')",
     with: {
       name: 'editorial-marker-exclusion-\${{ matrix.locale }}-\${{ github.run_id }}-\${{ github.run_attempt }}',
       'if-no-files-found': 'error', overwrite: false,
     },
+  });
+  expect(steps[writerIndex + 2]).toMatchObject({
+    id: 'upload-editorial-marker-exclusion-retry',
+    'continue-on-error': true,
+    if: "(!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success') && steps.upload-editorial-marker-exclusion.outcome == 'failure'",
+    with: steps[writerIndex + 1].with,
   });
 });
 
