@@ -1811,6 +1811,51 @@ jobs:
           retention-days: 8
           if-no-files-found: error
           overwrite: true
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-final-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
+      - name: Project selected exact vacancies from finalized native section manifests
+        id: vacancy-final-projection
+        if: steps.vacancy-final-plan.outcome == 'success' && (steps.upload-section-manifest-it.outcome == 'success' || steps.upload-section-manifest-it-retry.outcome == 'success')
+        continue-on-error: true
+        env:
+          VACANCY_LOCALE: it
+          VACANCY_PLAN_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          VACANCY_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ inputs.source_sha }}
+          VACANCY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          VACANCY_BATCH_UPLOAD_OUTPUTS: >-
+            [${{ toJSON(steps.upload-it-shard-batch-1-retry.outcome == 'success' && steps.upload-it-shard-batch-1-retry.outputs || steps.upload-it-shard-batch-1.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-2-retry.outcome == 'success' && steps.upload-it-shard-batch-2-retry.outputs || steps.upload-it-shard-batch-2.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-3-retry.outcome == 'success' && steps.upload-it-shard-batch-3-retry.outputs || steps.upload-it-shard-batch-3.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-4-retry.outcome == 'success' && steps.upload-it-shard-batch-4-retry.outputs || steps.upload-it-shard-batch-4.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-5-retry.outcome == 'success' && steps.upload-it-shard-batch-5-retry.outputs || steps.upload-it-shard-batch-5.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-6-retry.outcome == 'success' && steps.upload-it-shard-batch-6-retry.outputs || steps.upload-it-shard-batch-6.outputs) }}]
+          VACANCY_MANIFEST_UPLOAD_OUTPUT: ${{ toJSON(steps.upload-section-manifest-it-retry.outcome == 'success' && steps.upload-section-manifest-it-retry.outputs || steps.upload-section-manifest-it.outputs) }}
+        run: node scripts/ci/record-job-canon-vacancy-final-projection.mjs
+      - name: Upload selected final native vacancy metadata
+        id: upload-vacancy-final-it
+        if: steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload selected final native vacancy metadata
+        id: upload-vacancy-final-it-retry
+        if: (steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true') && steps.upload-vacancy-final-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Recheck current IT CDN build id before Pages preparation
         id: cdn-current
         env:
@@ -3343,6 +3388,43 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+      - name: Project selected exact vacancies from finalized native section manifests
+        id: vacancy-final-projection
+        if: steps.vacancy-plan.outcome == 'success' && (steps.upload-section-manifest-nonit.outcome == 'success' || steps.upload-section-manifest-nonit-retry.outcome == 'success')
+        continue-on-error: true
+        env:
+          VACANCY_LOCALE: ${{ matrix.locale }}
+          VACANCY_PLAN_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          VACANCY_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ inputs.source_sha }}
+          VACANCY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          VACANCY_BATCH_UPLOAD_OUTPUTS: >-
+            [${{ toJSON(steps.upload-shard-batch-1-retry.outcome == 'success' && steps.upload-shard-batch-1-retry.outputs || steps.upload-shard-batch-1.outputs) }}, ${{ toJSON(steps.upload-shard-batch-2-retry.outcome == 'success' && steps.upload-shard-batch-2-retry.outputs || steps.upload-shard-batch-2.outputs) }}, ${{ toJSON(steps.upload-shard-batch-3-retry.outcome == 'success' && steps.upload-shard-batch-3-retry.outputs || steps.upload-shard-batch-3.outputs) }}, ${{ toJSON(steps.upload-shard-batch-4-retry.outcome == 'success' && steps.upload-shard-batch-4-retry.outputs || steps.upload-shard-batch-4.outputs) }}, ${{ toJSON(steps.upload-shard-batch-5-retry.outcome == 'success' && steps.upload-shard-batch-5-retry.outputs || steps.upload-shard-batch-5.outputs) }}, ${{ toJSON(steps.upload-shard-batch-6-retry.outcome == 'success' && steps.upload-shard-batch-6-retry.outputs || steps.upload-shard-batch-6.outputs) }}]
+          VACANCY_MANIFEST_UPLOAD_OUTPUT: ${{ toJSON(steps.upload-section-manifest-nonit-retry.outcome == 'success' && steps.upload-section-manifest-nonit-retry.outputs || steps.upload-section-manifest-nonit.outputs) }}
+        run: node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-final-projection.mjs"
+      - name: Upload selected final native vacancy metadata
+        id: upload-vacancy-final-nonit
+        if: steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload selected final native vacancy metadata
+        id: upload-vacancy-final-nonit-retry
+        if: (steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true') && steps.upload-vacancy-final-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Strip section subtrees (non-IT)
         if: matrix.locale != 'it'
         env:

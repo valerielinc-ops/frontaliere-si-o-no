@@ -28,6 +28,7 @@ const firstAttemptNames = [
   'Upload shard batch 5 dist for post-deploy validation',
   'Upload shard batch 6 dist for post-deploy validation',
   'Upload IT section content manifest',
+  'Upload selected final native vacancy metadata',
   'Upload Pages artifact (compression-level 9)',
   'Upload sitemaps bundle artifact',
   'Upload pre-deploy snapshot for post-deploy validation',
@@ -43,11 +44,14 @@ const firstAttemptNames = [
   'Upload shard batch 5 dist for post-deploy validation',
   'Upload shard batch 6 dist for post-deploy validation',
   'Upload non-IT section content manifest',
+  'Upload selected final native vacancy metadata',
   'Upload locale shard dist for post-deploy validation',
   'Upload advisory shard push verification report',
   'Upload non-IT locale publish provenance',
 ];
 const nonBlockingUploadNames = [
+  'Upload selected final native vacancy metadata',
+  'Upload selected final native vacancy metadata',
   'Upload exact vacancy evidence plan for this publisher attempt',
   'Upload compact exact vacancy pack and accepted Git evidence',
   'Upload exact vacancy native upload identity',
@@ -87,7 +91,7 @@ const expectedRetryNames = new Set(firstAttemptNames.map((name) => `Retry ${name
 const sortNames = (names: string[]) => [...names].sort();
 
 describe('deploy-publish.yml artifact upload retry contract', () => {
-  it('retries all 30 exact uploads without exceptions or stale first-attempt references', () => {
+  it('retries all 32 exact uploads without exceptions or stale first-attempt references', () => {
     expect(UPLOAD_ARTIFACT_RETRY_ALLOWED).toEqual([]);
     expect(findUploadArtifactStepsWithoutRetry(workflow, {
       allowed: UPLOAD_ARTIFACT_RETRY_ALLOWED,
@@ -100,9 +104,9 @@ describe('deploy-publish.yml artifact upload retry contract', () => {
       .flatMap((job) => job.steps ?? [])
       .filter((step) => expectedRetryNames.has(String(step.name ?? '')));
 
-    expect(uploads).toHaveLength(60);
-    expect(firstAttempts).toHaveLength(30);
-    expect(retries).toHaveLength(30);
+    expect(uploads).toHaveLength(64);
+    expect(firstAttempts).toHaveLength(32);
+    expect(retries).toHaveLength(32);
     expect(firstAttempts.map((step) => step.name)).toEqual(firstAttemptNames);
 
     const retryUploadNames = retries.map((step) => String(step.name).replace(/^Retry /, ''));
@@ -117,7 +121,7 @@ describe('deploy-publish.yml artifact upload retry contract', () => {
       nonBlockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
     const blockingRetries = retries.filter((step) =>
       blockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
-    expect(nonBlockingRetries).toHaveLength(23);
+    expect(nonBlockingRetries).toHaveLength(25);
     expect(nonBlockingRetries.every((step) => step['continue-on-error'] === true)).toBe(true);
     expect(blockingRetries).toHaveLength(7);
     for (const retry of blockingRetries) {
