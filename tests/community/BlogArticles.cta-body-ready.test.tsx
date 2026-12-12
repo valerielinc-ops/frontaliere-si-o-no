@@ -314,6 +314,28 @@ describe('article CTAs after asynchronous body loading', () => {
     expect(fixture.reloadPublishedArticle).toHaveBeenCalledTimes(1);
   });
 
+  it('uses the one-time static archive click for the exact article body request', async () => {
+    fixture.loadBody.mockResolvedValue({ status: 'missing', authoritative: true });
+    fixture.reloadPublishedArticle.mockResolvedValue(true);
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const path = `/articoli-frontaliere/${fixture.id}/`;
+    window.history.replaceState({}, '', path);
+    const originalEntry = window.history.state;
+    const consumeClick = vi.fn().mockReturnValueOnce(() => originalEntry === window.history.state).mockReturnValue(null);
+    const view = render(
+      <NavigationContext.Provider value={nav}>
+        <BlogArticles selectedArticle={fixture.id as never} section="frontaliere" consumeStaticArticleListClick={consumeClick} />
+      </NavigationContext.Provider>,
+    );
+    await waitFor(() => expect(fixture.reloadPublishedArticle).toHaveBeenCalledExactlyOnceWith(path, 'it', expect.any(Function)));
+    expect(consumeClick).toHaveBeenCalledExactlyOnceWith(`frontaliere:${fixture.id}:it`, path);
+    expect(view.queryByRole('alert')).toBeNull();
+    const stillSelected = fixture.reloadPublishedArticle.mock.calls[0][2];
+    expect(stillSelected()).toBe(true);
+    window.history.pushState({}, '', path);
+    expect(stillSelected()).toBe(false);
+  });
+
   it('consumes the list click even if Back cancels the body before Forward restores the route', async () => {
     let failBody!: (value: object) => void;
     const failure = { status: 'error', reason: 'network', authoritative: true };

@@ -708,9 +708,11 @@ export interface AdoptedArticle {
   slugs: Partial<Record<Locale, string>>;
   /**
    * True only when the SPA has everything it needs to render this article:
-   * the index record AND a body. False means "keep the static HTML".
+   * the index record and a body.
    */
   renderable: boolean;
+  /** The exact archive click can load the body after the record is adopted. */
+  bodyDeferred?: boolean;
 }
 
 /**
@@ -719,19 +721,20 @@ export interface AdoptedArticle {
  * Returns `null` when the id itself could not be resolved — the caller then has
  * nothing to do but leave the page as the shard served it.
  *
- * `renderable: false` is the other fail-open exit: we know WHICH article this
- * is (enough for canonical URLs, hreflang and analytics) but not enough to draw
- * it, so the static HTML must stay. Taking over with a title and an empty body
- * would be strictly worse than the page we found.
+ * A resolved ID without a body keeps the static HTML in place. A trusted
+ * archive click may instead defer body loading to the article view when
+ * the published index supplies its record.
  */
 export async function adoptRuntimeArticle(
   section: OverlaySection,
   locale: Locale,
   slug: string,
-  opts: { bodyParts?: string[]; path?: string } = {},
+  opts: { bodyParts?: string[]; path?: string; deferBodyToArticleView?: boolean } = {},
 ): Promise<AdoptedArticle | null> {
   const resolved = await resolveArticleBySlug(section, locale, slug).catch(() => null);
   if (!resolved) return null;
+  if (opts.deferBodyToArticleView && (!resolved.record || resolved.slugs[locale] !== slug
+    || (resolved.record.slug && resolved.record.slug !== slug))) return null;
 
   rememberRecord(section, resolved.record);
   if (resolved.record) {
@@ -739,6 +742,12 @@ export async function adoptRuntimeArticle(
     if (resolved.record.excerpt) meta[`blog.article.${resolved.id}.excerpt`] = resolved.record.excerpt;
     mergeArticleMetaOverlay(locale, meta);
     if (locale !== 'it') mergeArticleMetaOverlay('it', meta);
+  }
+
+  // A trusted archive click lets the article view load the body first and
+  // verify the exact published document once if the body API fails.
+  if (opts.deferBodyToArticleView) {
+    return { id: resolved.id, slugs: resolved.slugs, renderable: false, bodyDeferred: true };
   }
 
   // A body may only be published under an id we can PROVE it belongs to.
