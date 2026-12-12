@@ -59,7 +59,7 @@ vi.mock('@/services/analyticsProxy', () => ({
 }));
 
 import { useNavigationState } from '@/hooks/useNavigationState';
-import { pushRoute, parseHashToPath, parsePath, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
+import { buildPath, pushRoute, parseHashToPath, parsePath, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
 import { adoptRuntimeArticle } from '@/services/runtimeArticleResolution';
 import { adoptStaticFallbackIntoRoot, shouldAdoptStaticFallbackIntoRoot } from '@/services/staticFallbackHandoff';
 import { __resetStaticArticleFallback, stashStaticArticleFallback } from '@/services/staticArticleFallback';
@@ -72,6 +72,58 @@ describe('useNavigationState', () => {
     vi.clearAllMocks();
     window.history.replaceState({}, '', '/');
   });
+
+  it.each(['trusted', 'programmatic', 'query', 'different-section', 'different-entry'] as const)(
+    'consumes an exact archive link only once for %s navigation',
+    (navigation) => {
+      const archive = '/articoli-svizzera/tutti/';
+      const path = '/articoli-svizzera/known-article/';
+      const route = { activeTab: 'blog', blogSection: 'svizzera', swissArticle: 'known-id' } as ReturnType<typeof parsePath>['route'];
+      const parse = vi.mocked(parsePath);
+      const build = vi.mocked(buildPath);
+      const push = vi.mocked(pushRoute);
+      const originalParse = parse.getMockImplementation()!;
+      const originalBuild = build.getMockImplementation()!;
+      const originalPush = push.getMockImplementation()!;
+      parse.mockImplementation((pathname) => pathname === path ? { route, locale: 'it' } : {
+        route: { activeTab: 'blog', staticOverlay: true, blogSection: navigation === 'different-section' ? 'frontaliere' : 'svizzera' },
+        locale: 'it',
+      });
+      build.mockImplementation((destination, locale) => destination.swissArticle ? path : originalBuild(destination, locale));
+      push.mockImplementation((destination) => {
+        if (destination.swissArticle && window.location.pathname !== path) window.history.pushState({ route }, '', path);
+      });
+      window.history.replaceState({}, '', archive);
+      const listen = vi.spyOn(document, 'addEventListener');
+      const link = document.createElement('a');
+      link.href = navigation === 'query' ? path + '?utm_source=test' : path;
+      try {
+        const { result } = renderHook(() => useNavigationState());
+        const click = [...listen.mock.calls].reverse().find(([event]) => event === 'click')?.[1] as EventListener;
+        const preventDefault = vi.fn();
+        act(() => click({
+          target: link, button: 0, isTrusted: navigation !== 'programmatic', preventDefault,
+        } as unknown as Event));
+        expect(preventDefault).toHaveBeenCalledOnce();
+        expect(window.location.pathname).toBe(path);
+        if (navigation === 'different-entry') window.history.pushState({ route }, '', path);
+        const isCurrentEntry = result.current.consumeStaticArticleListClick('svizzera:known-id:it', path);
+        if (navigation === 'trusted') {
+          expect(isCurrentEntry?.()).toBe(true);
+          window.history.pushState({ route }, '', path);
+          expect(isCurrentEntry?.()).toBe(false);
+        } else {
+          expect(isCurrentEntry).toBeNull();
+        }
+        expect(result.current.consumeStaticArticleListClick('svizzera:known-id:it', path)).toBeNull();
+      } finally {
+        listen.mockRestore();
+        parse.mockImplementation(originalParse);
+        build.mockImplementation(originalBuild);
+        push.mockImplementation(originalPush);
+      }
+    },
+  );
 
   it('initializes from parsePath result', () => {
     const { result } = renderHook(() => useNavigationState());

@@ -39,6 +39,7 @@ import {
  STATIC_SNAPSHOT_OWNER_ATTR,
  staticArticleFallbackKey as buildStaticArticleFallbackKey,
  staticArticleFallbackRouteKey,
+ staticArticleListClickKey,
 } from '@/services/staticFallbackHandoff';
 import { prefetchTab } from '@/services/prefetch';
 import { enableRuntimeSeo, updateMetaTags, trackSectionView, loadSeoService } from '@/hooks/seoHelpers';
@@ -118,6 +119,8 @@ export interface NavigationState {
  staticOverlay: boolean;
  /** Stable route key while the static article owns the body during hydration. */
  articleStaticFallbackKey: string | null;
+ /** Consume the exact archive click and return a check for its current history entry. */
+ consumeStaticArticleListClick: (key: string, path: string) => (() => boolean) | null;
 
  // Setters
  setActiveTab: Dispatch<SetStateAction<ActiveTab>>;
@@ -264,6 +267,16 @@ export function useNavigationState(): NavigationState {
  const isInitialMount = useRef(true);
  const suppressNextRouteSyncForTabRef = useRef<ActiveTab | null>(null);
  const articleResolutionVersionRef = useRef(0);
+ const staticArchiveClickRef = useRef<{ key: string; href: string; entry: unknown } | null>(null);
+ const consumeStaticArticleListClick = useCallback((key: string, path: string) => {
+  const click = staticArchiveClickRef.current;
+  staticArchiveClickRef.current = null;
+  if (!click || click.key !== key || click.href !== new URL(path, window.location.origin).href) return null;
+  const routeVersion = articleResolutionVersionRef.current;
+  const isCurrentEntry = () => articleResolutionVersionRef.current === routeVersion
+   && click.entry === window.history.state && click.href === window.location.href;
+  return isCurrentEntry() ? isCurrentEntry : null;
+ }, []);
  const initialArticleTakeoverCancelledRef = useRef(false);
  // Tracks the route applied in the previous navigation so applyRoute() can
  // distinguish a true detail→list back-nav (where JobBoard restores its own
@@ -612,7 +625,10 @@ export function useNavigationState(): NavigationState {
  }, [activeSubTab]);
 
  // Shared route application — used by popstate AND global click interceptor
- const applyRoute = useCallback((pathname: string) => {
+ const applyRoute = useCallback((pathname: string, archiveClickKey?: string) => {
+ staticArchiveClickRef.current = archiveClickKey && window.history.state
+   ? { key: archiveClickKey, href: window.location.href, entry: window.history.state }
+   : null;
  enableRuntimeSeo();
  const { route, locale: urlLocale, notFoundPath: parsedNotFoundPath, redirectTo } = parsePath(pathname);
  // Non-canonical canton editorial-landing URLs (e.g. a TI-form slug
@@ -799,7 +815,8 @@ export function useNavigationState(): NavigationState {
  const search = targetUrl.search || '';
 
  // Resolve the target route from the URL.
- const { route, locale: targetLocale } = parsePath(pathname);
+ const destination = parsePath(pathname);
+ const { route, locale: targetLocale } = destination;
  const companyFilterSlug = route.activeTab === 'job-board' ? jobBoardCompanySlugFromPath(pathname) : null;
 
  // BUG-1 fix (docs/seo/ROADMAP.md): programmatic SEO landings
@@ -850,6 +867,14 @@ export function useNavigationState(): NavigationState {
  return;
  }
 
+ // A trusted click departing an archive can sponsor a one-time recovery
+ // for an exact known article. Programmatic and history navigation cannot.
+ const archiveClickKey = e.isTrusted && !search && !hash && route.activeTab === 'blog'
+   ? staticArticleListClickKey(parsePath(window.location.pathname), destination)
+   : null;
+ const isExactArchiveClick = archiveClickKey
+   && targetUrl.href === new URL(buildPath(route, targetLocale), window.location.origin).href;
+
  // This is an internal SPA route — intercept it
  e.preventDefault();
 
@@ -862,7 +887,7 @@ export function useNavigationState(): NavigationState {
  history.replaceState(history.state, '', currentUrl);
  }
 
- applyRoute(pathname);
+ applyRoute(pathname, isExactArchiveClick && window.location.href === targetUrl.href ? archiveClickKey : undefined);
 
  // Handle hash anchors
  if (hash) {
@@ -1328,7 +1353,7 @@ export function useNavigationState(): NavigationState {
  guidaSubTab, vitaSubTab, pharmacyPath, statsSubTab,
  blogArticle, blogSection, swissArticle, cantonArticle, cantonTopic, blogPage, seoLanding, glossaryTerm, borderCrossing,
  jobSlug, author, taxReturnCountry, showApiStatus,
- notFoundPath, jobBoardFilterParams, staticOverlay, articleStaticFallbackKey,
+ notFoundPath, jobBoardFilterParams, staticOverlay, articleStaticFallbackKey, consumeStaticArticleListClick,
 
  setActiveTab, setAdminSection, setCalcolatoreSubTab, setConfrontiSubTab, setFiscoSubTab,
  setGuidaSubTab, setVitaSubTab, setPharmacyPath, setStatsSubTab,
