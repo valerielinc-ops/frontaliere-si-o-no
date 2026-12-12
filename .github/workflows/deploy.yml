@@ -276,7 +276,7 @@ jobs:
     needs: matrix-setup
     outputs:
       article_mirror_mode: ${{ steps.article_mirror_mode.outputs.mode }}
-      article_mirror_artifact_id: ${{ steps.upload_article_mirror.outputs.artifact-id }}
+      article_mirror_artifact_id: ${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -474,6 +474,7 @@ jobs:
 
       - name: Upload same-run article-link mirror
         id: upload_article_mirror
+        continue-on-error: true
         if: steps.article_mirror_mode.outputs.mode == 'mirror'
         uses: actions/upload-artifact@v7
         with:
@@ -482,6 +483,26 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           compression-level: 0
+          overwrite: false
+
+      - name: Retry upload same-run article-link mirror
+        id: retry_upload_article_mirror
+        if: (steps.article_mirror_mode.outputs.mode == 'mirror') && steps.upload_article_mirror.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: article-link-mirror-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/article-mirror-input/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+
+      - name: Require successful article-link mirror upload
+        if: steps.article_mirror_mode.outputs.mode == 'mirror'
+        env:
+          ARTICLE_MIRROR_ARTIFACT_ID: ${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}
+        run: '[[ "$ARTICLE_MIRROR_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]'
 
       - name: Pack prepared snapshot (generated data + thumbnails)
         run: |

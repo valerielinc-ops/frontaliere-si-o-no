@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { isInvokedDirectly } from '../../lib/is-invoked-directly.mjs';
 
 const site = (path) => import(pathToFileURL(resolve(path)).href);
 
@@ -25,6 +26,6 @@ export async function articleMirrorRoles() {
   return roles;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isInvokedDirectly(import.meta.url)) {
   console.log(JSON.stringify(await articleMirrorRoles()));
 }

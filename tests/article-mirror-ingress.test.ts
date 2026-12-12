@@ -41,11 +41,17 @@ describe('official deploy article mirror', () => {
     const prep = workflow.jobs.prep;
     const build = workflow.jobs['build-locale'];
     expect(prep.outputs.article_mirror_mode).toBe('${{ steps.article_mirror_mode.outputs.mode }}');
-    expect(prep.outputs.article_mirror_artifact_id).toBe('${{ steps.upload_article_mirror.outputs.artifact-id }}');
+    expect(prep.outputs.article_mirror_artifact_id).toBe('${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}');
     const upload = prep.steps.find((step: { id?: string }) => step.id === 'upload_article_mirror');
     expect(upload.if).toBe("steps.article_mirror_mode.outputs.mode == 'mirror'");
     expect(upload.with.name).toBe('article-link-mirror-${{ github.run_attempt }}');
-    expect(upload.with.overwrite).toBeUndefined();
+    expect(upload.with.overwrite).toBe(false);
+    const retry = prep.steps.find((step: { id?: string }) => step.id === 'retry_upload_article_mirror');
+    expect(retry.if).toBe("(steps.article_mirror_mode.outputs.mode == 'mirror') && steps.upload_article_mirror.outcome == 'failure'");
+    expect(retry.with).toEqual(upload.with);
+    const requireUpload = prep.steps.find((step: { name?: string }) => step.name === 'Require successful article-link mirror upload');
+    expect(requireUpload.env.ARTICLE_MIRROR_ARTIFACT_ID).toBe(prep.outputs.article_mirror_artifact_id);
+    expect(spawnSync('bash', ['-c', requireUpload.run], { env: { ...process.env, ARTICLE_MIRROR_ARTIFACT_ID: '' } }).status).toBe(1);
 
     const rejectMissing = build.steps.find((step: { name?: string }) => step.name === 'Require frozen prep article-link mode');
     expect(rejectMissing.env.ARTICLE_MIRROR_MODE).toBe('${{ needs.prep.outputs.article_mirror_mode }}');
