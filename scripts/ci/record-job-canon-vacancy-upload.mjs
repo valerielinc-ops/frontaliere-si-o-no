@@ -2,7 +2,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 async function main(env) {
-  const { VACANCY_WITNESS_ID: id, VACANCY_WITNESS_DIGEST: digest, VACANCY_WITNESS_LABEL: label } = env;
+  const { VACANCY_WITNESS_LABEL: label, VACANCY_WITNESS_OUTPUT: raw } = env;
+  const { 'artifact-id': id, 'artifact-digest': digest } = JSON.parse(raw || '{}');
   if (!id) return;
   if (!/^[1-9][0-9]*$/.test(id) || !/^(?:sha256:)?[a-f0-9]{64}$/.test(digest ?? '')
     || !/^(?:it-(?:zurigo|svizzera|small-[1-4])|en|de|fr)$/.test(label ?? '')

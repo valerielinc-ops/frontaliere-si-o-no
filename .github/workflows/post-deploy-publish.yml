@@ -484,11 +484,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VACANCY_PLAN_SHA256: ${{ inputs.vacancy_plan_sha256 }}
           VACANCY_BUILD_ID: ${{ inputs.vacancy_build_id }}
-          VACANCY_SOURCE_RUN_ID: ${{ inputs.deploy_run_id }}
+          VACANCY_SOURCE_RUN_ID: ${{ env.EFFECTIVE_DEPLOY_RUN_ID }}
           VACANCY_SOURCE_RUN_ATTEMPT: ${{ inputs.vacancy_source_run_attempt }}
-          VACANCY_SOURCE_SHA: ${{ inputs.deploy_ref }}
+          VACANCY_SOURCE_SHA: ${{ env.EFFECTIVE_DEPLOY_REF }}
         run: node vacancy-collector/scripts/ci/collect-job-canon-vacancy-native-inputs.mjs
       - name: Upload complete native vacancy inputs for protected receipt publication
+        id: upload-vacancy-native-inputs
         if: steps.vacancy-native-inputs.outcome == 'success'
         continue-on-error: true
         uses: actions/upload-artifact@v7
@@ -497,6 +498,18 @@ jobs:
           path: ${{ runner.temp }}/job-canon-vacancy-native-inputs/
           retention-days: 2
           if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload complete native vacancy inputs for protected receipt publication
+        id: upload-vacancy-native-inputs-retry
+        if: (steps.vacancy-native-inputs.outcome == 'success') && steps.upload-vacancy-native-inputs.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-native-inputs/
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Sync previous-slug winners registry
         # The build in deploy.yml may update data/previous-slug-winners.json.
         # The updated file is downloaded from the winners artifact above.

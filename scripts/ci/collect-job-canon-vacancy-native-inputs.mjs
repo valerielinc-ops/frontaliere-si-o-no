@@ -28,7 +28,7 @@ function exactJob(jobs, label, publisher) {
 }
 
 function stepUploadTime(job, artifact, name) {
-  const steps = job.steps.filter(step => step.name === name && step.status === 'completed' && step.conclusion === 'success');
+  const steps = job.steps.filter(step => (step.name === name || step.name === 'Retry ' + name) && step.status === 'completed' && step.conclusion === 'success');
   const at = Date.parse(artifact.created_at);
   requireThat(steps.length === 1 && Date.parse(job.started_at) <= Date.parse(steps[0].started_at)
     && Date.parse(steps[0].started_at) <= at && at <= Date.parse(steps[0].completed_at)

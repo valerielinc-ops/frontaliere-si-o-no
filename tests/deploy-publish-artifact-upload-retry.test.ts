@@ -15,8 +15,11 @@ const workflow = YAML.parse(
 ) as Workflow;
 const isUpload = (step: Step) => String(step.uses ?? '').startsWith('actions/upload-artifact@');
 
-const originalFirstAttemptNames = [
+const firstAttemptNames = [
+  'Upload exact vacancy evidence plan for this publisher attempt',
   'Upload durable R2 OG manifest artifact',
+  'Upload compact exact vacancy pack and accepted Git evidence',
+  'Upload exact vacancy native upload identity',
   'Upload IT section group results and ok-markers',
   'Upload shard batch 1 dist for post-deploy validation',
   'Upload shard batch 2 dist for post-deploy validation',
@@ -31,6 +34,8 @@ const originalFirstAttemptNames = [
   'Upload dist-size-history + url-first-seen for the history commit',
   'Upload sitemap page manifest for publisher gate',
   'Upload IT publish provenance',
+  'Upload compact exact vacancy pack and accepted Git evidence',
+  'Upload exact vacancy native upload identity',
   'Upload shard batch 1 dist for post-deploy validation',
   'Upload shard batch 2 dist for post-deploy validation',
   'Upload shard batch 3 dist for post-deploy validation',
@@ -42,7 +47,12 @@ const originalFirstAttemptNames = [
   'Upload advisory shard push verification report',
   'Upload non-IT locale publish provenance',
 ];
-const originallyNonBlockingUploadNames = [
+const nonBlockingUploadNames = [
+  'Upload exact vacancy evidence plan for this publisher attempt',
+  'Upload compact exact vacancy pack and accepted Git evidence',
+  'Upload exact vacancy native upload identity',
+  'Upload compact exact vacancy pack and accepted Git evidence',
+  'Upload exact vacancy native upload identity',
   'Upload durable R2 OG manifest artifact',
   'Upload shard batch 1 dist for post-deploy validation',
   'Upload shard batch 2 dist for post-deploy validation',
@@ -62,7 +72,7 @@ const originallyNonBlockingUploadNames = [
   'Upload advisory shard push verification report',
   'Upload non-IT locale publish provenance',
 ];
-const originallyBlockingUploadNames = [
+const blockingUploadNames = [
   'Upload IT section group results and ok-markers',
   'Upload IT section content manifest',
   'Upload Pages artifact (compression-level 9)',
@@ -71,13 +81,13 @@ const originallyBlockingUploadNames = [
   'Upload sitemap page manifest for publisher gate',
   'Upload non-IT section content manifest',
 ];
-const originallyNonBlockingUploadNameSet = new Set(originallyNonBlockingUploadNames);
-const originallyBlockingUploadNameSet = new Set(originallyBlockingUploadNames);
-const expectedRetryNames = new Set(originalFirstAttemptNames.map((name) => `Retry ${name}`));
+const nonBlockingUploadNameSet = new Set(nonBlockingUploadNames);
+const blockingUploadNameSet = new Set(blockingUploadNames);
+const expectedRetryNames = new Set(firstAttemptNames.map((name) => `Retry ${name}`));
 const sortNames = (names: string[]) => [...names].sort();
 
 describe('deploy-publish.yml artifact upload retry contract', () => {
-  it('retries all 25 original uploads without exceptions or stale first-attempt references', () => {
+  it('retries all 30 exact uploads without exceptions or stale first-attempt references', () => {
     expect(UPLOAD_ARTIFACT_RETRY_ALLOWED).toEqual([]);
     expect(findUploadArtifactStepsWithoutRetry(workflow, {
       allowed: UPLOAD_ARTIFACT_RETRY_ALLOWED,
@@ -90,24 +100,24 @@ describe('deploy-publish.yml artifact upload retry contract', () => {
       .flatMap((job) => job.steps ?? [])
       .filter((step) => expectedRetryNames.has(String(step.name ?? '')));
 
-    expect(uploads).toHaveLength(50);
-    expect(firstAttempts).toHaveLength(25);
-    expect(retries).toHaveLength(25);
-    expect(firstAttempts.map((step) => step.name)).toEqual(originalFirstAttemptNames);
+    expect(uploads).toHaveLength(60);
+    expect(firstAttempts).toHaveLength(30);
+    expect(retries).toHaveLength(30);
+    expect(firstAttempts.map((step) => step.name)).toEqual(firstAttemptNames);
 
     const retryUploadNames = retries.map((step) => String(step.name).replace(/^Retry /, ''));
     const expectedOriginalNames = [
-      ...originallyNonBlockingUploadNames,
-      ...originallyBlockingUploadNames,
+      ...nonBlockingUploadNames,
+      ...blockingUploadNames,
     ];
-    expect(sortNames(expectedOriginalNames)).toEqual(sortNames(originalFirstAttemptNames));
+    expect(sortNames(expectedOriginalNames)).toEqual(sortNames(firstAttemptNames));
     expect(sortNames(retryUploadNames)).toEqual(sortNames(expectedOriginalNames));
 
     const nonBlockingRetries = retries.filter((step) =>
-      originallyNonBlockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
+      nonBlockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
     const blockingRetries = retries.filter((step) =>
-      originallyBlockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
-    expect(nonBlockingRetries).toHaveLength(18);
+      blockingUploadNameSet.has(String(step.name).replace(/^Retry /, '')));
+    expect(nonBlockingRetries).toHaveLength(23);
     expect(nonBlockingRetries.every((step) => step['continue-on-error'] === true)).toBe(true);
     expect(blockingRetries).toHaveLength(7);
     for (const retry of blockingRetries) {
@@ -149,10 +159,10 @@ describe('deploy-publish.yml artifact upload retry contract', () => {
         expect(retry).not.toHaveProperty('run');
 
         const originalName = String(retry.name).replace(/^Retry /, '');
-        if (originallyNonBlockingUploadNameSet.has(originalName)) {
+        if (nonBlockingUploadNameSet.has(originalName)) {
           expect(retry['continue-on-error']).toBe(true);
         } else {
-          expect(originallyBlockingUploadNameSet.has(originalName)).toBe(true);
+          expect(blockingUploadNameSet.has(originalName)).toBe(true);
           expect(retry).not.toHaveProperty('continue-on-error');
         }
       }
