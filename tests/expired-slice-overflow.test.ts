@@ -14,7 +14,7 @@ describe('expired slice overflow', () => {
   });
   it('wires overflow into both native consumers and closes it on build failure', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
-    expect(source).toContain('expiredArchiveOwners.add(expiredSliceJobs(), SLICE_AUGMENT_CAP, _jobRecency)');
+    expect(source).toContain('expiredArchiveOwners.add(expiredSliceJobs(), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, previousAliasOwnership.observeArchive)');
     expect(source).toContain('const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug)');
     expect(source).not.toContain('new Set(Object.keys(tracking))');
     expect(source).toContain('expiredBySlug.get(slug) ?? archiveOverflow.get(slug)');

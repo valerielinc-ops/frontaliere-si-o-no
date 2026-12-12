@@ -294,6 +294,7 @@ import {
 } from '../services/previousSlugWinners';
 import {
  buildActiveJobBridgePathPlan,
+ collectActivePreviousJobSlugLeaves,
  demandedPreviousSlugKey,
  extendPreviousSlugsForDemand,
  buildTrackedJobCanonEntriesFromPersistedRegistry,
@@ -447,7 +448,8 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setPreviousJobAliasAdmission } from './shared/buildSignals';
+import { createPreviousJobAliasOwnership } from './shared/previousJobAliasOwnership';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
@@ -2164,6 +2166,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
  setExpiredOffensiveAliases(null);
+ setPreviousJobAliasAdmission();
  try {
  if (options.fastLane && (
   options.activeJobIds === undefined
@@ -14348,9 +14351,20 @@ ${staticAnalyticsHtml}
  const archiveOverflow = new ExpiredSliceOverflow<any>();
  expiredSliceOverflow = archiveOverflow;
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug);
+ const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
+ for (const { slug } of implicitPreviousSlugs) previousAliasLeaves.add(slug);
+ for (const slug of orphanGscData.keys()) previousAliasLeaves.add(slug);
+ const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, (locale, slug) => {
+  const path = tracking[slug]?.[locale];
+  return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
+ });
+ setPreviousJobAliasAdmission({
+  admitPreviousJobAlias: previousAliasOwnership.admitWorker,
+  admitDestination: previousAliasOwnership.admitWorkerDestination,
+ });
  // The bounded assembled file also supplies localized leaves for registry
  // keys whose own slug differs from the path's final segment.
- expiredArchiveOwners.add(expiredJobsData, Infinity, _expiredJobRecency, () => true);
+ expiredArchiveOwners.add(expiredJobsData, Infinity, _expiredJobRecency, () => true, previousAliasOwnership.observeArchive);
  // Bound in-memory aliases, while streaming the complete per-crawler archive.
  const SLICE_AUGMENT_CAP = intFromEnv('EXPIRED_SLICE_AUGMENT_CAP', 60000);
  if (fs.existsSync(expiredSlicesDir)) {
@@ -14364,11 +14378,12 @@ ${staticAnalyticsHtml}
  } catch { continue; }
  }
  }
- const sliceAugmented = expiredArchiveOwners.add(expiredSliceJobs(), SLICE_AUGMENT_CAP, _jobRecency);
+ const sliceAugmented = expiredArchiveOwners.add(expiredSliceJobs(), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, previousAliasOwnership.observeArchive);
  if (sliceAugmented > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
  }
+ previousAliasLeaves.clear();
  // Measure every tracked exact claim before either renderer releases aliases.
  const expiredExactArchiveClaims = expiredArchiveOwners.exactClaimStats();
  console.log(`[jobs-seo-pages] exact expired archive owners: ${JSON.stringify(expiredExactArchiveClaims)}`);
@@ -14521,9 +14536,14 @@ ${staticAnalyticsHtml}
  // self-healing safety-net loop skip them — see HUB_PAGINATION_COMPOUND_KEY_RE.)
  const expiredSlugs: string[] = [];
  const deferredArchiveSlugs: string[] = [];
+ const bridgeExcludedArchiveSlugs = new Set<string>();
  for (const slug in tracking) {
   if (!Object.prototype.hasOwnProperty.call(tracking, slug)) continue;
-  if (bridgeSlugSet.has(slug) || RESERVED_HUB_SLUGS.has(slug)) continue;
+  if (RESERVED_HUB_SLUGS.has(slug)) continue;
+  if (bridgeSlugSet.has(slug)) {
+   if (previousAliasOwnership.archiveLeaves.has(slug)) bridgeExcludedArchiveSlugs.add(slug);
+   continue;
+  }
   expiredSlugs.push(slug);
  }
  const bridgeSlugEntriesReleased = bridgeSlugSet.size;
@@ -15226,6 +15246,8 @@ ${staticAnalyticsHtml}
  type ActiveBridgeJob = {
   id?: string | number;
   slug?: string;
+  url?: string;
+  sourceIdentity?: string;
   slugByLocale?: Record<string, string>;
   title?: string;
   titleByLocale?: Record<string, string>;
@@ -15268,6 +15290,8 @@ ${staticAnalyticsHtml}
   const previousSlugsByLocale = copyLocaleStringArrays(job.previousSlugsByLocale);
   return {
    ...(typeof job.id === 'string' || typeof job.id === 'number' ? { id: job.id } : {}),
+   ...(typeof job.url === 'string' ? { url: job.url } : {}),
+   ...(typeof job.sourceIdentity === 'string' ? { sourceIdentity: job.sourceIdentity } : {}),
    ...(typeof job.slug === 'string' ? { slug: job.slug } : {}),
    ...(slugByLocale ? { slugByLocale } : {}),
    ...(typeof job.title === 'string' ? { title: job.title } : {}),
@@ -15372,6 +15396,7 @@ ${staticAnalyticsHtml}
  {
   const bridgePlan = buildActiveJobBridgePathPlan(activeBridgeJobs, {
    winners: initialPreviousSlugWinners,
+   admitPreviousJobAlias: previousAliasOwnership.admitRendered,
    reservedHubSlugs: RESERVED_HUB_SLUGS,
    workerWouldRecover: legacyTiPathRecoveredByWorker,
    isActivePageEmitted: (locale, canton, slug) =>
@@ -15416,6 +15441,7 @@ ${staticAnalyticsHtml}
    bridgePlan,
    (slug) => tracked.entries.get(slug),
    sampleBridgePlanHeap,
+   previousAliasOwnership.admitWorkerDestination,
   );
   const workerEntries = new Map(tracked.entries);
   for (const alias of activeAliasPlan.aliases) {
@@ -15734,6 +15760,17 @@ ${staticAnalyticsHtml}
  const ej = expiredBySlug.get(s);
  return ej ? _expiredJobRecency(ej) : 0;
  };
+ // The early leaf-wide bridge exclusion predates exact previous-alias
+ // arbitration. Restore only the verified archive paths it excluded.
+ const restoredArchiveSlugs = new Set<string>();
+ for (const [slug, paths] of previousAliasOwnership.rejected) {
+  if (!bridgeExcludedArchiveSlugs.has(slug)) continue;
+  const record = expiredBySlug.get(slug) ?? archiveOverflow.get(slug);
+  if (![...paths].some((path) => previousAliasOwnership.canRestoreArchive(slug, path, record))) continue;
+  restoredArchiveSlugs.add(slug);
+  expiredSlugs.push(slug);
+ }
+ bridgeExcludedArchiveSlugs.clear();
  expiredSlugs.sort((a, b) => {
  // An offensive alias is suppressed only after the clean route wins the
  // regular archive sweep. With no emission proof it renders normally.
@@ -15914,6 +15951,14 @@ ${staticAnalyticsHtml}
   const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
   if (routeCanton && (!trackedPath || demandRouteSlug(trackedPath) === slug)) {
    routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
+  }
+ }
+ if (restoredArchiveSlugs.has(slug)) {
+  for (const locale of localeList) {
+   const path = routeAwarePaths[locale];
+   if (!path || !previousAliasOwnership.canRestoreArchive(slug, withSlash(path), expiredRouteOwner)) {
+    delete routeAwarePaths[locale];
+   }
   }
  }
  let paths = routeAwarePaths;

@@ -116,13 +116,17 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     private readonly includes: (slug: string) => boolean,
   ) {}
 
-  add(jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include = this.includes): number {
+  add(
+    jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include = this.includes,
+    observe?: (job: T, slug: string) => void,
+  ): number {
     let retained = 0;
     for (const job of jobs) {
       let identity: string | undefined;
       const spill: string[] = [];
       for (const slug of expiredJobSlugVariants(job)) {
         if (!include(slug)) continue;
+        observe?.(job, slug);
         const rank = expiredSlugRank(job, slug);
         const prior = this.claims.get(slug);
         if (prior && prior.rank > rank) continue;

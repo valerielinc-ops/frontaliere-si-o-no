@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildActiveJobBridgePathPlan,
   extendPreviousSlugsForDemand,
+  emitActiveJobCanonAliases,
   type ActiveJobSlugMapRow,
 } from '../build-plugins/shared/jobCanonBridgePaths';
+import { createPreviousJobAliasOwnership } from '../build-plugins/shared/previousJobAliasOwnership';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
 
@@ -158,5 +160,109 @@ describe('previousSlug demand bridges (G1-S5, option C)', () => {
     expect(reconcile).toBeLessThan(planCall);
     expect(source).toContain('previousSlug demand bridges: ${demandPreviousSlugBridgesPlanned}');
     expect(source).toContain("evidence: ${gscDemand.active ? 'active' : 'dormant'}");
+  });
+});
+
+describe('previous-slug ownership at an exact archived route', () => {
+  const crew = 'crew-member-mcdonald-s-switzerland-bern';
+  const nations = 'nazioni-unite-mcdonald-s-switzerland-bern';
+  const exactPaths = [['de', crew], ['de', nations], ['en', nations], ['fr', crew], ['fr', nations]] as const;
+  const activeUrl = 'https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317314-1';
+  const archiveUrl = 'https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-317315-1';
+  const archive = {
+    id: 'mcdonald-s-switzerland-98e045590fab',
+    slug: crew,
+    sourceIdentity: `url:${archiveUrl}`,
+    sourceIdentityHistory: [{ sourceIdentity: `url:${activeUrl.toLowerCase()}` }],
+    title: 'Crew', company: 'McDonald’s Switzerland', location: 'Bern', canton: 'BE',
+    previousSlugsByLocale: { de: [crew, nations], en: [nations], fr: [crew, nations] },
+  };
+  const active = zhJob('mcdonald-s-switzerland-898ad0ee39bb', {
+    url: activeUrl, canton: 'BE',
+    previousSlugsByLocale: { de: [crew, nations], en: [nations], fr: [crew, nations] },
+  });
+
+  function compare(
+    jobs: ActiveJobSlugMapRow[],
+    records: typeof archive[] = [archive],
+    registry?: Parameters<typeof createPreviousJobAliasOwnership>[1],
+  ) {
+    const guard = createPreviousJobAliasOwnership(new Set([crew, nations]), registry);
+    for (const row of records) for (const leaf of [crew, nations]) guard.observeArchive(row, leaf);
+    const unguarded = plan(jobs);
+    const rendered = buildActiveJobBridgePathPlan(jobs, {
+      winners: {}, reservedHubSlugs: new Set(), admitPreviousJobAlias: guard.admitRendered,
+    });
+    const aliases = new Map<string, string>();
+    emitActiveJobCanonAliases(jobs.map(({ url: _url, ...serialized }) => serialized), {
+      winners: {}, reservedHubSlugs: new Set(), entryForSlug: () => undefined,
+      admitPreviousJobAlias: guard.admitWorker,
+      admitDestination: guard.admitWorkerDestination,
+      emitAlias: (slug, locale, target) => aliases.set(`${locale}:${slug}`, target),
+    });
+    return { unguarded, rendered, aliases, guard };
+  }
+
+  it('rejects all five rival postings even when archive merge history names the active URL', () => {
+    const { unguarded, rendered, aliases, guard } = compare([active]);
+    for (const [locale, leaf] of exactPaths) {
+      const route = buildCanonicalJobDetailPath(locale, 'BE', leaf);
+      expect(unguarded.bridgePaths.some(({ path }) => path === route)).toBe(true);
+      expect(rendered.bridgePaths.some(({ path }) => path === route)).toBe(false);
+      expect(aliases.has(`${locale}:${leaf}`)).toBe(false);
+      expect(guard.canRestoreArchive(leaf, route, archive)).toBe(true);
+      expect(guard.canRestoreArchive(leaf, route, active)).toBe(false);
+    }
+    expect(rendered.activeCanonicalPaths).toEqual(unguarded.activeCanonicalPaths);
+  });
+
+  it('keeps the same posting across trailing-slash normalization and an exact active canonical winner', () => {
+    const matching = { ...active, id: archive.id, url: `${archiveUrl}/` };
+    const same = compare([matching]);
+    expect(same.rendered.bridgePaths).toEqual(same.unguarded.bridgePaths);
+    expect(same.aliases.has(`de:${crew}`)).toBe(true);
+    const canonical = { ...active, slugByLocale: { ...active.slugByLocale, de: crew } };
+    const direct = compare([canonical]);
+    const route = buildCanonicalJobDetailPath('de', 'BE', crew);
+    expect(direct.rendered.activeCanonicalPaths.has(route.replace(/^\/+|\/+$/g, ''))).toBe(true);
+    expect(direct.aliases.has(`de:${crew}`)).toBe(false);
+  });
+
+  it('requires exact locale and canton registry proof for an unlocalized master archive slug', () => {
+    const legacyArchive = { ...archive, previousSlugsByLocale: { de: [], en: [], fr: [] } };
+    const frRoute = buildCanonicalJobDetailPath('fr', 'BE', crew);
+    const deOtherCanton = buildCanonicalJobDetailPath('de', 'ZH', crew);
+    const { rendered, guard } = compare([active], [legacyArchive], (locale, leaf) => {
+      if (leaf !== crew) return undefined;
+      if (locale === 'fr') return frRoute;
+      if (locale === 'de') return deOtherCanton;
+      return undefined;
+    });
+    expect(guard.canRestoreArchive(crew, frRoute, legacyArchive)).toBe(true);
+    expect(rendered.bridgePaths.some(({ path }) => path === frRoute)).toBe(false);
+    expect(rendered.bridgePaths.some(({ path }) => path === buildCanonicalJobDetailPath('de', 'BE', crew))).toBe(true);
+  });
+
+  it('keeps case-sensitive path and query tokens distinct even when the coarse job ID collides', () => {
+    const differentCase = { ...active, id: archive.id, url: archiveUrl.replace('p8-', 'P8-') };
+    const caseResult = compare([differentCase]);
+    expect(caseResult.aliases.has(`de:${crew}`)).toBe(false);
+    const provider = 'https://careers.example.com/jobs?jobId=PostingAbc12345';
+    const queryArchive = { ...archive, sourceIdentity: `url:${provider}` };
+    const queryResult = compare([{ ...active, id: archive.id, url: provider.replace('Abc', 'abc') }], [queryArchive]);
+    expect(queryResult.aliases.has(`de:${crew}`)).toBe(false);
+  });
+
+  it('preserves an unrelated scoped alias and holds conflicting exact archive claims', () => {
+    const rival = { ...archive, id: 'cc-other', sourceIdentity: `url:${activeUrl}` };
+    const otherCanton = { ...active, canton: 'ZH' };
+    const { rendered, aliases, guard } = compare([otherCanton], [archive, rival]);
+    expect(rendered.bridgePaths.find(({ path }) => path === buildCanonicalJobDetailPath('de', 'ZH', crew))).toBeDefined();
+    expect(aliases.has(`de:${crew}`)).toBe(true);
+    const held = compare([active], [archive, rival]);
+    const route = buildCanonicalJobDetailPath('de', 'BE', crew);
+    expect(held.aliases.has(`de:${crew}`)).toBe(false);
+    expect(held.guard.canRestoreArchive(crew, route, archive)).toBe(false);
+    expect(guard.rejected.size).toBe(0);
   });
 });

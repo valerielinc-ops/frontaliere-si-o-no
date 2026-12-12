@@ -53,6 +53,8 @@ export function isRetainedBridgePathSafeToEmit(
 
 export interface ActiveJobSlugMapRow {
   id?: unknown;
+  url?: unknown;
+  sourceIdentity?: unknown;
   slug?: unknown;
   datePosted?: unknown;
   firstSeenAt?: unknown;
@@ -64,6 +66,19 @@ export interface ActiveJobSlugMapRow {
   canton?: string;
   previousSlugs?: unknown;
   previousSlugsByLocale?: Partial<Record<JobCanonLocale, unknown>> | null;
+}
+
+/** Source-side admission shared by the HTML and streaming Worker planners. */
+export type AdmitPreviousJobAlias = (
+  locale: JobCanonLocale, canton: string, oldSlug: string, job: ActiveJobSlugMapRow,
+) => boolean;
+
+export type AdmitActiveAliasDestination = (locale: JobCanonLocale, slug: string, targetPath: string) => boolean;
+
+export function collectActivePreviousJobSlugLeaves(jobs: readonly ActiveJobSlugMapRow[]): Set<string> {
+  const slugs = new Set<string>();
+  for (const job of jobs) forEachPreviousSlugByLocale(job, (_locale, slug) => slugs.add(slug));
+  return slugs;
 }
 
 export type JobCanonEntryLike = Partial<Record<JobCanonLocale, unknown>> & {
@@ -663,6 +678,7 @@ export function buildActiveJobBridgePathPlan(
     workerWouldRecover?: (locale: JobCanonLocale, slug: string, path: string) => boolean;
     /** Every active bridge candidate must pass the producer's path and ownership checks. */
     canEmitBridgePath?: (locale: JobCanonLocale, path: string) => boolean;
+    admitPreviousJobAlias?: AdmitPreviousJobAlias;
     /** The current canonical page for this locale/route is emitted by this build. */
     isActivePageEmitted?: (locale: JobCanonLocale, canton: string, slug: string) => boolean;
     /** Exact owner check for active-job legacy TI bridges (suppresses losing duplicate active jobs). */
@@ -740,6 +756,7 @@ export function buildActiveJobBridgePathPlan(
         stats.previousSlugReservedClaims += 1;
         return;
       }
+      if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
       stats.previousSlugClaims += 1;
       const key = previousSlugWinnerKey(canton, locale, oldSlug);
       const group = claimantGroups.get(key);
@@ -823,6 +840,7 @@ export function buildActiveJobBridgePathPlan(
         || oldSlug === currentSlug
         || reservedHubSlugs.has(oldSlug)
       ) return;
+      if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
       const winnerKey = previousSlugWinnerKey(canton, locale, oldSlug);
       const winnerId = winnerByClaimKey.get(winnerKey);
       if (winnerId && winnerId !== (jobIdentifier || currentSlug)) {
@@ -985,6 +1003,7 @@ export function planActiveJobCanonAliases(
   plan: ActiveJobBridgePathPlan,
   entryForSlug: (slug: string) => JobCanonEntryLike | undefined,
   onHeapSample?: () => void,
+  admitDestination?: AdmitActiveAliasDestination,
 ): ActiveJobAliasPlan {
   const targetsByLocaleSlug = new Map<string, Set<string>>();
   const bridgePathKeys = new Set(
@@ -996,6 +1015,7 @@ export function planActiveJobCanonAliases(
     if (bridgeIndex % 2048 === 0) onHeapSample?.();
     const key = localeSlugKey(bridge.locale, bridge.slug);
     const targets = targetsByLocaleSlug.get(key) ?? new Set<string>();
+    if (admitDestination?.(bridge.locale, bridge.slug, bridge.targetPath) === false) continue;
     targets.add(bridge.targetPath);
     targetsByLocaleSlug.set(key, targets);
   }
@@ -1081,6 +1101,8 @@ export function emitActiveJobCanonAliases(
     hasRegistryAlias?: (slug: string, locale: JobCanonLocale) => boolean;
     workerWouldRecover?: (locale: JobCanonLocale, slug: string, path: string) => boolean;
     canWriteCrossLocalePath?: (path: string) => boolean;
+    admitPreviousJobAlias?: AdmitPreviousJobAlias;
+    admitDestination?: AdmitActiveAliasDestination;
     emitAlias: (slug: string, locale: JobCanonLocale, targetPath: string) => void;
     onHeapSample?: (phase?: string) => void;
   },
@@ -1163,6 +1185,7 @@ export function emitActiveJobCanonAliases(
     forEachPreviousSlugByLocale(job, (locale, oldSlug) => {
       const currentSlug = localizedActiveJobSlug(job, locale);
       if (!currentSlug || oldSlug === currentSlug || options.reservedHubSlugs.has(oldSlug)) return;
+      if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
       recordClaim(canton, locale, oldSlug, {
         jobIdentifier: identifier || currentSlug,
         canonicalSlug: currentSlug,
@@ -1217,6 +1240,7 @@ export function emitActiveJobCanonAliases(
     return id;
   };
   const recordDestination = (locale: JobCanonLocale, slug: string, canonicalPath: string): void => {
+    if (options.admitDestination?.(locale, slug, canonicalPath) === false) return;
     const bySlug = targetIdByLocaleSlug.get(locale)!;
     const targetId = internTarget(canonicalPath);
     const prior = bySlug.get(slug);
@@ -1246,6 +1270,7 @@ export function emitActiveJobCanonAliases(
     forEachPreviousSlugByLocale(job, (locale, oldSlug) => {
       const currentSlug = localizedActiveJobSlug(job, locale);
       if (!currentSlug || oldSlug === currentSlug || options.reservedHubSlugs.has(oldSlug)) return;
+      if (options.admitPreviousJobAlias?.(locale, canton, oldSlug, job) === false) return;
       const winnerId = winnerByCanton.get(canton)?.get(locale)?.get(oldSlug);
       if (winnerId && winnerId !== (identifier || currentSlug)) return;
       const targetPath = buildCanonicalJobDetailPath(locale, job, currentSlug, canton);
