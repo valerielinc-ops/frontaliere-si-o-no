@@ -1,0 +1,23 @@
+{
+  "companyKey": "arlewo-ag",
+  "companyName": "Arlewo AG",
+  "companyHost": "arlewo-ag.jobs.personio.com",
+  "verifiedEmployerDomain": "arlewo.ch",
+  "platform": "personio.com",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://arlewo-ag.jobs.personio.com/job/2883026"
+  ],
+  "detailTemplate": "/job/2883026",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Senior Immobilien-Bewirtschafter|in 80-100%"
+  ],
+  "canton": "LU",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-12T21:20:01.135Z",
+  "candidateKey": "arlewo@luzern"
+}
