@@ -5,6 +5,7 @@ import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './expiredArchiveOwner';
 import { archiveOwnedRoutePath, type ExpiredArchiveRouteSource } from './expiredArchiveRoute';
 import { JOB_CANON_LOCALES, type ActiveJobSlugMapRow, type AdmitPreviousJobAlias, type JobCanonLocale } from './jobCanonBridgePaths';
+import { resolveJobCanton } from './cantonSection';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
 
 type Posting = { id?: unknown; url?: unknown; sourceIdentity?: unknown };
@@ -22,8 +23,15 @@ function primaryPosting(record: Posting): string | null {
 export function createPreviousJobAliasOwnership(
   activeLeaves: ReadonlySet<string>,
   registryPath: (locale: JobCanonLocale, slug: string) => string | undefined = () => undefined,
+  activeCurrentLeaves: ReadonlySet<string> = new Set(),
 ) {
   const archives = new Map<string, string | null>();
+  const archiveWorkerOwners = new Map<string, string | null>();
+  const crossLocaleTargetOwners = new Map<string, string | null>();
+  const recordOwner = (index: Map<string, string | null>, key: string, owner: string | null): void => {
+    if (!index.has(key)) index.set(key, owner);
+    else if (index.get(key) !== owner) index.set(key, null);
+  };
   const archiveLeaves = new Set<string>();
   const admitted = new Map<string, Set<string>>();
   const rejected = new Map<string, Set<string>>();
@@ -35,7 +43,8 @@ export function createPreviousJobAliasOwnership(
     JSON.stringify([String(job.id || job.slug || ''), localizedActiveJobSlug(job, locale)]);
 
   const observeArchive = (record: Archive, slug: string): void => {
-    if (!activeLeaves.has(slug)) return;
+    const previousCandidate = activeLeaves.has(slug);
+    if (!previousCandidate && !activeCurrentLeaves.has(slug)) return;
     for (const locale of JOB_CANON_LOCALES) {
       const history = record.previousSlugsByLocale?.[locale];
       const hasLocalizedClaim = record.slugByLocale?.[locale] === slug
@@ -46,10 +55,12 @@ export function createPreviousJobAliasOwnership(
       // The master slug can serve this locale under the stock archive rules.
       // Without localized history, require the registry to name that exact route.
       if (!path || (!hasLocalizedClaim && registryPath(locale, slug) !== path)) continue;
-      archiveLeaves.add(slug);
       const owner = primaryPosting(record);
-      if (!archives.has(path)) archives.set(path, owner);
-      else if (archives.get(path) !== owner) archives.set(path, null);
+      if (previousCandidate) {
+        archiveLeaves.add(slug);
+        recordOwner(archives, path, owner);
+      }
+      recordOwner(archiveWorkerOwners, workerKey(locale, slug), owner);
     }
   };
 
@@ -87,6 +98,45 @@ export function createPreviousJobAliasOwnership(
     return !rejectedWorkerKeys.has(key) || admittedWorkerTargets.get(key)?.has(normalizedTarget(target)) === true;
   };
 
+  const observeCrossLocaleTargets = (
+    jobs: readonly ActiveJobSlugMapRow[],
+    isActiveCanonical: (path: string) => boolean,
+  ): void => {
+    const owners = new Set(archiveWorkerOwners.values());
+    owners.delete(null);
+    if (!owners.size) return;
+    // Candidate paths stay bounded by archive owners. Include every active
+    // claimant of those exact paths so a duplicate canonical cannot lend proof.
+    const candidatePaths = new Set<string>();
+    for (const job of jobs) {
+      const owner = primaryPosting(job);
+      if (!owner || !owners.has(owner)) continue;
+      const canton = resolveJobCanton(job);
+      for (const locale of JOB_CANON_LOCALES) {
+        const slug = localizedActiveJobSlug(job, locale);
+        if (!slug) continue;
+        const target = buildCanonicalJobDetailPath(locale, job, slug, canton);
+        if (isActiveCanonical(target)) candidatePaths.add(normalizedTarget(target));
+      }
+    }
+    if (!candidatePaths.size) return;
+    for (const job of jobs) {
+      const canton = resolveJobCanton(job);
+      for (const locale of JOB_CANON_LOCALES) {
+        const slug = localizedActiveJobSlug(job, locale);
+        if (!slug) continue;
+        const target = normalizedTarget(buildCanonicalJobDetailPath(locale, job, slug, canton));
+        if (candidatePaths.has(target)) recordOwner(crossLocaleTargetOwners, target, primaryPosting(job));
+      }
+    }
+  };
+
+  const admitsCrossLocaleTarget = (owner: string | null | undefined, target: string): boolean =>
+    owner === undefined || (owner !== null && crossLocaleTargetOwners.get(normalizedTarget(target)) === owner);
+
+  const admitCrossLocaleDestination = (locale: JobCanonLocale, slug: string, target: string): boolean =>
+    admitsCrossLocaleTarget(archiveWorkerOwners.get(workerKey(locale, slug)), target);
+
   const ownsObservedArchive = (path: string, record: Posting | undefined): boolean => {
     const owner = archives.get(path);
     const selected = record && primaryPosting(record);
@@ -98,6 +148,7 @@ export function createPreviousJobAliasOwnership(
 
   return {
     observeArchive, admitRendered, admitWorker, admitWorkerDestination,
+    observeCrossLocaleTargets, admitCrossLocaleDestination,
     rejected, canRestoreArchive, ownsObservedArchive, archiveLeaves,
   };
 }
