@@ -1,4 +1,6 @@
-import { hasSinglePostingToken, ownPostingIdentities } from '../../scripts/lib/ghost-route-transfer.mjs';
+import {
+  hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
+} from '../../scripts/lib/single-posting-identity.mjs';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './expiredArchiveOwner';
 import { archiveOwnedRoutePath, type ExpiredArchiveRouteSource } from './expiredArchiveRoute';
@@ -12,13 +14,7 @@ function primaryPosting(record: Posting): string | null {
   const identities = new Set<string>();
   for (const identity of ownPostingIdentities(record) as Set<string>) {
     if (!hasSinglePostingToken(identity)) continue;
-    if (!identity.startsWith('url:')) {
-      identities.add(identity);
-      continue;
-    }
-    const url = new URL(identity.slice(4));
-    url.pathname = url.pathname.replace(/\/+$/, '') || '/';
-    identities.add(`url:${url.href}`);
+    identities.add(postingIdentityRouteKey(identity));
   }
   return identities.size === 1 ? identities.values().next().value ?? null : null;
 }
