@@ -87,6 +87,42 @@ afterEach(() => {
 });
 
 describe('pre-prep canonical owners', () => {
+  it.each([
+    ['BL', 'BASILEA', 'kochin-koch-confederazione-liestal', 'confederazione-ticino-782506e883f0'],
+    ['AR', 'APPENZELLO', 'protected-appenzell', 'appenzell-example'],
+  ])('round-trips %s through canonical scope %s', (member, group, previousLeaf, id) => {
+    const source = { ...original, id, canton: member, slugByLocale: { de: previousLeaf } };
+    const final = { ...active, id, url: source.url, canton: group };
+    const canonical = buildCanonicalJobDetailPath('de', group, current);
+    const { root, slugmap, env } = setup([source, { ...source, canton: group }], [final]);
+    const owners = loadJobCanonSourceOwners(root, env)!;
+    expect(owners.forPath(buildCanonicalJobDetailPath('de', group, previousLeaf))).toBeTruthy();
+    expect(bindJobCanonActiveOwnerAdmission(owners, root, slugmap, (route) => route === canonical)!
+      ('de', previousLeaf, canonical)).toBe(true);
+  });
+
+  it('refuses unknown and noncanonical scope claims even with a matching digest', () => {
+    const unresolved = ['ZZ', 'Appen', 'Lucer', 'Walli', ' '].map((canton, index) => ({
+      ...original, canton, location: 'Bern', slugByLocale: { de: `unresolved-location-${index}` },
+    }));
+    const { root, slugmap, env } = setup([original, ...unresolved],
+      [{ ...active, id: original.id, url: original.url, canton: 'Lucer' }]);
+    const owners = loadJobCanonSourceOwners(root, env)!;
+    for (const row of unresolved) expect(owners.forAlias('de', row.slugByLocale.de)).toBeUndefined();
+    expect(bindJobCanonActiveOwnerAdmission(owners, root, slugmap, () => true)!
+      ('de', old, buildCanonicalJobDetailPath('de', 'LU', current))).toBe(false);
+    const file = path.join(root, jobCanonOwnerHandoff);
+    const snapshot = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const invalid of ['ZZ', 'CH', 'BL', 'BASILEA-OTHER']) {
+      snapshot.claims[0][0] = invalid;
+      const bytes = JSON.stringify(snapshot);
+      fs.writeFileSync(file, bytes);
+      expect(() => loadJobCanonSourceOwners(root, {
+        ...env, JOB_CANON_ACTIVE_OWNER_SHA256: createHash('sha256').update(bytes).digest('hex'),
+      })).toThrow(/invalid owner claim scope/);
+    }
+  });
+
   it('denies competing ATS, preserves unrelated exact physical routes and ordinary history', () => {
     const { root, slugmap, env } = setup();
     const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;

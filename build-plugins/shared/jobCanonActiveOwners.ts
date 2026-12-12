@@ -6,14 +6,13 @@ import { sourcePostingUrlHref } from '../../scripts/lib/job-identity.mjs';
 import { hasSinglePostingToken, postingIdentityRouteKey } from '../../scripts/lib/single-posting-identity.mjs';
 import { parseJsonNoDuplicates } from '../../scripts/lib/json-no-duplicates.mjs';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
-import { resolveCantonFromSection, resolveKnownJobCanton } from './cantonSection';
+import { ALL_CANTON_CODES, resolveCantonFromSection, resolveCantonGroup } from './cantonSection';
 import { JOB_CANON_LOCALES, type JobCanonLocale, type ActiveJobSlugMapRow } from './jobCanonBridgePaths';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 
 const SCHEMA = 'job-canon-preprep-active-owners-v1';
 export const jobCanonOwnerHandoff = 'data/job-canon-active-owners.json';
 const leaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const cantonCode = /^[A-Z]{2}$/;
 const stableId = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/;
 const sha256 = /^[a-f0-9]{64}$/;
 const revision = /^[a-f0-9]{40}$/;
@@ -59,6 +58,14 @@ function sameOwner(a: Owner, b: Owner): boolean {
   return a.id === b.id && a.ats === b.ats;
 }
 
+// Owner evidence requires an explicit canton. The rendering resolver also
+// accepts more inputs, but inferred locations and truncated names are not proof.
+function explicitCantonScope(canton: unknown): string | null {
+  if (typeof canton !== 'string' || !canton.trim()) return null;
+  const scope = resolveCantonGroup(canton);
+  return scope && ALL_CANTON_CODES.includes(scope) ? scope : null;
+}
+
 export function captureJobCanonActiveOwners(files: readonly string[], sourceSha: string, generation: string, sliceTree: string): string {
   if (!revision.test(sourceSha) || !buildId.test(generation) || !revision.test(sliceTree) || files.length === 0) {
     throw new Error('[job-canon] invalid pre-prep owner inventory inputs');
@@ -70,9 +77,9 @@ export function captureJobCanonActiveOwners(files: readonly string[], sourceSha:
         throw new Error('[job-canon] active crawler slice contains a non-record');
       }
       const record = raw as ActiveJobSlugMapRow & { expired?: unknown; expiredAt?: unknown };
-      if (record.expired || record.expiredAt || typeof record.canton !== 'string' || !cantonCode.test(record.canton)) continue;
+      if (record.expired || record.expiredAt) continue;
       const owner = postingOwner(record);
-      const canton = resolveKnownJobCanton(record);
+      const canton = explicitCantonScope(record.canton);
       if (!canton) continue;
       const leaves: LocaleLeaves = {};
       for (const locale of JOB_CANON_LOCALES) {
@@ -96,7 +103,7 @@ function routeCanton(locale: JobCanonLocale, route: string): string | null {
   if (locale !== 'it' && pieces[1] !== locale) return null;
   const slug = pieces.at(-2)!;
   const canton = resolveCantonFromSection(locale, pieces.at(-3)!);
-  return canton && leaf.test(slug) && buildCanonicalJobDetailPath(locale, canton, slug) === route ? canton : null;
+  return canton && ALL_CANTON_CODES.includes(canton) && leaf.test(slug) && buildCanonicalJobDetailPath(locale, canton, slug) === route ? canton : null;
 }
 
 export function loadJobCanonSourceOwners(
@@ -129,7 +136,7 @@ export function loadJobCanonSourceOwners(
   for (const claim of snapshot.claims) {
     if (!Array.isArray(claim) || claim.length !== 4) throw new Error('[job-canon] invalid owner claim');
     const [canton, id, ats, leaves] = claim;
-    if (typeof canton !== 'string' || !cantonCode.test(canton) || !leaves
+    if (typeof canton !== 'string' || !ALL_CANTON_CODES.includes(canton) || !leaves
         || typeof leaves !== 'object' || Array.isArray(leaves) || !Object.keys(leaves).length) {
       throw new Error('[job-canon] invalid owner claim scope');
     }
@@ -184,10 +191,11 @@ export function bindJobCanonActiveOwnerAdmission(
   for (const raw of iterateJsonArrayFile(slugMapPath)) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('[job-canon] invalid final slug map row');
     const job = raw as ActiveJobSlugMapRow;
+    const canton = explicitCantonScope(job.canton);
     for (const locale of JOB_CANON_LOCALES) {
       const slug = localizedActiveJobSlug(job, locale);
-      if (!slug || typeof job.canton !== 'string' || !cantonCode.test(job.canton)) continue;
-      const route = buildCanonicalJobDetailPath(locale, job, slug);
+      if (!slug || !canton) continue;
+      const route = buildCanonicalJobDetailPath(locale, job, slug, canton);
       if (!isRendered(route)) continue;
       const id = typeof job.id === 'string' && stableId.test(job.id) ? job.id : null;
       if (id === null) destinations.set(route, null);
