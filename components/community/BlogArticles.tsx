@@ -34,7 +34,7 @@ import type { ArticleSection } from '@/services/articleSections';
 import { cantonSectionConfig, isCantonArticleSection } from '@/services/runtimeArticleSections';
 import CantonTopicHub from '@/components/community/CantonTopicHub';
 import { cantonDisplayName, cantonSectionLabel } from '@/packages/articles/engine/shared/cantonSectionCopy.mjs';
-import { isStaticArticleReadyForTakeover } from '@/services/staticFallbackHandoff';
+import { isStaticArticleReadyForTakeover, staticArticleFallbackKey } from '@/services/staticFallbackHandoff';
 import { NAV_ACTION_ROUTES, contentLinkDestinations, type NavAction, type NavigatorMap } from '@/services/internalLinks';
 import { linkContentKeywords } from '@/packages/articles/engine/shared/linkContentKeywords.mjs';
 import { matchContentLinks } from '@/packages/articles/engine/shared/contentLinkVocabulary.mjs';
@@ -1179,6 +1179,8 @@ interface BlogArticlesProps {
  deferUntilCantonTopicReady?: boolean;
  /** Stable article key whose static fallback remains visible until takeover. */
  articleReadyKey?: string;
+ /** Match one global archive click and verify it still owns this navigation. */
+ consumeStaticArticleListClick?: (key: string, path: string) => (() => boolean) | null;
  /** Complete the static article → React handoff after the verified body or its loading/error state paints. */
  onArticleReady?: (key: string) => void;
  /** Replace a cold static article snapshot with a loading state while its body revision is checked. */
@@ -1276,6 +1278,7 @@ function BlogArticlesContent({
  onPageChange,
  articleReadyKey,
  onArticleReady,
+ consumeStaticArticleListClick,
  deferUntilArticleReady = false,
 }: BlogArticlesProps) {
  // Build the route for an article in the active section. Canton article ids
@@ -1649,10 +1652,15 @@ function BlogArticlesContent({
  let cancelled = false;
  const bodyLocale = getLocale();
  const requestBodyKey = `${section}:${locale}:${selectedArticle}`;
+ const canonicalArticlePath = buildPath(buildArticleRoute(selectedArticle), bodyLocale);
+ const isCurrentArchiveClick = consumeStaticArticleListClick?.(
+  staticArticleFallbackKey(section, selectedArticle, bodyLocale), canonicalArticlePath,
+ );
  const fromListClick = listArticleClickRef.current === requestBodyKey;
+ const mayRecoverListClick = () => !cancelled && (fromListClick || isCurrentArchiveClick?.() === true);
  listArticleClickRef.current = null;
  const keepPublishedStaticBody = () => initialStaticArticleKeyRef.current === requestBodyKey
-  && hasVerifiedLiveStaticArticle(buildPath(buildArticleRoute(selectedArticle), bodyLocale), bodyLocale);
+  && hasVerifiedLiveStaticArticle(canonicalArticlePath, bodyLocale);
  setReadyBodyKey(null);
  setBodyLoadIssueState(null);
  // The section's cover credits (P14), started with the body so they have
@@ -1663,11 +1671,11 @@ function BlogArticlesContent({
  if (cancelled) return;
  const authoritativeBodyUnavailable = result?.status === 'missing'
   || (result?.status === 'error' && result.authoritative);
- if (fromListClick && authoritativeBodyUnavailable && !keepPublishedStaticBody()) {
+ if (authoritativeBodyUnavailable && mayRecoverListClick() && !keepPublishedStaticBody()) {
   // Only an explicit list click in this document can request one reload.
   // The new document has no click to consume, even if its API also fails.
   const recovered = await reloadVerifiedPublishedArticle(
-   buildPath(buildArticleRoute(selectedArticle), bodyLocale), bodyLocale, () => !cancelled,
+   canonicalArticlePath, bodyLocale, mayRecoverListClick,
   );
   if (cancelled || recovered) return;
  }
@@ -1729,7 +1737,7 @@ function BlogArticlesContent({
  const articleId = selectedArticle;
  runOnFirstEngagement(() => { void trackArticleView(articleId); });
  return () => { cancelled = true; };
- }, [selectedArticle, section, locale, bodyRetry, buildArticleRoute]);
+ }, [selectedArticle, section, locale, bodyRetry, buildArticleRoute, consumeStaticArticleListClick]);
 
  // Admin-set byline reassignment (see AdminPanel "Redazione" section), CSR-only.
  const [articleAuthorOverride, setArticleAuthorOverride] = useState<ArticleAuthorOverride | null>(null);

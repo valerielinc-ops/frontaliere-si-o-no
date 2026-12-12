@@ -10,7 +10,7 @@ import { sectionTreeBucket } from '../../infra/cloudflare-worker/ticino-tree-buc
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const hex = /^[0-9a-f]{64}$/;
-const run = /^[0-9]+$/;
+const run = /^[1-9][0-9]*$/;
 function requireThat(valid, reason) { if (!valid) throw new Error(reason); }
 
 async function hashStream(input) {

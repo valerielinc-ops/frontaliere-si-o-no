@@ -275,6 +275,7 @@ jobs:
   prep:
     needs: matrix-setup
     outputs:
+      job_canon_active_owner_sha256: ${{ steps.job_canon_active_owners.outputs.sha256 }}
       article_mirror_mode: ${{ steps.article_mirror_mode.outputs.mode }}
       article_mirror_artifact_id: ${{ steps.retry_upload_article_mirror.outputs.artifact-id || steps.upload_article_mirror.outputs.artifact-id }}
     if: github.event_name != 'schedule'
@@ -353,6 +354,11 @@ jobs:
           else
             echo "⚠️ load-rc-env.mjs is absent in this checkout (non-fatal)"
           fi
+      - name: Capture committed active job route ownership
+        id: job_canon_active_owners
+        env:
+          DEPLOY_BUILD_ID: ${{ needs.matrix-setup.outputs.build_id }}
+        run: node --import tsx scripts/ci/capture-job-canon-active-owners.mts
       - name: Compute assemble-jobs cache key
         id: assemble_cache_key
         # The assembler prints the key it checks itself: a hashFiles() over a
@@ -643,6 +649,8 @@ jobs:
       # dist/build-id.txt across all shards).
       BUILD_LOCALE: ${{ matrix.locale }}
       DEPLOY_BUILD_ID: ${{ needs.matrix-setup.outputs.build_id }}
+      JOB_CANON_ACTIVE_OWNER_REQUIRED: "1"
+      JOB_CANON_ACTIVE_OWNER_SHA256: ${{ needs.prep.outputs.job_canon_active_owner_sha256 }}
       # Build-time article emit skip (issue #4881 Fase 5). Read by
       # ogPagesPlugin.ts's closeBundle (renderArticlePages) and
       # seoHubsPlugin.ts's emitSeoHubs (renderArticleHubPagesCore) — see
@@ -1293,6 +1301,7 @@ jobs:
           # The jobs SEO plugin lists every active job detail it writes here;
           # "Assert active JobPosting coverage" re-checks them in the final dist.
           JOBPOSTING_COVERAGE_OUT: ${{ runner.temp }}/jobposting-coverage.json
+          JOB_CANON_VACANCY_SOURCE_SCOPE_OUT: ${{ matrix.locale == 'it' && format('{0}/job-canon-vacancy-source.json', runner.temp) || '' }}
           # Same step: the counter of active jobs left without a page because
           # another job owns their (canton, locale, slug) route. Log + sidecar;
           # no gate yet (it waits for a week of observed zeros).
