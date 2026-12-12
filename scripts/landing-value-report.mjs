@@ -183,7 +183,7 @@ export function aggregateLandingValue({ landingRows = [], applyRows = [], applyV
   };
 }
 
-function coverage(report, name) {
+export function landingDataQuality(report, name) {
   const reasons = [];
   if (report.complete === false) reasons.push(`${name}: incomplete pagination`);
   const meta = report.metadata || {};
@@ -218,7 +218,7 @@ export async function buildLandingValueReport({ token, propertyId, days = 28, ch
     window: dateRange,
     population: { hostname: TRAFFIC_HOSTNAME, channel: channel === 'organic' ? 'Organic Search' : 'all', excludedSegment: AUTOMATION_FLEET_EXCLUSION_NOTE },
     currency: landings.metadata?.currencyCode || null,
-    dataQuality: [...coverage(landings, 'landings'), ...coverage(applies, 'applies')],
+    dataQuality: [...landingDataQuality(landings, 'landings'), ...landingDataQuality(applies, 'applies')],
     ...result,
   };
 }
