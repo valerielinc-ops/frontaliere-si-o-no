@@ -88,6 +88,7 @@ let activeJobSitemapLocs: ReadonlySet<string> | null = null;
 type PreviousJobAliasAdmission = {
   admitPreviousJobAlias: AdmitPreviousJobAlias;
   admitDestination: AdmitActiveAliasDestination;
+  admitCrossLocaleDestination?: AdmitActiveAliasDestination;
 };
 let previousJobAliasAdmission: PreviousJobAliasAdmission | undefined;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;

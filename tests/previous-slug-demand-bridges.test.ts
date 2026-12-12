@@ -4,8 +4,11 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildActiveJobBridgePathPlan,
+  collectActiveCurrentJobSlugLeaves,
   extendPreviousSlugsForDemand,
   emitActiveJobCanonAliases,
+  planActiveJobCanonAliases,
+  classifyBridgePathsFromFinalWorkerMap,
   type ActiveJobSlugMapRow,
 } from '../build-plugins/shared/jobCanonBridgePaths';
 import { createPreviousJobAliasOwnership } from '../build-plugins/shared/previousJobAliasOwnership';
@@ -264,5 +267,73 @@ describe('previous-slug ownership at an exact archived route', () => {
     expect(held.aliases.has(`de:${crew}`)).toBe(false);
     expect(held.guard.canRestoreArchive(crew, route, archive)).toBe(false);
     expect(guard.rejected.size).toBe(0);
+  });
+});
+
+
+describe('cross-locale aliases at verified archive paths', () => {
+  const oldSlug = 'crew-mcdonald-s-switzerland-bern';
+  const claimedUrl = 'https://careers.mcdonalds.ch/jobs/P8-317315-1';
+  const archive = {
+    id: 'archived-crew',
+    slug: oldSlug,
+    sourceIdentity: `url:${claimedUrl}`,
+    title: 'Crew', company: 'McDonald’s Switzerland', location: 'Bern', canton: 'BE',
+    slugByLocale: { en: oldSlug },
+  };
+  const active = zhJob('active-job', {
+    url: 'https://careers.mcdonalds.ch/jobs/P8-317314-1',
+    canton: 'BE',
+    slugByLocale: { en: 'current-bern-en', fr: oldSlug, de: 'current-bern-de' },
+    previousSlugsByLocale: {},
+  });
+
+  function run(jobs: ActiveJobSlugMapRow[], records: typeof archive[], emitsPage = true) {
+    const leaves = collectActiveCurrentJobSlugLeaves(jobs);
+    for (const record of records) expect(leaves.has(record.slug)).toBe(true);
+    const guard = createPreviousJobAliasOwnership(new Set(), undefined, leaves);
+    for (const record of records) guard.observeArchive(record, record.slug);
+    guard.observeCrossLocaleTargets(jobs, (route) => emitsPage && route === '/en/find-jobs-bern/current-bern-en/');
+    const common = {
+      winners: {}, reservedHubSlugs: new Set<string>(),
+      admitCrossLocaleDestination: guard.admitCrossLocaleDestination,
+    };
+    const rendered = buildActiveJobBridgePathPlan(jobs, common);
+    const plan = planActiveJobCanonAliases(rendered, () => undefined, undefined, undefined, guard.admitCrossLocaleDestination);
+    const aliases = new Map<string, string>();
+    emitActiveJobCanonAliases(jobs.map(({ url: _url, ...serialized }) => serialized), {
+      ...common, entryForSlug: () => undefined,
+      emitAlias: (slug, locale, target) => aliases.set(`${locale}:${slug}`, target),
+    });
+    return { aliases, rendered, plan };
+  }
+
+  it('rejects a rival from a foreign canonical and preserves unrelated locales and unowned leaves', () => {
+    const noArchive = run([active], []);
+    expect(noArchive.aliases.get(`en:${oldSlug}`)).toBe('/en/find-jobs-bern/current-bern-en');
+    const guarded = run([active], [archive]);
+    expect(guarded.aliases.has(`en:${oldSlug}`)).toBe(false);
+    const tiPath = buildCanonicalJobDetailPath('en', 'TI', oldSlug);
+    expect(guarded.rendered.bridgePaths.some(row => row.path === tiPath)).toBe(true);
+    expect(guarded.plan.aliases.some(row => row.locale === 'en' && row.slug === oldSlug)).toBe(false);
+    const classification = classifyBridgePathsFromFinalWorkerMap(
+      guarded.rendered.bridgePaths, new Map(), new Set([String(active.id)]),
+      guarded.plan.ambiguousCantonKeys, guarded.rendered.activeRouteSlugKeys,
+    );
+    expect(classification.keepBridge.has(tiPath)).toBe(true);
+    expect(guarded.aliases.get(`de:${oldSlug}`)).toBe(noArchive.aliases.get(`de:${oldSlug}`));
+    expect(guarded.aliases.get(`de:${oldSlug}`)).toBeDefined();
+    expect(guarded.rendered.activeCanonicalPaths).toEqual(noArchive.rendered.activeCanonicalPaths);
+  });
+
+  it('preserves a proven same-owner destination and holds unsettled canonical or archive ownership', () => {
+    const matching = { ...active, url: claimedUrl };
+    const same = run([matching], [archive]);
+    expect(same.aliases.get(`en:${oldSlug}`)).toBe('/en/find-jobs-bern/current-bern-en');
+    expect(run([matching], [archive], false).aliases.has(`en:${oldSlug}`)).toBe(false);
+    const competing = { ...active, id: 'rival-at-same-path', slugByLocale: { ...active.slugByLocale, fr: 'rival-fr' } };
+    expect(run([matching, competing], [archive]).aliases.has(`en:${oldSlug}`)).toBe(false);
+    const otherArchive = { ...archive, id: 'other-archive', sourceIdentity: `url:${active.url}` };
+    expect(run([matching], [archive, otherArchive]).aliases.has(`en:${oldSlug}`)).toBe(false);
   });
 });
