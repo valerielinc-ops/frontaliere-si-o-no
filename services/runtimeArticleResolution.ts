@@ -38,6 +38,7 @@ import {
   staticArticleFallback,
   staticArticleFallbackPath,
   normalizeArticlePath,
+  publishedArticleDocumentLocale,
   publishedStaticArticleFallback,
 } from '@/services/staticArticleFallback';
 
@@ -532,7 +533,7 @@ export function staticArticleElement(expectedPath?: string): Element | null {
   return staticArticleFallback(expectedPath)?.querySelector('article.ft-blog-article') ?? null;
 }
 
-function isSubstantialStaticArticle(root: HTMLElement): boolean {
+function isSubstantialStaticArticle(root: ParentNode): boolean {
   const parts = articleBodyPartsFromStaticArticle(root.querySelector('article.ft-blog-article'));
   return !needsArticleBodyRecovery(parts) && countArticleBodyWords(parts) >= 50;
 }
@@ -599,21 +600,60 @@ function articlePathForSlug(slug: string, explicit?: string): string {
  * full navigation would have loaded, so this adds no endpoint and no contract.
  */
 export async function fetchArticleBodyParts(path: string): Promise<string[]> {
-  if (typeof DOMParser === 'undefined') return [];
+  const doc = await fetchStaticArticleDocument(path);
+  return articleBodyPartsFromStaticArticle(doc?.querySelector('main.seo-static-content article.ft-blog-article') ?? null);
+}
+
+function excludesArticleFromIndex(directives: string | null): boolean {
+  return directives?.toLowerCase().split(/[\s,:]+/).some((directive) => directive === 'noindex' || directive === 'none') ?? false;
+}
+
+async function fetchStaticArticleDocument(path: string, exactUrl?: URL): Promise<Document | null> {
+  if (typeof DOMParser === 'undefined') return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(path, { signal: controller.signal });
-    if (!res.ok) return [];
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    return articleBodyPartsFromStaticArticle(
-      doc.querySelector('main.seo-static-content article.ft-blog-article'),
-    );
+    const res = await fetch(path, {
+      signal: controller.signal,
+      ...(exactUrl ? { method: 'GET', redirect: 'error', mode: 'same-origin', cache: 'no-store' } : {}),
+    });
+    if (!res.ok || (exactUrl && (res.status !== 200 || res.redirected || res.url !== exactUrl.href
+      || res.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/html'
+      || excludesArticleFromIndex(res.headers.get('x-robots-tag'))))) return null;
+    return new DOMParser().parseFromString(await res.text(), 'text/html');
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** A verified list arrival can reload the exact static document, including its own head and ads. */
+export async function reloadVerifiedPublishedArticle(
+  path: string,
+  locale: Locale,
+  stillSelected: () => boolean,
+  reload = () => window.location.reload(),
+): Promise<boolean> {
+  if (typeof window === 'undefined' || !path.startsWith('/')) return false;
+  try {
+    const expected = new URL(path, window.location.origin);
+    const sameArticle = () => expected.href === window.location.href && stillSelected();
+    if (expected.origin !== window.location.origin || expected.search || expected.hash || !sameArticle()) return false;
+
+    const doc = await fetchStaticArticleDocument(expected.pathname, expected);
+    if (!doc || publishedArticleDocumentLocale(doc, expected) !== locale) return false;
+    const excluded = Array.from(doc.head.querySelectorAll<HTMLMetaElement>('meta[name]')).some((meta) => (
+      ['robots', 'googlebot'].includes(meta.name.toLowerCase())
+      && excludesArticleFromIndex(meta.content)
+    ));
+    const owners = doc.querySelectorAll('main.seo-static-content');
+    if (excluded || owners.length !== 1 || !isSubstantialStaticArticle(owners[0]) || !sameArticle()) return false;
+
+    reload();
+    return true;
+  } catch {
+    return false;
   }
 }
 

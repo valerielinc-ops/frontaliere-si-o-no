@@ -6,6 +6,7 @@ import { iterateJsonArrayFile } from '../../scripts/lib/read-large-json.mjs';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { isCompanyHubNamespaceSlug, resolveJobCanton } from './cantonSection';
 import { buildCanonicalJobDetailPath } from './jobDetailPath';
+import { JOB_CANON_VACANCY_SHARD_PROOF } from '../../infra/cloudflare-worker/job-canon-vacancy-proof.js';
 import type { ActiveJobSlugMapRow, JobCanonLocale } from './jobCanonBridgePaths';
 
 interface ExactVacancyClaim {
@@ -13,6 +14,7 @@ interface ExactVacancyClaim {
   destination: string;
   ownerId: string;
   ownerUrl: string;
+  proof?: typeof JOB_CANON_VACANCY_SHARD_PROOF;
   locale: JobCanonLocale;
   canton: string;
   sourceSlug: string;
@@ -27,7 +29,9 @@ export function parseExactVacancyClaims(input: unknown): ExactVacancyClaim[] {
   const sources = new Set<string>();
   const claims: ExactVacancyClaim[] = [];
   for (const row of input) {
-    if (!isObject(row) || Object.keys(row).length !== 4
+    const usesProof = isObject(row) && Object.hasOwn(row, 'proof');
+    if (!isObject(row) || Object.keys(row).length !== (usesProof ? 5 : 4)
+      || (usesProof && row.proof !== JOB_CANON_VACANCY_SHARD_PROOF)
       || typeof row.source !== 'string' || typeof row.destination !== 'string'
       || typeof row.ownerId !== 'string' || !isExactVacancyOwnerId(row.ownerId)
       || typeof row.ownerUrl !== 'string') throw new Error('Malformed exact vacancy recovery claim');
@@ -36,14 +40,15 @@ export function parseExactVacancyClaims(input: unknown): ExactVacancyClaim[] {
       throw new Error('Invalid vacancy ATS owner URL');
     }
     const { locale, canton, slug } = exactVacancyPath(row.source);
+    const proof: Pick<ExactVacancyClaim, 'proof'> = usesProof ? { proof: JOB_CANON_VACANCY_SHARD_PROOF } : {};
     canonicalJobCanonExactVacancyPaths({
-      [row.source]: { destination: row.destination, ownerId: row.ownerId },
+      [row.source]: { destination: row.destination, ownerId: row.ownerId, ...proof },
     }, slug);
     if (sources.has(row.source)) throw new Error('Duplicate exact vacancy recovery source');
     sources.add(row.source);
     claims.push({
       source: row.source, destination: row.destination, ownerId: row.ownerId, ownerUrl: row.ownerUrl,
-      locale: locale as JobCanonLocale, canton, sourceSlug: slug,
+      locale: locale as JobCanonLocale, canton, sourceSlug: slug, ...proof,
     });
   }
   if (claims.some(({ destination }) => sources.has(destination))) throw new Error('Chained exact vacancy claims');
@@ -162,7 +167,7 @@ export function bindExactVacancyClaims(
       return { ...job, previousSlugs: legacyHistory, previousSlugsByLocale: localized };
     },
     finish() {
-      const bySlug = new Map<string, Record<string, { destination: string, ownerId: string }>>();
+      const bySlug = new Map<string, ReturnType<typeof canonicalJobCanonExactVacancyPaths>>();
       for (const claim of claims) {
         const owners = observedTargets.get(claim.destination);
         if (owners?.length !== 1 || owners[0] !== claim.ownerId) {
@@ -170,7 +175,9 @@ export function bindExactVacancyClaims(
         }
         const { slug } = exactVacancyPath(claim.source);
         const paths = bySlug.get(slug) ?? {};
-        paths[claim.source] = { destination: claim.destination, ownerId: claim.ownerId };
+        paths[claim.source] = {
+          destination: claim.destination, ownerId: claim.ownerId, ...(claim.proof && { proof: claim.proof }),
+        };
         bySlug.set(slug, paths);
       }
       return bySlug;

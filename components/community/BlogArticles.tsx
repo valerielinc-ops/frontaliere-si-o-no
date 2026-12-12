@@ -12,7 +12,7 @@ import ImageCreditLine from '@/components/community/ImageCreditLine';
 import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } from '@/components/blog/fuelArticleContext';
 import {
  runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds,
- hasVerifiedLiveStaticArticle,
+ hasVerifiedLiveStaticArticle, reloadVerifiedPublishedArticle,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import type { Locale } from '@/services/i18n';
@@ -1312,6 +1312,7 @@ function BlogArticlesContent({
  // Only the detail URL that arrived with an owned static snapshot can use
  // that snapshot as the initial overlay fast path. A later client navigation
  // must resolve its own registry record even if it reuses this component.
+ const listArticleClickRef = useRef<string | null>(null);
  const initialStaticArticleKeyRef = useRef(
   deferUntilArticleReady && bodyRequestKey ? bodyRequestKey : null,
  );
@@ -1584,10 +1585,17 @@ function BlogArticlesContent({
 
  // Lazy-load article BODY when a specific article is selected
  useEffect(() => {
- if (!selectedArticle) { setReadyBodyKey(null); setBodyLoadIssueState(null); return; }
+ if (!selectedArticle) {
+  listArticleClickRef.current = null;
+  setReadyBodyKey(null);
+  setBodyLoadIssueState(null);
+  return;
+ }
  let cancelled = false;
  const bodyLocale = getLocale();
  const requestBodyKey = `${section}:${locale}:${selectedArticle}`;
+ const fromListClick = listArticleClickRef.current === requestBodyKey;
+ listArticleClickRef.current = null;
  const keepPublishedStaticBody = () => initialStaticArticleKeyRef.current === requestBodyKey
   && hasVerifiedLiveStaticArticle(buildPath(buildArticleRoute(selectedArticle), bodyLocale), bodyLocale);
  setReadyBodyKey(null);
@@ -1598,6 +1606,16 @@ function BlogArticlesContent({
  void fetchImageCredits(section);
  loadArticleBody(selectedArticle, section).then(async (result) => {
  if (cancelled) return;
+ const authoritativeBodyUnavailable = result?.status === 'missing'
+  || (result?.status === 'error' && result.authoritative);
+ if (fromListClick && authoritativeBodyUnavailable && !keepPublishedStaticBody()) {
+  // Only an explicit list click in this document can request one reload.
+  // The new document has no click to consume, even if its API also fails.
+  const recovered = await reloadVerifiedPublishedArticle(
+   buildPath(buildArticleRoute(selectedArticle), bodyLocale), bodyLocale, () => !cancelled,
+  );
+  if (cancelled || recovered) return;
+ }
  if (result?.status === 'error') {
   if (keepPublishedStaticBody()) return;
   setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: true });
@@ -2224,6 +2242,7 @@ function BlogArticlesContent({
   return;
  }
  if (onSelectArticle) {
+ if (!selectedArticle) listArticleClickRef.current = `${section}:${locale}:${articleId}`;
  onSelectArticle(articleId as BlogArticleId);
  }
  };

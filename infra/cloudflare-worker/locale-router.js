@@ -62,6 +62,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
   NEW_JOBS_SITEMAP_PATH,
@@ -1098,13 +1099,14 @@ function isValidJobCanonBuildId(value) {
 
 // The CDN publish writes this marker after its complete payload. Bridge removal
 // relies on that ordering: a marker failure must prevent map-based redirects.
-async function fetchJobCanonBuildId() {
+async function fetchJobCanonBuildId(outerSignal) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), MAP_FETCH_TIMEOUT_MS);
+  const signal = outerSignal ?? controller.signal;
+  const timer = outerSignal ? undefined : setTimeout(() => controller.abort(), MAP_FETCH_TIMEOUT_MS);
   try {
     const markerUrl = new URL('/cdn-build-id.txt', CDN_BASE);
     const response = await fetch(markerUrl.toString(), {
-      signal: controller.signal,
+      signal,
       headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
       // The CDN rule excludes this path. Keep the Worker subrequest uncached
       // without Request.cache, which requires a compatibility flag not enabled
@@ -1119,7 +1121,7 @@ async function fetchJobCanonBuildId() {
     if (!isValidJobCanonBuildId(buildId)) return { kind: 'unavailable', reason: 'invalid' };
     return { kind: 'available', buildId };
   } catch {
-    return { kind: 'unavailable', reason: controller.signal.aborted ? 'timeout' : 'network' };
+    return { kind: 'unavailable', reason: signal.aborted ? 'timeout' : 'network' };
   } finally {
     clearTimeout(timer);
   }
@@ -1508,7 +1510,9 @@ function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
   const sourceMatch = JOB_DETAIL_RE.exec(sourcePath);
   const targetMatch = typeof target === 'string' ? JOB_DETAIL_RE.exec(target) : null;
   const exactLeaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  if (!isPlainObject(claim) || Object.keys(claim).length !== 2
+  const proof = isPlainObject(claim) && Object.hasOwn(claim, 'proof');
+  if (!isPlainObject(claim) || Object.keys(claim).length !== (proof ? 3 : 2)
+    || (proof && claim.proof !== JOB_CANON_VACANCY_SHARD_PROOF)
     || typeof claim.ownerId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(claim.ownerId)
     || !sourceRoute || sourceRoute.locale !== locale || sourceRoute.section === 'svizzera'
     || sourceMatch?.[1] !== slug || sourceMatch[2] || !exactLeaf.test(slug)
@@ -1516,10 +1520,10 @@ function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
     || !targetMatch || targetMatch[2] || !exactLeaf.test(targetMatch[1]) || targetMatch[1] === slug
     || COMPANY_PREFIX_RE.test(slug) || COMPANY_PREFIX_RE.test(targetMatch[1])
     || target !== sourceRoute.prefix + '/' + targetMatch[1] + '/') return null;
-  return claim;
+  return {...claim, source: sourcePath};
 }
 
-async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId) {
+async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId, allowMissingBuildId = false) {
   const Rewriter = globalThis.HTMLRewriter;
   if (typeof Rewriter !== 'function' || response.status !== 200 || response.redirected
     || response.headers.has('Content-Range')
@@ -1565,7 +1569,8 @@ async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, 
   // Drain the document to catch truncated origin streams, retaining only
   // structured head metadata. The origin probe timer also covers this read.
   await rewriter.transform(response).body.pipeTo(new WritableStream());
-  return headComplete && bodyComplete && vacancyBodies === 1 && !invalid && generations.length === 1 && generations[0] === buildId
+  return headComplete && bodyComplete && vacancyBodies === 1 && !invalid && (generations.length === 1 && generations[0] === buildId
+      || allowMissingBuildId && generations.length === 0)
     && canonicals.length === 1 && canonicals[0] === expectedUrl
     && postings.length === 1 && postings[0].identifier?.value === ownerId
     && postings[0].url === expectedUrl;
@@ -1580,7 +1585,7 @@ async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe)
   const physicalPaths = sectionShardPhysicalPaths(claim.destination, route, fannedSections);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
-  const observe = async (fetchOptions) => {
+  const observe = async (fetchOptions, proof) => {
     for (const physical of physicalPaths) {
       const upstream = new URL(physical, `https://${origin}`);
       upstream.search = search;
@@ -1593,7 +1598,13 @@ async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe)
       }
       // The detail route serves the first physical response other than 404.
       // A valid lower-priority copy cannot vouch for a stale winning body.
-      if (await exactVacancyDestinationIsCurrent(response, expectedUrl, claim.ownerId, buildId)) return physical;
+      const owned = (page, allowMissingBuildId = false) =>
+        exactVacancyDestinationIsCurrent(page, expectedUrl, claim.ownerId, buildId, allowMissingBuildId);
+      if (proof) {
+        const expectedSha256 = await proof(physical);
+        if (expectedSha256 && await verifyOriginBodyStream(response, expectedSha256, page => owned(page,true),
+          { signal: controller.signal })) return physical;
+      } else if (await owned(response)) return physical;
       response.body?.cancel().catch(() => {});
       break;
     }
@@ -1602,11 +1613,23 @@ async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe)
   try {
     // A fresh origin response and the copy served under the normal job
     // delivery cache policy must prove the same current owner.
+    const useShardProof = claim.proof === JOB_CANON_VACANCY_SHARD_PROOF;
+    const proof = useShardProof ? await readJobCanonVacancyProof({
+      origin: CDN_BASE, generation: buildId, source: claim.source, target: claim.destination, ownerId: claim.ownerId, signal: controller.signal,
+    }) : null;
+    if (useShardProof && !proof) {
+      probe.cause = 'missing-current-vacancy-proof';
+      return false;
+    }
     const [fresh, delivery] = await Promise.all([
-      observe({ cache: 'no-store' }),
-      observe({ cf: SHARD_ORIGIN_FETCH_CF }),
+      observe({ cache: 'no-store' },proof),
+      observe({ cf: SHARD_ORIGIN_FETCH_CF },proof),
     ]);
-    if (fresh && fresh === delivery) return true;
+    if (fresh && fresh === delivery) {
+      if (!proof) return true;
+      const live = await fetchJobCanonBuildId(controller.signal);
+      if (!controller.signal.aborted && live.kind === 'available' && live.buildId === buildId) return true;
+    }
     probe.cause = 'no-current-owned-vacancy';
     return false;
   } catch (error) {
