@@ -660,3 +660,56 @@ test('pending backend blocks protected target changes and all reuse before any r
     expect(runBounded).not.toHaveBeenCalled();
   }
 });
+
+test('an unresolved marker holds its exact locale and any four-locale writer', async () => {
+  const env = emulatorModel();
+  await env.db.runTransaction(async (tx: any) => {
+    tx.set(env.db.collection('ciEditorialMarkerIntents').doc('it'), { state: 'pending' });
+  });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence(oldMarker, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial marker intent/);
+  await expect(withEditorialGenerationFence(cdn, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial marker intent/);
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).resolves.toEqual({ status: 'held-pending-marker-intent' });
+  expect(mutate).not.toHaveBeenCalled();
+  const unrelated = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, locale: 'de' }, { ...env, mutate: unrelated }))
+    .resolves.toMatchObject({ status: 'applied' });
+  expect(unrelated).toHaveBeenCalledOnce();
+});
+
+test('rechecks marker intent at the effect checkpoint without trapping its own reconciler', async () => {
+  const env = emulatorModel();
+  const document = env.db.collection('ciEditorialMarkerIntents').doc('it');
+  const sent = vi.fn();
+  await expect(withEditorialGenerationFence(oldMarker, {
+    ...env,
+    mutate: async ({ beforeMutation }: { beforeMutation: () => Promise<unknown> }) => {
+      // A document becomes visible between admission and checking the effect.
+      await env.db.runTransaction(async (tx: any) => { tx.set(document, { unexpected: true }); });
+      await beforeMutation();
+      sent();
+    },
+  })).rejects.toThrow(/Unresolved editorial marker intent/);
+  expect(sent).not.toHaveBeenCalled();
+  expect(env.records.has(document)).toBe(true);
+
+  // The dedicated reconciler uses the stock leases directly, outside writer admission.
+  const { acquireShardWriterLeases, releaseShardWriterLeases, runWithOwnedShardWriterLeaseTransaction }
+    = await import('../scripts/lib/shard-writer-lease.mjs');
+  const lease = await acquireShardWriterLeases([{ section: 'articolisvizzera', locale: 'it' }],
+    { db: env.db, policy: 'skip' });
+  expect(lease.acquired).toBe(true);
+  try {
+    await runWithOwnedShardWriterLeaseTransaction(lease, async (tx: any) => {
+      expect((await tx.get(document)).exists).toBe(true);
+      tx.delete(document);
+    });
+  } finally {
+    await releaseShardWriterLeases(lease);
+  }
+  await expect(withEditorialGenerationFence(oldMarker, { ...env, mutate: sent }))
+    .resolves.toMatchObject({ status: 'applied' });
+  expect(sent).toHaveBeenCalledOnce();
+});

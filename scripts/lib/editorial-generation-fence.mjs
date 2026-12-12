@@ -31,6 +31,14 @@ function requireNoPagesIntent(tx, db) {
   });
 }
 
+async function hasPendingMarkerIntent(tx, db, locales) {
+  const intents = db.collection('ciEditorialMarkerIntents');
+  for (const locale of locales) {
+    if ((await tx.get(intents.doc(locale))).exists) return true;
+  }
+  return false;
+}
+
 // The stock CDN journals persist numeric run/attempt IDs. These documents
 // predate the Pages submission receipt and cannot prove a native Pages ID.
 function hasExactFields(record, fields) {
@@ -90,6 +98,7 @@ export async function reserveEditorialPagesIntent(binding, { db, readGeneration,
       const existing = await tx.get(ref);
       signal?.throwIfAborted();
       if (existing.exists) return { status: 'held-existing-intent' };
+      if (await hasPendingMarkerIntent(tx, store, LOCALES)) return { status: 'held-pending-marker-intent' };
       const transitions = store.collection('ciEditorialCdnTransitions');
       for (const [name, backend] of [['frontaliere-cdn-main', 'pages'], ['frontaliere-cdn-r2', 'r2']]) {
         const snapshot = await tx.get(transitions.doc(name));
@@ -240,7 +249,8 @@ export async function withEditorialGenerationFence({
     throw new Error('Invalid editorial generation fence binding');
   }
 
-  const scopes = editorialScopes(promotion ? LOCALES : [locale]);
+  const writerLocales = promotion ? LOCALES : [locale];
+  const scopes = editorialScopes(writerLocales);
   const lease = await acquireShardWriterLeases(scopes, {
     db, policy, timeoutMs, signal, leaseMs, owner: `editorial:${role}:${buildId}:${sourceSha}:${randomUUID()}`,
   });
@@ -268,6 +278,9 @@ export async function withEditorialGenerationFence({
     operationSignal.throwIfAborted();
     return runWithOwnedShardWriterLeaseTransaction(lease, async (tx, store, refs) => {
       await requireNoPagesIntent(tx, store);
+      if (await hasPendingMarkerIntent(tx, store, writerLocales)) {
+        throw new Error('Unresolved editorial marker intent fences this writer');
+      }
       return apply(tx, store, refs);
     });
   };
