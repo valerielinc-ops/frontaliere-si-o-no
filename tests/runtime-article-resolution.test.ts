@@ -23,6 +23,7 @@ import {
   staticArticleForSlug,
   recoverArticleBodyParts,
   reloadVerifiedPublishedArticle,
+  hasVerifiedPublishedArticleDocument,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import {
@@ -978,6 +979,28 @@ describe('verified published article recovery from the list', () => {
     vi.stubGlobal('fetch', request);
     return request;
   }
+
+  it('verifies crawlable published article evidence on a different list URL without navigating', async () => {
+    const request = mockDocument();
+    const list = '/articoli-frontaliere/';
+    window.history.replaceState(null, '', list);
+    await expect(hasVerifiedPublishedArticleDocument(path, 'it', new AbortController().signal)).resolves.toBe(true);
+    expect(window.location.pathname).toBe(list);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('aborts a pending document proof and skips verification if navigation already left', async () => {
+    const controller = new AbortController();
+    const request = vi.fn(async (_path: string, { signal }: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      signal?.addEventListener('abort', () => reject(new Error('navigation ended')), { once: true });
+    }));
+    vi.stubGlobal('fetch', request);
+    const pending = hasVerifiedPublishedArticleDocument(path, 'it', controller.signal);
+    controller.abort();
+    await expect(pending).resolves.toBe(false);
+    await expect(hasVerifiedPublishedArticleDocument(path, 'it', controller.signal)).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
 
   it('uses one GET and performs one reload of the exact current article', async () => {
     const request = mockDocument();
