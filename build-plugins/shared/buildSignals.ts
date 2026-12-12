@@ -1,3 +1,5 @@
+import type { AdmitActiveAliasDestination, AdmitPreviousJobAlias } from './jobCanonBridgePaths';
+
 /**
  * Build-phase synchronisation signals shared across Vite plugins.
  *
@@ -83,6 +85,11 @@ let jobsSeoPagesActiveManifestExpected = false;
 let localeJobsSplitSignal = makeValueSignal<BuildProducerOutcome>();
 let localeJobsSplitProducerRegistered = false;
 let activeJobSitemapLocs: ReadonlySet<string> | null = null;
+type PreviousJobAliasAdmission = {
+  admitPreviousJobAlias: AdmitPreviousJobAlias;
+  admitDestination: AdmitActiveAliasDestination;
+};
+let previousJobAliasAdmission: PreviousJobAliasAdmission | undefined;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
 let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
@@ -310,6 +317,15 @@ export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | 
 
 export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
   return expiredRoutePrefixes;
+}
+
+/** Carry renderer ownership decisions into the same build's Worker plan. */
+export function setPreviousJobAliasAdmission(admission?: PreviousJobAliasAdmission): void {
+  previousJobAliasAdmission = admission;
+}
+
+export function getPreviousJobAliasAdmission(): PreviousJobAliasAdmission | undefined {
+  return previousJobAliasAdmission;
 }
 
 // Proven same-job replacements for offensive historical slugs, keyed by

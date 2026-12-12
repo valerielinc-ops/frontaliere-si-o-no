@@ -58,6 +58,7 @@ import { parseExpiredRouteLedgerKey } from './shared/expiredArchiveRoute';
 import {
   getExpiredOffensiveAliases,
   getExpiredRoutePrefixes,
+  getPreviousJobAliasAdmission,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   shouldRequireJobsSeoActivePageManifest,
@@ -1291,6 +1292,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             activeAliasBufferRows = 0;
           };
           const reservedHubSlugs = buildReservedHubSlugs();
+          const previousJobAliasAdmission = getPreviousJobAliasAdmission();
           for (let bucketIndex = 0; bucketIndex < V2_BUCKET_COUNT; bucketIndex += 1) {
             const bucketKey = bucketIndex.toString(16).padStart(3, '0');
             const activeJobsFile = path.join(stageDir, 'v2', 'active-job', `${bucketKey}.jsonl`);
@@ -1306,6 +1308,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
               winners,
               bucketIndex,
               reservedHubSlugs,
+              ...previousJobAliasAdmission,
               entryForSlug: () => undefined,
               hasRegistryAlias: (slug, locale) => bucketRegistryAliases.has(registryAliasKey(locale, slug)),
               workerWouldRecover: (locale, slug) => {
