@@ -46,17 +46,28 @@ function currentPath(): string {
     : '';
 }
 
+export function publishedArticleDocumentLocale(doc: Document, expected: URL): string | null {
+  const canonicals = Array.from(doc.head.querySelectorAll<HTMLLinkElement>('link[rel]'))
+    .filter((link) => link.rel.toLowerCase().split(/\s+/).includes('canonical'));
+  const href = canonicals[0]?.getAttribute('href');
+  if (canonicals.length !== 1 || !href) return null;
+  try {
+    const baseHref = doc.querySelector('base[href]')?.getAttribute('href');
+    const canonical = new URL(href, baseHref ? new URL(baseHref, expected) : expected);
+    return canonical.origin === expected.origin && !canonical.search && !canonical.hash
+      && normalizeArticlePath(canonical.pathname) === normalizeArticlePath(expected.pathname)
+      ? doc.documentElement.lang || null
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 function readPublishedLocale(expectedPath: string): string | null {
   if (typeof window === 'undefined' || typeof document === 'undefined') return null;
-  const canonicals = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel]'))
-    .filter((link) => link.rel.toLowerCase().split(/\s+/).includes('canonical'));
-  if (canonicals.length !== 1 || !canonicals[0].getAttribute('href')) return null;
   try {
-    const canonical = new URL(canonicals[0].href);
-    return canonical.origin === window.location.origin && !canonical.search && !canonical.hash
-      && normalizeArticlePath(canonical.pathname) === expectedPath
-      ? document.documentElement.lang || null
-      : null;
+    const expected = new URL(expectedPath, window.location.origin);
+    return expected.origin === window.location.origin ? publishedArticleDocumentLocale(document, expected) : null;
   } catch {
     return null;
   }
