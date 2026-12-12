@@ -22,6 +22,7 @@ import {
   runtimeArticleRecords,
   staticArticleForSlug,
   recoverArticleBodyParts,
+  reloadVerifiedPublishedArticle,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import {
@@ -943,5 +944,82 @@ describe('publishedSlugsForIds — the forward map that keeps a new card clickab
   it('fails OPEN when slugs.json is unreachable — no slugs, never a throw', async () => {
     stubFetch((u) => (u.includes('/slugs.json') ? { ok: false, status: 503 } : { ok: false, status: 404 }));
     await expect(publishedSlugsForIds('frontaliere', ['stipendio-netto-2026'])).resolves.toEqual([]);
+  });
+});
+
+describe('verified published article recovery from the list', () => {
+  const path = '/articoli-frontaliere/fixture-published-recovery/';
+  const originalUrl = window.location.href;
+
+  beforeEach(() => window.history.replaceState(null, '', path));
+  afterEach(() => window.history.replaceState(null, '', originalUrl));
+
+  function mockDocument({
+    locale = 'it',
+    canonical = path,
+    status = 200,
+    redirected = false,
+    remoteUrl = new URL(path, window.location.origin).href,
+    noindex = false,
+    noindexHeader = false,
+    duplicateCanonical = false,
+    thin = false,
+    foreignBase = false,
+  } = {}) {
+    const body = thin ? '…' : 'Questo testo editoriale pubblicato appartiene al documento richiesto e rimane leggibile. '.repeat(7);
+    const link = `<link rel="canonical" href="${canonical}">`;
+    const html = `<html lang="${locale}"><head>${foreignBase ? '<base href="https://example.com/">' : ''}${link}${duplicateCanonical ? link : ''}${noindex ? '<meta name="robots" content="noindex,follow">' : ''}</head>
+      <body><main class="seo-static-content"><article class="ft-blog-article"><section><p>${body}</p></section></article></main></body></html>`;
+    const request = vi.fn(async () => ({
+      status, ok: status === 200, redirected, url: remoteUrl,
+      headers: new Headers({ 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': noindexHeader ? 'googlebot: noindex' : '' }),
+      text: async () => html,
+    }));
+    vi.stubGlobal('fetch', request);
+    return request;
+  }
+
+  it('uses one GET and performs one reload of the exact current article', async () => {
+    const request = mockDocument();
+    const reload = vi.fn();
+    await expect(reloadVerifiedPublishedArticle(path, 'it', () => true, reload)).resolves.toBe(true);
+    expect(request).toHaveBeenCalledExactlyOnceWith(path, expect.objectContaining({
+      method: 'GET', mode: 'same-origin', redirect: 'error', cache: 'no-store', signal: expect.any(AbortSignal),
+    }));
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    { status: 404 },
+    { status: 410 },
+    { locale: 'fr' },
+    { canonical: '/articoli-frontaliere/fixture-other/' },
+    { duplicateCanonical: true },
+    { noindex: true },
+    { noindexHeader: true },
+    { foreignBase: true },
+    { thin: true },
+    { redirected: true },
+    { remoteUrl: 'https://example.com/articoli-frontaliere/fixture-published-recovery/' },
+  ])('refuses to reload when the response fails published-route proof: %j', async (options) => {
+    const request = mockDocument(options);
+    const reload = vi.fn();
+    await expect(reloadVerifiedPublishedArticle(path, 'it', () => true, reload)).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    '/fr/articles-frontalier/fixture-published-recovery/',
+    `${path}?fixture=changed`,
+    `${path}#fixture`,
+  ])('does not reload if the visitor changed navigation during the GET to %s', async (changed) => {
+    const request = mockDocument();
+    const reload = vi.fn();
+    const pending = reloadVerifiedPublishedArticle(path, 'it', () => true, reload);
+    window.history.replaceState(null, '', changed);
+    await expect(pending).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
   });
 });

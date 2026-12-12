@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const fixture = vi.hoisted(() => ({
   id: 'fixture-lazy-body-cta',
@@ -9,6 +9,7 @@ const fixture = vi.hoisted(() => ({
   locale: 'it',
   translations: {} as Record<string, string>,
   loadBody: vi.fn(),
+  reloadPublishedArticle: vi.fn(),
   fetchOverlay: vi.fn(),
   resilientImport: vi.fn(),
 }));
@@ -35,6 +36,10 @@ vi.mock('@/services/router', async (importOriginal) => ({
   // The slug maps are not what these tests count: `resilientImport` calls here
   // are the Swiss registry bootstrap only.
   preloadSwissData: vi.fn(async () => {}),
+}));
+vi.mock('@/services/runtimeArticleResolution', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/runtimeArticleResolution')>()),
+  reloadVerifiedPublishedArticle: fixture.reloadPublishedArticle,
 }));
 vi.mock('@/services/articlesOverlay', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/articlesOverlay')>()),
@@ -73,6 +78,7 @@ beforeEach(() => {
     [`blog.article.${fixture.nextId}.excerpt`]: 'Estratto successivo non verificato',
   };
   fixture.loadBody.mockReset();
+  fixture.reloadPublishedArticle.mockReset().mockResolvedValue(false);
   fixture.fetchOverlay.mockReset().mockResolvedValue([]);
   fixture.resilientImport.mockReset().mockImplementation((factory: () => Promise<unknown>) => factory());
   sessionStorage.setItem(`viewed_${fixture.id}`, '1');
@@ -90,6 +96,7 @@ const entryLang = document.documentElement.lang;
 afterEach(() => {
   cleanup();
   __resetStaticArticleFallback();
+  fixture.locale = 'it';
   for (const el of document.querySelectorAll('[data-fixture-static-article]')) el.remove();
   window.history.replaceState(null, '', entryUrl);
   document.documentElement.lang = entryLang;
@@ -243,6 +250,99 @@ describe('article CTAs after asynchronous body loading', () => {
     expect((await view.findByRole('alert')).textContent).toContain('Il testo di questo articolo non è disponibile');
     expect(view.getByRole('button', { name: 'Riprova' })).toBeTruthy();
     expect(onArticleReady).toHaveBeenCalledWith('fixture-static-owner');
+  });
+
+  it.each([true, false])('recovers the clicked list article once only with an authoritative error (%s)', async (authoritative) => {
+    fixture.loadBody.mockResolvedValue({ status: 'error', reason: 'network', authoritative });
+    fixture.reloadPublishedArticle.mockResolvedValue(true);
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const path = `/articoli-frontaliere/${fixture.id}/`;
+    function ArticleEntry({ direct }: { direct: boolean }) {
+      const [selected, setSelected] = useState<string | null>(direct ? fixture.id : null);
+      return (
+        <NavigationContext.Provider value={nav}>
+          <BlogArticles selectedArticle={selected as never} section="frontaliere" onSelectArticle={(id) => {
+            window.history.pushState(null, '', `/articoli-frontaliere/${id}/`);
+            setSelected(id);
+          }} />
+        </NavigationContext.Provider>
+      );
+    }
+    const list = render(<ArticleEntry direct={false} />);
+    let link: HTMLAnchorElement | null = null;
+    await waitFor(() => {
+      link = list.container.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
+      expect(link).not.toBeNull();
+    });
+    fireEvent.click(link!);
+    if (!authoritative) {
+      expect((await list.findByRole('alert')).textContent).toContain('Non è stato possibile caricare il testo.');
+      expect(fixture.reloadPublishedArticle).not.toHaveBeenCalled();
+      return;
+    }
+    await waitFor(() => expect(fixture.reloadPublishedArticle).toHaveBeenCalledExactlyOnceWith(path, 'it', expect.any(Function)));
+    expect(list.queryByRole('alert')).toBeNull();
+    window.history.replaceState(null, '', `${path}?fixture=query`);
+    list.rerender(<ArticleEntry direct={false} />);
+    expect(fixture.reloadPublishedArticle).toHaveBeenCalledTimes(1);
+
+    fixture.locale = 'fr';
+    window.history.replaceState(null, '', `/fr/articles-frontalier/${fixture.id}/`);
+    list.rerender(<ArticleEntry direct={false} />);
+    await list.findByRole('alert');
+    expect(fixture.reloadPublishedArticle).toHaveBeenCalledTimes(1);
+    list.unmount();
+    fixture.locale = 'it';
+
+    // The next document (or an ordinary direct arrival) has no list click,
+    // even when a query changes and the API reports the same failure.
+    window.history.replaceState(null, '', `${path}?fixture=query`);
+    const direct = render(<ArticleEntry direct />);
+    expect((await direct.findByRole('alert')).textContent).toContain('Non è stato possibile caricare il testo.');
+    expect(fixture.reloadPublishedArticle).toHaveBeenCalledTimes(1);
+  });
+
+  it('consumes the list click even if Back cancels the body before Forward restores the route', async () => {
+    let failBody!: (value: object) => void;
+    const failure = { status: 'error', reason: 'network', authoritative: true };
+    fixture.loadBody.mockReturnValueOnce(new Promise((resolve) => { failBody = resolve; })).mockResolvedValue(failure);
+    fixture.reloadPublishedArticle.mockResolvedValue(true);
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const path = `/articoli-frontaliere/${fixture.id}/`;
+    let selectFromHistory!: (id: string | null) => void;
+    function ArticleFromList() {
+      const [selected, setSelected] = useState<string | null>(null);
+      selectFromHistory = setSelected;
+      return (
+        <NavigationContext.Provider value={nav}>
+          <BlogArticles selectedArticle={selected as never} section="frontaliere" onSelectArticle={(id) => {
+            window.history.pushState(null, '', path);
+            setSelected(id);
+          }} />
+        </NavigationContext.Provider>
+      );
+    }
+    const view = render(<ArticleFromList />);
+    let link: HTMLAnchorElement | null = null;
+    await waitFor(() => {
+      link = view.container.querySelector<HTMLAnchorElement>(`a[href="${path}"]`);
+      expect(link).not.toBeNull();
+    });
+    fireEvent.click(link!);
+    await waitFor(() => expect(fixture.loadBody).toHaveBeenCalledTimes(1));
+
+    act(() => {
+      window.history.replaceState(null, '', '/articoli-frontaliere/');
+      selectFromHistory(null);
+    });
+    await act(async () => failBody(failure));
+    act(() => {
+      window.history.replaceState(null, '', path);
+      selectFromHistory(fixture.id);
+    });
+    expect((await view.findByRole('alert')).textContent).toContain('Non è stato possibile caricare il testo.');
+    expect(fixture.loadBody).toHaveBeenCalledTimes(2);
+    expect(fixture.reloadPublishedArticle).not.toHaveBeenCalled();
   });
 
   it('does not release a deferred static snapshot while the article body is loading', async () => {

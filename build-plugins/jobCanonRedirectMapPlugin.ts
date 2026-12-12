@@ -93,7 +93,7 @@ const WORKER_CURRENT_IN_LOCALE_SHIFT = 16;
 
 type StageOperation = (typeof STAGE_OPERATIONS)[number];
 type LocaleEntry = Partial<Record<JobCanonLocale, string>> & {
-  exactVacancyRedirects?: Record<string, { destination: string, ownerId: string }>;
+  exactVacancyRedirects?: ReturnType<typeof canonicalJobCanonExactVacancyPaths>;
   alias?: Partial<Record<JobCanonLocale, string>>;
   cantonRootRedirects?: Partial<Record<JobCanonLocale, string>>;
 };
