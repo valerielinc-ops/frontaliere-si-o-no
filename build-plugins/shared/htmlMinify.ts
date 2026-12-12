@@ -63,8 +63,11 @@
 //
 // Profiled: ~0.103 ms/page → ~0.075 ms/page after combine = ~30% saving
 // on the masking phase, ~10s saved over the 345k-page build.
+// Keep the exact stock JobPosting boundaries for disk-backed retained aliases.
+const JOB_POSTING_START = '<!-- jobs-seo-reuse:job-posting:start -->';
+const JOB_POSTING_END = '<!-- jobs-seo-reuse:job-posting:end -->';
 const MASK_RX =
-  /<!--\[if[\s\S]*?<!\[endif\]-->|<!--[A-Z][A-Z0-9_]*-->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<pre\b[^>]*>[\s\S]*?<\/pre\s*>|<textarea\b[^>]*>[\s\S]*?<\/textarea\s*>|<title\b[^>]*>[\s\S]*?<\/title\s*>/gi;
+  /<!--\[if[\s\S]*?<!\[endif\]-->|<!--[A-Z][A-Z0-9_]*-->|<!-- jobs-seo-reuse:job-posting:(?:start|end) -->|<script\b[^>]*>[\s\S]*?<\/script\s*>|<style\b[^>]*>[\s\S]*?<\/style\s*>|<pre\b[^>]*>[\s\S]*?<\/pre\s*>|<textarea\b[^>]*>[\s\S]*?<\/textarea\s*>|<title\b[^>]*>[\s\S]*?<\/title\s*>/gi;
 // Ordinary HTML comments — stripped after MASK_RX has already taken the
 // preserved variants out (IE + placeholder).
 const HTML_COMMENT_RX = /<!--[\s\S]*?-->/g;
@@ -138,6 +141,10 @@ export function minifyHtml(html: string): string {
   // 3 sequential .replace() calls with one string scan — measurable ~30%
   // saving on the masking phase of a 16 KB SEO page.
   const masked0 = html.replace(MASK_RX, (m) => {
+    // MASK_RX is case-insensitive for HTML tags. Only exact stock marker
+    // spellings survive the ordinary comment removal pass.
+    if (m.startsWith('<!-- ')
+        && m !== JOB_POSTING_START && m !== JOB_POSTING_END) return m;
     const i = safe.push(m) - 1;
     return placeholder(i);
   });
