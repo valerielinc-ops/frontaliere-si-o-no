@@ -5,11 +5,14 @@ import {
   renewShardWriterLeases,
 } from "../scripts/lib/shard-writer-lease.mjs";
 
+type Document = Record<string, unknown>;
+type Reference = { id: string };
+
 class Snapshot {
-  constructor(id, value) {
-    this.id = id;
+  readonly exists: boolean;
+
+  constructor(readonly id: string, private readonly value: Document | undefined) {
     this.exists = value !== undefined;
-    this.value = value;
   }
 
   data() {
@@ -18,32 +21,30 @@ class Snapshot {
 }
 
 class Transaction {
-  constructor(db) {
-    this.db = db;
-  }
-  async get(ref) {
+  constructor(private readonly db: FakeFirestore) {}
+  async get(ref: Reference) {
     return new Snapshot(ref.id, this.db.documents.get(ref.id));
   }
-  set(ref, value) {
+  set(ref: Reference, value: Document) {
     this.db.documents.set(ref.id, structuredClone(value));
   }
-  update(ref, patch) {
+  update(ref: Reference, patch: Document) {
     this.db.documents.set(ref.id, {
       ...this.db.documents.get(ref.id),
       ...structuredClone(patch),
     });
   }
-  delete(ref) {
+  delete(ref: Reference) {
     this.db.documents.delete(ref.id);
   }
 }
 
 class FakeFirestore {
-  documents = new Map();
+  documents = new Map<string, Document>();
   collection() {
-    return { doc: (id) => ({ id }) };
+    return { doc: (id: string) => ({ id }) };
   }
-  async runTransaction(callback) {
+  async runTransaction<T>(callback: (tx: Transaction) => T | Promise<T>) {
     return callback(new Transaction(this));
   }
 }
@@ -65,7 +66,7 @@ describe("shared shard writer lease", () => {
       now: () => 100_001,
     });
     expect(skipped.acquired).toBe(false);
-    expect(skipped.busy).toEqual(["ticino:it"]);
+    expect("busy" in skipped ? skipped.busy : undefined).toEqual(["ticino:it"]);
 
     await renewShardWriterLeases(first, { now: () => 110_000 });
     await releaseShardWriterLeases(first);
@@ -93,5 +94,52 @@ describe("shared shard writer lease", () => {
       "zurigo:en",
     ]);
     await releaseShardWriterLeases(leases);
+  });
+});
+
+describe("cancelled shard lease acquisition", () => {
+  it("aborts a busy wait before the next poll and preserves the existing owner", async () => {
+    const db = new FakeFirestore();
+    const scope = { section: "articolisvizzera", locale: "it" };
+    const occupied = await acquireShardWriterLeases([scope], { db, owner: "existing" });
+    const controller = new AbortController();
+    const waiting = acquireShardWriterLeases([scope], {
+      db, owner: "cancelled", signal: controller.signal, pollMs: 60_000,
+    });
+    setTimeout(() => controller.abort(), 10);
+    await expect(waiting).rejects.toMatchObject({ name: "AbortError" });
+    expect([...db.documents.values()].map((lease) => lease.owner)).toEqual(["existing"]);
+    await releaseShardWriterLeases(occupied);
+  });
+
+  it("drains a late transaction commit before releasing only its own acquired scopes", async () => {
+    let commitStarted: () => void = () => undefined;
+    let finishCommit: () => void = () => undefined;
+    const started = new Promise<void>((resolve) => { commitStarted = resolve; });
+    const finish = new Promise<void>((resolve) => { finishCommit = resolve; });
+    const db = new FakeFirestore();
+    const original = db.runTransaction.bind(db);
+    let calls = 0;
+    db.runTransaction = async (fn) => {
+      const result = await original(fn);
+      if (++calls === 1) {
+        commitStarted();
+        await finish;
+      }
+      return result;
+    };
+    const controller = new AbortController();
+    const acquisition = acquireShardWriterLeases(
+      ["it", "en", "de", "fr"].map((locale) => ({ section: "articolisvizzera", locale })),
+      { db, signal: controller.signal },
+    );
+
+    await started;
+    expect(db.documents.size).toBe(4);
+    controller.abort();
+    finishCommit();
+    await expect(acquisition).rejects.toMatchObject({ name: "AbortError" });
+    expect(calls).toBe(2);
+    expect(db.documents.size).toBe(0);
   });
 });

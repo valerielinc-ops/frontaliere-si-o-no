@@ -152,8 +152,14 @@ function sleepSync(seconds) {
  * too: this must never look like a successful prune.
  */
 function pushCdnMain(repoDir, sshEnv, clonedTip) {
+  const proposed = git(repoDir, ['rev-parse', 'HEAD']).trim();
+  if (![clonedTip, proposed].every((oid) => oid.length === 40 && /^[0-9a-f]{40}$/u.test(oid))) {
+    throw new Error('Invalid exact CDN janitor ref update');
+  }
+  const lease = `--force-with-lease=refs/heads/main:${clonedTip}`;
+  const refspec = `${proposed}:refs/heads/main`;
   try {
-    execFileSync('git', ['-C', repoDir, 'push', '-f', CDN_REPO_SSH, 'main'],
+    execFileSync('git', ['-C', repoDir, 'push', lease, CDN_REPO_SSH, refspec],
       { env: { ...process.env, ...sshEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
     return;
   } catch (err) {
@@ -176,7 +182,7 @@ function pushCdnMain(repoDir, sshEnv, clonedTip) {
           '-C', repoDir,
           '-c', 'credential.helper=',
           '-c', `credential.helper=${CRED_HELPER}`,
-          'push', '-f', httpsUrl, 'main',
+          'push', lease, httpsUrl, refspec,
         ], {
           env: { ...process.env, SHARD_PUSH_TOKEN: token },
           stdio: ['ignore', 'pipe', 'pipe'],
@@ -317,7 +323,7 @@ async function main() {
     // Sparse clone: only assets/ (skips og/, data/, images/ blobs)
     console.log('[janitor] cloning CDN repo (sparse, assets/ only)...');
     execFileSync('git', [
-      'clone', '--depth', '1', '--filter=blob:none', '--sparse',
+      'clone', '--depth', '1', '--filter=blob:none', '--sparse', '--branch', 'main',
       CDN_REPO_SSH, join(tmpDir, 'cdn'),
     ], { env: { ...process.env, ...sshEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
     const repoDir = join(tmpDir, 'cdn');
@@ -326,6 +332,12 @@ async function main() {
     // Snapshot the remote tip we cloned — re-checked before each force-push to
     // detect a concurrent deploy (see assertFreshRemote).
     const clonedTip = git(repoDir, ['rev-parse', 'HEAD']).trim();
+    // The assets-only Pages transition deliberately omits this tracked file.
+    // Pruning its carrier would invalidate the pending marker's exact parent.
+    if (!git(repoDir, ['ls-tree', '--name-only', clonedTip, '--', 'cdn-build-id.txt']).trim()) {
+      console.log('[janitor] CDN transition marker missing from cloned tip — skipping prune and registry writes');
+      return;
+    }
 
     const assetsDir = join(repoDir, 'assets');
     if (!existsSync(assetsDir)) {
