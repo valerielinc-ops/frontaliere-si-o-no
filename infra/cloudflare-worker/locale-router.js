@@ -1088,7 +1088,7 @@ const MAP_FETCH_TIMEOUT_MS = 2000;
 const JOB_CANON_CACHE_TTL = 21600; // 6 h — map changes only on deploy
 const JOB_ALIAS_REDIRECT_CACHE_TTL = 86400; // 24 h — verified slug mappings are stable
 const JOB_ALIAS_NEGATIVE_CACHE_TTL = 600; // 10 min — unknown slugs can appear in a later deploy
-const JOB_ALIAS_CACHE_KEY_PREFIX = '/__worker-cache/job-alias/';
+const JOB_ALIAS_CACHE_KEY_PREFIX = '/__worker-cache/job-alias-v2/';
 const JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER = 'x-frontaliere-canon-cache';
 const CANTON_DRIFT_CANONICAL_NULL = Symbol('canton-drift-canonical-null');
 function isValidJobCanonBuildId(value) {
@@ -1499,6 +1499,125 @@ function lowerSegment(seg) {
 //     writes a 200 copy there, so this is what recovers it.
 // The exact prefix wins; an alias is accepted only inside the request's own
 // locale prefix, so neither shape can produce a cross-locale 301.
+function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
+  const scopes = entry.exactVacancyRedirects;
+  if (!isPlainObject(scopes) || !Object.hasOwn(scopes, sourcePath)) return undefined;
+  const claim = scopes[sourcePath];
+  const target = claim?.destination;
+  const sourceRoute = matchSection(sourcePath);
+  const sourceMatch = JOB_DETAIL_RE.exec(sourcePath);
+  const targetMatch = typeof target === 'string' ? JOB_DETAIL_RE.exec(target) : null;
+  const exactLeaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  if (!isPlainObject(claim) || Object.keys(claim).length !== 2
+    || typeof claim.ownerId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(claim.ownerId)
+    || !sourceRoute || sourceRoute.locale !== locale || sourceRoute.section === 'svizzera'
+    || sourceMatch?.[1] !== slug || sourceMatch[2] || !exactLeaf.test(slug)
+    || sourcePath !== sourceRoute.prefix + '/' + slug + '/'
+    || !targetMatch || targetMatch[2] || !exactLeaf.test(targetMatch[1]) || targetMatch[1] === slug
+    || COMPANY_PREFIX_RE.test(slug) || COMPANY_PREFIX_RE.test(targetMatch[1])
+    || target !== sourceRoute.prefix + '/' + targetMatch[1] + '/') return null;
+  return claim;
+}
+
+async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId) {
+  const Rewriter = globalThis.HTMLRewriter;
+  if (typeof Rewriter !== 'function' || response.status !== 200 || response.redirected
+    || response.headers.has('Content-Range')
+    || !/^text\/html(?:\s*;|$)/i.test(response.headers.get('Content-Type') ?? '')
+    || !response.body) return false;
+
+  const generations = [];
+  const canonicals = [];
+  const postings = [];
+  let scriptText = '';
+  let invalid = false;
+  let headComplete = false;
+  let bodyComplete = false;
+  let vacancyBodies = 0;
+  const rewriter = new Rewriter()
+    .on('head', { element: (node) => node.onEndTag(() => { headComplete = true; }) })
+    .on('body', { element: (node) => node.onEndTag(() => { bodyComplete = true; }) })
+    .on('body main.static-job-page', { element: () => { vacancyBodies += 1; } })
+    .on('head > meta[name="ft-build-id"]', { element: (node) => generations.push(node.getAttribute('content')) })
+    .on('head > link[rel="canonical"]', { element: (node) => canonicals.push(node.getAttribute('href')) })
+    .on('head > script[type="application/ld+json"]', {
+      element(node) {
+        scriptText = '';
+        node.onEndTag(() => {
+          try {
+            const stack = [JSON.parse(scriptText)];
+            while (stack.length) {
+              const value = stack.pop();
+              if (!value || typeof value !== 'object') continue;
+              if (value['@type'] === 'JobPosting'
+                || (Array.isArray(value['@type']) && value['@type'].includes('JobPosting'))) postings.push(value);
+              for (const child of Object.values(value)) if (child && typeof child === 'object') stack.push(child);
+            }
+          } catch {
+            invalid = true;
+          } finally {
+            scriptText = '';
+          }
+        });
+      },
+      text(chunk) { scriptText += chunk.text; },
+    });
+  // Drain the document to catch truncated origin streams, retaining only
+  // structured head metadata. The origin probe timer also covers this read.
+  await rewriter.transform(response).body.pipeTo(new WritableStream());
+  return headComplete && bodyComplete && vacancyBodies === 1 && !invalid && generations.length === 1 && generations[0] === buildId
+    && canonicals.length === 1 && canonicals[0] === expectedUrl
+    && postings.length === 1 && postings[0].identifier?.value === ownerId
+    && postings[0].url === expectedUrl;
+}
+
+async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe) {
+  const route = matchSection(claim.destination);
+  const origin = route && SECTION_ORIGIN[route.section]?.[route.locale];
+  if (!origin) return false;
+  const fannedSections = await sectionTreeLayoutReader.sections({ ctx });
+  const expectedUrl = new URL(claim.destination, SOCIAL_REDIRECT_ORIGIN).href;
+  const physicalPaths = sectionShardPhysicalPaths(claim.destination, route, fannedSections);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
+  const observe = async (fetchOptions) => {
+    for (const physical of physicalPaths) {
+      const upstream = new URL(physical, `https://${origin}`);
+      upstream.search = search;
+      const response = await fetch(upstream.href, {
+        ...fetchOptions, redirect: 'manual', signal: controller.signal,
+      });
+      if (response.status === 404) {
+        response.body?.cancel().catch(() => {});
+        continue;
+      }
+      // The detail route serves the first physical response other than 404.
+      // A valid lower-priority copy cannot vouch for a stale winning body.
+      if (await exactVacancyDestinationIsCurrent(response, expectedUrl, claim.ownerId, buildId)) return physical;
+      response.body?.cancel().catch(() => {});
+      break;
+    }
+    return null;
+  };
+  try {
+    // A fresh origin response and the copy served under the normal job
+    // delivery cache policy must prove the same current owner.
+    const [fresh, delivery] = await Promise.all([
+      observe({ cache: 'no-store' }),
+      observe({ cf: SHARD_ORIGIN_FETCH_CF }),
+    ]);
+    if (fresh && fresh === delivery) return true;
+    probe.cause = 'no-current-owned-vacancy';
+    return false;
+  } catch (error) {
+    Object.assign(probe, verificationFailure(error, controller.signal));
+    return false;
+  } finally {
+    controller.abort();
+    clearTimeout(timer);
+  }
+}
+
 export function jobCanonTarget(entry, slug, locale) {
   if (!isPlainObject(entry)) return null;
   const prefix = entry[locale];
@@ -1512,9 +1631,11 @@ export function jobCanonTarget(entry, slug, locale) {
   return `${alias.replace(/\/+$/, '')}/`;
 }
 
-// Cache keys use the normalized source path, request locale, and release id,
-// but not the caller's query string: a cached target can preserve each
-// request's own query on the 301 Location. The synthetic path is never served.
+// Cache keys use the normalized source pathname, request locale, and release
+// id. Exact vacancy recovery uses the same trailing-slash equivalence, but
+// never writes a redirect or negative entry to this legacy alias cache.
+// Caller query strings are preserved on the 301 Location.
+// The synthetic path is never served.
 // buildId namespaces the cache so a rollback cannot reuse a prior map result.
 function jobAliasCacheKeyForUrl(url, locale, buildId) {
   if (!['it', 'en', 'de', 'fr'].includes(locale) || !JOB_DETAIL_RE.test(url.pathname)
@@ -1601,6 +1722,17 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
   // Per-locale object only: a legacy string value (IT-only map from a stale
   // deploy) or a missing per-locale prefix → null, so we never 301 cross-locale.
   if (!entry || typeof entry !== 'object') return CANTON_DRIFT_CANONICAL_NULL;
+  const exactPath = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+  const exactTarget = exactJobCanonVacancyTarget(entry, exactPath, slug, locale);
+  if (exactTarget !== undefined) {
+    const probe = {};
+    if (!exactTarget || !(await verifyExactVacancyDestination(exactTarget, url.search, ctx, buildId, probe))) {
+      return aliasVerificationUnavailable(url, 'job-canon-exact-vacancy', probe);
+    }
+    return new Response(null, { status: 301, headers: {
+      Location: exactTarget.destination + url.search + url.hash, 'Cache-Control': 'no-store',
+    } });
+  }
   const canonical = jobCanonTarget(entry, slug, locale);
   if (!canonical) return CANTON_DRIFT_CANONICAL_NULL; // unknown/expired slug for this locale → soft 404 fallback
   // Never 301 to the path we are already on (avoids a redirect loop).
@@ -3570,6 +3702,8 @@ async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, secti
           || !JOB_DETAIL_RE.test(root + slug);
       })) return 'unknown';
   }
+  if (Object.hasOwn(entry, 'exactVacancyRedirects')
+    && !['it', 'en', 'de', 'fr', 'alias'].some((key) => Object.hasOwn(entry, key))) return 'unknown';
   return 'known';
 }
 

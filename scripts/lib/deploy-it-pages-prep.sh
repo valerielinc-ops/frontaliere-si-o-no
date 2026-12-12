@@ -1354,6 +1354,7 @@ import { pathToFileURL } from 'node:url';
 const { canonicalJobCanonCantonRoots } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-canton-roots.mjs')));
 const { parseJsonNoDuplicates } = await import(pathToFileURL(path.join(process.argv[3], 'json-no-duplicates.mjs')));
 
+const { canonicalJobCanonExactVacancyPaths, exactVacancyPath } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-exact-vacancy-paths.mjs')));
 const releaseDir = process.argv[2];
 const failures = [];
 const LOCALES = ['it', 'en', 'de', 'fr'];
@@ -1375,7 +1376,7 @@ function hasExactKeys(value, expected) {
 
 function canonicalEntry(value, slug, label) {
   if (!isRecord(value)) throw new Error(`${label} entry ${JSON.stringify(slug)} is not an object`);
-  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects']);
+  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects', 'exactVacancyRedirects']);
   for (const key of Object.keys(value)) {
     if (!allowedKeys.has(key)) throw new Error(`${label} entry ${JSON.stringify(slug)} has an unknown field`);
   }
@@ -1407,15 +1408,23 @@ function canonicalEntry(value, slug, label) {
     result.alias = aliases;
     fieldCount += 1;
   }
-  if (fieldCount === 0) throw new Error(`${label} entry ${JSON.stringify(slug)} has no locale targets`);
+  const exact = Object.hasOwn(value, 'exactVacancyRedirects')
+    ? canonicalJobCanonExactVacancyPaths(value.exactVacancyRedirects, slug)
+    : null;
   if (Object.hasOwn(value, 'cantonRootRedirects')) {
     const roots = canonicalJobCanonCantonRoots(value.cantonRootRedirects);
-    if (Object.keys(roots).some((locale) => Object.hasOwn(result, locale)
-      || Object.hasOwn(result.alias ?? {}, locale))) {
+    if (fieldCount === 0 || Object.keys(roots).some((locale) => Object.hasOwn(result, locale)
+      || Object.hasOwn(result.alias ?? {}, locale)
+      || Object.keys(exact ?? {}).some((source) => exactVacancyPath(source).locale === locale))) {
       throw new Error(`${label} entry ${JSON.stringify(slug)} has conflicting canton-root redirect scope`);
     }
     result.cantonRootRedirects = roots;
   }
+  if (exact) {
+    result.exactVacancyRedirects = exact;
+    fieldCount += 1;
+  }
+  if (fieldCount === 0) throw new Error(`${label} entry ${JSON.stringify(slug)} has no locale targets`);
   return result;
 }
 

@@ -20,10 +20,27 @@ export async function resolveCorpusGitHubPat(env = process.env, deps = {}) {
   return readCorpusGitHubPat(env, deps);
 }
 
+class CorpusGitHubPatUnavailable extends Error {
+  constructor(stage, status) {
+    super('corpus_server_remote_config_auth_unavailable');
+    this.stage = stage;
+    this.status = status;
+  }
+}
+
+/** Safe details for callers that need to diagnose a failed corpus credential read. */
+export function corpusGitHubPatFailure(error) {
+  return error instanceof CorpusGitHubPatUnavailable
+    ? { stage: error.stage, status: error.status }
+    : null;
+}
+
 export async function readCorpusGitHubPat(env = process.env, {
   fetchImpl = fetch,
   getAccessToken = getServiceAccountAccessToken,
 } = {}) {
+  let stage = 'firebase_credentials';
+  let status = null;
   try {
     const credentials = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON
       || await readFile(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8'));
@@ -31,23 +48,33 @@ export async function readCorpusGitHubPat(env = process.env, {
       throw new Error('firebase_project_missing');
     }
 
+    stage = 'firebase_access_token';
     const accessToken = await getAccessToken(credentials, REMOTE_CONFIG_SCOPE);
+    stage = 'remote_config_request';
     const endpoint = new URL(remoteConfigTemplateUrl(credentials.project_id, CORPUS_PAT_REMOTE_CONFIG.namespace));
     endpoint.searchParams.set('project', `projects/${credentials.project_id}`);
     const response = await fetchImpl(endpoint, {
       headers: { Authorization: `Bearer ${accessToken}` },
       signal: AbortSignal.timeout(30_000),
     });
-    if (!response.ok) throw new Error('server_remote_config_unavailable');
+    if (!response.ok) {
+      status = response.status;
+      throw new Error('server_remote_config_unavailable');
+    }
 
+    stage = 'remote_config_template';
     const template = await response.json();
+    if (!template || typeof template !== 'object' || Array.isArray(template)) {
+      throw new Error('server_remote_config_template_invalid');
+    }
     const containers = [template, ...Object.values(template.parameterGroups ?? {})];
+    stage = 'remote_config_parameter';
     const parameter = containers.find(({ parameters }) => Object.hasOwn(parameters ?? {}, PARAMETER));
     const token = parameter?.parameters[PARAMETER]?.defaultValue?.value;
     if (typeof token !== 'string' || !token.trim()) throw new Error('corpus_pat_missing');
     return token.trim();
   } catch {
     // Neither the response body nor the service account may enter diagnostics.
-    throw new Error('corpus_server_remote_config_auth_unavailable');
+    throw new CorpusGitHubPatUnavailable(stage, status);
   }
 }

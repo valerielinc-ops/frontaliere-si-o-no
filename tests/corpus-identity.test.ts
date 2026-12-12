@@ -20,7 +20,7 @@ import {
 } from '../scripts/lib/corpus-identity.mjs';
 import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 import { CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
-import { CORPUS_PAT_ENV, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
+import { CORPUS_PAT_ENV, corpusGitHubPatFailure, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js';
 import { CORPUS_GITHUB_PAT_KEY } from '../functions/src/remoteConfigSecrets.js';
 import { CORPUS_REMOTE } from '../scripts/lib/article-corpus-overlay.mjs';
@@ -148,6 +148,23 @@ describe('everything on the site derives from the identity', () => {
     );
     expect(token).toBe('pat-fixture');
     expect(calls[0]).toContain(`/namespaces/${identity.patRemoteConfig.namespace}/remoteConfig`);
+  });
+
+  it.each([
+    ['firebase_access_token', () => { throw new Error('credential-exception-fixture'); }, new Response(), null],
+    ['remote_config_request', async () => 'fixture-token', new Response('sensitive-body-fixture', { status: 403 }), 403],
+    ['remote_config_template', async () => 'fixture-token', new Response('{'), null],
+    ['remote_config_parameter', async () => 'fixture-token', new Response('{}'), null],
+  ] as const)('reports the bounded credential stage %s without exposing failure data', async (stage, getAccessToken, response, status) => {
+    const failure: unknown = await readCorpusGitHubPat(
+      { FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ project_id: 'demo-project' }) },
+      { getAccessToken, fetchImpl: async () => response },
+    ).catch((error: unknown) => error);
+
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe('corpus_server_remote_config_auth_unavailable');
+    expect(corpusGitHubPatFailure(failure)).toEqual({ stage, status });
+    expect(JSON.stringify(failure)).not.toMatch(/credential-exception-fixture|sensitive-body-fixture|fixture-token/);
   });
 
   it('prefers the PAT already in the environment over a Remote Config read', async () => {
