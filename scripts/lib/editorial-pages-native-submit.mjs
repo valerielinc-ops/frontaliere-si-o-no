@@ -69,7 +69,9 @@ async function readNativeDeploymentId(send, request, signal) {
  */
 export async function submitEditorialPagesOnce(binding, actor, artifact, { db, githubToken, oidcToken, signal, send }) {
   const identity = Object.freeze({ ...binding });
+  const artifactId = Number(identity.artifactId);
   if (!exactArtifact(identity, artifact) || typeof send !== 'function' || signal?.aborted
+    || !Number.isSafeInteger(artifactId) || artifactId < 1 || String(artifactId) !== identity.artifactId
     || typeof githubToken !== 'string' || !/^\S+$/u.test(githubToken) || githubToken !== githubToken.trim()
     || typeof oidcToken !== 'string' || oidcToken.length > 8192
     || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/u.test(oidcToken) || oidcToken !== oidcToken.trim()) {
@@ -84,7 +86,7 @@ export async function submitEditorialPagesOnce(binding, actor, artifact, { db, g
     method: 'POST', redirect: 'error', cache: 'no-store', signal: operationSignal,
     headers: githubApiHeaders(githubToken, { 'Content-Type': 'application/json' }),
     body: JSON.stringify({
-      artifact_id: Number(identity.artifactId),
+      artifact_id: artifactId,
       pages_build_version: identity.publisherSha,
       oidc_token: oidcToken,
     }),

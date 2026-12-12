@@ -76,6 +76,10 @@ test('submits the exact artifact once and binds only the explicit response deplo
     .rejects.toThrow(/Missing exact Pages/);
   await expect(submitEditorialPagesOnce(pagesIntent, pagesActor, { ...pagesArtifact, publisherRunAttempt: '3' }, options))
     .rejects.toThrow(/Missing exact Pages/);
+  const unsafeId = '9007199254740993';
+  await expect(submitEditorialPagesOnce(
+    { ...pagesIntent, artifactId: unsafeId }, pagesActor, { ...pagesArtifact, artifactId: unsafeId }, options,
+  )).rejects.toThrow(/Missing exact Pages/);
   expect(send).not.toHaveBeenCalled();
   send.mockImplementationOnce(async () => {
     expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options))
