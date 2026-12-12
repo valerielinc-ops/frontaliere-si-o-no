@@ -82,6 +82,19 @@ function allowedEntry(allowed, job, stepName) {
     && entry.reason.trim().length > 0);
 }
 
+const IMMUTABLE_SIDECARS = {
+  'build-locale/upload-editorial-marker-exclusion': {
+    name: 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/editorial-marker-exclusion.json',
+    writer: "!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success'",
+  },
+  'prep/upload_article_mirror': {
+    name: 'article-link-mirror-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/article-mirror-input/',
+    writer: "steps.article_mirror_mode.outputs.mode == 'mirror'",
+  },
+};
+
 function checkFirstAttempt(steps, index, job) {
   const firstAttempt = steps[index];
   const retry = steps[index + 1];
@@ -108,11 +121,11 @@ function checkFirstAttempt(steps, index, job) {
   }
 
   const originalWith = firstAttempt.with ?? {};
-  const immutableSidecar = job === 'build-locale' && firstAttempt.id === 'upload-editorial-marker-exclusion';
+  const immutableSidecar = IMMUTABLE_SIDECARS[`${job}/${firstAttempt.id}`];
   if (immutableSidecar) {
-    if (originalWith.name !== 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}'
-      || originalWith.path !== '${{ runner.temp }}/editorial-marker-exclusion.json'
-      || removeOuterParentheses(firstAttempt.if) !== "!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success'") {
+    if (originalWith.name !== immutableSidecar.name
+      || originalWith.path !== immutableSidecar.path
+      || removeOuterParentheses(firstAttempt.if) !== immutableSidecar.writer) {
       return 'immutable sidecar lacks exact attempt scope or qualified writer';
     }
     const requiredRetryIf = `(${removeOuterParentheses(firstAttempt.if)}) && ${outcomeReference(firstAttempt.id)}`;
