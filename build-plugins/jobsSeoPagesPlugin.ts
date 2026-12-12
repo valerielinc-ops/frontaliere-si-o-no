@@ -296,6 +296,7 @@ import {
 } from '../services/previousSlugWinners';
 import {
  buildActiveJobBridgePathPlan,
+ collectActiveCurrentJobSlugLeaves,
  collectActivePreviousJobSlugLeaves,
  demandedPreviousSlugKey,
  extendPreviousSlugsForDemand,
@@ -14366,15 +14367,17 @@ ${staticAnalyticsHtml}
  expiredSliceOverflow = archiveOverflow;
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug);
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
+ const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
  for (const { slug } of implicitPreviousSlugs) previousAliasLeaves.add(slug);
  for (const slug of orphanGscData.keys()) previousAliasLeaves.add(slug);
  const previousAliasOwnership = createPreviousJobAliasOwnership(previousAliasLeaves, (locale, slug) => {
   const path = tracking[slug]?.[locale];
   return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
- });
+ }, currentAliasLeaves);
  setPreviousJobAliasAdmission({
   admitPreviousJobAlias: previousAliasOwnership.admitWorker,
   admitDestination: previousAliasOwnership.admitWorkerDestination,
+  admitCrossLocaleDestination: previousAliasOwnership.admitCrossLocaleDestination,
  });
  // The bounded assembled file also supplies localized leaves for registry
  // keys whose own slug differs from the path's final segment.
@@ -14398,6 +14401,7 @@ ${staticAnalyticsHtml}
  }
  }
  previousAliasLeaves.clear();
+ currentAliasLeaves.clear();
  // Measure every tracked exact claim before either renderer releases aliases.
  const expiredExactArchiveClaims = expiredArchiveOwners.exactClaimStats();
  console.log(`[jobs-seo-pages] exact expired archive owners: ${JSON.stringify(expiredExactArchiveClaims)}`);
@@ -15325,6 +15329,7 @@ ${staticAnalyticsHtml}
   };
  };
  const activeBridgeJobs: ActiveBridgeJob[] = validJobs.map(compactActiveBridgeJob);
+ previousAliasOwnership.observeCrossLocaleTargets(activeBridgeJobs, (route) => activeJobPagePathsForManifest.has(route));
 
  // A previous slug is bridged only in the locale whose list names it, while the
  // registry tracks it in all four under the job's canton section, so the other
@@ -15489,6 +15494,7 @@ ${staticAnalyticsHtml}
    sampleBridgePlanHeap,
    (locale, slug, target) => previousAliasOwnership.admitWorkerDestination(locale, slug, target)
     && activeOwnerAdmission?.(locale, slug, target) !== false,
+   previousAliasOwnership.admitCrossLocaleDestination,
   );
   const workerEntries = new Map(tracked.entries);
   for (const alias of activeAliasPlan.aliases) {
