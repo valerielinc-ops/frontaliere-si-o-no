@@ -90,6 +90,8 @@ describe('opt-in station projection of the complete group workflows', () => {
         expect(job['runs-on']).toEqual(legacyJob['runs-on']);
         const gate = job.steps.findIndex((step: any) => step.id === 'crawler_station_admission');
         expect(gate).toBeGreaterThan(0);
+        expect(job.steps[gate].env.CRAWLER_STATION_REPOSITORY_ID).toBe('13');
+        expect(job.steps[gate].env.CRAWLER_STATION_WORKFLOW_REF).toBe('${{ github.workflow_ref }}');
         expect(job.steps[gate].run).toBe('node scripts/check-crawler-generation-token.mjs --station-group ' + group);
         expect(job.steps.slice(0, gate).map((step: any) => step.name)).not.toContain('Report exhausted site checkout');
         expect(JSON.stringify(job.steps.slice(0, gate))).not.toMatch(/gh issue|Cleanup stale crawler generation state/);
@@ -109,6 +111,7 @@ describe('opt-in station projection of the complete group workflows', () => {
         // The allowed-failure path still publishes diagnostics. A denied
         // attempt cannot run any finalizer, issue reporter or uploader.
         const custody = job.steps.find((step: any) => step.id === 'crawler_station_terminal_custody');
+        expect(custody.env).toEqual(job.steps[gate].env);
         expect(job.steps.indexOf(custody)).toBe(job.steps.indexOf(finalize) + 1);
         expect(custody.if).toContain("steps.crawler-generation-finalizer.outcome == 'success'");
         expect(upload.if).toBe("(always()) && steps.crawler_station_admission.outcome == 'success' && steps.crawler_station_terminal_custody.outcome == 'success'");
