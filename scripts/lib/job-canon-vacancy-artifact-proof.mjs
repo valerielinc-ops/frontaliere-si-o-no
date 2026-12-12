@@ -3,6 +3,7 @@ import { constants, createReadStream } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { createInterface } from 'node:readline';
 import { pipeline } from 'node:stream/promises';
 import { admitFrozenScope, selectedGitPath, readActualPublishedBlob } from './job-canon-vacancy-publisher-index.mjs';
 import { sectionTreeBucket } from '../../infra/cloudflare-worker/ticino-tree-bucket.js';
@@ -32,7 +33,7 @@ function sameFile(left, right) {
   return ['dev','ino','size','mtimeNs','ctimeNs'].every(field => left[field] === right[field]);
 }
 
-async function hashMember(executable,args,expected,file,streamInput=false) {
+async function readArchiveOutput(executable,args,file,streamInput,consume) {
   const child=spawn(executable,args,{stdio:[streamInput?'pipe':'ignore','pipe','ignore',file.fd],
     env:{PATH:process.env.PATH,LC_ALL:'C'}});
   const input = streamInput
@@ -41,13 +42,45 @@ async function hashMember(executable,args,expected,file,streamInput=false) {
   const close=once(child,'close');
   const timeout=setTimeout(()=>child.kill('SIGKILL'),12000);
   try {
-    const [result,[code]] = await Promise.all([hashStream(child.stdout),close,input]);
-    requireThat(code===0 && result===expected,'missing or divergent archived member');
+    const [result,[code]] = await Promise.all([consume(child.stdout),close,input]);
+    requireThat(code===0,'archive member read failed');
+    return result;
   } finally {
     if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
     await close.catch(()=>{});
     clearTimeout(timeout);
   }
+}
+
+async function hashMember(executable,args,expected,file,streamInput=false) {
+  const found=await readArchiveOutput(executable,args,file,streamInput,hashStream);
+  requireThat(found===expected,'missing or divergent archived member');
+}
+
+async function assertUniqueZipMember(file,name) {
+  await readArchiveOutput('unzip',['-Z1','/dev/fd/3'],file,false,async output=>{
+    const lines=createInterface({input:output,crlfDelay:Infinity});
+    let seen=false;
+    for await (const line of lines) {
+      if (line!==name) continue;
+      requireThat(!seen,'duplicate selected provider ZIP member');
+      seen=true;
+    }
+    requireThat(seen,'missing selected provider ZIP member');
+  });
+}
+
+async function assertUniqueOrdinaryTarMembers(file,names) {
+  if (!names.length) return;
+  await readArchiveOutput('tar',['-t','-v','-f','-','--',...names],file,true,async output=>{
+    const lines=createInterface({input:output,crlfDelay:Infinity});
+    const unseen=new Set(names);
+    for await (const line of lines) {
+      const member=line.slice(line.lastIndexOf(' ')+1);
+      requireThat(line.startsWith('-') && unseen.delete(member),'nonordinary or duplicate selected TAR member');
+    }
+    requireThat(!unseen.size,'missing selected TAR member');
+  });
 }
 
 function expectedPhysicalPath(target,section,layout) {
@@ -103,6 +136,7 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
       requireThat(archiveBefore.isFile() && tarBefore.isFile(), 'archives must be regular files');
       requireThat(await hashHeldFile(archive)===pinned.artifactDigest, 'provider archive body mismatch');
       requireThat(await hashHeldFile(tar)===manifest.tarSha256, 'TAR body mismatch');
+      await assertUniqueZipMember(archive,pinned.tarEntry);
       await hashMember('unzip',['-p','/dev/fd/3',pinned.tarEntry],manifest.tarSha256,archive);
       requireThat(Array.isArray(pinned.physicalTargets),'missing final selected physical proofs');
       const physicalByTarget=new Map();
@@ -115,6 +149,7 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
         selectedGitPath(entry.target,entry.physical);
         physicalByTarget.set(entry.target,entry);
       }
+      await assertUniqueOrdinaryTarMembers(tar,[...physicalByTarget.keys()].map(target=>target.slice(1)+'index.html'));
       let matchedPhysical=0;
       for (const page of manifest.pages) {
         const apex='https://frontaliereticino.ch';
