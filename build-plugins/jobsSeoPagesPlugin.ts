@@ -201,12 +201,14 @@ import {
  resetIncrementalManifestInputCache,
 } from './shared/incrementalManifest.mjs';
 import { stableJobId } from './shared/stableJobId.mjs';
+import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/jobCanonExactVacancyPaths';
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
   createJobsSeoHtmlReuse,
   jobsSeoProbeShapeHints,
   htmlHasIndexableRobots,
+  stripHtmlBuildId,
 } from './shared/incrementalHtmlReuse.mjs';
 import {
   normalizeSearchTerm as normalizeSearchTermShared,
@@ -3469,6 +3471,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  return {};
  }
  })();
+ const exactVacancyDestinationOwners = new Map(
+  loadExactVacancyClaims(rootDir).map(claim => [claim.destination, claim.ownerId]),
+ );
  const resolveCanonicalUrl = (slug: string, defaultUrl: string): string => {
  const override = canonicalOverrides[slug];
  return override || defaultUrl;
@@ -5990,6 +5995,9 @@ ${staticAnalyticsHtml}
  } else {
   consumeCanonicalFallbackUse(job, locale);
   html = jobsSeoReuse.reusedHtml(activeReuse, STATIC_PAGE_BUILD_ID) || activeReuse.html;
+ }
+ if (exactVacancyDestinationOwners.get(canonicalPath) === job.id) {
+  html = stampExactVacancyDestination(html, STATIC_PAGE_BUILD_ID, stripHtmlBuildId);
  }
  html = markJobBoardNoindexTargetHtml(html);
  jobsSeoReuse?.finish(activeReuse, html);
