@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  bindEditorialPagesSubmission, readEditorialPagesSubmission, reserveEditorialPagesIntent, withEditorialGenerationFence,
+  bindEditorialPagesSubmission, claimEditorialPagesSubmission, readEditorialPagesSubmission, reserveEditorialPagesIntent,
+  withEditorialGenerationFence,
 } from '../scripts/lib/editorial-generation-fence.mjs';
 
 type Lease = { owner: string; leaseId: string; scope: string; expiresAtMs: number };
@@ -47,21 +48,41 @@ const pagesIntent = {
   publisherRunId: '103', publisherRunAttempt: '2', publisherSha: 'c'.repeat(40),
   artifactId: '104', artifactDigest: 'd'.repeat(64), buildId: oldMarker.buildId,
 };
+const pagesActor = {
+  repositoryId: pagesIntent.repositoryId,
+  publisherRunId: pagesIntent.publisherRunId,
+  publisherRunAttempt: pagesIntent.publisherRunAttempt,
+  publisherSha: pagesIntent.publisherSha,
+  workflowRef: 'valerielinc-ops/frontaliere-si-o-no/.github/workflows/deploy-publish.yml@refs/heads/main',
+  job: 'deploy',
+  environment: 'github-pages',
+};
 
 test('binds one native Pages ID to the exact intent and keeps writers fenced', async () => {
   const env = emulatorModel();
   const deploymentId = '48c839a32a2bb178706458538b1e86e7';
+  const otherClaim = 'a6a6af11-cba1-419c-a260-f72dd2702054';
   await expect(readEditorialPagesSubmission(pagesIntent, env)).rejects.toThrow(/No matching/);
-  await expect(bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).rejects.toThrow(/No matching/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/No matching/);
   await reserveEditorialPagesIntent(pagesIntent, env);
   expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
-  expect(() => bindEditorialPagesSubmission(pagesIntent, 'other/path', env)).toThrow(/Invalid native/);
   const sibling = { ...pagesIntent, publisherRunAttempt: '3' };
-  await expect(bindEditorialPagesSubmission(sibling, deploymentId, env)).rejects.toThrow(/No matching/);
+  expect(() => claimEditorialPagesSubmission(pagesIntent, { ...pagesActor, publisherRunAttempt: '3' }, env))
+    .toThrow(/actor does not match/);
+  expect(() => claimEditorialPagesSubmission(pagesIntent, { ...pagesActor, job: 'finalize-it-publish' }, env))
+    .toThrow(/actor does not match/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/claim does not match/);
+  const claim = await claimEditorialPagesSubmission(pagesIntent, pagesActor, env);
+  if (claim.status !== 'claimed-for-submission') throw new Error('Claim was not acquired');
+  const { claimId } = claim;
+  expect(() => bindEditorialPagesSubmission(pagesIntent, claimId, 'other/path', env)).toThrow(/Invalid native/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/claim does not match/);
+  await expect(bindEditorialPagesSubmission(sibling, claimId, deploymentId, env)).rejects.toThrow(/No matching/);
   const bound = { status: 'held-bound', deploymentId };
-  expect(await bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).toEqual(bound);
-  expect(await bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).toEqual(bound);
-  await expect(bindEditorialPagesSubmission(pagesIntent, 'different', env)).rejects.toThrow(/different native/);
+  expect(await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env)).toEqual(bound);
+  expect(await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env)).toEqual(bound);
+  await expect(bindEditorialPagesSubmission(pagesIntent, claimId, 'different', env)).rejects.toThrow(/different native/);
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual(bound);
   await expect(readEditorialPagesSubmission(sibling, env)).rejects.toThrow(/No matching/);
   expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual(bound);
   const mutate = vi.fn();
@@ -69,6 +90,21 @@ test('binds one native Pages ID to the exact intent and keeps writers fenced', a
     .rejects.toThrow(/Unresolved editorial Pages intent/);
   expect(mutate).not.toHaveBeenCalled();
   await expect(reserveEditorialPagesIntent(pagesIntent, env)).resolves.toEqual({ status: 'held-existing-intent' });
+});
+
+test('a claimed intent with unknown submission outcome never authorizes another POST', async () => {
+  const env = emulatorModel();
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toMatchObject({
+    status: 'claimed-for-submission',
+  });
+  env.expireLeases();
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual({ status: 'held-unbound' });
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
 });
 
 test('reservation requires exact artifact identity and the current CDN generation', async () => {

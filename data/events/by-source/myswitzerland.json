@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-11T22:50:29.324Z",
+  "assembledAt": "2026-12-12T21:21:20.340Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -245381,37 +245381,18 @@
       },
       "startDate": "2027-03-21",
       "endDate": "2027-03-21",
-      "startTime": "17:00",
-      "category": "Music",
-      "venue": "Tonhalle",
+      "category": "Event",
+      "venue": "Zurich",
       "comune": "Zürich",
       "canton": "ZH",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/kosmos-kammermusik-lisa-batiashvili-giorgi-gigashvili-1/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/kosmos-kammermusik-lisa-batiashvili-giorgi-gigashvili-1/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "street": "Claridenstrasse 7",
-        "postalCode": "8002",
-        "locality": "Zürich"
-      },
       "geo": {
         "lat": 47.3659895,
         "lng": 8.5379695
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Tonhalle",
-        "url": "https://www.myswitzerland.com/en-ch/experiences/events/kosmos-kammermusik-lisa-batiashvili-giorgi-gigashvili-1/"
-      },
-      "performer": [
-        {
-          "name": "Swiss chocolate, cheese"
-        },
-        {
-          "name": "Kambly Biscuits"
-        }
-      ],
       "sourceDescriptionHash": "fc08981e6337ef605195d5e5cb245571c228d49721b60e3f2b2a98a7323480aa"
     },
     {
@@ -287518,6 +287499,493 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "78d88501ac43be7ff8a39ab023304ce107d44b87ac48c180d38f6ddc7fd8b637"
+    },
+    {
+      "id": "myswitzerland:3692499cda4f465cba8d37432ef182c2",
+      "title": "Guided Tour in French Sign Language",
+      "titleByLocale": {
+        "it": "Guided Tour in French Sign Language",
+        "en": "Guided Tour in French Sign Language",
+        "de": "Führung in Gebärdensprache",
+        "fr": "Visite guidée en LSF"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/guided-tour-in-french-sign-language/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4583939,
+        "lng": 6.8464425
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "80f633a53ed206ae84a4893ff5b6e754ec1fb5e5bf147774ffa4390a990d8829"
+    },
+    {
+      "id": "myswitzerland:360eae69d38943a69f9015c9a7e99fe0",
+      "title": "Around the world: CHILE",
+      "titleByLocale": {
+        "it": "Around the world: CHILE",
+        "en": "Around the world: CHILE",
+        "de": "Kurs auf die Welt: CHILE",
+        "fr": "Cap sur le Monde: Belgique"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/around-the-world-chile/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4608723,
+        "lng": 6.8412469
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a8c173be8f1f3b7a151be19a4962d6276ba4a862bc8c486cdfc151546d90bcf9"
+    },
+    {
+      "id": "myswitzerland:35d2ac6115554079b24b39c8412c809b",
+      "title": "3. SOAPBOX DERBY IN BLATTEN-BELALP",
+      "titleByLocale": {
+        "it": "3. SOAPBOX DERBY IN BLATTEN-BELALP",
+        "en": "3. SOAPBOX DERBY IN BLATTEN-BELALP",
+        "de": "3. SEIFENKISTEN DERBY BLATTEN-BELALP",
+        "fr": "3. DERBY DE CAISSES À SAVON DE BLATTEN-BELALP"
+      },
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-14",
+      "category": "Event",
+      "venue": "Blatten-Belalp",
+      "comune": "Blatten",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/3-seifenkisten-derby-blattenbelalp/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3589367,
+        "lng": 7.9842498
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "53ffc87f953d12fb4345694b96460e97b2c328d7a905d817bd56244790bd1666"
+    },
+    {
+      "id": "myswitzerland:359b9e2bb4d0452f8d8215c225ff0c69",
+      "title": "Le MEG à portée de bébé. Un éveil musical au cœur des collections permanentes du Musée.",
+      "titleByLocale": {
+        "it": "Le MEG à portée de bébé. Un éveil musical au cœur des collections permanentes du Musée.",
+        "en": "Le MEG à portée de bébé. Un éveil musical au cœur des collections permanentes du Musée.",
+        "de": "Le MEG à portée de bébé. Un éveil musical au cœur des collections permanentes du Musée.",
+        "fr": "Le MEG à portée de bébé. Un éveil musical au cœur des collections permanentes du Musée."
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Geneva",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/le-meg-a-portee-de-bebe-un-eveil-musical-au-coeur-des-collections-permanentes-du-musee-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1979415,
+        "lng": 6.1371087
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "22e9609cb29f58d069f5ca932980c86acf34bdec81771136321db0af1e85ac01"
+    },
+    {
+      "id": "myswitzerland:35343799db95425d847b219bad546f0f",
+      "title": "Concert de l’Avent",
+      "titleByLocale": {
+        "it": "Concert de l’Avent",
+        "en": "Concert de l’Avent",
+        "de": "Concert de l’Avent",
+        "fr": "Concert de l’Avent"
+      },
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "category": "Event",
+      "venue": "Môtiers",
+      "comune": "Val-de-Travers",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/concert-de-lavent-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.910655,
+        "lng": 6.6123452
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Luc"
+      },
+      "sourceDescriptionHash": "3a0a5585aaaeab43e8c220a06fe50f0780914b8416e6f5b4b9b0cf00a59a34ca"
+    },
+    {
+      "id": "myswitzerland:34659a46843e4fceba439da1f4fed41b",
+      "title": "Saisonstart Klewenalp-Stockhütte 26/27",
+      "titleByLocale": {
+        "it": "Saisonstart Klewenalp-Stockhütte 26/27",
+        "en": "Season Opening Klewenalp-Stockhütte 26/27",
+        "de": "Saisonstart Klewenalp-Stockhütte 26/27",
+        "fr": "Ouverture de la saison Klewenalp-Stockhütte 26/27"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Beckenried",
+      "comune": "Beckenried",
+      "canton": "NW",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/saisonstart-klewenalp-stockhuette-2627/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.936696,
+        "lng": 8.478662
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ab9040373a5eb5ba20849fb24bc712945f33a381b5f1bca60e58975630a1ca72"
+    },
+    {
+      "id": "myswitzerland:335440be0eec4633bda770ec54d04dfe",
+      "title": "Neuland",
+      "titleByLocale": {
+        "it": "Neuland",
+        "en": "Neuland",
+        "de": "Neuland",
+        "fr": "Neuland"
+      },
+      "startDate": "2027-06-04",
+      "endDate": "2027-06-04",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neuland/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3471525,
+        "lng": 8.565455
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Leitung"
+      },
+      "sourceDescriptionHash": "dc1c836538990c60b546314df6c5484d7ed8eb26d8605b3ba1f9a0a3ad859d14"
+    },
+    {
+      "id": "myswitzerland:32e5b6aedaaa4c8a840e6ee08003ef37",
+      "title": "Running",
+      "titleByLocale": {
+        "it": "Running",
+        "en": "Running",
+        "de": "Laufen",
+        "fr": "Course à pieds"
+      },
+      "startDate": "2027-01-07",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/running/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4644016,
+        "lng": 6.8343934
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e14a9a9c56dd622f3f7c2574933a0329463b3d8c050c25f50988a23126f5cc90"
+    },
+    {
+      "id": "myswitzerland:329a11baf9c94f9d867931aaff45a60e",
+      "title": "Merel Chamber Series II – «Höhepunkt der Kunst»",
+      "titleByLocale": {
+        "it": "Merel Chamber Series II – «Höhepunkt der Kunst»",
+        "en": "Merel Chamber Series II – «Höhepunkt der Kunst»",
+        "de": "Merel Chamber Series II – «Höhepunkt der Kunst»",
+        "fr": "Merel Chamber Series II – «Höhepunkt der Kunst»"
+      },
+      "startDate": "2027-03-10",
+      "endDate": "2027-03-10",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/merel-chamber-series-ii-hoehepunkt-der-kunst/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5568996,
+        "lng": 7.5922083
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b0e08293745b9119eb5e8620406811689afc1f2517660cb54b0ea17b93435d04"
+    },
+    {
+      "id": "myswitzerland:31bef9f14b84490cb28b3a8ef3a3f1bb",
+      "title": "Ballett-Führung mit Mini-Workshop",
+      "titleByLocale": {
+        "it": "Ballett-Führung mit Mini-Workshop",
+        "en": "Ballett-Führung mit Mini-Workshop",
+        "de": "Ballett-Führung mit Mini-Workshop",
+        "fr": "Ballett-Führung mit Mini-Workshop"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ballett-fuehrung-mit-mini-workshop/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3654459,
+        "lng": 8.5472918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0357ef67bf7f7d9c851937f092c33bf31151053f5eb0e82e179de6349d7581ee"
+    },
+    {
+      "id": "myswitzerland:31a9a1eee0e743bc8334f9a7aa1c700f",
+      "title": "Sacred Art Festival",
+      "titleByLocale": {
+        "it": "Sacred Art Festival",
+        "en": "Sacred Art Festival",
+        "de": "Festival für sakrale Kunst",
+        "fr": "Festival d'Art Sacré"
+      },
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-17",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/festival-dart-sacre-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2340387,
+        "lng": 7.3593194
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f35030333c0e5e0e5134f31604ef936e29b47ecacd97cbc8183ebe3be10b2709"
+    },
+    {
+      "id": "myswitzerland:30ebec078262423f9950813c450d5cc8",
+      "title": "MARIA STUART",
+      "titleByLocale": {
+        "it": "MARIA STUART",
+        "en": "MARIA STUART",
+        "de": "MARIA STUART",
+        "fr": "MARIA STUART"
+      },
+      "startDate": "2027-01-21",
+      "endDate": "2027-03-13",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/maria-stuart/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3702702,
+        "lng": 8.5492347
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "29d11843600ad1559531b1b6c610eb31d4e1ef19d6c59a140c20b2d57ddbca76"
+    },
+    {
+      "id": "myswitzerland:309480a9b03a4dfc9ea42900db04d670",
+      "title": "Weihnachtsführung",
+      "titleByLocale": {
+        "it": "Weihnachtsführung",
+        "en": "Christmas Tour",
+        "de": "Weihnachtsführung",
+        "fr": "Weihnachtsführung"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/weihnachtsfuehrung/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5001123,
+        "lng": 8.723752
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Glühwein-Stopp"
+      },
+      "sourceDescriptionHash": "7baabf1921a0129fbff1bec54812874ad30754361b89e8ff3bea876a911350e8"
+    },
+    {
+      "id": "myswitzerland:3009f54608e4484e8fd17a5179c57d19",
+      "title": "Mrs Harris Goes To Paris",
+      "titleByLocale": {
+        "it": "Mrs Harris Goes To Paris",
+        "en": "Mrs Harris Goes To Paris",
+        "de": "Mrs Harris Goes To Paris",
+        "fr": "Mrs Harris Goes To Paris"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-01-06",
+      "category": "Event",
+      "venue": "Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/mrs-harris-goes-to-paris/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7967781,
+        "lng": 9.8223277
+      },
+      "recurring": false,
+      "performer": {
+        "name": "MRS"
+      },
+      "sourceDescriptionHash": "f30f93393a59a6b2dde914e1e194952ebd5877a7e2315fbb186f3874187f1b48"
+    },
+    {
+      "id": "myswitzerland:2ea41b3fd689425bba0ed2094067427c",
+      "title": "CAMERATA BERN | «Mmmm...» | Steven Isserlis",
+      "titleByLocale": {
+        "it": "CAMERATA BERN | «Mmmm...» | Steven Isserlis",
+        "en": "CAMERATA BERN | «Mmmm...» | Steven Isserlis",
+        "de": "CAMERATA BERN | «Mmmm...» | Steven Isserlis",
+        "fr": "CAMERATA BERN | «Mmmm...» | Steven Isserlis"
+      },
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-12",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/camerata-bern-mmmm-steven-isserlis/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9469477,
+        "lng": 7.4482397
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2031535c0577ca1ae0c00825dee7620d6bb1a45bf48771082a13530f114f36e1"
+    },
+    {
+      "id": "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4",
+      "title": "Camerata Zürich: Finale des 12. Kompositionswettbewerbs",
+      "titleByLocale": {
+        "it": "Camerata Zürich: Finale des 12. Kompositionswettbewerbs",
+        "en": "Camerata Zürich: Finale des 12. Kompositionswettbewerbs",
+        "de": "Camerata Zürich: Finale des 12. Kompositionswettbewerbs",
+        "fr": "Camerata Zürich: Finale des 12. Kompositionswettbewerbs"
+      },
+      "startDate": "2027-04-17",
+      "endDate": "2027-04-17",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/camerata-zuerich-finale-des-12-kompositionswettbewerbs/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3535171,
+        "lng": 8.5324731
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0"
+    },
+    {
+      "id": "myswitzerland:2b2981595a324129b0d7352a30bd677a",
+      "title": "Sunday Workout",
+      "titleByLocale": {
+        "it": "Sunday Workout",
+        "en": "Sunday Workout",
+        "de": "Sonntags-Training",
+        "fr": "Sunday Training"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sunday-workout-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4592271,
+        "lng": 6.8411216
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "387bb963ee8f953f5ebb35e6f3ba2dedeba4801f20700410c4c3aacce3d43771"
+    },
+    {
+      "id": "myswitzerland:2ab474fa2a4b468a93511dfbc4f52360",
+      "title": "Kunstlabor für alle",
+      "titleByLocale": {
+        "it": "Kunstlabor für alle",
+        "en": "Kunstlabor für alle",
+        "de": "Kunstlabor für alle",
+        "fr": "Kunstlabor für alle"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-02-07",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/kunstlabor-fuer-alle/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3710978,
+        "lng": 8.5490786
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "56b2213886477f8fc1889136c2e7c54507f3994230bf34751ecf812ef623efad"
+    },
+    {
+      "id": "myswitzerland:2ab32e5b8697496a834359d858e06b2b",
+      "title": "17e édition du Festival Antigel",
+      "titleByLocale": {
+        "it": "17e édition du Festival Antigel",
+        "en": "17e édition du Festival Antigel",
+        "de": "17e édition du Festival Antigel",
+        "fr": "17e édition du Festival Antigel"
+      },
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-21",
+      "category": "Event",
+      "venue": "Geneva",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/17e-edition-du-festival-antigel/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2014024,
+        "lng": 6.1410618
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f85d1c72f4dd5c86ca427b59124817110838fd2ac2a8d119f0bf515d0b3f911b"
     }
   ]
 }
