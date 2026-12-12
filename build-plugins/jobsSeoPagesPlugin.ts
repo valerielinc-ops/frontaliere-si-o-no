@@ -157,6 +157,12 @@ import {
 } from './shared/expiredJobEdgePolicy.mjs';
 import { createExpiredJobEdgeDatasetWriter } from '../scripts/lib/expired-job-edge-dataset-writer.mjs';
 import { normalizeExpiredJobEdgePath, parseExpiredJobEdgeSections } from '../scripts/lib/expired-job-edge-dataset.mjs';
+import {
+ filterRetiredJobPostings,
+ isRetiredJobPosting,
+ isRetiredJobRoutePath,
+ RETIRED_JOB_ROUTE_PATHS,
+} from '../scripts/lib/retired-job-postings.mjs';
 import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
@@ -3342,6 +3348,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let fixtureCount = 0;
  let validJobs: any[] = [];
  for (const rawJob of iterateJsonArrayFile(jobsPath)) {
+  if (isRetiredJobPosting(rawJob)) continue;
   if (isFixtureJob(rawJob)) {
    fixtureCount++;
    continue;
@@ -14340,6 +14347,19 @@ ${staticAnalyticsHtml}
  // the archive phase. Keep only stable owner IDs for the late bridge checks; the
  // old Map values pointed back to the complete corpus and defeated the
  // intended post-active memory release.
+ const activeRetiredJobRouteClaims = RETIRED_JOB_ROUTE_PATHS.filter((route) => {
+  const routeKey = route.replace(/^\/+|\/+$/g, '');
+  const targets = getSafeDistPageTargets(distDir, route);
+  return activeJobDirs.has(routeKey)
+   || localeList.some((locale) => pagePathClaims.has(locale, route))
+   || Boolean(targets && (
+    pathWasEmitted(targets.indexPath)
+    || Boolean(targets.flatPath && pathWasEmitted(targets.flatPath))
+   ));
+ });
+ if (activeRetiredJobRouteClaims.length > 0) {
+  throw new Error(`A different active job claimed a retired job route: ${activeRetiredJobRouteClaims[0]}`);
+ }
  activeJobPathOwners.clear();
  jobSitemapLocOwner.clear();
 
@@ -14349,6 +14369,7 @@ ${staticAnalyticsHtml}
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
+ expiredJobsData = filterRetiredJobPostings(expiredJobsData);
  } catch { /* no expired data */ }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
@@ -14390,7 +14411,9 @@ ${staticAnalyticsHtml}
  function* expiredSliceJobs(): Generator<any> {
  for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
- yield* iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile));
+ for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
+  if (!isRetiredJobPosting(row)) yield row;
+ }
  } catch { continue; }
  }
  }
@@ -15213,7 +15236,14 @@ ${staticAnalyticsHtml}
   || Boolean(flatTargetFile && pathWasEmitted(flatTargetFile));
  const pageAlreadyClaimed = (locale && pagePathClaims.has(locale, canonicalPath))
   || activeJobDirs.has(normPath);
- if (pageAlreadyClaimed || pathIsClaimedOrReserved(targetFile) || existingOutput) {
+ const pathReserved = pathIsClaimedOrReserved(targetFile);
+ if (isRetiredJobRoutePath(canonicalPath)) {
+  if (pageAlreadyClaimed || pathReserved || existingOutput) {
+   throw new Error(`Retired job route is claimed by another emitted page: ${canonicalPath}`);
+  }
+  return false;
+ }
+ if (pageAlreadyClaimed || pathReserved || existingOutput) {
   if (intentionallyEdgeSkipped && (pageAlreadyClaimed || existingOutput)) {
    throw new Error(`Expired-job edge rollout cannot remove a path already claimed by another page: ${distPath}`);
   }
@@ -16041,6 +16071,18 @@ ${staticAnalyticsHtml}
   }
  }
  if (resolvedPaths) paths = resolvedPaths;
+ for (const locale of localeList) {
+  const path = paths[locale];
+  if (!path || !isRetiredJobRoutePath(path)) continue;
+  const routeKey = path.replace(/^\/+|\/+$/g, '');
+  if (activeJobDirs.has(routeKey)) {
+   throw new Error(`A retired job route is claimed by a different active job: ${path}`);
+  }
+  if (expiredRouteOwner && !isRetiredJobPosting(expiredRouteOwner)) {
+   throw new Error(`A retired job route is claimed by a different expired job: ${path}`);
+  }
+  delete paths[locale];
+ }
  if (!localeList.some((locale) => paths[locale])) {
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);
   await drainExpiredSweepSlot(expiredSlugIndex);
@@ -17328,6 +17370,12 @@ ${staticAnalyticsHtml}
  const pathResolution = resolveExpiredPathForEmission(baseLocale, trackedPath, foreignSlug);
  if (pathResolution.kind === 'skip') continue;
  const relPath = pathResolution.path;
+ if (isRetiredJobRoutePath(relPath)) {
+  if (!isRetiredJobPosting(ej)) {
+   throw new Error(`A retired job route is claimed by a different expired job: ${relPath}`);
+  }
+  continue;
+ }
  if (pathResolution.canonicalizedLegacySection) expiredLegacySectionCanonicalized++;
  const edgeCanonicalPath = normalizeExpiredJobEdgePath(relPath);
  if (edgeCanonicalPath && expiredJobEdgeStaticSkipPaths.has(edgeCanonicalPath)) continue;

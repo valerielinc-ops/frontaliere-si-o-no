@@ -65,6 +65,10 @@
 import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
+  EDGE_RETIRED_JOB_PATHS,
+  isRetiredJobRoutePath,
+} from '../../scripts/lib/retired-job-postings.mjs';
+import {
   NEW_JOBS_SITEMAP_PATH,
   pruneNewJobsSitemapForServing,
 } from '../../scripts/lib/new-jobs-sitemap.mjs';
@@ -2490,14 +2494,18 @@ export function normaliseRetiredPath(pathname) {
 }
 
 export function lookupRetired(pathname) {
-  const own = (key) => Object.prototype.hasOwnProperty.call(EDGE_RETIRED_PATHS, key);
+  const own = (key) => Object.prototype.hasOwnProperty.call(EDGE_RETIRED_PATHS, key)
+    || Object.prototype.hasOwnProperty.call(EDGE_RETIRED_JOB_PATHS, key);
   const valueFor = (key) => {
-    if (own(key)) return EDGE_RETIRED_PATHS[key];
+    if (Object.prototype.hasOwnProperty.call(EDGE_RETIRED_PATHS, key)) return EDGE_RETIRED_PATHS[key];
+    if (Object.prototype.hasOwnProperty.call(EDGE_RETIRED_JOB_PATHS, key)) return EDGE_RETIRED_JOB_PATHS[key];
     // Keep source-of-truth keys URL-shaped for non-ASCII slugs. URL.pathname
     // is percent-encoded at the request boundary, while normaliseRetiredPath()
     // decodes segments so case and encoding variants share one lookup.
     const encoded = encodeURI(key);
-    return encoded !== key && own(encoded) ? EDGE_RETIRED_PATHS[encoded] : undefined;
+    if (encoded === key || !own(encoded)) return undefined;
+    if (Object.prototype.hasOwnProperty.call(EDGE_RETIRED_PATHS, encoded)) return EDGE_RETIRED_PATHS[encoded];
+    return EDGE_RETIRED_JOB_PATHS[encoded];
   };
   const path = normaliseRetiredPath(pathname);
   const direct = valueFor(path);
@@ -2577,13 +2585,15 @@ export function retiredEdgeResponse(url) {
   const target = lookupRetired(path);
   if (target === undefined) return null;
   if (target === null) {
-    return new Response(buildGonePage(path), {
+    const retiredJobRoute = isRetiredJobRoutePath(path);
+    const headers = {
+      'Cache-Control': NOT_FOUND_CACHE_CONTROL,
+      'X-Robots-Tag': 'noindex',
+    };
+    if (!retiredJobRoute) headers['Content-Type'] = 'text/html; charset=utf-8';
+    return new Response(retiredJobRoute ? null : buildGonePage(path), {
       status: 410,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': NOT_FOUND_CACHE_CONTROL,
-        'X-Robots-Tag': 'noindex',
-      },
+      headers,
     });
   }
   return new Response(null, {

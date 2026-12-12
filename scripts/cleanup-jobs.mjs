@@ -54,6 +54,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { readJsonArrayFile } from './lib/streaming-json-array.mjs';
 import { luganoCompetitionDeadline } from './lib/citta-di-lugano-competition-source.mjs';
 import { jobLastObservedAtMs, timestampMs } from './lib/job-observation-heartbeat.mjs';
+import { filterRetiredJobPostings } from './lib/retired-job-postings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -460,6 +461,9 @@ function archiveExpiredJobs(removedJobs, allJobsById) {
     existing = readJsonFile(EXPIRED_JOBS_PATH);
     if (!Array.isArray(existing)) existing = [];
   } catch { /* file missing or malformed — start fresh */ }
+  const existingCount = existing.length;
+  existing = filterRetiredJobPostings(existing);
+  const retiredExistingCount = existingCount - existing.length;
 
   // Keyed by companyKey+slug, not bare slug — this archives across every
   // company in the assembled dataset, and two companies' jobs sharing a
@@ -495,7 +499,7 @@ function archiveExpiredJobs(removedJobs, allJobsById) {
     [...bySlug.values()].sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
     { source: 'cleanup-jobs/aggregate' },
   );
-  if (added === 0 && existing.length === bySlug.size && repaired === 0
+  if (added === 0 && retiredExistingCount === 0 && existing.length === bySlug.size && repaired === 0
     && collapse.collapsed === 0 && collapse.repairedRoutes === 0) return 0;
   let archived = collapse.entries;
   if (archived.length > EXPIRED_JOBS_CAP) {
@@ -822,6 +826,9 @@ async function main() {
   if (!Array.isArray(dataJobs)) {
     throw new Error('jobs.json must be an array');
   }
+  const publishableJobs = filterRetiredJobPostings(dataJobs);
+  const retiredActiveCount = dataJobs.length - publishableJobs.length;
+  dataJobs = publishableJobs;
 
   // ── 0b. Enrich short descriptions (deploy-blocking safety net) ──────────
   // If any job's description in any locale is too short or contains garbage
@@ -1030,7 +1037,7 @@ async function main() {
   }
 
   if (removed.length === 0) {
-    if (routeClaimsChangedJobs) {
+    if (routeClaimsChangedJobs || retiredActiveCount > 0) {
       writeJson(DATA_JOBS_PATH, kept);
       writeJson(PUBLIC_JOBS_PATH, kept);
     }
