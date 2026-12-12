@@ -13,7 +13,6 @@ import { localizedActiveJobSlug } from './activeJobPageSelection';
 const SCHEMA = 'job-canon-preprep-active-owners-v1';
 export const jobCanonOwnerHandoff = 'data/job-canon-active-owners.json';
 const leaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const cantonScopes = new Set(ALL_CANTON_CODES);
 const stableId = /^[A-Za-z0-9][A-Za-z0-9._:-]*$/;
 const sha256 = /^[a-f0-9]{64}$/;
 const revision = /^[a-f0-9]{40}$/;
@@ -64,7 +63,7 @@ function sameOwner(a: Owner, b: Owner): boolean {
 function explicitCantonScope(canton: unknown): string | null {
   if (typeof canton !== 'string' || !canton.trim()) return null;
   const scope = resolveCantonGroup(canton);
-  return scope && cantonScopes.has(scope) ? scope : null;
+  return scope && ALL_CANTON_CODES.includes(scope) ? scope : null;
 }
 
 export function captureJobCanonActiveOwners(files: readonly string[], sourceSha: string, generation: string, sliceTree: string): string {
@@ -104,7 +103,7 @@ function routeCanton(locale: JobCanonLocale, route: string): string | null {
   if (locale !== 'it' && pieces[1] !== locale) return null;
   const slug = pieces.at(-2)!;
   const canton = resolveCantonFromSection(locale, pieces.at(-3)!);
-  return canton && cantonScopes.has(canton) && leaf.test(slug) && buildCanonicalJobDetailPath(locale, canton, slug) === route ? canton : null;
+  return canton && ALL_CANTON_CODES.includes(canton) && leaf.test(slug) && buildCanonicalJobDetailPath(locale, canton, slug) === route ? canton : null;
 }
 
 export function loadJobCanonSourceOwners(
@@ -137,7 +136,7 @@ export function loadJobCanonSourceOwners(
   for (const claim of snapshot.claims) {
     if (!Array.isArray(claim) || claim.length !== 4) throw new Error('[job-canon] invalid owner claim');
     const [canton, id, ats, leaves] = claim;
-    if (typeof canton !== 'string' || !cantonScopes.has(canton) || !leaves
+    if (typeof canton !== 'string' || !ALL_CANTON_CODES.includes(canton) || !leaves
         || typeof leaves !== 'object' || Array.isArray(leaves) || !Object.keys(leaves).length) {
       throw new Error('[job-canon] invalid owner claim scope');
     }
