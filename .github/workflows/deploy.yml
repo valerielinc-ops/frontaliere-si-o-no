@@ -1263,6 +1263,10 @@ jobs:
           # (host-kill escluso: quello termina il processo prima di questa
           # riga, e non produce mai il referto memguard letto sotto).
           echo "wall_seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+          if [ "$build_exit" -eq 0 ] &&
+             node --experimental-strip-types scripts/ci/write-editorial-marker-exclusion.mjs capture; then
+            echo 'editorial_scope_captured=true' >> "$GITHUB_OUTPUT"
+          fi
           exit "$build_exit"
 
       # Publish the compact edge archive before any section shard delta can
@@ -3144,6 +3148,9 @@ jobs:
           node scripts/ci/locale-publish-provenance.mjs \
             --output "$RUNNER_TEMP/locale-publish-provenance/${BUILD_LOCALE}.json" \
             --dist-dir dist
+          if [ "$PROVENANCE_SOURCE_ARTIFACT_OUTCOME" = success ]; then
+            echo 'source_artifact_ready=true' >> "$GITHUB_OUTPUT"
+          fi
 
       # This source receipt is only a source-ready handoff. The publisher
       # writes a second complete receipt after all IT side effects succeed.
@@ -3168,6 +3175,45 @@ jobs:
           retention-days: 8
           if-no-files-found: error
           overwrite: true
+
+      - name: Write attempt-bound editorial marker exclusion
+        id: write-editorial-marker-exclusion
+        continue-on-error: true
+        if: >-
+          ${{ !cancelled() &&
+              steps.build_step.outcome == 'success' &&
+              steps.build_step.outputs.editorial_scope_captured == 'true' &&
+              steps.validate-locale-shard.outcome == 'success' &&
+              steps.write-locale-provenance.outcome == 'success' &&
+              steps.write-locale-provenance.outputs.source_artifact_ready == 'true' &&
+              (steps.upload-locale-publish-provenance.outcome == 'success' ||
+               steps.upload-locale-publish-provenance-retry.outcome == 'success') &&
+              ((matrix.locale == 'it' &&
+                (steps.upload-it-publish-root.outcome == 'success' ||
+                 steps.upload-it-publish-root-retry.outcome == 'success')) ||
+               (matrix.locale != 'it' &&
+                (steps.upload-locale-source.outcome == 'success' ||
+                 steps.upload-locale-source-retry.outcome == 'success'))) }}
+        env:
+          EDITORIAL_IT_SOURCE_UPLOAD: ${{ toJSON(steps.upload-it-publish-root) }}
+          EDITORIAL_IT_SOURCE_UPLOAD_RETRY: ${{ toJSON(steps.upload-it-publish-root-retry) }}
+          EDITORIAL_NON_IT_SOURCE_UPLOAD: ${{ toJSON(steps.upload-locale-source) }}
+          EDITORIAL_NON_IT_SOURCE_UPLOAD_RETRY: ${{ toJSON(steps.upload-locale-source-retry) }}
+          EDITORIAL_PROVENANCE_UPLOAD: ${{ toJSON(steps.upload-locale-publish-provenance) }}
+          EDITORIAL_PROVENANCE_UPLOAD_RETRY: ${{ toJSON(steps.upload-locale-publish-provenance-retry) }}
+        run: node --experimental-strip-types scripts/ci/write-editorial-marker-exclusion.mjs attest
+
+      - name: Upload attempt-bound editorial marker exclusion
+        id: upload-editorial-marker-exclusion
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/editorial-marker-exclusion.json
+          retention-days: 8
+          if-no-files-found: error
+          overwrite: false
 
       # Telemetry only. It sits just BEFORE the incremental-manifest save, which must
       # stay the final step of the job (tests/deploy-workflow.test.ts), so the figure
