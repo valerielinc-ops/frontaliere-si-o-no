@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-12T07:23:32.929Z",
+  "generatedAt": "2026-12-12T07:43:25.801Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -54424,6 +54424,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T01:26:04.848Z"
     },
+    "guidle:AherH9x::b31cf9fb01bef98f65c96e2675357c7797da349c114ef10852ff3240f3a90e52": {
+      "id": "guidle:AherH9x",
+      "sourceDescriptionHash": "b31cf9fb01bef98f65c96e2675357c7797da349c114ef10852ff3240f3a90e52",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Base Bar; cantone: VD; categoria: Altri eventi; data: 2026-12-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Base Bar; cantone: VD; categoria: Altri eventi; data: 2026-12-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Base Bar; canton: VD; category: Altri eventi; date: 2026-12-11; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Base Bar; kanton: VD; kategorie: Altri eventi; datum: 2026-12-11; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Base Bar; canton: VD; catégorie: Altri eventi; date: 2026-12-11; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T07:38:06.923Z"
+    },
     "guidle:Ahf68aX::ff266011fe4940ba9dc90a80f640c7802ae9017a55a23c18017d197a1d7b8b95": {
       "id": "guidle:Ahf68aX",
       "sourceDescriptionHash": "ff266011fe4940ba9dc90a80f640c7802ae9017a55a23c18017d197a1d7b8b95",
@@ -57629,6 +57643,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-26T08:16:55.861Z"
+    },
+    "guidle:AjEnH1Q::fcaa659b0eb462705aef88cf836115602628f4794c8b6a061591f847ddfa113a": {
+      "id": "guidle:AjEnH1Q",
+      "sourceDescriptionHash": "fcaa659b0eb462705aef88cf836115602628f4794c8b6a061591f847ddfa113a",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare CFF de Montreux; comune: Montreux; cantone: VD; categoria: Altri eventi; data: 2026-12-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gare CFF de Montreux; comune: Montreux; cantone: VD; categoria: Altri eventi; data: 2026-12-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Gare CFF de Montreux; municipality: Montreux; canton: VD; category: Altri eventi; date: 2026-12-11; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Gare CFF de Montreux; gemeinde: Montreux; kanton: VD; kategorie: Altri eventi; datum: 2026-12-11; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Gare CFF de Montreux; commune: Montreux; canton: VD; catégorie: Altri eventi; date: 2026-12-11; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T07:38:06.938Z"
     },
     "guidle:AJeWSb7::79c4a1919662b9ca14ae0d6739ad6b9ccb5c1b1fff055f686947c683d4e284da": {
       "id": "guidle:AJeWSb7",
@@ -230188,15 +230216,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AherH9x::b31cf9fb01bef98f65c96e2675357c7797da349c114ef10852ff3240f3a90e52": {
-      "id": "guidle:AherH9x",
-      "sourceDescriptionHash": "b31cf9fb01bef98f65c96e2675357c7797da349c114ef10852ff3240f3a90e52",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-12T07:19:09.200Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AhG1fup::e0120879d6cda853b6715b9bb2d8d6d103ad9eff7342059b48b3731f62156871": {
       "id": "guidle:AhG1fup",
       "sourceDescriptionHash": "e0120879d6cda853b6715b9bb2d8d6d103ad9eff7342059b48b3731f62156871",
@@ -230329,15 +230348,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-20T20:20:46.646Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AjEnH1Q::fcaa659b0eb462705aef88cf836115602628f4794c8b6a061591f847ddfa113a": {
-      "id": "guidle:AjEnH1Q",
-      "sourceDescriptionHash": "fcaa659b0eb462705aef88cf836115602628f4794c8b6a061591f847ddfa113a",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-12T07:18:29.282Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
