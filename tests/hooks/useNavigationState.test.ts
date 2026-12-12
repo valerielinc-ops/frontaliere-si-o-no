@@ -59,7 +59,7 @@ vi.mock('@/services/analyticsProxy', () => ({
 }));
 
 import { useNavigationState } from '@/hooks/useNavigationState';
-import { buildPath, pushRoute, parseHashToPath, parsePath, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
+import { buildPath, pushRoute, parseHashToPath, parsePath, preloadBlogData, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
 import { adoptRuntimeArticle } from '@/services/runtimeArticleResolution';
 import { adoptStaticFallbackIntoRoot, shouldAdoptStaticFallbackIntoRoot } from '@/services/staticFallbackHandoff';
 import { __resetStaticArticleFallback, stashStaticArticleFallback } from '@/services/staticArticleFallback';
@@ -116,6 +116,81 @@ describe('useNavigationState', () => {
           expect(isCurrentEntry).toBeNull();
         }
         expect(result.current.consumeStaticArticleListClick('svizzera:known-id:it', path)).toBeNull();
+      } finally {
+        listen.mockRestore();
+        parse.mockImplementation(originalParse);
+        build.mockImplementation(originalBuild);
+        push.mockImplementation(originalPush);
+      }
+    },
+  );
+
+  it.each(['resolved', 'different-canonical', 'unknown', 'different-entry', 'entry-before-resolution'] as const)(
+    'carries the original archive click through runtime resolution only when %s matches',
+    async (outcome) => {
+      const archive = '/articoli-frontaliere/tutti/';
+      const slug = 'fixture-archive-published-slug';
+      const id = 'fixture-archive-runtime-id';
+      const path = `/articoli-frontaliere/${slug}/`;
+      const route = { activeTab: 'blog' as const, blogSlug: slug };
+      const parse = vi.mocked(parsePath);
+      const build = vi.mocked(buildPath);
+      const push = vi.mocked(pushRoute);
+      const resolveRuntime = vi.mocked(adoptRuntimeArticle);
+      const originalParse = parse.getMockImplementation()!;
+      const originalBuild = build.getMockImplementation()!;
+      const originalPush = push.getMockImplementation()!;
+      parse.mockImplementation((pathname) => pathname === path ? { route, locale: 'it' } : {
+        route: { activeTab: 'blog', staticOverlay: true }, locale: 'it',
+      });
+      build.mockImplementation((destination, locale) => destination.blogArticle
+        ? outcome === 'different-canonical' ? '/articoli-frontaliere/another-published-slug/' : path
+        : originalBuild(destination, locale));
+      push.mockImplementation((destination) => {
+        if (destination.blogSlug && window.location.pathname !== path) window.history.pushState({ route }, '', path);
+      });
+      let finishResolution!: (value: Awaited<ReturnType<typeof adoptRuntimeArticle>>) => void;
+      if (outcome !== 'entry-before-resolution') {
+        resolveRuntime.mockReturnValueOnce(new Promise((resolve) => { finishResolution = resolve; }));
+      }
+      window.history.replaceState({}, '', archive);
+      const listen = vi.spyOn(document, 'addEventListener');
+      const link = document.createElement('a');
+      link.href = path;
+      try {
+        const { result } = renderHook(() => useNavigationState());
+        let finishPreload!: () => void;
+        if (outcome === 'entry-before-resolution') {
+          vi.mocked(preloadBlogData).mockReturnValueOnce(new Promise((resolve) => { finishPreload = resolve; }));
+        }
+        const click = [...listen.mock.calls].reverse().find(([event]) => event === 'click')?.[1] as EventListener;
+        await act(async () => click({
+          target: link, button: 0, isTrusted: true, preventDefault: vi.fn(),
+        } as unknown as Event));
+        if (outcome === 'entry-before-resolution') {
+          window.history.pushState({ route }, '', path);
+          await act(async () => finishPreload());
+          expect(resolveRuntime).not.toHaveBeenCalled();
+          expect(result.current.blogArticle).toBeNull();
+          return;
+        }
+        await vi.waitFor(() => expect(resolveRuntime).toHaveBeenCalledExactlyOnceWith(
+          'frontaliere', 'it', slug, { path, deferBodyToArticleView: true },
+        ));
+        expect(result.current.blogArticle).toBeNull();
+        if (outcome === 'different-entry') window.history.pushState({ route }, '', path);
+        await act(async () => finishResolution(outcome === 'unknown' ? null : {
+          id, slugs: { it: slug }, renderable: false, bodyDeferred: true,
+        }));
+        const recovery = result.current.consumeStaticArticleListClick(`frontaliere:${id}:it`, path);
+        if (outcome === 'resolved') {
+          expect(result.current.blogArticle).toBe(id);
+          expect(recovery?.()).toBe(true);
+        } else {
+          expect(result.current.blogArticle).toBeNull();
+          expect(recovery).toBeNull();
+        }
+        expect(result.current.consumeStaticArticleListClick(`frontaliere:${id}:it`, path)).toBeNull();
       } finally {
         listen.mockRestore();
         parse.mockImplementation(originalParse);

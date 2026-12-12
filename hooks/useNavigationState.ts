@@ -379,6 +379,14 @@ export function useNavigationState(): NavigationState {
  const isSwiss = section === 'svizzera';
  const isCanton = section.startsWith('canton-');
  const articlePath = buildPath(route, urlLocale);
+ const clicked = staticArchiveClickRef.current;
+ const pendingArchiveClick = clicked
+  && clicked.key === buildStaticArticleFallbackKey(section, slug, urlLocale)
+  && clicked.href === new URL(articlePath, window.location.origin).href ? clicked : null;
+ const isCurrentArchiveClick = () => isCurrentRequest() && pendingArchiveClick !== null
+  && staticArchiveClickRef.current === pendingArchiveClick
+  && pendingArchiveClick.entry === window.history.state
+  && pendingArchiveClick.href === window.location.href;
 
  // Put the article back on screen BEFORE flipping to overlay mode: the CLS
  // handoff in index.tsx may already have moved it inside #root, where React
@@ -386,6 +394,7 @@ export function useNavigationState(): NavigationState {
  // where it expects it on the very render that stops drawing the SPA <main>.
  const guard = () => {
   if (!isCurrentRequest()) return;
+  if (pendingArchiveClick && staticArchiveClickRef.current === pendingArchiveClick) staticArchiveClickRef.current = null;
   if (restoreStaticArticleFallback(articlePath)) {
    setStaticOverlay(true);
    return;
@@ -395,8 +404,21 @@ export function useNavigationState(): NavigationState {
   setArticleStaticFallbackKey(null);
   setStaticOverlay(false);
  };
- const adopt = (id: string) => {
+ const adopt = (id: string, bodyDeferred = false) => {
   if (!isCurrentRequest()) return;
+  let matchingArchiveClick = false;
+  if (pendingArchiveClick && isCurrentArchiveClick()) {
+   const resolvedRoute = {
+    ...route,
+    ...(isSwiss ? { swissArticle: id } : isCanton ? { cantonArticle: id } : { blogArticle: id as BlogArticleId }),
+   };
+   const canonical = buildPath(resolvedRoute, urlLocale);
+   matchingArchiveClick = pendingArchiveClick.href === new URL(canonical, window.location.origin).href;
+   staticArchiveClickRef.current = matchingArchiveClick
+    ? { ...pendingArchiveClick, key: buildStaticArticleFallbackKey(section, id, urlLocale) }
+    : null;
+  }
+  if (bodyDeferred && !matchingArchiveClick) { guard(); return; }
   // Hold the SPA view back only behind a static article that is on the page.
   // With nothing there, the article view draws its own loading state at once.
   const staticOnPage = isStaticArticleFallbackInDocument(articlePath);
@@ -412,6 +434,7 @@ export function useNavigationState(): NavigationState {
  (isSwiss ? preloadSwissData() : isCanton ? Promise.resolve() : preloadBlogData())
  .then(() => {
  if (!isCurrentRequest()) return;
+ if (pendingArchiveClick && !isCurrentArchiveClick()) { guard(); return; }
  const bundled = isSwiss ? resolveSwissSlug(slug, urlLocale) : isCanton ? undefined : resolveBlogSlug(slug, urlLocale);
  if (bundled) { adopt(bundled); return; }
  // Split out so the corpus-API client is a chunk the common path never
@@ -421,7 +444,13 @@ export function useNavigationState(): NavigationState {
  // article it is recovering a body for: everything downstream compares
  // against this slug rather than against whatever the document happens to
  // still be holding from the page the visitor landed on.
- .then((m) => m.adoptRuntimeArticle(section, urlLocale, slug, { path: articlePath }))
+ .then((m) => {
+  if (pendingArchiveClick && !isCurrentArchiveClick()) return null;
+  return m.adoptRuntimeArticle(section, urlLocale, slug, {
+   path: articlePath,
+   ...(pendingArchiveClick ? { deferBodyToArticleView: true } : {}),
+  });
+ })
  .then((adopted) => {
  if (!isCurrentRequest()) return;
  if (!adopted) { guard(); return; }
@@ -431,7 +460,7 @@ export function useNavigationState(): NavigationState {
  if (isSwiss) learnRuntimeSwissSlugs(adopted.id, adopted.slugs);
  else if (isCanton) learnRuntimeCantonSlugs(section, adopted.id, adopted.slugs);
  else learnRuntimeBlogSlugs(adopted.id, adopted.slugs);
- if (adopted.renderable) adopt(adopted.id); else guard();
+ if (adopted.renderable || adopted.bodyDeferred) adopt(adopted.id, adopted.bodyDeferred); else guard();
  });
  })
  .catch(guard);
@@ -868,7 +897,7 @@ export function useNavigationState(): NavigationState {
  }
 
  // A trusted click departing an archive can sponsor a one-time recovery
- // for an exact known article. Programmatic and history navigation cannot.
+ // for an exact article route. Deferred slugs still need a matching resolved ID.
  const archiveClickKey = e.isTrusted && !search && !hash && route.activeTab === 'blog'
    ? staticArticleListClickKey(parsePath(window.location.pathname), destination)
    : null;

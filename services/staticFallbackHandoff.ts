@@ -116,13 +116,13 @@ export function staticArticleFallbackRouteKey(route: AppRoute, locale: string): 
   return staticArticleFallbackKey(route.blogSection || 'frontaliere', article, locale);
 }
 
-/** A statically served article list may sponsor one explicit navigation to a known article. */
+/** A statically served article list may sponsor a click to an exact article route. */
 export function staticArticleListClickKey(source: ParseResult, destination: ParseResult): string | null {
   if (source.locale !== destination.locale
     || source.notFoundPath || source.redirectTo || destination.notFoundPath || destination.redirectTo
     || source.route.activeTab !== 'blog' || !source.route.staticOverlay
     || isArticleDetailRoute(source.route)
-    || destination.route.staticOverlay || pendingArticleSlug(destination.route)
+    || destination.route.staticOverlay
     || (source.route.blogSection ?? 'frontaliere') !== (destination.route.blogSection ?? 'frontaliere')) return null;
   return staticArticleFallbackRouteKey(destination.route, destination.locale);
 }

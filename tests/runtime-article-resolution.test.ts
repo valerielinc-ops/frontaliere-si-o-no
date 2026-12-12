@@ -605,6 +605,41 @@ describe('adoptRuntimeArticle', () => {
       .toContain('poste-italiane-consulenti-finanziari-varese');
   });
 
+  it('adopts the published record for a trusted pending archive link without fetching or publishing HTML', async () => {
+    const fetchMock = stubFetch(fullyPublished);
+    const path = pathFor(POSTE);
+    const bodyKey = `blog.article.${POSTE}.body1`;
+    const previousBody = t(bodyKey);
+    visit(path);
+    document.body.innerHTML = '<div id="root"></div>';
+
+    await expect(adoptRuntimeArticle('frontaliere', 'it', POSTE, {
+      path, deferBodyToArticleView: true,
+    })).resolves.toMatchObject({ id: POSTE, renderable: false, bodyDeferred: true });
+
+    expect(runtimeArticleRecords('frontaliere').map((article) => article.id)).toContain(POSTE);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === path)).toBe(false);
+    expect(t(bodyKey)).toBe(previousBody);
+  });
+
+  it('rejects a clicked ID when its published record explicitly names a different slug', async () => {
+    const fetchMock = stubFetch((url) => {
+      if (url.includes(INDEX_URL)) {
+        return { body: { total: 1, articles: [{ id: POSTE, title: 'Titolo pubblicato', slug: 'slug-canonico-diverso' }] } };
+      }
+      return { ok: false, status: 404 };
+    });
+    const path = pathFor(POSTE);
+    visit(path);
+
+    await expect(adoptRuntimeArticle('frontaliere', 'it', POSTE, {
+      path, deferBodyToArticleView: true,
+    })).resolves.toBeNull();
+
+    expect(runtimeArticleRecords('frontaliere').map((article) => article.id)).not.toContain(POSTE);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === path)).toBe(false);
+  });
+
   it('refuses to render when the id resolves but there is no body — static HTML wins', async () => {
     stubFetch(fullyPublished);
     document.body.innerHTML = '<div id="root"></div>';
