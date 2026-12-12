@@ -208,6 +208,8 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       build_id: ${{ steps.plan.outputs.build_id }}
       source_run_attempt: ${{ needs.validate-source-build.outputs.source_run_attempt }}
+      # Resolve once outside any locale/Pages environment.
+      editorial_marker_transport: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}
       healthy_locales: ${{ steps.plan.outputs.healthy_locales }}
       stale_locales: ${{ steps.plan.outputs.stale_locales }}
       stale_reasons: ${{ steps.plan.outputs.stale_reasons }}
@@ -648,6 +650,10 @@ jobs:
         timeout-minutes: 90
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           DEPLOY_CDN_PUSH_ONLY: '1'
@@ -656,7 +662,11 @@ jobs:
         run: |
           started_at="${CDN_EARLY_STARTED_AT:-$(date +%s)}"
           set +e
-          bash scripts/lib/deploy-it-pages-prep.sh
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs early
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
           status=$?
           ended_at="$(date +%s)"
           set -e
@@ -742,6 +752,10 @@ jobs:
         timeout-minutes: 90
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           DEPLOY_CDN_PUSH_ONLY: '1'
@@ -749,7 +763,11 @@ jobs:
         run: |
           started_at="${CDN_EARLY_RETRY_STARTED_AT:-$(date +%s)}"
           set +e
-          bash scripts/lib/deploy-it-pages-prep.sh
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs early
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
           status=$?
           ended_at="$(date +%s)"
           set -e
@@ -1245,7 +1263,7 @@ jobs:
           OFFLOAD_CDN_WORKERS: '4'
           SHARD_STAGE_RM_ASYNC: '1'
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           IT_SHARD_PLAN_FILE: ${{ runner.temp }}/it-publish-plan/it-shard-group-plan.json
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_SHA: ${{ inputs.source_sha }}
@@ -1362,6 +1380,7 @@ jobs:
       group: it-pages-finalize
       cancel-in-progress: false
     permissions:
+      id-token: write
       contents: read
       actions: read
       issues: write
@@ -1400,12 +1419,24 @@ jobs:
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
       - name: Heartbeat excluded articolisvizzera IT shard
-        if: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
+        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
         env:
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          GH_TOKEN: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.GITHUB_TOKEN || '' }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
           DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
+          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY || '' }}
         run: |
           set -euo pipefail
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+            exit 0
+          fi
           export GITHUB_SHA="$DEPLOY_HEAD_SHA"
           timeout --verbose --signal=TERM --kill-after=120s 4200s \
             node scripts/ci/with-shard-writer-lock.mjs \
@@ -1714,11 +1745,20 @@ jobs:
         id: deploy-prep-it
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           CDN_BASE: ${{ needs.publish-it-cdn.outputs.cdn_base || 'https://cdn.frontaliereticino.ch' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           OFFLOAD_CDN_WORKERS: '4'
-        run: bash scripts/lib/deploy-it-pages-prep.sh
+        run: |
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs it-finalizer
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
       - name: Require closed job-canon handshake before Pages artifact
         id: job-canon-publish-gate
         if: steps.deploy-prep-it.outcome == 'success'
@@ -2033,6 +2073,7 @@ jobs:
       group: nonit-shard-tail-${{ matrix.locale }}
       cancel-in-progress: false
     permissions:
+      id-token: write
       contents: read
       actions: read
       issues: write
@@ -2360,22 +2401,34 @@ jobs:
       # same fail-closed gate.
       - name: Heartbeat excluded articolisvizzera non-IT shard
         id: heartbeat-excluded-articolisvizzera-nonit
-        if: matrix.locale != 'it' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false'
+        if: matrix.locale != 'it' && (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false')
         continue-on-error: true
         env:
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          GH_TOKEN: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.GITHUB_TOKEN || '' }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
           DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
+          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY || '' }}
+          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY || '' }}
+          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY || '' }}
+          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY || '' }}
         run: |
           set -euo pipefail
-          export GITHUB_SHA="$DEPLOY_HEAD_SHA"
           cd "$PUBLISHER_ROOT"
-          timeout --verbose --signal=TERM --kill-after=120s 4200s \
-            node scripts/ci/with-shard-writer-lock.mjs \
-              --section articolisvizzera --locale "${BUILD_LOCALE}" --policy wait --timeout-ms 3600000 -- \
-              bash scripts/lib/heartbeat-section-shard.sh articolisvizzera "${BUILD_LOCALE}"
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+          else
+            export GITHUB_SHA="$DEPLOY_HEAD_SHA"
+            timeout --verbose --signal=TERM --kill-after=120s 4200s \
+              node scripts/ci/with-shard-writer-lock.mjs \
+                --section articolisvizzera --locale "${BUILD_LOCALE}" --policy wait --timeout-ms 3600000 -- \
+                bash scripts/lib/heartbeat-section-shard.sh articolisvizzera "${BUILD_LOCALE}"
+          fi
           echo 'articolisvizzera_heartbeat_succeeded=true' >> "$GITHUB_OUTPUT"
 
       # A duplicate publisher can have passed the matrix-level resolver before
@@ -2554,7 +2607,7 @@ jobs:
           # Issue #4881 Fase 5 — see ogPagesPlugin.ts's closeBundle docblock
           # and the IT-leg push step above for the full contract.
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
         run: |
           set -uo pipefail
           export GITHUB_SHA="$DEPLOY_HEAD_SHA"
@@ -2673,7 +2726,7 @@ jobs:
         id: require-excluded-articolisvizzera-heartbeat
         if: always() && matrix.locale != 'it'
         env:
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           HEARTBEAT_SUCCEEDED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_succeeded || 'false' }}
         run: |
           set -euo pipefail
@@ -2731,7 +2784,7 @@ jobs:
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           TICINO_SHARD_LIVE: ${{ vars.TICINO_SHARD_LIVE }}
           SVIZZERA_SHARD_LIVE: ${{ vars.SVIZZERA_SHARD_LIVE }}
           ZURIGO_SHARD_LIVE: ${{ vars.ZURIGO_SHARD_LIVE }}
@@ -3151,7 +3204,7 @@ jobs:
           # Issue #4881 Fase 5: same exclusion as the IT-leg strip step —
           # see that step's comment for the rationale.
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
         run: |
           set -uo pipefail
           # Bounded-parallel, identical to the IT-leg strip step above — see that
@@ -4293,6 +4346,13 @@ jobs:
           fi
           echo "github-pages artifact present in run ${GITHUB_RUN_ID}"
 
+      - name: Hold protected Pages until native submission fencing is qualified
+        id: pages-generation-fence
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true'
+        run: |
+          echo "::error::Protected Pages held pending exact native submission and cross-writer fence qualification"
+          exit 1
+
       # Reset a stuck Pages `errored` state BEFORE publishing. After bursts of
       # failed/cancelled deployments GitHub Pages can latch into status=errored
       # and then refuse to ACTIVATE even successful deployments → the site
@@ -4300,21 +4360,43 @@ jobs:
       # first lets THIS deploy's deployment activate. Conditional: no-op unless
       # currently errored, so healthy deploys are untouched.
       - name: Reset Pages errored state (only if stuck)
-        if: steps.pages-receipt.outputs.pages_deployed != 'true'
+        id: pages-reset
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || steps.pages-generation-fence.outcome == 'success')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
         run: |
           set -uo pipefail
           R="${GITHUB_REPOSITORY}"
           st=$(gh api "repos/$R/pages" --jq '.status // "?"' 2>/dev/null || echo "?")
           echo "pages status before publish: $st"
           if [ "$st" != "errored" ]; then echo "not errored — no reset needed"; exit 0; fi
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts || exit 1
+          fi
           echo "::warning::Pages stuck 'errored' — resetting so this deploy can activate"
-          gh api -X POST "repos/$R/pages/builds" >/dev/null 2>&1 || true
+          if ! gh api -X POST "repos/$R/pages/builds" >/dev/null 2>&1 &&
+            [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            echo "::error::Protected Pages reset request failed; publication is held"
+            exit 1
+          fi
           sleep 15
           st=$(gh api "repos/$R/pages" --jq '.status // "?"' 2>/dev/null || echo "?")
           echo "after safe reset: $st"
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            if [ "$st" = "errored" ] || [ "$st" = "?" ]; then
+              echo "::error::Protected Pages reset could not confirm recovery; publication is held"
+              exit 1
+            fi
+            exit 0
+          fi
           if [ "$st" = "errored" ]; then
             echo "toggling build_type legacy(gh-pages) -> workflow"
             printf '{"build_type":"legacy","source":{"branch":"gh-pages","path":"/"}}' | gh api -X PUT "repos/$R/pages" --input - >/dev/null 2>&1 || true
@@ -4336,9 +4418,22 @@ jobs:
       # Preserve both action errors and fail after the one retry; the normal
       # publish coordinator can recover after this job releases pages-deploy.
       # This job's environment deployment must never stand in for a Pages ID.
+      - name: Verify protected editorial markers inside Pages slot
+        id: editorial-marker-before-pages
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true' && steps.pages-generation-fence.outcome == 'success' && steps.pages-reset.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+
       - name: Deploy to GitHub Pages
         id: deployment_first
-        if: steps.pages-receipt.outputs.pages_deployed != 'true'
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || (steps.pages-generation-fence.outcome == 'success' && steps.pages-reset.outcome == 'success' && steps.editorial-marker-before-pages.outcome == 'success'))
         uses: actions/deploy-pages@v5
         continue-on-error: true
         with:
@@ -4351,9 +4446,22 @@ jobs:
           echo "::warning::First Pages deploy attempt failed. Retrying once in 30s; see the original action error above."
           sleep 30
 
+      - name: Verify protected editorial markers inside Pages slot (retry)
+        id: editorial-marker-before-pages-retry
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure' && steps.pages-generation-fence.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+
       - name: Deploy to GitHub Pages (retry)
         id: deployment
-        if: steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure'
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || (steps.pages-generation-fence.outcome == 'success' && steps.editorial-marker-before-pages-retry.outcome == 'success'))
         uses: actions/deploy-pages@v5
         continue-on-error: true
         with:
