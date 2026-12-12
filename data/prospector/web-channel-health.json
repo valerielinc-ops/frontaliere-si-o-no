@@ -1,13 +1,5 @@
 [
   {
-    "at": "2026-10-11T10:23:38.969Z",
-    "collection": "CC-MAIN-2026-39",
-    "totalPages": 1196,
-    "pagesRead": 20,
-    "employers": 0,
-    "outage": false
-  },
-  {
     "at": "2026-10-12T11:23:11.116Z",
     "collection": "CC-MAIN-2026-39",
     "totalPages": 1196,
@@ -8481,6 +8473,179 @@
       }
     ],
     "coverageRate": 0.0264,
+    "outage": false
+  },
+  {
+    "at": "2026-12-12T18:41:52.232Z",
+    "collection": "CC-MAIN-2026-47",
+    "totalPages": 5981,
+    "pagesRead": 8,
+    "employers": 19,
+    "outcome": "partial",
+    "errorCode": "malformed_rows",
+    "failedPages": [
+      {
+        "page": 4216,
+        "outcome": "partial",
+        "errorCode": "malformed_rows"
+      },
+      {
+        "page": 4365,
+        "outcome": "unavailable",
+        "errorCode": "http_502"
+      },
+      {
+        "page": 980,
+        "outcome": "unavailable",
+        "errorCode": "http_502"
+      },
+      {
+        "page": 2321,
+        "outcome": "unavailable",
+        "errorCode": "http_400"
+      },
+      {
+        "page": 1853,
+        "outcome": "malformed",
+        "errorCode": "malformed_rows"
+      },
+      {
+        "page": 2002,
+        "outcome": "malformed",
+        "errorCode": "empty_index_page"
+      },
+      {
+        "page": 2151,
+        "outcome": "malformed",
+        "errorCode": "malformed_rows"
+      },
+      {
+        "page": 2449,
+        "outcome": "unavailable",
+        "errorCode": "http_504"
+      },
+      {
+        "page": 2598,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2747,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2896,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3045,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1471,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1620,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1769,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 1918,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2067,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2216,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2365,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2514,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2663,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2812,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 2961,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3110,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3259,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3408,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3557,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3706,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 3855,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4004,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4153,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      },
+      {
+        "page": 4302,
+        "outcome": "unavailable",
+        "errorCode": "http_0"
+      }
+    ],
+    "coverageRate": 0.0278,
     "outage": false
   }
 ]
