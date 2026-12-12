@@ -82,6 +82,17 @@ export function collectActivePreviousJobSlugLeaves(jobs: readonly ActiveJobSlugM
   return slugs;
 }
 
+export function collectActiveCurrentJobSlugLeaves(jobs: readonly ActiveJobSlugMapRow[]): Set<string> {
+  const slugs = new Set<string>();
+  for (const job of jobs) {
+    for (const locale of JOB_CANON_LOCALES) {
+      const slug = localizedActiveJobSlug(job, locale);
+      if (slug) slugs.add(slug);
+    }
+  }
+  return slugs;
+}
+
 export type JobCanonEntryLike = Partial<Record<JobCanonLocale, unknown>> & {
   alias?: Partial<Record<JobCanonLocale, unknown>> | null;
 };
@@ -1048,6 +1059,7 @@ export function planActiveJobCanonAliases(
   entryForSlug: (slug: string) => JobCanonEntryLike | undefined,
   onHeapSample?: () => void,
   admitDestination?: AdmitActiveAliasDestination,
+  admitCrossLocaleDestination?: AdmitActiveAliasDestination,
 ): ActiveJobAliasPlan {
   const targetsByLocaleSlug = new Map<string, Set<string>>();
   const bridgePathKeys = new Set(
@@ -1060,6 +1072,8 @@ export function planActiveJobCanonAliases(
     const key = localeSlugKey(bridge.locale, bridge.slug);
     const targets = targetsByLocaleSlug.get(key) ?? new Set<string>();
     if (admitDestination?.(bridge.locale, bridge.slug, bridge.targetPath) === false) continue;
+    if (bridge.kind === 'crossLocale'
+        && admitCrossLocaleDestination?.(bridge.locale, bridge.slug, bridge.targetPath) === false) continue;
     targets.add(bridge.targetPath);
     targetsByLocaleSlug.set(key, targets);
   }
@@ -1146,6 +1160,7 @@ export function emitActiveJobCanonAliases(
     workerWouldRecover?: (locale: JobCanonLocale, slug: string, path: string) => boolean;
     canWriteCrossLocalePath?: (path: string) => boolean;
     admitPreviousJobAlias?: AdmitPreviousJobAlias;
+    admitCrossLocaleDestination?: AdmitActiveAliasDestination;
     admitDestination?: AdmitActiveAliasDestination;
     admitsEarlyBridge?: JobCanonAliasAdmission;
     emitAlias: (slug: string, locale: JobCanonLocale, targetPath: string) => void;
@@ -1382,7 +1397,8 @@ export function emitActiveJobCanonAliases(
         if (!canWriteCrossLocalePath(bridgePath)) return;
         if (claimedTiBridgeSlugs.get(baseLocale)!.has(foreignSlug)) return;
         const targetPath = buildCanonicalJobDetailPath(baseLocale, job, baseSlug, canton);
-        if (options.admitDestination?.(baseLocale, foreignSlug, targetPath) === false) return;
+        if (options.admitCrossLocaleDestination?.(baseLocale, foreignSlug, targetPath) === false
+            || options.admitDestination?.(baseLocale, foreignSlug, targetPath) === false) return;
         claimedTiBridgeSlugs.get(baseLocale)!.add(foreignSlug);
         recordDestination(baseLocale, foreignSlug, targetPath);
       };
