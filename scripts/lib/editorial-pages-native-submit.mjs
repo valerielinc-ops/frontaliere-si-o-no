@@ -1,6 +1,7 @@
 import { addAbortListener } from 'node:events';
 import { readBoundedResponseBytes } from './bounded-response-body.mjs';
 import { bindEditorialPagesSubmission, claimEditorialPagesSubmission } from './editorial-generation-fence.mjs';
+import { githubApiHeaders } from './githubApiHeaders.mjs';
 import { parseJsonNoDuplicates } from './json-no-duplicates.mjs';
 
 const ENDPOINT = 'https://api.github.com/repos/valerielinc-ops/frontaliere-si-o-no/pages/deployments';
@@ -81,12 +82,7 @@ export async function submitEditorialPagesOnce(binding, actor, artifact, { db, g
   const operationSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
   const deploymentId = await readNativeDeploymentId(send, {
     method: 'POST', redirect: 'error', cache: 'no-store', signal: operationSignal,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + githubToken,
-      'Content-Type': 'application/json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
+    headers: githubApiHeaders(githubToken, { 'Content-Type': 'application/json' }),
     body: JSON.stringify({
       artifact_id: Number(identity.artifactId),
       pages_build_version: identity.publisherSha,

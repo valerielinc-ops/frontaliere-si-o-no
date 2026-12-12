@@ -86,6 +86,9 @@ test('submits the exact artifact once and binds only the explicit response deplo
     .toEqual({ status: 'held-bound', deploymentId, claimId: expect.any(String) });
   expect(send).toHaveBeenCalledExactlyOnceWith(nativePagesEndpoint, expect.objectContaining({
     method: 'POST', redirect: 'error',
+    headers: expect.objectContaining({
+      Authorization: 'Bearer fixture-token', Accept: 'application/vnd.github+json', 'Content-Type': 'application/json',
+    }),
     body: JSON.stringify({ artifact_id: 104, pages_build_version: pagesIntent.publisherSha, oidc_token: 'test.pages.oidc' }),
   }));
   expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-bound', deploymentId });
