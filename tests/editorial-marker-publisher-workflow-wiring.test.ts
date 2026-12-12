@@ -1,0 +1,173 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { parse } from 'yaml';
+
+type Step = { id?: string; name?: string; run?: string; uses?: string; if?: string; env?: Record<string, string> };
+type Job = { needs?: string | string[]; permissions?: Record<string, string>; outputs?: Record<string, string>;
+  environment?: { name: string }; concurrency?: Record<string, unknown>; steps: Step[] };
+const path = new URL('../.github/workflows/deploy-publish.yml', import.meta.url);
+const source = readFileSync(path, 'utf8');
+const { jobs } = parse(source) as { jobs: Record<string, Job> };
+const step = (job: Job, key: string) => {
+  const found = job.steps.find(({ id, name }) => id === key || name === key);
+  if (!found) throw new Error(`Missing workflow step ${key}`);
+  return found;
+};
+const resolver = 'needs.resolve-publish-plan.outputs.editorial_marker_transport';
+const protectedMode = `${resolver} == 'protected-oidc-v1'`;
+const legacy = `${resolver} != 'protected-oidc-v1'`;
+const heartbeat = 'heartbeat-excluded-articolisvizzera-nonit';
+const it = jobs['finalize-it-publish'];
+const nonIt = jobs['publish-nonit-shards'];
+const pages = jobs.deploy;
+
+test('transport mode is selected once by the resolver and the default remains legacy', () => {
+  expect(jobs['resolve-publish-plan'].outputs?.editorial_marker_transport)
+    .toBe("${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}");
+  expect(source.match(/vars\.EDITORIAL_MARKER_TRANSPORT/g)).toHaveLength(1);
+  expect(Object.entries(jobs).filter(([, job]) => job.permissions?.['id-token'] === 'write').map(([id]) => id))
+    .toEqual(['finalize-it-publish', 'publish-nonit-shards', 'deploy']);
+  for (const [job, key] of [[it, 'Heartbeat excluded articolisvizzera IT shard'], [nonIt, heartbeat]] as const) {
+    expect(job.needs).toContain('resolve-publish-plan');
+    const current = step(job, key);
+    expect(current.if).toContain(protectedMode);
+    expect(current.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toContain(protectedMode);
+    expect(current.env?.EDITORIAL_MARKER_TARGETS).toContain(protectedMode + ' && secrets.EDITORIAL_MARKER_TARGETS');
+    expect(current.env?.SOURCE_RUN_ATTEMPT).toContain('needs.resolve-publish-plan.outputs.source_run_attempt');
+    expect(current.env?.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY).toContain(legacy);
+  }
+});
+
+test('non-IT keeps the exact original success output and never reports a held protected read as success', () => {
+  const current = step(nonIt, heartbeat);
+  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-heartbeat');
+  expect(requireStep.env?.ARTICOLISVIZZERA_BUILD_EMIT_SKIP).toContain(protectedMode);
+  expect(requireStep.env?.HEARTBEAT_SUCCEEDED).toContain("outputs.articolisvizzera_heartbeat_succeeded || 'false'");
+  expect(nonIt.steps.indexOf(current)).toBeLessThan(nonIt.steps.indexOf(step(nonIt, 'Recheck durable locale receipt before shard side effects')));
+  const tmp = mkdtempSync(join(tmpdir(), 'publisher-mode-fixture-'));
+  try {
+    const output = join(tmp, 'output');
+    const shell = `function node() { [ "$GITHUB_SHA" = publisher-sha ] || return 99; return "$FIXTURE_CLI_EXIT"; }
+function timeout() { [ "$GITHUB_SHA" = source-sha ] || return 99; }
+${current.run}`;
+    for (const [mode, exitCode, want] of [['legacy', 99, 0], ['protected-oidc-v1', 0, 0], ['protected-oidc-v1', 42, 42]] as const) {
+      writeFileSync(output, '');
+      const result = spawnSync('bash', ['-c', shell], {
+        env: { ...process.env, EDITORIAL_MARKER_TRANSPORT: mode, FIXTURE_CLI_EXIT: String(exitCode),
+          DEPLOY_HEAD_SHA: 'source-sha', GITHUB_SHA: 'publisher-sha', PUBLISHER_ROOT: tmp, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
+        encoding: 'utf8',
+      });
+      expect(result.status).toBe(want);
+      expect(readFileSync(output, 'utf8')).toBe(want ? '' : 'articolisvizzera_heartbeat_succeeded=true\n');
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('only the matching in-slot protected verification can release either Pages attempt', () => {
+  expect(pages.environment?.name).toBe('github-pages');
+  expect(pages.concurrency?.group).toContain('pages-deploy');
+  for (const [verifyId, deployId] of [
+    ['editorial-marker-before-pages', 'deployment_first'], ['editorial-marker-before-pages-retry', 'deployment'],
+  ] as const) {
+    const verify = step(pages, verifyId);
+    const deploy = step(pages, deployId);
+    expect(pages.steps.indexOf(deploy) - pages.steps.indexOf(verify)).toBe(1);
+    expect(verify.if).toContain(protectedMode);
+    expect(verify.if).toContain("steps.pages-receipt.outputs.pages_deployed != 'true'");
+    expect(verify.env?.SOURCE_RUN_ATTEMPT).toContain('needs.resolve-publish-plan.outputs.source_run_attempt');
+    expect(verify.run).toContain('verify-editorial-marker-in-publisher.ts');
+    expect(deploy.if).toContain(legacy);
+    expect(deploy.if).toContain(`steps.${verifyId}.outcome == 'success'`);
+    expect(deploy.uses).toBe('actions/deploy-pages@v5');
+  }
+  expect(pages.steps.indexOf(step(pages, 'Wait for previous Pages deployment to finish')))
+    .toBeLessThan(pages.steps.indexOf(step(pages, 'editorial-marker-before-pages-retry')));
+  expect(step(pages, 'Require successful GitHub Pages deployment').if).toContain("steps.deployment.outcome != 'success'");
+});
+
+test('proof failure cannot reach protected Pages reset writes and healthy preflight is read-only', () => {
+  const reset = step(pages, 'pages-reset');
+  expect(reset.name).toBe('Reset Pages errored state (only if stuck)');
+  expect(step(pages, 'editorial-marker-before-pages').if).toContain("steps.pages-reset.outcome == 'success'");
+  expect(step(pages, 'deployment_first').if).toContain(`${legacy} || (steps.pages-generation-fence.outcome == 'success' && steps.pages-reset.outcome == 'success'`);
+  expect(step(pages, 'deployment').if).toContain("steps.deployment_first.outcome == 'failure'");
+  expect(reset.env?.EDITORIAL_MARKER_TRANSPORT).toContain(resolver);
+  const verify = step(pages, 'editorial-marker-before-pages');
+  for (const key of ['SOURCE_RUN_ID', 'SOURCE_RUN_ATTEMPT', 'SOURCE_SHA', 'DEPLOY_BUILD_ID'] as const) {
+    expect(reset.env?.[key]).toBe(verify.env?.[key]);
+  }
+  expect(pages.steps.indexOf(reset)).toBeLessThan(pages.steps.indexOf(verify));
+  const stub = [
+    'verify_count=0',
+    'gh() {',
+    '  if [ "${2:-}" = -X ]; then',
+    '    echo "mutation $3" >> "$FIXTURE_EVENTS";',
+    '    [ "$3" != POST ] || [ "$FIXTURE_FAIL_POST" != 1 ]; return;',
+    '  fi',
+    '  if grep -q "mutation POST" "$FIXTURE_EVENTS"; then echo "$FIXTURE_AFTER_POST"; else echo "$FIXTURE_PAGES_STATUS"; fi',
+    '}',
+    'node() {',
+    '  verify_count=$((verify_count + 1)); echo "verification $verify_count" >> "$FIXTURE_EVENTS";',
+    '  [ "$verify_count" != "$FIXTURE_FAIL_PROOF" ];',
+    '}',
+    'sleep() { :; }',
+  ].join('\n');
+  const tmp = mkdtempSync(join(tmpdir(), 'publisher-pages-reset-'));
+  const events = join(tmp, 'events');
+  try {
+    for (const [mode, status, afterPost, failProof, failPost, expected, exitCode] of [
+      ['protected-oidc-v1', 'errored', 'built', 1, 0, ['verification 1'], 1],
+      ['protected-oidc-v1', 'errored', 'errored', 0, 0, ['verification 1', 'mutation POST'], 1],
+      ['protected-oidc-v1', 'errored', '?', 0, 0, ['verification 1', 'mutation POST'], 1],
+      ['protected-oidc-v1', 'errored', 'built', 0, 1, ['verification 1', 'mutation POST'], 1],
+      ['protected-oidc-v1', 'errored', 'built', 0, 0, ['verification 1', 'mutation POST'], 0],
+      ['protected-oidc-v1', 'built', 'built', 1, 0, [], 0],
+      ['legacy', 'errored', 'errored', 1, 0, ['mutation POST', 'mutation PUT', 'mutation PUT'], 0],
+    ] as const) {
+      writeFileSync(events, '');
+      const result = spawnSync('bash', ['-c', `${stub}\n${reset.run}`], {
+        env: { ...process.env, GITHUB_REPOSITORY: 'test-org/test-repo', EDITORIAL_MARKER_TRANSPORT: mode,
+          FIXTURE_PAGES_STATUS: status, FIXTURE_AFTER_POST: afterPost, FIXTURE_FAIL_PROOF: String(failProof),
+          FIXTURE_FAIL_POST: String(failPost), FIXTURE_EVENTS: events },
+        encoding: 'utf8',
+      });
+      expect(result.status).toBe(exitCode);
+      expect(readFileSync(events, 'utf8').trim().split('\n').filter(Boolean)).toEqual(expected);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+
+test('protected mode holds before every Pages effect until CDN callers participate in the shared fence', () => {
+  const fence = step(pages, 'pages-generation-fence');
+  expect(fence.if).toContain(protectedMode);
+  expect(fence.run).toContain('exit 1');
+  for (const key of ['pages-reset', 'deployment_first', 'deployment']) {
+    const effect = step(pages, key);
+    expect(pages.steps.indexOf(fence)).toBeLessThan(pages.steps.indexOf(effect));
+    expect(effect.if).toContain(legacy);
+    expect(effect.if).toContain("steps.pages-generation-fence.outcome == 'success'");
+  }
+});
+
+
+test('all protected CDN prep calls use one fenced entry point and retain the legacy command', () => {
+  const early = jobs['publish-it-cdn'];
+  for (const [job, id, mode] of [[early, 'cdn-push-early', 'early'], [early, 'cdn-push-early-retry', 'early'],
+    [it, 'deploy-prep-it', 'it-finalizer']] as const) {
+    const prepare = step(job, id);
+    expect(prepare.env?.EDITORIAL_MARKER_TRANSPORT).toContain(resolver);
+    expect(prepare.env?.EXPECTED_SOURCE_RUN_ID).toContain('inputs.source_run_id');
+    expect(prepare.env?.EXPECTED_SOURCE_RUN_ATTEMPT).toContain('needs.resolve-publish-plan.outputs.source_run_attempt');
+    expect(prepare.env?.EXPECTED_SOURCE_SHA).toContain('inputs.source_sha');
+    expect(prepare.run).toContain(`node scripts/ci/fenced-editorial-cdn-prep.mjs ${mode}`);
+    expect(prepare.run).toContain('else\n  bash scripts/lib/deploy-it-pages-prep.sh\nfi');
+  }
+});
