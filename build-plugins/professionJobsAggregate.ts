@@ -41,6 +41,7 @@ import { jobMatchesCity, type CityHubKey } from './cityJobsHub';
 import { PROFESSION_CITY_DEFS } from './professionCityData';
 import { SECTION_LEGACY_TI_ROOT } from './shared/cantonSection';
 import { ARCHITECT_TECH_QUALIFIER_RE } from './shared/architectTechQualifier';
+import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -213,14 +214,7 @@ const PROFESSION_MATCHERS: Record<ProfessionId, ProfessionMatcher> = {
   muratore: {
     title: /\b(murator|maurer|mason|maçon|macon|carpentier|carpentiere|bauarbeiter|construction worker|capomastr|casserator)/i,
   },
-  cuoco: {
-    // Split boundary: `cook` and `koch` MUST stay whole-word — without the
-    // trailing `\b`, `cook` matches "Cookie consent manager" and `koch`
-    // matches "Kochfunktion". The Italian/French stems must NOT have it.
-    title: /\b(?:(cuoc|pizzaiol|capo cuoc|cuisinier|küchenchef)|(koch|cook|chef de partie|chef de cuisine|sous chef)\b)/i,
-    // "Chef de rang" / "Chef de Réception" are hospitality service titles, not kitchen.
-    exclude: /\b(chef de rang|chef de réception|chef d'équipe|chef de service|chef sommelier)\b/i,
-  },
+  cuoco: { title: CULINARY_ROLE_TITLE },
   cameriere: {
     // Stem-only alternation — see operaio. The `impiegat/collaborat …
     // ristorazione` alternative catches the official Swiss job-title forms

@@ -1,3 +1,4 @@
+import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
@@ -1210,7 +1211,7 @@ export const ROLE_COMBO_MATCHERS: ReadonlyArray<{
   { key: 'medico', match: /\b(medic[oai]|\w*[aä]rzt(?:in|e)?|doctor|médecin|assistente di studio medico|medical)\b/i, labels: { it: 'Medico', en: 'Doctor', de: 'Arzt', fr: 'Médecin' } },
   { key: 'infermiere', match: /\b(infermier[eia]|nurse|krankenpfleger(?:in)?|krankenpflege|pflegefach\w*|infirmi[eè]r\w*|pflege)\b/i, labels: { it: 'Infermiere', en: 'Nurse', de: 'Krankenpfleger', fr: 'Infirmier' } },
   { key: 'autista', match: /\b(autist[aei]|driver|fahrer|\w*fahrer(?:in)?|chauffeur\w*|conducent[ei]|camionist[ai])\b/i, labels: { it: 'Autista', en: 'Driver', de: 'Fahrer', fr: 'Chauffeur' } },
-  { key: 'cuoco', match: /\b(cuoc(?:[oa]|h[ie])|chef|koch|köch\w*|cuisinier|aiuto cuoco|pizzaiol[oi])\b/i, labels: { it: 'Cuoco', en: 'Chef', de: 'Koch', fr: 'Cuisinier' } },
+  { key: 'cuoco', match: CULINARY_ROLE_TITLE, labels: { it: 'Cuoco', en: 'Chef', de: 'Koch', fr: 'Cuisinier' } },
   { key: 'piastrellista', match: /\b(piastrellist[ai]|tiler|plattenleger(?:in)?|carreleur|murator[ei]|mason)\b/i, labels: { it: 'Piastrellista', en: 'Tiler', de: 'Plattenleger', fr: 'Carreleur' } },
   { key: 'elettricista', match: /\b(elettricist[ai]|electrician|elektriker(?:in)?|électricien|elektroinstallateur(?:in)?)\b/i, labels: { it: 'Elettricista', en: 'Electrician', de: 'Elektriker', fr: 'Électricien' } },
   { key: 'vendita', match: /\b(vendit[oa]r[ei]|addett[oa] (alle )?vendite?|sales|verk[aä]ufer(?:in)?|vendeur|vendeuse|shop assistant|commess[oaei])\b/i, labels: { it: 'Vendita', en: 'Sales', de: 'Verkauf', fr: 'Vente' } },

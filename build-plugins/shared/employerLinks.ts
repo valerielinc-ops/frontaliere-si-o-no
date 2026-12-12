@@ -17,6 +17,7 @@
  */
 
 import fs from 'node:fs';
+import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './companyProfileSlug.mjs';
 import np from 'node:path';
 import { readAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 
@@ -124,4 +125,14 @@ export function loadKnownEmployerProfileSlugs(rootDir: string): Set<string> {
     }
   } catch { /* ignore */ }
   return slugs;
+}
+
+/** Return a locale-specific employer profile only when the profile is known. */
+export function employerProfileHref(
+  name: string,
+  locale: 'it' | 'en' | 'de' | 'fr',
+  knownSlugs?: ReadonlySet<string>,
+): string | undefined {
+  const slug = canonicalCompanyProfileSlug(name);
+  return knownSlugs?.has(slug) ? buildEmployerProfilePath(locale, slug) : undefined;
 }

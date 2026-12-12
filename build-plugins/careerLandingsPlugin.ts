@@ -36,6 +36,7 @@
  * (`npm run build:ci`) always exercises this plugin — exit 0 required.
  */
 
+import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import {
   CAREER_LANDING_TOPICS,
@@ -301,6 +302,7 @@ function renderEmployerGrid(
   snapshot: CareerJobsSnapshot,
   templateB: CareerTemplateBCopy,
   locale: CareerLocale,
+  profileSlugs?: ReadonlySet<string>,
 ): string {
   const employers = snapshot.topEmployers;
   if (employers.length === 0) return '';
@@ -312,9 +314,7 @@ function renderEmployerGrid(
       name: e.name,
       openings: e.count ?? undefined,
     } satisfies EmployerCardEmployer,
-    // Crawlable job-board root, never a robots-disallowed `?q=` URL
-    // (rel="nofollow" banned on internal links — see no-internal-nofollow test).
-    href: buildCareerJobBoardUrl(locale),
+    href: employerProfileHref(e.name, locale, profileSlugs) ?? buildCareerJobBoardUrl(locale),
   }));
 
   const listHtml = renderEmployerCardListHtml(items, {
@@ -539,6 +539,7 @@ function renderPage(opts: {
   dateStamp: string;
   distDir?: string;
   snapshot: CareerJobsSnapshot;
+  profileSlugs?: ReadonlySet<string>;
   agencyCount: number;
   concorsiCount: number;
   /**
@@ -658,7 +659,7 @@ function renderPage(opts: {
     : '';
 
   const employerHtml = templateB.showEmployerGrid
-    ? renderEmployerGrid(snapshot, templateB, locale)
+    ? renderEmployerGrid(snapshot, templateB, locale, opts.profileSlugs)
     : templateB.employerGridReplacement
       ? renderEmployerGridReplacement(templateB.employerGridReplacement)
       : '';
@@ -803,6 +804,7 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
 
       // Aggregate live signal once per build (module-level cached).
       const snapshots = aggregateCareerLandings(rootDir);
+      const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
       const agencyCount = snapshots['agenzie-lavoro-lugano'].liveCount;
       const concorsiCount = snapshots['concorsi-pubblici-lugano'].liveCount;
 
@@ -835,6 +837,7 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
                 dateStamp,
                 distDir,
                 snapshot: snapshots[id],
+                profileSlugs,
                 agencyCount,
                 concorsiCount,
               }).wordCount >= MIN_INDEXABLE_WORDS,
@@ -862,6 +865,7 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
             dateStamp,
             distDir,
             snapshot: snapshots[id],
+            profileSlugs,
             agencyCount,
             concorsiCount,
             eligibleLocales,

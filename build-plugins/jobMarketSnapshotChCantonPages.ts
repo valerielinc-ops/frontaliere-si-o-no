@@ -28,6 +28,7 @@
  *     existing closeBundle BEFORE this helper is called.
  */
 
+import { HOSPITALITY_CHEF_TITLE } from '../scripts/lib/culinary-role.mjs';
 import fs from 'node:fs';
 import np from 'node:path';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
@@ -285,7 +286,7 @@ function deriveSector(job: JobLike): string {
   if (/(retail|negozio|shop|laden|magasin|cassier|cashier)/.test(haystack)) return 'retail';
   if (/(meccanic|mechanic|mechaniker|m[eé]canic)/.test(haystack)) return 'meccanica';
   if (/(ediliz|construct|bau\b|constructi|bâtim|batim)/.test(haystack)) return 'edilizia';
-  if (/(ristoraz|restaur|gastro|chef|cuoc|koch|cuisin)/.test(haystack)) return 'ristorazione';
+  if (HOSPITALITY_CHEF_TITLE.test(haystack) || /(ristoraz|restaur|gastro|cuoc|koch|cuisin)/.test(haystack)) return 'ristorazione';
   if (/(logist|transport|spedizion|fahrer|driver|chauff)/.test(haystack)) return 'logistica';
   if (/(ingegn|engineer|ingenieur|ing[eé]nieur)/.test(haystack)) return 'ingegneria';
   return 'altro';

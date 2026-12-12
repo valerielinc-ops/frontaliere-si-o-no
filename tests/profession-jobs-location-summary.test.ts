@@ -117,6 +117,7 @@ describe('riepilogo annunci per località', () => {
     mkdirSync(join(root, 'dist'), { recursive: true });
     writeFileSync(join(root, 'data', 'jobs.json'), JSON.stringify(jobs));
     writeFileSync(join(root, 'data', 'expired-jobs.json'), '[]');
+    writeFileSync(join(root, 'data', 'employer-profiles.json'), JSON.stringify({ profiles: [{ slug: 'clinica-1' }] }));
 
     try {
       _resetProfessionJobsAggregateCache();
@@ -132,6 +133,8 @@ describe('riepilogo annunci per località', () => {
         const html = readFileSync(path, 'utf-8');
         expect(html).toMatch(/data-profession-location-summary(?:="1"|=1)/u);
         expect(html).toContain(expectedSentence[locale]);
+        expect(html).toContain(`${locale === 'it' ? '' : '/' + locale}/aziende/clinica-1/`);
+        expect(html).not.toContain('/aziende/clinica-2/');
       }
     } finally {
       _resetProfessionJobsAggregateCache();
