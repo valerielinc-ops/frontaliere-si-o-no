@@ -409,7 +409,7 @@ const App: React.FC = () => {
  guidaSubTab, vitaSubTab, pharmacyPath, statsSubTab,
  blogArticle, blogSection, swissArticle, cantonArticle, cantonTopic, blogPage, seoLanding, glossaryTerm, borderCrossing,
  jobSlug, author, taxReturnCountry, showApiStatus, notFoundPath,
- jobBoardFilterParams, staticOverlay, articleStaticFallbackKey,
+ jobBoardFilterParams, staticOverlay, articleStaticFallbackKey, consumeStaticArticleListClick,
  setActiveTab, setCalcolatoreSubTab, setConfrontiSubTab, setFiscoSubTab,
  setGuidaSubTab, setVitaSubTab, setStatsSubTab,
  setBlogArticle, setBlogSection, setSwissArticle, setCantonArticle, setCantonTopic, setBlogPage, setSeoLanding, setGlossaryTerm, setBorderCrossing,
@@ -3271,6 +3271,7 @@ const App: React.FC = () => {
  deferUntilCantonTopicReady={cantonTopicDeferUntilReady}
   articleReadyKey={articleStaticFallbackKey ?? undefined}
   onArticleReady={markStaticArticleReady}
+  consumeStaticArticleListClick={consumeStaticArticleListClick}
   deferUntilArticleReady={articleStaticFallback}
  selectedArticle={blogSection === 'svizzera' ? swissArticle : blogSection.startsWith('canton-') ? cantonArticle : blogArticle}
  page={blogPage ?? undefined}

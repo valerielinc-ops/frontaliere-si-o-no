@@ -57,6 +57,12 @@ for section in "${live_sections[@]}"; do
 done
 
 root_members=(public/images data/dist-size-history.jsonl)
+vacancy_scope="${RUNNER_TEMP:-}/job-canon-vacancy-source.json"
+if [ -n "${RUNNER_TEMP:-}" ] && [ -f "$vacancy_scope" ]; then
+  mkdir -p "$repo_root/.cache"
+  cp "$vacancy_scope" "$repo_root/.cache/job-canon-vacancy-source.json"
+  root_members+=(.cache/job-canon-vacancy-source.json)
+fi
 # url-first-seen is sharded (data/url-first-seen/<h>.json, see
 # scripts/lib/url-first-seen-store.mjs). The publisher's writer reads the
 # directory AND the legacy single file and folds both into the shards, so ship

@@ -582,6 +582,7 @@ jobs:
       job_canon_source_run_id: ${{ steps.cdn-ready.outputs.job_canon_source_run_id }}
       job_canon_source_sha: ${{ steps.cdn-ready.outputs.job_canon_source_sha }}
       job_canon_build_id: ${{ steps.cdn-ready.outputs.job_canon_build_id }}
+      vacancy_plan_sha256: ${{ (steps.upload-vacancy-plan.outcome == 'success' || steps.upload-vacancy-plan-retry.outcome == 'success') && steps.vacancy-plan.outputs.vacancy_plan_sha256 || '' }}
     steps:
       - name: Checkout IT publisher sources
         uses: actions/checkout@v7
@@ -1008,6 +1009,39 @@ jobs:
           echo "job_canon_source_run_id=$EXPECTED_SOURCE_RUN_ID" >> "$GITHUB_OUTPUT"
           echo "job_canon_source_sha=$EXPECTED_SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "job_canon_build_id=$actual" >> "$GITHUB_OUTPUT"
+      - name: Prepare exact vacancy evidence plan from admitted source release
+        id: vacancy-plan
+        if: steps.cdn-ready.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+        run: node scripts/ci/prepare-job-canon-vacancy-plan.mjs
+      - name: Upload exact vacancy evidence plan for this publisher attempt
+        id: upload-vacancy-plan
+        if: steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan/*.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy evidence plan for this publisher attempt
+        id: upload-vacancy-plan-retry
+        if: (steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != '') && steps.upload-vacancy-plan.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan/*.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       # With an R2 target the finalizer's deploy prep diffs against the R2 OG
       # manifest this job leaves in `.cache/`. The per-run cache is best-effort
       # and unreachable from a NEW publisher run, so the manifest is also
@@ -1224,11 +1258,24 @@ jobs:
           CDN_BUILD_ID: ${{ needs.publish-it-cdn.outputs.cdn_build_id || (needs.resolve-publish-receipts.outputs.it_cdn_published == 'true' && needs.resolve-publish-plan.outputs.build_id || '') }}
           EXPECTED_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
         run: test -n "$CDN_BUILD_ID" && test "$CDN_BUILD_ID" = "$EXPECTED_BUILD_ID"
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
       - name: Push and package IT section group
         id: push-section-group
         if: steps.cdn-gate.outcome == 'success'
         continue-on-error: true
         env:
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION: ${{ steps.vacancy-plan.outcome == 'success' && format('{0}/job-canon-vacancy-plan/admission.json', runner.temp) || '' }}
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           SHARD_TICINO_IT_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_IT_DEPLOY_KEY }}
           SHARD_SVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_SVIZZERA_IT_DEPLOY_KEY }}
           SHARD_ZURIGO_IT_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_IT_DEPLOY_KEY }}
@@ -1275,6 +1322,58 @@ jobs:
         run: |
           trap 'echo "wall_seconds=$SECONDS" >> "$GITHUB_OUTPUT"' EXIT
           bash scripts/ci/push-it-shard-group.sh "$GROUP_ID"
+      - name: Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-it
+        if: steps.vacancy-plan.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Retry Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-it-retry
+        if: (steps.vacancy-plan.outcome == 'success') && steps.upload-vacancy-witness-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Record exact vacancy artifact identity from native upload output
+        id: vacancy-upload-output
+        if: (steps.upload-vacancy-witness-it.outcome == 'success' || steps.upload-vacancy-witness-it-retry.outcome == 'success') && (steps.upload-vacancy-witness-it-retry.outputs.artifact-id != '' || steps.upload-vacancy-witness-it.outputs.artifact-id != '')
+        continue-on-error: true
+        env:
+          VACANCY_WITNESS_OUTPUT: ${{ toJSON(steps.upload-vacancy-witness-it-retry.outcome == 'success' && steps.upload-vacancy-witness-it-retry.outputs || steps.upload-vacancy-witness-it.outputs) }}
+          VACANCY_WITNESS_LABEL: it-${{ matrix.group }}
+        run: node scripts/ci/record-job-canon-vacancy-upload.mjs
+      - name: Upload exact vacancy native upload identity
+        id: upload-vacancy-output-it
+        if: steps.vacancy-upload-output.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy native upload identity
+        id: upload-vacancy-output-it-retry
+        if: (steps.vacancy-upload-output.outcome == 'success') && steps.upload-vacancy-output-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Upload IT section group results and ok-markers
         id: upload-group-results
         if: always()
@@ -2465,6 +2564,14 @@ jobs:
       # Push uses the deploy key, with the Remote-Config PAT as a safety-net
       # when a key is missing; strip still gates on <SECTION>_SHARD_LIVE + the
       # push ok-marker.
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
       - name: Push section shards (non-IT → frontaliere-<section>-<loc>)
         id: push-section-shards-nonit
         # Same #2569 ordering gate as "Push locale shard": each section shard
@@ -2474,6 +2581,12 @@ jobs:
         if: matrix.locale != 'it' && env.DURABLE_LOCALE_PUBLISHED != 'true' && steps.cdn-gate.outcome == 'success'
         continue-on-error: true
         env:
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION: ${{ steps.vacancy-plan.outcome == 'success' && format('{0}/job-canon-vacancy-plan/admission.json', runner.temp) || '' }}
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           SHARD_TICINO_IT_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_IT_DEPLOY_KEY }}
           SHARD_TICINO_EN_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_EN_DEPLOY_KEY }}
           SHARD_TICINO_DE_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_DE_DEPLOY_KEY }}
@@ -2916,6 +3029,13 @@ jobs:
               --page-manifest "$RUNNER_TEMP/locale-sitemap-manifest-$loc.json" \
               --evidence-manifest "$PUBLISHER_DIST/assets/expired-archive-evidence-$loc.json" \
               --out "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json"
+            if [ -s "$RUNNER_TEMP/job-canon-vacancy-shard-custody/$section-$loc.json" ]; then
+              if ! node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-pack.mjs" \
+                  "$section" "$loc" "$RUNNER_TEMP/$section-dist-$loc.tar" \
+                  "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json"; then
+                echo "::notice::$section-$loc exact vacancy pack evidence held"
+              fi
+            fi
             rm -rf "$src"
           }
           # Degrade to the plain list rather than pack nothing — see the IT
@@ -2926,6 +3046,58 @@ jobs:
           }
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 pack_section "${ordered_sections[@]}" || true
+      - name: Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-nonit
+        if: steps.vacancy-plan.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Retry Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-nonit-retry
+        if: (steps.vacancy-plan.outcome == 'success') && steps.upload-vacancy-witness-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Record exact vacancy artifact identity from native upload output
+        id: vacancy-upload-output
+        if: (steps.upload-vacancy-witness-nonit.outcome == 'success' || steps.upload-vacancy-witness-nonit-retry.outcome == 'success') && (steps.upload-vacancy-witness-nonit-retry.outputs.artifact-id != '' || steps.upload-vacancy-witness-nonit.outputs.artifact-id != '')
+        continue-on-error: true
+        env:
+          VACANCY_WITNESS_OUTPUT: ${{ toJSON(steps.upload-vacancy-witness-nonit-retry.outcome == 'success' && steps.upload-vacancy-witness-nonit-retry.outputs || steps.upload-vacancy-witness-nonit.outputs) }}
+          VACANCY_WITNESS_LABEL: ${{ matrix.locale }}
+        run: node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-upload.mjs"
+      - name: Upload exact vacancy native upload identity
+        id: upload-vacancy-output-nonit
+        if: steps.vacancy-upload-output.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy native upload identity
+        id: upload-vacancy-output-nonit-retry
+        if: (steps.vacancy-upload-output.outcome == 'success') && steps.upload-vacancy-output-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Upload shard batch 1 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-1
@@ -4679,7 +4851,7 @@ jobs:
   # not hold this publisher run open.
   # ───────────────────────────────────────────────────────────────────────
   publish:
-    needs: [resolve-publish-plan, resolve-nonit-publish, deploy, validate-dist, validate-live]
+    needs: [resolve-publish-plan, resolve-nonit-publish, deploy, validate-dist, validate-live, publish-it-cdn]
     if: >-
       ${{ always() && !cancelled() &&
           needs.resolve-publish-plan.outputs.allowed == 'true' &&
@@ -4711,6 +4883,9 @@ jobs:
     with:
       deploy_run_id: ${{ inputs.source_run_id }}
       publisher_artifact_run_id: ${{ github.run_id }}
+      vacancy_plan_sha256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 || '' }}
+      vacancy_build_id: ${{ needs.resolve-publish-plan.outputs.build_id }}
+      vacancy_source_run_attempt: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
       deploy_event_name: ${{ inputs.source_event_name }}
       deploy_ref: ${{ inputs.source_sha }}
       source_branch: ${{ inputs.source_branch }}
