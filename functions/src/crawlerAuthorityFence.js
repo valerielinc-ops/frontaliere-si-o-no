@@ -28,6 +28,7 @@ function requireThat(valid, reason) {
 }
 
 export function createSharedCrawlerFence({ db, stationPublicKey, source, verifyProviderTerminal, now = Date.now }) {
+  requireThat(typeof verifyProviderTerminal === 'function', 'crawler terminal verifier is required');
   const { siteCodeCommit, corpusCodeCommit } = source;
   const pins = { siteCodeCommit, corpusCodeCommit };
   const doc = (id) => db.collection(CLAIM_COLLECTION).doc(id);
@@ -136,7 +137,7 @@ export function createSharedCrawlerFence({ db, stationPublicKey, source, verifyP
       const ref = doc(claimKey);
       const snapshot = (await ref.get()).data();
       requireThat(snapshot?.status === 'crawler-fence-pending'
-        && await verifyProviderTerminal({ claimKey, snapshot, receipt }), 'provider terminal proof missing');
+        && await verifyProviderTerminal({ claimKey, snapshot, receipt }) === true, 'provider terminal proof missing');
       await db.runTransaction(async (tx) => {
         const current = checkControl((await tx.get(control)).data());
         const claim = (await tx.get(ref)).data();

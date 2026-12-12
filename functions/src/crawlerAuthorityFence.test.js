@@ -59,17 +59,18 @@ function setup(t, provision = true) {
     },
   };
   const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const terminalVerifier = ({ claimKey, snapshot, receipt }) => claimKey === key
+    && receipt?.id === 'fixture-terminal-record' && receipt.epoch === snapshot.epoch
+    && receipt.authority === snapshot.authority;
   const fence = createSharedCrawlerFence({
     db, stationPublicKey: publicKey, source, now: () => Date.parse(slot) + 1,
-    verifyProviderTerminal: ({ claimKey, snapshot, receipt }) => claimKey === key
-      && receipt?.id === 'fixture-terminal-record' && receipt.epoch === snapshot.epoch
-      && receipt.authority === snapshot.authority,
+    verifyProviderTerminal: terminalVerifier,
   });
   function station(epoch) {
     const offer = slotMessage({ authority: 'mac', epoch, scheduledAt: slot, expiresAtMs: deadline, ...source });
     return [offer, sign(null, Buffer.from(JSON.stringify(offer)), privateKey)];
   }
-  return { fence, station, insert, get, db };
+  return { fence, station, insert, get, db, terminalVerifier };
 }
 
 test('native cloud POST acknowledgement is not drain and terminal proof releases only its unique claim', async (t) => {
@@ -106,6 +107,7 @@ test('cutover and competing claims use one transaction order, rollback refuses u
 });
 
 test('unknown initial boundary, preexisting claim and forged station signature all fail closed', async (t) => {
+  assert.throws(() => createSharedCrawlerFence({ source }), /terminal verifier is required/);
   const { fence: missing } = setup(t, false);
   await assert.rejects(missing.cloudTransport(deadline).claimStore.acquire(key), /unprovisioned/);
   const { fence, station, insert } = setup(t);
@@ -177,8 +179,18 @@ test('exact original Cloud dispatcher uses the shared fence and emits one allowl
     mode: 'shared-fence',
     configuration: { ...source, windowMs: 120_000 },
     getDb: () => shared.db,
+    verifyProviderTerminal: shared.terminalVerifier,
     post: async () => { throw new Error('inactive Cloud route reached provider'); },
   };
+  for (const missing of [undefined, {}]) {
+    await assert.rejects(dispatchScheduledOrchestrator({
+      ...sharedInputs,
+      getDb: () => assert.fail('missing verifier reached Firestore'),
+      verifyProviderTerminal: missing,
+      dispatch: () => assert.fail('missing verifier reached the dispatcher'),
+    }), /requires a provider terminal verifier/);
+  }
+  assert.equal(shared.get(key).exists, false);
   assert.equal((await dispatchScheduledOrchestrator(legacyInputs)).reason, 'in_flight');
   const mac = await shared.fence.switchAuthority({ authority: 'cloud', epoch: 1 }, 'mac');
   assert.equal((await dispatchScheduledOrchestrator(sharedInputs)).reason, 'in_flight');
@@ -191,6 +203,7 @@ test('exact original Cloud dispatcher uses the shared fence and emits one allowl
   assert.equal((await dispatchScheduledOrchestrator({
     ...sharedInputs,
     getDb: () => cloudOnly.db,
+    verifyProviderTerminal: cloudOnly.terminalVerifier,
     dispatch: (options) => dispatchOrchestrator({
       ...options,
       getRepoConfigImpl: async () => ({ owner: 'valerielinc-ops', repo: 'frontaliere-si-o-no', pat: 'fixture' }),
@@ -198,4 +211,7 @@ test('exact original Cloud dispatcher uses the shared fence and emits one allowl
     post: async () => { fencedPosts += 1; return { ok: true, status: 204 }; },
   })).dispatched, true);
   assert.equal(fencedPosts, 1);
+  await cloudOnly.fence.finishFromProvider(key, { id: 'fixture-terminal-record', authority: 'cloud', epoch: 1 });
+  assert.equal(cloudOnly.get(controlPath).data().activeClaim, null);
+  assert.equal(cloudOnly.get(key).data().terminalVerified, true);
 });

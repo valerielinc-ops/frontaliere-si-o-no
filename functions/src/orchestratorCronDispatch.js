@@ -91,7 +91,7 @@ const cloudEndpoint = 'https://api.github.com/repos/valerielinc-ops/frontaliere-
 
 /** The scheduled entrypoint keeps the legacy lane until the shared fence is explicitly provisioned. */
 export async function dispatchScheduledOrchestrator({
-  scheduledAt, mode, configuration, getDb,
+  scheduledAt, mode, configuration, getDb, verifyProviderTerminal: terminalVerifier,
   createClaims = createFirestoreClaimStore, dispatch = dispatchOrchestrator, post = fetch, now = Date.now,
 }) {
   if (mode === undefined || mode === '' || mode === 'legacy') {
@@ -107,7 +107,10 @@ export async function dispatchScheduledOrchestrator({
       || typeof siteCodeCommit !== 'string' || !/^[a-f0-9]{40}$/.test(siteCodeCommit)) {
     throw new Error('Invalid crawler fence configuration');
   }
+  if (typeof terminalVerifier !== 'function') throw new Error('Shared crawler fence requires a provider terminal verifier');
   const expiry = +normalizeOrchestratorSlot(scheduledAt) + windowMs;
-  const fence = createSharedCrawlerFence({ db: getDb(), source: { corpusCodeCommit, siteCodeCommit }, now });
+  const fence = createSharedCrawlerFence({
+    db: getDb(), source: { corpusCodeCommit, siteCodeCommit }, verifyProviderTerminal: terminalVerifier, now,
+  });
   return dispatch({ scheduledAt, now, ...fence.cloudTransport(expiry, post, cloudEndpoint) });
 }
