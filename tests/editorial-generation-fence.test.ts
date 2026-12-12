@@ -4,7 +4,9 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { reserveEditorialPagesIntent, withEditorialGenerationFence } from '../scripts/lib/editorial-generation-fence.mjs';
+import {
+  bindEditorialPagesSubmission, readEditorialPagesSubmission, reserveEditorialPagesIntent, withEditorialGenerationFence,
+} from '../scripts/lib/editorial-generation-fence.mjs';
 
 type Lease = { owner: string; leaseId: string; scope: string; expiresAtMs: number };
 
@@ -45,6 +47,29 @@ const pagesIntent = {
   publisherRunId: '103', publisherRunAttempt: '2', publisherSha: 'c'.repeat(40),
   artifactId: '104', artifactDigest: 'd'.repeat(64), buildId: oldMarker.buildId,
 };
+
+test('binds one native Pages ID to the exact intent and keeps writers fenced', async () => {
+  const env = emulatorModel();
+  const deploymentId = '48c839a32a2bb178706458538b1e86e7';
+  await expect(readEditorialPagesSubmission(pagesIntent, env)).rejects.toThrow(/No matching/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).rejects.toThrow(/No matching/);
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
+  expect(() => bindEditorialPagesSubmission(pagesIntent, 'other/path', env)).toThrow(/Invalid native/);
+  const sibling = { ...pagesIntent, publisherRunAttempt: '3' };
+  await expect(bindEditorialPagesSubmission(sibling, deploymentId, env)).rejects.toThrow(/No matching/);
+  const bound = { status: 'held-bound', deploymentId };
+  expect(await bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).toEqual(bound);
+  expect(await bindEditorialPagesSubmission(pagesIntent, deploymentId, env)).toEqual(bound);
+  await expect(bindEditorialPagesSubmission(pagesIntent, 'different', env)).rejects.toThrow(/different native/);
+  await expect(readEditorialPagesSubmission(sibling, env)).rejects.toThrow(/No matching/);
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual(bound);
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).resolves.toEqual({ status: 'held-existing-intent' });
+});
 
 test('reservation requires exact artifact identity and the current CDN generation', async () => {
   const env = emulatorModel();
