@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:01:21.143Z",
+  "generatedAt": "2026-12-12T23:50:58.126Z",
   "totalEvents": 20457,
   "events": [
     {
@@ -802056,7 +802056,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/",
       "imageCopyrightNotice": "© Susanne Jutzeler, suju-foto",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/",
+      "description": "Il campo sportivo a Kreuzlingen combina attività di diverse discipline e giochi con esercitazioni dedicate alla tecnica del calcio. I partecipanti vengono suddivisi in gruppi adatti alla loro età, tenendo conto anche delle loro preferenze.",
+      "descriptionByLocale": {
+        "it": "Il campo sportivo a Kreuzlingen combina attività di diverse discipline e giochi con esercitazioni dedicate alla tecnica del calcio. I partecipanti vengono suddivisi in gruppi adatti alla loro età, tenendo conto anche delle loro preferenze.",
+        "en": "The sports camp in Kreuzlingen combines activities from different sports with games and football skills practice. Participants are placed in age-appropriate groups, with their preferences also taken into account.",
+        "de": "Das Sportcamp in Kreuzlingen verbindet verschiedene Sportarten und Spiele mit Übungen zur Fußballtechnik. Die Teilnehmenden werden altersgerecht eingeteilt, wobei auch ihre Wünsche berücksichtigt werden.",
+        "fr": "Le camp sportif à Kreuzlingen associe des activités de différentes disciplines et des jeux à des exercices de technique de football. Les participants sont répartis en groupes adaptés à leur âge, en tenant également compte de leurs souhaits."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:95188",
@@ -802474,7 +802482,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il percorso ICDL Base riunisce nozioni di informatica e uso di Internet con attività introduttive su Word ed Excel. Include inoltre competenze per organizzare documenti, gestire posta elettronica e calendario e svolgere calcoli con funzioni e formule.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL Base riunisce nozioni di informatica e uso di Internet con attività introduttive su Word ed Excel. Include inoltre competenze per organizzare documenti, gestire posta elettronica e calendario e svolgere calcoli con funzioni e formule.",
+        "en": "The ICDL Base course covers introductory computer and online skills alongside basic work in Word and Excel. It also addresses file organization, email and calendar use, and spreadsheet calculations using functions and formulas.",
+        "de": "Der Kurs ICDL Base verbindet Grundlagen am Computer und im Internet mit ersten Anwendungen in Word und Excel. Behandelt werden auch die Dateiorganisation, E-Mail und Kalender sowie Berechnungen mit Tabellenfunktionen und Formeln.",
+        "fr": "La formation ICDL Base aborde les notions fondamentales en informatique et en ligne, ainsi que les premiers usages de Word et Excel. Elle traite aussi du classement des fichiers, de la messagerie et du calendrier, ainsi que des calculs à l’aide de fonctions et de formules."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AFPQiq2",
@@ -803308,7 +803324,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il percorso tratta l’uso di Windows 11 e Office 365, con basi di informatica e navigazione online e attività su Word, Excel, Outlook e PowerPoint. Include l’organizzazione dei file, la posta e il calendario, la modifica di testi, i fogli di calcolo, le presentazioni e la sicurezza su Internet.",
+      "descriptionByLocale": {
+        "it": "Il percorso tratta l’uso di Windows 11 e Office 365, con basi di informatica e navigazione online e attività su Word, Excel, Outlook e PowerPoint. Include l’organizzazione dei file, la posta e il calendario, la modifica di testi, i fogli di calcolo, le presentazioni e la sicurezza su Internet.",
+        "en": "The training covers Windows 11 and Office 365, including computer and internet fundamentals and use of Word, Excel, Outlook and PowerPoint. It addresses file organization, email and calendar functions, document editing, spreadsheets, presentations and safe internet use.",
+        "de": "Der Lehrgang behandelt Windows 11 und Office 365 sowie Grundlagen der Computer- und Internetnutzung und den Einsatz von Word, Excel, Outlook und PowerPoint. Inhalte sind Dateiorganisation, E-Mail und Kalender, Textbearbeitung, Tabellenkalkulation, Präsentationen und sicheres Surfen.",
+        "fr": "La formation porte sur Windows 11 et Office 365, les notions informatiques et les outils en ligne, ainsi que Word, Excel, Outlook et PowerPoint. Elle aborde le classement des fichiers, les courriels et le calendrier, le traitement de texte, les tableurs, les présentations et la sécurité sur Internet."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:0a44a2c8301e499ca919ab47d3a8c45a",
@@ -804109,7 +804133,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Una competizione per conducenti di mezzi battipista dei Grigioni si svolge presso Bergbahnen Obersaxen Mundaun. I partecipanti si misurano alla guida dei loro potenti mezzi.",
+      "descriptionByLocale": {
+        "it": "Una competizione per conducenti di mezzi battipista dei Grigioni si svolge presso Bergbahnen Obersaxen Mundaun. I partecipanti si misurano alla guida dei loro potenti mezzi.",
+        "en": "This competition brings together piste-groomer operators from Graubünden at Bergbahnen Obersaxen Mundaun. Participants compete using their powerful machines.",
+        "de": "In Obersaxen Mundaun findet ein Wettkampf für Pistenmaschinenfahrer:innen aus Graubünden statt. Die Teilnehmenden messen sich mit ihren Maschinen.",
+        "fr": "Une épreuve réunit des conducteurs de machines de piste des Grisons à Obersaxen Mundaun. Les participants s’affrontent au volant de leurs engins."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AuUpxxq",
@@ -806668,7 +806700,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il percorso ICDL Base tratta competenze informatiche essenziali per l’uso del computer e dei servizi online. Gli argomenti comprendono le funzioni di base di Word ed Excel, la gestione dei documenti e la ricerca di informazioni in rete.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL Base tratta competenze informatiche essenziali per l’uso del computer e dei servizi online. Gli argomenti comprendono le funzioni di base di Word ed Excel, la gestione dei documenti e la ricerca di informazioni in rete.",
+        "en": "The ICDL Base course covers foundational computer and online skills. Topics include basic functions in Word and Excel, organizing digital files, and finding information on the internet.",
+        "de": "Der ICDL-Base-Kurs vermittelt grundlegende Fertigkeiten am Computer und im Umgang mit Online-Angeboten. Behandelt werden Basisfunktionen von Word und Excel sowie das Ordnen digitaler Dateien und die Suche nach Informationen im Internet.",
+        "fr": "Le cours ICDL Base porte sur les compétences informatiques et les usages en ligne essentiels. Il aborde les fonctions élémentaires de Word et Excel, le classement des fichiers numériques et la recherche d’informations sur Internet."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AAsWX8P",
@@ -806871,7 +806911,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Spiez, un laboratorio pratico tratta la gestione del compost e la produzione di carbone vegetale con un Kon-Tiki. I partecipanti confrontano terreni e compost in varie fasi, poi scoprono come preparare la Terra Preta e valutare l’impiego del carbone vegetale nell’orto.",
+      "descriptionByLocale": {
+        "it": "A Spiez, un laboratorio pratico tratta la gestione del compost e la produzione di carbone vegetale con un Kon-Tiki. I partecipanti confrontano terreni e compost in varie fasi, poi scoprono come preparare la Terra Preta e valutare l’impiego del carbone vegetale nell’orto.",
+        "en": "In Spiez, this practical workshop covers compost management and the production of biochar with a Kon-Tiki. Participants compare soils and compost at different stages, then explore how to prepare Terra Preta and assess the use of biochar in a garden.",
+        "de": "In Spiez behandelt der Praxisworkshop die Kompostpflege und die Herstellung von Pflanzenkohle im Kon-Tiki. Die Teilnehmenden vergleichen Böden und Kompost in unterschiedlichen Reifestufen und erfahren, wie Terra Preta angesetzt und Pflanzenkohle im Garten eingesetzt werden kann.",
+        "fr": "À Spiez, cet atelier pratique porte sur le compostage et la fabrication de biochar avec un Kon-Tiki. Les participants comparent des sols et du compost à différents stades, puis découvrent comment préparer la Terra Preta et évaluer l’usage du biochar au jardin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:a91e01062d0e4c448192c31b1f091e47",
@@ -808662,7 +808710,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta delle elezioni cantonali a Urdorf, nel canton Zurigo. Le informazioni associate riguardano le votazioni e il diritto di voto.",
+      "descriptionByLocale": {
+        "it": "Si tratta delle elezioni cantonali a Urdorf, nel canton Zurigo. Le informazioni associate riguardano le votazioni e il diritto di voto.",
+        "en": "This event concerns cantonal elections in Urdorf, in the canton of Zurich. The accompanying information covers voting matters and the right to vote.",
+        "de": "Die Veranstaltung betrifft kantonale Wahlen in Urdorf im Kanton Zürich. Die bereitgestellten Hinweise behandeln Abstimmungen und das Stimm- und Wahlrecht.",
+        "fr": "Cette manifestation porte sur des élections cantonales à Urdorf, dans le canton de Zurich. Les informations associées abordent les votations et le droit de vote."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:57b8388e8e2d4f06919242349249fe80",
@@ -809179,7 +809235,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta di un evento a tema animale associato al Chrüzi. L’appuntamento si svolge nella Freizeitanlage Chrüzacher, a Dietikon.",
+      "descriptionByLocale": {
+        "it": "Si tratta di un evento a tema animale associato al Chrüzi. L’appuntamento si svolge nella Freizeitanlage Chrüzacher, a Dietikon.",
+        "en": "This is an animal-themed event associated with Chrüzi. It takes place at Freizeitanlage Chrüzacher in Dietikon.",
+        "de": "Die Veranstaltung ist ein tierbezogener Anlass beim Chrüzi. Sie findet in der Freizeitanlage Chrüzacher in Dietikon statt.",
+        "fr": "Il s’agit d’un rendez-vous consacré aux animaux et associé au Chrüzi. Il se déroule à la Freizeitanlage Chrüzacher, à Dietikon."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AvAb9UV",
@@ -809387,7 +809451,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso ICDL di livello base a Winterthur riguarda l’uso pratico del computer con Windows 11 e Office 365. Comprende la gestione di file e cartelle, la navigazione web e la posta elettronica, oltre alla formattazione di testi e ai calcoli con fogli di lavoro.",
+      "descriptionByLocale": {
+        "it": "Il corso ICDL di livello base a Winterthur riguarda l’uso pratico del computer con Windows 11 e Office 365. Comprende la gestione di file e cartelle, la navigazione web e la posta elettronica, oltre alla formattazione di testi e ai calcoli con fogli di lavoro.",
+        "en": "The basic ICDL course in Winterthur covers practical computer use with Windows 11 and Office 365. Topics include organizing files, using a browser and email, formatting documents in Word, and performing calculations in Excel.",
+        "de": "Der ICDL-Grundkurs in Winterthur behandelt den praktischen Umgang mit Windows 11 und Office 365. Dazu gehören die Organisation von Dateien, Internet und E-Mail sowie Textgestaltung mit Word und Berechnungen in Excel.",
+        "fr": "Le cours ICDL de niveau de base à Winterthur porte sur l’utilisation pratique de Windows 11 et d’Office 365. Il aborde l’organisation des fichiers, la navigation sur Internet et le courrier électronique, ainsi que la mise en forme de textes et les calculs dans Excel."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AxBPPES",
@@ -809474,7 +809546,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il camp è dedicato al calcio, con allenamenti e attività ludiche incentrate sulla tecnica. Il programma comprende anche una mezza giornata di giochi vari, un pranzo cucinato fresco e gruppi suddivisi per età, tenendo conto delle preferenze dei bambini.",
+      "descriptionByLocale": {
+        "it": "Il camp è dedicato al calcio, con allenamenti e attività ludiche incentrate sulla tecnica. Il programma comprende anche una mezza giornata di giochi vari, un pranzo cucinato fresco e gruppi suddivisi per età, tenendo conto delle preferenze dei bambini.",
+        "en": "The camp focuses on football, with training and playful work on technical skills. It also includes a half-day of varied games, a freshly prepared lunch, and groups formed by age while taking children's preferences into account.",
+        "de": "Im Camp geht es um Fussballtraining und spielerische Übungen zur Technik. Zum Programm gehören ausserdem ein halbtägiges Angebot mit verschiedenen Spielen, ein frisch zubereitetes Mittagessen und altersbezogene Gruppen, deren Einteilung auch die Wünsche der Kinder berücksichtigt.",
+        "fr": "Le camp est consacré au football, avec des entraînements et des exercices ludiques axés sur la technique. Le programme prévoit aussi une demi-journée de jeux variés, un repas de midi fraîchement cuisiné et des groupes constitués selon l’âge en tenant compte des souhaits des enfants."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:715486471a4045269b1e50d0703ca00a",
@@ -811215,7 +811295,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro propone la lettura collettiva di testi letterari, accompagnata da una facilitatrice che guida il gruppo. I partecipanti possono poi confrontarsi sui brani, senza che sia richiesta una preparazione specifica.",
+      "descriptionByLocale": {
+        "it": "L’incontro propone la lettura collettiva di testi letterari, accompagnata da una facilitatrice che guida il gruppo. I partecipanti possono poi confrontarsi sui brani, senza che sia richiesta una preparazione specifica.",
+        "en": "The gathering centers on reading literary passages together, with a facilitator guiding the group. Participants can then exchange their impressions, and no prior preparation is required.",
+        "de": "Bei diesem Treffen werden literarische Texte gemeinsam gelesen, während eine Leseleitung den Ablauf begleitet. Anschliessend ist ein Austausch über das Gehörte vorgesehen; besondere Vorkenntnisse sind nicht erforderlich.",
+        "fr": "Cette rencontre propose la lecture collective de textes littéraires sous la conduite d’une animatrice. Les participants peuvent ensuite échanger leurs impressions, sans qu’une préparation préalable soit nécessaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:96328",
@@ -811713,7 +811801,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Weinfelden, uomini si riuniscono in piccolo gruppo. Il confronto riguarda questioni legate alla vita e alla fede.",
+      "descriptionByLocale": {
+        "it": "A Weinfelden, uomini si riuniscono in piccolo gruppo. Il confronto riguarda questioni legate alla vita e alla fede.",
+        "en": "Men meet in a small group in Weinfelden. Their discussion focuses on questions of life and faith.",
+        "de": "In Weinfelden treffen sich Männer in einer kleinen Runde. Im Gespräch geht es um Fragen zu Leben und Glauben.",
+        "fr": "À Weinfelden, des hommes se retrouvent en petit groupe. Les échanges portent sur des questions de vie et de foi."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3a987bd4088746e0875e937743d58507",
@@ -812678,7 +812774,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’attività propone una sessione di Go presso la Kornhausbibliothek. Il Go è un gioco da tavolo asiatico, tra i più antichi giochi di strategia, con regole semplici da apprendere.",
+      "descriptionByLocale": {
+        "it": "L’attività propone una sessione di Go presso la Kornhausbibliothek. Il Go è un gioco da tavolo asiatico, tra i più antichi giochi di strategia, con regole semplici da apprendere.",
+        "en": "The event is a Go-playing session at the Kornhausbibliothek. Go is an Asian board game with a long history in strategic play, and its rules are straightforward to learn.",
+        "de": "Die Veranstaltung bietet Gelegenheit, Go in der Kornhausbibliothek zu spielen. Das asiatische Strategiespiel gehört zu den ältesten seiner Art, und seine Regeln sind leicht zu lernen.",
+        "fr": "Cette activité permet de jouer au Go à la Kornhausbibliothek. Ce jeu de plateau asiatique figure parmi les plus anciens jeux de stratégie, et ses règles sont faciles à assimiler."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:95548",
@@ -814818,7 +814922,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso fornisce basi commerciali e amministrative per chi si prepara a svolgere mansioni d’ufficio, con nozioni di contabilità, gestione aziendale e diritto contrattuale. Il programma comprende anche strumenti digitali, videoscrittura, fogli di calcolo e comunicazione scritta professionale.",
+      "descriptionByLocale": {
+        "it": "Il corso fornisce basi commerciali e amministrative per chi si prepara a svolgere mansioni d’ufficio, con nozioni di contabilità, gestione aziendale e diritto contrattuale. Il programma comprende anche strumenti digitali, videoscrittura, fogli di calcolo e comunicazione scritta professionale.",
+        "en": "This program builds foundational skills for office and commercial work, including accounting, business administration and contract law. Its subjects also cover digital tools, word processing, spreadsheets and professional written communication.",
+        "de": "Der Lehrgang vermittelt kaufmännische Grundlagen für Büro- und Verwaltungsaufgaben, darunter Buchführung, Betriebswirtschaft und Vertragsrecht. Zum Programm gehören auch digitale Anwendungen, Textverarbeitung, Tabellenkalkulation und schriftliche Geschäftskommunikation.",
+        "fr": "Cette formation pose les bases nécessaires à des fonctions administratives et commerciales, avec des notions de comptabilité, de gestion d’entreprise et de droit des contrats. Le programme aborde également les outils numériques, le traitement de texte, les tableurs et la communication écrite professionnelle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AJY9JgC",
@@ -814856,7 +814968,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso fornisce una preparazione di base per attività amministrative e d’ufficio, trattando contabilità, economia aziendale, diritto e comunicazione scritta. Comprende inoltre competenze digitali legate a ICDL Base e temi di collaborazione e gestione del proprio lavoro, e si svolge a Zurigo.",
+      "descriptionByLocale": {
+        "it": "Il corso fornisce una preparazione di base per attività amministrative e d’ufficio, trattando contabilità, economia aziendale, diritto e comunicazione scritta. Comprende inoltre competenze digitali legate a ICDL Base e temi di collaborazione e gestione del proprio lavoro, e si svolge a Zurigo.",
+        "en": "This course provides foundational preparation for office and administrative work, with topics including accounting, business administration, law and written communication. Its digital-skills component relates to ICDL Base, and the curriculum also covers collaboration and self-management in Zurich.",
+        "de": "Der Lehrgang vermittelt Grundlagen für kaufmännische und administrative Tätigkeiten und behandelt Rechnungswesen, Betriebswirtschaft, Recht sowie schriftliche Kommunikation. Zum Programm gehören digitale Kompetenzen mit Bezug zu ICDL Base und Themen wie Zusammenarbeit und Selbstmanagement; angeboten wird er in Zürich.",
+        "fr": "Cette formation pose des bases pour des fonctions commerciales et administratives et aborde la comptabilité, la gestion d’entreprise, le droit ainsi que la communication écrite. Elle comprend aussi des compétences numériques liées à ICDL Base et des thèmes de coopération et d’autonomie au travail, à Zurich."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:95545",
@@ -815451,7 +815571,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il concerto a cappella si svolge con il pubblico vicino al coro e alla musica. La performance è senza amplificazione presso la Langhuus Kulturfabrik di Cham.",
+      "descriptionByLocale": {
+        "it": "Il concerto a cappella si svolge con il pubblico vicino al coro e alla musica. La performance è senza amplificazione presso la Langhuus Kulturfabrik di Cham.",
+        "en": "This a cappella concert brings the choir and audience together in a close setting. The voices are unamplified at Langhuus Kulturfabrik in Cham.",
+        "de": "Das A-cappella-Konzert findet mit Publikum in unmittelbarer Nähe zum Chor statt. Die Stimmen werden in der Langhuus Kulturfabrik in Cham nicht verstärkt.",
+        "fr": "Ce concert a cappella rapproche le public du chœur et de la musique. Les voix sont présentées sans amplification à la Langhuus Kulturfabrik de Cham."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AGUrbRq",
@@ -817204,7 +817332,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Langhuus Kulturfabrik di Cham è in programma un concerto a cappella senza amplificazione. La disposizione avvicina il coro, la musica e il pubblico, senza creare distanza tra chi canta e chi ascolta.",
+      "descriptionByLocale": {
+        "it": "Alla Langhuus Kulturfabrik di Cham è in programma un concerto a cappella senza amplificazione. La disposizione avvicina il coro, la musica e il pubblico, senza creare distanza tra chi canta e chi ascolta.",
+        "en": "Langhuus Kulturfabrik in Cham hosts an unamplified a cappella concert. The format brings the choir and audience together around the music, with little separation between performers and listeners.",
+        "de": "In der Langhuus Kulturfabrik in Cham findet ein unverstärktes A-cappella-Konzert statt. Das Format bringt Chor, Musik und Publikum zusammen, ohne eine deutliche Distanz zwischen Singenden und Zuhörenden zu schaffen.",
+        "fr": "La Langhuus Kulturfabrik à Cham accueille un concert a cappella sans amplification. Le format réunit le chœur et le public autour de la musique, avec peu de séparation entre interprètes et auditeurs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AeHjxWc",
@@ -817290,7 +817426,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta di una visita guidata aperta al pubblico presso il Museum für medizinhistorische Bücher. Il museo è dedicato ai libri di storia della medicina.",
+      "descriptionByLocale": {
+        "it": "Si tratta di una visita guidata aperta al pubblico presso il Museum für medizinhistorische Bücher. Il museo è dedicato ai libri di storia della medicina.",
+        "en": "The event is a public guided tour at the Museum für medizinhistorische Bücher. The museum is dedicated to books on the history of medicine.",
+        "de": "Die Veranstaltung ist eine öffentliche Führung im Museum für medizinhistorische Bücher. Das Museum widmet sich Büchern zur Geschichte der Medizin.",
+        "fr": "Il s’agit d’une visite guidée ouverte au public au Museum für medizinhistorische Bücher. Le musée est consacré aux livres d’histoire de la médecine."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ABtGtke",
@@ -819296,7 +819440,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Landesmuseum Zürich si svolge un’attività di narrazione per famiglie in lingua inglese. L’incontro presenta Rufus the Knight ed è rivolto ai bambini dai quattro anni.",
+      "descriptionByLocale": {
+        "it": "Al Landesmuseum Zürich si svolge un’attività di narrazione per famiglie in lingua inglese. L’incontro presenta Rufus the Knight ed è rivolto ai bambini dai quattro anni.",
+        "en": "The Landesmuseum Zürich offers a family storytelling activity in English. It features Rufus the Knight and is intended for children aged four and over.",
+        "de": "Im Landesmuseum Zürich gibt es ein englischsprachiges Erzählangebot für Familien. Im Mittelpunkt steht Rufus the Knight; es richtet sich an Kinder ab vier Jahren.",
+        "fr": "Le Landesmuseum Zürich propose une activité de récit en anglais destinée aux familles. Elle présente Rufus the Knight et s’adresse aux enfants dès quatre ans."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ALkubAk",
@@ -822251,7 +822403,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zurich; municipality: Zürich; canton: ZH; category: Event; date: 2027-04-17. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zurich; gemeinde: Zürich; kanton: ZH; kategorie: Event; datum: 2027-04-17. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zurich; commune: Zürich; canton: ZH; catégorie: Event; date: 2027-04-17. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A3CiGcL",
@@ -822334,7 +822494,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Durante il corso, i partecipanti osservano le piante in serra e ne realizzano schizzi con un supporto da disegno e matite. L’attività è adatta agli adulti senza esperienza precedente e si concentra sulle forme, le linee e i colori delle piante.",
+      "descriptionByLocale": {
+        "it": "Durante il corso, i partecipanti osservano le piante in serra e ne realizzano schizzi con un supporto da disegno e matite. L’attività è adatta agli adulti senza esperienza precedente e si concentra sulle forme, le linee e i colori delle piante.",
+        "en": "Participants observe plants in the greenhouse and sketch them using a drawing board and pencils. The course is suitable for adults with no previous experience and focuses on representing the plants’ forms, lines and colours.",
+        "de": "Im Kurs werden Pflanzen im Gewächshaus beobachtet und mit Zeichenbrett und Stiften skizziert. Das Angebot eignet sich für Erwachsene ohne Vorkenntnisse und behandelt die Darstellung von Formen, Linien und Farben.",
+        "fr": "Les participants observent les plantes en serre et en font des croquis à l’aide d’un support de dessin et de crayons. Le cours convient aux adultes sans expérience préalable et porte sur la représentation des formes, des lignes et des couleurs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:91be3fff67984d8c9e001abb92c8aac0",
@@ -822444,7 +822612,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La prima proposta di Cinématismes al Pôle Sud mette in dialogo poesia e creazione audiovisiva. L’iniziativa si collega al Printemps de la poésie.",
+      "descriptionByLocale": {
+        "it": "La prima proposta di Cinématismes al Pôle Sud mette in dialogo poesia e creazione audiovisiva. L’iniziativa si collega al Printemps de la poésie.",
+        "en": "At Pôle Sud, poetry and audiovisual creation are the focus of Cinématismes’ inaugural gathering. The event is part of Printemps de la poésie.",
+        "de": "Ein erstes Treffen von Cinématismes im Pôle Sud beleuchtet Berührungspunkte zwischen Poesie und audiovisueller Kunst. Es gehört zum Printemps de la poésie.",
+        "fr": "À Pôle Sud, la première rencontre de Cinématismes met en regard la poésie et la création audiovisuelle. Elle s’inscrit dans la programmation du Printemps de la poésie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A162utx",
@@ -828894,7 +829070,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Vitra Campus, VitraHaus; cantone: BS; categoria: Architettura / Design; data: 2027-04-23; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Vitra Campus, VitraHaus; cantone: BS; categoria: Architettura / Design; data: 2027-04-23; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Vitra Campus, VitraHaus; canton: BS; category: Architettura / Design; date: 2027-04-23; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Vitra Campus, VitraHaus; kanton: BS; kategorie: Architettura / Design; datum: 2027-04-23; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Vitra Campus, VitraHaus; canton: BS; catégorie: Architettura / Design; date: 2027-04-23; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A7mRq5W",
@@ -832465,7 +832649,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La serata riunisce artisti di Nendaz e del Vallese, con la partecipazione di alcuni ospiti. Le esibizioni si svolgono alla Salle polyvalente, nel comune di Nendaz.",
+      "descriptionByLocale": {
+        "it": "La serata riunisce artisti di Nendaz e del Vallese, con la partecipazione di alcuni ospiti. Le esibizioni si svolgono alla Salle polyvalente, nel comune di Nendaz.",
+        "en": "The evening brings together performers from Nendaz and Valais, with additional guests taking part. The performances are held at Salle polyvalente in Nendaz.",
+        "de": "Bei dem Abend wirken Künstler aus Nendaz und dem Wallis sowie weitere Gäste mit. Die Veranstaltung findet in der Salle polyvalente in Nendaz statt.",
+        "fr": "La soirée rassemble des artistes de Nendaz et du Valais, auxquels se joignent des invités. Les représentations ont lieu à la Salle polyvalente, dans la commune de Nendaz."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aby6vbp",
@@ -833975,7 +834167,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro affronta i rischi presenti negli ambienti digitali. Offre informazioni su come riconoscere queste minacce e proteggersi.",
+      "descriptionByLocale": {
+        "it": "L’incontro affronta i rischi presenti negli ambienti digitali. Offre informazioni su come riconoscere queste minacce e proteggersi.",
+        "en": "The event addresses risks encountered online. It presents information about ways to guard against digital threats.",
+        "de": "Die Veranstaltung behandelt unterschiedliche Risiken im digitalen Raum. Sie vermittelt Informationen dazu, wie man sich vor solchen Gefahren schützen kann.",
+        "fr": "La rencontre porte sur les risques liés aux usages numériques. Elle présente des moyens de mieux s’en prémunir."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AhEJscc",
@@ -857236,7 +857436,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Zurigo, Neuland presenta la musica classica e le caratteristiche di un’orchestra da camera. Il formato si rivolge a chi desidera avvicinarsi a questo ambito musicale.",
+      "descriptionByLocale": {
+        "it": "A Zurigo, Neuland presenta la musica classica e le caratteristiche di un’orchestra da camera. Il formato si rivolge a chi desidera avvicinarsi a questo ambito musicale.",
+        "en": "In Zurich, Neuland offers an introduction to classical music and the features of a chamber orchestra. The format is intended for people curious about this musical field.",
+        "de": "Neuland in Zürich vermittelt einen Zugang zur klassischen Musik und beleuchtet Besonderheiten eines Kammerorchesters. Das Format richtet sich an Menschen, die diese Musikrichtung näher kennenlernen möchten.",
+        "fr": "À Zurich, Neuland propose une approche de la musique classique et des particularités d’un orchestre de chambre. Ce format s’adresse aux personnes qui souhaitent découvrir cet univers musical."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A59ZYUF",
@@ -861205,7 +861413,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Blatten-Belalp è prevista la terza edizione di un derby di soapbox. Si tratta di un evento ricorrente dedicato alle corse di soapbox.",
+      "descriptionByLocale": {
+        "it": "A Blatten-Belalp è prevista la terza edizione di un derby di soapbox. Si tratta di un evento ricorrente dedicato alle corse di soapbox.",
+        "en": "Blatten-Belalp hosts the third edition of a soapbox derby. The recurring event is centered on soapbox racing.",
+        "de": "In Blatten-Belalp findet die dritte Ausgabe eines Seifenkistenrennens statt. Die wiederkehrende Veranstaltung dreht sich um ein Seifenkisten-Derby.",
+        "fr": "Blatten-Belalp accueille la troisième édition d’une course de caisses à savon. Cet événement récurrent porte sur un derby de caisses à savon."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ASjvQMA",

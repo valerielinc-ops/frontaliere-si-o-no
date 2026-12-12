@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-12T22:51:29.232Z",
+  "generatedAt": "2026-12-12T23:42:29.017Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -30806,6 +30806,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T18:30:43.710Z"
     },
+    "guidle:A3M1LSt::16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224": {
+      "id": "guidle:A3M1LSt",
+      "sourceDescriptionHash": "16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224",
+      "description": "Il percorso ICDL Base tratta competenze informatiche essenziali per l’uso del computer e dei servizi online. Gli argomenti comprendono le funzioni di base di Word ed Excel, la gestione dei documenti e la ricerca di informazioni in rete.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL Base tratta competenze informatiche essenziali per l’uso del computer e dei servizi online. Gli argomenti comprendono le funzioni di base di Word ed Excel, la gestione dei documenti e la ricerca di informazioni in rete.",
+        "en": "The ICDL Base course covers foundational computer and online skills. Topics include basic functions in Word and Excel, organizing digital files, and finding information on the internet.",
+        "de": "Der ICDL-Base-Kurs vermittelt grundlegende Fertigkeiten am Computer und im Umgang mit Online-Angeboten. Behandelt werden Basisfunktionen von Word und Excel sowie das Ordnen digitaler Dateien und die Suche nach Informationen im Internet.",
+        "fr": "Le cours ICDL Base porte sur les compétences informatiques et les usages en ligne essentiels. Il aborde les fonctions élémentaires de Word et Excel, le classement des fichiers numériques et la recherche d’informations sur Internet."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:20:51.051Z"
+    },
     "guidle:A3M54YE::fc81455ae3e7b83a4cd0c02ab339acb72749843f43fa4e4a5f812aaa99450d5d": {
       "id": "guidle:A3M54YE",
       "sourceDescriptionHash": "fc81455ae3e7b83a4cd0c02ab339acb72749843f43fa4e4a5f812aaa99450d5d",
@@ -31127,6 +31141,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T17:16:38.985Z"
+    },
+    "guidle:A3v92aN::dc6942cb7eb717a36c368de63b71c213320702bfa2ee71572bd964f79f785c26": {
+      "id": "guidle:A3v92aN",
+      "sourceDescriptionHash": "dc6942cb7eb717a36c368de63b71c213320702bfa2ee71572bd964f79f785c26",
+      "description": "Il percorso tratta l’uso di Windows 11 e Office 365, con basi di informatica e navigazione online e attività su Word, Excel, Outlook e PowerPoint. Include l’organizzazione dei file, la posta e il calendario, la modifica di testi, i fogli di calcolo, le presentazioni e la sicurezza su Internet.",
+      "descriptionByLocale": {
+        "it": "Il percorso tratta l’uso di Windows 11 e Office 365, con basi di informatica e navigazione online e attività su Word, Excel, Outlook e PowerPoint. Include l’organizzazione dei file, la posta e il calendario, la modifica di testi, i fogli di calcolo, le presentazioni e la sicurezza su Internet.",
+        "en": "The training covers Windows 11 and Office 365, including computer and internet fundamentals and use of Word, Excel, Outlook and PowerPoint. It addresses file organization, email and calendar functions, document editing, spreadsheets, presentations and safe internet use.",
+        "de": "Der Lehrgang behandelt Windows 11 und Office 365 sowie Grundlagen der Computer- und Internetnutzung und den Einsatz von Word, Excel, Outlook und PowerPoint. Inhalte sind Dateiorganisation, E-Mail und Kalender, Textbearbeitung, Tabellenkalkulation, Präsentationen und sicheres Surfen.",
+        "fr": "La formation porte sur Windows 11 et Office 365, les notions informatiques et les outils en ligne, ainsi que Word, Excel, Outlook et PowerPoint. Elle aborde le classement des fichiers, les courriels et le calendrier, le traitement de texte, les tableurs, les présentations et la sécurité sur Internet."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:19:01.564Z"
     },
     "guidle:A3VHC21::c1b3a69f653b0a994cf29acbe66f068e6317f31141f9cbce59703c2cd4bef458": {
       "id": "guidle:A3VHC21",
@@ -35006,6 +35034,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-24T00:15:16.252Z"
     },
+    "guidle:A7HSNE7::a0e36edb297313082ee1e88b9afc81e54374cbe19a682b2ee2a50180a8384fa8": {
+      "id": "guidle:A7HSNE7",
+      "sourceDescriptionHash": "a0e36edb297313082ee1e88b9afc81e54374cbe19a682b2ee2a50180a8384fa8",
+      "description": "Si tratta di un evento a tema animale associato al Chrüzi. L’appuntamento si svolge nella Freizeitanlage Chrüzacher, a Dietikon.",
+      "descriptionByLocale": {
+        "it": "Si tratta di un evento a tema animale associato al Chrüzi. L’appuntamento si svolge nella Freizeitanlage Chrüzacher, a Dietikon.",
+        "en": "This is an animal-themed event associated with Chrüzi. It takes place at Freizeitanlage Chrüzacher in Dietikon.",
+        "de": "Die Veranstaltung ist ein tierbezogener Anlass beim Chrüzi. Sie findet in der Freizeitanlage Chrüzacher in Dietikon statt.",
+        "fr": "Il s’agit d’un rendez-vous consacré aux animaux et associé au Chrüzi. Il se déroule à la Freizeitanlage Chrüzacher, à Dietikon."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:22:30.581Z"
+    },
     "guidle:A7hTUjQ::ddcdbe844b6bf4dc9b856cfdbe0e6584af8692f86882ab913a9145d33a3815b9": {
       "id": "guidle:A7hTUjQ",
       "sourceDescriptionHash": "ddcdbe844b6bf4dc9b856cfdbe0e6584af8692f86882ab913a9145d33a3815b9",
@@ -37091,6 +37133,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:28:24.850Z"
+    },
+    "guidle:A9GEZEL::30639937cc18d2b1014a04c28578ee30296ffa10999f0334a55451cc7a6e7c6b": {
+      "id": "guidle:A9GEZEL",
+      "sourceDescriptionHash": "30639937cc18d2b1014a04c28578ee30296ffa10999f0334a55451cc7a6e7c6b",
+      "description": "Al Landesmuseum Zürich si svolge un’attività di narrazione per famiglie in lingua inglese. L’incontro presenta Rufus the Knight ed è rivolto ai bambini dai quattro anni.",
+      "descriptionByLocale": {
+        "it": "Al Landesmuseum Zürich si svolge un’attività di narrazione per famiglie in lingua inglese. L’incontro presenta Rufus the Knight ed è rivolto ai bambini dai quattro anni.",
+        "en": "The Landesmuseum Zürich offers a family storytelling activity in English. It features Rufus the Knight and is intended for children aged four and over.",
+        "de": "Im Landesmuseum Zürich gibt es ein englischsprachiges Erzählangebot für Familien. Im Mittelpunkt steht Rufus the Knight; es richtet sich an Kinder ab vier Jahren.",
+        "fr": "Le Landesmuseum Zürich propose une activité de récit en anglais destinée aux familles. Elle présente Rufus the Knight et s’adresse aux enfants dès quatre ans."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:27:08.700Z"
     },
     "guidle:A9giCvZ::657ef45c18b6f13edf64d747757edc818dd8d60da1ce4dc6fba065ae36d85006": {
       "id": "guidle:A9giCvZ",
@@ -39892,6 +39948,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-26T05:32:48.738Z"
     },
+    "guidle:AAXnipV::fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb": {
+      "id": "guidle:AAXnipV",
+      "sourceDescriptionHash": "fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb",
+      "description": "Il webinar interattivo presenta approcci della psicologia positiva fondati sulla ricerca e propone spunti pratici per sostenere il benessere e la soddisfazione personale. Attraverso esercizi di autoriflessione, i partecipanti possono individuare i propri punti di forza e riflettere su come applicarli nella vita quotidiana, nel coaching e nella formazione.",
+      "descriptionByLocale": {
+        "it": "Il webinar interattivo presenta approcci della psicologia positiva fondati sulla ricerca e propone spunti pratici per sostenere il benessere e la soddisfazione personale. Attraverso esercizi di autoriflessione, i partecipanti possono individuare i propri punti di forza e riflettere su come applicarli nella vita quotidiana, nel coaching e nella formazione.",
+        "en": "This interactive webinar introduces research-based approaches from positive psychology and explores practical ways to support wellbeing and life satisfaction. Reflection activities help participants recognize personal strengths and consider how to use them in everyday settings, coaching, and training.",
+        "de": "Das interaktive Webinar stellt wissenschaftlich gestützte Ansätze der Positiven Psychologie vor und verbindet sie mit Übungen zur Selbstreflexion. Dabei geht es darum, persönliche Stärken zu erkennen und mögliche Anwendungen im Alltag sowie in Coaching und Training zu betrachten.",
+        "fr": "Ce webinaire interactif présente des approches de la psychologie positive étayées par la recherche, avec des pistes concrètes pour réfléchir au bien-être et à l’épanouissement personnel. Des exercices d’introspection permettent de repérer ses forces et d’envisager leur usage dans la vie courante, le coaching et la formation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:30:12.101Z"
+    },
     "guidle:AAxRuXr::638ba6389c32097d142610914cd0e9b316492007d766146e3822dde61948bb7d": {
       "id": "guidle:AAxRuXr",
       "sourceDescriptionHash": "638ba6389c32097d142610914cd0e9b316492007d766146e3822dde61948bb7d",
@@ -40731,6 +40801,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T17:17:41.015Z"
+    },
+    "guidle:AbGqFS9::34d1c595b47a2f1ec360d5b879dbd94b0e936b7e9d36631af84086b7b7a92ca3": {
+      "id": "guidle:AbGqFS9",
+      "sourceDescriptionHash": "34d1c595b47a2f1ec360d5b879dbd94b0e936b7e9d36631af84086b7b7a92ca3",
+      "description": "La serata riunisce artisti di Nendaz e del Vallese, con la partecipazione di alcuni ospiti. Le esibizioni si svolgono alla Salle polyvalente, nel comune di Nendaz.",
+      "descriptionByLocale": {
+        "it": "La serata riunisce artisti di Nendaz e del Vallese, con la partecipazione di alcuni ospiti. Le esibizioni si svolgono alla Salle polyvalente, nel comune di Nendaz.",
+        "en": "The evening brings together performers from Nendaz and Valais, with additional guests taking part. The performances are held at Salle polyvalente in Nendaz.",
+        "de": "Bei dem Abend wirken Künstler aus Nendaz und dem Wallis sowie weitere Gäste mit. Die Veranstaltung findet in der Salle polyvalente in Nendaz statt.",
+        "fr": "La soirée rassemble des artistes de Nendaz et du Valais, auxquels se joignent des invités. Les représentations ont lieu à la Salle polyvalente, dans la commune de Nendaz."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:33:27.874Z"
     },
     "guidle:AbH4f3C::20c58b28859c67881f1a0d9c41a0281ab384a7e9f48517ca1f7cd39ca6d8f75f": {
       "id": "guidle:AbH4f3C",
@@ -43041,6 +43125,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T12:23:15.735Z"
+    },
+    "guidle:AcESf5m::4855cde0b13a99077a32e289c32b3a890482ab003fde620e16771f4422564cbd": {
+      "id": "guidle:AcESf5m",
+      "sourceDescriptionHash": "4855cde0b13a99077a32e289c32b3a890482ab003fde620e16771f4422564cbd",
+      "description": "Il corso ICDL di livello base a Winterthur riguarda l’uso pratico del computer con Windows 11 e Office 365. Comprende la gestione di file e cartelle, la navigazione web e la posta elettronica, oltre alla formattazione di testi e ai calcoli con fogli di lavoro.",
+      "descriptionByLocale": {
+        "it": "Il corso ICDL di livello base a Winterthur riguarda l’uso pratico del computer con Windows 11 e Office 365. Comprende la gestione di file e cartelle, la navigazione web e la posta elettronica, oltre alla formattazione di testi e ai calcoli con fogli di lavoro.",
+        "en": "The basic ICDL course in Winterthur covers practical computer use with Windows 11 and Office 365. Topics include organizing files, using a browser and email, formatting documents in Word, and performing calculations in Excel.",
+        "de": "Der ICDL-Grundkurs in Winterthur behandelt den praktischen Umgang mit Windows 11 und Office 365. Dazu gehören die Organisation von Dateien, Internet und E-Mail sowie Textgestaltung mit Word und Berechnungen in Excel.",
+        "fr": "Le cours ICDL de niveau de base à Winterthur porte sur l’utilisation pratique de Windows 11 et d’Office 365. Il aborde l’organisation des fichiers, la navigation sur Internet et le courrier électronique, ainsi que la mise en forme de textes et les calculs dans Excel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:26:03.484Z"
     },
     "guidle:ACF6pcx::03e9970cb88ee369050c22e095926303b6719aa00392b3967a07a3db1e39e943": {
       "id": "guidle:ACF6pcx",
@@ -48572,6 +48670,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T22:17:26.193Z"
     },
+    "guidle:AELbkKM::dacd5785ebc294689c6b87f456928f0c8a2d6fa5197424f947432c9e57cec996": {
+      "id": "guidle:AELbkKM",
+      "sourceDescriptionHash": "dacd5785ebc294689c6b87f456928f0c8a2d6fa5197424f947432c9e57cec996",
+      "description": "Il camp è dedicato al calcio, con allenamenti e attività ludiche incentrate sulla tecnica. Il programma comprende anche una mezza giornata di giochi vari, un pranzo cucinato fresco e gruppi suddivisi per età, tenendo conto delle preferenze dei bambini.",
+      "descriptionByLocale": {
+        "it": "Il camp è dedicato al calcio, con allenamenti e attività ludiche incentrate sulla tecnica. Il programma comprende anche una mezza giornata di giochi vari, un pranzo cucinato fresco e gruppi suddivisi per età, tenendo conto delle preferenze dei bambini.",
+        "en": "The camp focuses on football, with training and playful work on technical skills. It also includes a half-day of varied games, a freshly prepared lunch, and groups formed by age while taking children's preferences into account.",
+        "de": "Im Camp geht es um Fussballtraining und spielerische Übungen zur Technik. Zum Programm gehören ausserdem ein halbtägiges Angebot mit verschiedenen Spielen, ein frisch zubereitetes Mittagessen und altersbezogene Gruppen, deren Einteilung auch die Wünsche der Kinder berücksichtigt.",
+        "fr": "Le camp est consacré au football, avec des entraînements et des exercices ludiques axés sur la technique. Le programme prévoit aussi une demi-journée de jeux variés, un repas de midi fraîchement cuisiné et des groupes constitués selon l’âge en tenant compte des souhaits des enfants."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:25:35.525Z"
+    },
     "guidle:AeLEHSr::bd951f3c9ff9319a33fb17a6074c98f7415135e7eb9a153e30e7b6407e3a8c40": {
       "id": "guidle:AeLEHSr",
       "sourceDescriptionHash": "bd951f3c9ff9319a33fb17a6074c98f7415135e7eb9a153e30e7b6407e3a8c40",
@@ -48725,6 +48837,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T05:13:01.960Z"
+    },
+    "guidle:AePXqx1::ded493f2c949228601c7acc2d7b3c2c00284991476cb6c4288abc4d708d30cfb": {
+      "id": "guidle:AePXqx1",
+      "sourceDescriptionHash": "ded493f2c949228601c7acc2d7b3c2c00284991476cb6c4288abc4d708d30cfb",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Vitra Campus, VitraHaus; cantone: BS; categoria: Architettura / Design; data: 2027-04-23; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Vitra Campus, VitraHaus; cantone: BS; categoria: Architettura / Design; data: 2027-04-23; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Vitra Campus, VitraHaus; canton: BS; category: Architettura / Design; date: 2027-04-23; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Vitra Campus, VitraHaus; kanton: BS; kategorie: Architettura / Design; datum: 2027-04-23; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Vitra Campus, VitraHaus; canton: BS; catégorie: Architettura / Design; date: 2027-04-23; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:17:47.332Z"
     },
     "guidle:AEPYJMc::7d42f359bac0920b991dcb5782c9a683bd01faca4726a8925d9561270d05b36e": {
       "id": "guidle:AEPYJMc",
@@ -50293,6 +50419,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T21:14:46.052Z"
+    },
+    "guidle:AfCWd4s::a2309bcb173ffcda2c6ddb260d6f6b3cdf984dc3dd7dc72613fc60430a1ac46d": {
+      "id": "guidle:AfCWd4s",
+      "sourceDescriptionHash": "a2309bcb173ffcda2c6ddb260d6f6b3cdf984dc3dd7dc72613fc60430a1ac46d",
+      "description": "Il concerto a cappella si svolge con il pubblico vicino al coro e alla musica. La performance è senza amplificazione presso la Langhuus Kulturfabrik di Cham.",
+      "descriptionByLocale": {
+        "it": "Il concerto a cappella si svolge con il pubblico vicino al coro e alla musica. La performance è senza amplificazione presso la Langhuus Kulturfabrik di Cham.",
+        "en": "This a cappella concert brings the choir and audience together in a close setting. The voices are unamplified at Langhuus Kulturfabrik in Cham.",
+        "de": "Das A-cappella-Konzert findet mit Publikum in unmittelbarer Nähe zum Chor statt. Die Stimmen werden in der Langhuus Kulturfabrik in Cham nicht verstärkt.",
+        "fr": "Ce concert a cappella rapproche le public du chœur et de la musique. Les voix sont présentées sans amplification à la Langhuus Kulturfabrik de Cham."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:24:06.630Z"
     },
     "guidle:AfcZ72c::d0475c1c08effff5bdbff619fba2ea1ae1595a7909d5f4503159c5af18b96ad4": {
       "id": "guidle:AfcZ72c",
@@ -51959,6 +52099,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T14:25:06.165Z"
+    },
+    "guidle:Ag2ZwpE::cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898": {
+      "id": "guidle:Ag2ZwpE",
+      "sourceDescriptionHash": "cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898",
+      "description": "Il corso fornisce basi commerciali e amministrative per chi si prepara a svolgere mansioni d’ufficio, con nozioni di contabilità, gestione aziendale e diritto contrattuale. Il programma comprende anche strumenti digitali, videoscrittura, fogli di calcolo e comunicazione scritta professionale.",
+      "descriptionByLocale": {
+        "it": "Il corso fornisce basi commerciali e amministrative per chi si prepara a svolgere mansioni d’ufficio, con nozioni di contabilità, gestione aziendale e diritto contrattuale. Il programma comprende anche strumenti digitali, videoscrittura, fogli di calcolo e comunicazione scritta professionale.",
+        "en": "This program builds foundational skills for office and commercial work, including accounting, business administration and contract law. Its subjects also cover digital tools, word processing, spreadsheets and professional written communication.",
+        "de": "Der Lehrgang vermittelt kaufmännische Grundlagen für Büro- und Verwaltungsaufgaben, darunter Buchführung, Betriebswirtschaft und Vertragsrecht. Zum Programm gehören auch digitale Anwendungen, Textverarbeitung, Tabellenkalkulation und schriftliche Geschäftskommunikation.",
+        "fr": "Cette formation pose les bases nécessaires à des fonctions administratives et commerciales, avec des notions de comptabilité, de gestion d’entreprise et de droit des contrats. Le programme aborde également les outils numériques, le traitement de texte, les tableurs et la communication écrite professionnelle."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:27:08.679Z"
     },
     "guidle:AG3c3VZ::0df9ff7c40dbdefdad27065b8a91d1a8445cf54875ad9a1fe25c759a8a42da87": {
       "id": "guidle:AG3c3VZ",
@@ -58092,6 +58246,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T20:22:30.759Z"
     },
+    "guidle:AjfLZdP::1a043a0058f702cb1387e579aad51c3b802874be28fe5825687cd270264228bf": {
+      "id": "guidle:AjfLZdP",
+      "sourceDescriptionHash": "1a043a0058f702cb1387e579aad51c3b802874be28fe5825687cd270264228bf",
+      "description": "Il campo sportivo a Kreuzlingen combina attività di diverse discipline e giochi con esercitazioni dedicate alla tecnica del calcio. I partecipanti vengono suddivisi in gruppi adatti alla loro età, tenendo conto anche delle loro preferenze.",
+      "descriptionByLocale": {
+        "it": "Il campo sportivo a Kreuzlingen combina attività di diverse discipline e giochi con esercitazioni dedicate alla tecnica del calcio. I partecipanti vengono suddivisi in gruppi adatti alla loro età, tenendo conto anche delle loro preferenze.",
+        "en": "The sports camp in Kreuzlingen combines activities from different sports with games and football skills practice. Participants are placed in age-appropriate groups, with their preferences also taken into account.",
+        "de": "Das Sportcamp in Kreuzlingen verbindet verschiedene Sportarten und Spiele mit Übungen zur Fußballtechnik. Die Teilnehmenden werden altersgerecht eingeteilt, wobei auch ihre Wünsche berücksichtigt werden.",
+        "fr": "Le camp sportif à Kreuzlingen associe des activités de différentes disciplines et des jeux à des exercices de technique de football. Les participants sont répartis en groupes adaptés à leur âge, en tenant également compte de leurs souhaits."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:22:31.662Z"
+    },
     "guidle:AJFP5Yk::ad7349c65fea746d5efc359e4016f4b469ed110ea736eddfe702b30ab5df70ae": {
       "id": "guidle:AJFP5Yk",
       "sourceDescriptionHash": "ad7349c65fea746d5efc359e4016f4b469ed110ea736eddfe702b30ab5df70ae",
@@ -59631,6 +59799,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T13:42:33.268Z"
+    },
+    "guidle:AJY9JgC::cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898": {
+      "id": "guidle:AJY9JgC",
+      "sourceDescriptionHash": "cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898",
+      "description": "Il corso fornisce una preparazione di base per attività amministrative e d’ufficio, trattando contabilità, economia aziendale, diritto e comunicazione scritta. Comprende inoltre competenze digitali legate a ICDL Base e temi di collaborazione e gestione del proprio lavoro, e si svolge a Zurigo.",
+      "descriptionByLocale": {
+        "it": "Il corso fornisce una preparazione di base per attività amministrative e d’ufficio, trattando contabilità, economia aziendale, diritto e comunicazione scritta. Comprende inoltre competenze digitali legate a ICDL Base e temi di collaborazione e gestione del proprio lavoro, e si svolge a Zurigo.",
+        "en": "This course provides foundational preparation for office and administrative work, with topics including accounting, business administration, law and written communication. Its digital-skills component relates to ICDL Base, and the curriculum also covers collaboration and self-management in Zurich.",
+        "de": "Der Lehrgang vermittelt Grundlagen für kaufmännische und administrative Tätigkeiten und behandelt Rechnungswesen, Betriebswirtschaft, Recht sowie schriftliche Kommunikation. Zum Programm gehören digitale Kompetenzen mit Bezug zu ICDL Base und Themen wie Zusammenarbeit und Selbstmanagement; angeboten wird er in Zürich.",
+        "fr": "Cette formation pose des bases pour des fonctions commerciales et administratives et aborde la comptabilité, la gestion d’entreprise, le droit ainsi que la communication écrite. Elle comprend aussi des compétences numériques liées à ICDL Base et des thèmes de coopération et d’autonomie au travail, à Zurich."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:24:53.622Z"
     },
     "guidle:AjyPFgw::e6fd3987af16deb930b1ccbb69822d9e7c300edf5fe2bad3871f1be6de4daa31": {
       "id": "guidle:AjyPFgw",
@@ -70874,6 +71056,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T17:30:37.340Z"
     },
+    "guidle:AQGrCU8::cfe1b1429dcf3375375083b03ba92b27b3cec9aadc194a521d980ca9e051753d": {
+      "id": "guidle:AQGrCU8",
+      "sourceDescriptionHash": "cfe1b1429dcf3375375083b03ba92b27b3cec9aadc194a521d980ca9e051753d",
+      "description": "Alla Langhuus Kulturfabrik di Cham è in programma un concerto a cappella senza amplificazione. La disposizione avvicina il coro, la musica e il pubblico, senza creare distanza tra chi canta e chi ascolta.",
+      "descriptionByLocale": {
+        "it": "Alla Langhuus Kulturfabrik di Cham è in programma un concerto a cappella senza amplificazione. La disposizione avvicina il coro, la musica e il pubblico, senza creare distanza tra chi canta e chi ascolta.",
+        "en": "Langhuus Kulturfabrik in Cham hosts an unamplified a cappella concert. The format brings the choir and audience together around the music, with little separation between performers and listeners.",
+        "de": "In der Langhuus Kulturfabrik in Cham findet ein unverstärktes A-cappella-Konzert statt. Das Format bringt Chor, Musik und Publikum zusammen, ohne eine deutliche Distanz zwischen Singenden und Zuhörenden zu schaffen.",
+        "fr": "La Langhuus Kulturfabrik à Cham accueille un concert a cappella sans amplification. Le format réunit le chœur et le public autour de la musique, avec peu de séparation entre interprètes et auditeurs."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:27:08.689Z"
+    },
     "guidle:AqHBqQq::81f69882837eb4658b72838067d55c7c3b8f4a83c5077572ba4e5b13db7c8da8": {
       "id": "guidle:AqHBqQq",
       "sourceDescriptionHash": "81f69882837eb4658b72838067d55c7c3b8f4a83c5077572ba4e5b13db7c8da8",
@@ -71924,6 +72120,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T09:33:04.147Z"
     },
+    "guidle:AQYFJ1x::82aaee30e42301ff1f49a66a228e88fac44330d1b042fc3b88af3b0c386847da": {
+      "id": "guidle:AQYFJ1x",
+      "sourceDescriptionHash": "82aaee30e42301ff1f49a66a228e88fac44330d1b042fc3b88af3b0c386847da",
+      "description": "Si tratta delle elezioni cantonali a Urdorf, nel canton Zurigo. Le informazioni associate riguardano le votazioni e il diritto di voto.",
+      "descriptionByLocale": {
+        "it": "Si tratta delle elezioni cantonali a Urdorf, nel canton Zurigo. Le informazioni associate riguardano le votazioni e il diritto di voto.",
+        "en": "This event concerns cantonal elections in Urdorf, in the canton of Zurich. The accompanying information covers voting matters and the right to vote.",
+        "de": "Die Veranstaltung betrifft kantonale Wahlen in Urdorf im Kanton Zürich. Die bereitgestellten Hinweise behandeln Abstimmungen und das Stimm- und Wahlrecht.",
+        "fr": "Cette manifestation porte sur des élections cantonales à Urdorf, dans le canton de Zurich. Les informations associées abordent les votations et le droit de vote."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:23:33.989Z"
+    },
     "guidle:AQYLvVt::33b6a7a9784a9148b16120b53387ef65877762a26ca83997c375447ee2d8ce1c": {
       "id": "guidle:AQYLvVt",
       "sourceDescriptionHash": "33b6a7a9784a9148b16120b53387ef65877762a26ca83997c375447ee2d8ce1c",
@@ -72749,6 +72959,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-19T16:17:52.586Z"
+    },
+    "guidle:AReeFRv::5cb5adb49e148049218e44c4d5ceb09b64942059d9162d0c2960e3ab8a440ce6": {
+      "id": "guidle:AReeFRv",
+      "sourceDescriptionHash": "5cb5adb49e148049218e44c4d5ceb09b64942059d9162d0c2960e3ab8a440ce6",
+      "description": "L’incontro propone la lettura collettiva di testi letterari, accompagnata da una facilitatrice che guida il gruppo. I partecipanti possono poi confrontarsi sui brani, senza che sia richiesta una preparazione specifica.",
+      "descriptionByLocale": {
+        "it": "L’incontro propone la lettura collettiva di testi letterari, accompagnata da una facilitatrice che guida il gruppo. I partecipanti possono poi confrontarsi sui brani, senza che sia richiesta una preparazione specifica.",
+        "en": "The gathering centers on reading literary passages together, with a facilitator guiding the group. Participants can then exchange their impressions, and no prior preparation is required.",
+        "de": "Bei diesem Treffen werden literarische Texte gemeinsam gelesen, während eine Leseleitung den Ablauf begleitet. Anschliessend ist ein Austausch über das Gehörte vorgesehen; besondere Vorkenntnisse sind nicht erforderlich.",
+        "fr": "Cette rencontre propose la lecture collective de textes littéraires sous la conduite d’une animatrice. Les participants peuvent ensuite échanger leurs impressions, sans qu’une préparation préalable soit nécessaire."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:24:36.403Z"
     },
     "guidle:ArEgaLe::18a8aa48c1574a230ab7566d6f5a81529d8a25fc9fd11e3b7c1c2276661b6955": {
       "id": "guidle:ArEgaLe",
@@ -74696,6 +74920,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T18:11:39.201Z"
     },
+    "guidle:AsbMKEc::522b6f92765f3057c7941eb9581e6c75871e487e3055e6d769a9ecd5236db34a": {
+      "id": "guidle:AsbMKEc",
+      "sourceDescriptionHash": "522b6f92765f3057c7941eb9581e6c75871e487e3055e6d769a9ecd5236db34a",
+      "description": "L’incontro affronta i rischi presenti negli ambienti digitali. Offre informazioni su come riconoscere queste minacce e proteggersi.",
+      "descriptionByLocale": {
+        "it": "L’incontro affronta i rischi presenti negli ambienti digitali. Offre informazioni su come riconoscere queste minacce e proteggersi.",
+        "en": "The event addresses risks encountered online. It presents information about ways to guard against digital threats.",
+        "de": "Die Veranstaltung behandelt unterschiedliche Risiken im digitalen Raum. Sie vermittelt Informationen dazu, wie man sich vor solchen Gefahren schützen kann.",
+        "fr": "La rencontre porte sur les risques liés aux usages numériques. Elle présente des moyens de mieux s’en prémunir."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:35:07.497Z"
+    },
     "guidle:AsBt7CG::667e4aded63b407354ece16478142a2e938c899ff24c99ac086cf5ffd6014250": {
       "id": "guidle:AsBt7CG",
       "sourceDescriptionHash": "667e4aded63b407354ece16478142a2e938c899ff24c99ac086cf5ffd6014250",
@@ -76586,6 +76824,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T14:16:30.002Z"
     },
+    "guidle:AsYyKSW::12be6bd0a4e97aae42e780fca1731758521beb5a1b882d0e0db9c1577c9ef96e": {
+      "id": "guidle:AsYyKSW",
+      "sourceDescriptionHash": "12be6bd0a4e97aae42e780fca1731758521beb5a1b882d0e0db9c1577c9ef96e",
+      "description": "Durante il corso, i partecipanti osservano le piante in serra e ne realizzano schizzi con un supporto da disegno e matite. L’attività è adatta agli adulti senza esperienza precedente e si concentra sulle forme, le linee e i colori delle piante.",
+      "descriptionByLocale": {
+        "it": "Durante il corso, i partecipanti osservano le piante in serra e ne realizzano schizzi con un supporto da disegno e matite. L’attività è adatta agli adulti senza esperienza precedente e si concentra sulle forme, le linee e i colori delle piante.",
+        "en": "Participants observe plants in the greenhouse and sketch them using a drawing board and pencils. The course is suitable for adults with no previous experience and focuses on representing the plants’ forms, lines and colours.",
+        "de": "Im Kurs werden Pflanzen im Gewächshaus beobachtet und mit Zeichenbrett und Stiften skizziert. Das Angebot eignet sich für Erwachsene ohne Vorkenntnisse und behandelt die Darstellung von Formen, Linien und Farben.",
+        "fr": "Les participants observent les plantes en serre et en font des croquis à l’aide d’un support de dessin et de crayons. Le cours convient aux adultes sans expérience préalable et porte sur la représentation des formes, des lignes et des couleurs."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:27:08.716Z"
+    },
     "guidle:ASZ1eGK::df1294a167e82fddec34f94b9de7eb1ed8f13e5a0e4aec3d4d17c4821e6381cf": {
       "id": "guidle:ASZ1eGK",
       "sourceDescriptionHash": "df1294a167e82fddec34f94b9de7eb1ed8f13e5a0e4aec3d4d17c4821e6381cf",
@@ -76851,6 +77103,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:15:58.303Z"
+    },
+    "guidle:At53m4Z::12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9": {
+      "id": "guidle:At53m4Z",
+      "sourceDescriptionHash": "12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9",
+      "description": "A Weinfelden, uomini si riuniscono in piccolo gruppo. Il confronto riguarda questioni legate alla vita e alla fede.",
+      "descriptionByLocale": {
+        "it": "A Weinfelden, uomini si riuniscono in piccolo gruppo. Il confronto riguarda questioni legate alla vita e alla fede.",
+        "en": "Men meet in a small group in Weinfelden. Their discussion focuses on questions of life and faith.",
+        "de": "In Weinfelden treffen sich Männer in einer kleinen Runde. Im Gespräch geht es um Fragen zu Leben und Glauben.",
+        "fr": "À Weinfelden, des hommes se retrouvent en petit groupe. Les échanges portent sur des questions de vie et de foi."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:24:06.547Z"
     },
     "guidle:At59VUb::85b30f164c75429f7a784481f298245108914b5ebe202c10b89009f7d1924cde": {
       "id": "guidle:At59VUb",
@@ -79973,6 +80239,34 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:32:57.737Z"
+    },
+    "guidle:AuHvZwD::7b811d78876f8e5d8a681348e79e3f717406565ff3ef0053003c8360e8d77481": {
+      "id": "guidle:AuHvZwD",
+      "sourceDescriptionHash": "7b811d78876f8e5d8a681348e79e3f717406565ff3ef0053003c8360e8d77481",
+      "description": "Una competizione per conducenti di mezzi battipista dei Grigioni si svolge presso Bergbahnen Obersaxen Mundaun. I partecipanti si misurano alla guida dei loro potenti mezzi.",
+      "descriptionByLocale": {
+        "it": "Una competizione per conducenti di mezzi battipista dei Grigioni si svolge presso Bergbahnen Obersaxen Mundaun. I partecipanti si misurano alla guida dei loro potenti mezzi.",
+        "en": "This competition brings together piste-groomer operators from Graubünden at Bergbahnen Obersaxen Mundaun. Participants compete using their powerful machines.",
+        "de": "In Obersaxen Mundaun findet ein Wettkampf für Pistenmaschinenfahrer:innen aus Graubünden statt. Die Teilnehmenden messen sich mit ihren Maschinen.",
+        "fr": "Une épreuve réunit des conducteurs de machines de piste des Grisons à Obersaxen Mundaun. Les participants s’affrontent au volant de leurs engins."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:22:08.093Z"
+    },
+    "guidle:AUi3KJB::70f549406f958a2b1f48b19dc21e128d658a3232dba927d8840fee72a60c818a": {
+      "id": "guidle:AUi3KJB",
+      "sourceDescriptionHash": "70f549406f958a2b1f48b19dc21e128d658a3232dba927d8840fee72a60c818a",
+      "description": "La Rhyality Immersive Art Hall presenta un’esperienza d’arte immersiva che evoca viaggi in mondi lontani. La struttura si trova presso le Cascate del Reno, nel Canton Sciaffusa.",
+      "descriptionByLocale": {
+        "it": "La Rhyality Immersive Art Hall presenta un’esperienza d’arte immersiva che evoca viaggi in mondi lontani. La struttura si trova presso le Cascate del Reno, nel Canton Sciaffusa.",
+        "en": "Rhyality Immersive Art Hall presents an immersive art experience with journeys into distant worlds. The venue is by the Rhine Falls, in the canton of Schaffhausen.",
+        "de": "Die Rhyality Immersive Art Hall bietet eine immersive Kunsterfahrung mit Reisen in ferne Welten. Der Veranstaltungsort liegt am Rheinfall im Kanton Schaffhausen.",
+        "fr": "La Rhyality Immersive Art Hall propose une expérience artistique immersive qui évoque des voyages vers des mondes lointains. Le lieu se trouve près des chutes du Rhin, dans le canton de Schaffhouse."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:22:30.611Z"
     },
     "guidle:Aui8R6s::c80699cbd79f8974e9a1458247c37d6bfff6770c40d1d9a546023fb4e6ddc544": {
       "id": "guidle:Aui8R6s",
@@ -85028,6 +85322,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T16:17:32.749Z"
     },
+    "guidle:Awu3Fyc::9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d": {
+      "id": "guidle:Awu3Fyc",
+      "sourceDescriptionHash": "9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d",
+      "description": "Il percorso ICDL Base riunisce nozioni di informatica e uso di Internet con attività introduttive su Word ed Excel. Include inoltre competenze per organizzare documenti, gestire posta elettronica e calendario e svolgere calcoli con funzioni e formule.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL Base riunisce nozioni di informatica e uso di Internet con attività introduttive su Word ed Excel. Include inoltre competenze per organizzare documenti, gestire posta elettronica e calendario e svolgere calcoli con funzioni e formule.",
+        "en": "The ICDL Base course covers introductory computer and online skills alongside basic work in Word and Excel. It also addresses file organization, email and calendar use, and spreadsheet calculations using functions and formulas.",
+        "de": "Der Kurs ICDL Base verbindet Grundlagen am Computer und im Internet mit ersten Anwendungen in Word und Excel. Behandelt werden auch die Dateiorganisation, E-Mail und Kalender sowie Berechnungen mit Tabellenfunktionen und Formeln.",
+        "fr": "La formation ICDL Base aborde les notions fondamentales en informatique et en ligne, ainsi que les premiers usages de Word et Excel. Elle traite aussi du classement des fichiers, de la messagerie et du calendrier, ainsi que des calculs à l’aide de fonctions et de formules."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:21:12.629Z"
+    },
     "guidle:AwU7rrR::98c1acf39ad38bb2a1ccae65645f5ac496a001c649b54e8d0db884b8e53e2533": {
       "id": "guidle:AwU7rrR",
       "sourceDescriptionHash": "98c1acf39ad38bb2a1ccae65645f5ac496a001c649b54e8d0db884b8e53e2533",
@@ -87576,6 +87884,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-05T22:17:45.725Z"
     },
+    "guidle:AXyGf4x::d77bf4ef5761298fa047b10e2d5f1e7da48bfa7f193d42df0086cc883d42c753": {
+      "id": "guidle:AXyGf4x",
+      "sourceDescriptionHash": "d77bf4ef5761298fa047b10e2d5f1e7da48bfa7f193d42df0086cc883d42c753",
+      "description": "Si tratta di una visita guidata aperta al pubblico presso il Museum für medizinhistorische Bücher. Il museo è dedicato ai libri di storia della medicina.",
+      "descriptionByLocale": {
+        "it": "Si tratta di una visita guidata aperta al pubblico presso il Museum für medizinhistorische Bücher. Il museo è dedicato ai libri di storia della medicina.",
+        "en": "The event is a public guided tour at the Museum für medizinhistorische Bücher. The museum is dedicated to books on the history of medicine.",
+        "de": "Die Veranstaltung ist eine öffentliche Führung im Museum für medizinhistorische Bücher. Das Museum widmet sich Büchern zur Geschichte der Medizin.",
+        "fr": "Il s’agit d’une visite guidée ouverte au public au Museum für medizinhistorische Bücher. Le musée est consacré aux livres d’histoire de la médecine."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:24:31.425Z"
+    },
     "guidle:AxyGHw5::1529df2770da2f45c1fb0269367fd53cd21fca0682beaff07c861cc8a863d591": {
       "id": "guidle:AxyGHw5",
       "sourceDescriptionHash": "1529df2770da2f45c1fb0269367fd53cd21fca0682beaff07c861cc8a863d591",
@@ -88023,6 +88345,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-08T18:28:09.700Z"
+    },
+    "guidle:AY9Crtx::3e180214fd5c68d39386cf215b5bcd0a7bd4c494f5e25ffd2b928c2afe8cb171": {
+      "id": "guidle:AY9Crtx",
+      "sourceDescriptionHash": "3e180214fd5c68d39386cf215b5bcd0a7bd4c494f5e25ffd2b928c2afe8cb171",
+      "description": "La prima proposta di Cinématismes al Pôle Sud mette in dialogo poesia e creazione audiovisiva. L’iniziativa si collega al Printemps de la poésie.",
+      "descriptionByLocale": {
+        "it": "La prima proposta di Cinématismes al Pôle Sud mette in dialogo poesia e creazione audiovisiva. L’iniziativa si collega al Printemps de la poésie.",
+        "en": "At Pôle Sud, poetry and audiovisual creation are the focus of Cinématismes’ inaugural gathering. The event is part of Printemps de la poésie.",
+        "de": "Ein erstes Treffen von Cinématismes im Pôle Sud beleuchtet Berührungspunkte zwischen Poesie und audiovisueller Kunst. Es gehört zum Printemps de la poésie.",
+        "fr": "À Pôle Sud, la première rencontre de Cinématismes met en regard la poésie et la création audiovisuelle. Elle s’inscrit dans la programmation du Printemps de la poésie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:29:03.001Z"
     },
     "guidle:Ay9M4aw::61163c0cec1b36e04e347a7188e325865ac2d0fe6ee3fe2138b023214b4f8b97": {
       "id": "guidle:Ay9M4aw",
@@ -89200,6 +89536,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T18:15:58.140Z"
     },
+    "guidle:AypVVNL::135cdd1b16ea2f67e7bc86821589e929b3c8ecaa80f713cd1eb2473d324d43b3": {
+      "id": "guidle:AypVVNL",
+      "sourceDescriptionHash": "135cdd1b16ea2f67e7bc86821589e929b3c8ecaa80f713cd1eb2473d324d43b3",
+      "description": "A Spiez, un laboratorio pratico tratta la gestione del compost e la produzione di carbone vegetale con un Kon-Tiki. I partecipanti confrontano terreni e compost in varie fasi, poi scoprono come preparare la Terra Preta e valutare l’impiego del carbone vegetale nell’orto.",
+      "descriptionByLocale": {
+        "it": "A Spiez, un laboratorio pratico tratta la gestione del compost e la produzione di carbone vegetale con un Kon-Tiki. I partecipanti confrontano terreni e compost in varie fasi, poi scoprono come preparare la Terra Preta e valutare l’impiego del carbone vegetale nell’orto.",
+        "en": "In Spiez, this practical workshop covers compost management and the production of biochar with a Kon-Tiki. Participants compare soils and compost at different stages, then explore how to prepare Terra Preta and assess the use of biochar in a garden.",
+        "de": "In Spiez behandelt der Praxisworkshop die Kompostpflege und die Herstellung von Pflanzenkohle im Kon-Tiki. Die Teilnehmenden vergleichen Böden und Kompost in unterschiedlichen Reifestufen und erfahren, wie Terra Preta angesetzt und Pflanzenkohle im Garten eingesetzt werden kann.",
+        "fr": "À Spiez, cet atelier pratique porte sur le compostage et la fabrication de biochar avec un Kon-Tiki. Les participants comparent des sols et du compost à différents stades, puis découvrent comment préparer la Terra Preta et évaluer l’usage du biochar au jardin."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:22:30.570Z"
+    },
     "guidle:AYPYDSR::05731d02a89a6902b7ff971f31e68bac387266be1bc0c7fa1c341b6f3328ea59": {
       "id": "guidle:AYPYDSR",
       "sourceDescriptionHash": "05731d02a89a6902b7ff971f31e68bac387266be1bc0c7fa1c341b6f3328ea59",
@@ -89381,6 +89731,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:17:59.832Z"
+    },
+    "guidle:AYRZkmp::bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507": {
+      "id": "guidle:AYRZkmp",
+      "sourceDescriptionHash": "bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507",
+      "description": "L’attività propone una sessione di Go presso la Kornhausbibliothek. Il Go è un gioco da tavolo asiatico, tra i più antichi giochi di strategia, con regole semplici da apprendere.",
+      "descriptionByLocale": {
+        "it": "L’attività propone una sessione di Go presso la Kornhausbibliothek. Il Go è un gioco da tavolo asiatico, tra i più antichi giochi di strategia, con regole semplici da apprendere.",
+        "en": "The event is a Go-playing session at the Kornhausbibliothek. Go is an Asian board game with a long history in strategic play, and its rules are straightforward to learn.",
+        "de": "Die Veranstaltung bietet Gelegenheit, Go in der Kornhausbibliothek zu spielen. Das asiatische Strategiespiel gehört zu den ältesten seiner Art, und seine Regeln sind leicht zu lernen.",
+        "fr": "Cette activité permet de jouer au Go à la Kornhausbibliothek. Ce jeu de plateau asiatique figure parmi les plus anciens jeux de stratégie, et ses règles sont faciles à assimiler."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:25:04.292Z"
     },
     "guidle:AyS2KRX::6ec708d2a1b1bc6144c65edbf8f3c152e2b07cda72a8efd96fef8f8c0e04d415": {
       "id": "guidle:AyS2KRX",
@@ -114834,6 +115198,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T11:30:20.343Z"
     },
+    "myswitzerland:31bef9f14b84490cb28b3a8ef3a3f1bb::0357ef67bf7f7d9c851937f092c33bf31151053f5eb0e82e179de6349d7581ee": {
+      "id": "myswitzerland:31bef9f14b84490cb28b3a8ef3a3f1bb",
+      "sourceDescriptionHash": "0357ef67bf7f7d9c851937f092c33bf31151053f5eb0e82e179de6349d7581ee",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zurich; municipality: Zürich; canton: ZH; category: Event; date: 2027-04-17. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zurich; gemeinde: Zürich; kanton: ZH; kategorie: Event; datum: 2027-04-17. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zurich; commune: Zürich; canton: ZH; catégorie: Event; date: 2027-04-17. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:17:51.854Z"
+    },
     "myswitzerland:31c0af8c16e048239a7c905277dfec20::80ea53265f9328dfe129b9d1e37533180258d52aaf3eca7e87c4b2aecfd66c80": {
       "id": "myswitzerland:31c0af8c16e048239a7c905277dfec20",
       "sourceDescriptionHash": "80ea53265f9328dfe129b9d1e37533180258d52aaf3eca7e87c4b2aecfd66c80",
@@ -115631,6 +116009,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T03:15:02.025Z"
+    },
+    "myswitzerland:335440be0eec4633bda770ec54d04dfe::dc1c836538990c60b546314df6c5484d7ed8eb26d8605b3ba1f9a0a3ad859d14": {
+      "id": "myswitzerland:335440be0eec4633bda770ec54d04dfe",
+      "sourceDescriptionHash": "dc1c836538990c60b546314df6c5484d7ed8eb26d8605b3ba1f9a0a3ad859d14",
+      "description": "A Zurigo, Neuland presenta la musica classica e le caratteristiche di un’orchestra da camera. Il formato si rivolge a chi desidera avvicinarsi a questo ambito musicale.",
+      "descriptionByLocale": {
+        "it": "A Zurigo, Neuland presenta la musica classica e le caratteristiche di un’orchestra da camera. Il formato si rivolge a chi desidera avvicinarsi a questo ambito musicale.",
+        "en": "In Zurich, Neuland offers an introduction to classical music and the features of a chamber orchestra. The format is intended for people curious about this musical field.",
+        "de": "Neuland in Zürich vermittelt einen Zugang zur klassischen Musik und beleuchtet Besonderheiten eines Kammerorchesters. Das Format richtet sich an Menschen, die diese Musikrichtung näher kennenlernen möchten.",
+        "fr": "À Zurich, Neuland propose une approche de la musique classique et des particularités d’un orchestre de chambre. Ce format s’adresse aux personnes qui souhaitent découvrir cet univers musical."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:34:56.326Z"
     },
     "myswitzerland:335d0c20150a47a0a61981fe12ef1f60::98301f46ddb50803773c5f1d7c91247d283287f82ec602632e73ff9fd59ed954": {
       "id": "myswitzerland:335d0c20150a47a0a61981fe12ef1f60",
@@ -116821,6 +117213,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T14:27:56.083Z"
+    },
+    "myswitzerland:35d2ac6115554079b24b39c8412c809b::53ffc87f953d12fb4345694b96460e97b2c328d7a905d817bd56244790bd1666": {
+      "id": "myswitzerland:35d2ac6115554079b24b39c8412c809b",
+      "sourceDescriptionHash": "53ffc87f953d12fb4345694b96460e97b2c328d7a905d817bd56244790bd1666",
+      "description": "A Blatten-Belalp è prevista la terza edizione di un derby di soapbox. Si tratta di un evento ricorrente dedicato alle corse di soapbox.",
+      "descriptionByLocale": {
+        "it": "A Blatten-Belalp è prevista la terza edizione di un derby di soapbox. Si tratta di un evento ricorrente dedicato alle corse di soapbox.",
+        "en": "Blatten-Belalp hosts the third edition of a soapbox derby. The recurring event is centered on soapbox racing.",
+        "de": "In Blatten-Belalp findet die dritte Ausgabe eines Seifenkistenrennens statt. Die wiederkehrende Veranstaltung dreht sich um ein Seifenkisten-Derby.",
+        "fr": "Blatten-Belalp accueille la troisième édition d’une course de caisses à savon. Cet événement récurrent porte sur un derby de caisses à savon."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T23:33:53.834Z"
     },
     "myswitzerland:35d5eb3d59714bb08ae90d4b1a80fe6e::0917d5aade70a51d25fcb7865946dfb83fa1ca041d174e45fdf7f79af2c56738": {
       "id": "myswitzerland:35d5eb3d59714bb08ae90d4b1a80fe6e",
@@ -229891,6 +230297,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A162utx::5c0f8da5c0590696becf2c971e9320540dc49a3aa93f6c3268c373276a365e2f": {
+      "id": "guidle:A162utx",
+      "sourceDescriptionHash": "5c0f8da5c0590696becf2c971e9320540dc49a3aa93f6c3268c373276a365e2f",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:32:37.799Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A1JuikM::2e5a8cb3fc3fe66c37447d7bcfd195e31f795f662c82b6fe53684f256ab36308": {
       "id": "guidle:A1JuikM",
       "sourceDescriptionHash": "2e5a8cb3fc3fe66c37447d7bcfd195e31f795f662c82b6fe53684f256ab36308",
@@ -230269,6 +230684,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A7mRq5W::d5b356991659d8aac9bc9ca84253029197252c53a610b509f7cf8c3e0ad0da5f": {
+      "id": "guidle:A7mRq5W",
+      "sourceDescriptionHash": "d5b356991659d8aac9bc9ca84253029197252c53a610b509f7cf8c3e0ad0da5f",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:28:06.020Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A7ni4mZ::6bc64e1d1968bfd5100ca0070236b66d76452c063e420fb2e22307ad304881c1": {
       "id": "guidle:A7ni4mZ",
       "sourceDescriptionHash": "6bc64e1d1968bfd5100ca0070236b66d76452c063e420fb2e22307ad304881c1",
@@ -230458,6 +230882,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AagP7G8::ed1ebd898054d6f170739fe256fa76337c7d441fc3d54136262defecd71e9c7d": {
+      "id": "guidle:AagP7G8",
+      "sourceDescriptionHash": "ed1ebd898054d6f170739fe256fa76337c7d441fc3d54136262defecd71e9c7d",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:30:58.668Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AAhUTNs::66a2b1251c9aa0dbfc625f60de74c17d04e8062e13e541d2b0f0d21cc2baab78": {
       "id": "guidle:AAhUTNs",
       "sourceDescriptionHash": "66a2b1251c9aa0dbfc625f60de74c17d04e8062e13e541d2b0f0d21cc2baab78",
@@ -230482,6 +230915,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T13:46:34.574Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AB2xEUA::cced418f12711a822123e976147321ac1b71ff80958ecb0cb42957c2d3a2f712": {
+      "id": "guidle:AB2xEUA",
+      "sourceDescriptionHash": "cced418f12711a822123e976147321ac1b71ff80958ecb0cb42957c2d3a2f712",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:20:03.332Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230629,6 +231071,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AcgBCap::11fda98a34e432e433c89c963182b4d39f7ad9b2520d007a416642c26f646f43": {
+      "id": "guidle:AcgBCap",
+      "sourceDescriptionHash": "11fda98a34e432e433c89c963182b4d39f7ad9b2520d007a416642c26f646f43",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:37:51.381Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AcktdPh::282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689": {
       "id": "guidle:AcktdPh",
       "sourceDescriptionHash": "282decd7d8c9f2266f64c31806c2c2cfe14d5ed375f04e9ae89a7555156a4689",
@@ -230698,6 +231149,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:46:15.823Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:Ad5tdx1::8e9d1267e87429d03f721a46350c1cbb79c038cf755c17e54f15b31b79955de2": {
+      "id": "guidle:Ad5tdx1",
+      "sourceDescriptionHash": "8e9d1267e87429d03f721a46350c1cbb79c038cf755c17e54f15b31b79955de2",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:29:06.967Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230908,6 +231368,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AeLQagw::5cb5adb49e148049218e44c4d5ceb09b64942059d9162d0c2960e3ab8a440ce6": {
+      "id": "guidle:AeLQagw",
+      "sourceDescriptionHash": "5cb5adb49e148049218e44c4d5ceb09b64942059d9162d0c2960e3ab8a440ce6",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:30:04.239Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AeNa7pF::b800eb684e268968aae969f33788dda0a425c117a02a5eca9ac2e07f9d13754e": {
       "id": "guidle:AeNa7pF",
       "sourceDescriptionHash": "b800eb684e268968aae969f33788dda0a425c117a02a5eca9ac2e07f9d13754e",
@@ -230986,6 +231455,15 @@
       "code": "sentence-count",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T23:17:28.587Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AFPQiq2::e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7": {
+      "id": "guidle:AFPQiq2",
+      "sourceDescriptionHash": "e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:20:54.620Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233230,6 +233708,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:AxXn2MS::5cb2b4b8ac4f39e41dfb8a8947b1fa0738d598e2efc0abfbd721d2415663926a": {
+      "id": "guidle:AxXn2MS",
+      "sourceDescriptionHash": "5cb2b4b8ac4f39e41dfb8a8947b1fa0738d598e2efc0abfbd721d2415663926a",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:21:44.151Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AXXq2mZ::d28ddc4dc682071f4289936ed540bc59106aec48326c77d0b5a8455da5074eef": {
       "id": "guidle:AXXq2mZ",
       "sourceDescriptionHash": "d28ddc4dc682071f4289936ed540bc59106aec48326c77d0b5a8455da5074eef",
@@ -234082,6 +234569,15 @@
       "code": "new-number",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-12T22:19:40.519Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4::102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0": {
+      "id": "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4",
+      "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0",
+      "code": "new-date-or-price",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-12T23:32:25.826Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
