@@ -1794,34 +1794,30 @@
       "date": "2026-12-12",
       "windowHours": 24,
       "counts": {
-        "accepted": 143,
-        "lockout": 1,
+        "accepted": 87,
+        "lockout": 0,
         "optout": 0,
-        "clock": 1,
-        "noise": 1,
+        "clock": 2,
+        "noise": 4,
         "unknown": 0
       },
       "byReason": {
-        "invalid_auth_code": 1,
-        "auth_code_not_yet_valid": 1,
-        "auth_code_expired": 1
+        "invalid_auth_code": 4,
+        "auth_code_not_yet_valid": 2
       },
-      "graded": 144,
-      "lockoutRate": 0.006944444444444444,
+      "graded": 87,
+      "lockoutRate": 0,
       "acceptedByScheme": {
-        "legacy": 142,
-        "v1": 1
+        "legacy": 87
       },
-      "ageDaysP50": 27,
-      "ageDaysP95": 27,
+      "ageDaysP50": null,
+      "ageDaysP95": null,
       "observedPolicy": {
         "mintScheme": "v1",
         "ttlDays": 30,
         "legacySunset": null
       },
-      "findings": [
-        "first_lockout_after_zero_baseline"
-      ]
+      "findings": []
     }
   ]
 }
