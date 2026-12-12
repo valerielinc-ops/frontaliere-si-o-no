@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-09T19:46:09.771Z",
+  "assembledAt": "2026-12-11T22:50:29.324Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -241059,7 +241059,6 @@
       },
       "startDate": "2027-06-23",
       "endDate": "2027-06-23",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Zurich",
       "comune": "Zürich",
@@ -241072,16 +241071,14 @@
         "lng": 8.5379695
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Zurich"
-      },
-      "sourceDescriptionHash": "c10b1a999fe186f90bab7dbb8566f0f152ce5fa5acc50536cc407664e29a70bf"
+      "sourceDescriptionHash": "6eabe73644bcfc442e037e04e0d6e13a3219964b9812f0e33a006f24d17bda98",
+      "previousRoutes": [
+        {
+          "canton": "ZH",
+          "comune": "Zürich",
+          "slug": "mirga-grazinyte-tyla-beatrice-rana-2027-06-23-2"
+        }
+      ]
     },
     {
       "id": "myswitzerland:8854042514b548c3be11a004584a95ba",
@@ -287118,6 +287115,409 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "598a6edcdc6f394614f1e9a0c3a338378da1920ab38fc15a61fea451087c84ec"
+    },
+    {
+      "id": "myswitzerland:8ab3706648954cbcb2f4d93e9ed3c8bc",
+      "title": "Gentle Exercise Class for Seniors",
+      "titleByLocale": {
+        "it": "Gentle Exercise Class for Seniors",
+        "en": "Gentle Exercise Class for Seniors",
+        "de": "Sanftes Fitnesstraining für Senioren",
+        "fr": "Gym Douce Seniors"
+      },
+      "startDate": "2027-01-04",
+      "endDate": "2027-02-15",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/gentle-exercise-class-for-seniors/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4604886,
+        "lng": 6.8469918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "27adc0b88b9fb7e12806eca8fe7ba948c69a72e3a467274568c64a6ba8d45d7e"
+    },
+    {
+      "id": "myswitzerland:8a70ad37b29646baa38968ca8a99f734",
+      "title": "LET'S ALL GO TO THE MOVIES: One Last One for the Road",
+      "titleByLocale": {
+        "it": "LET'S ALL GO TO THE MOVIES: One Last One for the Road",
+        "en": "LET'S ALL GO TO THE MOVIES: One Last One for the Road",
+        "de": "ALLE INS KINO: Der letzte Film zum Abschluss",
+        "fr": "Tous en Salles : Le dernier pour la route"
+      },
+      "startDate": "2027-02-17",
+      "endDate": "2027-02-17",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lets-all-go-to-the-movies-one-last-one-for-the-road/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4608723,
+        "lng": 6.8412469
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "26cd0a2169b658b2d9698255d06d510911a144e294ef39d20dba598d1e1df1ea"
+    },
+    {
+      "id": "myswitzerland:8a3ce894678242e6a92bdad73d72f0ca",
+      "title": "Carrousel",
+      "titleByLocale": {
+        "it": "Carrousel",
+        "en": "Carrousel",
+        "de": "Carrousel",
+        "fr": "Carrousel"
+      },
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-14",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/carrousel-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2218666,
+        "lng": 7.3681163
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0f22de29fcdf48c55c9631d6fa3f917e30540218ffe7a7f4fafbeb93b3cdadd4"
+    },
+    {
+      "id": "myswitzerland:8a2e9fca5a96442f8beadf8db777a2fd",
+      "title": "Freschi-Clän Xmas Party",
+      "titleByLocale": {
+        "it": "Freschi-Clän Xmas Party",
+        "en": "Freschi-Clän Xmas Party",
+        "de": "Freschi-Clän Xmas Party",
+        "fr": "Freschi-Clän Xmas Party"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/freschi-claen-xmas-party/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3740855,
+        "lng": 8.5246346
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c9c06e13562799211175bc6c40a4bc77fa79d33404c907fd6e1410e80fbed247"
+    },
+    {
+      "id": "myswitzerland:899379ab172c4e6aacc767879727c59a",
+      "title": "STERNGUCKER NACHT 2027 - EIN FAMILIENABENTEUER UNTER STERNEN",
+      "titleByLocale": {
+        "it": "STERNGUCKER NACHT 2027 - EIN FAMILIENABENTEUER UNTER STERNEN",
+        "en": "STERNGUCKER NACHT 2027 - EIN FAMILIENABENTEUER UNTER STERNEN",
+        "de": "STERNGUCKER NACHT 2027 - EIN FAMILIENABENTEUER UNTER STERNEN",
+        "fr": "STERNGUCKER NACHT 2027 - EIN FAMILIENABENTEUER UNTER STERNEN"
+      },
+      "startDate": "2027-07-27",
+      "endDate": "2027-08-07",
+      "category": "Event",
+      "venue": "Stoos",
+      "comune": "Morschach",
+      "canton": "SZ",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/sterngucker-nacht-2027-ein-familienabenteuer-unter-sternen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9797573,
+        "lng": 8.6669493
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "40af6646118cd25e4c0cbc38f045d7f62f418a09ae05e0061519f73d3ede78cf"
+    },
+    {
+      "id": "myswitzerland:896cc225c2034ccab21278f0cd2f4cef",
+      "title": "Chant de la nuit",
+      "titleByLocale": {
+        "it": "Chant de la nuit",
+        "en": "Chant de la nuit",
+        "de": "Chant de la nuit",
+        "fr": "Chant de la nuit"
+      },
+      "startDate": "2027-01-20",
+      "endDate": "2027-01-21",
+      "category": "Event",
+      "venue": "Geneva",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/chant-de-la-nuit/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2014024,
+        "lng": 6.1410618
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "6d64f14687281d3e0bdaddc2eb796319d0d2eeb770f746d3f6ec573f416ccd85"
+    },
+    {
+      "id": "myswitzerland:88fb923fa0e445d881dc5958a736c92d",
+      "title": "Visite publique : History and Flavours (F/D)",
+      "titleByLocale": {
+        "it": "Visite publique : History and Flavours (F/D)",
+        "en": "Visite publique : History and Flavours (F/D)",
+        "de": "Öffentliche Führung: Geschichte und Genuss",
+        "fr": "Visite publique : Histoire et Terroir"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-03-20",
+      "category": "Event",
+      "venue": "Fribourg",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/visite-publique-history-and-flavours-fd/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.803421,
+        "lng": 7.153472
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "dd7c011050a29ad6ba2f5d2349a1bb9a74bd085d00d634f9ce27bfc947c1c7cf"
+    },
+    {
+      "id": "myswitzerland:88d1ef6283cc40ec87d37177eb9a6cc1",
+      "title": "Capriccio Barockorchester & Nuria Rial - «Salve Regina»",
+      "titleByLocale": {
+        "it": "Capriccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "en": "Capriccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "de": "Capriccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "fr": "Capriccio Barockorchester & Nuria Rial - «Salve Regina»"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/capriccio-barockorchester-nuria-rial-salve-regina/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5590699,
+        "lng": 7.5858628
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "78d88501ac43be7ff8a39ab023304ce107d44b87ac48c180d38f6ddc7fd8b637"
+    },
+    {
+      "id": "myswitzerland:88cbc7a093c44a93baa89c7650a19cdb",
+      "title": "Seidenhof Weihnachtsmarkt",
+      "titleByLocale": {
+        "it": "Seidenhof Weihnachtsmarkt",
+        "en": "Seidenhof Weihnachtsmarkt",
+        "de": "Seidenhof Weihnachtsmarkt",
+        "fr": "Seidenhof Weihnachtsmarkt"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11",
+      "category": "Event",
+      "venue": "Basilea",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/seidenhof-weihnachtsmarkt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5614962,
+        "lng": 7.5865596
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4f8cd81811efd67eadecf0daf96faafd1032d1c6080e609d26dcafce74c32e24"
+    },
+    {
+      "id": "myswitzerland:8804dc36b59046ca9726c8674823d2ea",
+      "title": "Weihnachtsmarkt Frauenfeld",
+      "titleByLocale": {
+        "it": "Weihnachtsmarkt Frauenfeld",
+        "en": "Weihnachtsmarkt Frauenfeld",
+        "de": "Weihnachtsmarkt Frauenfeld",
+        "fr": "Weihnachtsmarkt Frauenfeld"
+      },
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Frauenfeld",
+      "comune": "Frauenfeld",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weihnachtsmarkt-frauenfeld/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5565238,
+        "lng": 8.9004175
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a8a5d03d542f700567eea544198597f04d61b8c09ffc2d22904e243ff1bfab5a"
+    },
+    {
+      "id": "myswitzerland:87e0501003864aee97aebb385d71b90a",
+      "title": "Neujahrsapéro / apero da Büman",
+      "titleByLocale": {
+        "it": "Neujahrsapéro / apero da Büman",
+        "en": "Neujahrsapéro / apero da Büman",
+        "de": "Neujahrsapéro / apero da Büman",
+        "fr": "Neujahrsapéro / apero da Büman"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "Guarda",
+      "comune": "Scuol",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/neujahrsapero-apero-da-bueman/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7756707,
+        "lng": 10.1528726
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0fedfe28c8b98a3c2828af4ede1dd263cafe5d9156910da1b8f138d56cd8c91b"
+    },
+    {
+      "id": "myswitzerland:87b1731b654f4454b166a1a4c54c77eb",
+      "title": "Metzgete-Ziit im Schwanen",
+      "titleByLocale": {
+        "it": "Metzgete-Ziit im Schwanen",
+        "en": "Metzgete-Ziit im Schwanen",
+        "de": "Metzgete-Ziit im Schwanen",
+        "fr": "Metzgete-Ziit im Schwanen"
+      },
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Merenschwand",
+      "comune": "Merenschwand",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/metzgete-ziit-im-schwanen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2599946,
+        "lng": 8.3742714
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3758d742ceaee44aa1ec40177af59d27b0f300809c2991f6fcf437d14eac9ba3"
+    },
+    {
+      "id": "myswitzerland:86aa09074d8644fda6b8fa9db7d42433",
+      "title": "Heidi Theater",
+      "titleByLocale": {
+        "it": "Heidi Theater",
+        "en": "Heidi Theater",
+        "de": "Heidi Theater",
+        "fr": "Heidi Theater"
+      },
+      "startDate": "2027-03-21",
+      "endDate": "2027-03-21",
+      "category": "Event",
+      "venue": "Oberengstringen",
+      "comune": "Oberengstringen",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/heidi-theater/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4080698,
+        "lng": 8.4627334
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a58ef1cde4e225bac11844f823390eb6ed6a443f84bc62a0d62d4b2bf21dbcb2"
+    },
+    {
+      "id": "myswitzerland:86747536ff6a463d99dd18958f48f37b",
+      "title": "Lantern walks",
+      "titleByLocale": {
+        "it": "Lantern walks",
+        "en": "Lantern walks",
+        "de": "Laternenumzüge",
+        "fr": "Déambulations à la lanterne"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-29",
+      "category": "Event",
+      "venue": "Payerne",
+      "comune": "Payerne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/lantern-walks/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8208706,
+        "lng": 6.9375869
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "5f345f605b9df0521921e59190f45f1284f336997a24624701448815252e4ebf"
+    },
+    {
+      "id": "myswitzerland:866eb1d24cba4d36aca20c57782f1484",
+      "title": "Unterhaltsamer Kulturabend mit Plattentaufe",
+      "titleByLocale": {
+        "it": "Unterhaltsamer Kulturabend mit Plattentaufe",
+        "en": "Unterhaltsamer Kulturabend mit Plattentaufe",
+        "de": "Unterhaltsamer Kulturabend mit Plattentaufe",
+        "fr": "Unterhaltsamer Kulturabend mit Plattentaufe"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "category": "Event",
+      "venue": "Gluringen",
+      "comune": "Goms",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/unterhaltsamer-kulturabend-mit-plattentaufe/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4663742,
+        "lng": 8.2343106
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Formazza"
+      ],
+      "sourceDescriptionHash": "6b0f79bb845d22e3408d8b909cbb4a7ff495398be649f40bb5eedf26e8b47be7"
+    },
+    {
+      "id": "myswitzerland:85b51b9fe8794916ab0acf029a97c437",
+      "title": "Capiccio Barockorchester & Nuria Rial - «Salve Regina»",
+      "titleByLocale": {
+        "it": "Capiccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "en": "Capiccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "de": "Capiccio Barockorchester & Nuria Rial - «Salve Regina»",
+        "fr": "Capiccio Barockorchester & Nuria Rial - «Salve Regina»"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/capiccio-barockorchester-nuria-rial-salve-regina/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3714646,
+        "lng": 8.5404068
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "78d88501ac43be7ff8a39ab023304ce107d44b87ac48c180d38f6ddc7fd8b637"
     }
   ]
 }
