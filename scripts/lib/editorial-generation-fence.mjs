@@ -13,6 +13,95 @@ function exactBuildId(value) {
   return typeof value === 'string' && value.length === 13 && BUILD_ID.test(value);
 }
 
+const PAGE_INTENT_FIELDS = [
+  'repositoryId', 'sourceRunId', 'sourceRunAttempt', 'sourceSha', 'publisherRunId',
+  'publisherRunAttempt', 'publisherSha', 'artifactId', 'artifactDigest', 'buildId',
+];
+const pageIntentRef = db => db.collection('ciEditorialPagesIntents').doc('frontaliere-site');
+const editorialScopes = locales => locales.map(locale => ({ section: SECTION, locale }));
+
+function requireNoPagesIntent(tx, db) {
+  return tx.get(pageIntentRef(db)).then(snapshot => {
+    if (snapshot.exists) throw new Error('Unresolved editorial Pages intent fences this writer');
+  });
+}
+
+// The stock CDN journals persist numeric run/attempt IDs. These documents
+// predate the Pages submission receipt and cannot prove a native Pages ID.
+function hasExactFields(record, fields) {
+  return record && typeof record === 'object' && Object.keys(record).length === fields.length
+    && fields.every(field => Object.hasOwn(record, field));
+}
+
+function isCommit(value) {
+  return typeof value === 'string' && /^[a-f0-9]{40}$/u.test(value);
+}
+
+function isTerminalCdnTransition(record, backend, buildId) {
+  const fields = ['state', 'target', 'attempt',
+    ...(backend === 'pages' ? ['oldTip', 'assetTip', 'markerTip', 'previousBuildId'] : ['token'])];
+  if (!hasExactFields(record, fields) || ![backend, 'both'].includes(record.target)) return false;
+  const { attempt } = record;
+  const ids = ['sourceRunId', 'sourceAttempt', 'publisherRunId', 'publisherAttempt'];
+  if (!hasExactFields(attempt, [...ids, 'sourceSha', 'publisherSha', 'buildId'])
+    || !ids.every(key => Number.isSafeInteger(attempt[key]) && attempt[key] > 0)
+    || attempt.sourceRunId === attempt.publisherRunId
+    || !isCommit(attempt.sourceSha) || !isCommit(attempt.publisherSha)
+    || !exactBuildId(attempt.buildId) || attempt.buildId > buildId) return false;
+  if (backend === 'r2') {
+    return record.state === 'closed' && typeof record.token === 'string' && /^[0-9]{33}$/u.test(record.token);
+  }
+  const tips = [record.oldTip, record.assetTip, record.markerTip];
+  return record.state === 'complete' && tips.every(isCommit) && new Set(tips).size === tips.length
+    && exactBuildId(record.previousBuildId) && record.previousBuildId <= attempt.buildId;
+}
+
+/** Reserve an unresolved intent before any external Pages operation can be considered. */
+export async function reserveEditorialPagesIntent(binding, { db, readGeneration, signal } = {}) {
+  signal?.throwIfAborted();
+  const idFields = ['sourceRunId', 'sourceRunAttempt', 'publisherRunId', 'publisherRunAttempt', 'artifactId'];
+  if (!binding || Object.keys(binding).length !== PAGE_INTENT_FIELDS.length
+    || !PAGE_INTENT_FIELDS.every(field => Object.hasOwn(binding, field) && typeof binding[field] === 'string')
+    || binding.repositoryId !== '1155425496' || !exactBuildId(binding.buildId)
+    || !idFields.every(field => /^[1-9][0-9]*$/u.test(binding[field]) && Number.isSafeInteger(Number(binding[field])))
+    || binding.sourceRunId === binding.publisherRunId
+    || ![binding.sourceSha, binding.publisherSha].every(isCommit)
+    || !/^[a-f0-9]{64}$/u.test(binding.artifactDigest)) {
+    throw new Error('Invalid editorial Pages intent binding');
+  }
+  const identity = Object.fromEntries(PAGE_INTENT_FIELDS.map(field => [field, binding[field]]));
+  const lease = await acquireShardWriterLeases(editorialScopes(LOCALES), {
+    db, signal, policy: 'skip', owner: `editorial:pages:${identity.buildId}:${randomUUID()}`,
+  });
+  if (!lease.acquired) return { status: 'busy', busy: lease.busy };
+  try {
+    const observed = await readGeneration({ signal });
+    return await runWithOwnedShardWriterLeaseTransaction(lease, async (tx, store) => {
+      const ref = pageIntentRef(store);
+      const existing = await tx.get(ref);
+      signal?.throwIfAborted();
+      if (existing.exists) return { status: 'held-existing-intent' };
+      const transitions = store.collection('ciEditorialCdnTransitions');
+      for (const [name, backend] of [['frontaliere-cdn-main', 'pages'], ['frontaliere-cdn-r2', 'r2']]) {
+        const snapshot = await tx.get(transitions.doc(name));
+        if (snapshot.exists && !isTerminalCdnTransition(snapshot.data(), backend, identity.buildId)) {
+          return { status: 'held-pending-cdn-transition' };
+        }
+      }
+      signal?.throwIfAborted();
+      const now = Date.now();
+      if (observed?.buildId !== identity.buildId || !Number.isSafeInteger(observed.observedAtMs)
+        || observed.observedAtMs > now || now - observed.observedAtMs > MAX_MARKER_AGE_MS) {
+        throw new Error('Live CDN marker does not confirm the intended Pages generation');
+      }
+      tx.set(ref, { schemaVersion: 1, state: 'unresolved', identity, createdAtMs: now });
+      return { status: 'recorded-unresolved-intent' };
+    });
+  } finally {
+    await releaseShardWriterLeases(lease);
+  }
+}
+
 /**
  * The promoter takes all existing editorial locale scopes atomically. A marker
  * writer takes its existing locale scope. Both callers must use this contract.
@@ -34,7 +123,7 @@ export async function withEditorialGenerationFence({
     throw new Error('Invalid editorial generation fence binding');
   }
 
-  const scopes = (promotion ? LOCALES : [locale]).map((language) => ({ section: SECTION, locale: language }));
+  const scopes = editorialScopes(promotion ? LOCALES : [locale]);
   const lease = await acquireShardWriterLeases(scopes, {
     db, policy, timeoutMs, signal, leaseMs, owner: `editorial:${role}:${buildId}:${sourceSha}:${randomUUID()}`,
   });
@@ -60,7 +149,10 @@ export async function withEditorialGenerationFence({
 
   const withOwnedTransaction = (apply) => {
     operationSignal.throwIfAborted();
-    return runWithOwnedShardWriterLeaseTransaction(lease, apply);
+    return runWithOwnedShardWriterLeaseTransaction(lease, async (tx, store, refs) => {
+      await requireNoPagesIntent(tx, store);
+      return apply(tx, store, refs);
+    });
   };
 
   async function assertCurrent(expected, initial = false) {
@@ -84,6 +176,7 @@ export async function withEditorialGenerationFence({
     // Renewal atomically checks every held owner and lease ID just before the
     // caller can mutate. The transport must use the returned abort signal.
     await renew();
+    await withOwnedTransaction(() => undefined);
     operationSignal.throwIfAborted();
     if (!fresh()) throw new Error('CDN generation observation expired during the ownership check');
     return { buildId: observed.buildId, interrupted };
@@ -91,6 +184,7 @@ export async function withEditorialGenerationFence({
 
   let operationFailure;
   try {
+    await withOwnedTransaction(() => undefined);
     const admission = await assertCurrent(promotion ? previousBuildId : buildId, true);
     // An interrupted Pages recovery only uses the journal-backed marker
     // checkpoint. It must never start another asset publication.

@@ -4,12 +4,13 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { withEditorialGenerationFence } from '../scripts/lib/editorial-generation-fence.mjs';
+import { reserveEditorialPagesIntent, withEditorialGenerationFence } from '../scripts/lib/editorial-generation-fence.mjs';
 
 type Lease = { owner: string; leaseId: string; scope: string; expiresAtMs: number };
 
 function emulatorModel() {
   const records = new Map<string, Lease>();
+  let lostCleanup = false;
   const db = {
     collection: () => ({ doc: (id: string) => id }),
     runTransaction: async (action: (tx: unknown) => Promise<unknown>) => action({
@@ -19,16 +20,105 @@ function emulatorModel() {
       },
       set: (id: string, value: Lease) => records.set(id, value),
       update: (id: string, value: Partial<Lease>) => records.set(id, { ...records.get(id)!, ...value }),
-      delete: (id: string) => records.delete(id),
+      delete: (id: string) => {
+        if (lostCleanup) throw Error('fixture runner lost before release');
+        records.delete(id);
+      },
     }),
   };
   let generation = '1796795804684';
   const readGeneration = vi.fn(async () => ({ buildId: generation, observedAtMs: Date.now() }));
-  return { db, records, readGeneration, promote: () => { generation = '1797042527405'; } };
+  return { db, records, readGeneration, abandonCleanup: () => { lostCleanup = true; },
+    expireLeases: () => {
+      lostCleanup = false;
+      for (const [key, record] of records) {
+        if (record.leaseId) records.set(key, { ...record, expiresAtMs: Date.now() - 1 });
+      }
+    }, promote: () => { generation = '1797042527405'; } };
 }
 
 const oldMarker = { role: 'marker', locale: 'it', buildId: '1796795804684', sourceSha: 'a'.repeat(40) };
 const cdn = { role: 'cdn', locale: undefined, buildId: '1797042527405', previousBuildId: oldMarker.buildId, sourceSha: 'b'.repeat(40) };
+
+const pagesIntent = {
+  repositoryId: '1155425496', sourceRunId: '102', sourceRunAttempt: '1', sourceSha: oldMarker.sourceSha,
+  publisherRunId: '103', publisherRunAttempt: '2', publisherSha: 'c'.repeat(40),
+  artifactId: '104', artifactDigest: 'd'.repeat(64), buildId: oldMarker.buildId,
+};
+
+test('reservation requires exact artifact identity and the current CDN generation', async () => {
+  const env = emulatorModel();
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, publisherRunAttempt: '02' }, env))
+    .rejects.toThrow(/Invalid editorial Pages intent/);
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, artifactDigest: 'e'.repeat(63) }, env))
+    .rejects.toThrow(/Invalid editorial Pages intent/);
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, buildId: cdn.buildId }, env))
+    .rejects.toThrow(/Live CDN marker/);
+  expect(env.records.size).toBe(0);
+  await withEditorialGenerationFence(oldMarker, {
+    ...env,
+    mutate: async () => {
+      expect(await reserveEditorialPagesIntent(pagesIntent, env))
+        .toEqual({ status: 'busy', busy: ['articolisvizzera:it'] });
+    },
+  });
+  expect(env.records.size).toBe(0);
+});
+
+test('only well-formed nonfuture terminal CDN records permit Pages reservation', async () => {
+  const attempt = {
+    sourceRunId: 88, sourceAttempt: 1, publisherRunId: 89, publisherAttempt: 1,
+    sourceSha: 'a'.repeat(40), publisherSha: 'b'.repeat(40), buildId: '1796795804683',
+  };
+  const cases = [
+    ['frontaliere-cdn-main', { attempt, target: 'pages', state: 'complete', previousBuildId: '1796795804682',
+      oldTip: '1'.repeat(40), assetTip: '2'.repeat(40), markerTip: '3'.repeat(40) }, 'r2'],
+    ['frontaliere-cdn-r2', { attempt, target: 'r2', state: 'closed', token: '1'.repeat(33) }, 'pages'],
+  ] as const;
+  for (const [id, terminal, wrongTarget] of cases) {
+    const env = emulatorModel();
+    const invalid = [
+      { ...terminal, state: 'open' }, { state: terminal.state }, { ...terminal, target: wrongTarget },
+      { ...terminal, attempt: { ...attempt, buildId: cdn.buildId } },
+      { ...terminal, attempt: { ...attempt, sourceAttempt: '1' } },
+      { ...terminal, attempt: { ...attempt, publisherRunId: attempt.sourceRunId } },
+      id.endsWith('r2') ? { ...terminal, token: '1'.repeat(32) } : { ...terminal, markerTip: null },
+    ];
+    for (const record of invalid) {
+      await env.db.runTransaction(async (tx: any) => tx.set(id, record));
+      expect(await reserveEditorialPagesIntent(pagesIntent, env))
+        .toEqual({ status: 'held-pending-cdn-transition' });
+      expect([...env.records.keys()]).toEqual([id]);
+    }
+    await env.db.runTransaction(async (tx: any) => tx.set(id, terminal));
+    expect(await reserveEditorialPagesIntent(pagesIntent, env)).toEqual({ status: 'recorded-unresolved-intent' });
+  }
+});
+
+test('durable Pages intent holds protected CDN adapter and marker role after leases are gone', async () => {
+  const env = emulatorModel();
+  env.abandonCleanup();
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).rejects.toThrow(/runner lost before release/);
+  expect(env.records.size).toBe(5);
+  env.expireLeases();
+  expect(await reserveEditorialPagesIntent({ ...pagesIntent, artifactId: '105' }, env))
+    .toEqual({ status: 'held-existing-intent' });
+  expect([...env.records.keys()]).toEqual(['frontaliere-site']);
+  const append = vi.fn();
+  for (const locale of ['it', 'en', 'de', 'fr']) {
+    await expect(withEditorialGenerationFence({ ...oldMarker, locale }, { ...env, mutate: append }))
+      .rejects.toThrow(/Unresolved editorial Pages intent/);
+  }
+  expect(append).not.toHaveBeenCalled();
+  const { prepareEditorialPublisherCdn } = await import('../scripts/lib/editorial-cdn-promotion-adapter.mjs');
+  const runBounded = vi.fn();
+  await expect(prepareEditorialPublisherCdn({
+    ...env, mode: 'early', sourceSha: cdn.sourceSha, runBounded, verifyStableRetry: async () => true,
+    env: { DEPLOY_CDN_PUSH_ONLY: '1', CDN_TARGET: 'r2', DEPLOY_BUILD_ID: cdn.buildId },
+  })).rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(runBounded).not.toHaveBeenCalled();
+  expect(env.records.get('frontaliere-site')).toMatchObject({ state: 'unresolved', identity: pagesIntent });
+});
 
 test('writer holds its exact locale while CDN acquires all four only after release', async () => {
   const env = emulatorModel();
