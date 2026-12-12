@@ -1124,14 +1124,14 @@
     {
       "date": "2026-12-12",
       "windowHours": 24,
-      "subscribersCreated": 79,
-      "authSubscribers": 61,
-      "accountsTotal": 79,
+      "subscribersCreated": 63,
+      "authSubscribers": 49,
+      "accountsTotal": 64,
       "accountsExcluded": 0,
       "accountClasses": {
-        "subscribed": 79,
+        "subscribed": 63,
         "stub": 0,
-        "missing": 0
+        "missing": 1
       },
       "subscribedWithoutCreatedAt": 0,
       "findings": []
