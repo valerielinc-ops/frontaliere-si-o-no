@@ -20,6 +20,7 @@ import { githubApiHeaders } from './githubApiHeaders.js';
 import {
   CLAIM_COLLECTION,
   CLAIM_LEASE_MS,
+  CRAWLER_OUTBOX_STATUS,
   CLOUD_SCHEDULER_TRIGGER_SOURCE,
   DISPATCH_TIMEOUT_MS,
   isUtcSlot,
@@ -51,6 +52,7 @@ export async function createFirestoreClaimStore({
         }
         const data = snap.data() || {};
         if (data.status === 'dispatched') return 'dispatched';
+        if (data.status === CRAWLER_OUTBOX_STATUS) return 'in_flight';
         if (Number(data.leaseUntilMs) > nowMs) return 'in_flight';
         tx.update(ref(key), { attempts: Number(data.attempts || 0) + 1, leaseUntilMs: nowMs + claimLeaseMs });
         return 'reacquired';

@@ -19,6 +19,7 @@ import { normalizeOrchestratorSlot } from './lib/orchestratorSlot.js';
 export const CLOUD_SCHEDULER_TRIGGER_SOURCE = 'cloud-scheduler';
 export const SCHEDULER_RUN_MARKER_PREFIX = `[${CLOUD_SCHEDULER_TRIGGER_SOURCE} `;
 export const CLAIM_COLLECTION = 'workflow_dispatch_claims';
+export const CRAWLER_OUTBOX_STATUS = 'crawler-outbox';
 export const CLAIM_LEASE_MS = 45_000;
 export const DISPATCH_TIMEOUT_MS = 20_000;
 
