@@ -33,6 +33,7 @@ export type ArticleBodyApiResult =
 
 type ArticleBodyCapability = {
   schemaVersion: 1;
+  publishedAt: number | null;
   revisionAlgorithm: 'sha256-json-v1';
   revisionCanonicalFields: string[];
   revisionTextEncoding: 'UTF-8';
@@ -133,7 +134,7 @@ function isExpectedCanonicalFields(value: unknown): value is string[] {
     && value.every((field, index) => field === expected[index]);
 }
 
-function parseCapability(value: unknown): ArticleBodyCapability {
+function parseCapability(value: unknown, generatedAt: unknown): ArticleBodyCapability {
   if (!isRecord(value)
     || value.schemaVersion !== 1
     || value.revisionAlgorithm !== 'sha256-json-v1'
@@ -176,8 +177,14 @@ function parseCapability(value: unknown): ArticleBodyCapability {
     sections[section] = { status: rawSection.status, locales };
   }
 
+  const timestamp = typeof generatedAt === 'string' ? Date.parse(generatedAt) : NaN;
+  const publishedAt = Number.isFinite(timestamp) && timestamp <= Date.now()
+    && new Date(timestamp).toISOString() === generatedAt
+    ? timestamp
+    : null;
   return {
     schemaVersion: 1,
+    publishedAt,
     revisionAlgorithm: 'sha256-json-v1',
     revisionCanonicalFields: value.revisionCanonicalFields,
     revisionTextEncoding: 'UTF-8',
@@ -229,7 +236,7 @@ async function fetchManifest(force: boolean): Promise<ArticleBodyCapability | nu
     // Presence of the capability is an explicit publisher opt-in. Treat an
     // incompatible/malformed capability as an authoritative failure too, so
     // callers cannot fall back to compiled article text after seeing it.
-    const capability = parseCapability(capabilities.articleBodies);
+    const capability = parseCapability(capabilities.articleBodies, raw.generatedAt);
     cachedManifest = { capability, expiresAt: Date.now() + MANIFEST_TTL_MS };
     return capability;
   })();
@@ -317,13 +324,13 @@ async function fetchIndex(
 ): Promise<ArticleBodyIndex | null> {
   const relativePath = articleIndexPath(capability, section, locale);
   if (!relativePath) return null;
-  const key = `${articlesApiBase()}:${relativePath}`;
+  const descriptor = capability.sections[section].locales[locale];
+  const key = `${articlesApiBase()}:${relativePath}:${descriptor.expected}:${descriptor.available}:${descriptor.missing}`;
   const inFlight = indexInFlight.get(key);
   if (inFlight) return inFlight;
   const promise = fetchJson(absoluteApiUrl(relativePath), 'no-store')
     .then((value) => {
       const index = parseIndex(value, section, locale);
-      const descriptor = capability.sections[section].locales[locale];
       if (index.expectedCount !== descriptor.expected
         || index.availableCount !== descriptor.available
         || index.missingCount !== descriptor.missing) {
@@ -336,6 +343,27 @@ async function fetchIndex(
     return await promise;
   } finally {
     if (indexInFlight.get(key) === promise) indexInFlight.delete(key);
+  }
+}
+
+/** Read body availability from a locale index whose counts match the manifest. */
+export async function loadArticlePublicationIndex(
+  section: ArticleSection,
+  locale: ArticleBodyApiLocale,
+  signal: AbortSignal,
+): Promise<{ publishedAt: number; ids: ReadonlySet<string> } | null> {
+  if (signal.aborted) return null;
+  try {
+    const capability = await fetchManifest(false);
+    if (capability?.publishedAt == null || signal.aborted) return null;
+    const index = await fetchIndex(capability, section, locale);
+    if (index?.status !== 'public' || signal.aborted) return null;
+    const ids = new Set(Object.entries(index.entries)
+      .filter(([, entry]) => entry.status === 'available')
+      .map(([id]) => id));
+    return { publishedAt: capability.publishedAt, ids };
+  } catch {
+    return null;
   }
 }
 
