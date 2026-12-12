@@ -30,6 +30,9 @@ const gateName = (value: unknown) => evaluateExpression(String(value), cdnJobRun
 
 const publisherEntrypoints = [
   'scripts/ci/list-live-shard-sections.mjs',
+  'scripts/ci/job-canon-vacancy-post-push.mjs',
+  'scripts/ci/record-job-canon-vacancy-pack.mjs',
+  'scripts/ci/record-job-canon-vacancy-upload.mjs',
   'scripts/ci/report-shard-push-failure.mjs',
   'scripts/ci/section-shard-purge-urls.mjs',
   'scripts/ci/shard-content-manifest.mjs',

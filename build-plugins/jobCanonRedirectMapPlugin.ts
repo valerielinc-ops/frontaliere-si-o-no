@@ -15,6 +15,7 @@ import { canonicalJobCanonCantonRoots } from '../scripts/lib/job-canon-canton-ro
 import { parseJsonNoDuplicates } from '../scripts/lib/json-no-duplicates.mjs';
 import { canonicalJobCanonExactVacancyPaths, exactVacancyPath } from '../scripts/lib/job-canon-exact-vacancy-paths.mjs';
 import { bindExactVacancyClaims, loadExactVacancyClaims } from './shared/jobCanonExactVacancyPaths';
+import { writeVacancySourceScope } from '../scripts/lib/job-canon-vacancy-source-scope.mjs';
 import type { Plugin } from 'vite';
 import {
   iterateAllKnownJobSlugPartEntries,
@@ -925,6 +926,9 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
         };
 
         const exactVacancyByBucket = new Map<number, Map<string, NonNullable<LocaleEntry['exactVacancyRedirects']>>>();
+        const exactVacancyProofSources: Array<
+          NonNullable<LocaleEntry['exactVacancyRedirects']>[string] & { source: string }
+        > = [];
         if (ownsWorkerMap) {
           if (!fs.existsSync(slugMapPath)) {
             throw new Error(
@@ -1365,7 +1369,13 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           for (const [slug, redirects] of vacancyWitness?.finish() ?? []) {
             const index = jobSlugShardIndexForCount(slug, V2_BUCKET_COUNT);
             const bySlug = exactVacancyByBucket.get(index) ?? new Map();
-            bySlug.set(slug, canonicalJobCanonExactVacancyPaths(redirects, slug));
+            const checked = canonicalJobCanonExactVacancyPaths(redirects, slug);
+            bySlug.set(slug, checked);
+            if (process.env.JOB_CANON_VACANCY_SOURCE_SCOPE_OUT) {
+              for (const [source, claim] of Object.entries(checked)) {
+                if (claim.proof) exactVacancyProofSources.push({ source, ...claim });
+              }
+            }
             exactVacancyByBucket.set(index, bySlug);
           }
 
@@ -1658,7 +1668,13 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           },
           v2: { files: sortFileManifest(v2FileManifest) },
         };
-        fs.writeFileSync(releaseManifestPath, `${JSON.stringify(manifest)}\n`, 'utf8');
+        const manifestBytes = Buffer.from(`${JSON.stringify(manifest)}\n`);
+        fs.writeFileSync(releaseManifestPath, manifestBytes);
+        writeVacancySourceScope({
+          output: process.env.JOB_CANON_VACANCY_SOURCE_SCOPE_OUT, rows: exactVacancyProofSources, manifestBytes,
+          generation: process.env.DEPLOY_BUILD_ID, sourceRunId: process.env.GITHUB_RUN_ID,
+          sourceRunAttempt: process.env.GITHUB_RUN_ATTEMPT, sourceCommit: process.env.GITHUB_SHA,
+        });
         markHeap('v2-written');
         console.log(
           `[job-canon-redirect-map] v2: ${JSON.stringify(summarizeBytes(v2Bytes))}, heap=${heapCheckpoints['v2-written']}`,

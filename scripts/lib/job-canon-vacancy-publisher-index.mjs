@@ -54,7 +54,7 @@ export function selectedGitPath(target, physical) {
   return physical.slice(1) + 'index.html';
 }
 
-export async function readActualPublishedBlob(workDir, commit, target, physical, expectedTree) {
+export async function readActualPublishedBlob(workDir, commit, target, physical, expectedTree, hydrateSelectedBlob) {
   requireThat(textMatches(oid, commit) && textMatches(oid, expectedTree) && textMatches(route, target), 'invalid final Git authority');
   const file = selectedGitPath(target, physical);
   const env = { PATH:process.env.PATH, LC_ALL:'C', GIT_NO_LAZY_FETCH:'1', GIT_TERMINAL_PROMPT:'0',
@@ -65,7 +65,14 @@ export async function readActualPublishedBlob(workDir, commit, target, physical,
   const match = /^100644 blob ([0-9a-f]{40})\t(.+)$/.exec(row);
   requireThat(match && match[2] === file, 'missing ordinary terminal Git blob');
   const blob = match[1];
-  const size = git('cat-file','-s',blob);
+  let size;
+  try {
+    size = git('cat-file','-s',blob);
+  } catch (error) {
+    if (!hydrateSelectedBlob) throw error;
+    await hydrateSelectedBlob({commit,physicalPath:file,blob});
+    size = git('cat-file','-s',blob);
+  }
   requireThat(/^[1-9][0-9]*$/.test(size), 'missing actual blob bytes');
   const sha256 = createHash('sha256');
   const gitHash = createHash('sha1').update(`blob ${size}\0`);
