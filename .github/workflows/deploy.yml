@@ -274,6 +274,9 @@ jobs:
   # monolith's Active-jobs regression check + SEO position tracking.
   prep:
     needs: matrix-setup
+    outputs:
+      article_mirror_mode: ${{ steps.article_mirror_mode.outputs.mode }}
+      article_mirror_artifact_id: ${{ steps.upload_article_mirror.outputs.artifact-id }}
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -442,6 +445,44 @@ jobs:
           RELATED_SEARCH_CLUSTERS_SUMMARY_OUT: data/related-search-clusters-summary.json
           NODE_OPTIONS: '--max-old-space-size=14336 --expose-gc'
         run: ./node_modules/.bin/tsx scripts/generate-related-search-clusters-summary.ts
+      - name: Freeze article-link input mode
+        id: article_mirror_mode
+        env:
+          FORGEJO_MIRROR_ENABLED: ${{ vars.ARTICLE_LINKS_FORGEJO_ENABLED }}
+        run: |
+          set -euo pipefail
+          case "$FORGEJO_MIRROR_ENABLED" in
+            1) mode=mirror ;;
+            ''|0) mode=legacy ;;
+            *) echo "::error::Invalid article mirror enablement value"; exit 1 ;;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Verify approved Forgejo article-link mirror
+        if: steps.article_mirror_mode.outputs.mode == 'mirror'
+        env:
+          ARTICLE_MIRROR_APPROVAL: ${{ vars.ARTICLE_MIRROR_APPROVAL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/article-mirror-input"
+          printf '%s\n' "$ARTICLE_MIRROR_APPROVAL" > "$RUNNER_TEMP/article-mirror-approval-input.json"
+          ARTICLE_LINKS_APPROVAL_OUT="$RUNNER_TEMP/article-mirror-input/approval.json" \
+            ARTICLE_LINKS_ARCHIVE_OUT="$RUNNER_TEMP/article-mirror-input/mirror.tar" \
+            node --import tsx scripts/ci/article-mirror/prepare.mjs --relay \
+            "$RUNNER_TEMP/article-mirror-approval-input.json" "$RUNNER_TEMP/article-mirror-preflight"
+
+      - name: Upload same-run article-link mirror
+        id: upload_article_mirror
+        if: steps.article_mirror_mode.outputs.mode == 'mirror'
+        uses: actions/upload-artifact@v7
+        with:
+          name: article-link-mirror-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/article-mirror-input/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+
       - name: Pack prepared snapshot (generated data + thumbnails)
         run: |
           set -eo pipefail
@@ -1168,10 +1209,38 @@ jobs:
             exit 1
           fi
 
+      - name: Require frozen prep article-link mode
+        env:
+          ARTICLE_MIRROR_MODE: ${{ needs.prep.outputs.article_mirror_mode }}
+        run: '[[ "$ARTICLE_MIRROR_MODE" == legacy || "$ARTICLE_MIRROR_MODE" == mirror ]]'
+
+      - name: Require prep article mirror artifact ID
+        if: needs.prep.outputs.article_mirror_mode == 'mirror'
+        env:
+          ARTICLE_MIRROR_ARTIFACT_ID: ${{ needs.prep.outputs.article_mirror_artifact_id }}
+        run: '[[ "$ARTICLE_MIRROR_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]'
+
+      - name: Download same-run article-link mirror
+        if: needs.prep.outputs.article_mirror_mode == 'mirror'
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.prep.outputs.article_mirror_artifact_id }}
+          path: ${{ runner.temp }}/article-mirror-input
+
+      - name: Verify article-link mirror for SSG
+        if: needs.prep.outputs.article_mirror_mode == 'mirror'
+        run: |
+          set -euo pipefail
+          node --import tsx scripts/ci/article-mirror/prepare.mjs \
+            "$RUNNER_TEMP/article-mirror-input/mirror.tar" \
+            "$RUNNER_TEMP/article-mirror-input/approval.json" "$RUNNER_TEMP/article-link-mirror"
+
       - name: Build (BUILD_LOCALE=${{ matrix.locale }})
         id: build_step
         shell: bash
         env:
+          ARTICLE_LINKS_REQUIRED: ${{ needs.prep.outputs.article_mirror_mode == 'mirror' && '1' || '' }}
+          ARTICLE_LINKS_API_DIR: ${{ needs.prep.outputs.article_mirror_mode == 'mirror' && format('{0}/article-link-mirror', runner.temp) || '' }}
           BUILD_EXTRA_NODE_OPTIONS: ${{ vars.BUILD_EXTRA_NODE_OPTIONS }}
           # Skip the per-plugin `last-resort` GC after a plugin that grew
           # neither heapUsed nor RSS by 256 MB since the last forced GC
