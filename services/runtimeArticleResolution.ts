@@ -29,13 +29,16 @@
 import { cdnDataUrl } from '@/services/cdnDataBase';
 import { fetchArticleOverlay, type OverlayArticle, type OverlaySection } from '@/services/articlesOverlay';
 import { mergeArticleMetaOverlay, mergeRecoveredArticleBody } from '@/services/i18n';
-import { isArticleBodyPlaceholder } from '@/services/articleBodyRecovery';
+import { isArticleBodyPlaceholder, needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
+import { countArticleBodyWords } from '@/services/articleBodySegments';
 import type { Locale } from '@/services/i18n';
 import { articlesApiBase as corpusArticlesApiBase } from '@/services/articlesApiBase';
 import {
+  isStaticArticleFallbackInDocument,
   staticArticleFallback,
   staticArticleFallbackPath,
   normalizeArticlePath,
+  publishedStaticArticleFallback,
 } from '@/services/staticArticleFallback';
 
 export type { OverlaySection };
@@ -527,6 +530,31 @@ export function articleBodyPartsFromStaticArticle(article: Element | null): stri
  */
 export function staticArticleElement(expectedPath?: string): Element | null {
   return staticArticleFallback(expectedPath)?.querySelector('article.ft-blog-article') ?? null;
+}
+
+function isSubstantialStaticArticle(root: HTMLElement): boolean {
+  const parts = articleBodyPartsFromStaticArticle(root.querySelector('article.ft-blog-article'));
+  return !needsArticleBodyRecovery(parts) && countArticleBodyWords(parts) >= 50;
+}
+
+/** A complete static article can keep owning its direct landing through a body API outage. */
+export function hasVerifiedLiveStaticArticle(path: string, locale: Locale): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !path.startsWith('/')) return false;
+  try {
+    const expected = new URL(path, window.location.origin);
+    const expectedPath = normalizeArticlePath(expected.pathname);
+    if (expected.origin !== window.location.origin
+      || expectedPath !== normalizeArticlePath(window.location.pathname)
+      || !isStaticArticleFallbackInDocument(expectedPath)) return false;
+
+    const owner = staticArticleFallback(expectedPath);
+    if (!owner || owner.hidden || window.getComputedStyle(owner).display === 'none') return false;
+    const snapshot = publishedStaticArticleFallback(expectedPath, locale, owner);
+    return snapshot !== null && isSubstantialStaticArticle(snapshot)
+      && (owner === snapshot || isSubstantialStaticArticle(owner));
+  } catch {
+    return false;
+  }
 }
 
 /** The article slug a shard URL ends in — the identity carried by the URL itself. */

@@ -27,6 +27,21 @@ function requireThat(valid, reason) {
   if (!valid) throw new Error(reason);
 }
 
+async function readBeforeAbort(read, signal) {
+  if (!signal) return read();
+  signal.throwIfAborted();
+  let onAbort;
+  const aborted = new Promise((_, reject) => {
+    onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+  try {
+    return await Promise.race([read(), aborted]);
+  } finally {
+    signal.removeEventListener('abort', onAbort);
+  }
+}
+
 export function createSharedCrawlerFence({ db, stationPublicKey, source, verifyProviderTerminal, now = Date.now }) {
   requireThat(typeof verifyProviderTerminal === 'function', 'crawler terminal verifier is required');
   const { siteCodeCommit, corpusCodeCommit } = source;
@@ -130,20 +145,23 @@ export function createSharedCrawlerFence({ db, stationPublicKey, source, verifyP
         return next;
       });
     },
-    async finishFromProvider(claimKey, receipt) {
+    async finishFromProvider(claimKey, receipt, { signal } = {}) {
       requireThat(typeof claimKey === 'string' && claimKey.startsWith(keyPrefix)
         && typeof receipt?.id === 'string' && receipt.id.length > 0 && receipt.id.length <= 128,
       'invalid crawler terminal proof');
       const ref = doc(claimKey);
-      const snapshot = (await ref.get()).data();
+      const snapshot = (await readBeforeAbort(() => ref.get(), signal)).data();
       requireThat(snapshot?.status === 'crawler-fence-pending'
-        && await verifyProviderTerminal({ claimKey, snapshot, receipt }) === true, 'provider terminal proof missing');
+        && await readBeforeAbort(() => verifyProviderTerminal({ claimKey, snapshot, receipt }), signal) === true,
+      'provider terminal proof missing');
+      signal?.throwIfAborted();
       await db.runTransaction(async (tx) => {
         const current = checkControl((await tx.get(control)).data());
         const claim = (await tx.get(ref)).data();
         requireThat(current.activeClaim === claimKey && current.epoch === snapshot.epoch
-          && claim?.status === 'crawler-fence-pending' && claim.authority === snapshot.authority
-          && claim.epoch === snapshot.epoch && claim.slotIso === snapshot.slotIso,
+          && current.authority === snapshot.authority && claim?.status === 'crawler-fence-pending' && claim.authority === snapshot.authority
+          && claim.epoch === snapshot.epoch && claim.slotIso === snapshot.slotIso
+          && claim.siteCodeCommit === snapshot.siteCodeCommit && claim.corpusCodeCommit === snapshot.corpusCodeCommit,
         'provider terminal proof does not match current intent');
         tx.update(ref, { status: 'dispatched', providerReceiptId: receipt.id, terminalVerified: true });
         tx.update(control, { activeClaim: null });
