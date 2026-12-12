@@ -18,6 +18,8 @@ const PAGE_INTENT_FIELDS = [
   'publisherRunAttempt', 'publisherSha', 'artifactId', 'artifactDigest', 'buildId',
 ];
 const PAGE_INTENT_RECORD_FIELDS = ['schemaVersion', 'state', 'identity', 'createdAtMs'];
+const PAGE_SUBMISSION_ACTOR_FIELDS = ['repositoryId', 'publisherRunId', 'publisherRunAttempt', 'publisherSha'];
+const PUBLISHER_WORKFLOW_REF = 'valerielinc-ops/frontaliere-si-o-no/.github/workflows/deploy-publish.yml@refs/heads/main';
 const pageIntentRef = db => db.collection('ciEditorialPagesIntents').doc('frontaliere-site');
 const editorialScopes = locales => locales.map(locale => ({ section: SECTION, locale }));
 
@@ -112,18 +114,35 @@ function isNativePagesDeploymentId(value) {
     && value === value.trim();
 }
 
+function isPagesSubmissionClaimId(value) {
+  return typeof value === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/u.test(value)
+    && value.length === 36;
+}
+
+/** The caller supplies its authenticated publisher identity from the protected Pages job. */
+export function claimEditorialPagesSubmission(binding, actor, options) {
+  const identity = exactPagesIntentIdentity(binding);
+  if (!hasExactFields(actor, [...PAGE_SUBMISSION_ACTOR_FIELDS, 'workflowRef', 'job', 'environment'])
+    || actor.workflowRef !== PUBLISHER_WORKFLOW_REF || actor.job !== 'deploy' || actor.environment !== 'github-pages'
+    || PAGE_SUBMISSION_ACTOR_FIELDS.some(field => actor[field] !== identity[field])) {
+    throw new Error('Pages submission actor does not match the unresolved intent');
+  }
+  return reconcileEditorialPagesSubmission(identity, options, { newClaimId: randomUUID() });
+}
+
 /** Read the exact pending intent for native status reconciliation. */
 export function readEditorialPagesSubmission(binding, options) {
   return reconcileEditorialPagesSubmission(binding, options);
 }
 
 /** Persist the native ID only after the caller proves the provider response belongs to this intent. */
-export function bindEditorialPagesSubmission(binding, deploymentId, options) {
+export function bindEditorialPagesSubmission(binding, claimId, deploymentId, options) {
+  if (!isPagesSubmissionClaimId(claimId)) throw new Error('Invalid Pages submission claim ID');
   if (!isNativePagesDeploymentId(deploymentId)) throw new Error('Invalid native Pages deployment ID');
-  return reconcileEditorialPagesSubmission(binding, options, deploymentId);
+  return reconcileEditorialPagesSubmission(binding, options, { claimId, deploymentId });
 }
 
-async function reconcileEditorialPagesSubmission(binding, { db, signal }, deploymentId) {
+async function reconcileEditorialPagesSubmission(binding, { db, signal }, { newClaimId, claimId, deploymentId } = {}) {
   const identity = exactPagesIntentIdentity(binding);
   signal?.throwIfAborted();
   return db.runTransaction(async tx => {
@@ -132,13 +151,24 @@ async function reconcileEditorialPagesSubmission(binding, { db, signal }, deploy
     signal?.throwIfAborted();
     const record = snapshot.exists ? snapshot.data() : null;
     const hasId = record && Object.hasOwn(record, 'deploymentId');
-    const fields = hasId ? [...PAGE_INTENT_RECORD_FIELDS, 'deploymentId'] : PAGE_INTENT_RECORD_FIELDS;
+    const hasClaim = record && Object.hasOwn(record, 'claimId');
+    const fields = [...PAGE_INTENT_RECORD_FIELDS];
+    if (hasClaim) fields.push('claimId');
+    if (hasId) fields.push('deploymentId');
     if (!hasExactFields(record, fields) || record.schemaVersion !== 1 || record.state !== 'unresolved'
       || !Number.isSafeInteger(record.createdAtMs) || record.createdAtMs < 1
       || !hasExactFields(record.identity, PAGE_INTENT_FIELDS)
       || PAGE_INTENT_FIELDS.some(field => record.identity[field] !== identity[field])
+      || (hasClaim && !isPagesSubmissionClaimId(record.claimId))
       || (hasId && !isNativePagesDeploymentId(record.deploymentId))) {
       throw new Error('No matching unresolved Pages intent');
+    }
+    if (newClaimId !== undefined && !hasClaim && !hasId) {
+      tx.update(ref, { claimId: newClaimId });
+      return { status: 'claimed-for-submission', claimId: newClaimId };
+    }
+    if (claimId !== undefined && (!hasClaim || record.claimId !== claimId)) {
+      throw new Error('Pages submission claim does not match the unresolved intent');
     }
     if (hasId && deploymentId !== undefined && record.deploymentId !== deploymentId) {
       throw new Error('Pages intent already binds a different native deployment ID');
