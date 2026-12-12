@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-11T21:00:52.748Z",
+  "lastRunAt": "2026-12-12T19:46:00.756Z",
   "findings": {
     "cloudflare-5xx-persistent|https://gh-nanako.frontaliereticino.ch/": {
       "code": "cloudflare-5xx-persistent",
       "url": "https://gh-nanako.frontaliereticino.ch/",
-      "consecutiveRuns": 1,
+      "consecutiveRuns": 2,
       "firstSeenAt": "2026-12-11T21:00:52.748Z",
-      "lastSeenAt": "2026-12-11T21:00:52.748Z",
+      "lastSeenAt": "2026-12-12T19:46:00.756Z",
       "detail": "edge=502 count=2 live=502 surface=github-webhook-nanako"
     }
   },
   "cleanRuns": 0,
-  "lastActionable": false
+  "lastActionable": true
 }
