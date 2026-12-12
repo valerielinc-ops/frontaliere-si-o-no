@@ -218,6 +218,12 @@
             if (lookup.kind === 'unavailable') return;
             var hasEntry = lookup.kind === 'map' && Object.prototype.hasOwnProperty.call(lookup.value, slug);
             var entry = hasEntry ? lookup.value[slug] : null;
+            // Exact vacancy aliases need the Worker's same-generation origin
+            // proof; never reach a legacy JS redirect for those paths.
+            var exactScopes = entry && typeof entry === 'object' ? entry.exactVacancyRedirects : null;
+            var exactPath = pathname.replace(/\/+$/, '') + '/';
+            if (exactScopes && typeof exactScopes === 'object'
+              && Object.prototype.hasOwnProperty.call(exactScopes, exactPath)) return;
             // Per-locale object → pick this request's locale; legacy string value
             // (IT-only map) is used ONLY for it, so en/de/fr never cross-locale.
             var prefix = entry && typeof entry === 'object'
