@@ -82,7 +82,7 @@ function allowedEntry(allowed, job, stepName) {
     && entry.reason.trim().length > 0);
 }
 
-function checkFirstAttempt(steps, index) {
+function checkFirstAttempt(steps, index, job) {
   const firstAttempt = steps[index];
   const retry = steps[index + 1];
 
@@ -107,11 +107,25 @@ function checkFirstAttempt(steps, index) {
     return 'first attempt if not inherited';
   }
 
-  if (retry.with?.overwrite !== true) {
+  const originalWith = firstAttempt.with ?? {};
+  const immutableSidecar = job === 'build-locale' && firstAttempt.id === 'upload-editorial-marker-exclusion';
+  if (immutableSidecar) {
+    if (originalWith.name !== 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}'
+      || originalWith.path !== '${{ runner.temp }}/editorial-marker-exclusion.json'
+      || removeOuterParentheses(firstAttempt.if) !== "!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success'") {
+      return 'immutable sidecar lacks exact attempt scope or qualified writer';
+    }
+    const requiredRetryIf = `(${removeOuterParentheses(firstAttempt.if)}) && ${outcomeReference(firstAttempt.id)}`;
+    if (removeOuterParentheses(retry.if) !== requiredRetryIf || retry['continue-on-error'] !== true) {
+      return 'immutable sidecar retry must remain optional and run only on the first attempt failure';
+    }
+    if (originalWith.overwrite !== false || retry.with?.overwrite !== false) {
+      return 'immutable sidecar upload and retry require overwrite: false';
+    }
+  } else if (retry.with?.overwrite !== true) {
     return 'retry lacks overwrite: true';
   }
 
-  const originalWith = firstAttempt.with ?? {};
   const retryWith = retry.with ?? {};
 
   for (const key of Object.keys(originalWith)) {
@@ -261,7 +275,7 @@ export function findUploadArtifactStepsWithoutRetry(workflowDoc, { allowed = [] 
         continue;
       }
 
-      const reason = checkFirstAttempt(steps, index);
+      const reason = checkFirstAttempt(steps, index, job);
       if (!reason) continue;
 
       const stepName = typeof step.name === 'string' ? step.name : '';
