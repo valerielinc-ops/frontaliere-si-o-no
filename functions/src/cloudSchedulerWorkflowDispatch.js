@@ -38,6 +38,7 @@ export { CLAIM_COLLECTION, CLAIM_LEASE_MS, DISPATCH_TIMEOUT_MS } from './cloudSc
 export async function createFirestoreClaimStore({
   claimCollection = CLAIM_COLLECTION,
   claimLeaseMs = CLAIM_LEASE_MS,
+  blockedByAuthority,
 } = {}) {
   const { getAdminDb } = await import('./newsletterResendWebhookCore.js');
   const db = getAdminDb();
@@ -45,6 +46,7 @@ export async function createFirestoreClaimStore({
   return {
     async acquire(key, nowMs) {
       return db.runTransaction(async (tx) => {
+        if (blockedByAuthority && await blockedByAuthority(tx, db)) return 'in_flight';
         const snap = await tx.get(ref(key));
         if (!snap.exists) {
           tx.create(ref(key), { status: 'pending', attempts: 1, leaseUntilMs: nowMs + claimLeaseMs, createdAtMs: nowMs });
