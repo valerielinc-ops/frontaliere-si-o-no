@@ -87,12 +87,17 @@ export function createPreviousJobAliasOwnership(
     return !rejectedWorkerKeys.has(key) || admittedWorkerTargets.get(key)?.has(normalizedTarget(target)) === true;
   };
 
-  const canRestoreArchive = (slug: string, path: string, record: Posting | undefined): boolean => {
-    if (!rejected.get(slug)?.has(path)) return false;
+  const ownsObservedArchive = (path: string, record: Posting | undefined): boolean => {
     const owner = archives.get(path);
     const selected = record && primaryPosting(record);
     return Boolean(owner && selected === owner);
   };
 
-  return { observeArchive, admitRendered, admitWorker, admitWorkerDestination, rejected, canRestoreArchive, archiveLeaves };
+  const canRestoreArchive = (slug: string, path: string, record: Posting | undefined): boolean =>
+    rejected.get(slug)?.has(path) === true && ownsObservedArchive(path, record);
+
+  return {
+    observeArchive, admitRendered, admitWorker, admitWorkerDestination,
+    rejected, canRestoreArchive, ownsObservedArchive, archiveLeaves,
+  };
 }
