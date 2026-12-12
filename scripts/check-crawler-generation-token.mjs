@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
-import { realpathSync } from 'node:fs';
+import { lstatSync, realpathSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createConnection } from 'node:net';
 /**
  * Preflight del token di generazione di un crawler-group, eseguito subito dopo
  * il checkout e prima di qualunque crawl.
@@ -40,10 +42,131 @@ export function checkCrawlerGenerationToken(env = process.env) {
   };
 }
 
+const STATION_DIRECTORY = '/run/frontaliere-crawler-station';
+const STATION_SOCKET = STATION_DIRECTORY + '/admission.sock';
+const STATION_REPOSITORY = 'labadmin/frontaliere-articles';
+const STATION_REPO_ID = '13';
+const sha = /^[0-9a-f]{40}$/;
+
+/** The trusted broker corroborates each field against its approved slot and live provider row. */
+export function stationCrawlerJobIdentity(env, group, siteCommit) {
+  const generation = resolveCrawlerGenerationToken(env);
+  const runId = env.GITHUB_RUN_ID;
+  const ref = 'refs/heads/crawler-generation-shadow-' + generation;
+  const workflow = `${STATION_REPOSITORY}/.forgejo/workflows/crawler-group-${group}.yml@${ref}`;
+  if (!/^(?:0[1-9]|1[0-9]|2[0-5])$/.test(group) || !isCrawlerGenerationToken(generation)
+    || env.GITHUB_REPOSITORY !== STATION_REPOSITORY || env.CRAWLER_STATION_REPOSITORY_ID !== STATION_REPO_ID
+    || !['workflow_dispatch', 'workflow_call'].includes(env.GITHUB_EVENT_NAME ?? '')
+    || env.GITHUB_RUN_ATTEMPT !== '1' || typeof runId !== 'string' || !/^[1-9][0-9]{0,19}$/.test(runId)
+    || env.GITHUB_REF !== ref || env.CRAWLER_STATION_WORKFLOW_REF !== workflow
+    || !sha.test(siteCommit) || !sha.test(env.GITHUB_SHA ?? '')) {
+    throw new Error('Unadmitted station crawler job identity');
+  }
+  return {
+    version: 1, group, generation, repository: STATION_REPOSITORY, repositoryId: 13,
+    runId, attempt: 1, event: env.GITHUB_EVENT_NAME, ref, workflow,
+    siteCodeCommit: siteCommit, corpusCodeCommit: env.GITHUB_SHA,
+  };
+}
+
+async function requestStationBroker(operation) {
+  const directory = lstatSync(STATION_DIRECTORY);
+  const endpoint = lstatSync(STATION_SOCKET);
+  if (!directory.isDirectory() || directory.uid !== 0 || (directory.mode & 0o022)
+      || !endpoint.isSocket() || endpoint.uid !== 0) throw new Error('Station admission broker identity changed');
+
+  return new Promise((resolve, reject) => {
+    const channel = createConnection(STATION_SOCKET);
+    const timer = setTimeout(() => channel.destroy(new Error('Station broker deadline exceeded')), 5_000);
+    const chunks = [];
+    let size = 0;
+    channel.once('connect', () => channel.end(JSON.stringify(operation) + '\n'));
+    channel.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > 2048) channel.destroy(new Error('Station admission response exceeds limit'));
+      else chunks.push(chunk);
+    });
+    channel.once('error', reject);
+    channel.once('close', (failed) => {
+      clearTimeout(timer);
+      if (failed) return;
+      try {
+        const response = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const identity = operation.identity;
+        if (!response?.identity || Object.keys(response.identity).length !== Object.keys(identity).length
+          || !Object.entries(identity).every(([key, value]) => (
+            Object.hasOwn(response.identity, key) && response.identity[key] === value
+          ))) throw new Error('Station broker receipt identity changed');
+        resolve(response);
+      } catch {
+        reject(new Error('Station admission was refused'));
+      }
+    });
+  });
+}
+
+function readCheckedOutSiteCommit() {
+  return execFileSync('git', ['rev-parse', '--verify', 'HEAD^{commit}'], {
+    encoding: 'utf8', timeout: 5_000, maxBuffer: 256,
+  }).trim();
+}
+
+async function requestStationJobAdmission(identity) {
+  const response = await requestStationBroker({ operation: 'admit', identity });
+  return response.admitted === true ? response.receiptId : null;
+}
+
+export async function requireStationCrawlerJobAdmission(env, group, {
+  readSiteCommit = readCheckedOutSiteCommit,
+  requestAdmission = requestStationJobAdmission,
+} = {}) {
+  const identity = stationCrawlerJobIdentity(env, group, readSiteCommit());
+  const receipt = await requestAdmission(identity);
+  if (typeof receipt !== 'string' || !/^sha256:[0-9a-f]{64}$/.test(receipt)) {
+    throw new Error('Station admission receipt missing');
+  }
+  return receipt;
+}
+
+export async function sealStationCrawlerJobTerminal(env, group, {
+  readSiteCommit = readCheckedOutSiteCommit,
+  requestSeal = requestStationBroker,
+  readTerminal,
+} = {}) {
+  const identity = stationCrawlerJobIdentity(env, group, readSiteCommit());
+  const { readStationJobTerminal, stationTerminalSubmission } = await import('./lib/crawler-station-terminal-receipt.mjs');
+  const terminal = (readTerminal ?? readStationJobTerminal)(env.RUNNER_TEMP, identity);
+  const submission = stationTerminalSubmission(terminal, identity);
+  const result = await requestSeal(submission);
+  if (result?.stored !== true || result.bodySha256 !== submission.bodySha256) {
+    throw new Error('Station terminal receipt was not durably stored');
+  }
+  return submission.bodySha256;
+}
+
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   const result = checkCrawlerGenerationToken(process.env);
-  if (result.ok) {
+  const args = process.argv.slice(2);
+  if (result.ok && args.length === 0) {
     console.log(`crawler generation token: ${result.token}`);
+  } else if (result.ok && args.length === 2 && args[0] === '--station-group') {
+    try {
+      await requireStationCrawlerJobAdmission(process.env, args[1]);
+      console.log(`crawler station generation admitted: ${result.token}`);
+    } catch {
+      console.error('::error title=Crawler station admission denied::The exact job did not obtain a durable admission.');
+      process.exitCode = 1;
+    }
+  } else if (result.ok && args.length === 2 && args[0] === '--station-terminal') {
+    try {
+      await sealStationCrawlerJobTerminal(process.env, args[1]);
+    } catch {
+      console.error('::error title=Crawler station terminal custody failed::The exact manifest was not sealed.');
+      process.exitCode = 1;
+    }
+  } else if (result.ok) {
+    console.error('::error title=Invalid crawler preflight arguments::Expected no arguments or a station operation.');
+    process.exitCode = 1;
   } else {
     console.log(`::error title=Invalid crawler generation token::${result.message}`);
     process.exitCode = 1;
