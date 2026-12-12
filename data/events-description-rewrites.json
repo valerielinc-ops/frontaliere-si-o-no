@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-12T02:59:47.483Z",
+  "generatedAt": "2026-12-12T04:25:51.286Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -66491,6 +66491,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-09T21:42:53.059Z"
+    },
+    "guidle:AnpPKH5::9b3881934946c479978a106ca5a38a08544bc1374c7f125674b5d4e10c736e40": {
+      "id": "guidle:AnpPKH5",
+      "sourceDescriptionHash": "9b3881934946c479978a106ca5a38a08544bc1374c7f125674b5d4e10c736e40",
+      "description": "Praxis figura come performer di un evento dedicato alle questioni sociali. La sede è la Dampfzentrale Bern, a Berna.",
+      "descriptionByLocale": {
+        "it": "Praxis figura come performer di un evento dedicato alle questioni sociali. La sede è la Dampfzentrale Bern, a Berna.",
+        "en": "Praxis is listed as the performer for an event in the social-questions category. The venue is Dampfzentrale Bern in Bern.",
+        "de": "Praxis tritt bei einer Veranstaltung zu gesellschaftlichen Fragen auf. Sie findet in der Dampfzentrale Bern in Bern statt.",
+        "fr": "Praxis figure comme interprète d’un événement consacré aux questions de société. Il se déroule à la Dampfzentrale Bern, à Berne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-12T04:19:18.287Z"
     },
     "guidle:AnPrTvV::5297bd128f90ea79b63d660096f96894f1673ecd5e3628ec3e46ecd8eb9b9a8f": {
       "id": "guidle:AnPrTvV",
@@ -229976,8 +229990,8 @@
       "id": "guidle:AherH9x",
       "sourceDescriptionHash": "b31cf9fb01bef98f65c96e2675357c7797da349c114ef10852ff3240f3a90e52",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T02:38:01.195Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-12T04:21:09.070Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230138,8 +230152,8 @@
       "id": "guidle:AjEnH1Q",
       "sourceDescriptionHash": "fcaa659b0eb462705aef88cf836115602628f4794c8b6a061591f847ddfa113a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T02:37:16.755Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-12T04:20:30.277Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230680,15 +230694,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T04:18:03.629Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AnpPKH5::9b3881934946c479978a106ca5a38a08544bc1374c7f125674b5d4e10c736e40": {
-      "id": "guidle:AnpPKH5",
-      "sourceDescriptionHash": "9b3881934946c479978a106ca5a38a08544bc1374c7f125674b5d4e10c736e40",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T02:36:29.351Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

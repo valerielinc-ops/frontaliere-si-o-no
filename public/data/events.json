@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T03:10:30.950Z",
+  "generatedAt": "2026-12-12T04:41:15.290Z",
   "totalEvents": 20312,
   "events": [
     {
@@ -591357,7 +591357,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Praxis figura come performer di un evento dedicato alle questioni sociali. La sede è la Dampfzentrale Bern, a Berna.",
+      "descriptionByLocale": {
+        "it": "Praxis figura come performer di un evento dedicato alle questioni sociali. La sede è la Dampfzentrale Bern, a Berna.",
+        "en": "Praxis is listed as the performer for an event in the social-questions category. The venue is Dampfzentrale Bern in Bern.",
+        "de": "Praxis tritt bei einer Veranstaltung zu gesellschaftlichen Fragen auf. Sie findet in der Dampfzentrale Bern in Bern statt.",
+        "fr": "Praxis figure comme interprète d’un événement consacré aux questions de société. Il se déroule à la Dampfzentrale Bern, à Berne."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:entrez-matiere-grain-sable-ville-durable",
