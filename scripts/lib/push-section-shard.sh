@@ -354,6 +354,9 @@ push_section_shard() {
     delta_checkpoint_ref=''
     fast_overlay=0
 
+    vacancy_terminal_mode=''
+    vacancy_terminal_commit=''
+
     # Preserve the caller's requested mode: hash-v1 detection may switch the
     # effective mode to full, and a missing deploy key deliberately skips the
     # SSH delta clone, but both fallbacks still need the current manifest
@@ -782,6 +785,7 @@ push_section_shard() {
       git config user.name "Valerie Linc"
       if [ "$SHARD_DELTA_CONTENT_CHANGES" -eq 0 ] && [ "$SHARD_DELTA_LAYOUT_MOVED_PATHS" -eq 0 ]; then
         echo "$section-$loc shard: no content changes vs remote — skipping push (already current)"
+        vacancy_terminal_mode=unchanged
         if [ -n "$delta_checkpoint_ref" ]; then
           section_shard_checkpoint_cleanup "$stage" "$SHARD_REPO" "$delta_checkpoint_ref" "$section-$loc shard" || true
         fi
@@ -817,6 +821,8 @@ push_section_shard() {
                 "$delta_checkpoint_ref" "$_delta_message" "$section-$loc shard" \
                 "${SHARD_DELTA_CHECKPOINT_FILES:-10000}" "$_resume_seed_mode"; then
               _push_ok=1
+              vacancy_terminal_commit="${SECTION_SHARD_ACCEPTED_MAIN_COMMIT:-}"
+              vacancy_terminal_mode=resumable
             else
               _push_rc=$?
             fi
@@ -837,6 +843,8 @@ push_section_shard() {
             _push_attempted=1
             if shard_push_with_retry "$stage" "$SHARD_REPO" "$_delta_commit:main" "$section-$loc shard"; then
               _push_ok=1
+              vacancy_terminal_commit="$_delta_commit"
+              vacancy_terminal_mode=delta
             else
               _push_rc=$?
             fi
@@ -850,6 +858,8 @@ push_section_shard() {
           if git -C "$stage" checkout-index -a; then
             if shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local}) [self-heal flatten]" "$section-$loc shard flatten"; then
               _push_ok=1
+              vacancy_terminal_commit=''
+              vacancy_terminal_mode=flatten
             else
               _push_rc=$?
             fi
@@ -883,6 +893,7 @@ push_section_shard() {
       fi
       if [ "$_skip_content_push" -eq 1 ]; then
         echo "$section-$loc shard: no content changes vs remote — skipping push (already current)"
+        vacancy_terminal_mode=unchanged
       else
       _sha="${GITHUB_SHA:-local}"; _sha="${_sha:0:8}"
       _push_ok=0
@@ -900,6 +911,8 @@ push_section_shard() {
               "$delta_checkpoint_ref" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local})" \
               "$section-$loc shard" "${SHARD_DELTA_CHECKPOINT_FILES:-10000}" empty; then
             _push_ok=1
+            vacancy_terminal_commit="${SECTION_SHARD_ACCEPTED_MAIN_COMMIT:-}"
+            vacancy_terminal_mode=resumable
           else
             _push_rc=$?
           fi
@@ -917,11 +930,13 @@ push_section_shard() {
           if [ "$missing_deploy_key" = 1 ]; then
             if shard_pat_push "$stage" "$SHARD_REPO" "main" "$section-$loc shard" 1 "deploy-key missing"; then
               _push_ok=1
+              vacancy_terminal_mode=regular
             else
               _push_rc=$?
             fi
           elif shard_push_with_retry "$stage" "$SHARD_REPO" "main" "$section-$loc shard"; then
             _push_ok=1
+            vacancy_terminal_mode=regular
           else
             _push_rc=$?
           fi
@@ -944,6 +959,8 @@ push_section_shard() {
         echo "::warning::$section-$loc shard: 3 incremental push attempts failed — flattening to a fresh orphan commit and retrying"
         if shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$section-$loc shard ${_sha} (run ${GITHUB_RUN_ID:-local}) [self-heal flatten]" "$section-$loc shard flatten"; then
           _push_ok=1
+          vacancy_terminal_commit=''
+          vacancy_terminal_mode=flatten
         else
           _push_rc=$?
         fi
@@ -966,6 +983,20 @@ push_section_shard() {
           echo "::warning::[shard-push-verify] $section-$loc actual pushed tree unavailable (advisory)"
         fi
       fi
+      fi
+    fi
+    if [ -n "${JOB_CANON_VACANCY_POST_PUSH_ADMISSION:-}" ]; then
+      case "$vacancy_terminal_mode" in
+        unchanged|regular|flatten)
+          vacancy_terminal_commit="$(git -C "$stage" rev-parse --verify HEAD 2>/dev/null || true)"
+          ;;
+      esac
+      if ! node "$repo_root/scripts/ci/job-canon-vacancy-post-push.mjs" \
+          "$stage" "$section" "$loc" "$manifest_path_layout" "$SHARD_REPO" \
+          "$vacancy_terminal_mode" "$vacancy_terminal_commit"; then
+        # Stock shard and pack receipts remain independent. The late scoped
+        # publisher must require its own custody file before adding an anchor.
+        echo "::notice::$section-$loc exact vacancy proof held at native commit capture"
       fi
     fi
     rm -rf "$verify_stage" "$verify_output"

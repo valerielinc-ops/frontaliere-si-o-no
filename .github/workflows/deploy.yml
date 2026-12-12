@@ -1293,6 +1293,7 @@ jobs:
           # The jobs SEO plugin lists every active job detail it writes here;
           # "Assert active JobPosting coverage" re-checks them in the final dist.
           JOBPOSTING_COVERAGE_OUT: ${{ runner.temp }}/jobposting-coverage.json
+          JOB_CANON_VACANCY_SOURCE_SCOPE_OUT: ${{ matrix.locale == 'it' && format('{0}/job-canon-vacancy-source.json', runner.temp) || '' }}
           # Same step: the counter of active jobs left without a page because
           # another job owns their (canton, locale, slug) route. Log + sidecar;
           # no gate yet (it waits for a week of observed zeros).

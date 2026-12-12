@@ -32,6 +32,21 @@ on:
         description: 'Run ID of the calling deploy workflow run.'
         required: true
         type: string
+      vacancy_plan_sha256:
+        description: Exact optional native vacancy proof plan digest.
+        required: false
+        type: string
+        default: ''
+      vacancy_build_id:
+        description: Exact generation for the native vacancy input plan.
+        required: false
+        type: string
+        default: ''
+      vacancy_source_run_attempt:
+        description: Source attempt for the native vacancy input plan.
+        required: false
+        type: string
+        default: ''
       deploy_event_name:
         description: 'Build event name from the gated caller'
         required: true
@@ -448,6 +463,40 @@ jobs:
             --source-ref="$SOURCE_DEPLOY_REF" \
             --stale-policy=skip
 
+      - name: Checkout exact vacancy collector at the publisher dispatch SHA
+        id: vacancy-collector-checkout
+        if: success() && steps.live_identity.outputs.status == 'match' && inputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: vacancy-collector
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/ci/collect-job-canon-vacancy-native-inputs.mjs
+            /scripts/lib/
+          sparse-checkout-cone-mode: false
+      - name: Collect exact native vacancy publisher inputs
+        id: vacancy-native-inputs
+        if: steps.vacancy-collector-checkout.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VACANCY_PLAN_SHA256: ${{ inputs.vacancy_plan_sha256 }}
+          VACANCY_BUILD_ID: ${{ inputs.vacancy_build_id }}
+          VACANCY_SOURCE_RUN_ID: ${{ inputs.deploy_run_id }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ inputs.vacancy_source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ inputs.deploy_ref }}
+        run: node vacancy-collector/scripts/ci/collect-job-canon-vacancy-native-inputs.mjs
+      - name: Upload complete native vacancy inputs for protected receipt publication
+        if: steps.vacancy-native-inputs.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-native-inputs/
+          retention-days: 2
+          if-no-files-found: error
       - name: Sync previous-slug winners registry
         # The build in deploy.yml may update data/previous-slug-winners.json.
         # The updated file is downloaded from the winners artifact above.
