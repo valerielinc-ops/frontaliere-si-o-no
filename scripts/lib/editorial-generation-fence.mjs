@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { LOCALES } from '../ci/locale-publish-provenance.mjs';
+import { observeEditorialPagesNativeStatus } from './editorial-pages-native-status.mjs';
 import {
   acquireShardWriterLeases, releaseShardWriterLeases, renewShardWriterLeases,
   runWithOwnedShardWriterLeaseTransaction, SHARD_WRITER_LOCK_DEFAULTS,
@@ -8,6 +9,7 @@ import {
 const SECTION = 'articolisvizzera';
 const BUILD_ID = /^[0-9]{13}$/u;
 const MAX_MARKER_AGE_MS = 30_000;
+const PAGES_RECEIPT_WRITE_ADMISSION_MS = 10_000;
 
 function exactBuildId(value) {
   return typeof value === 'string' && value.length === 13 && BUILD_ID.test(value);
@@ -142,7 +144,32 @@ export function bindEditorialPagesSubmission(binding, claimId, deploymentId, opt
   return reconcileEditorialPagesSubmission(binding, options, { claimId, deploymentId });
 }
 
-async function reconcileEditorialPagesSubmission(binding, { db, signal }, { newClaimId, claimId, deploymentId } = {}) {
+/**
+ * Record authenticated native success while leaving the Pages intent unresolved for independent live verification.
+ * @template Db
+ * @param {Record<string, string>} binding
+ * @param {string} claimId
+ * @param {{ db: Db, token: string, signal?: AbortSignal, fetchStatus?: typeof fetch }} options
+ */
+export async function recordEditorialPagesNativeSuccess(binding, claimId, { db, token, signal, fetchStatus }) {
+  if (!isPagesSubmissionClaimId(claimId)) throw new Error('Invalid Pages submission claim ID');
+  const identity = exactPagesIntentIdentity(binding);
+  // Gate the write on a recent observation. An admitted Firestore commit may take longer.
+  const deadline = AbortSignal.timeout(PAGES_RECEIPT_WRITE_ADMISSION_MS);
+  const operationSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+  const readClaim = (candidate, options) => reconcileEditorialPagesSubmission(candidate, options, { claimId });
+  const observation = await observeEditorialPagesNativeStatus(identity, {
+    db, token, fetchStatus, signal: operationSignal, readEditorialPagesSubmission: readClaim,
+  });
+  if (observation.status !== 'observed-succeeded' || operationSignal.aborted) return { status: 'held' };
+  return reconcileEditorialPagesSubmission(identity, { db, signal: operationSignal }, {
+    claimId, nativeSuccess: { deploymentId: observation.deploymentId, observedAtMs: Date.now() },
+  });
+}
+
+async function reconcileEditorialPagesSubmission(
+  binding, { db, signal }, { newClaimId, claimId, deploymentId, nativeSuccess } = {},
+) {
   const identity = exactPagesIntentIdentity(binding);
   signal?.throwIfAborted();
   return db.runTransaction(async tx => {
@@ -152,15 +179,19 @@ async function reconcileEditorialPagesSubmission(binding, { db, signal }, { newC
     const record = snapshot.exists ? snapshot.data() : null;
     const hasId = record && Object.hasOwn(record, 'deploymentId');
     const hasClaim = record && Object.hasOwn(record, 'claimId');
+    const hasReceipt = record && Object.hasOwn(record, 'nativeSuccessObservedAtMs');
     const fields = [...PAGE_INTENT_RECORD_FIELDS];
     if (hasClaim) fields.push('claimId');
     if (hasId) fields.push('deploymentId');
+    if (hasReceipt) fields.push('nativeSuccessObservedAtMs');
     if (!hasExactFields(record, fields) || record.schemaVersion !== 1 || record.state !== 'unresolved'
       || !Number.isSafeInteger(record.createdAtMs) || record.createdAtMs < 1
       || !hasExactFields(record.identity, PAGE_INTENT_FIELDS)
       || PAGE_INTENT_FIELDS.some(field => record.identity[field] !== identity[field])
       || (hasClaim && !isPagesSubmissionClaimId(record.claimId))
-      || (hasId && !isNativePagesDeploymentId(record.deploymentId))) {
+      || (hasId && !isNativePagesDeploymentId(record.deploymentId))
+      || (hasReceipt && (!hasClaim || !hasId || !Number.isSafeInteger(record.nativeSuccessObservedAtMs)
+        || record.nativeSuccessObservedAtMs < record.createdAtMs))) {
       throw new Error('No matching unresolved Pages intent');
     }
     if (newClaimId !== undefined && !hasClaim && !hasId) {
@@ -172,6 +203,15 @@ async function reconcileEditorialPagesSubmission(binding, { db, signal }, { newC
     }
     if (hasId && deploymentId !== undefined && record.deploymentId !== deploymentId) {
       throw new Error('Pages intent already binds a different native deployment ID');
+    }
+    if (nativeSuccess) {
+      if (!hasId || record.deploymentId !== nativeSuccess.deploymentId) {
+        throw new Error('Observed native Pages deployment differs from the unresolved intent');
+      }
+      const observedAtMs = record.nativeSuccessObservedAtMs ?? nativeSuccess.observedAtMs;
+      if (observedAtMs < record.createdAtMs) throw new Error('Native Pages observation predates the unresolved intent');
+      if (!hasReceipt) tx.update(ref, { nativeSuccessObservedAtMs: observedAtMs });
+      return { status: 'held-native-success', deploymentId: nativeSuccess.deploymentId, observedAtMs };
     }
     if (!hasId && deploymentId !== undefined) tx.update(ref, { deploymentId });
     const boundId = record.deploymentId ?? deploymentId;
