@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 721,
+  "crawlerCount": 722,
   "groups": {
     "10": [
       "atec-personal",
@@ -155,6 +155,7 @@
       "leukerbad-clinic",
       "lhm-luzerner-hohenklinik-montana",
       "medacta-international",
+      "p3b-ch",
       "pallas-kliniken",
       "recruitingapp-2649",
       "rhne-reseau-hospitalier-neuchatelois",
@@ -1254,6 +1255,7 @@
     "oscam-castelrotto": "data/jobs/by-crawler/oscam-castelrotto.json",
     "otis": "data/jobs/by-crawler/otis.json",
     "ottos": "data/jobs/by-crawler/ottos.json",
+    "p3b-ch": "data/jobs/by-crawler/p3b-ch.json",
     "pallas-kliniken": "data/jobs/by-crawler/pallas-kliniken.json",
     "palliativklinik": "data/jobs/by-crawler/palliativklinik.json",
     "pantr-ch": "data/jobs/by-crawler/pantr-ch.json",
@@ -1498,5 +1500,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:39e87d2f80fd64cdf2a431c37537ed6d7d1d68402f46ab7f4d138e9d3badcee7"
+  "digest": "sha256:fde640b843481f2958f7b83e053ce382d7b34ac0a4bdf610062453e4f0417e30"
 }
