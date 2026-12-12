@@ -24,10 +24,19 @@ export function admitFrozenScope(scopeBytes, independentScopeSha) {
     && scope.version === 1 && textMatches(oid, scope.sourceCommit) && textMatches(generation, scope.generation)
     && Array.isArray(scope.targets) && scope.targets.length, 'invalid source scope');
   const targets = new Map();
+  const sources = new Set();
   for (const entry of scope.targets) {
-    requireThat(fixedKeys(entry, ['target','ownerId']) && textMatches(route, entry.target) && textMatches(owner, entry.ownerId)
-      && !targets.has(entry.target), 'invalid or duplicate source target');
-    targets.set(entry.target, entry.ownerId);
+    requireThat(fixedKeys(entry, ['target','ownerId','sources'])
+      && textMatches(route, entry.target) && textMatches(owner, entry.ownerId)
+      && Array.isArray(entry.sources) && entry.sources.length > 0 && !targets.has(entry.target),
+    'invalid or duplicate source target');
+    const targetRoot = entry.target.replace(/[^/]+\/$/, '');
+    for (const source of entry.sources) {
+      requireThat(textMatches(route, source) && source !== entry.target && !sources.has(source)
+        && source.replace(/[^/]+\/$/, '') === targetRoot, 'invalid or duplicate exact source alias');
+      sources.add(source);
+    }
+    targets.set(entry.target, { ownerId: entry.ownerId, sources: [...entry.sources].sort() });
   }
   return { scopeSha, sourceCommit: scope.sourceCommit, generation:scope.generation, targets };
 }

@@ -26,7 +26,9 @@ export async function verifyGenerationReceipt(raw, selected, independent) {
   const entries = candidate.entries.filter(item => item?.target === selected.target);
   const entry = entries[0];
   if (entries.length !== 1 || entry.ownerId !== selected.ownerId
-    || entry.physical !== selected.physical || !digest.test(entry.bodySha256)) return null;
+    || entry.physical !== selected.physical || typeof selected.source !== 'string'
+    || !Array.isArray(entry.sources) || entry.sources.filter(source => source === selected.source).length !== 1
+    || !digest.test(entry.bodySha256)) return null;
   return entry.bodySha256;
 }
 
@@ -115,7 +117,7 @@ async function readBoundedProof(url, signal, fetchProof) {
   }
 }
 
-export async function readJobCanonVacancyProof({ origin, generation, target, ownerId, signal }, fetchProof = fetch) {
+export async function readJobCanonVacancyProof({ origin, generation, source, target, ownerId, signal }, fetchProof = fetch) {
   if (!/^\d{13}$/.test(generation)) return null;
   const base = new URL(`/job-canon/releases/${generation}/proof/`, origin);
   const rawAnchor = await readBoundedProof(new URL('anchor.json',base),signal,fetchProof);
@@ -125,5 +127,5 @@ export async function readJobCanonVacancyProof({ origin, generation, target, own
     || typeof anchor.receiptSha256 !== 'string' || !digest.test(anchor.receiptSha256)) throw new Error('invalid vacancy receipt anchor');
   const rawReceipt = await readBoundedProof(new URL(anchor.receiptSha256+'.json',base),signal,fetchProof);
   if (!rawReceipt) throw new Error('missing vacancy receipt body');
-  return async (physical) => verifyGenerationReceipt(rawReceipt,{generation,target,ownerId,physical},anchor);
+  return async (physical) => verifyGenerationReceipt(rawReceipt,{generation,source,target,ownerId,physical},anchor);
 }

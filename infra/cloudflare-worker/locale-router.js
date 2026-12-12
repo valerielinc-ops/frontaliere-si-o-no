@@ -1520,7 +1520,7 @@ function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
     || !targetMatch || targetMatch[2] || !exactLeaf.test(targetMatch[1]) || targetMatch[1] === slug
     || COMPANY_PREFIX_RE.test(slug) || COMPANY_PREFIX_RE.test(targetMatch[1])
     || target !== sourceRoute.prefix + '/' + targetMatch[1] + '/') return null;
-  return claim;
+  return {...claim, source: sourcePath};
 }
 
 async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId, allowMissingBuildId = false) {
@@ -1615,7 +1615,7 @@ async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe)
     // delivery cache policy must prove the same current owner.
     const useShardProof = claim.proof === JOB_CANON_VACANCY_SHARD_PROOF;
     const proof = useShardProof ? await readJobCanonVacancyProof({
-      origin: CDN_BASE, generation: buildId, target: claim.destination, ownerId: claim.ownerId, signal: controller.signal,
+      origin: CDN_BASE, generation: buildId, source: claim.source, target: claim.destination, ownerId: claim.ownerId, signal: controller.signal,
     }) : null;
     if (useShardProof && !proof) {
       probe.cause = 'missing-current-vacancy-proof';

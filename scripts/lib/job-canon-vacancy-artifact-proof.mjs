@@ -107,7 +107,7 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
       requireThat(Array.isArray(pinned.physicalTargets),'missing final selected physical proofs');
       const physicalByTarget=new Map();
       for (const entry of pinned.physicalTargets) {
-        requireThat(typeof entry.target==='string' && scope.targets.get(entry.target)===entry.ownerId
+        requireThat(typeof entry.target==='string' && scope.targets.get(entry.target)?.ownerId===entry.ownerId
           && typeof entry.bodySha256==='string' && hex.test(entry.bodySha256)
           && !physicalByTarget.has(entry.target),'malformed or duplicate physical winner');
         requireThat(entry.physical===expectedPhysicalPath(entry.target,pinned.section,manifest.sourcePathLayout),
@@ -120,8 +120,8 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
         const apex='https://frontaliereticino.ch';
         if (typeof page.url!=='string' || !page.url.startsWith(apex+'/')) continue;
         const target=page.url.slice(apex.length);
-        const ownerId=scope.targets.get(target);
-        if (!ownerId) continue;
+        const selected=scope.targets.get(target);
+        if (!selected) continue;
         const final=physicalByTarget.get(target);
         requireThat(final && final.bodySha256===page.sha256 && page.path===target.slice(1)+'index.html'
           && page.locale===manifest.locale && page.section===manifest.section
@@ -131,7 +131,7 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
         const actual=await readActualPublishedBlob(shard.repo,pinned.commit,target,final.physical,pinned.tree);
         requireThat(actual.bodySha256===page.sha256 && actual.blob===final.blob,'committed Git bytes differ from packed bytes');
         matchedPhysical += 1;
-        approvedTargets.set(target,{target,ownerId,physical:final.physical,
+        approvedTargets.set(target,{target,ownerId:selected.ownerId,sources:selected.sources,physical:final.physical,
           manifestPath:page.path,sourcePathLayout:manifest.sourcePathLayout,bodySha256:page.sha256,
           artifactDigest:pinned.artifactDigest});
       }
