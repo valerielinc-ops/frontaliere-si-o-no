@@ -1,0 +1,27 @@
+{
+  "companyKey": "swenex-swiss-energy-exchange-ltd",
+  "companyName": "swenex - swiss energy exchange Ltd",
+  "companyHost": "swenex.jobs.personio.com",
+  "verifiedEmployerDomain": "swenex.ch",
+  "platform": "personio.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://swenex.jobs.personio.com/"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Teamleitung Human Resources (40-60%) <path d=\"M10.0005 3.5752C12.7755 3.57541 15.",
+    "Business Application Manager (80-100%) (m/w/d) <path d=\"M10.0005 3.5752C12.7755 3",
+    "IT System Engineer 80–100% (m/w/d) <path d=\"M10.0005 3.5752C12.7755 3.57541 15.02",
+    "Spezialist/In Energiewirtschaft (80-100%) (m/w/d) <path d=\"M10.0005 3.5752C12.775",
+    "Initiativbewerbung <path d=\"M10.0005 3.5752C12.7755 3.57541 15.0249 5.82549 15.02"
+  ],
+  "canton": "LU",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-12T21:20:18.745Z",
+  "candidateKey": "swenex-energy-exchange@kriens"
+}

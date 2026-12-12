@@ -1,0 +1,27 @@
+{
+  "companyKey": "singersa-ch",
+  "companyName": "Jean Singer & Cie SA",
+  "companyHost": "singersa.ch",
+  "verifiedEmployerDomain": "singersa.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://singersa.ch/emploi/"
+  ],
+  "detailTemplate": "/emplois/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Responsable Usinage Appliques H/F Excellente connaissance du domaine du cadran horloger, particulièrement de la fabrication des appliques profil complet + postu",
+    "Chef de Projet IT et Cybersécurité H/F profil complet + postulation",
+    "Régleur sur presse H/F CFC de polymécanicien ou formation équivalente. Expérience confirmée dans un environnement industriel de précision profil complet + postu",
+    "Chef de projet développement produit H/F Formation technique supérieure, Expérience minimum de 5 ans dans le domaine du cadran profil complet + postulation",
+    "Régleur CN H/F Formation en mécanique, micromécanique ou équivalent. Maîtrise des commandes numériques Fanuc. Expérience confirmée. profil complet + postulation"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-12T21:17:26.163Z",
+  "candidateKey": "jean-singer@boudry"
+}
