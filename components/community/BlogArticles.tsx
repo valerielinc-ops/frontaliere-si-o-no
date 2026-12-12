@@ -6,13 +6,14 @@ import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
 import { useTranslation, useLocale, loadBlogMeta, loadArticleBody, getCantonI18nParams, getLocale, t as translate } from '@/services/i18n';
 import { articleFromOverlay, fetchArticleOverlay, mergeOverlay, type OverlayArticle } from '@/services/articlesOverlay';
+import { loadArticlePublicationIndex } from '@/services/articleBodyApi';
 import { articleCoverImageLd, creditedStaticImageObject, fetchImageCredit, fetchImageCredits } from '@/services/imageCredits';
 import type { ImageCreditRecord } from '@/packages/articles/engine/shared/imageCredits.mjs';
 import ImageCreditLine from '@/components/community/ImageCreditLine';
 import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } from '@/components/blog/fuelArticleContext';
 import {
  runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds,
- hasVerifiedLiveStaticArticle, reloadVerifiedPublishedArticle,
+ hasVerifiedLiveStaticArticle, hasVerifiedPublishedArticleDocument, reloadVerifiedPublishedArticle,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import type { Locale } from '@/services/i18n';
@@ -1313,6 +1314,8 @@ function BlogArticlesContent({
  // that snapshot as the initial overlay fast path. A later client navigation
  // must resolve its own registry record even if it reuses this component.
  const listArticleClickRef = useRef<string | null>(null);
+ const swissPublicationRef = useRef<Awaited<ReturnType<typeof loadArticlePublicationIndex>>>(null);
+ const verifiedSwissArticlePathsRef = useRef(new Set<string>());
  const initialStaticArticleKeyRef = useRef(
   deferUntilArticleReady && bodyRequestKey ? bodyRequestKey : null,
  );
@@ -1401,6 +1404,14 @@ function BlogArticlesContent({
  // longer preloads unconditionally at App mount — #3528/#3532).
  useEffect(() => {
  let cancelled = false;
+ const publicationAbort = new AbortController();
+ const checkSwissPublication = section === 'svizzera' && locale === 'it' && !selectedArticle;
+ const publicationPromise = checkSwissPublication
+  ? loadArticlePublicationIndex('svizzera', 'it', publicationAbort.signal).then((publication) => {
+   if (publication && !cancelled) swissPublicationRef.current = publication;
+   return publication;
+  })
+  : Promise.resolve(null);
  const requestRegistryKey = `${section}:${locale}:${registryRetry}`;
  setRegistryAttemptState({ key: requestRegistryKey, status: 'pending' });
  // The frontaliere registry is READ FROM THE STATIC IMPORT above, not fetched.
@@ -1494,7 +1505,34 @@ function BlogArticlesContent({
   return;
  }
 
- setArticles(listArticles);
+ // The Swiss Italian overlay can advance before its HTML and body release.
+ // The established list can paint while the release index is being checked.
+ const bundledIds = checkSwissPublication ? new Set(data.map((article) => article.id)) : null;
+ const swissArticlePath = (article: Article) => buildPath(buildArticleRoute(article.id), 'it');
+ const established = (article: Article) => {
+  const publication = checkSwissPublication ? swissPublicationRef.current : null;
+  if (!publication) return true;
+  const bundled = bundledIds?.has(article.id) === true;
+  // The body index proves the ID. A runtime alias still needs URL proof.
+  if (publication.ids.has(article.id)
+   && (bundled || swissArticlePath(article).endsWith(`/${article.id}/`))) return true;
+  if (verifiedSwissArticlePathsRef.current.size > 0
+   && verifiedSwissArticlePathsRef.current.has(swissArticlePath(article))) return true;
+  if (!bundled) return false;
+  const date = articleSourceDate(article.date);
+  // An undated article already shipped in the bundle remains established.
+  if (!date) return true;
+  return date.length === 10
+   ? date < new Date(publication.publishedAt).toISOString().slice(0, 10)
+   : Date.parse(date) <= publication.publishedAt;
+ };
+ const admitted = (rows: Article[]) => checkSwissPublication ? rows.filter(established) : rows;
+ setArticles(admitted(listArticles));
+ // A slow overlay must not keep cards exposed after the registry has proved
+ // that the bundle has entries from a newer release.
+ void publicationPromise.then((publication) => {
+  if (publication && !cancelled) setArticles(admitted(listArticles));
+ });
  setBlogReady(true);
 
  // A valid first static detail snapshot already owns the page while React
@@ -1530,9 +1568,10 @@ function BlogArticlesContent({
    '',
  );
  void fetchArticleOverlay(section, getLocale(), data.length, bundledNewest || undefined).then(async (overlay) => {
+   const publication = await publicationPromise;
    if (cancelled) return;
    const { articles: merged, added, updated } = mergeOverlay(seededArticles, overlay, getLocale());
-   if (added === 0 && updated === 0) {
+   if (!publication && added === 0 && updated === 0) {
     setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
     return;
    }
@@ -1570,8 +1609,21 @@ function BlogArticlesContent({
      for (const [id, slugs] of pairs) learn(id, slugs);
    }
 
-   setArticles(merged);
-   setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
+   setArticles(admitted(merged));
+   if (publication) {
+    const prefix = [...merged].sort(compareArticleSourceDates).slice(0, ARTICLES_PER_PAGE);
+    const unverifiedPaths = [...new Set(prefix.filter((article) => !established(article)).map(swissArticlePath))];
+    // Verify at most the initial visible cards, two requests at a time.
+    for (let offset = 0; offset < unverifiedPaths.length && !cancelled; offset += 2) {
+     await Promise.all(unverifiedPaths.slice(offset, offset + 2).map(async (path) => {
+      if (await hasVerifiedPublishedArticleDocument(path, 'it', publicationAbort.signal) && !cancelled) {
+       verifiedSwissArticlePathsRef.current.add(path);
+      }
+     }));
+     if (!cancelled) setArticles(admitted(merged));
+    }
+   }
+   if (!cancelled) setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
  }).catch(() => {
   if (cancelled) return;
   setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
@@ -1580,8 +1632,11 @@ function BlogArticlesContent({
   if (cancelled) return;
   setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
  });
- return () => { cancelled = true; };
- }, [section, locale, registryRetry, selectedArticle]);
+ return () => {
+  cancelled = true;
+  publicationAbort.abort();
+ };
+ }, [section, locale, registryRetry, selectedArticle, buildArticleRoute]);
 
  // Lazy-load article BODY when a specific article is selected
  useEffect(() => {

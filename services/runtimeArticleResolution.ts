@@ -608,9 +608,11 @@ function excludesArticleFromIndex(directives: string | null): boolean {
   return directives?.toLowerCase().split(/[\s,:]+/).some((directive) => directive === 'noindex' || directive === 'none') ?? false;
 }
 
-async function fetchStaticArticleDocument(path: string, exactUrl?: URL): Promise<Document | null> {
-  if (typeof DOMParser === 'undefined') return null;
+async function fetchStaticArticleDocument(path: string, exactUrl?: URL, signal?: AbortSignal): Promise<Document | null> {
+  if (typeof DOMParser === 'undefined' || signal?.aborted) return null;
   const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(path, {
@@ -625,6 +627,33 @@ async function fetchStaticArticleDocument(path: string, exactUrl?: URL): Promise
     return null;
   } finally {
     clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+async function verifyPublishedArticleDocument(expected: URL, locale: Locale, signal?: AbortSignal): Promise<boolean> {
+  if (expected.origin !== window.location.origin || expected.search || expected.hash) return false;
+  const doc = await fetchStaticArticleDocument(expected.pathname, expected, signal);
+  if (!doc || signal?.aborted || publishedArticleDocumentLocale(doc, expected) !== locale) return false;
+  const excluded = Array.from(doc.head.querySelectorAll<HTMLMetaElement>('meta[name]')).some((meta) => (
+    ['robots', 'googlebot'].includes(meta.name.toLowerCase())
+    && excludesArticleFromIndex(meta.content)
+  ));
+  const owners = doc.querySelectorAll('main.seo-static-content');
+  return !excluded && owners.length === 1 && isSubstantialStaticArticle(owners[0]);
+}
+
+/** Verify an exact article document without navigating away from the list. */
+export async function hasVerifiedPublishedArticleDocument(
+  path: string,
+  locale: Locale,
+  signal: AbortSignal,
+): Promise<boolean> {
+  if (typeof window === 'undefined' || !path.startsWith('/') || signal.aborted) return false;
+  try {
+    return await verifyPublishedArticleDocument(new URL(path, window.location.origin), locale, signal);
+  } catch {
+    return false;
   }
 }
 
@@ -639,16 +668,7 @@ export async function reloadVerifiedPublishedArticle(
   try {
     const expected = new URL(path, window.location.origin);
     const sameArticle = () => expected.href === window.location.href && stillSelected();
-    if (expected.origin !== window.location.origin || expected.search || expected.hash || !sameArticle()) return false;
-
-    const doc = await fetchStaticArticleDocument(expected.pathname, expected);
-    if (!doc || publishedArticleDocumentLocale(doc, expected) !== locale) return false;
-    const excluded = Array.from(doc.head.querySelectorAll<HTMLMetaElement>('meta[name]')).some((meta) => (
-      ['robots', 'googlebot'].includes(meta.name.toLowerCase())
-      && excludesArticleFromIndex(meta.content)
-    ));
-    const owners = doc.querySelectorAll('main.seo-static-content');
-    if (excluded || owners.length !== 1 || !isSubstantialStaticArticle(owners[0]) || !sameArticle()) return false;
+    if (!sameArticle() || !await verifyPublishedArticleDocument(expected, locale) || !sameArticle()) return false;
 
     reload();
     return true;
