@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  bindEditorialPagesSubmission, claimEditorialPagesSubmission, readEditorialPagesSubmission, reserveEditorialPagesIntent,
-  withEditorialGenerationFence,
+  bindEditorialPagesSubmission, claimEditorialPagesSubmission, readEditorialPagesSubmission, recordEditorialPagesNativeSuccess,
+  reserveEditorialPagesIntent, withEditorialGenerationFence,
 } from '../scripts/lib/editorial-generation-fence.mjs';
 
 type Lease = { owner: string; leaseId: string; scope: string; expiresAtMs: number };
@@ -105,6 +105,44 @@ test('a claimed intent with unknown submission outcome never authorizes another 
   await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
     .rejects.toThrow(/Unresolved editorial Pages intent/);
   expect(mutate).not.toHaveBeenCalled();
+});
+
+test('records exact native success once and keeps the unresolved intent fenced', async () => {
+  const env = emulatorModel();
+  const deploymentId = '32eace771933ab83e885c24fd3d2e051';
+  const fetchStatus = vi.fn<typeof fetch>();
+  const options = { ...env, token: 'fixture-token', fetchStatus };
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  const claim = await claimEditorialPagesSubmission(pagesIntent, pagesActor, env);
+  if (claim.status !== 'claimed-for-submission') throw new Error('Claim was not acquired');
+  const { claimId } = claim;
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual({ status: 'held' });
+  expect(fetchStatus).not.toHaveBeenCalled();
+  await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env);
+  const wrongClaim = 'a6a6af11-cba1-419c-a260-f72dd2702054';
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, wrongClaim, options)).toEqual({ status: 'held' });
+  expect(fetchStatus).not.toHaveBeenCalled();
+  fetchStatus.mockResolvedValueOnce(Response.json({ status: 'deployment_in_progress' }));
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual({ status: 'held' });
+  expect(env.records.get('frontaliere-site')).not.toHaveProperty('nativeSuccessObservedAtMs');
+
+  fetchStatus.mockImplementation(async () => Response.json({ status: 'succeed' }));
+  const receipt = await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options);
+  expect(receipt).toEqual({ status: 'held-native-success', deploymentId, observedAtMs: expect.any(Number) });
+  expect(fetchStatus).toHaveBeenLastCalledWith(
+    `https://api.github.com/repos/valerielinc-ops/frontaliere-si-o-no/pages/deployments/${deploymentId}`,
+    expect.objectContaining({ method: 'GET', redirect: 'error' }),
+  );
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual(receipt);
+  expect(env.records.get('frontaliere-site')).toMatchObject({
+    state: 'unresolved', identity: pagesIntent, claimId, deploymentId,
+    nativeSuccessObservedAtMs: expect.any(Number),
+  });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual({ status: 'held-bound', deploymentId });
 });
 
 test('reservation requires exact artifact identity and the current CDN generation', async () => {
