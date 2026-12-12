@@ -11,6 +11,8 @@ import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { iterateJsonArrayFile, readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { canonicalJobCanonCantonRoots } from '../scripts/lib/job-canon-canton-roots.mjs';
+import { parseJsonNoDuplicates } from '../scripts/lib/json-no-duplicates.mjs';
 import type { Plugin } from 'vite';
 import {
   iterateAllKnownJobSlugPartEntries,
@@ -90,6 +92,7 @@ const WORKER_CURRENT_IN_LOCALE_SHIFT = 16;
 type StageOperation = (typeof STAGE_OPERATIONS)[number];
 type LocaleEntry = Partial<Record<JobCanonLocale, string>> & {
   alias?: Partial<Record<JobCanonLocale, string>>;
+  cantonRootRedirects?: Partial<Record<JobCanonLocale, string>>;
 };
 type StageBuffer = Record<StageOperation, Map<string, string[]>> & { rows: number };
 
@@ -166,6 +169,28 @@ type JobCanonFileManifest = {
   canonicalEntriesSha256: string;
 };
 
+function loadCantonRootRedirects(rootDir: string): Map<string, NonNullable<LocaleEntry['cantonRootRedirects']>> {
+  const file = path.join(rootDir, 'data/job-canonical-overrides.json');
+  const scopes = new Map<string, NonNullable<LocaleEntry['cantonRootRedirects']>>();
+  if (!fs.existsSync(file)) return scopes;
+  const config = parseJsonNoDuplicates(fs.readFileSync(file, 'utf8'), 'job-canonical-overrides.json');
+  if (!isPlainRecord(config)) throw new Error('Invalid job canonical overrides');
+  if (!Object.hasOwn(config, 'cantonRootRedirects')) return scopes;
+  if (!Array.isArray(config.cantonRootRedirects)) throw new Error('Invalid job-canon canton-root policy');
+  for (const row of config.cantonRootRedirects) {
+    if (!isPlainRecord(row) || Object.keys(row).length !== 3
+      || typeof row.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug)
+      || typeof row.locale !== 'string' || !MANIFEST_LOCALE_ORDER.includes(row.locale as JobCanonLocale)) {
+      throw new Error('Invalid job-canon canton-root policy row');
+    }
+    const locale = row.locale as JobCanonLocale;
+    const existing = scopes.get(row.slug) ?? {};
+    if (Object.hasOwn(existing, locale)) throw new Error('Duplicate job-canon canton-root locale');
+    scopes.set(row.slug, canonicalJobCanonCantonRoots({ ...existing, [locale]: row.path }));
+  }
+  return scopes;
+}
+
 function canonicalJobCanonEntry(entry: LocaleEntry): LocaleEntry {
   const canonical: LocaleEntry = {};
   for (const locale of MANIFEST_LOCALE_ORDER) {
@@ -178,6 +203,7 @@ function canonicalJobCanonEntry(entry: LocaleEntry): LocaleEntry {
     }
     if (Object.keys(alias).length > 0) canonical.alias = alias;
   }
+  if (entry.cantonRootRedirects) canonical.cantonRootRedirects = entry.cantonRootRedirects;
   return canonical;
 }
 
@@ -1358,6 +1384,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
 
         const v2FileManifest: Record<string, JobCanonFileManifest> = Object.create(null) as Record<string, JobCanonFileManifest>;
         const logicalEntriesDigest = createHash('sha256');
+        const cantonRootRedirects = loadCantonRootRedirects(rootDir);
         const emitV2Bucket = (key: string): number | null => {
           const operationPath = (operation: StageOperation): string =>
             path.join(stageDir, 'v2', operation, `${key}.jsonl`);
@@ -1522,6 +1549,16 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           let bucketAliasCount = 0;
           for (const slug of slugs) {
             const entry = canonicalJobCanonEntry(bucket[slug]);
+            const roots = cantonRootRedirects.get(slug);
+            if (roots) {
+              if (!Object.keys(entry).length || Object.keys(roots).some((key) => {
+                const locale = key as JobCanonLocale;
+                return entry[locale] || entry.alias?.[locale]
+                  || currentPrefixes.get(slug)?.[locale] || unpublishedPrefixes.get(slug)?.has(locale);
+              })) throw new Error(`Job-canon canton-root scope conflicts with route ownership for ${slug}`);
+              entry.cantonRootRedirects = roots;
+              cantonRootRedirects.delete(slug);
+            }
             delete bucket[slug];
             bucket[slug] = entry;
             logicalStats.entries += 1;
@@ -1565,6 +1602,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             await new Promise<void>((resolve) => setImmediate(resolve));
           }
         }
+        if (cantonRootRedirects.size > 0) throw new Error('Job-canon canton-root scope names an unknown slug');
         const sortFileManifest = (files: Record<string, JobCanonFileManifest>): Record<string, JobCanonFileManifest> => {
           const sorted: Record<string, JobCanonFileManifest> = Object.create(null) as Record<string, JobCanonFileManifest>;
           for (const filename of Object.keys(files).sort()) sorted[filename] = files[filename];

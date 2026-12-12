@@ -138,6 +138,13 @@ run_nonfatal() {
   return 0
 }
 
+# A supervised publisher supplies a private checkpoint command. The hosted
+# legacy path has no checkpoint command until its adapter is qualified.
+_editorial_cdn_checkpoint() {
+  [ -n "${EDITORIAL_CDN_FENCE_SOCKET:-}" ] || return 0
+  node "$DEPLOY_IT_PREP_ROOT/scripts/ci/editorial-cdn-fence-checkpoint.mjs" "$@"
+}
+
 # ── 1. SPA fallback (GitHub Pages serves 404.html for unknown paths) ──────────
 # deploy.yml: "SPA fallback" — FATAL (plain `run:`).
 # public/404.html (canton-drift recovery + generic SPA redirect-restore — see
@@ -587,6 +594,9 @@ _publish_cdn_r2() {
   _publish_token="${_publish_clock}${_publish_nonce}"
   _publish_marker_file="${RUNNER_TEMP:-/tmp}/cdn-publish-$$_${_publish_token}.txt"
   printf '%s' "$_publish_token" > "$_publish_marker_file"
+  if ! _editorial_cdn_checkpoint r2-start "$_publish_token"; then
+    return 1
+  fi
   if ! timeout -k 10 "$_t_obj" "${RC[@]}" copyto "$_publish_marker_file" "$bkt/cdn-publish-start-id.txt" \
        --header-upload "Content-Type: text/plain; charset=utf-8" --header-upload "Cache-Control: no-store, max-age=0"; then
     echo "::warning::R2 publish-start marker PUT failed — refusing to mutate the CDN origin without a visible upload window"
@@ -1040,6 +1050,9 @@ _publish_cdn_r2() {
   # before the first payload mutation; watchdog observations are authoritative
   # only while start == complete.
   printf '%s' "${DEPLOY_BUILD_ID:-}" > "$stage/cdn-build-id.txt"
+  if ! _editorial_cdn_checkpoint r2-complete "$_publish_token"; then
+    return 1
+  fi
   if timeout -k 10 "$_t_obj" "${RC[@]}" copyto "$stage/cdn-build-id.txt" "$bkt/cdn-build-id.txt" \
        --header-upload "Content-Type: text/plain; charset=utf-8" --header-upload "Cache-Control: no-store, max-age=0"; then
     if timeout -k 10 "$_t_obj" "${RC[@]}" copyto "$_publish_marker_file" "$bkt/cdn-publish-complete-id.txt" \
@@ -1050,6 +1063,7 @@ _publish_cdn_r2() {
         _join_janitor_scan || true
         return 1
       fi
+      _editorial_cdn_checkpoint r2-closed "$_publish_token" || return 1
       export_env CDN_BASE "https://cdn.frontaliereticino.ch"
       echo "✅ synced CDN payload to R2 ($R2_BUCKET); marker=${DEPLOY_BUILD_ID:-<empty>}; publish-window=$_publish_token"
     else
@@ -1330,10 +1344,15 @@ _validate_pages_job_canon_release() {
     echo "::error::[pages] production job-canon payload is incomplete: release directory is missing for DEPLOY_BUILD_ID=$build_id at $release_dir" >&2
     return 1
   fi
-  if ! node - "$release_dir" <<'NODE'
-const fs = require('node:fs');
-const path = require('node:path');
-const { createHash } = require('node:crypto');
+  local helpers_dir
+  helpers_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+  if ! node --input-type=module - "$release_dir" "$helpers_dir" <<'NODE'
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+const { canonicalJobCanonCantonRoots } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-canton-roots.mjs')));
+const { parseJsonNoDuplicates } = await import(pathToFileURL(path.join(process.argv[3], 'json-no-duplicates.mjs')));
 
 const releaseDir = process.argv[2];
 const failures = [];
@@ -1354,111 +1373,9 @@ function hasExactKeys(value, expected) {
     && expected.every((key) => Object.prototype.hasOwnProperty.call(value, key));
 }
 
-function assertNoDuplicateJsonKeys(source) {
-  let offset = 0;
-  const skipWhitespace = () => {
-    while (offset < source.length && /[\u0009\u000a\u000d\u0020]/.test(source[offset])) offset += 1;
-  };
-  const readString = () => {
-    const start = offset;
-    offset += 1;
-    while (offset < source.length) {
-      const character = source[offset];
-      if (character === '"') {
-        offset += 1;
-        return source.slice(start, offset);
-      }
-      if (character === '\\') offset += 1;
-      offset += 1;
-    }
-    throw new Error('unterminated JSON string');
-  };
-  const parseValue = (depth) => {
-    if (depth > 128) throw new Error('JSON nesting is too deep');
-    skipWhitespace();
-    const character = source[offset];
-    if (character === '"') {
-      readString();
-      return;
-    }
-    if (character === '{') {
-      offset += 1;
-      skipWhitespace();
-      if (source[offset] === '}') {
-        offset += 1;
-        return;
-      }
-      const keys = new Set();
-      while (offset < source.length) {
-        skipWhitespace();
-        if (source[offset] !== '"') throw new Error('object key is not a string');
-        const key = JSON.parse(readString());
-        if (keys.has(key)) throw new Error(`duplicate JSON object key ${JSON.stringify(key)}`);
-        keys.add(key);
-        skipWhitespace();
-        if (source[offset] !== ':') throw new Error('object key has no value');
-        offset += 1;
-        parseValue(depth + 1);
-        skipWhitespace();
-        if (source[offset] === '}') {
-          offset += 1;
-          return;
-        }
-        if (source[offset] !== ',') throw new Error('object member separator is invalid');
-        offset += 1;
-      }
-      throw new Error('unterminated JSON object');
-    }
-    if (character === '[') {
-      offset += 1;
-      skipWhitespace();
-      if (source[offset] === ']') {
-        offset += 1;
-        return;
-      }
-      while (offset < source.length) {
-        parseValue(depth + 1);
-        skipWhitespace();
-        if (source[offset] === ']') {
-          offset += 1;
-          return;
-        }
-        if (source[offset] !== ',') throw new Error('array item separator is invalid');
-        offset += 1;
-      }
-      throw new Error('unterminated JSON array');
-    }
-    const rest = source.slice(offset);
-    const literal = /^(?:true|false|null)/.exec(rest);
-    if (literal) {
-      offset += literal[0].length;
-      return;
-    }
-    const number = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/.exec(rest);
-    if (number) {
-      offset += number[0].length;
-      return;
-    }
-    throw new Error('invalid JSON value');
-  };
-
-  parseValue(0);
-  skipWhitespace();
-  if (offset !== source.length) throw new Error('trailing JSON content');
-}
-
-function parseJsonNoDuplicates(source, label) {
-  try {
-    assertNoDuplicateJsonKeys(source);
-    return JSON.parse(source);
-  } catch (error) {
-    throw new Error(`${label} is invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
-  }
-}
-
 function canonicalEntry(value, slug, label) {
   if (!isRecord(value)) throw new Error(`${label} entry ${JSON.stringify(slug)} is not an object`);
-  const allowedKeys = new Set([...LOCALES, 'alias']);
+  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects']);
   for (const key of Object.keys(value)) {
     if (!allowedKeys.has(key)) throw new Error(`${label} entry ${JSON.stringify(slug)} has an unknown field`);
   }
@@ -1491,6 +1408,14 @@ function canonicalEntry(value, slug, label) {
     fieldCount += 1;
   }
   if (fieldCount === 0) throw new Error(`${label} entry ${JSON.stringify(slug)} has no locale targets`);
+  if (Object.hasOwn(value, 'cantonRootRedirects')) {
+    const roots = canonicalJobCanonCantonRoots(value.cantonRootRedirects);
+    if (Object.keys(roots).some((locale) => Object.hasOwn(result, locale)
+      || Object.hasOwn(result.alias ?? {}, locale))) {
+      throw new Error(`${label} entry ${JSON.stringify(slug)} has conflicting canton-root redirect scope`);
+    }
+    result.cantonRootRedirects = roots;
+  }
   return result;
 }
 
@@ -1680,6 +1605,51 @@ _pages_build_publish_acknowledged() {
   [ -n "${DEPLOY_BUILD_ID:-}" ] || return 0
   [ "${CDN_TARGET:-pages}" = "r2" ] && return 0
   [ "${CDN_PAGES_BUILD_ID:-}" = "$DEPLOY_BUILD_ID" ]
+}
+
+_editorial_pages_tip() {
+  local result
+  result="$(git ls-remote --exit-code "$1" refs/heads/main)" || return 1
+  local tip="${result%%$'	'*}"
+  [[ "$tip" =~ ^[0-9a-f]{40}$ && "$result" == "$tip"$'	'refs/heads/main ]] || return 1
+  printf '%s\n' "$tip"
+}
+
+_editorial_checkout_pages_base() {
+  local clone="$1" repo="$2" old_tip="$3"
+  [[ "$old_tip" =~ ^[0-9a-f]{40}$ ]] || return 1
+  git -C "$clone" fetch --quiet --depth 1 "$repo" "$old_tip" || return 1
+  [ "$(git -C "$clone" rev-parse FETCH_HEAD)" = "$old_tip" ] || return 1
+  git -C "$clone" checkout --detach --quiet "$old_tip"
+}
+
+_editorial_pages_commit() {
+  local message="$1" parent="${2:-}" tree oid date
+  [[ "${DEPLOY_BUILD_ID:-}" =~ ^[0-9]{13}$ ]] || return 1
+  tree="$(git write-tree)" || return 1
+  date="$((10#$DEPLOY_BUILD_ID / 1000)) +0000"
+  local -a parents=()
+  if [ -n "$parent" ]; then parents=(-p "$parent"); fi
+  # Pin all commit identity inputs so the same recovered tree gives the
+  # same intent OID even when the job resumes in a fresh workspace.
+  oid="$(GIT_AUTHOR_NAME=deploy-bot GIT_COMMITTER_NAME=deploy-bot \
+    GIT_AUTHOR_EMAIL=deploy-bot@frontaliereticino.ch GIT_COMMITTER_EMAIL=deploy-bot@frontaliereticino.ch \
+    GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" git -c commit.gpgsign=false \
+      -c i18n.commitEncoding=UTF-8 commit-tree "$tree" ${parents[@]+"${parents[@]}"} -m "$message")" || return 1
+  git update-ref refs/heads/main "$oid" || return 1
+  printf '%s\n' "$oid"
+}
+
+_editorial_confirm_pages_marker() {
+  local repo="$1" tip="$2" recovering="${3:-}"
+  [ "$(_editorial_pages_tip "$repo")" = "$tip" ] || return 1
+  if [ "$recovering" = 1 ]; then
+    _editorial_cdn_checkpoint pages-marker-readback "$tip" || return 1
+  fi
+  node "$DEPLOY_IT_PREP_ROOT/scripts/ci/cdn-build-marker-handshake.mjs" \
+    --build-id="$DEPLOY_BUILD_ID" || return 1
+  [ "$(_editorial_pages_tip "$repo")" = "$tip" ] || return 1
+  _editorial_cdn_checkpoint pages-complete "$tip"
 }
 
 step_push_cdn() {
@@ -1937,109 +1907,145 @@ step_push_cdn() {
   # prune-cdn-assets.mjs GCs the carried-forward legacy hashes post-grace.
   # Sparse + blob:none keeps the clone small; production also checks out the
   # complete job-canon/ namespace because rollback and older consumers need it.
-  local prev=""
-  if [ -d "$stage/assets" ] || [ "$pages_production_release" = 1 ]; then
-    prev="$attempt_dir/cdn-prev"
-    if git clone --depth 1 --filter=blob:none --sparse \
-      git@github.com:valerielinc-ops/frontaliere-cdn.git "$prev" 2>/dev/null; then
-      if [ "$pages_production_release" = 1 ]; then
-        if ! git -C "$prev" sparse-checkout set assets job-canon 2>/dev/null; then
-          echo "::error::could not load the previous Pages job-canon namespace required for production compatibility" >&2
+  local prev="" editorial_cloned_tip="" editorial_repo="git@github.com:valerielinc-ops/frontaliere-cdn.git"
+  _push_ok=0
+  if [ -n "${EDITORIAL_CDN_FENCE_SOCKET:-}" ] && [ -n "${EDITORIAL_CDN_FENCE_RESUME_MARKER_TIP:-}" ]; then
+    # The exact marker is already on main. Confirm and close its pending
+    # intent without reconstructing or sending either Git commit.
+    if _editorial_confirm_pages_marker "$editorial_repo" "$EDITORIAL_CDN_FENCE_RESUME_MARKER_TIP" 1; then
+      _push_ok=1
+    fi
+  else
+    if [ -d "$stage/assets" ] || [ "$pages_production_release" = 1 ]; then
+      prev="$attempt_dir/cdn-prev"
+      if git clone --depth 1 --filter=blob:none --sparse \
+        git@github.com:valerielinc-ops/frontaliere-cdn.git "$prev" 2>/dev/null; then
+        if [ -n "${EDITORIAL_CDN_FENCE_SOCKET:-}" ]; then
+          [ "$(git -C "$prev" symbolic-ref --short HEAD)" = main ] || return 1
+          editorial_cloned_tip="$(git -C "$prev" rev-parse HEAD)" || return 1
+        if [ -n "${EDITORIAL_CDN_FENCE_RESUME_TIP:-}" ]; then
+          [ "$editorial_cloned_tip" = "$EDITORIAL_CDN_FENCE_RESUME_TIP" ] || return 1
+          # Rebuild from the exact original base, not the already published
+          # asset tree. Otherwise its affected map files would compare equal
+          # and the original freshness/deletion handshake could be skipped.
+          _editorial_checkout_pages_base "$prev" "$editorial_repo" "${EDITORIAL_CDN_FENCE_RESUME_OLD_TIP:-}" || return 1
+        fi
+        fi
+        if [ "$pages_production_release" = 1 ]; then
+          if ! git -C "$prev" sparse-checkout set assets job-canon 2>/dev/null; then
+            echo "::error::could not load the previous Pages job-canon namespace required for production compatibility" >&2
+            rm -rf "$prev"
+            return 1
+          fi
+        else
+          git -C "$prev" sparse-checkout set assets 2>/dev/null || true
+        fi
+      else
+        if [ "$pages_production_release" = 1 ]; then
+          echo "::error::could not clone previous Pages target; refusing production publish without job-canon compatibility carry-forward" >&2
           rm -rf "$prev"
           return 1
         fi
-      else
-        git -C "$prev" sparse-checkout set assets 2>/dev/null || true
+        prev=""
+        echo "additive CDN: no prior CDN clone (first push / transient) — proceeding with new assets only"
       fi
-    else
-      if [ "$pages_production_release" = 1 ]; then
-        echo "::error::could not clone previous Pages target; refusing production publish without job-canon compatibility carry-forward" >&2
+    fi
+    if [ -n "$prev" ] && [ -d "$prev/assets" ] && [ -d "$stage/assets" ]; then
+      cp -rn "$prev/assets/." "$stage/assets/" 2>/dev/null || true
+      echo "additive CDN: carried forward prior assets/ (now $(ls -1 "$stage/assets" | wc -l) files)"
+    fi
+    if [ "$pages_production_release" = 1 ]; then
+      if ! _carry_forward_pages_job_canon "$prev" "$stage" "$DEPLOY_BUILD_ID"; then
         rm -rf "$prev"
         return 1
       fi
-      prev=""
-      echo "additive CDN: no prior CDN clone (first push / transient) — proceeding with new assets only"
+      if ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-affected-files.mjs" \
+        --current-dir="$stage/job-canon" \
+        --previous-dir="$prev/job-canon" \
+        --output="$job_canon_affected_file"; then
+        echo "::error::could not derive the affected Pages job-canon shard inventory"
+        rm -rf "$prev"
+        cd "$PREP_CWD"
+        return 1
+      fi
     fi
-  fi
-  if [ -n "$prev" ] && [ -d "$prev/assets" ] && [ -d "$stage/assets" ]; then
-    cp -rn "$prev/assets/." "$stage/assets/" 2>/dev/null || true
-    echo "additive CDN: carried forward prior assets/ (now $(ls -1 "$stage/assets" | wc -l) files)"
-  fi
-  if [ "$pages_production_release" = 1 ]; then
-    if ! _carry_forward_pages_job_canon "$prev" "$stage" "$DEPLOY_BUILD_ID"; then
-      rm -rf "$prev"
-      return 1
+    [ -n "$prev" ] && rm -rf "$prev"
+    echo "CDN payload: $(du -sh "$stage" | cut -f1)"
+    # Flag if the CDN repo nears the GitHub Pages ~1 GB published-site soft limit.
+    # With additive assets/ the payload grows slowly across deploys (only NEW
+    # hashes accumulate; data/og/images are refreshed in this Pages stage).
+    # The inline "Prune superseded CDN asset hashes" step below GCs superseded hashes past
+    # a grace window (runs post-push in this same job — no concurrent-deploy race).
+    payload_bytes="$(du -sb "$stage" | cut -f1)"
+    if [ "$payload_bytes" -gt 950000000 ]; then
+      echo "::warning::CDN payload ${payload_bytes} bytes (>950 MB) — approaching GitHub Pages ~1 GB soft limit; run the CDN assets/ janitor or split (e.g. keep blog heroes on jsDelivr)"
     fi
-    if ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-affected-files.mjs" \
-      --current-dir="$stage/job-canon" \
-      --previous-dir="$prev/job-canon" \
-      --output="$job_canon_affected_file"; then
-      echo "::error::could not derive the affected Pages job-canon shard inventory"
-      rm -rf "$prev"
-      cd "$PREP_CWD"
-      return 1
+    # Cross-shard atomicity marker (#2569). For a production build the first
+    # Pages force-push deliberately omits the marker: non-IT shards must not see
+    # this generation until the job-canon purge/live-byte handshake below has
+    # closed. Local/legacy invocations retain the old empty marker behaviour.
+    if [ -z "${DEPLOY_BUILD_ID:-}" ]; then
+      printf '%s' "" > "$stage/cdn-build-id.txt"
+    else
+      rm -f "$stage/cdn-build-id.txt"
     fi
-  fi
-  [ -n "$prev" ] && rm -rf "$prev"
-  echo "CDN payload: $(du -sh "$stage" | cut -f1)"
-  # Flag if the CDN repo nears the GitHub Pages ~1 GB published-site soft limit.
-  # With additive assets/ the payload grows slowly across deploys (only NEW
-  # hashes accumulate; data/og/images are refreshed in this Pages stage).
-  # The inline "Prune superseded CDN asset hashes" step below GCs superseded hashes past
-  # a grace window (runs post-push in this same job — no concurrent-deploy race).
-  payload_bytes="$(du -sb "$stage" | cut -f1)"
-  if [ "$payload_bytes" -gt 950000000 ]; then
-    echo "::warning::CDN payload ${payload_bytes} bytes (>950 MB) — approaching GitHub Pages ~1 GB soft limit; run the CDN assets/ janitor or split (e.g. keep blog heroes on jsDelivr)"
-  fi
-  # Cross-shard atomicity marker (#2569). For a production build the first
-  # Pages force-push deliberately omits the marker: non-IT shards must not see
-  # this generation until the job-canon purge/live-byte handshake below has
-  # closed. Local/legacy invocations retain the old empty marker behaviour.
-  if [ -z "${DEPLOY_BUILD_ID:-}" ]; then
-    printf '%s' "" > "$stage/cdn-build-id.txt"
-  else
-    rm -f "$stage/cdn-build-id.txt"
-  fi
-  cd "$stage"
-  git init -q
-  git checkout -q -b main
-  git config user.email "deploy-bot@frontaliereticino.ch"
-  git config user.name "deploy-bot"
-  git add -A
-  git commit -qm "cdn assets (og + data + additive assets) ${GITHUB_SHA::8} (run ${GITHUB_RUN_ID})"
-  # Force-push a single fresh commit → CDN repo history never accumulates.
-  # Content is additive (prior assets/ merged above), so the force-push no
-  # longer clobbers in-flight entry hashes — it just flattens history.
-  # Was a hand-rolled copy of shard_push_with_retry's 3-attempts-with-backoff
-  # loop. Routed through the shared helper instead (AGENTS.md #6) so this push
-  # also gets the auth-failure classifier and the PAT fallback: a read-only or
-  # revoked CDN_DEPLOY_KEY used to mean "offload skipped, og/data stay in dist"
-  # on every deploy, the same silent-degradation shape as the uri-it shard
-  # incident of 2026-07-30.
-  _push_ok=0
-  if shard_push_with_retry "$stage" "git@github.com:valerielinc-ops/frontaliere-cdn.git" main "CDN"; then
-    _push_ok=1
-  fi
-  if [ "$_push_ok" = 1 ] && [ -n "${DEPLOY_BUILD_ID:-}" ]; then
-    if ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-publish-handshake.mjs" \
-      --map-dir="$stage/job-canon" \
-      --affected-file="$job_canon_affected_file"; then
-      echo "::error::Pages job-canon publication handshake failed — leaving the previous Pages artifact live"
-      rm -f "$keyfile"
-      cd "$PREP_CWD"
-      return 1
+    cd "$stage" || return 1
+    git init -q || return 1
+    git checkout -q -b main || return 1
+    git config user.email "deploy-bot@frontaliereticino.ch" || return 1
+    git config user.name "deploy-bot" || return 1
+    git add -A || return 1
+    local editorial_assets_tip="" editorial_old_tip=""
+    if [ -n "${EDITORIAL_CDN_FENCE_SOCKET:-}" ]; then
+      editorial_assets_tip="$(_editorial_pages_commit "cdn assets (og + data + additive assets) ${GITHUB_SHA::8} (run ${GITHUB_RUN_ID})")" || return 1
+      editorial_old_tip="$(_editorial_pages_tip "$editorial_repo")" || return 1
+      [ -n "$editorial_cloned_tip" ] && [ "$editorial_old_tip" = "$editorial_cloned_tip" ] || return 1
+      if [ -n "${EDITORIAL_CDN_FENCE_RESUME_TIP:-}" ]; then
+        # The reconstructed root commit binds the complete exact staged tree.
+        [ "$editorial_old_tip" = "$EDITORIAL_CDN_FENCE_RESUME_TIP" ] \
+          && [ "$editorial_assets_tip" = "$EDITORIAL_CDN_FENCE_RESUME_TIP" ] || return 1
+        _push_ok=1
+      else
+        _editorial_cdn_checkpoint pages-assets "$editorial_old_tip" "$editorial_assets_tip" || return 1
+        if shard_push_with_retry "$stage" "$editorial_repo" "${editorial_assets_tip}:refs/heads/main" "CDN" "$editorial_old_tip"; then
+          _push_ok=1
+        fi
+      fi
+    else
+      git commit -qm "cdn assets (og + data + additive assets) ${GITHUB_SHA::8} (run ${GITHUB_RUN_ID})"
+      if shard_push_with_retry "$stage" "git@github.com:valerielinc-ops/frontaliere-cdn.git" main "CDN"; then
+        _push_ok=1
+      fi
     fi
-    printf '%s' "$DEPLOY_BUILD_ID" > "$stage/cdn-build-id.txt"
-    git add cdn-build-id.txt
-    git commit -qm "close CDN marker after job-canon handshake (run ${GITHUB_RUN_ID})"
-    _push_ok=0
-    if shard_push_with_retry "$stage" "git@github.com:valerielinc-ops/frontaliere-cdn.git" main "CDN marker"; then
-      _push_ok=1
-    fi
-    if [ "$_push_ok" = 1 ] && ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/cdn-build-marker-handshake.mjs" \
-      --build-id="$DEPLOY_BUILD_ID"; then
-      echo "::error::Pages CDN marker purge/live validation failed — withholding CDN completion"
+    if [ "$_push_ok" = 1 ] && [ -n "${DEPLOY_BUILD_ID:-}" ]; then
+      if ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-publish-handshake.mjs" \
+        --map-dir="$stage/job-canon" \
+        --affected-file="$job_canon_affected_file"; then
+        echo "::error::Pages job-canon publication handshake failed — leaving the previous Pages artifact live"
+        rm -f "$keyfile"
+        cd "$PREP_CWD"
+        return 1
+      fi
+      printf '%s' "$DEPLOY_BUILD_ID" > "$stage/cdn-build-id.txt"
+      git add cdn-build-id.txt || return 1
       _push_ok=0
+      if [ -n "${EDITORIAL_CDN_FENCE_SOCKET:-}" ]; then
+        local editorial_marker_tip
+        editorial_marker_tip="$(_editorial_pages_commit "close CDN marker after job-canon handshake (run ${GITHUB_RUN_ID})" "$editorial_assets_tip")" || return 1
+        _editorial_cdn_checkpoint pages-marker "$editorial_assets_tip" "$editorial_marker_tip" || return 1
+        if shard_push_with_retry "$stage" "$editorial_repo" "${editorial_marker_tip}:refs/heads/main" "CDN marker" "$editorial_assets_tip" \
+          && _editorial_confirm_pages_marker "$editorial_repo" "$editorial_marker_tip"; then
+          _push_ok=1
+        fi
+      else
+        git commit -qm "close CDN marker after job-canon handshake (run ${GITHUB_RUN_ID})"
+        if shard_push_with_retry "$stage" "git@github.com:valerielinc-ops/frontaliere-cdn.git" main "CDN marker" \
+          && node "$DEPLOY_IT_PREP_ROOT/scripts/ci/cdn-build-marker-handshake.mjs" --build-id="$DEPLOY_BUILD_ID"; then
+          _push_ok=1
+        else
+          echo "::error::Pages CDN marker push or purge/live validation failed — withholding CDN completion"
+        fi
+      fi
     fi
   fi
   if [ "$_push_ok" = 1 ]; then

@@ -77,13 +77,11 @@ function hasSelfCanonicalBridge(job) {
 
   for (const [locale, slugs] of Object.entries(job.previousSlugsByLocale || {})) {
     if (!Array.isArray(slugs)) continue;
-    const activeLocale = normalizedSlug(activeByLocale[locale]);
-    if (slugs.some((slug) => {
-      const normalized = normalizedSlug(slug);
-      return normalized === activeLocale || (locale === 'it' && normalized === masterSlug);
-    })) return true;
+    if (slugs.some((slug) => isSelfCanonicalPreviousSlug(job, locale, slug))) return true;
   }
 
+  // Flat history needs normalization even when the candidate also serves
+  // valid routes in other locales. The cleaner materializes those routes.
   return Array.isArray(job.previousSlugs)
     && job.previousSlugs.some((slug) => {
       const normalized = normalizedSlug(slug);

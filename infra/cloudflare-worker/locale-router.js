@@ -3554,7 +3554,7 @@ async function recoverFuelStationAlias(url, origin) {
 // recoverCantonDriftOrphan, so on the 404 chain this is an edge-cache hit.
 // 'unknown' = the shard is absent or has no row for the slug; 'unavailable' =
 // the registry could not be read, which must not be mistaken for absence.
-async function jobCanonSlugState(slug, buildId, probe = null, requestMap = null) {
+async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, sectionRoot) {
   if (!isValidJobCanonBuildId(buildId)) return 'unknown';
   const mapResult = await fetchJobCanonMapForRequest(slug, buildId, requestMap);
   if (mapResult.kind === 'missing') return 'unknown';
@@ -3562,9 +3562,20 @@ async function jobCanonSlugState(slug, buildId, probe = null, requestMap = null)
     if (probe) Object.assign(probe, mapResult.failure ?? { cause: 'invalid-shape' });
     return 'unavailable';
   }
-  return Object.prototype.hasOwnProperty.call(mapResult.map, slug) && isPlainObject(mapResult.map[slug])
-    ? 'known'
-    : 'unknown';
+  const entry = Object.hasOwn(mapResult.map, slug) ? mapResult.map[slug] : null;
+  if (!isPlainObject(entry)) return 'unknown';
+  // Scoped entries authorize only their exact canton roots. Other entries
+  // retain the historical registry-wide fallback.
+  if (Object.hasOwn(entry, 'cantonRootRedirects')) {
+    const roots = entry.cantonRootRedirects;
+    if (!isPlainObject(roots) || !Object.hasOwn(roots, locale) || roots[locale] !== sectionRoot
+      || Object.entries(roots).some(([key, root]) => {
+        const route = typeof root === 'string' && matchSection(root);
+        return !route || route.locale !== key || route.section === 'svizzera' || route.prefix + '/' !== root
+          || !JOB_DETAIL_RE.test(root + slug);
+      })) return 'unknown';
+  }
+  return 'known';
 }
 
 // Returns a 301 Response to the canton section root when the requested path is a
@@ -3590,7 +3601,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = 
   // beyond the section root), kept for parity with the sibling recoveries.
   if (url.pathname.replace(/\/+$/, '') + '/' === sectionRoot) return null;
   const probe = {};
-  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap);
+  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap, matchSection(url.pathname)?.locale, sectionRoot);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
   if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404

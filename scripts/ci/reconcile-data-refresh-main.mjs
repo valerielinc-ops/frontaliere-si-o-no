@@ -355,7 +355,12 @@ const compatPaths = configuredCompatPaths();
 const merge = spawnSync('git', [
   'merge-tree', '--write-tree', '--name-only', '--no-messages',
   `--merge-base=${options.base}`, head, options.main,
-], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+], {
+  encoding: 'utf8',
+  stdio: ['ignore', 'pipe', 'pipe'],
+  // Refresh branches can predate a merge-attribute change on protected main.
+  env: options.refreshBase ? { ...process.env, GIT_ATTR_SOURCE: options.main } : process.env,
+});
 if (merge.status !== 0 && merge.status !== 1) {
   throw new Error(`Unable to merge main: ${merge.error?.message || merge.stderr}`);
 }

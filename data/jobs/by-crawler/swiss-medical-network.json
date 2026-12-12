@@ -859,16 +859,13 @@
         "hr-administration-agent-swiss-medical-network"
       ],
       "previousSlugsByLocale": {
-        "en": [
-          "hr-administration-agent-swiss-medical-network"
-        ],
         "fr": [
           "hr-administration-agent-swiss-medical-network"
         ]
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2446,
-      "retranslationAttempts": 27,
+      "retranslationAttempts": 30,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -2358,7 +2355,7 @@
       "sourceLang": "it",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3530,
-      "retranslationAttempts": 75,
+      "retranslationAttempts": 78,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
