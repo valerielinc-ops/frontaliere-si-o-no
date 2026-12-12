@@ -45,7 +45,7 @@ export function checkCrawlerGenerationToken(env = process.env) {
 const STATION_DIRECTORY = '/run/frontaliere-crawler-station';
 const STATION_SOCKET = STATION_DIRECTORY + '/admission.sock';
 const STATION_REPOSITORY = 'labadmin/frontaliere-articles';
-const STATION_REPO_ID = '13';
+export const CRAWLER_STATION_REPOSITORY_ID = '13';
 const sha = /^[0-9a-f]{40}$/;
 
 /** The trusted broker corroborates each field against its approved slot and live provider row. */
@@ -55,7 +55,7 @@ export function stationCrawlerJobIdentity(env, group, siteCommit) {
   const ref = 'refs/heads/crawler-generation-shadow-' + generation;
   const workflow = `${STATION_REPOSITORY}/.forgejo/workflows/crawler-group-${group}.yml@${ref}`;
   if (!/^(?:0[1-9]|1[0-9]|2[0-5])$/.test(group) || !isCrawlerGenerationToken(generation)
-    || env.GITHUB_REPOSITORY !== STATION_REPOSITORY || env.CRAWLER_STATION_REPOSITORY_ID !== STATION_REPO_ID
+    || env.GITHUB_REPOSITORY !== STATION_REPOSITORY || env.CRAWLER_STATION_REPOSITORY_ID !== CRAWLER_STATION_REPOSITORY_ID
     || !['workflow_dispatch', 'workflow_call'].includes(env.GITHUB_EVENT_NAME ?? '')
     || env.GITHUB_RUN_ATTEMPT !== '1' || typeof runId !== 'string' || !/^[1-9][0-9]{0,19}$/.test(runId)
     || env.GITHUB_REF !== ref || env.CRAWLER_STATION_WORKFLOW_REF !== workflow
@@ -63,7 +63,7 @@ export function stationCrawlerJobIdentity(env, group, siteCommit) {
     throw new Error('Unadmitted station crawler job identity');
   }
   return {
-    version: 1, group, generation, repository: STATION_REPOSITORY, repositoryId: 13,
+    version: 1, group, generation, repository: STATION_REPOSITORY, repositoryId: Number(CRAWLER_STATION_REPOSITORY_ID),
     runId, attempt: 1, event: env.GITHUB_EVENT_NAME, ref, workflow,
     siteCodeCommit: siteCommit, corpusCodeCommit: env.GITHUB_SHA,
   };

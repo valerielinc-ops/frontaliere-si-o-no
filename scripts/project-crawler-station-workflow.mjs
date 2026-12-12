@@ -2,6 +2,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import YAML from 'yaml';
+import { CRAWLER_STATION_REPOSITORY_ID } from './check-crawler-generation-token.mjs';
 
 const stationGate = 'crawler_station_admission';
 const custodyId = 'crawler_station_terminal_custody';
@@ -73,7 +74,8 @@ export function projectCrawlerStationWorkflow(source, group) {
   guard.run = `${preflight} --station-group ${group}`;
   guard.env = {
     ...guard.env,
-    CRAWLER_STATION_REPOSITORY_ID: '${{ github.repository_id }}',
+    // Forgejo omits github.repository_id. The broker must verify this scope against its native run row.
+    CRAWLER_STATION_REPOSITORY_ID,
     CRAWLER_STATION_WORKFLOW_REF: '${{ github.workflow_ref }}',
   };
   // Keep the source conditions. In particular an admitted group can finish,
