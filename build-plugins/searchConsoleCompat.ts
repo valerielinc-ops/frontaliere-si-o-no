@@ -23,6 +23,7 @@ import { isSalaryProfessionCantonPath } from './salaryProfessionCantonData';
 import { isProfessionCityPath } from './professionCityData';
 import { isHealthFacilityPath, isHealthFacilitySectionPath } from './healthFacilitiesData';
 import { WEEKLY_EMPLOYERS_SECTION } from './weeklyEmployersData';
+import { WEEKLY_EMPLOYERS_LEGACY_SECTION } from './shared/weeklyEmployersRoutes.mjs';
 import { CH_CANTON_SNAPSHOT_SEGMENT as SNAPSHOT_SEGMENT } from './jobMarketSnapshotChCantonPathsData';
 import { HUB_SLUG_BY_LOCALE } from './seoHubsData';
 import {
@@ -559,7 +560,7 @@ export const SEARCH_COMBO_SEGMENT_PATTERN = /\/(ricerca|search|suche|recherche)-
 // (200 OK), so it never reaches this resolver in the first place.
 // Legacy/mistyped Italian name of the weekly-employers section (see the
 // resolver branch that consumes it). Compiled once at module load.
-const WEEKLY_EMPLOYERS_SECTION_ALIAS_PATTERN = /^\/aziende-assumono(?:\/(.+))?$/;
+const WEEKLY_EMPLOYERS_SECTION_ALIAS_PATTERN = new RegExp(`^/${WEEKLY_EMPLOYERS_LEGACY_SECTION}(?:/(.+))?$`);
 
 // Event-detail leaves that are not represented by the permanent event archive
 // (for example an old route from before route history was persisted, or a
