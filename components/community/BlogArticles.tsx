@@ -10,7 +10,10 @@ import { articleCoverImageLd, creditedStaticImageObject, fetchImageCredit, fetch
 import type { ImageCreditRecord } from '@/packages/articles/engine/shared/imageCredits.mjs';
 import ImageCreditLine from '@/components/community/ImageCreditLine';
 import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } from '@/components/blog/fuelArticleContext';
-import { runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds } from '@/services/runtimeArticleResolution';
+import {
+ runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds,
+ hasVerifiedLiveStaticArticle,
+} from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import type { Locale } from '@/services/i18n';
 import { buildPath, isArticleRouteAvailableInLocale, preloadBlogData, preloadSwissData, learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs } from '@/services/router';
@@ -1585,6 +1588,8 @@ function BlogArticlesContent({
  let cancelled = false;
  const bodyLocale = getLocale();
  const requestBodyKey = `${section}:${locale}:${selectedArticle}`;
+ const keepPublishedStaticBody = () => initialStaticArticleKeyRef.current === requestBodyKey
+  && hasVerifiedLiveStaticArticle(buildPath(buildArticleRoute(selectedArticle), bodyLocale), bodyLocale);
  setReadyBodyKey(null);
  setBodyLoadIssueState(null);
  // The section's cover credits (P14), started with the body so they have
@@ -1594,15 +1599,17 @@ function BlogArticlesContent({
  loadArticleBody(selectedArticle, section).then(async (result) => {
  if (cancelled) return;
  if (result?.status === 'error') {
+  if (keepPublishedStaticBody()) return;
   setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: true });
   return;
  }
  const bodySource = result?.status ?? 'legacy';
  if (bodySource === 'missing') {
+  if (keepPublishedStaticBody()) return;
   setBodyLoadIssueState({ key: requestBodyKey, issue: 'missing', handoff: true });
   // The initial static owner may have let the registry lookup take its fast
-  // path. A missing body invalidates that snapshot for this article, so retry
-  // the index lookup before exposing the retry state.
+  // path. Retry the index lookup before exposing the retry state when
+  // there is no verified snapshot keeping this article readable.
   if (initialStaticArticleKeyRef.current === requestBodyKey) {
    setRegistryRetry((value) => value + 1);
   }
@@ -1640,14 +1647,16 @@ function BlogArticlesContent({
  }
  if (!cancelled) setReadyBodyKey(requestBodyKey);
  }).catch(() => {
-  if (!cancelled) setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: false });
+  if (!cancelled && !keepPublishedStaticBody()) {
+   setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: false });
+  }
  });
  // A view is one Firestore write, and the client costs 598 KB on a page that
  // otherwise never needs it: count it when the reader engages, not during hydration.
  const articleId = selectedArticle;
  runOnFirstEngagement(() => { void trackArticleView(articleId); });
  return () => { cancelled = true; };
- }, [selectedArticle, section, locale, bodyRetry]);
+ }, [selectedArticle, section, locale, bodyRetry, buildArticleRoute]);
 
  // Admin-set byline reassignment (see AdminPanel "Redazione" section), CSR-only.
  const [articleAuthorOverride, setArticleAuthorOverride] = useState<ArticleAuthorOverride | null>(null);
