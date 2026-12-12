@@ -314,123 +314,6 @@ describe('article CTAs after asynchronous body loading', () => {
     expect(fixture.reloadPublishedArticle).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps known Swiss cards and requires exact HTML for newer unmatched cards', async () => {
-    const old = 'fixture-swiss-established-card';
-    const broken = 'fixture-swiss-stale-overlay';
-    const verified = 'fixture-swiss-published-html';
-    const indexed = 'fixture-swiss-published-index';
-    const backdated = 'fixture-swiss-backdated-overlay';
-    const alias = 'fixture-swiss-overlay-alias';
-    const aliasSlug = 'fixture-swiss-unverified-alias-slug';
-    const now = Date.now();
-    const article = (id: string, age: number) => ({
-      id, category: 'pratico', date: new Date(now - age).toISOString(),
-      image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id,
-    });
-    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(old, 200_000), article(broken, 2_000)] });
-    fixture.publishedIndex.mockResolvedValue({ publishedAt: now - 100_000, ids: new Set([indexed, alias]) });
-    fixture.fetchOverlay.mockResolvedValue([
-      article(broken, 2_000), article(verified, 3_000), article(indexed, 4_000),
-      { ...article(alias, 5_000), slug: aliasSlug }, article(backdated, 150_000),
-    ]);
-    fixture.provePublishedArticle.mockImplementation(async (path: string) => path.endsWith(`/${verified}/`));
-    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
-    const view = render(
-      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
-    );
-    const link = (id: string) => view.container.querySelector(`a[href="/articoli-svizzera/${id}/"]`);
-    await waitFor(() => expect(link(verified)).not.toBeNull());
-    expect(link(old)).not.toBeNull();
-    expect(link(indexed)).not.toBeNull();
-    expect(link(broken)).toBeNull();
-    expect(link(aliasSlug)).toBeNull();
-    expect(link(backdated)).toBeNull();
-    expect(fixture.provePublishedArticle.mock.calls.map(([path]) => path)).toEqual(expect.arrayContaining([
-      `/articoli-svizzera/${broken}/`, `/articoli-svizzera/${verified}/`,
-      `/articoli-svizzera/${aliasSlug}/`, `/articoli-svizzera/${backdated}/`,
-    ]));
-    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
-    expect(fixture.publishedIndex).toHaveBeenCalledExactlyOnceWith('svizzera', 'it', expect.any(AbortSignal));
-    expect(fixture.loadBody).not.toHaveBeenCalled();
-
-    fixture.locale = 'fr';
-    const list = <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" onPageChange={() => {}} /></NavigationContext.Provider>;
-    view.rerender(list);
-    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(2));
-    fixture.locale = 'it';
-    fixture.publishedIndex.mockResolvedValue(null);
-    fixture.runtimeArticles.mockReturnValue([{ ...article(alias, 5_000), slug: aliasSlug }]);
-    view.rerender(<NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>);
-    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(3));
-    await waitFor(() => {
-      expect(link(indexed)).not.toBeNull();
-      expect(link(verified)).not.toBeNull();
-      expect(link(broken)).toBeNull();
-      expect(link(aliasSlug)).toBeNull();
-      expect(link(backdated)).toBeNull();
-    });
-    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
-  });
-
-  it('shows established Swiss cards while publication is pending and retains its overlay on an initial outage', async () => {
-    const bundled = 'fixture-swiss-outage-bundled';
-    const overlay = 'fixture-swiss-outage-overlay';
-    const article = (id: string) => ({
-      id, category: 'pratico', date: '', image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id,
-    });
-    let failIndex!: () => void;
-    fixture.publishedIndex.mockReturnValueOnce(new Promise((resolve) => { failIndex = () => resolve(null); }));
-    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(bundled)] });
-    fixture.fetchOverlay.mockResolvedValue([article(overlay)]);
-    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
-    const view = render(
-      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
-    );
-    const link = (id: string) => view.container.querySelector(`a[href="/articoli-svizzera/${id}/"]`);
-    await waitFor(() => expect(link(bundled)).not.toBeNull());
-    expect(link(overlay)).toBeNull();
-    await act(async () => failIndex());
-    await waitFor(() => expect(link(overlay)).not.toBeNull());
-    expect(fixture.provePublishedArticle).not.toHaveBeenCalled();
-  });
-
-  it.each(['leave', 'finish'])('bounds Swiss home document probes when visitors %s', async (action) => {
-    const now = Date.now();
-    const rows = Array.from({ length: 10 }, (_, i) => ({
-      id: `fixture-swiss-unmatched-${i}`, category: 'pratico', date: new Date(now - i * 1000).toISOString(),
-      title: `Fixture article ${i}`, image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false,
-    }));
-    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: rows });
-    fixture.publishedIndex.mockResolvedValue({ publishedAt: now - 100_000, ids: new Set<string>() });
-    const finish: Array<() => void> = [];
-    fixture.provePublishedArticle.mockImplementation((_path: string, _locale: string, signal: AbortSignal) => (
-      new Promise<boolean>((resolve) => {
-        finish.push(() => resolve(false));
-        signal.addEventListener('abort', () => resolve(false), { once: true });
-      })
-    ));
-    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
-    const view = render(
-      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
-    );
-    await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(2));
-    await act(async () => { finish[0](); finish[1](); });
-    await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4));
-    if (action === 'leave') {
-      view.unmount();
-      await act(async () => {});
-      expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
-      expect(fixture.provePublishedArticle.mock.calls.every(([, , signal]) => signal.aborted)).toBe(true);
-    } else {
-      await act(async () => { finish[2](); finish[3](); });
-      await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(6));
-      await act(async () => { finish[4](); finish[5](); });
-      await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(7));
-      await act(async () => { finish[6](); });
-      expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(7);
-    }
-  });
-
   it('consumes the list click even if Back cancels the body before Forward restores the route', async () => {
     let failBody!: (value: object) => void;
     const failure = { status: 'error', reason: 'network', authoritative: true };
@@ -686,5 +569,122 @@ describe('article CTAs after asynchronous body loading', () => {
     await waitFor(() => expect(container.textContent).toContain(body));
     const ctas = [...container.querySelectorAll<HTMLAnchorElement>('a.mt-3')];
     expect(ctas.map((link) => link.getAttribute('href'))).toEqual([href]);
+  });
+
+  it('keeps known Swiss cards and requires exact HTML for newer unmatched cards', async () => {
+    const old = 'fixture-swiss-established-card';
+    const broken = 'fixture-swiss-stale-overlay';
+    const verified = 'fixture-swiss-published-html';
+    const indexed = 'fixture-swiss-published-index';
+    const backdated = 'fixture-swiss-backdated-overlay';
+    const alias = 'fixture-swiss-overlay-alias';
+    const aliasSlug = 'fixture-swiss-unverified-alias-slug';
+    const now = Date.now();
+    const article = (id: string, age: number) => ({
+      id, category: 'pratico', date: new Date(now - age).toISOString(),
+      image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id,
+    });
+    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(old, 200_000), article(broken, 2_000)] });
+    fixture.publishedIndex.mockResolvedValue({ publishedAt: now - 100_000, ids: new Set([indexed, alias]) });
+    fixture.fetchOverlay.mockResolvedValue([
+      article(broken, 2_000), article(verified, 3_000), article(indexed, 4_000),
+      { ...article(alias, 5_000), slug: aliasSlug }, article(backdated, 150_000),
+    ]);
+    fixture.provePublishedArticle.mockImplementation(async (path: string) => path.endsWith(`/${verified}/`));
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const view = render(
+      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
+    );
+    const link = (id: string) => view.container.querySelector(`a[href="/articoli-svizzera/${id}/"]`);
+    await waitFor(() => expect(link(verified)).not.toBeNull());
+    expect(link(old)).not.toBeNull();
+    expect(link(indexed)).not.toBeNull();
+    expect(link(broken)).toBeNull();
+    expect(link(aliasSlug)).toBeNull();
+    expect(link(backdated)).toBeNull();
+    expect(fixture.provePublishedArticle.mock.calls.map(([path]) => path)).toEqual(expect.arrayContaining([
+      `/articoli-svizzera/${broken}/`, `/articoli-svizzera/${verified}/`,
+      `/articoli-svizzera/${aliasSlug}/`, `/articoli-svizzera/${backdated}/`,
+    ]));
+    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
+    expect(fixture.publishedIndex).toHaveBeenCalledExactlyOnceWith('svizzera', 'it', expect.any(AbortSignal));
+    expect(fixture.loadBody).not.toHaveBeenCalled();
+
+    fixture.locale = 'fr';
+    const list = <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" onPageChange={() => {}} /></NavigationContext.Provider>;
+    view.rerender(list);
+    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(2));
+    fixture.locale = 'it';
+    fixture.publishedIndex.mockResolvedValue(null);
+    fixture.runtimeArticles.mockReturnValue([{ ...article(alias, 5_000), slug: aliasSlug }]);
+    view.rerender(<NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>);
+    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(3));
+    await waitFor(() => {
+      expect(link(indexed)).not.toBeNull();
+      expect(link(verified)).not.toBeNull();
+      expect(link(broken)).toBeNull();
+      expect(link(aliasSlug)).toBeNull();
+      expect(link(backdated)).toBeNull();
+    });
+    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
+  });
+
+  it('shows established Swiss cards while publication is pending and retains its overlay on an initial outage', async () => {
+    const bundled = 'fixture-swiss-outage-bundled';
+    const overlay = 'fixture-swiss-outage-overlay';
+    const article = (id: string) => ({
+      id, category: 'pratico', date: '', image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id,
+    });
+    let failIndex!: () => void;
+    fixture.publishedIndex.mockReturnValueOnce(new Promise((resolve) => { failIndex = () => resolve(null); }));
+    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(bundled)] });
+    fixture.fetchOverlay.mockResolvedValue([article(overlay)]);
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const view = render(
+      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
+    );
+    const link = (id: string) => view.container.querySelector(`a[href="/articoli-svizzera/${id}/"]`);
+    await waitFor(() => expect(link(bundled)).not.toBeNull());
+    expect(link(overlay)).toBeNull();
+    await act(async () => failIndex());
+    await waitFor(() => expect(link(overlay)).not.toBeNull());
+    expect(fixture.provePublishedArticle).not.toHaveBeenCalled();
+  });
+
+  it.each(['leave', 'finish'])('bounds Swiss home document probes when visitors %s', async (action) => {
+    const now = Date.now();
+    const rows = Array.from({ length: 10 }, (_, i) => ({
+      id: `fixture-swiss-unmatched-${i}`, category: 'pratico', date: new Date(now - i * 1000).toISOString(),
+      title: `Fixture article ${i}`, image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false,
+    }));
+    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: rows });
+    fixture.publishedIndex.mockResolvedValue({ publishedAt: now - 100_000, ids: new Set<string>() });
+    const finish: Array<() => void> = [];
+    fixture.provePublishedArticle.mockImplementation((_path: string, _locale: string, signal: AbortSignal) => (
+      new Promise<boolean>((resolve) => {
+        finish.push(() => resolve(false));
+        signal.addEventListener('abort', () => resolve(false), { once: true });
+      })
+    ));
+    const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
+    const view = render(
+      <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
+    );
+    await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(2));
+    await act(async () => { finish[0](); finish[1](); });
+    await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4));
+    if (action === 'leave') {
+      view.unmount();
+      await act(async () => {});
+      expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
+      expect(fixture.provePublishedArticle.mock.calls.every(([, , signal]) => signal.aborted)).toBe(true);
+    } else {
+      await act(async () => { finish[2](); finish[3](); });
+      await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(6));
+      await act(async () => { finish[4](); finish[5](); });
+      await waitFor(() => expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(7));
+      await act(async () => { finish[6](); });
+      expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(7);
+    }
   });
 });
