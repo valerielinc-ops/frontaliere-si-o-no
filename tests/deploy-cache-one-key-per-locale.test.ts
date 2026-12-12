@@ -17,9 +17,10 @@ const stepByName = (name: string) => {
 };
 const SCRIPT = path.resolve('scripts/ci/prune-actions-cache.sh');
 
-describe('deploy.yml build-locale: one jobs-seo-html key per locale', () => {
+describe('deploy.yml build-locale: one verified jobs SEO cache pair per locale', () => {
   const save = () => stepByName('Save jobs SEO HTML cache');
   const barrier = () => stepByName('Save jobs SEO HTML cache after hreflang barrier failure');
+  const verify = () => stepByName('Verify the new jobs SEO cache pair');
   const prune = () => stepByName('Prune superseded jobs SEO HTML caches of this locale');
 
   it('lets the leg delete its own superseded caches (actions: write) and nothing else widened', () => {
@@ -29,28 +30,34 @@ describe('deploy.yml build-locale: one jobs-seo-html key per locale', () => {
 
   it('prunes the exact prefix of the leg locale and keeps exactly the key that the save wrote', () => {
     const step = prune();
-    expect(step.env.PRUNE_PREFIX).toBe('jobs-seo-html-${{ matrix.locale }}-');
-    expect(step.env.PRUNE_KEEP).toBe(save().with.key);
-    expect(step.env.PRUNE_KEEP).toBe(barrier().with.key);
-    expect(step.env.PRUNE_KEEP.startsWith(step.env.PRUNE_PREFIX)).toBe(true);
+    expect(step.env.PRUNE_PREFIX).toBe('jobs-seo-pair-v1-${{ matrix.locale }}-');
+    expect(step.env.PRUNE_KEEP).toBe('${{ steps.jobs-seo-pair-verification.outputs.cache-matched-key }}');
+    expect(verify().with.key).toBe(save().with.key);
+    expect(verify().with.key).toBe(barrier().with.key);
+    expect(verify().with.key.startsWith(step.env.PRUNE_PREFIX)).toBe(true);
     expect(step.env.PRUNE_REF).toBe('${{ github.ref }}');
     expect(step.run).toContain('scripts/ci/prune-actions-cache.sh');
   });
 
-  it('runs only after a save (normal or barrier) succeeded, and never blocks the build', () => {
+  it('prunes only after verifying a normal or barrier save, and never blocks the build', () => {
     const step = prune();
-    expect(step.if).toContain('steps.jobs-seo-html-save.outcome');
-    expect(step.if).toContain('steps.jobs-seo-html-barrier-save.outcome');
+    expect(verify().if).toContain('steps.jobs-seo-html-save.outcome');
+    expect(verify().if).toContain('steps.jobs-seo-html-barrier-save.outcome');
+    expect(step.if).toContain("steps.jobs-seo-pair-verification.outputs.cache-hit == 'true'");
+    expect(steps.indexOf(step)).toBeGreaterThan(steps.indexOf(verify()));
     expect(step['continue-on-error']).toBe(true);
     expect(step['timeout-minutes']).toBeLessThanOrEqual(5);
     expect(steps.indexOf(prune())).toBeGreaterThan(steps.indexOf(save()));
     expect(steps.indexOf(prune())).toBeGreaterThan(steps.indexOf(barrier()));
   });
 
-  it('keeps the restore exact (manifest-paired): no restore-keys prefix fallback', () => {
+  it('restores only whole pairs and verifies the exact key and archive version', () => {
     const restore = stepByName('Restore previous jobs SEO HTML cache');
-    expect(restore.with['restore-keys']).toBeUndefined();
-    expect(restore.with.key).toContain('steps.previous-manifest-key.outputs.digest');
+    expect(restore.with['restore-keys']).toContain('jobs-seo-pair-v1-');
+    expect(verify().with['restore-keys']).toBeUndefined();
+    expect(verify().with['lookup-only']).toBe(true);
+    expect(verify().with.path).toBe(restore.with.path);
+    expect(restore.with.key).toContain('github.run_attempt');
   });
 
   it('prunes the og-jobs family after its own save, keeping the key just saved', () => {

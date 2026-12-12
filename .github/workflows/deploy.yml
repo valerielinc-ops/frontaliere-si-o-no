@@ -959,12 +959,32 @@ jobs:
           restore-keys: |
             r2-og-published-
 
-      # Incremental manifest carry (#8878 1b): each locale owns one JSONL
-      # snapshot, restored from the newest previous run and saved under a
-      # unique run key after all build steps have finished. It remains
-      # diagnostic-only by default; the separate jobs SEO HTML cache below is
-      # also opt-in through the repository variable JOBS_SEO_REUSE=1.
+      - name: Fingerprint jobs SEO renderer for HTML cache
+        if: env.JOBS_SEO_REUSE == '1'
+        id: jobs-seo-html-fingerprint
+        shell: bash
+        run: node scripts/ci/jobs-seo-html-cache-fingerprint.mjs >> "$GITHUB_OUTPUT"
+
+      # Actions selects the newest surviving archive of the matching cache
+      # version. HTML and its exact manifest are stored and restored together.
+      # Without output probing, search only the current renderer fingerprint.
+      - name: Restore previous jobs SEO HTML cache
+        if: env.JOBS_SEO_REUSE == '1'
+        id: jobs-seo-html-cache
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            .cache/incremental-html
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+          key: jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}-complete
+          restore-keys: |
+            ${{ env.JOBS_SEO_REUSE_PROBE == '1' && format('jobs-seo-pair-v1-{0}-', matrix.locale) || format('jobs-seo-pair-v1-{0}-{1}-', matrix.locale, steps.jobs-seo-html-fingerprint.outputs.fingerprint) }}
+
+      # Keep the existing standalone manifest as a shadow snapshot for runs
+      # without HTML reuse. It may seed diagnostics on a cold paired-cache run.
       - name: Restore previous incremental manifest
+        if: steps.jobs-seo-html-cache.outputs.cache-matched-key == ''
         id: incremental-manifest-cache
         uses: actions/cache/restore@v6
         with:
@@ -972,43 +992,6 @@ jobs:
           key: incremental-manifest-${{ matrix.locale }}-${{ github.run_id }}
           restore-keys: |
             incremental-manifest-${{ matrix.locale }}-
-
-      # Compute the current renderer fingerprint for cache saves. When the
-      # output probe is enabled, the restore key below uses the fingerprint in
-      # the exact previous manifest so the probe can validate renderer changes.
-      - name: Fingerprint jobs SEO renderer for HTML cache
-        if: env.JOBS_SEO_REUSE == '1'
-        id: jobs-seo-html-fingerprint
-        shell: bash
-        env:
-          JOBS_SEO_HTML_CACHE_LOCALE: ${{ matrix.locale }}
-        run: |
-          set -euo pipefail
-          node scripts/ci/jobs-seo-html-cache-fingerprint.mjs >> "$GITHUB_OUTPUT"
-
-      - name: Hash restored incremental manifest
-        if: env.JOBS_SEO_REUSE == '1'
-        id: previous-manifest-key
-        timeout-minutes: 5
-        continue-on-error: true
-        uses: ./.github/actions/incremental-manifest-cache-key
-        with:
-          locale: ${{ matrix.locale }}
-
-      # Opt-in only. The exact manifest hash pairs this HTML snapshot with the
-      # previous manifest. The restore fingerprint comes from that manifest
-      # when output probing is enabled; cache saves below use the current one.
-      - name: Restore previous jobs SEO HTML cache
-        if: env.JOBS_SEO_REUSE == '1' && steps.previous-manifest-key.outputs.digest != ''
-        id: jobs-seo-html-cache
-        uses: actions/cache/restore@v6
-        with:
-          path: .cache/incremental-html
-          # Exact key only (review #8940): a prefix fallback could restore
-          # the HTML snapshot of a different run than the previous manifest
-          # restored above. Keep the manifest hash exact; lookup() and the
-          # output probe still validate each page before it can be reused.
-          key: jobs-seo-html-${{ matrix.locale }}-${{ steps.previous-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.restore_fingerprint }}
 
       - name: Stash previous incremental manifest before build overwrites it
         shell: bash
@@ -1020,10 +1003,10 @@ jobs:
           # Vuoto = nessuna cache trovata per quel prefisso. Non vuoto = una
           # cache è stata ripristinata, ma non conteneva il JSONL del locale.
           # È l'unico modo che questo step ha di distinguere i due casi.
-          MANIFEST_MATCHED_KEY: ${{ steps.incremental-manifest-cache.outputs.cache-matched-key }}
+          MANIFEST_MATCHED_KEY: ${{ steps.jobs-seo-html-cache.outputs.cache-matched-key || steps.incremental-manifest-cache.outputs.cache-matched-key }}
           # L'annotazione ha senso solo dove il riuso è atteso: su `main` una
           # run precedente esiste quasi sempre, quindi «niente manifest» è o il
-          # primo giro dopo l'abilitazione o uno SFRATTO dal tetto di 10 GiB.
+          # primo giro dopo l'abilitazione o una cache rimossa dal pool.
           # Su un ref di esperimento/dispatch il miss è la norma e un warning
           # sarebbe solo rumore.
           MANIFEST_ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
@@ -1044,7 +1027,7 @@ jobs:
             # non lasciava NESSUN segnale visibile fuori dal log dello step.
             if [ "${MANIFEST_ON_MAIN}" = "true" ]; then
               if [ -z "${MANIFEST_MATCHED_KEY}" ]; then
-                echo "::warning title=Incremental manifest assente (${MANIFEST_LOCALE})::Nessuna cache per il prefisso '${MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure SFRATTO dal tetto di 10 GiB del pool cache Actions. Questo leg ricostruisce tutto senza riuso incrementale (INCREMENTAL_MANIFEST e JOBS_SEO_REUSE non hanno nulla da riusare)."
+                echo "::warning title=Incremental manifest assente (${MANIFEST_LOCALE})::Nessuna cache per il prefisso '${MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure cache rimossa dal pool Actions. Questo leg ricostruisce tutto senza riuso incrementale (INCREMENTAL_MANIFEST e JOBS_SEO_REUSE non hanno nulla da riusare)."
               else
                 echo "::warning title=Incremental manifest incompleto (${MANIFEST_LOCALE})::Cache '${MANIFEST_MATCHED_KEY}' ripristinata (prefisso cercato '${MANIFEST_RESTORE_KEY}') ma senza ${MANIFEST_LOCALE}.jsonl: lo snapshot esiste e non contiene questo locale. Questo leg ricostruisce tutto senza riuso incrementale."
               fi
@@ -1068,8 +1051,7 @@ jobs:
         shell: bash
         # Stesso difetto di osservabilita' del manifest incrementale qui sopra,
         # stesso file, stessa cache evictabile: anche questo manifest vive nel
-        # pool da 10 GiB e sparisce per sfratto senza lasciare un segnale fuori
-        # dal log dello step. Il rimedio e' lo stesso, non una variante.
+        # pool Actions e puo' sparire senza un segnale fuori dal log dello step.
         env:
           CONTENT_MANIFEST_RESTORE_KEY: deploy-content-manifest-
           CONTENT_MANIFEST_ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
@@ -1082,7 +1064,7 @@ jobs:
             echo "[file-delta] no previous manifest (first run after enabling / cache miss)"
             echo "[file-delta] restore-key=${CONTENT_MANIFEST_RESTORE_KEY}"
             if [ "${CONTENT_MANIFEST_ON_MAIN}" = "true" ]; then
-              echo "::warning title=Content manifest assente (it)::Nessuna cache per il prefisso '${CONTENT_MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure SFRATTO dal tetto di 10 GiB del pool cache Actions. deploy-file-delta non puo' diffare le modifiche HTML in place su questo giro."
+              echo "::warning title=Content manifest assente (it)::Nessuna cache per il prefisso '${CONTENT_MANIFEST_RESTORE_KEY}': primo giro dopo l'abilitazione oppure cache rimossa dal pool Actions. deploy-file-delta non puo' diffare le modifiche HTML in place su questo giro."
             fi
           fi
 
@@ -2216,8 +2198,10 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
-          path: .cache/incremental-html
-          key: jobs-seo-html-${{ matrix.locale }}-${{ steps.current-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
+          path: |
+            .cache/incremental-html
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+          key: jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}-complete
 
       # Keep the fully rendered IT cache if another locale dies at the
       # same-run hreflang barrier. This fallback is eligible only after IT's
@@ -2240,24 +2224,31 @@ jobs:
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
-          path: .cache/incremental-html
-          key: jobs-seo-html-${{ matrix.locale }}-${{ steps.current-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
+          path: |
+            .cache/incremental-html
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+          key: jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}-complete
 
-      # K3-2: one live key per locale. The key embeds the manifest digest, so
-      # every deploy saves a NEW ~4 GiB entry per locale and the previous one
-      # lingered until LRU eviction; at peak the pool held two generations
-      # (~32 GiB against a 20 GiB cap) and the eviction removed a key the next
-      # deploy looks up exactly (`Cache not found ... jobs-seo-html-fr-...`:
-      # one leg re-rendered everything, +1.000-2.000 s). The previous entry of
-      # THIS locale was already restored at the start of the job, so it is safe
-      # to drop it once the new one exists. The script deletes nothing unless
-      # the key just saved is really present on this ref, only touches this ref
-      # and this locale's prefix, and never fails the build.
-      - name: Prune superseded jobs SEO HTML caches of this locale
+      # Save can report success when the upload failed. Verify the exact entry
+      # with the same paths and Actions cache version before rotating the pair.
+      - name: Verify the new jobs SEO cache pair
+        id: jobs-seo-pair-verification
         if: >-
           ${{ always() && env.JOBS_SEO_REUSE == '1' &&
               (steps.jobs-seo-html-save.outcome == 'success' ||
                steps.jobs-seo-html-barrier-save.outcome == 'success') }}
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            .cache/incremental-html
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+          key: jobs-seo-pair-v1-${{ matrix.locale }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}-${{ github.run_id }}-${{ github.run_attempt }}-complete
+          lookup-only: true
+
+      - name: Prune superseded jobs SEO HTML caches of this locale
+        if: always() && steps.jobs-seo-pair-verification.outputs.cache-hit == 'true'
         continue-on-error: true
         timeout-minutes: 5
         shell: bash
@@ -2265,8 +2256,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PRUNE_REF: ${{ github.ref }}
-          PRUNE_PREFIX: jobs-seo-html-${{ matrix.locale }}-
-          PRUNE_KEEP: jobs-seo-html-${{ matrix.locale }}-${{ steps.current-manifest-key.outputs.digest }}-${{ steps.jobs-seo-html-fingerprint.outputs.fingerprint }}
+          PRUNE_PREFIX: jobs-seo-pair-v1-${{ matrix.locale }}-
+          PRUNE_KEEP: ${{ steps.jobs-seo-pair-verification.outputs.cache-matched-key }}
         run: bash scripts/ci/prune-actions-cache.sh
 
       # Read-only evidence for the opt-in HTML cache. The build logs
@@ -2282,7 +2273,6 @@ jobs:
         shell: bash
         env:
           JOBS_SEO_CACHE_ENABLED: ${{ env.JOBS_SEO_REUSE == '1' && 'true' || 'false' }}
-          JOBS_SEO_CACHE_HIT: ${{ steps.jobs-seo-html-cache.outputs.cache-hit }}
           JOBS_SEO_CACHE_PRIMARY_KEY: ${{ steps.jobs-seo-html-cache.outputs.cache-primary-key }}
           JOBS_SEO_CACHE_MATCHED_KEY: ${{ steps.jobs-seo-html-cache.outputs.cache-matched-key }}
           JOBS_SEO_CACHE_RESTORE_OUTCOME: ${{ steps.jobs-seo-html-cache.outcome }}
@@ -2294,9 +2284,9 @@ jobs:
           set -euo pipefail
 
           jobsSeoCacheHit() {
-            case "${JOBS_SEO_CACHE_ENABLED}:${JOBS_SEO_CACHE_HIT:-}" in
-              true:true) printf 'hit' ;;
-              true:false) printf 'miss' ;;
+            case "${JOBS_SEO_CACHE_ENABLED}:${JOBS_SEO_CACHE_RESTORE_OUTCOME:-}:${JOBS_SEO_CACHE_MATCHED_KEY:-}" in
+              true:success:jobs-seo-pair-v1-*) printf 'hit' ;;
+              true:success:) printf 'miss' ;;
               *) printf 'unknown' ;;
             esac
           }
@@ -3329,8 +3319,8 @@ jobs:
       # Telemetry only. It sits just BEFORE the incremental-manifest save, which must
       # stay the final step of the job (tests/deploy-workflow.test.ts), so the figure
       # excludes this leg's own new manifest entry (a few MB).
-      # The 10 GiB pool evicts the least recently used entry, and on 2026-11-14
-      # (9.73 GB in 93 entries) that regularly removed `incremental-manifest-*`,
+      # The pool evicts least recently used entries. On 2026-11-14, the
+      # 10 GiB limit regularly removed `incremental-manifest-*`,
       # `og-jobs-*` and `deploy-content-manifest-*` before the next build. Without
       # a per-build measurement the eviction is only visible as a warning on the
       # leg that already lost its cache. This writes the occupancy per key family
@@ -3348,6 +3338,12 @@ jobs:
             --jq '[.active_caches_size_in_bytes, .active_caches_count] | @tsv')" || exit 0
           used_bytes="${usage%%$'\t'*}"; count="${usage##*$'\t'}"
           used_gib="$(awk -v b="$used_bytes" 'BEGIN { printf "%.2f", b / 1073741824 }')"
+          cache_limit_gib="$(gh api "repos/${GITHUB_REPOSITORY}/actions/cache/storage-limit" \
+            --jq '.max_cache_size_gb')" || cache_limit_gib=""
+          limit_label="limit unavailable"
+          if [[ "$cache_limit_gib" =~ ^[1-9][0-9]*$ ]]; then
+            limit_label="${cache_limit_gib} GiB limit"
+          fi
           table="$(gh api --paginate --slurp -X GET "repos/${GITHUB_REPOSITORY}/actions/caches" -f per_page=100 \
             | jq -r '[.[].actions_caches[]]
                 | map({family: (.key | sub("-([0-9a-f]{7,}|[0-9]+)(-.*)?$"; "")),
@@ -3359,7 +3355,7 @@ jobs:
                 | "| `\(.family)` | \(.scope) | \(.n) | \(.mib) |"')" || table=""
           {
             echo "### Actions cache pool after build-locale (${{ matrix.locale }})"
-            echo "${used_gib} GiB of 10 GiB used in ${count} entries."
+            echo "${used_gib} GiB used in ${count} entries (${limit_label})."
             if [ -n "$table" ]; then
               echo
               echo "| key family | scope | entries | MiB |"
@@ -3367,17 +3363,19 @@ jobs:
               echo "$table"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-          if awk -v b="$used_bytes" 'BEGIN { exit !(b / 1073741824 >= 9.0) }'; then
-            echo "::warning title=Cache pool near the 10 GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: least recently used entries (incremental-manifest-*, og-jobs-*) are about to be evicted."
+          if [[ "$cache_limit_gib" =~ ^[1-9][0-9]*$ ]] &&
+              awk -v b="$used_bytes" -v limit="$cache_limit_gib" 'BEGIN { exit !(b / 1073741824 >= 0.9 * limit) }'; then
+            echo "::warning title=Cache pool near the ${cache_limit_gib} GiB ceiling (${{ matrix.locale }})::${used_gib} GiB in ${count} entries: new entries may evict least recently used caches."
           fi
 
       # Save the current shadow snapshot only after the report and history row:
       # the run-specific key is unique, while restore-keys above picks the
-      # newest prior snapshot on the next run for this locale. Keep this as the
-      # final step in the job: provenance has already captured every
-      # publish-critical outcome, while this cache is only a later-run hint.
+      # newest prior snapshot on the next run for this locale. With HTML reuse
+      # enabled, the earlier paired cache is the only reusable snapshot.
       - name: Save incremental manifest cache
-        if: always() && steps.current-manifest-key.outputs.present == 'true'
+        if: >-
+          ${{ always() && steps.current-manifest-key.outputs.present == 'true' &&
+              env.JOBS_SEO_REUSE != '1' }}
         uses: actions/cache/save@v6
         with:
           path: .cache/incremental-manifest

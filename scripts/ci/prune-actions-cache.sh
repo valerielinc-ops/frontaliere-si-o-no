@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Tiene UNA sola chiave viva per famiglia di cache Actions, dopo un salvataggio.
 #
-# Perche'. Le cache sono immutabili e la loro chiave contiene il digest del
-# manifest (jobs-seo-html-<locale>-<digest>-<fingerprint>) o il run id
-# (og-jobs-...-<run_id>): ogni deploy ne crea una nuova e le vecchie restano
+# Perche'. Le cache sono immutabili. La chiave jobs-seo-pair-v1 comprende
+# locale, fingerprint del renderer, run id e tentativo; og-jobs usa il run id.
+# Ogni deploy crea una cache nuova e le vecchie restano
 # fino allo sfratto LRU. Con ~4 GiB a chiave e 4 lingue, il picco di un deploy
 # e' 2x il regime e lo sfratto colpisce una chiave che il deploy dopo cerca
-# esatta (`Cache not found for input keys: jobs-seo-html-fr-...`, una gamba
+# esatta (`Cache not found for input keys: jobs-seo-pair-v1-fr-...`, una gamba
 # rifa' il render da zero, +1.000-2.000 s).
 #
 # Contratto (variabili d'ambiente, nessun argomento):
-#   PRUNE_PREFIX  prefisso della famiglia, es. `jobs-seo-html-fr-` (deve finire
+#   PRUNE_PREFIX  prefisso della famiglia, es. `jobs-seo-pair-v1-fr-` (deve finire
 #                 con `-`, almeno 8 caratteri: mai un prefisso generico)
 #   PRUNE_KEEP    chiave esatta appena salvata: l'unica che resta
 #   PRUNE_REF     ref della run (`refs/heads/main`): si toccano solo le cache
