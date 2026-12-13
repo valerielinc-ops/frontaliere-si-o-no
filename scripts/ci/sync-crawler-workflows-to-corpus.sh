@@ -2,19 +2,16 @@
 set -euo pipefail
 
 site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-paused="$(node "$site_root/scripts/ci/lib/corpus-account-pause.mjs" --consolato-sync)"
-if [ "$paused" != false ]; then
-  echo '::error::legacy crawler workflow transport to the former corpus is paused' >&2
-  exit 1
-fi
-
-: "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the corpus transport}"
-: "${GITHUB_SHA:?GITHUB_SHA is required for a deduplicated transport branch}"
+source "$site_root/scripts/ci/lib/corpus-transport-guard.sh"
 
 target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
 target_owner=${target_repo%%/*}
 target_name=${target_repo##*/}
 target_url=${CRAWLER_SYNC_TARGET_URL:-https://github.com/${target_repo}.git}
+corpus_transport_guard 'crawler workflow' "$target_url" "$site_root"
+: "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the corpus transport}"
+: "${GITHUB_SHA:?GITHUB_SHA is required for a deduplicated transport branch}"
+
 branch_prefix=crawler-workflows-lockstep-
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

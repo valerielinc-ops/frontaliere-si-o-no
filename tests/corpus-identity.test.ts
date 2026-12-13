@@ -313,6 +313,7 @@ describe('sparse checkouts that run a module depending on the identity also fetc
 describe('jobs that export the corpus PAT fetch everything the exporter needs', () => {
   const EXPORTER_FILES = [
     'scripts/ci/export-corpus-github-pat.mjs',
+    'scripts/ci/lib/corpus-account-pause.mjs',
     'scripts/lib/corpus-github-pat.mjs',
     'scripts/lib/google-service-account-token.mjs',
     'scripts/lib/remote-config-template-url.mjs',
