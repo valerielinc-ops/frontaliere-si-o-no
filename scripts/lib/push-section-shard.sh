@@ -168,6 +168,9 @@ case "$SHARD_OWNER/$section" in
 esac
 SHARD_REPO="${SHARD_REPO_OVERRIDE:-git@github.com:$SHARD_OWNER/frontaliere-$section-$loc.git}"
 CDN_BASE_FIXED="https://cdn.frontaliereticino.ch"
+if ! shard_guard_legacy_article_shard_write "$section" "$SHARD_REPO"; then
+  exit 1
+fi
 
 if [ -z "${RUNNER_TEMP:-}" ]; then
   RUNNER_TEMP="$(mktemp -d)"

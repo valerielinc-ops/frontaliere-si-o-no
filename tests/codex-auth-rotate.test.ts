@@ -255,14 +255,19 @@ describe('masking', () => {
 });
 
 describe('lista target e token di scrittura', () => {
-  it('default: entrambi i repo, sorgente per primo', () => {
-    expect(parseTargets('', { sourceRepo: SOURCE })).toEqual({ targets: [SOURCE, CONSOLATO], errors: [] });
-    expect([...DEFAULT_TARGETS]).toEqual([SOURCE, CONSOLATO]);
+  it('default: only the active site repository', () => {
+    expect(parseTargets('', { sourceRepo: SOURCE })).toEqual({ targets: [SOURCE], errors: [] });
+    expect([...DEFAULT_TARGETS]).toEqual([SOURCE]);
   });
 
-  it('accetta spazi, virgole e a-capo, deduplica e rimette il sorgente in testa', () => {
-    expect(parseTargets(`${ARTICLES},\n  ${SOURCE.toUpperCase()} ${ARTICLES}`, { sourceRepo: SOURCE }).targets)
-      .toEqual([SOURCE.toUpperCase(), ARTICLES]);
+  it('accetta separatori, deduplica il repository del sito e rifiuta altri owner', () => {
+    expect(parseTargets(`${SOURCE},\n  ${SOURCE.toUpperCase()} ${SOURCE}`, { sourceRepo: SOURCE }))
+      .toEqual({ targets: [SOURCE], errors: [] });
+    for (const external of [CONSOLATO, ARTICLES]) {
+      const { targets, errors } = parseTargets(`${SOURCE} ${external}`, { sourceRepo: SOURCE });
+      expect(targets, external).toEqual([]);
+      expect(errors.join(), external).toContain('only the active site repository');
+    }
   });
 
   it('esige il repo sorgente e rifiuta voci non owner/repo', () => {
@@ -572,7 +577,7 @@ describe('comandi refresh + write', () => {
       RUNNER_TEMP: dir,
       GITHUB_OUTPUT: path.join(dir, 'out.txt'),
       CODEX_AUTH_ROTATE_SOURCE_REPO: SOURCE,
-      CODEX_AUTH_ROTATE_TARGETS: [SOURCE, ARTICLES].join(' '),
+      CODEX_AUTH_ROTATE_TARGETS: SOURCE,
       CODEX_AUTH_ROTATE_ACTION: 'refresh',
     };
     const refresh = runCommand('refresh', {
@@ -593,20 +598,19 @@ describe('comandi refresh + write', () => {
       ...base,
       PATH: `${gh.binDir}:${path.dirname(process.execPath)}:/usr/bin:/bin`,
       CODEX_SECRET_WRITER_TOKEN: 'tok-valerie',
-      CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: 'tok-nanako',
     });
     expect(write.status, write.stdout).toBe(0);
     const calls = gh.calls();
-    expect(calls.map((call) => [call.args[4], call.token])).toEqual([[SOURCE, 'tok-valerie'], [ARTICLES, 'tok-nanako']]);
+    expect(calls.map((call) => [call.args[4], call.token])).toEqual([[SOURCE, 'tok-valerie']]);
     expect(calls.every((call) => call.input === fs.readFileSync(outFile, 'utf8'))).toBe(true);
-    expectOnlyMasked(write.stdout + write.stderr, [...secrets, 'tok-valerie', 'tok-nanako']);
+    expectOnlyMasked(write.stdout + write.stderr, [...secrets, 'tok-valerie']);
     const state = JSON.parse(fs.readFileSync(path.join(dir, 'codex-auth-rotate-state.json'), 'utf8'));
-    expect(state).toMatchObject({ stage: 'done', written: [SOURCE, ARTICLES], pending: [], consumed: false });
+    expect(state).toMatchObject({ stage: 'done', written: [SOURCE], pending: [], consumed: false });
   });
 
-  it('un secondario non scrivibile lascia il sorgente fresco e fallisce rumorosamente', () => {
+  it('rifiuta il corpus ritirato prima di qualsiasi scrittura', () => {
     const dir = tmp();
-    const gh = fakeGh(dir, [ARTICLES]);
+    const gh = fakeGh(dir);
     fs.writeFileSync(path.join(dir, 'codex-auth-rotate-new-auth.json'), JSON.stringify(login({ tag: 'new' })), { mode: 0o600 });
     const write = runCommand('write', {
       RUNNER_TEMP: dir,
@@ -619,11 +623,11 @@ describe('comandi refresh + write', () => {
       CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: 'tok-nanako',
     });
     expect(write.status).toBe(1);
-    expect(write.stdout).toMatch(/::error::.*NOT in nanakokyobashi-rgb\/frontaliere-articles/u);
+    expect(write.stdout).toMatch(/only the active site repository is an authorized Codex auth rotation target/u);
     expect(write.stdout).not.toContain('tok-nanako');
-    expect(gh.calls().filter((call) => call.args[4] === ARTICLES)).toHaveLength(3);
+    expect(gh.calls()).toEqual([]);
     const state = JSON.parse(fs.readFileSync(path.join(dir, 'codex-auth-rotate-state.json'), 'utf8'));
-    expect(state).toMatchObject({ stage: 'write-secondary', written: [SOURCE], pending: [ARTICLES], consumed: false });
+    expect(state.stage).toBe('write-primary');
   });
 
   it('se il sorgente non riceve il login nuovo lo marca come speso', () => {
@@ -634,15 +638,14 @@ describe('comandi refresh + write', () => {
       RUNNER_TEMP: dir,
       PATH: `${gh.binDir}:${path.dirname(process.execPath)}:/usr/bin:/bin`,
       CODEX_AUTH_ROTATE_SOURCE_REPO: SOURCE,
-      CODEX_AUTH_ROTATE_TARGETS: [SOURCE, ARTICLES].join(' '),
+      CODEX_AUTH_ROTATE_TARGETS: SOURCE,
       CODEX_AUTH_ROTATE_ACTION: 'refresh',
       CODEX_AUTH_ROTATE_RETRY_DELAY_MS: '1',
       CODEX_SECRET_WRITER_TOKEN: 'tok-valerie',
-      CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: 'tok-nanako',
     });
     expect(write.status).toBe(1);
     const state = JSON.parse(fs.readFileSync(path.join(dir, 'codex-auth-rotate-state.json'), 'utf8'));
-    expect(state).toMatchObject({ stage: 'write-primary', written: [ARTICLES], pending: [SOURCE], consumed: true });
+    expect(state).toMatchObject({ stage: 'write-primary', written: [], pending: [SOURCE], consumed: true });
   });
 
   it('non rinfresca un secret diverso da quello valutato dal plan (ombra dell\'environment)', () => {
@@ -896,7 +899,8 @@ describe('workflow codex-auth-rotate.yml', () => {
     expect(inputs.force).toMatchObject({ type: 'boolean', default: false });
     expect(inputs.dry_run).toMatchObject({ type: 'boolean', default: false });
     expect(inputs.targets).toMatchObject({ type: 'string', default: '' });
-    expect(WORKFLOW.env.CODEX_AUTH_ROTATE_TARGETS).toContain('consolatoliechtenstein-art/frontaliere-articles');
+    expect(WORKFLOW.env.CODEX_AUTH_ROTATE_TARGETS).toContain("'valerielinc-ops/frontaliere-si-o-no'");
+    expect(WORKFLOW.env.CODEX_AUTH_ROTATE_TARGETS).not.toContain('consolatoliechtenstein-art/frontaliere-articles');
   });
 
   it('permessi minimi per job', () => {
@@ -948,7 +952,7 @@ describe('workflow codex-auth-rotate.yml', () => {
     expect(JSON.stringify(jobSteps('plan'))).not.toContain('write-remote-config');
   });
 
-  it('usa il secret del writer per Valerie e Remote Config server per Consolato', () => {
+  it('uses the site writer secret and the existing Remote Config parameter', () => {
     for (const id of ['preflight', 'write']) {
       const env = jobSteps('rotate').find((step) => step.id === id)!.env!;
       expect(env.CODEX_SECRET_WRITER_TOKEN).toBe('${{ secrets.CODEX_SECRET_WRITER_TOKEN }}');

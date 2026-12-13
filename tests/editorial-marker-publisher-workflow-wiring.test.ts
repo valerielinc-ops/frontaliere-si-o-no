@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { parse } from 'yaml';
 
-type Step = { id?: string; name?: string; run?: string; uses?: string; if?: string; env?: Record<string, string> };
+type Step = { id?: string; name?: string; run?: string; uses?: string; if?: string; env?: Record<string, string>;
+  'continue-on-error'?: boolean };
 type Job = { needs?: string | string[]; permissions?: Record<string, string>; outputs?: Record<string, string>;
   environment?: { name: string }; concurrency?: Record<string, unknown>; steps: Step[] };
 const path = new URL('../.github/workflows/deploy-publish.yml', import.meta.url);
@@ -19,49 +20,58 @@ const step = (job: Job, key: string) => {
 const resolver = 'needs.resolve-publish-plan.outputs.editorial_marker_transport';
 const protectedMode = `${resolver} == 'protected-oidc-v1'`;
 const legacy = `${resolver} != 'protected-oidc-v1'`;
-const heartbeat = 'heartbeat-excluded-articolisvizzera-nonit';
+const marker = 'verify-excluded-articolisvizzera-marker';
 const it = jobs['finalize-it-publish'];
 const nonIt = jobs['publish-nonit-shards'];
 const pages = jobs.deploy;
 
-test('transport mode is selected once by the resolver and the default remains legacy', () => {
+test('protected Forgejo marker transport is mandatory and validated before publication work', () => {
   expect(jobs['resolve-publish-plan'].outputs?.editorial_marker_transport)
-    .toBe("${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}");
-  expect(source.match(/vars\.EDITORIAL_MARKER_TRANSPORT/g)).toHaveLength(1);
+    .toBe('protected-oidc-v1');
+  expect(source.match(/vars\.EDITORIAL_MARKER_TRANSPORT/g)).toBeNull();
+  const config = step(jobs['resolve-publish-plan'], 'Validate protected marker configuration before publication work');
+  expect(config.env?.EDITORIAL_MARKER_TARGETS).toBe('${{ secrets.EDITORIAL_MARKER_TARGETS }}');
+  expect(config.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toBe('${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}');
+  expect(config.run).toContain('--configuration-only');
+  expect(jobs['resolve-publish-plan'].steps.indexOf(config))
+    .toBeLessThan(jobs['resolve-publish-plan'].steps.indexOf(step(jobs['resolve-publish-plan'], 'Read source matrix jobs')));
   expect(Object.entries(jobs).filter(([, job]) => job.permissions?.['id-token'] === 'write').map(([id]) => id))
     .toEqual(['finalize-it-publish', 'publish-nonit-shards', 'deploy']);
-  for (const [job, key] of [[it, 'Heartbeat excluded articolisvizzera IT shard'], [nonIt, heartbeat]] as const) {
+  for (const [job, key] of [[it, 'Verify excluded articolisvizzera IT marker'], [nonIt, marker]] as const) {
     expect(job.needs).toContain('resolve-publish-plan');
     const current = step(job, key);
-    expect(current.if).toContain(protectedMode);
-    expect(current.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toContain(protectedMode);
-    expect(current.env?.EDITORIAL_MARKER_TARGETS).toContain(protectedMode + ' && secrets.EDITORIAL_MARKER_TARGETS');
+    if (job === it) expect(current.if).toContain(protectedMode);
+    else expect(current.if).toBe("matrix.locale != 'it'");
+    expect(current.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toBe('${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}');
+    expect(current.env?.EDITORIAL_MARKER_TARGETS).toBe('${{ secrets.EDITORIAL_MARKER_TARGETS }}');
     expect(current.env?.SOURCE_RUN_ATTEMPT).toContain('needs.resolve-publish-plan.outputs.source_run_attempt');
-    expect(current.env?.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY).toContain(legacy);
+    expect(current.env?.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY).toBeUndefined();
+    expect(current.run).toContain('verify-editorial-marker-in-publisher.ts');
+    expect(current.run).not.toContain('heartbeat-section-shard.sh articolisvizzera');
   }
 });
 
-test('non-IT keeps the exact original success output and never reports a held protected read as success', () => {
-  const current = step(nonIt, heartbeat);
-  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-heartbeat');
+test('non-IT marker verification fails before shard effects and never reports a held read as success', () => {
+  const current = step(nonIt, marker);
+  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-marker');
   expect(requireStep.env?.ARTICOLISVIZZERA_BUILD_EMIT_SKIP).toContain(protectedMode);
-  expect(requireStep.env?.HEARTBEAT_SUCCEEDED).toContain("outputs.articolisvizzera_heartbeat_succeeded || 'false'");
+  expect(requireStep.env?.MARKER_VERIFIED).toContain("outputs.articolisvizzera_marker_verified || 'false'");
+  expect(current['continue-on-error']).toBeUndefined();
   expect(nonIt.steps.indexOf(current)).toBeLessThan(nonIt.steps.indexOf(step(nonIt, 'Recheck durable locale receipt before shard side effects')));
   const tmp = mkdtempSync(join(tmpdir(), 'publisher-mode-fixture-'));
   try {
     const output = join(tmp, 'output');
-    const shell = `function node() { [ "$GITHUB_SHA" = publisher-sha ] || return 99; return "$FIXTURE_CLI_EXIT"; }
-function timeout() { [ "$GITHUB_SHA" = source-sha ] || return 99; }
+    const shell = `function node() { return "$FIXTURE_CLI_EXIT"; }
 ${current.run}`;
-    for (const [mode, exitCode, want] of [['legacy', 99, 0], ['protected-oidc-v1', 0, 0], ['protected-oidc-v1', 42, 42]] as const) {
+    for (const [exitCode, want] of [[0, 0], [42, 42]] as const) {
       writeFileSync(output, '');
       const result = spawnSync('bash', ['-c', shell], {
-        env: { ...process.env, EDITORIAL_MARKER_TRANSPORT: mode, FIXTURE_CLI_EXIT: String(exitCode),
-          DEPLOY_HEAD_SHA: 'source-sha', GITHUB_SHA: 'publisher-sha', PUBLISHER_ROOT: tmp, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
+        env: { ...process.env, FIXTURE_CLI_EXIT: String(exitCode),
+          PUBLISHER_ROOT: tmp, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
         encoding: 'utf8',
       });
       expect(result.status).toBe(want);
-      expect(readFileSync(output, 'utf8')).toBe(want ? '' : 'articolisvizzera_heartbeat_succeeded=true\n');
+      expect(readFileSync(output, 'utf8')).toBe(want ? '' : 'articolisvizzera_marker_verified=true\n');
     }
   } finally {
     rmSync(tmp, { recursive: true, force: true });

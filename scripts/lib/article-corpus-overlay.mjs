@@ -13,13 +13,13 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import { isCantonCorpusPath, mirrorTree } from './corpus-canton-exclusion.mjs';
-import { corpusCloneUrl } from './corpus-identity.mjs';
+import { isGitHubRemote } from './corpus-identity.mjs';
 import { destinationOnlyPaths, isPreservedTreePath } from './corpus-local-preserve.mjs';
 import { COMMIT_RE as CORPUS_COMMIT_RE, normalizeCommit as normalizeCorpusCommit } from './articles-sync-pin.mjs';
 
-// The clone URL comes from the single corpus identity (`scripts/lib/corpus-identity.json`).
-// `ARTICLES_CORPUS_REMOTE` still overrides it for a run (see `prepareCorpusContentOverlay`).
-export const CORPUS_REMOTE = corpusCloneUrl();
+// Never fall back to the retired GitHub corpus. A qualified replacement
+// transport must be supplied explicitly as ARTICLES_CORPUS_REMOTE.
+export const CORPUS_REMOTE = '';
 const REQUIRED_FILES = [
   'blog-articles-data.ts',
   'swiss-articles-data.ts',
@@ -132,12 +132,19 @@ export function prepareCorpusContentOverlay({
   if (commit !== null && commit !== undefined && !pinnedCommit) {
     throw new Error(`invalid corpus commit pin ${JSON.stringify(commit)} — expected a full SHA-1`);
   }
+  const selectedRemote = String(remote ?? '').trim();
+  if (!selectedRemote) {
+    throw new Error('no qualified corpus remote configured; refusing the retired GitHub fallback');
+  }
+  if (isGitHubRemote(selectedRemote)) {
+    throw new Error('GitHub corpus transports are prohibited; use the qualified Forgejo source');
+  }
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'frontaliere-corpus-overlay-'));
   let retained = false;
   try {
     const clone = spawnSync(
       'git',
-      ['clone', '--quiet', '--filter=blob:none', '--no-checkout', remote, temporary],
+      ['clone', '--quiet', '--filter=blob:none', '--no-checkout', selectedRemote, temporary],
       { encoding: 'utf8' },
     );
     if (clone.status !== 0) {

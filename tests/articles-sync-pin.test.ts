@@ -235,10 +235,12 @@ describe('pull-articles-corpus: the corpus follows the published API, not the br
   let server: http.Server;
   let apiBase: string;
   let manifestBody: string;
+  let requestCount = 0;
   const cleanup: string[] = [];
 
   beforeAll(async () => {
     server = http.createServer((req, res) => {
+      requestCount += 1;
       if (req.url === '/articles.json' || req.url === '/swiss-articles.json') {
         res.writeHead(200, { 'content-type': 'application/json' }).end('[]');
         return;
@@ -260,6 +262,27 @@ describe('pull-articles-corpus: the corpus follows the published API, not the br
 
   const manifest = (commit: unknown) =>
     JSON.stringify({ schema: 1, commit, counts: { articles: 0, swissArticles: 0 }, files: { 'articles.json': 2, 'swiss-articles.json': 2 } });
+
+  it.each([
+    ['', /ARTICLES_CORPUS_REMOTE is required/u],
+    ['https://github.com/owner/frontaliere-articles.git', /GitHub corpus transports are prohibited/u],
+    ['git@github.com:owner/frontaliere-articles.git', /GitHub corpus transports are prohibited/u],
+  ])('fails before API access when the source is not a qualified private remote: %s', async (remote, expected) => {
+    const site = makeSiteCheckout();
+    cleanup.push(site);
+    const requestsBefore = requestCount;
+
+    const { code, out } = await runScript(CORPUS_SCRIPT, site, {
+      ARTICLES_API_BASE: apiBase,
+      ARTICLES_CORPUS_REMOTE: remote,
+    });
+
+    expect(code).not.toBe(0);
+    expect(out).toMatch(expected);
+    expect(requestCount).toBe(requestsBefore);
+    expect(fs.readFileSync(path.join(site, 'packages/articles/content/sentinel.txt'), 'utf8'))
+      .toBe('must survive a skipped sync\n');
+  });
 
   it('checks out the commit the manifest names even when the mirror has moved past it', async () => {
     const remote = makeCorpusRemote();

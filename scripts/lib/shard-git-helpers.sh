@@ -1445,6 +1445,40 @@ shard_article_shard_owner() {
   printf '%s' "$CORPUS_ARTICLE_SHARD_OWNER"
 }
 
+# Fail closed before any Git transport to the former corpus-owned article
+# shards. A local bare repository override remains available to isolated
+# regression fixtures; no network remote can pass this exception.
+shard_guard_legacy_article_shard_write() {
+  local section="$1" remote="${2:-${SHARD_REPO_OVERRIDE:-}}" paused local_remote
+  case "$section" in
+    articolifrontaliere|articolisvizzera) ;;
+    *) return 0 ;;
+  esac
+
+  if ! paused="$(node "$SHARD_GIT_HELPERS_DIR/../ci/lib/corpus-account-pause.mjs" --legacy-article-shard-writes)"; then
+    echo "::error::cannot read the legacy article shard write pause; refusing remote access" >&2
+    return 1
+  fi
+  case "$paused" in
+    false) return 0 ;;
+    true) ;;
+    *) echo "::error::invalid legacy article shard write pause state; refusing remote access" >&2; return 1 ;;
+  esac
+
+  case "$remote" in
+    file://*) local_remote="${remote#file://}" ;;
+    /*) local_remote="$remote" ;;
+    *) local_remote='' ;;
+  esac
+  if [ -n "$local_remote" ] && [ "$(git -C "$local_remote" rev-parse --is-bare-repository 2>/dev/null || true)" = true ]; then
+    echo "::notice::legacy article shard write pause permits this local bare-repository fixture only" >&2
+    return 0
+  fi
+
+  echo "::error::legacy GitHub article shard writes are paused until the Forgejo release publisher passes qualification" >&2
+  return 1
+}
+
 shard_uses_editorial_server_auth() {
   local url owner path
   url="$(shard_https_push_url "$1")" || return 1

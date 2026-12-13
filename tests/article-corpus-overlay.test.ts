@@ -90,7 +90,7 @@ describe('article corpus overlay mode', () => {
     try {
       expect(() => prepareCorpusContentOverlay({
         rootDir: root,
-        remote: path.join(root, 'missing-remote.git'),
+        remote: `file://${path.join(root, 'missing-remote.git')}`,
       })).toThrow(/clone corpus fallito/);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -249,7 +249,19 @@ describe('article corpus overlay mode', () => {
 });
 
 describe('corpus remote', () => {
-  it('clones from the live corpus account, not the suspended one', () => {
-    expect(CORPUS_REMOTE).toBe('https://github.com/consolatoliechtenstein-art/frontaliere-articles.git');
+  it('has no GitHub fallback and blocks GitHub transports before clone', () => {
+    expect(CORPUS_REMOTE).toBe('');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-remote-pause-'));
+    try {
+      expect(() => prepareCorpusContentOverlay({ rootDir: root })).toThrow(/no qualified corpus remote configured/u);
+      for (const remote of [
+        'https://github.com/owner/frontaliere-articles.git',
+        'git@github.com:owner/frontaliere-articles.git',
+      ]) {
+        expect(() => prepareCorpusContentOverlay({ rootDir: root, remote })).toThrow(/GitHub corpus transports are prohibited/u);
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 });

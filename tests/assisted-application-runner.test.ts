@@ -896,12 +896,14 @@ describe('submit mode', () => {
     job: { applyUrl: '' },
   };
 
-  it('sends the e-mail application through Maileroo with both attachments and replies to the candidate', async () => {
+  it('sends the e-mail application through Maileroo with both attachments and routes replies through the active alias', async () => {
     const bucket = fakeBucket();
     await bucket.file(baseDraft.coverLetterPdfKey).save(Buffer.from('%PDF-1.4 letter'));
     const sendCascade = vi.fn(async () => ({ failed: [], sent: [{ provider: 'maileroo', messageId: 'm1' }] }));
+    const candidateAlias = 'case-21280@candidature.frontaliereticino.ch';
     const event = await submitApplication({
-      order, orderId: ORDER_ID, flow: { answers: { salary_expectation: 'CHF 80k' } }, draft: baseDraft, cvBuffer: cvPdf(), cvType: 'pdf',
+      order: { ...order, candidateAlias: { active: true, address: candidateAlias } },
+      orderId: ORDER_ID, flow: { answers: { salary_expectation: 'CHF 80k' } }, draft: baseDraft, cvBuffer: cvPdf(), cvType: 'pdf',
       bucket, runKey: KEY, sendCascade, resolve: publicDns, fetchImpl: fakeFetch(), log: quiet,
     });
     // Maileroo replaces our Message-ID. Do not reference an ID the employer never received.
@@ -909,7 +911,7 @@ describe('submit mode', () => {
     expect(event.followup.messageId).toBeNull();
     const [[items, options]] = sendCascade.mock.calls as any;
     expect(options).toEqual({ delayMs: 0, forceProvider: ['maileroo', 'resend'] });
-    expect(items[0].payload).toMatchObject({ to: ['hr@ospedale.ch'], replyTo: 'maria.rossi@example.com', from: '"Maria Rossi via Frontaliere Ticino" <valerie@frontaliereticino.ch>' });
+    expect(items[0].payload).toMatchObject({ to: ['hr@ospedale.ch'], replyTo: candidateAlias, from: '"Maria Rossi via Frontaliere Ticino" <valerie@frontaliereticino.ch>' });
     expect(items[0].payload.attachments.map((item: any) => item.filename)).toEqual(['CV_Maria_Rossi.pdf', 'Lettera_di_presentazione_Maria_Rossi.pdf']);
     // Sent in the candidate's name: no rewritten links, no open pixel.
     expect(items[0].payload).toMatchObject({ tracking: false, openTracking: false });
