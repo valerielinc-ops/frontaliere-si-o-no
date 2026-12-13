@@ -1503,7 +1503,39 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:23.109Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:28:33.282Z"
+      "firstSeenAt": "2026-11-17T09:28:33.282Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
+        ],
+        "en": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
+        ],
+        "de": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
+        ],
+        "fr": [
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-yqip8c"
+        ]
+      },
+      "previousSlugs": [
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
+        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-yqip8c"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD"
+        },
+        "en": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD"
+        },
+        "de": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2": "VD"
+        },
+        "fr": {
+          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-yqip8c": "VD"
+        }
+      }
     },
     {
       "id": "hirslanden-1a420df4be4f",
@@ -8713,18 +8745,40 @@
       "firstSeenAt": "2026-06-10T12:19:00.418Z",
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
         ],
         "en": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yqjz7e"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
-      ]
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100",
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
+        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yqjz7e"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        },
+        "en": {
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        },
+        "de": {
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yqjz7e": "ZH"
+        },
+        "fr": {
+          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2": "ZH"
+        }
+      }
     },
     {
       "id": "hirslanden-f13380450b0c",
@@ -11021,86 +11075,6 @@
       },
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-orthopadie-a-80-100-hirslanden-hirslanden"
-      ]
-    },
-    {
-      "id": "hirslanden-ab1d73b188e5",
-      "externalId": "1378749355",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
-      "slugByLocale": {
-        "de": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-yqjz7e",
-        "it": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
-        "en": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100-2"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann mit Berufsbildungsfunktion, gemischte Chirurgie (a) 80-100%",
-      "titleByLocale": {
-        "de": "Dipl. Pflegefachfrau / Pflegefachmann mit Berufsbildungsfunktion, gemischte Chirurgie (a) 80-100%",
-        "it": "Infermiera diplomata / Infermiere diplomato con funzione di formazione professionale, chirurgia mista (a) 80-100%",
-        "en": "Dipl. Nursing professional with vocational training function, mixed surgery (a) 80-100 %",
-        "fr": "Dipl. Professionnels de la santé ayant une fonction de formation professionnelle, chirurgie mixte (a) 80-100 %"
-      },
-      "description": "Arbeitsort: Hirslanden Klinik Hirslanden | Zürich\n\nBesetzung per: 01. September 2026 oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 70683\n\nDu möchtest dein Fachwissen in einem interdisziplinären Umfeld einbringen und gleichzeitig die nächste Generation von Pflegefachpersonen begleiten?\n\nDann bist du bei uns genau richtig. In einem abwechslungsreichen und anspruchsvollen Arbeitsalltag übernimmst du Verantwortung, unterstützt Lernende und Studierende in ihrer Entwicklung und gestaltest aktiv eine professionelle, patientenorientierte Pflege mit. Gemeinsam im Team sorgst du für eine hohe Pflegequalität und ein wertschätzendes Lernumfeld.\n\n## DEINE AUFGABEN\n\n- Beratung in fachspezifischen Pflegesituationen\n- Hohe Selbstständigkeit und Verantwortung in der klinischen Entscheidungsfindung und den einzuleitenden Massnahmen\n- Begleitung von Lernenden und Studierenden der pflegerischen Ausbildungen\n- Durchführung abteilungsinterner Evaluationen sowie fachspezifischen Kurzfortbildungen\n- Übernahme zusätzlicher Tätigkeiten im Auftrag der Leitung\n\nZu deiner Zusatzfunktion als Berufsbildner*in übernimmst du folgende Tätigkeiten:\n\n- Begleitung von Lernenden und Studierenden der pflegerischen Ausbildungen\n- Durchführung abteilungsinterner Evaluationen sowie fachspezifischen Kurzfortbildungen\n- Kompetente Begleitung sowie Unterstützung der HF Studierenden Pflege sowie der Lernenden Fachfrau/-mann Gesundheit fachlich wie auch pädagogisch während ihrer praktischen Ausbildung\n- Professionelle Umsetzung des Bildungsauftrages auf der Abteilung gemäss Ausbildungskonzept\n\n## DEIN PROFIL\n\n- Abgeschlossene Ausbildung als dipl. Pflegefachfrau/-mann oder entsprechende SRK Anerkennung bei ausländischen Diplomen\n- Mindestens zwei Jahre Berufserfahrung im Akutbereich\n- Berufspädagogische Weiterbildung: Berufsbildner/in SVEB 1 oder die Bereitschaft, diese zu absolvieren\n- Gute Deutschkenntnisse (mündlich und schriftlich)\n- Interesse und Motivation Entwicklungs- und Lernprozesse bei Lernenden und Studierenden der Pflegeberufe zu begleiten\n- Offenheit, Kommunikation, Engagement sowie Zuverlässigkeit\n\nNebst einem attraktiven Arbeitsplatz auf der rechten Seite des Zürichsees erwartet dich ein inter- und multiprofessionell arbeitendes eingespieltes Team. Du arbeitest mit einem zeitgemässen Medizinischen Klinik-Informationssystem und kannst umfangreiche Weiterbildungs- sowie Entwicklungsmöglichkeiten von uns erwarten. Für die optimale Work-Life-Balance bieten wir flexible Arbeitsbedingungen, die es Müttern und Vätern gleichermaßen erlauben, Berufstätigkeit und Familienaufgaben miteinander zu verbinden. Wir entlohnen regional marktgerecht und bieten attraktive Sozial- sowie Lohnnebenleistungen. Mitarbeitende, die sich für ihre Arbeit vollständig umziehen müssen, erhalten bei einem 100% Arbeitspensum vier zusätzliche, bezahlte freie Tage. Bei einem reduzierten Arbeitspensum vermindern sich die freien Tage entsprechend. Im Stundenlohn angestellte Mitarbeitende profitieren von einer gleichwertigen finanziellen Abgeltung. Diese und zahlreiche mehr sind Gründe, weshalb die Klinik Hirslanden zu den attraktivsten Arbeitgebern im Schweizer Gesundheitswesen gehört.\n\nFür zusätzliche Informationen stehen dir Ambra Cotta, Leiterin Bettenstation unter T oder Janine Moschetto, Teamleiterin HR Rekrutierungspartner Platz Zürich unter janine.moschetto@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Kontaktaufnahme.\n\nUnsere Benefits | Klinik Hirslanden\n\nBitte beachte, dass wir weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per E-Mail berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.\n\nGemischte Teams arbeiten besser. Wir sind stolz auf die Erfahrungen von über 10’000 Mitarbeitenden aus mehr als 80 Nationen. Ihr Wissen und ihre Erfahrungen sind unsere Stärke. Tagtäglich fördern wir Diversität, Chancengleichheit und gleiche Bezahlung für gleiche Arbeit. So wurden wir auch von der Financial Times im Jahr 2021 als einer der «Leader in Diversity» der Gesundheitsbranche in Europa ausgezeichnet.",
-      "descriptionByLocale": {
-        "de": "Arbeitsort: Hirslanden Klinik Hirslanden | Zürich\n\nBesetzung per: 01. September 2026 oder nach Vereinbarung\n\nAnstellungsart: Unbefristet\n\nReferenznummer: 70683\n\nDu möchtest dein Fachwissen in einem interdisziplinären Umfeld einbringen und gleichzeitig die nächste Generation von Pflegefachpersonen begleiten?\n\nDann bist du bei uns genau richtig. In einem abwechslungsreichen und anspruchsvollen Arbeitsalltag übernimmst du Verantwortung, unterstützt Lernende und Studierende in ihrer Entwicklung und gestaltest aktiv eine professionelle, patientenorientierte Pflege mit. Gemeinsam im Team sorgst du für eine hohe Pflegequalität und ein wertschätzendes Lernumfeld.\n\n## DEINE AUFGABEN\n\n- Beratung in fachspezifischen Pflegesituationen\n- Hohe Selbstständigkeit und Verantwortung in der klinischen Entscheidungsfindung und den einzuleitenden Massnahmen\n- Begleitung von Lernenden und Studierenden der pflegerischen Ausbildungen\n- Durchführung abteilungsinterner Evaluationen sowie fachspezifischen Kurzfortbildungen\n- Übernahme zusätzlicher Tätigkeiten im Auftrag der Leitung\n\nZu deiner Zusatzfunktion als Berufsbildner*in übernimmst du folgende Tätigkeiten:\n\n- Begleitung von Lernenden und Studierenden der pflegerischen Ausbildungen\n- Durchführung abteilungsinterner Evaluationen sowie fachspezifischen Kurzfortbildungen\n- Kompetente Begleitung sowie Unterstützung der HF Studierenden Pflege sowie der Lernenden Fachfrau/-mann Gesundheit fachlich wie auch pädagogisch während ihrer praktischen Ausbildung\n- Professionelle Umsetzung des Bildungsauftrages auf der Abteilung gemäss Ausbildungskonzept\n\n## DEIN PROFIL\n\n- Abgeschlossene Ausbildung als dipl. Pflegefachfrau/-mann oder entsprechende SRK Anerkennung bei ausländischen Diplomen\n- Mindestens zwei Jahre Berufserfahrung im Akutbereich\n- Berufspädagogische Weiterbildung: Berufsbildner/in SVEB 1 oder die Bereitschaft, diese zu absolvieren\n- Gute Deutschkenntnisse (mündlich und schriftlich)\n- Interesse und Motivation Entwicklungs- und Lernprozesse bei Lernenden und Studierenden der Pflegeberufe zu begleiten\n- Offenheit, Kommunikation, Engagement sowie Zuverlässigkeit\n\nNebst einem attraktiven Arbeitsplatz auf der rechten Seite des Zürichsees erwartet dich ein inter- und multiprofessionell arbeitendes eingespieltes Team. Du arbeitest mit einem zeitgemässen Medizinischen Klinik-Informationssystem und kannst umfangreiche Weiterbildungs- sowie Entwicklungsmöglichkeiten von uns erwarten. Für die optimale Work-Life-Balance bieten wir flexible Arbeitsbedingungen, die es Müttern und Vätern gleichermaßen erlauben, Berufstätigkeit und Familienaufgaben miteinander zu verbinden. Wir entlohnen regional marktgerecht und bieten attraktive Sozial- sowie Lohnnebenleistungen. Mitarbeitende, die sich für ihre Arbeit vollständig umziehen müssen, erhalten bei einem 100% Arbeitspensum vier zusätzliche, bezahlte freie Tage. Bei einem reduzierten Arbeitspensum vermindern sich die freien Tage entsprechend. Im Stundenlohn angestellte Mitarbeitende profitieren von einer gleichwertigen finanziellen Abgeltung. Diese und zahlreiche mehr sind Gründe, weshalb die Klinik Hirslanden zu den attraktivsten Arbeitgebern im Schweizer Gesundheitswesen gehört.\n\nFür zusätzliche Informationen stehen dir Ambra Cotta, Leiterin Bettenstation unter T oder Janine Moschetto, Teamleiterin HR Rekrutierungspartner Platz Zürich unter janine.moschetto@hirslanden.ch gerne zur Verfügung. Wir freuen uns auf deine Kontaktaufnahme.\n\nUnsere Benefits | Klinik Hirslanden\n\nBitte beachte, dass wir weder Papierdossiers (werden nicht retourniert) noch Bewerbungen per E-Mail berücksichtigen können. Bitte bewirb dich daher ausschliesslich online über dieses Tool.\n\nGemischte Teams arbeiten besser. Wir sind stolz auf die Erfahrungen von über 10’000 Mitarbeitenden aus mehr als 80 Nationen. Ihr Wissen und ihre Erfahrungen sind unsere Stärke. Tagtäglich fördern wir Diversität, Chancengleichheit und gleiche Bezahlung für gleiche Arbeit. So wurden wir auch von der Financial Times im Jahr 2021 als einer der «Leader in Diversity» der Gesundheitsbranche in Europa ausgezeichnet.",
-        "it": "Posizione: Hirslanden Klinik Hirslanden | Zurich\n\nComposizione: 01. Settembre 2026 o accordo\n\nTipo di lavoro: Permanente\n\nNumero di riferimento: 70683\n\nVuoi contribuire alla tua esperienza in un ambiente interdisciplinare e allo stesso tempo accompagnare la prossima generazione di professionisti della cura?\n\nAllora hai ragione con noi. In una giornata lavorativa varia e impegnativa, ti assumi responsabilità, sosteni gli studenti e gli studenti nel loro sviluppo e forma attivamente una cura professionale, orientata al paziente. Insieme nel team, si garantisce un'alta qualità di cura e un ambiente di apprendimento apprezzabile.\n\n## Le tue domande\n\n- Consulenza in situazioni di cura specialistica\n- Alta indipendenza e responsabilità nel processo decisionale clinico e le misure da avviare\n- Accompagnamento di studenti e studenti della formazione infermieristica\n- Attuazione delle valutazioni dipartimentali e formazione a breve termine\n- Assunzione di attività aggiuntive per conto della gestione\n\nPer la vostra funzione aggiuntiva come formatore professionale, vi occuperete delle seguenti attività:\n\n- Accompagnamento di studenti e studenti della formazione infermieristica\n- Attuazione delle valutazioni dipartimentali e formazione a breve termine\n- Accompagnamento e sostegno degli studenti HF cura così come la salute specialistica di apprendimento professionale e pedagogicamente durante la loro formazione pratica\n- Applicazione professionale della missione educativa nel dipartimento secondo il concetto di formazione\n\n## Il tuo profilo\n\n- Allenamento completato come dipl. Riconoscimento SRK professionale o equivalente in diplomi stranieri\n- Almeno due anni di esperienza professionale nella cura acuta\n- Formazione professionale: formatori professionali in SVEB 1 o volontà di completarli\n- Buona conoscenza del tedesco (verbale e scritto)\n- Interessi e motivazione per accompagnare i processi di sviluppo e apprendimento tra studenti e studenti delle professioni di cura\n- Apertura, comunicazione, impegno e affidabilità\n\nOltre ad un attraente posto di lavoro sul lato destro del Lago di Zurigo, un team inter e multi-professional vi aspetta. Si lavora con un moderno sistema di informazione clinica e può aspettarsi ampie opportunità di formazione e sviluppo da noi. Per l'equilibrio ottimale della vita lavorativa, offriamo condizioni di lavoro flessibili che permettono a madri e padri di combinare le responsabilità del lavoro e della famiglia. Paghiamo a livello regionale in linea con il mercato e offriamo interessanti vantaggi sociali e non salariali. I dipendenti che devono muoversi completamente per il loro lavoro ricevono quattro giorni di riposo aggiuntivi pagati con un carico di lavoro al 100%. Con un carico di lavoro ridotto, i giorni liberi ridurre di conseguenza. I lavoratori dipendenti occupati su base oraria beneficiano di una compensazione finanziaria equivalente. Questi e molti altri sono i motivi per cui Klinik Hirslanden è uno dei datori di lavoro più attraenti nel settore sanitario svizzero.\n\nPer ulteriori informazioni, Ambra Cotta, Head of Bed Station under T o Janine Moschetto, Team Leader HR Recruitment Partner Platz Zürich a janine.moschetto@hirslanden.ch sono a vostra disposizione. Attendiamo con ansia il vostro contatto.\n\nI nostri vantaggi | Klinik Hirslanden\n\nSi prega di notare che non possiamo prendere in considerazione dossier di carta (non restituiti) o applicazioni via e-mail. Pertanto, si prega di applicare esclusivamente online tramite questo strumento.\n\nLe squadre miste funzionano meglio. Siamo orgogliosi dell'esperienza di oltre 10.000 dipendenti provenienti da più di 80 nazioni. La loro conoscenza ed esperienza sono la nostra forza. Ogni giorno promuoviamo la diversità, le pari opportunità e la parità di retribuzione per la parità di lavoro. Nel 2021, il Financial Times ci ha riconosciuto come uno dei “Leaders in Diversity” nel settore sanitario in Europa.",
-        "en": "Location: Hirslanden Klinik Hirslanden | Zurich\n\nComposition by: 01. September 2026 or by agreement\n\nType of employment: Permanent\n\nReference number: 70683\n\nDo you want to contribute your expertise in an interdisciplinary environment and at the same time accompany the next generation of care professionals?\n\nThen you are exactly right with us. In a varied and demanding working day, you take on responsibility, support learners and students in their development and actively shape a professional, patient-oriented care. Together in the team, you ensure a high quality of care and an appreciative learning environment.\n\n## YOUR TASKS\n\n- Advice in specialist care situations\n- High independence and responsibility in clinical decision-making and the measures to be initiated\n- Accompaniment of learners and students of nursing training\n- Implementation of department-internal evaluations and subject-specific short-term training\n- Assumption of additional activities on behalf of the management\n\nFor your additional function as a vocational trainer, you will take on the following activities:\n\n- Accompaniment of learners and students of nursing training\n- Implementation of department-internal evaluations and subject-specific short-term training\n- Competent accompaniment and support of the HF students care as well as the learning specialist health professionally and pedagogically during their practical training\n- Professional implementation of the educational mission in the department according to the training concept\n\n## Your profile\n\n- Completed training as a dipl. Nursing professional or equivalent SRK recognition in foreign diplomas\n- At least two years of professional experience in acute care\n- Professional vocational training: Vocational trainers in SVEB 1 or willingness to complete them\n- Good knowledge of German (verbal and written)\n- Interest and motivation to accompany development and learning processes among learners and students of the nursing professions\n- Openness, communication, commitment and reliability\n\nIn addition to an attractive workplace on the right side of Lake Zurich, an inter- and multi-professional team awaits you. You work with a modern medical clinic information system and can expect extensive training and development opportunities from us. For the optimal work-life balance, we offer flexible working conditions that allow mothers and fathers alike to combine work and family responsibilities. We pay regionally in line with the market and offer attractive social and non-wage benefits. Employees who have to move completely for their work receive four additional paid days off with a 100% workload. With a reduced workload, the days off reduce accordingly. Employees employed on an hourly basis benefit from equivalent financial compensation. These and many more are reasons why Klinik Hirslanden is one of the most attractive employers in the Swiss healthcare sector.\n\nFor additional information, Ambra Cotta, Head of Bed Station under T or Janine Moschetto, Team Leader HR Recruitment Partner Platz Zürich at janine.moschetto@hirslanden.ch are at your disposal. We look forward to your contact.\n\nOur Benefits | Klinik Hirslanden\n\nPlease note that we cannot consider paper dossiers (not returned) or applications by e-mail. Therefore, please apply exclusively online via this tool.\n\nMixed teams work better. We are proud of the experience of more than 10,000 employees from more than 80 nations. Their knowledge and experience are our strength. Every day we promote diversity, equal opportunities and equal pay for equal work. In 2021, the Financial Times recognized us as one of the “Leaders in Diversity” in the healthcare industry in Europe.",
-        "fr": "Lieu: Hirslanden Klinik Hirslanden\n\nComposition par: 01. Septembre 2026 ou par accord\n\nType d'emploi: Permanent\n\nNuméro de référence: 70683\n\nVoulez-vous apporter votre expertise dans un environnement interdisciplinaire et accompagner en même temps la prochaine génération de professionnels de soins?\n\nAlors tu as raison avec nous. Lors d'une journée de travail variée et exigeante, vous assumez la responsabilité, aidez les apprenants et les étudiants dans leur développement et façonnez activement un soin professionnel axé sur le patient. Ensemble au sein de l'équipe, vous assurez une haute qualité des soins et un environnement d'apprentissage apprécié.\n\n## Vos tâches\n\n- Conseils dans des situations de soins spécialisés\n- Haute indépendance et responsabilité dans la prise de décisions cliniques et les mesures à prendre\n- Accompagnement des apprenants et des étudiants en formation infirmière\n- Mise en oeuvre d'évaluations départementales internes et de formation à court terme spécifique\n- Hypothèse d'activités supplémentaires pour le compte de la direction\n\nPour votre fonction complémentaire de formateur professionnel, vous exercerez les activités suivantes:\n\n- Accompagnement des apprenants et des étudiants en formation infirmière\n- Mise en oeuvre d'évaluations départementales internes et de formation à court terme spécifique\n- L'accompagnement et le soutien compétents des étudiants HF ainsi que le spécialiste de l'apprentissage de la santé professionnellement et pédagogiquement pendant leur formation pratique\n- Mise en œuvre professionnelle de la mission éducative dans le département selon le concept de formation\n\n## Votre profil\n\n- Compléter la formation comme dipl. Professionnel infirmier ou équivalent reconnaissance SRK dans les diplômes étrangers\n- Au moins deux ans d'expérience professionnelle en soins actifs\n- Formation professionnelle: formateurs professionnels en SVEB 1 ou volonté de les compléter\n- Bonne connaissance de l'allemand (verbal et écrit)\n- Intérêt et motivation à accompagner les processus de développement et d'apprentissage parmi les apprenants et les étudiants des professions infirmières\n- Ouverture, communication, engagement et fiabilité\n\nEn plus d'un lieu de travail attrayant du côté droit du lac de Zurich, une équipe inter et multiprofessionnelle vous attend. Vous travaillez avec un système d'information moderne sur les cliniques médicales et vous pouvez vous attendre à de nombreuses possibilités de formation et de perfectionnement de notre part. Pour un équilibre optimal entre le travail et la vie personnelle, nous offrons des conditions de travail flexibles qui permettent aux mères et aux pères de combiner les responsabilités professionnelles et familiales. Nous payons régionalement en accord avec le marché et offrons des prestations sociales et non salariales attrayantes. Les employés qui doivent déménager complètement pour leur travail reçoivent quatre jours de congé payés supplémentaires avec une charge de travail de 100 %. Avec une charge de travail réduite, les jours de congé diminuent en conséquence. Les employés employés à l'heure bénéficient d'une rémunération financière équivalente. Ce sont là des raisons pour lesquelles Klinik Hirslanden est l'un des employeurs les plus attrayants du secteur suisse de la santé.\n\nPour plus d'informations, Ambra Cotta, Chef de Bed Station sous T ou Janine Moschetto, Chef d'équipe Recrutement RH Partenaire Platz Zürich à janine.moschetto@hirslanden.ch sont à votre disposition. Nous attendons avec impatience votre contact.\n\nNos avantages\n\nVeuillez noter que nous ne pouvons pas considérer les dossiers papier (non retournés) ou les demandes par courriel. Par conséquent, veuillez appliquer exclusivement en ligne via cet outil.\n\nLes équipes mixtes travaillent mieux. Nous sommes fiers de l'expérience de plus de 10 000 employés de plus de 80 pays. Leurs connaissances et leur expérience sont notre force. Chaque jour, nous favorisons la diversité, l'égalité des chances et l'égalité de rémunération pour un travail égal. En 2021, le Financial Times nous a reconnus comme l'un des leaders de la diversité en Europe."
-      },
-      "location": "Hirslanden Klinik Hirslanden",
-      "canton": "ZH",
-      "addressLocality": "Hirslanden Klinik Hirslanden",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8032",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T00:00:00Z",
-      "postedDate": "2026-11-27T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Klinik-Hirslanden-Dipl_-Pflegefachfrau-Pflegefachmann-mit-Berufsbildungsfunktion%2C-gemischte-Chirurgie-%28a%29-80-100-Z%C3%BCri-8032/1378749355/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1378749355/?locale=de_DE",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:27:33.125Z",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Hirslanden Klinik Hirslanden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:27:33.125Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T12:19:00.418Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-mit-berufsbildungsfunktion-gemischte-chirurgie-a-80-100"
       ]
     },
     {
@@ -24329,86 +24303,6 @@
       },
       "previousSlugs": [
         "1er-ere-infirmier-ere-aux-imc-a-100-hirslanden-hirslanden-clinique-cecil"
-      ]
-    },
-    {
-      "id": "hirslanden-af552b4ea58a",
-      "externalId": "1378747355",
-      "slug": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
-      "slugByLocale": {
-        "fr": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-yqip8c",
-        "it": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
-        "en": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2",
-        "de": "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf-2"
-      },
-      "company": "Hirslanden Klinik",
-      "companyKey": "hirslanden",
-      "companyDomain": "hirslanden.ch",
-      "title": "ATSSO à 100%",
-      "titleByLocale": {
-        "fr": "ATSSO à 100%",
-        "it": "100% ATSSO",
-        "en": "100% ATSSO",
-        "de": "100% ATSSO"
-      },
-      "description": "​Lieu du travail: Hirslanden Clinique Bois-Cerf | Lausanne Occupation par: Dès le 1er février 2027Type d'emploi: À durée indéterminée\n\nNuméro de référence: 75780\n\nLe groupe Hirslanden est le plus important réseau médical de Suisse. Nous offrons à tous les individus, quelle que soit leur situation, une prise en charge médicale individuelle de haut niveau pour améliorer leur qualité de vie - de la naissance à la vieillesse et de la prévention à la guérison. Dans le cadre de notre stratégie d’entreprise « Together We Care », notre objectif ultime est d’améliorer la qualité de vie des personnes qui nous font confiance.\n\n## TÂCHES PRINCIPALES\n\nPour notre bloc ophtalmologie, vous serez amené aux tâches suivantes :\n\n- Assister les infirmiers·ères de bloc opératoire et les TSO, les chirurgien·ne·s ainsi que les médecins anesthésistes\n- Installer les patients de manière adéquate et en toute sécurité\n- Vérifier le bon fonctionnement des appareils médicaux-techniques\n- Effectuer les commandes de matériel\n- Assurer le nettoyage des salles et des équipements\n\n## VOTRE PROFIL\n\n- Aide de bloc opératoire confirmé·e ou aide-infirmier·ère motivé·e à développer de nouvelles compétences\n- Formation suisse ATSSO un atout\n- Personnalité dynamique, sachant faire preuve de flexibilité\n- Forte motivation, sens aigu des responsabilités et capacité à travailler en collaboration avec une équipe pluridisciplinaire dans un service à la pointe de la technologie\n\n## NOUS VOUS OFFRONS\n\nEn plus d'un poste de travail attrayant au cœur de Lausanne, vous intégrerez une équipe dynamique qui se réjouit de vous accueillir au sein d’une structure à taille humaine.\n\nVous bénéficierez de conditions d’emploi attractives avec, notamment, des opportunités de formation continue et d’évolution tout au long de votre parcours professionnel chez nous, ainsi que des prestations sociales et autres avantages intéressants.\n\nPour un équilibre optimal entre vie professionnelle et vie privée, nous proposons à nos collaborateurs différents modèles contractuels, incluant le temps partiel et le contrat FLEXible. Il y a également la possibilité de bénéficier jusqu'à 7 semaines de vacances grâce à notre offre \"Congé-Plus\".\n\nEn outre, tou·te·s les collaborateur·rice·s travaillant en uniforme bénéficient de 4 jours de congé supplémentaires annuels au prorata du temps de présence.\n\nRetrouvez toutes les conditions d'embauche et avantages collaborateur·rice·s en cliquant Avantages collaborateurs à la Clinique Bois-Cerf | Hirslanden Clinique Bois-Cerf\n\n## VOTRE CANDIDATURE\n\nLe département des Ressources Humaines se réjouit de recevoir votre candidature complète (lettre de motivation, curriculum vitae, copies de vos diplômes et certificats).\n\nVeuillez noter que pour des raisons de protection des données, nous ne pouvons pas prendre en considération les dossiers papier (qui ne seront pas renvoyés) ou les candidatures par courrier électronique. Par conséquent, veuillez faire votre demande exclusivement en ligne via cet outil.",
-      "descriptionByLocale": {
-        "fr": "​Lieu du travail: Hirslanden Clinique Bois-Cerf | Lausanne Occupation par: Dès le 1er février 2027Type d'emploi: À durée indéterminée\n\nNuméro de référence: 75780\n\nLe groupe Hirslanden est le plus important réseau médical de Suisse. Nous offrons à tous les individus, quelle que soit leur situation, une prise en charge médicale individuelle de haut niveau pour améliorer leur qualité de vie - de la naissance à la vieillesse et de la prévention à la guérison. Dans le cadre de notre stratégie d’entreprise « Together We Care », notre objectif ultime est d’améliorer la qualité de vie des personnes qui nous font confiance.\n\n## TÂCHES PRINCIPALES\n\nPour notre bloc ophtalmologie, vous serez amené aux tâches suivantes :\n\n- Assister les infirmiers·ères de bloc opératoire et les TSO, les chirurgien·ne·s ainsi que les médecins anesthésistes\n- Installer les patients de manière adéquate et en toute sécurité\n- Vérifier le bon fonctionnement des appareils médicaux-techniques\n- Effectuer les commandes de matériel\n- Assurer le nettoyage des salles et des équipements\n\n## VOTRE PROFIL\n\n- Aide de bloc opératoire confirmé·e ou aide-infirmier·ère motivé·e à développer de nouvelles compétences\n- Formation suisse ATSSO un atout\n- Personnalité dynamique, sachant faire preuve de flexibilité\n- Forte motivation, sens aigu des responsabilités et capacité à travailler en collaboration avec une équipe pluridisciplinaire dans un service à la pointe de la technologie\n\n## NOUS VOUS OFFRONS\n\nEn plus d'un poste de travail attrayant au cœur de Lausanne, vous intégrerez une équipe dynamique qui se réjouit de vous accueillir au sein d’une structure à taille humaine.\n\nVous bénéficierez de conditions d’emploi attractives avec, notamment, des opportunités de formation continue et d’évolution tout au long de votre parcours professionnel chez nous, ainsi que des prestations sociales et autres avantages intéressants.\n\nPour un équilibre optimal entre vie professionnelle et vie privée, nous proposons à nos collaborateurs différents modèles contractuels, incluant le temps partiel et le contrat FLEXible. Il y a également la possibilité de bénéficier jusqu'à 7 semaines de vacances grâce à notre offre \"Congé-Plus\".\n\nEn outre, tou·te·s les collaborateur·rice·s travaillant en uniforme bénéficient de 4 jours de congé supplémentaires annuels au prorata du temps de présence.\n\nRetrouvez toutes les conditions d'embauche et avantages collaborateur·rice·s en cliquant Avantages collaborateurs à la Clinique Bois-Cerf | Hirslanden Clinique Bois-Cerf\n\n## VOTRE CANDIDATURE\n\nLe département des Ressources Humaines se réjouit de recevoir votre candidature complète (lettre de motivation, curriculum vitae, copies de vos diplômes et certificats).\n\nVeuillez noter que pour des raisons de protection des données, nous ne pouvons pas prendre en considération les dossiers papier (qui ne seront pas renvoyés) ou les candidatures par courrier électronique. Par conséquent, veuillez faire votre demande exclusivement en ligne via cet outil.",
-        "it": "Luogo di lavoro: Hirslanden Clinique Bois-Cerf Permanent\n\nNumero di riferimento: 75780\n\nIl Gruppo Hirslanden è la più grande rete medica della Svizzera. Offriamo a tutti gli individui, indipendentemente dalla loro situazione, assistenza medica individuale di alto livello per migliorare la loro qualità di vita - dalla nascita alla vecchiaia e dalla prevenzione alla cura. Come parte della nostra strategia aziendale Insieme Ci prendiamo cura, il nostro obiettivo ultimo è quello di migliorare la qualità della vita delle persone che si fidano di noi.\n\n## TASK PRINCIPALI\n\nPer il nostro blocco di oftalmologia, sarete condotti ai seguenti compiti:\n\n- Assiste infermieri e OST, chirurghi e anestetisti\n- Installare in modo adeguato e sicuro i pazienti\n- Controllare il corretto funzionamento dei dispositivi medici-tecnici\n- Eseguire i comandi hardware\n- Camere di pulizia e attrezzature\n\n## Il tuo progetto\n\n- Aiuti operativi confermati o aiuti alla cura motivati per sviluppare nuove competenze\n- Formazione svizzera ATSSO un bene\n- Personalità dinamica, flessibile\n- Forte motivazione, forte senso di responsabilità e capacità di lavorare in collaborazione con un team multidisciplinare in un servizio all'avanguardia\n\n## Noi ti\n\nOltre ad una interessante postazione di lavoro nel cuore di Losanna, si integra un team dinamico che non vede l'ora di accogliervi in una struttura di dimensioni umane.\n\nPotrai beneficiare di condizioni di lavoro interessanti con, tra l'altro, opportunità di formazione continua e sviluppo durante tutta la tua carriera con noi, così come i benefici sociali e altri benefici interessanti.\n\nPer un equilibrio ottimale tra lavoro e vita privata, offriamo ai nostri dipendenti vari modelli contrattuali, tra cui contratti part-time e FLEXible. C'è anche la possibilità di godere fino a 7 settimane di vacanza grazie alla nostra offerta \"Congé-Plus\".\n\nInoltre, i dipendenti che lavorano in uniforme sono concessi 4 giorni di ferie annue supplementari in proporzione al tempo di partecipazione.\n\nVedi tutte le condizioni di lavoro e i benefici dei dipendenti facendo clic su Vantaggi presso il Clinique Bois-Cerf\n\n## LA TUA CANDIDA\n\nIl Dipartimento delle Risorse Umane è lieto di ricevere la vostra applicazione completa (lettera di motivazione, curriculum vitae, copie dei vostri diplomi e certificati).\n\nSi prega di notare che per motivi di protezione dei dati, non possiamo prendere in considerazione i file di carta (che non verranno restituiti) o le applicazioni via e-mail. Pertanto, si prega di fare la vostra richiesta esclusivamente online tramite questo strumento.",
-        "en": "Place of work: Hirslanden Clinique Bois-Cerf Permanent\n\nReference Number: 75780\n\nThe Hirslanden Group is Switzerland's largest medical network. We offer all individuals, regardless of their situation, high-level individual medical care to improve their quality of life - from birth to old age and from prevention to cure. As part of our corporate strategy Together We Care, our ultimate goal is to improve the quality of life of people who trust us.\n\n## MAIN TASKS\n\nFor our ophthalmology block, you will be led to the following tasks:\n\n- Assists surgical nurses and OSTs, surgeons and anaesthetists\n- Adequately and safely install patients\n- Check the proper functioning of medical-technical devices\n- Perform hardware commands\n- Cleaning rooms and equipment\n\n## YOUR PROFILE\n\n- Confirmed operating aid or motivated nursing aid to develop new skills\n- Swiss training ATSSO an asset\n- Dynamic personality, flexible\n- Strong motivation, strong sense of responsibility and ability to work collaboratively with a multidisciplinary team in a state-of-the-art service\n\n## WE OFFER YOU\n\nIn addition to an attractive workstation in the heart of Lausanne, you will integrate a dynamic team that looks forward to welcoming you into a human-sized structure.\n\nYou will benefit from attractive conditions of employment with, among other things, opportunities for continuing training and development throughout your career with us, as well as social benefits and other interesting benefits.\n\nFor an optimal balance between work and private life, we offer our employees various contractual models, including part-time and FLEXible contracts. There is also the possibility to enjoy up to 7 weeks of holiday thanks to our offer \"Congé-Plus\".\n\nIn addition, employees working in uniform shall be granted 4 days of additional annual leave in proportion to the attendance time.\n\nSee all the conditions of employment and employee benefits by clicking Benefits at the Clinique Bois-Cerf\n\n## YOUR CANDIDATURE\n\nThe Human Resources Department is pleased to receive your complete application (motivation letter, curriculum vitae, copies of your diplomas and certificates).\n\nPlease note that for data protection reasons, we cannot take into account paper files (which will not be returned) or applications by e-mail. Therefore, please make your request exclusively online via this tool.",
-        "de": "Arbeitsort: Hirslanden Clinique Bois-Cerf Permanent\n\nBezugsnummer: 75780\n\nDie Hirslanden Gruppe ist das grösste medizinische Netzwerk der Schweiz. Wir bieten allen Menschen, unabhängig von ihrer Situation, individuelle medizinische Versorgung auf hohem Niveau, um ihre Lebensqualität zu verbessern - von der Geburt bis zum Alter und von der Prävention bis zur Heilung. Im Rahmen unserer Unternehmensstrategie Together We Care ist es unser oberstes Ziel, die Lebensqualität von Menschen zu verbessern, die uns vertrauen.\n\n## WICHTIGSTE AUFGABEN\n\nFür unseren Ophthalmologieblock werden Sie zu folgenden Aufgaben geführt:\n\n- Assistiert chirurgische Krankenschwestern und OSTs, Chirurgen und Anästhesisten\n- Angemessene und sichere Installation von Patienten\n- Überprüfung des ordnungsgemäßen Funktionierens medizintechnischer Geräte\n- Führen Sie Hardware-Befehle aus\n- Reinigungsräume und -geräte\n\n## IHR PROFIL\n\n- Bestätigte Betriebsbeihilfen oder motivierte Pflegebeihilfen zur Entwicklung neuer Fertigkeiten\n- Schweizer Ausbildung ATSSO ein Asset\n- Dynamische Persönlichkeit, flexibel\n- Starke Motivation, starkes Verantwortungsbewusstsein und die Fähigkeit, mit einem multidisziplinären Team in einem hochmodernen Service zusammenzuarbeiten\n\n## Wir bieten euch an\n\nNeben einem attraktiven Arbeitsplatz im Herzen von Lausanne integrieren Sie ein dynamisches Team, das sich darauf freut, Sie in einer menschengroßen Struktur willkommen zu heißen.\n\nSie profitieren von attraktiven Beschäftigungsbedingungen mit unter anderem Weiterbildungs- und Entwicklungsmöglichkeiten während Ihrer gesamten Karriere bei uns sowie Sozialleistungen und anderen interessanten Leistungen.\n\nFür eine optimale Vereinbarkeit von Beruf und Privatleben bieten wir unseren Mitarbeitern verschiedene Vertragsmodelle an, darunter Teilzeit- und Flexible Verträge. Es besteht auch die Möglichkeit, bis zu 7 Wochen Urlaub dank unseres Angebots \"Congé-Plus\" zu genießen.\n\nDarüber hinaus wird den in Uniform arbeitenden Arbeitnehmern im Verhältnis zur Anwesenheitszeit ein zusätzlicher Jahresurlaub von vier Tagen gewährt.\n\nSehen Sie sich alle Beschäftigungsbedingungen und Arbeitnehmerleistungen an, indem Sie auf Leistungen in der Clinique Bois-Cerf klicken\n\n## IHR KANDIDAT\n\nDie Personalabteilung freut sich über Ihre vollständige Bewerbung (Motivationsschreiben, Lebenslauf, Kopien Ihrer Diplome und Zertifikate).\n\nBitte beachten Sie, dass wir aus datenschutzrechtlichen Gründen keine Papierakten (die nicht zurückgegeben werden) oder Anträge per E-Mail berücksichtigen können. Bitte stellen Sie Ihre Anfrage daher ausschließlich online über dieses Tool."
-      },
-      "location": "Hirslanden Clinique Bois-Cerf",
-      "canton": "VD",
-      "addressLocality": "Hirslanden Clinique Bois-Cerf",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1006",
-      "category": "Sanità / Ospedali",
-      "sector": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T00:00:00Z",
-      "postedDate": "2026-11-27T00:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.hirslanden.ch/Hirslanden/job/Hirslanden-Clinique-Bois-Cerf-ATSSO-%C3%A0-100-Laus-1006/1378747355/",
-      "applyUrl": "https://jobs.hirslanden.ch/talentcommunity/apply/1378747355/?locale=fr_FR",
-      "source": "Hirslanden Klinik Dedicated Parser (SuccessFactors j2w)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:24:41.256Z",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Hirslanden Clinique Bois-Cerf",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:24:41.256Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:28:33.282Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
-        ]
-      },
-      "previousSlugs": [
-        "atsso-a-100-hirslanden-hirslanden-clinique-bois-cerf"
       ]
     },
     {

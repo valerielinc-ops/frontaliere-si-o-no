@@ -113770,7 +113770,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T21:56:08.194Z"
+      "firstSeenAt": "2026-10-20T21:56:08.194Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23": "AG",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423": "AG",
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch": "AG"
+        },
+        "en": {
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden": "AG"
+        },
+        "de": {
+          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden": "AG"
+        },
+        "fr": {
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden": "AG"
+        }
+      }
     },
     {
       "id": "sta-ae6b3d3fdc81",
@@ -161872,107 +161892,6 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:11:46.954Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
-    },
-    {
-      "id": "sta-c2147af5a30e",
-      "slug": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-        "en": "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau",
-        "de": "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
-        "fr": "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
-      },
-      "company": "STA Personal AG",
-      "companyKey": "sta",
-      "companyDomain": "sta.jobs",
-      "title": "Elektroinstallateur/in für Neu- und Umbauten",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a/in per Neu- e Umbauten",
-        "en": "Electrical installer for new constructions and conversions",
-        "de": "Elektroinstallateur/in für Neu- und Umbauten",
-        "fr": "Installateur-électricien-ne pour les nouvelles constructions et les transformations"
-      },
-      "description": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-      "descriptionByLocale": {
-        "it": "Con il nostro cliente, è possibile effettuare una vasta gamma di lavori elettrici in modo indipendente e utilizzare il vostro know-how tecnico. L'azienda offre attrezzature di lavoro moderne e un ambiente piacevole con opportunità di sviluppo. Per il nostro cliente stiamo cercando un\nAttività\n- Esecuzione di impianti elettrici per edifici nuovi e rinnovati\n- Installare e commissionare sistemi forti e a bassa corrente\n- Localizzare le interruzioni e riprendere i lavori di riparazione e manutenzione\n- Organizzare il lavoro in modo indipendente e documentarlo\nRequisiti\n- Installatore elettrico/addestramentoEFZ completato\n- Buona conoscenza tecnica e comprensione\n- Metodo di lavoro indipendente, affidabile e di qualità\n- Lavoro di squadra e contatto con i clienti amichevole\nOfferta\n- Progetti elettrici variabili e versatili\n- Apparecchiature di lavoro moderne e infrastrutture contemporanee\n- Prospettive a lungo termine con ulteriori opportunità di istruzione",
-        "en": "With our client, you can carry out a wide range of electrical work independently and use your technical know-how. The company offers modern work equipment and a pleasant environment with development opportunities. For our client we are looking for a\nActivities\n- Execution of electrical installations for new and renovated buildings\n- Install and commission strong and low-current systems\n- Localize disruptions and take over repair and maintenance work\n- Organize work independently and document it cleanly\nRequirements\n- Electrical installer/EFZ training completed\n- Good technical knowledge and understanding\n- Independent, reliable and quality-conscious working method\n- Teamwork and friendly customer contact\nOffer\n- Varied and versatile electrical projects\n- Modern work equipment and contemporary infrastructure\n- Long-term perspective with further education opportunities",
-        "de": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-        "fr": "Avec notre client, vous pouvez effectuer un large éventail de travaux électriques indépendamment et utiliser votre savoir-faire technique. L'entreprise offre des équipements de travail modernes et un environnement agréable avec des possibilités de développement. Pour notre client, nous cherchons\nActivités\n- Exécution d'installations électriques pour bâtiments neufs et rénovés\n- Installer et commander des systèmes forts et à faible courant\n- Localiser les perturbations et reprendre les travaux de réparation et d'entretien\n- Organiser le travail de façon indépendante et le documenter clairement\nExigences\n- Formation d'installateur électrique/EFZ terminée\n- Bonnes connaissances et compréhension techniques\n- Méthode de travail indépendante, fiable et soucieuse de la qualité\n- Travail d'équipe et contact client amical\nOffre\n- Projets électriques variés et polyvalents\n- Équipement de travail moderne et infrastructure contemporaine\n- Perspectives à long terme et possibilités d'éducation"
-      },
-      "location": "Baden, Aargau",
-      "canton": "AG",
-      "url": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "source": "STA Personal AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:11:46.949Z",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20T00:00:00+02:00",
-      "postedDate": "2026-10-20T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-        "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-        "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-        "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
-        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-        ],
-        "en": [
-          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden"
-        ],
-        "de": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden"
-        ],
-        "fr": [
-          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden"
-        ]
-      },
-      "firstSeenAt": "2026-10-20T21:56:08.194Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5400",
-      "streetAddress": "Baden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T22:11:46.949Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T22:15:03.132Z"

@@ -1222,12 +1222,20 @@
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich",
-          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich"
+          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich",
+          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich-6c6da4fbf0"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich"
         ]
       },
       "previousSlugs": [
         "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich",
-        "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich"
+        "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich",
+        "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich-6c6da4fbf0"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -1246,7 +1254,20 @@
       "validThrough": "2027-03-08T21:25:43.345Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-09T21:17:18.659Z",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich-6c6da4fbf0": "ZH",
+          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich": "ZH",
+          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich": "ZH"
+        },
+        "en": {
+          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich": "ZH"
+        },
+        "fr": {
+          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich": "ZH"
+        }
+      }
     },
     {
       "id": "epi-stiftung-7f30e06ad45a",
@@ -1632,12 +1653,22 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich",
-          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich"
+          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich",
+          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich-5628b7dbb3",
+          "mitarbeiterin-collaboratore-trice-reinigung-allrounder-schweizerische-epilepsie-stiftung-epi-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich"
         ]
       },
       "previousSlugs": [
         "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich",
-        "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich"
+        "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich",
+        "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich-5628b7dbb3",
+        "mitarbeiterin-collaboratore-trice-reinigung-allrounder-schweizerische-epilepsie-stiftung-epi-zurich"
       ],
       "salaryMin": 73000,
       "salaryMax": 91500,
@@ -1655,185 +1686,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:43.278Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:01:25.188Z"
-    },
-    {
-      "id": "epi-stiftung-04ac67a5e621",
-      "slug": "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich-6c6da4fbf0",
-      "slugByLocale": {
-        "it": "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich-6c6da4fbf0",
-        "en": "professional-health-efz-schweizerische-epilepsie-stiftung-epi-zurich",
-        "de": "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich",
-        "fr": "sante-professionnelle-efz-schweizerische-epilepsie-stiftung-epi-zurich"
-      },
-      "company": "Schweizerische Epilepsie-Stiftung (EPI)",
-      "companyKey": "epi-stiftung",
-      "companyDomain": "epi.ch",
-      "title": "Fachfrau / Fachmann Gesundheit EFZ",
-      "titleByLocale": {
-        "it": "Specialista sanitaria EFZ 2009",
-        "en": "Professional Health EFZ",
-        "de": "Fachfrau / Fachmann Gesundheit EFZ",
-        "fr": "Santé professionnelle EFZ"
-      },
-      "description": "## Der vielfältige Tag\n• Zusammen mit ihren Kolleginnen und Kollegen begleiten und betreuen sie Erwachsene mit kognitiven und psychischen Beeinträchtigungen sowie Mehrfachbehinderungen mit teilweise herausfordernde Verhaltensweisen und Epilepsie in ihrem Alltag\n• Sie nehmen die Wünsche und Ressourcen der Bewohnerinnen und Bewohner wahr und gestalten gemeinsam mit ihnen ihre Tages- und Freizeitstruktur. Dabei setzen sie ihre medizinischen Fachkenntnisse gezielt ein\n• Sie übernehmen die Mitverantwortung für die Planung und Umsetzung des agogischen, pflegerischen und medizinischen Betreuungsprozesses\n• Sie sind zuständig für die reibungslose Abteilungsorganisation und haben den Überblick über die administrativen und hauswirtschaftlichen Arbeiten\n• Sie unterstützen lernende Fachfrauen und Fachmänner Betreuung und Gesundheit bei der Entwicklung ihrer Kompetenzen\n\n## Ihre vielfältigen Talente\n• Sie sind Fachfrau/Fachmann Gesundheit EFZ und haben Erfahrung in der Arbeit mit Menschen mit Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n• Sie sind motiviert, sich auf ihr Gegenüber einzulassen\n• Sie verfügen über eine lösungsorientierte Arbeitsorganisation und hohe Eigenverantwortung\n• Mit ihrer kreativen und transparenten kommunikativen Art gestalten den Alltag proaktiv\n• Sie begeistern sich dafür, zusammen mit den Bewohnerinnen und Bewohnern ein schönes Zuhause zu schaffen das ihren Bedürfnissen entspricht\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen und ein sehr gutes internes Bildungsangebot und Förderung von externen Weiterbildungen\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Vielseitige berufliche Perspektiven und Unterstützung in der Laufbahnplanung durch die Berufsbildungsverantwortlichen\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n• Personalwohnungen, und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für das EPI WohnWerk suchen wir per sofort oder nach Vereinbarung eine/einen\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
-      "descriptionByLocale": {
-        "it": "## Il Giorno Multifaccettato\n• Insieme ai loro colleghi, accompagnano e si preoccupano per gli adulti con disturbi cognitivi e psicologici, così come per le disabilità multiple con comportamenti e epilessia a volte impegnativi nella loro vita quotidiana.\n• Essi percepiscono i desideri e le risorse dei residenti e modellano la loro struttura quotidiana e ricreativa insieme a loro. Usano le loro competenze mediche in particolare\n• Si assume la responsabilità di pianificare e implementare il processo agogico, di cura e di assistenza medica\n• Sei responsabile dell'organizzazione dipartimentale liscia e hai una panoramica del lavoro amministrativo e domestico\n• Sostengono la cura e la salute dei professionisti dell'apprendimento nello sviluppo delle loro competenze\n\n## I loro diversi talenti\n• Sei uno specialista in salute EFZ e hai esperienza di lavoro con le persone con disabilità o sei interessato a familiarizzare con questo campo di attività\n• Essi sono motivati a impegnarsi con la loro controparte\n• Hai un'organizzazione di lavoro orientata alla soluzione e un alto livello di responsabilità personale\n• Con il loro modo comunicativo creativo e trasparente di modellare la vita quotidiana proattivamente\n• Sono entusiasti di creare insieme con i residenti una bella casa che soddisfa le loro esigenze\n• Obiettivo di un'ulteriore formazione su temi agogici e infermieri e una buona offerta di istruzione interna e promozione di un'ulteriore formazione esterna\n• Sostegno tematico di esperti interni\n• 5 settimane di vacanza, dal 50. Età 6 settimane\n• Varie prospettive di carriera e sostegno nella pianificazione della carriera da parte dei responsabili della formazione professionale\n• Fondo pensionistico privato con una quota di datore di lavoro superiore alla media del 60%\n• Appartamenti per il personale, e perks nel ristorante EPI Park, farmacia e mezza tassa o abbonamento generale\n\n## Per l'EPI WohnWerk stiamo cercando un\nDiverse relazioni\nRapporti a lungo termine diversi come il nostro lavoro stesso\nOrganizzata e autodeterminata\nEssere ben organizzato significa anche essere in grado di organizzare la vostra giornata di lavoro da soli\nProfessionisti per professionisti\nGuardiamo oltre la scatola - interprofessionalità che arricchisce\nDalla teoria alla pratica e al ritorno\nCon noi, la conoscenza scorre in tutte le direzioni, e tutti ne beneficiano\nPiù di una bella\nUn bel posto di lavoro - anche grazie alle migliori condizioni di lavoro\nIl Giorno Multifaccettato\nI loro diversi talenti\nLa nostra offerta diversificata\n\n## EPI Wohnwerk\nA volte piuttosto impegnativo, ma mai noioso: A EPI WohnWerk, nessun giorno è come l'altro. Perché le persone che accompagniamo ciascuno e tutti hanno la loro storia di vita unica. Grazie alla collaborazione nel team interprofessionale, siamo ben posizionati per la nostra giornata lavorativa. Vuoi far parte di questa squadra?\nMolto variegato:\nClicca qui e scopri di più\nlavori.epi-wohnwerk.ch",
-        "en": "## The Multifaceted Day\n• Together with their colleagues, they accompany and care for adults with cognitive and psychological impairments as well as multiple disabilities with sometimes challenging behaviors and epilepsy in their everyday lives.\n• They perceive the wishes and resources of the residents and shape their daily and leisure structure together with them. They use their medical expertise specifically\n• You take responsibility for planning and implementing the agogic, nursing and medical care process\n• You are responsible for the smooth departmental organization and have an overview of administrative and domestic work\n• They support learning professionals care and health in the development of their skills\n\n## Their diverse talents\n• You are a specialist in health EFZ and have experience working with people with disabilities or are interested in familiarizing yourself with this field of activity\n• They are motivated to engage with their counterpart\n• You have a solution-oriented work organization and a high level of personal responsibility\n• With their creative and transparent communicative way of shaping everyday life proactively\n• They are enthusiastic about creating together with the residents a beautiful home that meets their needs\n• Targeted further education on agogic and nursing topics and a very good internal education offer and promotion of external further education\n• Thematic support by internal experts\n• 5 weeks of vacation, from the 50th. Age 6 weeks\n• Varied career perspectives and support in career planning by those responsible for vocational training\n• Own pension fund with an above-average employer share of 60%\n• Staff apartments, and perks in the EPI Park restaurant, pharmacy and half-tax or general subscription\n\n## For the EPI WohnWerk we are looking for an\nDiverse relationships\nLong-term relationships as diverse as our work itself\nOrganized and self-determined\nBeing well organized also means being able to organize your working day yourself\nProfessionals for professionals\nWe look beyond the box - interprofessionality that enriches\nFrom theory to practice and back\nWith us, knowledge flows in all directions, and everyone benefits from it\nMore than just beautiful\nA beautiful place to work - also thanks to the best working conditions\nThe Multifaceted Day\nTheir diverse talents\nOur diverse offer\n\n## EPI Wohnwerk\nSometimes quite challenging, but never boring: At EPI WohnWerk, no day is like the other. Because the people we accompany each and everyone have their unique life story. Thanks to the cooperation in the interprofessional team, we are well positioned for our working day. Do you want to be part of this team?\nVery diverse:\nClick here and find out more\njobs.epi-wohnwerk.ch",
-        "de": "## Der vielfältige Tag\n• Zusammen mit ihren Kolleginnen und Kollegen begleiten und betreuen sie Erwachsene mit kognitiven und psychischen Beeinträchtigungen sowie Mehrfachbehinderungen mit teilweise herausfordernde Verhaltensweisen und Epilepsie in ihrem Alltag\n• Sie nehmen die Wünsche und Ressourcen der Bewohnerinnen und Bewohner wahr und gestalten gemeinsam mit ihnen ihre Tages- und Freizeitstruktur. Dabei setzen sie ihre medizinischen Fachkenntnisse gezielt ein\n• Sie übernehmen die Mitverantwortung für die Planung und Umsetzung des agogischen, pflegerischen und medizinischen Betreuungsprozesses\n• Sie sind zuständig für die reibungslose Abteilungsorganisation und haben den Überblick über die administrativen und hauswirtschaftlichen Arbeiten\n• Sie unterstützen lernende Fachfrauen und Fachmänner Betreuung und Gesundheit bei der Entwicklung ihrer Kompetenzen\n\n## Ihre vielfältigen Talente\n• Sie sind Fachfrau/Fachmann Gesundheit EFZ und haben Erfahrung in der Arbeit mit Menschen mit Beeinträchtigungen oder sind interessiert, sich in dieses Tätigkeitsfeld einzuarbeiten\n• Sie sind motiviert, sich auf ihr Gegenüber einzulassen\n• Sie verfügen über eine lösungsorientierte Arbeitsorganisation und hohe Eigenverantwortung\n• Mit ihrer kreativen und transparenten kommunikativen Art gestalten den Alltag proaktiv\n• Sie begeistern sich dafür, zusammen mit den Bewohnerinnen und Bewohnern ein schönes Zuhause zu schaffen das ihren Bedürfnissen entspricht\n• Gezielte Weiterbildungen zu agogischen und pflegerischen Themen und ein sehr gutes internes Bildungsangebot und Förderung von externen Weiterbildungen\n• Themenspezifische Unterstützung durch interne Fachexpertinnen und -experten\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Vielseitige berufliche Perspektiven und Unterstützung in der Laufbahnplanung durch die Berufsbildungsverantwortlichen\n• Eigene Pensionskasse mit einem überdurchschnittlichen Arbeitgeberanteil von 60%\n• Personalwohnungen, und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für das EPI WohnWerk suchen wir per sofort oder nach Vereinbarung eine/einen\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nOrganisiert und selbstbestimmt\nGut organisiert zu sein bedeutet auch, seinen Arbeitstag selbst gestalten zu können\nProfis für Profis\nWir blicken über den Tellerrand hinaus - Interprofessionalität, die bereichert\nVon Theorie zu Praxis und zurück\nBei uns fliesst das Wissen in alle Richtungen, und davon profitieren alle\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI WohnWerk\nManchmal ganz schön herausfordernd, aber nie langweilig: Im EPI WohnWerk ist kein Tag wie der andere. Denn die Menschen, die wir begleiten, haben jede und jeder ihre einzigartige Lebensgeschichte. Dank der Zusammenarbeit im interprofessionellen Team sind wir bestens aufgestellt für unseren Arbeitstag. Möchten Sie auch Teil dieses Teams sein?\nGanz schön vielfältig:\nKlicken Sie hier und erfahren Sie mehr unter\njobs.epi-wohnwerk.ch",
-        "fr": "## La journée aux multiples facettes\n• En collaboration avec leurs collègues, ils accompagnent et soignent les adultes atteints de déficiences cognitives et psychologiques ainsi que de handicaps multiples avec des comportements parfois difficiles et une épilepsie dans leur vie quotidienne.\n• Ils perçoivent les souhaits et les ressources des résidents et façonnent leur structure quotidienne et de loisirs avec eux. Ils utilisent leur expertise médicale spécifiquement\n• Vous assumez la responsabilité de la planification et de la mise en oeuvre du processus d'agonie, de soins infirmiers et médicaux\n• Vous êtes responsable de l'organisation ministérielle sans heurt et avez un aperçu du travail administratif et domestique\n• Ils soutiennent les professionnels de l'apprentissage dans le développement de leurs compétences\n\n## Leurs talents divers\n• Vous êtes un spécialiste en santé EFZ et avez une expérience de travail avec des personnes handicapées ou êtes intéressé à vous familiariser avec ce domaine d'activité\n• Ils sont motivés à dialoguer avec leur homologue\n• Vous avez une organisation du travail orientée vers la solution et un haut niveau de responsabilité personnelle\n• Avec leur façon créative et transparente de façonner la vie quotidienne de façon proactive\n• Ils sont enthousiastes à créer avec les résidents une belle maison qui répond à leurs besoins\n• Formation continue ciblée sur les questions d'agoggie et de soins infirmiers, ainsi qu'une très bonne offre d'éducation interne et de promotion de la formation continue externe\n• Appui thématique des experts internes\n• 5 semaines de vacances, à partir du 50ème. Âge 6 semaines\n• Perspectives de carrière variées et soutien à la planification des carrières par les responsables de la formation professionnelle\n• Fonds de pension propre avec une part de l'employeur supérieure à la moyenne de 60%\n• Appartements du personnel, et avantages dans le restaurant EPI Park, pharmacie et demi-taxe ou abonnement général\n\n## Pour l'EPI WohnWerk nous sommes à la recherche\nRelations diverses\nRelations à long terme aussi diverses que notre travail lui-même\nOrganisation et auto-détermination\nÊtre bien organisé signifie aussi pouvoir organiser votre journée de travail vous-même\nProfessionnels pour professionnels\nNous regardons au-delà de la boîte - interprofessionnelle qui enrichit\nDe la théorie à la pratique et retour\nAvec nous, la connaissance circule dans toutes les directions, et tout le monde en profite\nPlus que juste beau\nUn bel endroit pour travailler - aussi grâce aux meilleures conditions de travail\nLa journée aux multiples facettes\nLeurs talents divers\nNotre offre diversifiée\n\n## EPI Wohnwerk\nParfois assez difficile, mais jamais ennuyeux: Chez EPI WohnWerk, aucun jour n'est comme l'autre. Parce que les gens que nous accompagnons chacun et chacun ont leur histoire de vie unique. Grâce à la coopération au sein de l'équipe interprofessionnelle, nous sommes bien placés pour notre journée de travail. Tu veux faire partie de cette équipe ?\nTrès divers:\nCliquez ici pour en savoir plus\nemplois.epi-wohnwerk.ch"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://job.swissepi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz/fce3410a-070e-4bc5-a73f-3bcf2e296569",
-      "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:15:20.110Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Bleulerstrasse 60",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09",
-      "postedDate": "2026-11-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.swissepi.ch/offene-stellen/fachfrau-fachmann-gesundheit-efz/fce3410a-070e-4bc5-a73f-3bcf2e296569",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich",
-        "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich",
-          "specialista-sanitaria-efz-2009-schweizerische-epilepsie-stiftung-epi-zurich"
-        ],
-        "en": [
-          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich"
-        ],
-        "fr": [
-          "fachfrau-fachmann-gesundheit-efz-epi-stiftung-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-09T21:17:18.659Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:15:20.110Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:47.955Z",
-      "needsRetranslation": true
-    },
-    {
-      "id": "epi-stiftung-663b6586ceae",
-      "slug": "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich-5628b7dbb3",
-      "slugByLocale": {
-        "it": "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich-5628b7dbb3",
-        "en": "employee-employee-cleaning-allrounder-schweizerische-epilepsie-stiftung-epi-zurich",
-        "de": "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich",
-        "fr": "employe-employe-nettoyage-allrounder-schweizerische-epilepsie-stiftung-epi-zurich"
-      },
-      "company": "Schweizerische Epilepsie-Stiftung (EPI)",
-      "companyKey": "epi-stiftung",
-      "companyDomain": "epi.ch",
-      "title": "Mitarbeiterin / Mitarbeiter Reinigung Allrounder",
-      "titleByLocale": {
-        "it": "Addetta / Addetto alle pulizie tuttofare",
-        "en": "Employee / Employee Cleaning Allrounder",
-        "de": "Mitarbeiterin / Mitarbeiter Reinigung Allrounder",
-        "fr": "Employé/employé Nettoyage Allrounder"
-      },
-      "description": "Die Schweizerische Epilepsie-Stiftung (EPI) ist ein Mehrspartenunternehmen. Sie umfasst das EPI WohnWerk, die EPI Spitalschule, die Oberstufenschule Lengg, die Schenkung Dapples, ein Seminarzentrum mit Restaurant und die EPI Zentralen Dienste. Ausserdem bildet die Schweizerische Epilepsie-Stiftung gemeinsam mit einer anderen Stiftung die Trägerschaft der Klinik Lengg AG, einer Klinik für Epileptologie und Neurorehabilitation. Rund 1000 Mitarbeitende setzen sich für diese sozialen Aufgaben ein. Das Areal liegt am Stadtrand von Zürich, mit einer traumhaften Aussicht auf den Zürichsee und die Alpen.\n\n## Der vielfältige Tag\n• Sie sind für die Reinigung der Seminarräume und des Restaurants nach internen Vorgaben und Richtlinien verantwortlich\n• Sie pflegen einen korrekten Umgang mit unseren Reinigungsmaschinen sowie Gerätschaften und setzen die vorhandenen Reinigungs- und Hilfsmittel richtig ein\n• Sie leiten Reparaturmeldungen an die vorgesetzte Stelle selbstständig weiter\n• Sie bereiten Seminar- und Banketträume entsprechend den jeweiligen Anforderungen vor\n\n## Ihre vielfältigen Talente\n• Sie verfügen über eine abgeschlossene Ausbildung in der Reinigung oder Hotellerie, alternativ über mehrjährige Erfahrung in der professionellen Reinigung\n• Sie sind körperlich fit, sehr belastbar, selbstständig und haben keine Höhenangst\n• Sie überzeugen uns mit ihrer Zuverlässigkeit, Flexibilität, Dienstleistungsorientierung und Leistungsbereitschaft\n• Durch Ihre guten Deutschkenntnisse können sie sich mühelos mit verschiedensten Ansprechpartnern verständigen\n• Sie haben Interesse Neues zu lernen z. B. die hauseigene Seminarinfrastruktur\n• Monatliche Dienstplanung mit geregelten freien Wochenenden\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Eigene Pensionskasse mit überdurchschnittlichem Arbeitgeberanteil von 60%\n• Gute Erreichbarkeit mit den öffentlichen Verkehrsmitteln (Bushaltestelle vor dem Gebäude)\n• Personalwohnungen, Parkplätze und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für unser Reinigungsteam im EPI Park suchen wir ab 01. Januar 2027 oder nach Vereinbarung eine motivierte Persönlichkeit als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nDienstleister für Dienstleister\nAls Team arbeiten wir interprofessionell zusammen und erbringen unsere Dienstleistungen auf hohem Niveau.\nAusgeglichen weiterkommen\nDie täglichen Herausforderungen gelingen uns Dank einer guten Balance zwischen Arbeit und Freizeit.\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI Stiftung\nDer EPI Park umfasst ein Seminarzentrum und ein öffentliches Selbstbedienungsrestaurant . Es bietet unseren Patientinnen und Patienten, Mitarbeitenden, Klientinnen und Klienten, Seminarteilnehmenden und Besuchenden täglich eine Auswahl an köstlichen, gesunden Menüs und ein Salatbuffet an.",
-      "descriptionByLocale": {
-        "it": "La Swiss Epilepsy Foundation (EPI) è una società multisettore. Include l'EPI WohnWerk, la EPI Hospital School, la Lengg High School, la donazione Dapples, un centro seminari con ristorante e i servizi centrali EPI. Inoltre, la Fondazione svizzera per l'epilessia insieme ad un'altra fondazione costituisce la sponsorizzazione di Klinik Lengg AG, una clinica per l'epilessologia e la neuroriabilitazione. Circa 1000 dipendenti sono impegnati a questi compiti sociali. La zona si trova alla periferia di Zurigo, con una fantastica vista sul Lago di Zurigo e sulle Alpi.\n\n## Il Giorno Multifaccettato\n• Siete responsabili della pulizia delle sale seminariali e del ristorante secondo le linee guida e le linee guida interne\n• Mantenere una corretta gestione delle nostre macchine e attrezzature per la pulizia e l'uso corretto delle pulizie e degli aiuti esistenti\n• Indipendentemente inoltrare le notifiche di riparazione al superiore\n• Preparano sale per seminari e banchetti secondo le rispettive esigenze\n\n## I loro diversi talenti\n• Hai completato la formazione nel settore della pulizia o dell'hotel, in alternativa diversi anni di esperienza nella pulizia professionale\n• Sono fisicamente in forma, molto resiliente, indipendente e non temono altezze\n• Ci convincono con la loro affidabilità, flessibilità, orientamento al servizio e disponibilità a svolgere\n• Grazie alla loro buona conoscenza del tedesco, possono facilmente comunicare con vari contatti\n• Sono interessati ad imparare cose nuove, ad esempio B. l'infrastruttura del seminario interno\n• Pianificazione mensile dei servizi con fine settimana gratuiti regolamentati\n• 5 settimane di vacanza, dal 50. Età 6 settimane\n• Fondo pensionistico privato con quota di datore di lavoro superiore alla media del 60%\n• Buona accessibilità con i mezzi pubblici ( fermata bus di fronte all'edificio)\n• Staff appartamenti, posti auto e perks nel ristorante EPI Park, farmacia e semi-tassa o abbonamento generale\n\n## Per il nostro team di pulizia nel parco EPI stiamo cercando da 01. Gennaio 2027 o da accordo una personalità motivata\nDiverse relazioni\nRapporti a lungo termine diversi come il nostro lavoro stesso\nFornitori di servizi\nCome team, lavoriamo insieme in modo interprofessionale e forniamo i nostri servizi ad alto livello.\nAndare avanti in modo equilibrato\nLe sfide quotidiane che riusciamo grazie ad un buon equilibrio tra lavoro e tempo libero.\nPiù di una bella\nUn bel posto di lavoro - anche grazie alle migliori condizioni di lavoro\nIl Giorno Multifaccettato\nI loro diversi talenti\nLa nostra offerta diversificata\n\n## Fondazione EPI\nEPI Park comprende un centro per seminari e un ristorante self-service pubblico. Offre ai nostri pazienti, dipendenti, clienti, partecipanti ai seminari e visitatori una selezione di menu deliziosi e sani e un buffet di insalata ogni giorno.",
-        "en": "The Swiss Epilepsy Foundation (EPI) is a multi-sector company. It includes the EPI WohnWerk, the EPI Hospital School, the Lengg High School, the donation Dapples, a seminar center with restaurant and the EPI Central Services. In addition, the Swiss Epilepsy Foundation together with another foundation forms the sponsorship of Klinik Lengg AG, a clinic for epileptology and neurorehabilitation. Around 1000 employees are committed to these social tasks. The area is located on the outskirts of Zurich, with a fantastic view of Lake Zurich and the Alps.\n\n## The Multifaceted Day\n• You are responsible for cleaning the seminar rooms and the restaurant according to internal guidelines and guidelines\n• You maintain a correct handling of our cleaning machines and equipment and use the existing cleaning and aids correctly\n• You independently forward repair notifications to the superior\n• They prepare seminar and banquet rooms according to the respective requirements\n\n## Their diverse talents\n• You have completed training in the cleaning or hotel industry, alternatively several years of experience in professional cleaning\n• They are physically fit, very resilient, independent and do not fear heights\n• They convince us with their reliability, flexibility, service orientation and willingness to perform\n• Thanks to their good knowledge of German, they can easily communicate with various contacts\n• They are interested in learning new things e.g. B. the in-house seminar infrastructure\n• Monthly service planning with regulated free weekends\n• 5 weeks of vacation, from the 50th. Age 6 weeks\n• Own pension fund with above average employer share of 60%\n• Good accessibility by public transport (bus stop in front of the building)\n• Staff apartments, parking spaces and perks in the EPI Park restaurant, pharmacy and half-tax or general subscription\n\n## For our cleaning team in the EPI Park we are looking from 01. January 2027 or by arrangement a motivated personality as\nDiverse relationships\nLong-term relationships as diverse as our work itself\nService providers\nAs a team, we work together interprofessionally and provide our services at a high level.\nMoving forward in a balanced way\nThe daily challenges we succeed thanks to a good balance between work and leisure time.\nMore than just beautiful\nA beautiful place to work - also thanks to the best working conditions\nThe Multifaceted Day\nTheir diverse talents\nOur diverse offer\n\n## EPI Foundation\nEPI Park includes a seminar center and a public self-service restaurant. It offers our patients, employees, clients, seminar participants and visitors a selection of delicious, healthy menus and a salad buffet every day.",
-        "de": "Die Schweizerische Epilepsie-Stiftung (EPI) ist ein Mehrspartenunternehmen. Sie umfasst das EPI WohnWerk, die EPI Spitalschule, die Oberstufenschule Lengg, die Schenkung Dapples, ein Seminarzentrum mit Restaurant und die EPI Zentralen Dienste. Ausserdem bildet die Schweizerische Epilepsie-Stiftung gemeinsam mit einer anderen Stiftung die Trägerschaft der Klinik Lengg AG, einer Klinik für Epileptologie und Neurorehabilitation. Rund 1000 Mitarbeitende setzen sich für diese sozialen Aufgaben ein. Das Areal liegt am Stadtrand von Zürich, mit einer traumhaften Aussicht auf den Zürichsee und die Alpen.\n\n## Der vielfältige Tag\n• Sie sind für die Reinigung der Seminarräume und des Restaurants nach internen Vorgaben und Richtlinien verantwortlich\n• Sie pflegen einen korrekten Umgang mit unseren Reinigungsmaschinen sowie Gerätschaften und setzen die vorhandenen Reinigungs- und Hilfsmittel richtig ein\n• Sie leiten Reparaturmeldungen an die vorgesetzte Stelle selbstständig weiter\n• Sie bereiten Seminar- und Banketträume entsprechend den jeweiligen Anforderungen vor\n\n## Ihre vielfältigen Talente\n• Sie verfügen über eine abgeschlossene Ausbildung in der Reinigung oder Hotellerie, alternativ über mehrjährige Erfahrung in der professionellen Reinigung\n• Sie sind körperlich fit, sehr belastbar, selbstständig und haben keine Höhenangst\n• Sie überzeugen uns mit ihrer Zuverlässigkeit, Flexibilität, Dienstleistungsorientierung und Leistungsbereitschaft\n• Durch Ihre guten Deutschkenntnisse können sie sich mühelos mit verschiedensten Ansprechpartnern verständigen\n• Sie haben Interesse Neues zu lernen z. B. die hauseigene Seminarinfrastruktur\n• Monatliche Dienstplanung mit geregelten freien Wochenenden\n• 5 Wochen Ferien, ab dem 50. Altersjahr 6 Wochen\n• Eigene Pensionskasse mit überdurchschnittlichem Arbeitgeberanteil von 60%\n• Gute Erreichbarkeit mit den öffentlichen Verkehrsmitteln (Bushaltestelle vor dem Gebäude)\n• Personalwohnungen, Parkplätze und Vergünstigungen im EPI Park Restaurant, in der Apotheke und bei Halbtax- oder Generalabonnement\n\n## Für unser Reinigungsteam im EPI Park suchen wir ab 01. Januar 2027 oder nach Vereinbarung eine motivierte Persönlichkeit als\nVielfältige Beziehungen\nBeziehungen über lange Zeit, die so vielfältig sind wie unsere Arbeit selbst\nDienstleister für Dienstleister\nAls Team arbeiten wir interprofessionell zusammen und erbringen unsere Dienstleistungen auf hohem Niveau.\nAusgeglichen weiterkommen\nDie täglichen Herausforderungen gelingen uns Dank einer guten Balance zwischen Arbeit und Freizeit.\nMehr als nur schön\nEin wunderschöner Arbeitsort - auch dank besten Arbeitsbedingungen\nDer vielfältige Tag\nIhre vielfältigen Talente\nUnser vielfältiges Angebot\n\n## EPI Stiftung\nDer EPI Park umfasst ein Seminarzentrum und ein öffentliches Selbstbedienungsrestaurant . Es bietet unseren Patientinnen und Patienten, Mitarbeitenden, Klientinnen und Klienten, Seminarteilnehmenden und Besuchenden täglich eine Auswahl an köstlichen, gesunden Menüs und ein Salatbuffet an.",
-        "fr": "La Fondation suisse de l'épilepsie (EPI) est une entreprise multisectorielle. Il comprend l'EPI WohnWerk, l'école de l'hôpital EPI, l'école secondaire Lengg, le don Dapples, un centre de séminaires avec restaurant et les services centraux EPI. En outre, la Fondation suisse de l'épilepsie, ainsi qu'une autre fondation, forme le parrainage de Klinik Lengg AG, clinique d'épileptologie et de neuroréhabilitation. Environ 1 000 employés sont engagés dans ces tâches sociales. Le quartier est situé à la périphérie de Zurich, avec une vue fantastique sur le lac de Zurich et les Alpes.\n\n## La journée aux multiples facettes\n• Vous êtes responsable du nettoyage des salles de séminaire et du restaurant selon les directives et directives internes\n• Vous maintenez une manipulation correcte de nos machines et équipements de nettoyage et utilisez correctement le nettoyage et les aides existants\n• Vous transmettez indépendamment les notifications de réparation au supérieur\n• Ils préparent des salles de séminaire et de banquet en fonction des besoins\n\n## Leurs talents divers\n• Vous avez suivi une formation dans l'industrie du nettoyage ou de l'hôtellerie, alternativement plusieurs années d'expérience dans le nettoyage professionnel\n• Ils sont physiquement en forme, très résistants, indépendants et ne craignent pas les hauteurs\n• Ils nous convainquent de leur fiabilité, de leur flexibilité, de leur orientation vers le service et de leur volonté d'accomplir ces tâches.\n• Grâce à leur bonne connaissance de l'allemand, ils peuvent facilement communiquer avec différents contacts\n• Ils sont intéressés à apprendre de nouvelles choses, par exemple B. l'infrastructure du séminaire interne\n• Planification mensuelle du service avec des week-ends gratuits réglementés\n• 5 semaines de vacances, à partir du 50ème. Âge 6 semaines\n• Fonds de pension propre avec une part de l'employeur supérieure à la moyenne de 60 %\n• Bonne accessibilité par les transports en commun (arrêt de bus devant le bâtiment)\n• Appartements du personnel, places de parking et avantages dans le restaurant EPI Park, pharmacie et demi-taxe ou abonnement général\n\n## Pour notre équipe de nettoyage dans le parc EPI nous sommes à la recherche de 01. Janvier 2027 ou par arrangement une personnalité motivée comme\nRelations diverses\nRelations à long terme aussi diverses que notre travail lui-même\nFournisseurs de services\nEn tant qu'équipe, nous travaillons de concert interprofessionnel et offrons nos services à un haut niveau.\nAvancer de manière équilibrée\nLes défis quotidiens que nous réussissons grâce à un bon équilibre entre le travail et les loisirs.\nPlus que juste beau\nUn bel endroit pour travailler - aussi grâce aux meilleures conditions de travail\nLa journée aux multiples facettes\nLeurs talents divers\nNotre offre diversifiée\n\n## Fondation EPI\nEPI Park comprend un centre de séminaires et un restaurant public libre-service. Il propose à nos patients, employés, clients, participants au séminaire et visiteurs une sélection de menus délicieux et sains ainsi qu'un buffet de salades tous les jours."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://job.swissepi.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung-allrounder/692eeb17-ad19-43e1-9686-3317cdde3ba1",
-      "source": "Schweizerische Epilepsie-Stiftung (EPI) Dedicated Parser (Prospective medium 1008439)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:15:20.087Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Bleulerstrasse 60",
-      "category": "Ospitalità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.swissepi.ch/offene-stellen/mitarbeiterin-mitarbeiter-reinigung-allrounder/692eeb17-ad19-43e1-9686-3317cdde3ba1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich",
-        "mitarbeiterin-collaboratore-trice-reinigung-allrounder-schweizerische-epilepsie-stiftung-epi-zurich",
-        "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich",
-          "mitarbeiterin-collaboratore-trice-reinigung-allrounder-schweizerische-epilepsie-stiftung-epi-zurich",
-          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich"
-        ],
-        "en": [
-          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich"
-        ],
-        "fr": [
-          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich"
-        ]
-      },
       "firstSeenAt": "2026-12-02T15:01:25.188Z",
-      "salaryMin": 73000,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 91500,
-          "unitText": "YEAR"
+      "previousSlugCantonByLocale": {
+        "it": {
+          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich-5628b7dbb3": "ZH",
+          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich": "ZH",
+          "mitarbeiterin-collaboratore-trice-reinigung-allrounder-schweizerische-epilepsie-stiftung-epi-zurich": "ZH",
+          "addetta-addetto-alle-pulizie-tuttofare-schweizerische-epilepsie-stiftung-epi-zurich": "ZH"
+        },
+        "en": {
+          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich": "ZH"
+        },
+        "fr": {
+          "mitarbeiterin-mitarbeiter-reinigung-allrounder-epi-stiftung-zurich": "ZH"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:15:20.087Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:47.955Z"
+      }
     }
   ]
 }

@@ -710,12 +710,16 @@
           "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch",
           "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur",
           "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b"
+        ],
+        "de": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-fachkraft-ch-gmbh-winterthur"
         ]
       },
       "previousSlugs": [
         "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch",
         "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur",
-        "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b"
+        "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b",
+        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-fachkraft-ch-gmbh-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -736,7 +740,17 @@
       "validThrough": "2027-03-07T23:05:17.331Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-28T20:27:54.514Z",
-      "translationHoldReleasedAt": "2026-11-28T10:57:16.969Z"
+      "translationHoldReleasedAt": "2026-11-28T10:57:16.969Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b": "ZH",
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch": "ZH",
+          "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur": "ZH"
+        },
+        "de": {
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-fachkraft-ch-gmbh-winterthur": "ZH"
+        }
+      }
     },
     {
       "id": "fachkraft-7ef16abd6163",
@@ -819,7 +833,16 @@
       "validThrough": "2027-03-07T23:05:17.331Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-29T22:24:18.143Z",
-      "translationHoldReleasedAt": "2026-12-08T23:06:22.010Z"
+      "translationHoldReleasedAt": "2026-12-08T23:06:22.010Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-fachkraft-ch-gmbh-frauenfeld": "TG",
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch": "TG"
+        },
+        "de": {
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch": "TG"
+        }
+      }
     },
     {
       "id": "fachkraft-114628391b45",
@@ -194648,7 +194671,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T23:05:16.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-25T22:08:58.067Z"
+      "firstSeenAt": "2026-10-25T22:08:58.067Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden": "AG",
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch": "AG",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden-1be38b583a": "AG"
+        },
+        "en": {
+          "electrical-installer-for-new-builds-and-renovations-fachkraft-ch-gmbh-baden-aargau": "AG",
+          "electrical-installer-for-new-construction-and-renovation-projects-fachkraft-ch-gmbh-baden-aargau": "AG"
+        },
+        "de": {
+          "elektroinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden": "AG"
+        },
+        "fr": {
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-fachkraft-ch-gmbh-baden-aargau": "AG"
+        }
+      }
     },
     {
       "id": "fachkraft-b3be894d3f57",
@@ -200104,7 +200144,28 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T23:05:16.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T10:25:16.410Z"
+      "firstSeenAt": "2026-09-01T10:25:16.410Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern": "LU",
+          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch": "LU",
+          "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern-a3121b78fe": "LU"
+        },
+        "en": {
+          "electrician-for-emsr-systems-fachkraft-ch-gmbh-luzern": "LU",
+          "electrical-installer-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern": "LU",
+          "electrician-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern": "LU",
+          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch": "LU",
+          "electrical-installer-for-instrumentation-and-control-systems-fachkraft-ch-gmbh-luzern-luzern": "LU"
+        },
+        "fr": {
+          "electricien-pour-systemes-emsr-fachkraft-ch-gmbh-luzern": "LU",
+          "installateur-trice-electricien-ne-pour-les-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern": "LU",
+          "electricien-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern": "LU",
+          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch": "LU",
+          "installateur-trice-electricien-ne-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern": "LU"
+        }
+      }
     },
     {
       "id": "fachkraft-b5f17cec497c",
@@ -289760,7 +289821,20 @@
       "validThrough": "2027-03-07T23:05:16.567Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-20T23:15:15.778Z",
-      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z"
+      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich": "ZH",
+          "gartner-in-fur-gartenbauprojekte-zurich-zurich-fachkraft-ch": "ZH",
+          "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich-a9ee89bc6c": "ZH"
+        },
+        "en": {
+          "gardener-for-horticultural-projects-fachkraft-ch-gmbh-zurich": "ZH"
+        },
+        "fr": {
+          "jardinier-ere-pour-des-projets-d-amenagement-paysager-fachkraft-ch-gmbh-zurich": "ZH"
+        }
+      }
     },
     {
       "id": "fachkraft-b7962ebeadb2",
@@ -298622,178 +298696,6 @@
       "needsRetranslation": true
     },
     {
-      "id": "fachkraft-ce7fa357fdd9",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-renovierungen-fachkraft-ch-gmbh-frauenfeld",
-      "slugByLocale": {
-        "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-fachkraft-ch-gmbh-frauenfeld",
-        "it": "zimmermann-zimmerin-per-umbauten-e-renovierungen-fachkraft-ch-gmbh-frauenfeld",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Zimmermann/Zimmerin für Umbauten und Renovierungen",
-      "titleByLocale": {
-        "de": "Zimmermann/Zimmerin für Umbauten und Renovierungen",
-        "it": "Carpentiere/a per ristrutturazioni e rinnovi",
-        "en": "Carpenter for Conversions and Renovations",
-        "fr": "Charpentier/charpentière pour transformations et rénovations"
-      },
-      "description": "Du arbeitest an vielseitigen Holzprojekten im Umbau und Innenausbau. Abwechslungsreiche Werkstatt- und Montageeinsätze prägen deinen Arbeitsalltag. Für unseren Kunden suchen wir eine/n Tätigkeiten - Umbauten und Renovierungen - Abbinden, Aufrichten - Innenausbauarbeiten - Werkstatt- und Montagearbeiten\n• Anforderungen - Lehre als Zimmermann abgeschlossen - Fundierte Branchenerfahrung - Exakte und speditive Arbeitsweise - Kundenfreundliches Auftreten - Freude und Interesse am Beruf Angebot Freuen Sie sich auf eine vielseitige und herausfordernde Tätigkeit. Sie kommen in den Genuss von einem sehr guten Stundenlohn.",
-      "descriptionByLocale": {
-        "de": "Du arbeitest an vielseitigen Holzprojekten im Umbau und Innenausbau. Abwechslungsreiche Werkstatt- und Montageeinsätze prägen deinen Arbeitsalltag. Für unseren Kunden suchen wir eine/n Tätigkeiten - Umbauten und Renovierungen - Abbinden, Aufrichten - Innenausbauarbeiten - Werkstatt- und Montagearbeiten\n• Anforderungen - Lehre als Zimmermann abgeschlossen - Fundierte Branchenerfahrung - Exakte und speditive Arbeitsweise - Kundenfreundliches Auftreten - Freude und Interesse am Beruf Angebot Freuen Sie sich auf eine vielseitige und herausfordernde Tätigkeit. Sie kommen in den Genuss von einem sehr guten Stundenlohn.",
-        "it": "Si lavora su progetti di legno versatili in ristrutturazione e interior design. Varie assegnazioni di officina e assemblaggio modellano il vostro lavoro quotidiano. Per il nostro cliente stiamo cercando un'attività - conversioni e ristrutturazioni - legatura, erezione - lavori di costruzione di interni - lavori di officina e assemblaggio\n• Requisiti\n- Insegnamento completato come carpentiere\n- Esperienza nel settore audio\n- Metodi di lavoro precisi e avanzati\n- Aspetto amichevole per i clienti\n- Gioia e interesse per l'offerta di professione Attendere un'attività versatile e impegnativa. Essi godono di un ottimo salario orario.",
-        "en": "You work on versatile wood projects in renovation and interior design. Varied workshop and assembly assignments shape your everyday work. For our client we are looking for an activity - conversions and renovations - tying, erecting - interior construction work - workshop and assembly work\n• Requirements\n- Teaching completed as a carpenter\n- Sound industry experience\n- Precise and forward working methods\n- Customer-friendly appearance\n- Joy and interest in the profession offer Look forward to a versatile and challenging activity. They enjoy a very good hourly wage.",
-        "fr": "Vous travaillez sur des projets de bois polyvalents en rénovation et design d'intérieur. Divers travaux d'atelier et d'assemblage façonnent votre travail quotidien. Pour notre client nous sommes à la recherche d'une activité - conversions et rénovations - liaison, érection - travaux de construction intérieure - travaux d'atelier et d'assemblage\n• Exigences\n- Enseignement accompli comme menuisier\n- Bonne expérience de l'industrie\n- Méthodes de travail précises et avancées\n- Aspect convivial pour le client\n- Joy et intérêt pour la profession Offrez-vous une activité polyvalente et stimulante. Ils bénéficient d'un très bon salaire horaire."
-      },
-      "location": "Frauenfeld, Thurgau",
-      "canton": "TG",
-      "url": "https://www.fachkraft.ch/stellen/zimmermann-zimmerin-frauenfeld-dauerstelle-323121/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T23:10:53.807Z",
-      "addressLocality": "Frauenfeld",
-      "addressRegion": "TG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T00:00:00+01:00",
-      "postedDate": "2026-12-07T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=22453-SPFFR",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch",
-          "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-frauenfeld"
-        ],
-        "de": [
-          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch"
-        ]
-      },
-      "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-frauenfeld-thurgau-fachkraft-ch",
-        "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-frauenfeld"
-      ],
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8500",
-      "streetAddress": "Frauenfeld",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-06T23:10:53.807Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T22:24:18.143Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T23:05:17.441Z",
-      "translationHoldReleasedAt": "2026-12-08T23:06:22.010Z"
-    },
-    {
-      "id": "fachkraft-d5c017280762",
-      "slug": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b",
-      "slugByLocale": {
-        "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-fachkraft-ch-gmbh-winterthur",
-        "it": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur-0d9f07438b",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Zimmermann/Zimmerin für Umbauten und Renovierungen",
-      "titleByLocale": {
-        "it": "Carpentiere/a per ristrutturazioni e rinnovi",
-        "en": "Carpenter for conversions and renovations",
-        "de": "Zimmermann/Zimmerin für Umbauten und Renovierungen",
-        "fr": "Charpentier/ère pour transformations et rénovations"
-      },
-      "description": "Bist du gerne auf Baustellen mit vielfältigen Holzarbeiten unterwegs? Der Betrieb bietet dir abwechslungsreiche\n• Aufgaben im Umbau und bei Renovierungen. Im Auftrag unseres Kunden suchen wir eine/n Tätigkeiten - Umbauten und Renovierungen - Abbinden, Aufrichten - Innenausbauarbeiten - Werkstatt- und Montagearbeiten\n• Anforderungen - Lehre als Zimmermann abgeschlossen - Fundierte Branchenerfahrung - Exakte und speditive Arbeitsweise - Kundenfreundliches Auftreten - Freude und Interesse am Beruf Angebot Freuen Sie sich auf eine vielseitige und herausfordernde Tätigkeit. Sie kommen in den Genuss von einem sehr guten Stundenlohn.",
-      "descriptionByLocale": {
-        "it": "Si lavora su conversioni, ristrutturazioni e legno preciso. L'azienda ti offre versatile\n• Compiti in officina e montaggio. A nome del nostro cliente stiamo cercando un'attività\n- Conversioni e ristrutturazioni\n- Impostazione, erezione\n- Accessori per interni\n- Lavoro di officina e assemblaggio\n• Requisiti\n- Insegnamento completato come carpentiere\n- Esperienza nel settore audio\n- Metodi di lavoro precisi e avanzati\n- Aspetto amichevole per i clienti\n- Gioia e interesse per l'offerta di professione Attendere un'attività versatile e impegnativa. Essi godono di un ottimo salario orario.",
-        "en": "You work on conversions, renovations and precise woodwork. The company offers you versatile\n• Tasks in workshop and assembly. On behalf of our client we are looking for an activity\n- Conversions and renovations\n- Setting, erecting\n- Interior fittings\n- Workshop and assembly work\n• Requirements\n- Teaching completed as a carpenter\n- Sound industry experience\n- Precise and forward working methods\n- Customer-friendly appearance\n- Joy and interest in the profession offer Look forward to a versatile and challenging activity. They enjoy a very good hourly wage.",
-        "de": "Bist du gerne auf Baustellen mit vielfältigen Holzarbeiten unterwegs? Der Betrieb bietet dir abwechslungsreiche\n• Aufgaben im Umbau und bei Renovierungen. Im Auftrag unseres Kunden suchen wir eine/n Tätigkeiten - Umbauten und Renovierungen - Abbinden, Aufrichten - Innenausbauarbeiten - Werkstatt- und Montagearbeiten\n• Anforderungen - Lehre als Zimmermann abgeschlossen - Fundierte Branchenerfahrung - Exakte und speditive Arbeitsweise - Kundenfreundliches Auftreten - Freude und Interesse am Beruf Angebot Freuen Sie sich auf eine vielseitige und herausfordernde Tätigkeit. Sie kommen in den Genuss von einem sehr guten Stundenlohn.",
-        "fr": "Vous travaillez sur des conversions, des rénovations et des boiseries précises. L'entreprise vous offre polyvalent\n• Tâches en atelier et assemblage. Au nom de notre client, nous recherchons une activité\n- Transformations et rénovations\n- Réglage, montage\n- Aménagement intérieur\n- Travaux d ' atelier et de montage\n• Exigences\n- Enseignement accompli comme menuisier\n- Une bonne expérience de l'industrie\n- Méthodes de travail précises et avancées\n- Aspect convivial pour le client\n- La joie et l'intérêt pour la profession offrent Une activité polyvalente et stimulante. Ils bénéficient d'un très bon salaire horaire."
-      },
-      "location": "Winterthur, Zürich",
-      "canton": "ZH",
-      "url": "https://www.fachkraft.ch/stellen/zimmermann-zimmerin-winterthur-dauerstelle-322957/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T23:10:53.806Z",
-      "addressLocality": "Winterthur",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T00:00:00+01:00",
-      "postedDate": "2026-12-07T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=22443-SPFFR",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch",
-          "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur"
-        ],
-        "de": [
-          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch"
-        ]
-      },
-      "previousSlugs": [
-        "zimmermann-zimmerin-fur-umbauten-und-renovierungen-winterthur-zurich-fachkraft-ch",
-        "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-winterthur"
-      ],
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8400",
-      "streetAddress": "Winterthur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-06T23:10:53.806Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-28T20:27:54.514Z",
-      "translationHoldReleasedAt": "2026-11-28T10:57:16.969Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T23:05:17.441Z"
-    },
-    {
       "id": "fachkraft-8857010767af",
       "slug": "falegname-con-una-postazione-di-lavoro-moderna-fachkraft-ch-gmbh-weinfelden-thurgau",
       "slugByLocale": {
@@ -304542,99 +304444,6 @@
       "crawlerMissAt": "2026-12-08T23:05:17.441Z"
     },
     {
-      "id": "fachkraft-87f21e114c1e",
-      "slug": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden",
-        "en": "electrical-installer-for-new-builds-and-renovations-fachkraft-ch-gmbh-baden-aargau",
-        "de": "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
-        "fr": "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-fachkraft-ch-gmbh-baden-aargau"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Elektroinstallateur/in für Neu- und Umbauten",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a/in per Neu- e Umbauten",
-        "en": "Electrical installer for new builds and renovations",
-        "de": "Elektroinstallateur/in für Neu- und Umbauten",
-        "fr": "Installateur/trice-électricien/ne pour constructions neuves et transformations"
-      },
-      "description": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen - Stark und Schwachstromanlagen installieren und in Betrieb nehmen - Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen - Arbeiten selbstständig organisieren und sauber dokumentieren\n• Anforderungen - Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ - Gute Fachkenntnisse und technisches Verständnis - Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise - Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt Angebot - Abwechslungsreiche und vielseitige Elektroprojekte - Moderne Arbeitsmittel und zeitgemässe Infrastruktur - Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-      "descriptionByLocale": {
-        "it": "Con il nostro cliente, è possibile effettuare una vasta gamma di lavori elettrici in modo indipendente e utilizzare il vostro know-how tecnico. L'azienda offre attrezzature di lavoro moderne e un ambiente piacevole con opportunità di sviluppo. Per il nostro cliente stiamo cercando un'attività - effettuare impianti elettrici in nuove e conversioni professionalmente - installare e mettere in funzionamento sistemi forti e a bassa corrente - individuare i difetti e prendere il sopravvento lavori di riparazione e manutenzione - organizzare il lavoro indipendentemente e documentarlo in modo pulito\n• Requisiti - Formazione completa come installatore elettrico / in EFZ - Buona conoscenza specialistica e comprensione tecnica - Metodo di lavoro autonomo, affidabile e di qualità-cosciente - Lavoro di squadra e aspetto amichevole nel contatto con il cliente Offerta - Progetti elettrici variabili e versatili - Apparecchiature di lavoro moderne e infrastrutture contemporanee - Prospettive a lungo termine con ulteriori opportunità di formazione",
-        "en": "With our client, you can carry out a wide range of electrical work independently and use your technical know-how. The company offers modern work equipment and a pleasant environment with development opportunities. For our client we are looking for an activity - carry out electrical installations in new and conversions professionally - install and put into operation strong and low-current systems - locate faults and take over repair and maintenance work - organize work independently and document it cleanly\n• Requirements - Completed training as an electrical installer / in EFZ - Good specialist knowledge and technical understanding - Self-employed, reliable and quality-conscious working method - Teamwork as well as friendly appearance in customer contact Offer - Varied and versatile electrical projects - Modern work equipment and contemporary infrastructure - Long-term perspective with further training opportunities",
-        "de": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen - Stark und Schwachstromanlagen installieren und in Betrieb nehmen - Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen - Arbeiten selbstständig organisieren und sauber dokumentieren\n• Anforderungen - Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ - Gute Fachkenntnisse und technisches Verständnis - Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise - Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt Angebot - Abwechslungsreiche und vielseitige Elektroprojekte - Moderne Arbeitsmittel und zeitgemässe Infrastruktur - Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-        "fr": "Avec notre client, vous pouvez effectuer un large éventail de travaux électriques indépendamment et utiliser votre savoir-faire technique. L'entreprise offre des équipements de travail modernes et un environnement agréable avec des possibilités de développement. Pour notre client, nous recherchons une activité - effectuer des installations électriques dans les nouveaux et les conversions professionnellement - installer et mettre en service des systèmes forts et à faible courant - localiser les défauts et prendre en charge les travaux de réparation et d'entretien - organiser le travail indépendamment et documenter proprement\n• Exigences - Formation complète en tant qu'installateur électrique / en EFZ - Bonnes connaissances spécialisées et compréhension technique - Méthode de travail indépendante, fiable et soucieuse de la qualité - Travail d'équipe et apparence amicale en contact avec le client Offre - Projets électriques diversifiés et polyvalents - Équipement de travail moderne et infrastructure contemporaine - Perspectives à long terme avec possibilités de formation continue"
-      },
-      "location": "Baden, Aargau",
-      "canton": "AG",
-      "url": "https://www.fachkraft.ch/stellen/elektroinstallateur-in-baden-dauerstelle-312114/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T23:10:53.421Z",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5400",
-      "streetAddress": "Baden",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20T00:00:00+02:00",
-      "postedDate": "2026-10-20T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/stellen/elektroinstallateur-in-baden-dauerstelle-312114/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden",
-        "electrical-installer-for-new-construction-and-renovation-projects-fachkraft-ch-gmbh-baden-aargau",
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden-1be38b583a"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-fachkraft-ch",
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-fachkraft-ch-gmbh-baden-1be38b583a"
-        ],
-        "en": [
-          "electrical-installer-for-new-construction-and-renovation-projects-fachkraft-ch-gmbh-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
-        ],
-        "de": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
-        ],
-        "fr": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-fachkraft-ch-gmbh-baden"
-        ]
-      },
-      "firstSeenAt": "2026-10-25T22:08:58.067Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T23:10:53.421Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T23:05:17.441Z"
-    },
-    {
       "id": "fachkraft-3ab30d585e61",
       "slug": "installatore-trice-elettrico-a-per-il-ripristino-di-veicoli-storici-fachkraft-ch-gmbh-schwyz-schwyz",
       "slugByLocale": {
@@ -304891,116 +304700,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T23:10:53.411Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T23:05:17.441Z"
-    },
-    {
-      "id": "fachkraft-f69ebcd4dd0f",
-      "slug": "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern",
-        "en": "electrician-for-emsr-systems-fachkraft-ch-gmbh-luzern",
-        "de": "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch",
-        "fr": "electricien-pour-systemes-emsr-fachkraft-ch-gmbh-luzern"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Elektroinstallateur/in für EMSR-Systeme",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a/in per EMSR-Systeme",
-        "en": "Electrical Installer for EMSR Systems",
-        "de": "Elektroinstallateur/in für EMSR-Systeme",
-        "fr": "Installateur-électricien/Installatrice-électricienne pour systèmes EMSR"
-      },
-      "description": "Komplexe Störungsanalysen und Instandhaltungsarbeiten sind zentrale\n• Aufgaben bei diesem Einsatz. Die Zusammenarbeit mit verschiedenen Produktionsteams ermöglicht vielseitige Einblicke in Automatisierungslösungen. Du profitierst von einem klar definierten Arbeitsort und einer umfassenden Einführung. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Störungen an EMSR-Anlagen systematisch analysieren und beheben - Instandhaltungs- und Wartungsarbeiten an EMSR-Systemen mit Produktions- und Instandhaltungsteams planen und durchführen - Elektrokomponenten ausbauen, revidieren und instandstellen - Produktionsprozesse gemeinsam mit Engineering und Produktion realisieren und anpassen - Automatisierungssysteme analysieren, programmieren und optimieren\n• Anforderungen - Abgeschlossene Ausbildung als Automatiker oder Elektriker - Berufserfahrung im Produktionsumfeld - Fähigkeit zur schnellen Erfassung von Zusammenhängen und selbstständiges Arbeiten nach Einarbeitung - Bereitschaft zur Übernahme von Pikettdienst rund alle sechs Wochen nach Einarbeitung Angebot - Strukturierte Einführung mit persönlicher Schutzausrüstung und gestellt Geschäftshandy - Festgelegter Arbeitsort in Perlen ohne Reiseaufwand - Attraktive Sozialleistungen inklusive überobligatorischer Pensionskasse, vielfältige Vergünstigungen sowie monatliche Erfolgsbeteiligung",
-      "descriptionByLocale": {
-        "it": "Le analisi di guasti complessi e gli interventi di manutenzione sono centrali\n• Attività in questo incarico. La collaborazione con diversi team di produzione offre una panoramica variegata delle soluzioni di automazione. Beneficerai di una sede di lavoro chiaramente definita e di un'introduzione completa. Per il nostro committente cerchiamo una persona per le attività - Analizzare sistematicamente e risolvere i guasti agli impianti EMSR - Pianificare e svolgere lavori di manutenzione e assistenza su sistemi EMSR con i team di produzione e manutenzione - Smontare, revisionare e riparare componenti elettrici - Realizzare e adattare i processi produttivi insieme a Engineering e alla produzione - Analizzare, programmare e ottimizzare i sistemi di automazione\n• Requisiti - Formazione professionale completata come tecnico di automazione o elettricista - Esperienza professionale in un contesto produttivo - Capacità di cogliere rapidamente le interconnessioni e di lavorare in autonomia dopo un periodo di formazione - Disponibilità a svolgere turni di reperibilità circa ogni sei settimane dopo l'affiancamento Offerta - Introduzione strutturata con dispositivi di protezione individuale e cellulare aziendale fornito - Luogo di lavoro fisso a Perlen senza necessità di viaggiare - Interessanti prestazioni sociali, inclusa una cassa pensioni sovraobbligatoria, numerose agevolazioni e partecipazione mensile ai risultati",
-        "en": "Complex fault analyses and maintenance work are central\n• Tasks in this assignment. Collaboration with various production teams provides diverse insights into automation solutions. You benefit from a clearly defined workplace and comprehensive onboarding. For our client, we are looking for someone for activities - Systematically analyze and resolve faults in EMSR systems - Plan and carry out maintenance and servicing work on EMSR systems with production and maintenance teams - Dismantle, overhaul and repair electrical components - Implement and adapt production processes together with Engineering and Production - Analyze, program, and optimize automation systems\n• Requirements - Completed training as an automation technician or electrician - Professional experience in a production environment - Ability to quickly grasp relationships and work independently after onboarding - Willingness to take on on-call duty approximately every six weeks after training; offer - Structured onboarding with personal protective equipment and a company mobile phone provided - Fixed work location in Perlen with no travel required - Attractive benefits, including a pension plan that exceeds the statutory requirements, a wide range of perks, and a monthly profit-sharing program",
-        "de": "Komplexe Störungsanalysen und Instandhaltungsarbeiten sind zentrale\n• Aufgaben bei diesem Einsatz. Die Zusammenarbeit mit verschiedenen Produktionsteams ermöglicht vielseitige Einblicke in Automatisierungslösungen. Du profitierst von einem klar definierten Arbeitsort und einer umfassenden Einführung. Für unseren Auftraggeber suchen wir eine/n Tätigkeiten - Störungen an EMSR-Anlagen systematisch analysieren und beheben - Instandhaltungs- und Wartungsarbeiten an EMSR-Systemen mit Produktions- und Instandhaltungsteams planen und durchführen - Elektrokomponenten ausbauen, revidieren und instandstellen - Produktionsprozesse gemeinsam mit Engineering und Produktion realisieren und anpassen - Automatisierungssysteme analysieren, programmieren und optimieren\n• Anforderungen - Abgeschlossene Ausbildung als Automatiker oder Elektriker - Berufserfahrung im Produktionsumfeld - Fähigkeit zur schnellen Erfassung von Zusammenhängen und selbstständiges Arbeiten nach Einarbeitung - Bereitschaft zur Übernahme von Pikettdienst rund alle sechs Wochen nach Einarbeitung Angebot - Strukturierte Einführung mit persönlicher Schutzausrüstung und gestellt Geschäftshandy - Festgelegter Arbeitsort in Perlen ohne Reiseaufwand - Attraktive Sozialleistungen inklusive überobligatorischer Pensionskasse, vielfältige Vergünstigungen sowie monatliche Erfolgsbeteiligung",
-        "fr": "Les analyses complexes de pannes et les travaux de maintenance sont centraux\n• Missions dans le cadre de cette intervention. La collaboration avec différentes équipes de production vous permet de découvrir une grande variété de solutions d’automatisation. Vous bénéficiez d’un lieu de travail clairement défini et d’une formation complète. Pour notre client, nous recherchons un/une Activités - Analyser et résoudre systématiquement les dysfonctionnements des installations EMSR - Planifier et réaliser des travaux de maintenance et d’entretien sur des systèmes EMSR avec les équipes de production et de maintenance - Déposer, réviser et remettre en état des composants électriques - Mettre en œuvre et adapter les processus de production avec l’ingénierie et la production - Analyser, programmer et optimiser les systèmes d'automatisation\n• Exigences - Formation achevée d’automaticien ou d’électricien - Expérience professionnelle dans un environnement de production - Capacité à saisir rapidement les liens entre les éléments et à travailler de manière autonome après une période d’intégration - Disponibilité pour assurer un service de piquet environ toutes les six semaines après la formation Offre - Formation structurée avec équipement de protection individuelle et téléphone portable professionnel fourni - Lieu de travail fixe à Perlen, sans déplacement - Des avantages sociaux attractifs, notamment une caisse de retraite complémentaire, de nombreux avantages ainsi qu'une participation mensuelle aux bénéfices"
-      },
-      "location": "Luzern, Luzern",
-      "canton": "LU",
-      "url": "https://www.fachkraft.ch/stellen/elektroinstallateur-in-luzern-dauerstelle-307116/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T23:10:53.410Z",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "streetAddress": "Hirschmattstrasse 40",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-08T00:00:00+02:00",
-      "postedDate": "2026-10-08T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/stellen/elektroinstallateur-in-luzern-dauerstelle-307116/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch",
-        "electrical-installer-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern",
-        "installateur-trice-electricien-ne-pour-les-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern",
-        "electrician-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern",
-        "electricien-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern",
-        "electrical-installer-for-instrumentation-and-control-systems-fachkraft-ch-gmbh-luzern-luzern",
-        "installateur-trice-electricien-ne-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern",
-        "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern-a3121b78fe"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch",
-          "installatore-trice-elettrico-a-in-per-emsr-systeme-fachkraft-ch-gmbh-luzern-a3121b78fe"
-        ],
-        "en": [
-          "electrical-installer-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern",
-          "electrician-for-emsr-systems-fachkraft-ch-gmbh-luzern-luzern",
-          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch",
-          "electrical-installer-for-instrumentation-and-control-systems-fachkraft-ch-gmbh-luzern-luzern"
-        ],
-        "fr": [
-          "installateur-trice-electricien-ne-pour-les-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern",
-          "electricien-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern",
-          "elektroinstallateur-in-fur-emsr-systeme-luzern-luzern-fachkraft-ch",
-          "installateur-trice-electricien-ne-pour-systemes-emsr-fachkraft-ch-gmbh-luzern-luzern"
-        ]
-      },
-      "firstSeenAt": "2026-09-01T10:25:16.410Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "fachkraft.ch GmbH",
-        "streetAddress": "Hirschmattstrasse 40",
-        "postalCode": "6003",
-        "addressLocality": "Luzern",
-        "addressRegion": "LU",
-        "checkedAt": "2026-10-31T20:48:49.272Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T23:10:53.410Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T23:05:17.441Z"
@@ -306291,88 +305990,6 @@
       "validThrough": "2027-02-24T23:10:53.328Z",
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-28T10:57:16.969Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T23:05:17.441Z"
-    },
-    {
-      "id": "fachkraft-5636dce97abe",
-      "slug": "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich",
-      "slugByLocale": {
-        "it": "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich",
-        "en": "gardener-for-horticultural-projects-fachkraft-ch-gmbh-zurich",
-        "de": "gartner-in-fur-gartenbauprojekte-zurich-zurich-fachkraft-ch",
-        "fr": "jardinier-ere-pour-des-projets-d-amenagement-paysager-fachkraft-ch-gmbh-zurich"
-      },
-      "company": "fachkraft.ch GmbH",
-      "companyKey": "fachkraft",
-      "companyDomain": "fachkraft.ch",
-      "title": "Gärtner/in für Gartenbauprojekte",
-      "titleByLocale": {
-        "it": "Giardiniere/a per progetti di giardinaggio",
-        "en": "Gardener for Landscaping Projects",
-        "de": "Gärtner/in für Gartenbauprojekte",
-        "fr": "Jardinier/ère pour projets d’aménagement paysager"
-      },
-      "description": "Beschreibung Du arbeitest an der Pflege von Gärten und Aussenanlagen mit viel Sorgfalt. Anspruchsvolle Projekte im Grünen sorgen für Abwechslung und präzise Arbeit. Im Auftrag unseres Kunden suchen wir eine/n Tätigkeiten - Unterhaltsarbeiten in Privatgärten und Firmenarealen ausführen - Neuanlagen von Gärten realisieren - Bestehende Aussenanlagen gezielt umgestalten - Wege Plätze und Treppenbeläge fachgerecht bauen - Pflanzarbeiten präzis und sachkundig ausführen\n• Anforderungen - Abgeschlossene Lehre als Gärtnerin oder Gärtner EFZ - Praxis im Gartenbau und Gartenunterhalt vorhanden - Arbeitsweise geprägt von Sorgfalt und Effizienz - Sicheres Auftreten gegenüber der Kundschaft - Grosse Leidenschaft für den Gartenbau Angebot - Zusammenarbeit in einem eingespielten Team - Einsätze in anspruchsvollen Gartenprojekten - Überdurchschnittlicher Stundenlohn",
-      "descriptionByLocale": {
-        "it": "Descrizione\nTi occupi con grande cura della manutenzione di giardini e aree esterne. Progetti impegnativi nel verde garantiscono varietà e un lavoro preciso. Per conto del nostro cliente cerchiamo una/un\n\nAttività\n- Eseguire lavori di manutenzione in giardini privati e aree aziendali\n- Realizzare nuovi giardini\n- Riqualificare in modo mirato le aree esterne esistenti\n- Costruire a regola d’arte vialetti, piazzali e scale\n- Eseguire lavori di piantumazione con precisione e competenza\n\nRequisiti\n- Apprendistato concluso come giardiniera o giardiniere EFZ\n- Esperienza nella costruzione e manutenzione di giardini\n- Metodo di lavoro caratterizzato da precisione ed efficienza\n- Presenza sicura nei rapporti con la clientela\n- Grande passione per la costruzione di giardini\n\nOfferta\n- Collaborazione all’interno di un team affiatato\n- Impieghi in progetti di giardinaggio impegnativi\n- Retribuzione oraria superiore alla media",
-        "en": "Description\nYou work on maintaining gardens and outdoor areas with great care. Demanding green-space projects provide variety and call for precision. On behalf of our client, we are looking for a\n\nDuties\n- Carry out maintenance work in private gardens and company grounds\n- Create new gardens\n- Purposefully redesign existing outdoor areas\n- Build paths, paved areas and stair surfaces professionally\n- Carry out planting work precisely and knowledgeably\n\nRequirements\n- Completed apprenticeship as a gardener (EFZ)\n- Experience in landscaping and garden maintenance\n- Work style characterized by care and efficiency\n- A confident manner with customers\n- A great passion for horticulture\n\nOffer\n- Working with a well-coordinated team\n- Assignments on demanding garden projects\n- Above-average hourly wage",
-        "de": "Beschreibung Du arbeitest an der Pflege von Gärten und Aussenanlagen mit viel Sorgfalt. Anspruchsvolle Projekte im Grünen sorgen für Abwechslung und präzise Arbeit. Im Auftrag unseres Kunden suchen wir eine/n Tätigkeiten - Unterhaltsarbeiten in Privatgärten und Firmenarealen ausführen - Neuanlagen von Gärten realisieren - Bestehende Aussenanlagen gezielt umgestalten - Wege Plätze und Treppenbeläge fachgerecht bauen - Pflanzarbeiten präzis und sachkundig ausführen\n• Anforderungen - Abgeschlossene Lehre als Gärtnerin oder Gärtner EFZ - Praxis im Gartenbau und Gartenunterhalt vorhanden - Arbeitsweise geprägt von Sorgfalt und Effizienz - Sicheres Auftreten gegenüber der Kundschaft - Grosse Leidenschaft für den Gartenbau Angebot - Zusammenarbeit in einem eingespielten Team - Einsätze in anspruchsvollen Gartenprojekten - Überdurchschnittlicher Stundenlohn",
-        "fr": "Description\nVous vous occupez avec beaucoup de soin de l’entretien des jardins et des espaces extérieurs. Des projets exigeants dans les espaces verts apportent de la variété et exigent un travail précis. Pour le compte de notre client, nous recherchons un/e\n\nActivités\n- Effectuer des travaux d’entretien dans des jardins privés et sur des sites d’entreprise\n- Réaliser de nouveaux aménagements de jardins\n- Réaménager de manière ciblée des espaces extérieurs existants\n- Construire des chemins, des places et des revêtements d’escaliers dans les règles de l’art\n- Effectuer les travaux de plantation avec précision et compétence\n\nExigences\n- Apprentissage achevé de jardinière ou jardinier CFC\n- Expérience pratique en horticulture et en entretien des jardins présente\n- Méthode de travail caractérisée par le soin et l’efficacité\n- Présentation assurée face à la clientèle\n- Grande passion pour l’horticulture\n\nOffre\n- Collaboration au sein d’une équipe bien rodée\n- Missions sur des projets de jardinage exigeants\n- Rémunération horaire supérieure à la moyenne"
-      },
-      "location": "Zürich, Zürich",
-      "canton": "ZH",
-      "url": "https://www.fachkraft.ch/stellen/gaertner-in-zuerich-temporaer-322026/",
-      "source": "fachkraft.ch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T23:10:53.285Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-02T00:00:00+01:00",
-      "postedDate": "2026-12-02T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.fachkraft.ch/stellen/gaertner-in-zuerich-temporaer-322026/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gartner-in-fur-gartenbauprojekte-zurich-zurich-fachkraft-ch",
-        "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich-a9ee89bc6c"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gartner-in-fur-gartenbauprojekte-zurich-zurich-fachkraft-ch",
-          "giardiniere-a-per-progetti-di-giardinaggio-fachkraft-ch-gmbh-zurich-a9ee89bc6c"
-        ]
-      },
-      "firstSeenAt": "2026-11-20T23:15:15.778Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:10:53.285Z",
-      "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T23:05:17.441Z"
     },

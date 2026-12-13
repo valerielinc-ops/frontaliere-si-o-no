@@ -978,7 +978,21 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:40:53.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        },
+        "en": {
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        },
+        "de": {
+          "oberarztin-oberarzt-pdgr-ch": "GR"
+        },
+        "fr": {
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        }
+      }
     },
     {
       "id": "pdgr-8e8d960206c6",
@@ -2475,7 +2489,20 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:40:30.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur": "GR",
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2": "GR",
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch": "GR"
+        },
+        "en": {
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur": "GR"
+        },
+        "fr": {
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur": "GR"
+        }
+      }
     },
     {
       "id": "pdgr-4ea604a5bda9",
@@ -2855,101 +2882,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "pdgr-0a446d3e0fd5",
-      "slug": "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur",
-      "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur",
-        "en": "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur",
-        "de": "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch",
-        "fr": "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur"
-      },
-      "company": "Psychiatrische Dienste Graubünden",
-      "companyKey": "pdgr",
-      "companyDomain": "pdgr.ch",
-      "title": "Dipl. Pflegefachperson HF für die Nachtwache",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a SSS per il servizio notturno",
-        "en": "Registered Nurse (HF) for Night Duty",
-        "de": "Dipl. Pflegefachperson HF für die Nachtwache",
-        "fr": "Infirmier·ère diplômé·e ES pour le service de nuit"
-      },
-      "description": "Ihre Umgebung:\nDie Jugendstation richtet sich an Jugendliche ab etwa 13 Jahren und bietet einen geschützten Ort für Kriseninterventionen, diagnostische Abklärungen und therapeutische Aufenthalte. Sie kann offen oder geschlossen geführt werden und verfügt über sieben Behandlungsplätze.\n\nIhre Aufgaben:\n- Sie sind verantwortlich für die Überwachung und Betreuung in der Nacht\n\n- Sie sind mitverantwortlich für das milieutherapeutische Angebot auf der Station\n\n- Sie sind in der Entwicklung, Umsetzung und laufenden Anpassung der Behandlungsplanung, im Sinne der lösungs-, ziel- und systemorientierten Sozialpädagogik und des Pflegefachs, beteiligt\n\nUnser Anforderungsprofil:\n- Sie sind Dipl. Pflegefachfrau HF oder Dipl. Pflegefachmann HF\n\n- Sie haben idealerweise Berufserfahrung in der Kinder- und Jugendpsychiatrie und arbeiten patientenorientiert\n\n- Sie sind flexibel, belastbar, konfliktfähig und übernehmen gerne Verantwortung\n\nWir bieten Ihnen:\n- Abwechslungsreiche interdisziplinäre Zusammenarbeit in einem professionellen Team\n\n- Wir arbeiten nach lösungs- und ressourcenorientierten systemischen Ansätzen, sowie milieu- und soziotherapeutischen Grundsätzen\n\n- Fachliche und persönliche Fort- und Weiterbildungsmöglichkeiten – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Mit Teilzeitarbeitsmodellen, frühzeitiger Dienstplanung und unbezahlten Urlauben eine optimale Work-Life-Balance",
-      "descriptionByLocale": {
-        "it": "Il tuo ambiente:\nIl reparto per adolescenti è rivolto ai giovani a partire da circa 13 anni e offre un luogo protetto per interventi in situazioni di crisi, accertamenti diagnostici e soggiorni terapeutici. Può essere gestito in regime aperto o chiuso e dispone di sette posti per il trattamento.\n\nI suoi compiti:\n- È responsabile della sorveglianza e dell’assistenza durante la notte\n\n- È corresponsabile dell’offerta terapeutico-ambientale del reparto\n\n- Partecipa allo sviluppo, all’attuazione e all’adeguamento continuo della pianificazione del trattamento, secondo i principi della pedagogia sociale e dell’assistenza infermieristica orientate alle soluzioni, agli obiettivi e al sistema\n\nIl nostro profilo richiesto:\n- È infermiera diplomata HF o infermiere diplomato HF\n\n- Ha idealmente esperienza professionale in psichiatria infantile e adolescenziale e lavora con un approccio orientato ai pazienti\n\n- È flessibile, resistente allo stress, capace di gestire i conflitti e si assume volentieri responsabilità\n\nLe offriamo:\n- Collaborazione interdisciplinare variegata all’interno di un team professionale\n\n- Lavoriamo secondo approcci sistemici orientati alle soluzioni e alle risorse, nonché secondo principi terapeutico-ambientali e socioterapeutici\n\n- Possibilità di formazione continua e aggiornamento professionale e personale: sosteniamo anche le sue richieste di formazione esterna\n\n- Condizioni di lavoro all’avanguardia\n\n- Modelli di lavoro a tempo parziale, pianificazione anticipata dei turni e congedi non retribuiti per un equilibrio ottimale tra vita professionale e privata",
-        "en": "Your setting:\nThe youth unit is intended for adolescents aged around 13 and older and provides a protected place for crisis interventions, diagnostic assessments, and therapeutic stays. It can be run as an open or closed unit and has seven treatment places.\n\nYour responsibilities:\n- You are responsible for monitoring and providing care at night\n\n- You share responsibility for the milieu therapy program on the unit\n\n- You participate in developing, implementing, and continuously adapting treatment plans in line with solution-focused, goal-oriented, and systemic social pedagogy and nursing practice\n\nOur requirements:\n- You are a registered nurse with an HF diploma\n\n- Ideally, you have professional experience in child and adolescent psychiatry and work with a patient-oriented approach\n\n- You are flexible, resilient, able to handle conflict, and willing to take responsibility\n\nWe offer you:\n- Varied interdisciplinary collaboration in a professional team\n\n- We work according to solution- and resource-oriented systemic approaches, as well as milieu- and sociotherapeutic principles\n\n- Professional and personal training and development opportunities—we also support your external training needs\n\n- Progressive working conditions\n\n- An optimal work-life balance with part-time work models, early scheduling, and unpaid leave",
-        "de": "Ihre Umgebung:\nDie Jugendstation richtet sich an Jugendliche ab etwa 13 Jahren und bietet einen geschützten Ort für Kriseninterventionen, diagnostische Abklärungen und therapeutische Aufenthalte. Sie kann offen oder geschlossen geführt werden und verfügt über sieben Behandlungsplätze.\n\nIhre Aufgaben:\n- Sie sind verantwortlich für die Überwachung und Betreuung in der Nacht\n\n- Sie sind mitverantwortlich für das milieutherapeutische Angebot auf der Station\n\n- Sie sind in der Entwicklung, Umsetzung und laufenden Anpassung der Behandlungsplanung, im Sinne der lösungs-, ziel- und systemorientierten Sozialpädagogik und des Pflegefachs, beteiligt\n\nUnser Anforderungsprofil:\n- Sie sind Dipl. Pflegefachfrau HF oder Dipl. Pflegefachmann HF\n\n- Sie haben idealerweise Berufserfahrung in der Kinder- und Jugendpsychiatrie und arbeiten patientenorientiert\n\n- Sie sind flexibel, belastbar, konfliktfähig und übernehmen gerne Verantwortung\n\nWir bieten Ihnen:\n- Abwechslungsreiche interdisziplinäre Zusammenarbeit in einem professionellen Team\n\n- Wir arbeiten nach lösungs- und ressourcenorientierten systemischen Ansätzen, sowie milieu- und soziotherapeutischen Grundsätzen\n\n- Fachliche und persönliche Fort- und Weiterbildungsmöglichkeiten – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Mit Teilzeitarbeitsmodellen, frühzeitiger Dienstplanung und unbezahlten Urlauben eine optimale Work-Life-Balance",
-        "fr": "Votre environnement :\nL’unité pour adolescents s’adresse aux jeunes à partir d’environ 13 ans et leur offre un lieu protégé pour des interventions de crise, des évaluations diagnostiques et des séjours thérapeutiques. Elle peut fonctionner en mode ouvert ou fermé et dispose de sept places de traitement.\n\nVos missions :\n- Vous êtes responsable de la surveillance et de l’accompagnement pendant la nuit\n\n- Vous partagez la responsabilité de l’offre thérapeutique du milieu au sein de l’unité\n\n- Vous participez à l’élaboration, à la mise en œuvre et à l’adaptation continue de la planification du traitement, dans l’esprit d’une pédagogie sociale et de soins infirmiers axés sur les solutions, les objectifs et les systèmes\n\nNotre profil recherché :\n- Vous êtes infirmière diplômée ES ou infirmier diplômé ES\n\n- Vous avez idéalement une expérience professionnelle en psychiatrie de l’enfant et de l’adolescent et travaillez dans une approche centrée sur les patients\n\n- Vous faites preuve de flexibilité, de résistance, savez gérer les conflits et aimez assumer des responsabilités\n\nNous vous offrons :\n- Une collaboration interdisciplinaire variée au sein d’une équipe professionnelle\n\n- Nous travaillons selon des approches systémiques axées sur les solutions et les ressources, ainsi que selon des principes de thérapie du milieu et de sociothérapie\n\n- Des possibilités de formation continue et de perfectionnement professionnel et personnel – nous soutenons également vos projets de formation externe\n\n- Des conditions de travail progressistes\n\n- Des modèles de travail à temps partiel, une planification anticipée des horaires et des congés non payés pour un équilibre optimal entre vie professionnelle et vie privée"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
-      "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:40:23.893Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Psichiatria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-30",
-      "postedDate": "2026-10-30",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Kinder- und Jugendpsychiatrie",
-      "facility": "Jugendstation",
-      "pensumMin": 20,
-      "pensumMax": 40,
-      "pensum": "20 - 40%",
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2",
-        "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2",
-          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch"
-        ]
-      },
-      "firstSeenAt": "2026-04-14T10:28:30.371Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrische Dienste Graubünden",
-        "streetAddress": "Loëstrasse 220",
-        "postalCode": "7000",
-        "addressLocality": "Chur",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:50:16.545Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Loëstrasse 220",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:40:23.893Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "pdgr-db829fb379da",
       "slug": "terapista-dello-sport-psychiatrische-dienste-graubunden-cazis-chur",
       "slugByLocale": {
@@ -3229,91 +3161,6 @@
       "validThrough": "2027-02-10T21:40:20.188Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
-    },
-    {
-      "id": "pdgr-4e69f437387b",
-      "slug": "oberarztin-oberarzt-pdgr-ch-2",
-      "slugByLocale": {
-        "it": "oberarztin-oberarzt-pdgr-ch-2",
-        "en": "oberarztin-oberarzt-pdgr-ch-2",
-        "de": "oberarztin-oberarzt-pdgr-ch",
-        "fr": "oberarztin-oberarzt-pdgr-ch-2"
-      },
-      "company": "Psychiatrische Dienste Graubünden",
-      "companyKey": "pdgr",
-      "companyDomain": "pdgr.ch",
-      "title": "Oberärztin / Oberarzt",
-      "titleByLocale": {
-        "it": "medico senior / medico senior",
-        "en": "Senior physician / senior physician",
-        "de": "Oberärztin / Oberarzt",
-        "fr": "Médecin supérieur / Médecin supérieur"
-      },
-      "description": "Ihre Umgebung:\nniederprozentig, schwerpunktmässig Wochenende (tagsüber)\n\nEine Funktion für (erfahrene) Fachärztinnen / Fachärzte, die eine klar strukturierte, planbare klinische Aufgabe mit hoher Eigenverantwortung suchen – gut vereinbar mit einer Praxistätigkeit oder weiteren beruflichen Verpflichtungen. Die AKI ist eng mit stationären und ambulanten Angeboten vernetzt und Teil einer modernen, integrierten Versorgungsstruktur.\n\nIhre Aufgaben:\n- Sie übernehmen akutpsychiatrische Beurteilungen und Kriseninterventionen im ambulanten Setting\n\n- Sie behandeln Walk-in Patientinnen und Patienten\n\n- Sie führen konsiliarische Beurteilungen durch, bei Bedarf auch aufsuchende Krisenintervention\n\n- Sie engagieren sich in der Aus- und Weiterbildung jüngerer Kolleginnen und Kollegen und supervidieren Assistenzärztinnen / Assistenzärzten und Psychologinnen / Psychologen\n\n- Sie arbeiten mit erfahrenen Pflegefachpersonen in der Triage zusammen und übernehmen die Fallführung\n\n- Sie entwickeln gemeinsam pragmatische und tragfähige Behandlungspläne\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und haben die Facharztausbildung in Psychiatrie und Psychotherapie abgeschlossen\n\n- Sie bringen Sicherheit in der Einschätzung akuter psychiatrischer Situationen mit\n\n- Sie haben Freude an selbständigem Arbeiten bei gleichzeitig enger Teamabstimmung\n\n- Sie verfügen über eine klare Entscheidungsfindung und einen kollegialen Kommunikationsstil\n\nWir bieten Ihnen:\n- Eine planbare Wochenendtätigkeit tagsüber ohne Nachtverpflichtung\n\n- Hohe Flexibilität und individuelle Gestaltungsmöglichkeiten in der Dienstplanung\n\n- Ein Arbeitspensum, das sich gut mit einer Praxistätigkeit oder anderen Verpflichtungen kombinieren lässt\n\n- Eine gezielte Ergänzung eines etablierten, gut eingespielten Teams\n\n- Kurze Entscheidungswege und direkte Zusammenarbeit mit Pflege und ärztlicher Leitung\n\n- Einbettung in die moderne Versorgungsstruktur der PDGR",
-      "descriptionByLocale": {
-        "it": "Il suo contesto:\na bassa percentuale, prevalentemente nei fine settimana (di giorno)\n\nUn ruolo per mediche e medici specialisti (con esperienza) che desiderano un compito clinico chiaramente strutturato e pianificabile, con elevata responsabilità individuale, ben conciliabile con un'attività in uno studio medico o con altri impegni professionali. L'AKI è strettamente interconnessa con i servizi di degenza e ambulatoriali e fa parte di una moderna struttura assistenziale integrata.\n\nLe sue mansioni:\n- Lei si occupa di valutazioni psichiatriche acute e interventi di crisi in regime ambulatoriale\n\n- Lei tratta pazienti che si presentano senza appuntamento\n\n- Lei effettua valutazioni consulenziali e, se necessario, interventi di crisi sul territorio\n\n- Lei si impegna nella formazione e nell'aggiornamento delle colleghe e dei colleghi più giovani e supervisiona mediche e medici assistenti e psicologhe e psicologi\n\n- Lei collabora con personale infermieristico esperto nel triage e assume la responsabilità dei casi\n\n- Lei elabora insieme al team piani terapeutici pragmatici e sostenibili\n\nIl nostro profilo richiesto:\n- Lei ha conseguito una laurea in medicina e ha completato la formazione specialistica in psichiatria e psicoterapia\n\n- Lei ha sicurezza nella valutazione di situazioni psichiatriche acute\n\n- Lei apprezza lavorare in autonomia mantenendo al contempo uno stretto coordinamento con il team\n\n- Dispone di una spiccata capacità decisionale e di uno stile comunicativo collegiale\n\nLe offriamo:\n- Un’attività lavorativa nel fine settimana, programmabile e svolta di giorno, senza obbligo di turni notturni\n\n- Elevata flessibilità e possibilità di organizzare individualmente la pianificazione dei turni\n\n- Un carico di lavoro facilmente conciliabile con un’attività in uno studio professionale o con altri impegni\n\n- Un inserimento mirato in un team consolidato e ben affiatato\n\n- Processi decisionali rapidi e collaborazione diretta con il personale infermieristico e la direzione medica\n\n- Inserimento nella moderna struttura assistenziale della PDGR",
-        "en": "Your setting:\nPart-time, mainly weekends (during the day)\n\nA role for (experienced) specialists seeking a clearly structured, predictable clinical position with a high degree of autonomy—well suited to combining with a private practice or other professional commitments. The AKI is closely connected with inpatient and outpatient services and is part of a modern, integrated care structure.\n\nYour responsibilities:\n- You conduct acute psychiatric assessments and crisis interventions in an outpatient setting\n\n- You treat walk-in patients\n\n- You conduct consultations and, when needed, provide outreach crisis intervention\n\n- You contribute to the training and professional development of junior colleagues and supervise resident physicians and psychologists\n\n- You work with experienced nursing professionals in triage and take responsibility for case management\n\n- You develop pragmatic, sustainable treatment plans together\n\nOur requirements:\n- You have completed a degree in medicine and specialist training in psychiatry and psychotherapy\n\n- You are confident in assessing acute psychiatric situations\n\n- You enjoy working independently while coordinating closely with the team\n\n- You make clear decisions and communicate collegially\n\nWe offer:\n- Predictable daytime weekend work with no night shifts\n\n- A high degree of flexibility and the opportunity to shape your work schedule\n\n- A workload that can be combined easily with a private practice or other commitments\n\n- An opportunity to complement an established, well-coordinated team\n\n- Short decision-making processes and close collaboration with nursing staff and medical leadership\n\n- Integration into PDGR's modern care structure",
-        "de": "Ihre Umgebung:\nniederprozentig, schwerpunktmässig Wochenende (tagsüber)\n\nEine Funktion für (erfahrene) Fachärztinnen / Fachärzte, die eine klar strukturierte, planbare klinische Aufgabe mit hoher Eigenverantwortung suchen – gut vereinbar mit einer Praxistätigkeit oder weiteren beruflichen Verpflichtungen. Die AKI ist eng mit stationären und ambulanten Angeboten vernetzt und Teil einer modernen, integrierten Versorgungsstruktur.\n\nIhre Aufgaben:\n- Sie übernehmen akutpsychiatrische Beurteilungen und Kriseninterventionen im ambulanten Setting\n\n- Sie behandeln Walk-in Patientinnen und Patienten\n\n- Sie führen konsiliarische Beurteilungen durch, bei Bedarf auch aufsuchende Krisenintervention\n\n- Sie engagieren sich in der Aus- und Weiterbildung jüngerer Kolleginnen und Kollegen und supervidieren Assistenzärztinnen / Assistenzärzten und Psychologinnen / Psychologen\n\n- Sie arbeiten mit erfahrenen Pflegefachpersonen in der Triage zusammen und übernehmen die Fallführung\n\n- Sie entwickeln gemeinsam pragmatische und tragfähige Behandlungspläne\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und haben die Facharztausbildung in Psychiatrie und Psychotherapie abgeschlossen\n\n- Sie bringen Sicherheit in der Einschätzung akuter psychiatrischer Situationen mit\n\n- Sie haben Freude an selbständigem Arbeiten bei gleichzeitig enger Teamabstimmung\n\n- Sie verfügen über eine klare Entscheidungsfindung und einen kollegialen Kommunikationsstil\n\nWir bieten Ihnen:\n- Eine planbare Wochenendtätigkeit tagsüber ohne Nachtverpflichtung\n\n- Hohe Flexibilität und individuelle Gestaltungsmöglichkeiten in der Dienstplanung\n\n- Ein Arbeitspensum, das sich gut mit einer Praxistätigkeit oder anderen Verpflichtungen kombinieren lässt\n\n- Eine gezielte Ergänzung eines etablierten, gut eingespielten Teams\n\n- Kurze Entscheidungswege und direkte Zusammenarbeit mit Pflege und ärztlicher Leitung\n\n- Einbettung in die moderne Versorgungsstruktur der PDGR",
-        "fr": "Votre environnement :\nÀ faible taux d’activité, principalement le week-end (en journée)\n\nUn poste destiné à des médecins spécialistes (expérimentés) qui recherchent une mission clinique clairement structurée et planifiable, assortie d’une grande autonomie — facilement compatible avec une activité en cabinet ou d’autres obligations professionnelles. L’AKI est étroitement liée aux offres de soins stationnaires et ambulatoires et fait partie d’une structure de soins moderne et intégrée.\n\nVos missions :\n- Vous prenez en charge des évaluations psychiatriques aiguës et des interventions de crise dans le cadre ambulatoire\n\n- Vous prenez en charge des patientes et patients sans rendez-vous\n\n- Vous réalisez des évaluations de liaison et, si nécessaire, des interventions de crise sur le terrain\n\n- Vous vous investissez dans la formation initiale et continue de jeunes collègues et supervisez des médecins assistants et des psychologues\n\n- Vous collaborez au triage avec des professionnels des soins expérimentés et assurez la conduite des cas\n\n- Vous élaborez conjointement des plans de traitement pragmatiques et viables\n\nNotre profil recherché :\n- Vous êtes titulaire d’un diplôme en médecine humaine et avez achevé votre formation de spécialiste en psychiatrie et psychothérapie\n\n- Vous êtes à l’aise pour évaluer les situations psychiatriques aiguës\n\n- Vous appréciez le travail autonome tout en coordonnant étroitement avec l’équipe\n\n- Vous prenez des décisions avec discernement et avez un style de communication collégial\n\nNous vous offrons :\n- Une activité planifiable le week-end, en journée, sans obligation de travailler la nuit\n\n- Une grande flexibilité et des possibilités d’aménagement individuel du planning de service\n\n- Un volume d’activité facile à combiner avec une activité en cabinet ou d’autres obligations\n\n- Un renfort ciblé au sein d’une équipe établie et bien rodée\n\n- Des circuits décisionnels courts et une collaboration directe avec les équipes soignantes et la direction médicale\n\n- Une intégration dans la structure de soins moderne des PDGR"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
-      "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:40:18.962Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Psichiatria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Erwachsenenpsychiatrie",
-      "facility": "Zentrum für Krisenintervention und Psychotische Erkrankungen",
-      "pensumMin": 20,
-      "pensumMax": 50,
-      "pensum": "20 - 50%",
-      "firstSeenAt": "2026-04-14T10:28:30.371Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrische Dienste Graubünden",
-        "streetAddress": "Loëstrasse 220",
-        "postalCode": "7000",
-        "addressLocality": "Chur",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:50:16.545Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Loëstrasse 220",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T21:40:18.962Z",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "pdgr-4b268df8a15d",
