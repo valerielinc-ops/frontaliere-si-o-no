@@ -1242,7 +1242,10 @@
         "fr": "Optométriste"
       },
       "slugByLocale": {
-        "fr": "optometriste-swiss-medical-network"
+        "fr": "optometriste-swiss-medical-network",
+        "it": "optometriste-swiss-medical-network",
+        "en": "optometriste-swiss-medical-network",
+        "de": "optometriste-swiss-medical-network"
       },
       "slug": "optometriste-swiss-medical-network",
       "category": "healthcare",
@@ -1308,7 +1311,7 @@
         "it": "optometriste-swiss-medical-network-lausanne-5ce430c595",
         "en": "optometriste-swiss-medical-network-lausanne-5ce430c595",
         "de": "optometriste-swiss-medical-network-lausanne-5ce430c595",
-        "fr": "optometriste-swiss-medical-network"
+        "fr": "optometriste-swiss-medical-network-5xhxk1"
       },
       "slug": "optometriste-swiss-medical-network-lausanne-5ce430c595",
       "category": "healthcare",
@@ -1328,7 +1331,6 @@
       "previousSlugs": [
         "optometriste-swiss-medical-network",
         "optometriste-swiss-medical-network-lausanne-7252f4ec42",
-        "optometriste-swiss-medical-network-5xhxk1",
         "optometria-swiss-medical-network-lausanne",
         "optometrist-swiss-medical-network-lausanne",
         "optometriker-swiss-medical-network-lausanne"
@@ -1350,7 +1352,7 @@
           "optometriker-swiss-medical-network-lausanne"
         ],
         "fr": [
-          "optometriste-swiss-medical-network-5xhxk1"
+          "optometriste-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-27T09:17:28.957Z",
