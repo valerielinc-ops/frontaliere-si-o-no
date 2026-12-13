@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hilti",
-  "assembledAt": "2026-12-08T21:22:04.881Z",
+  "assembledAt": "2026-12-13T20:06:51.382Z",
   "runId": "48162305119",
   "jobs": [
     {
@@ -84,14 +84,15 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:59.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-19799-en",
       "slug": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "it": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
-        "en": "intern-cybersecurity-m-f-x-hilti-ch",
+        "en": "intern-cybersecurity-m-f-x-hilti-buchs",
         "de": "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen",
         "fr": "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen"
       },
@@ -137,15 +138,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "intern-cybersecurity-m-f-x-hilti-ch",
-        "intern-cybersecurity-m-f-x-hilti-buchs"
+        "intern-cybersecurity-m-f-x-hilti-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "intern-cybersecurity-m-f-x-hilti-ch"
         ],
         "en": [
-          "intern-cybersecurity-m-f-x-hilti-buchs"
+          "intern-cybersecurity-m-f-x-hilti-ch"
         ],
         "de": [
           "intern-cybersecurity-m-f-x-hilti-ch"
@@ -178,7 +178,7 @@
       "slug": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "it": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
-        "en": "intern-it-controlling-m-f-x-hilti-ch",
+        "en": "intern-it-controlling-m-f-x-hilti-buchs",
         "de": "praktikant-it-controlling-m-f-x-hilti-buchs-st-gallen",
         "fr": "stagiaire-it-controlling-m-f-x-hilti-buchs-st-gallen"
       },
@@ -224,15 +224,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "intern-it-controlling-m-f-x-hilti-ch",
-        "intern-it-controlling-m-f-x-hilti-buchs"
+        "intern-it-controlling-m-f-x-hilti-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "intern-it-controlling-m-f-x-hilti-ch"
         ],
         "en": [
-          "intern-it-controlling-m-f-x-hilti-buchs"
+          "intern-it-controlling-m-f-x-hilti-ch"
         ],
         "de": [
           "intern-it-controlling-m-f-x-hilti-ch"
@@ -335,7 +334,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:59.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21354-de",
@@ -604,7 +604,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:21:59.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21397-de",
@@ -789,7 +790,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:21:59.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21637-en",
@@ -955,7 +957,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:21:59.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22392-de",
@@ -1038,7 +1041,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:21:59.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22371-fr",
@@ -1287,7 +1291,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:21:59.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22747-de",
@@ -1457,12 +1462,12 @@
     },
     {
       "id": "hilti-23138-de",
-      "slug": "teamlead-hr-operations-m-w-d-hilti-ch",
+      "slug": "teamlead-risorse-umane-operations-m-w-d-hilti-zurich",
       "slugByLocale": {
-        "de": "teamlead-hr-operations-m-w-d-hilti-ch",
-        "it": "teamlead-hr-operations-m-w-d-hilti-ch",
-        "en": "teamlead-hr-operations-m-w-d-hilti-ch",
-        "fr": "teamlead-hr-operations-m-w-d-hilti-ch"
+        "de": "teamlead-hr-operations-m-w-d-hilti-zurich",
+        "it": "teamlead-risorse-umane-operations-m-w-d-hilti-zurich",
+        "en": "teamlead-hr-operations-m-f-d-hilti-zurich",
+        "fr": "teamlead-ressources-humaines-operations-m-w-d-hilti-zurich"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -1524,7 +1529,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:21:59.379Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:21:59.379Z"
+      "firstSeenAt": "2026-12-08T21:21:59.379Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "teamlead-hr-operations-m-w-d-hilti-ch"
+        ],
+        "en": [
+          "teamlead-hr-operations-m-w-d-hilti-ch"
+        ],
+        "de": [
+          "teamlead-hr-operations-m-w-d-hilti-ch"
+        ],
+        "fr": [
+          "teamlead-hr-operations-m-w-d-hilti-ch"
+        ]
+      },
+      "previousSlugs": [
+        "teamlead-hr-operations-m-w-d-hilti-ch"
+      ]
     }
   ]
 }

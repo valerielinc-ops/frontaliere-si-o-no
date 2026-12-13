@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hug",
-  "assembledAt": "2026-12-08T21:24:58.472Z",
+  "assembledAt": "2026-12-13T20:08:08.331Z",
   "runId": "48162305119",
   "jobs": [
     {
@@ -1063,7 +1063,8 @@
       "streetAddress": "Chêne-Bourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:24:27.861Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-d43187499a0e",
@@ -1174,7 +1175,8 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:24:27.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-d80a67c03804",
@@ -1768,7 +1770,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:24:27.855Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-6de748d88e94",
@@ -2017,7 +2020,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:24:27.854Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-865d22739b92",
@@ -3101,7 +3105,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-30fc07631af7",
@@ -3185,7 +3190,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-6c3e8bba77e5",
@@ -3356,7 +3362,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-199ab5ee1edf",
@@ -4121,7 +4128,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:24:27.835Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-276f0d0c7a8a",
@@ -4454,7 +4462,8 @@
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:24:27.827Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-fa3d399eb9eb",
@@ -5543,7 +5552,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:27.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-1c3f18ccfe94",
@@ -5627,7 +5637,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:27.806Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-68ffb650004d",
@@ -5803,12 +5814,12 @@
     },
     {
       "id": "hug-c16ef906d0ab",
-      "slug": "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve",
+      "slug": "automazione-dell-ingegnere-o-dell-ingegnere-adb-specialista-hmi-scada-100-hug-geneve",
       "slugByLocale": {
         "fr": "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve",
-        "it": "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve",
-        "en": "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve",
-        "de": "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve"
+        "it": "automazione-dell-ingegnere-o-dell-ingegnere-adb-specialista-hmi-scada-100-hug-geneve",
+        "en": "engineer-or-engineer-building-automation-adb-specialist-hmi-scada-100-hug-geneve",
+        "de": "ingenieur-oder-ingenieur-gebaudeautomation-adb-spezialist-hmi-scada-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5871,16 +5882,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.802Z"
+      "firstSeenAt": "2026-12-08T21:24:27.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve"
+        ],
+        "en": [
+          "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve"
+        ],
+        "de": [
+          "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "ingenieur-ou-ingenieure-automatisme-du-batiment-adb-specialiste-hmi-scada-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-a200f675e79e",
-      "slug": "referent-ou-referente-metier-en-recouvrement-100-hug-geneve",
+      "slug": "riferimento-o-commercio-di-copertura-100-hug-geneve",
       "slugByLocale": {
         "fr": "referent-ou-referente-metier-en-recouvrement-100-hug-geneve",
-        "it": "referent-ou-referente-metier-en-recouvrement-100-hug-geneve",
-        "en": "referent-ou-referente-metier-en-recouvrement-100-hug-geneve",
-        "de": "referent-ou-referente-metier-en-recouvrement-100-hug-geneve"
+        "it": "riferimento-o-commercio-di-copertura-100-hug-geneve",
+        "en": "reference-or-trade-in-covering-100-hug-geneve",
+        "de": "referenz-oder-handel-mit-abdeckung-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -5943,7 +5968,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.801Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.801Z"
+      "firstSeenAt": "2026-12-08T21:24:27.801Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "referent-ou-referente-metier-en-recouvrement-100-hug-geneve"
+        ],
+        "en": [
+          "referent-ou-referente-metier-en-recouvrement-100-hug-geneve"
+        ],
+        "de": [
+          "referent-ou-referente-metier-en-recouvrement-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "referent-ou-referente-metier-en-recouvrement-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-83629e303f46",
@@ -6027,12 +6066,12 @@
     },
     {
       "id": "hug-0606edc9c361",
-      "slug": "gestionnaire-en-logistique-100-hug-geneve",
+      "slug": "responsabile-logistica-100-hug-geneve",
       "slugByLocale": {
         "fr": "gestionnaire-en-logistique-100-hug-geneve",
-        "it": "gestionnaire-en-logistique-100-hug-geneve",
-        "en": "gestionnaire-en-logistique-100-hug-geneve",
-        "de": "gestionnaire-en-logistique-100-hug-geneve"
+        "it": "responsabile-logistica-100-hug-geneve",
+        "en": "logistics-manager-100-hug-geneve",
+        "de": "logistikmanager-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6095,16 +6134,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.794Z"
+      "firstSeenAt": "2026-12-08T21:24:27.794Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-en-logistique-100-hug-geneve"
+        ],
+        "en": [
+          "gestionnaire-en-logistique-100-hug-geneve"
+        ],
+        "de": [
+          "gestionnaire-en-logistique-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "gestionnaire-en-logistique-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-75b39ab45ff5",
-      "slug": "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve",
+      "slug": "consigliere-legale-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve",
-        "it": "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve",
-        "en": "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve",
-        "de": "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
+        "it": "consigliere-legale-80-al-100-hug-geneve",
+        "en": "legal-adviser-80-to-100-hug-geneve",
+        "de": "rechtsberater-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6167,16 +6221,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.793Z"
+      "firstSeenAt": "2026-12-08T21:24:27.793Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-bdee7c179321",
-      "slug": "psychologue-psychotherapeute-70-a-80-hug-puplinge",
+      "slug": "psicologo-psicoterapeuta-70-80-hug-puplinge",
       "slugByLocale": {
         "fr": "psychologue-psychotherapeute-70-a-80-hug-puplinge",
-        "it": "psychologue-psychotherapeute-70-a-80-hug-puplinge",
-        "en": "psychologue-psychotherapeute-70-a-80-hug-puplinge",
-        "de": "psychologue-psychotherapeute-70-a-80-hug-puplinge"
+        "it": "psicologo-psicoterapeuta-70-80-hug-puplinge",
+        "en": "psychologist-psychotherapist-70-to-80-hug-puplinge",
+        "de": "psychologe-psychotherapeut-70-bis-80-hug-puplinge"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6239,16 +6308,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.791Z"
+      "firstSeenAt": "2026-12-08T21:24:27.791Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-psychotherapeute-70-a-80-hug-puplinge"
+        ],
+        "en": [
+          "psychologue-psychotherapeute-70-a-80-hug-puplinge"
+        ],
+        "de": [
+          "psychologue-psychotherapeute-70-a-80-hug-puplinge"
+        ]
+      },
+      "previousSlugs": [
+        "psychologue-psychotherapeute-70-a-80-hug-puplinge"
+      ]
     },
     {
       "id": "hug-96f38ac13c7c",
-      "slug": "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve",
+      "slug": "hr-litigation-management-specialist-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve",
-        "it": "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve",
-        "en": "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve",
-        "de": "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
+        "it": "hr-litigation-management-specialist-80-al-100-hug-geneve",
+        "en": "hr-litigation-management-specialist-80-to-100-hug-geneve",
+        "de": "hr-litigation-management-specialist-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6311,16 +6395,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.783Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.783Z"
+      "firstSeenAt": "2026-12-08T21:24:27.783Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-e7b200e55a8d",
-      "slug": "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve",
+      "slug": "ingegnere-tecnico-e-edificio-elettrico-100-hug-geneve",
       "slugByLocale": {
         "fr": "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve",
-        "it": "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve",
-        "en": "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve",
-        "de": "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve"
+        "it": "ingegnere-tecnico-e-edificio-elettrico-100-hug-geneve",
+        "en": "technical-project-engineer-and-electrical-building-100-hug-geneve",
+        "de": "technischer-projektingenieur-und-elektrogebaude-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6383,7 +6482,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.782Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.782Z"
+      "firstSeenAt": "2026-12-08T21:24:27.782Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve"
+        ],
+        "en": [
+          "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve"
+        ],
+        "de": [
+          "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "ingenieur-ou-ingenieure-de-projet-technique-et-batiment-en-electricite-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-f42bd7fc4aae",
@@ -6391,8 +6504,8 @@
       "slugByLocale": {
         "fr": "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve",
         "it": "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve",
-        "en": "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve",
-        "de": "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve"
+        "en": "data-analyst-migration-of-dashboards-to-qlik-sense-100-hug-geneve",
+        "de": "data-analyst-migration-von-dashboards-zu-qlik-sense-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6455,7 +6568,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.780Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.780Z"
+      "firstSeenAt": "2026-12-08T21:24:27.780Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve"
+        ],
+        "de": [
+          "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-5f74d77a37eb",
@@ -6540,12 +6665,12 @@
     },
     {
       "id": "hug-eed0fb7139b0",
-      "slug": "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana",
+      "slug": "operatore-operativo-crans-montana-70-hug-crans-montana",
       "slugByLocale": {
         "fr": "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana",
-        "it": "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana",
-        "en": "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana",
-        "de": "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana"
+        "it": "operatore-operativo-crans-montana-70-hug-crans-montana",
+        "en": "operating-officer-crans-montana-70-hug-crans-montana",
+        "de": "operating-officer-crans-montana-70-hug-crans-montana"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6608,16 +6733,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.777Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.777Z"
+      "firstSeenAt": "2026-12-08T21:24:27.777Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana"
+        ],
+        "en": [
+          "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana"
+        ],
+        "de": [
+          "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana"
+        ]
+      },
+      "previousSlugs": [
+        "agente-ou-agent-d-exploitation-crans-montana-70-hug-crans-montana"
+      ]
     },
     {
       "id": "hug-fe45edfefa5d",
-      "slug": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
+      "slug": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge",
       "slugByLocale": {
         "fr": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
-        "it": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
-        "en": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge",
-        "de": "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
+        "it": "psicologo-responsabile-della-squadra-80-al-100-hug-puplinge",
+        "en": "psychologist-responsible-for-team-80-to-100-hug-puplinge",
+        "de": "psychologe-verantwortlich-fur-team-80-bis-100-hug-puplinge"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6680,14 +6819,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.776Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:27.776Z"
+      "firstSeenAt": "2026-12-08T21:24:27.776Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
+        ],
+        "en": [
+          "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
+        ],
+        "de": [
+          "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
+        ]
+      },
+      "previousSlugs": [
+        "psychologue-responsable-d-equipe-80-a-100-hug-puplinge"
+      ]
     },
     {
       "id": "hug-1ca1740406c4",
-      "slug": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
+      "slug": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
       "slugByLocale": {
         "fr": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
-        "it": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
+        "it": "cucinare-o-cucinare-imparare-cfc-crans-montana-100-hug-crans-montana",
         "en": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana",
         "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana"
       },
@@ -6752,7 +6905,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:24:27.763Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-04T09:27:50.800Z"
+      "firstSeenAt": "2026-11-04T09:27:50.800Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cook-or-cook-learning-cfc-crans-montana-100-hug-crans-montana"
+        ],
+        "de": [
+          "kochen-oder-kochen-lernen-cfc-crans-montana-100-hug-crans-montana"
+        ],
+        "it": [
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana"
+        ]
+      },
+      "previousSlugs": [
+        "cook-or-cook-learning-cfc-crans-montana-100-hug-crans-montana",
+        "kochen-oder-kochen-lernen-cfc-crans-montana-100-hug-crans-montana",
+        "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hug-crans-montana"
+      ]
     },
     {
       "id": "hug-ba3b6fe1f434",
@@ -7090,7 +7259,8 @@
       "validThrough": "2027-02-22T21:25:08.798Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:27.878Z"
+      "crawlerMissAt": "2026-12-08T21:24:27.878Z",
+      "needsRetranslation": true
     },
     {
       "id": "hug-a67f037f62c1",

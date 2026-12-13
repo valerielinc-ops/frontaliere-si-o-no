@@ -1,24 +1,6 @@
 {
   "days": [
     {
-      "date": "2026-10-12",
-      "windowHours": 168,
-      "counts": {
-        "autologin_code": 0,
-        "email_token": 210,
-        "legacy_auth_token": 0,
-        "missing": 0
-      },
-      "writerCounts": {
-        "cloud_function": 210,
-        "spa": 0,
-        "unknown": 0
-      },
-      "graded": 210,
-      "fallbackRate": 0,
-      "findings": []
-    },
-    {
       "date": "2026-10-13",
       "windowHours": 168,
       "counts": {
@@ -1067,16 +1049,34 @@
       "windowHours": 168,
       "counts": {
         "autologin_code": 0,
-        "email_token": 190,
+        "email_token": 188,
         "legacy_auth_token": 0,
         "missing": 0
       },
       "writerCounts": {
-        "cloud_function": 190,
+        "cloud_function": 188,
         "spa": 0,
         "unknown": 0
       },
-      "graded": 190,
+      "graded": 188,
+      "fallbackRate": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-13",
+      "windowHours": 168,
+      "counts": {
+        "autologin_code": 0,
+        "email_token": 185,
+        "legacy_auth_token": 0,
+        "missing": 0
+      },
+      "writerCounts": {
+        "cloud_function": 185,
+        "spa": 0,
+        "unknown": 0
+      },
+      "graded": 185,
       "fallbackRate": 0,
       "findings": []
     }

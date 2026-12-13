@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bls",
-  "assembledAt": "2026-12-08T21:23:24.860Z",
+  "assembledAt": "2026-12-13T19:53:31.663Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -268,7 +268,8 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "bls-4c9d688c1511",
@@ -638,7 +639,8 @@
       "addressRegion": "BE",
       "streetAddress": "Bönigen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "bls-d6dabb34a823",
@@ -926,7 +928,8 @@
       "addressRegion": "BE",
       "streetAddress": "Hasle bei Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "bls-9d7c2dfda76b",
@@ -1635,12 +1638,12 @@
     },
     {
       "id": "bls-1de95036e73c",
-      "slug": "it-unternehmensarchitekt-in-bls-ag-bern",
+      "slug": "architetto-a-aziendale-it-bls-ag-bern",
       "slugByLocale": {
-        "it": "it-unternehmensarchitekt-in-bls-ag-bern",
-        "en": "it-unternehmensarchitekt-in-bls-ag-bern",
-        "de": "it-unternehmensarchitekt-in-bls-ch",
-        "fr": "it-unternehmensarchitekt-in-bls-ag-bern"
+        "it": "architetto-a-aziendale-it-bls-ag-bern",
+        "en": "it-enterprise-architect-bls-ag-bern",
+        "de": "it-unternehmensarchitekt-in-bls-ag-bern",
+        "fr": "architecte-d-entreprise-it-in-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1697,11 +1700,22 @@
         ]
       },
       "previousSlugs": [
-        "it-unternehmensarchitekt-in-bls-ch"
+        "it-unternehmensarchitekt-in-bls-ch",
+        "it-unternehmensarchitekt-in-bls-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "it-unternehmensarchitekt-in-bls-ch",
+          "it-unternehmensarchitekt-in-bls-ag-bern"
+        ],
+        "en": [
+          "it-unternehmensarchitekt-in-bls-ag-bern"
+        ],
+        "de": [
           "it-unternehmensarchitekt-in-bls-ch"
+        ],
+        "fr": [
+          "it-unternehmensarchitekt-in-bls-ag-bern"
         ]
       },
       "needsRetranslation": true,
@@ -1725,12 +1739,12 @@
     },
     {
       "id": "bls-f4d457f9d973",
-      "slug": "unternehmensenwickler-in-come-lead-project-management-office-bls-ag-bern",
+      "slug": "sviluppatore-trice-aziendale-come-responsabile-del-project-management-office-bls-ag-bern",
       "slugByLocale": {
         "de": "unternehmensenwickler-in-als-lead-project-management-office-bls-ch",
-        "it": "unternehmensenwickler-in-come-lead-project-management-office-bls-ag-bern",
-        "en": "unternehmensenwickler-in-als-lead-project-management-office-bls-ch",
-        "fr": "unternehmensenwickler-in-als-lead-project-management-office-bls-ch"
+        "it": "sviluppatore-trice-aziendale-come-responsabile-del-project-management-office-bls-ag-bern",
+        "en": "corporate-development-specialist-as-lead-project-management-office-bls-ag-bern",
+        "fr": "developpeur-euse-d-entreprise-en-tant-que-responsable-du-bureau-de-gestion-de-projets-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1792,11 +1806,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "unternehmensenwickler-in-als-lead-project-management-office-bls-ch",
+          "unternehmensenwickler-in-come-lead-project-management-office-bls-ag-bern"
+        ],
+        "en": [
+          "unternehmensenwickler-in-als-lead-project-management-office-bls-ch"
+        ],
+        "fr": [
           "unternehmensenwickler-in-als-lead-project-management-office-bls-ch"
         ]
       },
       "previousSlugs": [
-        "unternehmensenwickler-in-als-lead-project-management-office-bls-ch"
+        "unternehmensenwickler-in-als-lead-project-management-office-bls-ch",
+        "unternehmensenwickler-in-come-lead-project-management-office-bls-ag-bern"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -1818,12 +1840,12 @@
     },
     {
       "id": "bls-7400c8de8c44",
-      "slug": "collaboratore-trice-fahrzeugreinigung-bls-ag-bern",
+      "slug": "addetto-a-alla-pulizia-dei-veicoli-bls-ag-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-in-fahrzeugreinigung-bls-ch",
-        "it": "collaboratore-trice-fahrzeugreinigung-bls-ag-bern",
-        "en": "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern",
-        "fr": "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
+        "de": "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern",
+        "it": "addetto-a-alla-pulizia-dei-veicoli-bls-ag-bern",
+        "en": "vehicle-cleaning-employee-bls-ag-bern",
+        "fr": "agent-e-de-nettoyage-de-vehicules-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -1884,11 +1906,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-fahrzeugreinigung-bls-ch",
+          "collaboratore-trice-fahrzeugreinigung-bls-ag-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
+        ],
+        "de": [
           "mitarbeiter-in-fahrzeugreinigung-bls-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-fahrzeugreinigung-bls-ch"
+        "mitarbeiter-in-fahrzeugreinigung-bls-ch",
+        "collaboratore-trice-fahrzeugreinigung-bls-ag-bern",
+        "mitarbeiter-in-fahrzeugreinigung-bls-ag-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

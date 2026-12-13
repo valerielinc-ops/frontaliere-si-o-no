@@ -1,6 +1,6 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-08T21:41:52.999Z",
+  "assembledAt": "2026-12-13T20:08:57.845Z",
   "runId": "48163738920",
   "jobs": [
     {
@@ -80,13 +80,14 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T21:41:02.035Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-30T09:49:12.675Z"
+      "firstSeenAt": "2026-10-30T09:49:12.675Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-b8be687ef351",
-      "slug": "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon",
+      "slug": "project-manager-sviluppo-del-rifornimento-gu-tu-m-f-d-80-100-lucerna-implenia-gisikon",
       "slugByLocale": {
-        "it": "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon",
+        "it": "project-manager-sviluppo-del-rifornimento-gu-tu-m-f-d-80-100-lucerna-implenia-gisikon",
         "en": "project-manager-supply-development-gu-tu-m-f-d-80-100-lucerne-implenia-gisikon",
         "de": "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
         "fr": "gestionnaire-de-projet-developpement-de-l-approvisionnement-gu-tu-h-f-d-80-100-lucerne-implenia-gisikon"
@@ -134,11 +135,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
+        "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
+        "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
+          "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
+          "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon"
         ],
         "en": [
           "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
@@ -163,7 +166,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:41:01.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-ca37ec38d624",
@@ -415,7 +419,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:40:59.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-d0ca2c2701bf",
@@ -502,7 +507,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:40:58.744Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-c3184f4370f7",
@@ -579,7 +585,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:58.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-050f09b29e45",
@@ -661,7 +668,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:57.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-e84e021a1a46",
@@ -746,7 +754,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:57.465Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-b1477be2b20d",
@@ -905,7 +914,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:57.071Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-1d1ceb02f376",
@@ -985,7 +995,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:40:56.874Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-ba382bc12add",
@@ -1157,7 +1168,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:55.826Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-8765b8ef16f8",
@@ -1480,7 +1492,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:40:53.553Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T21:39:07.911Z"
+      "firstSeenAt": "2026-11-19T21:39:07.911Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-cd4f44579927",
@@ -1562,7 +1575,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:40:53.356Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:23:59.083Z"
+      "firstSeenAt": "2026-12-03T09:23:59.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-29d44f94ec72",
@@ -1806,12 +1820,12 @@
     },
     {
       "id": "implenia-0837b16de240",
-      "slug": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon",
+      "slug": "project-manager-sanitary-m-w-d-opfikon-100-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
         "fr": "gestionnaire-de-projet-sanitaire-h-f-d-opfikon-100-implenia-glattpark-opfikon",
         "en": "project-manager-sanitary-m-f-d-opfikon-100-implenia-glattpark-opfikon",
-        "it": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
+        "it": "project-manager-sanitary-m-w-d-opfikon-100-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1859,11 +1873,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch"
+          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
+          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
         ]
       },
       "previousSlugs": [
-        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch"
+        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
+        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -1881,7 +1897,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:52.378Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-10T21:57:24.031Z"
+      "firstSeenAt": "2026-09-10T21:57:24.031Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-14785843bbb9",
@@ -1960,7 +1977,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:40:52.162Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T21:39:07.129Z"
+      "firstSeenAt": "2026-11-19T21:39:07.129Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-6b906ce1c464",
@@ -2130,7 +2148,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:51.770Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-bb465b15a6c8",
@@ -2454,7 +2473,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:50.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-9e6a835a50f7",
@@ -2856,16 +2876,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:49.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-c0bbfbc455f7",
       "slug": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
-        "en": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
+        "en": "zimmermann-efz-m-f-d-80-100-implenia-rumlang",
         "de": "zimmermann-efz-m-w-d-80-100-implenia-ch",
-        "fr": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
+        "fr": "zimmermann-efz-h-f-d-80-100-implenia-rumlang"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -2910,11 +2931,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "zimmermann-efz-m-w-d-80-100-implenia-ch"
+        "zimmermann-efz-m-w-d-80-100-implenia-ch",
+        "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
       ],
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-efz-m-w-d-80-100-implenia-ch"
+        ],
+        "en": [
+          "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
+        ],
+        "fr": [
+          "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
         ]
       },
       "firstSeenAt": "2026-08-13T22:17:43.056Z",
@@ -2933,7 +2961,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:49.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-bb1e544b4819",
@@ -3024,7 +3053,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:40:48.672Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-6f24131d849a",
@@ -3203,7 +3233,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:40:47.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-5a63b9e0dbb4",
@@ -3295,7 +3326,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:40:47.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-9c044da1068d",
@@ -3648,7 +3680,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:46.429Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-be33c942baa6",
@@ -3893,7 +3926,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:40:45.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -3970,7 +4004,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:40:45.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-75645e091fb0",
@@ -4298,7 +4333,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:42.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-69a8937f3d84",
@@ -4716,7 +4752,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:38.932Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-3a76461e4480",
@@ -4802,14 +4839,15 @@
       "validThrough": "2027-03-03T21:37:09.017Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:41:02.058Z"
+      "crawlerMissAt": "2026-12-08T21:41:02.058Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-a8fc6a9d2289",
       "slug": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "costruzione-di-legname-m-f-d-80-100-implenia-rumlang",
-        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3",
+        "en": "foreman-timber-construction-m-f-d-80-100-implenia-rumlang",
         "de": "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
         "fr": "construction-de-bois-de-contremaitre-m-f-d-80-100-implenia-rumlang"
       },
@@ -4860,8 +4898,7 @@
         "costruzione-di-legname-da-calcolatore-senior-m-f-d-80-100-implenia-rumlang",
         "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch",
         "calcolatrice-senior-costruzioni-in-legno-lun-vended-g-80-100-implenia-rumlang",
-        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch",
-        "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
+        "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4872,7 +4909,7 @@
           "vorarbeiter-holzbau-m-w-d-80-100-implenia-ch"
         ],
         "en": [
-          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang"
+          "foreman-timber-construction-m-f-d-80-100-implenia-rumlang-u2ewf3"
         ],
         "fr": [
           "senior-kalkulator-holzbau-m-w-d-80-100-implenia-ch"
@@ -5075,7 +5112,8 @@
       "validThrough": "2027-02-11T21:37:07.891Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:41:02.058Z"
+      "crawlerMissAt": "2026-12-08T21:41:02.058Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-d3aaeb992ed9",
@@ -5160,7 +5198,8 @@
       "validThrough": "2027-03-03T21:37:07.125Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:41:02.058Z"
+      "crawlerMissAt": "2026-12-08T21:41:02.058Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-74d32dc8bf71",
@@ -5418,7 +5457,8 @@
       "validThrough": "2027-02-19T21:36:56.177Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:41:02.058Z"
+      "crawlerMissAt": "2026-12-08T21:41:02.058Z",
+      "needsRetranslation": true
     },
     {
       "id": "implenia-7803783c62eb",

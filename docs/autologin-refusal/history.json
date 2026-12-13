@@ -16,36 +16,6 @@
   },
   "days": [
     {
-      "date": "2026-10-12",
-      "windowHours": 24,
-      "counts": {
-        "accepted": 297,
-        "lockout": 0,
-        "optout": 0,
-        "clock": 1,
-        "noise": 1,
-        "unknown": 0
-      },
-      "byReason": {
-        "invalid_auth_code": 1,
-        "auth_code_not_yet_valid": 1
-      },
-      "graded": 297,
-      "lockoutRate": 0,
-      "acceptedByScheme": {
-        "v1": 294,
-        "legacy": 3
-      },
-      "ageDaysP50": 1,
-      "ageDaysP95": 3,
-      "observedPolicy": {
-        "mintScheme": "v1",
-        "ttlDays": 30,
-        "legacySunset": null
-      },
-      "findings": []
-    },
-    {
       "date": "2026-10-13",
       "windowHours": 24,
       "counts": {
@@ -1794,26 +1764,54 @@
       "date": "2026-12-12",
       "windowHours": 24,
       "counts": {
-        "accepted": 143,
-        "lockout": 1,
+        "accepted": 87,
+        "lockout": 0,
         "optout": 0,
-        "clock": 1,
-        "noise": 1,
+        "clock": 2,
+        "noise": 4,
         "unknown": 0
       },
       "byReason": {
-        "invalid_auth_code": 1,
-        "auth_code_not_yet_valid": 1,
+        "invalid_auth_code": 4,
+        "auth_code_not_yet_valid": 2
+      },
+      "graded": 87,
+      "lockoutRate": 0,
+      "acceptedByScheme": {
+        "legacy": 87
+      },
+      "ageDaysP50": null,
+      "ageDaysP95": null,
+      "observedPolicy": {
+        "mintScheme": "v1",
+        "ttlDays": 30,
+        "legacySunset": null
+      },
+      "findings": []
+    },
+    {
+      "date": "2026-12-13",
+      "windowHours": 24,
+      "counts": {
+        "accepted": 56,
+        "lockout": 1,
+        "optout": 0,
+        "clock": 2,
+        "noise": 2,
+        "unknown": 0
+      },
+      "byReason": {
+        "invalid_auth_code": 2,
+        "auth_code_not_yet_valid": 2,
         "auth_code_expired": 1
       },
-      "graded": 144,
-      "lockoutRate": 0.006944444444444444,
+      "graded": 57,
+      "lockoutRate": 0.017543859649122806,
       "acceptedByScheme": {
-        "legacy": 142,
-        "v1": 1
+        "legacy": 56
       },
-      "ageDaysP50": 27,
-      "ageDaysP95": 27,
+      "ageDaysP50": null,
+      "ageDaysP95": null,
       "observedPolicy": {
         "mintScheme": "v1",
         "ttlDays": 30,

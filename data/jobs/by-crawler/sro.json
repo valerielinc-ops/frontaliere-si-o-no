@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sro",
-  "assembledAt": "2026-12-08T21:17:55.377Z",
+  "assembledAt": "2026-12-13T20:30:01.006Z",
   "runId": "48161891466",
   "jobs": [
     {
@@ -427,7 +427,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-512177a0ee72",
@@ -598,7 +599,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-5004dbbeddd1",
@@ -773,7 +775,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-62593d1e9dbe",
@@ -864,7 +867,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-3e39587bc680",
@@ -956,7 +960,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-3d8abf5b2667",
@@ -1039,7 +1044,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-a3b33595ad9f",
@@ -1122,7 +1128,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-c8dca3a1aabb",
@@ -1287,7 +1294,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-52527b6d3cf0",
@@ -2140,7 +2148,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-75ca3cc525bc",
@@ -2223,7 +2232,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-21a42804a18e",
@@ -2744,9 +2754,9 @@
     },
     {
       "id": "sro-1c91f4ecace2",
-      "slug": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal",
+      "slug": "infermiera-infermiere-diplomato-a-sss-in-psichiatria-stazionaria-80-100-sro-ag-spital-region-oberaargau-langenthal",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "it": "infermiera-infermiere-diplomato-a-sss-in-psichiatria-stazionaria-80-100-sro-ag-spital-region-oberaargau-langenthal",
         "en": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
         "de": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
         "fr": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
@@ -2799,11 +2809,13 @@
       "validThrough": "2027-01-05T23:59:59.999Z",
       "department": "Gesundheitswesen",
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
+        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
+        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
+          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
+          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal"
         ]
       },
       "firstSeenAt": "2026-12-07T21:29:21.147Z",
@@ -3179,7 +3191,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-8b16cd2120c1",
@@ -3520,7 +3533,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-872e204626b5",
@@ -3695,7 +3709,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-fc38d87a5201",
@@ -3782,7 +3797,8 @@
       },
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-6991f5a8e5e9",
@@ -3865,7 +3881,8 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "sro-10e9072cd0d0",

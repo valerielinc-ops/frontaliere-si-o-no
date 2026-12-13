@@ -1,6 +1,6 @@
 {
   "crawlerKey": "paraplegie",
-  "assembledAt": "2026-12-08T21:23:21.735Z",
+  "assembledAt": "2026-12-13T20:19:23.735Z",
   "runId": "48162091065",
   "jobs": [
     {
@@ -98,7 +98,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:23:11.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-d369f62b4e68",
@@ -430,7 +431,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:23:11.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-5be19b397950",
@@ -777,7 +779,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:23:11.353Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-d9c925dbd320",
@@ -990,7 +993,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:23:11.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-75720d9ffa25",
@@ -998,7 +1002,7 @@
       "slugByLocale": {
         "it": "apprendistato-giardiniere-a-cfp-schweizer-paraplegiker-gruppe-nottwil",
         "en": "apprenticeship-as-a-gardener-eba-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "lehrstelle-gartner-in-eba-paraplegie-nottwil",
+        "de": "lehrstelle-gartner-in-eba-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "place-d-apprentissage-de-jardinier-afp-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1046,8 +1050,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "lehrstelle-gartner-in-eba-paraplegie-nottwil",
-        "apprendistato-gartner-in-afp-schweizer-paraplegiker-gruppe-nottwil",
-        "lehrstelle-gartner-in-eba-schweizer-paraplegiker-gruppe-nottwil"
+        "apprendistato-gartner-in-afp-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1058,7 +1061,7 @@
           "lehrstelle-gartner-in-eba-paraplegie-nottwil"
         ],
         "de": [
-          "lehrstelle-gartner-in-eba-schweizer-paraplegiker-gruppe-nottwil"
+          "lehrstelle-gartner-in-eba-paraplegie-nottwil"
         ],
         "fr": [
           "lehrstelle-gartner-in-eba-paraplegie-nottwil"
@@ -1088,7 +1091,7 @@
       "slugByLocale": {
         "it": "apprendistato-specialista-trice-nel-settore-alberghiero-e-dell-economia-domestica-afc-schweizer-paraplegiker-gruppe",
         "en": "apprenticeship-as-a-specialist-in-the-hotel-industry-housekeeping-efz-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-paraplegie-nottwil",
+        "de": "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "poste-d-apprenti-en-hotellerie-menager-cfc-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1136,8 +1139,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-paraplegie-nottwil",
-        "apprendistato-fachfrau-mann-hotellerie-hauswirtschaft-cfc-schweizer-paraplegiker-gruppe-nottwil",
-        "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-schweizer-paraplegiker-gruppe-nottwil"
+        "apprendistato-fachfrau-mann-hotellerie-hauswirtschaft-cfc-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1148,7 +1150,7 @@
           "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-paraplegie-nottwil"
         ],
         "de": [
-          "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-schweizer-paraplegiker-gruppe-nottwil"
+          "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-paraplegie-nottwil"
         ],
         "fr": [
           "lehrstelle-fachfrau-mann-hotellerie-hauswirtschaft-efz-paraplegie-nottwil"
@@ -1178,7 +1180,7 @@
       "slugByLocale": {
         "it": "architetto-a-diplomato-a-fh-o-eth-schweizer-paraplegiker-gruppe-muhen",
         "en": "dipl-architect-in-fh-or-eth-schweizer-paraplegiker-gruppe-muhen",
-        "de": "dipl-architekt-in-fh-oder-eth-paraplegie-muhen",
+        "de": "dipl-architekt-in-fh-oder-eth-schweizer-paraplegiker-gruppe-muhen",
         "fr": "dipl-architecte-en-fh-ou-eth-schweizer-paraplegiker-gruppe-muhen"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1229,8 +1231,7 @@
         "architetto-dipl-in-sup-o-eth-schweizer-paraplegiker-gruppe-muhen",
         "graduate-architect-fh-or-eth-schweizer-paraplegiker-gruppe-muhen",
         "dipl-architecte-en-fh-ou-eth-schweizer-paraplegiker-gruppe-muhen",
-        "dipl-architekt-in-fh-o-eth-schweizer-paraplegiker-gruppe-muhen",
-        "dipl-architekt-in-fh-oder-eth-schweizer-paraplegiker-gruppe-muhen"
+        "dipl-architekt-in-fh-o-eth-schweizer-paraplegiker-gruppe-muhen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1245,7 +1246,7 @@
           "dipl-architekt-in-fh-oder-eth-paraplegie-muhen"
         ],
         "de": [
-          "dipl-architekt-in-fh-oder-eth-schweizer-paraplegiker-gruppe-muhen"
+          "dipl-architekt-in-fh-oder-eth-paraplegie-muhen"
         ],
         "fr": [
           "dipl-architekt-in-fh-oder-eth-paraplegie-muhen"
@@ -1275,7 +1276,7 @@
       "slugByLocale": {
         "it": "rientro-nel-settore-dell-assistenza-infermieristica-schweizer-paraplegiker-gruppe-nottwil",
         "en": "returners-to-nursing-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "wiedereinsteiger-innen-pflege-paraplegie-nottwil",
+        "de": "wiedereinsteiger-innen-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "personnes-reprenant-une-activite-dans-le-domaine-des-soins-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1334,7 +1335,7 @@
           "wiedereinsteiger-innen-pflege-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "wiedereinsteiger-innen-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "wiedereinsteiger-innen-pflege-paraplegie-nottwil"
         ],
         "fr": [
           "wiedereinsteiger-innen-pflege-schweizer-paraplegiker-gruppe-nottwil"
@@ -1364,7 +1365,7 @@
       "slugByLocale": {
         "it": "responsabile-del-settore-infermieristico-schweizer-paraplegiker-gruppe-nottwil",
         "en": "nursing-specialist-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "fachverantwortliche-r-pflege-paraplegie-nottwil",
+        "de": "fachverantwortliche-r-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "responsable-specialise-e-des-soins-infirmiers-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1423,7 +1424,7 @@
           "fachverantwortliche-r-pflege-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "fachverantwortliche-r-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "fachverantwortliche-r-pflege-paraplegie-nottwil"
         ],
         "fr": [
           "fachverantwortliche-r-pflege-schweizer-paraplegiker-gruppe-nottwil"
@@ -1453,7 +1454,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-degli-edifici-e-alla-logistica-interna-dei-trasporti-e-degli-eventi-schweizer-paraplegiker-gruppe",
         "en": "staff-member-for-building-cleaning-and-internal-transport-and-event-logistics-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-paraplegie-nottwil",
+        "de": "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "collaborateur-rice-au-nettoyage-des-batiments-et-a-la-logistique-interne-des-transports-et-des-evenements-schweizer"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1513,7 +1514,7 @@
           "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-schweizer-paraplegiker-gruppe-nottwil"
+          "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-paraplegie-nottwil"
         ],
         "fr": [
           "mitarbeiter-in-gebaudereinigung-und-interne-transport-und-eventlogistik-schweizer-paraplegiker-gruppe-nottwil"
@@ -1543,7 +1544,7 @@
       "slugByLocale": {
         "it": "formatore-trice-di-primo-soccorso-per-la-svizzera-romanda-schweizer-paraplegiker-gruppe-cossonay",
         "en": "first-aid-trainer-for-french-speaking-switzerland-schweizer-paraplegiker-gruppe-cossonay",
-        "de": "ausbildner-in-erste-hilfe-fur-die-westschweiz-paraplegie-cossonay",
+        "de": "ausbildner-in-erste-hilfe-fur-die-westschweiz-schweizer-paraplegiker-gruppe-cossonay",
         "fr": "formateur-trice-en-premiers-secours-pour-la-suisse-romande-schweizer-paraplegiker-gruppe-cossonay"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1590,8 +1591,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "ausbildner-in-erste-hilfe-fur-die-westschweiz-paraplegie-cossonay",
-        "ausbildner-in-erste-hilfe-per-la-westschweiz-schweizer-paraplegiker-gruppe-cossonay",
-        "ausbildner-in-erste-hilfe-fur-die-westschweiz-schweizer-paraplegiker-gruppe-cossonay"
+        "ausbildner-in-erste-hilfe-per-la-westschweiz-schweizer-paraplegiker-gruppe-cossonay"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1602,7 +1602,7 @@
           "ausbildner-in-erste-hilfe-fur-die-westschweiz-paraplegie-cossonay"
         ],
         "de": [
-          "ausbildner-in-erste-hilfe-fur-die-westschweiz-schweizer-paraplegiker-gruppe-cossonay"
+          "ausbildner-in-erste-hilfe-fur-die-westschweiz-paraplegie-cossonay"
         ],
         "fr": [
           "ausbildner-in-erste-hilfe-fur-die-westschweiz-paraplegie-cossonay"
@@ -1624,7 +1624,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:23:11.323Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-b4d6ffa36abb",
@@ -1633,7 +1634,7 @@
         "it": "istruttore-di-pronto-soccorso-per-la-svizzera-francofona-schweizer-paraplegiker-gruppe-cossonay",
         "en": "first-aid-trainer-for-french-speaking-switzerland-schweizer-paraplegiker-gruppe-cossonay-d1aa6e",
         "de": "erste-hilfe-trainer-fur-die-franzosischsprachige-schweiz-schweizer-paraplegiker-gruppe-cossonay",
-        "fr": "formateur-trice-en-premiers-secours-pour-la-suisse-romande-paraplegie-cossonay"
+        "fr": "formateur-trice-en-premiers-secours-pour-la-suisse-romande-schweizer-paraplegiker-gruppe-cossonay"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -1679,8 +1680,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "formateur-trice-en-premiers-secours-pour-la-suisse-romande-paraplegie-cossonay",
-        "formateur-trice-en-premiers-secours-pour-la-suisse-romande-schweizer-paraplegiker-gruppe-cossonay"
+        "formateur-trice-en-premiers-secours-pour-la-suisse-romande-paraplegie-cossonay"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1693,7 +1693,7 @@
           "formateur-trice-en-premiers-secours-pour-la-suisse-romande-paraplegie-cossonay"
         ],
         "fr": [
-          "formateur-trice-en-premiers-secours-pour-la-suisse-romande-schweizer-paraplegiker-gruppe-cossonay"
+          "formateur-trice-en-premiers-secours-pour-la-suisse-romande-paraplegie-cossonay"
         ]
       },
       "firstSeenAt": "2026-11-12T21:50:06.025Z",
@@ -1720,7 +1720,7 @@
       "slugByLocale": {
         "it": "tirocinante-in-terapia-sportiva-schweizer-paraplegiker-gruppe-nottwil",
         "en": "sports-therapy-intern-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "praktikant-in-sporttherapie-paraplegie-nottwil",
+        "de": "praktikant-in-sporttherapie-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "stagiaire-en-therapie-sportive-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1767,8 +1767,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "praktikant-in-sporttherapie-paraplegie-nottwil",
-        "praktikant-in-sporttherapie-schweizer-paraplegiker-gruppe-nottwil"
+        "praktikant-in-sporttherapie-paraplegie-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1778,7 +1777,7 @@
           "praktikant-in-sporttherapie-paraplegie-nottwil"
         ],
         "de": [
-          "praktikant-in-sporttherapie-schweizer-paraplegiker-gruppe-nottwil"
+          "praktikant-in-sporttherapie-paraplegie-nottwil"
         ],
         "fr": [
           "praktikant-in-sporttherapie-paraplegie-nottwil"
@@ -1807,7 +1806,7 @@
       "slugByLocale": {
         "it": "pre-tirocinante-in-agogia-del-lavoro-ifa-presso-parawork-schweizer-paraplegiker-gruppe-nottwil",
         "en": "pre-intern-in-work-pedagogy-ifa-at-parawork-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil",
+        "de": "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "pre-stagiaire-en-agogie-du-travail-ifa-chez-parawork-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1854,8 +1853,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil",
-        "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-schweizer-paraplegiker-gruppe-nottwil"
+        "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1865,7 +1863,7 @@
           "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil"
         ],
         "de": [
-          "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-schweizer-paraplegiker-gruppe-nottwil"
+          "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil"
         ],
         "fr": [
           "vor-praktikant-in-arbeitsagogik-ifa-bei-parawork-paraplegie-nottwil"
@@ -1895,7 +1893,7 @@
       "slugByLocale": {
         "it": "educatore-trice-sociale-come-coach-abitativo-presso-la-parawg-zurich-schweizer-paraplegiker-gruppe-zurich-815eb2870b",
         "en": "social-pedagogue-as-a-residential-coach-at-parawg-zurich-schweizer-paraplegiker-gruppe-zurich",
-        "de": "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-paraplegie-zurich",
+        "de": "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-schweizer-paraplegiker-gruppe-zurich",
         "fr": "educateur-rice-social-e-en-tant-que-coach-residentiel-le-au-sein-de-la-parawg-zurich-schweizer-paraplegiker-gruppe"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -1943,8 +1941,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-paraplegie-zurich",
-        "educatore-trice-sociale-come-coach-abitativo-presso-la-parawg-zurich-schweizer-paraplegiker-gruppe-zurich",
-        "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-schweizer-paraplegiker-gruppe-zurich"
+        "educatore-trice-sociale-come-coach-abitativo-presso-la-parawg-zurich-schweizer-paraplegiker-gruppe-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1952,7 +1949,7 @@
           "educatore-trice-sociale-come-coach-abitativo-presso-la-parawg-zurich-schweizer-paraplegiker-gruppe-zurich"
         ],
         "de": [
-          "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-schweizer-paraplegiker-gruppe-zurich"
+          "sozialpadagog-in-als-wohncoach-in-in-der-parawg-zurich-paraplegie-zurich"
         ]
       },
       "firstSeenAt": "2026-10-15T21:22:21.487Z",
@@ -1979,7 +1976,7 @@
       "slugByLocale": {
         "it": "esperto-studente-in-anestesia-care-nds-hf-schweizer-paraplegiker-gruppe-nottwil-ee4075413a",
         "en": "student-expert-in-anesthesia-care-nds-hf-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "studierende-r-expert-in-in-anasthesiepflege-nds-hf-paraplegie-nottwil",
+        "de": "studierende-r-expert-in-in-anasthesiepflege-nds-hf-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "expert-etudiant-en-soins-anesthesiques-nds-hf-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2039,7 +2036,7 @@
           "studierende-r-expert-in-in-anasthesiepflege-nds-hf-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "studierende-r-expert-in-in-anasthesiepflege-nds-hf-schweizer-paraplegiker-gruppe-nottwil"
+          "studierende-r-expert-in-in-anasthesiepflege-nds-hf-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:06.473Z",
@@ -2067,7 +2064,7 @@
         "it": "architect-dipl-hes-o-fps-schweizer-paraplegiker-gruppe-muhen",
         "en": "architect-dipl-hes-or-fps-schweizer-paraplegiker-gruppe-muhen",
         "de": "architekt-dipl-hes-oder-fps-schweizer-paraplegiker-gruppe-muhen",
-        "fr": "architecte-dipl-hes-ou-epf-paraplegie-muhen"
+        "fr": "architecte-dipl-hes-ou-epf-schweizer-paraplegiker-gruppe-muhen"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -2113,8 +2110,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "architecte-dipl-hes-ou-epf-paraplegie-muhen",
-        "architecte-dipl-hes-ou-epf-schweizer-paraplegiker-gruppe-muhen"
+        "architecte-dipl-hes-ou-epf-paraplegie-muhen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2127,7 +2123,7 @@
           "architecte-dipl-hes-ou-epf-paraplegie-muhen"
         ],
         "fr": [
-          "architecte-dipl-hes-ou-epf-schweizer-paraplegiker-gruppe-muhen"
+          "architecte-dipl-hes-ou-epf-paraplegie-muhen"
         ]
       },
       "firstSeenAt": "2026-11-17T21:26:42.886Z",
@@ -2154,7 +2150,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-alberghiero-schweizer-paraplegiker-gruppe-nottwil-17756bde1c",
         "en": "hotel-service-employee-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "mitarbeiter-in-hotelservice-paraplegie-nottwil",
+        "de": "mitarbeiter-in-hotelservice-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "collaborateur-collaboratrice-service-hotelier-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2201,8 +2197,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiter-in-hotelservice-paraplegie-nottwil",
-        "addetto-a-al-servizio-alberghiero-schweizer-paraplegiker-gruppe-nottwil",
-        "mitarbeiter-in-hotelservice-schweizer-paraplegiker-gruppe-nottwil"
+        "addetto-a-al-servizio-alberghiero-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2210,7 +2205,7 @@
           "addetto-a-al-servizio-alberghiero-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "mitarbeiter-in-hotelservice-schweizer-paraplegiker-gruppe-nottwil"
+          "mitarbeiter-in-hotelservice-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:06.459Z",
@@ -2229,7 +2224,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:23:11.269Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-d4ae258c39a8",
@@ -2237,7 +2233,7 @@
       "slugByLocale": {
         "it": "tecnico-operativo-specializzato-in-meccanica-schweizer-paraplegiker-gruppe-nottwil",
         "en": "mechanical-operations-technician-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "betriebstechniker-in-mechanik-paraplegie-nottwil",
+        "de": "betriebstechniker-in-mechanik-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "technicien-technicienne-d-exploitation-en-mecanique-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2296,7 +2292,7 @@
           "betriebstechniker-in-mechanik-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "betriebstechniker-in-mechanik-schweizer-paraplegiker-gruppe-nottwil"
+          "betriebstechniker-in-mechanik-paraplegie-nottwil"
         ],
         "fr": [
           "betriebstechniker-in-mechanik-schweizer-paraplegiker-gruppe-nottwil"
@@ -2326,7 +2322,7 @@
       "slugByLocale": {
         "it": "responsabile-del-gruppo-di-assistenza-infermieristica-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
         "en": "team-leader-for-intensive-care-nursing-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil",
+        "de": "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "chef-fe-de-groupe-en-soins-de-medecine-intensive-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2385,7 +2381,7 @@
           "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "gruppenleiter-in-intensivmedizin-pflege-paraplegie-nottwil"
         ],
         "fr": [
           "gruppenleiter-in-intensivmedizin-pflege-schweizer-paraplegiker-gruppe-nottwil"
@@ -2415,7 +2411,7 @@
       "slugByLocale": {
         "it": "cura-degli-insegnanti-volanti-schweizer-paraplegiker-gruppe-nottwil-abfda9451f",
         "en": "flying-teacher-care-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "flying-teacher-pflege-paraplegie-nottwil",
+        "de": "flying-teacher-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "soins-aux-enseignants-volants-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2463,8 +2459,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "flying-teacher-pflege-paraplegie-nottwil",
-        "cura-degli-insegnanti-volanti-schweizer-paraplegiker-gruppe-nottwil",
-        "flying-teacher-pflege-schweizer-paraplegiker-gruppe-nottwil"
+        "cura-degli-insegnanti-volanti-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2472,7 +2467,7 @@
           "cura-degli-insegnanti-volanti-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "flying-teacher-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "flying-teacher-pflege-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-10-26T09:17:48.062Z",
@@ -2499,7 +2494,7 @@
       "slugByLocale": {
         "it": "consulente-per-l-integrazione-schweizer-paraplegiker-gruppe-nottwil",
         "en": "integration-counselor-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "eingliederungsberater-in-paraplegie-nottwil",
+        "de": "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "conseiller-ere-en-reinsertion-professionnelle-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2558,7 +2553,7 @@
           "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil"
+          "eingliederungsberater-in-paraplegie-nottwil"
         ],
         "fr": [
           "eingliederungsberater-in-schweizer-paraplegiker-gruppe-nottwil"
@@ -2588,7 +2583,7 @@
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-hf-fh-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil-c7d4e8760a",
         "en": "diploma-nurse-hf-fh-in-the-intensive-care-unit-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-paraplegie-nottwil",
+        "de": "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "infirmier-ere-diplome-e-es-hes-en-soins-intensifs-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2636,8 +2631,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-paraplegie-nottwil",
-        "infermiere-a-diplomato-a-hf-fh-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil",
-        "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-schweizer-paraplegiker-gruppe-nottwil"
+        "infermiere-a-diplomato-a-hf-fh-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2645,7 +2639,7 @@
           "infermiere-a-diplomato-a-hf-fh-in-terapia-intensiva-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-schweizer-paraplegiker-gruppe-nottwil"
+          "dipl-pflegefachfrau-mann-hf-fh-auf-der-intensivstation-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-10-28T09:13:36.498Z",
@@ -2672,7 +2666,7 @@
       "slugByLocale": {
         "it": "co-responsabile-di-reparto-infermieristico-schweizer-paraplegiker-gruppe-nottwil",
         "en": "co-head-of-nursing-unit-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "co-stationsleiter-in-pflege-paraplegie-nottwil",
+        "de": "co-stationsleiter-in-pflege-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "co-responsable-de-station-de-soins-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2719,8 +2713,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "co-stationsleiter-in-pflege-paraplegie-nottwil",
-        "co-stationsleiter-in-pflege-schweizer-paraplegiker-gruppe-nottwil"
+        "co-stationsleiter-in-pflege-paraplegie-nottwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2730,7 +2723,7 @@
           "co-stationsleiter-in-pflege-paraplegie-nottwil"
         ],
         "de": [
-          "co-stationsleiter-in-pflege-schweizer-paraplegiker-gruppe-nottwil"
+          "co-stationsleiter-in-pflege-paraplegie-nottwil"
         ],
         "fr": [
           "co-stationsleiter-in-pflege-paraplegie-nottwil"
@@ -2760,7 +2753,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-manutenzione-degli-impianti-di-ventilazione-schweizer-paraplegiker-gruppe-nottwil",
         "en": "ventilation-systems-maintenance-technician-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "mitarbeiter-in-unterhalt-luftungsanlagen-paraplegie-nottwil",
+        "de": "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "collaborateur-rice-charge-e-de-la-maintenance-des-installations-de-ventilation-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2820,7 +2813,7 @@
           "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil"
+          "mitarbeiter-in-unterhalt-luftungsanlagen-paraplegie-nottwil"
         ],
         "fr": [
           "mitarbeiter-in-unterhalt-luftungsanlagen-schweizer-paraplegiker-gruppe-nottwil"
@@ -2850,7 +2843,7 @@
       "slugByLocale": {
         "it": "responsabile-marketing-e-comunicazione-schweizer-paraplegiker-gruppe-nottwil",
         "en": "marketing-and-communications-manager-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "verantwortliche-r-marketing-und-kommunikation-paraplegie-nottwil",
+        "de": "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "responsable-marketing-et-communication-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2910,7 +2903,7 @@
           "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil"
+          "verantwortliche-r-marketing-und-kommunikation-paraplegie-nottwil"
         ],
         "fr": [
           "verantwortliche-r-marketing-und-kommunikation-schweizer-paraplegiker-gruppe-nottwil"
@@ -2940,7 +2933,7 @@
       "slugByLocale": {
         "it": "segretario-a-medico-a-di-chirurgia-vertebrale-schweizer-paraplegiker-gruppe-nottwil",
         "en": "medical-secretary-for-spinal-surgery-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil",
+        "de": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "secretaire-medical-e-en-chirurgie-du-rachis-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -2999,7 +2992,7 @@
           "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
+          "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil"
         ],
         "fr": [
           "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
@@ -3029,7 +3022,7 @@
       "slugByLocale": {
         "it": "responsabile-di-psicologia-schweizer-paraplegiker-gruppe-nottwil",
         "en": "head-of-psychology-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "leiter-in-psychologie-paraplegie-nottwil",
+        "de": "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "responsable-de-la-psychologie-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3088,7 +3081,7 @@
           "leiter-in-psychologie-paraplegie-nottwil"
         ],
         "de": [
-          "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil"
+          "leiter-in-psychologie-paraplegie-nottwil"
         ],
         "fr": [
           "leiter-in-psychologie-paraplegie-nottwil"
@@ -3118,7 +3111,7 @@
       "slugByLocale": {
         "it": "esperto-a-in-cure-infermieristiche-apn-specialista-clinico-a-in-cure-infermieristiche-schweizer-paraplegiker-gruppe-nottwil-40ebd8f21e",
         "en": "nursing-expert-apn-clinical-nurse-specialist-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "pflegeexpert-in-apn-clinical-nurse-specialist-paraplegie-nottwil",
+        "de": "pflegeexpert-in-apn-clinical-nurse-specialist-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "expert-e-en-soins-apn-clinical-nurse-specialist-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3165,8 +3158,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegeexpert-in-apn-clinical-nurse-specialist-paraplegie-nottwil",
-        "esperto-a-in-cure-infermieristiche-apn-specialista-clinico-a-in-cure-infermieristiche-schweizer-paraplegiker-gruppe",
-        "pflegeexpert-in-apn-clinical-nurse-specialist-schweizer-paraplegiker-gruppe-nottwil"
+        "esperto-a-in-cure-infermieristiche-apn-specialista-clinico-a-in-cure-infermieristiche-schweizer-paraplegiker-gruppe"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3174,7 +3166,7 @@
           "esperto-a-in-cure-infermieristiche-apn-specialista-clinico-a-in-cure-infermieristiche-schweizer-paraplegiker-gruppe"
         ],
         "de": [
-          "pflegeexpert-in-apn-clinical-nurse-specialist-schweizer-paraplegiker-gruppe-nottwil"
+          "pflegeexpert-in-apn-clinical-nurse-specialist-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-11-05T09:19:28.379Z",
@@ -3193,7 +3185,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T21:23:11.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "paraplegie-f35fcc79142b",
@@ -3201,7 +3194,7 @@
       "slugByLocale": {
         "it": "operatrice-operatore-sociosanitario-a-ips-schweizer-paraplegiker-gruppe-nottwil",
         "en": "healthcare-specialist-icu-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
+        "de": "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "assistant-e-en-soins-et-sante-communautaire-en-unite-de-soins-intensifs-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3260,7 +3253,7 @@
           "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
         ],
         "de": [
-          "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil"
+          "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
         ],
         "fr": [
           "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
@@ -3290,7 +3283,7 @@
       "slugByLocale": {
         "it": "responsabile-delle-applicazioni-collaboration-schweizer-paraplegiker-gruppe-nottwil",
         "en": "application-manager-collaboration-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "applikationsmanager-in-collaboration-paraplegie-nottwil",
+        "de": "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "gestionnaire-d-applications-collaboration-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3349,7 +3342,7 @@
           "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "de": [
-          "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"
+          "applikationsmanager-in-collaboration-paraplegie-nottwil"
         ],
         "fr": [
           "applikationsmanager-in-collaboration-schweizer-paraplegiker-gruppe-nottwil"

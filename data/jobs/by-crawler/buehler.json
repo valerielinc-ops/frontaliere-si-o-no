@@ -1,6 +1,6 @@
 {
   "crawlerKey": "buehler",
-  "assembledAt": "2026-12-08T21:25:53.334Z",
+  "assembledAt": "2026-12-13T19:54:42.065Z",
   "runId": "48162915573",
   "jobs": [
     {
@@ -85,7 +85,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:25:01.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-ae8cf27a10c0",
@@ -497,7 +498,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:25:01.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-bcddde4f7be5",
@@ -679,12 +681,12 @@
     },
     {
       "id": "buehler-0c4907ee3645",
-      "slug": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+      "slug": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
       "slugByLocale": {
-        "it": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+        "it": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
         "en": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
-        "de": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
-        "fr": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2"
+        "de": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil",
+        "fr": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
@@ -744,16 +746,32 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:25:01.128Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+          "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil"
+        ],
+        "de": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2"
+        ],
+        "fr": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2"
+        ]
+      },
+      "previousSlugs": [
+        "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+        "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil"
+      ]
     },
     {
       "id": "buehler-133dc7bc900c",
-      "slug": "process-engineer-wheat-amp-rye-buehler-uzwil-2",
+      "slug": "process-ingegnere-wheat-rye-buhler-group-uzwil-996ec1cadb",
       "slugByLocale": {
-        "it": "process-engineer-wheat-amp-rye-buehler-uzwil-2",
+        "it": "process-ingegnere-wheat-rye-buhler-group-uzwil-996ec1cadb",
         "en": "process-engineer-wheat-amp-rye-buehler-uzwil",
-        "de": "process-engineer-wheat-amp-rye-buehler-uzwil-2",
-        "fr": "process-engineer-wheat-amp-rye-buehler-uzwil-2"
+        "de": "process-ingenieur-wheat-rye-buhler-group-uzwil",
+        "fr": "process-ingenieur-wheat-rye-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
@@ -813,13 +831,29 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:25:01.125Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "process-engineer-wheat-amp-rye-buehler-uzwil-2",
+          "process-ingegnere-wheat-rye-buhler-group-uzwil"
+        ],
+        "de": [
+          "process-engineer-wheat-amp-rye-buehler-uzwil-2"
+        ],
+        "fr": [
+          "process-engineer-wheat-amp-rye-buehler-uzwil-2"
+        ]
+      },
+      "previousSlugs": [
+        "process-engineer-wheat-amp-rye-buehler-uzwil-2",
+        "process-ingegnere-wheat-rye-buhler-group-uzwil"
+      ]
     },
     {
       "id": "buehler-0eb2b7082af5",
-      "slug": "process-ingegnere-wheat-rye-buhler-group-uzwil",
+      "slug": "tecnico-a-molitorio-a-molitura-di-cereali-buhler-group-uzwil-3688a34dfa",
       "slugByLocale": {
-        "it": "process-ingegnere-wheat-rye-buhler-group-uzwil",
+        "it": "tecnico-a-molitorio-a-molitura-di-cereali-buhler-group-uzwil-3688a34dfa",
         "en": "wheat-rye-process-engineer-buhler-group-uzwil",
         "de": "process-engineer-wheat-amp-rye-buehler-uzwil",
         "fr": "process-ingenieur-wheat-rye-buhler-group-uzwil"
@@ -873,7 +907,8 @@
         ],
         "it": [
           "process-engineer-wheat-amp-rye-buehler-uzwil",
-          "mullereitechnolog-in-getreidemullerei-buehler-uzwil"
+          "mullereitechnolog-in-getreidemullerei-buehler-uzwil",
+          "process-ingegnere-wheat-rye-buhler-group-uzwil"
         ],
         "en": [
           "process-engineer-wheat-amp-rye-buehler-uzwil"
@@ -884,7 +919,8 @@
       },
       "previousSlugs": [
         "process-engineer-wheat-amp-rye-buehler-uzwil",
-        "mullereitechnolog-in-getreidemullerei-buehler-uzwil"
+        "mullereitechnolog-in-getreidemullerei-buehler-uzwil",
+        "process-ingegnere-wheat-rye-buhler-group-uzwil"
       ],
       "firstSeenAt": "2026-11-23T09:26:10.860Z",
       "salaryMin": 81500,
@@ -906,9 +942,9 @@
     },
     {
       "id": "buehler-260e1431679e",
-      "slug": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
+      "slug": "molini-di-cereali-buhler-group-uzwil-7237884e85",
       "slugByLocale": {
-        "it": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
+        "it": "molini-di-cereali-buhler-group-uzwil-7237884e85",
         "en": "grain-miller-buhler-group-uzwil",
         "de": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
         "fr": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil"
@@ -961,7 +997,8 @@
         ],
         "it": [
           "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
-          "getreidemuller-in-buehler-uzwil"
+          "getreidemuller-in-buehler-uzwil",
+          "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil"
         ],
         "en": [
           "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
@@ -972,7 +1009,8 @@
       },
       "previousSlugs": [
         "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
-        "getreidemuller-in-buehler-uzwil"
+        "getreidemuller-in-buehler-uzwil",
+        "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil"
       ],
       "firstSeenAt": "2026-11-23T09:26:10.843Z",
       "salaryMin": 81500,
@@ -990,7 +1028,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:25:01.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buehler-d3016b0e7afa",
@@ -1320,7 +1359,7 @@
       "slug": "assistente-al-r-d-management-team-buhler-group-uzwil",
       "slugByLocale": {
         "it": "assistente-al-r-d-management-team-buhler-group-uzwil",
-        "en": "assistant-to-the-r-amp-d-management-team-buehler-uzwil",
+        "en": "assistant-to-the-r-d-management-team-buhler-group-uzwil",
         "de": "assistent-to-the-r-d-management-team-buhler-group-uzwil",
         "fr": "assistant-de-l-equipe-de-gestion-de-la-r-d-buhler-group-uzwil"
       },
@@ -1367,15 +1406,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistant-to-the-r-amp-d-management-team-buehler-uzwil",
-        "assistant-to-the-r-d-management-team-buhler-group-uzwil"
+        "assistant-to-the-r-amp-d-management-team-buehler-uzwil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-to-the-r-amp-d-management-team-buehler-uzwil"
         ],
         "en": [
-          "assistant-to-the-r-d-management-team-buhler-group-uzwil"
+          "assistant-to-the-r-amp-d-management-team-buehler-uzwil"
         ],
         "de": [
           "assistant-to-the-r-amp-d-management-team-buehler-uzwil"
@@ -1408,7 +1446,7 @@
       "slugByLocale": {
         "it": "progettista-elettrico-a-in-automatisierungstechnik-hardware-ingegnere-automation-buhler-group-uzwil",
         "en": "electrical-planner-automation-technology-hardware-engineer-automation-buhler-group-uzwil",
-        "de": "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buehler-uzwil",
+        "de": "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buhler-group-uzwil",
         "fr": "planificateur-trice-en-electrotechnique-d-automatisation-hardware-engineer-automation-buhler-group-uzwil"
       },
       "company": "Bühler Group",
@@ -1466,7 +1504,7 @@
           "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buhler-group-uzwil"
         ],
         "de": [
-          "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buhler-group-uzwil"
+          "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buehler-uzwil"
         ],
         "fr": [
           "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buhler-group-uzwil"
@@ -1495,7 +1533,7 @@
       "slug": "maestro-della-mischia-buhler-group-uzwil",
       "slugByLocale": {
         "it": "maestro-della-mischia-buhler-group-uzwil",
-        "en": "scrum-master-buehler-uzwil",
+        "en": "scrum-master-buhler-group-uzwil",
         "de": "scrum-master-buehler-uzwil",
         "fr": "maitre-de-scrum-buhler-group-uzwil"
       },
@@ -1548,6 +1586,9 @@
           "scrum-master-buehler-uzwil"
         ],
         "fr": [
+          "scrum-master-buehler-uzwil"
+        ],
+        "en": [
           "scrum-master-buehler-uzwil"
         ]
       },

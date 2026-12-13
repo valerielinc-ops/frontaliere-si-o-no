@@ -1,6 +1,6 @@
 {
   "crawlerKey": "privatklinik-bethanien",
-  "assembledAt": "2026-12-08T21:25:06.482Z",
+  "assembledAt": "2026-12-13T20:21:06.799Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -265,7 +265,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:24:59.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "privatklinik-bethanien-11ae9f407d7e",
@@ -1116,12 +1117,12 @@
     },
     {
       "id": "privatklinik-bethanien-6d7ea1b55cac",
-      "slug": "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien",
+      "slug": "tecnico-a-diplomato-a-di-sala-operatoria-hf-fh-specializzazione-in-ortopedia-privatklinik-bethanien-zurich",
       "slugByLocale": {
         "de": "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien",
-        "it": "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien",
-        "en": "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien",
-        "fr": "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien"
+        "it": "tecnico-a-diplomato-a-di-sala-operatoria-hf-fh-specializzazione-in-ortopedia-privatklinik-bethanien-zurich",
+        "en": "dipl-specialist-surgical-technique-hf-fh-focus-orthopaedics-privatklinik-bethanien-zurich",
+        "fr": "dipl-technique-chirurgicale-specialisee-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
       "companyKey": "privatklinik-bethanien",
@@ -1182,7 +1183,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:24:56.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:18:05.071Z"
+      "firstSeenAt": "2026-11-13T21:18:05.071Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien"
+        ],
+        "en": [
+          "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien"
+        ],
+        "fr": [
+          "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-fachperson-operationstechnik-hf-fh-schwerpunkt-orthopadie-privatklinik-bethanien"
+      ]
     },
     {
       "id": "privatklinik-bethanien-52d042e2fbf5",
@@ -1190,7 +1205,7 @@
       "slugByLocale": {
         "it": "direzione-assistenza-privatklinik-bethanien-zurich",
         "en": "directorate-assistance-privatklinik-bethanien-zurich",
-        "de": "direktionsassistenz-privatklinik-bethanien",
+        "de": "direktionsassistenz-privatklinik-bethanien-zurich",
         "fr": "assistance-de-la-direction-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
@@ -1248,7 +1263,7 @@
           "direktionsassistenz-privatklinik-bethanien-zurich"
         ],
         "de": [
-          "direktionsassistenz-privatklinik-bethanien-zurich"
+          "direktionsassistenz-privatklinik-bethanien"
         ],
         "fr": [
           "direktionsassistenz-privatklinik-bethanien-zurich"
@@ -1352,7 +1367,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:24:56.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "privatklinik-bethanien-d69d2d5c97a7",

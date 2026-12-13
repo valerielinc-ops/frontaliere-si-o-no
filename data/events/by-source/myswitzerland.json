@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-12T21:21:20.340Z",
+  "assembledAt": "2026-12-13T20:38:51.654Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -283628,7 +283628,7 @@
       "venue": "Lausanne",
       "comune": "Lausanne",
       "canton": "VD",
-      "url": "https://www.myswitzerland.com/it-ch/experiences/events/amine-radi/",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/amine-radi/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -283727,12 +283727,12 @@
     },
     {
       "id": "myswitzerland:cd20423cd3a14da6b0eaceb2cea76f88",
-      "title": "Classic Car Auction 2025",
+      "title": "Gstaad Classic Car Auction 2026",
       "titleByLocale": {
-        "it": "Classic Car Auction 2025",
-        "en": "Classic Car Auction 2025",
+        "it": "Gstaad Classic Car Auction 2026",
+        "en": "Gstaad Classic Car Auction 2026",
         "de": "Gstaad Classic Car Auction 2026",
-        "fr": "Classic Car Auction 2025"
+        "fr": "Enchères de Voitures Classiques de Gstaad 2026"
       },
       "startDate": "2026-12-28",
       "endDate": "2026-12-29",
@@ -283740,7 +283740,7 @@
       "venue": "Gstaad",
       "comune": "Saanen",
       "canton": "BE",
-      "url": "https://www.myswitzerland.com/it-ch/experiences/events/classic-car-auction-2025/",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/classic-car-auction-2025/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -283748,7 +283748,14 @@
         "lng": 7.28063250639879
       },
       "recurring": true,
-      "sourceDescriptionHash": "4f2220b10e1428444871081372d7f9dbe692f6ef93f5bc9c04752dee1f124098"
+      "sourceDescriptionHash": "4f2220b10e1428444871081372d7f9dbe692f6ef93f5bc9c04752dee1f124098",
+      "previousRoutes": [
+        {
+          "canton": "BE",
+          "comune": "Saanen",
+          "slug": "classic-car-auction-2025-2026-12-28"
+        }
+      ]
     },
     {
       "id": "myswitzerland:ccf4609ae22e496da9c96c14f3ea2deb",
@@ -287986,6 +287993,328 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "f85d1c72f4dd5c86ca427b59124817110838fd2ac2a8d119f0bf515d0b3f911b"
+    },
+    {
+      "id": "myswitzerland:d29cf5334f314b27bd189b535628d960",
+      "title": "Winterzauber - ein musikalischer Abend",
+      "titleByLocale": {
+        "it": "Winterzauber - ein musikalischer Abend",
+        "en": "Winterzauber - ein musikalischer Abend",
+        "de": "Winterzauber - ein musikalischer Abend",
+        "fr": "Winterzauber - ein musikalischer Abend"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Mels / Heiligkreuz",
+      "comune": "Mels",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/winterzauber-ein-musikalischer-abend/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0467857,
+        "lng": 9.4195024
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c9158cc65fc58d1442b82e3abd777d6b6a0f7ec7dd732f3e9eab3d6dd1aa0483"
+    },
+    {
+      "id": "myswitzerland:d25455352996439bbbfbc1fb639c01e3",
+      "title": "Jam du Chic Astral : ouverture PY 4tet",
+      "titleByLocale": {
+        "it": "Jam du Chic Astral : ouverture PY 4tet",
+        "en": "Jam du Chic Astral : ouverture PY 4tet",
+        "de": "Jam du Chic Astral : ouverture PY 4tet",
+        "fr": "Jam du Chic Astral : ouverture PY 4tet"
+      },
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-17",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/jam-du-chic-astral-ouverture-py-4tet/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5216805,
+        "lng": 6.627876
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Bühne"
+      },
+      "sourceDescriptionHash": "687e9f3cbdfc3c03e3af0bb3838741bb89535534124abf6dbd35a411772f6195"
+    },
+    {
+      "id": "myswitzerland:d1c8ce7bad8a4d769a40e0ef163a4ca2",
+      "title": "Konzert der Celloklasse von Cécile Lino",
+      "titleByLocale": {
+        "it": "Konzert der Celloklasse von Cécile Lino",
+        "en": "Konzert der Celloklasse von Cécile Lino",
+        "de": "Konzert der Celloklasse von Cécile Lino",
+        "fr": "Konzert der Celloklasse von Cécile Lino"
+      },
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-14",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/konzert-der-celloklasse-von-cecile-lino/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5497518,
+        "lng": 7.5446058
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "631550cac9064a8c8260535344f31faee05ed2014b7b552918d1287f3386a624"
+    },
+    {
+      "id": "myswitzerland:d1a3eeead10642c386eb12919d80a308",
+      "title": "Musikalische Unterhaltung",
+      "titleByLocale": {
+        "it": "Musikalische Unterhaltung",
+        "en": "Musikalische Unterhaltung",
+        "de": "Musikalische Unterhaltung",
+        "fr": "Musikalische Unterhaltung"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "Fürstenaubruck",
+      "comune": "Fürstenau",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/musikalische-unterhaltung-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7143006,
+        "lng": 9.4500006
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4433b40053d778a1a880e0d6f8b51ff00e3958773e8025575d675c07a4116348"
+    },
+    {
+      "id": "myswitzerland:d128d0cac2c5401b8545c25c06b9754b",
+      "title": "Geführter Dorfrundgang Brienz am See",
+      "titleByLocale": {
+        "it": "Geführter Dorfrundgang Brienz am See",
+        "en": "Geführter Dorfrundgang Brienz am See",
+        "de": "Geführter Dorfrundgang Brienz am See",
+        "fr": "Geführter Dorfrundgang Brienz am See"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2027-12-31",
+      "category": "Event",
+      "venue": "Brienz",
+      "comune": "Brienz (BE)",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/gefuehrter-dorfrundgang-brienz-am-see/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7549895,
+        "lng": 8.0379784
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c8c9159b8f6806d3db244650fc86b75f218a3efffe2dea9e59ef2351dea62f3b"
+    },
+    {
+      "id": "myswitzerland:d0ad08b05b354a6b8ff97544874e362c",
+      "title": "Expedition Steinzeit - von Mammuts, Teenies & Meeresschnecken",
+      "titleByLocale": {
+        "it": "Expedition Steinzeit - von Mammuts, Teenies & Meeresschnecken",
+        "en": "Expedition Steinzeit - von Mammuts, Teenies & Meeresschnecken",
+        "de": "Expedition Steinzeit - von Mammuts, Teenies & Meeresschnecken",
+        "fr": "Expedition Steinzeit - von Mammuts, Teenies & Meeresschnecken"
+      },
+      "startDate": "2027-02-14",
+      "endDate": "2027-02-14",
+      "category": "Event",
+      "venue": "St. Gallen",
+      "comune": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/expedition-steinzeit-von-mammuts-teenies-meeresschnecken/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4286012,
+        "lng": 9.3829601
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Janine Hofstetter"
+        },
+        {
+          "name": "Kulturvermittlerin"
+        }
+      ],
+      "sourceDescriptionHash": "8357ee27952049130866188435851f97a7af8b5af276859f938e528e953519c3"
+    },
+    {
+      "id": "myswitzerland:d040f8fc81bd40e5bda6af9f87d85c24",
+      "title": "Oropax - Zwei wie kein anderer",
+      "titleByLocale": {
+        "it": "Oropax - Zwei wie kein anderer",
+        "en": "Oropax - Zwei wie kein anderer",
+        "de": "Oropax - Zwei wie kein anderer",
+        "fr": "Oropax - Zwei wie kein anderer"
+      },
+      "startDate": "2027-10-28",
+      "endDate": "2027-10-28",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/oropax-zwei-wie-kein-anderer-27/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2007119,
+        "lng": 7.5282871
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2e4c1048007df16e23916b5cfa91e3c45dc9991eea8888abf3745d1ff6fefcc1"
+    },
+    {
+      "id": "myswitzerland:d0311b30eb1b43dcaa97ca365c948051",
+      "title": "Bach - h-Moll-Messe",
+      "titleByLocale": {
+        "it": "Bach - h-Moll-Messe",
+        "en": "Bach - h-Moll-Messe",
+        "de": "Bach - h-Moll-Messe",
+        "fr": "Bach - h-Moll-Messe"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/bach-h-moll-messe-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3659895,
+        "lng": 8.5379695
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "eee1b1e57627d2983a857ff09a857d3bf49395c79ecff34e82de802df8ed9db3"
+    },
+    {
+      "id": "myswitzerland:d01f609cd63544fbbf701984f1a41eaf",
+      "title": "Leo Andenmatten · Rittiner & Gomez · Adrien Jutard",
+      "titleByLocale": {
+        "it": "Leo Andenmatten · Rittiner & Gomez · Adrien Jutard",
+        "en": "Leo Andenmatten · Rittiner & Gomez · Adrien Jutard",
+        "de": "Leo Andenmatten · Rittiner & Gomez · Adrien Jutard",
+        "fr": "Leo Andenmatten · Rittiner & Gomez · Adrien Jutard"
+      },
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-31",
+      "category": "Event",
+      "venue": "Brig",
+      "comune": "Brig-Glis",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/leo-andenmatten-rittiner-gomez-adrien-jutard/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3152887,
+        "lng": 7.9906455
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Merci Leo Andenmatten"
+        },
+        {
+          "name": "Spiez"
+        }
+      ],
+      "sourceDescriptionHash": "4fc4f96ce9e9707bd3f80949e38062d6f71d5097878b71cd58c6c42097fefc36"
+    },
+    {
+      "id": "myswitzerland:cfe489ed267c41958ac66c860aab91f1",
+      "title": "Secteur Sucre",
+      "titleByLocale": {
+        "it": "Secteur Sucre",
+        "en": "Secteur Sucre",
+        "de": "Secteur Sucre",
+        "fr": "Secteur Sucre"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "La Chaux-de-Fonds",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/secteur-sucre/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0920442,
+        "lng": 6.8147741
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2fb9c6c16bcf7879748c794a1e4b5acf34085f64c9de1576ff4806c67ec8a1e5"
+    },
+    {
+      "id": "myswitzerland:cfaa5607a947400c96e399b7dc1f3b30",
+      "title": "Mercatino di Natale di Kreuzlingen",
+      "titleByLocale": {
+        "it": "Mercatino di Natale di Kreuzlingen",
+        "en": "Kreuzlingen Christmas Market",
+        "de": "Kreuzlinger Weihnachtsmarkt",
+        "fr": "Marché de Noël de Kreuzlingen"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Kreuzlingen",
+      "comune": "Kreuzlingen",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/mercatino-di-natale-di-kreuzlingen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.651382,
+        "lng": 9.180934
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "4d16e4fd1008228ae5fef0dc84abba197e09c6ba770316bf141f71ecc3286639"
+    },
+    {
+      "id": "myswitzerland:cf198e02a04047c1bfce7d9abdffaa68",
+      "title": "Carolin Emcke: «Was zählt ein Mensch?»",
+      "titleByLocale": {
+        "it": "Carolin Emcke: «Was zählt ein Mensch?»",
+        "en": "Carolin Emcke: «Was zählt ein Mensch?»",
+        "de": "Carolin Emcke: «Was zählt ein Mensch?»",
+        "fr": "Carolin Emcke: «Was zählt ein Mensch?»"
+      },
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/carolin-emcke-was-zaehlt-ein-mensch/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8486989,
+        "lng": 9.5305403
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Interventionen"
+      },
+      "sourceDescriptionHash": "5f5c150186457497a0867d13f6ea9b0c0bfb9b01e397f39c3e8f52b39cdf4465"
     }
   ]
 }

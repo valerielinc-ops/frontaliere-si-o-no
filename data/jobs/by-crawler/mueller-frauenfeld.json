@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mueller-frauenfeld",
-  "assembledAt": "2026-12-08T21:31:58.792Z",
+  "assembledAt": "2026-12-13T20:17:22.892Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:31:22.844Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-85ffeb7ca5d6",
@@ -594,7 +595,7 @@
       "slugByLocale": {
         "it": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld",
         "en": "track-builder-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
-        "de": "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
+        "de": "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld",
         "fr": "constructeur-de-piste-h-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       },
       "company": "mueller-frauenfeld",
@@ -641,8 +642,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
-        "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
-        "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld"
+        "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -653,7 +653,7 @@
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ],
         "de": [
-          "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld"
+          "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ],
         "fr": [
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
@@ -675,7 +675,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:31:22.839Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-dd361ff568e8",

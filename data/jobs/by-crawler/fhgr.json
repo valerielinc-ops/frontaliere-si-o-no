@@ -1,6 +1,6 @@
 {
   "crawlerKey": "fhgr",
-  "assembledAt": "2026-12-08T21:30:23.326Z",
+  "assembledAt": "2026-12-13T20:02:24.098Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -130,7 +130,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-chur",
         "en": "research-project-associate-fachhochschule-graubunden-chur",
-        "de": "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch",
+        "de": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-chur",
         "fr": "collaborateur-trice-scientifique-de-projet-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
@@ -188,7 +188,7 @@
           "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-chur"
         ],
         "de": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-chur"
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
         ],
         "fr": [
           "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-chur"
@@ -230,7 +230,7 @@
       "slugByLocale": {
         "it": "responsabile-scientifico-a-di-progetto-tecnica-e-pratica-dei-media-fachhochschule-graubunden-chur",
         "en": "research-project-leader-technology-and-media-practice-fachhochschule-graubunden-chur",
-        "de": "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch",
+        "de": "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur",
         "fr": "chef-fe-de-projet-scientifique-technique-et-pratique-des-medias-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
@@ -289,7 +289,7 @@
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
         ],
         "de": [
-          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
+          "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fhgr-ch"
         ],
         "fr": [
           "wissenschaftliche-n-projektleiter-in-technik-und-medienpraxis-fachhochschule-graubunden-chur"
@@ -328,12 +328,12 @@
     },
     {
       "id": "fhgr-d4a484d1bbcf",
-      "slug": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+      "slug": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
       "slugByLocale": {
-        "de": "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch",
-        "it": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-        "en": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
-        "fr": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich"
+        "de": "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+        "it": "collaboratore-trice-scientifico-a-di-progetto-fachhochschule-graubunden-zurich",
+        "en": "research-project-associate-fachhochschule-graubunden-zurich",
+        "fr": "collaborateur-trice-scientifique-de-projet-fachhochschule-graubunden-zurich"
       },
       "company": "Fachhochschule Graubünden",
       "companyKey": "fhgr",
@@ -381,11 +381,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
-          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2"
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich"
+        ],
+        "en": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich"
+        ],
+        "de": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
+        ],
+        "fr": [
+          "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich"
         ]
       },
       "previousSlugs": [
-        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2"
+        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch-2",
+        "wissenschaftliche-n-projektmitarbeiter-in-fachhochschule-graubunden-zurich",
+        "wissenschaftliche-n-projektmitarbeiter-in-fhgr-ch"
       ],
       "salaryMin": 63000,
       "salaryMax": 116500,
@@ -408,12 +420,12 @@
     },
     {
       "id": "fhgr-1383ab47adae",
-      "slug": "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur",
+      "slug": "docente-di-gestione-della-catena-di-approvvigionamento-e-gestione-dei-progetti-fachhochschule-graubunden-chur",
       "slugByLocale": {
-        "de": "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
-        "it": "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur",
-        "en": "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur",
-        "fr": "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
+        "de": "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur",
+        "it": "docente-di-gestione-della-catena-di-approvvigionamento-e-gestione-dei-progetti-fachhochschule-graubunden-chur",
+        "en": "lecturer-in-supply-chain-management-and-project-management-fachhochschule-graubunden-chur",
+        "fr": "charge-e-de-cours-en-gestion-de-la-chaine-d-approvisionnement-et-en-gestion-de-projet-fachhochschule-graubunden-chur"
       },
       "company": "Fachhochschule Graubünden",
       "companyKey": "fhgr",
@@ -461,11 +473,23 @@
       "contractDuration": "permanent",
       "previousSlugsByLocale": {
         "it": [
+          "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
+          "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur"
+        ],
+        "en": [
+          "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
+        ],
+        "de": [
           "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
+        ],
+        "fr": [
+          "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
         ]
       },
       "previousSlugs": [
-        "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch"
+        "dozent-in-supply-chain-management-und-projektmanagement-fhgr-ch",
+        "dozent-in-supply-chain-management-e-projektmanagement-fachhochschule-graubunden-chur",
+        "dozent-in-supply-chain-management-und-projektmanagement-fachhochschule-graubunden-chur"
       ],
       "salaryMin": 48500,
       "salaryMax": 89500,

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vista",
-  "assembledAt": "2026-12-08T21:20:53.221Z",
+  "assembledAt": "2026-12-13T20:36:19.073Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -87,7 +87,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:20:45.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vista-821a4953b9a7",
@@ -173,7 +174,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:20:44.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vista-284a4af4c3af",
@@ -181,7 +183,7 @@
       "slugByLocale": {
         "it": "ortottista-40-50-vista-augenpraxen-kliniken-binningen",
         "en": "orthoptist-40-50-vista-augenpraxen-kliniken-binningen",
-        "de": "orthoptist-in-40-50-vista-binningen",
+        "de": "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen",
         "fr": "orthoptiste-40-50-vista-augenpraxen-kliniken-binningen"
       },
       "company": "Vista Augenpraxen & Kliniken",
@@ -243,7 +245,7 @@
           "orthoptist-in-40-50-vista-binningen"
         ],
         "de": [
-          "orthoptist-in-40-50-vista-augenpraxen-kliniken-binningen"
+          "orthoptist-in-40-50-vista-binningen"
         ],
         "fr": [
           "orthoptist-in-40-50-vista-binningen"
@@ -265,7 +267,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:20:43.846Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vista-22e67fbc64fd",
@@ -360,7 +363,7 @@
       "slugByLocale": {
         "it": "ortottista-60-vista-augenpraxen-kliniken-basel",
         "en": "orthoptist-60-vista-augenpraxen-kliniken-basel",
-        "de": "orthoptist-in-60-vista-basel",
+        "de": "orthoptist-in-60-vista-augenpraxen-kliniken-basel",
         "fr": "orthoptiste-60-vista-augenpraxen-kliniken-basel"
       },
       "company": "Vista Augenpraxen & Kliniken",
@@ -410,8 +413,7 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "previousSlugs": [
-        "orthoptist-in-60-vista-basel",
-        "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+        "orthoptist-in-60-vista-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -421,7 +423,7 @@
           "orthoptist-in-60-vista-basel"
         ],
         "de": [
-          "orthoptist-in-60-vista-augenpraxen-kliniken-basel"
+          "orthoptist-in-60-vista-basel"
         ],
         "fr": [
           "orthoptist-in-60-vista-basel"
@@ -443,7 +445,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:20:42.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vista-4f4c2c69bc9d",

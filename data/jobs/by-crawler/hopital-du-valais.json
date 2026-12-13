@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-08T21:19:58.626Z",
+  "assembledAt": "2026-12-13T20:07:41.712Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -88,7 +88,8 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:19:48.881Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-58323e4bcee1",
@@ -264,7 +265,8 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:19:46.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-2520ca52dabc",
@@ -347,7 +349,8 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:19:46.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-a7b11ad347d1",
@@ -512,7 +515,8 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:19:45.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-44e4c1b52f8d",
@@ -847,7 +851,8 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:19:43.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-f39d5b9e547d",
@@ -1449,7 +1454,8 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:19:40.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-ec0f56e5a396",
@@ -1965,7 +1971,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:19:35.838Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-054e7b37e461",
@@ -2394,7 +2401,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:19:33.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-f945df513421",
@@ -2825,7 +2833,8 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:19:31.019Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hopital-du-valais-1e72f654df99",
@@ -3433,12 +3442,12 @@
     },
     {
       "id": "hopital-du-valais-4c4774119e55",
-      "slug": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
+      "slug": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "it": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "en": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "de": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        "it": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
+        "en": "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
+        "de": "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3484,19 +3493,17 @@
         "site": "SION"
       },
       "previousSlugs": [
-        "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
-        "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
-        "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
+        "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ],
         "en": [
-          "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ],
         "de": [
-          "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ]
       },
       "salaryMin": 69200,
@@ -3607,7 +3614,8 @@
       "validThrough": "2027-02-21T21:17:37.032Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:49.092Z"
+      "crawlerMissAt": "2026-12-08T21:19:49.092Z",
+      "needsRetranslation": true
     }
   ]
 }

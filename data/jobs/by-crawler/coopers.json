@@ -1,6 +1,6 @@
 {
   "crawlerKey": "coopers",
-  "assembledAt": "2026-12-08T21:26:30.009Z",
+  "assembledAt": "2026-12-13T19:57:24.218Z",
   "runId": "48162712698",
   "jobs": [
     {
@@ -98,7 +98,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:59.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-1f0b26337c57",
@@ -188,7 +189,8 @@
       "streetAddress": "Thurgau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:58.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-6916059d04b5",
@@ -370,7 +372,8 @@
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:56.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-67c4c3f8f5f9",
@@ -475,7 +478,8 @@
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:55.279Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-6d7d027f089a",
@@ -658,7 +662,8 @@
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:53.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-ba7ed6a137ca",
@@ -1147,7 +1152,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:25:48.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-1433fa3a60ac",
@@ -2111,7 +2117,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:25:38.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-9cf378c4c63a",
@@ -2897,7 +2904,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:25:30.838Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-2fdd2ef379ff",
@@ -3873,7 +3881,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:25:19.876Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-fd5900d1b039",
@@ -3972,16 +3981,17 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:25:18.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-0b65a6da2bff",
-      "slug": "pension-fund-accountant-m-w-d-coopers-genf",
+      "slug": "pension-fund-contabile-m-w-d-coopers-group-ag-genf",
       "slugByLocale": {
         "fr": "pension-fund-accountant-m-w-d-coopers-genf",
-        "it": "pension-fund-accountant-m-w-d-coopers-genf",
+        "it": "pension-fund-contabile-m-w-d-coopers-group-ag-genf",
         "en": "pension-fund-accountant-m-w-d-coopers-genf",
-        "de": "pension-fund-accountant-m-w-d-coopers-genf"
+        "de": "pension-fund-buchhalter-m-w-d-coopers-group-ag-genf"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4057,16 +4067,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T21:25:17.879Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:25:17.879Z"
+      "firstSeenAt": "2026-12-08T21:25:17.879Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pension-fund-accountant-m-w-d-coopers-genf"
+        ],
+        "de": [
+          "pension-fund-accountant-m-w-d-coopers-genf"
+        ]
+      },
+      "previousSlugs": [
+        "pension-fund-accountant-m-w-d-coopers-genf"
+      ]
     },
     {
       "id": "coopers-30f58b2112a3",
-      "slug": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern",
+      "slug": "specialista-in-retribuzione-e-benefit-m-f-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern",
-        "it": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern",
-        "en": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern",
-        "fr": "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
+        "it": "specialista-in-retribuzione-e-benefit-m-f-d-coopers-group-ag-bern",
+        "en": "compensation-benefits-specialist-m-f-d-coopers-group-ag-bern",
+        "fr": "specialiste-en-remuneration-et-avantages-sociaux-h-f-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -4142,7 +4163,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T21:25:16.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:25:16.836Z"
+      "firstSeenAt": "2026-12-08T21:25:16.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
+        ],
+        "en": [
+          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
+        ]
+      },
+      "previousSlugs": [
+        "fachspezialist-in-compensation-benefits-m-w-d-coopers-bern"
+      ]
     },
     {
       "id": "coopers-30fc8dacc85f",
@@ -4242,7 +4277,8 @@
       "validThrough": "2027-01-12T21:38:40.415Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:59.492Z"
+      "crawlerMissAt": "2026-12-08T21:25:59.492Z",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-e1f7d0a90067",
@@ -4348,7 +4384,8 @@
       "validThrough": "2027-01-17T21:38:38.459Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:59.492Z"
+      "crawlerMissAt": "2026-12-08T21:25:59.492Z",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-5ad6c691a12c",
@@ -4448,7 +4485,8 @@
       "validThrough": "2027-01-29T21:38:30.579Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:59.492Z"
+      "crawlerMissAt": "2026-12-08T21:25:59.492Z",
+      "needsRetranslation": true
     },
     {
       "id": "coopers-096b7a975186",

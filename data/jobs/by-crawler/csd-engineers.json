@@ -1,6 +1,6 @@
 {
   "crawlerKey": "csd-engineers",
-  "assembledAt": "2026-12-08T21:53:45.155Z",
+  "assembledAt": "2026-12-13T19:57:28.980Z",
   "runId": "48164974998",
   "jobs": [
     {
@@ -80,7 +80,8 @@
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:35.461Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-c69e93270e4d",
@@ -503,7 +504,8 @@
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:31.790Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-ca0f0dda79e6",
@@ -657,7 +659,8 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:30.397Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-ec479f56f58d",
@@ -1293,7 +1296,8 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:26.658Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-912ea19b2f35",
@@ -1633,7 +1637,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:23.005Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-f4a9c4da23c8",
@@ -1801,7 +1806,8 @@
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:20.883Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-2aafaeb772fc",
@@ -1960,7 +1966,8 @@
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:19.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-44646bd6b9cf",
@@ -2043,7 +2050,8 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:19.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-69f278a93e9b",
@@ -2351,7 +2359,8 @@
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:15.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-a4aba93a4096",
@@ -2505,7 +2514,8 @@
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:53:14.933Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-2d7d9b3521f4",
@@ -2751,7 +2761,7 @@
         "it": "dessinateur-projeteur-civil-3d-bim-f-m-d-80-100-csd-engineers-lancy",
         "en": "drafter-3d-bim-civil-projector-m-f-d-80-100-csd-engineers-lancy",
         "de": "drafter-3d-bim-zivilprojektor-m-w-d-80-100-csd-engineers-lancy",
-        "fr": "dessinateur-projeteur-civil-3d-amp-bim-f-h-d-80-100-csd-engineers-ch"
+        "fr": "dessinateur-projeteur-civil-3d-bim-f-h-d-80-100-csd-engineers-lancy"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -2795,8 +2805,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dessinateur-projeteur-civil-3d-amp-bim-f-h-d-80-100-csd-engineers-ch",
-        "dessinateur-projeteur-civil-3d-bim-f-h-d-80-100-csd-engineers-lancy"
+        "dessinateur-projeteur-civil-3d-amp-bim-f-h-d-80-100-csd-engineers-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2809,7 +2818,7 @@
           "dessinateur-projeteur-civil-3d-amp-bim-f-h-d-80-100-csd-engineers-ch"
         ],
         "fr": [
-          "dessinateur-projeteur-civil-3d-bim-f-h-d-80-100-csd-engineers-lancy"
+          "dessinateur-projeteur-civil-3d-amp-bim-f-h-d-80-100-csd-engineers-ch"
         ]
       },
       "firstSeenAt": "2026-11-04T21:31:59.513Z",
@@ -2829,7 +2838,8 @@
       "addressRegion": "GE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:53:13.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-7aa87f3b6e2d",
@@ -3167,7 +3177,8 @@
       "addressRegion": "SG",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:53:09.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-25f1d097f6db",
@@ -3250,7 +3261,8 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:53:08.637Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-3979cacf4b6b",
@@ -3683,7 +3695,8 @@
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:53:04.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-2291c7f5bdde",
@@ -3766,16 +3779,17 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:53:04.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "csd-engineers-f6293d2004da",
-      "slug": "praktikant-geologie-w-m-d-60-100-csd-engineers-ch",
+      "slug": "geologia-interna-m-f-d-60-100-csd-engineers-bern",
       "slugByLocale": {
         "de": "praktikant-geologie-w-m-d-60-100-csd-engineers-ch",
-        "it": "praktikant-geologie-w-m-d-60-100-csd-engineers-ch",
-        "en": "praktikant-geologie-w-m-d-60-100-csd-engineers-ch",
-        "fr": "praktikant-geologie-w-m-d-60-100-csd-engineers-ch"
+        "it": "geologia-interna-m-f-d-60-100-csd-engineers-bern",
+        "en": "intern-geology-m-f-d-60-100-csd-engineers-bern",
+        "fr": "geologie-interne-h-f-d-60-100-csd-engineers-bern"
       },
       "company": "CSD ENGINEERS",
       "companyKey": "csd-engineers",
@@ -3837,7 +3851,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:53:03.514Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:53:03.514Z"
+      "firstSeenAt": "2026-12-08T21:53:03.514Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-geologie-w-m-d-60-100-csd-engineers-ch"
+        ],
+        "en": [
+          "praktikant-geologie-w-m-d-60-100-csd-engineers-ch"
+        ],
+        "fr": [
+          "praktikant-geologie-w-m-d-60-100-csd-engineers-ch"
+        ]
+      },
+      "previousSlugs": [
+        "praktikant-geologie-w-m-d-60-100-csd-engineers-ch"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ikea",
-  "assembledAt": "2026-12-08T21:17:12.711Z",
+  "assembledAt": "2026-12-13T20:08:50.042Z",
   "runId": "48160638464",
   "jobs": [
     {
@@ -178,7 +178,8 @@
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-11T21:17:00.448Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-ac846a33df58",
@@ -437,7 +438,8 @@
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:17:00.437Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-1a22b692516c",
@@ -793,7 +795,8 @@
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:17:00.420Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-c6bf7406f7eb",
@@ -885,12 +888,12 @@
     },
     {
       "id": "ikea-2727d184b934",
-      "slug": "fulfilment-operations-coordinator-ikea-ch",
+      "slug": "fulfilment-operations-coordinatore-ikea-vernier",
       "slugByLocale": {
         "fr": "fulfilment-operations-coordinator-ikea-ch",
-        "it": "fulfilment-operations-coordinator-ikea-ch",
-        "en": "fulfilment-operations-coordinator-ikea-ch",
-        "de": "fulfilment-operations-coordinator-ikea-ch"
+        "it": "fulfilment-operations-coordinatore-ikea-vernier",
+        "en": "fulfillment-operations-coordinator-ikea-vernier",
+        "de": "fulfilment-operations-koordinator-ikea-vernier"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -963,7 +966,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:17:00.413Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:17:00.413Z"
+      "firstSeenAt": "2026-12-08T21:17:00.413Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ],
+        "en": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ],
+        "de": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fulfilment-operations-coordinator-ikea-ch"
+      ]
     },
     {
       "id": "ikea-64aaf9247e78",
@@ -1514,7 +1532,8 @@
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:17:00.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-f5999ab7c279",
@@ -1598,7 +1617,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:17:00.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-405983cb598f",
@@ -1771,7 +1791,8 @@
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T21:17:00.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-d7b4a546791e",
@@ -1854,7 +1875,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:17:00.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-e6c675bd5562",
@@ -2095,7 +2117,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:17:00.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-91071e3124e0",
@@ -3173,7 +3196,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:17:00.320Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:21:14.324Z"
+      "firstSeenAt": "2026-11-06T21:21:14.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-a544a579417a",
@@ -3181,8 +3205,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch",
         "it": "collaboratore-trice-zweite-chance-markt-100-ikea-lyssach",
-        "en": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch",
-        "fr": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        "en": "second-chance-market-employee-100-ikea-lyssach",
+        "fr": "collaborateur-rice-au-marche-de-la-deuxieme-chance-100-ikea-lyssach"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3229,6 +3253,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
         ]
       },

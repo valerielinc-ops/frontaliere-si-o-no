@@ -1,0 +1,23 @@
+{
+  "companyKey": "obvita-ostschweizerischer-blindenfursorgeverein",
+  "companyName": "obvita Ostschweizerischer Blindenfürsorgeverein",
+  "companyHost": "app.jobportal.abaservices.ch",
+  "verifiedEmployerDomain": "obvita.ch",
+  "platform": "abaservices.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://app.jobportal.abaservices.ch/application-process/c936ca04-62ff-42b5-8a89-b54f1dce675f/35a24da7-c1dd-6fb3-b48f-1b060ddf1291?jp=ABACUS"
+  ],
+  "detailTemplate": "/application-process/c936ca04-62ff-42b5-8a89-b54f1dce675f/35a24da7-c1dd-6fb3-b48f-1b060ddf1291",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Spontanbewerbung"
+  ],
+  "canton": "SG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-13T21:19:46.537Z",
+  "candidateKey": "obvita-ostschweizerischer-blindenfursorgeverein@st-gallen"
+}
