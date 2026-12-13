@@ -14,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 
 import { isCantonCorpusPath, mirrorTree } from './corpus-canton-exclusion.mjs';
 import { isGitHubRemote } from './corpus-identity.mjs';
+import { assertNoGitUrlRewrite } from './git-url-rewrite-guard.mjs';
 import { destinationOnlyPaths, isPreservedTreePath } from './corpus-local-preserve.mjs';
 import { COMMIT_RE as CORPUS_COMMIT_RE, normalizeCommit as normalizeCorpusCommit } from './articles-sync-pin.mjs';
 
@@ -139,6 +140,7 @@ export function prepareCorpusContentOverlay({
   if (isGitHubRemote(selectedRemote)) {
     throw new Error('GitHub corpus transports are prohibited; use the qualified Forgejo source');
   }
+  assertNoGitUrlRewrite(selectedRemote);
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'frontaliere-corpus-overlay-'));
   let retained = false;
   try {

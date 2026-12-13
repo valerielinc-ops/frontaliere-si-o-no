@@ -264,4 +264,29 @@ describe('corpus remote', () => {
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it('blocks a matching Git URL rewrite before the overlay can clone', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-rewrite-pause-'));
+    const rewriteEnv = {
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'url.file:///nonexistent-corpus/.insteadOf',
+      GIT_CONFIG_VALUE_0: 'https://forgejo.example.invalid/',
+    };
+    const previous = new Map(
+      Object.keys(rewriteEnv).map((key) => [key, process.env[key]]),
+    );
+    try {
+      Object.assign(process.env, rewriteEnv);
+      expect(() => prepareCorpusContentOverlay({
+        rootDir: root,
+        remote: 'https://forgejo.example.invalid/owner/corpus.git',
+      })).toThrow('Git URL rewrite applies to corpus source; refusing access');
+    } finally {
+      for (const [key, value] of previous) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

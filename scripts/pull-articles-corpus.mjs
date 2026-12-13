@@ -99,6 +99,7 @@ import { articleExcerptFiles } from './ci/check-article-excerpt-completeness.mjs
 import { repairArticleExcerptFiles } from './lib/article-excerpt-repair.mjs';
 import { emitSkip, pinVerdict, publishPin, readPin } from './lib/articles-sync-pin.mjs';
 import { isGitHubRemote } from './lib/corpus-identity.mjs';
+import { assertNoGitUrlRewrite } from './lib/git-url-rewrite-guard.mjs';
 import { countFiles, isCantonCorpusPath, mirrorTree } from './lib/corpus-canton-exclusion.mjs';
 
 // Canton article sections stay in the corpus: served from R2 by the Worker,
@@ -419,6 +420,7 @@ if (!REMOTE) {
 if (isGitHubRemote(REMOTE)) {
   throw new Error('GitHub corpus transports are prohibited; configure the qualified private source');
 }
+assertNoGitUrlRewrite(REMOTE);
 const manifest = await fetchManifest();
 const pin = pinVerdict({ pinned: readPin(), manifestCommit: manifest?.commit });
 
