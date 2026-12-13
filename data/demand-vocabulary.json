@@ -1,11 +1,18 @@
 {
-  "generatedAt": "2026-12-07T03:02:52.958Z",
+  "generatedAt": "2026-12-13T07:40:56.964Z",
   "weights": {
     "gsc": 0.4,
     "suggest": 0.3,
     "fingerprint": 0.3
   },
   "stableKeywords": [
+    {
+      "kw": "case anziani lugano posti di lavoro",
+      "normalizedKeyword": "case anziani lugano posti di lavoro",
+      "weight": 0.4,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
     {
       "kw": "case anziani ticino offerte di lavoro",
       "normalizedKeyword": "case anziani ticino offerte di lavoro",
@@ -31,13 +38,6 @@
       "kw": "offerte lavoro casa di riposo svizzera",
       "normalizedKeyword": "offerte lavoro casa di riposo svizzera",
       "weight": 0.4,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
-      "kw": "case anziani lugano posti di lavoro",
-      "normalizedKeyword": "case anziani lugano posti di lavoro",
-      "weight": 0.398,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -86,14 +86,14 @@
     {
       "kw": "offerte lavoro casa anziani ticino",
       "normalizedKeyword": "offerte lavoro casa anziani ticino",
-      "weight": 0.25,
+      "weight": 0.253,
       "source": "gsc",
       "cluster": "lavoro"
     },
     {
       "kw": "i am searching for caregiver jobs in ticino for elderly support.",
       "normalizedKeyword": "i am searching for caregiver jobs in ticino for elderly support.",
-      "weight": 0.249,
+      "weight": 0.251,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -107,7 +107,7 @@
     {
       "kw": "offerte di lavoro casa anziani ticino",
       "normalizedKeyword": "offerte di lavoro casa anziani ticino",
-      "weight": 0.241,
+      "weight": 0.242,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -184,7 +184,7 @@
     {
       "kw": "casa anziani offerte di lavoro",
       "normalizedKeyword": "casa anziani offerte di lavoro",
-      "weight": 0.12,
+      "weight": 0.122,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -245,16 +245,16 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "kkl leibstadt jobs",
-      "normalizedKeyword": "kkl leibstadt jobs",
+      "kw": "frontaliere ticino offerte di lavoro",
+      "normalizedKeyword": "frontaliere ticino offerte di lavoro",
       "weight": 0.094,
       "source": "gsc",
       "cluster": "lavoro"
     },
     {
-      "kw": "frontaliere ticino offerte di lavoro",
-      "normalizedKeyword": "frontaliere ticino offerte di lavoro",
-      "weight": 0.093,
+      "kw": "kkl leibstadt jobs",
+      "normalizedKeyword": "kkl leibstadt jobs",
+      "weight": 0.094,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -294,16 +294,16 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "mall of switzerland jobs",
-      "normalizedKeyword": "mall of switzerland jobs",
-      "weight": 0.076,
+      "kw": "osa offerte di lavoro",
+      "normalizedKeyword": "osa offerte di lavoro",
+      "weight": 0.077,
       "source": "gsc",
       "cluster": "lavoro"
     },
     {
-      "kw": "osa offerte di lavoro",
-      "normalizedKeyword": "osa offerte di lavoro",
-      "weight": 0.075,
+      "kw": "mall of switzerland jobs",
+      "normalizedKeyword": "mall of switzerland jobs",
+      "weight": 0.076,
       "source": "gsc",
       "cluster": "lavoro"
     },
@@ -623,6 +623,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "ristoranti italiani a zurigo che cercano personale",
+      "normalizedKeyword": "ristoranti italiani a zurigo che cercano personale",
+      "weight": 0.044,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
       "kw": "software ticino",
       "normalizedKeyword": "software ticino",
       "weight": 0.044,
@@ -646,13 +653,6 @@
     {
       "kw": "psicologo italiano online glarona",
       "normalizedKeyword": "psicologo italiano online glarona",
-      "weight": 0.043,
-      "source": "gsc",
-      "cluster": "generic"
-    },
-    {
-      "kw": "ristoranti italiani a zurigo che cercano personale",
-      "normalizedKeyword": "ristoranti italiani a zurigo che cercano personale",
       "weight": 0.043,
       "source": "gsc",
       "cluster": "generic"
@@ -826,6 +826,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "offerte di lavoro ticino ristorazione",
+      "normalizedKeyword": "offerte di lavoro ticino ristorazione",
+      "weight": 0.037,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "recrutement lugano",
       "normalizedKeyword": "recrutement lugano",
       "weight": 0.037,
@@ -847,8 +854,22 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "offerte di lavoro ristorazione ticino",
+      "normalizedKeyword": "offerte di lavoro ristorazione ticino",
+      "weight": 0.036,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "seedorf emploi",
       "normalizedKeyword": "seedorf emploi",
+      "weight": 0.036,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
+      "kw": "sviluppatore ugello",
+      "normalizedKeyword": "sviluppatore ugello",
       "weight": 0.036,
       "source": "gsc",
       "cluster": "generic"
@@ -875,22 +896,8 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "offerte di lavoro ticino ristorazione",
-      "normalizedKeyword": "offerte di lavoro ticino ristorazione",
-      "weight": 0.035,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "stagione invernale svizzera",
       "normalizedKeyword": "stagione invernale svizzera",
-      "weight": 0.035,
-      "source": "gsc",
-      "cluster": "generic"
-    },
-    {
-      "kw": "sviluppatore ugello",
-      "normalizedKeyword": "sviluppatore ugello",
       "weight": 0.035,
       "source": "gsc",
       "cluster": "generic"
@@ -980,13 +987,6 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "offerte di lavoro ristorazione ticino",
-      "normalizedKeyword": "offerte di lavoro ristorazione ticino",
-      "weight": 0.034,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "pflegeassistentin stellen zürich",
       "normalizedKeyword": "pflegeassistentin stellen zurich",
       "weight": 0.034,
@@ -1071,6 +1071,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "offerte lavoro ristorazione ticino",
+      "normalizedKeyword": "offerte lavoro ristorazione ticino",
+      "weight": 0.032,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "altenpfleger bern",
       "normalizedKeyword": "altenpfleger bern",
       "weight": 0.031,
@@ -1134,6 +1141,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "offerte di lavoro impiegato in logistica ticino",
+      "normalizedKeyword": "offerte di lavoro impiegato in logistica ticino",
+      "weight": 0.03,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "offerte lavoro parrucchiere basilea",
       "normalizedKeyword": "offerte lavoro parrucchiere basilea",
       "weight": 0.03,
@@ -1143,13 +1157,6 @@
     {
       "kw": "offerte lavoro parrucchiere soletta",
       "normalizedKeyword": "offerte lavoro parrucchiere soletta",
-      "weight": 0.03,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
-      "kw": "offerte lavoro ristorazione ticino",
-      "normalizedKeyword": "offerte lavoro ristorazione ticino",
       "weight": 0.03,
       "source": "gsc",
       "cluster": "lavoro"
@@ -1174,6 +1181,13 @@
       "weight": 0.03,
       "source": "gsc",
       "cluster": "lavoro"
+    },
+    {
+      "kw": "sviluppo software lugano",
+      "normalizedKeyword": "sviluppo software lugano",
+      "weight": 0.03,
+      "source": "gsc",
+      "cluster": "generic"
     },
     {
       "kw": "swisscom mediamatiker lohn",
@@ -1204,13 +1218,6 @@
       "cluster": "generic"
     },
     {
-      "kw": "offerte di lavoro impiegato in logistica ticino",
-      "normalizedKeyword": "offerte di lavoro impiegato in logistica ticino",
-      "weight": 0.029,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "fabbriche in svizzera che assumono",
       "normalizedKeyword": "fabbriche in svizzera che assumono",
       "weight": 0.028,
@@ -1225,13 +1232,6 @@
       "cluster": "generic"
     },
     {
-      "kw": "sviluppo software lugano",
-      "normalizedKeyword": "sviluppo software lugano",
-      "weight": 0.028,
-      "source": "gsc",
-      "cluster": "generic"
-    },
-    {
       "kw": "\"giulia mollar\" united machining email",
       "normalizedKeyword": "\"giulia mollar\" united machining email",
       "weight": 0.027,
@@ -1241,6 +1241,13 @@
     {
       "kw": "lavoro banca ticino",
       "normalizedKeyword": "lavoro banca ticino",
+      "weight": 0.027,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
+      "kw": "offerte di lavoro educatore ticino",
+      "normalizedKeyword": "offerte di lavoro educatore ticino",
       "weight": 0.027,
       "source": "gsc",
       "cluster": "lavoro"
@@ -1269,6 +1276,13 @@
     {
       "kw": "axa manno",
       "normalizedKeyword": "axa manno",
+      "weight": 0.026,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
+      "kw": "ditte di trasporti in svizzera che cercano autisti",
+      "normalizedKeyword": "ditte di trasporti in svizzera che cercano autisti",
       "weight": 0.026,
       "source": "gsc",
       "cluster": "generic"
@@ -1323,6 +1337,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "logistica ticino lavoro",
+      "normalizedKeyword": "logistica ticino lavoro",
+      "weight": 0.026,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "offene stellen bei migros in genf",
       "normalizedKeyword": "offene stellen bei migros in genf",
       "weight": 0.026,
@@ -1335,13 +1356,6 @@
       "weight": 0.026,
       "source": "gsc",
       "cluster": "mobilita"
-    },
-    {
-      "kw": "offerte di lavoro educatore ticino",
-      "normalizedKeyword": "offerte di lavoro educatore ticino",
-      "weight": 0.026,
-      "source": "gsc",
-      "cluster": "lavoro"
     },
     {
       "kw": "offerte lavoro educatore canton ticino",
@@ -1414,13 +1428,6 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "logistica ticino lavoro",
-      "normalizedKeyword": "logistica ticino lavoro",
-      "weight": 0.025,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "offene stellen graubünden",
       "normalizedKeyword": "offene stellen graubunden",
       "weight": 0.025,
@@ -1435,6 +1442,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "sviluppo software ticino",
+      "normalizedKeyword": "sviluppo software ticino",
+      "weight": 0.025,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
       "kw": "where can i find jobs for a truck driver in the swiss german region",
       "normalizedKeyword": "where can i find jobs for a truck driver in the swiss german region",
       "weight": 0.025,
@@ -1442,8 +1456,8 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "ditte di trasporti in svizzera che cercano autisti",
-      "normalizedKeyword": "ditte di trasporti in svizzera che cercano autisti",
+      "kw": "autista della flotta grigia",
+      "normalizedKeyword": "autista della flotta grigia",
       "weight": 0.024,
       "source": "gsc",
       "cluster": "generic"
@@ -1505,6 +1519,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "offerte di lavoro presso casa anziani comunale",
+      "normalizedKeyword": "offerte di lavoro presso casa anziani comunale",
+      "weight": 0.024,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "psicologo italiano online sciaffusa",
       "normalizedKeyword": "psicologo italiano online sciaffusa",
       "weight": 0.024,
@@ -1515,13 +1536,6 @@
       "kw": "soudeur suisse frontalier",
       "normalizedKeyword": "soudeur suisse frontalier",
       "weight": 0.024,
-      "source": "gsc",
-      "cluster": "generic"
-    },
-    {
-      "kw": "autista della flotta grigia",
-      "normalizedKeyword": "autista della flotta grigia",
-      "weight": 0.023,
       "source": "gsc",
       "cluster": "generic"
     },
@@ -1552,6 +1566,13 @@
       "weight": 0.023,
       "source": "gsc",
       "cluster": "generic"
+    },
+    {
+      "kw": "offerte di lavoro centri diurni ticino",
+      "normalizedKeyword": "offerte di lavoro centri diurni ticino",
+      "weight": 0.023,
+      "source": "gsc",
+      "cluster": "lavoro"
     },
     {
       "kw": "offerte lavoro parrucchiere berna",
@@ -1645,6 +1666,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "full time jobs near me",
+      "normalizedKeyword": "full time jobs near me",
+      "weight": 0.022,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "gastronom jobs lugano",
       "normalizedKeyword": "gastronom jobs lugano",
       "weight": 0.022,
@@ -1722,13 +1750,6 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "offerte di lavoro centri diurni ticino",
-      "normalizedKeyword": "offerte di lavoro centri diurni ticino",
-      "weight": 0.022,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "offerte lavoro educatrice ticino",
       "normalizedKeyword": "offerte lavoro educatrice ticino",
       "weight": 0.022,
@@ -1783,13 +1804,6 @@
       "weight": 0.022,
       "source": "gsc",
       "cluster": "lavoro"
-    },
-    {
-      "kw": "sviluppo software ticino",
-      "normalizedKeyword": "sviluppo software ticino",
-      "weight": 0.022,
-      "source": "gsc",
-      "cluster": "generic"
     },
     {
       "kw": "tutti ch lavoro ristorazione",
@@ -1853,13 +1867,6 @@
       "weight": 0.021,
       "source": "gsc",
       "cluster": "generic"
-    },
-    {
-      "kw": "full time jobs near me",
-      "normalizedKeyword": "full time jobs near me",
-      "weight": 0.021,
-      "source": "gsc",
-      "cluster": "lavoro"
     },
     {
       "kw": "jobs sihlcity",
@@ -2009,15 +2016,15 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "migros jobs",
-      "normalizedKeyword": "migros jobs",
+      "kw": "lavoro ristorazione ticino",
+      "normalizedKeyword": "lavoro ristorazione ticino",
       "weight": 0.02,
       "source": "gsc",
       "cluster": "lavoro"
     },
     {
-      "kw": "offerte di lavoro presso casa anziani comunale",
-      "normalizedKeyword": "offerte di lavoro presso casa anziani comunale",
+      "kw": "migros jobs",
+      "normalizedKeyword": "migros jobs",
       "weight": 0.02,
       "source": "gsc",
       "cluster": "lavoro"
@@ -2130,13 +2137,6 @@
     {
       "kw": "lavoro educatrice ticino",
       "normalizedKeyword": "lavoro educatrice ticino",
-      "weight": 0.019,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
-      "kw": "lavoro ristorazione ticino",
-      "normalizedKeyword": "lavoro ristorazione ticino",
       "weight": 0.019,
       "source": "gsc",
       "cluster": "lavoro"
@@ -2821,6 +2821,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "ich suche jobs in der italienischen schweiz im service oder an der bar",
+      "normalizedKeyword": "ich suche jobs in der italienischen schweiz im service oder an der bar",
+      "weight": 0.015,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "infermiere lavoro ticino",
       "normalizedKeyword": "infermiere lavoro ticino",
       "weight": 0.015,
@@ -3166,13 +3173,6 @@
     {
       "kw": "hr jobs lugano",
       "normalizedKeyword": "hr jobs lugano",
-      "weight": 0.014,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
-      "kw": "ich suche jobs in der italienischen schweiz im service oder an der bar",
-      "normalizedKeyword": "ich suche jobs in der italienischen schweiz im service oder an der bar",
       "weight": 0.014,
       "source": "gsc",
       "cluster": "lavoro"
@@ -3556,6 +3556,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "tutti ch ristorazione",
+      "normalizedKeyword": "tutti ch ristorazione",
+      "weight": 0.014,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
       "kw": "ubs brig",
       "normalizedKeyword": "ubs brig",
       "weight": 0.014,
@@ -3745,8 +3752,22 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "nursing jobs in switzerland",
+      "normalizedKeyword": "nursing jobs in switzerland",
+      "weight": 0.013,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "offerte di lavoro mendrisio negli ultimi 3 giorni",
       "normalizedKeyword": "offerte di lavoro mendrisio negli ultimi 3 giorni",
+      "weight": 0.013,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
+      "kw": "offerte di lavoro per autisti in svizzera",
+      "normalizedKeyword": "offerte di lavoro per autisti in svizzera",
       "weight": 0.013,
       "source": "gsc",
       "cluster": "lavoro"
@@ -3885,13 +3906,6 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "teilzeitjobs solothurn",
-      "normalizedKeyword": "teilzeitjobs solothurn",
-      "weight": 0.013,
-      "source": "gsc",
-      "cluster": "generic"
-    },
-    {
       "kw": "ticino lavoro",
       "normalizedKeyword": "ticino lavoro",
       "weight": 0.013,
@@ -3911,13 +3925,6 @@
       "weight": 0.013,
       "source": "gsc",
       "cluster": "lavoro"
-    },
-    {
-      "kw": "tutti ch ristorazione",
-      "normalizedKeyword": "tutti ch ristorazione",
-      "weight": 0.013,
-      "source": "gsc",
-      "cluster": "generic"
     },
     {
       "kw": "usi offerte lavoro",
@@ -4193,13 +4200,6 @@
       "cluster": "generic"
     },
     {
-      "kw": "nursing jobs in switzerland",
-      "normalizedKeyword": "nursing jobs in switzerland",
-      "weight": 0.012,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "offene stellen sensebezirk",
       "normalizedKeyword": "offene stellen sensebezirk",
       "weight": 0.012,
@@ -4254,6 +4254,13 @@
       "weight": 0.012,
       "source": "gsc",
       "cluster": "generic"
+    },
+    {
+      "kw": "politica sanitaria canton ticino anziani",
+      "normalizedKeyword": "politica sanitaria canton ticino anziani",
+      "weight": 0.012,
+      "source": "gsc",
+      "cluster": "salute"
     },
     {
       "kw": "psychologue italien en ligne stans",
@@ -4718,13 +4725,6 @@
       "cluster": "lavoro"
     },
     {
-      "kw": "offerte di lavoro per autisti in svizzera",
-      "normalizedKeyword": "offerte di lavoro per autisti in svizzera",
-      "weight": 0.011,
-      "source": "gsc",
-      "cluster": "lavoro"
-    },
-    {
       "kw": "offerte di lavoro presso coop genossenschaft",
       "normalizedKeyword": "offerte di lavoro presso coop genossenschaft",
       "weight": 0.011,
@@ -4860,6 +4860,13 @@
     {
       "kw": "teilzeitstellen schaffhausen",
       "normalizedKeyword": "teilzeitstellen schaffhausen",
+      "weight": 0.011,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
+      "kw": "tutti.ch ristorazione",
+      "normalizedKeyword": "tutti.ch ristorazione",
       "weight": 0.011,
       "source": "gsc",
       "cluster": "generic"
@@ -5082,6 +5089,13 @@
       "cluster": "lavoro"
     },
     {
+      "kw": "lavoro",
+      "normalizedKeyword": "lavoro",
+      "weight": 0.01,
+      "source": "gsc",
+      "cluster": "lavoro"
+    },
+    {
       "kw": "lavoro comunicazione ticino",
       "normalizedKeyword": "lavoro comunicazione ticino",
       "weight": 0.01,
@@ -5236,13 +5250,6 @@
       "cluster": "generic"
     },
     {
-      "kw": "politica sanitaria canton ticino anziani",
-      "normalizedKeyword": "politica sanitaria canton ticino anziani",
-      "weight": 0.01,
-      "source": "gsc",
-      "cluster": "salute"
-    },
-    {
       "kw": "postfinance jobs",
       "normalizedKeyword": "postfinance jobs",
       "weight": 0.01,
@@ -5320,6 +5327,13 @@
       "cluster": "generic"
     },
     {
+      "kw": "sviluppatore software",
+      "normalizedKeyword": "sviluppatore software",
+      "weight": 0.01,
+      "source": "gsc",
+      "cluster": "generic"
+    },
+    {
       "kw": "swissint jobs",
       "normalizedKeyword": "swissint jobs",
       "weight": 0.01,
@@ -5355,8 +5369,8 @@
       "cluster": "generic"
     },
     {
-      "kw": "tutti.ch ristorazione",
-      "normalizedKeyword": "tutti.ch ristorazione",
+      "kw": "tutti ch ristorazione ticino",
+      "normalizedKeyword": "tutti ch ristorazione ticino",
       "weight": 0.01,
       "source": "gsc",
       "cluster": "generic"
@@ -5365,7 +5379,7 @@
   "sources": {
     "gscOrphans": {
       "ok": true,
-      "kw_count": 3043
+      "kw_count": 3044
     },
     "googleSuggest": {
       "ok": true,
