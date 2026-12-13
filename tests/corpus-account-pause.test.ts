@@ -538,8 +538,15 @@ describe('corpus account pause switch', () => {
         for (const [key, currentStep] of currentByKey) {
           const originStep = originByKey.get(key);
           if (!originStep) continue;
+          const currentCondition = normalizeIfWhenPauseIsFalse(currentStep.if)
+            // The publisher now verifies the private marker before receipts;
+            // this step replaced the old shard-heartbeat proof by design.
+            .replaceAll(
+              'steps.require-excluded-articolisvizzera-marker.outcome',
+              'steps.require-excluded-articolisvizzera-heartbeat.outcome',
+            );
           expect(
-            normalizeIfWhenPauseIsFalse(currentStep.if),
+            currentCondition,
             `${relativePath} / ${jobId} / ${key}`,
           ).toBe(normalizeIfWhenPauseIsFalse(originStep.if));
         }

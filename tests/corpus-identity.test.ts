@@ -19,7 +19,7 @@ import {
   isGitHubRemote,
 } from '../scripts/lib/corpus-identity.mjs';
 import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
-import { CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
+import { CONSOLATO_SYNC_PAUSED, CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
 import { CORPUS_PAT_ENV, corpusGitHubPatFailure, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js';
 import { CORPUS_GITHUB_PAT_KEY } from '../functions/src/remoteConfigSecrets.js';
@@ -145,50 +145,35 @@ describe('corpus identity: the one place that names the corpus account', () => {
 });
 
 describe('everything on the site derives from the identity', () => {
-  it('pause repository and PAT key follow the JSON', async () => {
+  it('blocks the retired corpus PAT before environment or Remote Config reads', async () => {
     expect(CORPUS_REPOSITORY).toBe(identity.fullName);
-
-    const calls: string[] = [];
-    const token = await readCorpusGitHubPat(
-      { FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ project_id: 'demo-project' }) },
-      {
-        getAccessToken: async () => 'access-token-fixture',
-        fetchImpl: (async (url: URL) => {
-          calls.push(String(url));
-          return {
-            ok: true,
-            json: async () => ({
-              parameters: { [identity.patRemoteConfig.key]: { defaultValue: { value: ' pat-fixture ' } } },
-            }),
-          };
-        }) as unknown as typeof fetch,
-      },
-    );
-    expect(token).toBe('pat-fixture');
-    expect(calls[0]).toContain(`/namespaces/${identity.patRemoteConfig.namespace}/remoteConfig`);
-  });
-
-  it.each([
-    ['firebase_access_token', () => { throw new Error('credential-exception-fixture'); }, new Response(), null],
-    ['remote_config_request', async () => 'fixture-token', new Response('sensitive-body-fixture', { status: 403 }), 403],
-    ['remote_config_template', async () => 'fixture-token', new Response('{'), null],
-    ['remote_config_parameter', async () => 'fixture-token', new Response('{}'), null],
-  ] as const)('reports the bounded credential stage %s without exposing failure data', async (stage, getAccessToken, response, status) => {
+    expect(CONSOLATO_SYNC_PAUSED).toBe(true);
+    let accessTokenCalls = 0;
+    let remoteConfigCalls = 0;
     const failure: unknown = await readCorpusGitHubPat(
       { FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ project_id: 'demo-project' }) },
-      { getAccessToken, fetchImpl: async () => response },
+      {
+        getAccessToken: async () => { accessTokenCalls += 1; return 'access-token-fixture'; },
+        fetchImpl: async () => {
+          remoteConfigCalls += 1;
+          return new Response(JSON.stringify({
+            parameters: { [identity.patRemoteConfig.key]: { defaultValue: { value: 'pat-fixture' } } },
+          }));
+        },
+      },
     ).catch((error: unknown) => error);
 
     expect(failure).toBeInstanceOf(Error);
     expect((failure as Error).message).toBe('corpus_server_remote_config_auth_unavailable');
-    expect(corpusGitHubPatFailure(failure)).toEqual({ stage, status });
-    expect(JSON.stringify(failure)).not.toMatch(/credential-exception-fixture|sensitive-body-fixture|fixture-token/);
+    expect(corpusGitHubPatFailure(failure)).toEqual({ stage: 'corpus_paused', status: null });
+    expect(accessTokenCalls).toBe(0);
+    expect(remoteConfigCalls).toBe(0);
   });
 
-  it('prefers the PAT already in the environment over a Remote Config read', async () => {
+  it('does not accept the retired PAT from the environment', async () => {
     expect(CORPUS_PAT_ENV).toBe('CORPUS_GITHUB_PAT');
-    await expect(resolveCorpusGitHubPat({ CORPUS_GITHUB_PAT: ' from-env ' })).resolves.toBe('from-env');
-    await expect(resolveCorpusGitHubPat({})).rejects.toThrow('corpus_server_remote_config_auth_unavailable');
+    await expect(resolveCorpusGitHubPat({ CORPUS_GITHUB_PAT: ' retired-token ' })).rejects
+      .toThrow('corpus_server_remote_config_auth_unavailable');
   });
 
   it('keeps the browser-safe API default free of runtime dependencies', () => {

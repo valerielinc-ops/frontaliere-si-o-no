@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { getServiceAccountAccessToken } from './google-service-account-token.mjs';
 import { CORPUS_PAT_REMOTE_CONFIG } from './corpus-identity.mjs';
 import { REMOTE_CONFIG_SCOPE, remoteConfigTemplateUrl } from './remote-config-template-url.mjs';
+import { CONSOLATO_SYNC_PAUSED } from '../ci/lib/corpus-account-pause.mjs';
 
 // Namespace and key of the corpus PAT come from `corpus-identity.json`.
 const PARAMETER = CORPUS_PAT_REMOTE_CONFIG.key;
@@ -13,8 +14,9 @@ const PARAMETER = CORPUS_PAT_REMOTE_CONFIG.key;
  */
 export const CORPUS_PAT_ENV = 'CORPUS_GITHUB_PAT';
 
-/** The PAT already present in the environment, otherwise the one in server Remote Config. */
+/** Resolve the corpus PAT only while the former corpus transport is enabled. */
 export async function resolveCorpusGitHubPat(env = process.env, deps = {}) {
+  if (CONSOLATO_SYNC_PAUSED) throw new CorpusGitHubPatUnavailable('corpus_paused', null);
   const present = env[CORPUS_PAT_ENV];
   if (typeof present === 'string' && present.trim()) return present.trim();
   return readCorpusGitHubPat(env, deps);
@@ -39,6 +41,7 @@ export async function readCorpusGitHubPat(env = process.env, {
   fetchImpl = fetch,
   getAccessToken = getServiceAccountAccessToken,
 } = {}) {
+  if (CONSOLATO_SYNC_PAUSED) throw new CorpusGitHubPatUnavailable('corpus_paused', null);
   let stage = 'firebase_credentials';
   let status = null;
   try {
