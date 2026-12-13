@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-13T00:30:47.370Z",
+  "generatedAt": "2026-12-13T01:21:55.606Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -40228,6 +40228,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T21:16:38.194Z"
     },
+    "guidle:Ab6ZpH1::fe5fef846322ec27940e54d9db23fd1265985cbddd99cdcb763df879575026ff": {
+      "id": "guidle:Ab6ZpH1",
+      "sourceDescriptionHash": "fe5fef846322ec27940e54d9db23fd1265985cbddd99cdcb763df879575026ff",
+      "description": "L’incontro propone un fine settimana di costellazioni dedicato alle donne. Il lavoro si concentra sulla linea femminile, per chiarirla e favorirne la guarigione.",
+      "descriptionByLocale": {
+        "it": "L’incontro propone un fine settimana di costellazioni dedicato alle donne. Il lavoro si concentra sulla linea femminile, per chiarirla e favorirne la guarigione.",
+        "en": "This gathering takes the form of a constellation weekend for women. Its focus is clarifying and healing the female line.",
+        "de": "Das Wochenende ist als Aufstellungsarbeit für Frauen angelegt. Im Mittelpunkt stehen die Klärung und Heilung der weiblichen Linie.",
+        "fr": "Cette rencontre prend la forme d’un week-end de constellations destiné aux femmes. Elle porte sur la clarification et la guérison de la lignée féminine."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T01:04:59.656Z"
+    },
     "guidle:AB72maa::8900ca302a6c51605e20e795a2a2f148d196f8df8543ca797ae08ab0260548b9": {
       "id": "guidle:AB72maa",
       "sourceDescriptionHash": "8900ca302a6c51605e20e795a2a2f148d196f8df8543ca797ae08ab0260548b9",
@@ -44385,6 +44399,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:39:24.388Z"
+    },
+    "guidle:ACtD95j::9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d": {
+      "id": "guidle:ACtD95j",
+      "sourceDescriptionHash": "9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d",
+      "description": "ICDL Base è un corso introduttivo che trasmette competenze fondamentali nell’uso del computer e dei servizi online. I contenuti comprendono la gestione dei file, l’uso di Word per i testi e di Excel per i calcoli, oltre alla posta elettronica e al calendario.",
+      "descriptionByLocale": {
+        "it": "ICDL Base è un corso introduttivo che trasmette competenze fondamentali nell’uso del computer e dei servizi online. I contenuti comprendono la gestione dei file, l’uso di Word per i testi e di Excel per i calcoli, oltre alla posta elettronica e al calendario.",
+        "en": "ICDL Base is an introductory course covering essential computer skills and online basics. Topics include organizing files, working with text in Word and calculations in Excel, and using email and a calendar.",
+        "de": "ICDL Base vermittelt grundlegende digitale Fertigkeiten rund um Computer und Internet. Zum Stoff gehören die Ablage von Dateien, Textarbeit mit Word, Berechnungen in Excel sowie der Umgang mit E-Mail und Kalender.",
+        "fr": "ICDL Base est un cours d’initiation aux usages de l’ordinateur et aux notions essentielles liées à Internet. Il aborde le classement des fichiers, la création de documents dans Word, les calculs dans Excel, ainsi que l’utilisation du courrier électronique et du calendrier."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T00:54:52.295Z"
     },
     "guidle:AcTe3n2::b2824e4e6135bac412785affc0fee9f702918dfecf6d3c685ce661d6ba54f6fa": {
       "id": "guidle:AcTe3n2",
@@ -57294,6 +57322,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:22:33.271Z"
     },
+    "guidle:AiNj1dH::0e6c96a303547b4721e0ce71f1b73d8e415881063ff49c91a9eb19cffa491da7": {
+      "id": "guidle:AiNj1dH",
+      "sourceDescriptionHash": "0e6c96a303547b4721e0ce71f1b73d8e415881063ff49c91a9eb19cffa491da7",
+      "description": "L’evento propone una ricerca di uova di Pasqua presso Engstligenalp. Si svolge ad Adelboden.",
+      "descriptionByLocale": {
+        "it": "L’evento propone una ricerca di uova di Pasqua presso Engstligenalp. Si svolge ad Adelboden.",
+        "en": "The event is an Easter egg hunt at Engstligenalp. It takes place in Adelboden.",
+        "de": "Die Veranstaltung ist eine Ostereiersuche auf der Engstligenalp. Sie findet in Adelboden statt.",
+        "fr": "Il s’agit d’une chasse aux œufs de Pâques à Engstligenalp. Elle se déroule à Adelboden."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T01:03:14.522Z"
+    },
     "guidle:Aipg4Qp::6da19b3ca1312c5418b92865b241398f7da48bcf0335db6491f996f63c0c0c4d": {
       "id": "guidle:Aipg4Qp",
       "sourceDescriptionHash": "6da19b3ca1312c5418b92865b241398f7da48bcf0335db6491f996f63c0c0c4d",
@@ -58623,6 +58665,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T06:14:25.484Z"
+    },
+    "guidle:AJiV3qE::bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507": {
+      "id": "guidle:AJiV3qE",
+      "sourceDescriptionHash": "bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507",
+      "description": "Presso la Kornhausbibliothek si gioca a Go, un gioco da tavolo strategico di origine asiatica. Le sue regole sono semplici da apprendere.",
+      "descriptionByLocale": {
+        "it": "Presso la Kornhausbibliothek si gioca a Go, un gioco da tavolo strategico di origine asiatica. Le sue regole sono semplici da apprendere.",
+        "en": "The session at Kornhausbibliothek is devoted to Go, an Asian board game focused on strategy. Its rules are straightforward to learn.",
+        "de": "In der Kornhausbibliothek wird Go gespielt, ein Brettspiel aus Asien, bei dem strategisches Denken gefragt ist. Die Regeln lassen sich leicht verstehen.",
+        "fr": "À la Kornhausbibliothek, la séance est consacrée au go, un jeu de plateau stratégique venu d’Asie. Ses règles sont faciles à assimiler."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T00:53:35.049Z"
     },
     "guidle:AjiyTPb::69e7eb852748501a4f294b8264df06b9be7094ff2e67cd7b07f11e49e07edc0b": {
       "id": "guidle:AjiyTPb",
@@ -62305,6 +62361,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T16:35:35.761Z"
+    },
+    "guidle:AKxf4CG::752d8fe1c9069bb709bf6fe2090d92a774bd36395cf501e2ecc909857ca742df": {
+      "id": "guidle:AKxf4CG",
+      "sourceDescriptionHash": "752d8fe1c9069bb709bf6fe2090d92a774bd36395cf501e2ecc909857ca742df",
+      "description": "L’evento è collegato alle piste di St-Luc/Chandolin e si svolge presso il Funiculaire St-Luc. È situato nel Canton Vallese.",
+      "descriptionByLocale": {
+        "it": "L’evento è collegato alle piste di St-Luc/Chandolin e si svolge presso il Funiculaire St-Luc. È situato nel Canton Vallese.",
+        "en": "The event is associated with the slopes of St-Luc/Chandolin and is based at the Funiculaire St-Luc. It is in the canton of Valais.",
+        "de": "Die Veranstaltung ist mit den Pisten von St-Luc/Chandolin verbunden und findet beim Funiculaire St-Luc statt. Sie ist im Kanton Wallis angesiedelt.",
+        "fr": "L’événement est lié aux pistes de St-Luc/Chandolin et se tient au Funiculaire St-Luc. Il se situe dans le canton du Valais."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T00:54:16.414Z"
     },
     "guidle:AkXh2Wb::5d6bc232aad868b81dd5cd1ae545d2665b950a2f8dcbb408de19443ae8b0ba35": {
       "id": "guidle:AkXh2Wb",
@@ -67583,6 +67653,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T21:44:47.295Z"
+    },
+    "guidle:ANrVNT4::15258fdb5e68582736e27697668428d17329e78d2fbc560ffaed16d38a3db6a1": {
+      "id": "guidle:ANrVNT4",
+      "sourceDescriptionHash": "15258fdb5e68582736e27697668428d17329e78d2fbc560ffaed16d38a3db6a1",
+      "description": "Al Moods im Schiffbau è in programma una performance di Seun Kuti & Egypt 80. La proposta musicale richiama l’eredità artistica di Fela Kuti in una forma attuale.",
+      "descriptionByLocale": {
+        "it": "Al Moods im Schiffbau è in programma una performance di Seun Kuti & Egypt 80. La proposta musicale richiama l’eredità artistica di Fela Kuti in una forma attuale.",
+        "en": "A performance by Seun Kuti & Egypt 80 is scheduled at Moods im Schiffbau. The event connects their music with the legacy associated with Fela Kuti in a contemporary form.",
+        "de": "Im Moods im Schiffbau ist ein Auftritt von Seun Kuti & Egypt 80 angesetzt. Die Musik greift Fela Kutis musikalisches Erbe auf und führt es in einen zeitgenössischen Kontext.",
+        "fr": "Seun Kuti & Egypt 80 se produisent au Moods im Schiffbau. Leur proposition musicale fait écho à l’héritage de Fela Kuti dans une forme contemporaine."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T00:50:25.396Z"
     },
     "guidle:ANs5bHs::7bb6fd9feff93186a1a51e18ff24d4409152e77646c74da53f345a254468c0e6": {
       "id": "guidle:ANs5bHs",
@@ -80632,6 +80716,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-08T18:25:33.140Z"
     },
+    "guidle:AuLwyZa::cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898": {
+      "id": "guidle:AuLwyZa",
+      "sourceDescriptionHash": "cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898",
+      "description": "È un percorso formativo a Zurigo per acquisire basi commerciali utili al lavoro d’ufficio. Il programma comprende comunicazione scritta, competenze informatiche di base, contabilità, diritto, economia aziendale e capacità sociali e organizzative.",
+      "descriptionByLocale": {
+        "it": "È un percorso formativo a Zurigo per acquisire basi commerciali utili al lavoro d’ufficio. Il programma comprende comunicazione scritta, competenze informatiche di base, contabilità, diritto, economia aziendale e capacità sociali e organizzative.",
+        "en": "This training course in Zurich covers foundational skills for commercial and office work. Its subjects include written communication, basic digital skills, accounting, law, business administration, and social and self-management skills.",
+        "de": "Der Lehrgang in Zürich vermittelt kaufmännische Grundlagen für Tätigkeiten im Büro. Behandelt werden schriftliche Kommunikation, digitale Grundkenntnisse, Rechnungswesen, Recht, Betriebswirtschaft sowie Sozialkompetenz und Selbstmanagement.",
+        "fr": "Cette formation à Zurich porte sur les bases commerciales utiles aux activités de bureau. Son programme aborde la communication écrite, les compétences numériques de base, la comptabilité, le droit, la gestion d’entreprise ainsi que les aptitudes sociales et l’autonomie au travail."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T01:02:58.997Z"
+    },
     "guidle:AUM5sau::9a228c9708c6f206bbc6bda609a851fe4ec5deeb611787a34c3a601c474a508a": {
       "id": "guidle:AUM5sau",
       "sourceDescriptionHash": "9a228c9708c6f206bbc6bda609a851fe4ec5deeb611787a34c3a601c474a508a",
@@ -81429,6 +81527,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T17:17:23.035Z"
+    },
+    "guidle:AUXhvei::5ad9b5fc65ada8c3bb0791abbcc4d768e757bbe6849562782397e6f7d0d99ff4": {
+      "id": "guidle:AUXhvei",
+      "sourceDescriptionHash": "5ad9b5fc65ada8c3bb0791abbcc4d768e757bbe6849562782397e6f7d0d99ff4",
+      "description": "È un corso di informatica sulle funzioni avanzate dei programmi per testi, fogli di calcolo e presentazioni, con attività su formule, macro e statistiche. I moduli trattano Word, Excel e PowerPoint e preparano agli esami avanzati ICDL.",
+      "descriptionByLocale": {
+        "it": "È un corso di informatica sulle funzioni avanzate dei programmi per testi, fogli di calcolo e presentazioni, con attività su formule, macro e statistiche. I moduli trattano Word, Excel e PowerPoint e preparano agli esami avanzati ICDL.",
+        "en": "This informatics course covers advanced features in word-processing, spreadsheet and presentation software, including formulas, macros and statistics. Its modules address Word, Excel and PowerPoint and prepare participants for the ICDL advanced exams.",
+        "de": "Der Informatikkurs behandelt fortgeschrittene Funktionen für Textverarbeitung, Tabellenkalkulation und Präsentationen, darunter Formeln, Makros und statistische Auswertungen. Die Module befassen sich mit Word, Excel und PowerPoint und dienen der Vorbereitung auf die erweiterten ICDL-Prüfungen.",
+        "fr": "Cette formation en informatique porte sur les fonctions avancées des logiciels de traitement de texte, de tableur et de présentation, notamment les formules, les macros et les statistiques. Les modules abordent Word, Excel et PowerPoint et préparent aux examens avancés ICDL."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T00:56:27.709Z"
     },
     "guidle:AUXtJCU::6297f073ef05535dcfaac2a989315c8a8ed25704b4d9e444125d222917970328": {
       "id": "guidle:AUXtJCU",
@@ -230605,8 +230717,8 @@
       "id": "guidle:A32b6dt",
       "sourceDescriptionHash": "ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:28:49.892Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T00:59:59.148Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230660,7 +230772,7 @@
       "sourceDescriptionHash": "c9843213c4f2d6ee9e325fc508bf9e0f3e3f3ed95c0e0e7c3e43bed75c002854",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:11:30.296Z",
+      "lastAttemptAt": "2026-12-13T01:04:50.824Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230903,7 +231015,7 @@
       "sourceDescriptionHash": "d197b62511f8bead96690053f51e773d4df0a25175f685802d7324365f4be7c9",
       "code": "new-date-or-price",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:08:04.559Z",
+      "lastAttemptAt": "2026-12-13T01:00:32.924Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231038,7 +231150,7 @@
       "sourceDescriptionHash": "8bfd542c58965aeb4180b4889ce7cc84841205e47d3145a1f97f6c12e06aaa40",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:18:06.116Z",
+      "lastAttemptAt": "2026-12-13T00:52:19.285Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231073,8 +231185,8 @@
       "id": "guidle:AagP7G8",
       "sourceDescriptionHash": "ed1ebd898054d6f170739fe256fa76337c7d441fc3d54136262defecd71e9c7d",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-13T00:11:18.715Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T01:08:14.249Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231111,15 +231223,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T04:19:13.759Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Ab6ZpH1::fe5fef846322ec27940e54d9db23fd1265985cbddd99cdcb763df879575026ff": {
-      "id": "guidle:Ab6ZpH1",
-      "sourceDescriptionHash": "fe5fef846322ec27940e54d9db23fd1265985cbddd99cdcb763df879575026ff",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:32:21.167Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231312,15 +231415,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ACtD95j::9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d": {
-      "id": "guidle:ACtD95j",
-      "sourceDescriptionHash": "9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:34:27.706Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ACvAEZT::59dbeecd93d145b3f02cbcc9dc17ac2165ccfb3c60b41d27dda39bd003a98ee1": {
       "id": "guidle:ACvAEZT",
       "sourceDescriptionHash": "59dbeecd93d145b3f02cbcc9dc17ac2165ccfb3c60b41d27dda39bd003a98ee1",
@@ -231433,8 +231527,8 @@
       "id": "guidle:ADWiiGN",
       "sourceDescriptionHash": "5a1a90da769961c0048e942da6d65321059702ed6f8edc21fbb6b6dd6b4ad39f",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:34:25.620Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T00:57:42.660Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231801,9 +231895,9 @@
     "guidle:AhM9J2f::e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7": {
       "id": "guidle:AhM9J2f",
       "sourceDescriptionHash": "e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:40:00.560Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T01:04:11.736Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231848,7 +231942,7 @@
       "sourceDescriptionHash": "2a2f46f1ef2d0e58736102708a6bb9b5c7bc729bd647874c33f941eecb7f25ec",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:10:35.949Z",
+      "lastAttemptAt": "2026-12-13T01:03:06.816Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231885,15 +231979,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T05:34:37.531Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AiNj1dH::0e6c96a303547b4721e0ce71f1b73d8e415881063ff49c91a9eb19cffa491da7": {
-      "id": "guidle:AiNj1dH",
-      "sourceDescriptionHash": "0e6c96a303547b4721e0ce71f1b73d8e415881063ff49c91a9eb19cffa491da7",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:38:16.418Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231960,15 +232045,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AJiV3qE::bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507": {
-      "id": "guidle:AJiV3qE",
-      "sourceDescriptionHash": "bb569bf4bc35936e7258ff48c825c5ad3c16f57083cd4388305c1fb67180b507",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:02:40.223Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AJJfkH8::d8ebb9a8fc81dd06bde9c5619a7a57f4e7e748d49ec6a44e2cb84f4b12476b4c": {
       "id": "guidle:AJJfkH8",
       "sourceDescriptionHash": "d8ebb9a8fc81dd06bde9c5619a7a57f4e7e748d49ec6a44e2cb84f4b12476b4c",
@@ -232017,9 +232093,9 @@
     "guidle:AJwuHGK::3b35e82584162a1eb427d12bd5e9dd5d3f49c1748e50713df64f81b456357bfb": {
       "id": "guidle:AJwuHGK",
       "sourceDescriptionHash": "3b35e82584162a1eb427d12bd5e9dd5d3f49c1748e50713df64f81b456357bfb",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:27:19.432Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T00:58:40.483Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232044,9 +232120,9 @@
     "guidle:AKawwj1::0800a241f53739e3ef76c40f324d376ff578758e64a5e381329721a06ec8533c": {
       "id": "guidle:AKawwj1",
       "sourceDescriptionHash": "0800a241f53739e3ef76c40f324d376ff578758e64a5e381329721a06ec8533c",
-      "code": "new-name",
+      "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:23:08.727Z",
+      "lastAttemptAt": "2026-12-13T01:01:08.950Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232155,15 +232231,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T20:27:01.964Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AKxf4CG::752d8fe1c9069bb709bf6fe2090d92a774bd36395cf501e2ecc909857ca742df": {
-      "id": "guidle:AKxf4CG",
-      "sourceDescriptionHash": "752d8fe1c9069bb709bf6fe2090d92a774bd36395cf501e2ecc909857ca742df",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:28:41.723Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232545,15 +232612,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ANrVNT4::15258fdb5e68582736e27697668428d17329e78d2fbc560ffaed16d38a3db6a1": {
-      "id": "guidle:ANrVNT4",
-      "sourceDescriptionHash": "15258fdb5e68582736e27697668428d17329e78d2fbc560ffaed16d38a3db6a1",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:24:06.878Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ANtjbpb::296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921": {
       "id": "guidle:ANtjbpb",
       "sourceDescriptionHash": "296b9f4da9bef323b90b924c6a00e7cb1a28bdfaf1dbf2fabe90e1cf7fd96921",
@@ -232748,7 +232806,7 @@
       "sourceDescriptionHash": "a46bd302678c20d34743b7863d59040373e20f66da32126f1df66ae44c9c25a4",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:24:03.875Z",
+      "lastAttemptAt": "2026-12-13T00:52:02.235Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233220,15 +233278,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AuLwyZa::cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898": {
-      "id": "guidle:AuLwyZa",
-      "sourceDescriptionHash": "cdb78fe596e16150f5e33950ae9ce1002e494b53cee6f723d69aef113f507898",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:37:36.743Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AUqE1n8::32d9c1afdbffe38e17f72694f01a4fe719c222a1769349b63d96955814589237": {
       "id": "guidle:AUqE1n8",
       "sourceDescriptionHash": "32d9c1afdbffe38e17f72694f01a4fe719c222a1769349b63d96955814589237",
@@ -233252,7 +233301,7 @@
       "sourceDescriptionHash": "95ff9942f817318c3013c65652cba960ff8ed9b7ad6e2c5ac1c4aed20c0acf8d",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:12:30.243Z",
+      "lastAttemptAt": "2026-12-13T01:05:57.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233307,15 +233356,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T16:23:31.687Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AUXhvei::5ad9b5fc65ada8c3bb0791abbcc4d768e757bbe6849562782397e6f7d0d99ff4": {
-      "id": "guidle:AUXhvei",
-      "sourceDescriptionHash": "5ad9b5fc65ada8c3bb0791abbcc4d768e757bbe6849562782397e6f7d0d99ff4",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:22:18.480Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233756,7 +233796,7 @@
       "sourceDescriptionHash": "b58f803e8704c3e41239dfb1085daf94875f1be9325ee8d612afb8c8f7769f93",
       "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:05:48.670Z",
+      "lastAttemptAt": "2026-12-13T00:56:54.789Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233972,7 +234012,7 @@
       "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:26:15.190Z",
+      "lastAttemptAt": "2026-12-13T00:53:59.209Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233981,7 +234021,7 @@
       "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:15:38.792Z",
+      "lastAttemptAt": "2026-12-13T00:55:05.392Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233990,7 +234030,7 @@
       "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:25:12.514Z",
+      "lastAttemptAt": "2026-12-13T00:52:57.188Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234647,7 +234687,7 @@
       "sourceDescriptionHash": "f85d1c72f4dd5c86ca427b59124817110838fd2ac2a8d119f0bf515d0b3f911b",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:19:25.301Z",
+      "lastAttemptAt": "2026-12-13T00:53:03.651Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234655,8 +234695,8 @@
       "id": "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4",
       "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-13T00:12:16.728Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T01:09:15.528Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
