@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-13T01:21:55.606Z",
+  "generatedAt": "2026-12-13T02:07:21.444Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -41208,6 +41208,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-11T18:16:57.855Z"
     },
+    "guidle:ABLh4Qm::06049eef448828525edbb55043323566a6783be55d91f9cebbfd5e5c120e9710": {
+      "id": "guidle:ABLh4Qm",
+      "sourceDescriptionHash": "06049eef448828525edbb55043323566a6783be55d91f9cebbfd5e5c120e9710",
+      "description": "L’appuntamento al Zentrum Paul Klee riguarda Petra Petitpierre. Ha studiato al Bauhaus di Dessau con Paul Klee.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento al Zentrum Paul Klee riguarda Petra Petitpierre. Ha studiato al Bauhaus di Dessau con Paul Klee.",
+        "en": "The event at the Zentrum Paul Klee concerns Petra Petitpierre. She studied at the Bauhaus in Dessau with Paul Klee.",
+        "de": "Die Veranstaltung im Zentrum Paul Klee befasst sich mit Petra Petitpierre. Sie studierte in Dessau am Bauhaus bei Paul Klee.",
+        "fr": "Au Zentrum Paul Klee, l’événement porte sur Petra Petitpierre. Elle a étudié au Bauhaus de Dessau auprès de Paul Klee."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T01:49:35.216Z"
+    },
     "guidle:ABLNB4P::631751c62b6a5395602e4754f36564690d87bb7c775822b94a4f5acffcf50d60": {
       "id": "guidle:ABLNB4P",
       "sourceDescriptionHash": "631751c62b6a5395602e4754f36564690d87bb7c775822b94a4f5acffcf50d60",
@@ -47129,6 +47143,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T19:15:42.997Z"
+    },
+    "guidle:ADWiiGN::5a1a90da769961c0048e942da6d65321059702ed6f8edc21fbb6b6dd6b4ad39f": {
+      "id": "guidle:ADWiiGN",
+      "sourceDescriptionHash": "5a1a90da769961c0048e942da6d65321059702ed6f8edc21fbb6b6dd6b4ad39f",
+      "description": "L’appuntamento mette in primo piano il nuovo album “Wenn es Liebe ist” di Die Sterne. Il disco accosta tratti indie pop familiari alla band a idee musicali meno consuete.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento mette in primo piano il nuovo album “Wenn es Liebe ist” di Die Sterne. Il disco accosta tratti indie pop familiari alla band a idee musicali meno consuete.",
+        "en": "Die Sterne’s new album, “Wenn es Liebe ist,” is the focus of this event. The record draws on the band’s familiar indie-pop character while introducing less expected musical ideas.",
+        "de": "Die Sterne stellen ihr neues Album „Wenn es Liebe ist“ in den Mittelpunkt der Veranstaltung. Der Klang bleibt dem Indiepop der Gruppe verbunden, nimmt aber auch unerwartete musikalische Wendungen.",
+        "fr": "Die Sterne placent leur nouvel album « Wenn es Liebe ist » au centre de ce rendez-vous. Le disque reprend des traits indie pop associés au groupe tout en explorant des idées musicales moins habituelles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T01:50:35.474Z"
     },
     "guidle:ADWKxVT::e68ab1fce412e671fdaa14f00dd3401a00a3298bfa8ac5e844f1a7eac220ccc1": {
       "id": "guidle:ADWKxVT",
@@ -230718,7 +230746,7 @@
       "sourceDescriptionHash": "ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:59:59.148Z",
+      "lastAttemptAt": "2026-12-13T01:53:00.085Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231184,9 +231212,9 @@
     "guidle:AagP7G8::ed1ebd898054d6f170739fe256fa76337c7d441fc3d54136262defecd71e9c7d": {
       "id": "guidle:AagP7G8",
       "sourceDescriptionHash": "ed1ebd898054d6f170739fe256fa76337c7d441fc3d54136262defecd71e9c7d",
-      "code": "new-number",
+      "code": "new-name",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:08:14.249Z",
+      "lastAttemptAt": "2026-12-13T02:02:22.012Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231250,15 +231278,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-22T21:17:38.734Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ABLh4Qm::06049eef448828525edbb55043323566a6783be55d91f9cebbfd5e5c120e9710": {
-      "id": "guidle:ABLh4Qm",
-      "sourceDescriptionHash": "06049eef448828525edbb55043323566a6783be55d91f9cebbfd5e5c120e9710",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:39:19.149Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231356,8 +231375,8 @@
       "id": "guidle:AcgBCap",
       "sourceDescriptionHash": "11fda98a34e432e433c89c963182b4d39f7ad9b2520d007a416642c26f646f43",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-13T00:19:50.757Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T02:01:25.616Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231520,15 +231539,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T07:26:19.262Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ADWiiGN::5a1a90da769961c0048e942da6d65321059702ed6f8edc21fbb6b6dd6b4ad39f": {
-      "id": "guidle:ADWiiGN",
-      "sourceDescriptionHash": "5a1a90da769961c0048e942da6d65321059702ed6f8edc21fbb6b6dd6b4ad39f",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:57:42.660Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231887,8 +231897,8 @@
       "id": "guidle:AhLd3iy",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-12T22:33:23.376Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-13T01:50:47.997Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231897,7 +231907,7 @@
       "sourceDescriptionHash": "e44948c2c665c7a6c134411352250c92f6696f89d37d7edf53fd2103091d2ff7",
       "code": "new-number",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:04:11.736Z",
+      "lastAttemptAt": "2026-12-13T01:57:08.742Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232095,7 +232105,7 @@
       "sourceDescriptionHash": "3b35e82584162a1eb427d12bd5e9dd5d3f49c1748e50713df64f81b456357bfb",
       "code": "new-date-or-price",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:58:40.483Z",
+      "lastAttemptAt": "2026-12-13T01:51:23.386Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234696,7 +234706,7 @@
       "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0",
       "code": "new-date-or-price",
       "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:09:15.528Z",
+      "lastAttemptAt": "2026-12-13T01:55:38.089Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
