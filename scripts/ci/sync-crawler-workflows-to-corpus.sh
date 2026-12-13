@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
+paused="$(node "$site_root/scripts/ci/lib/corpus-account-pause.mjs" --consolato-sync)"
+if [ "$paused" != false ]; then
+  echo '::error::legacy crawler workflow transport to the former corpus is paused' >&2
+  exit 1
+fi
+
 : "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the corpus transport}"
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deduplicated transport branch}"
 
-site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
 target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
 target_owner=${target_repo%%/*}
 target_name=${target_repo##*/}

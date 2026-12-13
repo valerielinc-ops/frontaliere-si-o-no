@@ -120,6 +120,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
+import { CORPUS_ACCOUNT_PAUSED } from './lib/corpus-account-pause.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -630,6 +631,11 @@ async function main() {
   const AS_JSON = ARGS.has('--json');
   const STRICT = ARGS.has('--strict');
   const AS_ISSUE = ARGS.has('--issue');
+
+  if (CORPUS_ACCOUNT_PAUSED) {
+    console.error('::error::corpus drift check is paused until its private Forgejo manifest reader is qualified');
+    return 1;
+  }
 
   const manifestBuf = await fetchRaw(CORPUS_REPO, CORPUS_REF, MANIFEST_PATH_IN_CORPUS);
   if (!manifestBuf) {

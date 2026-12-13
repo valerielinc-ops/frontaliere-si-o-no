@@ -105,11 +105,8 @@ export const DEFAULT_POLICY = Object.freeze({ marginHours: 48, maxAgeHours: 96, 
 export const SECRET_NAME = 'CODEX_AUTH_JSON';
 /** Parametro Remote Config letto da functions/src/codexFallback.js. */
 export const REMOTE_CONFIG_PARAM = 'CODEX_AUTH_JSON';
-const CONSOLATO_TARGET = 'consolatoliechtenstein-art/frontaliere-articles';
-export const DEFAULT_TARGETS = Object.freeze([
-  'valerielinc-ops/frontaliere-si-o-no',
-  CONSOLATO_TARGET,
-]);
+const ACTIVE_SITE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
+export const DEFAULT_TARGETS = Object.freeze([ACTIVE_SITE_REPOSITORY]);
 export const DEFAULT_WRITER_TOKEN_ENV = 'CODEX_SECRET_WRITER_TOKEN';
 /** Esattamente CODEX_AUTH_ALERT_TITLE di codex-auth-recovery.yml: stesso alert deduplicato. */
 export const ALERT_TITLE = 'Codex auth down: CODEX_AUTH_JSON refresh token rejected';
@@ -356,9 +353,8 @@ export function remoteConfigLogin(auth) {
 
 /**
  * Lista target da env/input: separatori spazio, virgola o a-capo; vuota →
- * DEFAULT_TARGETS. Il repo sorgente (quello che legge il segreto per ruotarlo)
- * è obbligatorio e va per primo: se la rotazione non riscrivesse la sorgente,
- * la run successiva ripartirebbe dal refresh token già consumato.
+ * DEFAULT_TARGETS. La rotazione è limitata al repository attivo del sito: non
+ * deve mai contattare un repository corpus sostituito o un altro owner GitHub.
  */
 export function parseTargets(raw, { sourceRepo }) {
   const items = String(raw ?? '').split(/[\s,]+/u).map((item) => item.trim()).filter(Boolean);
@@ -370,10 +366,15 @@ export function parseTargets(raw, { sourceRepo }) {
       errors.push(`invalid target ${JSON.stringify(item.slice(0, 120))} (expected owner/repo)`);
       continue;
     }
+    if (item.toLowerCase() !== ACTIVE_SITE_REPOSITORY) {
+      errors.push('only the active site repository is an authorized Codex auth rotation target');
+      continue;
+    }
     if (!seen.has(item.toLowerCase())) seen.set(item.toLowerCase(), item);
   }
   const source = String(sourceRepo ?? '');
   if (!REPO_RE.test(source)) errors.push('source repository is unknown');
+  else if (source.toLowerCase() !== ACTIVE_SITE_REPOSITORY) errors.push('source repository is not the active site repository');
   else if (!seen.has(source.toLowerCase())) {
     errors.push(`the target list must include the source repository ${source}`);
   }

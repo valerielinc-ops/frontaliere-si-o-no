@@ -15,8 +15,8 @@ import {
   CORPUS_PAGES_BASE,
   CORPUS_PAT_REMOTE_CONFIG,
   CORPUS_REPO,
-  corpusCloneUrl,
   corpusIdentityField,
+  isGitHubRemote,
 } from '../scripts/lib/corpus-identity.mjs';
 import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 import { CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
@@ -70,15 +70,33 @@ describe('corpus identity: the one place that names the corpus account', () => {
     expect(() => assertCorpusIdentityCoherent(null)).toThrow(/owner and repo/u);
   });
 
-  it('exports every field and a clone URL', () => {
+  it('exports the read identity and rejects GitHub-owned source transports', () => {
     expect(CORPUS_IDENTITY.fullName).toBe(identity.fullName);
     expect([CORPUS_OWNER, CORPUS_REPO, CORPUS_FULL_NAME, CORPUS_PAGES_BASE, CORPUS_ARTICLE_SHARD_OWNER])
       .toEqual([identity.owner, identity.repo, identity.fullName, identity.pagesBase, identity.articleShardOwner]);
     expect(CORPUS_PAT_REMOTE_CONFIG).toEqual(identity.patRemoteConfig);
-    expect(corpusCloneUrl()).toBe(`https://github.com/${identity.fullName}.git`);
-    expect(corpusCloneUrl('frontaliere-articolisvizzera-it', CORPUS_ARTICLE_SHARD_OWNER))
-      .toBe(`https://github.com/${identity.articleShardOwner}/frontaliere-articolisvizzera-it.git`);
     expect(Object.isFrozen(CORPUS_IDENTITY)).toBe(true);
+  });
+
+  it.each([
+    'https://github.com/owner/repo.git',
+    'https://api.github.com/repos/owner/repo',
+    'ssh://git@github.com/owner/repo.git',
+    'git@github.com:owner/repo.git',
+    'https://github.com.:443/owner/repo.git',
+    'https://raw.githubusercontent.com/owner/repo/main/file',
+    'https://owner.github.io/repo/',
+  ])('recognizes GitHub-owned transport host %s', (remote) => {
+    expect(isGitHubRemote(remote)).toBe(true);
+  });
+
+  it.each([
+    'https://forgejo.example.invalid/owner/repo.git',
+    'ssh://git@forgejo.example.invalid/owner/repo.git',
+    'https://github.com.attacker.invalid/owner/repo.git',
+    'file:///var/tmp/corpus.git',
+  ])('does not classify a non-GitHub transport as GitHub: %s', (remote) => {
+    expect(isGitHubRemote(remote)).toBe(false);
   });
 
   it.each(CORPUS_IDENTITY_FIELDS)('reads the dotted field %s', (field) => {
@@ -188,10 +206,12 @@ describe('parity for constants that cannot import the identity', () => {
     expect(BRIDGE_CORPUS_REPOSITORY).toBe(identity.fullName);
   });
 
-  it('the article overlay clones the identity, and ARTICLES_CORPUS_REMOTE stays the first choice', () => {
-    expect(CORPUS_REMOTE).toBe(`https://github.com/${identity.fullName}.git`);
+  it('the article overlay has no retired GitHub fallback and requires an explicit source', () => {
+    expect(CORPUS_REMOTE).toBe('');
     expect(read('scripts/lib/article-corpus-overlay.mjs'))
       .toContain('remote = process.env.ARTICLES_CORPUS_REMOTE || CORPUS_REMOTE');
+    expect(read('scripts/lib/article-corpus-overlay.mjs'))
+      .toContain('GitHub corpus transports are prohibited; use the qualified Forgejo source');
     for (const consumer of ['scripts/rerender-article-hubs.mjs', 'scripts/publish-article-fast.mjs']) {
       expect(read(consumer), consumer).not.toMatch(/nanakokyobashi-rgb\/frontaliere-articles'/u);
       expect(read(consumer), consumer).not.toContain('remote:');
