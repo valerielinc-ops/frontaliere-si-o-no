@@ -72,7 +72,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { githubApiHeaders } from '../lib/githubApiHeaders.mjs';
 import { intFromEnv } from '../lib/int-from-env.mjs';
-import { readCorpusGitHubPat } from '../lib/corpus-github-pat.mjs';
 import { setRcParamWithEtag } from '../lib/remote-config-admin.mjs';
 
 const HOUR_MS = 3_600_000;
@@ -1070,18 +1069,7 @@ async function commandRehearse() {
 }
 
 async function rotationWriter(target) {
-  if (target.toLowerCase() !== CONSOLATO_TARGET) {
-    return resolveWriterToken(target, sourceRepo(), process.env);
-  }
-
-  const name = 'GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART (firebase-server)';
-  try {
-    const token = await readCorpusGitHubPat();
-    out(`::add-mask::${escapeCommandValue(token)}`);
-    return { name, usedName: name, token };
-  } catch {
-    return { name, usedName: null, token: '' };
-  }
+  return resolveWriterToken(target, sourceRepo(), process.env);
 }
 
 async function commandPreflight() {
@@ -1098,9 +1086,7 @@ async function commandPreflight() {
       continue;
     }
     problems.push(target);
-    const remedy = target.toLowerCase() === CONSOLATO_TARGET
-      ? 'Check the server Remote Config reader and the Consolato PAT permissions.'
-      : `Store a fine-grained PAT with Secrets: Read and write as ${writer.name} in the environment codex-auth-rotation.`;
+    const remedy = `Store a fine-grained PAT with Secrets: Read and write as ${writer.name} in the environment codex-auth-rotation.`;
     const why = writer.token ? `${writer.usedName} cannot read the Actions secrets public key (HTTP ${access.status ?? 'error'})` : `${writer.name} is not configured`;
     out(`::error::${escapeCommandValue(`${why} for ${target}. ${remedy}`)}`);
   }
