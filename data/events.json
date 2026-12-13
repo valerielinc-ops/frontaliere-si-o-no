@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:50:58.126Z",
+  "generatedAt": "2026-12-13T00:39:40.669Z",
   "totalEvents": 20457,
   "events": [
     {
@@ -775537,7 +775537,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Un incontro con Karin Thür presso Atelier Ka ad Altstätten è dedicato alla creazione artistica. Il programma comprende l’osservazione di opere, un’intervista, momenti di confronto e un aperitivo.",
+      "descriptionByLocale": {
+        "it": "Un incontro con Karin Thür presso Atelier Ka ad Altstätten è dedicato alla creazione artistica. Il programma comprende l’osservazione di opere, un’intervista, momenti di confronto e un aperitivo.",
+        "en": "An evening with Karin Thür at Atelier Ka in Altstätten focuses on artistic creation. The programme includes viewing works, an interview, discussion and an aperitif.",
+        "de": "Ein Treffen mit Karin Thür im Atelier Ka in Altstätten widmet sich künstlerischer Arbeit. Dabei geht es um ausgewählte Arbeiten, ein Gespräch, den gemeinsamen Austausch und einen Apéro.",
+        "fr": "Une soirée avec Karin Thür à l’Atelier Ka, à Altstätten, porte sur la création artistique. Elle prévoit l’observation d’œuvres, un entretien, des échanges et un apéritif."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AjPJmNb",
@@ -786732,7 +786740,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata alla Stadtgärtnerei Zürich ripercorre la storia della struttura. Il percorso mette in luce la lunga tradizione dell’istituzione.",
+      "descriptionByLocale": {
+        "it": "La visita guidata alla Stadtgärtnerei Zürich ripercorre la storia della struttura. Il percorso mette in luce la lunga tradizione dell’istituzione.",
+        "en": "The guided visit at Stadtgärtnerei Zürich explores the site's history. It also focuses on the institution's longstanding tradition.",
+        "de": "Die Führung in der Stadtgärtnerei Zürich zeichnet die Geschichte der Einrichtung nach. Im Mittelpunkt steht auch ihre lange Tradition als Institution.",
+        "fr": "La visite guidée à la Stadtgärtnerei Zürich retrace l’histoire du lieu. Elle met également en lumière la longue tradition de l’institution."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AejaXGh",
@@ -789824,7 +789840,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento esamina la malattia secondo una prospettiva sistemica. La trattazione amplia l’attenzione alle sue cause.",
+      "descriptionByLocale": {
+        "it": "L’evento esamina la malattia secondo una prospettiva sistemica. La trattazione amplia l’attenzione alle sue cause.",
+        "en": "The event examines illness through a systemic lens. It also considers its causes within a wider frame.",
+        "de": "Die Veranstaltung befasst sich mit Krankheit in einem systemischen Zusammenhang. Zusätzlich werden ihre Ursachen in einem umfassenderen Rahmen betrachtet.",
+        "fr": "La rencontre aborde la maladie dans une approche systémique. Elle examine aussi ses causes en les replaçant dans un cadre plus large."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AnhGA54",
@@ -798223,7 +798247,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Jazzbois è un trio di Budapest. Si esibisce al GANNET Restaurant + Live nell’ambito della sua tournée europea.",
+      "descriptionByLocale": {
+        "it": "Jazzbois è un trio di Budapest. Si esibisce al GANNET Restaurant + Live nell’ambito della sua tournée europea.",
+        "en": "Jazzbois is a trio from Budapest. It performs at GANNET Restaurant + Live as part of its European tour.",
+        "de": "Jazzbois ist ein Trio aus Budapest. Es tritt im GANNET Restaurant + Live im Rahmen seiner Europatournee auf.",
+        "fr": "Jazzbois est un trio de Budapest. Le groupe se produit au GANNET Restaurant + Live dans le cadre de sa tournée européenne."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AZS7drR",
@@ -804845,7 +804877,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il percorso ICDL Base affronta le competenze informatiche fondamentali e l’uso quotidiano delle applicazioni per ufficio. Gli argomenti includono documenti, fogli di calcolo, posta elettronica, calendario e navigazione sicura in Internet.",
+      "descriptionByLocale": {
+        "it": "Il percorso ICDL Base affronta le competenze informatiche fondamentali e l’uso quotidiano delle applicazioni per ufficio. Gli argomenti includono documenti, fogli di calcolo, posta elettronica, calendario e navigazione sicura in Internet.",
+        "en": "ICDL Base is an introductory computing course focused on foundational digital skills and everyday office applications. Topics include documents, spreadsheets, email, calendars, and safe internet browsing.",
+        "de": "ICDL Base behandelt grundlegende digitale Kompetenzen und den Umgang mit gängigen Büroanwendungen. Zu den Themen zählen Textdokumente, Tabellenkalkulation, E-Mail, Kalender und sicheres Navigieren im Internet.",
+        "fr": "ICDL Base aborde les compétences numériques fondamentales et l’utilisation d’applications bureautiques courantes. Les thèmes comprennent les documents, les feuilles de calcul, le courrier électronique, le calendrier et la navigation sécurisée sur Internet."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9cf4aabc3e4140768c47d0e5cc8259c3",
@@ -807683,7 +807723,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Wetzikon, presso Veloplus, si svolge un mercatino dedicato a biciclette di varie categorie, incluse quelle per bambini e i modelli elettrici. Ogni anno, diverse centinaia di biciclette passano a nuovi proprietari attraverso questo scambio.",
+      "descriptionByLocale": {
+        "it": "A Wetzikon, presso Veloplus, si svolge un mercatino dedicato a biciclette di varie categorie, incluse quelle per bambini e i modelli elettrici. Ogni anno, diverse centinaia di biciclette passano a nuovi proprietari attraverso questo scambio.",
+        "en": "Veloplus in Wetzikon hosts an exchange for bicycles of different kinds, including children’s bikes and electric models. Several hundred bicycles find new owners through the exchange each year.",
+        "de": "Veloplus in Wetzikon ist Veranstaltungsort einer Fahrradbörse mit unterschiedlichen Fahrradtypen, darunter Kinderräder und E-Bikes. Über das Jahr hinweg gelangen dort mehrere hundert Velos in neue Hände.",
+        "fr": "La bourse chez Veloplus à Wetzikon concerne des vélos de plusieurs catégories, notamment des modèles pour enfants et à assistance électrique. Chaque année, plusieurs centaines de cycles y trouvent un nouveau propriétaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ArJQZek",
@@ -827905,7 +827953,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Joshua Idehen e Mum Does The Washing sono indicati tra gli artisti dell’evento al GANNET Restaurant + Live. La serata include una proposta di spoken word legata a Idehen.",
+      "descriptionByLocale": {
+        "it": "Joshua Idehen e Mum Does The Washing sono indicati tra gli artisti dell’evento al GANNET Restaurant + Live. La serata include una proposta di spoken word legata a Idehen.",
+        "en": "Joshua Idehen and Mum Does The Washing are listed among the performers at GANNET Restaurant + Live. The event features spoken-word work associated with Idehen.",
+        "de": "Für die Veranstaltung im GANNET Restaurant + Live sind Joshua Idehen und Mum Does The Washing als Mitwirkende aufgeführt. Idehen ist als Spoken-Word-Künstler beschrieben.",
+        "fr": "Joshua Idehen et Mum Does The Washing figurent parmi les artistes annoncés pour l’événement au GANNET Restaurant + Live. La soirée comprend une proposition de spoken word associée à Idehen."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9db168e908c747dfb2f01d19f9ed0be1",
@@ -830032,7 +830088,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L'incontro propone la lettura collettiva di testi letterari, seguita da uno scambio di impressioni tra i partecipanti. Una guida accompagna la sessione alla Kornhausbibliothek, aperta a chiunque sia interessato e senza requisiti di esperienza pregressa.",
+      "descriptionByLocale": {
+        "it": "L'incontro propone la lettura collettiva di testi letterari, seguita da uno scambio di impressioni tra i partecipanti. Una guida accompagna la sessione alla Kornhausbibliothek, aperta a chiunque sia interessato e senza requisiti di esperienza pregressa.",
+        "en": "This is a group reading session in which literary texts are heard and discussed among participants. A reading facilitator accompanies the exchange at the Kornhausbibliothek, and no prior knowledge is required.",
+        "de": "Gemeinsam widmen sich die Teilnehmenden literarischen Texten und tauschen Eindrücke dazu aus. Eine Leseleitung begleitet den Austausch in der Kornhausbibliothek; Vorkenntnisse sind nicht erforderlich.",
+        "fr": "Cette séance de lecture collective réunit des participants autour de textes littéraires, qu’ils peuvent écouter puis commenter ensemble. Une personne chargée de guider la lecture accompagne les échanges à la Kornhausbibliothek, sans qu’une expérience préalable soit requise."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AMZvMU4",
