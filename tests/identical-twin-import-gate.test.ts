@@ -274,6 +274,11 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     for (const script of ['corpus-ahead-check.mjs', 'identical-twin-import-gate.mjs']) {
       write(root, `scripts/ci/${script}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci', script), 'utf8'));
     }
+    write(
+      root,
+      'scripts/ci/lib/corpus-account-pause.mjs',
+      fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci/lib/corpus-account-pause.mjs'), 'utf8'),
+    );
     // corpus-ahead-check.mjs takes its default corpus repository from the corpus identity.
     for (const file of ['corpus-identity.mjs', 'corpus-identity.json']) {
       write(root, `scripts/lib/${file}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/lib', file), 'utf8'));
