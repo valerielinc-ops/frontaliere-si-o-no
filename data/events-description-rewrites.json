@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-13T04:27:52.553Z",
+  "generatedAt": "2026-12-13T05:27:41.782Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -30133,6 +30133,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T16:23:10.889Z"
+    },
+    "guidle:A32b6dt::ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf": {
+      "id": "guidle:A32b6dt",
+      "sourceDescriptionHash": "ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Bern; cantone: BE; categoria: Informatica per i amatori; partecipante: Word; data: 2027-03-16; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Bern; cantone: BE; categoria: Informatica per i amatori; partecipante: Word; data: 2027-03-16; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Bern; canton: BE; category: Informatica per i amatori; participant: Word; date: 2027-03-16; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Bern; kanton: BE; kategorie: Informatica per i amatori; mitwirkender: Word; datum: 2027-03-16; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Bern; canton: BE; catégorie: Informatica per i amatori; participant: Word; date: 2027-03-16; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T05:16:36.388Z"
     },
     "guidle:A32hV7W::6e7ebf82ca50e5a5bdadda58a38e8290fe55e2c6e4dbca5f52ae7663e266d51c": {
       "id": "guidle:A32hV7W",
@@ -113027,6 +113041,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T07:38:30.159Z"
+    },
+    "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4::102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0": {
+      "id": "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4",
+      "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-04-17. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zurich; municipality: Zürich; canton: ZH; category: Event; date: 2027-04-17. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zurich; gemeinde: Zürich; kanton: ZH; kategorie: Event; datum: 2027-04-17. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zurich; commune: Zürich; canton: ZH; catégorie: Event; date: 2027-04-17. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T05:16:36.396Z"
     },
     "myswitzerland:2b4b71c0ed354c7a816c2ff6e773b2fa::8f9e7d1dd2de80ea0eff09c4a2bb3b7c2fb9263cc351da23d65c5529f0872124": {
       "id": "myswitzerland:2b4b71c0ed354c7a816c2ff6e773b2fa",
@@ -230846,9 +230874,9 @@
     "guidle:A162utx::5c0f8da5c0590696becf2c971e9320540dc49a3aa93f6c3268c373276a365e2f": {
       "id": "guidle:A162utx",
       "sourceDescriptionHash": "5c0f8da5c0590696becf2c971e9320540dc49a3aa93f6c3268c373276a365e2f",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T02:37:17.521Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T05:21:29.262Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -230948,15 +230976,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-21T17:22:17.821Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A32b6dt::ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf": {
-      "id": "guidle:A32b6dt",
-      "sourceDescriptionHash": "ea8bcad5062da011101627cfc717c59169b9bfe49413728993999ad5c708cacf",
-      "code": "new-number",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-13T04:22:26.085Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231549,8 +231568,8 @@
       "id": "guidle:AcgBCap",
       "sourceDescriptionHash": "11fda98a34e432e433c89c963182b4d39f7ad9b2520d007a416642c26f646f43",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T02:34:44.041Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T05:21:33.316Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232071,8 +232090,8 @@
       "id": "guidle:AhLd3iy",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T02:39:27.000Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T05:23:01.601Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234773,15 +234792,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T18:18:33.390Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4::102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0": {
-      "id": "myswitzerland:2b37c477d6e9420498c1d0fa460dbed4",
-      "sourceDescriptionHash": "102e5ee31e33be0025e8e7e03efa4c53ced5718dbdd134eaa675d6f50e51acc0",
-      "code": "new-date-or-price",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-13T04:20:47.716Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
