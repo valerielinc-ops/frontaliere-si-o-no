@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T02:58:39.852Z",
+  "generatedAt": "2026-12-13T03:40:50.349Z",
   "totalEvents": 20457,
   "events": [
     {
@@ -824093,7 +824093,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’itinerario percorre tracciati ferroviari fuori dal normale servizio passeggeri e offre uno sguardo sulle infrastrutture ferroviarie di Basilea. Sono previste pause per fotografare, una tappa museale e un giro nell’area portuale.",
+      "descriptionByLocale": {
+        "it": "L’itinerario percorre tracciati ferroviari fuori dal normale servizio passeggeri e offre uno sguardo sulle infrastrutture ferroviarie di Basilea. Sono previste pause per fotografare, una tappa museale e un giro nell’area portuale.",
+        "en": "The outing follows rail routes beyond the usual passenger network and introduces the railway facilities serving Basel. Its programme combines photo breaks with a museum stop and a circuit around the port.",
+        "de": "Die Fahrt führt über Bahnstrecken, die im regulären Personenverkehr kaum genutzt werden, und thematisiert die Bahnanlagen von Basel. Zum Ablauf gehören Fotopausen, ein Museumsbesuch sowie eine Rundfahrt im Hafenbereich.",
+        "fr": "Le parcours emprunte des voies rarement utilisées par les trains réguliers et présente les installations ferroviaires de Bâle. Des pauses photo, une étape au musée et un circuit dans la zone portuaire font partie du programme."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:e0e7349be3524600b6dc968ff0bf331d",

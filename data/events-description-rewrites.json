@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-13T02:44:43.179Z",
+  "generatedAt": "2026-12-13T03:28:50.533Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -81317,6 +81317,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T21:26:32.875Z"
+    },
+    "guidle:AuuDkSZ::95ff9942f817318c3013c65652cba960ff8ed9b7ad6e2c5ac1c4aed20c0acf8d": {
+      "id": "guidle:AuuDkSZ",
+      "sourceDescriptionHash": "95ff9942f817318c3013c65652cba960ff8ed9b7ad6e2c5ac1c4aed20c0acf8d",
+      "description": "L’itinerario percorre tracciati ferroviari fuori dal normale servizio passeggeri e offre uno sguardo sulle infrastrutture ferroviarie di Basilea. Sono previste pause per fotografare, una tappa museale e un giro nell’area portuale.",
+      "descriptionByLocale": {
+        "it": "L’itinerario percorre tracciati ferroviari fuori dal normale servizio passeggeri e offre uno sguardo sulle infrastrutture ferroviarie di Basilea. Sono previste pause per fotografare, una tappa museale e un giro nell’area portuale.",
+        "en": "The outing follows rail routes beyond the usual passenger network and introduces the railway facilities serving Basel. Its programme combines photo breaks with a museum stop and a circuit around the port.",
+        "de": "Die Fahrt führt über Bahnstrecken, die im regulären Personenverkehr kaum genutzt werden, und thematisiert die Bahnanlagen von Basel. Zum Ablauf gehören Fotopausen, ein Museumsbesuch sowie eine Rundfahrt im Hafenbereich.",
+        "fr": "Le parcours emprunte des voies rarement utilisées par les trains réguliers et présente les installations ferroviaires de Bâle. Des pauses photo, une étape au musée et un circuit dans la zone portuaire font partie du programme."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-13T03:19:58.648Z"
     },
     "guidle:AuUpxxq::05108956ce534a746ebda10b035d3f5b0f678fb100dfbfdc7dfd1fd201815d50": {
       "id": "guidle:AuUpxxq",
@@ -230799,8 +230813,8 @@
       "id": "guidle:A3vVvFh",
       "sourceDescriptionHash": "c9843213c4f2d6ee9e325fc508bf9e0f3e3f3ed95c0e0e7c3e43bed75c002854",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:04:50.824Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:19:39.815Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231041,9 +231055,9 @@
     "guidle:A8ck6HT::d197b62511f8bead96690053f51e773d4df0a25175f685802d7324365f4be7c9": {
       "id": "guidle:A8ck6HT",
       "sourceDescriptionHash": "d197b62511f8bead96690053f51e773d4df0a25175f685802d7324365f4be7c9",
-      "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:00:32.924Z",
+      "code": "source-ngram-8",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:22:22.520Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231177,8 +231191,8 @@
       "id": "guidle:Aa1y9QZ",
       "sourceDescriptionHash": "8bfd542c58965aeb4180b4889ce7cc84841205e47d3145a1f97f6c12e06aaa40",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:52:19.285Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:19:12.181Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -231951,8 +231965,8 @@
       "id": "guidle:AHU9x6j",
       "sourceDescriptionHash": "2a2f46f1ef2d0e58736102708a6bb9b5c7bc729bd647874c33f941eecb7f25ec",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:03:06.816Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:23:56.985Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232131,8 +232145,8 @@
       "id": "guidle:AKawwj1",
       "sourceDescriptionHash": "0800a241f53739e3ef76c40f324d376ff578758e64a5e381329721a06ec8533c",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:01:08.950Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:23:55.549Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232815,8 +232829,8 @@
       "id": "guidle:AqETf6a",
       "sourceDescriptionHash": "a46bd302678c20d34743b7863d59040373e20f66da32126f1df66ae44c9c25a4",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:52:02.235Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:19:29.853Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233303,15 +233317,6 @@
       "code": "source-ngram-8",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T21:27:01.944Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AuuDkSZ::95ff9942f817318c3013c65652cba960ff8ed9b7ad6e2c5ac1c4aed20c0acf8d": {
-      "id": "guidle:AuuDkSZ",
-      "sourceDescriptionHash": "95ff9942f817318c3013c65652cba960ff8ed9b7ad6e2c5ac1c4aed20c0acf8d",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T01:05:57.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233805,8 +233810,8 @@
       "id": "guidle:AXPkpr8",
       "sourceDescriptionHash": "b58f803e8704c3e41239dfb1085daf94875f1be9325ee8d612afb8c8f7769f93",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:56:54.789Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:21:00.715Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234021,8 +234026,8 @@
       "id": "lu-stadt-agenda:7694137",
       "sourceDescriptionHash": "a4ab323c5cae39e242333889135f8cd2702640684a8b1a48191a69a22c17cce6",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:53:59.209Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:21:12.470Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234030,8 +234035,8 @@
       "id": "lu-stadt-agenda:7694323",
       "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:55:05.392Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:22:14.693Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234039,8 +234044,8 @@
       "id": "lu-stadt-agenda:7694326",
       "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:52:57.188Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:20:24.403Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234696,8 +234701,8 @@
       "id": "myswitzerland:2ab32e5b8697496a834359d858e06b2b",
       "sourceDescriptionHash": "f85d1c72f4dd5c86ca427b59124817110838fd2ac2a8d119f0bf515d0b3f911b",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-13T00:53:03.651Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-13T03:20:00.500Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
