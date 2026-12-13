@@ -1,0 +1,27 @@
+{
+  "companyKey": "weidmann-group-com",
+  "companyName": "Weidmann Electrical Technology AG",
+  "companyHost": "weidmann-group.com",
+  "verifiedEmployerDomain": "weidmann-group.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.weidmann-group.com/de/offene-stellen/"
+  ],
+  "detailTemplate": "/de/offene-stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "1st Shift PM Millwright – VT",
+    "Betriebsmechaniker (M/W/D)",
+    "Techniker Instandhaltung Elektro 80-100% (M/W/D)",
+    "Anlagenführer 100% (M/W/D)",
+    "Accounts Payable Accountant."
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:25:52.261Z",
+  "candidateKey": "weidmann-electrical-technology@rapperswil-sg"
+}

@@ -1,0 +1,27 @@
+{
+  "companyKey": "kaeppeli-ch",
+  "companyName": "Käppeli Logistik AG",
+  "companyHost": "kaeppeli.ch",
+  "verifiedEmployerDomain": "kaeppeli.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.kaeppeli.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 18,
+  "sampleTitles": [
+    "Kaufmännische Fachperson (w/m/d) 50%",
+    "Chauffeur C/E Sattelschlepper (M/W/D) 100% Standort Sargans",
+    "Carrosseriespengler / Lackierer 100% (m/w/d)",
+    "Einkauf/ Verkauf Recycling und Schüttguter (Primär und Sekundärbaustoffe) (m/w/d) 100%",
+    "Lehre als Pflästerer EFZ (M/W/D) 100%"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:21:08.198Z",
+  "candidateKey": "kappeli-logistik@sargans"
+}
