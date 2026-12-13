@@ -1,6 +1,6 @@
 {
   "crawlerKey": "riveneuve",
-  "assembledAt": "2026-12-08T21:19:16.548Z",
+  "assembledAt": "2026-12-13T20:23:48.563Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -10,7 +10,7 @@
         "it": "infermiere-a-a-tempo-pieno-tasso-negoziabile-fondation-rive-neuve-blonay",
         "en": "full-time-nurse-negotiable-rate-fondation-rive-neuve-blonay",
         "de": "vollzeit-pflegekraft-verhandelbarer-satz-fondation-rive-neuve-blonay",
-        "fr": "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
+        "fr": "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -83,15 +83,14 @@
         ]
       },
       "previousSlugs": [
-        "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay",
-        "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
+        "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
       ],
       "previousSlugsByLocale": {
         "it": [
           "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
         ],
         "fr": [
-          "un-e-infirmier-ere-a-100-taux-negociable-fondation-rive-neuve-blonay"
+          "un-e-infirmier-ere-a-100-taux-negociable-riveneuve-blonay"
         ]
       },
       "firstSeenAt": "2026-05-19T11:37:46.973Z",
@@ -134,7 +133,7 @@
         "it": "assistente-a-in-cure-e-salute-comunitaria-all-80-fondation-rive-neuve-blonay",
         "en": "80-community-health-and-care-assistant-fondation-rive-neuve-blonay",
         "de": "80-assistent-in-fur-gesundheit-und-gemeindepflege-fondation-rive-neuve-blonay",
-        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
+        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -197,15 +196,14 @@
         ]
       },
       "previousSlugs": [
-        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay",
-        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
+        "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
       ],
       "previousSlugsByLocale": {
         "it": [
           "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
         ],
         "fr": [
-          "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-fondation-rive-neuve-blonay"
+          "un-e-assistant-e-en-soins-et-sante-communautaire-a-80-riveneuve-blonay"
         ]
       },
       "firstSeenAt": "2026-05-19T11:37:46.266Z",
@@ -239,7 +237,8 @@
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:19:08.348Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "riveneuve-45a8da7c68c9",
@@ -248,7 +247,7 @@
         "it": "assistente-a-in-cure-e-salute-comunitaria-a-tempo-pieno-fondation-rive-neuve-blonay",
         "en": "full-time-community-health-and-care-assistant-fondation-rive-neuve-blonay",
         "de": "vollzeit-assistent-in-fur-gemeindegesundheit-und-pflege-fondation-rive-neuve-blonay",
-        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
+        "fr": "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -311,15 +310,14 @@
         ]
       },
       "previousSlugs": [
-        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay",
-        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
+        "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
       ],
       "previousSlugsByLocale": {
         "it": [
           "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
         ],
         "fr": [
-          "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-fondation-rive-neuve-blonay"
+          "un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere-riveneuve-blonay"
         ]
       },
       "firstSeenAt": "2026-05-19T11:37:45.530Z",
@@ -353,7 +351,8 @@
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:19:07.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "riveneuve-f9adaf7dd0d2",
@@ -362,7 +361,7 @@
         "it": "infermiere-a-diurno-fondation-rive-neuve-blonay",
         "en": "day-nurse-fondation-rive-neuve-blonay",
         "de": "pflegefachperson-tagdienst-fondation-rive-neuve-blonay",
-        "fr": "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
+        "fr": "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
       },
       "company": "Fondation Rive-Neuve",
       "companyKey": "riveneuve",
@@ -438,15 +437,14 @@
         ]
       },
       "previousSlugs": [
-        "un-e-infirmier-ere-journalier-ere-riveneuve-blonay",
-        "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
+        "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
       ],
       "previousSlugsByLocale": {
         "it": [
           "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
         ],
         "fr": [
-          "un-e-infirmier-ere-journalier-ere-fondation-rive-neuve-blonay"
+          "un-e-infirmier-ere-journalier-ere-riveneuve-blonay"
         ]
       },
       "firstSeenAt": "2026-05-19T11:37:44.377Z",

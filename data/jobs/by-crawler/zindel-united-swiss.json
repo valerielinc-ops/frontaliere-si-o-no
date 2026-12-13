@@ -1,6 +1,6 @@
 {
   "crawlerKey": "zindel-united-swiss",
-  "assembledAt": "2026-12-08T21:38:33.243Z",
+  "assembledAt": "2026-12-13T20:37:27.125Z",
   "runId": "48165172577",
   "jobs": [
     {
@@ -100,7 +100,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.965Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zindel-united-swiss-13fcdd2e8e4a",
@@ -197,7 +198,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.963Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zindel-united-swiss-70297c4d7ea9",
@@ -399,7 +401,7 @@
       "slugByLocale": {
         "it": "muratore-trice-zindel-co-ag-7304-maienfeld",
         "en": "mason-zindel-co-ag-7304-maienfeld",
-        "de": "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
+        "de": "maurer-in-zindel-co-ag-maienfeld",
         "fr": "macon-ne-zindel-co-ag-7304-maienfeld"
       },
       "company": "Zindel + Co. AG",
@@ -445,8 +447,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "maurer-in-7304-maienfeld-zindel-united-swiss-ch",
-        "maurer-in-zindel-co-ag-maienfeld"
+        "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -456,7 +457,7 @@
           "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
         ],
         "de": [
-          "maurer-in-zindel-co-ag-maienfeld"
+          "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
         ],
         "fr": [
           "maurer-in-7304-maienfeld-zindel-united-swiss-ch"
@@ -688,7 +689,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

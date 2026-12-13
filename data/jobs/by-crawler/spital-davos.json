@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-davos",
-  "assembledAt": "2026-12-08T21:55:25.509Z",
+  "assembledAt": "2026-12-13T20:27:55.240Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -106,7 +106,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:18.922Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-635645b27dbc",
@@ -219,7 +220,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:17.834Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-0fa61762dcc2",
@@ -323,7 +325,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:16.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-9481c5b262d7",
@@ -433,7 +436,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:15.805Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-4316d2e9f777",
@@ -518,7 +522,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:14.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-cf136b0b6e70",
@@ -810,7 +815,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:11.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-7fa6fd515a3d",
@@ -898,7 +904,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:10.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-f2fa7536bcba",
@@ -980,7 +987,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:09.432Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-52fac3ee6994",
@@ -1078,7 +1086,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:55:08.440Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-f5990af89530",
@@ -1877,7 +1886,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:54:59.278Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-daa95aa513f2",
@@ -1965,7 +1975,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:54:58.238Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-ea219a9c84ba",
@@ -2053,7 +2064,8 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:54:57.157Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-96f356ff140c",
@@ -2141,16 +2153,17 @@
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:54:56.095Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-davos-412c499ad20e",
-      "slug": "controller-in-pensum-80-100-spital-davos-ch",
+      "slug": "controller-grado-di-occupazione-80-100-spital-davos-davos",
       "slugByLocale": {
         "de": "controller-in-pensum-80-100-spital-davos-ch",
-        "it": "controller-in-pensum-80-100-spital-davos-ch",
-        "en": "controller-in-pensum-80-100-spital-davos-ch",
-        "fr": "controller-in-pensum-80-100-spital-davos-ch"
+        "it": "controller-grado-di-occupazione-80-100-spital-davos-davos",
+        "en": "controller-80-100-workload-spital-davos-davos",
+        "fr": "controleur-euse-taux-d-occupation-80-100-spital-davos-davos"
       },
       "company": "Spital Davos",
       "companyKey": "spital-davos",
@@ -2217,7 +2230,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:54:55.018Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:54:55.018Z"
+      "firstSeenAt": "2026-12-08T21:54:55.018Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ],
+        "en": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ],
+        "fr": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ]
+      },
+      "previousSlugs": [
+        "controller-in-pensum-80-100-spital-davos-ch"
+      ]
     },
     {
       "id": "spital-davos-391df091b826",

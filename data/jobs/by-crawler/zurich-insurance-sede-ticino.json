@@ -1,16 +1,16 @@
 {
   "crawlerKey": "zurich-insurance-sede-ticino",
-  "assembledAt": "2026-12-08T21:40:50.252Z",
+  "assembledAt": "2026-12-13T20:37:44.989Z",
   "runId": "48163738920",
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1379514057",
-      "slug": "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "damage-fisico-specializzato-m-f-d-zurich-insurance-zurich-1379514057",
       "slugByLocale": {
         "de": "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "it": "damage-fisico-specializzato-m-f-d-zurich-insurance-zurich-1379514057",
+        "en": "specialist-physical-damage-m-f-d-zurich-insurance-zurich-1379514057",
+        "fr": "specialiste-des-dommages-materiels-h-f-d-zurich-insurance-zurich-1379514057"
       },
       "slugDisambiguator": "1379514057",
       "company": "Zurich Insurance",
@@ -73,7 +73,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T21:39:50.126Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:39:50.126Z"
+      "firstSeenAt": "2026-12-08T21:39:50.126Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "spezialist-korperschaden-m-w-d-zurich-insurance-sede-ticino-zurich"
+      ]
     },
     {
       "id": "zurich-insurance-sede-ticino-1379459857",
@@ -327,7 +341,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1379041557",
@@ -563,7 +578,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1378804057",
@@ -805,7 +821,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-08T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1378370857",
@@ -1745,7 +1762,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1374699257",
@@ -1826,7 +1844,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1374166557",
@@ -2244,7 +2263,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1373356957",
@@ -2322,7 +2342,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-qerbe5",
@@ -2681,7 +2702,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:39:50.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1369305757",

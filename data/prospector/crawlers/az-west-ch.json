@@ -1,0 +1,25 @@
+{
+  "companyKey": "az-west-ch",
+  "companyName": "Auto-Zentrum West AG",
+  "companyHost": "az-west.ch",
+  "verifiedEmployerDomain": "az-west.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://az-west.ch/karriere/"
+  ],
+  "detailTemplate": "/karriere/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "St. Gallen · Verkauf Verkaufsberater/in Personenwagen und Nutzfahrzeuge 100 % →",
+    "St. Gallen · Werkstatt Automobil-Mechatroniker/in / Diagnostiker/in Lotus & Elektromobilität 80–100 % →",
+    "St. Gallen · Administration Fachfrau/Fachmann Finanz- und Rechnungswesen mit HR 50–100 % →"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:20:28.353Z",
+  "candidateKey": "auto-zentrum-west@st-gallen"
+}

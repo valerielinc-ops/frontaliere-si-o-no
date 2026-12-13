@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vtg",
-  "assembledAt": "2026-12-09T06:44:52.321Z",
+  "assembledAt": "2026-12-13T20:36:51.130Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -57,11 +57,13 @@
       "streetAddress": "Papiermühlestrasse 20",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern"
+          "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern",
+          "specialista-in-infrastrutture-e-pianificazione-dlp-swiss-armed-forces-vtg-bern"
         ]
       },
       "previousSlugs": [
-        "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern"
+        "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern",
+        "specialista-in-infrastrutture-e-pianificazione-dlp-swiss-armed-forces-vtg-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -124,9 +126,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
-        "en": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
+        "en": "legal-counsel-defense-law-swiss-armed-forces-vtg-bern",
         "de": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
-        "fr": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
+        "fr": "juriste-en-droit-de-la-defense-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "postalCode": "3004",
@@ -135,11 +137,20 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern"
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern",
+          "giurista-diritto-della-difesa-swiss-armed-forces-vtg-bern"
+        ],
+        "en": [
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
+        ],
+        "fr": [
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
         ]
       },
       "previousSlugs": [
-        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern"
+        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern",
+        "giurista-diritto-della-difesa-swiss-armed-forces-vtg-bern",
+        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
       ],
       "salaryMin": 105500,
       "salaryMax": 185000,
@@ -161,7 +172,7 @@
     },
     {
       "id": "company-xecjiy",
-      "slug": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
+      "slug": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Spezialist/-in Betrieb Führungsanlagen",
       "location": "Bern",
@@ -201,19 +212,27 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
-        "en": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
+        "it": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
+        "en": "operations-specialist-control-systems-swiss-armed-forces-vtg-bern",
         "de": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
-        "fr": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        "fr": "specialiste-de-l-exploitation-des-systemes-de-conduite-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern"
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern",
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        ],
+        "en": [
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        ],
+        "fr": [
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
         ]
       },
       "previousSlugs": [
-        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern"
+        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern",
+        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -290,11 +309,13 @@
       "streetAddress": "Papiermühlestrasse 20",
       "previousSlugsByLocale": {
         "it": [
-          "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern"
+          "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern",
+          "ingegnere-informatico-professionista-esperto-di-ricerca-proattiva-delle-minacce-e-intelligence-swiss-armed-forces-vtg"
         ]
       },
       "previousSlugs": [
-        "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern"
+        "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern",
+        "ingegnere-informatico-professionista-esperto-di-ricerca-proattiva-delle-minacce-e-intelligence-swiss-armed-forces-vtg"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -1270,7 +1291,8 @@
       "validThrough": "2027-03-03T21:34:00.685Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-7rfjq2",
@@ -1528,7 +1550,8 @@
       "validThrough": "2027-03-02T21:34:00.685Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-q29hs0",
@@ -1914,15 +1937,21 @@
         "it": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd",
           "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2"
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2",
+          "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ],
         "en": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-          "building-operations-employee-swiss-armed-forces-vtg-la-lecherette"
+          "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ],
         "fr": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-          "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
+          "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette",
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
+        ],
+        "de": [
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ]
       },
       "previousSlugs": [
@@ -1931,7 +1960,9 @@
         "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
         "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2",
         "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
-        "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
+        "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette",
+        "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
+        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -2055,91 +2086,6 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
       "salaryMax": 111500
-    },
-    {
-      "id": "company-ekp38j",
-      "slug": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-      "company": "Swiss Armed Forces (VTG)",
-      "title": "Mitarbeiter/-in Gebäudebetrieb",
-      "location": "La Lécherette (VD)",
-      "canton": "VD",
-      "category": "admin",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "## Auf den Punkt gebracht\n\nSie werden für die Inspektions- und Unterhaltsarbeiten an den Gebäuden La Lécherette verantwortlich sein. In dieser Funktion tragen Sie dazu bei, dass die Infrastrukturen unter den bestmöglichen Bedingungen genutzt werden können.\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeugen Sie sich auf Unsere Anstellungsbedingungen – die Vorteile auf einen Blick.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-21120\n- Arbeitsort: Route de l'Hongrin 20, 1660 La Lécherette\n\nDiesen Beitrag können Sie leisten\n\n- Heizungs-, Lüftungs- und Sanitäranlagen verwalten und überwachen\n\n- Unterhalts-, Reinigungs-, Hauswartungs- und Desinfektionsarbeiten in Gebäuden ausführen\n\n- Die für die Truppe bestimmten Räumlichkeiten vorbereiten, insbesondere im Rahmen der Übergabe und Rücknahme von Infrastrukturen und Material\n\n- Die Durchführung der technischen Kontrollen gemäss den festgelegten Wartungsplänen sicherstellen\n\n- Schneeräumungsarbeiten ausführen\n\n- Die Abfallbewirtschaftung sicherstellen\n\nDas macht Sie einzigartig\n\n- Eidgenössisches Fähigkeitszeugnis als Fachfrau/-mann Betriebsunterhalt oder abgeschlossene Berufsausbildung im Bereich Technik, Bauwirtschaft oder Gebäudeunterhalt\n\n- Führerausweis der Kategorie B (Kategorie C wäre ein zusätzlicher Vorteil)\n\n- Motivierte, verantwortungsbewusste, selbständige und flexible Person\n\n- Teamgeist, Freude an der Arbeit mit den Nutzer/-innen der Gebäude und Anlagen, organisierte und gewissenhafte Arbeitsweise\n\n- Informatik-Grundkenntnisse (MS Office)\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nIhr Einsatz für Sicherheit und Freiheit\nDie Logistikbasis der Schweizer Armee (LBA) ist für die Truppe da. Sie erbringt sämtliche logistische Leistungen für die Schweizer Armee und bewirtschaftet mit ihren rund 3'500 Mitarbeitenden und 12'000 Milizangehörigen das Material, die Systeme und die Infrastrukturen der Schweizer Armee. Ob in der Werkstatt oder im Büro, ob drinnen oder draussen: Die LBA bietet schweizweit ein breites Spektrum an Arbeitsplätzen. Bei uns ist für alle etwas dabei.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "url": "https://jobs.admin.ch/offene-stellen/mitarbeiter-in-gebaeudebetrieb/b401429d-94e0-4a7f-8e3f-702ee5efb735",
-      "applyUrl": "https://jobs.admin.ch/offene-stellen/mitarbeiter-in-gebaeudebetrieb/b401429d-94e0-4a7f-8e3f-702ee5efb735",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "La Lécherette (VD)",
-        "canton": "VD"
-      },
-      "companyKey": "swiss-armed-forces-vtg",
-      "companyDomain": "vtg.admin.ch",
-      "crawledAt": "2026-12-08T21:34:00.685Z",
-      "firstSeenAt": "2026-11-26T10:15:40.410Z",
-      "slugByLocale": {
-        "it": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-        "en": "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
-        "de": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
-        "fr": "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
-      },
-      "titleByLocale": {
-        "it": "Addetto/a alla gestione degli edifici",
-        "en": "Building operations employee",
-        "de": "Mitarbeiter/-in Gebäudebetrieb",
-        "fr": "Employé·e d’exploitation des bâtiments"
-      },
-      "descriptionByLocale": {
-        "it": "## Metti al punto\n\nSaranno responsabili dell'ispezione e della manutenzione degli edifici La Lécherette. In questo ruolo, aiuta a garantire che le infrastrutture possano essere utilizzate nelle migliori condizioni possibili.\nSvuotare l'esercito svizzero ha senso e porta molti vantaggi. Vedi le nostre condizioni di lavoro – i vantaggi a colpo d'occhio.\n\n- Data di entrata: d'intesa\n- Tipo di lavoro: perpetuo\n- Numero di riferimento: JRQ$540-21120\n- Ubicazione: Route de l'Hongrin 20, 1660 La Lécherette\n\nPuoi dare questo contributo\n\n- Gestione e monitoraggio di impianti di riscaldamento, ventilazione e servizi igienici\n\n- Effettuare lavori di manutenzione, pulizia, manutenzione e disinfezione in edifici\n\n- Prestiti destinati alla preparazione della forza, in particolare nel quadro del trasferimento e del ritiro delle infrastrutture e delle attrezzature\n\n- Assicurare l'attuazione di ispezioni tecniche secondo i piani di manutenzione stabiliti\n\n- Eseguire il lavoro di clearance della neve\n\n- Assicurare la gestione dei rifiuti\n\nQuesto li rende unici.\n\n- Certificato federale di competenza come specialista in manutenzione o formazione professionale completa in ingegneria, costruzione o manutenzione degli edifici\n\n- Titolo di guida della categoria B (categoria C sarebbe un vantaggio aggiuntivo)\n\n- Persona motivata, responsabile, autonoma e flessibile\n\n- Spirito di squadra, godimento di lavorare con gli utenti di edifici e strutture, metodi di lavoro organizzati e coscienziosi\n\n- Conoscenza informatica di base (MS Office)\n\nOffriamo questo\n\n- Siamo impegnati al modello di successo Svizzera e lavoriamo a beneficio della popolazione.\n\n- Grazie alle pari opportunità, sviluppiamo le nostre competenze e realizziamo prospettive diverse.\n\n- Salute sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nIl vostro impegno per la sicurezza e la libertà\nLa base logistica dell'esercito svizzero (LBA) è lì per la forza. Fornisce tutti i servizi logistici per l'esercito svizzero e gestisce i materiali, i sistemi e le infrastrutture dell'esercito svizzero con i suoi circa 3'500 dipendenti e 12.000 membri della milizia. Sia nel laboratorio o in ufficio, all'interno o all'esterno: L'LBA offre una vasta gamma di posti di lavoro in tutta la Svizzera. Abbiamo qualcosa per tutti.\n\nL'esercito svizzero impiega più di 9.000 persone in quattro militari e circa 200 occupazioni civili – in 110 sedi in tutta la Svizzera. La prossima generazione si occupa anche di: L'esercito svizzero addestra gli studenti in più di 30 professioni.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa. Le vostre applicazioni sono quindi particolarmente gradite.",
-        "en": "## Put to the Point\n\nThey will be responsible for the inspection and maintenance of the La Lécherette buildings. In this role, you help ensure that the infrastructures can be used under the best possible conditions.\nEmploying the Swiss Army makes sense and brings many advantages. See our employment conditions – the advantages at a glance.\n\n- Entry date: by agreement\n- Type of employment: perpetual\n- Reference No: JRQ$540-21120\n- Location: Route de l'Hongrin 20, 1660 La Lécherette\n\nYou can make this contribution\n\n- Manage and monitor heating, ventilation and sanitation facilities\n\n- Carry out maintenance, cleaning, home maintenance and disinfection work in buildings\n\n- Premises intended for the force to be prepared, in particular in the framework of the transfer and withdrawal of infrastructure and equipment\n\n- Ensure the implementation of technical inspections in accordance with the established maintenance plans\n\n- Perform snow clearance work\n\n- Ensure waste management\n\nThis makes them unique.\n\n- Federal certificate of competence as a specialist in maintenance or completed vocational training in engineering, construction or building maintenance\n\n- Category B driving licence (category C would be an additional advantage)\n\n- Motivated, responsible, self-employed and flexible person\n\n- Team spirit, enjoyment of working with the users of buildings and facilities, organized and conscientious working methods\n\n- Basic computer science knowledge (MS Office)\n\nWe offer this\n\n- We are committed to the success model Switzerland and work for the benefit of the population.\n\n- Thanks to equal opportunities, we develop our skills and bring in different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nYour commitment to security and freedom\nThe logistics base of the Swiss Army (LBA) is there for the force. It provides all logistical services for the Swiss army and manages the materials, systems and infrastructure of the Swiss army with its approximately 3'500 employees and 12,000 militia members. Whether in the workshop or in the office, inside or outside: The LBA offers a wide range of workplaces throughout Switzerland. We have something for everyone.\n\nThe Swiss Army employs more than 9,000 people in four military and around 200 civilian occupations – at 110 locations throughout Switzerland. The next generation is also taken care of: The Swiss Army trains learners in more than 30 professions.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
-        "de": "## Auf den Punkt gebracht\n\nSie werden für die Inspektions- und Unterhaltsarbeiten an den Gebäuden La Lécherette verantwortlich sein. In dieser Funktion tragen Sie dazu bei, dass die Infrastrukturen unter den bestmöglichen Bedingungen genutzt werden können.\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeugen Sie sich auf Unsere Anstellungsbedingungen – die Vorteile auf einen Blick.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-21120\n- Arbeitsort: Route de l'Hongrin 20, 1660 La Lécherette\n\nDiesen Beitrag können Sie leisten\n\n- Heizungs-, Lüftungs- und Sanitäranlagen verwalten und überwachen\n\n- Unterhalts-, Reinigungs-, Hauswartungs- und Desinfektionsarbeiten in Gebäuden ausführen\n\n- Die für die Truppe bestimmten Räumlichkeiten vorbereiten, insbesondere im Rahmen der Übergabe und Rücknahme von Infrastrukturen und Material\n\n- Die Durchführung der technischen Kontrollen gemäss den festgelegten Wartungsplänen sicherstellen\n\n- Schneeräumungsarbeiten ausführen\n\n- Die Abfallbewirtschaftung sicherstellen\n\nDas macht Sie einzigartig\n\n- Eidgenössisches Fähigkeitszeugnis als Fachfrau/-mann Betriebsunterhalt oder abgeschlossene Berufsausbildung im Bereich Technik, Bauwirtschaft oder Gebäudeunterhalt\n\n- Führerausweis der Kategorie B (Kategorie C wäre ein zusätzlicher Vorteil)\n\n- Motivierte, verantwortungsbewusste, selbständige und flexible Person\n\n- Teamgeist, Freude an der Arbeit mit den Nutzer/-innen der Gebäude und Anlagen, organisierte und gewissenhafte Arbeitsweise\n\n- Informatik-Grundkenntnisse (MS Office)\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nIhr Einsatz für Sicherheit und Freiheit\nDie Logistikbasis der Schweizer Armee (LBA) ist für die Truppe da. Sie erbringt sämtliche logistische Leistungen für die Schweizer Armee und bewirtschaftet mit ihren rund 3'500 Mitarbeitenden und 12'000 Milizangehörigen das Material, die Systeme und die Infrastrukturen der Schweizer Armee. Ob in der Werkstatt oder im Büro, ob drinnen oder draussen: Die LBA bietet schweizweit ein breites Spektrum an Arbeitsplätzen. Bei uns ist für alle etwas dabei.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-        "fr": "## Mettre au point\n\nIls seront responsables de l'inspection et de l'entretien des bâtiments de La Lécherette. Dans ce rôle, vous contribuez à garantir que les infrastructures peuvent être utilisées dans les meilleures conditions possibles.\nEmployer l'armée suisse a du sens et apporte de nombreux avantages. Voir nos conditions d'emploi – les avantages en un coup d'oeil.\n\n- Date d'entrée: par accord\n- Type d'emploi: perpétuel\n- Numéro de référence: JRQ$540-21120\n- Lieu: Route de l'Hongrin 20, 1660 La Lécherette\n\nVous pouvez faire cette contribution\n\n- Gérer et surveiller les installations de chauffage, de ventilation et d'assainissement\n\n- Effectuer des travaux d'entretien, de nettoyage, d'entretien et de désinfection dans les bâtiments\n\n- Locaux destinés à la préparation de la force, notamment dans le cadre du transfert et du retrait des infrastructures et équipements\n\n- Assurer la mise en œuvre des inspections techniques conformément aux plans d'entretien établis\n\n- Effectuer des travaux de déneigement\n\n- Assurer la gestion des déchets\n\nCela les rend uniques.\n\n- Certificat fédéral de compétence en matière d'entretien ou de formation professionnelle en ingénierie, construction ou entretien de bâtiments\n\n- Permis de conduire de catégorie B (la catégorie C constituerait un avantage supplémentaire)\n\n- Motivé, responsable, travailleur indépendant et personne flexible\n\n- Esprit d'équipe, plaisir de travailler avec les utilisateurs de bâtiments et d'installations, méthodes de travail organisées et consciencieuses\n\n- Connaissances informatiques de base (Bureau du Secrétariat)\n\nNous offrons ceci\n\n- Nous sommes attachés au modèle de réussite Suisse et travaillons au profit de la population.\n\n- Grâce à l'égalité des chances, nous développons nos compétences et apportons différentes perspectives.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nVotre attachement à la sécurité et à la liberté\nLa base logistique de l'armée suisse (LBA) est là pour la force. Il fournit tous les services logistiques à l'armée suisse et gère les matériaux, les systèmes et l'infrastructure de l'armée suisse avec ses quelque 3'500 employés et 12 000 miliciens. Que ce soit dans l'atelier ou dans le bureau, à l'intérieur ou à l'extérieur: La LBA offre un large éventail de lieux de travail en Suisse. Nous avons quelque chose pour tous.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 emplois civils – dans 110 localités à travers la Suisse. La prochaine génération est également prise en charge: L'Armée suisse forme les apprenants dans plus de 30 professions.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "postalCode": "1660",
-      "addressLocality": "La Lécherette",
-      "addressRegion": "VD",
-      "streetAddress": "Route de l'Hongrin 20",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:34:00.685Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ],
-        "en": [
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ],
-        "fr": [
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ]
-      },
-      "previousSlugs": [
-        "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
-        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-      ],
-      "salaryMin": 60500,
-      "salaryMax": 91500
     },
     {
       "id": "company-z23znv",
@@ -3314,7 +3260,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/ict-change-und-release-manager-in-senior/eb043ee3-b94d-4c1e-a32f-066e118dc180",
       "salaryMin": 175000,
-      "salaryMax": 307500
+      "salaryMax": 307500,
+      "needsRetranslation": true
     },
     {
       "id": "company-19ax8d",
@@ -5893,7 +5840,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/data-scientist-analyst-in-professional/24e81afd-f90b-4dd9-b96f-4cd1451f7a0a",
       "salaryMin": 73000,
-      "salaryMax": 124500
+      "salaryMax": 124500,
+      "needsRetranslation": true
     },
     {
       "id": "company-4m1gfq",
@@ -6067,7 +6015,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/luftfahrzeugmechaniker-in-easa-luftwaffe/cc2e755b-438f-44aa-9fab-a4c203c96d13",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-j1k1ww",
@@ -7338,7 +7287,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern",
+        "it": "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
         "en": "apprentice-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "de": "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "fr": "apprenti-e-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
@@ -7351,12 +7300,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+          "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
         ]
       },
       "previousSlugs": [
         "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+        "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7375,7 +7326,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-kaufmann-frau-efz-sportlehre-musiklehre/52550469-140f-419c-8a69-8a8c217d9cfc",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mdmvrn",
@@ -7649,7 +7601,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-personenwagen/4f6503df-b600-4b58-a2d0-c85c09d55fef",
       "salaryMin": 51100,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-8c6eax",
@@ -7807,7 +7760,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/1a227faf-4e87-43d5-be12-2f71d29a3634",
       "salaryMin": 51000,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-80n2e",
@@ -7849,7 +7803,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley",
+        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "3-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "de": "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "fr": "3-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e"
@@ -7858,12 +7812,14 @@
       "previousSlugsByLocale": {
         "it": [
           "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
         ]
       },
       "previousSlugs": [
         "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7888,7 +7844,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-logistiker-innen-efz-fachrichtung-lager/c985f605-3a5e-481d-ad94-5e496af21298",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-714i40",
@@ -7977,7 +7934,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/9637dfac-52ff-418d-84f9-925f5112f710",
       "salaryMin": 57000,
-      "salaryMax": 97000
+      "salaryMax": 97000,
+      "needsRetranslation": true
     },
     {
       "id": "company-e1gggi",
@@ -8006,7 +7964,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-hinwil",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-hinwil",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-hinwil",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-hinwil"
@@ -8045,11 +8003,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8127,7 +8087,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/f056b627-58c6-4f7d-a99f-4bc1f16af78f",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-950shs",
@@ -8198,7 +8159,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-nutzfahrzeuge/d180e5a6-c674-4d6b-8418-a5a2b98f117c",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-jo0e5a",
@@ -8227,7 +8189,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-visp",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-visp",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-visp",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-visp"
@@ -8266,11 +8228,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8427,7 +8391,8 @@
         "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
       ],
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-b1yojb",
@@ -8527,7 +8492,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-brugg",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-brugg",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-brugg",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-brugg"
@@ -8566,11 +8531,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8648,7 +8615,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/d2f295cf-9b21-40b6-b741-87dcfa3ce15a",
       "salaryMin": 51000,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-amcdbu",
@@ -8869,7 +8837,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-nutzfahrzeuge/1d309861-35c6-475d-a810-87b830c31883",
       "salaryMin": 52000,
-      "salaryMax": 78500
+      "salaryMax": 78500,
+      "needsRetranslation": true
     },
     {
       "id": "company-pi3gq2",
@@ -8940,7 +8909,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/d08d7e74-2830-4e0d-bddc-c99c4e048bea",
       "salaryMin": 58500,
-      "salaryMax": 89000
+      "salaryMax": 89000,
+      "needsRetranslation": true
     },
     {
       "id": "company-tofvru",
@@ -8963,7 +8933,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-07-06T22:33:40.684Z",
       "slugByLocale": {
-        "it": "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern",
+        "it": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-svizzera-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "en": "get-out-of-the-routine-become-a-professional-officer-swiss-armed-forces-vtg-bern",
         "de": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "fr": "sortir-de-la-routine-devenir-administrateur-swiss-armed-forces-vtg-bern"
@@ -9002,7 +8972,8 @@
         "it": [
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
-          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+          "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort"
@@ -9019,7 +8990,8 @@
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
         "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
-        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+        "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "applyUrl": "https://jobs.admin.ch/offene-stellen/raus-aus-der-routine-werde-berufsoffizier-in/11516aeb-07f4-40d5-8100-2fc3b0452a9c",
@@ -9037,86 +9009,6 @@
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/raus-aus-der-routine-werde-berufsoffizier-in/11516aeb-07f4-40d5-8100-2fc3b0452a9c",
       "salaryMin": 68500,
       "salaryMax": 104000
-    },
-    {
-      "id": "company-g1lxjh",
-      "slug": "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne",
-      "company": "Swiss Armed Forces (VTG)",
-      "title": "Lernende/-r Elektroniker/-in EFZ",
-      "location": "Payerne",
-      "canton": "VD",
-      "category": "tech",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "## Auf den Punkt gebracht\n\nMit einer Lehre im Ausbildungszentrum des Flugplatzkommandos Payerne kannst du deine technischen Fähigkeiten weiterentwickeln und an modernen Instrumenten einsetzen. Dank einer voll und ganz auf die Ausbildung ausgerichteten, professionellen Betreuung und deiner Motivation steht deinem Erfolg in der Lehre nichts im Weg.\n\n- Eintrittsdatum: 15.08.2026\n- Anstellungsart: befristet\n- Referenz-Nr.: JRQ$540-15681\n- Arbeitsort: Caserne DCA, 1530 Payerne\n\nDiesen Beitrag kannst du leisten\n\n- Alle für die Elektronik relevanten Grundfertigkeiten erlernen: Elektronische Schaltkreise planen, herstellen, messen und prüfen sowie Software programmieren\n\n- Elektronische Prototypen, elektronische Schaltungen, Testkonzepte und Embedded Software entwickeln\n\n- Probleme anhand von Algorithmen (Prozesslogik) lösen\n\n- Fachbereiche wie die Datenübermittlung, Systemkommunikation, Netzverwaltung und Robotik kennenlernen\n\nDas macht dich einzigartig\n\n- Sekundarschulabschluss oder gleichwertige Schulbildung\n\n- Interesse an Technologie und insbesondere an Elektronik\n\n- Logisches Denkvermögen und handwerkliches Geschick\n\n- Motivation und Fähigkeit dafür, abstrakte Probleme zu lösen\n\n- Lösungsorientierte Arbeitsweise\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nVielfalt, Dynamik, Perspektiven – Lehrberufe der Schweizer Armee\nDas Kommando Operationen (Kdo Op) ist für alle militärischen Operationen und Einsätze der Schweizer Armee verantwortlich. Zum Kdo Op gehören u. a. die Luftwaffe, das Heer, die vier Territorialdivisionen, das Kompetenzzentrum SWISSINT, das Kommando Spezialkräfte sowie die Militärpolizei. Rund 40 % der ca. 2'500 Mitarbeitenden sind zivil angestellt – von Ingenieur/-innen über Luftfahrzeugmechaniker/-innen bis hin zu Analyst/-innen.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\n## Zusätzliche Informationen\n\nHaben wir dein Interesse für diese Ausbildung geweckt? Dann freuen wir uns auf deine Bewerbungsunterlagen mit Motivationsschreiben, Lebenslauf und Schulzeugnissen der letzten zwei Jahre bis am 24. Oktober 2025.\nEine Lehre bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/lehre.",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2025-08-07T22:00:00Z",
-      "postedDate": "2025-08-07T22:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.admin.ch/offene-stellen/lernende-r-elektroniker-in-efz/4ecc825f-594a-462b-8082-0971eedb621e",
-      "applyUrl": "https://jobs.admin.ch/offene-stellen/lernende-r-elektroniker-in-efz/4ecc825f-594a-462b-8082-0971eedb621e",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Payerne",
-        "canton": "VD"
-      },
-      "companyKey": "swiss-armed-forces-vtg",
-      "companyDomain": "vtg.admin.ch",
-      "crawledAt": "2026-12-08T21:34:00.685Z",
-      "firstSeenAt": "2026-09-19T23:13:49.649Z",
-      "slugByLocale": {
-        "it": "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne",
-        "en": "apprentice-electronics-technician-efz-confederazione-svizzera-payerne",
-        "de": "lernende-r-elektroniker-in-efz-confederazione-payerne",
-        "fr": "technicien-en-electronique-des-apprentis-efz-confederazione-svizzera-payerne"
-      },
-      "titleByLocale": {
-        "it": "E-learning/elettronica",
-        "en": "E-learning/electronics",
-        "de": "Lernende/-r Elektroniker/-in EFZ",
-        "fr": "Apprentissage électronique/électronique"
-      },
-      "descriptionByLocale": {
-        "it": "Punta al punto\n\nCon un apprendistato nel centro di formazione dell'aeroporto di Payerne, potete sviluppare le vostre competenze tecniche e utilizzarle su strumenti moderni. Grazie ad un supporto professionale completamente mirato e alla vostra motivazione, nulla ostacola il vostro successo nell'insegnamento.\n\n- Data di entrata: 15.08.2026\n- Tipo di occupazione: temporanea\n- Numero di riferimento: JRQ$540-5681\n- Luogo di lavoro: Caserne DCA, 1530 Payerne\n\nPotete dare questo contributo\n\n- Learn tutte le competenze di base relative all'elettronica: Progettazione, produzione, misurazione e prova di circuiti elettronici e software di programma\n\n- Sviluppo di prototipi elettronici, circuiti elettronici, concetti di test e software incorporato\n\n- Risolvere problemi con algoritmi (logica di processo)\n\n- Conoscere aree specializzate come la trasmissione dati, la comunicazione di sistema, la gestione della rete e la robotica\n\nQuesto ti rende unico\n\n- Istruzione secondaria o equivalente\n\n- Interesse per la tecnologia e in particolare per l'elettronica\n\n- Pensiero logico e artigianato\n\n- Motivazione e capacità di risolvere problemi astratti\n\n- Approccio orientato alla soluzione\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nDiversità, dinamiche, prospettive. occupazioni didattiche dell'esercito svizzero\nLe operazioni di comando (Kdo Op) sono responsabili di tutte le operazioni militari e le operazioni dell'esercito svizzero. La Kdo Op comprende l'aviazione, l'esercito, le quattro divisioni territoriali, il centro di competenza SWISSINT, le forze speciali di comando e la polizia militare. Circa il 40% dei circa 2.500 dipendenti sono lavoratori civili. dagli ingegneri ai meccanici aerei agli analisti.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nAbbiamo suscitato il vostro interesse per questa formazione? Allora attendiamo con ansia i vostri documenti di domanda con lettere di motivazione, CV e certificati scolastici degli ultimi due anni fino al 24 ottobre 2025.\nUn apprendistato con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi su porge.ch/lehne.",
-        "en": "Put to the point\n\nWith an apprenticeship in the training center of the Payerne airfield commando, you can develop your technical skills and use them on modern instruments. Thanks to a fully-focused professional support and your motivation, nothing stands in the way of your success in the teaching.\n\n- Date of entry: 15.08.2026\n- Employment type: temporary\n- Reference No: JRQ$540-5681\n- Place of work: Caserne DCA, 1530 Payerne\n\nYou can make this contribution\n\n- Learn all basic skills relevant to electronics: Design, manufacture, measure and test electronic circuits and program software\n\n- Developing electronic prototypes, electronic circuits, test concepts and embedded software\n\n- Solve problems with algorithms (process logic)\n\n- Get to know specialist areas such as data transmission, system communication, network management and robotics\n\nThis makes you unique\n\n- Secondary or equivalent education\n\n- Interest in technology and in particular electronics\n\n- Logical thinking and craftsmanship\n\n- Motivation and ability to solve abstract problems\n\n- Solution-oriented approach\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nDiversity, dynamics, perspectives – teaching occupations of the Swiss Army\nThe Command Operations (Kdo Op) is responsible for all military operations and operations of the Swiss army. The Kdo Op includes the Air Force, the Army, the four Territorial divisions, the SWISSINT Competence Centre, the Command Special Forces and the Military Police. Around 40% of the approximately 2,500 employees are civilian workers – from engineers to aircraft mechanics to analysts.\n\nThe Swiss Army employs over 9,000 people in four military and around 200 civilian professions – and this is done at 110 locations throughout Switzerland. Young talent is also provided: The Swiss Army trains students in over 30 professions.\n\nAdditional information\n\nHave we aroused your interest in this training? Then we look forward to your application documents with motivation letters, CV and school certificates of the last two years until 24 October 2025.\nAn apprenticeship with the Swiss army makes sense and brings many advantages. Convince yourself on poore.ch/lehne.",
-        "de": "Auf den Punkt gebracht\n\nMit einer Lehre im Ausbildungszentrum des Flugplatzkommandos Payerne kannst du deine technischen Fähigkeiten weiterentwickeln und an modernen Instrumenten einsetzen. Dank einer voll und ganz auf die Ausbildung ausgerichteten, professionellen Betreuung und deiner Motivation steht deinem Erfolg in der Lehre nichts im Weg.\n\n- Eintrittsdatum: 15.08.2026\n- Anstellungsart: befristet\n- Referenz-Nr.: JRQ$540-15681\n- Arbeitsort: Caserne DCA, 1530 Payerne\n\nDiesen Beitrag kannst du leisten\n\n- Alle für die Elektronik relevanten Grundfertigkeiten erlernen: Elektronische Schaltkreise planen, herstellen, messen und prüfen sowie Software programmieren\n\n- Elektronische Prototypen, elektronische Schaltungen, Testkonzepte und Embedded Software entwickeln\n\n- Probleme anhand von Algorithmen (Prozesslogik) lösen\n\n- Fachbereiche wie die Datenübermittlung, Systemkommunikation, Netzverwaltung und Robotik kennenlernen\n\nDas macht dich einzigartig\n\n- Sekundarschulabschluss oder gleichwertige Schulbildung\n\n- Interesse an Technologie und insbesondere an Elektronik\n\n- Logisches Denkvermögen und handwerkliches Geschick\n\n- Motivation und Fähigkeit dafür, abstrakte Probleme zu lösen\n\n- Lösungsorientierte Arbeitsweise\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nVielfalt, Dynamik, Perspektiven – Lehrberufe der Schweizer Armee\nDas Kommando Operationen (Kdo Op) ist für alle militärischen Operationen und Einsätze der Schweizer Armee verantwortlich. Zum Kdo Op gehören u. a. die Luftwaffe, das Heer, die vier Territorialdivisionen, das Kompetenzzentrum SWISSINT, das Kommando Spezialkräfte sowie die Militärpolizei. Rund 40 % der ca. 2'500 Mitarbeitenden sind zivil angestellt – von Ingenieur/-innen über Luftfahrzeugmechaniker/-innen bis hin zu Analyst/-innen.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nZusätzliche Informationen\n\nHaben wir dein Interesse für diese Ausbildung geweckt? Dann freuen wir uns auf deine Bewerbungsunterlagen mit Motivationsschreiben, Lebenslauf und Schulzeugnissen der letzten zwei Jahre bis am 24. Oktober 2025.\nEine Lehre bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/lehre.",
-        "fr": "Mettez au point\n\nAvec un apprentissage dans le centre de formation du commando de l'aérodrome Payerne, vous pouvez développer vos compétences techniques et les utiliser sur des instruments modernes. Grâce à un soutien professionnel entièrement ciblé et votre motivation, rien ne vous empêche de réussir dans l'enseignement.\n\n- Date d'entrée: 15.08.2026\n- Type d'emploi: temporaire\n- Numéro de référence: JRQ540-5681$\n- Lieu de travail: Caserne DCA, 1530 Payerne\n\nVous pouvez faire cette contribution\n\n- Apprendre toutes les compétences de base en électronique: Conception, fabrication, mesure et test de circuits électroniques et de logiciels de programme\n\n- Développement de prototypes électroniques, de circuits électroniques, de concepts de test et de logiciels intégrés\n\n- Résoudre les problèmes avec les algorithmes ( logique de processus)\n\n- Découvrez des domaines spécialisés comme la transmission de données, la communication système, la gestion de réseau et la robotique\n\nCela vous rend unique\n\n- Enseignement secondaire ou équivalent\n\n- Intérêt pour la technologie et en particulier l'électronique\n\n- Pensée logique et artisanat\n\n- Motivation et capacité de résoudre des problèmes abstraits\n\n- Approche axée sur la solution\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nDiversité, dynamique, perspectives – enseignement des métiers de l'armée suisse\nLes opérations de commandement (Kdo Op) sont responsables de toutes les opérations militaires et opérationnelles de l'armée suisse. L'opération de Kdo comprend l'armée de l'air, l'armée, les quatre divisions territoriales, le Centre de compétences SWISSINT, les forces spéciales de commandement et la police militaire.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 professions civiles, et ce, dans 110 localités à travers la Suisse.\n\nInformations complémentaires\n\nNous avons suscité votre intérêt pour cette formation? Ensuite, nous attendons avec impatience vos documents de candidature avec des lettres de motivation, CV et certificats scolaires des deux dernières années jusqu'au 24 octobre 2025.\nUn apprentissage avec l'armée suisse a un sens et apporte de nombreux avantages. Convainquez-vous sur powe.ch/lehne."
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "postalCode": "1530",
-      "addressLocality": "Payerne",
-      "addressRegion": "VD",
-      "streetAddress": "Caserne DCA",
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 97000,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:34:00.685Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "lernende-r-elektroniker-in-efz-confederazione-payerne",
-        "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne-a8596868c9"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lernende-r-elektroniker-in-efz-confederazione-payerne",
-          "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne-a8596868c9"
-        ]
-      },
-      "salaryMin": 57000,
-      "salaryMax": 97000
     },
     {
       "id": "company-r2ylxp",
@@ -9846,7 +9738,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/isr-bataillon-staff-officers/512f9322-d516-4a1f-aef4-7fe0d7449558",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-k7or6f",
@@ -11565,7 +11458,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/observer-lmt-lot-m-w/057ac591-65fa-4a62-b0d8-099cc6d69783",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-o5c22i",
@@ -12298,7 +12192,7 @@
       "crawledAt": "2026-12-04T09:51:43.807Z",
       "firstSeenAt": "2026-08-02T11:06:10.414Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-frauenfeld",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-frauenfeld",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew"
@@ -12337,11 +12231,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:51:43.807Z",
@@ -13406,7 +13302,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/datenmanager-in-materialstamm/93f7208c-7206-4b5c-bfa2-d5875f6ff741",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-c2o9nv",
@@ -13824,7 +13721,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-personenwagen/7e573a5e-b63b-4523-91bf-caf5fdde9d3b",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ez8ksa",
@@ -14160,7 +14058,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/ict-architekt-in-iii-senior-ict-systems-architect/b6cbbb0d-3972-41fb-ae98-d00e27bdabeb",
       "salaryMin": 113000,
-      "salaryMax": 192000
+      "salaryMax": 192000,
+      "needsRetranslation": true
     },
     {
       "id": "company-9yfl64",
@@ -14231,7 +14130,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-personenwagen/c7fa954c-29e6-4318-9d6e-9fcfbbb1d4cc",
       "salaryMin": 58500,
-      "salaryMax": 89000
+      "salaryMax": 89000,
+      "needsRetranslation": true
     },
     {
       "id": "company-7ux3ll",
@@ -14275,7 +14175,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern",
+        "it": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern",
         "en": "system-manager-istar-project-manager-swiss-armed-forces-vtg-bern",
         "de": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
         "fr": "gestionnaire-de-systeme-istar-chef-fe-de-projet-swiss-armed-forces-vtg-bern"
@@ -14287,7 +14187,8 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+          "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
@@ -14297,7 +14198,8 @@
         ]
       },
       "previousSlugs": [
-        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+        "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "reported",
       "baseSalary": {
@@ -14432,7 +14334,7 @@
       "crawledAt": "2026-11-26T10:15:40.410Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-bern",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt"
@@ -14471,11 +14373,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-26T10:15:40.410Z",
@@ -14602,7 +14506,7 @@
       "crawledAt": "2026-11-25T09:53:01.549Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen",
+        "it": "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-confederazione-svizzera-meiringen",
         "en": "apprentice-automotive-specialist-efz-specialising-in-passenger-cars-confederazione-svizzera-meiringen",
         "de": "lernende-r-automobil-fachmann-frau-efz-fachrichtung-personenwagen-confederazione-meiringen",
         "fr": "apprentis-specialiste-de-l-automobile-efz-specialise-dans-les-voitures-particulieres-confederazione-svizzera-meiringen"
@@ -14638,12 +14542,14 @@
       "previousSlugsByLocale": {
         "it": [
           "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
         ]
       },
       "previousSlugs": [
         "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
       ],
       "postalCode": "3860",
       "streetAddress": "Militärflugplatz",
@@ -14654,7 +14560,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-fachmann-frau-efz-fachrichtung-personenwagen/e6942463-e363-4e1e-bcf6-4c9eb0cd20e4",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mtg9df",
@@ -14884,7 +14791,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-berufsfeld-lager/16e5cbdb-a1e3-4b0e-9d61-49bfe7f16aa9",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hurdri",
@@ -15358,7 +15266,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont",
+        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "2-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "de": "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "fr": "2-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz"
@@ -15367,12 +15275,14 @@
       "previousSlugsByLocale": {
         "it": [
           "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
         ]
       },
       "previousSlugs": [
         "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -15397,7 +15307,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/2-lernende-logistiker-innen-efz-fachrichtung-lager/4c24ff1a-43e9-40d4-ab34-eee893556e33"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/2-lernende-logistiker-innen-efz-fachrichtung-lager/4c24ff1a-43e9-40d4-ab34-eee893556e33",
+      "needsRetranslation": true
     },
     {
       "id": "company-l9zrbv",
@@ -15786,7 +15697,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
       "salaryMax": 104000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/7e6b326b-1800-4c09-b80c-41cd685cfee2"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/7e6b326b-1800-4c09-b80c-41cd685cfee2",
+      "needsRetranslation": true
     },
     {
       "id": "company-m1be64",
@@ -16064,7 +15976,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
       "salaryMax": 104000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/3d45d475-852c-4da3-bbe5-020a2c96e897"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/3d45d475-852c-4da3-bbe5-020a2c96e897",
+      "needsRetranslation": true
     },
     {
       "id": "company-xjg8t9",
@@ -16234,7 +16147,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 85000,
       "salaryMax": 119000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/fahrer-in-transporthelfer-in/0ea29eec-472f-4f91-a867-40b6a7ba79fd"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/fahrer-in-transporthelfer-in/0ea29eec-472f-4f91-a867-40b6a7ba79fd",
+      "needsRetranslation": true
     },
     {
       "id": "company-uqt5wh",
@@ -16672,7 +16586,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-fachrichtung-lager/5392b2dd-8e97-45ba-ae39-5d52ce5375bd"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-fachrichtung-lager/5392b2dd-8e97-45ba-ae39-5d52ce5375bd",
+      "needsRetranslation": true
     },
     {
       "id": "company-44uwly",
@@ -17040,7 +16955,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-nutzfahrzeuge/5cf5f6eb-fab7-4943-8c94-d3dc87034131"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-nutzfahrzeuge/5cf5f6eb-fab7-4943-8c94-d3dc87034131",
+      "needsRetranslation": true
     },
     {
       "id": "company-8op31x",
@@ -17111,7 +17027,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/b2a30774-fe61-4720-ac6d-2220174ffe5a"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/b2a30774-fe61-4720-ac6d-2220174ffe5a",
+      "needsRetranslation": true
     },
     {
       "id": "company-vm71so",

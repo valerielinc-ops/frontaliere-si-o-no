@@ -1,16 +1,16 @@
 {
   "crawlerKey": "cordenpharma",
-  "assembledAt": "2026-12-08T21:15:42.609Z",
+  "assembledAt": "2026-12-13T19:57:21.184Z",
   "runId": "48160638464",
   "jobs": [
     {
       "id": "cordenpharma-0e7425db2cb0",
-      "slug": "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen",
+      "slug": "specialista-di-pulizia-90-m-f-d-cordenpharma-ettingen",
       "slugByLocale": {
         "de": "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen",
-        "it": "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen",
-        "en": "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen",
-        "fr": "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen"
+        "it": "specialista-di-pulizia-90-m-f-d-cordenpharma-ettingen",
+        "en": "cleaning-specialist-90-m-f-d-cordenpharma-ettingen",
+        "fr": "specialiste-du-nettoyage-90-h-f-d-cordenpharma-ettingen"
       },
       "company": "CordenPharma",
       "companyKey": "cordenpharma",
@@ -72,7 +72,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:14:46.962Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:14:46.962Z"
+      "firstSeenAt": "2026-12-08T21:14:46.962Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen"
+        ],
+        "en": [
+          "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen"
+        ],
+        "fr": [
+          "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsfachkraft-90-m-w-d-cordenpharma-ettingen"
+      ]
     },
     {
       "id": "cordenpharma-ad013d1121fd",
@@ -155,7 +169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:14:46.484Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cordenpharma-bdd536bdce38",
@@ -238,7 +253,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T21:14:46.007Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cordenpharma-175a1e47396d",
@@ -402,7 +418,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-11T21:14:45.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cordenpharma-4663fd6cebda",

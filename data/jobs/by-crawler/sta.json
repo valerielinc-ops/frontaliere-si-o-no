@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sta",
-  "assembledAt": "2026-12-08T22:15:53.824Z",
+  "assembledAt": "2026-12-13T20:30:17.968Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -4864,12 +4864,12 @@
     },
     {
       "id": "sta-6838449b0c80",
-      "slug": "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
+      "slug": "saldatore-trice-per-produzione-su-misura-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "it": "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "en": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "fr": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
+        "it": "saldatore-trice-per-produzione-su-misura-sta-personal-ag-uster",
+        "en": "welder-for-custom-manufacturing-sta-personal-ag-uster",
+        "fr": "soudeur-euse-pour-la-fabrication-sur-mesure-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -4915,14 +4915,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+          "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
+          "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster"
         ],
         "de": [
           "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+        "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
+        "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
+        "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -5128,7 +5137,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:15:03.074Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z"
+      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-817f9c674d41",
@@ -5767,7 +5777,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:15:03.073Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z"
+      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8420a06adea3",
@@ -9175,7 +9186,7 @@
     },
     {
       "id": "sta-6d5d204f0470",
-      "slug": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed",
+      "slug": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich",
       "slugByLocale": {
         "it": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich",
         "en": "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich",
@@ -9227,13 +9238,15 @@
         "schreiner-in-per-service-e-reparatureinsatze-sta-personal-ag-zurich",
         "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
         "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich-zurich",
-        "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich-zurich"
+        "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich-zurich",
+        "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
           "schreiner-in-per-service-e-reparatureinsatze-sta-personal-ag-zurich",
-          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich"
+          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
+          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed"
         ],
         "en": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
@@ -16158,12 +16171,12 @@
     },
     {
       "id": "sta-414f2cc35c68",
-      "slug": "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich",
+      "slug": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
-        "it": "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich",
-        "en": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        "it": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-sta-personal-ag-zurich",
+        "en": "carpenter-for-interior-fit-out-and-service-calls-sta-personal-ag-zurich",
+        "fr": "menuisier-ere-pour-l-amenagement-interieur-et-les-interventions-de-service-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -16209,11 +16222,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
+          "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
+        "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -16590,10 +16611,10 @@
     },
     {
       "id": "sta-da94b803fbc5",
-      "slug": "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster",
+      "slug": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster",
-        "it": "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster",
+        "it": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
         "en": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
         "fr": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
       },
@@ -16641,14 +16662,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
+          "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster"
         ],
         "de": [
           "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+        "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
+        "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -21157,7 +21180,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:03.035Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5e980e664a82",
@@ -21873,7 +21897,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:15:03.033Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-be59c49955c6",
@@ -22043,7 +22068,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:15:03.033Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z"
+      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7db3bb9805b5",
@@ -22222,7 +22248,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:15:03.032Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ffd36d31d463",
@@ -22312,7 +22339,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:15:03.032Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z"
+      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e82eb8117014",
@@ -22402,7 +22430,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:15:03.032Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8a26c0615e8b",
@@ -22492,7 +22521,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:15:03.032Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z"
+      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c8b476c7b2e1",
@@ -22668,7 +22698,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:03.031Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2fbe11cb58a4",
@@ -23376,7 +23407,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:15:03.029Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T22:15:41.556Z"
+      "translationHoldReleasedAt": "2026-12-08T22:15:41.556Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f136c69b4ced",
@@ -23827,7 +23859,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:15:03.028Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6c87096eddeb",
@@ -23912,7 +23945,8 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:15:03.028Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-55b3f14722c9",
@@ -23995,7 +24029,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:03.028Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4f14097edd7d",
@@ -24076,7 +24111,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:03.028Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-144367684e0b",
@@ -24172,8 +24208,8 @@
       "slugByLocale": {
         "de": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm",
         "it": "schreiner-in-responsabile-di-progetto-per-ladenbauprojekte-sta-personal-ag-kulm",
-        "en": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm",
-        "fr": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
+        "en": "carpenter-project-manager-for-shopfitting-projects-sta-personal-ag-kulm",
+        "fr": "menuisier-ere-chef-fe-de-projet-pour-des-projets-d-agencement-de-magasins-sta-personal-ag-kulm"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -24223,10 +24259,17 @@
         ],
         "de": [
           "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
+        ],
+        "fr": [
+          "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch"
+        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch",
+        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -24682,7 +24725,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:03.026Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f673605056c3",
@@ -25285,7 +25329,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:15:03.025Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bb195ef7de66",
@@ -25546,7 +25591,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:15:03.024Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7a1e2039b1f7",
@@ -25636,7 +25682,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:15:03.024Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-868313ebcfa6",
@@ -25893,7 +25940,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:03.023Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a147c927b254",
@@ -26163,7 +26211,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:03.023Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2f7ce4d13a48",
@@ -26253,7 +26302,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:03.023Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-aafb8a6ca111",
@@ -26614,7 +26664,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:03.022Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0b5f63a11d59",
@@ -28635,12 +28686,12 @@
     },
     {
       "id": "sta-265de8f85dcc",
-      "slug": "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn",
+      "slug": "meccanico-a-di-produzione-produzione-cnc-per-assunzione-a-tempo-indeterminato-sta-personal-ag-solothurn",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
-        "it": "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn",
-        "en": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
-        "fr": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        "it": "meccanico-a-di-produzione-produzione-cnc-per-assunzione-a-tempo-indeterminato-sta-personal-ag-solothurn",
+        "en": "production-mechanic-cnc-manufacturing-for-permanent-employment-sta-personal-ag-solothurn",
+        "fr": "mecanicien-ne-de-production-usinage-cnc-pour-poste-fixe-sta-personal-ag-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -28686,11 +28737,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
+          "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn"
+        ],
+        "en": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
+        "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -33672,7 +33731,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:15:03.003Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3d387db77ce4",
@@ -34029,7 +34089,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:03.002Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-78c4f337e99b",
@@ -34115,7 +34176,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:03.002Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c5f6bdd9413c",
@@ -34385,7 +34447,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:15:03.001Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0f8e2a76a34d",
@@ -36193,7 +36256,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:02.996Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c847ad1a48cc",
@@ -38128,7 +38192,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:15:02.992Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d44615263e4a",
@@ -38314,7 +38379,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:02.991Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ada41a600f1e",
@@ -39117,7 +39183,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:15:02.990Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3be64ddf05d6",
@@ -40438,12 +40505,12 @@
     },
     {
       "id": "sta-873a71d238f9",
-      "slug": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
+      "slug": "meccanico-a-polivalente-manutenzione-di-impianti-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "it": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "en": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "fr": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
+        "it": "meccanico-a-polivalente-manutenzione-di-impianti-sta-personal-ag-weinfelden",
+        "en": "polymechanic-maintenance-and-plant-servicing-sta-personal-ag-weinfelden",
+        "fr": "polymecanicien-ne-maintenance-et-entretien-des-installations-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -40489,14 +40556,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
         ],
         "de": [
           "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
+        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -44718,12 +44793,12 @@
     },
     {
       "id": "sta-d30416273654",
-      "slug": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
+      "slug": "meccanico-a-polivalente-produzione-cnc-con-controllo-fanuc-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-sta-personal-ag-uster",
-        "it": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
-        "en": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        "it": "meccanico-a-polivalente-produzione-cnc-con-controllo-fanuc-sta-personal-ag-uster",
+        "en": "polymechanic-cnc-manufacturing-with-fanuc-control-system-sta-personal-ag-uster",
+        "fr": "polymecanicien-ne-usinage-cnc-avec-commande-fanuc-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -44769,6 +44844,15 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "it": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
         ]
       },
@@ -48280,10 +48364,10 @@
     },
     {
       "id": "sta-7d9c721948fe",
-      "slug": "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur",
+      "slug": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur",
-        "it": "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur",
+        "it": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
         "en": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
         "fr": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
       },
@@ -48331,14 +48415,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -49092,12 +49178,12 @@
     },
     {
       "id": "sta-23eb8ecf4b86",
-      "slug": "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn",
+      "slug": "polimeccanico-a-produzione-cnc-per-torni-a-tornitura-corta-sta-personal-ag-solothurn",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn",
-        "en": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-torni-a-tornitura-corta-sta-personal-ag-solothurn",
+        "en": "polymechanic-cnc-production-for-short-turning-lathes-sta-personal-ag-solothurn",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-tours-a-decolleter-sta-personal-ag-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -49143,11 +49229,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -49172,10 +49266,10 @@
     },
     {
       "id": "sta-80d2a32660f1",
-      "slug": "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur",
+      "slug": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur",
-        "it": "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur",
+        "it": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
         "en": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
         "fr": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
       },
@@ -49223,14 +49317,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -55545,10 +55641,10 @@
     },
     {
       "id": "sta-a0320d638cac",
-      "slug": "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+      "slug": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
-        "it": "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+        "it": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
         "en": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
         "fr": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
       },
@@ -55596,14 +55692,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
+          "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
         ],
         "de": [
           "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+        "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
+        "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -55980,12 +56078,12 @@
     },
     {
       "id": "sta-c3e2386e6736",
-      "slug": "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich",
+      "slug": "elettricista-di-montaggio-per-installazioni-elettriche-stimolanti-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
-        "it": "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich",
-        "en": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
-        "fr": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        "it": "elettricista-di-montaggio-per-installazioni-elettriche-stimolanti-sta-personal-ag-zurich",
+        "en": "installation-electrician-for-exciting-electrical-installations-sta-personal-ag-zurich",
+        "fr": "electricien-ne-de-montage-pour-installations-electriques-passionnantes-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56031,11 +56129,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
+          "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
+        "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -56420,10 +56526,10 @@
     },
     {
       "id": "sta-7ef5d905411e",
-      "slug": "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg",
+      "slug": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-wil-sg",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neu-und-umbauten-sta-personal-ag-wil-sg",
-        "it": "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg",
+        "it": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-wil-sg",
         "en": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
         "fr": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
       },
@@ -56471,14 +56577,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
+          "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg"
         ],
         "de": [
           "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+        "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
+        "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -56941,12 +57049,12 @@
     },
     {
       "id": "sta-a227074bfc20",
-      "slug": "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen",
+      "slug": "elettricista-di-montaggio-per-lavori-di-installazione-e-assistenza-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
-        "it": "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen",
-        "en": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
-        "fr": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        "it": "elettricista-di-montaggio-per-lavori-di-installazione-e-assistenza-sta-personal-ag-schaffhausen",
+        "en": "installation-electrician-for-installation-and-service-work-sta-personal-ag-schaffhausen",
+        "fr": "electricien-ne-de-montage-pour-travaux-d-installation-et-de-service-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56992,11 +57100,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
+          "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
+        "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -58356,7 +58472,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:15:02.941Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e49257edc2c1",
@@ -58446,7 +58563,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.941Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e269539ba1bb",
@@ -58536,7 +58654,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.940Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-34a6d471bae7",
@@ -58971,7 +59090,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.940Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-02b94d60ad17",
@@ -71306,7 +71426,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:15:02.908Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4736f0168be3",
@@ -71396,7 +71517,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:15:02.908Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-38f041d1f149",
@@ -71492,7 +71614,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:15:02.907Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7b183f840b92",
@@ -71582,7 +71705,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:15:02.907Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-00e9fb4357c6",
@@ -71850,7 +71974,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:15:02.905Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-846a95dc63b3",
@@ -75792,7 +75917,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.895Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9c32e59beb62",
@@ -76057,7 +76183,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:15:02.894Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-786aeafb45fd",
@@ -76156,7 +76283,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:15:02.894Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a852a47745c3",
@@ -76334,12 +76462,12 @@
     },
     {
       "id": "sta-a2bfa8be6747",
-      "slug": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
+      "slug": "imbianchino-a-capocantiere-per-ristrutturazioni-di-facciate-sta-personal-ag-wil-sg",
       "slugByLocale": {
         "de": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "it": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "en": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "fr": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
+        "it": "imbianchino-a-capocantiere-per-ristrutturazioni-di-facciate-sta-personal-ag-wil-sg",
+        "en": "painter-site-supervisor-with-facade-renovations-sta-personal-ag-wil-sg",
+        "fr": "peintre-chef-cheffe-de-chantier-avec-renovations-de-facades-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -76385,14 +76513,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch",
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
         ],
         "de": [
           "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch",
+        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -76593,7 +76729,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:02.893Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-001a2f1abde9",
@@ -77572,12 +77709,12 @@
     },
     {
       "id": "sta-487862a3cbed",
-      "slug": "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
+      "slug": "logista-con-contratto-a-tempo-indeterminato-sta-personal-ag-egerkingen",
       "slugByLocale": {
         "de": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen",
-        "it": "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
-        "en": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen",
-        "fr": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
+        "it": "logista-con-contratto-a-tempo-indeterminato-sta-personal-ag-egerkingen",
+        "en": "logistics-specialist-for-a-permanent-position-sta-personal-ag-egerkingen",
+        "fr": "logisticien-ne-pour-un-emploi-fixe-sta-personal-ag-egerkingen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -77623,14 +77760,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+          "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch",
+          "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen"
         ],
         "de": [
           "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
+        ],
+        "fr": [
+          "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+        "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch",
+        "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
+        "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -80147,12 +80293,12 @@
     },
     {
       "id": "sta-902b1cce18f4",
-      "slug": "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
+      "slug": "meccanico-a-di-macchine-agricole-per-manutenzione-e-impianti-di-produzione-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden",
-        "it": "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
-        "en": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden",
-        "fr": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
+        "it": "meccanico-a-di-macchine-agricole-per-manutenzione-e-impianti-di-produzione-sta-personal-ag-weinfelden",
+        "en": "agricultural-machinery-mechanic-for-maintenance-and-production-facilities-sta-personal-ag-weinfelden",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-la-maintenance-et-les-installations-de-production-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -80198,14 +80344,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
+          "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden"
         ],
         "de": [
           "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+        ],
+        "en": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
+        "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
+        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -81492,7 +81647,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.880Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e47a59b5c3d1",
@@ -82028,7 +82184,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:15:02.879Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9b2c8a5d35f2",
@@ -82203,7 +82360,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:15:02.879Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2cdbbd0f9b9c",
@@ -82655,7 +82813,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:02.875Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a613a2832932",
@@ -82835,7 +82994,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:15:02.875Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-63d9ad2152da",
@@ -83007,7 +83167,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.875Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ac958213f700",
@@ -83454,7 +83615,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:02.873Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-87057675e077",
@@ -83708,7 +83870,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:15:02.873Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-17224109d58e",
@@ -83970,7 +84133,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:15:02.872Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d750adf6e9a3",
@@ -84056,7 +84220,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:15:02.872Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-92e038206c59",
@@ -84148,7 +84313,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:15:02.872Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ee53512d309a",
@@ -84238,7 +84404,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:02.872Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-39ddb4f66fb0",
@@ -84510,7 +84677,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:15:02.871Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5f319dd96162",
@@ -84686,7 +84854,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:15:02.870Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z"
+      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-63c6a7fd76fc",
@@ -84776,7 +84945,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.870Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a64091bf7802",
@@ -84866,7 +85036,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.870Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6d6d00fac256",
@@ -85227,7 +85398,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:15:02.869Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89a1ac13c0c5",
@@ -86884,10 +87056,10 @@
     },
     {
       "id": "sta-517b1a0cd27a",
-      "slug": "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen",
+      "slug": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
       "slugByLocale": {
         "de": "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen",
-        "it": "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen",
+        "it": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
         "en": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
         "fr": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
       },
@@ -86935,14 +87107,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
+          "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen"
         ],
         "de": [
           "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+        "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
+        "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -87227,10 +87401,10 @@
     },
     {
       "id": "sta-93de40786ea8",
-      "slug": "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden",
+      "slug": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
       "slugByLocale": {
         "de": "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden",
-        "it": "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden",
+        "it": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
         "en": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
         "fr": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
       },
@@ -87278,14 +87452,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
+          "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden"
         ],
         "de": [
           "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+        "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
+        "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -87487,7 +87663,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:15:02.862Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T14:13:35.220Z"
+      "translationHoldReleasedAt": "2026-10-14T14:13:35.220Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-20561a75324c",
@@ -88027,7 +88204,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:02.859Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-fcf16ea5745e",
@@ -88196,12 +88374,12 @@
     },
     {
       "id": "sta-120c123ef28b",
-      "slug": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
+      "slug": "caposquadra-con-responsabilita-del-team-sta-personal-ag-dietikon",
       "slugByLocale": {
         "de": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "it": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "en": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "fr": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
+        "it": "caposquadra-con-responsabilita-del-team-sta-personal-ag-dietikon",
+        "en": "gardener-foreperson-with-team-responsibility-sta-personal-ag-dietikon",
+        "fr": "jardinier-iere-chef-cheffe-d-equipe-responsable-d-une-equipe-sta-personal-ag-dietikon"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -88247,14 +88425,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
         ],
         "de": [
           "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+        "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
+        "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -88363,7 +88549,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:02.858Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-dc15c8758763",
@@ -89422,7 +89609,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:15:02.856Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c75752fe854b",
@@ -91000,10 +91188,10 @@
     },
     {
       "id": "sta-fcbf44dfb9e9",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-gestione-del-team-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-gestione-del-team-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
       },
@@ -91051,11 +91239,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -91080,10 +91270,10 @@
     },
     {
       "id": "sta-1e3bd233489b",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-paesaggistica-con-responsabilita-di-team-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-paesaggistica-con-responsabilita-di-team-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
       },
@@ -91131,11 +91321,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -91430,10 +91622,10 @@
     },
     {
       "id": "sta-88a36107b44b",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach",
-        "it": "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
         "en": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
       },
@@ -91481,14 +91673,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -92225,10 +92419,10 @@
     },
     {
       "id": "sta-8ce5d1a9c2b9",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-parco-macchine-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-parco-macchine-sta-personal-ag-schaffhausen",
         "en": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
       },
@@ -92276,11 +92470,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -94183,10 +94379,10 @@
     },
     {
       "id": "sta-19a07d4d7e13",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon",
-        "it": "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
         "en": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
       },
@@ -94234,14 +94430,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -94974,10 +95172,10 @@
     },
     {
       "id": "sta-ecef27a807f1",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
         "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
       },
@@ -95025,14 +95223,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -95057,10 +95257,10 @@
     },
     {
       "id": "sta-bf051a69552d",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
         "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
       },
@@ -95108,14 +95308,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -96011,10 +96213,10 @@
     },
     {
       "id": "sta-97badb63f591",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-grandi-progetti-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-grandi-progetti-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
       },
@@ -96062,11 +96264,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -96893,12 +97097,12 @@
     },
     {
       "id": "sta-b692e71a8668",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-le-modifiche-ai-giardini-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-le-modifiche-ai-giardini-sta-personal-ag-schaffhausen",
+        "en": "gardener-landscaping-for-garden-redesigns-sta-personal-ag-schaffhausen",
+        "fr": "jardinier-jardiniere-amenagement-paysager-pour-le-reamenagement-des-jardins-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -96944,11 +97148,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
+          "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        ],
+        "fr": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
+        "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -97265,10 +97477,10 @@
     },
     {
       "id": "sta-a37dd6a10ced",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
       },
@@ -97316,11 +97528,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -97611,10 +97825,10 @@
     },
     {
       "id": "sta-c4d259df4b0e",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
         "en": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
       },
@@ -97662,14 +97876,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -103336,8 +103552,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona",
         "it": "installatore-trice-elettrico-a-in-con-energietechnologien-sta-personal-ag-rapperswil-jona",
-        "en": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona",
-        "fr": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
+        "en": "electrician-specializing-in-energy-technologies-sta-personal-ag-rapperswil-jona",
+        "fr": "electricien-electricienne-specialise-e-dans-les-technologies-energetiques-sta-personal-ag-rapperswil-jona"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -103387,10 +103603,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch"
+        "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch",
+        "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -104122,8 +104345,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
         "it": "installatore-trice-elettrico-a-in-con-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
-        "en": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
+        "en": "electrician-with-varied-tasks-sta-personal-ag-wil-sg",
+        "fr": "installateur-electricien-installatrice-electricienne-avec-des-taches-variees-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -104173,10 +104396,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch"
+        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch",
+        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -104987,8 +105217,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld",
         "it": "installatore-trice-elettrico-a-in-per-vielseitige-installazioni-sta-personal-ag-frauenfeld",
-        "en": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld",
-        "fr": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
+        "en": "electrician-for-a-wide-range-of-installations-sta-personal-ag-frauenfeld",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-des-installations-variees-sta-personal-ag-frauenfeld"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105038,10 +105268,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -105779,8 +106016,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster",
         "it": "installatore-trice-elettrico-a-in-per-umbauten-e-service-sta-personal-ag-uster",
-        "en": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster",
-        "fr": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
+        "en": "electrician-for-renovations-and-service-sta-personal-ag-uster",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-transformations-et-le-service-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105830,10 +106067,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch"
+        "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch",
+        "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -105861,8 +106105,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil",
         "it": "installatore-trice-elettrico-a-in-per-umbauten-e-servicearbeiten-sta-personal-ag-hinwil",
-        "en": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil",
-        "fr": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
+        "en": "electrician-for-renovations-and-service-work-sta-personal-ag-hinwil",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-transformations-et-les-travaux-de-service-sta-personal-ag"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105912,10 +106156,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch"
+        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch",
+        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -106833,8 +107084,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstromanlagen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich",
+        "fr": "installateur-installatrice-electricien-ne-pour-installations-a-courant-fort-et-faible-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -106890,10 +107141,12 @@
           "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ],
         "en": [
-          "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich-zurich"
+          "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich-zurich",
+          "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ],
         "fr": [
-          "installateur-trice-electricien-ne-pour-les-installations-a-courant-fort-et-a-courant-faible-sta-personal-ag-zurich"
+          "installateur-trice-electricien-ne-pour-les-installations-a-courant-fort-et-a-courant-faible-sta-personal-ag-zurich",
+          "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ]
       },
       "salaryMin": 83000,
@@ -107606,7 +107859,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:15:02.806Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-24e5a96f27b9",
@@ -108725,8 +108979,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-servicearbeiten-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
+        "en": "electrician-for-service-work-sta-personal-ag-weinfelden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-travaux-de-maintenance-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -108776,10 +109030,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -109763,8 +110024,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon",
         "it": "installatore-trice-elettrico-a-in-per-service-e-installationsarbeiten-sta-personal-ag-arbon",
-        "en": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon",
-        "fr": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
+        "en": "electrician-for-service-and-installation-work-sta-personal-ag-arbon",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-travaux-de-service-et-d-installation-sta-personal-ag-arbon"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -109814,10 +110075,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -110195,8 +110463,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach",
         "it": "installatore-trice-elettrico-a-in-per-service-e-unterhalt-sta-personal-ag-bulach",
-        "en": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach",
-        "fr": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
+        "en": "electrician-for-service-and-maintenance-sta-personal-ag-bulach",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-le-service-et-la-maintenance-sta-personal-ag-bulach"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -110246,10 +110514,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch"
+        "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch",
+        "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -111673,8 +111948,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaikanlagen-sta-personal-ag-wil-sg",
-        "en": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
+        "en": "electrician-for-photovoltaic-systems-sta-personal-ag-wil-sg",
+        "fr": "electricien-ne-en-installations-photovoltaiques-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -111724,10 +111999,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch"
+        "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch",
+        "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -112101,8 +112383,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaik-e-ladestationen-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
+        "en": "electrician-for-photovoltaic-systems-and-charging-stations-sta-personal-ag-winterthur",
+        "fr": "electricien-ne-en-photovoltaique-et-bornes-de-recharge-sta-personal-ag-winterthur"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -112152,10 +112434,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -113046,8 +113335,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-schaffhausen",
-        "en": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        "en": "electrical-installer-for-new-builds-and-renovations-sta-personal-ag-schaffhausen",
+        "fr": "installateur-installatrice-en-electricite-pour-constructions-neuves-et-renovations-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -113093,6 +113382,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
         ]
       },
@@ -113475,7 +113770,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T21:56:08.194Z"
+      "firstSeenAt": "2026-10-20T21:56:08.194Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23": "AG",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423": "AG",
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch": "AG"
+        },
+        "en": {
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden": "AG"
+        },
+        "de": {
+          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden": "AG"
+        },
+        "fr": {
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden": "AG"
+        }
+      }
     },
     {
       "id": "sta-ae6b3d3fdc81",
@@ -113745,8 +114060,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauprojekte-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
+        "en": "electrician-for-new-build-and-renovation-projects-sta-personal-ag-weinfelden",
+        "fr": "electricien-ne-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -113796,10 +114111,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -114420,8 +114742,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-moderne-energietechnik-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        "en": "electrician-for-modern-energy-technology-sta-personal-ag-zurich",
+        "fr": "electricien-ne-en-technologies-energetiques-modernes-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -114468,6 +114790,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -114499,8 +114827,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-mittel-e-niederspannungsnetze-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        "en": "electrician-for-medium-and-low-voltage-networks-sta-personal-ag-zurich",
+        "fr": "electricien-ne-en-reseaux-moyenne-et-basse-tension-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -114546,6 +114874,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
         ]
       },
@@ -115258,8 +115592,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden",
         "it": "installatore-trice-elettrico-a-in-per-installazioni-e-serviceeinsatze-sta-personal-ag-baden",
-        "en": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden",
-        "fr": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
+        "en": "electrician-for-installations-and-service-calls-sta-personal-ag-baden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-installations-et-les-interventions-de-service-sta-personal"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115309,10 +115643,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch"
+        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch",
+        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -115593,8 +115934,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-industrielle-instandhaltung-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
+        "en": "electrician-for-industrial-maintenance-sta-personal-ag-weinfelden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-la-maintenance-industrielle-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115644,10 +115985,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -116379,8 +116727,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-hlks-anlagen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-for-heating-ventilation-air-conditioning-and-plumbing-systems-sta-personal-ag-zurich",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-installations-cvcs-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -116426,6 +116774,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
         ]
       },
@@ -119214,7 +119568,8 @@
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:15:02.773Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d787013a50b",
@@ -119303,7 +119658,8 @@
       "streetAddress": "Zurzach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.773Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-32da1987af48",
@@ -119392,7 +119748,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:15:02.773Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9a49aeb465a8",
@@ -119479,7 +119836,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:15:02.772Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0982a7a7a807",
@@ -119657,7 +120015,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:02.772Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1e9b536c4bae",
@@ -120084,7 +120443,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:15:02.771Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a8d778b55c5a",
@@ -121147,7 +121507,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:15:02.766Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e4a4590bf896",
@@ -121855,8 +122216,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige",
         "it": "installatore-trice-elettrico-a-in-responsabile-di-progetto-con-verantwortung-per-vielseitige-installationsprojekte-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige",
-        "fr": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        "en": "electrical-installer-project-manager-responsible-for-diverse-installation-projects-sta-personal-ag-zurich",
+        "fr": "installateur-electricien-installatrice-electricienne-chef-fe-de-projet-avec-responsabilite-pour-des-projets-d"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -121902,6 +122263,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        ],
+        "en": [
+          "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        ],
+        "fr": [
           "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
         ]
       },
@@ -122367,7 +122734,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:15:02.763Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b3d61dd87747",
@@ -124206,7 +124574,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:15:02.759Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6e389cd6bd31",
@@ -126413,12 +126782,12 @@
     },
     {
       "id": "sta-10892fbe922a",
-      "slug": "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
+      "slug": "tecnico-a-di-automazione-per-la-tecnica-di-comando-e-azionamento-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden",
-        "it": "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
-        "en": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden",
-        "fr": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
+        "it": "tecnico-a-di-automazione-per-la-tecnica-di-comando-e-azionamento-sta-personal-ag-weinfelden",
+        "en": "automation-technician-for-control-and-drive-technology-sta-personal-ag-weinfelden",
+        "fr": "automaticien-ne-en-technique-de-commande-et-d-entrainement-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -126464,14 +126833,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
+          "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden"
         ],
         "de": [
           "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+        "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
+        "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
+        "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -134143,7 +134521,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.730Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b89c8e85ecf4",
@@ -134233,7 +134612,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.730Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f8d9964483c0",
@@ -134319,7 +134699,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.730Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b24e56d0b830",
@@ -134785,7 +135166,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:15:02.729Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-93b62e108985",
@@ -134879,10 +135261,10 @@
     },
     {
       "id": "sta-fece84576336",
-      "slug": "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen",
-        "it": "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen",
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
         "en": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
         "fr": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
       },
@@ -134930,14 +135312,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
+          "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+        "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
+        "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -135048,7 +135432,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.728Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5e0e447dc750",
@@ -135224,7 +135609,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:15:02.728Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-85d8f20e0c3c",
@@ -135314,7 +135700,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:15:02.728Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d6311bf9800",
@@ -135404,7 +135791,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:15:02.727Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-35c870805b23",
@@ -135852,7 +136240,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:15:02.726Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z"
+      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-81a88d49d937",
@@ -135942,7 +136331,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:02.726Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-cdf65e8634b6",
@@ -136394,7 +136784,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:15:02.725Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-73bfdfa3dbeb",
@@ -136484,7 +136875,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:15:02.725Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a36b4a91995c",
@@ -136840,7 +137232,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:15:02.724Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-61333a41569f",
@@ -137572,7 +137965,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.722Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-960a420a5b66",
@@ -137748,7 +138142,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:15:02.721Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-19d13b62c830",
@@ -137842,12 +138237,12 @@
     },
     {
       "id": "sta-70e0784da0f8",
-      "slug": "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-per-il-montaggio-e-la-lavorazione-dei-metalli-sta-personal-ag-bulach",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach",
-        "it": "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
-        "en": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach",
-        "fr": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-il-montaggio-e-la-lavorazione-dei-metalli-sta-personal-ag-bulach",
+        "en": "plant-and-equipment-fabricator-for-assembly-and-metalworking-sta-personal-ag-bulach",
+        "fr": "constructeur-d-installations-et-d-appareils-constructrice-d-installations-et-d-appareils-pour-le-montage-et-le-travail"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -137893,14 +138288,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
+          "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
+        "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
+        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -138378,7 +138782,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:15:02.719Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-43c8900dcc52",
@@ -138554,7 +138959,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:15:02.719Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ae4f9dd13ab8",
@@ -138734,7 +139140,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:15:02.704Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d65c7dccb834",
@@ -138828,7 +139235,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:15:02.690Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-29f86c7c2318",
@@ -139167,7 +139575,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:15:02.689Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z"
+      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89ac1ff651cb",
@@ -139350,7 +139759,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:02.688Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bbe91eaf6bca",
@@ -139440,7 +139850,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:15:02.688Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-567e2e2faa90",
@@ -139522,7 +139933,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:15:02.688Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-54fbc656cac7",
@@ -139612,7 +140024,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.688Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ebf0be53da69",
@@ -140058,7 +140471,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:15:02.687Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a42738c947c0",
@@ -140500,7 +140914,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:02.685Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z"
+      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b8a4e2f9d17d",
@@ -140680,7 +141095,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T22:15:02.685Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a7aea1dc4c8a",
@@ -140770,7 +141186,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:15:02.685Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-878e690cbce3",
@@ -141033,7 +141450,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:15:02.684Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ad5ef71c6c96",
@@ -141123,7 +141541,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:15:02.684Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5a1a1f9a04fe",
@@ -141299,7 +141718,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:02.683Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-016b740adcee",
@@ -141751,7 +142171,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:15:02.680Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-87919d13879f",
@@ -142103,7 +142524,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:02.679Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9fdcde37f419",
@@ -142189,7 +142611,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:15:02.679Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-be0575abca79",
@@ -142279,12 +142702,12 @@
     },
     {
       "id": "sta-3e8c5eebfc86",
-      "slug": "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
+      "slug": "carpentiere-a-metallico-a-per-lavori-di-manutenzione-e-revisione-sta-personal-ag-lenzburg",
       "slugByLocale": {
         "de": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "it": "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "en": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "fr": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
+        "it": "carpentiere-a-metallico-a-per-lavori-di-manutenzione-e-revisione-sta-personal-ag-lenzburg",
+        "en": "metalworker-for-maintenance-and-overhaul-work-sta-personal-ag-lenzburg",
+        "fr": "constructeur-metallique-constructrice-metallique-pour-travaux-d-entretien-et-de-revision-sta-personal-ag-lenzburg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142330,14 +142753,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch",
+          "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg"
         ],
         "de": [
           "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
+        ],
+        "fr": [
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch",
+        "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
+        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -143062,10 +143494,10 @@
     },
     {
       "id": "sta-51dacc2761f6",
-      "slug": "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern",
+      "slug": "tecnico-a-di-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
-        "it": "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern",
+        "it": "tecnico-a-di-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-luzern",
         "en": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
         "fr": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
       },
@@ -143113,11 +143545,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
+          "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+        "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
+        "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -143142,12 +143576,12 @@
     },
     {
       "id": "sta-d9e6b102695c",
-      "slug": "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern",
+      "slug": "montatore-trice-di-automazione-per-quadri-elettrici-e-modifiche-sta-personal-ag-luzern",
       "slugByLocale": {
         "de": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
-        "it": "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern",
-        "en": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
-        "fr": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        "it": "montatore-trice-di-automazione-per-quadri-elettrici-e-modifiche-sta-personal-ag-luzern",
+        "en": "automation-assembler-for-switchgear-and-modifications-sta-personal-ag-luzern",
+        "fr": "monteur-automaticien-monteuse-automaticienne-pour-tableaux-electriques-et-transformations-sta-personal-ag-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -143193,11 +143627,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
+          "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        ],
+        "fr": [
           "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
+        "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -143914,7 +144356,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:15:02.673Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1b75c0ceeb67",
@@ -144170,7 +144613,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.673Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-089fc7b1a21e",
@@ -144527,14 +144971,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:15:02.672Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z"
+      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0b814f374b9e",
-      "slug": "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen",
+      "slug": "giardiniere-a-operaio-a-ausiliario-a-per-la-manutenzione-dei-giardini-sta-personal-ag-egerkingen",
       "slugByLocale": {
         "de": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-sta-personal-ag-egerkingen",
-        "it": "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen",
+        "it": "giardiniere-a-operaio-a-ausiliario-a-per-la-manutenzione-dei-giardini-sta-personal-ag-egerkingen",
         "en": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
         "fr": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
       },
@@ -144582,14 +145027,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
+          "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen"
         ],
         "de": [
           "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+        "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
+        "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -144610,7 +145057,8 @@
       "validThrough": "2027-03-08T22:15:02.671Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T22:15:02.671Z",
-      "translationHoldSince": "2026-12-08T22:15:41.556Z"
+      "translationHoldSince": "2026-12-08T22:15:41.556Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-019513230c5d",
@@ -147711,7 +148159,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:15:02.665Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-fe95d2d159f9",
@@ -147886,7 +148335,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:15:02.665Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z"
+      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1798e87220f1",
@@ -148772,7 +149222,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.663Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-751fa0264cb4",
@@ -149390,7 +149841,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:15:02.661Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-df18c1bb2fc2",
@@ -149584,7 +150036,7 @@
       "companyDomain": "sta.jobs",
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
-        "it": "Imbianchino/a per un impiego nella splendida Sörenberg",
+        "it": "Maler/in per Einsatz im schönen Sörenberg",
         "en": "Painter for work in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
         "fr": "Peintre pour une mission dans le magnifique Sörenberg"
@@ -150008,7 +150460,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.659Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4175f7f135d1",
@@ -150185,7 +150638,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:15:02.659Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3ad7be164791",
@@ -150274,7 +150728,8 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:15:02.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-80edace0603b",
@@ -150719,7 +151174,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:02.657Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b3180ba5492b",
@@ -151065,7 +151521,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:15:02.656Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1e7f60ad9155",
@@ -151239,7 +151696,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:15:02.656Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b177de692c78",
@@ -151423,7 +151881,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:15:02.655Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9b52a10e2efc",
@@ -151783,7 +152242,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:15:02.655Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-eeea38ca8186",
@@ -152484,7 +152944,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:15:02.653Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7d0449c8ac80",
@@ -152660,7 +153121,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:15:02.653Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-42b6d35bb162",
@@ -153192,7 +153654,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.651Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-58faef44ed48",
@@ -154605,7 +155068,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.648Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4757425d738a",
@@ -154781,7 +155245,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:15:02.648Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d23692c3ab1",
@@ -155577,7 +156042,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:15:02.646Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z"
+      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bd9b951f2e35",
@@ -155671,12 +156137,12 @@
     },
     {
       "id": "sta-208039d243ed",
-      "slug": "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
+      "slug": "cercasi-addetto-a-alla-logistica-con-esperienza-per-try-hire-sta-personal-ag-zofingen",
       "slugByLocale": {
         "de": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen",
-        "it": "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
-        "en": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen",
-        "fr": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
+        "it": "cercasi-addetto-a-alla-logistica-con-esperienza-per-try-hire-sta-personal-ag-zofingen",
+        "en": "logistician-with-experience-wanted-for-try-hire-sta-personal-ag-zofingen",
+        "fr": "logisticien-ne-experimente-e-recherche-e-pour-try-hire-sta-personal-ag-zofingen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -155722,14 +156188,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+          "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
+          "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen"
         ],
         "de": [
           "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+        "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
+        "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
+        "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -156706,7 +157181,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:15:02.643Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5746ce1577ee",
@@ -158360,7 +158836,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:15:02.637Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-76ef0fa72a53",
@@ -158540,7 +159017,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:15:02.635Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z"
+      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4ab0d2054ef5",
@@ -158902,7 +159380,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
+      "crawlerMissAt": "2026-12-08T22:15:03.132Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-fdeebc29b562",
@@ -160254,7 +160733,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-10T15:19:23.627Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
+      "crawlerMissAt": "2026-12-08T22:15:03.132Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-43af9838eaf3",
@@ -161417,107 +161897,6 @@
       "crawlerMissAt": "2026-12-08T22:15:03.132Z"
     },
     {
-      "id": "sta-c2147af5a30e",
-      "slug": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-        "en": "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau",
-        "de": "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
-        "fr": "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
-      },
-      "company": "STA Personal AG",
-      "companyKey": "sta",
-      "companyDomain": "sta.jobs",
-      "title": "Elektroinstallateur/in für Neu- und Umbauten",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a/in per Neu- e Umbauten",
-        "en": "Electrical installer for new constructions and conversions",
-        "de": "Elektroinstallateur/in für Neu- und Umbauten",
-        "fr": "Installateur-électricien-ne pour les nouvelles constructions et les transformations"
-      },
-      "description": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-      "descriptionByLocale": {
-        "it": "Con il nostro cliente, è possibile effettuare una vasta gamma di lavori elettrici in modo indipendente e utilizzare il vostro know-how tecnico. L'azienda offre attrezzature di lavoro moderne e un ambiente piacevole con opportunità di sviluppo. Per il nostro cliente stiamo cercando un\nAttività\n- Esecuzione di impianti elettrici per edifici nuovi e rinnovati\n- Installare e commissionare sistemi forti e a bassa corrente\n- Localizzare le interruzioni e riprendere i lavori di riparazione e manutenzione\n- Organizzare il lavoro in modo indipendente e documentarlo\nRequisiti\n- Installatore elettrico/addestramentoEFZ completato\n- Buona conoscenza tecnica e comprensione\n- Metodo di lavoro indipendente, affidabile e di qualità\n- Lavoro di squadra e contatto con i clienti amichevole\nOfferta\n- Progetti elettrici variabili e versatili\n- Apparecchiature di lavoro moderne e infrastrutture contemporanee\n- Prospettive a lungo termine con ulteriori opportunità di istruzione",
-        "en": "With our client, you can carry out a wide range of electrical work independently and use your technical know-how. The company offers modern work equipment and a pleasant environment with development opportunities. For our client we are looking for a\nActivities\n- Execution of electrical installations for new and renovated buildings\n- Install and commission strong and low-current systems\n- Localize disruptions and take over repair and maintenance work\n- Organize work independently and document it cleanly\nRequirements\n- Electrical installer/EFZ training completed\n- Good technical knowledge and understanding\n- Independent, reliable and quality-conscious working method\n- Teamwork and friendly customer contact\nOffer\n- Varied and versatile electrical projects\n- Modern work equipment and contemporary infrastructure\n- Long-term perspective with further education opportunities",
-        "de": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-        "fr": "Avec notre client, vous pouvez effectuer un large éventail de travaux électriques indépendamment et utiliser votre savoir-faire technique. L'entreprise offre des équipements de travail modernes et un environnement agréable avec des possibilités de développement. Pour notre client, nous cherchons\nActivités\n- Exécution d'installations électriques pour bâtiments neufs et rénovés\n- Installer et commander des systèmes forts et à faible courant\n- Localiser les perturbations et reprendre les travaux de réparation et d'entretien\n- Organiser le travail de façon indépendante et le documenter clairement\nExigences\n- Formation d'installateur électrique/EFZ terminée\n- Bonnes connaissances et compréhension techniques\n- Méthode de travail indépendante, fiable et soucieuse de la qualité\n- Travail d'équipe et contact client amical\nOffre\n- Projets électriques variés et polyvalents\n- Équipement de travail moderne et infrastructure contemporaine\n- Perspectives à long terme et possibilités d'éducation"
-      },
-      "location": "Baden, Aargau",
-      "canton": "AG",
-      "url": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "source": "STA Personal AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:11:46.949Z",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20T00:00:00+02:00",
-      "postedDate": "2026-10-20T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-        "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-        "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-        "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
-        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-        ],
-        "en": [
-          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden"
-        ],
-        "de": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden"
-        ],
-        "fr": [
-          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden"
-        ]
-      },
-      "firstSeenAt": "2026-10-20T21:56:08.194Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5400",
-      "streetAddress": "Baden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T22:11:46.949Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
-    },
-    {
       "id": "sta-c2e055886c4d",
       "slug": "montatore-trice-di-automazione-con-esperienza-nel-cablaggio-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
@@ -162050,7 +162429,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
+      "crawlerMissAt": "2026-12-08T22:15:03.132Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-03bfcd5b3ffa",

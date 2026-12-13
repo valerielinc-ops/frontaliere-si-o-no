@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bachtelen",
-  "assembledAt": "2026-12-08T21:59:42.459Z",
+  "assembledAt": "2026-12-13T19:52:09.092Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen-1ae8c8ced1",
         "en": "social-pedagogue-fh-hf-80-stiftung-bachtelen-grenchen",
-        "de": "sozialpadagog-in-fh-hf-80-bachtelen-grenchen",
+        "de": "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen",
         "fr": "educateur-trice-social-e-hes-es-80-stiftung-bachtelen-grenchen"
       },
       "company": "Stiftung Bachtelen",
@@ -56,8 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sozialpadagog-in-fh-hf-80-bachtelen-grenchen",
-        "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen",
-        "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen"
+        "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -65,7 +64,7 @@
           "educatore-trice-sociale-sup-sss-80-stiftung-bachtelen-grenchen"
         ],
         "de": [
-          "sozialpadagog-in-fh-hf-80-stiftung-bachtelen-grenchen"
+          "sozialpadagog-in-fh-hf-80-bachtelen-grenchen"
         ]
       },
       "firstSeenAt": "2026-09-21T16:15:14.629Z",
@@ -183,7 +182,7 @@
       "slugByLocale": {
         "it": "educatore-trice-sociale-sup-sss-70-80-stiftung-bachtelen-hagendorf",
         "en": "social-educator-fh-hf-70-80-stiftung-bachtelen-hagendorf",
-        "de": "sozialpadagog-in-fh-hf-70-80-bachtelen-hagendorf",
+        "de": "sozialpadagog-in-fh-hf-70-80-stiftung-bachtelen-hagendorf",
         "fr": "educateur-trice-social-e-hes-es-70-80-stiftung-bachtelen-hagendorf"
       },
       "company": "Stiftung Bachtelen",
@@ -229,8 +228,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sozialpadagog-in-fh-hf-70-80-bachtelen-hagendorf",
-        "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen",
-        "sozialpadagog-in-fh-hf-70-80-stiftung-bachtelen-hagendorf"
+        "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -239,7 +237,7 @@
         ],
         "de": [
           "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen",
-          "sozialpadagog-in-fh-hf-70-80-stiftung-bachtelen-hagendorf"
+          "sozialpadagog-in-fh-hf-70-80-bachtelen-hagendorf"
         ]
       },
       "firstSeenAt": "2026-05-26T22:06:40.650Z",
@@ -259,7 +257,8 @@
       "streetAddress": "Hägendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:59:37.567Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-80970a31d42e",
@@ -353,7 +352,8 @@
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:59:37.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-ccc1394f236d",
@@ -938,7 +938,8 @@
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:59:37.548Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-abc435bde353",

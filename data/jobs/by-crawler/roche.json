@@ -1,16 +1,16 @@
 {
   "crawlerKey": "roche",
-  "assembledAt": "2026-12-08T21:17:08.327Z",
+  "assembledAt": "2026-12-13T20:24:31.398Z",
   "runId": "48160638464",
   "jobs": [
     {
       "id": "roche-aa866c147528",
-      "slug": "talent-marketing-partner-18-month-contract-roche-ch",
+      "slug": "talent-marketing-partner-18-mesi-roche-basel",
       "slugByLocale": {
         "en": "talent-marketing-partner-18-month-contract-roche-ch",
-        "it": "talent-marketing-partner-18-month-contract-roche-ch",
-        "de": "talent-marketing-partner-18-month-contract-roche-ch",
-        "fr": "talent-marketing-partner-18-month-contract-roche-ch"
+        "it": "talent-marketing-partner-18-mesi-roche-basel",
+        "de": "talent-marketing-partner-18-monate-vertrag-roche-basel",
+        "fr": "talent-marketing-partner-contrat-de-18-mois-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -72,16 +72,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:33.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:33.911Z"
+      "firstSeenAt": "2026-12-08T21:16:33.911Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "talent-marketing-partner-18-month-contract-roche-ch"
+        ],
+        "de": [
+          "talent-marketing-partner-18-month-contract-roche-ch"
+        ],
+        "fr": [
+          "talent-marketing-partner-18-month-contract-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "talent-marketing-partner-18-month-contract-roche-ch"
+      ]
     },
     {
       "id": "roche-40f989ba80e5",
-      "slug": "senior-project-manager-strategy-operations-legal-compliance-roche-ch",
+      "slug": "responsabile-senior-di-progetto-strategia-e-operazioni-legale-e-conformita-roche-basel",
       "slugByLocale": {
         "en": "senior-project-manager-strategy-operations-legal-compliance-roche-ch",
-        "it": "senior-project-manager-strategy-operations-legal-compliance-roche-ch",
-        "de": "senior-project-manager-strategy-operations-legal-compliance-roche-ch",
-        "fr": "senior-project-manager-strategy-operations-legal-compliance-roche-ch"
+        "it": "responsabile-senior-di-progetto-strategia-e-operazioni-legale-e-conformita-roche-basel",
+        "de": "senior-projektmanager-strategie-operations-legal-compliance-roche-basel",
+        "fr": "gestionnaire-principal-de-projet-strategie-et-operations-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -143,7 +158,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:33.288Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:33.288Z"
+      "firstSeenAt": "2026-12-08T21:16:33.288Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-manager-strategy-operations-legal-compliance-roche-ch"
+        ],
+        "de": [
+          "senior-project-manager-strategy-operations-legal-compliance-roche-ch"
+        ],
+        "fr": [
+          "senior-project-manager-strategy-operations-legal-compliance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-project-manager-strategy-operations-legal-compliance-roche-ch"
+      ]
     },
     {
       "id": "roche-f7d8def5f698",
@@ -151,8 +181,8 @@
       "slugByLocale": {
         "de": "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in",
         "it": "praktikum-per-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-e-it-in-quality-control-kaiseraugst-6-12-monate-roche-kaiseraugst",
-        "en": "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in",
-        "fr": "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in"
+        "en": "internship-for-students-in-pharmacy-chemistry-biology-business-engineering-and-it-in-quality-control-kaiseraugst-6-12",
+        "fr": "stage-pour-etudiant-e-s-en-pharmacie-chimie-biologie-genie-industriel-et-informatique-au-controle-qualite-kaiseraugst-6"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -197,6 +227,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in"
+        ],
+        "en": [
+          "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in"
+        ],
+        "fr": [
           "praktikum-fur-studierende-in-pharmazie-chemie-biologie-wirtschaftsingenieurwesen-und-it-in"
         ]
       },
@@ -301,16 +337,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:32.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-11T23:06:41.917Z"
+      "firstSeenAt": "2026-09-11T23:06:41.917Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-b7ec0c2cc56e",
-      "slug": "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch",
+      "slug": "machine-learning-ai-tirocinante-drug-discovery-basel-6-months-roche-basel",
       "slugByLocale": {
         "en": "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch",
-        "it": "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch",
-        "de": "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch",
-        "fr": "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch"
+        "it": "machine-learning-ai-tirocinante-drug-discovery-basel-6-months-roche-basel",
+        "de": "machine-learning-ai-praktikant-drug-discovery-basel-6-months-roche-basel",
+        "fr": "machine-learning-ai-stagiaire-drug-discovery-basel-6-months-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -372,7 +409,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:31.408Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:31.408Z"
+      "firstSeenAt": "2026-12-08T21:16:31.408Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch"
+        ],
+        "de": [
+          "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch"
+        ],
+        "fr": [
+          "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "machine-learning-ai-intern-drug-discovery-basel-6-months-roche-ch"
+      ]
     },
     {
       "id": "roche-a36030eac7f4",
@@ -534,12 +585,12 @@
     },
     {
       "id": "roche-a9708313de43",
-      "slug": "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche",
+      "slug": "tirocinio-tirocinante-come-responsabile-di-prodotto-internazionale-in-neurologia-12-mesi-a-rotkreuz-roche-rotkreuz",
       "slugByLocale": {
         "en": "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche",
-        "it": "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche",
-        "de": "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche",
-        "fr": "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche"
+        "it": "tirocinio-tirocinante-come-responsabile-di-prodotto-internazionale-in-neurologia-12-mesi-a-rotkreuz-roche-rotkreuz",
+        "de": "praktikum-praktikant-fur-internationales-produktmanagement-im-bereich-neurologie-12-monate-in-rotkreuz-roche-rotkreuz",
+        "fr": "stage-stagiaire-chef-de-produit-international-en-neurologie-12-mois-a-rotkreuz-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -601,16 +652,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:29.539Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:29.539Z"
+      "firstSeenAt": "2026-12-08T21:16:29.539Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche"
+        ],
+        "de": [
+          "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche"
+        ],
+        "fr": [
+          "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche"
+        ]
+      },
+      "previousSlugs": [
+        "internship-international-product-manager-intern-in-neurology-12-months-in-rotkreuz-roche"
+      ]
     },
     {
       "id": "roche-4dffd8db1428",
-      "slug": "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch",
+      "slug": "scienziato-di-laboratorio-pat-tecnologia-analitica-di-processo-posizione-temporanea-di-2-anni-roche-basel",
       "slugByLocale": {
         "en": "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch",
-        "it": "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch",
-        "de": "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch",
-        "fr": "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch"
+        "it": "scienziato-di-laboratorio-pat-tecnologia-analitica-di-processo-posizione-temporanea-di-2-anni-roche-basel",
+        "de": "pat-laborwissenschaftler-prozessanalytische-technologie-befristete-stelle-fur-2-jahre-roche-basel",
+        "fr": "scientifique-de-laboratoire-pat-technologie-analytique-de-processus-emploi-temporaire-de-2-ans-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -672,16 +737,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:28.842Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:28.842Z"
+      "firstSeenAt": "2026-12-08T21:16:28.842Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch"
+        ],
+        "de": [
+          "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch"
+        ],
+        "fr": [
+          "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "pat-lab-scientist-process-analytical-technology-2-year-temporary-position-roche-ch"
+      ]
     },
     {
       "id": "roche-4130510e8002",
-      "slug": "head-depcs-digital-ai-functional-excellence-roche-ch",
+      "slug": "testa-depcs-digital-ai-eccellenza-funzionale-roche-basel",
       "slugByLocale": {
         "en": "head-depcs-digital-ai-functional-excellence-roche-ch",
-        "it": "head-depcs-digital-ai-functional-excellence-roche-ch",
-        "de": "head-depcs-digital-ai-functional-excellence-roche-ch",
-        "fr": "head-depcs-digital-ai-functional-excellence-roche-ch"
+        "it": "testa-depcs-digital-ai-eccellenza-funzionale-roche-basel",
+        "de": "leiterin-depcs-digital-ai-functional-excellence-roche-basel",
+        "fr": "chef-excellence-fonctionnelle-depcs-digital-ai-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -743,16 +822,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:28.209Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:28.209Z"
+      "firstSeenAt": "2026-12-08T21:16:28.209Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-depcs-digital-ai-functional-excellence-roche-ch"
+        ],
+        "de": [
+          "head-depcs-digital-ai-functional-excellence-roche-ch"
+        ],
+        "fr": [
+          "head-depcs-digital-ai-functional-excellence-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-depcs-digital-ai-functional-excellence-roche-ch"
+      ]
     },
     {
       "id": "roche-eb9f2c2f72be",
-      "slug": "product-manager-initiative-lead-quality-roche-ch",
+      "slug": "responsabile-di-prodotto-e-responsabile-dell-iniziativa-qualita-roche-basel",
       "slugByLocale": {
         "en": "product-manager-initiative-lead-quality-roche-ch",
-        "it": "product-manager-initiative-lead-quality-roche-ch",
-        "de": "product-manager-initiative-lead-quality-roche-ch",
-        "fr": "product-manager-initiative-lead-quality-roche-ch"
+        "it": "responsabile-di-prodotto-e-responsabile-dell-iniziativa-qualita-roche-basel",
+        "de": "product-manager-initiative-lead-qualitat-roche-basel",
+        "fr": "product-manager-initiative-lead-qualite-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -814,16 +907,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:27.480Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:27.480Z"
+      "firstSeenAt": "2026-12-08T21:16:27.480Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-initiative-lead-quality-roche-ch"
+        ],
+        "de": [
+          "product-manager-initiative-lead-quality-roche-ch"
+        ],
+        "fr": [
+          "product-manager-initiative-lead-quality-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "product-manager-initiative-lead-quality-roche-ch"
+      ]
     },
     {
       "id": "roche-9067af028e50",
-      "slug": "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch",
+      "slug": "interno-di-simulazione-paziente-ai-6-mesi-a-partire-dal-2027-marzo-a-basilea-roche-basel",
       "slugByLocale": {
         "en": "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch",
-        "it": "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch",
-        "de": "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch",
-        "fr": "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch"
+        "it": "interno-di-simulazione-paziente-ai-6-mesi-a-partire-dal-2027-marzo-a-basilea-roche-basel",
+        "de": "ai-patient-simulation-praktikum-6-monate-ab-marz-2027-in-basel-roche-basel",
+        "fr": "stage-de-simulation-d-ia-patient-6-mois-en-mars-2027-a-bale-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -885,16 +993,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:26.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:26.793Z"
+      "firstSeenAt": "2026-12-08T21:16:26.793Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch"
+        ],
+        "de": [
+          "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch"
+        ],
+        "fr": [
+          "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ai-patient-simulation-internship-6-months-as-of-march-2027-in-basel-roche-ch"
+      ]
     },
     {
       "id": "roche-87c559c6f931",
-      "slug": "business-capability-lead-roche-ch",
+      "slug": "piombo-di-capacita-aziendale-roche-basel",
       "slugByLocale": {
         "en": "business-capability-lead-roche-ch",
-        "it": "business-capability-lead-roche-ch",
-        "de": "business-capability-lead-roche-ch",
-        "fr": "business-capability-lead-roche-ch"
+        "it": "piombo-di-capacita-aziendale-roche-basel",
+        "de": "leitung-fur-geschaftskompetenzen-roche-basel",
+        "fr": "responsable-des-capacites-operationnelles-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -956,16 +1078,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:26.074Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:26.074Z"
+      "firstSeenAt": "2026-12-08T21:16:26.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-capability-lead-roche-ch"
+        ],
+        "de": [
+          "business-capability-lead-roche-ch"
+        ],
+        "fr": [
+          "business-capability-lead-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "business-capability-lead-roche-ch"
+      ]
     },
     {
       "id": "roche-d7f7f8529ef7",
-      "slug": "she-beauftragter-m-w-d-roche-ch",
+      "slug": "rappresentante-she-m-f-d-roche-basel",
       "slugByLocale": {
         "de": "she-beauftragter-m-w-d-roche-ch",
-        "it": "she-beauftragter-m-w-d-roche-ch",
-        "en": "she-beauftragter-m-w-d-roche-ch",
-        "fr": "she-beauftragter-m-w-d-roche-ch"
+        "it": "rappresentante-she-m-f-d-roche-basel",
+        "en": "she-representative-m-f-d-roche-basel",
+        "fr": "she-representant-h-f-d-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1027,16 +1163,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:25.464Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:25.464Z"
+      "firstSeenAt": "2026-12-08T21:16:25.464Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "she-beauftragter-m-w-d-roche-ch"
+        ],
+        "en": [
+          "she-beauftragter-m-w-d-roche-ch"
+        ],
+        "fr": [
+          "she-beauftragter-m-w-d-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "she-beauftragter-m-w-d-roche-ch"
+      ]
     },
     {
       "id": "roche-4b53081e9ec1",
-      "slug": "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch",
+      "slug": "responsabile-dell-unita-centro-di-eccellenza-per-la-convalida-della-pulizia-e-l-analisi-delle-tracce-roche-kaiseraugst",
       "slugByLocale": {
         "de": "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch",
-        "it": "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch",
+        "it": "responsabile-dell-unita-centro-di-eccellenza-per-la-convalida-della-pulizia-e-l-analisi-delle-tracce-roche-kaiseraugst",
         "en": "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch",
-        "fr": "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch"
+        "fr": "unite-responsable-centre-d-excellence-en-nettoyage-validation-trace-analytics-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1099,16 +1249,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:24.854Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:24.854Z"
+      "firstSeenAt": "2026-12-08T21:16:24.854Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch"
+        ],
+        "fr": [
+          "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "unit-lead-center-of-excellence-cleaning-validation-trace-analytics-roche-ch"
+      ]
     },
     {
       "id": "roche-548bc1d21450",
-      "slug": "head-of-r-d-quality-compliance-roche-ch",
+      "slug": "responsabile-r-d-quality-compliance-roche-kaiseraugst",
       "slugByLocale": {
         "en": "head-of-r-d-quality-compliance-roche-ch",
-        "it": "head-of-r-d-quality-compliance-roche-ch",
-        "de": "head-of-r-d-quality-compliance-roche-ch",
-        "fr": "head-of-r-d-quality-compliance-roche-ch"
+        "it": "responsabile-r-d-quality-compliance-roche-kaiseraugst",
+        "de": "leiter-r-d-qualitat-compliance-roche-kaiseraugst",
+        "fr": "responsable-r-d-qualite-compliance-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1170,16 +1331,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:24.248Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:24.248Z"
+      "firstSeenAt": "2026-12-08T21:16:24.248Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-r-d-quality-compliance-roche-ch"
+        ],
+        "de": [
+          "head-of-r-d-quality-compliance-roche-ch"
+        ],
+        "fr": [
+          "head-of-r-d-quality-compliance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-r-d-quality-compliance-roche-ch"
+      ]
     },
     {
       "id": "roche-03ec9e8a1e6e",
-      "slug": "head-of-process-data-reporting-analytics-governance-roche-ch",
+      "slug": "responsabile-process-data-reporting-analytics-governance-roche-basel",
       "slugByLocale": {
         "en": "head-of-process-data-reporting-analytics-governance-roche-ch",
-        "it": "head-of-process-data-reporting-analytics-governance-roche-ch",
-        "de": "head-of-process-data-reporting-analytics-governance-roche-ch",
-        "fr": "head-of-process-data-reporting-analytics-governance-roche-ch"
+        "it": "responsabile-process-data-reporting-analytics-governance-roche-basel",
+        "de": "leiter-process-data-reporting-analytics-governance-roche-basel",
+        "fr": "responsable-process-data-reporting-analytics-governance-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1241,16 +1416,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:23.644Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:23.644Z"
+      "firstSeenAt": "2026-12-08T21:16:23.644Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-process-data-reporting-analytics-governance-roche-ch"
+        ],
+        "de": [
+          "head-of-process-data-reporting-analytics-governance-roche-ch"
+        ],
+        "fr": [
+          "head-of-process-data-reporting-analytics-governance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-process-data-reporting-analytics-governance-roche-ch"
+      ]
     },
     {
       "id": "roche-6c25a2b1e331",
-      "slug": "head-of-digital-portfolio-value-management-group-finance-roche-ch",
+      "slug": "responsabile-digital-portfolio-value-management-group-finanza-roche-basel",
       "slugByLocale": {
         "en": "head-of-digital-portfolio-value-management-group-finance-roche-ch",
-        "it": "head-of-digital-portfolio-value-management-group-finance-roche-ch",
-        "de": "head-of-digital-portfolio-value-management-group-finance-roche-ch",
-        "fr": "head-of-digital-portfolio-value-management-group-finance-roche-ch"
+        "it": "responsabile-digital-portfolio-value-management-group-finanza-roche-basel",
+        "de": "leiter-digital-portfolio-value-management-group-finanzen-roche-basel",
+        "fr": "responsable-digital-portfolio-value-management-group-finance-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1312,16 +1501,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:22.991Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:22.991Z"
+      "firstSeenAt": "2026-12-08T21:16:22.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-digital-portfolio-value-management-group-finance-roche-ch"
+        ],
+        "de": [
+          "head-of-digital-portfolio-value-management-group-finance-roche-ch"
+        ],
+        "fr": [
+          "head-of-digital-portfolio-value-management-group-finance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-digital-portfolio-value-management-group-finance-roche-ch"
+      ]
     },
     {
       "id": "roche-4186c0137558",
-      "slug": "head-of-techops-gmp-compliance-roche-ch",
+      "slug": "responsabile-techops-gmp-compliance-roche-kaiseraugst",
       "slugByLocale": {
         "en": "head-of-techops-gmp-compliance-roche-ch",
-        "it": "head-of-techops-gmp-compliance-roche-ch",
-        "de": "head-of-techops-gmp-compliance-roche-ch",
-        "fr": "head-of-techops-gmp-compliance-roche-ch"
+        "it": "responsabile-techops-gmp-compliance-roche-kaiseraugst",
+        "de": "leiter-techops-gmp-compliance-roche-kaiseraugst",
+        "fr": "responsable-techops-gmp-compliance-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1383,16 +1586,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:22.269Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:22.269Z"
+      "firstSeenAt": "2026-12-08T21:16:22.269Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-techops-gmp-compliance-roche-ch"
+        ],
+        "de": [
+          "head-of-techops-gmp-compliance-roche-ch"
+        ],
+        "fr": [
+          "head-of-techops-gmp-compliance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-techops-gmp-compliance-roche-ch"
+      ]
     },
     {
       "id": "roche-88757396046c",
-      "slug": "head-of-digital-change-management-communications-group-finance-roche-ch",
+      "slug": "responsabile-digital-change-management-communications-group-finanza-roche-basel",
       "slugByLocale": {
         "en": "head-of-digital-change-management-communications-group-finance-roche-ch",
-        "it": "head-of-digital-change-management-communications-group-finance-roche-ch",
-        "de": "head-of-digital-change-management-communications-group-finance-roche-ch",
-        "fr": "head-of-digital-change-management-communications-group-finance-roche-ch"
+        "it": "responsabile-digital-change-management-communications-group-finanza-roche-basel",
+        "de": "leiter-digital-change-management-communications-group-finanzen-roche-basel",
+        "fr": "responsable-de-la-conduite-du-changement-numerique-et-de-la-communication-finance-groupe-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1454,7 +1671,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:21.653Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:21.653Z"
+      "firstSeenAt": "2026-12-08T21:16:21.653Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-digital-change-management-communications-group-finance-roche-ch"
+        ],
+        "de": [
+          "head-of-digital-change-management-communications-group-finance-roche-ch"
+        ],
+        "fr": [
+          "head-of-digital-change-management-communications-group-finance-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-digital-change-management-communications-group-finance-roche-ch"
+      ]
     },
     {
       "id": "roche-9304c54402b4",
@@ -1462,8 +1693,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch",
         "it": "collaboratore-trice-warehouse-operational-services-basel-unbefristet-roche-basel",
-        "en": "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch",
-        "fr": "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch"
+        "en": "associate-warehouse-operational-services-basel-unbefristet-roche-basel",
+        "fr": "collaborateur-trice-warehouse-operational-services-basel-unbefristet-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1509,6 +1740,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-warehouse-operational-services-basel-unbefristet-roche-ch"
         ]
       },
       "previousSlugs": [
@@ -1533,16 +1770,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:21.008Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:21.008Z"
+      "firstSeenAt": "2026-12-08T21:16:21.008Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-abd08c6485e6",
-      "slug": "lead-lab-manager-infrastructure-operations-ihb-roche-ch",
+      "slug": "responsabile-capo-del-laboratorio-infrastruttura-e-operazioni-ihb-roche-basel",
       "slugByLocale": {
         "en": "lead-lab-manager-infrastructure-operations-ihb-roche-ch",
-        "it": "lead-lab-manager-infrastructure-operations-ihb-roche-ch",
-        "de": "lead-lab-manager-infrastructure-operations-ihb-roche-ch",
-        "fr": "lead-lab-manager-infrastructure-operations-ihb-roche-ch"
+        "it": "responsabile-capo-del-laboratorio-infrastruttura-e-operazioni-ihb-roche-basel",
+        "de": "lead-lab-manager-infrastruktur-betrieb-ihb-roche-basel",
+        "fr": "gestionnaire-de-laboratoire-principal-infrastructure-et-operations-ihb-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1604,16 +1842,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:20.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:20.403Z"
+      "firstSeenAt": "2026-12-08T21:16:20.403Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-lab-manager-infrastructure-operations-ihb-roche-ch"
+        ],
+        "de": [
+          "lead-lab-manager-infrastructure-operations-ihb-roche-ch"
+        ],
+        "fr": [
+          "lead-lab-manager-infrastructure-operations-ihb-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "lead-lab-manager-infrastructure-operations-ihb-roche-ch"
+      ]
     },
     {
       "id": "roche-85147ed9a4ba",
-      "slug": "ikam-bids-and-proposal-manager-roche-ch",
+      "slug": "ikam-bids-e-responsabile-proposte-roche-rotkreuz",
       "slugByLocale": {
         "en": "ikam-bids-and-proposal-manager-roche-ch",
-        "it": "ikam-bids-and-proposal-manager-roche-ch",
-        "de": "ikam-bids-and-proposal-manager-roche-ch",
-        "fr": "ikam-bids-and-proposal-manager-roche-ch"
+        "it": "ikam-bids-e-responsabile-proposte-roche-rotkreuz",
+        "de": "ikam-manager-fur-ausschreibungen-und-angebote-roche-rotkreuz",
+        "fr": "gestionnaire-des-soumissions-et-des-propositions-de-l-ikam-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1675,7 +1928,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:19.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:19.795Z"
+      "firstSeenAt": "2026-12-08T21:16:19.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ikam-bids-and-proposal-manager-roche-ch"
+        ],
+        "de": [
+          "ikam-bids-and-proposal-manager-roche-ch"
+        ],
+        "fr": [
+          "ikam-bids-and-proposal-manager-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ikam-bids-and-proposal-manager-roche-ch"
+      ]
     },
     {
       "id": "roche-b19332d2d481",
@@ -1837,12 +2104,12 @@
     },
     {
       "id": "roche-56eeb2083f8c",
-      "slug": "intern-workforce-optimization-roche-ch",
+      "slug": "tirocinante-workforce-optimization-roche-basel",
       "slugByLocale": {
         "en": "intern-workforce-optimization-roche-ch",
-        "it": "intern-workforce-optimization-roche-ch",
-        "de": "intern-workforce-optimization-roche-ch",
-        "fr": "intern-workforce-optimization-roche-ch"
+        "it": "tirocinante-workforce-optimization-roche-basel",
+        "de": "praktikant-workforce-optimization-roche-basel",
+        "fr": "stagiaire-workforce-optimization-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1904,16 +2171,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:17.878Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:17.878Z"
+      "firstSeenAt": "2026-12-08T21:16:17.878Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-workforce-optimization-roche-ch"
+        ],
+        "de": [
+          "intern-workforce-optimization-roche-ch"
+        ],
+        "fr": [
+          "intern-workforce-optimization-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-workforce-optimization-roche-ch"
+      ]
     },
     {
       "id": "roche-b48a5ef1e0d2",
-      "slug": "msat-senior-process-expert-usp-roche-ch",
+      "slug": "esperto-senior-di-processo-msat-usp-roche-basel",
       "slugByLocale": {
         "en": "msat-senior-process-expert-usp-roche-ch",
-        "it": "msat-senior-process-expert-usp-roche-ch",
-        "de": "msat-senior-process-expert-usp-roche-ch",
-        "fr": "msat-senior-process-expert-usp-roche-ch"
+        "it": "esperto-senior-di-processo-msat-usp-roche-basel",
+        "de": "msat-leitender-prozessexperte-usp-roche-basel",
+        "fr": "expert-principal-du-processus-msat-usp-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -1974,16 +2255,30 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:17.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "msat-senior-process-expert-usp-roche-ch"
+        ],
+        "de": [
+          "msat-senior-process-expert-usp-roche-ch"
+        ],
+        "fr": [
+          "msat-senior-process-expert-usp-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "msat-senior-process-expert-usp-roche-ch"
+      ]
     },
     {
       "id": "roche-64dc8ae9f10c",
-      "slug": "senior-counsel-patent-litigation-global-legal-pharma-roche-ch",
+      "slug": "consulente-legale-senior-contenzioso-brevettuale-ufficio-legale-globale-pharma-roche-basel",
       "slugByLocale": {
         "en": "senior-counsel-patent-litigation-global-legal-pharma-roche-ch",
         "fr": "conseiller-principal-litige-en-matiere-de-brevets-global-legal-pharma-roche-basel",
-        "it": "senior-counsel-patent-litigation-global-legal-pharma-roche-ch",
-        "de": "senior-counsel-patent-litigation-global-legal-pharma-roche-ch"
+        "it": "consulente-legale-senior-contenzioso-brevettuale-ufficio-legale-globale-pharma-roche-basel",
+        "de": "leitender-rechtsberater-patentstreitigkeiten-global-legal-pharma-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2045,7 +2340,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:16.634Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:16.634Z"
+      "firstSeenAt": "2026-12-08T21:16:16.634Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-counsel-patent-litigation-global-legal-pharma-roche-ch"
+        ],
+        "de": [
+          "senior-counsel-patent-litigation-global-legal-pharma-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-counsel-patent-litigation-global-legal-pharma-roche-ch"
+      ]
     },
     {
       "id": "roche-a5c74790651b",
@@ -2128,12 +2434,12 @@
     },
     {
       "id": "roche-a2638b75ae1e",
-      "slug": "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch",
+      "slug": "stage-in-marketing-e-comunicazione-interna-in-rotkreuz-per-9-12-mesi-roche-rotkreuz",
       "slugByLocale": {
         "en": "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch",
-        "it": "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch",
-        "de": "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch",
-        "fr": "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch"
+        "it": "stage-in-marketing-e-comunicazione-interna-in-rotkreuz-per-9-12-mesi-roche-rotkreuz",
+        "de": "praktikum-in-internal-marketing-communication-in-rotkreuz-fur-9-12-monate-roche-rotkreuz",
+        "fr": "stage-en-marketing-interne-et-communication-a-rotkreuz-pendant-9-12-mois-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2195,16 +2501,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:15.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:15.358Z"
+      "firstSeenAt": "2026-12-08T21:16:15.358Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch"
+        ],
+        "de": [
+          "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch"
+        ],
+        "fr": [
+          "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "internship-in-internal-marketing-communication-in-rotkreuz-for-9-12-months-roche-ch"
+      ]
     },
     {
       "id": "roche-22b9e450e704",
-      "slug": "biorepository-intern-rotkreuz-6-12-months-roche-ch",
+      "slug": "biorepository-tirocinante-rotkreuz-6-12-months-roche-rotkreuz",
       "slugByLocale": {
         "en": "biorepository-intern-rotkreuz-6-12-months-roche-ch",
-        "it": "biorepository-intern-rotkreuz-6-12-months-roche-ch",
-        "de": "biorepository-intern-rotkreuz-6-12-months-roche-ch",
-        "fr": "biorepository-intern-rotkreuz-6-12-months-roche-ch"
+        "it": "biorepository-tirocinante-rotkreuz-6-12-months-roche-rotkreuz",
+        "de": "biorepository-praktikant-rotkreuz-6-12-months-roche-rotkreuz",
+        "fr": "biorepository-stagiaire-rotkreuz-6-12-months-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2266,7 +2587,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:14.757Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:14.757Z"
+      "firstSeenAt": "2026-12-08T21:16:14.757Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "biorepository-intern-rotkreuz-6-12-months-roche-ch"
+        ],
+        "de": [
+          "biorepository-intern-rotkreuz-6-12-months-roche-ch"
+        ],
+        "fr": [
+          "biorepository-intern-rotkreuz-6-12-months-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "biorepository-intern-rotkreuz-6-12-months-roche-ch"
+      ]
     },
     {
       "id": "roche-0f5b9817e800",
@@ -2349,16 +2684,17 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:16:14.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-688856399f52",
-      "slug": "head-of-s-op-business-operations-roche-ch",
+      "slug": "responsabile-s-op-business-operations-roche-basel",
       "slugByLocale": {
         "en": "head-of-s-op-business-operations-roche-ch",
-        "it": "head-of-s-op-business-operations-roche-ch",
-        "de": "head-of-s-op-business-operations-roche-ch",
-        "fr": "head-of-s-op-business-operations-roche-ch"
+        "it": "responsabile-s-op-business-operations-roche-basel",
+        "de": "leiter-s-op-business-operations-roche-basel",
+        "fr": "responsable-s-op-business-operations-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2420,7 +2756,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:13.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:13.345Z"
+      "firstSeenAt": "2026-12-08T21:16:13.345Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-s-op-business-operations-roche-ch"
+        ],
+        "de": [
+          "head-of-s-op-business-operations-roche-ch"
+        ],
+        "fr": [
+          "head-of-s-op-business-operations-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-s-op-business-operations-roche-ch"
+      ]
     },
     {
       "id": "roche-cbd1e6ab0e0d",
@@ -2497,16 +2847,17 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:16:12.715Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-4b66c2318ce7",
-      "slug": "strategy-and-portfolio-leader-early-development-roche-ch",
+      "slug": "strategia-e-portfolio-leader-sviluppo-precoce-roche-basel",
       "slugByLocale": {
         "en": "strategy-and-portfolio-leader-early-development-roche-ch",
-        "it": "strategy-and-portfolio-leader-early-development-roche-ch",
-        "de": "strategy-and-portfolio-leader-early-development-roche-ch",
-        "fr": "strategy-and-portfolio-leader-early-development-roche-ch"
+        "it": "strategia-e-portfolio-leader-sviluppo-precoce-roche-basel",
+        "de": "strategie-und-portfolio-leader-fruhe-entwicklung-roche-basel",
+        "fr": "strategie-et-chef-de-portefeuille-developpement-precoce-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2568,16 +2919,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:12.075Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:12.075Z"
+      "firstSeenAt": "2026-12-08T21:16:12.075Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategy-and-portfolio-leader-early-development-roche-ch"
+        ],
+        "de": [
+          "strategy-and-portfolio-leader-early-development-roche-ch"
+        ],
+        "fr": [
+          "strategy-and-portfolio-leader-early-development-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "strategy-and-portfolio-leader-early-development-roche-ch"
+      ]
     },
     {
       "id": "roche-197647550222",
-      "slug": "computational-researcher-roche-ch",
+      "slug": "ricerca-computazionale-roche-basel",
       "slugByLocale": {
         "en": "computational-researcher-roche-ch",
-        "it": "computational-researcher-roche-ch",
-        "de": "computational-researcher-roche-ch",
-        "fr": "computational-researcher-roche-ch"
+        "it": "ricerca-computazionale-roche-basel",
+        "de": "computerforscher-roche-basel",
+        "fr": "chercheur-computationnel-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2639,16 +3004,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:11.476Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:11.476Z"
+      "firstSeenAt": "2026-12-08T21:16:11.476Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "computational-researcher-roche-ch"
+        ],
+        "de": [
+          "computational-researcher-roche-ch"
+        ],
+        "fr": [
+          "computational-researcher-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "computational-researcher-roche-ch"
+      ]
     },
     {
       "id": "roche-bb4696326796",
-      "slug": "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch",
+      "slug": "responsabile-operativo-del-team-hard-services-kaiseraugst-a-tempo-indeterminato-roche-kaiseraugst",
       "slugByLocale": {
         "de": "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch",
-        "it": "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch",
-        "en": "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch",
-        "fr": "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch"
+        "it": "responsabile-operativo-del-team-hard-services-kaiseraugst-a-tempo-indeterminato-roche-kaiseraugst",
+        "en": "operational-team-leader-hard-services-kaiseraugst-permanent-roche-kaiseraugst",
+        "fr": "chef-fe-d-equipe-operationnel-le-hard-services-kaiseraugst-duree-indeterminee-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2710,16 +3089,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:10.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:10.810Z"
+      "firstSeenAt": "2026-12-08T21:16:10.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch"
+        ],
+        "en": [
+          "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch"
+        ],
+        "fr": [
+          "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "operative-r-teamleiter-in-hard-services-kaiseraugst-unbefristet-roche-ch"
+      ]
     },
     {
       "id": "roche-9260a2098a96",
-      "slug": "senior-compliance-leader-pharma-compliance-office-pco-roche-ch",
+      "slug": "responsabile-senior-della-conformita-ufficio-conformita-pharma-pco-roche-basel",
       "slugByLocale": {
         "en": "senior-compliance-leader-pharma-compliance-office-pco-roche-ch",
-        "it": "senior-compliance-leader-pharma-compliance-office-pco-roche-ch",
-        "de": "senior-compliance-leader-pharma-compliance-office-pco-roche-ch",
-        "fr": "senior-compliance-leader-pharma-compliance-office-pco-roche-ch"
+        "it": "responsabile-senior-della-conformita-ufficio-conformita-pharma-pco-roche-basel",
+        "de": "senior-leitung-compliance-pharma-compliance-office-pco-roche-basel",
+        "fr": "aine-chef-de-la-conformite-bureau-de-la-conformite-des-medicaments-bcp-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -2781,7 +3174,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:10.184Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:10.184Z"
+      "firstSeenAt": "2026-12-08T21:16:10.184Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-compliance-leader-pharma-compliance-office-pco-roche-ch"
+        ],
+        "de": [
+          "senior-compliance-leader-pharma-compliance-office-pco-roche-ch"
+        ],
+        "fr": [
+          "senior-compliance-leader-pharma-compliance-office-pco-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-compliance-leader-pharma-compliance-office-pco-roche-ch"
+      ]
     },
     {
       "id": "roche-90172268e78a",
@@ -2866,7 +3273,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:09.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-84bb7510b31e",
@@ -3033,16 +3441,17 @@
       "streetAddress": "Kaiseraugst",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:16:08.281Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-72ef411048b2",
-      "slug": "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for",
+      "slug": "scienziato-scienziato-senior-campi-di-forza-neural-network-potentials-ai-per-la-scoperta-della-droga-roche-basel",
       "slugByLocale": {
         "en": "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for",
-        "it": "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for",
-        "de": "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for",
-        "fr": "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for"
+        "it": "scienziato-scienziato-senior-campi-di-forza-neural-network-potentials-ai-per-la-scoperta-della-droga-roche-basel",
+        "de": "machine-learning-scientist-senior-scientist-kraftfelder-neuronale-netzwerkpotenziale-ki-fur-die-wirkstoffforschung-roche",
+        "fr": "apprentissage-automatique-scientifique-chercheur-principal-champs-de-force-et-potentiel-du-reseau-neurologique-ai-pour"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3104,16 +3513,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:07.587Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:07.587Z"
+      "firstSeenAt": "2026-12-08T21:16:07.587Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for"
+        ],
+        "de": [
+          "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for"
+        ],
+        "fr": [
+          "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for"
+        ]
+      },
+      "previousSlugs": [
+        "machine-learning-scientist-senior-scientist-force-fields-neural-network-potentials-ai-for"
+      ]
     },
     {
       "id": "roche-3549ab1f9ed3",
-      "slug": "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug",
+      "slug": "scienziato-scienziato-senior-progettazione-di-droga-basata-sulla-struttura-ai-for-drug-discovery-roche-basel",
       "slugByLocale": {
         "en": "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug",
-        "it": "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug",
-        "de": "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug",
-        "fr": "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug"
+        "it": "scienziato-scienziato-senior-progettazione-di-droga-basata-sulla-struttura-ai-for-drug-discovery-roche-basel",
+        "de": "wissenschaftler-in-fur-maschinelles-lernen-senior-wissenschaftler-in-strukturgeleitetes-wirkstoffdesign-ki-fur-die",
+        "fr": "apprentissage-automatique-scientifique-scientifique-principal-conception-de-medicaments-basee-sur-la-structure-ai-pour"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3175,16 +3599,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:06.973Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:06.973Z"
+      "firstSeenAt": "2026-12-08T21:16:06.973Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug"
+        ],
+        "de": [
+          "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug"
+        ],
+        "fr": [
+          "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug"
+        ]
+      },
+      "previousSlugs": [
+        "machine-learning-scientist-senior-scientist-structure-based-drug-design-ai-for-drug"
+      ]
     },
     {
       "id": "roche-64f98bc3dd97",
-      "slug": "digital-biomarker-science-technology-neuroscience-lead-roche-ch",
+      "slug": "digital-biomarker-scienza-e-tecnologia-roche-basel",
       "slugByLocale": {
         "en": "digital-biomarker-science-technology-neuroscience-lead-roche-ch",
-        "it": "digital-biomarker-science-technology-neuroscience-lead-roche-ch",
-        "de": "digital-biomarker-science-technology-neuroscience-lead-roche-ch",
-        "fr": "digital-biomarker-science-technology-neuroscience-lead-roche-ch"
+        "it": "digital-biomarker-scienza-e-tecnologia-roche-basel",
+        "de": "leitung-neurowissenschaften-fur-digitale-biomarkerwissenschaft-und-technologie-roche-basel",
+        "fr": "biomarqueur-numerique-science-et-technologie-neuroscience-responsable-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3246,16 +3684,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:16:06.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-14T09:14:16.682Z"
+      "firstSeenAt": "2026-10-14T09:14:16.682Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-biomarker-science-technology-neuroscience-lead-roche-ch"
+        ],
+        "de": [
+          "digital-biomarker-science-technology-neuroscience-lead-roche-ch"
+        ],
+        "fr": [
+          "digital-biomarker-science-technology-neuroscience-lead-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "digital-biomarker-science-technology-neuroscience-lead-roche-ch"
+      ]
     },
     {
       "id": "roche-fc82d8e473a2",
-      "slug": "health-policy-lead-oncology-and-alzheimer-roche-ch",
+      "slug": "politica-sanitaria-piombo-oncologia-e-alzheimer-roche-rotkreuz",
       "slugByLocale": {
         "en": "health-policy-lead-oncology-and-alzheimer-roche-ch",
-        "it": "health-policy-lead-oncology-and-alzheimer-roche-ch",
-        "de": "health-policy-lead-oncology-and-alzheimer-roche-ch",
-        "fr": "health-policy-lead-oncology-and-alzheimer-roche-ch"
+        "it": "politica-sanitaria-piombo-oncologia-e-alzheimer-roche-rotkreuz",
+        "de": "gesundheitspolitik-lead-onkologie-und-alzheimer-roche-rotkreuz",
+        "fr": "responsable-des-politiques-de-sante-oncologie-et-alzheimer-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3317,16 +3769,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:05.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:05.601Z"
+      "firstSeenAt": "2026-12-08T21:16:05.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "health-policy-lead-oncology-and-alzheimer-roche-ch"
+        ],
+        "de": [
+          "health-policy-lead-oncology-and-alzheimer-roche-ch"
+        ],
+        "fr": [
+          "health-policy-lead-oncology-and-alzheimer-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "health-policy-lead-oncology-and-alzheimer-roche-ch"
+      ]
     },
     {
       "id": "roche-d2430eb3fcc9",
-      "slug": "intern-global-clinical-order-manager-roche-ch",
+      "slug": "tirocinante-global-clinical-order-manager-roche-kaiseraugst",
       "slugByLocale": {
         "en": "intern-global-clinical-order-manager-roche-ch",
-        "it": "intern-global-clinical-order-manager-roche-ch",
-        "de": "intern-global-clinical-order-manager-roche-ch",
-        "fr": "intern-global-clinical-order-manager-roche-ch"
+        "it": "tirocinante-global-clinical-order-manager-roche-kaiseraugst",
+        "de": "praktikant-global-clinical-order-manager-roche-kaiseraugst",
+        "fr": "stagiaire-global-clinical-order-manager-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3388,16 +3854,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:04.951Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:04.951Z"
+      "firstSeenAt": "2026-12-08T21:16:04.951Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-global-clinical-order-manager-roche-ch"
+        ],
+        "de": [
+          "intern-global-clinical-order-manager-roche-ch"
+        ],
+        "fr": [
+          "intern-global-clinical-order-manager-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-global-clinical-order-manager-roche-ch"
+      ]
     },
     {
       "id": "roche-7901100173ba",
-      "slug": "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6",
+      "slug": "internship-modelli-di-linguaggio-proteico-per-la-predizione-di-attributo-terapeutico-anticorpo-per-6-mesi-a-basilea",
       "slugByLocale": {
         "en": "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6",
-        "it": "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6",
-        "de": "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6",
-        "fr": "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6"
+        "it": "internship-modelli-di-linguaggio-proteico-per-la-predizione-di-attributo-terapeutico-anticorpo-per-6-mesi-a-basilea",
+        "de": "praktikum-protein-language-models-for-therapeutic-antibody-attribute-prediction-fur-6-monate-in-basel-roche-basel",
+        "fr": "stage-modeles-de-langage-proteique-pour-la-prediction-des-attributs-therapeutiques-des-anticorps-pour-6-mois-a-bale"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3459,16 +3940,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:04.076Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:04.076Z"
+      "firstSeenAt": "2026-12-08T21:16:04.076Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6"
+        ],
+        "de": [
+          "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6"
+        ],
+        "fr": [
+          "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6"
+        ]
+      },
+      "previousSlugs": [
+        "internship-protein-language-models-for-therapeutic-antibody-attribute-prediction-for-6"
+      ]
     },
     {
       "id": "roche-9c87c41c2392",
-      "slug": "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6",
+      "slug": "ai-ricerca-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6-months-in-basel-roche-basel",
       "slugByLocale": {
         "en": "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6",
-        "it": "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6",
-        "de": "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6",
-        "fr": "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6"
+        "it": "ai-ricerca-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6-months-in-basel-roche-basel",
+        "de": "ai-forschung-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6-months-in-basel-roche-basel",
+        "fr": "ai-recherche-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6-months-in-basel-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3530,7 +4026,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:03.448Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:03.448Z"
+      "firstSeenAt": "2026-12-08T21:16:03.448Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6"
+        ],
+        "de": [
+          "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6"
+        ],
+        "fr": [
+          "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6"
+        ]
+      },
+      "previousSlugs": [
+        "ai-research-internship-retrospective-safety-prediction-and-evidence-based-validation-for-6"
+      ]
     },
     {
       "id": "roche-329f813d3c0c",
@@ -3616,12 +4127,12 @@
     },
     {
       "id": "roche-8e5d257a0049",
-      "slug": "clinical-scientist-ophthalmology-roche-ch",
+      "slug": "scienziato-clinico-oftalmologia-roche-basel",
       "slugByLocale": {
         "en": "clinical-scientist-ophthalmology-roche-ch",
-        "it": "clinical-scientist-ophthalmology-roche-ch",
-        "de": "clinical-scientist-ophthalmology-roche-ch",
-        "fr": "clinical-scientist-ophthalmology-roche-ch"
+        "it": "scienziato-clinico-oftalmologia-roche-basel",
+        "de": "klinischer-wissenschaftler-ophthalmologie-roche-basel",
+        "fr": "scientifique-clinique-ophtalmologie-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3683,7 +4194,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:02.186Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:02.186Z"
+      "firstSeenAt": "2026-12-08T21:16:02.186Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "clinical-scientist-ophthalmology-roche-ch"
+        ],
+        "de": [
+          "clinical-scientist-ophthalmology-roche-ch"
+        ],
+        "fr": [
+          "clinical-scientist-ophthalmology-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "clinical-scientist-ophthalmology-roche-ch"
+      ]
     },
     {
       "id": "roche-bbe2ff0c3213",
@@ -3762,16 +4287,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:01.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:01.549Z"
+      "firstSeenAt": "2026-12-08T21:16:01.549Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-f4b235a1aa8a",
-      "slug": "procurement-expert-devices-roche-ch",
+      "slug": "procurement-expert-dispositivi-roche-basel",
       "slugByLocale": {
         "en": "procurement-expert-devices-roche-ch",
-        "it": "procurement-expert-devices-roche-ch",
-        "de": "procurement-expert-devices-roche-ch",
-        "fr": "procurement-expert-devices-roche-ch"
+        "it": "procurement-expert-dispositivi-roche-basel",
+        "de": "beschaffungsexperte-gerate-roche-basel",
+        "fr": "expert-en-approvisionnement-appareils-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3834,16 +4360,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:00.891Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:00.891Z"
+      "firstSeenAt": "2026-12-08T21:16:00.891Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "procurement-expert-devices-roche-ch"
+        ],
+        "de": [
+          "procurement-expert-devices-roche-ch"
+        ],
+        "fr": [
+          "procurement-expert-devices-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "procurement-expert-devices-roche-ch"
+      ]
     },
     {
       "id": "roche-5a51e502dbc3",
-      "slug": "principal-quality-lead-roche-ch",
+      "slug": "piombo-di-qualita-principale-roche-basel",
       "slugByLocale": {
         "en": "principal-quality-lead-roche-ch",
-        "it": "principal-quality-lead-roche-ch",
-        "de": "principal-quality-lead-roche-ch",
-        "fr": "principal-quality-lead-roche-ch"
+        "it": "piombo-di-qualita-principale-roche-basel",
+        "de": "principal-qualitat-lead-roche-basel",
+        "fr": "principal-qualite-lead-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3905,16 +4445,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:00.244Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:00.244Z"
+      "firstSeenAt": "2026-12-08T21:16:00.244Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "principal-quality-lead-roche-ch"
+        ],
+        "de": [
+          "principal-quality-lead-roche-ch"
+        ],
+        "fr": [
+          "principal-quality-lead-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "principal-quality-lead-roche-ch"
+      ]
     },
     {
       "id": "roche-d2cdcf706e13",
-      "slug": "team-lead-rdt-onsite-services-rotkreuz-roche-ch",
+      "slug": "capo-team-rdt-onsite-services-rotkreuz-roche-rotkreuz",
       "slugByLocale": {
         "en": "team-lead-rdt-onsite-services-rotkreuz-roche-ch",
-        "it": "team-lead-rdt-onsite-services-rotkreuz-roche-ch",
-        "de": "team-lead-rdt-onsite-services-rotkreuz-roche-ch",
-        "fr": "team-lead-rdt-onsite-services-rotkreuz-roche-ch"
+        "it": "capo-team-rdt-onsite-services-rotkreuz-roche-rotkreuz",
+        "de": "teamleiter-rdt-onsite-services-rotkreuz-roche-rotkreuz",
+        "fr": "chef-d-equipe-rdt-onsite-services-rotkreuz-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -3975,16 +4529,30 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:59.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "team-lead-rdt-onsite-services-rotkreuz-roche-ch"
+        ],
+        "de": [
+          "team-lead-rdt-onsite-services-rotkreuz-roche-ch"
+        ],
+        "fr": [
+          "team-lead-rdt-onsite-services-rotkreuz-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "team-lead-rdt-onsite-services-rotkreuz-roche-ch"
+      ]
     },
     {
       "id": "roche-d7a34d4013c9",
-      "slug": "delivery-manager-diagnostics-direct-procurement-roche-ch",
+      "slug": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz-b9d2ef6c0b",
       "slugByLocale": {
         "en": "delivery-manager-diagnostics-direct-procurement-roche-ch",
-        "it": "delivery-manager-diagnostics-direct-procurement-roche-ch",
-        "de": "delivery-manager-diagnostics-direct-procurement-roche-ch",
-        "fr": "delivery-manager-diagnostics-direct-procurement-roche-ch"
+        "it": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz-b9d2ef6c0b",
+        "de": "liefermanager-direkte-beschaffung-im-bereich-diagnostik-roche-rotkreuz",
+        "fr": "gestionnaire-de-livraison-diagnostics-achats-directs-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4046,7 +4614,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:15:58.903Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:19:04.269Z"
+      "firstSeenAt": "2026-11-17T09:19:04.269Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "delivery-manager-diagnostics-direct-procurement-roche-ch",
+          "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz"
+        ],
+        "de": [
+          "delivery-manager-diagnostics-direct-procurement-roche-ch"
+        ],
+        "fr": [
+          "delivery-manager-diagnostics-direct-procurement-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "delivery-manager-diagnostics-direct-procurement-roche-ch",
+        "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz"
+      ]
     },
     {
       "id": "roche-c71f24d510c8",
@@ -4123,16 +4707,17 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:58.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-a261989608c9",
-      "slug": "industry-clinical-collaboration-lead-2-roche-ch",
+      "slug": "collaborazione-clinica-industriale-lead-2-roche-kaiseraugst",
       "slugByLocale": {
         "en": "industry-clinical-collaboration-lead-2-roche-ch",
-        "it": "industry-clinical-collaboration-lead-2-roche-ch",
-        "de": "industry-clinical-collaboration-lead-2-roche-ch",
-        "fr": "industry-clinical-collaboration-lead-2-roche-ch"
+        "it": "collaborazione-clinica-industriale-lead-2-roche-kaiseraugst",
+        "de": "industrie-klinische-zusammenarbeit-lead-2-roche-kaiseraugst",
+        "fr": "collaboration-clinique-de-l-industrie-responsable-2-roche-kaiseraugst"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4194,7 +4779,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:57.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:57.692Z"
+      "firstSeenAt": "2026-12-08T21:15:57.692Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "industry-clinical-collaboration-lead-2-roche-ch"
+        ],
+        "de": [
+          "industry-clinical-collaboration-lead-2-roche-ch"
+        ],
+        "fr": [
+          "industry-clinical-collaboration-lead-2-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "industry-clinical-collaboration-lead-2-roche-ch"
+      ]
     },
     {
       "id": "roche-551346f92893",
@@ -4277,12 +4877,12 @@
     },
     {
       "id": "roche-7ce5f5c46b70",
-      "slug": "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch",
+      "slug": "responsabile-globale-della-practice-selezione-di-dirigenti-e-pianificazione-strategica-del-bacino-di-talenti-roche-basel",
       "slugByLocale": {
         "en": "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch",
-        "it": "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch",
-        "de": "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch",
-        "fr": "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch"
+        "it": "responsabile-globale-della-practice-selezione-di-dirigenti-e-pianificazione-strategica-del-bacino-di-talenti-roche-basel",
+        "de": "globale-leitung-des-fachbereichs-executive-recruiting-und-strategischer-talent-pipeline-aufbau-roche-basel",
+        "fr": "responsable-de-la-pratique-mondiale-recrutement-des-cadres-et-pipeline-strategique-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4344,7 +4944,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:56.428Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:56.428Z"
+      "firstSeenAt": "2026-12-08T21:15:56.428Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch"
+        ],
+        "de": [
+          "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch"
+        ],
+        "fr": [
+          "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "global-practice-lead-executive-recruiting-strategic-pipelining-roche-ch"
+      ]
     },
     {
       "id": "roche-9839ea0da22e",
@@ -4426,12 +5040,12 @@
     },
     {
       "id": "roche-89e3aa1f3d9f",
-      "slug": "intern-m-f-d-roche-ch",
+      "slug": "tirocinante-m-f-d-roche-basel",
       "slugByLocale": {
         "en": "intern-m-f-d-roche-ch",
-        "it": "intern-m-f-d-roche-ch",
-        "de": "intern-m-f-d-roche-ch",
-        "fr": "intern-m-f-d-roche-ch"
+        "it": "tirocinante-m-f-d-roche-basel",
+        "de": "praktikant-m-f-d-roche-basel",
+        "fr": "stagiaire-m-f-d-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4493,16 +5107,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:55.179Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:55.179Z"
+      "firstSeenAt": "2026-12-08T21:15:55.179Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-m-f-d-roche-ch"
+        ],
+        "de": [
+          "intern-m-f-d-roche-ch"
+        ],
+        "fr": [
+          "intern-m-f-d-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "intern-m-f-d-roche-ch"
+      ]
     },
     {
       "id": "roche-760c01851cf2",
-      "slug": "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch",
+      "slug": "specialista-delle-operazioni-assicurative-e-degli-studi-clinici-temporaneo-per-1-anno-roche-basel",
       "slugByLocale": {
         "en": "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch",
-        "it": "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch",
-        "de": "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch",
-        "fr": "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch"
+        "it": "specialista-delle-operazioni-assicurative-e-degli-studi-clinici-temporaneo-per-1-anno-roche-basel",
+        "de": "spezialist-in-fur-versicherungsbetrieb-und-klinische-studien-befristet-fur-1-jahr-roche-basel",
+        "fr": "specialiste-des-operations-d-assurance-et-des-essais-cliniques-poste-temporaire-d-un-an-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4565,16 +5193,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:54.503Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:54.503Z"
+      "firstSeenAt": "2026-12-08T21:15:54.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch"
+        ],
+        "de": [
+          "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch"
+        ],
+        "fr": [
+          "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "insurance-operations-clinical-trials-specialist-temp-for-1-year-roche-ch"
+      ]
     },
     {
       "id": "roche-0924ec71352a",
-      "slug": "scientist-dna-encoded-library-chemistry-roche-ch",
+      "slug": "scienziato-chimica-della-biblioteca-codificata-dal-dna-roche-basel",
       "slugByLocale": {
         "en": "scientist-dna-encoded-library-chemistry-roche-ch",
-        "it": "scientist-dna-encoded-library-chemistry-roche-ch",
-        "de": "scientist-dna-encoded-library-chemistry-roche-ch",
-        "fr": "scientist-dna-encoded-library-chemistry-roche-ch"
+        "it": "scienziato-chimica-della-biblioteca-codificata-dal-dna-roche-basel",
+        "de": "wissenschaftler-dna-kodierte-bibliothek-chemie-roche-basel",
+        "fr": "scientifique-chimie-de-la-bibliotheque-codee-par-adn-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4636,7 +5278,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:53.864Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:53.864Z"
+      "firstSeenAt": "2026-12-08T21:15:53.864Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientist-dna-encoded-library-chemistry-roche-ch"
+        ],
+        "de": [
+          "scientist-dna-encoded-library-chemistry-roche-ch"
+        ],
+        "fr": [
+          "scientist-dna-encoded-library-chemistry-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "scientist-dna-encoded-library-chemistry-roche-ch"
+      ]
     },
     {
       "id": "roche-b56680782664",
@@ -4723,12 +5379,12 @@
     },
     {
       "id": "roche-e0f256bfa375",
-      "slug": "lead-supply-manager-basel-unbefristet-roche-ch",
+      "slug": "lead-supply-manager-basel-perpetua-roche-basel",
       "slugByLocale": {
         "de": "lead-supply-manager-basel-unbefristet-roche-ch",
-        "it": "lead-supply-manager-basel-unbefristet-roche-ch",
-        "en": "lead-supply-manager-basel-unbefristet-roche-ch",
-        "fr": "lead-supply-manager-basel-unbefristet-roche-ch"
+        "it": "lead-supply-manager-basel-perpetua-roche-basel",
+        "en": "lead-supply-manager-basel-perpetual-roche-basel",
+        "fr": "gestionnaire-principal-des-approvisionnements-bale-perpetuel-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4790,7 +5446,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:52.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:52.616Z"
+      "firstSeenAt": "2026-12-08T21:15:52.616Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-supply-manager-basel-unbefristet-roche-ch"
+        ],
+        "en": [
+          "lead-supply-manager-basel-unbefristet-roche-ch"
+        ],
+        "fr": [
+          "lead-supply-manager-basel-unbefristet-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "lead-supply-manager-basel-unbefristet-roche-ch"
+      ]
     },
     {
       "id": "roche-0dd45815e80a",
@@ -4877,12 +5548,12 @@
     },
     {
       "id": "roche-7b5fa0257776",
-      "slug": "sushi-koch-sushi-kochin-m-w-d-100-roche-ch",
+      "slug": "sushi-chef-sushi-chef-m-f-d-100-roche-basel",
       "slugByLocale": {
         "de": "sushi-koch-sushi-kochin-m-w-d-100-roche-ch",
-        "it": "sushi-koch-sushi-kochin-m-w-d-100-roche-ch",
-        "en": "sushi-koch-sushi-kochin-m-w-d-100-roche-ch",
-        "fr": "sushi-koch-sushi-kochin-m-w-d-100-roche-ch"
+        "it": "sushi-chef-sushi-chef-m-f-d-100-roche-basel",
+        "en": "sushi-chef-sushi-chef-m-f-d-100-roche-basel",
+        "fr": "chef-sushi-chef-sushi-h-f-d-100-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -4944,16 +5615,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:51.298Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:51.298Z"
+      "firstSeenAt": "2026-12-08T21:15:51.298Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sushi-koch-sushi-kochin-m-w-d-100-roche-ch"
+        ],
+        "en": [
+          "sushi-koch-sushi-kochin-m-w-d-100-roche-ch"
+        ],
+        "fr": [
+          "sushi-koch-sushi-kochin-m-w-d-100-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sushi-koch-sushi-kochin-m-w-d-100-roche-ch"
+      ]
     },
     {
       "id": "roche-402de3a27143",
-      "slug": "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort",
+      "slug": "corso-di-laurea-in-scienze-informatiche-gestione-delle-applicazioni-posizione-kaiseraugst-da-agosto-2027-roche",
       "slugByLocale": {
         "de": "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort",
-        "it": "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort",
-        "en": "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort",
-        "fr": "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort"
+        "it": "corso-di-laurea-in-scienze-informatiche-gestione-delle-applicazioni-posizione-kaiseraugst-da-agosto-2027-roche",
+        "en": "dual-degree-bachelor-of-science-business-informatics-application-management-kaiseraugst-location-from-august-2027-roche",
+        "fr": "baccalaureat-en-sciences-informatique-d-affaires-gestion-des-applications-kaiseraugst-emplacement-a-partir-d-aout-2027"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -5015,7 +5700,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:50.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:50.671Z"
+      "firstSeenAt": "2026-12-08T21:15:50.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort"
+        ],
+        "en": [
+          "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort"
+        ],
+        "fr": [
+          "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort"
+        ]
+      },
+      "previousSlugs": [
+        "duales-studium-bachelor-of-science-wirtschaftsinformatik-application-management-standort"
+      ]
     },
     {
       "id": "roche-30b894f7be72",
@@ -5180,12 +5879,12 @@
     },
     {
       "id": "roche-63ada6f4f477",
-      "slug": "service-specialist-bar-barista-w-m-d-60-roche-ch",
+      "slug": "service-specialista-bar-barista-w-m-d-60-roche-basel",
       "slugByLocale": {
         "de": "service-specialist-bar-barista-w-m-d-60-roche-ch",
-        "it": "service-specialist-bar-barista-w-m-d-60-roche-ch",
+        "it": "service-specialista-bar-barista-w-m-d-60-roche-basel",
         "en": "service-specialist-bar-barista-w-m-d-60-roche-ch",
-        "fr": "service-specialist-bar-barista-w-m-d-60-roche-ch"
+        "fr": "service-specialiste-bar-barista-w-m-d-60-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -5247,16 +5946,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:48.799Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:48.799Z"
+      "firstSeenAt": "2026-12-08T21:15:48.799Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-specialist-bar-barista-w-m-d-60-roche-ch"
+        ],
+        "fr": [
+          "service-specialist-bar-barista-w-m-d-60-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "service-specialist-bar-barista-w-m-d-60-roche-ch"
+      ]
     },
     {
       "id": "roche-e812498eaf72",
-      "slug": "senior-software-engineer-roche-ch",
+      "slug": "senior-software-ingegnere-roche-basel",
       "slugByLocale": {
         "en": "senior-software-engineer-roche-ch",
-        "it": "senior-software-engineer-roche-ch",
-        "de": "senior-software-engineer-roche-ch",
-        "fr": "senior-software-engineer-roche-ch"
+        "it": "senior-software-ingegnere-roche-basel",
+        "de": "senior-software-ingenieur-roche-basel",
+        "fr": "senior-software-ingenieur-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -5318,7 +6028,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:48.176Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-19T13:19:27.355Z"
+      "firstSeenAt": "2026-06-19T13:19:27.355Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-software-engineer-roche-ch"
+        ],
+        "de": [
+          "senior-software-engineer-roche-ch"
+        ],
+        "fr": [
+          "senior-software-engineer-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "senior-software-engineer-roche-ch"
+      ]
     },
     {
       "id": "roche-26750b1a7429",
@@ -5401,7 +6125,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:15:47.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-2988310690c9",
@@ -5719,7 +6444,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:44.824Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-3f5367c75a10",
@@ -5802,7 +6528,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:15:44.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-459ddb0f0949",
@@ -5968,7 +6695,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:15:42.905Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-7ad0a6c92ab3",
@@ -6135,7 +6863,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:15:41.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-78a8fcc0f9da",
@@ -6798,7 +7527,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:15:36.596Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-65ead38861c9",
@@ -6877,7 +7607,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:35.973Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-8b921a61652e",
@@ -6960,7 +7691,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:15:35.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-5a1f82ccffe5",
@@ -7217,7 +7949,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:15:33.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-4d9ec7ed26b9",
@@ -7294,7 +8027,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:32.938Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-65cddd3453e2",
@@ -7460,7 +8194,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:31.744Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-ac0a85f6af5e",
@@ -7545,7 +8280,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:31.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-b09718b11bd2",
@@ -7628,7 +8364,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:30.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-47f58620f134",
@@ -7794,7 +8531,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:29.121Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-f705c22eacb1",
@@ -7877,7 +8615,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:28.497Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-bccfe13ccfe5",
@@ -9323,7 +10062,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:17.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-37094f560e09",
@@ -9408,7 +10148,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:16.452Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-8fc60ec9dd8a",
@@ -9574,7 +10315,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:15.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-372a247e0905",
@@ -9828,7 +10570,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:13.202Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-a031b0ed49a9",
@@ -9911,7 +10654,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:12.580Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-732870d5a23b",
@@ -9994,7 +10738,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:11.961Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "roche-775bd6ff68bd",
@@ -10239,7 +10984,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/postdoctoral-researcher---machine-learning-for-biosystems-engineering--basel--earliest-starting-date--january-2027-_202609-124801",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-9ec17bb0b809",
@@ -10322,7 +11068,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/rna-biology-associate-in-oligonucleotide-screening_202609-124305-2",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-516b07aa258f",
@@ -10663,7 +11410,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/head-of-supply-chain-operations---logistics_202610-127255",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-200083c47c6d",
@@ -10828,7 +11576,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/p-og-consulting-lead---diagnostics_202607-117851",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-d5c0a54763fd",
@@ -11170,7 +11919,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/internship-in-manufacturing-science-and-technology--12-months-_202611-128573",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-1004964503f0",
@@ -11681,7 +12431,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/aspire-cpmo-senior-project-enablement-manager_202610-127973-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-63695d64295e",
@@ -11863,7 +12614,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/intern_202609-122757",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-58009abb6cac",
@@ -12118,7 +12870,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/lead-ai-technology-consultant_202611-128779-2",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-c37533b7f1db",
@@ -12204,7 +12957,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/procurement-partnering-lead-it_202611-128254-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-2f3ed1790cb8",
@@ -12376,7 +13130,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/compound-logistics-workflow-and-integration-scientist_202611-128615",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-0d9d8449cd9f",
@@ -12638,7 +13393,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/team-leader--analytical-process-development-drug-substance_202611-128755-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-d8d2860f4830",
@@ -12730,9 +13486,9 @@
     },
     {
       "id": "roche-0ab7011f74e4",
-      "slug": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz",
+      "slug": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz-f063df453b",
       "slugByLocale": {
-        "it": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz",
+        "it": "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz-f063df453b",
         "en": "delivery-manager-diagnostics-direct-procurement-roche-ch",
         "de": "delivery-manager-diagnostics-direktbeschaffung-roche-rotkreuz",
         "fr": "gestionnaire-de-la-prestation-diagnostics-achats-directs-roche-rotkreuz"
@@ -12778,11 +13534,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "delivery-manager-diagnostics-direct-procurement-roche-ch",
-        "delivery-manager-diagnostics-direct-procurement-roche-ch-5serr4"
+        "delivery-manager-diagnostics-direct-procurement-roche-ch-5serr4",
+        "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "delivery-manager-diagnostics-direct-procurement-roche-ch"
+          "delivery-manager-diagnostics-direct-procurement-roche-ch",
+          "direttore-di-consegna-appalti-diretti-diagnostici-roche-rotkreuz"
         ],
         "de": [
           "delivery-manager-diagnostics-direct-procurement-roche-ch"
@@ -12816,7 +13574,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/delivery-manager--diagnostics-direct-procurement_202610-127140-2",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-21c9c846fef5",
@@ -12986,7 +13745,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/projektmanager-prozess---prozessplanung--m-w-d-_202611-129337-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-85742ba24ee1",
@@ -13335,7 +14095,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-commercial-marketing-lead--cvrm--obesity-_202611-129249-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-c506a753a9ea",
@@ -13423,7 +14184,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/praktikum-fr-hochschulstudenten--innen-bei-quality-basel-drug-substance-manufacturing--fr-12-monate-in-basel-_202611-129515",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-05bbecc466d3",
@@ -14114,7 +14876,8 @@
       "firstSeenAt": "2026-11-19T21:19:14.099Z",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/fodm-business-support-manager-digital-sales-enablement_202610-126355-2",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-3016d82129a6",
@@ -14199,7 +14962,8 @@
         "sales-office-coordinator-w-m-d-50-60-roche-ch"
       ],
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-93e5f355ab80",
@@ -15062,7 +15826,8 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/subchapter-lead-brand-and-creative-management_202610-126334-1",
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-e771f3b92114",
@@ -15145,7 +15910,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/subchapter-lead-b2c-solutions-marketing_202610-126333-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-fd898cb6659d",
@@ -15316,7 +16082,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/associate-business-product-owner_202611-128370-1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-e8d7a416e32a",
@@ -15408,7 +16175,8 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/section-lead-drug-product-process-engineering_202610-127366",
-      "crawlerMissAt": "2026-12-08T21:16:33.941Z"
+      "crawlerMissAt": "2026-12-08T21:16:33.941Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-e86b4ce594b0",

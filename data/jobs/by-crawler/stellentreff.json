@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stellentreff",
-  "assembledAt": "2026-12-08T21:40:52.479Z",
+  "assembledAt": "2026-12-13T20:31:24.854Z",
   "runId": "48162305119",
   "jobs": [
     {
@@ -1689,7 +1689,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-caposquadra-per-costruzioni-in-legno-con-responsabilita-di-direzione-stellentreff-ag-willisau",
         "en": "carpenter-timber-construction-foreperson-with-leadership-responsibility-stellentreff-ag-willisau-luzern",
-        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-willisau-luzern",
+        "de": "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau",
         "fr": "charpentier-iere-chef-fe-d-equipe-en-construction-bois-avec-responsabilites-d-encadrement-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
@@ -1745,7 +1745,7 @@
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
         ],
         "de": [
-          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
+          "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-willisau-luzern"
         ],
         "fr": [
           "zimmermann-zimmerin-holzbau-vorarbeiter-in-mit-fuhrungsverantwortung-stellentreff-ag-willisau"
@@ -2520,7 +2520,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.309Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7a60a00dbd30",
@@ -2964,7 +2965,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:40:16.308Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-0c773b3a5261",
@@ -3064,7 +3066,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:40:16.308Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-932234af65a5",
@@ -3072,7 +3075,7 @@
       "slugByLocale": {
         "it": "assistente-falegname-montaggio-e-allestimento-di-interni-stellentreff-ag-herisau",
         "en": "cabinetmaking-assistant-for-installation-and-interior-fit-out-stellentreff-ag-herisau",
-        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden",
+        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau",
         "fr": "praticien-ne-en-menuiserie-pour-le-montage-et-l-amenagement-interieur-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -3129,7 +3132,7 @@
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
         ],
         "de": [
-          "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
+          "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden"
         ],
         "fr": [
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
@@ -3154,7 +3157,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:40:16.308Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d72f1d575ce4",
@@ -3338,7 +3342,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T21:40:16.308Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z"
+      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4dcb129f3f04",
@@ -3594,7 +3599,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:40:16.307Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7c1ff974e49e",
@@ -7933,7 +7939,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:40:16.298Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T01:25:43.679Z"
+      "translationHoldReleasedAt": "2026-10-10T01:25:43.679Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-1dcdf0c5eb55",
@@ -9076,7 +9083,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:40:16.295Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-860af83bd518",
@@ -9786,7 +9794,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:40:16.293Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4805d2a06b5a",
@@ -9946,7 +9955,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:40:16.293Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3542b64a8a98",
@@ -10046,7 +10056,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T21:40:16.293Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-2b49873a596a",
@@ -10600,7 +10611,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T21:40:16.292Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ba2fd2c063d2",
@@ -10686,7 +10698,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:40:16.292Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-17T16:16:24.499Z"
+      "translationHoldReleasedAt": "2026-11-17T16:16:24.499Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-95f48c1e4f79",
@@ -10872,7 +10885,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.292Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cd10efb3caf4",
@@ -10958,7 +10972,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:16.292Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-63248af900e4",
@@ -11134,7 +11149,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.291Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f057bf8163c0",
@@ -11220,7 +11236,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:40:16.291Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bc3a56d03941",
@@ -11320,7 +11337,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-23T21:40:16.291Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-72405b6fdbca",
@@ -11592,7 +11610,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.289Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d4b1f08c8b56",
@@ -11676,16 +11695,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:40:16.289Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z"
+      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-564c4097b137",
-      "slug": "produktionsmechaniker-in-per-montage-e-service-stellentreff-ag-sursee",
+      "slug": "meccanico-a-di-produzione-per-il-montaggio-e-l-assistenza-stellentreff-ag-sursee",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch",
-        "it": "produktionsmechaniker-in-per-montage-e-service-stellentreff-ag-sursee",
-        "en": "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch"
+        "it": "meccanico-a-di-produzione-per-il-montaggio-e-l-assistenza-stellentreff-ag-sursee",
+        "en": "production-mechanic-for-assembly-and-service-stellentreff-ag-sursee",
+        "fr": "mecanicien-ne-de-production-pour-le-montage-et-le-service-stellentreff-ag-sursee"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -11731,11 +11751,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch",
+          "produktionsmechaniker-in-per-montage-e-service-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch"
+        "produktionsmechaniker-in-fur-montage-und-service-sursee-luzern-stellentreff-ch",
+        "produktionsmechaniker-in-per-montage-e-service-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -11950,12 +11978,12 @@
     },
     {
       "id": "stellentreff-7c969ff37146",
-      "slug": "produktionsmechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten",
+      "slug": "meccanico-a-di-produzione-per-la-fabbricazione-convenzionale-stellentreff-ag-olten",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
-        "it": "produktionsmechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten",
-        "en": "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
+        "it": "meccanico-a-di-produzione-per-la-fabbricazione-convenzionale-stellentreff-ag-olten",
+        "en": "production-mechanic-for-conventional-manufacturing-stellentreff-ag-olten",
+        "fr": "mecanicien-ne-de-production-pour-la-fabrication-conventionnelle-stellentreff-ag-olten"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12001,11 +12029,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
+          "produktionsmechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
+        "produktionsmechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
+        "produktionsmechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -12484,12 +12520,12 @@
     },
     {
       "id": "stellentreff-3f8120007107",
-      "slug": "produktionsmechaniker-in-per-anlagenunterhalt-stellentreff-ag-sursee",
+      "slug": "meccanico-a-di-produzione-per-la-manutenzione-degli-impianti-stellentreff-ag-sursee",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch",
-        "it": "produktionsmechaniker-in-per-anlagenunterhalt-stellentreff-ag-sursee",
-        "en": "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch"
+        "it": "meccanico-a-di-produzione-per-la-manutenzione-degli-impianti-stellentreff-ag-sursee",
+        "en": "production-mechanic-for-plant-maintenance-stellentreff-ag-sursee",
+        "fr": "mecanicien-ne-de-production-en-maintenance-d-installations-stellentreff-ag-sursee"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12535,11 +12571,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch",
+          "produktionsmechaniker-in-per-anlagenunterhalt-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch"
+        "produktionsmechaniker-in-fur-anlagenunterhalt-sursee-luzern-stellentreff-ch",
+        "produktionsmechaniker-in-per-anlagenunterhalt-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -12578,12 +12622,12 @@
     },
     {
       "id": "stellentreff-471ae567bbf8",
-      "slug": "produktionsmechaniker-in-per-anlagenprogrammierung-stellentreff-ag-willisau",
+      "slug": "meccanico-a-di-produzione-per-la-programmazione-degli-impianti-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch",
-        "it": "produktionsmechaniker-in-per-anlagenprogrammierung-stellentreff-ag-willisau",
-        "en": "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch",
-        "fr": "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch"
+        "it": "meccanico-a-di-produzione-per-la-programmazione-degli-impianti-stellentreff-ag-willisau",
+        "en": "production-mechanic-for-plant-programming-stellentreff-ag-willisau",
+        "fr": "mecanicien-ne-de-production-en-programmation-d-installations-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12629,11 +12673,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch",
+          "produktionsmechaniker-in-per-anlagenprogrammierung-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch"
+        "produktionsmechaniker-in-fur-anlagenprogrammierung-willisau-luzern-stellentreff-ch",
+        "produktionsmechaniker-in-per-anlagenprogrammierung-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -12662,7 +12714,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-assemblaggio-per-assemblaggio-di-macchine-internazionale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-assembly-for-machine-assembly-international-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-assemblage-pour-assemblage-de-machines-international-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -12719,7 +12771,7 @@
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
@@ -13304,7 +13356,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-manutenzione-con-responsabilita-personale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-maintenance-with-personal-responsibility-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-maintenance-avec-responsabilite-personnelle-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -13360,7 +13412,7 @@
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
@@ -13663,12 +13715,12 @@
     },
     {
       "id": "stellentreff-3e065ab6dd48",
-      "slug": "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch",
+      "slug": "polimeccanico-a-con-manutenzione-delle-macchine-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch",
-        "en": "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-con-manutenzione-delle-macchine-stellentreff-ag-willisau",
+        "en": "polymechanic-with-machine-maintenance-stellentreff-ag-willisau",
+        "fr": "polymecanicien-ne-en-maintenance-des-machines-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -13731,7 +13783,21 @@
       "validThrough": "2027-03-07T21:40:16.281Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:40:16.281Z",
-      "translationHoldSince": "2026-12-08T21:40:51.953Z"
+      "translationHoldSince": "2026-12-08T21:40:51.953Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch"
+        ],
+        "en": [
+          "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-in-mit-maschinenunterhalt-willisau-luzern-stellentreff-ch"
+      ]
     },
     {
       "id": "stellentreff-fed134a54ad3",
@@ -14872,7 +14938,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.278Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-07c31100b6e2",
@@ -15046,12 +15113,12 @@
     },
     {
       "id": "stellentreff-2953e97dba66",
-      "slug": "polymechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau",
+      "slug": "polimeccanico-a-per-gli-impianti-di-produzione-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau",
-        "en": "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-per-gli-impianti-di-produzione-stellentreff-ag-willisau",
+        "en": "polymechanic-for-production-systems-stellentreff-ag-willisau",
+        "fr": "polymecanicien-ne-en-installations-de-production-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -15097,11 +15164,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+          "polymechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+        "polymechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -15126,12 +15201,12 @@
     },
     {
       "id": "stellentreff-a5122454cf13",
-      "slug": "polymechaniker-in-per-programmierung-e-profilbearbeitung-stellentreff-ag-willisau",
+      "slug": "polimeccanico-a-per-la-programmazione-e-la-lavorazione-di-profili-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-programmierung-e-profilbearbeitung-stellentreff-ag-willisau",
-        "en": "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-per-la-programmazione-e-la-lavorazione-di-profili-stellentreff-ag-willisau",
+        "en": "polymechanic-for-programming-and-profile-machining-stellentreff-ag-willisau",
+        "fr": "polymecanicien-ne-en-programmation-et-traitement-de-profiles-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -15177,11 +15252,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch",
+          "polymechaniker-in-per-programmierung-e-profilbearbeitung-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-programmierung-und-profilbearbeitung-willisau-luzern-stellentreff-ch",
+        "polymechaniker-in-per-programmierung-e-profilbearbeitung-stellentreff-ag-willisau"
       ],
       "salaryMin": 74500,
       "salaryMax": 127000,
@@ -15648,12 +15731,12 @@
     },
     {
       "id": "stellentreff-5cd7ccc13af1",
-      "slug": "polymechaniker-in-per-instandhaltung-e-storungsbehebung-stellentreff-ag-sursee",
+      "slug": "polimeccanico-a-per-la-manutenzione-e-la-risoluzione-dei-guasti-stellentreff-ag-sursee",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-instandhaltung-e-storungsbehebung-stellentreff-ag-sursee",
-        "en": "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-per-la-manutenzione-e-la-risoluzione-dei-guasti-stellentreff-ag-sursee",
+        "en": "polymechanic-for-maintenance-and-troubleshooting-stellentreff-ag-sursee",
+        "fr": "polymecanicien-ne-en-maintenance-et-depannage-stellentreff-ag-sursee"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -15699,11 +15782,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch",
+          "polymechaniker-in-per-instandhaltung-e-storungsbehebung-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-instandhaltung-und-storungsbehebung-sursee-luzern-stellentreff-ch",
+        "polymechaniker-in-per-instandhaltung-e-storungsbehebung-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -15742,10 +15833,10 @@
     },
     {
       "id": "stellentreff-06723df1f250",
-      "slug": "polymechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten",
+      "slug": "polimeccanico-a-per-la-produzione-convenzionale-stellentreff-ag-olten",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
-        "it": "polymechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten",
+        "it": "polimeccanico-a-per-la-produzione-convenzionale-stellentreff-ag-olten",
         "en": "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
         "fr": "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
       },
@@ -15793,11 +15884,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
+          "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
+          "polymechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch"
+        "polymechaniker-in-fur-konventionelle-fertigung-olten-solothurn-stellentreff-ch",
+        "polymechaniker-in-per-konventionelle-fertigung-stellentreff-ag-olten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -15822,10 +15915,10 @@
     },
     {
       "id": "stellentreff-1d7647e8e57e",
-      "slug": "polymechaniker-in-per-maschinen-e-anlagenbau-stellentreff-ag-zofingen",
+      "slug": "polimeccanico-a-per-la-costruzione-di-macchine-e-impianti-stellentreff-ag-zofingen",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch",
-        "it": "polymechaniker-in-per-maschinen-e-anlagenbau-stellentreff-ag-zofingen",
+        "it": "polimeccanico-a-per-la-costruzione-di-macchine-e-impianti-stellentreff-ag-zofingen",
         "en": "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch",
         "fr": "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch"
       },
@@ -15873,11 +15966,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch"
+          "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch",
+          "polymechaniker-in-per-maschinen-e-anlagenbau-stellentreff-ag-zofingen"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch"
+        "polymechaniker-in-fur-maschinen-und-anlagenbau-zofingen-aargau-stellentreff-ch",
+        "polymechaniker-in-per-maschinen-e-anlagenbau-stellentreff-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -15906,7 +16001,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polimeccanico-a-per-la-manutenzione-degli-impianti-di-produzione-stellentreff-ag-frauenfeld",
         "en": "polymechanic-for-maintenance-of-production-equipment-stellentreff-ag-frauenfeld",
-        "de": "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-frauenfeld-thurgau",
+        "de": "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld",
         "fr": "polymecanicien-ne-pour-la-maintenance-des-installations-de-production-stellentreff-ag-frauenfeld"
       },
       "company": "Stellentreff AG",
@@ -15963,7 +16058,7 @@
           "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld"
         ],
         "de": [
-          "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld"
+          "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-frauenfeld-thurgau"
         ],
         "fr": [
           "polymechaniker-in-fur-instandhaltung-von-produktionsanlagen-stellentreff-ag-frauenfeld"
@@ -16168,10 +16263,10 @@
     },
     {
       "id": "stellentreff-48ffaf2f2917",
-      "slug": "polymechaniker-in-per-cnc-programmierung-e-drehen-stellentreff-ag-willisau",
+      "slug": "polimeccanico-a-per-programmazione-cnc-e-tornitura-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-cnc-programmierung-e-drehen-stellentreff-ag-willisau",
+        "it": "polimeccanico-a-per-programmazione-cnc-e-tornitura-stellentreff-ag-willisau",
         "en": "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch",
         "fr": "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch"
       },
@@ -16219,11 +16314,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch"
+          "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch",
+          "polymechaniker-in-per-cnc-programmierung-e-drehen-stellentreff-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-cnc-programmierung-und-drehen-willisau-luzern-stellentreff-ch",
+        "polymechaniker-in-per-cnc-programmierung-e-drehen-stellentreff-ag-willisau"
       ],
       "salaryMin": 74500,
       "salaryMax": 127000,
@@ -16248,12 +16345,12 @@
     },
     {
       "id": "stellentreff-2b55383ef40a",
-      "slug": "polymechaniker-in-per-instandhaltung-an-produktionsanlagen-stellentreff-ag-willisau",
+      "slug": "polimeccanico-a-per-la-manutenzione-degli-impianti-di-produzione-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-instandhaltung-an-produktionsanlagen-stellentreff-ag-willisau",
-        "en": "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-per-la-manutenzione-degli-impianti-di-produzione-stellentreff-ag-willisau",
+        "en": "polymechanic-for-maintenance-of-production-equipment-stellentreff-ag-willisau",
+        "fr": "polymecanicien-ne-en-maintenance-des-installations-de-production-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -16299,11 +16396,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch",
+          "polymechaniker-in-per-instandhaltung-an-produktionsanlagen-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-instandhaltung-an-produktionsanlagen-willisau-luzern-stellentreff-ch",
+        "polymechaniker-in-per-instandhaltung-an-produktionsanlagen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -16500,10 +16605,10 @@
     },
     {
       "id": "stellentreff-aad15de10578",
-      "slug": "polymechaniker-in-per-cnc-frasen-e-drehen-stellentreff-ag-willisau",
+      "slug": "polimeccanico-a-per-fresatura-e-tornitura-cnc-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-per-cnc-frasen-e-drehen-stellentreff-ag-willisau",
+        "it": "polimeccanico-a-per-fresatura-e-tornitura-cnc-stellentreff-ag-willisau",
         "en": "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch",
         "fr": "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch"
       },
@@ -16551,11 +16656,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch"
+          "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch",
+          "polymechaniker-in-per-cnc-frasen-e-drehen-stellentreff-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch"
+        "polymechaniker-in-fur-cnc-frasen-und-drehen-willisau-luzern-stellentreff-ch",
+        "polymechaniker-in-per-cnc-frasen-e-drehen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -17754,7 +17861,7 @@
       "slugByLocale": {
         "it": "meccanico-a-polimeccanico-a-capo-team-della-preparazione-del-lavoro-e-vice-responsabile-operativo-stellentreff-ag",
         "en": "polymechanic-team-leader-work-preparation-avor-and-deputy-operations-manager-stellentreff-ag-munchwilen-tg",
-        "de": "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-munchwilen-tg-thurgau",
+        "de": "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg",
         "fr": "polymecanicien-ne-chef-fe-d-equipe-de-preparation-du-travail-et-adjoint-e-a-la-direction-d-exploitation-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -17811,7 +17918,7 @@
           "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg"
         ],
         "de": [
-          "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg"
+          "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-munchwilen-tg-thurgau"
         ],
         "fr": [
           "polymechaniker-in-teamleiter-avor-und-stv-betriebsleitung-stellentreff-ag-munchwilen-tg"
@@ -18352,7 +18459,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-tecnico-a-di-assistenza-per-macchine-e-impianti-stellentreff-ag-langenthal-bern",
         "en": "polymechanic-service-technician-for-machinery-and-plant-service-stellentreff-ag-langenthal-bern",
-        "de": "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-langenthal-bern",
+        "de": "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal",
         "fr": "polymecanicien-ne-technicien-ne-de-service-pour-machines-et-installations-stellentreff-ag-langenthal-bern"
       },
       "company": "Stellentreff AG",
@@ -18409,7 +18516,7 @@
           "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
         ],
         "de": [
-          "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
+          "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-langenthal-bern"
         ],
         "fr": [
           "polymechaniker-in-servicetechniker-in-fur-maschinen-und-anlagenservice-stellentreff-ag-langenthal"
@@ -18441,7 +18548,7 @@
       "slugByLocale": {
         "it": "polimeccanico-assemblaggio-per-assemblaggio-meccanico-internazionale-stellentreff-ag-weinfelden",
         "en": "polymechanic-assembly-for-machine-assembly-international-stellentreff-ag-weinfelden",
-        "de": "polymechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
+        "de": "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden",
         "fr": "polymecanique-assemblage-pour-assemblage-de-machines-international-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -18498,7 +18605,7 @@
           "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
+          "polymechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau"
         ],
         "fr": [
           "polymechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
@@ -18607,7 +18714,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:40:16.271Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z"
+      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a45213622ece",
@@ -19465,12 +19573,12 @@
     },
     {
       "id": "stellentreff-ff2d32b82da7",
-      "slug": "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch",
+      "slug": "polimeccanico-a-lavorazione-cnc-con-infrastrutture-moderne-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch",
-        "it": "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch",
-        "en": "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-lavorazione-cnc-con-infrastrutture-moderne-stellentreff-ag-willisau",
+        "en": "polymechanic-cnc-manufacturing-with-modern-infrastructure-stellentreff-ag-willisau",
+        "fr": "polymecanicien-ne-fabrication-cnc-avec-une-infrastructure-moderne-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -19533,7 +19641,21 @@
       "validThrough": "2027-03-07T21:40:16.268Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:40:16.268Z",
-      "translationHoldSince": "2026-12-08T21:40:51.953Z"
+      "translationHoldSince": "2026-12-08T21:40:51.953Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-mit-moderner-infrastruktur-willisau-luzern-stellentreff-ch"
+      ]
     },
     {
       "id": "stellentreff-66c3c54dc6c0",
@@ -20151,7 +20273,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-a-3-turni-stellentreff-ag-herisau",
         "en": "polymechanic-cnc-production-with-3-shift-readiness-stellentreff-ag-herisau",
-        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden",
+        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-3-equipes-pretes-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -20195,15 +20317,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden",
-        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau"
+        "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
         ],
         "de": [
-          "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau"
+          "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
         ]
       },
       "firstSeenAt": "2026-10-30T09:45:50.119Z",
@@ -22568,7 +22689,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:40:16.259Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3f092b629e73",
@@ -22668,7 +22790,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T21:40:16.259Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-67d3c50ca35e",
@@ -27690,7 +27813,8 @@
       "streetAddress": "Willisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:40:16.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9d56a1f4142e",
@@ -28462,10 +28586,10 @@
     },
     {
       "id": "stellentreff-0994816d1e6e",
-      "slug": "maler-in-per-renovations-e-neubauprojekte-stellentreff-ag-kreuzlingen",
+      "slug": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuova-costruzione-stellentreff-ag-kreuzlingen",
       "slugByLocale": {
         "de": "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch",
-        "it": "maler-in-per-renovations-e-neubauprojekte-stellentreff-ag-kreuzlingen",
+        "it": "imbianchino-a-per-progetti-di-ristrutturazione-e-nuova-costruzione-stellentreff-ag-kreuzlingen",
         "en": "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch",
         "fr": "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch"
       },
@@ -28513,11 +28637,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch"
+          "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch",
+          "maler-in-per-renovations-e-neubauprojekte-stellentreff-ag-kreuzlingen"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch"
+        "maler-in-fur-renovations-und-neubauprojekte-kreuzlingen-thurgau-stellentreff-ch",
+        "maler-in-per-renovations-e-neubauprojekte-stellentreff-ag-kreuzlingen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -29160,7 +29286,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:16.246Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-728cb37dfd68",
@@ -29890,7 +30017,7 @@
       "slugByLocale": {
         "it": "meccanico-delle-macchine-agricole-assemblaggio-di-porte-antincendio-e-industriali-stellentreff-ag-winterthur-zurich",
         "en": "agricultural-machinery-mechanic-assembly-of-fire-protection-and-industrial-doors-stellentreff-ag-winterthur-zurich",
-        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich",
+        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur",
         "fr": "mecanique-de-machines-agricoles-assemblage-de-portes-de-protection-incendie-et-industrielles-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -29947,7 +30074,7 @@
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
+          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich"
         ],
         "fr": [
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
@@ -30230,12 +30357,12 @@
     },
     {
       "id": "stellentreff-3c90a47e6672",
-      "slug": "landmaschinenmechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau",
+      "slug": "meccanico-a-di-macchine-agricole-per-impianti-di-produzione-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "it": "landmaschinenmechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau",
-        "en": "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "fr": "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "it": "meccanico-a-di-macchine-agricole-per-impianti-di-produzione-stellentreff-ag-willisau",
+        "en": "agricultural-machinery-mechanic-for-production-systems-stellentreff-ag-willisau",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-installations-de-production-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -30281,11 +30408,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+          "landmaschinenmechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "landmaschinenmechaniker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+        "landmaschinenmechaniker-in-per-produktionsanlagen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -30924,12 +31059,12 @@
     },
     {
       "id": "stellentreff-83e3a8f3fc02",
-      "slug": "landmaschinenmechaniker-in-per-instandhaltung-stellentreff-ag-sursee",
+      "slug": "meccanico-a-di-macchine-agricole-per-la-manutenzione-stellentreff-ag-sursee",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch",
-        "it": "landmaschinenmechaniker-in-per-instandhaltung-stellentreff-ag-sursee",
-        "en": "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch",
-        "fr": "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch"
+        "it": "meccanico-a-di-macchine-agricole-per-la-manutenzione-stellentreff-ag-sursee",
+        "en": "agricultural-machinery-mechanic-for-maintenance-stellentreff-ag-sursee",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-la-maintenance-stellentreff-ag-sursee"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -30975,11 +31110,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch",
+          "landmaschinenmechaniker-in-per-instandhaltung-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch"
+        "landmaschinenmechaniker-in-fur-instandhaltung-sursee-luzern-stellentreff-ch",
+        "landmaschinenmechaniker-in-per-instandhaltung-stellentreff-ag-sursee"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -31022,7 +31165,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-agricole-per-cilindri-idraulici-e-lavorazioni-cnc-stellentreff-ag-hochdorf",
         "en": "agricultural-machinery-mechanic-for-hydraulic-cylinders-and-cnc-machining-stellentreff-ag-hochdorf",
-        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern",
+        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf",
         "fr": "mecanicien-ne-en-machines-agricoles-pour-verins-hydrauliques-et-usinage-cnc-stellentreff-ag-hochdorf"
       },
       "company": "Stellentreff AG",
@@ -31079,7 +31222,7 @@
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
         ],
         "de": [
-          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
+          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern"
         ],
         "fr": [
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
@@ -31718,7 +31861,7 @@
       "slugByLocale": {
         "it": "progettista-60-80-stellentreff-ag-meilen",
         "en": "design-engineer-60-80-stellentreff-ag-meilen-zurich",
-        "de": "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
+        "de": "konstrukteur-in-60-80-stellentreff-ag-meilen",
         "fr": "constructeur-trice-60-80-stellentreff-ag-meilen-zurich"
       },
       "company": "Stellentreff AG",
@@ -31763,8 +31906,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
-        "progettista-60-80-stellentreff-ag-meilen-zurich",
-        "konstrukteur-in-60-80-stellentreff-ag-meilen"
+        "progettista-60-80-stellentreff-ag-meilen-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -31775,7 +31917,7 @@
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "de": [
-          "konstrukteur-in-60-80-stellentreff-ag-meilen"
+          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "fr": [
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
@@ -31800,7 +31942,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:40:16.240Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d754f02c78d8",
@@ -31900,7 +32043,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T21:40:16.240Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ce5e0cf8890e",
@@ -32546,7 +32690,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:40:16.239Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-78cd58f67269",
@@ -33140,7 +33285,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:40:16.238Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-dea57bc1fe1e",
@@ -33606,7 +33752,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:40:16.237Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fd9d64e1ae03",
@@ -33692,7 +33839,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:16.237Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4978e7825773",
@@ -33778,7 +33926,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.236Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3874acaf31f7",
@@ -33864,7 +34013,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:40:16.236Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d30252aa05cc",
@@ -34036,7 +34186,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.236Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ce788c43d35d",
@@ -34136,7 +34287,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:40:16.235Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5bf7b88922c3",
@@ -34222,7 +34374,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.235Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-675ee8fad44f",
@@ -34480,7 +34633,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.235Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c5a94a281770",
@@ -34572,7 +34726,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:40:16.235Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z"
+      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bfc7fc80f6f7",
@@ -35228,7 +35383,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:40:16.230Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-01b35ec6d62d",
@@ -35850,7 +36006,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-attrezzature-moderne-stellentreff-ag-stans",
         "en": "gardener-landscaping-and-grounds-maintenance-with-modern-equipment-stellentreff-ag-stans",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden",
+        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans",
         "fr": "jardinier-ere-paysagiste-avec-des-equipements-modernes-stellentreff-ag-stans"
       },
       "company": "Stellentreff AG",
@@ -35907,7 +36063,7 @@
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
         ],
         "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
+          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden"
         ],
         "fr": [
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
@@ -37126,9 +37282,9 @@
     },
     {
       "id": "stellentreff-915fc31467ff",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-unterhalt-stellentreff-ag-luzern",
+      "slug": "giardiniera-giardiniere-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-stellentreff-ag-luzern",
       "slugByLocale": {
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-unterhalt-stellentreff-ag-luzern",
+        "it": "giardiniera-giardiniere-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-stellentreff-ag-luzern",
         "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern",
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern"
@@ -37185,7 +37341,8 @@
         "jardinier-jardinage-et-amenagement-paysager-pour-les-nouvelles-installations-et-l-entretien-stellentreff-ag-luzern",
         "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-stellentreff-ag-luzern-luzern",
         "gardener-garden-and-landscape-construction-for-new-installations-and-maintenance-stellentreff-ag-luzern-luzern",
-        "jardinier-ere-amenagement-de-jardins-et-paysagisme-pour-nouvelles-installations-et-entretien-stellentreff-ag-luzern"
+        "jardinier-ere-amenagement-de-jardins-et-paysagisme-pour-nouvelles-installations-et-entretien-stellentreff-ag-luzern",
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-unterhalt-stellentreff-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -37193,7 +37350,8 @@
           "giardiniere-giardinaggio-e-giardinaggio-per-nuove-installazioni-e-manutenzione-stellentreff-ag-luzern-luzern",
           "giardiniere-giardinaggio-e-giardinaggio-per-nuove-installazioni-e-manutenzione-stellentreff-ag-luzern",
           "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-e-manutenzione-stellentreff-ag-luzern-luzern",
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-unterhalt-luzern-luzern",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-unterhalt-stellentreff-ag-luzern"
         ],
         "en": [
           "gardener-gardening-and-landscaping-for-new-landscaping-and-maintenance-stellentreff-ag-luzern-luzern",
@@ -40741,7 +40899,7 @@
       "slugByLocale": {
         "it": "elettroinstallatore-trice-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -40786,8 +40944,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
-        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur",
-        "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+        "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -40795,7 +40952,7 @@
           "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ]
       },
       "firstSeenAt": "2026-10-23T09:47:13.527Z",
@@ -42920,7 +43077,8 @@
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:40:16.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9bbb2daa5862",
@@ -43005,7 +43163,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:16.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-67e64f08f9ba",
@@ -43090,7 +43249,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:16.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ebe509b2dde3",
@@ -43268,7 +43428,7 @@
       "slugByLocale": {
         "it": "elettricista-installazioni-di-porte-industriali-e-antincendio-stellentreff-ag-winterthur",
         "en": "electrician-industrial-and-fire-protection-door-installations-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich",
+        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur",
         "fr": "electricien-installations-de-portes-industrielles-et-de-protection-incendie-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -43325,7 +43485,7 @@
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
@@ -43951,7 +44111,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:40:16.211Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-79c9ef43939d",
@@ -44299,7 +44460,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:40:16.209Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z"
+      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f5a59ed6c144",
@@ -45466,7 +45628,7 @@
       "slugByLocale": {
         "it": "automatista-per-la-costruzione-di-quadri-elettrici-progetti-interessanti-e-assunzione-a-tempo-indeterminato-stellentreff",
         "en": "automation-technician-for-switchgear-construction-interesting-projects-and-permanent-employment-stellentreff-ag-wil-sg",
-        "de": "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-wil-sg-st-gallen",
+        "de": "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg",
         "fr": "automaticien-ne-en-construction-de-tableaux-electriques-projets-interessants-et-poste-fixe-stellentreff-ag-wil-sg"
       },
       "company": "Stellentreff AG",
@@ -45523,7 +45685,7 @@
           "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
         ],
         "de": [
-          "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
+          "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-wil-sg-st-gallen"
         ],
         "fr": [
           "automatiker-in-schaltanlagenbau-interessante-projekte-und-festanstellung-stellentreff-ag-wil-sg"
@@ -46984,12 +47146,12 @@
     },
     {
       "id": "stellentreff-e21215b4232f",
-      "slug": "automatiker-in-per-produktionsanlagen-stellentreff-ag-willisau",
+      "slug": "tecnico-a-dell-automazione-per-impianti-di-produzione-stellentreff-ag-willisau",
       "slugByLocale": {
         "de": "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "it": "automatiker-in-per-produktionsanlagen-stellentreff-ag-willisau",
-        "en": "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
-        "fr": "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "it": "tecnico-a-dell-automazione-per-impianti-di-produzione-stellentreff-ag-willisau",
+        "en": "automation-technician-for-production-systems-stellentreff-ag-willisau",
+        "fr": "automaticien-ne-pour-installations-de-production-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -47035,11 +47197,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+          "automatiker-in-per-produktionsanlagen-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch"
+        "automatiker-in-fur-produktionsanlagen-willisau-luzern-stellentreff-ch",
+        "automatiker-in-per-produktionsanlagen-stellentreff-ag-willisau"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -48344,7 +48514,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:40:16.201Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-67241a0770b9",
@@ -48448,7 +48619,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-10T21:40:16.201Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-13T03:39:53.797Z"
+      "translationHoldReleasedAt": "2026-10-13T03:39:53.797Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4fd86c7fb194",
@@ -49142,7 +49314,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:40:16.200Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z"
+      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fdbfad6a1039",
@@ -49228,7 +49401,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.199Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-99acd756a402",
@@ -49394,7 +49568,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:40:16.199Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3156d77fe556",
@@ -49566,7 +49741,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:16.199Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c3e2e2e4aa8e",
@@ -49652,7 +49828,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:40:16.199Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-86f6ef46c438",
@@ -49742,7 +49919,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:40:16.199Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z"
+      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bd9dbfbb0ff2",
@@ -49998,7 +50176,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:40:16.198Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c1f97f0583ed",
@@ -50360,7 +50539,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:40:16.196Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a020a4d3f7a7",
@@ -50632,7 +50812,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:16.196Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8e9306ac6a39",
@@ -51608,7 +51789,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:16.194Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4951a17e1720",
@@ -51778,7 +51960,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.194Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c969032886cc",
@@ -52036,7 +52219,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:40:16.194Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-975c4cd91eb0",
@@ -52208,7 +52392,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:40:16.194Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-e7e7e303e000",
@@ -53879,7 +54064,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:40:16.188Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-786bddb15cf6",
@@ -53887,7 +54073,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "en": "carpenter-assistant-for-installation-of-wooden-facades-stellentreff-ag-winterthur-zurich",
-        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich",
+        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur",
         "fr": "charpentier-charpentiere-ouvrier-ouvriere-auxiliaire-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -53935,8 +54121,7 @@
         "carpentiere-a-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "carpenter-laborer-for-installing-wooden-facades-stellentreff-ag-winterthur-zurich",
         "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
-        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur",
-        "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -53949,7 +54134,7 @@
           "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "de": [
-          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "fr": [
           "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
@@ -53975,7 +54160,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:40:16.188Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-981279d894ce",
@@ -54313,7 +54499,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-per-macchine-fresatrici-cnc-e-lavorazione-dei-profili-stellentreff-ag-weinfelden",
         "en": "polymechanic-for-cnc-milling-machines-and-profile-machining-stellentreff-ag-weinfelden",
-        "de": "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-weinfelden-thurgau",
+        "de": "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden",
         "fr": "polymecanicien-ne-pour-machines-de-fraisage-cnc-et-usinage-de-profils-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -54370,7 +54556,7 @@
           "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden"
+          "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-weinfelden-thurgau"
         ],
         "fr": [
           "polymechaniker-in-fur-cnc-frasmaschinen-und-profilbearbeitung-stellentreff-ag-weinfelden"
@@ -55786,7 +55972,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:40:16.183Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ece47ef8fc5e",
@@ -56072,7 +56259,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.182Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-03135f1cab34",
@@ -56534,7 +56722,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:40:16.181Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8af6b0b22204",
@@ -57749,7 +57938,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a601c51ed2b1",
@@ -57835,7 +58025,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:40:16.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z"
+      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-964371ad68da",
@@ -58007,7 +58198,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:40:16.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cb7eb3bb3351",
@@ -58474,7 +58666,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-tecnico-a-nel-settore-della-sicurezza-tecnica-stellentreff-ag-dietikon-zurich",
         "en": "electrical-installer-technician-in-the-field-of-security-technology-stellentreff-ag-dietikon-zurich",
-        "de": "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich",
+        "de": "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon",
         "fr": "installateur-trice-electricien-ne-technicien-ne-en-systemes-de-securite-stellentreff-ag-dietikon-zurich"
       },
       "company": "Stellentreff AG",
@@ -58532,7 +58724,7 @@
           "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon"
         ],
         "de": [
-          "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon"
+          "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-dietikon-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-techniker-im-bereich-sicherheitstechnik-stellentreff-ag-dietikon",
@@ -58735,7 +58927,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-produzione-manutenzione-con-attrezzature-moderne-stellentreff-ag-willisau-luzern",
         "en": "production-mechanic-maintenance-with-modern-tools-stellentreff-ag-willisau-luzern",
-        "de": "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-willisau-luzern",
+        "de": "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau",
         "fr": "mecanicien-ne-de-production-maintenance-avec-des-equipements-de-travail-modernes-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
@@ -58791,7 +58983,7 @@
           "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
         ],
         "de": [
-          "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
+          "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-willisau-luzern"
         ],
         "fr": [
           "produktionsmechaniker-in-instandhaltung-mit-modernen-arbeitsmitteln-stellentreff-ag-willisau"
@@ -58916,7 +59108,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:40:16.172Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a92388795d8f",
@@ -59353,7 +59546,7 @@
       "slugByLocale": {
         "it": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggi-e-interventi-di-assistenza-stellentreff-ag-sursee-luzern",
         "en": "metalworker-general-laborer-for-installations-and-service-calls-stellentreff-ag-sursee-luzern",
-        "de": "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-sursee-luzern",
+        "de": "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee",
         "fr": "constructeur-constructrice-metallique-ouvrier-ouvriere-auxiliaire-pour-les-travaux-de-montage-et-les-interventions-de"
       },
       "company": "Stellentreff AG",
@@ -59410,7 +59603,7 @@
           "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee"
         ],
         "de": [
-          "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee"
+          "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-sursee-luzern"
         ],
         "fr": [
           "metallbauer-in-hilfsarbeiter-in-fur-montagen-und-serviceeinsatze-stellentreff-ag-sursee"
@@ -60612,7 +60805,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:40:16.170Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-1c3b20b3cb3f",
@@ -61839,7 +62033,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.168Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-385a0db90891",
@@ -62097,7 +62292,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:40:16.166Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5a4dc07a4847",
@@ -62802,7 +62998,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.164Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fd07e7ad33dd",
@@ -63854,7 +64051,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-07T21:40:16.162Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z"
+      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4127fceed0b1",
@@ -64614,7 +64812,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:40:16.161Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z"
+      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cb578478a3a3",
@@ -64704,7 +64903,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:40:16.161Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-0311b8db1cc5",
@@ -65808,7 +66008,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:40:16.157Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c9d99f209f63",
@@ -67102,7 +67303,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:40:16.152Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b3112debb3aa",
@@ -68483,7 +68685,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:40:16.149Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z"
+      "translationHoldReleasedAt": "2026-12-08T21:40:51.953Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3771350d7068",
@@ -68753,7 +68956,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-26T21:40:16.148Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-be615315e2db",
@@ -68761,7 +68965,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "installation-electrician-for-high-and-low-voltage-installations-stellentreff-ag-winterthur",
-        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "electricien-d-installation-pour-installations-haute-et-basse-tension-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -68818,7 +69022,7 @@
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ],
         "fr": [
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
@@ -69379,7 +69583,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:40:16.147Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-376744dac075",
@@ -69926,7 +70131,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:40:16.142Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f0789811c800",

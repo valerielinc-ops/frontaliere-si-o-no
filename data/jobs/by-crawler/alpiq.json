@@ -1,11 +1,11 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-08T21:38:07.725Z",
+  "assembledAt": "2026-12-13T19:49:40.399Z",
   "runId": "48164153697",
   "jobs": [
     {
       "id": "alpiq-f05066085344",
-      "slug": "senior-gas-prop-trader-alpiq-olten",
+      "slug": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
       "slugByLocale": {
         "it": "trader-senior-del-gas-per-conto-proprio-alpiq-olten",
         "en": "senior-gas-prop-trader-alpiq-olten",
@@ -78,11 +78,19 @@
           "maxValue": 198000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-gas-prop-trader-alpiq-olten"
+        ]
+      },
+      "previousSlugs": [
+        "senior-gas-prop-trader-alpiq-olten"
+      ]
     },
     {
       "id": "alpiq-722140b8ffd5",
-      "slug": "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen",
+      "slug": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
       "slugByLocale": {
         "it": "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
         "en": "technical-operations-employee-at-gosgen-hydroelectric-power-plant-alpiq-niedergosgen",
@@ -130,7 +138,7 @@
       "crawledAt": "2026-12-08T21:37:12.465Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
-      "retranslationAttempts": 82,
+      "retranslationAttempts": 85,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:37:12.465Z",
@@ -148,15 +156,23 @@
           "unitText": "YEAR"
         }
       },
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
+        ]
+      },
+      "previousSlugs": [
+        "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
+      ]
     },
     {
       "id": "alpiq-f196c2eca833",
-      "slug": "senior-application-operation-manager-alpiq-switzerland",
+      "slug": "gestione-delle-applicazioni-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "gestione-delle-applicazioni-senior-alpiq-lausanne",
         "en": "senior-application-operation-manager-alpiq-switzerland",
-        "de": "senior-application-operation-manager-alpiq-switzerland",
+        "de": "senior-application-operations-manager-alpiq-lausanne",
         "fr": "gestionnaire-principal-des-operations-d-application-alpiq-lausanne"
       },
       "company": "Alpiq",
@@ -204,6 +220,12 @@
       "previousSlugsByLocale": {
         "fr": [
           "senior-application-operation-manager-alpiq-switzerland"
+        ],
+        "it": [
+          "senior-application-operation-manager-alpiq-switzerland"
+        ],
+        "de": [
+          "senior-application-operation-manager-alpiq-switzerland"
         ]
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
@@ -222,11 +244,12 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "id": "alpiq-d4b7d5a85b98",
-      "slug": "senior-option-trader-alpiq-lausanne",
+      "slug": "commercio-di-opzione-senior-alpiq-lausanne",
       "slugByLocale": {
         "it": "commercio-di-opzione-senior-alpiq-lausanne",
         "en": "senior-option-trader-alpiq-lausanne",
@@ -282,6 +305,9 @@
           "commercio-di-opzione-senior-alpiq-lausanne"
         ],
         "fr": [
+          "senior-option-trader-alpiq-lausanne"
+        ],
+        "it": [
           "senior-option-trader-alpiq-lausanne"
         ]
       },
@@ -370,96 +396,12 @@
       }
     },
     {
-      "id": "alpiq-dddf07529865",
-      "slug": "commerciante-di-beni-alpiq-lausanne-62dbe10da3",
-      "slugByLocale": {
-        "it": "commerciante-di-beni-alpiq-lausanne-62dbe10da3",
-        "en": "asset-trader-alpiq-lausanne",
-        "de": "vermogensverwalter-alpiq-lausanne",
-        "fr": "trafic-d-actifs-alpiq-lausanne"
-      },
-      "company": "Alpiq",
-      "companyKey": "alpiq",
-      "companyDomain": "alpiq.com",
-      "title": "Asset Trader",
-      "titleByLocale": {
-        "it": "Commerciante di beni",
-        "en": "Asset Trader",
-        "de": "Vermögenshandel",
-        "fr": "Métiers d'actifs"
-      },
-      "description": "Mission\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth. Your work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour main responsibilities\n\n• Lead the active trading and risk management of the Asset portfolio, ensuring disciplined execution and clear ownership of positions and outcomes.\n\n• Drive business growth by unlocking optimization potential, new trading opportunities, and portfolio enhancements.\n\n• Act as the primary interface to Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, other trading desks and other key stakeholders, ensuring strong alignment and fast decision‑making.\n\n• Develop, coach, and empower team members, strengthening individual accountability, technical skills, and leadership capabilities.\n\n• Foster a strong performance culture anchored in learning, ownership, transparency, and outcome focus.\n\n• Lead transformation initiatives across processes, tools, and ways of working to elevate trading and risk standards.\n\n• Full P&L accountability\n\nYour profile\n\n• Strong motivation and capability to grow into a leadership role.\n\n• Passion for developing people, fostering learning, and building high‑performing, empowered teams.\n\n• Comfortable driving transformation in processes, tools, and ways of working in a complex environment.\n\n• Excellent communication skills, with the ability to clearly articulate risks, performance, and strategic choices to senior management.\n\n• Strong track record of P&L ownership in energy markets.\n\n• Proven experience in options trading.\n\n• 10+ years’ experience in trading European Gas & Power markets\n\n• Language: English Fluent, Other languages is a strong advantage\n\n• Programming skills: advanced level (python)",
-      "descriptionByLocale": {
-        "it": "Missione\n\nIn questo ruolo, aiutate a portare il nostro valore. Impariamo e cresciamo insieme. nella pratica quotidiana attraverso approcci commerciali continuamente impegnativi, rafforzando le capacità di rischio e imparando dai risultati. Condividendo il volante con i beni e prendendo una chiara proprietà di rischio, prestazioni e creazione di valore, si assicurano risultati robusti consentendo una crescita sostenibile. Il vostro lavoro è altamente collaborativo.\n\nAgite come partner strategico di Asset Management, Origine, Rischio e leadership senior, concentrandosi sui risultati, traducendo la strategia in esecuzione, guidando la trasformazione, sviluppando talenti e rafforzando una cultura della proprietà e della responsabilità attraverso la scrivania.\n\nResponsabilità\n\n- Guidare la negoziazione attiva e la gestione del rischio del portafoglio Asset, garantendo un'esecuzione disciplinata e una chiara titolarità di posizioni e risultati. - Guidare la crescita del business sbloccando il potenziale di ottimizzazione, nuove opportunità di negoziazione e miglioramenti del portafoglio. - Agire come interfaccia primaria per Asset Management, Origine, Rischio, Quants, Strutturazione, Ottimizzazione Asset, Analisi di mercato, Medio Ufficio, altri banchi di negoziazione e altri principali stakeholder, garantendo un forte allineamento e un rapido processo decisionale.\n\n- Sviluppare, allenare e potenziare i membri del team, rafforzare la responsabilità individuale, le competenze tecniche e le capacità di leadership. - Promuovere una forte cultura delle prestazioni ancorata all'apprendimento, alla proprietà, alla trasparenza e alla messa a fuoco dei risultati. - Leader iniziative di trasformazione attraverso processi, strumenti e modi di lavorare a 124 standard di negoziazione e di rischio. - Completa responsabilità P&L\n\nRequisiti\n\n- Forte motivazione e capacità di crescere in un ruolo di leadership. - Passione per lo sviluppo delle persone, la promozione dell'apprendimento, e la costruzione di team ad alte prestazioni, potenti. - Confortevole trasformazione di guida in processi, strumenti e modi di lavorare in un ambiente complesso. - Ottima capacità di comunicazione, con la capacità di articolare chiaramente i rischi, le prestazioni e le scelte strategiche per l'alta dirigenza. - Forte esperienza di proprietà P&L nei mercati dell'energia. - Proven esperienza nel trading di opzioni.\n\n- 10+ anni. esperienza nel commercio dei mercati europei del gas e dell'energia - Lingua: Inglese Fluente, Altre lingue è un forte vantaggio - Abilità di programmazione: livello avanzato (python)",
-        "en": "Mission\n\nIn this role, you help bring our value “We learn and grow together” into everyday practice by continuously challenging trading approaches, strengthening risk capabilities, and learning from outcomes. By sharing the steering wheel with Assets and taking clear ownership of risk, performance, and value creation, you ensure robust results while enabling sustainable growth. Your work is highly collaborative. You act as a strategic sparring partner to Asset Management, Origination, Risk, and senior leadership, focusing on outcomes while translating strategy into execution, driving transformation, developing talent, and reinforcing a culture of ownership and accountability across the desk.\n\nYour main responsibilities\n\n• Lead the active trading and risk management of the Asset portfolio, ensuring disciplined execution and clear ownership of positions and outcomes.\n\n• Drive business growth by unlocking optimization potential, new trading opportunities, and portfolio enhancements.\n\n• Act as the primary interface to Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, other trading desks and other key stakeholders, ensuring strong alignment and fast decision‑making.\n\n• Develop, coach, and empower team members, strengthening individual accountability, technical skills, and leadership capabilities.\n\n• Foster a strong performance culture anchored in learning, ownership, transparency, and outcome focus.\n\n• Lead transformation initiatives across processes, tools, and ways of working to elevate trading and risk standards.\n\n• Full P&L accountability\n\nYour profile\n\n• Strong motivation and capability to grow into a leadership role.\n\n• Passion for developing people, fostering learning, and building high‑performing, empowered teams.\n\n• Comfortable driving transformation in processes, tools, and ways of working in a complex environment.\n\n• Excellent communication skills, with the ability to clearly articulate risks, performance, and strategic choices to senior management.\n\n• Strong track record of P&L ownership in energy markets.\n\n• Proven experience in options trading.\n\n• 10+ years’ experience in trading European Gas & Power markets\n\n• Language: English Fluent, Other languages is a strong advantage\n\n• Programming skills: advanced level (python)",
-        "de": "Mission\n\nIn dieser Rolle tragen Sie dazu bei, unseren Wert \"Wir lernen und wachsen gemeinsam\" in die tägliche Praxis umzusetzen, indem Sie Handelsansätze kontinuierlich hinterfragen, Risikofähigkeiten stärken und aus Ergebnissen lernen. Indem Sie das Steuer mit Assets teilen und klare Verantwortung für Risiko, Leistung und Wertschöpfung übernehmen, stellen Sie robuste Ergebnisse sicher und ermöglichen gleichzeitig nachhaltiges Wachstum. Ihre Arbeit ist stark kollaborativ. Sie agieren als strategischer Sparringspartner für Asset Management, Origination, Risk und das Senior Management, konzentrieren sich auf Ergebnisse, übersetzen Strategie in Ausführung, treiben Transformation voran, entwickeln Talente und stärken eine Kultur der Eigenverantwortung und Rechenschaftspflicht über die gesamte Desk.\n\nVerantwortlichkeiten\n\n- Führen des aktiven Handels und des Risikomanagements des Asset-Portfolios, mit sicherer, disziplinierter Ausführung und klarer Verantwortung für Positionen und Ergebnisse.\n- Förderung des Geschäftswachstums durch Freisetzung von Optimierungspotenzial, neuen Handelsmöglichkeiten und Portfolioverbesserungen.\n- Agieren als primäre Schnittstelle zu Asset Management, Origination, Risk, Quants, Structuring, Asset Optimisation, Market Analysis, Middle Office, anderen Handelsdesks und anderen Schlüsselstakeholdern, um starke Ausrichtung und schnelle Entscheidungsfindung sicherzustellen.\n- Entwicklung, Coaching und Befähigung von Teammitgliedern, Stärkung der individuellen Verantwortung, technischen Fähigkeiten und Führungskompetenzen.\n- Förderung einer starken Leistungskultur, die auf Lernen, Eigenverantwortung, Transparenz und Ergebnisorientierung basiert.\n- Führung von Transformationsinitiativen in Prozessen, Tools und Arbeitsweisen, um Handels- und Risikostandards zu heben.\n- Volle P&L-Verantwortung\n\nAnforderungen\n\n- Starke Motivation und Fähigkeit, in eine Führungsrolle hineinzuwachsen.\n- Leidenschaft für die Entwicklung von Menschen, die Förderung des Lernens und den Aufbau leistungsstarker, befähigter Teams.\n- Komfort bei der Führung von Transformationen in Prozessen, Tools und Arbeitsweisen in einer komplexen Umgebung.\n- Exzellente Kommunikationsfähigkeiten, mit der Fähigkeit, Risiken, Leistungen und strategische Entscheidungen klar gegenüber dem Senior Management zu artikulieren.\n- Starke Erfolgsbilanz in der P&L-Verantwortung auf Energiemärkten.\n- Nachgewiesene Erfahrung im Optionshandel.\n- Mehr als 10 Jahre Erfahrung im Handel auf den europäischen Gas- und Strommärkten\n- Sprache: Fließend Englisch, andere Sprachen sind ein starker Vorteil\n- Programmierkenntnisse: Fortgeschrittenes Niveau (Python)",
-        "fr": "Mission\n\nDans ce rôle, vous contribuez à mettre en pratique quotidienne notre valeur « Nous apprenons et grandissons ensemble » en défiant continuellement les approches de trading, en renforçant les capacités de gestion des risques et en tirant des leçons des résultats. En partageant le volant avec les Assets et en assumant une responsabilité claire du risque, de la performance et de la création de valeur, vous garantissez des résultats solides tout en permettant une croissance durable. Votre travail est très collaboratif. Vous agissez en tant que partenaire stratégique pour l'Asset Management, l'Origination, le Risk et la direction senior, en vous concentrant sur les résultats tout en traduisant la stratégie en exécution, en pilotant la transformation, en développant les talents et en renforçant une culture de responsabilité et de redevabilité sur l'ensemble du desk.\n\nResponsabilités\n\n- Diriger le trading actif et la gestion des risques du portefeuille Asset, en garantissant une exécution disciplinée et une responsabilité claire des positions et des résultats.\n- Stimuler la croissance commerciale en débloquant le potentiel d'optimisation, de nouvelles opportunités de trading et d'améliorations du portefeuille.\n- Agir en tant qu'interface principale avec l'Asset Management, l'Origination, le Risk, les Quants, le Structuring, l'Asset Optimisation, l'Analyse de marché, le Middle Office, les autres desks de trading et les autres parties prenantes clés, en assurant une forte alignement et une prise de décision rapide.\n- Développer, coacher et autonomiser les membres de l'équipe, en renforçant la responsabilité individuelle, les compétences techniques et les capacités de leadership.\n- Favoriser une forte culture de la performance ancrée dans l'apprentissage, la responsabilité, la transparence et l'orientation vers les résultats.\n- Piloter les initiatives de transformation dans les processus, les outils et les modes de travail pour élever les normes de trading et de risque.\n- Responsabilité complète du P&L\n\nExigences\n\n- Forte motivation et capacité à évoluer vers un rôle de leadership.\n- Passion pour le développement des personnes, la promotion de l'apprentissage et la construction d'équipes performantes et autonomes.\n- Aisance à piloter la transformation dans les processus, les outils et les modes de travail dans un environnement complexe.\n- Excellentes compétences en communication, avec la capacité d'articuler clairement les risques, la performance et les choix stratégiques à la direction senior.\n- Solide historique de responsabilité du P&L sur les marchés de l'énergie.\n- Expérience éprouvée dans le trading d'options.\n- Plus de 10 ans d'expérience dans le trading des marchés européens du Gaz et de l'Électricité\n- Langue : Anglais courant, les autres langues sont un atout majeur\n- Compétences en programmation : niveau avancé (python)"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Lausanne",
-      "canton": "VD",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "employmentType": "FULL_TIME",
-      "category": "energy",
-      "contract": "full-time",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.alpiq.com/career/open-jobs/your-application/417",
-      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=417&lang=en_GB",
-      "source": "Alpiq Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-07T21:45:03.226Z",
-      "previousSlugs": [
-        "asset-trader-alpiq-lausanne",
-        "commerciante-di-beni-alpiq-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "asset-trader-alpiq-lausanne"
-        ],
-        "fr": [
-          "asset-trader-alpiq-lausanne"
-        ],
-        "it": [
-          "asset-trader-alpiq-lausanne",
-          "commerciante-di-beni-alpiq-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-11-25T21:49:30.032Z",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:45:03.226Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 83000,
-      "salaryMax": 127000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127000,
-          "unitText": "YEAR"
-        }
-      },
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:37:12.485Z"
-    },
-    {
       "id": "alpiq-4973c3125be5",
-      "slug": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+      "slug": "responsabile-della-strategia-di-trading-cross-commodity-alpiq-lausanne-or-olten",
       "slugByLocale": {
         "en": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
-        "it": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
-        "de": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+        "it": "responsabile-della-strategia-di-trading-cross-commodity-alpiq-lausanne-or-olten",
+        "de": "leitender-cross-commodity-trading-stratege-alpiq-lausanne-or-olten",
         "fr": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
       },
       "company": "Alpiq",
@@ -517,11 +459,22 @@
           "maxValue": 179500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
+        ],
+        "de": [
+          "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
+        ]
+      },
+      "previousSlugs": [
+        "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
+      ]
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
-      "slug": "social-media-content-creator-alpiq-switzerland",
+      "slug": "creatore-di-contenuti-social-media-alpiq-lausanne",
       "slugByLocale": {
         "it": "creatore-di-contenuti-social-media-alpiq-lausanne",
         "en": "social-media-content-creator-alpiq-switzerland",
@@ -576,6 +529,9 @@
         ],
         "fr": [
           "social-media-content-creator-alpiq-switzerland"
+        ],
+        "it": [
+          "social-media-content-creator-alpiq-switzerland"
         ]
       },
       "firstSeenAt": "2026-11-23T21:46:17.450Z",
@@ -598,12 +554,12 @@
     },
     {
       "id": "alpiq-87ea11228d7f",
-      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+      "slug": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne",
       "slugByLocale": {
         "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
-        "it": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
-        "de": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
-        "fr": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
+        "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne",
+        "de": "quantitative-ingenieurin-quantitativer-ingenieur-quantitative-systemsingenieurin-quantitativer-systemsingenieur-alpiq",
+        "fr": "ingenieur-quantitatif-ingenieur-systemes-quantitatifs-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -648,12 +604,14 @@
         "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
         "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
         "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
-        "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+        "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten",
+        "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
         ],
         "en": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
@@ -661,11 +619,13 @@
         "de": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
           "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
-          "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten"
+          "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten",
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
         ],
         "fr": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-          "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+          "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten",
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-07T21:45:03.230Z",
@@ -688,12 +648,12 @@
     },
     {
       "id": "alpiq-c5356673dc70",
-      "slug": "head-of-ot-operation-alpiq-lausanne",
+      "slug": "capo-dell-operazione-ot-alpiq-lausanne",
       "slugByLocale": {
         "en": "head-of-ot-operation-alpiq-lausanne",
-        "it": "head-of-ot-operation-alpiq-lausanne",
-        "de": "head-of-ot-operation-alpiq-lausanne",
-        "fr": "head-of-ot-operation-alpiq-lausanne"
+        "it": "capo-dell-operazione-ot-alpiq-lausanne",
+        "de": "leiter-der-ot-operation-alpiq-lausanne",
+        "fr": "chef-de-l-operation-ot-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -752,7 +712,21 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-08T21:37:12.472Z"
+      "firstSeenAt": "2026-12-08T21:37:12.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-ot-operation-alpiq-lausanne"
+        ],
+        "de": [
+          "head-of-ot-operation-alpiq-lausanne"
+        ],
+        "fr": [
+          "head-of-ot-operation-alpiq-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-ot-operation-alpiq-lausanne"
+      ]
     },
     {
       "id": "alpiq-1524c2afbf72",
@@ -840,16 +814,32 @@
           "asset-trader-alpiq-lausanne",
           "trafic-d-actifs-alpiq-lausanne"
         ]
+      },
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "commerciante-di-beni-alpiq-lausanne": "VD",
+          "asset-trader-alpiq-lausanne": "VD",
+          "commerciante-di-beni-alpiq-lausanne-62dbe10da3": "VD"
+        },
+        "de": {
+          "vermogensverwalter-alpiq-lausanne": "VD",
+          "asset-trader-alpiq-lausanne": "VD"
+        },
+        "fr": {
+          "trafic-d-actifs-alpiq-lausanne": "VD",
+          "asset-trader-alpiq-lausanne": "VD"
+        }
       }
     },
     {
       "id": "alpiq-0d0796c1317c",
-      "slug": "ot-network-system-engineer-alpiq-switzerland",
+      "slug": "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne",
       "slugByLocale": {
         "en": "ot-network-system-engineer-alpiq-switzerland",
-        "it": "ot-network-system-engineer-alpiq-switzerland",
-        "de": "ot-network-system-engineer-alpiq-switzerland",
-        "fr": "ot-network-system-engineer-alpiq-switzerland"
+        "it": "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne",
+        "de": "ot-netzwerk-und-systemingenieur-alpiq-lausanne",
+        "fr": "ingenieur-reseau-et-systemes-ot-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -908,7 +898,21 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-10-30T21:41:25.278Z"
+      "firstSeenAt": "2026-10-30T21:41:25.278Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ot-network-system-engineer-alpiq-switzerland"
+        ],
+        "de": [
+          "ot-network-system-engineer-alpiq-switzerland"
+        ],
+        "fr": [
+          "ot-network-system-engineer-alpiq-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "ot-network-system-engineer-alpiq-switzerland"
+      ]
     }
   ]
 }

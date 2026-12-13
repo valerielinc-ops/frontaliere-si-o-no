@@ -1,0 +1,24 @@
+{
+  "companyKey": "jansen-com",
+  "companyName": "Jansen AG",
+  "companyHost": "jansen.com",
+  "verifiedEmployerDomain": "jansen.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.jansen.com/it/carriera/jansen-datore-di-lavoro-e-formatore-professionale.html"
+  ],
+  "detailTemplate": "/it/building-systems-sistema-profili-acciaio/servici-sistemi-in-acciaio/lavorazione/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Tecnologia di curvatura",
+    "Progettazione officine"
+  ],
+  "canton": "SG",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-13T21:25:57.950Z",
+  "candidateKey": "jansen@oberriet-sg"
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "csvm-mustair",
-  "assembledAt": "2026-12-08T21:34:33.934Z",
+  "assembledAt": "2026-12-13T19:58:37.746Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -178,12 +178,12 @@
     },
     {
       "id": "csvm-mustair-dcd8f045416e",
-      "slug": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
+      "slug": "medizinische-praxisassistentin-cfc-60-80-center-da-sanda-val-mustair-csvm-sta",
       "slugByLocale": {
         "de": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
-        "it": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
-        "en": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
-        "fr": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        "it": "medizinische-praxisassistentin-cfc-60-80-center-da-sanda-val-mustair-csvm-sta",
+        "en": "medical-practice-assistant-efz-60-80-center-da-sanda-val-mustair-csvm-sta",
+        "fr": "assistant-de-medecine-efz-60-80-center-da-sanda-val-mustair-csvm-sta"
       },
       "company": "Center da Sanda Val Müstair (CSVM)",
       "companyKey": "csvm-mustair",
@@ -245,16 +245,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:34:26.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:26.318Z"
+      "firstSeenAt": "2026-12-08T21:34:26.318Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+      ]
     },
     {
       "id": "csvm-mustair-00c4760e6bad",
-      "slug": "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+      "slug": "coordinatrice-di-studio-medico-o-assistente-di-studio-medico-come-responsabile-dello-studio-80-100-center-da-sanda-val",
       "slugByLocale": {
         "de": "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
-        "it": "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
-        "en": "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
-        "fr": "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair"
+        "it": "coordinatrice-di-studio-medico-o-assistente-di-studio-medico-come-responsabile-dello-studio-80-100-center-da-sanda-val",
+        "en": "med-practice-coordinator-or-med-practice-assistant-as-practice-manager-80-100-center-da-sanda-val-mustair-csvm-sta",
+        "fr": "coordonnateur-de-cabinet-ou-assistant-de-cabinet-en-tant-que-responsable-de-cabinet-80-100-center-da-sanda-val-mustair"
       },
       "company": "Center da Sanda Val Müstair (CSVM)",
       "companyKey": "csvm-mustair",
@@ -301,11 +316,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
+          "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+        ],
+        "en": [
+          "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair"
+        ],
+        "fr": [
           "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair"
         ]
       },
       "previousSlugs": [
-        "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair"
+        "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
+        "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,

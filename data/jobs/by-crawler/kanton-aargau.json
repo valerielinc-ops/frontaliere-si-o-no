@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-aargau",
-  "assembledAt": "2026-12-08T21:43:05.451Z",
+  "assembledAt": "2026-12-13T20:10:20.418Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -494,7 +494,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-6898182c18e4",
@@ -802,7 +803,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-baden-6017698752",
         "en": "legal-intern-legal-intern-100-kanton-aargau-baden",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
@@ -854,7 +855,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
         "interno-legale-interno-legale-100-kanton-aargau-baden",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -864,7 +866,7 @@
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -1051,7 +1053,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-8112f4105415",
@@ -1390,7 +1393,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-1a55b48e5020",
@@ -1559,7 +1563,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-19fc4ba91b9a",
@@ -1898,7 +1903,8 @@
       },
       "streetAddress": "Aarburg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-6d8124086285",
@@ -2066,7 +2072,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-2cc9c89f5ac6",
@@ -2405,7 +2412,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-d2f9e6ea5d20",
@@ -2828,7 +2836,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-0f0607d4876f",
@@ -3430,7 +3439,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-unterkulm",
         "en": "legal-intern-legal-intern-100-kanton-aargau-unterkulm",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm"
       },
       "company": "Kanton Aargau",
@@ -3479,14 +3488,35 @@
       "requirementsByLocale": {},
       "department": "Bezirksgericht Kulm",
       "previousSlugs": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t",
+        "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4",
+        "legal-intern-legal-intern-100-kanton-aargau-unterkulm-7e69e5",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t",
+        "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm-7e69e5"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+          "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t"
+        ],
+        "en": [
+          "legal-intern-legal-intern-100-kanton-aargau-unterkulm-7e69e5",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
+        ],
+        "fr": [
+          "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm-7e69e5",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -3504,7 +3534,28 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4": "AG"
+        },
+        "en": {
+          "legal-intern-legal-intern-100-kanton-aargau-unterkulm-7e69e5": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4": "AG"
+        },
+        "de": {
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t": "AG"
+        },
+        "fr": {
+          "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm-7e69e5": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3": "AG",
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4": "AG"
+        }
+      }
     },
     {
       "id": "kanton-aargau-398dc20fa397",
@@ -3682,7 +3733,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-aarau",
         "en": "legal-intern-legal-intern-100-kanton-aargau-aarau",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
@@ -3774,7 +3825,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-fdd66286",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-5647d795",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-7097a380",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3804,7 +3856,7 @@
         ],
         "de": [
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-qsbtky",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl"
         ],
         "fr": [
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
@@ -3920,7 +3972,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-070cf4752f70",
@@ -4004,7 +4057,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-eefed447208b",
@@ -4532,7 +4586,7 @@
       "slugByLocale": {
         "it": "praticante-legale-100-kanton-aargau-bremgarten",
         "en": "legal-trainee-100-kanton-aargau-bremgarten",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stagiaire-juridique-100-kanton-aargau-bremgarten"
       },
       "company": "Kanton Aargau",
@@ -4581,7 +4635,8 @@
       "requirementsByLocale": {},
       "department": "Bezirksgericht Bremgarten",
       "previousSlugs": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4594,7 +4649,7 @@
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -4696,7 +4751,8 @@
       },
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-81b8e96ca5dc",
@@ -5118,106 +5174,6 @@
       "validThroughSource": "source"
     },
     {
-      "id": "kanton-aargau-29a6f4c69c3e",
-      "slug": "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5",
-      "slugByLocale": {
-        "it": "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5",
-        "en": "legal-intern-legal-intern-100-kanton-aargau-unterkulm-7e69e5",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t",
-        "fr": "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm-7e69e5"
-      },
-      "company": "Kanton Aargau",
-      "companyKey": "kanton-aargau",
-      "companyDomain": "ag.ch",
-      "title": "Rechtspraktikantin / Rechtspraktikant 100%",
-      "titleByLocale": {
-        "it": "Praticante legale (100%)",
-        "en": "Legal trainee 100%",
-        "de": "Rechtspraktikantin / Rechtspraktikant 100%",
-        "fr": "Stagiaire juridique 100%"
-      },
-      "description": "Spannende Aufgaben warten:\n• Vorbereiten von Verhandlungen: Akten lesen, rechtliche Abklärungen treffen, Dokumente vorbereiten (Protokolle, Vergleiche, Berechnungstabellen etc.)\n• Protokollierung von Verhandlungen\n• Redaktion von Verfügungen und Entscheiden (im Dispositiv, mit Begründung)\n• Teilnahme (mit Protokollierung) an Anhörungen, Augenscheinen etc.\n• Aufarbeiten der behandelten Geschäfte\n• Administrative Aufgaben und Abklärungen\n\nWas Sie mitbringen:\n• Abgeschlossenes juristisches Studium (MLaw)\n• Interesse und Fähigkeit, sich lösungsorientiert mit komplexen juristischen Fragestellungen auseinanderzusetzen\n• Exakte, speditive, zuverlässige und selbständige Arbeitsweise\n• Rasche Auffassungsgabe, Teamfähigkeit, Belastbarkeit und Flexibilität\n• Sichere schriftliche Ausdrucksweise\n• Verpflichtung für 13 Monate\n\nDie Gerichte fällen tagtäglich Urteile in den verschiedensten Rechtsgebieten.\n\nIm Fokus steht eine effiziente und bürgernahe Justiz für ein friedliches Miteinander im Kanton Aargau.\n\nMehr über das Bezirksgericht Kulm erfahren\n\nBenefits\nGesund bleiben\n• Ganzheitliches Betriebliches Gesundheitsmanagement zur Förderung von körperlichem, psychischem und sozialem Wohlbefinden\nVerschiedene Sportangebote\nFair bezahlt\n• Gleicher Lohn für gleiche Arbeit\n• Dienstaltersgeschenk nach 15 Jahren\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen rund 60 % der PK-Beiträge\n\n• Pensum: 80 - 100%\n• Anstellung: befristet\n• Abteilung: Bezirksgericht Kulm\n• Arbeitsort: Unterkulm",
-      "descriptionByLocale": {
-        "it": "Eccitanti compiti attendono:\n• Preparazione dei negoziati: lettura di file, chiarificazione giuridica, preparazione di documenti (protocolli, confronti, tabelle di calcolo, ecc.)\n• Registrazione dei negoziati\n• Modifica degli ordini e delle decisioni (a disposizione, con giustificazione)\n• Partecipazione (con registrazione) a udienze, ispezioni ecc.\n• Recupero delle transazioni trattate\n• Compiti amministrativi e indagini\n\nCosa porti:\n• Studi legali completi (MLaw)\n• Interessi e capacità di affrontare questioni legali complesse in modo orientato alla soluzione\n• Metodi di lavoro precisi, previsionali, affidabili e indipendenti\n• Rapida comprensione, lavoro di squadra, resilienza e flessibilità\n• Lingua scritta sicura\n• Impegno per 13 mesi\n\nI tribunali fanno giudizi ogni giorno in una vasta gamma di settori di diritto.\n\nL'attenzione è rivolta a un sistema giudiziario efficiente e accessibile ai cittadini per una convivenza pacifica nel Canton Aargau.\n\nMaggiori informazioni su Kulm District Court\n\nVantaggi\nRimani sano\n• Gestione della salute professionale olistica per promuovere il benessere fisico, mentale e sociale\nAttività sportive\ndebitamente pagato\n• Parità di retribuzione per lavoro uguale\n• Regalo di anzianità dopo 15 anni\nAvanti.\n• Varie ulteriori opportunità di sviluppo, tra cui l'istruzione interna con oltre 180 seminari\n• Partecipazione ai costi della formazione esterna per accordo\nAbbastanza sicuro\n• 16 settimane di congedo di maternità\n• 2 settimane di congedo di paternità con pagamento completo\n• Copriamo circa il 60% dei contributi PK\n\n• Pensum: 80 - 100%\n• Occupazione: temporaneo\n• Dipartimento: Corte distrettuale di Kulm\n• Luogo di lavoro: Unterkulm",
-        "en": "Exciting tasks await:\n• Preparation of negotiations: reading files, making legal clarifications, preparing documents (protocols, comparisons, calculation tables, etc.)\n• Recording of negotiations\n• Editing of orders and decisions (in the disposition, with justification)\n• Participation (with logging) in hearings, inspections etc.\n• Recovery of treated transactions\n• Administrative tasks and investigations\n\nWhat you bring:\n• Completed Law Studies (MLaw)\n• Interest and ability to deal with complex legal issues in a solution-oriented manner\n• Precise, forward-looking, reliable and independent working methods\n• Rapid comprehension, teamwork, resilience and flexibility\n• Secure written language\n• Commitment for 13 months\n\nThe courts make judgments every day in a wide variety of areas of law.\n\nThe focus is on an efficient and citizen-friendly justice system for peaceful coexistence in the Canton of Aargau.\n\nFind out more about the Kulm District Court\n\nBenefits\nStay healthy\n• Holistic occupational health management to promote physical, mental and social well-being\nVarious sports activities\nFairly paid\n• Equal pay for equal work\n• Gift of seniority after 15 years\nMoving forward\n• Various further development opportunities including internal education with over 180 seminars\n• Participation in the costs of external training by agreement\nFairly secured\n• 16 weeks of full pay maternity leave\n• 2 weeks paternity leave with full pay\n• We cover around 60% of PK contributions\n\n• Pensum: 80 - 100%\n• Employment: temporary\n• Department: District Court of Kulm\n• Place of work: Unterkulm",
-        "de": "Spannende Aufgaben warten:\n• Vorbereiten von Verhandlungen: Akten lesen, rechtliche Abklärungen treffen, Dokumente vorbereiten (Protokolle, Vergleiche, Berechnungstabellen etc.)\n• Protokollierung von Verhandlungen\n• Redaktion von Verfügungen und Entscheiden (im Dispositiv, mit Begründung)\n• Teilnahme (mit Protokollierung) an Anhörungen, Augenscheinen etc.\n• Aufarbeiten der behandelten Geschäfte\n• Administrative Aufgaben und Abklärungen\n\nWas Sie mitbringen:\n• Abgeschlossenes juristisches Studium (MLaw)\n• Interesse und Fähigkeit, sich lösungsorientiert mit komplexen juristischen Fragestellungen auseinanderzusetzen\n• Exakte, speditive, zuverlässige und selbständige Arbeitsweise\n• Rasche Auffassungsgabe, Teamfähigkeit, Belastbarkeit und Flexibilität\n• Sichere schriftliche Ausdrucksweise\n• Verpflichtung für 13 Monate\n\nDie Gerichte fällen tagtäglich Urteile in den verschiedensten Rechtsgebieten.\n\nIm Fokus steht eine effiziente und bürgernahe Justiz für ein friedliches Miteinander im Kanton Aargau.\n\nMehr über das Bezirksgericht Kulm erfahren\n\nBenefits\nGesund bleiben\n• Ganzheitliches Betriebliches Gesundheitsmanagement zur Förderung von körperlichem, psychischem und sozialem Wohlbefinden\nVerschiedene Sportangebote\nFair bezahlt\n• Gleicher Lohn für gleiche Arbeit\n• Dienstaltersgeschenk nach 15 Jahren\nVorwärtskommen\n• Vielfältige Weiterentwicklungsmöglichkeiten inkl. internem Bildungsangebot mit über 180 Seminaren\n• Beteiligung an den Kosten von externen Weiterbildungen nach Absprache\nFairsichert\n• 16 Wochen Mutterschaftsurlaub mit vollem Lohn\n• 2 Wochen Vaterschaftsurlaub mit vollem Lohn\n• Wir übernehmen rund 60 % der PK-Beiträge\n\n• Pensum: 80 - 100%\n• Anstellung: befristet\n• Abteilung: Bezirksgericht Kulm\n• Arbeitsort: Unterkulm",
-        "fr": "Des tâches passionnantes attendent :\n• Préparation des négociations: lecture de dossiers, clarifications juridiques, préparation de documents (protocoles, comparaisons, tableaux de calcul, etc.)\n• Enregistrement des négociations\n• Révision des ordonnances et des décisions (dans la décision, avec justification)\n• Participation (avec exploitation forestière) aux audiences, inspections, etc.\n• Recouvrement des opérations traitées\n• Tâches administratives et enquêtes\n\nCe que vous apportez:\n• Études de droit achevées (MLaw)\n• Intérêt et capacité de traiter les questions juridiques complexes de manière orientée vers la solution\n• Méthodes de travail précises, prospectives, fiables et indépendantes\n• Compréhension rapide, travail d'équipe, résilience et flexibilité\n• Langue écrite sécurisée\n• Engagement pour 13 mois\n\nLes tribunaux rendent des jugements tous les jours dans un large éventail de domaines du droit.\n\nL'accent est mis sur un système de justice efficace et respectueux des citoyens pour la coexistence pacifique dans le canton d'Argovie.\n\nEn savoir plus sur le tribunal de district de Kulm\n\nAvantages\nRestez en bonne santé\n• Gestion holistique de la santé au travail pour promouvoir le bien-être physique, mental et social\nDiverses activités sportives\nJustement payé\n• Égalité de rémunération pour un travail égal\n• Don d'ancienneté après 15 ans\nAller de l'avant\n• Diverses possibilités de développement, y compris l'éducation interne, avec plus de 180 séminaires\n• Participation aux coûts de la formation externe par accord\nJustement sécurisé\n• 16 semaines de congé de maternité à plein salaire\n• 2 semaines de congé de paternité à plein salaire\n• Nous couvrons environ 60% des contributions PK\n\n• Pensum: 80 - 100%\n• Emploi temporaire\n• Département: Tribunal de district de Kulm\n• Lieu de travail: Unterkulm"
-      },
-      "needsRetranslation": false,
-      "location": "Unterkulm",
-      "canton": "AG",
-      "url": "https://jobs.ag.ch/offene-stellen/rechtspraktikantin-rechtspraktikant/7b20ec75-d79c-4b5e-a1c6-e3c4a1ec4f3f",
-      "source": "Kanton Aargau Dedicated Parser (ag.ch job market)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:41:55.147Z",
-      "addressLocality": "Unterkulm",
-      "addressRegion": "AG",
-      "streetAddress": "Zentrumsplatz 1",
-      "postalCode": "5726",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Legale",
-      "contract": "temporary",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "validThrough": "2026-12-09T23:59:59.999Z",
-      "applyUrl": "https://jobs.ag.ch/offene-stellen/rechtspraktikantin-rechtspraktikant/7b20ec75-d79c-4b5e-a1c6-e3c4a1ec4f3f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Bezirksgericht Kulm",
-      "previousSlugs": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "interno-legale-interno-legale-100-kanton-aargau-unterkulm",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4",
-        "legal-intern-legal-intern-100-kanton-aargau-unterkulm",
-        "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-          "interno-legale-interno-legale-100-kanton-aargau-unterkulm",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
-        ],
-        "en": [
-          "legal-intern-legal-intern-100-kanton-aargau-unterkulm",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
-        ],
-        "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
-        ],
-        "fr": [
-          "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
-        ]
-      },
-      "firstSeenAt": "2026-07-04T11:08:20.236Z",
-      "salaryMin": 56500,
-      "salaryMax": 96500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 56500,
-          "maxValue": 96500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
-    },
-    {
       "id": "kanton-aargau-1ad495271e49",
       "slug": "interno-legale-interno-legale-presso-il-servizio-giuridico-del-consiglio-di-governo-100-kanton-aargau-aarau",
       "slugByLocale": {
@@ -5469,7 +5425,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-2b5f7d674432",
@@ -5553,7 +5510,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-fcbfad09aca2",
@@ -5637,7 +5595,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-75bd4db24c9f",
@@ -6393,7 +6352,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-76f2a564d853",
@@ -6735,8 +6695,8 @@
       "slugByLocale": {
         "de": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton",
         "it": "prasidentin-prasident-der-schlichtungsbehorden-per-miete-e-pacht-40-befristet-kanton-aargau-laufenburg",
-        "en": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton",
-        "fr": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        "en": "president-president-of-the-conciliation-authorities-for-rent-and-lease-40-temporary-kanton-aargau-laufenburg",
+        "fr": "president-president-des-autorites-de-conciliation-pour-le-loyer-et-la-location-40-temporaire-kanton-aargau-laufenburg"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6787,6 +6747,12 @@
       "previousSlugsByLocale": {
         "it": [
           "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        ],
+        "en": [
+          "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        ],
+        "fr": [
+          "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
         ]
       },
       "previousSlugs": [
@@ -6811,12 +6777,12 @@
     },
     {
       "id": "kanton-aargau-2741f888bb1d",
-      "slug": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+      "slug": "interno-legale-interno-legale-100-kanton-aargau-laufenburg",
       "slugByLocale": {
         "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "it": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "en": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "fr": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "it": "interno-legale-interno-legale-100-kanton-aargau-laufenburg",
+        "en": "legal-intern-legal-intern-100-kanton-aargau-laufenburg",
+        "fr": "stage-juridique-stage-juridique-100-kanton-aargau-laufenburg"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6879,16 +6845,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-07-04T11:08:20.236Z"
+      "firstSeenAt": "2026-07-04T11:08:20.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-aa6b226664d8",
-      "slug": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
+      "slug": "psicologo-scolastico-60-80-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "it": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "en": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "fr": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        "it": "psicologo-scolastico-60-80-kanton-aargau-aarau",
+        "en": "school-psychologist-60-80-kanton-aargau-aarau",
+        "fr": "psychologue-scolaire-60-80-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6951,16 +6931,30 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:41:41.106Z"
+      "firstSeenAt": "2026-12-08T21:41:41.106Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ],
+        "en": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ],
+        "fr": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-e83c00049078",
-      "slug": "praktikum-mediothek-50-90-kanton-aargau-ch",
+      "slug": "stage-mediothek-50-90-kanton-aargau-baden",
       "slugByLocale": {
         "de": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "it": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "en": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "fr": "praktikum-mediothek-50-90-kanton-aargau-ch"
+        "it": "stage-mediothek-50-90-kanton-aargau-baden",
+        "en": "internship-mediothek-50-90-kanton-aargau-baden",
+        "fr": "stage-mediothek-50-90-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -7023,7 +7017,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:41:40.496Z"
+      "firstSeenAt": "2026-12-08T21:41:40.496Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ],
+        "en": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ],
+        "fr": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "praktikum-mediothek-50-90-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-7dc58063368c",

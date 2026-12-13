@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-08T21:35:10.975Z",
+  "assembledAt": "2026-12-13T20:17:19.145Z",
   "runId": "48165172577",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-engadin-st-moritz-mountains-ag-st-moritz",
         "en": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
-        "de": "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch",
+        "de": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "collaborateur-trice-en-ressources-humaines-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -63,7 +63,7 @@
           "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ],
         "de": [
-          "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
+          "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
           "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
@@ -99,7 +99,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:34:55.278Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mountains-ch-84dab299dc9e",
@@ -107,7 +108,7 @@
       "slugByLocale": {
         "it": "stage-d-orientamento-per-meccatronico-a-di-impianti-a-fune-afc-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "test-gauge-cableway-mechatronics-engineer-efz-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch",
+        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "manometre-d-essai-ingenieur-mecatronique-a-cables-efz-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -165,7 +166,7 @@
           "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "de": [
-          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
+          "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
           "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
@@ -209,7 +210,7 @@
       "slugByLocale": {
         "it": "cassiere-engadin-st-moritz-mountains-ag-st-moritz",
         "en": "cashiers-engadin-st-moritz-mountains-ag-st-moritz",
-        "de": "kassierer-7500-st-moritz-mountains-ch-ch",
+        "de": "kassierer-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "tresoriers-engadin-st-moritz-mountains-ag-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -255,8 +256,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "kassierer-7500-st-moritz-mountains-ch-ch",
-        "kassierer-engadin-st-moritz-mountains-ag-st-moritz"
+        "kassierer-7500-st-moritz-mountains-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -266,7 +266,7 @@
           "kassierer-7500-st-moritz-mountains-ch-ch"
         ],
         "de": [
-          "kassierer-engadin-st-moritz-mountains-ag-st-moritz"
+          "kassierer-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
           "kassierer-7500-st-moritz-mountains-ch-ch"
@@ -306,12 +306,12 @@
     },
     {
       "id": "mountains-ch-d0982525f8af",
-      "slug": "commis-de-rang-7500-st-moritz-mountains-ch-ch",
+      "slug": "commissione-di-rang-engadin-st-moritz-mountains-ag-st-moritz",
       "slugByLocale": {
-        "de": "commis-de-rang-7500-st-moritz-mountains-ch-ch",
-        "it": "commis-de-rang-7500-st-moritz-mountains-ch-ch",
-        "en": "commis-de-rang-7500-st-moritz-mountains-ch-ch",
-        "fr": "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+        "de": "commis-de-rang-engadin-st-moritz-mountains-ag-st-moritz",
+        "it": "commissione-di-rang-engadin-st-moritz-mountains-ag-st-moritz",
+        "en": "assistant-waiter-engadin-st-moritz-mountains-ag-st-moritz",
+        "fr": "commission-de-rang-engadin-st-moritz-mountains-ag-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
       "companyKey": "mountains-ch",
@@ -387,7 +387,25 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:34:55.269Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:55.269Z"
+      "firstSeenAt": "2026-12-08T21:34:55.269Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+        ],
+        "en": [
+          "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+        ],
+        "de": [
+          "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+        ],
+        "fr": [
+          "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "commis-de-rang-7500-st-moritz-mountains-ch-ch"
+      ]
     },
     {
       "id": "mountains-ch-e8130da12b54",
@@ -395,7 +413,7 @@
       "slugByLocale": {
         "it": "responsabile-della-reception-e-dei-banchetti-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "management-of-reception-and-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
+        "de": "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "gestion-de-la-reception-et-des-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -442,8 +460,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
-        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz",
-        "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
+        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -454,7 +471,7 @@
           "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch"
         ],
         "de": [
-          "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
+          "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
           "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch"

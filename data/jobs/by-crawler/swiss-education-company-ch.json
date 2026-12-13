@@ -1,6 +1,6 @@
 {
   "crawlerKey": "swiss-education-company-ch",
-  "assembledAt": "2026-12-08T21:18:19.682Z",
+  "assembledAt": "2026-12-13T20:32:32.398Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -252,7 +252,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-06T21:18:14.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-education-company-ch-9b6525a27cf3",
@@ -335,7 +336,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-06T21:18:14.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-education-company-ch-f0d833d192b4",
@@ -501,7 +503,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-06T21:18:14.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "swiss-education-company-ch-10e0bd2c81e3",
@@ -509,7 +512,7 @@
       "slugByLocale": {
         "it": "tirocinante-responsabile-vendite-e-amministrazione-swiss-education-company-gmbh-zurich-zurich",
         "en": "intern-sales-administration-clerk-swiss-education-company-gmbh-zurich-zurich",
-        "de": "praktikant-in-sachbearbeiter-verkauf-amp-administration-zurich-zurich-swiss-education",
+        "de": "praktikant-in-sachbearbeiter-verkauf-administration-swiss-education-company-gmbh-zurich",
         "fr": "stagiaire-responsable-des-ventes-et-de-l-administration-swiss-education-company-gmbh-zurich-zurich"
       },
       "company": "Swiss Education Company GmbH",
@@ -568,7 +571,7 @@
           "praktikant-in-sachbearbeiter-verkauf-administration-swiss-education-company-gmbh-zurich"
         ],
         "de": [
-          "praktikant-in-sachbearbeiter-verkauf-administration-swiss-education-company-gmbh-zurich"
+          "praktikant-in-sachbearbeiter-verkauf-amp-administration-zurich-zurich-swiss-education"
         ],
         "fr": [
           "praktikant-in-sachbearbeiter-verkauf-administration-swiss-education-company-gmbh-zurich"

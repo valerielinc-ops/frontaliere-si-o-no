@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stadtspital-zuerich",
-  "assembledAt": "2026-12-08T21:41:46.007Z",
+  "assembledAt": "2026-12-13T20:30:52.347Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -686,7 +686,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:41:10.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-82b7258c43e5",
@@ -783,7 +784,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-274479f1701d",
@@ -934,7 +936,10 @@
         "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-5df50510e7",
         "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
         "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
+        "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767",
+        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
+        "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
+        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -946,7 +951,10 @@
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-5df50510e7",
           "infermiere-a-diplomato-a-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-e516337fce",
           "dipl-infermieristica-specialista-in-chirurgia-cardiaca-e-traumatologia-triemli-stadtspital-zurich-zurich-d34c1b05bc",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
+          "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767",
+          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
+          "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
+          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz"
         ],
         "de": [
           "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306"
@@ -968,7 +976,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532": "ZH",
+          "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306": "ZH",
+          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz": "ZH",
+          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-5df50510e7": "ZH",
+          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich": "ZH"
+        },
+        "de": {
+          "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306": "ZH"
+        }
+      }
     },
     {
       "id": "stadtspital-zuerich-21b2a73bdecb",
@@ -1380,7 +1400,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-77262416eb79",
@@ -1542,7 +1563,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-33621da7e923",
@@ -1629,7 +1651,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-7550a128782b",
@@ -1709,7 +1732,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-d4cf7786466d",
@@ -2087,7 +2111,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-20T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-888d00f94f66",
@@ -2178,7 +2203,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-20T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-5d6467d5647e",
@@ -2265,7 +2291,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-791a3b8a5aa5",
@@ -2352,7 +2379,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-263de7bdc3d1",
@@ -3148,7 +3176,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-78f6ec8d1da7",
@@ -3345,7 +3374,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-1ad35ce545a5",
@@ -3433,7 +3463,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:41:10.503Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-5d6104d67298",
@@ -4487,7 +4518,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-2c8c93223372",
@@ -4847,7 +4879,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-b5f339037696",
@@ -5191,7 +5224,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-7fb0c08fa1ec",
@@ -5365,7 +5399,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-63cc66e893b2",
@@ -5456,7 +5491,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-459f3206da36",
@@ -5790,176 +5826,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.502Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadtspital-zuerich-53d18d59894f",
-      "slug": "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
-      "slugByLocale": {
-        "it": "infermiera-infermiere-diplomata-o-di-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-569088a532",
-        "en": "dipl-nursing-specialist-heart-surgery-and-traumatology-triemli-stadtspital-zurich-zurich",
-        "de": "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
-        "fr": "dipl-specialiste-des-soins-infirmiers-chirurgie-cardiaque-et-traumatologie-triemli-stadtspital-zurich-zurich"
-      },
-      "company": "Stadtspital Zürich",
-      "companyKey": "stadtspital-zuerich",
-      "companyDomain": "stadtspital.ch",
-      "title": "Dipl. Pflegefachperson Herzchirurgie und Traumatologie Triemli",
-      "titleByLocale": {
-        "it": "Infermiera/infermiere diplomata/o di cardiochirurgia e traumatologia Triemli",
-        "en": "Dipl. Nursing specialist Heart surgery and traumatology Triemli",
-        "de": "Dipl. Pflegefachperson Herzchirurgie und Traumatologie Triemli",
-        "fr": "Dipl. Spécialiste des soins infirmiers Chirurgie cardiaque et traumatologie Triemli"
-      },
-      "description": "Für unsere chirurgische Station mit Schwerpunkt Herzchirurgie und Traumatologie am Standort Triemli suchen wir per 1. Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit.\n\n• Du bist zuständig für die Planung und Durchführung der Pflege anhand des Pflegeprozesses sowie von Richtlinien und Weisungen.\n\n• Du verantwortest die patientenzentrierte Dokumentation des Arbeits- und Pflegeprozesses und die korrekte Leistungserfassung.\n\n• Du trägst aktiv zur konstruktiven interdisziplinären Zusammenarbeit bei und arbeitest mit hoher Dienstleistungsqualität.\n\n• Du wirkst mit bei der Verbesserung der Pflegequalität und -entwicklung.\n\n• Du bist mitverantwortlich für die Betreuung der Auszubildenden und Einführung neuer Mitarbeitenden.\n\n• Ausbildung als Pflegefachperson HF/FH\n\n• Berufserfahrung auf einer chirurgischen Bettenstation in einem Schweizer Akutspital von Vorteil\n\n• Selbständige und eigenverantwortliche Arbeitsweise sowie ausgeprägtes Qualitäts- und Dienstleistungsbewusstsein\n\n• Bereichsübergreifendes Verständnis und wirtschaftliches Denken und Handeln\n\n• Freude an der Arbeit in einem komplexen und anspruchsvollen Fachgebiet\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander und der nötigen Prise Humor im Alltag. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-      "descriptionByLocale": {
-        "it": "Per la nostra unità chirurgica con un focus sulla chirurgia cardiaca e traumatologia al sito Triemli, stiamo cercando 1. Gennaio 2027 o su appuntamento una personalità orientata al team.\n\n• L'utente è responsabile della pianificazione e dell'attuazione delle cure in base al processo di cura e alle linee guida e alle istruzioni.\n\n• Sei responsabile della documentazione incentrata sul paziente del processo di lavoro e cura e della corretta registrazione delle prestazioni.\n\n• Contribuisci attivamente alla cooperazione interdisciplinare costruttiva e lavori con alta qualità di servizio.\n\n• Contribuisci a migliorare la qualità e lo sviluppo della cura.\n\n• Voi siete responsabili della supervisione dei tirocinanti e dell'introduzione di nuovi dipendenti.\n\n• Formazione come infermiera HF/FH\n\n• Esperienza professionale in un letto chirurgico in un ospedale svizzero acuto\n\n• Metodi di lavoro indipendenti e auto-responsabili, nonché una forte consapevolezza della qualità e del servizio\n\n• Comprensione trasversale e pensiero economico e azione\n\n• Godetevi il lavoro in un campo complesso e impegnativo\n\nTi offriamo più di un semplice lavoro! Il nostro mondo ospedaliero della città è caratterizzato da una du-cultura aperta, un insieme semplice e personale e il tocco di umorismo necessario nella vita quotidiana. Come team di oltre 120 gruppi professionali, lavoriamo ogni giorno in modi molto diversi per il benessere dei nostri pazienti. Inoltre, beneficia di condizioni di lavoro interessanti e di eccellenti benefici sociali dalla città di Zurigo.\n\nCon oltre 36'000 pazienti e circa 455.000 pazienti all'anno, lo Stadtspital Zürich si trova tra i primi 10 ospedali svizzeri. Come moderno centro ospedaliero in diverse località della città di Zurigo, offriamo l'intera gamma di cure mediche di base, tra cui 24 ore di emergenza e assistenza intensiva. I nostri 4.500 dipendenti si impegnano e si impegnano a fornire assistenza paziente eccellente ogni giorno.",
-        "en": "For our surgical unit with a focus on cardiac surgery and traumatology at the Triemli site, we are looking for 1. January 2027 or by appointment a team-oriented personality.\n\n• You are responsible for planning and implementing care based on the care process as well as guidelines and instructions.\n\n• You are responsible for patient-centered documentation of the work and care process and the correct performance recording.\n\n• You actively contribute to constructive interdisciplinary cooperation and work with high service quality.\n\n• You contribute to improving the quality and development of care.\n\n• You are jointly responsible for supervising trainees and introducing new employees.\n\n• Training as a nurse HF/FH\n\n• Professional experience in a surgical bed ward in a Swiss acute care hospital\n\n• Independent and self-responsible working methods as well as a strong quality and service awareness\n\n• Cross-cutting understanding and economic thinking and action\n\n• Enjoy working in a complex and demanding field\n\nWe offer you more than just a job! Our city hospital world is characterized by an open du-culture, an uncomplicated, personal togetherness and the necessary touch of humor in everyday life. As a team of over 120 professional groups, we work every day in very different ways for the well-being of our patients. In addition, you benefit from attractive employment conditions and excellent social benefits from the city of Zurich.\n\nWith over 36'000 inpatients and around 455,000 outpatients per year, the Stadtspital Zürich ranks among the top 10 Swiss hospitals. As a modern center hospital at several locations in the city of Zurich, we offer the entire range of basic medical care, including 24-hour emergency and intensive care. Our 4,500 employees are committed and committed to providing excellent patient care every day.",
-        "de": "Für unsere chirurgische Station mit Schwerpunkt Herzchirurgie und Traumatologie am Standort Triemli suchen wir per 1. Januar 2027 oder nach Vereinbarung eine teamorientierte Persönlichkeit.\n\n• Du bist zuständig für die Planung und Durchführung der Pflege anhand des Pflegeprozesses sowie von Richtlinien und Weisungen.\n\n• Du verantwortest die patientenzentrierte Dokumentation des Arbeits- und Pflegeprozesses und die korrekte Leistungserfassung.\n\n• Du trägst aktiv zur konstruktiven interdisziplinären Zusammenarbeit bei und arbeitest mit hoher Dienstleistungsqualität.\n\n• Du wirkst mit bei der Verbesserung der Pflegequalität und -entwicklung.\n\n• Du bist mitverantwortlich für die Betreuung der Auszubildenden und Einführung neuer Mitarbeitenden.\n\n• Ausbildung als Pflegefachperson HF/FH\n\n• Berufserfahrung auf einer chirurgischen Bettenstation in einem Schweizer Akutspital von Vorteil\n\n• Selbständige und eigenverantwortliche Arbeitsweise sowie ausgeprägtes Qualitäts- und Dienstleistungsbewusstsein\n\n• Bereichsübergreifendes Verständnis und wirtschaftliches Denken und Handeln\n\n• Freude an der Arbeit in einem komplexen und anspruchsvollen Fachgebiet\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander und der nötigen Prise Humor im Alltag. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-        "fr": "Pour notre unité chirurgicale avec un accent sur la chirurgie cardiaque et la traumatologie sur le site Triemli, nous cherchons 1. Janvier 2027 ou sur rendez-vous une personnalité orientée équipe.\n\n• Vous êtes responsable de la planification et de la mise en oeuvre des soins en fonction du processus de soins ainsi que des lignes directrices et des instructions.\n\n• Vous êtes responsable de la documentation centrée sur le patient du processus de travail et de soins et de l'enregistrement de performance correct.\n\n• Vous contribuez activement à une coopération interdisciplinaire constructive et travaillez avec une qualité de service élevée.\n\n• Vous contribuez à améliorer la qualité et le développement des soins.\n\n• Vous êtes conjointement responsable de la supervision des stagiaires et de l'introduction de nouveaux employés.\n\n• Formation comme infirmière HF/FH\n\n• Expérience professionnelle dans un service de lit chirurgical dans un hôpital suisse de soins actifs\n\n• Méthodes de travail indépendantes et autoresponsables ainsi qu'une forte sensibilisation à la qualité et aux services\n\n• Compréhension transversale et réflexion et action économiques\n\n• Profitez de travailler dans un domaine complexe et exigeant\n\nNous vous offrons plus qu'un simple travail ! Notre monde hospitalier de la ville se caractérise par une du-culture ouverte, une union personnelle et simple et la touche d'humour nécessaire dans la vie quotidienne. En tant qu'équipe de plus de 120 groupes professionnels, nous travaillons chaque jour de manière très différente pour le bien-être de nos patients. En outre, vous bénéficiez de conditions d'emploi attrayantes et d'excellents avantages sociaux de la ville de Zurich.\n\nAvec plus de 36'000 malades hospitalisés et environ 455.000 patients externes par an, le Stadtspital Zürich se classe parmi les 10 meilleurs hôpitaux suisses. En tant que centre hospitalier moderne à plusieurs endroits de la ville de Zurich, nous offrons toute la gamme des soins médicaux de base, y compris les soins d'urgence 24 heures sur 24 et les soins intensifs. Nos 4 500 employés s'engagent à fournir d'excellents soins aux patients chaque jour."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.stadt-zuerich.ch/job/Dipl_-Pflegefachperson-Herzchirurgie-und-Traumatologie-Triemli/1369192557/",
-      "source": "Stadtspital Zürich Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:41:10.501Z",
-      "streetAddress": "Birmensdorferstrasse 497",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.stadt-zuerich.ch/job/Dipl_-Pflegefachperson-Herzchirurgie-und-Traumatologie-Triemli/1369192557/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Gesundheits- und Umweltdepartement",
-      "unit": "Stadtspital Zürich",
-      "referenceNumber": "51306",
-      "previousSlugs": [
-        "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-5df50510e7",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-zurich-5df50510e7",
-          "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:11:25.499Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadtspital-zuerich-f9c8259ab925",
-      "slug": "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich",
-      "slugByLocale": {
-        "it": "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich",
-        "en": "health-professional-with-waid-vision-stadtspital-zurich-zurich",
-        "de": "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich",
-        "fr": "professionnels-de-la-sante-avec-vision-waid-stadtspital-zurich-zurich"
-      },
-      "company": "Stadtspital Zürich",
-      "companyKey": "stadtspital-zuerich",
-      "companyDomain": "stadtspital.ch",
-      "title": "Fachperson Gesundheit mit WAIDsicht",
-      "titleByLocale": {
-        "it": "Professionista della salute con WAIDsicht",
-        "en": "Health professional with WAID vision",
-        "de": "Fachperson Gesundheit mit WAIDsicht",
-        "fr": "Professionnels de la santé avec vision WAID"
-      },
-      "description": "Für unseren Pflegebereich Chirurgie am Standort Waid suchen wir ab sofort oder nach Vereinbarung eine kompetente Persönlichkeit.\n\n• Du bist bei einer Patientengruppe oder auf Delegation für die Durchführung von Pflegeinterventionen verantwortlich. Zusätzlich übernimmst du administrative Tätigkeiten sowie Supportaufgaben.\n\n• Du bist verantwortlich für die fachgerechte Dokumentation, die Leistungserfassung und medizinaltechnische Tätigkeiten.\n\n• Du stellst kompetent einen effizienten und gezielten Informationsaustausch sicher.\n\n• Du trägst aktiv zur konstruktiven interdisziplinären Zusammenarbeit bei und arbeitest mit hoher Dienstleistungsqualität.\n\n• Ausbildung als Fachfrau Gesundheit / Fachmann Gesundheit EFZ\n\n• Selbständige und eigenverantwortliche Arbeitsweise sowie ausgeprägtes Qualitäts- und Dienstleistungsbewusstsein\n\n• Freundliche und gepflegte Umgangsformen\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander, Respekt und Wertschätzung. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-      "descriptionByLocale": {
-        "it": "Per la nostra area di chirurgia presso il sito Waid, stiamo cercando una personalità competente d'ora in poi o d'accordo.\n\n• Lei è responsabile per l'esecuzione di interventi di assistenza con un gruppo di pazienti o su delegazione. Inoltre, si assume compiti amministrativi e compiti di supporto.\n\n• Sei responsabile della documentazione professionale, della registrazione delle prestazioni e delle attività di tecnologia medica.\n\n• L'utente garantisce competente uno scambio efficiente e mirato di informazioni.\n\n• Contribuisci attivamente alla cooperazione interdisciplinare costruttiva e lavori con alta qualità di servizio.\n\n• Formazione come professionista sanitario / sanitario EFZ\n\n• Metodi di lavoro indipendenti e auto-responsabili, nonché una forte consapevolezza della qualità e del servizio\n\n• Modi amichevoli e coltivate\n\nTi offriamo più di un semplice lavoro! Il nostro mondo ospedaliero cittadino è caratterizzato da una doppia cultura aperta, da un insieme semplice, personale, rispetto e apprezzamento. Come team di oltre 120 gruppi professionali, lavoriamo ogni giorno in modi molto diversi per il benessere dei nostri pazienti. Inoltre, beneficia di condizioni di lavoro interessanti e di eccellenti benefici sociali dalla città di Zurigo.\n\nCon oltre 36'000 pazienti e circa 455.000 pazienti all'anno, lo Stadtspital Zürich si trova tra i primi 10 ospedali svizzeri. Come moderno centro ospedaliero in diverse località della città di Zurigo, offriamo l'intera gamma di cure mediche di base, tra cui 24 ore di emergenza e assistenza intensiva. I nostri 4.500 dipendenti si impegnano e si impegnano a fornire assistenza paziente eccellente ogni giorno.",
-        "en": "For our surgery care area at the Waid site, we are looking for a competent personality from now on or by agreement.\n\n• You are responsible for carrying out care interventions with a patient group or on delegation. In addition, you take on administrative tasks and support tasks.\n\n• You are responsible for the professional documentation, performance recording and medical technology activities.\n\n• You competently ensure an efficient and targeted exchange of information.\n\n• You actively contribute to constructive interdisciplinary cooperation and work with high service quality.\n\n• Training as a health professional / health professional EFZ\n\n• Independent and self-responsible working methods as well as a strong quality and service awareness\n\n• Friendly and cultivated manners\n\nWe offer you more than just a job! Our city hospital world is characterized by an open dual culture, an uncomplicated, personal togetherness, respect and appreciation. As a team of over 120 professional groups, we work every day in very different ways for the well-being of our patients. In addition, you benefit from attractive employment conditions and excellent social benefits from the city of Zurich.\n\nWith over 36'000 inpatients and around 455,000 outpatients per year, the Stadtspital Zürich ranks among the top 10 Swiss hospitals. As a modern center hospital at several locations in the city of Zurich, we offer the entire range of basic medical care, including 24-hour emergency and intensive care. Our 4,500 employees are committed and committed to providing excellent patient care every day.",
-        "de": "Für unseren Pflegebereich Chirurgie am Standort Waid suchen wir ab sofort oder nach Vereinbarung eine kompetente Persönlichkeit.\n\n• Du bist bei einer Patientengruppe oder auf Delegation für die Durchführung von Pflegeinterventionen verantwortlich. Zusätzlich übernimmst du administrative Tätigkeiten sowie Supportaufgaben.\n\n• Du bist verantwortlich für die fachgerechte Dokumentation, die Leistungserfassung und medizinaltechnische Tätigkeiten.\n\n• Du stellst kompetent einen effizienten und gezielten Informationsaustausch sicher.\n\n• Du trägst aktiv zur konstruktiven interdisziplinären Zusammenarbeit bei und arbeitest mit hoher Dienstleistungsqualität.\n\n• Ausbildung als Fachfrau Gesundheit / Fachmann Gesundheit EFZ\n\n• Selbständige und eigenverantwortliche Arbeitsweise sowie ausgeprägtes Qualitäts- und Dienstleistungsbewusstsein\n\n• Freundliche und gepflegte Umgangsformen\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander, Respekt und Wertschätzung. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-        "fr": "Pour notre zone de soins chirurgicaux sur le site Waid, nous recherchons désormais une personnalité compétente.\n\n• Vous êtes responsable des interventions de soins auprès d'un groupe de patients ou en délégation. En outre, vous assumez des tâches administratives et de soutien.\n\n• Vous êtes responsable de la documentation professionnelle, de l'enregistrement des performances et de la technologie médicale.\n\n• Vous assurez de manière compétente un échange d'informations efficace et ciblé.\n\n• Vous contribuez activement à une coopération interdisciplinaire constructive et travaillez avec une qualité de service élevée.\n\n• Formation en tant que professionnel de la santé / professionnel de la santé EFZ\n\n• Méthodes de travail indépendantes et autoresponsables ainsi qu'une forte sensibilisation à la qualité et aux services\n\n• Des manières amicales et cultivées\n\nNous vous offrons plus qu'un simple travail ! Notre monde hospitalier urbain se caractérise par une culture ouverte duale, une unité personnelle et simple, le respect et l'appréciation. En tant qu'équipe de plus de 120 groupes professionnels, nous travaillons chaque jour de manière très différente pour le bien-être de nos patients. En outre, vous bénéficiez de conditions d'emploi attrayantes et d'excellents avantages sociaux de la ville de Zurich.\n\nAvec plus de 36'000 malades hospitalisés et environ 455.000 patients externes par an, le Stadtspital Zürich se classe parmi les 10 meilleurs hôpitaux suisses. En tant que centre hospitalier moderne à plusieurs endroits de la ville de Zurich, nous offrons toute la gamme des soins médicaux de base, y compris les soins d'urgence 24 heures sur 24 et les soins intensifs. Nos 4 500 employés s'engagent à fournir d'excellents soins aux patients chaque jour."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.stadt-zuerich.ch/job/Fachperson-Gesundheit-mit-WAIDsicht/1369186857/",
-      "source": "Stadtspital Zürich Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:41:10.501Z",
-      "streetAddress": "Birmensdorferstrasse 497",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.stadt-zuerich.ch/job/Fachperson-Gesundheit-mit-WAIDsicht/1369186857/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Gesundheits- und Umweltdepartement",
-      "unit": "Stadtspital Zürich",
-      "referenceNumber": "51305",
-      "previousSlugsByLocale": {
-        "de": [
-          "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
-        ],
-        "it": [
-          "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
-        ]
-      },
-      "previousSlugs": [
-        "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305"
-      ],
-      "firstSeenAt": "2026-08-13T10:43:44.167Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-c410d9ce839f",
@@ -6241,7 +6109,7 @@
       "slugByLocale": {
         "it": "anestesia-medica-specializzata-stadtspital-zurich-zurich",
         "en": "specialist-health-anesthesia-stadtspital-zurich-zurich",
-        "de": "fachperson-gesundheit-anasthesie-stadtspital-zuerich-52500",
+        "de": "fachperson-gesundheit-anasthesie-stadtspital-zurich-zurich",
         "fr": "anesthesie-sanitaire-specialisee-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6299,6 +6167,9 @@
         ],
         "fr": [
           "fachperson-gesundheit-anasthesie-stadtspital-zuerich-52500"
+        ],
+        "de": [
+          "fachperson-gesundheit-anasthesie-stadtspital-zuerich-52500"
         ]
       },
       "previousSlugs": [
@@ -6327,7 +6198,7 @@
       "slugByLocale": {
         "it": "responsabile-del-team-logistica-sede-waid-stadtspital-zurich-zurich",
         "en": "team-leader-logistics-waid-site-stadtspital-zurich-zurich",
-        "de": "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506",
+        "de": "teamleiter-in-logistik-standort-waid-stadtspital-zurich-zurich",
         "fr": "chef-fe-d-equipe-logistique-site-de-waid-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6376,8 +6247,7 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52506",
       "previousSlugs": [
-        "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506",
-        "teamleiter-in-logistik-standort-waid-stadtspital-zurich-zurich"
+        "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6387,7 +6257,7 @@
           "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506"
         ],
         "de": [
-          "teamleiter-in-logistik-standort-waid-stadtspital-zurich-zurich"
+          "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506"
         ],
         "fr": [
           "teamleiter-in-logistik-standort-waid-stadtspital-zuerich-52506"
@@ -6417,7 +6287,7 @@
       "slugByLocale": {
         "it": "specialista-farmacia-assistente-farmaceutico-a-acquisti-stadtspital-zurich-zurich",
         "en": "pharmacy-specialist-pharmaceutical-assistant-purchasing-stadtspital-zurich-zurich",
-        "de": "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zuerich-52507",
+        "de": "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zurich-zurich",
         "fr": "specialiste-en-pharmacie-assistant-e-en-pharmacie-achats-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6478,7 +6348,7 @@
           "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zurich-zurich"
         ],
         "de": [
-          "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zurich-zurich"
+          "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zuerich-52507"
         ],
         "fr": [
           "fachperson-apotheke-pharmaassistent-in-einkauf-stadtspital-zurich-zurich"
@@ -6771,7 +6641,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "professionista-della-salute-con-visione-waid-stadtspital-zurich-zurich": "ZH",
+          "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305": "ZH"
+        },
+        "de": {
+          "fachperson-gesundheit-mit-waidsicht-stadtspital-zurich-zurich": "ZH",
+          "fachperson-gesundheit-mit-waidsicht-stadtspital-zuerich-51305": "ZH"
+        }
+      }
     },
     {
       "id": "stadtspital-zuerich-efc59232506b",
@@ -6779,7 +6659,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
         "en": "dipl-nurse-gastroenterology-hepatology-stadtspital-zurich-zurich",
-        "de": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zuerich-52488",
+        "de": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich",
         "fr": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6840,7 +6720,7 @@
           "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
         ],
         "de": [
-          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
+          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zuerich-52488"
         ]
       },
       "firstSeenAt": "2026-12-03T21:51:01.108Z",
@@ -6879,7 +6759,7 @@
       "slugByLocale": {
         "it": "responsabile-di-gruppo-in-tecnica-operatoria-specializzazione-in-chirurgia-viscerale-stadtspital-zurich-zurich",
         "en": "group-leader-operating-room-technology-specializing-in-visceral-surgery-stadtspital-zurich-zurich",
-        "de": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201",
+        "de": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich",
         "fr": "responsable-de-groupe-en-technique-operatoire-specialite-chirurgie-viscerale-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -6940,7 +6820,7 @@
           "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
         ],
         "de": [
-          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
+          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201"
         ],
         "fr": [
           "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
@@ -7128,7 +7008,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-2fc1ca17a257",
@@ -7214,7 +7095,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-ca3aae833f64",
@@ -7463,11 +7345,25 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "51555",
       "previousSlugs": [
-        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich"
+        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich",
+        "infermiere-a-diplomato-a-imc-per-il-reparto-di-monitoraggio-medico-a-tempo-determinato-stadtspital-zurich-zurich",
+        "dipl-pflegefachperson-imc-per-la-med-uberwachungsstation-befristet-stadtspital-zurich",
+        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zurich-zurich",
+        "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich-9c9c5a",
+        "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich-9c9c5a"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich"
+          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich",
+          "infermiere-a-diplomato-a-imc-per-il-reparto-di-monitoraggio-medico-a-tempo-determinato-stadtspital-zurich-zurich",
+          "dipl-pflegefachperson-imc-per-la-med-uberwachungsstation-befristet-stadtspital-zurich",
+          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich-9c9c5a"
+        ],
+        "fr": [
+          "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich-9c9c5a"
         ]
       },
       "firstSeenAt": "2026-09-04T23:16:34.437Z",
@@ -7486,7 +7382,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "infermiere-a-diplomato-a-imc-per-il-reparto-di-monitoraggio-medico-a-tempo-determinato-stadtspital-zurich-zurich": "ZH",
+          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich": "ZH",
+          "dipl-pflegefachperson-imc-per-la-med-uberwachungsstation-befristet-stadtspital-zurich": "ZH",
+          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zurich-zurich": "ZH"
+        },
+        "en": {
+          "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich-9c9c5a": "ZH"
+        },
+        "fr": {
+          "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich-9c9c5a": "ZH"
+        }
+      }
     },
     {
       "id": "stadtspital-zuerich-cddb89e0b511",
@@ -7738,7 +7648,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:41:10.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-81596640d2ba",
@@ -7907,11 +7818,11 @@
     },
     {
       "id": "stadtspital-zuerich-632d8863e3e8",
-      "slug": "leitende-arztin-leitender-arzt-gynakologie-e-geburtshilfe-stadtspital-zurich",
+      "slug": "medica-dirigente-medico-dirigente-in-ginecologia-e-ostetricia-stadtspital-zurich-zurich",
       "slugByLocale": {
-        "it": "leitende-arztin-leitender-arzt-gynakologie-e-geburtshilfe-stadtspital-zurich",
+        "it": "medica-dirigente-medico-dirigente-in-ginecologia-e-ostetricia-stadtspital-zurich-zurich",
         "en": "senior-physician-gynecology-and-obstetrics-stadtspital-zurich-zurich",
-        "de": "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516",
+        "de": "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zurich-zurich",
         "fr": "medecin-principal-gynecologie-et-obstetrique-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
@@ -7960,16 +7871,21 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52516",
       "previousSlugs": [
-        "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516"
+        "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516",
+        "leitende-arztin-leitender-arzt-gynakologie-e-geburtshilfe-stadtspital-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516"
+          "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516",
+          "leitende-arztin-leitender-arzt-gynakologie-e-geburtshilfe-stadtspital-zurich"
         ],
         "en": [
           "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516"
         ],
         "fr": [
+          "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516"
+        ],
+        "de": [
           "leitende-arztin-leitender-arzt-gynakologie-und-geburtshilfe-stadtspital-zuerich-52516"
         ]
       },
@@ -7989,100 +7905,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:41:10.500Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadtspital-zuerich-766ed4497e58",
-      "slug": "infermiere-a-diplomato-a-imc-per-il-reparto-di-monitoraggio-medico-a-tempo-determinato-stadtspital-zurich-zurich",
-      "slugByLocale": {
-        "it": "infermiere-a-diplomato-a-imc-per-il-reparto-di-monitoraggio-medico-a-tempo-determinato-stadtspital-zurich-zurich",
-        "en": "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich-9c9c5a",
-        "de": "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich",
-        "fr": "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich-9c9c5a"
-      },
-      "company": "Stadtspital Zürich",
-      "companyKey": "stadtspital-zuerich",
-      "companyDomain": "stadtspital.ch",
-      "title": "Dipl. Pflegefachperson IMC für die med. Überwachungsstation, befristet",
-      "titleByLocale": {
-        "it": "Infermiere/a diplomato/a IMC per l’unità di monitoraggio medico, a tempo determinato",
-        "en": "Registered Nurse (IMC), Medical Monitoring Unit, Fixed-Term",
-        "de": "Dipl. Pflegefachperson IMC für die med. Überwachungsstation, befristet",
-        "fr": "Infirmier·ère diplômé·e IMC pour l’unité de surveillance médicale, contrat à durée déterminée"
-      },
-      "description": "Hast du Lust, die medizinische Überwachungsstation am Standort Triemli zu unterstützen? Per sofort suchen wir, befristet bis Ende Januar 2027 mit Option auf Verlängerung, eine teamorientierte Persönlichkeit.\n\n• Du überwachst und betreust kardiologische Patient*innen am Monitor.\n\n• Du handelst in Notfall- und Reanimationssituationen kompetent und sicher.\n\n• Du übernimmst die fachgerechte Bedienung der verfügbaren Geräte und Materialien.\n\n• Du förderst eine kooperative, konstruktive, interdisziplinäre Zusammenarbeit.\n\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau / Dipl. Pflegefachmann mit NDK (ehemals IMC)\n\n• Erfahrung im Bereich Überwachungspflege / IMC\n\n• Hohe Service- und Dienstleistungskompetenz sowie ausgeprägtes Qualitätsbewusstsein\n\n• Belastbarkeit und Flexibilität, Organisationsgeschick sowie selbständige, verantwortungsbewusste Arbeitsweise\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander und der nötigen Prise Humor im Alltag. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nTi piacerebbe dare il tuo contributo all’unità di monitoraggio medico presso la sede di Triemli? Cerchiamo da subito, con contratto a tempo determinato fino alla fine di gennaio 2027 e possibilità di proroga, una persona orientata al lavoro di squadra.\n\nMansioni\n\n- Monitori e assisti pazienti cardiologici tramite monitor.\n- Agisci con competenza e sicurezza in situazioni di emergenza e rianimazione.\n- Ti occupi dell’uso corretto dei dispositivi e dei materiali disponibili.\n- Promuovi una collaborazione cooperativa, costruttiva e interdisciplinare.\n\nRequisiti\n\n- Formazione completata come infermiera diplomata / infermiere diplomato con NDK (in precedenza IMC)\n- Esperienza nell’assistenza di monitoraggio / IMC\n- Spiccate competenze in materia di servizio e assistenza alla clientela, nonché forte consapevolezza della qualità\n- Resistenza allo stress e flessibilità, capacità organizzative e metodo di lavoro autonomo e responsabile\n\nOffriamo\n\nTi offriamo molto più di un semplice lavoro! Il mondo dello Stadtspital è caratterizzato da una cultura aperta del tu, da rapporti semplici e personali e dalla giusta dose di umorismo nella vita quotidiana. Come team composto da oltre 120 gruppi professionali, ci impegniamo ogni giorno, in modi molto diversi, per il benessere dei nostri pazienti. Inoltre, potrai beneficiare di condizioni di assunzione interessanti e di eccellenti prestazioni sociali offerte dalla Città di Zurigo.\n\nOspedale municipale di Zurigo\n\nCon oltre 36'000 pazienti ricoverati e circa 455'000 pazienti ambulatoriali all’anno, lo Stadtspital Zürich è tra i primi 10 ospedali svizzeri. In qualità di moderno ospedale di riferimento con diverse sedi nella città di Zurigo, offriamo l’intera gamma delle cure mediche di base, compresi il pronto soccorso attivo 24 ore su 24 e la medicina intensiva. Ogni giorno, i nostri 4'500 collaboratori si impegnano con grande dedizione e passione per garantire un’assistenza eccellente ai pazienti.",
-        "en": "Description\n\nWould you like to support the medical monitoring unit at the Triemli site? We are looking for a team-oriented person to start immediately, on a fixed-term contract until the end of January 2027, with the option to extend.\n\nResponsibilities\n\n- You monitor and care for cardiology patients using monitors.\n- You act competently and confidently in emergency and resuscitation situations.\n- You ensure the proper operation of the available equipment and materials.\n- You promote cooperative, constructive, interdisciplinary collaboration.\n\nRequirements\n\n- Completed training as a registered nurse with NDK (formerly IMC)\n- Experience in monitoring care / IMC\n- Strong service skills and a pronounced awareness of quality\n- Resilience and flexibility, organizational skills, and an independent, responsible approach to work\n\nWe offer\n\nWe offer you more than just a job! Our Stadtspital world is characterized by an open culture of addressing one another informally, an uncomplicated, personal way of working together, and the necessary dash of humor in everyday life. As a team of more than 120 occupational groups, we work every day in a wide range of ways for the well-being of our patients. In addition, you benefit from attractive employment conditions and excellent social benefits provided by the City of Zurich.\n\nZurich City Hospital\n\nStadtspital Zürich is one of Switzerland's top 10 hospitals, with over 36'000 inpatient and around 455'000 outpatient patients per year. As a modern central hospital with several locations in the city of Zurich, we offer the full range of basic medical care, including 24-hour emergency and intensive care. Our 4'500 employees work every day with great commitment and passion to provide excellent patient care.",
-        "de": "Hast du Lust, die medizinische Überwachungsstation am Standort Triemli zu unterstützen? Per sofort suchen wir, befristet bis Ende Januar 2027 mit Option auf Verlängerung, eine teamorientierte Persönlichkeit.\n\n• Du überwachst und betreust kardiologische Patient*innen am Monitor.\n\n• Du handelst in Notfall- und Reanimationssituationen kompetent und sicher.\n\n• Du übernimmst die fachgerechte Bedienung der verfügbaren Geräte und Materialien.\n\n• Du förderst eine kooperative, konstruktive, interdisziplinäre Zusammenarbeit.\n\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau / Dipl. Pflegefachmann mit NDK (ehemals IMC)\n\n• Erfahrung im Bereich Überwachungspflege / IMC\n\n• Hohe Service- und Dienstleistungskompetenz sowie ausgeprägtes Qualitätsbewusstsein\n\n• Belastbarkeit und Flexibilität, Organisationsgeschick sowie selbständige, verantwortungsbewusste Arbeitsweise\n\nWir bieten dir mehr als nur einen Job! Unsere Stadtspital-Welt ist geprägt von einer offenen Du-Kultur, einem unkomplizierten, persönlichen Miteinander und der nötigen Prise Humor im Alltag. Als Team aus über 120 Berufsgruppen setzen wir uns täglich auf ganz unterschiedliche Weise für das Wohl unserer Patient*innen ein. Darüber hinaus profitierst du von attraktiven Anstellungsbedingungen und ausgezeichneten Sozialleistungen der Stadt Zürich.\n\nDas Stadtspital Zürich zählt mit über 36'000 stationären und rund 455'000 ambulanten Patient*innen pro Jahr zu den Top 10 der Schweizer Spitäler. Als modernes Zentrumsspital an mehreren Standorten in der Stadt Zürich bieten wir die gesamte Bandbreite der medizinischen Grundversorgung, inklusive 24-Stunden-Notfall und Intensivmedizin an. Unsere 4'500 Mitarbeitenden setzen sich täglich mit viel Engagement und Herzblut für eine exzellente Patientenversorgung ein.",
-        "fr": "Description\n\nAvez-vous envie de soutenir l’unité de surveillance médicale du site de Triemli ? Nous recherchons dès que possible, jusqu’à fin janvier 2027 avec option de prolongation, une personne appréciant le travail en équipe.\n\nTâches\n\n- Vous surveillez et prenez en charge des patientes et patients en cardiologie à l’aide d’un moniteur.\n- Vous agissez avec compétence et assurance dans les situations d’urgence et de réanimation.\n- Vous assurez l’utilisation adéquate des appareils et du matériel disponibles.\n- Vous favorisez une collaboration coopérative, constructive et interdisciplinaire.\n\nExigences\n\n- Formation achevée d’infirmière diplômée / d’infirmier diplômé avec NDK (anciennement IMC)\n- Expérience dans le domaine des soins de surveillance / IMC\n- Grande compétence en matière de service et de prestations, ainsi qu’un sens aigu de la qualité\n- Résistance au stress et flexibilité, sens de l’organisation ainsi qu’une méthode de travail autonome et responsable\n\nNous vous offrons\n\nNous vous offrons bien plus qu’un simple emploi ! Notre univers du Stadtspital est marqué par une culture ouverte du tutoiement, des relations simples et personnelles et la juste dose d’humour au quotidien. En tant qu’équipe composée de plus de 120 groupes professionnels, nous nous engageons chaque jour de multiples façons pour le bien-être de nos patientes et patients. Vous bénéficiez en outre de conditions d’engagement attractives et d’excellentes prestations sociales de la Ville de Zurich.\n\nHôpital municipal de Zurich\n\nAvec plus de 36'000 patients hospitalisés et environ 455'000 patients ambulatoires par an, l’Hôpital municipal de Zurich figure parmi les 10 meilleurs hôpitaux suisses. En tant que centre hospitalier moderne réparti sur plusieurs sites dans la ville de Zurich, nous proposons toute la gamme des soins médicaux de base, y compris un service d’urgence ouvert 24 heures sur 24 et des soins intensifs. Nos 4'500 collaborateurs s’engagent chaque jour avec passion et dévouement pour offrir une prise en charge médicale d’excellence."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.stadt-zuerich.ch/job/Dipl_-Pflegefachperson-IMC-f%C3%BCr-die-med_-%C3%9Cberwachungsstation%2C-befristet/1374457457/",
-      "source": "Stadtspital Zürich Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:41:10.500Z",
-      "streetAddress": "Birmensdorferstrasse 497",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.stadt-zuerich.ch/job/Dipl_-Pflegefachperson-IMC-f%C3%BCr-die-med_-%C3%9Cberwachungsstation%2C-befristet/1374457457/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Gesundheits- und Umweltdepartement",
-      "unit": "Stadtspital Zürich",
-      "referenceNumber": "51928",
-      "previousSlugs": [
-        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich",
-        "dipl-infermiera-imc-per-il-medico-stazione-di-monitoraggio-temporanea-stadtspital-zurich-zurich",
-        "dipl-pflegefachperson-imc-per-la-med-uberwachungsstation-befristet-stadtspital-zurich",
-        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zurich-zurich",
-        "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich",
-        "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich",
-          "dipl-infermiera-imc-per-il-medico-stazione-di-monitoraggio-temporanea-stadtspital-zurich-zurich",
-          "dipl-pflegefachperson-imc-per-la-med-uberwachungsstation-befristet-stadtspital-zurich",
-          "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zurich-zurich"
-        ],
-        "en": [
-          "dipl-nurse-imc-for-the-med-monitoring-station-temporary-stadtspital-zurich-zurich"
-        ],
-        "fr": [
-          "dipl-infirmiere-imc-pour-le-traitement-station-de-surveillance-temporaire-stadtspital-zurich-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-09-04T23:16:34.437Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:41:10.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9069,7 +8891,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:41:10.499Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadtspital-zuerich-84e13e9f16f1",

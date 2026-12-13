@@ -1,6 +1,6 @@
 {
   "crawlerKey": "senevita",
-  "assembledAt": "2026-12-08T21:29:37.335Z",
+  "assembledAt": "2026-12-13T20:25:50.025Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -171,7 +171,8 @@
       },
       "streetAddress": "TG Islikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-85cd577c3823",
@@ -265,7 +266,8 @@
       },
       "streetAddress": "BL Reinach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-2fe99fa10a80",
@@ -376,7 +378,8 @@
       },
       "streetAddress": "BE Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-a3913d2906ef",
@@ -459,7 +462,8 @@
       },
       "streetAddress": "BE Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-82dc92a3bbd7",
@@ -555,7 +559,8 @@
       },
       "streetAddress": "ZH Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-f46e50973350",
@@ -792,7 +797,8 @@
       },
       "streetAddress": "TG Arbon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-656d966d22c4",
@@ -975,7 +981,8 @@
       },
       "streetAddress": "BE Zollikofen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-954a5f3b119d",
@@ -1132,7 +1139,8 @@
       },
       "streetAddress": "ZH Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-e27a25e73e9d",
@@ -1217,7 +1225,8 @@
       },
       "streetAddress": "FR Murten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-0d72c6961885",
@@ -1351,7 +1360,8 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-e7e3e994e455",
@@ -1614,7 +1624,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-d50bcb67ac84",
@@ -2030,7 +2041,8 @@
       },
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-55ff2fc19575",
@@ -2556,12 +2568,12 @@
     },
     {
       "id": "senevita-d59be461b8f3",
-      "slug": "dipl-pflegefachperson-hf-100-senevita-lu-ebikon",
+      "slug": "dipl-cura-professionale-hf-100-senevita-lu-ebikon",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-100-senevita-lu-ebikon",
-        "it": "dipl-pflegefachperson-hf-100-senevita-lu-ebikon",
-        "en": "dipl-pflegefachperson-hf-100-senevita-lu-ebikon",
-        "fr": "dipl-pflegefachperson-hf-100-senevita-lu-ebikon"
+        "it": "dipl-cura-professionale-hf-100-senevita-lu-ebikon",
+        "en": "dipl-care-professional-hf-100-senevita-lu-ebikon",
+        "fr": "dipl-soins-professionnels-hf-100-senevita-lu-ebikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -2623,7 +2635,21 @@
       "streetAddress": "LU Ebikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:28:44.033Z"
+      "firstSeenAt": "2026-12-08T21:28:44.033Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-100-senevita-lu-ebikon"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-100-senevita-lu-ebikon"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-100-senevita-lu-ebikon"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-100-senevita-lu-ebikon"
+      ]
     },
     {
       "id": "senevita-b101695ddf7a",
@@ -3182,7 +3208,8 @@
       },
       "streetAddress": "ZH Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-fdef4c40634d",
@@ -3265,7 +3292,8 @@
       },
       "streetAddress": "ZH Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-17009949bfe1",
@@ -3348,7 +3376,8 @@
       },
       "streetAddress": "BS Basel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-50ffcd9991b6",
@@ -3599,7 +3628,8 @@
       },
       "streetAddress": "BL Lausen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-529402d7e2f8",
@@ -3856,7 +3886,8 @@
       },
       "streetAddress": "ZH Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-2efd79705794",
@@ -3939,7 +3970,8 @@
       },
       "streetAddress": "AG Aarau",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-4e0f04ff1d72",
@@ -4096,7 +4128,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-02588ff03e49",
@@ -4181,7 +4214,8 @@
       },
       "streetAddress": "AG Aarau",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-a2d4436abc46",
@@ -4288,7 +4322,8 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-48f5ad816b0a",
@@ -4988,7 +5023,8 @@
       },
       "streetAddress": "FR Murten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-25089bb7ca67",
@@ -5065,7 +5101,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1e06752888d2",
@@ -5148,7 +5185,8 @@
       },
       "streetAddress": "SG Abtwil",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1a0f83bf7c3f",
@@ -5231,7 +5269,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-b0338e2a8244",
@@ -5386,7 +5425,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-fbe57798bf5d",
@@ -6007,7 +6047,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-280771a87841",
@@ -6173,7 +6214,8 @@
       },
       "streetAddress": "FR Murten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-39f72f310454",
@@ -6344,7 +6386,8 @@
       },
       "streetAddress": "BE Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-b428aadb5d85",
@@ -6423,7 +6466,8 @@
       },
       "streetAddress": "ZH Herrliberg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-77219dc5ac9e",
@@ -6630,7 +6674,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-d41e7386c248",
@@ -7039,7 +7084,8 @@
       },
       "streetAddress": "LU Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-66db845a4a8c",
@@ -7468,7 +7514,8 @@
       },
       "streetAddress": "TG Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-2d4251f88e98",
@@ -7662,7 +7709,8 @@
       },
       "streetAddress": "BE Studen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-d0f13c4aefbb",
@@ -7745,7 +7793,8 @@
       },
       "streetAddress": "BS Basel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-da54ac8c0168",
@@ -7927,7 +7976,8 @@
       },
       "streetAddress": "ZG Zug",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-a78a33ce446d",
@@ -8262,7 +8312,8 @@
       },
       "streetAddress": "Senevita Casa Vaud",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-adf2eb1f81b5",
@@ -8507,14 +8558,15 @@
       },
       "streetAddress": "ZH Zürich",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-d4d08471c3dd",
-      "slug": "koch-kochin-100-senevita-zh-herrliberg",
+      "slug": "cucinare-cucinare-100-senevita-zh-herrliberg",
       "slugByLocale": {
         "de": "koch-kochin-100-senevita-zh-herrliberg",
-        "it": "koch-kochin-100-senevita-zh-herrliberg",
+        "it": "cucinare-cucinare-100-senevita-zh-herrliberg",
         "en": "koch-kochin-100-senevita-zh-herrliberg",
         "fr": "koch-kochin-100-senevita-zh-herrliberg"
       },
@@ -8578,7 +8630,23 @@
       "streetAddress": "ZH Herrliberg",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-10T23:18:43.020Z"
+      "firstSeenAt": "2026-09-10T23:18:43.020Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cook-cook-100-senevita-zh-herrliberg"
+        ],
+        "fr": [
+          "cuire-cuire-100-senevita-zh-herrliberg"
+        ],
+        "it": [
+          "koch-kochin-100-senevita-zh-herrliberg"
+        ]
+      },
+      "previousSlugs": [
+        "cook-cook-100-senevita-zh-herrliberg",
+        "cuire-cuire-100-senevita-zh-herrliberg",
+        "koch-kochin-100-senevita-zh-herrliberg"
+      ]
     },
     {
       "id": "senevita-1db1c3075d73",
@@ -8747,7 +8815,8 @@
       },
       "streetAddress": "ZH Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-84157c67f061",
@@ -8910,7 +8979,8 @@
       },
       "streetAddress": "BL Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-e83ded121dd8",
@@ -8989,7 +9059,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-8f9bbe09cad2",
@@ -9175,7 +9246,8 @@
       },
       "streetAddress": "BL Reinach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-272813d03f43",
@@ -9254,7 +9326,8 @@
       },
       "streetAddress": "AG Aarau",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-904aade0d2ea",
@@ -9333,7 +9406,8 @@
       },
       "streetAddress": "SG Abtwil",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-190085070375",
@@ -9410,7 +9484,8 @@
       },
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-66d1fe2fb48f",
@@ -9511,7 +9586,8 @@
       },
       "streetAddress": "BE Lenk",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-2cd94b5444c0",
@@ -9588,7 +9664,8 @@
       },
       "streetAddress": "BE Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-61ec5c38dea0",
@@ -9665,7 +9742,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-e05a2df784df",
@@ -9742,7 +9820,8 @@
       },
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-740fd26f2c33",
@@ -9819,7 +9898,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1849583c26c3",
@@ -9919,7 +9999,8 @@
       },
       "streetAddress": "AG Hägglingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-292200ec412e",
@@ -9996,7 +10077,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-90163e1682bf",
@@ -10079,7 +10161,8 @@
       },
       "streetAddress": "BS Basel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-31bf45034b1b",
@@ -10158,7 +10241,8 @@
       },
       "streetAddress": "AG Aarau",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-ab87165956c1",
@@ -10409,7 +10493,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-8d4eee551bf5",
@@ -10488,7 +10573,8 @@
       },
       "streetAddress": "ZH Zürich",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-54d08d44e54e",
@@ -10646,7 +10732,8 @@
       },
       "streetAddress": "BE Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-6381268cd966",
@@ -10723,7 +10810,8 @@
       },
       "streetAddress": "BE Muri b",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-b21c6c1184fe",
@@ -10888,7 +10976,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1105695253d4",
@@ -11060,7 +11149,8 @@
       },
       "streetAddress": "ZH Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-0bf1607c9fa1",
@@ -11379,7 +11469,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-ee18d9374efe",
@@ -11544,7 +11635,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-29281d7667d6",
@@ -11621,7 +11713,8 @@
       },
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-91e7ab3c907c",
@@ -11700,7 +11793,8 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-aab39dca7f20",
@@ -11777,7 +11871,8 @@
       },
       "streetAddress": "BE Lenk",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-af1df604ff99",
@@ -12016,7 +12111,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-ae4365e73adb",
@@ -12099,7 +12195,8 @@
       },
       "streetAddress": "ZH Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-82d74479bf92",
@@ -12176,7 +12273,8 @@
       },
       "streetAddress": "SO Olten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-87352590a121",
@@ -12253,7 +12351,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-64800bd3580e",
@@ -12336,7 +12435,8 @@
       },
       "streetAddress": "ZH Herrliberg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-a32b1c394120",
@@ -12415,7 +12515,8 @@
       "streetAddress": "ZH Dietikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-02T23:18:03.060Z"
+      "firstSeenAt": "2026-09-02T23:18:03.060Z",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-425463fea151",
@@ -12660,7 +12761,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-04f85deb425e",
@@ -12740,7 +12842,8 @@
       },
       "streetAddress": "BE Muri b",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-b6916a4a31e6",
@@ -13063,7 +13166,8 @@
       },
       "streetAddress": "LU Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-9063a78c96ce",
@@ -13230,7 +13334,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-a311c07ece35",
@@ -13647,7 +13752,8 @@
       },
       "streetAddress": "ZH Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-19bf5e4c59ae",
@@ -13730,7 +13836,8 @@
       },
       "streetAddress": "BE Zollikofen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-3f8d06f3b6ce",
@@ -13897,7 +14004,8 @@
       },
       "streetAddress": "BE Zollikofen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-55aa8c23a429",
@@ -14162,7 +14270,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-7131b5197669",
@@ -14407,7 +14516,8 @@
       },
       "streetAddress": "BE Lenk",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-8f9a0f61cf0a",
@@ -14484,7 +14594,8 @@
       },
       "streetAddress": "BE Zollikofen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1d335b105124",
@@ -14561,7 +14672,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-c0e7dbc96db0",
@@ -14644,7 +14756,8 @@
       },
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-10ae4718ea7c",
@@ -14727,7 +14840,8 @@
       },
       "streetAddress": "FR Murten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-12c6e991d2c5",
@@ -14810,7 +14924,8 @@
       },
       "streetAddress": "SO Olten",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-52419509217c",
@@ -14887,7 +15002,8 @@
       },
       "streetAddress": "BE Biel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-fc4687ae7254",
@@ -15215,7 +15331,8 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-56dd47d30f9c",
@@ -15298,7 +15415,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-bd1e8addb172",
@@ -15375,7 +15493,8 @@
       },
       "streetAddress": "ZH Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-0db98c6c5900",
@@ -15452,7 +15571,8 @@
       },
       "streetAddress": "ZH Erlenbach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-dd189c87210a",
@@ -15535,7 +15655,8 @@
       },
       "streetAddress": "BL Reinach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-0e00238a55ea",
@@ -15620,7 +15741,8 @@
       },
       "streetAddress": "BE Ittigen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-22ebe191a2da",
@@ -15703,7 +15825,8 @@
       },
       "streetAddress": "BS/BL Basel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-94ebd1ef6823",
@@ -15780,7 +15903,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-7e8d890a1823",
@@ -15865,7 +15989,8 @@
       },
       "streetAddress": "BE Bätterkinden",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-b4b7c0357e13",
@@ -15942,7 +16067,8 @@
       },
       "streetAddress": "SG Abtwil",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-10ff0e13e9ac",
@@ -16022,7 +16148,8 @@
       },
       "streetAddress": "BE Thun",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-cef024747726",
@@ -16105,7 +16232,8 @@
       },
       "streetAddress": "ZH Herrliberg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-ceaa732eb75a",
@@ -16188,7 +16316,8 @@
       },
       "streetAddress": "BE Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-381b21dd4ce9",
@@ -16433,7 +16562,8 @@
       },
       "streetAddress": "ZH Zürich",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-8b4f8c463599",
@@ -16516,7 +16646,8 @@
       },
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-becff29b67e4",
@@ -16617,7 +16748,8 @@
       },
       "streetAddress": "SZ Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-f8720700cbab",
@@ -16694,7 +16826,8 @@
       },
       "streetAddress": "TG Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-73f797951299",
@@ -16778,7 +16911,8 @@
       },
       "streetAddress": "AG Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-f67f8a201f1f",
@@ -16866,7 +17000,8 @@
       },
       "streetAddress": "ZG Zug",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-1162b97523a3",
@@ -17342,7 +17477,8 @@
       },
       "streetAddress": "BE Muri b",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-19931b9056f4",
@@ -17581,7 +17717,8 @@
       },
       "streetAddress": "LU Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-354c7783872b",
@@ -17606,7 +17743,7 @@
       "descriptionByLocale": {
         "it": "Senevita è il più grande fornitore integrato di servizi in età avanzata e impiega circa 4.000 persone. Le offerte ambulatoriale e stazionario si fondono senza soluzione di continuità. Mentre le sedi di Senevita sono per la vita assistita indipendente e la cura completa, Senevita Casa è il fornitore leader di servizi privati Spitex in tutta la Svizzera.\nLa Spitex Senevita Casa Bern vi offre:\nCura autodeterminata senza stress campana: Spitex - FAGE 20-60 %\nIl tuo importante contributo\n\n• Puoi concentrarti su una persona. Con noi, si prende cura di una persona dopo l'altra – senza la campana che chiama in altre due camere allo stesso tempo.\n\n• Costruisci relazioni personali. Nella cura di riferimento si arriva a conoscere i nostri clienti, le loro abitudini e le esigenze e progettare la cura individualmente.\n\n• Siete lavoratori autonomi nella città di Berna e l'Agglomeration in tour. Si assume la responsabilità, avere libertà nella progettazione del lavoro e ottenere aria fresca tra i vostri incarichi.\n\n• Fai parte di una squadra motivata. Scambiamo esperienze e ci sosteniamo a vicenda.\n\n• Si utilizza la vostra esperienza nella cura di base e di trattamento in cui aiuta direttamente: con persone che possono vivere il più indipendente possibile a casa grazie al vostro supporto.\n\n• Porti le tue osservazioni e idee in cambio della gestione dei casi e forma attivamente il processo di cura.\n\n• Si documenta la vostra cura con attenzione e indipendentemente e quindi creare una base affidabile per ulteriori cure.\n\n• Se necessario, si contribuisce anche il vostro talento organizzativo a compiti amministrativi e organizzativi.\nQui arricchisci il nostro team\n\n• Hai completato la formazione come professionista della salute\n\n• Ti piace trattare con le persone anziane e si impegnano per i vari compiti\n\n• Hai una patente di categoria B e hai la tua auto\n\n• Hai una buona conoscenza del tedesco nelle parole e nella scrittura\n\n• Siete disponibili per incarichi su due o tre mattine e/o due o tre serate.\n\n• Si lavora in modo indipendente e di qualità-cosciente e attribuire importanza alla cura attenta\nChe cosa siamo orgogliosi di\n\n• Un team dedicato che si supporta e scambia competenze.\n\n• Nessun turno di notte: le tue scommesse sono tra le 07:00 e le 22:00.\n\n• Guadagnare almeno CHF 5’600 lordo × 13 per un costo del 100%.\n\n• Istruzione mirata: formazione regolare e formazione ulteriore rafforzare nella vostra cura quotidiana.\n\n• Una persona al centro: Puoi concentrarti sulle esigenze individuali della tua controparte durante il tuo incarico.\n\n• Libertà nella vita di tutti i giorni: Lavori in modo indipendente e contribuisci ai tuoi interessi e alle tue forze.\n\n• Un team motivato e disponibile: beneficia di una stretta collaborazione, scambio di esperienze e supporto reciproco.\n\n• Eventi dei dipendenti condivisi e una cultura aziendale in cui la cooperazione conta.\n\n• L'ampia offerta formativa dell'Accademia Senevita è disponibile gratuitamente.\n\n• Vantaggi interessanti dei dipendenti e vantaggi dei partner completano la nostra offerta.\nVuoi saperne di più sul tuo potenziale cambiamento? Christel Schön risponderà volentieri alle vostre domande per telefono.\nChristel Schön\n+41 31 326 63 06\nVuoi saperne di più sul tuo potenziale cambiamento? Christel Schön risponderà volentieri alle vostre domande per telefono.\nChristel Schön\n+41 31 326 63 06\n\nCompiti\n• Puoi concentrarti su una persona. Con noi, si prende cura di una persona dopo l'altra – senza la campana che chiama in altre due camere allo stesso tempo.\n\n• Se necessario, si contribuisce anche il vostro talento organizzativo a compiti amministrativi e organizzativi.\n\nRequisiti\n• Hai completato la formazione come professionista della salute\n\n• Si lavora in modo indipendente e di qualità-cosciente e attribuire importanza alla cura attenta\n\nOffriamo\n• Un team dedicato che si supporta e scambia competenze.\n\n• Vantaggi interessanti dei dipendenti e vantaggi dei partner completano la nostra offerta.",
         "en": "Senevita is the largest integrated provider of services in old age and employs around 4,000 people. Outpatient and stationary offerings merge seamlessly. While the Senevita locations stand for independent assisted living and comprehensive care, Senevita Casa is the leading provider of private Spitex services throughout Switzerland.\nThe Spitex Senevita Casa Bern offers you:\nSelf-determined care without bell stress: Spitex - FAGE 20-60 %\nYour important contribution\n\n• You can focus on one person. With us, you care for one person after another – without the bell calling in two other rooms at the same time.\n\n• You build personal relationships. In the reference care you get to know our clients, their habits and needs and design the care individually.\n\n• You are self-employed in the city of Bern and the Agglomeration on tour. You take responsibility, have freedom in the design of work and get fresh air between your assignments.\n\n• You are part of a motivated team. We exchange experiences and support each other.\n\n• You use your expertise in basic and treatment care where it helps directly: with people who can live as independently as possible at home thanks to your support.\n\n• You bring your observations and ideas in exchange with the case management and actively shape the care process.\n\n• You document your care carefully and independently and thus create a reliable basis for further care.\n\n• If necessary, you also contribute your organizational talent to administrative and organizational tasks.\nHere you enrich our team\n\n• You have completed training as a health professional\n\n• You enjoy dealing with older people and are committed to the various tasks\n\n• You have a category B driver’s license and have your own car\n\n• You have good knowledge of German in words and writing\n\n• You are available for assignments on two to three mornings and/or two to three evenings.\n\n• You work independently and quality-consciously and attach importance to careful care\nWhat we are proud of\n\n• A dedicated team that supports each other and exchanges expertise.\n\n• No night shift: Your bets are between 07:00 and 22:00.\n\n• Wage at least CHF 5’600 gross × 13 for a charge of 100%.\n\n• Targeted further education: Regular training and further education strengthen you in your day-to-day care.\n\n• One person at the center: You can focus on the individual needs of your counterpart during your assignment.\n\n• Freedom in everyday life: You work independently and contribute your interests and strengths.\n\n• A motivated and helpful team: You benefit from close cooperation, exchange of experience and mutual support.\n\n• Shared employee events and a corporate culture in which cooperation counts.\n\n• The extensive training offer of the Senevita Academy is available free of charge.\n\n• Attractive employee benefits and partner benefits complement our offer.\nWant to know more about your potential change? Christel Schön will gladly answer your questions by phone.\nChristel Schön\n+41 31 326 63 06\nWant to know more about your potential change? Christel Schön will gladly answer your questions by phone.\nChristel Schön\n+41 31 326 63 06\n\nTasks\n• You can focus on one person. With us, you care for one person after another – without the bell calling in two other rooms at the same time.\n\n• If necessary, you also contribute your organizational talent to administrative and organizational tasks.\n\nRequirements\n• You have completed training as a health professional\n\n• You work independently and quality-consciously and attach importance to careful care\n\nWe offer\n• A dedicated team that supports each other and exchanges expertise.\n\n• Attractive employee benefits and partner benefits complement our offer.",
-        "de": "Senevita ist die grösste integrierte Anbieterin von Dienstleistungen im Alter und beschäftigt rund 4'000 Mitarbeitende. Ambulante und stationäre Angebote gehen nahtlos ineinander über. Während die Senevita Standorte für selbstständiges betreutes Wohnen und umfassende Pflege stehen, ist Senevita Casa die schweizweit führende Anbieterin privater Spitex­ Leistungen.\nDie Spitex Senevita Casa Bern bietet dir:\nSelbstbestimmt pflegen ohne Klingelstress: Spitex - FAGE 20-60%\nDein wichtiger Beitrag\n\n• Du kannst dich auf einen Menschen konzentrieren. Bei uns pflegst du eine Person nach der anderen – ohne dass gleichzeitig in zwei anderen Zimmern die Klingel ruft.\n\n• Du baust persönliche Beziehungen auf. In der Bezugspflege lernst du unsere Klientinnen und Klienten, ihre Gewohnheiten und Bedürfnisse kennen und gestaltest die Pflege individuell.\n\n• Du bist selbstständig in der Stadt Bern und der Agglomeration auf Tour. Du übernimmst Verantwortung, hast Freiraum bei der Arbeitsgestaltung und kommst zwischen deinen Einsätzen an die frische Luft.\n\n• Du gehörst zu einem motivierten Team. Wir tauschen Erfahrungen aus und unterstützen einander.\n\n• Du setzt dein Fachwissen in der Grund- und Behandlungspflege dort ein, wo es unmittelbar hilft: bei Menschen, die dank deiner Unterstützung möglichst selbstständig zu Hause leben können.\n\n• Du bringst deine Beobachtungen und Ideen im Austausch mit der Fallführung ein und gestaltest den Pflegeprozess aktiv mit.\n\n• Du dokumentierst deine Pflege sorgfältig und selbstständig und schaffst damit eine verlässliche Grundlage für die weitere Betreuung.\n\n• Bei Bedarf bringst du dein Organisationstalent auch bei administrativen und organisatorischen Aufgaben ein.\nHiermit bereicherst du unser Team\n\n• Du hast eine abgeschlossene Ausbildung als Fachperson Gesundheit\n\n• Du hast Freude am Umgang mit älteren Menschen und engagierst dich für die vielseitigen Aufgaben\n\n• Du hast einen Führerausweis der Kategorie B und besitzt ein eigenes Auto\n\n• Du besitzt gute Deutschkenntnisse in Wort und Schrift\n\n• Du bist für Einsätze an zwei bis drei Morgen und/oder an zwei bis drei Abenden verfügbar.\n\n• Du arbeitest eigenverantwortlich und qualitätsbewusst und legst Wert auf eine sorgfältige Pflege\nWorauf wir stolz sind\n\n• Ein aufgestelltes, engagiertes Team, das sich gegenseitig unterstützt und fachlich austauscht.\n\n• Keine Nachtschicht: Deine Einsätze liegen zwischen 07:00 und 22:00 Uhr.\n\n• Lohn mindestens CHF 5’600 brutto × 13 bei einem Pensum von 100 %.\n\n• Gezielte Weiterbildungen: Regelmässige Schulungen und Fortbildungen stärken dich in deinem Pflegealltag.\n\n• Eine Person im Mittelpunkt: Du kannst dich während deines Einsatzes auf die individuellen Bedürfnisse deines Gegenübers konzentrieren.\n\n• Freiraum im Alltag: Du arbeitest eigenverantwortlich und bringst deine Interessen und Stärken ein.\n\n• Ein motiviertes und hilfbereites Team: Du profitierst von enger Zusammenarbeit, Erfahrungsaustausch und gegenseitiger Unterstützung.\n\n• Gemeinsame Mitarbeiteranlässe und eine Unternehmenskultur, in der das Miteinander zählt.\n\n• Das umfangreiche Weiterbildungsangebot der Senevita Akademie steht dir kostenlos zur Verfügung.\n\n• Attraktive Mitarbeiterbenefits und Partnervorteile ergänzen unser Angebot.\n\nDu möchtest mehr über deinen möglichen Wechsel erfahren? Christel Schön beantwortet deine Fragen gerne telefonisch.\nChristel Schön\n+41 31 326 63 06\n\nAufgaben\n• Du kannst dich auf einen Menschen konzentrieren. Bei uns pflegst du eine Person nach der anderen – ohne dass gleichzeitig in zwei anderen Zimmern die Klingel ruft.\n\n• Bei Bedarf bringst du dein Organisationstalent auch bei administrativen und organisatorischen Aufgaben ein.\n\nAnforderungen\n• Du hast eine abgeschlossene Ausbildung als Fachperson Gesundheit\n\n• Du arbeitest eigenverantwortlich und qualitätsbewusst und legst Wert auf eine sorgfältige Pflege\n\nWir bieten\n• Ein aufgestelltes, engagiertes Team, das sich gegenseitig unterstützt und fachlich austauscht.",
+        "de": "Senevita ist die grösste integrierte Anbieterin von Dienstleistungen im Alter und beschäftigt rund 4'000 Mitarbeitende. Ambulante und stationäre Angebote gehen nahtlos ineinander über. Während die Senevita Standorte für selbstständiges betreutes Wohnen und umfassende Pflege stehen, ist Senevita Casa die schweizweit führende Anbieterin privater Spitex­ Leistungen.\n Die Spitex Senevita Casa Bern bietet dir:\n Selbstbestimmt pflegen ohne Klingelstress: Spitex - FAGE 20-60%\n Dein wichtiger Beitrag\n\n• Du kannst dich auf einen Menschen konzentrieren. Bei uns pflegst du eine Person nach der anderen – ohne dass gleichzeitig in zwei anderen Zimmern die Klingel ruft.\n\n• Du baust persönliche Beziehungen auf. In der Bezugspflege lernst du unsere Klientinnen und Klienten, ihre Gewohnheiten und Bedürfnisse kennen und gestaltest die Pflege individuell.\n\n• Du bist selbstständig in der Stadt Bern und der Agglomeration auf Tour. Du übernimmst Verantwortung, hast Freiraum bei der Arbeitsgestaltung und kommst zwischen deinen Einsätzen an die frische Luft.\n\n• Du gehörst zu einem motivierten Team. Wir tauschen Erfahrungen aus und unterstützen einander.\n\n• Du setzt dein Fachwissen in der Grund- und Behandlungspflege dort ein, wo es unmittelbar hilft: bei Menschen, die dank deiner Unterstützung möglichst selbstständig zu Hause leben können.\n\n• Du bringst deine Beobachtungen und Ideen im Austausch mit der Fallführung ein und gestaltest den Pflegeprozess aktiv mit.\n\n• Du dokumentierst deine Pflege sorgfältig und selbstständig und schaffst damit eine verlässliche Grundlage für die weitere Betreuung.\n\n• Bei Bedarf bringst du dein Organisationstalent auch bei administrativen und organisatorischen Aufgaben ein.\n Hiermit bereicherst du unser Team\n\n• Du hast eine abgeschlossene Ausbildung als Fachperson Gesundheit\n\n• Du hast Freude am Umgang mit älteren Menschen und engagierst dich für die vielseitigen Aufgaben\n\n• Du hast einen Führerausweis der Kategorie B und besitzt ein eigenes Auto\n\n• Du besitzt gute Deutschkenntnisse in Wort und Schrift\n\n• Du bist für Einsätze an zwei bis drei Morgen und/oder an zwei bis drei Abenden verfügbar.\n\n• Du arbeitest eigenverantwortlich und qualitätsbewusst und legst Wert auf eine sorgfältige Pflege\n Worauf wir stolz sind\n\n• Ein aufgestelltes, engagiertes Team, das sich gegenseitig unterstützt und fachlich austauscht.\n\n• Keine Nachtschicht: Deine Einsätze liegen zwischen 07:00 und 22:00 Uhr.\n\n• Lohn mindestens CHF 5’600 brutto × 13 bei einem Pensum von 100 %.\n\n• Gezielte Weiterbildungen: Regelmässige Schulungen und Fortbildungen stärken dich in deinem Pflegealltag.\n\n• Eine Person im Mittelpunkt: Du kannst dich während deines Einsatzes auf die individuellen Bedürfnisse deines Gegenübers konzentrieren.\n\n• Freiraum im Alltag: Du arbeitest eigenverantwortlich und bringst deine Interessen und Stärken ein.\n\n• Ein motiviertes und hilfbereites Team: Du profitierst von enger Zusammenarbeit, Erfahrungsaustausch und gegenseitiger Unterstützung.\n\n• Gemeinsame Mitarbeiteranlässe und eine Unternehmenskultur, in der das Miteinander zählt.\n\n• Das umfangreiche Weiterbildungsangebot der Senevita Akademie steht dir kostenlos zur Verfügung.\n\n• Attraktive Mitarbeiterbenefits und Partnervorteile ergänzen unser Angebot.\n Du möchtest mehr über deinen möglichen Wechsel erfahren? Christel Schön beantwortet deine Fragen gerne telefonisch.\n Christel Schön\n +41 31 326 63 06\n\nAufgaben\n• Du kannst dich auf einen Menschen konzentrieren. Bei uns pflegst du eine Person nach der anderen – ohne dass gleichzeitig in zwei anderen Zimmern die Klingel ruft.\n\n• Bei Bedarf bringst du dein Organisationstalent auch bei administrativen und organisatorischen Aufgaben ein.\n\nAnforderungen\n• Du hast eine abgeschlossene Ausbildung als Fachperson Gesundheit\n\n• Du arbeitest eigenverantwortlich und qualitätsbewusst und legst Wert auf eine sorgfältige Pflege\n\nWir bieten\n• Ein aufgestelltes, engagiertes Team, das sich gegenseitig unterstützt und fachlich austauscht.\n\n• Attraktive Mitarbeiterbenefits und Partnervorteile ergänzen unser Angebot.",
         "fr": "Senevita est le plus grand fournisseur intégré de services de vieillesse et emploie environ 4 000 personnes. Les offres ambulatoires et stationnaires fusionnent parfaitement. Alors que les sites de Senevita sont synonymes de vie autonome assistée et de soins complets, Senevita Casa est le premier fournisseur de services privés Spitex dans toute la Suisse.\nLe Spitex Senevita Casa Bern vous offre:\nSoin auto-déterminé sans stress de la cloche: Spitex - FAGE 20-60 %\nVotre importante contribution\n\n• Vous pouvez vous concentrer sur une personne. Avec nous, vous prenez soin d'une personne après l'autre – sans que la cloche appelle dans deux autres chambres en même temps.\n\n• Vous construisez des relations personnelles. Dans les soins de référence, vous apprenez à connaître nos clients, leurs habitudes et leurs besoins et à concevoir les soins individuellement.\n\n• Vous êtes travailleur indépendant dans la ville de Berne et l'agglomération en tournée. Vous prenez la responsabilité, avez la liberté dans la conception du travail et obtenez l'air frais entre vos missions.\n\n• Vous faites partie d'une équipe motivée. Nous échangeons des expériences et nous nous soutenons mutuellement.\n\n• Vous utilisez votre expertise dans les soins de base et de traitement où il aide directement: avec des personnes qui peuvent vivre le plus indépendamment possible à la maison grâce à votre soutien.\n\n• Vous apportez vos observations et idées en échange avec la gestion de cas et façonnez activement le processus de soins.\n\n• Vous documentez vos soins avec soin et indépendance et créez ainsi une base fiable pour les soins complémentaires.\n\n• Si nécessaire, vous contribuez également à des tâches administratives et organisationnelles.\nIci vous enrichissez notre équipe\n\n• Vous avez suivi une formation de professionnel de la santé\n\n• Vous aimez traiter avec les personnes âgées et êtes engagés dans les différentes tâches\n\n• Vous avez un permis de conduire de catégorie B et avez votre propre voiture\n\n• Vous avez une bonne connaissance de l'allemand en mots et en écriture\n\n• Vous êtes disponible pour des affectations de deux à trois matins et/ou de deux à trois soirs.\n\n• Vous travaillez indépendamment et consciencieusement et attachez de l'importance aux soins soignés\nCe dont nous sommes fiers\n\n• Une équipe dédiée qui se soutient mutuellement et échange son expertise.\n\n• Pas de service de nuit: Vos paris sont entre 07:00 et 22:00.\n\n• Salaire au moins CHF 5600 brut × 13 pour une charge de 100%.\n\n• Formation continue ciblée : la formation continue régulière vous renforce dans vos soins quotidiens.\n\n• Une personne au centre : Vous pouvez vous concentrer sur les besoins individuels de votre homologue pendant votre affectation.\n\n• Liberté dans la vie quotidienne : Vous travaillez en toute indépendance et vous apportez vos intérêts et vos forces.\n\n• Une équipe motivée et serviable : vous bénéficiez d'une coopération étroite, d'un échange d'expériences et d'un soutien mutuel.\n\n• Manifestations collectives partagées et culture d'entreprise dans laquelle la coopération compte.\n\n• L'offre de formation complète de l'Académie Senevita est disponible gratuitement.\n\n• Des avantages sociaux attrayants et des avantages pour les partenaires complètent notre offre.\nVous voulez en savoir plus sur votre changement potentiel? Christel Schön répondra volontiers à vos questions par téléphone.\nChristel Schön\n+41 31 326 63 06\nVous voulez en savoir plus sur votre changement potentiel? Christel Schön répondra volontiers à vos questions par téléphone.\nChristel Schön\n+41 31 326 63 06\n\nTâches\n• Vous pouvez vous concentrer sur une personne. Avec nous, vous prenez soin d'une personne après l'autre – sans que la cloche appelle dans deux autres chambres en même temps.\n\n• Si nécessaire, vous contribuez également à des tâches administratives et organisationnelles.\n\nExigences\n• Vous avez suivi une formation de professionnel de la santé\n\n• Vous travaillez indépendamment et consciencieusement et attachez de l'importance aux soins soignés\n\nNous offrons\n• Une équipe dédiée qui se soutient mutuellement et échange son expertise.\n\n• Des avantages sociaux attrayants et des avantages pour les partenaires complètent notre offre."
       },
       "location": "BE Muri b",
@@ -17658,7 +17795,8 @@
       },
       "streetAddress": "BE Muri b",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-c9e58e72395a",
@@ -17919,7 +18057,8 @@
       },
       "streetAddress": "TG Arbon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-92e2ff601bef",
@@ -18661,7 +18800,8 @@
       },
       "streetAddress": "BE Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-d76d7d604422",
@@ -18744,7 +18884,8 @@
       },
       "streetAddress": "TG Islikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-023b4b859885",
@@ -18821,7 +18962,8 @@
       },
       "streetAddress": "BE Zollikofen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-35424268426b",
@@ -18898,7 +19040,8 @@
       },
       "streetAddress": "BL Reinach",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "senevita-45a9f298fa3d",

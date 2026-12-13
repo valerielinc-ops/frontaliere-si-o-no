@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hess-carrosserie",
-  "assembledAt": "2026-12-08T21:25:31.909Z",
+  "assembledAt": "2026-12-13T20:06:22.321Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -270,7 +270,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:25:21.981Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hess-carrosserie-ed09311050a6",
@@ -550,7 +551,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:25:20.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hess-carrosserie-37a47b1fad80",
@@ -1349,7 +1351,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:25:16.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hess-carrosserie-b357c7d220c6",
@@ -1598,7 +1601,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T21:25:14.912Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hess-carrosserie-728c80bf38e7",
@@ -2048,12 +2052,12 @@
     },
     {
       "id": "hess-carrosserie-6a264cda37aa",
-      "slug": "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach",
+      "slug": "software-di-messa-a-fuoco-dei-sistemi-e-e-dell-ingegnere-di-sviluppo-m-f-d-carrosserie-hess-ag-bellach",
       "slugByLocale": {
         "de": "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach",
-        "it": "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach",
-        "en": "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach",
-        "fr": "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach"
+        "it": "software-di-messa-a-fuoco-dei-sistemi-e-e-dell-ingegnere-di-sviluppo-m-f-d-carrosserie-hess-ag-bellach",
+        "en": "development-engineer-e-e-systems-focus-software-m-f-d-carrosserie-hess-ag-bellach",
+        "fr": "ingenieur-de-developpement-e-e-systemes-focus-logiciel-h-f-d-carrosserie-hess-ag-bellach"
       },
       "company": "Carrosserie HESS AG",
       "companyKey": "hess-carrosserie",
@@ -2117,7 +2121,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:12.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:25:12.097Z"
+      "firstSeenAt": "2026-12-08T21:25:12.097Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach"
+        ],
+        "en": [
+          "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach"
+        ],
+        "fr": [
+          "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach"
+        ]
+      },
+      "previousSlugs": [
+        "entwicklungsingenieur-e-e-systeme-schwerpunkt-software-m-w-d-hess-bellach"
+      ]
     }
   ]
 }

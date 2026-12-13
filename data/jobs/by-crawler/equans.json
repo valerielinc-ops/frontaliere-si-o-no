@@ -1,6 +1,6 @@
 {
   "crawlerKey": "equans",
-  "assembledAt": "2026-12-08T21:19:42.732Z",
+  "assembledAt": "2026-12-13T20:01:01.697Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -78,7 +78,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:14.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-a9581018cf5d",
@@ -1961,7 +1962,7 @@
       "slugByLocale": {
         "it": "persona-tuttofare-equans-switzerland-zug",
         "en": "all-rounder-equans-switzerland-zug",
-        "de": "allrounder-in-equans-zug",
+        "de": "allrounder-in-equans-switzerland-zug",
         "fr": "polyvalent-e-equans-switzerland-zug"
       },
       "company": "Equans Switzerland",
@@ -2008,15 +2009,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "allrounder-in-equans-zug",
-        "allrounder-in-equans-switzerland-zug"
+        "allrounder-in-equans-zug"
       ],
       "previousSlugsByLocale": {
         "it": [
           "allrounder-in-equans-zug"
         ],
         "de": [
-          "allrounder-in-equans-switzerland-zug"
+          "allrounder-in-equans-zug"
         ]
       },
       "firstSeenAt": "2026-10-01T09:13:44.427Z",
@@ -2675,7 +2675,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:18:14.106Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-df55c1acd772",
@@ -6046,7 +6047,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:18:14.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-f14ab8c8c54e",
@@ -7440,7 +7442,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -7498,7 +7500,7 @@
           "elektroinstallateur-in-equans-switzerland-olten"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-olten"
@@ -7539,7 +7541,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -7597,7 +7599,7 @@
           "elektroinstallateur-in-equans-switzerland-aarau"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-aarau"
@@ -7964,7 +7966,7 @@
       "slugByLocale": {
         "it": "custode-equans-switzerland-zurich",
         "en": "caretaker-equans-switzerland-zurich",
-        "de": "hauswart-in-equans-zurich",
+        "de": "hauswart-in-equans-switzerland-zurich",
         "fr": "menageuse-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
@@ -8011,8 +8013,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "hauswart-in-equans-zurich",
-        "hauswart-in-equans-switzerland-zurich"
+        "hauswart-in-equans-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8022,7 +8023,7 @@
           "hauswart-in-equans-zurich"
         ],
         "de": [
-          "hauswart-in-equans-switzerland-zurich"
+          "hauswart-in-equans-zurich"
         ],
         "fr": [
           "hauswart-in-equans-zurich"
@@ -8368,7 +8369,7 @@
       "slugByLocale": {
         "it": "general-project-manager-m-f-d-equans-switzerland-bern",
         "en": "general-project-manager-m-f-d-equans-switzerland-bern",
-        "de": "gesamtprojektleiter-w-m-d-equans-bern",
+        "de": "gesamtprojektleiter-w-m-d-equans-switzerland-bern",
         "fr": "directeur-general-de-projet-h-f-d-equans-switzerland-bern"
       },
       "company": "Equans Switzerland",
@@ -8427,7 +8428,7 @@
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
         ],
         "de": [
-          "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
+          "gesamtprojektleiter-w-m-d-equans-bern"
         ],
         "fr": [
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
@@ -9615,7 +9616,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:18:13.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-28d8e6fa706a",
@@ -10463,7 +10465,7 @@
       "slugByLocale": {
         "it": "giardinieri-equans-switzerland-zuchwil",
         "en": "gardeners-equans-switzerland-zuchwil",
-        "de": "gartner-in-equans-zuchwil",
+        "de": "gartner-in-equans-switzerland-zuchwil",
         "fr": "jardiniers-equans-switzerland-zuchwil"
       },
       "company": "Equans Switzerland",
@@ -10510,15 +10512,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gartner-in-equans-zuchwil",
-        "gartner-in-equans-switzerland-zuchwil"
+        "gartner-in-equans-zuchwil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-equans-zuchwil"
         ],
         "de": [
-          "gartner-in-equans-switzerland-zuchwil"
+          "gartner-in-equans-zuchwil"
         ]
       },
       "firstSeenAt": "2026-09-11T13:33:08.855Z",
@@ -10802,7 +10803,7 @@
       "slugByLocale": {
         "it": "responsabile-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "en": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "de": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
+        "de": "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "fr": "responsable-du-controle-de-gestion-et-du-support-aux-activites-commerciales-partenaire-financier-senior-equans"
       },
       "company": "Equans Switzerland",
@@ -10849,15 +10850,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "de": [
-          "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+          "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "fr": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
@@ -11216,13 +11216,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:18:13.878Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-254639194046",
       "slug": "responsabile-di-sito-equans-switzerland-basel-da3db28b75",
       "slugByLocale": {
-        "de": "objektleiter-in-equans-basel",
+        "de": "objektleiter-in-equans-switzerland-basel",
         "it": "responsabile-di-sito-equans-switzerland-basel-da3db28b75",
         "en": "propertymanager-equans-switzerland-basel",
         "fr": "responsable-de-projet-equans-switzerland-basel"
@@ -11273,12 +11274,17 @@
       "previousSlugsByLocale": {
         "it": [
           "objektleiter-in-equans-basel",
-          "responsabile-di-sito-equans-switzerland-basel"
+          "responsabile-di-sito-equans-switzerland-basel",
+          "responsabile-di-sito-equans-switzerland-basel-565b9c75cd"
+        ],
+        "de": [
+          "objektleiter-in-equans-basel"
         ]
       },
       "previousSlugs": [
         "objektleiter-in-equans-basel",
-        "responsabile-di-sito-equans-switzerland-basel"
+        "responsabile-di-sito-equans-switzerland-basel",
+        "responsabile-di-sito-equans-switzerland-basel-565b9c75cd"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -11296,16 +11302,26 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:13.862Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-10T21:24:00.886Z"
+      "firstSeenAt": "2026-11-10T21:24:00.886Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "responsabile-di-sito-equans-switzerland-basel-565b9c75cd": "BS",
+          "objektleiter-in-equans-basel": "BS",
+          "responsabile-di-sito-equans-switzerland-basel": "BS"
+        },
+        "de": {
+          "objektleiter-in-equans-basel": "BS"
+        }
+      }
     },
     {
       "id": "equans-03a1ebcc0d1e",
-      "slug": "senior-system-engineer-in-consulting-equans-zurich",
+      "slug": "ingegnere-senior-di-sistemi-consulenza-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "senior-system-engineer-in-consulting-equans-zurich",
-        "it": "senior-system-engineer-in-consulting-equans-zurich",
+        "it": "ingegnere-senior-di-sistemi-consulenza-equans-switzerland-zurich",
         "en": "senior-system-engineer-in-consulting-equans-zurich",
-        "fr": "senior-system-engineer-in-consulting-equans-zurich"
+        "fr": "ingenieur-e-systeme-senior-conseil-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -11367,14 +11383,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:13.859Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T10:42:14.758Z"
+      "firstSeenAt": "2026-07-04T10:42:14.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-in-consulting-equans-zurich"
+        ],
+        "fr": [
+          "senior-system-engineer-in-consulting-equans-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-in-consulting-equans-zurich"
+      ]
     },
     {
       "id": "equans-0e3615b7eef8",
-      "slug": "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel",
+      "slug": "responsabile-senior-di-progetto-per-la-costruzione-di-impianti-equans-switzerland-basel",
       "slugByLocale": {
         "de": "senior-projektleiter-in-anlagenbau-equans-basel",
-        "it": "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel",
+        "it": "responsabile-senior-di-progetto-per-la-costruzione-di-impianti-equans-switzerland-basel",
         "en": "senior-projektleiter-in-anlagenbau-equans-basel",
         "fr": "senior-projektleiter-in-anlagenbau-equans-basel"
       },
@@ -11424,11 +11451,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "senior-projektleiter-in-anlagenbau-equans-basel"
+          "senior-projektleiter-in-anlagenbau-equans-basel",
+          "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel"
         ]
       },
       "previousSlugs": [
-        "senior-projektleiter-in-anlagenbau-equans-basel"
+        "senior-projektleiter-in-anlagenbau-equans-basel",
+        "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -11450,12 +11479,12 @@
     },
     {
       "id": "equans-5e8934763c9b",
-      "slug": "bauleitender-kaltemonteur-w-m-d-equans-bern",
+      "slug": "direttore-della-costruzione-m-f-d-equans-switzerland-bern",
       "slugByLocale": {
         "de": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "it": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "en": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "fr": "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        "it": "direttore-della-costruzione-m-f-d-equans-switzerland-bern",
+        "en": "construction-manager-m-f-d-equans-switzerland-bern",
+        "fr": "directeur-de-la-construction-h-f-d-equans-switzerland-bern"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -11517,93 +11546,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:13.801Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:13.801Z"
-    },
-    {
-      "id": "equans-5f6ec1daac4d",
-      "slug": "responsabile-di-sito-equans-switzerland-basel-565b9c75cd",
-      "slugByLocale": {
-        "it": "responsabile-di-sito-equans-switzerland-basel-565b9c75cd",
-        "en": "propertymanager-equans-switzerland-basel",
-        "de": "objektleiter-in-equans-basel",
-        "fr": "responsable-de-projet-equans-switzerland-basel"
-      },
-      "company": "Equans Switzerland",
-      "companyKey": "equans",
-      "companyDomain": "equans.ch",
-      "title": "Objektleiter:in",
-      "titleByLocale": {
-        "it": "Responsabile di sito",
-        "en": "PropertyManager",
-        "de": "Objektleiter:in",
-        "fr": "Responsable de projet"
-      },
-      "description": "In dieser vielseitigen Funktion als Objektleiter übernimmst eine zentrale Verantwortung im Betrieb. Dich erwartet ein spannendes Umfeld mit Gestaltungsspielraum, direktem Kundenkontakt und der Möglichkeit, Prozesse aktiv mitzuprägen.\nMöchtest du Verantwortung übernehmen, echt was bewegen und einen echten Unterschied machen? Dann bist du bei uns genau richtig!\n\n## Das kannst du bei uns bewegen.\nIn dieser vielseitigen Funktion bist Du die erste Ansprechperson für unseren Kunden vor Ort.\nDeine Aufgaben umfassen:\n• Operative Verantwortung für ein anspruchsvolles Objektumfeld\n• Sicherstellung eines reibungslosen Tagesbetriebs\n• Steuerung und Nachverfolgung von Störungen und Aufträgen\n• Koordination und Steuerung verschiedener externer und interner Leistungserbringer\n• Direkter Kontakt zu Kunden, Bewirtschaftung sowie Lieferanten\n• Analyse, Optimierung und Weiterentwicklung von Abläufen und Prozessen\n• Übernahme von Verantwortung im infrastrukturellen, technischen und kaufmännischen Facility Management\n\n## Das macht dich aus.\nDu lebst Dienstleistung und setzt dich mit Überzeugung für Qualität und Zuverlässigkeit ein. Das macht Dich aus:\n• Mehrjährige Berufserfahrung im Facility Management\n• Erfahrung im Betrieb und Unterhalt technischer Anlagen (HLKKS, Elektro)\n• Selbständige, strukturierte und zuverlässige Arbeitsweise\n• Technisches und infrastrukturelles Verständnis im FM-Umfeld\n• Ausgeprägtes Organisationsgeschick und Kommunikationsstärke\n• Erfahrung mit CAFM-Systemen (z.B. Planon) von Vorteil\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachen von Vorteil\n• Bereitschaft für Pikettdienst\n• Im Besitz eines gültigen Führerausweis Kategorie B und Wohnsitz in der Region Basel/Umgebung\n\n## Das bieten wir dir.\n• Eine spannende, verantwortungsvolle Aufgabe mit viel Handlungsspielraum\n• Ein eingespieltes Team mit offener Unternehmenskultur\n• Zeitgemässe Anstellungsbedingungen sowie gute Sozialleistungen\nEquans Switzerland Facility Management AG\nArbeitsort: Basel\nPensum: 100%\nAnstellungsart: Festanstellung\nPosition: Mitarbeitende\n\n## Equans Switzerland Facility Management AG. Gemeinsam Zukunft gestalten.\nWir sind auf ganzheitliche Dienstleistungen im Bereich Facility Management für jede Phase des Lebenszyklus von Geschäftsimmobilien und Arealen spezialisiert. Gebäude und Infrastrukturen sind komplexe Systeme. Ob technischer Betrieb, strategische Planung oder infrastrukturelle Services – wir stellen maximale Verfügbarkeit sicher, erhöhen die Betriebssicherheit und verbessern den Komfort in Gebäuden. So minimieren wir Kosten und schaffen optimale Bedingungen, damit sich unsere Kund:innen auf ihr Kerngeschäft konzentrieren können.\nAls Unternehmen von Equans Switzerland, der führenden Komplettanbieterin für ganzheitliche Gebäude- und Energielösungen in der Schweiz, treiben wir zudem die Transformation und Digitalisierung unserer Kund:innen voran und arbeiten gemeinsam an der Energiewende.\nUnsere Benefits\n\n## Aufgabenvielfalt\nEin abwechslungsreicher Job in einem etablierten, internationalen Familienunternehmen. Wir bieten eine Vielzahl an unterschiedlichen Tätigkeiten in allen Gewerken und geben dir die Möglichkeit, deine persönlichen und fachlichen Kompetenzen weiterzuentwickeln.\n\n## Aus- und Weiterbildungen\nWir unterstützen unsere Mitarbeitenden bei der Karriereplanung und bieten Perspektiven. Mit individuellen Aus- und Weiterbildungen werden Fach- und Führungskompetenzen aktiv gefördert.\n\n## Betriebliches Gesundheitsmanagement\nDie Gesundheit unserer Mitarbeitenden ist uns ein grosses Anliegen, deshalb lautet unsere Formel zum Erfolg: Motivation + Zufriedenheit = Gesundheit. Profitiere von verschiedenen Angeboten und Ausbildungen in den Bereichen Gesundheit, Stressprävention und Arbeitssicherheit sowie Mitarbeitenden Beratung (Case Management, Job Coaching).\n\n## Flottenrabatt und Privatnutzung von Firmenfahrzeugen\nWir bieten attraktive Flottenrabatte bei diversen Automobilherstellern und die Möglichkeit, das Geschäftsfahrzeug auch privat zu nutzen.\n\n## Mitarbeitervergünstigungen\nProfitiere von vielfältigen Vergünstigungen bei unseren Partnern (z. B. Mobile-Abo oder Büromöbel), spezielle Mitarbeiteraktionen sowie exklusiven und limitierten Markenangeboten, die jede Woche wechseln (Brands for Employees).\n\n## Überdurchschnittliche Vorsorgeleistungen\nUnsere Mitarbeitenden liegen uns am Herzen, deshalb garantieren wir im Falle von Mutterschaft, Krankheit oder Unfall sowie bezüglich Altersvorsorge Leistungen, die über die gesetzlichen Vorgaben hinausgehen (z. B. Unfallversicherung, Übernahme der Risikobeiträge der Pensionskasse und vergünstigte Angebote bei Versicherungspartnern).\n\n## Frauennetzwerk WeLink\nWeLink ist ein Ort des Austauschs, der Gemeinsamkeit und Solidarität für Mitarbeiterinnen der Bouygues Gruppe. Ziel ist es, die Entfaltung und den Erfahrungsaustausch der Frauen im Unternehmen zu fördern, ihnen zu mehr Sichtbarkeit zu verhelfen und den Aufstieg innerhalb der Gruppe zu unterstützen.",
-      "descriptionByLocale": {
-        "it": "In questa funzione versatile come conduttore di oggetti assume una responsabilità centrale nell'operazione. Ci si può aspettare un ambiente emozionante con leeway creativo, contatto diretto del cliente e la possibilità di modellare attivamente i processi.\nVuoi assumerti la responsabilità, fare una vera differenza e fare una vera differenza? Allora hai proprio ragione con noi!\n\n## Puoi spostarlo con noi.\nIn questa funzione versatile, sei la prima persona di contatto per il nostro cliente in loco.\nI vostri compiti includono:\n• Responsabilità operativa di un ambiente oggetto esigente\n• Assicurare operazioni quotidiane fluide\n• Controllo e monitoraggio delle interruzioni e degli ordini\n• Coordinamento e controllo di vari fornitori di servizi esterni e interni\n• Contatto diretto con clienti, gestione e fornitori\n• Analisi, ottimizzazione e sviluppo di processi e processi\n• Assunzione di responsabilità nella gestione delle strutture infrastrutturali, tecniche e commerciali\n\n## E' questo che ti rende.\nVivi servizio e lavori con convinzione per qualità e affidabilità. Questo è ciò che ti rende:\n• Diversi anni di esperienza professionale in Facility Management\n• Esperienza nel funzionamento e manutenzione di impianti tecnici (HLKS, Elettrico)\n• Metodo di lavoro indipendente, strutturato e affidabile\n• Comprensione tecnica e infrastrutturale in ambiente FM\n• Forte capacità organizzative e capacità di comunicazione\n• L'esperienza con i sistemi CAFM (ad esempio Planon) è un vantaggio\n• Conoscenza molto buona del tedesco nelle parole e nella scrittura, altre lingue sono vantaggiose\n• Prontezza per Picetting\n• In possesso di una valida patente di guida categoria B e residenza a Basilea/ambiente\n\n## E' quello che ti offriamo.\n• Un compito emozionante e responsabile con un sacco di portata per l'azione\n• Un team esperto con una cultura aziendale aperta\n• Condizioni di lavoro contemporanee e buone prestazioni sociali\nEquans Svizzera Facility Management AG\nLuogo di lavoro: Basilea\nPensum: 100%\nTipo di occupazione: occupazione permanente\nPosizione: Personale\n\n## Equans Svizzera Facility Management AG. Dipingere il futuro insieme.\nSiamo specializzati in servizi di gestione di strutture olistiche per ogni fase del business immobiliare e area ciclo di vita. Gli edifici e le infrastrutture sono sistemi complessi. Sia il funzionamento tecnico, la pianificazione strategica o i servizi infrastrutturali – garantiamo la massima disponibilità, aumentiamo l'affidabilità operativa e miglioriamo il comfort degli edifici. In questo modo, minimizziamo i costi e creiamo condizioni ottimali in modo che i nostri clienti possano concentrarsi sul loro core business.\nIn qualità di azienda di Equans Svizzera, il principale fornitore di servizi completi per soluzioni olistiche ed energetiche in Svizzera, stiamo anche guidando la trasformazione e la digitalizzazione dei nostri clienti e lavorando insieme alla transizione energetica.\nI nostri vantaggi\n\n## Varietà dei compiti\nUn lavoro variegato in un'impresa familiare internazionale consolidata. Offriamo una varietà di attività diverse in tutti i mestieri e vi diamo l'opportunità di sviluppare ulteriormente le vostre competenze personali e professionali.\n\n## Istruzione e formazione\nSosteniamo i nostri dipendenti nella pianificazione della carriera e offriamo prospettive. Con l'istruzione e la formazione individuale, le competenze specialistiche e di leadership sono attivamente promosse.\n\n## Gestione della salute sul lavoro\nLa salute dei nostri dipendenti è una grande preoccupazione per noi, motivo per cui la nostra formula per il successo è: Motivazione + Satisfaction = Salute. Approfitta di varie offerte e formazione nei settori della salute, della prevenzione dello stress e della sicurezza sul lavoro, nonché della consulenza per i dipendenti (gestione dei casi, formazione professionale).\n\n## Sconto flotta e uso privato dei veicoli aziendali\nOffriamo interessanti sconti della flotta a vari produttori di auto e la possibilità di utilizzare il veicolo di affari privatamente.\n\n## Benefici del dipendente\nApprofitta di una varietà di sconti presso i nostri partner (ad esempio abbonamenti mobili o mobili da ufficio), promozioni speciali per dipendenti e offerte esclusive e limitate di marca che cambiano ogni settimana (Brandi per dipendenti).\n\n## Prestazioni pensionistiche\nI nostri dipendenti sono vicini al nostro cuore, motivo per cui garantiamo prestazioni in caso di maternità, malattia o infortunio, nonché per quanto riguarda la fornitura di pensioni che vanno oltre i requisiti legali (ad esempio assicurazione contro gli infortuni, assunzione dei contributi di rischio del fondo pensionistico e offerte scontate con i partner assicurativi).\n\n## Rete femminile WeLink\nWeLink Ã ̈ un luogo di scambio, comunitÃ e solidarietÃ per i dipendenti del Gruppo Bouygues. L'obiettivo è quello di promuovere lo sviluppo e lo scambio di esperienze delle donne in azienda, per aiutarli a diventare più visibili e sostenere l'avanzamento all'interno del gruppo.",
-        "en": "In this versatile function as object conductor assumes a central responsibility in the operation. You can expect an exciting environment with creative leeway, direct customer contact and the opportunity to actively shape processes.\nDo you want to take responsibility, make a real difference and make a real difference? Then you are exactly right with us!\n\n## You can move that with us.\nIn this versatile function, you are the first contact person for our customer on site.\nYour tasks include:\n• Operational responsibility for a demanding object environment\n• Ensuring smooth day-to-day operations\n• Control and tracking of disruptions and orders\n• Coordination and control of various external and internal service providers\n• Direct contact with customers, management and suppliers\n• Analysis, optimization and further development of processes and processes\n• Assumption of responsibility in infrastructural, technical and commercial facility management\n\n## That's what makes you.\nYou live service and work with conviction for quality and reliability. This is what makes you:\n• Several years of professional experience in Facility Management\n• Experience in the operation and maintenance of technical installations (HLKKS, Electrical)\n• Independent, structured and reliable working method\n• Technical and infrastructural understanding in FM environment\n• Strong organisational skills and communication skills\n• Experience with CAFM systems (e.g. Planon) is an advantage\n• Very good knowledge of German in words and writing, other languages are advantageous\n• Readiness for Picetting\n• In possession of a valid driving licence category B and residence in the Basel/environment\n\n## That's what we offer you.\n• An exciting, responsible task with a lot of scope for action\n• An experienced team with an open corporate culture\n• Contemporary employment conditions and good social benefits\nEquans Switzerland Facility Management AG\nPlace of work: Basel\nPensum: 100%\nType of employment: permanent employment\nPosition: Staff\n\n## Equans Switzerland Facility Management AG. Shaping the future together.\nWe specialize in holistic facilities management services for every phase of the business real estate and area lifecycle. Buildings and infrastructures are complex systems. Whether technical operation, strategic planning or infrastructural services – we ensure maximum availability, increase operational reliability and improve comfort in buildings. In this way, we minimize costs and create optimal conditions so that our customers can concentrate on their core business.\nAs a company of Equans Switzerland, the leading full-service provider for holistic building and energy solutions in Switzerland, we are also driving the transformation and digitalization of our customers and working together on the energy transition.\nOur Benefits\n\n## Variety of tasks\nA varied job in an established, international family business. We offer a variety of different activities in all trades and give you the opportunity to further develop your personal and professional skills.\n\n## Education and training\nWe support our employees in career planning and offer perspectives. With individual education and training, specialist and leadership skills are actively promoted.\n\n## Occupational health management\nThe health of our employees is a big concern for us, which is why our formula for success is: Motivation + Satisfaction = Health. Benefit from various offers and training in the areas of health, stress prevention and occupational safety as well as employee consulting (case management, job coaching).\n\n## Fleet discount and private use of company vehicles\nWe offer attractive fleet discounts at various car manufacturers and the opportunity to use the business vehicle privately.\n\n## employee benefits\nBenefit from a variety of discounts at our partners (e.g. mobile subscription or office furniture), special employee promotions and exclusive and limited brand offers that change every week (Brands for Employees).\n\n## Above average pension benefits\nOur employees are close to our hearts, which is why we guarantee benefits in the event of maternity, illness or accident as well as with regard to pension provision that go beyond the legal requirements (e.g. accident insurance, assumption of the risk contributions of the pension fund and discounted offers with insurance partners).\n\n## Women's Network WeLink\nWeLink is a place of exchange, commonality and solidarity for Bouygues Group employees. The aim is to promote the development and exchange of experience of women in the company, to help them become more visible and to support advancement within the group.",
-        "de": "In dieser vielseitigen Funktion als Objektleiter übernimmst eine zentrale Verantwortung im Betrieb. Dich erwartet ein spannendes Umfeld mit Gestaltungsspielraum, direktem Kundenkontakt und der Möglichkeit, Prozesse aktiv mitzuprägen.\nMöchtest du Verantwortung übernehmen, echt was bewegen und einen echten Unterschied machen? Dann bist du bei uns genau richtig!\n\n## Das kannst du bei uns bewegen.\nIn dieser vielseitigen Funktion bist Du die erste Ansprechperson für unseren Kunden vor Ort.\nDeine Aufgaben umfassen:\n• Operative Verantwortung für ein anspruchsvolles Objektumfeld\n• Sicherstellung eines reibungslosen Tagesbetriebs\n• Steuerung und Nachverfolgung von Störungen und Aufträgen\n• Koordination und Steuerung verschiedener externer und interner Leistungserbringer\n• Direkter Kontakt zu Kunden, Bewirtschaftung sowie Lieferanten\n• Analyse, Optimierung und Weiterentwicklung von Abläufen und Prozessen\n• Übernahme von Verantwortung im infrastrukturellen, technischen und kaufmännischen Facility Management\n\n## Das macht dich aus.\nDu lebst Dienstleistung und setzt dich mit Überzeugung für Qualität und Zuverlässigkeit ein. Das macht Dich aus:\n• Mehrjährige Berufserfahrung im Facility Management\n• Erfahrung im Betrieb und Unterhalt technischer Anlagen (HLKKS, Elektro)\n• Selbständige, strukturierte und zuverlässige Arbeitsweise\n• Technisches und infrastrukturelles Verständnis im FM-Umfeld\n• Ausgeprägtes Organisationsgeschick und Kommunikationsstärke\n• Erfahrung mit CAFM-Systemen (z.B. Planon) von Vorteil\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachen von Vorteil\n• Bereitschaft für Pikettdienst\n• Im Besitz eines gültigen Führerausweis Kategorie B und Wohnsitz in der Region Basel/Umgebung\n\n## Das bieten wir dir.\n• Eine spannende, verantwortungsvolle Aufgabe mit viel Handlungsspielraum\n• Ein eingespieltes Team mit offener Unternehmenskultur\n• Zeitgemässe Anstellungsbedingungen sowie gute Sozialleistungen\nEquans Switzerland Facility Management AG\nArbeitsort: Basel\nPensum: 100%\nAnstellungsart: Festanstellung\nPosition: Mitarbeitende\n\n## Equans Switzerland Facility Management AG. Gemeinsam Zukunft gestalten.\nWir sind auf ganzheitliche Dienstleistungen im Bereich Facility Management für jede Phase des Lebenszyklus von Geschäftsimmobilien und Arealen spezialisiert. Gebäude und Infrastrukturen sind komplexe Systeme. Ob technischer Betrieb, strategische Planung oder infrastrukturelle Services – wir stellen maximale Verfügbarkeit sicher, erhöhen die Betriebssicherheit und verbessern den Komfort in Gebäuden. So minimieren wir Kosten und schaffen optimale Bedingungen, damit sich unsere Kund:innen auf ihr Kerngeschäft konzentrieren können.\nAls Unternehmen von Equans Switzerland, der führenden Komplettanbieterin für ganzheitliche Gebäude- und Energielösungen in der Schweiz, treiben wir zudem die Transformation und Digitalisierung unserer Kund:innen voran und arbeiten gemeinsam an der Energiewende.\nUnsere Benefits\n\n## Aufgabenvielfalt\nEin abwechslungsreicher Job in einem etablierten, internationalen Familienunternehmen. Wir bieten eine Vielzahl an unterschiedlichen Tätigkeiten in allen Gewerken und geben dir die Möglichkeit, deine persönlichen und fachlichen Kompetenzen weiterzuentwickeln.\n\n## Aus- und Weiterbildungen\nWir unterstützen unsere Mitarbeitenden bei der Karriereplanung und bieten Perspektiven. Mit individuellen Aus- und Weiterbildungen werden Fach- und Führungskompetenzen aktiv gefördert.\n\n## Betriebliches Gesundheitsmanagement\nDie Gesundheit unserer Mitarbeitenden ist uns ein grosses Anliegen, deshalb lautet unsere Formel zum Erfolg: Motivation + Zufriedenheit = Gesundheit. Profitiere von verschiedenen Angeboten und Ausbildungen in den Bereichen Gesundheit, Stressprävention und Arbeitssicherheit sowie Mitarbeitenden Beratung (Case Management, Job Coaching).\n\n## Flottenrabatt und Privatnutzung von Firmenfahrzeugen\nWir bieten attraktive Flottenrabatte bei diversen Automobilherstellern und die Möglichkeit, das Geschäftsfahrzeug auch privat zu nutzen.\n\n## Mitarbeitervergünstigungen\nProfitiere von vielfältigen Vergünstigungen bei unseren Partnern (z. B. Mobile-Abo oder Büromöbel), spezielle Mitarbeiteraktionen sowie exklusiven und limitierten Markenangeboten, die jede Woche wechseln (Brands for Employees).\n\n## Überdurchschnittliche Vorsorgeleistungen\nUnsere Mitarbeitenden liegen uns am Herzen, deshalb garantieren wir im Falle von Mutterschaft, Krankheit oder Unfall sowie bezüglich Altersvorsorge Leistungen, die über die gesetzlichen Vorgaben hinausgehen (z. B. Unfallversicherung, Übernahme der Risikobeiträge der Pensionskasse und vergünstigte Angebote bei Versicherungspartnern).\n\n## Frauennetzwerk WeLink\nWeLink ist ein Ort des Austauschs, der Gemeinsamkeit und Solidarität für Mitarbeiterinnen der Bouygues Gruppe. Ziel ist es, die Entfaltung und den Erfahrungsaustausch der Frauen im Unternehmen zu fördern, ihnen zu mehr Sichtbarkeit zu verhelfen und den Aufstieg innerhalb der Gruppe zu unterstützen.",
-        "fr": "Dans cette fonction polyvalente comme chef d'objet assume une responsabilité centrale dans l'opération. Vous pouvez vous attendre à un environnement passionnant avec une marge de manœuvre créative, un contact direct avec le client et la possibilité de façonner activement les processus.\nVoulez-vous prendre des responsabilités, faire une vraie différence et faire une vraie différence? Alors tu as raison avec nous !\n\n## Tu peux bouger ça avec nous.\nDans cette fonction polyvalente, vous êtes la première personne de contact pour notre client sur place.\nVos tâches comprennent:\n• Responsabilité opérationnelle pour un environnement objet exigeant\n• Assurer le bon déroulement des opérations quotidiennes\n• Contrôle et suivi des perturbations et des ordres\n• Coordination et contrôle des différents prestataires de services externes et internes\n• Contact direct avec les clients, la direction et les fournisseurs\n• Analyse, optimisation et développement des processus et des processus\n• Assomption de responsabilité dans la gestion des infrastructures, techniques et commerciales\n\n## C'est ce qui te rend.\nVous vivez le service et travaillez avec conviction pour la qualité et la fiabilité. C'est ce qui vous fait :\n• Plusieurs années d'expérience professionnelle dans la gestion des installations\n• Expérience dans le fonctionnement et l'entretien des installations techniques (HLKKS, Electrical)\n• Méthode de travail indépendante, structurée et fiable\n• Compréhension technique et infrastructurelle dans l'environnement FM\n• Compétences organisationnelles fortes et compétences en communication\n• L'expérience des systèmes CAFM (p. ex. Planon) est un avantage\n• Très bonne connaissance de l'allemand en mots et en écriture, d'autres langues sont avantageuses\n• Préparation pour Picetting\n• En possession d'un permis de conduire valide de la catégorie B et résidence à Bâle/environnement\n\n## C'est ce qu'on vous offre.\n• Une tâche passionnante et responsable avec beaucoup de possibilités d'action\n• Une équipe expérimentée avec une culture d'entreprise ouverte\n• Conditions d'emploi contemporaines et avantages sociaux\nEquans Suisse Facility Management AG\nLieu de travail: Bâle\nPensum: 100%\nType d'emploi: emploi permanent\nFonction: Personnel\n\n## Equans Suisse Facility Management AG. Façonner l'avenir ensemble.\nNous nous spécialisons dans les services de gestion d'installations holistiques pour chaque phase de l'immobilier d'affaires et le cycle de vie de la région. Les bâtiments et les infrastructures sont des systèmes complexes. Qu'il s'agisse d'opérations techniques, de planification stratégique ou de services d'infrastructure, nous garantissons une disponibilité maximale, accroissons la fiabilité opérationnelle et améliorons le confort des bâtiments. De cette façon, nous minimisons les coûts et créons des conditions optimales pour que nos clients puissent se concentrer sur leur activité principale.\nEn tant qu'entreprise d'Equans Suisse, premier fournisseur de services complets pour les solutions de construction et d'énergie holistiques en Suisse, nous sommes également à l'origine de la transformation et de la numérisation de nos clients et travaillons ensemble sur la transition énergétique.\nNos avantages\n\n## Diversité des tâches\nUn emploi varié dans une entreprise familiale internationale établie. Nous offrons une variété d'activités dans tous les métiers et vous donnons la possibilité de développer vos compétences personnelles et professionnelles.\n\n## Éducation et formation\nNous soutenons nos employés dans la planification de carrière et offrons des perspectives. Grâce à l'éducation et à la formation individuelles, des compétences spécialisées et de leadership sont activement promues.\n\n## Gestion de la santé au travail\nLa santé de nos employés est une grande préoccupation pour nous, c'est pourquoi notre formule de succès est : Motivation + Satisfaction = Santé. Bénéficiez de diverses offres et formations dans les domaines de la santé, de la prévention du stress et de la sécurité au travail ainsi que de la consultation des employés (gestion de cas, accompagnement professionnel).\n\n## Réduction du parc automobile et utilisation privée des véhicules d'entreprise\nNous offrons des réductions de parc attrayants à divers constructeurs automobiles et la possibilité d'utiliser le véhicule d'affaires en privé.\n\n## Avantages sociaux\nBénéficiez d'une variété de réductions chez nos partenaires (p. ex. abonnement mobile ou mobilier de bureau), de promotions spéciales pour les employés et d'offres de marque exclusive et limitée qui changent chaque semaine (marques pour les employés).\n\n## Prestations de retraite supérieures à la moyenne\nNos employés sont proches de nous, c'est pourquoi nous garantissons des prestations en cas de maternité, de maladie ou d'accident ainsi qu'en ce qui concerne les prestations de retraite qui vont au-delà des exigences légales (p. ex. assurance accident, prise en charge des cotisations de risque de la caisse de retraite et offres à prix réduit avec les partenaires d'assurance).\n\n## Réseau des femmes WeLink\nWeLink est un lieu d'échange, de communité et de solidarité pour les employés du Groupe Bouygues. L'objectif est de promouvoir le développement et l'échange d'expériences des femmes dans l'entreprise, de les aider à devenir plus visibles et de soutenir l'avancement au sein du groupe."
-      },
-      "needsRetranslation": true,
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://ohws.prospective.ch/public/v1/jobs/d48fd6cd-7074-4899-8c81-90d1549804e2",
-      "source": "Equans Switzerland Dedicated Parser (Prospective medium 1004089)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:16:36.450Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4001",
-      "streetAddress": "Klybeckstrasse",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Facility Management / Impiantistica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://career55.sapsf.eu/career?company=equans&career_ns=job_application&career_job_req_id=1273",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "objektleiter-in-equans-basel",
-        "objektleiter-in-equans-switzerland-basel",
-        "responsabile-di-sito-equans-switzerland-basel"
-      ],
+      "firstSeenAt": "2026-12-08T21:18:13.801Z",
       "previousSlugsByLocale": {
         "it": [
-          "objektleiter-in-equans-basel",
-          "responsabile-di-sito-equans-switzerland-basel"
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
         ],
-        "de": [
-          "objektleiter-in-equans-switzerland-basel"
+        "en": [
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        ],
+        "fr": [
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
         ]
       },
-      "firstSeenAt": "2026-11-10T21:24:00.886Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:16:36.450Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:18:39.987Z"
+      "previousSlugs": [
+        "bauleitender-kaltemonteur-w-m-d-equans-bern"
+      ]
     },
     {
       "id": "equans-06b3d2d7ea3a",
