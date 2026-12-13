@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksw",
-  "assembledAt": "2026-12-08T21:17:02.461Z",
+  "assembledAt": "2026-12-13T20:13:21.403Z",
   "runId": "48160638464",
   "jobs": [
     {
@@ -174,7 +174,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-88fb36ab4dc0",
@@ -1182,7 +1183,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-af9964e06dae",
@@ -1549,7 +1551,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-0f2d1493a5c6",
@@ -1734,7 +1737,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-86fe8153642a",
@@ -2142,7 +2146,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-1e8de8504d81",
@@ -2301,11 +2306,12 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-245c6baa1cc4",
-      "slug": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-24e4b2640d",
+      "slug": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "it": "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur",
         "en": "nursing-professional-nursing-specialist-emergency-bed-station-kantonsspital-winterthur-ksw-winterthur",
@@ -2355,11 +2361,13 @@
       "requirementsByLocale": {},
       "department": "Notfallzentrum",
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch"
+        "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch",
+        "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-24e4b2640d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch"
+          "pflegefachfrau-pflegefachmann-notfall-bettenstation-ksw-ch",
+          "infermieristica-professionale-infermieristica-kantonsspital-winterthur-ksw-winterthur-24e4b2640d"
         ]
       },
       "firstSeenAt": "2026-09-07T15:01:29.118Z",
@@ -3559,7 +3567,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-231da04a7cd9",
@@ -3800,7 +3809,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:15:56.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-0bff13df3a71",
@@ -3969,7 +3979,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-32472c1deb5b",
@@ -4053,7 +4064,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:15:56.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-a196f83bda9f",
@@ -4368,7 +4380,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-6251ee84cd84",
@@ -4860,7 +4873,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:15:56.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-30f5a80494ff",
@@ -5239,7 +5253,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-e383d4fd9037",
@@ -5323,7 +5338,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:15:56.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-366ac03cb11b",
@@ -5407,7 +5423,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:15:56.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-b4b6eef99664",
@@ -5491,7 +5508,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:15:56.327Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-ced35a106662",
@@ -5927,7 +5945,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T21:15:56.326Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-6d9ffcc4d309",
@@ -6198,8 +6217,8 @@
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch",
         "it": "fachfrau-fachmann-gesundheit-per-abteilung-con-kleinchirurgischen-eingriffen-kantonsspital-winterthur-ksw-winterthur",
-        "en": "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch",
-        "fr": "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch"
+        "en": "specialist-health-specialist-for-department-with-small-surgical-procedures-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "specialiste-specialiste-de-la-sante-pour-le-departement-avec-de-petites-interventions-chirurgicales-kantonsspital"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -6247,6 +6266,12 @@
       "department": "Pflege Chirurgie",
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch"
+        ],
+        "fr": [
           "fachfrau-fachmann-gesundheit-fur-abteilung-mit-kleinchirurgischen-eingriffen-ksw-ch"
         ]
       },
@@ -6353,7 +6378,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:56.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-33cbbb6333ca",
@@ -6609,7 +6635,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:15:56.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksw-172a00e982a3",
@@ -6781,12 +6808,12 @@
     },
     {
       "id": "ksw-a4d3f2a10131",
-      "slug": "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch",
+      "slug": "assistente-medico-occupazione-temporanea-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch",
-        "it": "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch",
-        "en": "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch",
-        "fr": "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch"
+        "it": "assistente-medico-occupazione-temporanea-kantonsspital-winterthur-ksw-winterthur",
+        "en": "assistant-doctor-temporary-employment-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medecin-assistant-emploi-temporaire-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -6849,7 +6876,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:15:56.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:56.324Z"
+      "firstSeenAt": "2026-12-08T21:15:56.324Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzarztin-assistenzarzt-befristete-anstellung-ksw-ch"
+      ]
     },
     {
       "id": "ksw-aa15efcc03fe",

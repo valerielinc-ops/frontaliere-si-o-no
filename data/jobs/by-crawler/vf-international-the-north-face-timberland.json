@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vf-international-the-north-face-timberland",
-  "assembledAt": "2026-12-08T21:20:14.933Z",
+  "assembledAt": "2026-12-13T20:35:54.544Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -195,7 +195,7 @@
     },
     {
       "id": "company-dxbuaj",
-      "slug": "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj",
+      "slug": "concessione-e-spedizione-audit-di-vendita-inventory-controller-vf-international-the-north-face-timberland-stabio",
       "company": "VF International (The North Face, Timberland)",
       "title": "Concession & Consignment – Sales Audit & Inventory Controller",
       "location": "Stabio",
@@ -238,10 +238,10 @@
       "crawledAt": "2026-12-08T21:19:29.905Z",
       "firstSeenAt": "2026-12-08T21:19:29.905Z",
       "slugByLocale": {
-        "it": "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj",
+        "it": "concessione-e-spedizione-audit-di-vendita-inventory-controller-vf-international-the-north-face-timberland-stabio",
         "en": "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj",
-        "de": "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj",
-        "fr": "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj"
+        "de": "konzessionen-kommissionsgeschaft-vertriebsprufungs-und-bestandscontroller-vf-international-the-north-face-timberland",
+        "fr": "concession-consignation-verification-des-ventes-et-controleur-d-inventaire-vf-international-the-north-face-timberland"
       },
       "addressLocality": "Stabio",
       "addressRegion": "TI",
@@ -250,11 +250,19 @@
       "sourceLang": "en",
       "previousSlugsByLocale": {
         "it": [
-          "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+          "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+          "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj"
+        ],
+        "de": [
+          "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj"
+        ],
+        "fr": [
+          "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj"
         ]
       },
       "previousSlugs": [
-        "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+        "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+        "concession-consignment-sales-audit-inventory-controller-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-dxbuaj"
       ],
       "salaryMin": 85500,
       "salaryMax": 150000,
@@ -278,7 +286,7 @@
     },
     {
       "id": "company-rprcrf",
-      "slug": "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf",
+      "slug": "senior-manager-efficienza-di-marketing-vf-international-the-north-face-timberland-stabio",
       "company": "VF International (The North Face, Timberland)",
       "title": "Senior Manager, Marketing Effectiveness",
       "location": "Stabio",
@@ -321,10 +329,10 @@
       "crawledAt": "2026-12-08T21:19:29.905Z",
       "firstSeenAt": "2026-12-08T21:19:29.905Z",
       "slugByLocale": {
-        "it": "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf",
+        "it": "senior-manager-efficienza-di-marketing-vf-international-the-north-face-timberland-stabio",
         "en": "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf",
-        "de": "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf",
-        "fr": "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf"
+        "de": "senior-manager-marketingeffektivitat-vf-international-the-north-face-timberland-stabio",
+        "fr": "gestionnaire-principal-efficacite-du-marketing-vf-international-the-north-face-timberland-stabio"
       },
       "addressLocality": "Stabio",
       "addressRegion": "TI",
@@ -333,11 +341,19 @@
       "sourceLang": "en",
       "previousSlugsByLocale": {
         "it": [
-          "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+          "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+          "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf"
+        ],
+        "de": [
+          "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf"
+        ],
+        "fr": [
+          "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf"
         ]
       },
       "previousSlugs": [
-        "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+        "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+        "senior-manager-marketing-effectiveness-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-rprcrf"
       ],
       "salaryMin": 142000,
       "salaryMax": 249500,
@@ -357,11 +373,12 @@
       "applyUrl": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--Stabio---VF-Campus-VF1/Senior-Manager--Marketing-Effectiveness_R-20261130-0020",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:19:29.905Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-srbj3w",
-      "slug": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
+      "slug": "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio-80ebca5d29",
       "company": "VF International (The North Face, Timberland)",
       "title": "Associate, Sales B2B",
       "location": "Stabio",
@@ -410,10 +427,10 @@
       "crawledAt": "2026-12-08T21:19:29.905Z",
       "firstSeenAt": "2026-12-08T21:19:29.905Z",
       "slugByLocale": {
-        "it": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
+        "it": "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio-80ebca5d29",
         "en": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
-        "de": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
-        "fr": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w"
+        "de": "mitarbeiter-im-b2b-vertrieb-vf-international-the-north-face-timberland-stabio",
+        "fr": "associe-ventes-b2b-vf-international-the-north-face-timberland-stabio"
       },
       "addressLocality": "Stabio",
       "addressRegion": "TI",
@@ -422,11 +439,21 @@
       "sourceLang": "en",
       "previousSlugsByLocale": {
         "it": [
-          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
+          "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio"
+        ],
+        "de": [
+          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w"
+        ],
+        "fr": [
+          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w"
         ]
       },
       "previousSlugs": [
-        "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
+        "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
+        "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-srbj3w",
+        "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio"
       ],
       "salaryMin": 85500,
       "salaryMax": 150000,
@@ -450,7 +477,7 @@
     },
     {
       "id": "company-3bc29o",
-      "slug": "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio",
+      "slug": "associati-vendite-b2b-vf-international-the-north-face-timberland-emea-che-stabio-stabio-vf-campus-vf1-199129c7c0",
       "company": "VF International (The North Face, Timberland)",
       "title": "Associate, B2B Platform Operations",
       "location": "EMEA > CHE > Stabio > Stabio - VF Campus VF1",
@@ -499,7 +526,7 @@
       "crawledAt": "2026-12-03T09:17:58.972Z",
       "firstSeenAt": "2026-11-04T21:18:46.677Z",
       "slugByLocale": {
-        "it": "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio",
+        "it": "associati-vendite-b2b-vf-international-the-north-face-timberland-emea-che-stabio-stabio-vf-campus-vf1-199129c7c0",
         "en": "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o",
         "de": "mitarbeiter-verkauf-b2b-vf-international-the-north-face-timberland-stabio",
         "fr": "associe-ventes-b2b-vf-international-the-north-face-timberland-stabio"
@@ -512,7 +539,8 @@
       "previousSlugsByLocale": {
         "it": [
           "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
-          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o"
+          "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o",
+          "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio"
         ],
         "de": [
           "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o"
@@ -523,7 +551,8 @@
       },
       "previousSlugs": [
         "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
-        "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o"
+        "associate-sales-b2b-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-3bc29o",
+        "associati-vendite-b2b-vf-international-the-north-face-timberland-stabio"
       ],
       "salaryMin": 85500,
       "salaryMax": 150000,
@@ -1012,7 +1041,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:19:03.984Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus---vf-campus-nes/senior-global-product-developer--icebreaker-_r-20261102-0033-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus---vf-campus-nes/senior-global-product-developer--icebreaker-_r-20261102-0033-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-470mxm",
@@ -1105,7 +1135,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-23T21:17:55.091Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf2/senior-designer--global-apparel_r-20260723-0019"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf2/senior-designer--global-apparel_r-20260723-0019",
+      "needsRetranslation": true
     },
     {
       "id": "company-71adar",
@@ -1495,7 +1526,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:17:55.091Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/manager--financial-closing---gross-to-net_r-20261021-0017"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/manager--financial-closing---gross-to-net_r-20261021-0017",
+      "needsRetranslation": true
     },
     {
       "id": "company-lsf8ks",
@@ -1590,7 +1622,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-23T21:17:55.091Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/ecommerce-product-data-specialist--maternity-cover-9-months-_r-20260901-0022-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/ecommerce-product-data-specialist--maternity-cover-9-months-_r-20260901-0022-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-a4xppp",
@@ -1680,7 +1713,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-23T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--supply-chain-fp-a---global-adjustments-to-standards_r-20260921-0012"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--supply-chain-fp-a---global-adjustments-to-standards_r-20260921-0012",
+      "needsRetranslation": true
     },
     {
       "id": "company-932xtf",
@@ -1777,7 +1811,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-15T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--strategic-accounts---partner-excellence_r-20260907-0016-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--strategic-accounts---partner-excellence_r-20260907-0016-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-hv77df",
@@ -1868,7 +1903,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-15T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/product-development-intern---apparel_r-20260812-0013"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/product-development-intern---apparel_r-20260812-0013",
+      "needsRetranslation": true
     },
     {
       "id": "company-ywyc9l",
@@ -2092,7 +2128,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-15T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/allocator-intern_r-20260818-0026-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/allocator-intern_r-20260818-0026-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-856yak",
@@ -2183,7 +2220,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-15T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/assistant-merchandiser-intern_r-20260824-0008-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/assistant-merchandiser-intern_r-20260824-0008-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-hv77e8",
@@ -2376,7 +2414,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-15T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/retail-digital-technology-product-intern_r-20260824-0035"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/retail-digital-technology-product-intern_r-20260824-0035",
+      "needsRetranslation": true
     },
     {
       "id": "company-lz29ke",
@@ -2470,7 +2509,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-financial-analyst_r-20260917-0018"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-financial-analyst_r-20260917-0018",
+      "needsRetranslation": true
     },
     {
       "id": "company-w4yns1",
@@ -2566,7 +2606,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:44:17.102Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/associate--marketplace-marketing--temp-1-year-_r-20261103-0028-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/associate--marketplace-marketing--temp-1-year-_r-20261103-0028-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-3bcoii",
@@ -3290,7 +3331,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:24:55.045Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/product-merchandising-dtc-intern_r-20260818-0008-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/product-merchandising-dtc-intern_r-20260818-0008-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-6k8qwj",
@@ -3392,7 +3434,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:24:55.045Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--customs-trade-compliance-emea_r-20260728-0017"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--customs-trade-compliance-emea_r-20260728-0017",
+      "needsRetranslation": true
     },
     {
       "id": "company-ia2lw6",
@@ -3473,7 +3516,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-23T21:24:11.319Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-analyst--gtm-pricing--costing-and-margin--temp-9-months-_r-20260922-0012-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-analyst--gtm-pricing--costing-and-margin--temp-9-months-_r-20260922-0012-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-k8fbd7",
@@ -3651,7 +3695,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/sales-support-intern_r-20260812-0012-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/sales-support-intern_r-20260812-0012-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-6k8qwd",
@@ -3775,7 +3820,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/marketing-automation-intern_r-20260728-0011"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/marketing-automation-intern_r-20260728-0011",
+      "needsRetranslation": true
     },
     {
       "id": "company-y2aoug",
@@ -4136,7 +4182,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/sales-operations-intern_r-20260813-0009-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/sales-operations-intern_r-20260813-0009-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-lsejd6",
@@ -4236,7 +4283,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-10T09:17:28.741Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/senior-manager--ska-marketing_r-20260901-0035-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/senior-manager--ska-marketing_r-20260901-0035-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-z6a7zc",
@@ -4336,7 +4384,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-10T21:16:23.198Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/wholesale-marketing-intern_r-20260903-0028-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/wholesale-marketing-intern_r-20260903-0028-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-nkyc8q",
@@ -4429,7 +4478,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:24:55.045Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/strategic-accounts-marketing-intern_r-20260827-0009-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/strategic-accounts-marketing-intern_r-20260827-0009-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-y2apl4",
@@ -4505,7 +4555,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/trade-marketing-intern_r-20260825-0004-2"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/trade-marketing-intern_r-20260825-0004-2",
+      "needsRetranslation": true
     },
     {
       "id": "company-jlxf0o",
@@ -4600,7 +4651,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/media-operations-intern_r-20260812-0014-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/media-operations-intern_r-20260812-0014-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-imjcdo",
@@ -4695,7 +4747,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/business-development---commercial-operations-intern_r-20260828-0004-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/business-development---commercial-operations-intern_r-20260828-0004-1",
+      "needsRetranslation": true
     },
     {
       "id": "company-hga1yu",
@@ -4790,186 +4843,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T09:18:24.860Z",
       "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/service-delivery-technician-intern_r-20260730-0011"
-    },
-    {
-      "id": "company-t7dfqt",
-      "slug": "analista-record-to-report-and-purchase-to-pay-temp-9months-sostituzione-maternita-vf-international-the-north-face-timberland-emea-che-stabio-t7dfqt",
-      "company": "VF International (The North Face, Timberland)",
-      "title": "Analyst, Record-to-Report and Purchase-to-Pay (temp, 9months maternity cover)",
-      "location": "Stabio",
-      "canton": "TI",
-      "category": "finance",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "VF Corporation is looking for an exceptional Analyst, RTR & PTP to join our Accounting team based in Stabio.\n\nVF is a global apparel company connecting people to the lifestyles they cherish through our family of iconic brands. At the heart of our journey lies our purpose: We power movements of sustainable and active lifestyles for the betterment of people and our planet.\n\nThis is our purpose. It’s the reason we come to work every day. Our purpose unites us and leads us to pursue our goals, together. This is our calling.\n\nLearn more at vfc.com\n\nLet’s talk about the role!\n\nAs an RTR Analyst, your responsibility lies in ensuring the accuracy and timely execution of activities assigned within the RTR team. This involves verifying data accuracy and ensuring compliance with USGAAP accounting standards.\n\nThe role supports period-end close, General Ledger accuracy, balance sheet integrity and financial reporting in compliance with US GAAP and statutory accounting requirements, working closely with the RTR Manager, internal stakeholders and outsourced service providers.\n\nIn particular, the Record to report Analyst will support the Record to report team and the outsourcing provider with the following activities.\n\n- Manage and monitor assigned balance sheet liabilities, ensuring accuracy, completeness, and compliance with company policies.\n\n- Monthly balance sheet account reconciliations, proactively resolving outstanding items.\n\n- Support month-end, quarter-end, and year-end closing activities within the Record to Report process.\n\n- Oversee accrual accounting activities related to agent commissions, including analysis, validation, and reporting.\n\n- Support the end-to-end royalty accounting process, ensuring accurate accruals, reconciliations, and financial reporting.\n\n- Collaborate with business partners and other finance teams to ensure timely and accurate financial information.\n\n- Provide support for internal and external audits by preparing documentation and addressing inquiries related to assigned areas.\n\n- Identify opportunities for process improvement and contribute to the standardization and optimization of accounting activities.\n\nAs a PTP Analyst your responsibility lies in ensuring the accuracy and timely execution of activities assigned within the PTP team.\n\nIn particular, the PTP Analyst will support the other functions and the outsourcing provider with the following activities:\n\n- Working with AP Masterdata team to coordinate the bank detail changes in vendor masterdata and create new vendor codes\n\n- Assist external provider team with the resolution of the ticket in order to allow them to post invoices in Coupa\n\n- Working with VF colleagues in order to clean the PO backlog (PO to be soft-closed, PO to be changed, PO to be reassigned)\n\n- Based on the AP aging provide guidance to the external provider to fix the old items in SAP\n\n- Assistance and reminder for PO creation, GR, invoice approval in Coupa\n\nSkills for Success:\n\nThe ideal candidate will possess the following qualifications and skills:\n\n- Educational Background: master’s degree in accounting\n\n- Professional Experience: At least 2-4 years of experience in Record To Report Processes (GL accounting) and/or PTP process or experience in public accounting. Experience in an international setting is preferred. Skilled in:\n- Financial Statement\n\n- Accounting Fundamentals (US GAAP especially and local GAAP)\n\n- Language Proficiency: Fluency in English is essential (written and spoken)\n\n- Teamwork and Diversity: Enthusiastic about working and socializing in a diverse, inclusive, and multicultural environment.\n\n- Personal Attributes: Proactive, meticulous, and reliable with a positive mindset and a keen desire to learn and grow professionally.\n\nAbout VF\n\nVF is a global apparel company connecting people to the lifestyles they cherish through our family of iconic brands. At the heart of our journey lies our purpose: We power movements of sustainable and active lifestyles for the betterment of people and our planet. This is our purpose. It’s the reason we come to work every day. Our purpose unites us and leads us to pursue our goals, together. This is our calling. Learn more at vfc.com\n\nWhat’s in it For You:\n\nWe’re in the business of unleashing human potential, driven by the ideas, energy and commitment of our people. That’s why we offer comprehensive benefits that encourage mental, physical and financial well-being for all VF associates. When it comes to benefits, we’re the total package.\n\n- A supportive feedback-based culture where respect and integrity guide us in what we do\n\n- An inclusive international environment where people of diverse backgrounds, lifestyles and nationalities love working together.\n\n- Be part of an iconic lifestyle brand in a multi brand, multi countries organization\n\n- On site gym offering health and well-being initiatives\n\n- 50% discount on all VF brands\n\n- Break out areas offering complimentary hot drinks.\n\nThis post is not eligible for relocation support.\n\nFree to Be, Inclusion & Diversity\n\nAs a purpose-led, performance driven company, we strive to foster a culture of belonging based on respect, connection, openness, and authenticity. We are committed to building and maintaining a workplace that celebrates the diversity of our associates, allowing them to bring their authentic selves to work every day.\n\nAs an equal opportunity and affirmative action employer, VF is committed to support disadvantaged groups whilst providing equal opportunities for both VF associates and applicants alike.\n\nIf you like what you have read and want to join our team, then we would like to hear from you.\n\nR-20261007-0012",
-      "titleByLocale": {
-        "en": "Analyst, Record-to-Report and Purchase-to-Pay (temp, 9months maternity cover)",
-        "it": "Analista, Record-to-Report and Purchase-to-Pay (temp, 9months Sostituzione maternità)",
-        "de": "Analyst, Record-to-Report und Purchase-to-Pay (Temperatur, 9 Monate Mutterschaftsdeckung)",
-        "fr": "Analyste, Record-to-Report and Purchase-to-Pay (temp, 9months Remplacement maternité)"
-      },
-      "descriptionByLocale": {
-        "en": "VF Corporation is looking for an exceptional Analyst, RTR & PTP to join our Accounting team based in Stabio.\n\nVF is a global apparel company connecting people to the lifestyles they cherish through our family of iconic brands. At the heart of our journey lies our purpose: We power movements of sustainable and active lifestyles for the betterment of people and our planet.\n\nThis is our purpose. It’s the reason we come to work every day. Our purpose unites us and leads us to pursue our goals, together. This is our calling.\n\nLearn more at vfc.com\n\nLet’s talk about the role!\n\nAs an RTR Analyst, your responsibility lies in ensuring the accuracy and timely execution of activities assigned within the RTR team. This involves verifying data accuracy and ensuring compliance with USGAAP accounting standards.\n\nThe role supports period-end close, General Ledger accuracy, balance sheet integrity and financial reporting in compliance with US GAAP and statutory accounting requirements, working closely with the RTR Manager, internal stakeholders and outsourced service providers.\n\nIn particular, the Record to report Analyst will support the Record to report team and the outsourcing provider with the following activities.\n\n- Manage and monitor assigned balance sheet liabilities, ensuring accuracy, completeness, and compliance with company policies.\n\n- Monthly balance sheet account reconciliations, proactively resolving outstanding items.\n\n- Support month-end, quarter-end, and year-end closing activities within the Record to Report process.\n\n- Oversee accrual accounting activities related to agent commissions, including analysis, validation, and reporting.\n\n- Support the end-to-end royalty accounting process, ensuring accurate accruals, reconciliations, and financial reporting.\n\n- Collaborate with business partners and other finance teams to ensure timely and accurate financial information.\n\n- Provide support for internal and external audits by preparing documentation and addressing inquiries related to assigned areas.\n\n- Identify opportunities for process improvement and contribute to the standardization and optimization of accounting activities.\n\nAs a PTP Analyst your responsibility lies in ensuring the accuracy and timely execution of activities assigned within the PTP team.\n\nIn particular, the PTP Analyst will support the other functions and the outsourcing provider with the following activities:\n\n- Working with AP Masterdata team to coordinate the bank detail changes in vendor masterdata and create new vendor codes\n\n- Assist external provider team with the resolution of the ticket in order to allow them to post invoices in Coupa\n\n- Working with VF colleagues in order to clean the PO backlog (PO to be soft-closed, PO to be changed, PO to be reassigned)\n\n- Based on the AP aging provide guidance to the external provider to fix the old items in SAP\n\n- Assistance and reminder for PO creation, GR, invoice approval in Coupa\n\nSkills for Success:\n\nThe ideal candidate will possess the following qualifications and skills:\n\n- Educational Background: master’s degree in accounting\n\n- Professional Experience: At least 2-4 years of experience in Record To Report Processes (GL accounting) and/or PTP process or experience in public accounting. Experience in an international setting is preferred. Skilled in:\n- Financial Statement\n\n- Accounting Fundamentals (US GAAP especially and local GAAP)\n\n- Language Proficiency: Fluency in English is essential (written and spoken)\n\n- Teamwork and Diversity: Enthusiastic about working and socializing in a diverse, inclusive, and multicultural environment.\n\n- Personal Attributes: Proactive, meticulous, and reliable with a positive mindset and a keen desire to learn and grow professionally.\n\nAbout VF\n\nVF is a global apparel company connecting people to the lifestyles they cherish through our family of iconic brands. At the heart of our journey lies our purpose: We power movements of sustainable and active lifestyles for the betterment of people and our planet. This is our purpose. It’s the reason we come to work every day. Our purpose unites us and leads us to pursue our goals, together. This is our calling. Learn more at vfc.com\n\nWhat’s in it For You:\n\nWe’re in the business of unleashing human potential, driven by the ideas, energy and commitment of our people. That’s why we offer comprehensive benefits that encourage mental, physical and financial well-being for all VF associates. When it comes to benefits, we’re the total package.\n\n- A supportive feedback-based culture where respect and integrity guide us in what we do\n\n- An inclusive international environment where people of diverse backgrounds, lifestyles and nationalities love working together.\n\n- Be part of an iconic lifestyle brand in a multi brand, multi countries organization\n\n- On site gym offering health and well-being initiatives\n\n- 50% discount on all VF brands\n\n- Break out areas offering complimentary hot drinks.\n\nThis post is not eligible for relocation support.\n\nFree to Be, Inclusion & Diversity\n\nAs a purpose-led, performance driven company, we strive to foster a culture of belonging based on respect, connection, openness, and authenticity. We are committed to building and maintaining a workplace that celebrates the diversity of our associates, allowing them to bring their authentic selves to work every day.\n\nAs an equal opportunity and affirmative action employer, VF is committed to support disadvantaged groups whilst providing equal opportunities for both VF associates and applicants alike.\n\nIf you like what you have read and want to join our team, then we would like to hear from you.\n\nR-20261007-0012",
-        "it": "VF Corporation sta cercando un analista eccezionale, RTR & PTP per aderire al nostro team di contabilità con sede a Stabio.\n\nVF è una società di abbigliamento globale che collega le persone agli stili di vita che amano attraverso la nostra famiglia di marchi iconici. Nel cuore del nostro cammino si trova il nostro scopo: Potenziamo i movimenti di stili di vita sostenibili e attivi per il miglioramento delle persone e del nostro pianeta.\n\nQuesto è il nostro scopo. È il motivo per cui andiamo a lavorare ogni giorno. Il nostro scopo ci unisce e ci porta a perseguire i nostri obiettivi, insieme. Questa e' la nostra chiamata.\n\nScopri di più su vfc.com\n\nParliamo del ruolo!\n\nCome RTR Analyst, la vostra responsabilità consiste nel garantire l'accuratezza e l'esecuzione tempestiva delle attività assegnate all'interno del team RTR. Ciò comporta la verifica dell'accuratezza dei dati e la conformità agli standard contabili USGAAP.\n\nIl ruolo supporta l'accuratezza di fine periodo, l'accuratezza generale di Ledger, l'integrità del bilancio e la rendicontazione finanziaria nel rispetto dei requisiti legali e GAAP degli Stati Uniti, lavorando a stretto contatto con il RTR Manager, gli stakeholder interni e i fornitori di servizi outsourced.\n\nIn particolare, il Record per segnalare Analyst supporterà il Record per segnalare il team e il fornitore di outsourcing con le seguenti attività.\n\n- Gestire e monitorare le passività del bilancio assegnate, garantendo precisione, completezza e conformità alle politiche aziendali.\n\n- Riconciliazioni mensili del conto di bilancio, risolvendo proattivamente gli elementi eccezionali.\n\n- Supporta le attività di chiusura di fine mese, fine trimestre e fine anno all'interno del processo Record to Report.\n\n- Controllare le attività di contabilità accrual relative alle commissioni degli agenti, tra cui analisi, convalida e reporting.\n\n- Sostenere il processo di contabilità di royalty end-to-end, assicurando accruamenti accurati, riconciliazione e rendicontazione finanziaria.\n\n- Collabora con partner commerciali e altri team finanziari per garantire informazioni finanziarie tempestive e accurate.\n\n- Fornire supporto per audit interni ed esterni preparando documentazione e indirizzando richieste relative alle aree assegnate.\n\n- Identificare le opportunità di miglioramento del processo e contribuire alla standardizzazione e ottimizzazione delle attività contabili.\n\nCome PTP Analizzare la vostra responsabilità sta nel garantire l'accuratezza e l'esecuzione tempestiva delle attività assegnate all'interno del team PTP.\n\nIn particolare, il PTP Analyst sosterrà le altre funzioni e il fornitore di outsourcing con le seguenti attività:\n\n- Lavorare con il team AP Masterdata per coordinare le modifiche dei dettagli bancari nei masterdata del fornitore e creare nuovi codici del fornitore\n\n- Assistere il team di fornitori esterni con la risoluzione del biglietto per consentire loro di inviare fatture in Coupa\n\n- Lavorare con i colleghi VF al fine di pulire il backlog PO (PO da chiudere morbida, PO da cambiare, PO da riassegnare)\n\n- Sulla base dell'invecchiamento AP fornire una guida al fornitore esterno per fissare i vecchi elementi in SAP\n\n- Assistenza e promemoria per la creazione di PO, GR, approvazione fattura in Coupa\n\nCompetenze per il successo:\n\nIl candidato ideale avrà le seguenti qualifiche e competenze:\n\n- Sfondo educativo: master in contabilità\n\n- Esperienza professionale: almeno 2-4 anni di esperienza nei processi di registrazione a report (GL accounting) e/o PTP processo o esperienza nella contabilità pubblica. L'esperienza in un ambiente internazionale è preferito. Abilitato in:\n- Bilancio\n\n- Fondamenti contabili (US GAAP in particolare e GAAP locale)\n\n- Conoscenza della lingua: La fluidità in inglese è essenziale (scritta e parlata)\n\n- Lavoro di squadra e diversità: entusiasta di lavorare e socializzare in un ambiente diverso, inclusivo e multiculturale.\n\n- Attributi personali: Proattivi, meticolosi e affidabili con una mentalità positiva e un desiderio acuto di imparare e crescere professionalmente.\n\nInformazioni su VF\n\nVF è una società di abbigliamento globale che collega le persone agli stili di vita che amano attraverso la nostra famiglia di marchi iconici. Nel cuore del nostro cammino si trova il nostro scopo: Potenziamo i movimenti di stili di vita sostenibili e attivi per il miglioramento delle persone e del nostro pianeta. Questo è il nostro scopo. È il motivo per cui andiamo a lavorare ogni giorno. Il nostro scopo ci unisce e ci porta a perseguire i nostri obiettivi, insieme. Questa e' la nostra chiamata. Scopri di più su vfc.com\n\nCosa c’è dentro per voi:\n\nSiamo nel business di scatenare il potenziale umano, guidato dalle idee, energia e impegno del nostro popolo. Ecco perché offriamo benefici completi che incoraggiano il benessere mentale, fisico e finanziario per tutti gli associati VF. Quando si tratta di benefici, siamo il pacchetto totale.\n\n- Una cultura basata su feedback di supporto, dove il rispetto e l'integrità ci guidano in quello che facciamo\n\n- Un ambiente internazionale inclusivo dove persone di diversi background, stili di vita e nazionalità amano lavorare insieme.\n\n- Fai parte di un marchio di stile di vita iconico in un'organizzazione multi brand, multi Paesi\n\n- In loco palestra offre iniziative di salute e benessere\n\n- 50% di sconto su tutte le marche VF\n\n- Interrompere le aree che offrono bevande calde gratuite.\n\nQuesto post non è idoneo per il supporto di trasferimento.\n\nLibero di Essere, Inclusione & Diversità\n\nCome azienda orientata alle prestazioni, ci sforziamo di promuovere una cultura di appartenenza basata su rispetto, connessione, apertura e autenticità. Ci impegniamo a costruire e mantenere un posto di lavoro che celebra la diversità dei nostri associati, permettendo loro di portare i loro se stessi autentici a lavorare ogni giorno.\n\nCome pari opportunità e datore di lavoro di azione affermativa, VF si impegna a sostenere i gruppi svantaggiati, fornendo allo stesso tempo pari opportunità sia per i soci VF che per i candidati.\n\nSe ti piace quello che hai letto e vuoi unirsi alla nostra squadra, allora vorremmo sentire da te.\n\nR-20261007-0012",
-        "de": "Die VF Corporation sucht einen außergewöhnlichen Analysten, RTR & PTP, der sich unserem in Stabio ansässigen Buchhaltungsteam anschließt.\n\nVF ist ein globales Bekleidungsunternehmen, das Menschen durch unsere Familie von ikonischen Marken mit dem Lebensstil verbindet, den sie schätzen. Im Herzen unserer Reise liegt unser Ziel: Wir stärken Bewegungen nachhaltiger und aktiver Lebensstile zur Verbesserung der Menschen und unseres Planeten.\n\nDas ist unser Ziel. Das ist der Grund, warum wir jeden Tag zur Arbeit kommen. Unser Ziel verbindet uns und führt uns dazu, unsere Ziele gemeinsam zu verfolgen. Das ist unsere Berufung.\n\nErfahren Sie mehr auf vfc.com\n\nSprechen wir über die Rolle!\n\nAls RTR-Analyst liegt Ihre Verantwortung darin, die Genauigkeit und rechtzeitige Ausführung der im RTR-Team zugewiesenen Aktivitäten sicherzustellen. Dies beinhaltet die Überprüfung der Datengenauigkeit und die Einhaltung der USGAAP-Buchhaltungsstandards.\n\nDie Rolle unterstützt Periodenabschluss, allgemeine Ledger-Genauigkeit, Bilanzintegrität und Finanzberichterstattung in Übereinstimmung mit US GAAP und gesetzlichen Rechnungslegungsanforderungen und arbeitet eng mit dem RTR-Manager, internen Stakeholdern und ausgelagerten Dienstleistern zusammen.\n\nInsbesondere unterstützt der Record to Report Analyst das Record to Report Team und den Outsourcing-Anbieter bei den folgenden Aktivitäten.\n\n- Verwalten und überwachen Sie zugewiesene Bilanzverbindlichkeiten und gewährleisten Sie Genauigkeit, Vollständigkeit und Einhaltung der Unternehmensrichtlinien.\n\n- Monatliche Bilanzabgleiche, proaktive Abwicklung ausstehender Posten.\n\n- Unterstützung von Aktivitäten zum Monatsende, Quartalsende und Jahresende im Rahmen des Record-to-Report-Prozesses.\n\n- Beaufsichtigen Sie die periodengerechte Buchhaltung im Zusammenhang mit Agentenprovisionen, einschließlich Analyse, Validierung und Berichterstattung.\n\n- Unterstützen Sie den End-to-End-Royalty-Accounting-Prozess und gewährleisten Sie genaue Rückstellungen, Abstimmungen und Finanzberichterstattung.\n\n- Arbeiten Sie mit Geschäftspartnern und anderen Finanzteams zusammen, um zeitnahe und genaue Finanzinformationen zu gewährleisten.\n\n- Unterstützung für interne und externe Audits durch die Erstellung von Dokumentationen und die Bearbeitung von Anfragen in Bezug auf zugewiesene Bereiche.\n\n- Identifizieren Sie Möglichkeiten zur Prozessverbesserung und tragen Sie zur Standardisierung und Optimierung der Buchhaltungsaktivitäten bei.\n\nAls PTP Analyst Ihre Verantwortung liegt in der Gewährleistung der Genauigkeit und rechtzeitige Ausführung der Aktivitäten innerhalb des PTP-Teams zugewiesen.\n\nInsbesondere wird der PTP Analyst die anderen Funktionen und den Outsourcing-Anbieter bei folgenden Aktivitäten unterstützen:\n\n- Zusammenarbeit mit dem AP Masterdata-Team, um die Änderungen der Bankdetails in Vendor Masterdata zu koordinieren und neue Vendor Codes zu erstellen\n\n- Unterstützung des externen Anbieterteams bei der Auflösung des Tickets, um es ihnen zu ermöglichen, Rechnungen in Coupa zu posten\n\n- Arbeiten mit VF-Kollegen, um den PO-Backlog zu bereinigen (PO soll soft-closed, PO soll geändert, PO soll neu zugewiesen werden)\n\n- Basierend auf dem AP-Aging bieten wir dem externen Anbieter eine Anleitung, die alten Items in SAP zu beheben\n\n- Unterstützung und Mahnung für PO Erstellung, GR, Rechnung Genehmigung in Coupa\n\nFähigkeiten für den Erfolg:\n\nDer ideale Kandidat wird die folgenden Qualifikationen und Fähigkeiten besitzen:\n\n- Bildungshintergrund: Master-Abschluss in Rechnungswesen\n\n- Berufserfahrung: Mindestens 2-4 Jahre Erfahrung in Record-To-Report-Prozessen (GL-Buchhaltung) und / oder PTP-Prozessen oder Erfahrung in der öffentlichen Rechnungslegung. Erfahrung in einem internationalen Umfeld wird bevorzugt. Fachkenntnisse in:\n- Finanzausweis\n\n- Accounting Fundamentals (US GAAP speziell und lokale GAAP)\n\n- Sprachkenntnisse: fließend Englisch ist unerlässlich (geschrieben und gesprochen)\n\n- Teamwork und Vielfalt: Begeistert über das Arbeiten und Sozialisieren in einem vielfältigen, integrativen und multikulturellen Umfeld.\n\n- Persönliche Attribute: Proaktiv, akribisch und zuverlässig mit einer positiven Denkweise und einem starken Wunsch, professionell zu lernen und zu wachsen.\n\nÜber VF\n\nVF ist ein globales Bekleidungsunternehmen, das Menschen durch unsere Familie von ikonischen Marken mit dem Lebensstil verbindet, den sie schätzen. Im Herzen unserer Reise liegt unser Ziel: Wir stärken Bewegungen nachhaltiger und aktiver Lebensstile zur Verbesserung der Menschen und unseres Planeten. Das ist unser Ziel. Das ist der Grund, warum wir jeden Tag zur Arbeit kommen. Unser Ziel verbindet uns und führt uns dazu, unsere Ziele gemeinsam zu verfolgen. Das ist unsere Berufung. Erfahren Sie mehr auf vfc.com\n\nWas ist für Sie drin:\n\nWir sind im Geschäft, menschliches Potenzial freizusetzen, angetrieben von den Ideen, der Energie und dem Engagement unserer Mitarbeiter. Deshalb bieten wir umfassende Vorteile, die das geistige, körperliche und finanzielle Wohlbefinden aller VF-Mitarbeiter fördern. Wenn es um Vorteile geht, sind wir das Gesamtpaket.\n\n- Eine unterstützende Feedback-basierte Kultur, in der Respekt und Integrität uns bei dem, was wir tun, leiten\n\n- Ein inklusives internationales Umfeld, in dem Menschen mit unterschiedlichen Hintergründen, Lebensstilen und Nationalitäten gerne zusammenarbeiten.\n\n- Werden Sie Teil einer ikonischen Lifestyle-Marke in einer Multi-Marke, Multi-Länder-Organisation\n\n- Vor Ort Gym bietet Gesundheit und Wohlbefinden Initiativen\n\n- 50% Rabatt auf alle VF-Marken\n\n- Brechen Sie Bereiche aus, die kostenlose heiße Getränke anbieten.\n\nDieser Posten hat keinen Anspruch auf Umsiedlungsunterstützung.\n\nFree to Be, Inklusion und Vielfalt\n\nAls zielgerichtetes, leistungsorientiertes Unternehmen sind wir bestrebt, eine Zugehörigkeitskultur zu fördern, die auf Respekt, Verbundenheit, Offenheit und Authentizität basiert. Wir setzen uns für den Aufbau und die Aufrechterhaltung eines Arbeitsplatzes ein, der die Vielfalt unserer Mitarbeiter feiert und es ihnen ermöglicht, ihr authentisches Selbst jeden Tag zur Arbeit zu bringen.\n\nAls Arbeitgeber für Chancengleichheit und positive Maßnahmen engagiert sich VF für die Unterstützung benachteiligter Gruppen und bietet Chancengleichheit für VF-Mitarbeiter und Bewerber gleichermaßen.\n\nWenn Ihnen gefällt, was Sie gelesen haben und sich unserem Team anschließen möchten, dann würden wir gerne von Ihnen hören.\n\nR-20261007-0012",
-        "fr": "VF Corporation cherche un analyste exceptionnel, RTR & PTP pour rejoindre notre équipe de comptabilité basée à Stabio.\n\nVF est une entreprise mondiale de vêtements reliant les gens aux styles de vie qu'ils chérissent à travers notre famille de marques emblématiques. Au cœur de notre voyage se trouve notre but: Nous alimentons les mouvements de modes de vie durables et actifs pour l'amélioration des personnes et de notre planète.\n\nC'est notre but. C'est la raison pour laquelle nous venons travailler tous les jours. Notre but nous unit et nous conduit à poursuivre ensemble nos objectifs. C'est notre appel.\n\nEn savoir plus sur vfc.com\n\nParlons-en du rôle !\n\nEn tant qu'analyste RTR, votre responsabilité consiste à assurer l'exactitude et l'exécution en temps opportun des activités assignées au sein de l'équipe RTR. Cela implique de vérifier l'exactitude des données et d'assurer le respect des normes comptables USGAAP.\n\nLe rôle appuie la clôture en fin de période, l'exactitude du grand livre général, l'intégrité du bilan et l'information financière conformément aux PCGR des États-Unis et aux exigences comptables légales, en travaillant en étroite collaboration avec le gestionnaire du RTR, les intervenants internes et les fournisseurs de services externalisés.\n\nEn particulier, l'analyste du dossier à rapporter aidera l'équipe du dossier et le fournisseur d'approvisionnement à rapporter les activités suivantes.\n\n- Gérer et surveiller les passifs de bilan assignés, en assurant l'exactitude, l'exhaustivité et le respect des politiques de l'entreprise.\n\n- Rapprochement mensuel des comptes de bilan, résolution proactive des postes en souffrance.\n\n- Appuyer les activités de fin de mois, de fin de trimestre et de clôture de fin d'exercice dans le cadre du processus de rapport.\n\n- Superviser les activités de comptabilité d'exercice liées aux commissions d'agents, y compris l'analyse, la validation et la production de rapports.\n\n- Appuyer le processus de comptabilité des redevances de bout en bout, en veillant à ce que les comptes d'exercice, les rapprochements et les rapports financiers soient exacts.\n\n- Collaborer avec des partenaires commerciaux et d'autres équipes financières afin d'obtenir des renseignements financiers exacts et opportuns.\n\n- Fournir un soutien pour les vérifications internes et externes en préparant la documentation et en traitant les demandes de renseignements relatives aux domaines assignés.\n\n- Déterminer les possibilités d'amélioration des processus et contribuer à la normalisation et à l'optimisation des activités comptables.\n\nEn tant que PTP Analysez votre responsabilité consiste à assurer l'exactitude et l'exécution en temps opportun des activités assignées à l'équipe PTP.\n\nEn particulier, l'analyste PTP appuiera les autres fonctions et le fournisseur d'externalisation dans les activités suivantes:\n\n- Collaborer avec l'équipe de Masterdata AP pour coordonner les changements de détails bancaires dans les masterdata fournisseurs et créer de nouveaux codes fournisseurs\n\n- Aider l'équipe de fournisseurs externes à résoudre le billet afin de leur permettre d'afficher des factures à Coupa\n\n- Collaborer avec les collègues de la VF afin de résorber l'arriéré de la PO (la PO doit être fermée en douceur, la PO doit être modifiée, la PO doit être réaffectée)\n\n- D'après le vieillissement du PA, fournir des conseils au fournisseur externe pour corriger les anciens éléments du SAP\n\n- Assistance et rappel pour la création de PO, GR, approbation de facture en Coupe\n\nCompétences pour réussir :\n\nLe candidat idéal possédera les qualifications et les compétences suivantes :\n\n- Études: maîtrise en comptabilité\n\n- Expérience professionnelle : Au moins 2 à 4 ans d'expérience en comptabilité des dossiers et/ou en comptabilité publique. L'expérience dans un contexte international est privilégiée. Compétences :\n- État financier\n\n- Principes comptables fondamentaux (GAAP US en particulier et GAAP locaux)\n\n- Connaissance de la langue : La maîtrise de l'anglais est essentielle (écrite et parlée)\n\n- Travail d'équipe et diversité : Enthousiaste de travailler et de socialiser dans un environnement diversifié, inclusif et multiculturel.\n\n- Attributs personnels : Proactive, méticuleuse et fiable, avec un état d'esprit positif et un vif désir d'apprendre et de grandir professionnellement.\n\nA propos de VF\n\nVF est une entreprise mondiale de vêtements reliant les gens aux styles de vie qu'ils chérissent à travers notre famille de marques emblématiques. Au cœur de notre voyage se trouve notre but: Nous alimentons les mouvements de modes de vie durables et actifs pour l'amélioration des personnes et de notre planète. C'est notre but. C'est la raison pour laquelle nous venons travailler tous les jours. Notre but nous unit et nous conduit à poursuivre ensemble nos objectifs. C'est notre appel. En savoir plus sur vfc.com\n\nQu'y a-t-il dedans pour vous :\n\nNous sommes dans l'entreprise de libérer le potentiel humain, animé par les idées, l'énergie et l'engagement de notre peuple. C'est pourquoi nous offrons des avantages complets qui favorisent le bien-être mental, physique et financier pour tous les associés de VF. En ce qui concerne les avantages, nous sommes le paquet total.\n\n- Une culture de rétroaction favorable où le respect et l'intégrité nous guident dans ce que nous faisons\n\n- Un environnement international inclusif où les gens de divers horizons, styles de vie et nationalités aiment travailler ensemble.\n\n- Faites partie d'une marque de style de vie emblématique dans une organisation multimarque, multipays\n\n- Salle de gym sur place offrant des initiatives de santé et de bien-être\n\n- Réduction de 50% sur toutes les marques VF\n\n- Zones de sortie offrant des boissons chaudes gratuites.\n\nCe poste n'est pas admissible au soutien à la réinstallation.\n\nLibre d'être, d'inclusion et de diversité\n\nEn tant qu'entreprise axée sur la performance, nous nous efforçons de promouvoir une culture d'appartenance fondée sur le respect, la connexion, l'ouverture et l'authenticité. Nous nous engageons à construire et à maintenir un milieu de travail qui célèbre la diversité de nos associés, leur permettant ainsi de se mettre au travail chaque jour.\n\nEn tant qu'employeur de l'égalité des chances et de l'action positive, VF s'engage à soutenir les groupes défavorisés tout en assurant l'égalité des chances aux associés de VF et aux candidats.\n\nSi vous aimez ce que vous avez lu et voulez rejoindre notre équipe, alors nous aimerions avoir des nouvelles de vous.\n\nR-20261007-0012"
-      },
-      "requirements": [
-        "The ideal candidate will possess the following qualifications and skills:",
-        "master’s degree in accounting - Professional Experience:",
-        "Experience in an international setting is preferred.",
-        "Financial Statement - Accounting Fundamentals (US GAAP especially and local GAAP) - Language Proficiency:",
-        "Fluency in English is essential (written and spoken) - Teamwork and Diversity:"
-      ],
-      "requirementsByLocale": {
-        "it": [],
-        "en": [
-          "The ideal candidate will possess the following qualifications and skills:",
-          "master’s degree in accounting - Professional Experience:",
-          "Experience in an international setting is preferred.",
-          "Financial Statement - Accounting Fundamentals (US GAAP especially and local GAAP) - Language Proficiency:",
-          "Fluency in English is essential (written and spoken) - Teamwork and Diversity:"
-        ],
-        "de": [],
-        "fr": []
-      },
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--VF-Campus-VF1/Analyst--Record-to-Report-and-Purchase-to-Pay--temp--9months-maternity-cover-_R-20261007-0012",
-      "source": "Company Careers Crawler",
-      "companyKey": "vf-international-the-north-face-timberland",
-      "companyDomain": "vfc.com",
-      "crawledAt": "2026-10-13T21:16:48.203Z",
-      "firstSeenAt": "2026-10-13T21:16:48.203Z",
-      "slugByLocale": {
-        "it": "analista-record-to-report-and-purchase-to-pay-temp-9months-sostituzione-maternita-vf-international-the-north-face-timberland-emea-che-stabio-t7dfqt",
-        "en": "analyst-record-to-report-and-purchase-to-pay-temp-9months-maternity-cover-vf-international-the-north-face-timberland-emea-che-stabio-vf-camp-t7dfqt",
-        "de": "analyst-record-to-report-and-purchase-to-pay-temp-9months-mutterschaftsvertretung-vf-international-the-north-face-timberland-emea-che-stabio-t7dfqt",
-        "fr": "analyste-record-to-report-and-purchase-to-pay-temp-9months-remplacement-maternite-vf-international-the-north-face-timberland-emea-che-stabio-t7dfqt"
-      },
-      "addressLocality": "Stabio",
-      "addressRegion": "TI",
-      "country": "CH",
-      "postalCode": "6855",
-      "sourceLang": "en",
-      "previousSlugsByLocale": {
-        "it": [
-          "analyst-record-to-report-and-purchase-to-pay-temp-9months-maternity-cover-vf-international-the-north-face-timberland-emea-che-stabio-vf-camp"
-        ]
-      },
-      "previousSlugs": [
-        "analyst-record-to-report-and-purchase-to-pay-temp-9months-maternity-cover-vf-international-the-north-face-timberland-emea-che-stabio-vf-camp"
-      ],
-      "salaryMin": 85500,
-      "salaryMax": 150000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 150000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Via Laveggio 5",
-      "employmentType": "FULL_TIME",
-      "applyUrl": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--VF-Campus-VF1/Analyst--Record-to-Report-and-Purchase-to-Pay--temp--9months-maternity-cover-_R-20261007-0012",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-11T21:16:48.203Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/analyst--record-to-report-and-purchase-to-pay--temp--9months-maternity-cover-_r-20261007-0012"
-    },
-    {
-      "id": "company-857fcj",
-      "slug": "media-tirocinante-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-857fcj",
-      "company": "VF International (The North Face, Timberland)",
-      "title": "Media Intern",
-      "location": "Stabio",
-      "canton": "TI",
-      "category": "admin",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "Your future starts with a move. Make it with the #VFInternshipProgram at our EMEA HQ in Stabio, Switzerland, as a Media Intern for Altra Running.\n\nAt VF, shaping futures that move you means learning by doing, contributing to real projects and discovering the impact you can make. So, Make Your Move : bring your curiosity, ask questions and start shaping the next step of your journey.\n\nAbout VF\n\nVF is home to brands such as The North Face®, Vans® and Timberland®: brands that are part of people’s everyday lives. As an intern, you will see how a global, brand-led business works from the inside, contribute to meaningful projects and learn alongside international teams. Learn more at http://vfc.com .\n\nKey information\n\n- Start date: February 1st, 2027\n\n- Duration: 12 months , full-time\n\n- Gross monthly salary: 1’850 CHF\n\n- Location: VF EMEA Headquarters in Stabio, Switzerland\n\n- Streamlined recruitment process: 3 interviews (Recruiter, Hiring Manager, potential Business Case)\n\nEligibility requirements\n\n- You must be graduating after November 1st, 2026 OR you must have a student status as of February 1st, 2027\n\n- You must hold EU or EEA (European Economic Area) citizenship\n\nLet’s talk about the role!\n\nAre you passionate about digital marketing, social media and the running industry? At Altra Running, we are looking for a curious, creative and detail-oriented Media Intern to join our EMEA Marketing team and help inspire runners across Europe.\n\nAs part of the role, you will gain hands-on experience across paid media, SEO and content creation initiatives, supporting campaigns that reach consumers across multiple European markets. You will collaborate with global and regional teams, as well as external agencies, helping turn marketing objectives into impactful campaigns that support brand awareness, engagement and business growth.\n\nHow you'll make a difference\nGet ready to make an impact! Here’s what you’ll be responsible for as our Media Intern:\n\n- Help bring full-funnel digital campaigns to life by supporting creative trafficking, localisation and optimisation across platforms including Meta, YouTube, TikTok, Spotify and more\n\n- Assist in adapting and localising campaign messaging for different audiences and markets\n\n- Assist with Amazon marketing initiatives, helping ensure campaigns are aligned with business objectives\n\n- Work closely with internal teams, global stakeholders and agency partners to develop creative briefs that help turn campaign objectives into impactful creative executions\n\n- Support UGC campaigns across key European markets, including agency coordination, creative feedback and product seeding\n\n- Support technical and content SEO projects by coordinating agency and stakeholder implementation across various content initiatives, helping improve product discoverability, traffic growth and business performance across EMEA markets\n\nSkills that will make you succeed:\n\n- Curiosity for digital marketing, emerging social media trends and the evolving ways brands engage and connect with consumers across digital channels\n\n- Strong enthusiasm for running, outdoor culture and helping create campaigns that inspire people to move and experience the Altra brand\n\n- The ability to work with detail and accuracy when handling campaign assets, copy, translations and platform QA checks\n\n- A collaborative mindset and curiosity to work with internal stakeholders, international teams, agencies and external partners\n\n- Great organisational skills, with the capability to coordinate multiple tasks and deadlines across different projects\n\n- A proactive attitude and willingness to learn how global campaigns are adapted, launched and optimised across EMEA markets\n\n- Fluency in English, with strong written communication skills; additional European languages are a plus\n\nWhat’s in it for you\n\nAt the end of the internship period, you will be able to:\n\n- Localise and optimise integrated paid media campaigns across key digital platforms including Meta, TikTok, YouTube, Google and more, understanding how brands engage consumers throughout the funnel\n\n- Coordinate UGC campaigns from briefing and creator sourcing to campaign go-live across multiple EMEA markets\n\n- Coordinate SEO initiatives across multiple stakeholders, gaining hands-on experience in how organic search contributes to brand visibility, traffic growth and business performance\n\n- Collaborate effectively with international teams, agencies, creators and cross-functional stakeholders to support high-quality marketing campaigns at scale\n\n- Manage cross-functional marketing projects across markets, agencies and stakeholders while maintaining high standards of campaign execution, content quality and localisation accuracy\n\nThe VF EMEA Internship Program is a 12-month journey designed to develop and empower emerging talents at the start of their careers. We are committed to unleashing your potential, so you can expect a structured learning path and rich hands-on experience , including:\n\n- Dedicated skill-building workshops & internal consulting group project\n\n- One day of work in-store gaining real insights about our brands\n\n- Networking opportunities with peers and senior leadership\n\nWe cannot grant that the internship will lead you to a contract afterwards, but thanks to the value of the experience most of our interns are staying in the company after the internship period.\n\nSince we want you to focus on what matters, we offer comprehensive benefits that encourage mental, physical, and financial well-being. You will enjoy:\n\n- Hybrid working policy\n\n- 50% discount on VF brands\n\n- On site gym, offering health and well-being initiatives\n\n- Subsidized canteen, as well as break out areas offering complimentary drinks\n\n- Shuttle bus to the office or discount on public transport, depending on your location\n\n​\n\nFree to Be, Inclusion & Belonging\n\nAs an equal opportunity employer, we strive to foster a culture of belonging based on respect, connection, openness and authenticity. We are committed to building and maintaining a workplace that celebrates the diversity of our associates, allowing them to bring their authentic selves to work every day.\n\nWhat move will shape your future? Apply now and start building it through real projects, international teams and the impact only you can bring.\n\n#MakeYourMove\n\n#VFInternshipPremium\n\nR-20260824-0010",
-      "titleByLocale": {
-        "en": "Media Intern",
-        "it": "Media Tirocinante",
-        "de": "Media Praktikant",
-        "fr": "Media Stagiaire"
-      },
-      "descriptionByLocale": {
-        "en": "Your future starts with a move. Make it with the #VFInternshipProgram at our EMEA HQ in Stabio, Switzerland, as a Media Intern for Altra Running.\n\nAt VF, shaping futures that move you means learning by doing, contributing to real projects and discovering the impact you can make. So, Make Your Move : bring your curiosity, ask questions and start shaping the next step of your journey.\n\nAbout VF\n\nVF is home to brands such as The North Face®, Vans® and Timberland®: brands that are part of people’s everyday lives. As an intern, you will see how a global, brand-led business works from the inside, contribute to meaningful projects and learn alongside international teams. Learn more at http://vfc.com .\n\nKey information\n\n- Start date: February 1st, 2027\n\n- Duration: 12 months , full-time\n\n- Gross monthly salary: 1’850 CHF\n\n- Location: VF EMEA Headquarters in Stabio, Switzerland\n\n- Streamlined recruitment process: 3 interviews (Recruiter, Hiring Manager, potential Business Case)\n\nEligibility requirements\n\n- You must be graduating after November 1st, 2026 OR you must have a student status as of February 1st, 2027\n\n- You must hold EU or EEA (European Economic Area) citizenship\n\nLet’s talk about the role!\n\nAre you passionate about digital marketing, social media and the running industry? At Altra Running, we are looking for a curious, creative and detail-oriented Media Intern to join our EMEA Marketing team and help inspire runners across Europe.\n\nAs part of the role, you will gain hands-on experience across paid media, SEO and content creation initiatives, supporting campaigns that reach consumers across multiple European markets. You will collaborate with global and regional teams, as well as external agencies, helping turn marketing objectives into impactful campaigns that support brand awareness, engagement and business growth.\n\nHow you'll make a difference\nGet ready to make an impact! Here’s what you’ll be responsible for as our Media Intern:\n\n- Help bring full-funnel digital campaigns to life by supporting creative trafficking, localisation and optimisation across platforms including Meta, YouTube, TikTok, Spotify and more\n\n- Assist in adapting and localising campaign messaging for different audiences and markets\n\n- Assist with Amazon marketing initiatives, helping ensure campaigns are aligned with business objectives\n\n- Work closely with internal teams, global stakeholders and agency partners to develop creative briefs that help turn campaign objectives into impactful creative executions\n\n- Support UGC campaigns across key European markets, including agency coordination, creative feedback and product seeding\n\n- Support technical and content SEO projects by coordinating agency and stakeholder implementation across various content initiatives, helping improve product discoverability, traffic growth and business performance across EMEA markets\n\nSkills that will make you succeed:\n\n- Curiosity for digital marketing, emerging social media trends and the evolving ways brands engage and connect with consumers across digital channels\n\n- Strong enthusiasm for running, outdoor culture and helping create campaigns that inspire people to move and experience the Altra brand\n\n- The ability to work with detail and accuracy when handling campaign assets, copy, translations and platform QA checks\n\n- A collaborative mindset and curiosity to work with internal stakeholders, international teams, agencies and external partners\n\n- Great organisational skills, with the capability to coordinate multiple tasks and deadlines across different projects\n\n- A proactive attitude and willingness to learn how global campaigns are adapted, launched and optimised across EMEA markets\n\n- Fluency in English, with strong written communication skills; additional European languages are a plus\n\nWhat’s in it for you\n\nAt the end of the internship period, you will be able to:\n\n- Localise and optimise integrated paid media campaigns across key digital platforms including Meta, TikTok, YouTube, Google and more, understanding how brands engage consumers throughout the funnel\n\n- Coordinate UGC campaigns from briefing and creator sourcing to campaign go-live across multiple EMEA markets\n\n- Coordinate SEO initiatives across multiple stakeholders, gaining hands-on experience in how organic search contributes to brand visibility, traffic growth and business performance\n\n- Collaborate effectively with international teams, agencies, creators and cross-functional stakeholders to support high-quality marketing campaigns at scale\n\n- Manage cross-functional marketing projects across markets, agencies and stakeholders while maintaining high standards of campaign execution, content quality and localisation accuracy\n\nThe VF EMEA Internship Program is a 12-month journey designed to develop and empower emerging talents at the start of their careers. We are committed to unleashing your potential, so you can expect a structured learning path and rich hands-on experience , including:\n\n- Dedicated skill-building workshops & internal consulting group project\n\n- One day of work in-store gaining real insights about our brands\n\n- Networking opportunities with peers and senior leadership\n\nWe cannot grant that the internship will lead you to a contract afterwards, but thanks to the value of the experience most of our interns are staying in the company after the internship period.\n\nSince we want you to focus on what matters, we offer comprehensive benefits that encourage mental, physical, and financial well-being. You will enjoy:\n\n- Hybrid working policy\n\n- 50% discount on VF brands\n\n- On site gym, offering health and well-being initiatives\n\n- Subsidized canteen, as well as break out areas offering complimentary drinks\n\n- Shuttle bus to the office or discount on public transport, depending on your location\n\n​\n\nFree to Be, Inclusion & Belonging\n\nAs an equal opportunity employer, we strive to foster a culture of belonging based on respect, connection, openness and authenticity. We are committed to building and maintaining a workplace that celebrates the diversity of our associates, allowing them to bring their authentic selves to work every day.\n\nWhat move will shape your future? Apply now and start building it through real projects, international teams and the impact only you can bring.\n\n#MakeYourMove\n\nR-20260824-0010",
-        "it": "Il tuo futuro inizia con una mossa. Fallo con il #VFInternshipProgram al nostro quartier generale EMEA di Stabio, in Svizzera, come Media Intern per Altra Running.\n\nA VF, modellare i futuri che si muovono significa imparare facendo, contribuire a progetti reali e scoprire l'impatto che si può fare. Quindi, fare la vostra mossa: portare la vostra curiosità, fare domande e iniziare a plasmare il prossimo passo del vostro viaggio.\n\nInformazioni su VF\n\nVF ospita marchi come The North Face®, Vans® e Timberland®: marchi che fanno parte della vita quotidiana delle persone. Come tirocinante, vedrete come un business globale e guidato dal marchio opera dall'interno, contribuire a progetti significativi e imparare insieme a team internazionali. Maggiori informazioni su http://vfc.com .\n\nInformazioni chiave\n\n- Data di inizio: 1 febbraio, 2027\n\n- Durata: 12 mesi, a tempo pieno\n\n- stipendio mensile lordo: 1’850 CHF\n\n- Ubicazione: VF EMEA Sede centrale a Stabio, Svizzera\n\n- Processo di reclutamento semplificato: 3 interviste (Recruiter, Assunzione Manager, potenziale Business Case)\n\nRequisiti di ammissibilità\n\n- Devi essere laureato dopo il 1 novembre 2026 O si deve avere uno status di studente a partire dal 1 febbraio 2027\n\n- È necessario mantenere la cittadinanza UE o SEE (Area economica europea)\n\nParliamo del ruolo!\n\nSei appassionato di marketing digitale, social media e l'industria in esecuzione? Altra Running, stiamo cercando un curioso, creativo e dettagliato Media Intern per unire il nostro team di marketing EMEA e aiutare a ispirare i corridori in tutta Europa.\n\nCome parte del ruolo, si acquisirà esperienza pratica attraverso i media retribuiti, SEO e iniziative di creazione di contenuti, sostenendo campagne che raggiungono i consumatori attraverso più mercati europei. Potrai collaborare con team globali e regionali, nonché con agenzie esterne, aiutando a trasformare gli obiettivi di marketing in campagne di impatto che supportano la consapevolezza del marchio, l'impegno e la crescita aziendale.\n\nCome farete la differenza\nPreparatevi a fare un impatto! Ecco a cosa sarete responsabili come nostro Media Intern:\n\n- Aiuta a portare a vita campagne digitali a pieno regime sostenendo il traffico creativo, la localizzazione e l'ottimizzazione su piattaforme tra cui Meta, YouTube, TikTok, Spotify e altro ancora\n\n- Assistere nell'adattare e localizzare messaggi di campagna per diversi pubblici e mercati\n\n- Assistere con iniziative di marketing Amazon, aiutando a garantire che le campagne siano allineate agli obiettivi aziendali\n\n- Lavorare a stretto contatto con i team interni, le parti interessate globali e i partner di agenzia per sviluppare brief creativi che aiutano a trasformare gli obiettivi della campagna in esecuzioni creative efficaci\n\n- Supporta le campagne UGC sui principali mercati europei, tra cui il coordinamento delle agenzie, il feedback creativo e la semina dei prodotti\n\n- Sostenere i progetti SEO tecnici e contenuti coordinando l'implementazione di agenzie e stakeholder in varie iniziative di contenuti, aiutando a migliorare la scoperta dei prodotti, la crescita del traffico e le prestazioni aziendali nei mercati EMEA\n\nCompetenze che vi faranno avere successo:\n\n- Curiosità per il marketing digitale, le tendenze dei social media emergenti e le modalità in evoluzione i marchi si impegnano e si connettono con i consumatori attraverso i canali digitali\n\n- Forte entusiasmo per correre, la cultura all'aperto e contribuire a creare campagne che ispirano le persone a muoversi e sperimentare il marchio Altra\n\n- La capacità di lavorare con dettaglio e precisione quando si tratta di attività, copia, traduzioni e controlli della piattaforma QA\n\n- Una mentalità collaborativa e la curiosità di lavorare con gli stakeholder interni, i team internazionali, le agenzie e i partner esterni\n\n- Grande capacità organizzativa, con la capacità di coordinare più compiti e scadenze in diversi progetti\n\n- Un atteggiamento proattivo e la volontà di imparare come le campagne globali sono adattate, lanciate e ottimizzate nei mercati EMEA\n\n- Fluenza in inglese, con forti capacità di comunicazione scritta; lingue europee aggiuntive sono un plus\n\nCosa c’è dentro per te\n\nAlla fine del periodo di stage, sarete in grado di:\n\n- Localizzare e ottimizzare le campagne multimediali integrate pagate attraverso le piattaforme digitali chiave, tra cui Meta, TikTok, YouTube, Google e altro ancora, capire come i brand coinvolgono i consumatori in tutto il mondo\n\n- Coordinate campagne UGC dal briefing e dal potenziamento del creatore alla campagna di go-live attraverso più mercati EMEA\n\n- Coordinate le iniziative SEO in più parti interessate, acquisendo esperienza pratica nel modo in cui la ricerca organica contribuisce alla visibilità del marchio, alla crescita del traffico e alle prestazioni aziendali\n\n- Collaborare efficacemente con team internazionali, agenzie, creatori e stakeholder interfunzionali per sostenere campagne di marketing di alta qualità su scala\n\n- Gestire progetti di marketing interfunzionali su mercati, agenzie e stakeholder mantenendo elevati standard di esecuzione delle campagne, qualità dei contenuti e accuratezza della localizzazione\n\nIl VF EMEA Internship Program è un viaggio di 12 mesi progettato per sviluppare e potenziare i talenti emergenti all'inizio della loro carriera. Ci impegniamo a scatenare il vostro potenziale, in modo da poter aspettarvi un percorso di apprendimento strutturato e una ricca esperienza pratica, tra cui:\n\n- Laboratori dedicati per la creazione di competenze e progetto di gruppo di consulenza interna\n\n- Un giorno di lavoro in-store acquisendo informazioni reali sui nostri marchi\n\n- Opportunità di rete con colleghi e leadership senior\n\nNon possiamo garantire che lo stage vi porterà a un contratto in seguito, ma grazie al valore dell'esperienza la maggior parte dei nostri tirocinanti soggiornano in azienda dopo il periodo di stage.\n\nDal momento che vogliamo che si concentri su ciò che conta, offriamo benefici completi che incoraggiano il benessere mentale, fisico e finanziario. Ti piacerà:\n\n- Politica di lavoro ibrida\n\n- 50% di sconto sui marchi VF\n\n- In palestra, offrendo iniziative di salute e benessere\n\n- Mensa sottosidrata, così come le aree di pausa che offrono bevande gratuite\n\n- Bus navetta per l'ufficio o sconto sui trasporti pubblici, a seconda della vostra posizione\n\n​\n\nLibero di Essere, Inclusione & Belonging\n\nCome datore di lavoro pari opportunità, ci sforziamo di promuovere una cultura di appartenenza basata su rispetto, connessione, apertura e autenticità. Ci impegniamo a costruire e mantenere un posto di lavoro che celebra la diversità dei nostri associati, permettendo loro di portare i loro se stessi autentici a lavorare ogni giorno.\n\nQuale mossa formerà il tuo futuro? Applicare ora e iniziare a costruire attraverso progetti reali, team internazionali e l'impatto solo si può portare.\n\n#MakeYourMove #\n\nR-20260824-0010",
-        "de": "Deine Zukunft beginnt mit einem Umzug. Machen Sie es mit dem #VFInternshipProgram in unserem EMEA-Hauptquartier in Stabio, Schweiz, als Media Intern für Altra Running.\n\nBei VF bedeutet die Gestaltung von Futures, die Sie bewegen, Lernen, indem Sie zu realen Projekten beitragen und die Auswirkungen entdecken, die Sie erzielen können. Also, machen Sie Ihren Umzug: Bringen Sie Ihre Neugier, stellen Sie Fragen und beginnen Sie, den nächsten Schritt Ihrer Reise zu gestalten.\n\nÜber VF\n\nVF ist die Heimat von Marken wie The North Face®, Vans® und Timberland®: Marken, die zum Alltag der Menschen gehören. Als Praktikant werden Sie sehen, wie ein globales, markengeführtes Unternehmen von innen arbeitet, zu sinnvollen Projekten beiträgt und neben internationalen Teams lernt. Erfahren Sie mehr unter http://vfc.com .\n\nSchlüsselinformationen\n\n- Startdatum: 1. Februar 2027\n\n- Dauer: 12 Monate, Vollzeit\n\n- Bruttomonatsgehalt: 1’850 CHF\n\n- Standort: VF EMEA Hauptsitz in Stabio, Schweiz\n\n- Rationalisierter Rekrutierungsprozess: 3 Interviews (Recruiter, Hiring Manager, potenzieller Business Case)\n\nFörderfähigkeitsanforderungen\n\n- Sie müssen nach dem 1. November 2026 graduieren ODER einen Studentenstatus ab dem 1. Februar 2027 haben\n\n- Sie müssen die Staatsangehörigkeit der EU oder des EWR (Europäischer Wirtschaftsraum) besitzen\n\nSprechen wir über die Rolle!\n\nSie interessieren sich für digitales Marketing, Social Media und die Laufbranche? Bei Altra Running suchen wir einen neugierigen, kreativen und detailorientierten Media Intern, der sich unserem EMEA Marketing Team anschließt und Läufer in ganz Europa inspiriert.\n\nAls Teil der Rolle erhalten Sie praktische Erfahrung in Paid Media-, SEO- und Content-Erstellungsinitiativen und unterstützen Kampagnen, die Verbraucher in mehreren europäischen Märkten erreichen. Sie werden mit globalen und regionalen Teams sowie externen Agenturen zusammenarbeiten und dabei helfen, Marketingziele in wirkungsvolle Kampagnen zu verwandeln, die Markenbekanntheit, Engagement und Geschäftswachstum unterstützen.\n\nWie du einen Unterschied machst\nMachen Sie sich bereit, eine Wirkung zu erzielen! Hier ist, wofür Sie als Media Intern verantwortlich sind:\n\n- Helfen Sie, digitale Kampagnen zum Leben zu erwecken, indem Sie kreativen Traffic, Lokalisierung und Optimierung auf Plattformen wie Meta, YouTube, TikTok, Spotify und mehr unterstützen\n\n- Unterstützung bei der Anpassung und Lokalisierung von Kampagnen-Messaging für verschiedene Zielgruppen und Märkte\n\n- Unterstützung bei Amazon-Marketing-Initiativen, um sicherzustellen, dass Kampagnen an den Geschäftszielen ausgerichtet sind\n\n- Enge Zusammenarbeit mit internen Teams, globalen Stakeholdern und Agenturpartnern, um kreative Briefings zu entwickeln, die dazu beitragen, Kampagnenziele in wirkungsvolle kreative Umsetzungen zu verwandeln\n\n- Unterstützung von UGC-Kampagnen in wichtigen europäischen Märkten, einschließlich Agenturkoordination, kreativem Feedback und Product Seeding\n\n- Unterstützung technischer und inhaltlicher SEO-Projekte durch Koordinierung der Implementierung von Agenturen und Stakeholdern in verschiedenen Content-Initiativen, um die Auffindbarkeit von Produkten, das Traffic-Wachstum und die Geschäftsleistung in den EMEA-Märkten zu verbessern\n\nFähigkeiten, die Sie zum Erfolg führen:\n\n- Neugierde für digitales Marketing, aufkommende Social-Media-Trends und die sich entwickelnden Möglichkeiten, wie Marken Verbraucher über digitale Kanäle ansprechen und verbinden\n\n- Starke Begeisterung für Laufen, Outdoor-Kultur und Unterstützung bei der Erstellung von Kampagnen, die Menschen dazu inspirieren, sich zu bewegen und die Marke Altra zu erleben\n\n- Die Fähigkeit, mit Details und Genauigkeit beim Umgang mit Kampagnen-Assets, Kopien, Übersetzungen und Plattform-QA-Prüfungen zu arbeiten\n\n- Eine kollaborative Denkweise und Neugierde auf die Zusammenarbeit mit internen Stakeholdern, internationalen Teams, Agenturen und externen Partnern\n\n- Große organisatorische Fähigkeiten, mit der Fähigkeit, mehrere Aufgaben und Fristen in verschiedenen Projekten zu koordinieren\n\n- Eine proaktive Einstellung und Bereitschaft zu lernen, wie globale Kampagnen in den EMEA-Märkten angepasst, gestartet und optimiert werden\n\n- Englisch fließend, mit starken schriftlichen Kommunikationsfähigkeiten; zusätzliche europäische Sprachen sind ein Plus\n\nWas für dich drin ist\n\nAm Ende der Praktikumszeit können Sie:\n\n- Lokalisieren und optimieren Sie integrierte Paid-Media-Kampagnen auf wichtigen digitalen Plattformen wie Meta, TikTok, YouTube, Google und mehr und verstehen Sie, wie Marken die Verbraucher im gesamten Funnel ansprechen\n\n- Koordinieren Sie UGC-Kampagnen von Briefing und Creator Sourcing bis hin zu Go-Live-Kampagnen in mehreren EMEA-Märkten\n\n- Koordinieren Sie SEO-Initiativen über mehrere Stakeholder hinweg und sammeln Sie praktische Erfahrungen darin, wie die organische Suche zur Markensichtbarkeit, zum Traffic-Wachstum und zur Geschäftsleistung beiträgt\n\n- Arbeiten Sie effektiv mit internationalen Teams, Agenturen, Schöpfern und funktionsübergreifenden Stakeholdern zusammen, um qualitativ hochwertige Marketingkampagnen in großem Maßstab zu unterstützen\n\n- Verwalten Sie funktionsübergreifende Marketingprojekte über Märkte, Agenturen und Stakeholder hinweg und halten Sie gleichzeitig hohe Standards für Kampagnenausführung, Inhaltsqualität und Lokalisierungsgenauigkeit ein\n\nDas VF EMEA Internship Program ist eine 12-monatige Reise, die darauf abzielt, aufstrebende Talente zu Beginn ihrer Karriere zu entwickeln und zu stärken. Wir setzen uns dafür ein, Ihr Potenzial freizusetzen, so dass Sie einen strukturierten Lernpfad und eine reiche praktische Erfahrung erwarten können, einschließlich:\n\n- Dedizierte Skill-Building-Workshops & internes Beratungsgruppenprojekt\n\n- Ein Tag Arbeit im Laden, um echte Einblicke in unsere Marken zu erhalten\n\n- Networking-Möglichkeiten mit Peers und Senior Leadership\n\nWir können nicht gewähren, dass das Praktikum Sie später zu einem Vertrag führt, aber dank des Wertes der Erfahrung bleiben die meisten unserer Praktikanten nach der Praktikumszeit im Unternehmen.\n\nDa wir möchten, dass Sie sich auf das Wesentliche konzentrieren, bieten wir umfassende Vorteile, die das geistige, körperliche und finanzielle Wohlbefinden fördern. Sie werden genießen:\n\n- Hybride Arbeitspolitik\n\n- 50% Rabatt auf VF-Marken\n\n- Vor Ort Fitnessstudio, bietet Gesundheit und Wohlbefinden Initiativen\n\n- Subventionierte Kantine sowie Bereiche, die kostenlose Getränke anbieten\n\n- Shuttle-Bus zum Büro oder Rabatt auf öffentliche Verkehrsmittel, abhängig von Ihrem Standort\n\n​\n\nFree to Be, Inklusion & Zugehörigkeit\n\nAls Arbeitgeber der Chancengleichheit sind wir bestrebt, eine Zugehörigkeitskultur zu fördern, die auf Respekt, Verbundenheit, Offenheit und Authentizität basiert. Wir setzen uns für den Aufbau und die Aufrechterhaltung eines Arbeitsplatzes ein, der die Vielfalt unserer Mitarbeiter feiert und es ihnen ermöglicht, ihr authentisches Selbst jeden Tag zur Arbeit zu bringen.\n\nWelcher Schritt wird Ihre Zukunft prägen? Bewerben Sie sich jetzt und starten Sie es durch echte Projekte, internationale Teams und die Wirkung, die nur Sie bringen können.\n\n#MakeYourMove\n\nR-20260824-0010",
-        "fr": "Votre avenir commence par un mouvement. Faites-le avec le #VFInternshipProgram au siège de l'EMEA à Stabio, en Suisse, en tant que stagiaire en médias pour Altra Running.\n\nChez VF, façonner des contrats à terme qui vous déplacent, c'est apprendre en faisant, en contribuant à des projets réels et en découvrant l'impact que vous pouvez avoir. Alors, faites votre mouvement : apportez votre curiosité, posez des questions et commencez à façonner la prochaine étape de votre voyage.\n\nA propos de VF\n\nVF abrite des marques telles que The North Face®, Vans® et Timberland® : des marques qui font partie de la vie quotidienne des gens. En tant que stagiaire, vous verrez comment une entreprise mondiale dirigée par une marque fonctionne de l'intérieur, contribuer à des projets significatifs et apprendre aux côtés d'équipes internationales. En savoir plus à l'adresse http://vfc.com .\n\nInformations clés\n\n- Date de début : 1er février 2027\n\n- Durée: 12 mois, temps plein\n\n- Salaire mensuel brut: 1.850 CHF\n\n- Lieu: siège de VF EMEA à Stabio, Suisse\n\n- Processus de recrutement simplifié : 3 entrevues (recruteur, gestionnaire d'embauche, analyse de rentabilisation potentielle)\n\nCritères d'admissibilité\n\n- Vous devez être diplômé après le 1er novembre 2026 OU vous devez avoir un statut étudiant au 1er février 2027\n\n- Vous devez détenir la citoyenneté de l'UE ou de l'EEE (Espace économique européen)\n\nParlons du rôle !\n\nÊtes-vous passionné par le marketing numérique, les médias sociaux et l'industrie de la course? Chez Altra Running, nous sommes à la recherche d'un stagiaire médiatique curieux, créatif et axé sur les détails pour rejoindre notre équipe marketing de l'EMEA et aider à inspirer les coureurs à travers l'Europe.\n\nDans le cadre de ce rôle, vous allez acquérir une expérience pratique dans les médias payants, le référencement et les initiatives de création de contenu, soutenant des campagnes qui atteignent les consommateurs sur plusieurs marchés européens. Vous collaborerez avec des équipes mondiales et régionales, ainsi qu'avec des agences externes, afin de transformer les objectifs marketing en campagnes d'impact qui soutiennent la sensibilisation à la marque, l'engagement et la croissance des entreprises.\n\nComment tu feras la différence\nPréparez-vous à faire un impact! Voici ce que vous serez responsable de notre stagiaire en médias :\n\n- Aider à donner vie à des campagnes numériques complètes en soutenant le trafic créatif, la localisation et l'optimisation sur les plateformes, y compris Meta, YouTube, TikTok, Spotify et plus\n\n- Aider à adapter et à localiser les messages de campagne pour différents publics et marchés\n\n- Aider aux initiatives de marketing Amazon, en veillant à ce que les campagnes soient alignées sur les objectifs des entreprises\n\n- Collaborer étroitement avec les équipes internes, les parties prenantes mondiales et les partenaires des organismes pour élaborer des mémoires créatifs qui aident à transformer les objectifs de la campagne en exécutions créatives efficaces\n\n- Soutenir les campagnes UGC sur les principaux marchés européens, y compris la coordination des agences, la rétroaction créative et l'ensemencement de produits\n\n- Soutenir les projets d'OCS techniques et de contenu en coordonnant la mise en œuvre des agences et des parties prenantes dans diverses initiatives de contenu, en aidant à améliorer la découverte des produits, la croissance du trafic et la performance des entreprises sur les marchés de l'EMEA\n\nDes compétences qui vous feront réussir :\n\n- Curiosité pour le marketing numérique, les nouvelles tendances des médias sociaux et l'évolution de la manière dont les marques s'engagent et se connectent avec les consommateurs à travers les canaux numériques\n\n- Un vif enthousiasme pour la course, la culture de plein air et aider à créer des campagnes qui inspirent les gens à bouger et à vivre la marque Altra\n\n- Capacité de travailler avec précision et précision lors de la gestion des actifs de campagne, de la copie, des traductions et des vérifications de l'AQ de la plateforme\n\n- Un esprit de collaboration et une curiosité pour travailler avec les intervenants internes, les équipes internationales, les agences et les partenaires externes\n\n- Grandes compétences organisationnelles, avec la capacité de coordonner plusieurs tâches et délais pour différents projets\n\n- Une attitude proactive et une volonté d'apprendre comment les campagnes mondiales sont adaptées, lancées et optimisées sur les marchés de l'EMEA\n\n- La maîtrise de l'anglais, avec de solides compétences en communication écrite; les langues européennes supplémentaires sont un plus\n\nQu'y a-t-il dedans pour toi ?\n\nÀ la fin de la période de stage, vous pourrez :\n\n- Localiser et optimiser les campagnes intégrées de médias payants sur les plateformes numériques clés, y compris Meta, TikTok, YouTube, Google et plus, comprendre comment les marques font participer les consommateurs à travers l'entonnoir\n\n- Coordonner les campagnes UGC de l'information et de l'approvisionnement des créateurs à la campagne sur plusieurs marchés de l'EMEA\n\n- Coordonner les initiatives en matière de référencement entre plusieurs parties prenantes, en acquérant une expérience pratique de la façon dont la recherche organique contribue à la visibilité de la marque, à la croissance du trafic et à la performance des entreprises\n\n- Collaborer efficacement avec les équipes internationales, les agences, les créateurs et les parties prenantes interfonctionnelles pour soutenir des campagnes de marketing de grande qualité à l'échelle\n\n- Gérer les projets de marketing interfonctionnels sur les marchés, les agences et les parties prenantes tout en maintenant des normes élevées d'exécution des campagnes, de qualité du contenu et d'exactitude de la localisation\n\nLe programme de stages VF EMEA est un voyage de 12 mois conçu pour développer et autonomiser les talents émergents au début de leur carrière. Nous nous engageons à libérer votre potentiel, afin que vous puissiez vous attendre à un parcours d'apprentissage structuré et une riche expérience pratique, y compris:\n\n- Ateliers dédiés au renforcement des compétences et projet de groupe de consultation interne\n\n- Une journée de travail en magasin pour acquérir de véritables connaissances sur nos marques\n\n- Possibilités de réseautage avec les pairs et les cadres supérieurs\n\nNous ne pouvons pas accorder que le stage vous conduira à un contrat après, mais grâce à la valeur de l'expérience la plupart de nos stagiaires séjournent dans l'entreprise après la période de stage.\n\nPuisque nous voulons que vous vous concentriez sur ce qui compte, nous offrons des avantages complets qui favorisent le bien-être mental, physique et financier. Vous apprécierez :\n\n- Politique de travail hybride\n\n- Réduction de 50% sur les marques VF\n\n- Salle de sport sur place, offrant des initiatives de santé et de bien-être\n\n- Cantine subventionnée, ainsi que les zones de rupture offrant des boissons gratuites\n\n- Bus navette au bureau ou rabais sur les transports en commun, selon votre emplacement\n\n​\n\nLibre d'être, d'inclusion et d'appartenance\n\nEn tant qu'employeur à égalité de chances, nous nous efforçons de promouvoir une culture d'appartenance fondée sur le respect, la connexion, l'ouverture et l'authenticité. Nous nous engageons à bâtir et à maintenir un milieu de travail qui célèbre la diversité de nos associés, leur permettant ainsi de se rendre au travail chaque jour.\n\nQuel mouvement va façonner votre avenir ? Appliquer maintenant et commencer à le construire à travers des projets réels, des équipes internationales et l'impact que vous pouvez apporter.\n\nFais-toi bouger\n\nR-20260824-0010"
-      },
-      "requirements": [
-        "additional European languages are a plus What’s in it for you At the end of the internship period, you will be able to:"
-      ],
-      "requirementsByLocale": {
-        "it": [],
-        "en": [
-          "additional European languages are a plus What’s in it for you At the end of the internship period, you will be able to:"
-        ],
-        "de": [],
-        "fr": []
-      },
-      "featured": false,
-      "postedDate": "",
-      "url": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--VF-Campus-VF1/Media-Intern_R-20260824-0010-1",
-      "source": "Company Careers Crawler",
-      "companyKey": "vf-international-the-north-face-timberland",
-      "companyDomain": "vfc.com",
-      "crawledAt": "2026-10-12T09:16:45.593Z",
-      "firstSeenAt": "2026-09-03T13:33:22.394Z",
-      "slugByLocale": {
-        "it": "media-tirocinante-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-857fcj",
-        "en": "media-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-857fcj",
-        "de": "media-praktikant-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-857fcj",
-        "fr": "media-stagiaire-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-857fcj"
-      },
-      "sourceLang": "en",
-      "previousSlugsByLocale": {
-        "it": [
-          "media-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
-          "paid-media-seo-koordinator-mutterschaftsvertretung-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
-        ]
-      },
-      "previousSlugs": [
-        "media-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
-        "paid-media-seo-koordinator-mutterschaftsvertretung-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
-      ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Via Laveggio 5",
-      "postalCode": "6855",
-      "addressLocality": "Stabio",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "country": "CH",
-      "addressCountry": "CH",
-      "applyUrl": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--VF-Campus-VF1/Media-Intern_R-20260824-0010-1",
-      "datePosted": "",
-      "postingDateSource": "unknown",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:18:24.860Z",
-      "validThroughSource": "build-clock-fallback",
-      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/media-intern_r-20260824-0010-1"
+      "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/service-delivery-technician-intern_r-20260730-0011",
+      "needsRetranslation": true
     }
   ]
 }

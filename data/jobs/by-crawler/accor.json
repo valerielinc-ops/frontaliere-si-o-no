@@ -1,6 +1,6 @@
 {
   "crawlerKey": "accor",
-  "assembledAt": "2026-12-08T21:32:08.146Z",
+  "assembledAt": "2026-12-13T19:49:38.151Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -241,7 +241,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:03.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-ff02465983b7",
@@ -319,7 +320,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:03.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-c952a9744233",
@@ -626,7 +628,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:03.196Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-5adf68164233",
@@ -1277,7 +1280,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:32:03.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-c4a3ad6d46a9",
@@ -1449,7 +1453,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:32:03.184Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-be2df86040dd",
@@ -1698,7 +1703,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:32:03.180Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-671cbf830a4e",
@@ -1782,7 +1788,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:32:03.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-2ff839fe87e1",
@@ -2034,7 +2041,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:32:03.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-5aaf58344034",
@@ -2118,7 +2126,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:32:03.175Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "accor-e64d84326f85",
@@ -2285,12 +2294,12 @@
     },
     {
       "id": "accor-7cb6339cded7",
-      "slug": "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c",
+      "slug": "en-agente-di-ricezione-ibis-budget-zurich-7cb6339c",
       "slugByLocale": {
         "en": "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c",
-        "it": "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c",
-        "de": "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c",
-        "fr": "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c"
+        "it": "en-agente-di-ricezione-ibis-budget-zurich-7cb6339c",
+        "de": "en-empfangsstelle-ibis-budget-zurich-7cb6339c",
+        "fr": "fr-agent-d-accueil-ibis-budget-zurich-7cb6339c"
       },
       "slugDisambiguator": "7cb6339c",
       "company": "Ibis Budget",
@@ -2353,16 +2362,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:03.171Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:32:03.171Z"
+      "firstSeenAt": "2026-12-08T21:32:03.171Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c"
+        ],
+        "de": [
+          "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c"
+        ],
+        "fr": [
+          "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c"
+        ]
+      },
+      "previousSlugs": [
+        "en-reception-agent-ibis-budget-ibis-styles-zurich-city-center-zurich-switzerland-7cb6339c"
+      ]
     },
     {
       "id": "accor-10b0e08b46d0",
-      "slug": "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b",
+      "slug": "cucina-clerk-mezza-head-party-head-party-m-f-x-banquets-prima-colazione-montreux-jazz-cafe-terrazza-petit-10b0e08b",
       "slugByLocale": {
         "fr": "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b",
-        "it": "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b",
-        "en": "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b",
-        "de": "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b"
+        "it": "cucina-clerk-mezza-head-party-head-party-m-f-x-banquets-prima-colazione-montreux-jazz-cafe-terrazza-petit-10b0e08b",
+        "en": "kitchen-clerk-half-head-party-head-party-m-f-x-banquets-breakfast-montreux-jazz-cafe-terrace-petit-palais-in-10b0e08b",
+        "de": "kuchenschreiber-half-head-party-head-party-m-w-x-bankette-fruhstuck-montreux-jazz-cafe-terrasse-petit-palais-in-10b0e08b"
       },
       "slugDisambiguator": "10b0e08b",
       "company": "Ibis Budget",
@@ -2426,7 +2449,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:03.166Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:32:03.166Z"
+      "firstSeenAt": "2026-12-08T21:32:03.166Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b"
+        ],
+        "en": [
+          "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b"
+        ],
+        "de": [
+          "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b"
+        ]
+      },
+      "previousSlugs": [
+        "commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-cafe-terrasse-10b0e08b"
+      ]
     },
     {
       "id": "accor-bbec9dcb65d5",

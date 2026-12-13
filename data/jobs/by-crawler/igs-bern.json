@@ -1,13 +1,13 @@
 {
   "crawlerKey": "igs-bern",
-  "assembledAt": "2026-12-08T21:24:25.423Z",
+  "assembledAt": "2026-12-13T20:07:35.552Z",
   "runId": "48162504122",
   "jobs": [
     {
       "id": "igs-bern-b709206f2716",
       "slug": "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft-a6d34e3d39",
       "slugByLocale": {
-        "de": "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
+        "de": "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern",
         "it": "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft-a6d34e3d39",
         "en": "senior-physician-or-deputy-senior-physician-interessengemeinschaft-sozialpsychiatrie-bern-bern",
         "fr": "medecin-chef-cheffe-de-clinique-ou-medecin-chef-cheffe-de-clinique-suppleant-e-interessengemeinschaft-sozialpsychiatrie"
@@ -56,6 +56,9 @@
         "it": [
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
           "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft"
+        ],
+        "de": [
+          "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"
         ]
       },
       "previousSlugs": [
@@ -88,7 +91,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft-a0dee499e8",
         "en": "senior-physician-or-deputy-senior-physician-interessengemeinschaft-sozialpsychiatrie-bern-bern",
-        "de": "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
+        "de": "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern",
         "fr": "medecin-chef-cheffe-de-clinique-ou-medecin-chef-cheffe-de-clinique-suppleant-e-interessengemeinschaft-sozialpsychiatrie"
       },
       "company": "Interessengemeinschaft Sozialpsychiatrie Bern",
@@ -135,7 +138,6 @@
       "previousSlugs": [
         "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
         "oberarztin-oberarzt-o-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern",
-        "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern",
         "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft"
       ],
       "previousSlugsByLocale": {
@@ -148,7 +150,7 @@
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"
         ],
         "de": [
-          "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern"
+          "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"

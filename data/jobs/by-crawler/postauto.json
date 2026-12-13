@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-08T21:57:13.528Z",
+  "assembledAt": "2026-12-13T20:20:59.979Z",
   "runId": "48164974998",
   "jobs": [
     {
@@ -173,7 +173,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-ea34851b616b",
@@ -442,7 +443,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-64ad2ecb9d0c",
@@ -527,7 +529,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-549b399af46c",
@@ -702,7 +705,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-6e94ab29d880",
@@ -807,9 +811,9 @@
     },
     {
       "id": "postauto-e386d1060831",
-      "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+      "slug": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern",
       "slugByLocale": {
-        "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "it": "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern",
         "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
         "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
@@ -860,11 +864,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "public-transport-customer-service-representative-postauto-ag-bern",
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        ],
+        "en": [
+          "public-transport-customer-service-representative-postauto-ag-bern"
         ]
       },
       "firstSeenAt": "2026-11-25T21:47:14.900Z",
@@ -965,7 +975,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-4a548801b477",
@@ -1050,7 +1061,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-e915a52694f4",
@@ -1133,7 +1145,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "postauto-8ddc8d757ee1",

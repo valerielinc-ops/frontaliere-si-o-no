@@ -1,6 +1,6 @@
 {
   "crawlerKey": "yellowshark",
-  "assembledAt": "2026-12-08T22:23:37.248Z",
+  "assembledAt": "2026-12-13T20:37:23.564Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -1051,7 +1051,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:22:58.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-eb994bf8092e",
@@ -1138,7 +1139,8 @@
       "streetAddress": "Rothenburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:22:58.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a82d359a6c43",
@@ -1225,7 +1227,8 @@
       "streetAddress": "Oensingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:22:58.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c36233bb9c8b",
@@ -1899,7 +1902,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:22:58.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-69ce3cc43261",
@@ -3348,7 +3352,8 @@
       "streetAddress": "Sempach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-08T22:22:58.358Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e0ab55207213",
@@ -4866,7 +4871,8 @@
       "streetAddress": "Zollikofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:22:58.350Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4efc993f1f41",
@@ -5874,7 +5880,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:22:58.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-bd93382e4bec",
@@ -6360,7 +6367,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:22:58.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-633c39f05819",
@@ -6697,7 +6705,8 @@
       "streetAddress": "Wohlen AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:22:58.342Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4b6dc1729dfc",
@@ -6861,7 +6870,8 @@
       "streetAddress": "Hochdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:22:58.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-7a47d7ecc1de",
@@ -7116,7 +7126,8 @@
       "streetAddress": "Uzwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:22:58.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-69f5ea959490",
@@ -7448,7 +7459,8 @@
       "streetAddress": "Niederbipp",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:22:58.336Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-7a41e89570b6",
@@ -7531,7 +7543,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:22:58.336Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5fd19aeb7bfe",
@@ -7874,7 +7887,8 @@
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:22:58.335Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-eee055aa07cb",
@@ -8203,7 +8217,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:22:58.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4cdfa45a982c",
@@ -9026,7 +9041,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:22:58.329Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-00f87286d6b7",
@@ -9352,7 +9368,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:22:58.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-f7ae400b0535",
@@ -9755,7 +9772,8 @@
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:22:58.326Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-f9ebde9fe681",
@@ -10001,7 +10019,8 @@
       "streetAddress": "Gossau SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:22:58.323Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b86a0c877bc2",
@@ -10094,7 +10113,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:22:58.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4784339d2763",
@@ -10260,7 +10280,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:22:58.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a1ac7c5caa13",
@@ -10669,7 +10690,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:22:58.319Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-712bab0174ed",
@@ -10995,7 +11017,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:22:58.318Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-f3e3ad2bbc3e",
@@ -11574,7 +11597,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:22:58.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9c68d7b0a053",
@@ -12667,7 +12691,8 @@
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:22:58.310Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-16c50cd383b4",
@@ -13158,7 +13183,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:22:58.306Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9c393473746e",
@@ -13487,7 +13513,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:22:58.306Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5a01f2e308fb",
@@ -13730,7 +13757,8 @@
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:22:58.302Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-79f5a38e0de7",
@@ -13973,7 +14001,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:22:58.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2028340b4879",
@@ -14227,7 +14256,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:22:58.302Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-60f5817128b1",
@@ -14390,7 +14420,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:22:58.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1d6c1091607d",
@@ -14734,7 +14765,8 @@
       "streetAddress": "Teufen AR",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:22:58.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-d93d3a768bde",
@@ -14817,7 +14849,8 @@
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:22:58.297Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1eb3850cbb07",
@@ -15482,7 +15515,8 @@
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:22:58.295Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6115555a003d",
@@ -15648,7 +15682,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:22:58.293Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-93c1da75c6f6",
@@ -15728,7 +15763,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:22:58.294Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-d7e32ee1ebbe",
@@ -16151,7 +16187,8 @@
       "validThrough": "2027-01-21T22:01:15.044Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:22:58.417Z"
+      "crawlerMissAt": "2026-12-08T22:22:58.417Z",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3c9468ac0cea",
@@ -17055,7 +17092,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:22:58.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6c9aa5c3daae",
@@ -17221,7 +17259,8 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:22:58.286Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-09f5f786ed29",
@@ -17304,7 +17343,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:22:58.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-414eb74d952a",
@@ -18060,7 +18100,8 @@
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:22:58.282Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e74d4b27491d",
@@ -18807,7 +18848,8 @@
       "streetAddress": "Villmergen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:22:58.277Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c6e21f677dfc",
@@ -19720,7 +19762,8 @@
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:22:58.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-ff2b7e98eac5",
@@ -21100,7 +21143,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:22:58.263Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1fb181b67139",
@@ -21781,7 +21825,8 @@
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:22:58.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a3081092d74b",
@@ -21864,7 +21909,8 @@
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:22:58.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5634e73c65ef",
@@ -22113,7 +22159,8 @@
       "streetAddress": "Zollikofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:22:58.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-f1397d476224",
@@ -22274,7 +22321,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:22:58.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-ed4eaef0c63a",
@@ -23455,7 +23503,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:22:58.252Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-dd25e500a998",
@@ -23704,7 +23753,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:22:58.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-89c05673601d",
@@ -23787,7 +23837,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:22:58.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a54392f7f30e",
@@ -24118,7 +24169,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:22:58.250Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9a6a1dac8eec",
@@ -24285,7 +24337,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:22:58.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-24a9e963a51f",
@@ -24372,7 +24425,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:22:58.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9cc473c752f4",
@@ -24979,7 +25033,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:22:58.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-db3737fa3c82",
@@ -25777,7 +25832,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:22:58.241Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-82e1e598abbf",
@@ -26444,7 +26500,8 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:22:58.238Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c92b9eaf24f7",
@@ -27031,7 +27088,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:22:58.235Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e90962860fe3",
@@ -27114,7 +27172,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:22:58.236Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2092cc64641d",
@@ -27940,7 +27999,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:22:58.230Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c4b554721271",
@@ -28193,7 +28253,8 @@
       "streetAddress": "Muri AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:22:58.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-d8c294c878a5",
@@ -28936,7 +28997,8 @@
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:22:58.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e08a009db4ea",
@@ -29419,7 +29481,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:22:58.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3e5bb2ba4369",
@@ -29587,7 +29650,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:22:58.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-88d9a118aaa5",
@@ -29757,7 +29821,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:22:58.220Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9311839ca3f1",
@@ -29921,7 +29986,8 @@
       "validThrough": "2027-02-06T22:01:14.984Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:22:58.417Z"
+      "crawlerMissAt": "2026-12-08T22:22:58.417Z",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-657a18557c6b",
@@ -30167,7 +30233,8 @@
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:22:58.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-74d328fa3977",
@@ -30428,7 +30495,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:22:58.217Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8370df6e8886",
@@ -30511,7 +30579,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:22:58.216Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6d7815f20929",
@@ -31860,7 +31929,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:22:58.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-133e8677021d",
@@ -32204,7 +32274,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:22:58.208Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-bc35bba5baa7",
@@ -32380,7 +32451,8 @@
       "streetAddress": "Wetzikon ZH",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:22:58.208Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2291bc2ff57c",
@@ -32471,7 +32543,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.206Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3151575e18a3",
@@ -33279,7 +33352,8 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-55bb6e622a17",
@@ -33445,7 +33519,8 @@
       "streetAddress": "Oensingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.203Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-676433c49eb7",
@@ -34036,7 +34111,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.199Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3c50c9099b0c",
@@ -34116,7 +34192,8 @@
       "streetAddress": "Wohlen AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-15402817736e",
@@ -34302,7 +34379,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-bea688c144f0",
@@ -34397,7 +34475,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a3350d243f6a",
@@ -34674,7 +34753,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6d3709ffa9b0",
@@ -34931,7 +35011,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:22:58.197Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9be128eb6e04",
@@ -35266,7 +35347,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.194Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c3d0452cf4dc",
@@ -35538,7 +35620,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.193Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-690e0903e1b6",
@@ -35728,7 +35811,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.193Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-531ff1b8283c",
@@ -36071,7 +36155,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-673199bf4dcd",
@@ -36587,7 +36672,8 @@
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-aa753c16be74",
@@ -36910,7 +36996,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:22:58.186Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5b9aee8b9c3e",
@@ -37322,7 +37409,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.186Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9027caeb172d",
@@ -38178,7 +38266,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a61bd4dc64a0",
@@ -38290,7 +38379,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:22:58.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-ad9b0489e24b",
@@ -38696,7 +38786,8 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.180Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-17fd86b26391",
@@ -38779,7 +38870,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-73ba3c5273a3",
@@ -39033,7 +39125,8 @@
       "streetAddress": "Oberrieden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-954da1461ce5",
@@ -39459,7 +39552,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.176Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-62b5eec22106",
@@ -39882,7 +39976,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:58.175Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1f97a2846ef4",
@@ -40220,7 +40315,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b888b8dcf3b7",
@@ -40638,7 +40734,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8ada6d8e5498",
@@ -41350,7 +41447,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e58e456b9ab6",
@@ -41513,7 +41611,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-ad1b5978f7d8",
@@ -41678,7 +41777,8 @@
       "streetAddress": "Uetikon am See",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-07696ca04b45",
@@ -42116,7 +42216,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:58.163Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-7412ff8ef041",
@@ -42532,7 +42633,8 @@
       "streetAddress": "Münchwilen TG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.161Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3b626a0ef40c",
@@ -42867,7 +42969,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.159Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8a79a81ee87c",
@@ -42946,7 +43049,8 @@
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.159Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1aba93259a42",
@@ -43120,7 +43224,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.157Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e71383a3df2c",
@@ -43537,7 +43642,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.157Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c4e0f8b15255",
@@ -44152,7 +44258,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T22:22:58.152Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4dddf3c805a9",
@@ -44679,7 +44786,8 @@
       "streetAddress": "Bolligen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T22:22:58.148Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-10c1687af1b6",
@@ -44748,7 +44856,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T22:22:58.148Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-691865bd5216",
@@ -44835,7 +44944,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T22:22:58.149Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-97fd01bb2d01",
@@ -45093,7 +45203,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:22:58.145Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-e649ba17efc3",
@@ -46047,7 +46158,8 @@
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:22:58.141Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-68fd45f98d31",
@@ -46880,7 +46992,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:22:58.138Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b586fb735379",
@@ -46966,7 +47079,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.135Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1bbe92253f3f",
@@ -47392,7 +47506,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.135Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-34a30ba901b5",
@@ -47739,7 +47854,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2206c2f2730b",
@@ -47819,7 +47935,8 @@
       "streetAddress": "Aadorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.131Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b1222193ba73",
@@ -48015,7 +48132,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.132Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-803c59022953",
@@ -48350,7 +48468,8 @@
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:22:58.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1809e5521c26",
@@ -48866,7 +48985,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:22:58.122Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a1be0e589ed2",
@@ -49700,7 +49820,8 @@
       "streetAddress": "Oberwil BL",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:22:58.117Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-bb55689cb56a",
@@ -50469,7 +50590,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:22:58.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-ee7c522e4030",
@@ -50723,7 +50845,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:22:58.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9a420b8137a7",
@@ -50800,7 +50923,8 @@
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:22:58.107Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-7cde463cd2d9",
@@ -51040,7 +51164,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:22:58.106Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b71f8e8d9655",
@@ -51141,7 +51266,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:22:58.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8c09b96dceb2",
@@ -51224,7 +51350,8 @@
       "streetAddress": "Neftenbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:22:58.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-c14a3bab1596",
@@ -51398,7 +51525,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:22:58.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-389ca7f84150",
@@ -52237,7 +52365,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:22:58.100Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4c7b57822115",
@@ -52320,7 +52449,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:22:58.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9cf5bed7d93d",
@@ -52660,7 +52790,8 @@
       "streetAddress": "Kirchberg BE",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:22:58.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-0c78374e8c6b",
@@ -53271,7 +53402,8 @@
       "streetAddress": "Muri AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:22:58.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-db6fc28652b9",
@@ -53778,7 +53910,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:22:58.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-41925bc949b2",
@@ -53871,7 +54004,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:22:58.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-54ff4990ae97",
@@ -54490,7 +54624,7 @@
       "slugByLocale": {
         "it": "senior-it-system-ingegnere-security-infrastructure-m-w-80-100-yellowshark-ag-zurich-37f1480700",
         "en": "senior-it-system-engineer-security-infrastructure-m-f-80-100-yellowshark-ag-zurich",
-        "de": "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh",
+        "de": "senior-it-system-engineer-security-infrastructure-m-w-80-100-yellowshark-ag-zurich",
         "fr": "senior-it-system-ingenieur-security-infrastructure-m-w-80-100-yellowshark-ag-zurich"
       },
       "company": "yellowshark AG",
@@ -54547,6 +54681,9 @@
           "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh"
         ],
         "fr": [
+          "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh"
+        ],
+        "de": [
           "senior-it-system-engineer-8211-security-038-infrastructure-m-w-80-100-zurich-zh"
         ]
       },
@@ -54812,7 +54949,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T22:22:58.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-f6d845e4d114",
@@ -54899,7 +55037,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T22:22:58.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-47392ad319e3",
@@ -54984,7 +55123,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T22:22:58.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-de65687e2d30",
@@ -55067,7 +55207,8 @@
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-130441c919bc",
@@ -55239,7 +55380,8 @@
       "streetAddress": "Unterägeri",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T22:22:58.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4bd47d61adf6",
@@ -55488,7 +55630,8 @@
       "streetAddress": "Sulgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-32aea3336215",
@@ -55894,7 +56037,8 @@
       "streetAddress": "Wetzikon ZH",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-0daa169d873f",
@@ -56141,7 +56285,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.074Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8592d8203741",
@@ -56403,7 +56548,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2d5533a240cf",
@@ -56486,7 +56632,8 @@
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:58.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2153451b0ab1",
@@ -56824,7 +56971,8 @@
       "streetAddress": "Bahnhofstrasse 13",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-22T22:22:58.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-fc8727a4c58e",
@@ -57236,7 +57384,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:22:58.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-86ce7661e707",
@@ -57402,7 +57551,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:22:58.068Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-0a3bb8eba535",
@@ -57729,7 +57879,8 @@
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:22:58.066Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-33180b3c615a",
@@ -58477,7 +58628,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2a0390f3e87e",
@@ -58560,7 +58712,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.062Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2ac7af46e6e5",
@@ -58643,7 +58796,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.062Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2688d3d6f562",
@@ -59060,7 +59214,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.058Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-64f3e7aa4707",
@@ -59145,7 +59300,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.059Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6ae0631885c4",
@@ -59305,7 +59461,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4e97fc3f85a1",
@@ -59617,7 +59774,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a9d773aeb20c",
@@ -59953,7 +60111,8 @@
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:22:58.053Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3f8ee4cc5aa3",
@@ -60267,7 +60426,8 @@
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:22:58.052Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-903fd47613f2",
@@ -60510,7 +60670,8 @@
       "streetAddress": "Amriswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:22:58.051Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-51f9b21b434c",
@@ -60593,7 +60754,8 @@
       "streetAddress": "Fällanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:22:58.051Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a2065d3337e7",
@@ -61010,7 +61172,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:22:58.049Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-23da6829e568",
@@ -61593,7 +61756,8 @@
       "streetAddress": "Egerkingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:22:58.045Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a030249c374b",
@@ -61758,7 +61922,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:22:58.045Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-08c2d16d0e55",
@@ -63151,7 +63316,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:22:58.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-82f6c07899ad",
@@ -63234,7 +63400,8 @@
       "streetAddress": "Eschenbach SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-27T22:22:58.033Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5ca447363fba",
@@ -63480,7 +63647,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:22:58.034Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-fa7e75b6a9ea",
@@ -63646,7 +63814,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-27T22:22:58.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8673d3a5b022",
@@ -63729,7 +63898,8 @@
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-27T22:22:58.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-92b51877a4ab",
@@ -64055,7 +64225,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:22:58.029Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9277557f6951",
@@ -64313,7 +64484,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:22:58.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5961254a7d8c",
@@ -64639,7 +64811,8 @@
       "streetAddress": "Steinhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:22:58.025Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-2e9b00237ac6",
@@ -65294,7 +65467,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:22:58.018Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-021aa2a4efec",
@@ -65620,7 +65794,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:22:58.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-754a9ab08795",
@@ -66415,7 +66590,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:22:58.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-fd2c75d7e4a4",
@@ -67082,7 +67258,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:22:58.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-5d1389925546",
@@ -67162,7 +67339,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:22:58.007Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-0bb8d7744dfd",
@@ -67328,7 +67506,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:22:58.005Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-498d86a9433c",
@@ -67904,7 +68083,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:58.000Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-899a0ef4cef6",
@@ -68070,7 +68250,8 @@
       "streetAddress": "Horw",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:22:58.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-1bb5e0ec2097",
@@ -68236,7 +68417,8 @@
       "streetAddress": "Brütten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:58.000Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-927c5b0b559a",
@@ -68319,7 +68501,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:57.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-3e4c822a6371",
@@ -68913,7 +69096,8 @@
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:57.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-32df692d5765",
@@ -69144,7 +69328,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:57.995Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-0a3118926479",
@@ -69224,7 +69409,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:22:57.993Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b24f2bb10907",
@@ -70063,7 +70249,8 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:22:57.989Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-36f65add4dfc",
@@ -70724,7 +70911,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:22:57.984Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b302b55b7122",
@@ -71447,7 +71635,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:22:57.980Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-b0c0724ef28c",
@@ -71625,7 +71814,8 @@
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:22:57.978Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-6463e1c57665",
@@ -72449,7 +72639,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-06T22:22:57.971Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-9296ed2ba461",
@@ -73181,7 +73372,8 @@
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:22:57.966Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-a4994129d127",
@@ -73264,7 +73456,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:22:57.965Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-8c2d0d97ae23",
@@ -73680,7 +73873,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T22:22:57.961Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-65b6bad9e96d",
@@ -74183,12 +74377,12 @@
     },
     {
       "id": "yellowshark-84ae18ec3b58",
-      "slug": "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch",
+      "slug": "responsabile-del-team-di-ingegneria-dei-sistemi-it-80-100-m-f-d-yellowshark-ag-wallisellen",
       "slugByLocale": {
         "de": "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch",
-        "it": "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch",
-        "en": "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch",
-        "fr": "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch"
+        "it": "responsabile-del-team-di-ingegneria-dei-sistemi-it-80-100-m-f-d-yellowshark-ag-wallisellen",
+        "en": "it-systems-engineering-team-leader-80-100-m-f-d-yellowshark-ag-wallisellen",
+        "fr": "chef-fe-d-equipe-en-ingenierie-des-systemes-informatiques-80-100-h-f-d-yellowshark-ag-wallisellen"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74250,7 +74444,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.958Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.958Z"
+      "firstSeenAt": "2026-12-08T22:22:57.958Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch"
+        ],
+        "en": [
+          "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "teamleiter-in-it-system-engineering-80-100-w-m-d-wallisellen-zh-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-bf815a21ee06",
@@ -74258,8 +74466,8 @@
       "slugByLocale": {
         "de": "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch",
         "it": "servicetechniker-anlagen-sicherheitstechnik-80-100-m-w-d-yellowshark-ag-zurich",
-        "en": "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch",
-        "fr": "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch"
+        "en": "service-technician-plant-safety-technology-80-100-m-f-yellowshark-ag-zurich",
+        "fr": "technicien-de-service-technologie-des-installations-et-de-la-securite-80-100-h-f-yellowshark-ag-zurich"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74307,6 +74515,12 @@
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "servicetechniker-anlagen-038-sicherheitstechnik-80-100-m-w-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -74333,12 +74547,12 @@
     },
     {
       "id": "yellowshark-e19cf319e205",
-      "slug": "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch",
+      "slug": "system-ingegnere-industrie-m-w-100-yellowshark-ag-spreitenbach",
       "slugByLocale": {
         "de": "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch",
-        "it": "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch",
-        "en": "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch",
-        "fr": "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch"
+        "it": "system-ingegnere-industrie-m-w-100-yellowshark-ag-spreitenbach",
+        "en": "system-engineer-industry-m-f-100-yellowshark-ag-spreitenbach",
+        "fr": "system-ingenieur-industrie-m-w-100-yellowshark-ag-spreitenbach"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74400,16 +74614,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.957Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.957Z"
+      "firstSeenAt": "2026-12-08T22:22:57.957Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch"
+        ],
+        "en": [
+          "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "system-engineer-industrie-m-w-100-spreitenbach-ag-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-305f34f8de07",
-      "slug": "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch",
+      "slug": "installatore-sanitario-efz-m-f-yellowshark-ag-luzern",
       "slugByLocale": {
         "de": "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch",
-        "it": "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch",
-        "en": "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch",
-        "fr": "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch"
+        "it": "installatore-sanitario-efz-m-f-yellowshark-ag-luzern",
+        "en": "sanitary-installer-efz-m-f-yellowshark-ag-luzern",
+        "fr": "installateur-sanitaire-efz-h-f-yellowshark-ag-luzern"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74471,16 +74699,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.955Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.955Z"
+      "firstSeenAt": "2026-12-08T22:22:57.955Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch"
+        ],
+        "en": [
+          "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sanitarinstallateur-efz-m-w-luzern-lu-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-53c0156ad91a",
-      "slug": "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch",
+      "slug": "agente-di-esportazione-m-f-80-100-yellowshark-ag-solothurn",
       "slugByLocale": {
         "de": "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch",
-        "it": "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch",
-        "en": "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch",
-        "fr": "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch"
+        "it": "agente-di-esportazione-m-f-80-100-yellowshark-ag-solothurn",
+        "en": "export-agent-m-f-80-100-yellowshark-ag-solothurn",
+        "fr": "agent-d-exportation-h-f-80-100-yellowshark-ag-solothurn"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74542,16 +74785,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.953Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.690Z"
+      "firstSeenAt": "2026-09-28T21:58:25.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-export-m-w-80-100-solothurn-so-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-29b8752c3b8e",
-      "slug": "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch",
+      "slug": "meccanica-idraulica-80-100-m-f-yellowshark-ag-tuggen",
       "slugByLocale": {
         "de": "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch",
-        "it": "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch",
-        "en": "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch",
-        "fr": "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch"
+        "it": "meccanica-idraulica-80-100-m-f-yellowshark-ag-tuggen",
+        "en": "hydraulic-mechanics-80-100-m-f-yellowshark-ag-tuggen",
+        "fr": "mecanique-hydraulique-80-100-h-f-yellowshark-ag-tuggen"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74613,7 +74870,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.952Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.952Z"
+      "firstSeenAt": "2026-12-08T22:22:57.952Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch"
+        ],
+        "en": [
+          "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch"
+        ],
+        "fr": [
+          "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "mechaniker-hydraulik-80-100-m-w-tuggen-sz-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-7776a6cb562c",
@@ -74696,12 +74968,12 @@
     },
     {
       "id": "yellowshark-b16142580f6c",
-      "slug": "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch",
+      "slug": "contabilita-finanziaria-60-100-m-f-yellowshark-ag-zuchwil",
       "slugByLocale": {
         "de": "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch",
-        "it": "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch",
-        "en": "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch",
-        "fr": "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch"
+        "it": "contabilita-finanziaria-60-100-m-f-yellowshark-ag-zuchwil",
+        "en": "financial-accountants-60-100-m-f-yellowshark-ag-zuchwil",
+        "fr": "comptables-financiers-60-100-h-f-yellowshark-ag-zuchwil"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74763,7 +75035,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.950Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.950Z"
+      "firstSeenAt": "2026-12-08T22:22:57.950Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch"
+        ],
+        "en": [
+          "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch"
+        ],
+        "fr": [
+          "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "finanzbuchhalter-60-8211-100-m-w-zuchwil-so-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-b1871a5781cf",
@@ -74846,12 +75133,12 @@
     },
     {
       "id": "yellowshark-6ae5afe9e4f2",
-      "slug": "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch",
+      "slug": "cnc-specialista-tornitura-80-100-m-f-yellowshark-ag-zollikerberg",
       "slugByLocale": {
         "de": "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch",
-        "it": "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch",
-        "en": "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch",
-        "fr": "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch"
+        "it": "cnc-specialista-tornitura-80-100-m-f-yellowshark-ag-zollikerberg",
+        "en": "cnc-specialist-turning-80-100-m-f-yellowshark-ag-zollikerberg",
+        "fr": "specialiste-cnc-tournant-80-100-h-f-yellowshark-ag-zollikerberg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -74913,14 +75200,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.947Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T22:22:57.947Z"
+      "firstSeenAt": "2026-12-08T22:22:57.947Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch"
+        ],
+        "en": [
+          "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "cnc-spezialist-drehen-80-100-m-w-zollikerberg-zh-yellowshark-ch"
+      ]
     },
     {
       "id": "yellowshark-36676a19cf17",
-      "slug": "bauspengler-m-w-zug-zg-yellowshark-ch",
+      "slug": "costruttore-m-f-yellowshark-ag-zug",
       "slugByLocale": {
         "de": "bauspengler-m-w-zug-zg-yellowshark-ch",
-        "it": "bauspengler-m-w-zug-zg-yellowshark-ch",
+        "it": "costruttore-m-f-yellowshark-ag-zug",
         "en": "bauspengler-m-w-zug-zg-yellowshark-ch",
         "fr": "bauspengler-m-w-zug-zg-yellowshark-ch"
       },
@@ -74984,7 +75285,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T22:22:57.944Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.440Z"
+      "firstSeenAt": "2026-09-28T21:58:25.440Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "manufacturer-m-f-yellowshark-ag-zug"
+        ],
+        "fr": [
+          "fabricant-h-f-yellowshark-ag-zug"
+        ],
+        "it": [
+          "bauspengler-m-w-zug-zg-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "manufacturer-m-f-yellowshark-ag-zug",
+        "fabricant-h-f-yellowshark-ag-zug",
+        "bauspengler-m-w-zug-zg-yellowshark-ch"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "gesundheitszentrum-fricktal",
-  "assembledAt": "2026-12-08T21:22:55.695Z",
+  "assembledAt": "2026-12-13T20:04:18.170Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -89,7 +89,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:22:21.026Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-98aa78e29ddc",
@@ -932,7 +933,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:22:04.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-5d0e956abb9c",
@@ -1020,7 +1022,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:22:04.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-89dffe058d8a",
@@ -1663,7 +1666,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:21:52.038Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-bd6e1bb01e53",
@@ -2215,7 +2219,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T21:21:40.040Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-c7ecafcb5fc7",
@@ -2309,7 +2314,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-11T21:21:38.038Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-66a47837618c",
@@ -2686,7 +2692,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-20T21:21:29.704Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-faf89d617985",
@@ -3337,7 +3344,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T21:21:17.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-224207584e40",
@@ -3526,7 +3534,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:21:13.051Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-7389cb34bec7",
@@ -3626,7 +3635,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-20T21:21:11.038Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-f1456bc8f28d",
@@ -3721,7 +3731,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:21:09.639Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-3ba6fb216764",
@@ -4101,7 +4112,8 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:21:06.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-2bce12dbf4d6",
@@ -4383,16 +4395,17 @@
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:21:03.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitszentrum-fricktal-82dc353173de",
-      "slug": "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "addetto-a-ai-trasporti-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "addetto-a-ai-trasporti-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "transport-assistant-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "aide-au-transport-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4465,7 +4478,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:21:02.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:21:02.687Z"
+      "firstSeenAt": "2026-12-08T21:21:02.687Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "transporthelfer-in-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-a2890d585be0",
@@ -4564,12 +4592,12 @@
     },
     {
       "id": "gesundheitszentrum-fricktal-e1eff2da5b92",
-      "slug": "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "specialista-hr-nell-amministrazione-del-personale-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "specialista-hr-nell-amministrazione-del-personale-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "hr-specialist-personnel-administration-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "specialiste-rh-en-administration-du-personnel-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4642,7 +4670,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:21:00.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:21:00.804Z"
+      "firstSeenAt": "2026-12-08T21:21:00.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "hr-fachspezialist-in-personaladministration-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-c6573a08e7a5",
@@ -4651,7 +4693,7 @@
         "de": "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden",
         "it": "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden",
         "en": "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden"
+        "fr": "specialiste-paie-abacus-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4724,16 +4766,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:20:59.968Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:59.968Z"
+      "firstSeenAt": "2026-12-08T21:20:59.968Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "payroll-spezialist-in-abacus-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-82ce8fc689f1",
-      "slug": "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden",
+      "slug": "assistente-al-front-desk-hr-gesundheitszentrum-fricktal-rheinfelden",
       "slugByLocale": {
         "de": "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden",
-        "it": "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden",
-        "en": "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden",
-        "fr": "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden"
+        "it": "assistente-al-front-desk-hr-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "assistance-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "assistant-e-du-front-desk-rh-gesundheitszentrum-fricktal-rheinfelden"
       },
       "company": "Gesundheitszentrum Fricktal",
       "companyKey": "gesundheitszentrum-fricktal",
@@ -4806,7 +4856,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:20:59.118Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:59.118Z"
+      "firstSeenAt": "2026-12-08T21:20:59.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "assistenz-hr-frontdesk-gesundheitszentrum-fricktal-rheinfelden"
+      ]
     },
     {
       "id": "gesundheitszentrum-fricktal-8e2ea4a8daf1",
@@ -4927,7 +4991,8 @@
       "validThrough": "2027-01-06T21:25:39.467Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:22:21.033Z"
+      "crawlerMissAt": "2026-12-08T21:22:21.033Z",
+      "needsRetranslation": true
     }
   ]
 }

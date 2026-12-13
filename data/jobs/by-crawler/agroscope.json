@@ -1,6 +1,6 @@
 {
   "crawlerKey": "agroscope",
-  "assembledAt": "2026-12-08T21:20:01.739Z",
+  "assembledAt": "2026-12-13T19:49:34.639Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -180,7 +180,8 @@
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:54:57.041Z"
+      "firstSeenAt": "2026-12-02T14:54:57.041Z",
+      "needsRetranslation": true
     },
     {
       "title": "3 Hoch-/Fachhochschulpraktika Extension Obstbau",
@@ -304,7 +305,7 @@
       "slugByLocale": {
         "it": "tirocinante-universitario-a-per-il-progetto-sullo-scarabeo-giapponese-agroscope-wadenswil",
         "en": "university-intern-japanese-beetle-project-agroscope-wadenswil",
-        "de": "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo",
+        "de": "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",
         "fr": "stagiaire-universitaire-pour-le-projet-du-scarabee-japonais-agroscope-wadenswil"
       },
       "city": "Wädenswil",
@@ -319,7 +320,7 @@
           "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo"
         ],
         "de": [
-          "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil"
+          "hochschulpraktikant-in-projekt-japankafer-agroscope-cadenazzo"
         ],
         "fr": [
           "hochschulpraktikant-in-projekt-japankafer-agroscope-wadenswil",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "idorsia",
-  "assembledAt": "2026-12-08T21:23:07.372Z",
+  "assembledAt": "2026-12-13T20:08:26.981Z",
   "runId": "48162915573",
   "jobs": [
     {
@@ -156,7 +156,8 @@
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:22:59.793Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "idorsia-2854f468cd8f",
@@ -478,16 +479,17 @@
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:57.811Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "idorsia-ae2e9ec1b0ea",
-      "slug": "payroll-specialist-idorsia-allschwil",
+      "slug": "payroll-specialista-idorsia-pharmaceuticals-allschwil",
       "slugByLocale": {
         "en": "payroll-specialist-idorsia-allschwil",
-        "it": "payroll-specialist-idorsia-allschwil",
-        "de": "payroll-specialist-idorsia-allschwil",
-        "fr": "payroll-specialist-idorsia-allschwil"
+        "it": "payroll-specialista-idorsia-pharmaceuticals-allschwil",
+        "de": "payroll-spezialist-idorsia-pharmaceuticals-allschwil",
+        "fr": "payroll-specialiste-idorsia-pharmaceuticals-allschwil"
       },
       "company": "Idorsia Pharmaceuticals",
       "companyKey": "idorsia",
@@ -560,7 +562,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:22:57.281Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:22:57.281Z"
+      "firstSeenAt": "2026-12-08T21:22:57.281Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "payroll-specialist-idorsia-allschwil"
+        ],
+        "de": [
+          "payroll-specialist-idorsia-allschwil"
+        ],
+        "fr": [
+          "payroll-specialist-idorsia-allschwil"
+        ]
+      },
+      "previousSlugs": [
+        "payroll-specialist-idorsia-allschwil"
+      ]
     }
   ]
 }

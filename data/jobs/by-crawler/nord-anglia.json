@@ -1,6 +1,6 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-08T21:25:11.066Z",
+  "assembledAt": "2026-12-13T20:18:05.726Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -79,7 +79,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:29.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-f941b7ebe925",
@@ -335,7 +336,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:24:29.140Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-d72a0f43e761",
@@ -500,7 +502,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:24:29.119Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-7f13815d476b",
@@ -578,7 +581,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:29.113Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-586f36aeb733",
@@ -769,7 +773,7 @@
       "slug": "casa-tutor-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "casa-tutor-nord-anglia-education-switzerland-geneve",
-        "en": "house-tutor-nord-anglia-geneva",
+        "en": "house-tutor-nord-anglia-education-switzerland-geneve",
         "de": "haus-tutor-nord-anglia-education-switzerland-geneve",
         "fr": "tuteur-de-maison-nord-anglia-education-switzerland-geneve"
       },
@@ -817,15 +821,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "house-tutor-nord-anglia-geneva",
-        "house-tutor-nord-anglia-education-switzerland-geneve"
+        "house-tutor-nord-anglia-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
           "house-tutor-nord-anglia-geneva"
         ],
         "en": [
-          "house-tutor-nord-anglia-education-switzerland-geneve"
+          "house-tutor-nord-anglia-geneva"
         ],
         "de": [
           "house-tutor-nord-anglia-geneva"
@@ -1012,7 +1015,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:29.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nord-anglia-6742d7a9a7da",
@@ -1099,7 +1103,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:29.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

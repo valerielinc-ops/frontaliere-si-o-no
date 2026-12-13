@@ -1,14 +1,14 @@
 {
   "crawlerKey": "okjob",
-  "assembledAt": "2026-12-08T21:36:47.996Z",
+  "assembledAt": "2026-12-13T20:18:31.782Z",
   "runId": "48164153697",
   "jobs": [
     {
       "id": "okjob-ea08ea34ad98",
-      "slug": "gestionnaire-de-stock-et-ordonnancement-m-w-d-ok-job-sa-succursale-di-mendrisio-yverdon",
+      "slug": "gestione-stock-e-scheduling-m-f-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-ea08ea34",
       "slugByLocale": {
         "fr": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
-        "it": "gestionnaire-de-stock-et-ordonnancement-m-w-d-ok-job-sa-succursale-di-mendrisio-yverdon",
+        "it": "gestione-stock-e-scheduling-m-f-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-ea08ea34",
         "en": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
         "de": "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
       },
@@ -58,11 +58,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
+          "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
+          "gestionnaire-de-stock-et-ordonnancement-m-w-d-ok-job-sa-succursale-di-mendrisio-yverdon"
         ]
       },
       "previousSlugs": [
-        "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34"
+        "gestionnaire-de-stock-et-ordonnancement-h-f-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-ea08ea34",
+        "gestionnaire-de-stock-et-ordonnancement-m-w-d-ok-job-sa-succursale-di-mendrisio-yverdon"
       ],
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -81,7 +83,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.458Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:36:04.458Z"
+      "firstSeenAt": "2026-12-08T21:36:04.458Z",
+      "needsRetranslation": true
     },
     {
       "id": "okjob-d43faee9b2e4",
@@ -165,7 +168,8 @@
       "streetAddress": "Yverdon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.457Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "okjob-c363194db57f",
@@ -333,7 +337,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "okjob-8b16edb7c7bc",
@@ -843,12 +848,12 @@
     },
     {
       "id": "okjob-640b4fb2b563",
-      "slug": "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2",
+      "slug": "costruzionista-tetto-piatto-m-f-d-ok-job-sa-succursale-di-mendrisio-basel-640b4fb2",
       "slugByLocale": {
         "de": "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2",
-        "it": "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2",
-        "en": "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2",
-        "fr": "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2"
+        "it": "costruzionista-tetto-piatto-m-f-d-ok-job-sa-succursale-di-mendrisio-basel-640b4fb2",
+        "en": "construction-manager-flat-roof-m-f-d-ok-job-sa-succursale-di-mendrisio-basel-640b4fb2",
+        "fr": "gestionnaire-de-construction-toit-plat-h-f-d-ok-job-sa-succursale-di-mendrisio-basel-640b4fb2"
       },
       "slugDisambiguator": "640b4fb2",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -911,7 +916,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.446Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:46:39.845Z"
+      "firstSeenAt": "2026-12-07T21:46:39.845Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2"
+        ],
+        "en": [
+          "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2"
+        ],
+        "fr": [
+          "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2"
+        ]
+      },
+      "previousSlugs": [
+        "baufuhrer-flachdach-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-640b4fb2"
+      ]
     },
     {
       "id": "okjob-1868f11e14f1",
@@ -992,7 +1011,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.444Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "okjob-88a731c26a98",
@@ -1475,12 +1495,12 @@
     },
     {
       "id": "okjob-80d335040ca9",
-      "slug": "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504",
+      "slug": "riscaldatore-cfc-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-80d33504",
       "slugByLocale": {
         "fr": "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504",
-        "it": "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504",
-        "en": "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504",
-        "de": "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504"
+        "it": "riscaldatore-cfc-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-80d33504",
+        "en": "cfc-heater-m-f-ok-job-sa-succursale-di-mendrisio-yverdon-80d33504",
+        "de": "cfc-heizung-m-w-ok-job-sa-succursale-di-mendrisio-yverdon-80d33504"
       },
       "slugDisambiguator": "80d33504",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1543,7 +1563,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:04.392Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:36:04.392Z"
+      "firstSeenAt": "2026-12-08T21:36:04.392Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504"
+        ],
+        "en": [
+          "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504"
+        ],
+        "de": [
+          "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504"
+        ]
+      },
+      "previousSlugs": [
+        "installateur-en-chauffage-cfc-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-80d33504"
+      ]
     },
     {
       "id": "okjob-ac52291f76b7",

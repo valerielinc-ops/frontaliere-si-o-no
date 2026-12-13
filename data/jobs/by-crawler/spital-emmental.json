@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-emmental",
-  "assembledAt": "2026-12-08T21:18:13.006Z",
+  "assembledAt": "2026-12-13T20:27:59.593Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -397,7 +397,8 @@
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:58.009Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-38fe934dfc47",
@@ -494,7 +495,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:56.972Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-df45528976fb",
@@ -1050,7 +1052,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:49.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-7d4f35d7532e",
@@ -1211,7 +1214,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:48.746Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-fab90c71df96",
@@ -1390,7 +1394,8 @@
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:46.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-5bbfe980df98",
@@ -1845,7 +1850,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:42.901Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-510284770336",
@@ -2056,7 +2062,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-25T21:16:40.960Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-9ba70a5a0e89",
@@ -3041,7 +3048,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:16:34.817Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-5736f9bafc85",
@@ -3148,7 +3156,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:16:33.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-867f0e395670",
@@ -3272,7 +3281,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:16:33.033Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-8eebc5496ef6",
@@ -4015,7 +4025,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:27.709Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-c2dca1e942f6",
@@ -4116,7 +4127,8 @@
       "streetAddress": "Langnau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:16:27.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-199fd90ef034",
@@ -4421,7 +4433,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:16:24.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-9b4066c02a4e",
@@ -4630,7 +4643,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:16:23.697Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-bce897f755c1",
@@ -4731,7 +4745,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-22T21:16:22.769Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-fc009960095c",
@@ -5032,7 +5047,8 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:16:20.549Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-e2ed95c81115",
@@ -5135,16 +5151,17 @@
       "streetAddress": "Oberburgstrasse 54",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:16:19.922Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-emmental-7bbe45c3dd5f",
-      "slug": "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf",
+      "slug": "professionista-sanitario-a-con-formazione-professionale-a-spital-emmental-burgdorf",
       "slugByLocale": {
         "de": "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf",
-        "it": "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf",
-        "en": "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf",
-        "fr": "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf"
+        "it": "professionista-sanitario-a-con-formazione-professionale-a-spital-emmental-burgdorf",
+        "en": "health-professional-with-vocational-training-a-spital-emmental-burgdorf",
+        "fr": "professionnels-de-la-sante-ayant-une-formation-professionnelle-a-spital-emmental-burgdorf"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5226,16 +5243,30 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:16:19.292Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:19.292Z"
+      "firstSeenAt": "2026-12-08T21:16:19.292Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf"
+        ],
+        "en": [
+          "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf"
+        ],
+        "fr": [
+          "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-mit-berufsbildung-a-spital-emmental-burgdorf"
+      ]
     },
     {
       "id": "spital-emmental-fce9fc38a1c2",
-      "slug": "dipl-physiotherapeut-in-a-spital-emmental-langnau",
+      "slug": "fisioterapista-diplomato-a-a-spital-emmental-langnau",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-a-spital-emmental-langnau",
-        "it": "dipl-physiotherapeut-in-a-spital-emmental-langnau",
-        "en": "dipl-physiotherapeut-in-a-spital-emmental-langnau",
-        "fr": "dipl-physiotherapeut-in-a-spital-emmental-langnau"
+        "it": "fisioterapista-diplomato-a-a-spital-emmental-langnau",
+        "en": "qualified-physiotherapist-a-spital-emmental-langnau",
+        "fr": "dipl-physiotherapeute-en-a-spital-emmental-langnau"
       },
       "company": "Spital Emmental",
       "companyKey": "spital-emmental",
@@ -5303,7 +5334,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:16:18.524Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:16:18.524Z"
+      "firstSeenAt": "2026-12-08T21:16:18.524Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-physiotherapeut-in-a-spital-emmental-langnau"
+        ],
+        "en": [
+          "dipl-physiotherapeut-in-a-spital-emmental-langnau"
+        ],
+        "fr": [
+          "dipl-physiotherapeut-in-a-spital-emmental-langnau"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-physiotherapeut-in-a-spital-emmental-langnau"
+      ]
     },
     {
       "id": "spital-emmental-beaa618af03d",
@@ -5495,7 +5541,8 @@
       "validThrough": "2027-01-06T21:22:39.436Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:17:01.029Z"
+      "crawlerMissAt": "2026-12-08T21:17:01.029Z",
+      "needsRetranslation": true
     }
   ]
 }

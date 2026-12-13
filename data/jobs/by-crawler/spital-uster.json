@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-uster",
-  "assembledAt": "2026-12-08T21:27:24.287Z",
+  "assembledAt": "2026-12-13T20:28:46.088Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -189,7 +189,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:26:24.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-a3dd5c5d991a",
@@ -497,7 +498,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:26:24.392Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-efebdab76435",
@@ -602,7 +604,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:26:24.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-4b4a609f4772",
@@ -729,7 +732,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:26:24.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-eb88a45c6c6b",
@@ -838,7 +842,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:26:24.389Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-3d1b5290245c",
@@ -1134,7 +1139,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:26:24.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-7d3607c1cea3",
@@ -2376,7 +2382,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T21:26:24.370Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-278766ef6ee7",
@@ -2599,7 +2606,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T21:26:24.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-44aaf4d40019",
@@ -2719,7 +2727,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-31T21:26:24.362Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-c09335cd63d5",
@@ -3014,7 +3023,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-31T21:26:24.358Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-a23b203db292",
@@ -3845,7 +3855,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-11T21:26:24.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-d10e8cd9836b",
@@ -3943,7 +3954,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-17T21:26:24.339Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-91facb832a26",
@@ -4041,7 +4053,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-17T21:26:24.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-21521a9d64f0",
@@ -4331,7 +4344,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-28T21:26:24.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-bf4376d102d6",
@@ -4429,7 +4443,8 @@
       "streetAddress": "Brunnenstrasse 42",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:26:24.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-uster-eec1eb7763e0",
@@ -4531,12 +4546,12 @@
     },
     {
       "id": "spital-uster-584b1a8f29d7",
-      "slug": "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster",
+      "slug": "medico-specialista-in-cure-palliative-o-in-formazione-specialistica-in-cure-palliative-50-100-spital-uster-uster",
       "slugByLocale": {
         "de": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
-        "it": "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster",
-        "en": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
-        "fr": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        "it": "medico-specialista-in-cure-palliative-o-in-formazione-specialistica-in-cure-palliative-50-100-spital-uster-uster",
+        "en": "specialist-palliative-care-or-with-further-education-goal-palliative-care-50-100-spital-uster-uster",
+        "fr": "soins-palliatifs-specialises-ou-avec-objectif-de-formation-continue-soins-palliatifs-50-a-100-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -4584,11 +4599,19 @@
       "department": "Ärztliches Personal",
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
+          "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster"
+        ],
+        "en": [
+          "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        ],
+        "fr": [
           "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
+        "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

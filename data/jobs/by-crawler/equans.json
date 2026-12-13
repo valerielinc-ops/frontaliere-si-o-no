@@ -1,6 +1,6 @@
 {
   "crawlerKey": "equans",
-  "assembledAt": "2026-12-08T21:19:42.732Z",
+  "assembledAt": "2026-12-13T20:01:01.697Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -78,7 +78,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:14.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-a9581018cf5d",
@@ -1961,7 +1962,7 @@
       "slugByLocale": {
         "it": "persona-tuttofare-equans-switzerland-zug",
         "en": "all-rounder-equans-switzerland-zug",
-        "de": "allrounder-in-equans-zug",
+        "de": "allrounder-in-equans-switzerland-zug",
         "fr": "polyvalent-e-equans-switzerland-zug"
       },
       "company": "Equans Switzerland",
@@ -2008,15 +2009,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "allrounder-in-equans-zug",
-        "allrounder-in-equans-switzerland-zug"
+        "allrounder-in-equans-zug"
       ],
       "previousSlugsByLocale": {
         "it": [
           "allrounder-in-equans-zug"
         ],
         "de": [
-          "allrounder-in-equans-switzerland-zug"
+          "allrounder-in-equans-zug"
         ]
       },
       "firstSeenAt": "2026-10-01T09:13:44.427Z",
@@ -2675,7 +2675,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:18:14.106Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-df55c1acd772",
@@ -6046,7 +6047,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:18:14.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-f14ab8c8c54e",
@@ -7440,7 +7442,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -7498,7 +7500,7 @@
           "elektroinstallateur-in-equans-switzerland-olten"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-olten"
@@ -7539,7 +7541,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -7597,7 +7599,7 @@
           "elektroinstallateur-in-equans-switzerland-aarau"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-aarau"
@@ -7964,7 +7966,7 @@
       "slugByLocale": {
         "it": "custode-equans-switzerland-zurich",
         "en": "caretaker-equans-switzerland-zurich",
-        "de": "hauswart-in-equans-zurich",
+        "de": "hauswart-in-equans-switzerland-zurich",
         "fr": "menageuse-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
@@ -8011,8 +8013,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "hauswart-in-equans-zurich",
-        "hauswart-in-equans-switzerland-zurich"
+        "hauswart-in-equans-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8022,7 +8023,7 @@
           "hauswart-in-equans-zurich"
         ],
         "de": [
-          "hauswart-in-equans-switzerland-zurich"
+          "hauswart-in-equans-zurich"
         ],
         "fr": [
           "hauswart-in-equans-zurich"
@@ -8368,7 +8369,7 @@
       "slugByLocale": {
         "it": "general-project-manager-m-f-d-equans-switzerland-bern",
         "en": "general-project-manager-m-f-d-equans-switzerland-bern",
-        "de": "gesamtprojektleiter-w-m-d-equans-bern",
+        "de": "gesamtprojektleiter-w-m-d-equans-switzerland-bern",
         "fr": "directeur-general-de-projet-h-f-d-equans-switzerland-bern"
       },
       "company": "Equans Switzerland",
@@ -8427,7 +8428,7 @@
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
         ],
         "de": [
-          "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
+          "gesamtprojektleiter-w-m-d-equans-bern"
         ],
         "fr": [
           "gesamtprojektleiter-w-m-d-equans-switzerland-bern"
@@ -9615,7 +9616,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:18:13.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-28d8e6fa706a",
@@ -10463,7 +10465,7 @@
       "slugByLocale": {
         "it": "giardinieri-equans-switzerland-zuchwil",
         "en": "gardeners-equans-switzerland-zuchwil",
-        "de": "gartner-in-equans-zuchwil",
+        "de": "gartner-in-equans-switzerland-zuchwil",
         "fr": "jardiniers-equans-switzerland-zuchwil"
       },
       "company": "Equans Switzerland",
@@ -10510,15 +10512,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gartner-in-equans-zuchwil",
-        "gartner-in-equans-switzerland-zuchwil"
+        "gartner-in-equans-zuchwil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-equans-zuchwil"
         ],
         "de": [
-          "gartner-in-equans-switzerland-zuchwil"
+          "gartner-in-equans-zuchwil"
         ]
       },
       "firstSeenAt": "2026-09-11T13:33:08.855Z",
@@ -10802,7 +10803,7 @@
       "slugByLocale": {
         "it": "responsabile-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "en": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "de": "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
+        "de": "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel",
         "fr": "responsable-du-controle-de-gestion-et-du-support-aux-activites-commerciales-partenaire-financier-senior-equans"
       },
       "company": "Equans Switzerland",
@@ -10849,15 +10850,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans",
-        "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+        "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
       ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "de": [
-          "leiter-in-controlling-business-support-senior-financial-business-partner-in-equans-switzerland-basel"
+          "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
         ],
         "fr": [
           "leiter-in-controlling-amp-business-support-senior-financial-business-partner-in-equans"
@@ -11216,13 +11216,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:18:13.878Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "equans-254639194046",
       "slug": "responsabile-di-sito-equans-switzerland-basel-da3db28b75",
       "slugByLocale": {
-        "de": "objektleiter-in-equans-basel",
+        "de": "objektleiter-in-equans-switzerland-basel",
         "it": "responsabile-di-sito-equans-switzerland-basel-da3db28b75",
         "en": "propertymanager-equans-switzerland-basel",
         "fr": "responsable-de-projet-equans-switzerland-basel"
@@ -11274,6 +11275,9 @@
         "it": [
           "objektleiter-in-equans-basel",
           "responsabile-di-sito-equans-switzerland-basel"
+        ],
+        "de": [
+          "objektleiter-in-equans-basel"
         ]
       },
       "previousSlugs": [
@@ -11300,12 +11304,12 @@
     },
     {
       "id": "equans-03a1ebcc0d1e",
-      "slug": "senior-system-engineer-in-consulting-equans-zurich",
+      "slug": "ingegnere-senior-di-sistemi-consulenza-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "senior-system-engineer-in-consulting-equans-zurich",
-        "it": "senior-system-engineer-in-consulting-equans-zurich",
+        "it": "ingegnere-senior-di-sistemi-consulenza-equans-switzerland-zurich",
         "en": "senior-system-engineer-in-consulting-equans-zurich",
-        "fr": "senior-system-engineer-in-consulting-equans-zurich"
+        "fr": "ingenieur-e-systeme-senior-conseil-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -11367,14 +11371,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:13.859Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T10:42:14.758Z"
+      "firstSeenAt": "2026-07-04T10:42:14.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-in-consulting-equans-zurich"
+        ],
+        "fr": [
+          "senior-system-engineer-in-consulting-equans-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-system-engineer-in-consulting-equans-zurich"
+      ]
     },
     {
       "id": "equans-0e3615b7eef8",
-      "slug": "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel",
+      "slug": "responsabile-senior-di-progetto-per-la-costruzione-di-impianti-equans-switzerland-basel",
       "slugByLocale": {
         "de": "senior-projektleiter-in-anlagenbau-equans-basel",
-        "it": "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel",
+        "it": "responsabile-senior-di-progetto-per-la-costruzione-di-impianti-equans-switzerland-basel",
         "en": "senior-projektleiter-in-anlagenbau-equans-basel",
         "fr": "senior-projektleiter-in-anlagenbau-equans-basel"
       },
@@ -11424,11 +11439,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "senior-projektleiter-in-anlagenbau-equans-basel"
+          "senior-projektleiter-in-anlagenbau-equans-basel",
+          "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel"
         ]
       },
       "previousSlugs": [
-        "senior-projektleiter-in-anlagenbau-equans-basel"
+        "senior-projektleiter-in-anlagenbau-equans-basel",
+        "senior-responsabile-di-progetto-anlagenbau-equans-switzerland-basel"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -11450,12 +11467,12 @@
     },
     {
       "id": "equans-5e8934763c9b",
-      "slug": "bauleitender-kaltemonteur-w-m-d-equans-bern",
+      "slug": "direttore-della-costruzione-m-f-d-equans-switzerland-bern",
       "slugByLocale": {
         "de": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "it": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "en": "bauleitender-kaltemonteur-w-m-d-equans-bern",
-        "fr": "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        "it": "direttore-della-costruzione-m-f-d-equans-switzerland-bern",
+        "en": "construction-manager-m-f-d-equans-switzerland-bern",
+        "fr": "directeur-de-la-construction-h-f-d-equans-switzerland-bern"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -11517,7 +11534,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:13.801Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:13.801Z"
+      "firstSeenAt": "2026-12-08T21:18:13.801Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        ],
+        "en": [
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        ],
+        "fr": [
+          "bauleitender-kaltemonteur-w-m-d-equans-bern"
+        ]
+      },
+      "previousSlugs": [
+        "bauleitender-kaltemonteur-w-m-d-equans-bern"
+      ]
     },
     {
       "id": "equans-5f6ec1daac4d",
@@ -11525,7 +11556,7 @@
       "slugByLocale": {
         "it": "responsabile-di-sito-equans-switzerland-basel-565b9c75cd",
         "en": "propertymanager-equans-switzerland-basel",
-        "de": "objektleiter-in-equans-basel",
+        "de": "objektleiter-in-equans-switzerland-basel",
         "fr": "responsable-de-projet-equans-switzerland-basel"
       },
       "company": "Equans Switzerland",
@@ -11573,7 +11604,6 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "objektleiter-in-equans-basel",
-        "objektleiter-in-equans-switzerland-basel",
         "responsabile-di-sito-equans-switzerland-basel"
       ],
       "previousSlugsByLocale": {
@@ -11582,7 +11612,7 @@
           "responsabile-di-sito-equans-switzerland-basel"
         ],
         "de": [
-          "objektleiter-in-equans-switzerland-basel"
+          "objektleiter-in-equans-basel"
         ]
       },
       "firstSeenAt": "2026-11-10T21:24:00.886Z",

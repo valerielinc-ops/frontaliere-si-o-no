@@ -1,6 +1,6 @@
 {
   "crawlerKey": "upd",
-  "assembledAt": "2026-12-08T21:22:44.352Z",
+  "assembledAt": "2026-12-13T20:35:04.536Z",
   "runId": "48162712698",
   "jobs": [
     {
@@ -330,7 +330,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-89c8778fb05a",
@@ -1169,7 +1170,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.806Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-4e042a2b001b",
@@ -1336,7 +1338,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.804Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-495647be9274",
@@ -1419,7 +1422,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.803Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-49542d11ef6e",
@@ -1502,7 +1506,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.802Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-290367e014cd",
@@ -2592,7 +2597,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.792Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-bb27e65b3d77",
@@ -2676,7 +2682,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-dd5d923475e9",
@@ -2924,7 +2931,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T21:21:43.789Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-0db9e7058308",
@@ -4448,7 +4456,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:21:43.775Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-c6fe1548626f",
@@ -4699,7 +4708,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.773Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-88b8204eb22c",
@@ -4779,7 +4789,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.772Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-2ae4b7ce0f7b",
@@ -4948,7 +4959,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:21:43.770Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-813d51c48496",
@@ -5713,7 +5725,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:21:43.762Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-f21fbab7ef5e",
@@ -5796,7 +5809,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-e3c10d719dc2",
@@ -5879,7 +5893,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T21:21:43.760Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-ab157255d2a6",
@@ -6057,7 +6072,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T21:21:43.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-fbb56b8b662a",
@@ -6392,7 +6408,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:21:43.753Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-17db41ed03b3",
@@ -6471,7 +6488,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:21:43.752Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-447e71e03a6b",
@@ -6722,7 +6740,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:21:43.750Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-13fbdcbe07f9",
@@ -6805,7 +6824,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-18T21:21:43.749Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-0d865ff2ef74",
@@ -6888,7 +6908,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:21:43.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-67c47119975c",
@@ -7223,7 +7244,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-ece60c976f7d",
@@ -7472,7 +7494,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T21:21:43.743Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-bb86fc03c539",
@@ -7639,7 +7662,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:21:43.741Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-e9495c35478e",
@@ -8546,7 +8570,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:21:43.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-1905a433b9c5",
@@ -8629,7 +8654,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:21:43.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-ecf8bcc3e314",
@@ -9204,7 +9230,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:43.720Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-d81618c58000",
@@ -9370,7 +9397,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:21:43.717Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-0dab5a0b6a9b",
@@ -9453,12 +9481,12 @@
     },
     {
       "id": "upd-a239e7d6ce05",
-      "slug": "fachperson-gesundheit-icm-b-upd-munsingen",
+      "slug": "professionista-della-salute-icm-b-universitare-psychiatrische-dienste-bern-upd-munsingen",
       "slugByLocale": {
         "de": "fachperson-gesundheit-icm-b-upd-munsingen",
-        "it": "fachperson-gesundheit-icm-b-upd-munsingen",
-        "en": "fachperson-gesundheit-icm-b-upd-munsingen",
-        "fr": "fachperson-gesundheit-icm-b-upd-munsingen"
+        "it": "professionista-della-salute-icm-b-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "en": "health-professional-icm-b-universitare-psychiatrische-dienste-bern-upd-munsingen",
+        "fr": "professionnels-de-la-sante-icm-b-universitare-psychiatrische-dienste-bern-upd-munsingen"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9520,16 +9548,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:21:43.715Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:21:43.715Z"
+      "firstSeenAt": "2026-12-08T21:21:43.715Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-icm-b-upd-munsingen"
+        ],
+        "en": [
+          "fachperson-gesundheit-icm-b-upd-munsingen"
+        ],
+        "fr": [
+          "fachperson-gesundheit-icm-b-upd-munsingen"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-icm-b-upd-munsingen"
+      ]
     },
     {
       "id": "upd-65bc60087666",
-      "slug": "forschungspraktikum-sampo-upd-bern",
+      "slug": "interno-di-ricerca-sampo-universitare-psychiatrische-dienste-bern-upd-bern",
       "slugByLocale": {
         "de": "forschungspraktikum-sampo-upd-bern",
-        "it": "forschungspraktikum-sampo-upd-bern",
-        "en": "forschungspraktikum-sampo-upd-bern",
-        "fr": "forschungspraktikum-sampo-upd-bern"
+        "it": "interno-di-ricerca-sampo-universitare-psychiatrische-dienste-bern-upd-bern",
+        "en": "research-internship-sampo-universitare-psychiatrische-dienste-bern-upd-bern",
+        "fr": "stage-de-recherche-sampo-universitare-psychiatrische-dienste-bern-upd-bern"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9591,7 +9633,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:21:43.714Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:21:43.714Z"
+      "firstSeenAt": "2026-12-08T21:21:43.714Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "forschungspraktikum-sampo-upd-bern"
+        ],
+        "en": [
+          "forschungspraktikum-sampo-upd-bern"
+        ],
+        "fr": [
+          "forschungspraktikum-sampo-upd-bern"
+        ]
+      },
+      "previousSlugs": [
+        "forschungspraktikum-sampo-upd-bern"
+      ]
     },
     {
       "id": "upd-3115e7f904cf",
@@ -9753,7 +9809,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T21:21:43.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "upd-1a8175b17133",
@@ -9836,7 +9893,7 @@
     },
     {
       "id": "upd-ec8cf17ca093",
-      "slug": "master-stage-psicologia-universitare-psychiatrische-dienste-bern-upd-bern-46abd19c42",
+      "slug": "master-stage-psicologia-universitare-psychiatrische-dienste-bern-upd-bern",
       "slugByLocale": {
         "it": "master-stage-psicologia-universitare-psychiatrische-dienste-bern-upd-bern",
         "en": "master-internship-psychology-universitare-psychiatrische-dienste-bern-upd-bern",
@@ -9887,11 +9944,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "masterpraktikum-psychologie-upd-bern"
+        "masterpraktikum-psychologie-upd-bern",
+        "master-stage-psicologia-universitare-psychiatrische-dienste-bern-upd-bern-46abd19c42"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "masterpraktikum-psychologie-upd-bern"
+          "masterpraktikum-psychologie-upd-bern",
+          "master-stage-psicologia-universitare-psychiatrische-dienste-bern-upd-bern-46abd19c42"
         ],
         "en": [
           "masterpraktikum-psychologie-upd-bern"
@@ -9922,7 +9981,7 @@
     },
     {
       "id": "upd-8f5cf2582e82",
-      "slug": "infermiere-a-diplomato-a-per-il-servizio-notturno-fisso-presso-il-reparto-acuto-per-giovani-adulti-universitare-psychiatrische-26d015a386",
+      "slug": "infermiere-a-diplomato-a-per-il-servizio-notturno-fisso-presso-il-reparto-acuto-per-giovani-adulti-universitare",
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-per-il-servizio-notturno-fisso-presso-il-reparto-acuto-per-giovani-adulti-universitare",
         "en": "dipl-nurse-as-a-permanent-night-vigil-acute-care-unit-for-young-adults-universitare-psychiatrische-dienste-bern-upd-bern",
@@ -9974,12 +10033,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachperson-als-dauernachtwache-akutstation-fur-junge-erwachsene-upd-bern",
-        "dipl-pflegefachperson-come-dauernachtwache-akutstation-per-junge-erwachsene-universitare-psychiatrische-dienste-bern-upd-bern"
+        "dipl-pflegefachperson-come-dauernachtwache-akutstation-per-junge-erwachsene-universitare-psychiatrische-dienste-bern-upd-bern",
+        "infermiere-a-diplomato-a-per-il-servizio-notturno-fisso-presso-il-reparto-acuto-per-giovani-adulti-universitare-psychiatrische-26d015a386"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-als-dauernachtwache-akutstation-fur-junge-erwachsene-upd-bern",
-          "dipl-pflegefachperson-come-dauernachtwache-akutstation-per-junge-erwachsene-universitare-psychiatrische-dienste-bern-upd-bern"
+          "dipl-pflegefachperson-come-dauernachtwache-akutstation-per-junge-erwachsene-universitare-psychiatrische-dienste-bern-upd-bern",
+          "infermiere-a-diplomato-a-per-il-servizio-notturno-fisso-presso-il-reparto-acuto-per-giovani-adulti-universitare-psychiatrische-26d015a386"
         ],
         "en": [
           "dipl-pflegefachperson-als-dauernachtwache-akutstation-fur-junge-erwachsene-upd-bern"

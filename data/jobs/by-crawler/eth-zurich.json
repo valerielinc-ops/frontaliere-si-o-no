@@ -1,6 +1,6 @@
 {
   "crawlerKey": "eth-zurich",
-  "assembledAt": "2026-12-08T21:57:58.414Z",
+  "assembledAt": "2026-12-13T20:01:50.616Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -157,7 +157,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:57:27.647Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-b643d9a37870",
@@ -236,7 +237,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:57:27.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-f2f94983501c",
@@ -467,7 +469,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:57:25.481Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-e51e1d2769f3",
@@ -544,7 +547,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:57:24.942Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-029389ae4afa",
@@ -1006,7 +1010,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:57:21.692Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-bcff183b64b0",
@@ -3171,7 +3176,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:57:07.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-5de0a9de6b07",
@@ -3256,7 +3262,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:57:07.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-d965d206fd5b",
@@ -3339,7 +3346,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:57:06.567Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-0b4eaa463c96",
@@ -3422,7 +3430,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:57:06.025Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-9e3caafdff63",
@@ -4174,7 +4183,8 @@
       "streetAddress": "Singapore",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:57:00.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-64d62cc7ed6a",
@@ -4342,7 +4352,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:56:59.765Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-54be78847261",
@@ -4666,7 +4677,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:56:57.607Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-e68bf0bacafc",
@@ -4834,7 +4846,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:56:56.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-bf5e1d8d6f6a",
@@ -5168,7 +5181,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:56:54.379Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-c31d48df63b6",
@@ -5248,7 +5262,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:56:53.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-afa959dff399",
@@ -5331,7 +5346,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:56:53.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-a5c042c32d72",
@@ -5494,7 +5510,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:56:52.219Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-e2f24dfa3510",
@@ -5739,7 +5756,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:56:50.590Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-f8eca00063bf",
@@ -5907,7 +5925,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:56:49.514Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-fd30e07970d2",
@@ -6494,7 +6513,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:56:45.753Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-41678d3605f4",
@@ -7485,7 +7505,8 @@
       "streetAddress": "Singapore",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:56:39.309Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-cbe7f8e2a64a",
@@ -8061,7 +8082,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:56:35.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-fd455da0cf06",
@@ -10224,7 +10246,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:56:21.520Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-d4a3a8c41149",
@@ -10307,7 +10330,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:56:20.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-a0164cd99306",
@@ -10553,7 +10577,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:56:19.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-0fe4ccf47e2a",
@@ -10799,7 +10824,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:56:17.751Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-f90ec2be861d",
@@ -11131,7 +11157,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:56:15.592Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-df922d40ef07",
@@ -11291,7 +11318,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:56:14.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-74d0c3595e91",
@@ -11707,16 +11735,17 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:56:11.796Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-632b22a4dae7",
-      "slug": "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch",
+      "slug": "ricercatore-post-dottorato-in-biologia-computazionale-e-genomica-animale-eth-zurich-zurich",
       "slugByLocale": {
         "en": "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch",
-        "it": "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch",
-        "de": "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch",
-        "fr": "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch"
+        "it": "ricercatore-post-dottorato-in-biologia-computazionale-e-genomica-animale-eth-zurich-zurich",
+        "de": "postdoktorand-in-computational-biology-und-tiergenomik-eth-zurich-zurich",
+        "fr": "chercheur-postdoctoral-en-biologie-computationnelle-et-genomique-animale-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -11778,7 +11807,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:56:11.255Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:56:11.255Z"
+      "firstSeenAt": "2026-12-08T21:56:11.255Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch"
+        ],
+        "de": [
+          "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch"
+        ],
+        "fr": [
+          "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch"
+        ]
+      },
+      "previousSlugs": [
+        "postdoctoral-researcher-in-computational-biology-and-animal-genomics-eth-zurich-ch"
+      ]
     },
     {
       "id": "eth-zurich-934eab8d07cb",
@@ -12038,7 +12081,8 @@
       "validThrough": "2027-02-07T21:40:13.220Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:57:28.209Z"
+      "crawlerMissAt": "2026-12-08T21:57:28.209Z",
+      "needsRetranslation": true
     },
     {
       "id": "eth-zurich-b18a4b43666b",
@@ -12293,7 +12337,8 @@
       "validThrough": "2027-02-22T21:39:54.798Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:57:28.209Z"
+      "crawlerMissAt": "2026-12-08T21:57:28.209Z",
+      "needsRetranslation": true
     }
   ]
 }

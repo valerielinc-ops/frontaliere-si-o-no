@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-zuerich",
-  "assembledAt": "2026-12-08T21:35:21.539Z",
+  "assembledAt": "2026-12-13T20:10:54.067Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:34:19.433Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-ab2d97b8d1d9",
@@ -251,7 +252,8 @@
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:34:18.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e97757083ec9",
@@ -943,7 +945,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:34:14.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-218ddc3e5361",
@@ -1620,7 +1623,8 @@
       "streetAddress": "Fällanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:34:10.619Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-3cf2ee7d38cc",
@@ -1724,7 +1728,8 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:10.159Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-59c2daa37b1c",
@@ -2452,7 +2457,8 @@
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:06.834Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-9e05efe387c5",
@@ -3179,7 +3185,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:02.544Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e7ce64d19ba8",
@@ -3352,7 +3359,8 @@
       "streetAddress": "8706 Meilen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:01.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-60fa480dc224",
@@ -3441,7 +3449,8 @@
       "streetAddress": "8400 Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:34:00.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-807fe15cea1e",
@@ -3531,7 +3540,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:33:59.909Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e4cf4ee84d8c",
@@ -3618,7 +3628,8 @@
       "streetAddress": "Turbenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:59.459Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-4f172e85c4f9",
@@ -4122,7 +4133,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:33:53.657Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-a9b066cdbe68",
@@ -4202,7 +4214,8 @@
       "streetAddress": "Uitikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:33:53.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-42cf2a8a067f",
@@ -4291,7 +4304,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:52.756Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-81e832b3a80f",
@@ -5258,7 +5272,8 @@
       "streetAddress": "Kleinandelfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:47.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-214757eb3243",
@@ -5266,8 +5281,8 @@
       "slugByLocale": {
         "de": "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kanton-zuerich-pfaffikon",
         "it": "psychologin-psychologe-per-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon",
-        "en": "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon",
-        "fr": "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon"
+        "en": "psychologist-psychologist-for-educational-counselling-at-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon",
+        "fr": "psychologue-psychologue-pour-le-conseil-educatif-au-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5319,10 +5334,17 @@
       "previousSlugsByLocale": {
         "it": [
           "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kanton-zuerich-pfaffikon"
+        ],
+        "en": [
+          "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon"
+        ],
+        "fr": [
+          "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon"
         ]
       },
       "previousSlugs": [
-        "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kanton-zuerich-pfaffikon"
+        "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kanton-zuerich-pfaffikon",
+        "psychologin-psychologe-fur-erziehungsberatung-im-kjz-pfaffikon-kantonale-verwaltung-zurich-pfaffikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -5777,7 +5799,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:33:44.398Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-adc257ce02eb",
@@ -6127,7 +6150,8 @@
       "streetAddress": "Bezirk Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:33:42.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-215cbe02d8bb",
@@ -6208,16 +6232,17 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:42.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-5a550212b773",
-      "slug": "m365-digital-workplace-consultant-kanton-zuerich-zurich",
+      "slug": "m365-digital-workplace-consulente-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
         "de": "m365-digital-workplace-consultant-kanton-zuerich-zurich",
-        "it": "m365-digital-workplace-consultant-kanton-zuerich-zurich",
+        "it": "m365-digital-workplace-consulente-kantonale-verwaltung-zurich-zurich",
         "en": "m365-digital-workplace-consultant-kanton-zuerich-zurich",
-        "fr": "m365-digital-workplace-consultant-kanton-zuerich-zurich"
+        "fr": "m365-consultant-en-milieu-de-travail-numerique-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -6284,7 +6309,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:33:41.717Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-09T09:40:22.321Z"
+      "firstSeenAt": "2026-10-09T09:40:22.321Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "m365-digital-workplace-consultant-kanton-zuerich-zurich"
+        ],
+        "fr": [
+          "m365-digital-workplace-consultant-kanton-zuerich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "m365-digital-workplace-consultant-kanton-zuerich-zurich"
+      ]
     },
     {
       "id": "kanton-zuerich-0bc6d82cd805",
@@ -6536,7 +6572,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:33:40.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-6580264e8e6a",
@@ -7470,16 +7507,17 @@
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:33:33.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-b395743f122c",
-      "slug": "neuropsycholog-in-kanton-zuerich-zurich-altstetten",
+      "slug": "neuropsicologo-a-kantonale-verwaltung-zurich-zurich-altstetten",
       "slugByLocale": {
         "de": "neuropsycholog-in-kanton-zuerich-zurich-altstetten",
-        "it": "neuropsycholog-in-kanton-zuerich-zurich-altstetten",
-        "en": "neuropsycholog-in-kanton-zuerich-zurich-altstetten",
-        "fr": "neuropsycholog-in-kanton-zuerich-zurich-altstetten"
+        "it": "neuropsicologo-a-kantonale-verwaltung-zurich-zurich-altstetten",
+        "en": "neuropsychologist-kantonale-verwaltung-zurich-zurich-altstetten",
+        "fr": "neuropsychologue-kantonale-verwaltung-zurich-zurich-altstetten"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -7545,7 +7583,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:33:33.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:33:33.368Z"
+      "firstSeenAt": "2026-12-08T21:33:33.368Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "neuropsycholog-in-kanton-zuerich-zurich-altstetten"
+        ],
+        "en": [
+          "neuropsycholog-in-kanton-zuerich-zurich-altstetten"
+        ],
+        "fr": [
+          "neuropsycholog-in-kanton-zuerich-zurich-altstetten"
+        ]
+      },
+      "previousSlugs": [
+        "neuropsycholog-in-kanton-zuerich-zurich-altstetten"
+      ]
     },
     {
       "id": "kanton-zuerich-b1e44b9078ed",
@@ -9501,7 +9553,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:33:22.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-698abfc5e7cd",
@@ -11181,7 +11234,8 @@
       "streetAddress": "Lindau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:12.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-434d9b3bc99b",
@@ -11522,7 +11576,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:10.418Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e55c1b7287c4",
@@ -11951,7 +12006,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:33:08.115Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-873beca71016",
@@ -12300,7 +12356,8 @@
       "validThrough": "2027-03-04T21:52:25.782Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:34:19.449Z"
+      "crawlerMissAt": "2026-12-08T21:34:19.449Z",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-d47482468246",

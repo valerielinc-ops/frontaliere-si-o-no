@@ -1,6 +1,6 @@
 {
   "crawlerKey": "interdiscount",
-  "assembledAt": "2026-12-08T21:21:40.755Z",
+  "assembledAt": "2026-12-13T20:09:05.052Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -547,7 +547,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.750Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-a2c7fb2c-34a",
@@ -657,7 +658,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cfdac7d9-1b3",
@@ -864,7 +866,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.741Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-e37ef770-7fa",
@@ -957,7 +960,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.739Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1da0f3bf-312",
@@ -1146,7 +1150,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.735Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-d32d8a19-98c",
@@ -1239,7 +1244,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.733Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-79693a0f-0cd",
@@ -1335,7 +1341,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.733Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1d7d8e4c-b1d",
@@ -1431,7 +1438,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-a30632e8-c7f",
@@ -3259,7 +3267,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.707Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1e84fc9a-2c9",
@@ -3386,7 +3395,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.706Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-f104cf1a-790",
@@ -3676,7 +3686,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-f767515f-281",
@@ -3882,7 +3893,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-ce5259e2-1ae",
@@ -5413,7 +5425,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.684Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-b4bc33a1-148",
@@ -5699,7 +5712,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-feb9eb43-7d0",
@@ -5812,7 +5826,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-8124dda9-cb2",
@@ -5915,7 +5930,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.678Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-6681fc31-f8a",
@@ -6018,7 +6034,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-84b5d509-2ec",
@@ -6247,7 +6264,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-455b8875-1a4",
@@ -6443,7 +6461,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.672Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-ea3189cc-9f4",
@@ -6634,7 +6653,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.671Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-da397531-73e",
@@ -6745,7 +6765,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.670Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-d5b62ed7-3b9",
@@ -7043,7 +7064,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-805b4958-3bd",
@@ -7139,7 +7161,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.666Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-47b5f87f-dbf",
@@ -7237,7 +7260,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.664Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-56ecbd57-075",
@@ -7347,7 +7371,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.664Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-54a8cc56-e29",
@@ -7457,7 +7482,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.662Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-7d944e68-267",
@@ -7565,7 +7591,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:08.661Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-3d596ec5-a18",
@@ -7680,7 +7707,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:08.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-89268c72-587",
@@ -7788,7 +7816,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:08.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-5c5a5f60-680",
@@ -21023,7 +21052,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.429Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-4d72e017-fa7",
@@ -22014,7 +22044,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T21:18:08.406Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-f5b1962c-134",
@@ -22498,7 +22529,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-c3d7dfa4-42d",
@@ -23571,7 +23603,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:18:08.375Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cd8f91a5-e24",
@@ -23672,7 +23705,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.373Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-5fd26c80-228",
@@ -23958,12 +23992,12 @@
     },
     {
       "id": "interdiscount-90c49189-3b3",
-      "slug": "verkaufsberater-in-interdiscount-zurich",
+      "slug": "consulente-di-vendita-interdiscount-zurich",
       "slugByLocale": {
         "de": "verkaufsberater-in-interdiscount-zurich",
-        "it": "verkaufsberater-in-interdiscount-zurich",
-        "en": "verkaufsberater-in-interdiscount-zurich",
-        "fr": "verkaufsberater-in-interdiscount-zurich"
+        "it": "consulente-di-vendita-interdiscount-zurich",
+        "en": "sales-consultant-interdiscount-zurich",
+        "fr": "conseiller-ere-de-vente-interdiscount-zurich"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -24039,13 +24073,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:18:08.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-12T09:13:32.683Z"
+      "firstSeenAt": "2026-10-12T09:13:32.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-interdiscount-zurich"
+        ],
+        "en": [
+          "verkaufsberater-in-interdiscount-zurich"
+        ],
+        "fr": [
+          "verkaufsberater-in-interdiscount-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-interdiscount-zurich"
+      ]
     },
     {
       "id": "interdiscount-5586f821-048",
       "slug": "verkaufsberater-in-interdiscount-zurich-2",
       "slugByLocale": {
-        "de": "verkaufsberater-in-interdiscount-zurich-qa7bqe",
+        "de": "verkaufsberater-in-interdiscount-zurich",
         "it": "verkaufsberater-in-interdiscount-zurich-2",
         "en": "verkaufsberater-in-interdiscount-zurich-2",
         "fr": "verkaufsberater-in-interdiscount-zurich-2"
@@ -24126,11 +24174,23 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-12T09:13:32.683Z",
       "previousSlugs": [
-        "verkaufsberater-in-interdiscount-zurich"
+        "consulente-di-vendita-interdiscount-zurich",
+        "sales-consultant-interdiscount-zurich",
+        "conseiller-ere-de-vente-interdiscount-zurich",
+        "verkaufsberater-in-interdiscount-zurich-qa7bqe"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsberater-in-interdiscount-zurich"
+          "verkaufsberater-in-interdiscount-zurich-qa7bqe"
+        ],
+        "it": [
+          "consulente-di-vendita-interdiscount-zurich"
+        ],
+        "en": [
+          "sales-consultant-interdiscount-zurich"
+        ],
+        "fr": [
+          "conseiller-ere-de-vente-interdiscount-zurich"
         ]
       }
     },
@@ -24342,12 +24402,12 @@
     },
     {
       "id": "interdiscount-c5124982-e53",
-      "slug": "junior-supply-chain-manager-interdiscount-jegenstorf",
+      "slug": "responsabile-junior-della-catena-di-approvvigionamento-interdiscount-jegenstorf",
       "slugByLocale": {
         "de": "junior-supply-chain-manager-interdiscount-jegenstorf",
-        "it": "junior-supply-chain-manager-interdiscount-jegenstorf",
+        "it": "responsabile-junior-della-catena-di-approvvigionamento-interdiscount-jegenstorf",
         "en": "junior-supply-chain-manager-interdiscount-jegenstorf",
-        "fr": "junior-supply-chain-manager-interdiscount-jegenstorf"
+        "fr": "junior-chaine-d-approvisionnement-manager-interdiscount-jegenstorf"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -24424,16 +24484,27 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:08.310Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-supply-chain-manager-interdiscount-jegenstorf"
+        ],
+        "fr": [
+          "junior-supply-chain-manager-interdiscount-jegenstorf"
+        ]
+      },
+      "previousSlugs": [
+        "junior-supply-chain-manager-interdiscount-jegenstorf"
+      ]
     },
     {
       "id": "interdiscount-28905bbd-981",
-      "slug": "verkaufsberater-in-interdiscount-thun",
+      "slug": "consulente-di-vendita-interdiscount-thun",
       "slugByLocale": {
         "de": "verkaufsberater-in-interdiscount-thun",
-        "it": "verkaufsberater-in-interdiscount-thun",
-        "en": "verkaufsberater-in-interdiscount-thun",
-        "fr": "verkaufsberater-in-interdiscount-thun"
+        "it": "consulente-di-vendita-interdiscount-thun",
+        "en": "sales-consultant-interdiscount-thun",
+        "fr": "conseiller-ere-de-vente-interdiscount-thun"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -24509,7 +24580,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:18:08.304Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:08.304Z"
+      "firstSeenAt": "2026-12-08T21:18:08.304Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-interdiscount-thun"
+        ],
+        "en": [
+          "verkaufsberater-in-interdiscount-thun"
+        ],
+        "fr": [
+          "verkaufsberater-in-interdiscount-thun"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-in-interdiscount-thun"
+      ]
     },
     {
       "id": "interdiscount-7cc90be8-c49",
@@ -24711,7 +24796,8 @@
       "validThrough": "2027-02-01T21:20:43.914Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:20:50.912Z"
+      "crawlerMissAt": "2026-12-08T21:20:50.912Z",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "rsbj",
-  "assembledAt": "2026-12-08T21:32:44.208Z",
+  "assembledAt": "2026-12-13T20:24:21.042Z",
   "runId": "48164153697",
   "jobs": [
     {
@@ -247,7 +247,8 @@
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:36.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rsbj-4672e7b20b51",
@@ -330,13 +331,14 @@
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:35.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rsbj-d94e51a7d627",
-      "slug": "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+      "slug": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
       "slugByLocale": {
-        "it": "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "it": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
         "en": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
         "de": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
         "fr": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
@@ -383,11 +385,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
+        "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
+          "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
         ]
       },
       "firstSeenAt": "2026-12-07T21:39:19.454Z",
@@ -407,7 +411,8 @@
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T21:32:34.695Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

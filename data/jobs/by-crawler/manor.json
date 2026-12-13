@@ -1,6 +1,6 @@
 {
   "crawlerKey": "manor",
-  "assembledAt": "2026-12-08T21:27:50.739Z",
+  "assembledAt": "2026-12-13T20:14:52.453Z",
   "runId": "48162712698",
   "jobs": [
     {
@@ -226,7 +226,8 @@
       "applyUrl": "https://positions.manor.ch/job/M%C3%B6hlin-Mitarbeiterin-Logistik-100/1380005655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Logistik 10-100%",
@@ -302,7 +303,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hochdorf-Mitarbeiterin-Logistik-10-100/960259355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Koch/Köchin 100%",
@@ -330,9 +332,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-koch-kochin-100-emmen",
+      "slug": "cucinare-cucinare-100-manor-ag-emmen",
       "slugByLocale": {
-        "it": "manor-koch-kochin-100-emmen",
+        "it": "cucinare-cucinare-100-manor-ag-emmen",
         "en": "manor-koch-kochin-100-emmen",
         "de": "manor-koch-kochin-100-emmen",
         "fr": "manor-koch-kochin-100-emmen"
@@ -363,7 +365,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-07T12:11:24.549Z"
+      "firstSeenAt": "2026-07-07T12:11:24.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-koch-kochin-100-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "manor-koch-kochin-100-emmen"
+      ]
     },
     {
       "title": "Mitabeiter*in Verkauf Haushalt 40%",
@@ -391,12 +401,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-mitabeiter-in-verkauf-haushalt-40-liestal",
+      "slug": "addetto-a-alle-vendite-reparto-casalinghi-40-manor-ag-liestal",
       "slugByLocale": {
-        "it": "manor-mitabeiter-in-verkauf-haushalt-40-liestal",
-        "en": "manor-mitabeiter-in-verkauf-haushalt-40-liestal",
+        "it": "addetto-a-alle-vendite-reparto-casalinghi-40-manor-ag-liestal",
+        "en": "sales-associate-home-goods-40-manor-ag-liestal",
         "de": "manor-mitabeiter-in-verkauf-haushalt-40-liestal",
-        "fr": "manor-mitabeiter-in-verkauf-haushalt-40-liestal"
+        "fr": "employe-e-de-vente-articles-menagers-40-manor-ag-liestal"
       },
       "titleByLocale": {
         "de": "Mitabeiter*in Verkauf Haushalt 40%",
@@ -424,7 +434,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:47.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:47.542Z"
+      "firstSeenAt": "2026-12-08T21:27:47.542Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-mitabeiter-in-verkauf-haushalt-40-liestal"
+        ],
+        "en": [
+          "manor-mitabeiter-in-verkauf-haushalt-40-liestal"
+        ],
+        "fr": [
+          "manor-mitabeiter-in-verkauf-haushalt-40-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "manor-mitabeiter-in-verkauf-haushalt-40-liestal"
+      ]
     },
     {
       "title": "Mitarbeiter*in Logistik/Warenannahme 40%",
@@ -452,12 +476,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur",
+      "slug": "addetto-a-alla-logistica-ricevimento-merci-40-manor-ag-winterthur",
       "slugByLocale": {
-        "it": "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur",
-        "en": "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur",
+        "it": "addetto-a-alla-logistica-ricevimento-merci-40-manor-ag-winterthur",
+        "en": "logistics-goods-receiving-employee-40-manor-ag-winterthur",
         "de": "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur",
-        "fr": "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur"
+        "fr": "employe-e-en-logistique-reception-des-marchandises-40-manor-ag-winterthur"
       },
       "titleByLocale": {
         "it": "Addetto/a alla logistica/ricevimento merci 40%",
@@ -485,7 +509,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:47.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:47.542Z"
+      "firstSeenAt": "2026-12-08T21:27:47.542Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur"
+        ],
+        "fr": [
+          "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur"
+        ]
+      },
+      "previousSlugs": [
+        "manor-mitarbeiter-in-logistik-warenannahme-40-winterthur"
+      ]
     },
     {
       "title": "Mitarbeiter*in Service 60%",
@@ -513,12 +551,12 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-mitarbeiter-in-service-60-emmen",
+      "slug": "addetto-a-al-servizio-60-manor-ag-emmen-bce553df6f",
       "slugByLocale": {
-        "it": "manor-mitarbeiter-in-service-60-emmen",
-        "en": "manor-mitarbeiter-in-service-60-emmen",
+        "it": "addetto-a-al-servizio-60-manor-ag-emmen-bce553df6f",
+        "en": "service-employee-60-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-service-60-emmen",
-        "fr": "manor-mitarbeiter-in-service-60-emmen"
+        "fr": "employe-e-de-service-60-manor-ag-emmen"
       },
       "titleByLocale": {
         "it": "Addetto/a al servizio 60%",
@@ -546,7 +584,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:27:47.542Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T08:44:46.154Z"
+      "firstSeenAt": "2026-11-17T08:44:46.154Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "manor-mitarbeiter-in-service-60-emmen",
+          "addetto-a-al-servizio-60-manor-ag-emmen"
+        ],
+        "en": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ],
+        "fr": [
+          "manor-mitarbeiter-in-service-60-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "manor-mitarbeiter-in-service-60-emmen",
+        "addetto-a-al-servizio-60-manor-ag-emmen"
+      ]
     },
     {
       "title": "Mitarbeiter/in kassierer/in (Home & Haushalt) 50%",
@@ -621,7 +676,8 @@
       "applyUrl": "https://positions.manor.ch/job/Biel-Mitarbeiterin-kassiererin-%28Home-&-Haushalt%29-50/1379728555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice caisse (Home & Ménage) 50%",
@@ -773,7 +829,8 @@
       "applyUrl": "https://positions.manor.ch/job/Chur-Mitarbeiterin-Service-BKS-50/1379207455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice caisse (Jouets) 50%",
@@ -926,7 +983,8 @@
       "applyUrl": "https://positions.manor.ch/job/Aarau-Mitarbeiterin-Merchandising-50-60/1368625055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Derma Center 80%,",
@@ -1076,7 +1134,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Responsable-secteur-%28Charcuterie-&-Fromages%29-100/1368889855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Parfümerie 30%",
@@ -1421,7 +1480,8 @@
       "applyUrl": "https://positions.manor.ch/job/Aarau-Mitarbeiterin-KasseVerkauf-Spielwaren-40/1373947855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Kasse/Kundendienst 60%",
@@ -1603,9 +1663,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "addetto-a-al-servizio-60-manor-ag-emmen",
+      "slug": "addetto-a-al-servizio-60-manor-ag-emmen-9f05e42566",
       "slugByLocale": {
-        "it": "addetto-a-al-servizio-60-manor-ag-emmen",
+        "it": "addetto-a-al-servizio-60-manor-ag-emmen-9f05e42566",
         "en": "service-staff-60-manor-ag-emmen",
         "de": "manor-mitarbeiter-in-service-60-emmen-evibbc",
         "fr": "employe-e-de-service-60-manor-ag-emmen"
@@ -1620,12 +1680,14 @@
       "id": "manor-b0d2f9ee110b",
       "previousSlugs": [
         "manor-mitarbeiter-in-service-60-emmen",
-        "manor-mitarbeiter-in-service-60-emmen-2"
+        "manor-mitarbeiter-in-service-60-emmen-2",
+        "addetto-a-al-servizio-60-manor-ag-emmen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-mitarbeiter-in-service-60-emmen",
-          "manor-mitarbeiter-in-service-60-emmen-2"
+          "manor-mitarbeiter-in-service-60-emmen-2",
+          "addetto-a-al-servizio-60-manor-ag-emmen"
         ],
         "en": [
           "manor-mitarbeiter-in-service-60-emmen"
@@ -1736,7 +1798,8 @@
       "applyUrl": "https://positions.manor.ch/job/Baden-Leiterin-Supermarkt-100/1377656855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Drogist*in Dermacenter 40%",
@@ -1966,7 +2029,8 @@
       "applyUrl": "https://positions.manor.ch/job/Solothurn-Mitarbeiterin-Warenbewirtschaftung-20/1377112055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Emballage cadeau) 50%",
@@ -2274,7 +2338,8 @@
       "applyUrl": "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Logistik-50/1376400955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Koch/Köchin 50%",
@@ -2360,7 +2425,8 @@
       "applyUrl": "https://positions.manor.ch/job/Luzern-KochK%C3%B6chin-50/1376869155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Floor Manager (Parfumerie) 100%",
@@ -2719,7 +2785,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-caisse-%28Food%29-50/1370324555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Drogist*in 90%",
@@ -2797,7 +2864,8 @@
       "applyUrl": "https://positions.manor.ch/job/Basel-Drogistin-90/1378290555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Poissonnerie) 80%",
@@ -2872,7 +2940,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Collaborateurtrice-supermarch%C3%A9-%28Poissonnerie%29-80/1377372855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Charcuteries & Fromages) 50%",
@@ -3126,7 +3195,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Collaborateurtrice-service-%28Manora%29-20/1377342455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Bijouterie/Montres) 50%",
@@ -3337,7 +3407,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Assistante-Floor-Manager-%28Parfumerie%29-100/1376003955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Merchandising Spielwaren 30%",
@@ -3414,7 +3485,8 @@
       "applyUrl": "https://positions.manor.ch/job/Schaffhausen-Mitarbeiterin-Merchandising-Spielwaren-30/1374720955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Supermarkt 20-50%",
@@ -3870,7 +3942,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vevey-Collaborateurtrice-caisse-%28supermarch%C3%A9%29-30/1378582655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Service 20%",
@@ -3947,7 +4020,8 @@
       "applyUrl": "https://positions.manor.ch/job/Luzern-Mitarbeiterin-Service-20/1376868955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Parfumerie) 100%",
@@ -4167,7 +4241,8 @@
       "applyUrl": "https://positions.manor.ch/job/Chavannes-de-Bogis-Visual-Merchandising-Manager-%28non-food%29-100/1370323155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice service (Manora) 20%",
@@ -4242,7 +4317,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vevey-Collaborateurtrice-service-%28Manora%29-20/1378665055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Charcuteries & Fromages) 80%",
@@ -4345,9 +4421,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+      "slug": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun",
+        "it": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "en": "mitarbeiter-in-sales-papeterie-accesoires-60-manor-ag-thun",
         "de": "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie",
         "fr": "mitarbeiter-in-vente-papeterie-accesoires-60-manor-ag-thun"
@@ -4362,12 +4438,12 @@
       "id": "manor-e829b05dd529",
       "previousSlugs": [
         "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun",
-        "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie"
+        "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun",
-          "manor-mitarbeiter-in-verkauf-papeterie-accesoires-60-thun-mitarbeiterin-verkauf-papeterie"
+          "addetto-a-alle-vendite-cartoleria-accessori-60-manor-ag-thun"
         ]
       },
       "firstSeenAt": "2026-07-20T13:02:14.490Z",
@@ -4388,7 +4464,8 @@
       "applyUrl": "https://positions.manor.ch/job/Thun-Mitarbeiterin-Verkauf-Papeterie-&-Accesoires-60/1361599355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Home & Ménage) 60%",
@@ -4463,7 +4540,8 @@
       "applyUrl": "https://positions.manor.ch/job/Bulle-Collaborateurtrice-vente-%28Home-&-M%C3%A9nage%29-60/1378097055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Visual Merchandising Manager 100%",
@@ -4524,7 +4602,8 @@
       "applyUrl": "https://positions.manor.ch/job/Basel-Visual-Merchandising-Manager-100/1376287655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Home/Haushalt 50%",
@@ -4753,7 +4832,8 @@
       "applyUrl": "https://positions.manor.ch/job/Solothurn-Mitarbeiterin-Logistik-20/1376253855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Head of Retail Media 100%",
@@ -4781,9 +4861,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "head-of-retail-media-100-manor-ag-basel-a1284369e4",
+      "slug": "responsabile-retail-media-100-manor-ag-basel",
       "slugByLocale": {
-        "it": "head-of-retail-media-100-manor-ag-basel-a1284369e4",
+        "it": "responsabile-retail-media-100-manor-ag-basel",
         "en": "manor-head-of-retail-media-100-basel-0r202q",
         "de": "manor-head-of-retail-media-100-basel-0r202q",
         "fr": "manor-head-of-retail-media-100-basel-0r202q"
@@ -4797,11 +4877,13 @@
       "sourceLang": "de",
       "id": "manor-058539e1dc91",
       "previousSlugs": [
-        "manor-head-of-retail-media-100-basel"
+        "manor-head-of-retail-media-100-basel",
+        "head-of-retail-media-100-manor-ag-basel-a1284369e4"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "manor-head-of-retail-media-100-basel"
+          "manor-head-of-retail-media-100-basel",
+          "head-of-retail-media-100-manor-ag-basel-a1284369e4"
         ],
         "en": [
           "manor-head-of-retail-media-100-basel"
@@ -5387,7 +5469,8 @@
       "applyUrl": "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-supermarch%C3%A9-70/1369056355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf (Warenbewirrtschaftung) 50%",
@@ -5537,7 +5620,8 @@
       "applyUrl": "https://positions.manor.ch/job/Spreitenbach-Mitarbeiterin-Kasse-40/1375698755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "MAR Boucher/ère 60%",
@@ -5746,7 +5830,8 @@
       "applyUrl": "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Service-80/1376248755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Store Manager 100%",
@@ -6120,7 +6205,8 @@
       "applyUrl": "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Food%29-30/1377650155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Fruits & Légumes) 20%",
@@ -6203,7 +6289,8 @@
       "applyUrl": "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-supermarch%C3%A9-%28Fruits-&-L%C3%A9gumes%29-20/1368648655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Visual Merchandising 60-100%",
@@ -6272,7 +6359,8 @@
       "applyUrl": "https://positions.manor.ch/job/Aarau-Mitarbeiterin-Visual-Merchandising-60-100/1375873955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Floor Manager (Home / Loisirs) 100%",
@@ -6341,7 +6429,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Floor-Manager-%28Home-Loisirs%29-100/1376861255/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Fruits/Légumes) 50%",
@@ -6577,7 +6666,8 @@
       "applyUrl": "https://positions.manor.ch/job/M%C3%B6hlin-Mitarbeiterin-Logistik-30-100/962548755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Kasse Parfümerie 40%",
@@ -6893,7 +6983,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-supermarch%C3%A9-%28CharcuteriesFromages%29-50/1368890955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Papeterie) 40%",
@@ -7037,7 +7128,8 @@
       "applyUrl": "https://positions.manor.ch/job/Basel-Mitarbeiterin-Merchandising-Fashion-100/1376037555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Beauty 20%",
@@ -7266,7 +7358,8 @@
       "applyUrl": "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-80-100/1375875455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Logistik 80%",
@@ -7343,7 +7436,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hochdorf-Mitarbeiterin-Logistik-80/1370475955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Assistant/e Visual Merchandising Manager 100%",
@@ -7557,7 +7651,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Concierge-%C5%93nologue-100/1369516855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Drogist*in 80%",
@@ -7626,7 +7721,8 @@
       "applyUrl": "https://positions.manor.ch/job/Spreitenbach-Drogistin-80/1164169755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf (Parfümerie) 40% - 50%",
@@ -7859,7 +7955,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vevey-Caviste-80/1374761955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Buyer (Women's Fashion) 100%",
@@ -8088,7 +8185,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vevey-Assistante-Floor-Manager-%28parfumerie%29-100/1367765955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Visual Merchandising 50%",
@@ -8286,9 +8384,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+      "slug": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
       "slugByLocale": {
-        "it": "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+        "it": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "en": "staff-in-logistics-100-manor-ag-hochdorf",
         "de": "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "fr": "personnel-en-logistique-100-manor-ag-hochdorf"
@@ -8302,8 +8400,6 @@
       "sourceLang": "de",
       "id": "manor-544554fc0556",
       "previousSlugs": [
-        "manor-mitarbeiter-in-logistik-100-hochdorf-feb1a1e2",
-        "manor-mitarbeiter-in-logistik-100-hochdorf-2-2644e1a6",
         "manor-mitarbeiter-in-logistik-100-hochdorf-98462432",
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-ca1327a8",
         "manor-mitarbeiter-in-logistik-100-hochdorf-3b240b85",
@@ -8382,7 +8478,10 @@
         "manor-mitarbeiter-in-logistik-100-hochdorf-dd4cb044",
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-3da01936",
         "manor-mitarbeiter-in-logistik-100-hochdorf-3f4c05c9",
-        "manor-mitarbeiter-in-logistik-100-hochdorf-2-7ab353c5"
+        "manor-mitarbeiter-in-logistik-100-hochdorf-2-7ab353c5",
+        "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf",
+        "manor-mitarbeiter-in-logistik-100-hochdorf-feb1a1e2",
+        "manor-mitarbeiter-in-logistik-100-hochdorf-2-2644e1a6"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8404,7 +8503,7 @@
           "manor-mitarbeiter-in-logistik-100-hochdorf-993df404",
           "dipendente-100-logistica-manor-ag-hochdorf",
           "collaboratore-trice-nella-logistica-100-manor-ag-hochdorf",
-          "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100"
+          "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf"
         ],
         "en": [
           "manor-mitarbeiter-in-logistik-100-hochdorf",
@@ -8438,7 +8537,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hochdorf-Mitarbeiterin-Logistik-100/1355990755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Küchenchef 100%",
@@ -8545,9 +8645,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "dipendente-vendite-40-manor-ag-zurich",
+      "slug": "manor-mitarbeiter-in-verkauf-40-zurich",
       "slugByLocale": {
-        "it": "dipendente-vendite-40-manor-ag-zurich",
+        "it": "manor-mitarbeiter-in-verkauf-40-zurich",
         "en": "mitarbeiter-in-sales-40-manor-ag-zurich",
         "de": "manor-mitarbeiter-in-verkauf-40-zurich",
         "fr": "mitarbeiter-in-vente-40-manor-ag-zurich"
@@ -8562,12 +8662,12 @@
       "id": "manor-14565c6a4999",
       "previousSlugs": [
         "collaboratore-trice-in-vendita-40-manor-ag-zurich",
-        "manor-mitarbeiter-in-verkauf-40-zurich"
+        "dipendente-vendite-40-manor-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-vendita-40-manor-ag-zurich",
-          "manor-mitarbeiter-in-verkauf-40-zurich"
+          "dipendente-vendite-40-manor-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-09-11T13:43:49.840Z",
@@ -8668,7 +8768,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hinwil-Mitarbeiterin-Verkauf-Accessoires-40/1374690655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Detailhandelsfachmann/frau EFZ 100%",
@@ -8696,9 +8797,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+      "slug": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
       "slugByLocale": {
-        "it": "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen",
+        "it": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "en": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen-detailhandelsfachmannfrau-efz-100",
         "de": "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100",
         "fr": "detailshandelsfachmann-frau-efz-100-manor-ag-emmen"
@@ -8714,13 +8815,13 @@
       "previousSlugs": [
         "manor-detailhandelsfachmann-frau-efz-100-emmen",
         "detailhandelsfachmann-frau-cfc-100-manor-ag-emmen",
-        "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100"
+        "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-detailhandelsfachmann-frau-efz-100-emmen",
           "detailhandelsfachmann-frau-cfc-100-manor-ag-emmen",
-          "manor-detailhandelsfachmann-frau-efz-100-emmen-detailhandelsfachmannfrau-efz-100"
+          "operatore-trice-del-commercio-al-dettaglio-afc-100-manor-ag-emmen"
         ]
       },
       "firstSeenAt": "2026-09-04T13:38:05.738Z",
@@ -9379,7 +9480,8 @@
       "applyUrl": "https://positions.manor.ch/job/Luzern-Mitarbeiterin-Kasse-40/1370478455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaboratore/trice servizio clienti 50%",
@@ -9529,7 +9631,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-vente-%28Voyage%29-50/1378477455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Voyage) 60%",
@@ -9606,7 +9709,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Collaborateurtrice-vente-%28Voyage%29-60/1379664555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Poissonnerie) 80%",
@@ -9681,7 +9785,8 @@
       "applyUrl": "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-supermarch%C3%A9-%28Poissonnerie%29-80/1378663455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Impiegato/a del commercio dettaglio AFC (Confezione Donna) 100%",
@@ -9750,7 +9855,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lugano-Impiegatoa-del-commercio-dettaglio-AFC-%28Confezione-Donna%29-100/1365919055/",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaboratore/trice supermercato (Salumeria & Formaggi) 50%",
@@ -9811,7 +9917,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vezia-Collaboratoretrice-supermercato-%28Salumeria-&-Formaggi%29-50/1373455155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Cardshop 20%",
@@ -9886,7 +9993,8 @@
       "applyUrl": "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-Cardshop-20/1374096555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice Caisse (Home, Ménage) 100%",
@@ -9959,7 +10067,8 @@
       "applyUrl": "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-Caisse-%28Home%2C-M%C3%A9nage%29-100/1366041555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf Fashion 100%",
@@ -10064,9 +10173,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+      "slug": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
       "slugByLocale": {
-        "it": "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin",
+        "it": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "en": "logistics-specialist-efz-eba-manor-ag-mohlin",
         "de": "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba",
         "fr": "logisticien-ne-efz-eba-manor-ag-mohlin"
@@ -10081,12 +10190,12 @@
       "id": "manor-2d335ec48093",
       "previousSlugs": [
         "manor-logistiker-in-efz-eba-mohlin",
-        "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba"
+        "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-logistiker-in-efz-eba-mohlin",
-          "manor-logistiker-in-efz-eba-mohlin-logistikerin-efz-eba"
+          "impiegato-a-in-logistica-afc-addetto-a-alla-logistica-cfp-manor-ag-mohlin"
         ]
       },
       "firstSeenAt": "2026-08-14T10:36:13.546Z",
@@ -10107,7 +10216,8 @@
       "applyUrl": "https://positions.manor.ch/job/M%C3%B6hlin-Logistikerin-EFZ-EBA/1364601255/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Apprendista Polydesigner 3D 100%",
@@ -10246,7 +10356,8 @@
       "applyUrl": "https://positions.manor.ch/job/Ascona-Impiegatoa-del-commercio-dettaglio-AFC-%28Confezione-Donna%29-100/1365911855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf 80%",
@@ -10403,7 +10514,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Conseiller%C3%A8re-vente-%28Bijouterie%29-100/1366042055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Detailhandelsfachmann/-frau EFZ 100%",
@@ -10547,7 +10659,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice caisse (supermarché) 50%",
@@ -10645,7 +10758,8 @@
       "applyUrl": "https://positions.manor.ch/job/Vevey-Collaborateurtrice-caisse-%28supermarch%C3%A9%29-50/1374761755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Supermarkt Epicerie 50%",
@@ -10673,9 +10787,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+      "slug": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
       "slugByLocale": {
-        "it": "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen",
+        "it": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "en": "employee-supermarket-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
         "de": "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt",
         "fr": "mitarbeiter-dans-supermarkt-epicerie-50-manor-ag-st-gallen"
@@ -10692,14 +10806,14 @@
         "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
         "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen",
         "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen",
-        "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt"
+        "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen-mitarbeiterin-supermarkt",
           "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen",
           "collaboratore-trice-in-supermarkt-epicerie-50-manor-ag-st-gallen",
-          "manor-mitarbeiter-in-supermarkt-epicerie-50-st-gallen-mitarbeiterin-supermarkt"
+          "collaboratore-i-al-supermercato-epicerie-50-manor-ag-st-gallen"
         ]
       },
       "firstSeenAt": "2026-07-07T12:11:24.549Z",
@@ -11084,7 +11198,8 @@
       "applyUrl": "https://positions.manor.ch/job/Locarno-Impiegatoa-del-commercio-dettaglio-AFC-100/1365814355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice Merchandising (Hardgoods) 50%",
@@ -11289,7 +11404,8 @@
       "applyUrl": "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Visual-Merchandising-70/1371394355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Supermarkt 80%",
@@ -11519,7 +11635,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Cuisinier%C3%A8re-%28Manora%29-20/1365418555/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Confection Dames) 50%",
@@ -11748,7 +11865,8 @@
       "applyUrl": "https://positions.manor.ch/job/Sion-Collaborateurtrice-supermarch%C3%A9-%28Boucherie%29-80-de-suite/1371244955/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Kasse/Kundendienst 30%",
@@ -12174,9 +12292,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "panificio-100-manor-ag-monthey",
+      "slug": "panificio-100-manor-ag-monthey-481385c021",
       "slugByLocale": {
-        "it": "panificio-100-manor-ag-monthey",
+        "it": "panificio-100-manor-ag-monthey-481385c021",
         "en": "baker-100-manor-ag-monthey",
         "de": "backer-100-manor-ag-monthey-3a0121",
         "fr": "manor-boulanger-ere-100-monthey-1r2nnf"
@@ -12201,7 +12319,8 @@
         "baker-ear-100-manor-ag-monthey",
         "backer-ohr-100-manor-ag-monthey",
         "panettiere-a-al-100-manor-ag-monthey",
-        "backer-in-100-manor-ag-monthey"
+        "backer-in-100-manor-ag-monthey",
+        "panificio-100-manor-ag-monthey"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12210,7 +12329,8 @@
           "manor-boulanger-ere-100-monthey-2",
           "panificio-100-manor-ag-monthey-7f03f0",
           "pane-orecchie-100-manor-ag-monthey",
-          "panettiere-a-al-100-manor-ag-monthey"
+          "panettiere-a-al-100-manor-ag-monthey",
+          "panificio-100-manor-ag-monthey"
         ],
         "en": [
           "manor-boulanger-ere-100-monthey",
@@ -12330,7 +12450,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-logistique-80/1365557355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Logistik 100%",
@@ -12403,7 +12524,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hochdorf-Mitarbeiterin-Logistik-100/1370914655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Jouets) 20%",
@@ -12711,7 +12833,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Collaborateurtrice-caisse-%28Supermarch%C3%A9%29-40/1378582255/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice supermarché (Charcuteries & Fromages) 80%",
@@ -13017,7 +13140,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Collaborateurtrice-supermarch%C3%A9-%28Epicerie%29-50/1378479155/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Boulanger/ère - Pâtissier/ère 100%",
@@ -13078,7 +13202,8 @@
       "applyUrl": "https://positions.manor.ch/job/Lausanne-Boulanger%C3%A8re-P%C3%A2tissier%C3%A8re-100/1378582055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Stand Dior) 80%",
@@ -13228,7 +13353,8 @@
       "applyUrl": "https://positions.manor.ch/job/Sch%C3%B6nb%C3%BChl-Mitarbeiterin-Kasse-Haushalt-50/1378289655/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice caisse (Parfumerie) 30%",
@@ -13331,9 +13457,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-floor-manager-hardgoods-jouets-papeterie-100-geneve",
+      "slug": "loor-manager-hardgoods-100-manor-ag-geneve",
       "slugByLocale": {
-        "it": "manor-floor-manager-hardgoods-jouets-papeterie-100-geneve",
+        "it": "loor-manager-hardgoods-100-manor-ag-geneve",
         "en": "floor-manager-hardgoods-100-manor-ag-geneve",
         "de": "manor-loor-manager-hardgoods-jouets-papeterie-100-geneve",
         "fr": "manor-loor-manager-hardgoods-jouets-papeterie-100-geneve"
@@ -13348,12 +13474,12 @@
       "id": "manor-4c339530d7b8",
       "previousSlugs": [
         "manor-loor-manager-hardgoods-jouets-papeterie-100-geneve",
-        "loor-manager-hardgoods-100-manor-ag-geneve"
+        "manor-floor-manager-hardgoods-jouets-papeterie-100-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-loor-manager-hardgoods-jouets-papeterie-100-geneve",
-          "loor-manager-hardgoods-100-manor-ag-geneve"
+          "manor-floor-manager-hardgoods-jouets-papeterie-100-geneve"
         ]
       },
       "firstSeenAt": "2026-10-07T09:31:48.413Z",
@@ -13674,7 +13800,8 @@
       "applyUrl": "https://positions.manor.ch/job/La-Chaux-de-Fonds-Collaborateurtrice-service-%28Manora%29-%C3%A9tudiante-20/1379984755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Home & Ménage) 70%",
@@ -13899,7 +14026,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-P%C3%A2tissier%C3%A8re-%28Manora%29-80/1375999455/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Non Food) Etudiant/e 20%",
@@ -13974,7 +14102,8 @@
       "applyUrl": "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-vente-%28Non-Food%29-Etudiante-20/1379725855/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Home & Ménage) 80%",
@@ -14291,7 +14420,8 @@
       "applyUrl": "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Service-50/1375519355/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Boulanger/ère 100%",
@@ -14319,11 +14449,11 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-boulanger-ere-100-monthey",
+      "slug": "panificio-100-manor-ag-monthey-0afc0afe2a",
       "slugByLocale": {
-        "it": "manor-boulanger-ere-100-monthey",
-        "en": "manor-boulanger-ere-100-monthey",
-        "de": "manor-boulanger-ere-100-monthey",
+        "it": "panificio-100-manor-ag-monthey-0afc0afe2a",
+        "en": "baker-100-manor-ag-monthey",
+        "de": "backer-100-manor-ag-monthey",
         "fr": "manor-boulanger-ere-100-monthey"
       },
       "titleByLocale": {
@@ -14335,11 +14465,21 @@
       "sourceLang": "fr",
       "id": "manor-0c1cba5abfb7",
       "previousSlugs": [
-        "manor-boulanger-ere-100-monthey-2"
+        "manor-boulanger-ere-100-monthey-2",
+        "manor-boulanger-ere-100-monthey",
+        "panificio-100-manor-ag-monthey"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "manor-boulanger-ere-100-monthey-2"
+          "manor-boulanger-ere-100-monthey-2",
+          "manor-boulanger-ere-100-monthey",
+          "panificio-100-manor-ag-monthey"
+        ],
+        "en": [
+          "manor-boulanger-ere-100-monthey"
+        ],
+        "de": [
+          "manor-boulanger-ere-100-monthey"
         ]
       },
       "firstSeenAt": "2026-10-12T09:31:50.711Z",
@@ -14662,7 +14802,8 @@
       "applyUrl": "https://positions.manor.ch/job/Basel-Mitarbeiterin-Logistik-50/1378318055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Leiter Security Management 100%",
@@ -14831,9 +14972,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+      "slug": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
       "slugByLocale": {
-        "it": "operatore-logistico-afc-cfp-100-manor-ag-hochdorf",
+        "it": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "en": "logistician-efz-eba-100-manor-ag-hochdorf",
         "de": "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100",
         "fr": "logistiker-dans-efz-eba-100-manor-ag-hochdorf"
@@ -14849,13 +14990,13 @@
       "previousSlugs": [
         "manor-logistiker-in-efz-eba-100-hochdorf",
         "logistiker-in-cfc-afp-100-manor-ag-hochdorf",
-        "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100"
+        "operatore-logistico-afc-cfp-100-manor-ag-hochdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "manor-logistiker-in-efz-eba-100-hochdorf",
           "logistiker-in-cfc-afp-100-manor-ag-hochdorf",
-          "manor-logistiker-in-efz-eba-100-hochdorf-logistikerin-efzeba-100"
+          "operatore-logistico-afc-cfp-100-manor-ag-hochdorf"
         ]
       },
       "firstSeenAt": "2026-08-24T22:01:54.783Z",
@@ -14876,7 +15017,8 @@
       "applyUrl": "https://positions.manor.ch/job/Hochdorf-Logistikerin-EFZEBA-100/1365430055/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Collaborateur/trice vente (Outlet) 50%",
@@ -15140,7 +15282,8 @@
       "validThrough": "2027-01-06T21:42:08.215Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:27:06.859Z"
+      "crawlerMissAt": "2026-12-08T21:27:06.859Z",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter*in Verkauf 20-60%",
@@ -15251,9 +15394,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-macellaio-a-70-vezia",
+      "slug": "macellaio-a-70-manor-ag-vezia",
       "slugByLocale": {
-        "it": "manor-macellaio-a-70-vezia",
+        "it": "macellaio-a-70-manor-ag-vezia",
         "en": "butcher-70-manor-ag-vezia",
         "de": "metzger-70-manor-ag-vezia",
         "fr": "boucher-70-manor-ag-vezia"
@@ -15267,11 +15410,11 @@
       "sourceLang": "it",
       "id": "manor-9255302320d5",
       "previousSlugs": [
-        "macellaio-a-70-manor-ag-vezia"
+        "manor-macellaio-a-70-vezia"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "macellaio-a-70-manor-ag-vezia"
+          "manor-macellaio-a-70-vezia"
         ]
       },
       "firstSeenAt": "2026-10-20T21:28:47.132Z",

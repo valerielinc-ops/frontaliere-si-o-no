@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-aargau",
-  "assembledAt": "2026-12-08T21:43:05.451Z",
+  "assembledAt": "2026-12-13T20:10:20.418Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -494,7 +494,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-6898182c18e4",
@@ -802,7 +803,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-baden-6017698752",
         "en": "legal-intern-legal-intern-100-kanton-aargau-baden",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
@@ -854,7 +855,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
         "interno-legale-interno-legale-100-kanton-aargau-baden",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -864,7 +866,7 @@
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-uxbkbq"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -1051,7 +1053,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-8112f4105415",
@@ -1390,7 +1393,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-1a55b48e5020",
@@ -1559,7 +1563,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-19fc4ba91b9a",
@@ -1898,7 +1903,8 @@
       },
       "streetAddress": "Aarburg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-6d8124086285",
@@ -2066,7 +2072,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-2cc9c89f5ac6",
@@ -2405,7 +2412,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-d2f9e6ea5d20",
@@ -2828,7 +2836,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-0f0607d4876f",
@@ -3430,7 +3439,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-unterkulm",
         "en": "legal-intern-legal-intern-100-kanton-aargau-unterkulm",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm"
       },
       "company": "Kanton Aargau",
@@ -3479,14 +3488,15 @@
       "requirementsByLocale": {},
       "department": "Bezirksgericht Kulm",
       "previousSlugs": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t"
       ],
       "previousSlugsByLocale": {
         "it": [
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-tdcs5t"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -3682,7 +3692,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-aarau",
         "en": "legal-intern-legal-intern-100-kanton-aargau-aarau",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
@@ -3774,7 +3784,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-fdd66286",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-5647d795",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-7097a380",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3804,7 +3815,7 @@
         ],
         "de": [
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-qsbtky",
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-mwoyrl"
         ],
         "fr": [
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
@@ -3920,7 +3931,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-070cf4752f70",
@@ -4004,7 +4016,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-eefed447208b",
@@ -4532,7 +4545,7 @@
       "slugByLocale": {
         "it": "praticante-legale-100-kanton-aargau-bremgarten",
         "en": "legal-trainee-100-kanton-aargau-bremgarten",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stagiaire-juridique-100-kanton-aargau-bremgarten"
       },
       "company": "Kanton Aargau",
@@ -4581,7 +4594,8 @@
       "requirementsByLocale": {},
       "department": "Bezirksgericht Bremgarten",
       "previousSlugs": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4594,7 +4608,7 @@
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
         ]
       },
       "firstSeenAt": "2026-07-04T11:08:20.236Z",
@@ -4696,7 +4710,8 @@
       },
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-81b8e96ca5dc",
@@ -5123,7 +5138,7 @@
       "slugByLocale": {
         "it": "interno-legale-interno-legale-100-kanton-aargau-unterkulm-7e69e5",
         "en": "legal-intern-legal-intern-100-kanton-aargau-unterkulm-7e69e5",
-        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t",
+        "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
         "fr": "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm-7e69e5"
       },
       "company": "Kanton Aargau",
@@ -5177,7 +5192,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4",
         "legal-intern-legal-intern-100-kanton-aargau-unterkulm",
-        "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm"
+        "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5192,7 +5208,7 @@
           "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4"
         ],
         "de": [
-          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-e2qg2t"
         ],
         "fr": [
           "stage-juridique-stage-juridique-100-kanton-aargau-unterkulm",
@@ -5469,7 +5485,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-2b5f7d674432",
@@ -5553,7 +5570,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-fcbfad09aca2",
@@ -5637,7 +5655,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-75bd4db24c9f",
@@ -6393,7 +6412,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-aargau-76f2a564d853",
@@ -6735,8 +6755,8 @@
       "slugByLocale": {
         "de": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton",
         "it": "prasidentin-prasident-der-schlichtungsbehorden-per-miete-e-pacht-40-befristet-kanton-aargau-laufenburg",
-        "en": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton",
-        "fr": "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        "en": "president-president-of-the-conciliation-authorities-for-rent-and-lease-40-temporary-kanton-aargau-laufenburg",
+        "fr": "president-president-des-autorites-de-conciliation-pour-le-loyer-et-la-location-40-temporaire-kanton-aargau-laufenburg"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6787,6 +6807,12 @@
       "previousSlugsByLocale": {
         "it": [
           "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        ],
+        "en": [
+          "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
+        ],
+        "fr": [
+          "prasidentin-prasident-der-schlichtungsbehorden-fur-miete-und-pacht-40-befristet-kanton"
         ]
       },
       "previousSlugs": [
@@ -6811,12 +6837,12 @@
     },
     {
       "id": "kanton-aargau-2741f888bb1d",
-      "slug": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+      "slug": "interno-legale-interno-legale-100-kanton-aargau-laufenburg",
       "slugByLocale": {
         "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "it": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "en": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "fr": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        "it": "interno-legale-interno-legale-100-kanton-aargau-laufenburg",
+        "en": "legal-intern-legal-intern-100-kanton-aargau-laufenburg",
+        "fr": "stage-juridique-stage-juridique-100-kanton-aargau-laufenburg"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6879,16 +6905,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-07-04T11:08:20.236Z"
+      "firstSeenAt": "2026-07-04T11:08:20.236Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-aa6b226664d8",
-      "slug": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
+      "slug": "psicologo-scolastico-60-80-kanton-aargau-aarau",
       "slugByLocale": {
         "de": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "it": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "en": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch",
-        "fr": "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        "it": "psicologo-scolastico-60-80-kanton-aargau-aarau",
+        "en": "school-psychologist-60-80-kanton-aargau-aarau",
+        "fr": "psychologue-scolaire-60-80-kanton-aargau-aarau"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -6951,16 +6991,30 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:41:41.106Z"
+      "firstSeenAt": "2026-12-08T21:41:41.106Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ],
+        "en": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ],
+        "fr": [
+          "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "schulpsychologin-schulpsychologe-60-80-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-e83c00049078",
-      "slug": "praktikum-mediothek-50-90-kanton-aargau-ch",
+      "slug": "stage-mediothek-50-90-kanton-aargau-baden",
       "slugByLocale": {
         "de": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "it": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "en": "praktikum-mediothek-50-90-kanton-aargau-ch",
-        "fr": "praktikum-mediothek-50-90-kanton-aargau-ch"
+        "it": "stage-mediothek-50-90-kanton-aargau-baden",
+        "en": "internship-mediothek-50-90-kanton-aargau-baden",
+        "fr": "stage-mediothek-50-90-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -7023,7 +7077,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:41:40.496Z"
+      "firstSeenAt": "2026-12-08T21:41:40.496Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ],
+        "en": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ],
+        "fr": [
+          "praktikum-mediothek-50-90-kanton-aargau-ch"
+        ]
+      },
+      "previousSlugs": [
+        "praktikum-mediothek-50-90-kanton-aargau-ch"
+      ]
     },
     {
       "id": "kanton-aargau-7dc58063368c",

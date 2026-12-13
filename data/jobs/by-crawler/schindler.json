@@ -1,6 +1,6 @@
 {
   "crawlerKey": "schindler",
-  "assembledAt": "2026-12-08T21:18:45.969Z",
+  "assembledAt": "2026-12-13T20:23:52.474Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -273,7 +273,8 @@
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:18:02.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-b069643dbe5b",
@@ -459,7 +460,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:18:00.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-226d3cf31f3f",
@@ -545,7 +547,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:18:00.187Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-84a1469b220d",
@@ -718,7 +721,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:17:58.738Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-09ce9e9f6710",
@@ -808,7 +812,8 @@
       "streetAddress": "Küssnacht a",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:17:58.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-38747dab18f0",
@@ -1070,7 +1075,8 @@
       "streetAddress": "Küssnacht a",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:17:55.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-75a1a6fd0ea6",
@@ -1167,7 +1173,8 @@
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:55.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-7233ff8b0202",
@@ -1351,7 +1358,8 @@
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:17:53.723Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-49d79c6d04ce",
@@ -1682,7 +1690,8 @@
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:17:50.821Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-af11f019be4a",
@@ -1883,7 +1892,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:43.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-2fc8150a5536",
@@ -1969,7 +1979,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:42.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-351089cd8ec1",
@@ -2404,7 +2415,8 @@
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:36.284Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-2a8c596ef86b",
@@ -2490,7 +2502,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:35.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-d1374400a918",
@@ -2692,7 +2705,8 @@
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:34.119Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-298db5dde8d6",
@@ -2778,7 +2792,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:33.335Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-39aa2f4c461f",
@@ -2872,7 +2887,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:32.617Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-7cd4d372d20a",
@@ -2962,7 +2978,8 @@
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:31.904Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-c348b8589b5b",
@@ -3065,7 +3082,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:31.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-59702e483d80",
@@ -3151,7 +3169,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:29.721Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-9c4b353c2772",
@@ -3328,7 +3347,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:17:28.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-31a1cbcaed3a",
@@ -3412,7 +3432,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:17:27.544Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-1c64def561ba",
@@ -3841,7 +3862,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:17:23.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-a0263678dc22",
@@ -4484,7 +4506,8 @@
       "streetAddress": "Oberentfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:17:18.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-da1194b7a606",
@@ -4562,7 +4585,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:17:18.152Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-9fc566323467",
@@ -4727,7 +4751,8 @@
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:17:15.992Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-3d02bceb11b4",
@@ -4897,7 +4922,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:17:14.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-ee05d98e236c",
@@ -5145,7 +5171,8 @@
       "streetAddress": "Wettswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:17:11.599Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-6515abb2e0ce",
@@ -5403,7 +5430,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:07.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-45f8f02bb7f5",
@@ -5489,7 +5517,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:06.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-e13a72226ed6",
@@ -5588,7 +5617,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:17:05.774Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-0e78e78d569a",
@@ -5790,7 +5820,8 @@
       "streetAddress": "Bussigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:17:04.318Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-dc8ccd4df169",
@@ -5962,7 +5993,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:17:02.850Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-f1e63a070e08",
@@ -6200,7 +6232,8 @@
       "postalCode": "6934",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:17:00.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-3b0eeec16cf9",
@@ -6582,7 +6615,8 @@
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:57.691Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-6f3b2bb17c16",
@@ -6914,7 +6948,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:16:54.831Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-4a383671aa75",
@@ -7000,7 +7035,8 @@
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T21:16:54.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-0ef04b9f8b6e",
@@ -7164,7 +7200,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:16:52.681Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-ef24f10c9bee",
@@ -7422,7 +7459,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:16:50.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-81ff37ecade3",
@@ -7508,7 +7546,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:16:49.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-094e87f3bc27",
@@ -7594,7 +7633,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:16:49.093Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-86b7b701f51c",
@@ -7682,7 +7722,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:48.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-77e328639f49",
@@ -7762,7 +7803,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:47.640Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-fad00c711f39",
@@ -7884,14 +7926,15 @@
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:46.908Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-ac50fb4b31b2",
       "slug": "responsabile-del-consenso-ai-cookie-schindler-sion",
       "slugByLocale": {
         "it": "responsabile-del-consenso-ai-cookie-schindler-sion",
-        "en": "cookie-consent-manager-schindler-sion-qcokaf",
+        "en": "cookie-consent-manager-schindler-sion",
         "de": "cookie-einwilligungsmanager-schindler-sion",
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-sion"
       },
@@ -7951,7 +7994,7 @@
           "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion"
         ],
         "en": [
-          "cookie-consent-manager-schindler-sion"
+          "cookie-consent-manager-schindler-sion-qcokaf"
         ]
       },
       "previousSlugs": [
@@ -7963,7 +8006,7 @@
         "polymechanisches-cfc-elevator-mounter-learning-fur-2027-schindler-sion",
         "polymechanische-fckw-aufzugshalterung-fur-2027-schindler-sion",
         "montatore-polimeccanico-cfc-elevatore-per-2027-schindler-sion",
-        "cookie-consent-manager-schindler-sion"
+        "cookie-consent-manager-schindler-sion-qcokaf"
       ],
       "firstSeenAt": "2026-08-24T21:32:06.358Z",
       "previousSlugCantonByLocale": {
@@ -8001,7 +8044,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:46.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-5ce0113bb788",
@@ -8211,7 +8255,8 @@
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:44.732Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-43239c3e6fdb",
@@ -8298,7 +8343,8 @@
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:44.015Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-4c7775d07114",
@@ -8478,7 +8524,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:42.488Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-163870e9dc4c",
@@ -8564,7 +8611,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:41.778Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-a82d244bb274",
@@ -8742,7 +8790,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:40.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-7807a9a8ea51",
@@ -8750,7 +8799,7 @@
       "slugByLocale": {
         "fr": "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "it": "responsabile-del-consenso-ai-cookie-schindler-bussigny",
-        "en": "cookie-consent-manager-schindler-bussigny-qcnbsr",
+        "en": "cookie-consent-manager-schindler-bussigny",
         "de": "cookie-einwilligungsmanager-schindler-bussigny"
       },
       "company": "Schindler",
@@ -8808,7 +8857,7 @@
           "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny"
         ],
         "en": [
-          "cookie-consent-manager-schindler-bussigny"
+          "cookie-consent-manager-schindler-bussigny-qcnbsr"
         ]
       },
       "previousSlugs": [
@@ -8819,7 +8868,7 @@
         "gestionnaire-de-consentements-pour-les-cookies-schindler-bussigny",
         "swc-trade-apprendimento-dei-dipendenti-per-2027-schindler-bussigny",
         "apprentissage-de-constructeur-d-appareils-industriels-cfc-monteur-d-ascenseurs-schindler-bussigny",
-        "cookie-consent-manager-schindler-bussigny"
+        "cookie-consent-manager-schindler-bussigny-qcnbsr"
       ],
       "firstSeenAt": "2026-08-24T21:32:05.582Z",
       "previousSlugCantonByLocale": {
@@ -8934,7 +8983,8 @@
       "streetAddress": "Steinach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:38.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-fdb3caacb117",
@@ -9185,7 +9235,8 @@
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:16:36.687Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-c97112e77f62",
@@ -9798,7 +9849,8 @@
       "validThrough": "2027-02-21T21:17:36.758Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:18:04.139Z"
+      "crawlerMissAt": "2026-12-08T21:18:04.139Z",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-81d73eddff06",
@@ -10253,7 +10305,8 @@
       "validThrough": "2027-01-26T21:17:18.685Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:18:04.139Z"
+      "crawlerMissAt": "2026-12-08T21:18:04.139Z",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-964277cbc469",
@@ -10343,7 +10396,8 @@
       "validThrough": "2027-01-27T21:17:13.010Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:18:04.139Z"
+      "crawlerMissAt": "2026-12-08T21:18:04.139Z",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-8ba87e043de5",
@@ -10620,7 +10674,8 @@
       "validThrough": "2027-01-26T21:17:06.718Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:18:04.139Z"
+      "crawlerMissAt": "2026-12-08T21:18:04.139Z",
+      "needsRetranslation": true
     },
     {
       "id": "schindler-b4bc7ba7bed9",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hoch-health",
-  "assembledAt": "2026-12-08T21:32:05.502Z",
+  "assembledAt": "2026-12-13T20:07:18.395Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -377,7 +377,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:31:35.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-43beacf4a8e4",
@@ -462,7 +463,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:31:35.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a88bcd8a98c4",
@@ -643,7 +645,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:34.161Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-17182167e081",
@@ -1201,7 +1204,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:31.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a3cb9bde1811",
@@ -1288,7 +1292,8 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:30.926Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-6b3fb0365f6f",
@@ -1484,7 +1489,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:29.995Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-de4063275c3b",
@@ -1670,7 +1676,8 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:29.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-7bcdf3bec09a",
@@ -1858,7 +1865,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:31:28.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-ece5f4bd4087",
@@ -1943,7 +1951,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:31:27.749Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a633fe7bf442",
@@ -2196,7 +2205,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:31:26.380Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-c16def270ec9",
@@ -2485,7 +2495,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:25.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-005cf6bb68a1",
@@ -2584,7 +2595,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:24.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-bc9c52b1a480",
@@ -2855,7 +2867,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:31:23.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a70a33345d98",
@@ -3379,7 +3392,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:20.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-db17bb4d794f",
@@ -3644,7 +3658,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:31:19.380Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-dcdd03a222bc",
@@ -3822,7 +3837,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:18.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-169b214b381f",
@@ -4017,7 +4033,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T21:31:17.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-013ab099a2a7",
@@ -4212,7 +4229,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:16.640Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-5106bcd900c8",
@@ -4289,7 +4307,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:16.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a793fe00453b",
@@ -4388,7 +4407,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:15.704Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-2551d81499ed",
@@ -4465,7 +4485,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:15.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-00cc7cf07a2d",
@@ -4542,7 +4563,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:14.792Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-9e63e5afa5a9",
@@ -4804,7 +4826,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:31:13.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-aba0a6c67502",
@@ -5053,7 +5076,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:31:12.000Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-daca761aae85",
@@ -5136,7 +5160,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:31:11.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-99ef78f0cec7",
@@ -5219,7 +5244,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:31:11.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-fc46e0bfa9c9",
@@ -5296,7 +5322,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:31:10.625Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-af413a8d3a9f",
@@ -5729,7 +5756,8 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:31:08.319Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-328674b6d83c",
@@ -5812,7 +5840,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:31:07.883Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-9ba8d747a199",
@@ -6059,7 +6088,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:31:06.533Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-db42bf4ee31c",
@@ -6240,7 +6270,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:31:05.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-69a33c4d978b",
@@ -6518,7 +6549,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:31:04.266Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-a231463533e4",
@@ -6872,7 +6904,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:02.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-8f9b5bfd3f3f",
@@ -6954,7 +6987,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:01.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-88881f8b48bb",
@@ -7031,7 +7065,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T21:31:01.469Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-f40db002aa58",
@@ -7284,7 +7319,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:31:00.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-ef9e867104a7",
@@ -7369,7 +7405,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:30:59.644Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-2c8dbd64333f",
@@ -7791,7 +7828,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:30:57.355Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-bc1638dd9498",
@@ -7973,7 +8011,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:30:56.417Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-9eeec9dde4dd",
@@ -8140,7 +8179,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:30:55.510Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-6fb2ba4aa077",
@@ -8223,7 +8263,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:30:55.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-e3ce82ca6071",
@@ -8306,7 +8347,8 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:30:54.600Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-7a66c8e118a7",
@@ -8389,7 +8431,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:30:54.140Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-65c1e6864422",
@@ -8473,7 +8516,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:30:53.675Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-608b591aa6cb",
@@ -8636,7 +8680,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:30:52.780Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-2f595d1470b1",
@@ -8719,7 +8764,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:30:52.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-797cbce0818d",
@@ -8832,7 +8878,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:30:51.849Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-3af0df556086",
@@ -9134,7 +9181,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:30:50.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-e1b272ac4f22",
@@ -9386,7 +9434,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:30:49.435Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-8037171217d1",
@@ -9875,7 +9924,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:30:46.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-076de07fa039",
@@ -10390,7 +10440,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:30:44.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-bf08f711b247",
@@ -10837,7 +10888,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:30:41.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-f863cefdac95",
@@ -10992,7 +11044,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:30:40.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-48c96e62eaed",
@@ -11543,7 +11596,8 @@
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:30:37.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-d4439b69f3a3",
@@ -11782,7 +11836,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:30:36.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-c6f1fc9e7fd4",
@@ -11949,7 +12004,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:30:35.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-9d49763d110d",
@@ -12026,7 +12082,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:30:34.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-6da4c9e1e674",
@@ -12449,7 +12506,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:30:32.215Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-481b53ce6905",
@@ -12709,7 +12767,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:30:30.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-2cd529e65c22",
@@ -12890,7 +12949,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:30:29.913Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-d4bc4c667a5b",
@@ -13129,7 +13189,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:30:28.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-8a1ee2cd8866",
@@ -13546,7 +13607,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:30:26.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-3779b3593a96",
@@ -13631,7 +13693,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:30:26.239Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-07b53ea65055",
@@ -13979,7 +14042,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:30:01.206Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-305a9037fa33",
@@ -14320,7 +14384,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:29:59.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-5bbc4ab576e7",
@@ -14403,7 +14468,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:29:58.775Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-ba4c25154079",
@@ -14653,7 +14719,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:29:57.387Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-0aa16e422d6e",
@@ -15338,7 +15405,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:29:53.691Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-e798485775bd",
@@ -15763,7 +15831,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:29:51.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-749a6a27b712",
@@ -15854,7 +15923,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:29:50.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-5757c8d80547",
@@ -15961,7 +16031,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:29:50.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-40820c2d49d6",
@@ -16155,7 +16226,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:29:49.312Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-df0f5dafb931",
@@ -16250,7 +16322,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:29:48.864Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-ae833269b3da",
@@ -16327,7 +16400,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:29:48.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-651a2991c738",
@@ -16406,7 +16480,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:29:47.894Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-c46b52cb016e",
@@ -16561,7 +16636,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:29:46.964Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-8239ecf0cf81",
@@ -16652,7 +16728,8 @@
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:29:46.500Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-f58368665bfb",
@@ -16752,7 +16829,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:29:46.059Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-d2af6c002f8c",
@@ -16840,12 +16918,12 @@
     },
     {
       "id": "hoch-health-f0f3dd772f35",
-      "slug": "medizinische-r-praxisassistent-in-40-hoch-health-altstatten",
+      "slug": "assistente-di-studio-medico-40-hoch-health-ostschweiz-altstatten",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-40-hoch-health-altstatten",
-        "it": "medizinische-r-praxisassistent-in-40-hoch-health-altstatten",
-        "en": "medizinische-r-praxisassistent-in-40-hoch-health-altstatten",
-        "fr": "medizinische-r-praxisassistent-in-40-hoch-health-altstatten"
+        "it": "assistente-di-studio-medico-40-hoch-health-ostschweiz-altstatten",
+        "en": "medical-practice-assistant-40-hoch-health-ostschweiz-altstatten",
+        "fr": "assistant-e-medical-e-40-hoch-health-ostschweiz-altstatten"
       },
       "company": "HOCH Health Ostschweiz",
       "companyKey": "hoch-health",
@@ -16907,7 +16985,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:29:45.125Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:45.125Z"
+      "firstSeenAt": "2026-12-08T21:29:45.125Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-40-hoch-health-altstatten"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-40-hoch-health-altstatten"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-40-hoch-health-altstatten"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-40-hoch-health-altstatten"
+      ]
     },
     {
       "id": "hoch-health-0128a6ec047f",
@@ -17062,7 +17155,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:29:44.173Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-ae3d8db5ab3f",
@@ -17163,7 +17257,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:29:43.662Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hoch-health-9290080b8bbc",

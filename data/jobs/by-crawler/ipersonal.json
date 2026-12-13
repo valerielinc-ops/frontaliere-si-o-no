@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ipersonal",
-  "assembledAt": "2026-12-08T21:20:53.292Z",
+  "assembledAt": "2026-12-13T20:07:55.893Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -174,9 +174,9 @@
     },
     {
       "id": "ipersonal-73624a3fc984",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
         "en": "care-vacancies-medipersonal-aarberg-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
         "fr": "emplois-vacants-medipersonal-aarberg-und-umgebung"
@@ -234,7 +234,7 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -247,7 +247,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-462f871861",
           "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-aarberg-bern",
@@ -394,13 +394,14 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:20:40.744Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-b77073a5d5a5",
-      "slug": "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen-und-umgebung",
+      "slug": "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen",
       "slugByLocale": {
-        "it": "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen-und-umgebung",
+        "it": "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen",
         "en": "professional-professional-health-efz-medipersonal-st-gallen-und-umgebung",
         "de": "fachmann-fachfrau-gesundheit-efz-medipersonal-st-gallen-und-umgebung",
         "fr": "professionnel-professionnel-sante-efz-medipersonal-st-gallen-und-umgebung"
@@ -452,7 +453,7 @@
         "professional-professional-health-efz-medipersonal-san-gallo",
         "professionnel-professionnel-sante-efz-medipersonal-san-gallo",
         "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-san-gallo",
-        "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen"
+        "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -461,7 +462,7 @@
           "fachmann-fachfrau-gesundheit-cfc-medipersonal-san-gallo",
           "fachmann-fachfrau-gesundheit-efz-medipersonal-st-gallen-und-umgebung",
           "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-san-gallo",
-          "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen"
+          "operatore-sociosanitario-operatrice-sociosanitaria-afc-medipersonal-st-gallen-und-umgebung"
         ],
         "en": [
           "fachmann-fachfrau-gesundheit-efz-medipersonal-st-gallen-und-umgebung-einsatzbeginn-ab-sofort-oder-nach-vereinbarung",
@@ -496,13 +497,14 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:20:40.443Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-b6bfedc76300",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
         "en": "care-vacancies-medipersonal-bern-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
         "fr": "emplois-vacants-medipersonal-bern-und-umgebung"
@@ -560,7 +562,7 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+        "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -573,7 +575,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-bern-1cb64a7a44",
           "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-bern-bern",
@@ -718,7 +720,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:20:39.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-5a0d910b7300",
@@ -812,7 +815,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:20:39.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-46c580292684",
@@ -908,7 +912,8 @@
       "streetAddress": "Flawil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:20:39.237Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-56357df50830",
@@ -1008,7 +1013,8 @@
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:20:38.936Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-8f7c5b3fdffe",
@@ -1104,7 +1110,8 @@
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:20:38.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-7f7261a7dfa2",
@@ -1355,7 +1362,8 @@
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:20:37.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-991286b9e792",
@@ -1521,7 +1529,8 @@
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:20:37.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-1ad8667a25de",
@@ -1936,7 +1945,8 @@
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:20:35.618Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-67bc63a167c4",
@@ -2017,7 +2027,8 @@
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:20:35.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-7f96a069b08e",
@@ -2102,7 +2113,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:20:35.015Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-1b217767e3cb",
@@ -2187,7 +2199,8 @@
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:20:34.714Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-349348c0cef1",
@@ -2270,7 +2283,8 @@
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:20:34.413Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-11036bad0204",
@@ -2353,7 +2367,8 @@
       "streetAddress": "Wil (SG)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:20:34.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-52c21b8a1aaa",
@@ -2438,7 +2453,8 @@
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:20:33.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-caeb2f3639f6",
@@ -2523,7 +2539,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:20:33.509Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-a92a7a0c1138",
@@ -2689,7 +2706,8 @@
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:20:32.906Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-5c57343bbc0b",
@@ -2774,11 +2792,12 @@
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:20:32.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-8797c7afe0b3",
-      "slug": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
+      "slug": "infermiere-a-diplomato-a-sss-medipersonal-region-unterseen-be",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-region-unterseen-be",
         "it": "infermiere-a-diplomato-a-sss-medipersonal-region-unterseen-be",
@@ -2844,7 +2863,8 @@
       "firstSeenAt": "2026-12-08T21:20:32.302Z",
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachmann-frau-hf-medipersonal-unterseen"
+          "pflegefachmann-frau-hf-medipersonal-unterseen",
+          "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
         ],
         "en": [
           "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
@@ -2856,11 +2876,12 @@
       "previousSlugs": [
         "pflegefachmann-frau-hf-medipersonal-unterseen",
         "pflegefachmann-frau-hf-medipersonal-region-unterseen-be"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "ipersonal-7aec939db671",
-      "slug": "fachmann-frau-betreuung-cfc-medipersonal-weinfelden-tg",
+      "slug": "operatore-trice-socioassistenziale-afc-medipersonal-weinfelden-tg",
       "slugByLocale": {
         "de": "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
         "it": "operatore-trice-socioassistenziale-afc-medipersonal-weinfelden-tg",
@@ -2909,7 +2930,8 @@
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
-          "fachmann-frau-betreuung-cfc-medipersonal-weinfelden"
+          "fachmann-frau-betreuung-cfc-medipersonal-weinfelden",
+          "fachmann-frau-betreuung-cfc-medipersonal-weinfelden-tg"
         ],
         "en": [
           "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg"
@@ -2920,7 +2942,8 @@
       },
       "previousSlugs": [
         "fachmann-frau-betreuung-efz-medipersonal-weinfelden-tg",
-        "fachmann-frau-betreuung-cfc-medipersonal-weinfelden"
+        "fachmann-frau-betreuung-cfc-medipersonal-weinfelden",
+        "fachmann-frau-betreuung-cfc-medipersonal-weinfelden-tg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -2939,7 +2962,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:20:31.999Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:31.999Z"
+      "firstSeenAt": "2026-12-08T21:20:31.999Z",
+      "needsRetranslation": true
     }
   ]
 }

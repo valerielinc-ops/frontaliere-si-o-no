@@ -1,6 +1,6 @@
 {
   "crawlerKey": "fmi",
-  "assembledAt": "2026-12-08T21:19:13.099Z",
+  "assembledAt": "2026-12-13T20:03:07.068Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -513,7 +513,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:23.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-4a892c807c3d",
@@ -985,7 +986,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:20.900Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-084f2cedcd42",
@@ -1306,7 +1308,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:19.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-7228d9f5ba47",
@@ -1402,7 +1405,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:19.131Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-10b255511801",
@@ -1479,7 +1483,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:18.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-541f6ca4054b",
@@ -1575,7 +1580,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:18.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-245c75923c9c",
@@ -1671,7 +1677,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:17.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-be32f19c14dc",
@@ -1765,7 +1772,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:17.424Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-593edc64ece6",
@@ -1864,7 +1872,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:16.932Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-5b33656218a9",
@@ -2083,7 +2092,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:15.985Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d2c3915bcbf3",
@@ -2160,7 +2170,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:15.509Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-220580d4c881",
@@ -2262,7 +2273,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:15.000Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d0b677b34def",
@@ -2339,7 +2351,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:14.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-15512036df79",
@@ -2586,7 +2599,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:13.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-70144ea9bd0d",
@@ -2762,7 +2776,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:12.217Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-dd778f06ac79",
@@ -3030,7 +3045,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:10.782Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-9fa43669848d",
@@ -3197,7 +3213,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:09.869Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-f469c27ff4fd",
@@ -3382,7 +3399,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:08.940Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-6af831aa43d1",
@@ -3651,7 +3669,7 @@
       "slugByLocale": {
         "it": "professionista-hf-fh-90-spitaler-fmi-ag-unterseen",
         "en": "care-professional-hf-fh-90-spitaler-fmi-ag-unterseen",
-        "de": "pflegefachperson-hf-fh-90-fmi-unterseen",
+        "de": "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen",
         "fr": "professionnel-de-soins-hf-fh-90-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3709,7 +3727,7 @@
           "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
         ],
         "de": [
-          "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
+          "pflegefachperson-hf-fh-90-fmi-unterseen"
         ],
         "fr": [
           "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
@@ -3985,7 +4003,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:18:05.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-4006ef508f3b",
@@ -3993,7 +4012,7 @@
       "slugByLocale": {
         "it": "farmacista-80-spitaler-fmi-ag-unterseen",
         "en": "pharmacist-80-spitaler-fmi-ag-unterseen",
-        "de": "apotheker-in-80-fmi-unterseen",
+        "de": "apotheker-in-80-spitaler-fmi-ag-unterseen",
         "fr": "pharmacien-ne-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -4038,8 +4057,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "apotheker-in-80-fmi-unterseen",
-        "apotheker-in-80-spitaler-fmi-ag-unterseen"
+        "apotheker-in-80-fmi-unterseen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4049,7 +4067,7 @@
           "apotheker-in-80-fmi-unterseen"
         ],
         "de": [
-          "apotheker-in-80-spitaler-fmi-ag-unterseen"
+          "apotheker-in-80-fmi-unterseen"
         ],
         "fr": [
           "apotheker-in-80-fmi-unterseen"
@@ -4072,7 +4090,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:18:04.967Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-604ed2eeeebf",
@@ -4238,7 +4257,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:18:04.015Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-c6c9214bfdb9",
@@ -4493,7 +4513,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:18:02.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d7eb11a74d1d",
@@ -4576,7 +4597,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:18:01.913Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-7e387eabdd1f",
@@ -4659,7 +4681,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:18:01.416Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-9d6d0f79c707",
@@ -4753,7 +4776,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:18:00.906Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-1fa6ad56b6ef",
@@ -4838,7 +4862,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:18:00.397Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-2daf97459680",
@@ -4846,7 +4871,7 @@
       "slugByLocale": {
         "it": "op-impiegata-impiegato-in-logistica-80-spitaler-fmi-ag-unterseen",
         "en": "operating-room-logistics-specialist-80-spitaler-fmi-ag-unterseen",
-        "de": "op-logistiker-in-80-fmi-unterseen",
+        "de": "op-logistiker-in-80-spitaler-fmi-ag-unterseen",
         "fr": "logisticien-logisticienne-de-bloc-operatoire-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -4903,7 +4928,7 @@
           "op-logistiker-in-80-spitaler-fmi-ag-unterseen"
         ],
         "de": [
-          "op-logistiker-in-80-spitaler-fmi-ag-unterseen"
+          "op-logistiker-in-80-fmi-unterseen"
         ],
         "fr": [
           "op-logistiker-in-80-spitaler-fmi-ag-unterseen"
@@ -5097,9 +5122,9 @@
     },
     {
       "id": "fmi-f682b2ab4403",
-      "slug": "pflegefachfrau-pflegefachmann-hf-fh-e-praxisausbildner-in-60-100-station-chirurgie-orthopala-spitaler-fmi-ag-unterseen",
+      "slug": "infermiere-a-diplomato-a-sss-sup-e-formatore-trice-pratico-a-60-100-reparto-chirurgia-ortopedia-spitaler-fmi-ag",
       "slugByLocale": {
-        "it": "pflegefachfrau-pflegefachmann-hf-fh-e-praxisausbildner-in-60-100-station-chirurgie-orthopala-spitaler-fmi-ag-unterseen",
+        "it": "infermiere-a-diplomato-a-sss-sup-e-formatore-trice-pratico-a-60-100-reparto-chirurgia-ortopedia-spitaler-fmi-ag",
         "en": "registered-nurse-hf-fh-and-practice-educator-60-100-surgical-orthopedic-ward-spitaler-fmi-ag-unterseen",
         "de": "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie",
         "fr": "infirmier-ere-diplome-e-es-hes-et-formateur-rice-en-pratique-60-100-service-de-chirurgie-orthopedie-spitaler-fmi-ag"
@@ -5147,11 +5172,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie"
+        "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie",
+        "pflegefachfrau-pflegefachmann-hf-fh-e-praxisausbildner-in-60-100-station-chirurgie-orthopala-spitaler-fmi-ag-unterseen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie"
+          "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie",
+          "pflegefachfrau-pflegefachmann-hf-fh-e-praxisausbildner-in-60-100-station-chirurgie-orthopala-spitaler-fmi-ag-unterseen"
         ],
         "en": [
           "pflegefachfrau-pflegefachmann-hf-fh-und-praxisausbildner-in-60-100-station-chirurgie"
@@ -5181,12 +5208,12 @@
     },
     {
       "id": "fmi-cfcfa9cfc66c",
-      "slug": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
+      "slug": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
       "slugByLocale": {
-        "it": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
-        "en": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
-        "de": "pflegefachperson-hf-30-50-fmi-frutigen",
-        "fr": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+        "it": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
+        "en": "care-professional-hf-30-50-spitaler-fmi-ag-frutigen",
+        "de": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
+        "fr": "professionnel-de-soins-hf-30-50-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5231,11 +5258,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegefachperson-hf-30-50-fmi-frutigen"
+        "pflegefachperson-hf-30-50-fmi-frutigen",
+        "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-hf-30-50-fmi-frutigen",
+          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+        ],
+        "en": [
+          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+        ],
+        "de": [
           "pflegefachperson-hf-30-50-fmi-frutigen"
+        ],
+        "fr": [
+          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
         ]
       },
       "firstSeenAt": "2026-12-07T21:16:27.030Z",
@@ -5259,12 +5297,12 @@
     },
     {
       "id": "fmi-7c0c94f4096f",
-      "slug": "ergotherapeut-in-60-80-fmi-unterseen",
+      "slug": "terapista-occupazionale-60-80-spitaler-fmi-ag-unterseen",
       "slugByLocale": {
-        "de": "ergotherapeut-in-60-80-fmi-unterseen",
-        "it": "ergotherapeut-in-60-80-fmi-unterseen",
-        "en": "ergotherapeut-in-60-80-fmi-unterseen",
-        "fr": "ergotherapeut-in-60-80-fmi-unterseen"
+        "de": "ergotherapeut-in-60-80-spitaler-fmi-ag-unterseen",
+        "it": "terapista-occupazionale-60-80-spitaler-fmi-ag-unterseen",
+        "en": "occupational-therapist-60-80-spitaler-fmi-ag-unterseen",
+        "fr": "ergotherapie-60-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
       "companyKey": "fmi",
@@ -5325,7 +5363,25 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:17:57.458Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "ergotherapeut-in-60-80-fmi-unterseen"
+        ],
+        "en": [
+          "ergotherapeut-in-60-80-fmi-unterseen"
+        ],
+        "de": [
+          "ergotherapeut-in-60-80-fmi-unterseen"
+        ],
+        "fr": [
+          "ergotherapeut-in-60-80-fmi-unterseen"
+        ]
+      },
+      "previousSlugs": [
+        "ergotherapeut-in-60-80-fmi-unterseen"
+      ]
     }
   ]
 }

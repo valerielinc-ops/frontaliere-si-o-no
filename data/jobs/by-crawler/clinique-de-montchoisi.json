@@ -1,6 +1,6 @@
 {
   "crawlerKey": "clinique-de-montchoisi",
-  "assembledAt": "2026-12-08T21:39:14.904Z",
+  "assembledAt": "2026-12-13T19:56:13.099Z",
   "runId": "48163738920",
   "jobs": [
     {
@@ -10,7 +10,7 @@
         "it": "cm-assc-clinique-de-montchoisi",
         "en": "cm-assc-clinique-de-montchoisi",
         "de": "cm-assc-clinique-de-montchoisi",
-        "fr": "cm-assc-clinique-de-montchoisi"
+        "fr": "cm-assc-clinique-de-montchoisi-lausanne"
       },
       "company": "Clinique de Montchoisi",
       "companyKey": "clinique-de-montchoisi",
@@ -55,11 +55,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "cm-assc-clinique-de-montchoisi-lausanne"
+        "cm-assc-clinique-de-montchoisi"
       ],
       "previousSlugsByLocale": {
         "fr": [
-          "cm-assc-clinique-de-montchoisi-lausanne"
+          "cm-assc-clinique-de-montchoisi"
         ]
       },
       "firstSeenAt": "2026-11-13T09:29:22.840Z",
@@ -239,7 +239,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:39:04.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "clinique-de-montchoisi-7a363245f8ae",

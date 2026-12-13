@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kantonsspital-graubuenden-ksgr",
-  "assembledAt": "2026-12-08T21:27:20.899Z",
+  "assembledAt": "2026-12-13T20:10:57.093Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -26,12 +26,12 @@
       "employmentType": "80 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-08T21:27:15.591Z",
-      "slug": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
+      "slug": "segretario-del-dipartimento-e-segretariato-leader-della-medicina-interna-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "it": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "en": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "fr": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        "it": "segretario-del-dipartimento-e-segretariato-leader-della-medicina-interna-kantonsspital-graubunden-chur",
+        "en": "departmental-secretary-and-team-leader-secretariat-internal-medicine-kantonsspital-graubunden-chur",
+        "fr": "secretaire-ministeriel-et-chef-d-equipe-secretariat-medecine-interne-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Departementssekretär:in und Teamleiter:in Sekretariat Innere Medizin",
@@ -66,7 +66,21 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-07T21:38:33.683Z"
+      "firstSeenAt": "2026-12-07T21:38:33.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ]
+      },
+      "previousSlugs": [
+        "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+      ]
     },
     {
       "id": "10286728",
@@ -281,7 +295,7 @@
           "medizinische-r-praxisassistent-in-hno-klinik-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-hno-klinik/23b00594-a2ce-4c86-aa92-5f82a3472f4a",
       "streetAddressSource": "listing-source",
@@ -673,7 +687,7 @@
           "arztsekretar-in-medizinische-poliklinik-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/arztsekretaer-in-medizinische-poliklinik/424eb5c1-03b4-4333-9d4f-318d7d3e9526",
       "streetAddressSource": "listing-source",
@@ -749,7 +763,7 @@
           "assistenzarztin-assistenzarzt-kardiologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-kardiologie/7fa27265-7dc1-44f9-bf0f-a85fc4fb6592",
       "streetAddressSource": "listing-source",
@@ -828,7 +842,7 @@
           "pflegefachfrau-pflegefachmann-innere-medizin-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-innere-medizin/34e96ec7-428b-4e77-8957-38fa56ea1dc5",
       "streetAddressSource": "listing-source",
@@ -1057,7 +1071,7 @@
           "pflegefachfrau-pflegefachmann-innere-medizin-kantonsspital-graubunden-chur-dt3sis"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-innere-medizin/0565efcd-46f5-415c-a35a-e35fbbb4681c",
       "streetAddressSource": "listing-source",
@@ -1130,7 +1144,7 @@
           "apotheker-in-klinikbetreuung-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/apotheker-in-klinikbetreuung/ec97f518-0793-4629-ba5d-aa0ecaa34246",
       "streetAddressSource": "listing-source",
@@ -1647,7 +1661,7 @@
           "medizinische-r-praxisassistent-in-plastische-chirurgie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-plastische-chirurgie/23bc8196-9830-4131-a894-f674f838e68d",
       "streetAddressSource": "listing-source",
@@ -1720,7 +1734,7 @@
           "teamleiter-in-intermediate-care-walenstadt-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/teamleiter-in-intermediate-care-walenstadt/5b4cdfd0-ff7a-4443-b62b-d60685f5ff0c",
       "streetAddressSource": "listing-source",
@@ -1878,7 +1892,7 @@
           "diatkochin-diatkoch-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/diaetkoechin-diaetkoch/9f576483-0af4-4456-852e-b3a16d3e76c6",
       "streetAddressSource": "listing-source",
@@ -2237,7 +2251,7 @@
         "fr": "specialiste-en-radiologie-specialiste-en-radiologie-medecine-nucleaire-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Radiologiefachfrau / Radiologiefachmann Nuklearmedizin",
+        "de": "Radiologiefachfrau / Radiologiefachmann<br/>Nuklearmedizin",
         "it": "Specialista di radiologia / Specialista di radiologia Medicina nucleare",
         "en": "Radiology specialist / Radiology specialist Nuclear Medicine",
         "fr": "Spécialiste en radiologie / Spécialiste en radiologie Médecine nucléaire"
@@ -2518,7 +2532,7 @@
           "medizinische-r-praxisassistent-in-zentrale-notfallstation-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-zentrale-notfallstation/170aa89c-70b4-4346-b39e-50d64666f362",
       "streetAddressSource": "listing-source",
@@ -2605,7 +2619,7 @@
           "assistenzarztin-assistenzarzt-radiologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-radiologie/7b5c1bad-2b4b-483f-a2a4-e882425a08a0",
       "streetAddressSource": "listing-source",
@@ -2648,7 +2662,7 @@
         "fr": "specialiste-en-radiologie-specialiste-en-radiologie-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Radiologiefachfrau / Radiologiefachmann",
+        "de": "Radiologiefachfrau / Radiologiefachmann Radio-Onkologie",
         "it": "Specialista di radiologia / Specialista di radiologia",
         "en": "Radiology specialist / Radiology specialist",
         "fr": "Spécialiste en radiologie / Spécialiste en radiologie"
@@ -2971,7 +2985,7 @@
         "fr": "sante-efz-cardiologie-nephrologie-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Fachperson Gesundheit EFZ Kardiologie / Nephrologie",
+        "de": "Fachfrau / Fachmann Gesundheit Kardiologie / Nephrologie",
         "it": "Salute EFZ Cardiologia / Nefrologia",
         "en": "Health EFZ Cardiology / Nephrology",
         "fr": "Santé EFZ Cardiologie / Néphrologie"
@@ -3007,7 +3021,7 @@
           "fachperson-gesundheit-efz-kardiologie-nephrologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/fachfrau-fachmann-gesundheit-kardiologie-nephrologie/d7d0d1f2-d052-48dd-99bd-6c342a931060",
       "streetAddressSource": "listing-source",
@@ -3086,7 +3100,7 @@
           "pflegefachfrau-pflegefachmann-kardiologie-nephrologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-kardiologie-nephrologie/1f89f9e9-74e6-4478-bb79-c56c53a6bc48",
       "streetAddressSource": "listing-source",
@@ -3129,7 +3143,7 @@
         "fr": "endoscopie-professionnelle-des-soins-infirmiers-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau/ Pflegefachmann Endoskopie",
+        "de": "Medizinische:r Praxisassistent:in Endoskopie",
         "it": "Infermieristica endoscopia professionale",
         "en": "Nursing professional endoscopy",
         "fr": "Endoscopie professionnelle des soins infirmiers"
@@ -3413,7 +3427,7 @@
           "medizinische-r-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ambulatorium-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ambulatorium/86c70561-9afc-4dd9-a8f2-b20682a8a244",
       "streetAddressSource": "listing-source",
@@ -3456,7 +3470,7 @@
         "fr": "analyste-biomedical-en-medecine-de-laboratoire-numerique-hf-fh-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Biomedizinische:r Analytiker:in HF/FH digitale Labormedizin",
+        "de": "Biomedizinische:r Analytiker:in digitale Labormedizin",
         "it": "Biomedica: Analista: nella medicina di laboratorio digitale",
         "en": "Biomedical:r analyst digital laboratory medicine",
         "fr": "Analyste biomédical: en médecine de laboratoire numérique HF/FH"
@@ -3908,7 +3922,7 @@
           "stv-stationsleiter-in-akutgeriatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/stv-stationsleiter-in-akutgeriatrie/1664d583-3394-4853-80c1-7e1d7f2a6f6f",
       "streetAddressSource": "listing-source",
@@ -3981,7 +3995,7 @@
           "pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-chirurgie/b9d8b0f2-111d-4462-9213-13625a91a1f8",
       "streetAddressSource": "listing-source",
@@ -4024,7 +4038,7 @@
         "fr": "cadre-medical-cadre-medical-medecine-clinique-d-urgence-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Kaderärztin / Kaderarzt Klinische Notfallmedizin",
+        "de": "Hausärztin / Hausarzt Notfallpraxis",
         "en": "Medical cadre / medical cadre Clinical Emergency Medicine",
         "fr": "Cadre médical / cadre médical Médecine clinique d'urgence",
         "it": "Medico Senior Medicina Clinica d'Emergenza"
@@ -4251,7 +4265,7 @@
         "en": "nurse-care-professional-palliative-care-kantonsspital-graubunden-walenstadt"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau / Pflegefachmann",
+        "de": "Pflegefachfrau / Pflegefachmann Palliative Care",
         "en": "Nurse/Care Professional Palliative Care",
         "it": "Infermiera/Care Professional Palliative Care",
         "fr": "Soins palliatifs professionnels"
@@ -4324,7 +4338,7 @@
         "en": "nurse-care-professional-palliative-care-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau / Pflegefachmann",
+        "de": "Pflegefachfrau / Pflegefachmann Palliative Care",
         "en": "Nurse/Care Professional Palliative Care",
         "it": "Infermiera/Care Professional Palliative Care",
         "fr": "Soins palliatifs professionnels"
@@ -4485,12 +4499,12 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-08T21:27:15.599Z",
-      "slug": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
+      "slug": "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "it": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "en": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "fr": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        "it": "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
+        "en": "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
+        "fr": "professionnels-professionnels-industrie-hoteliere-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft",
@@ -4525,7 +4539,21 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-05-17T10:33:43.517Z"
+      "firstSeenAt": "2026-05-17T10:33:43.517Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+        ]
+      },
+      "previousSlugs": [
+        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+      ]
     },
     {
       "id": "10020193",
@@ -4552,7 +4580,7 @@
       "crawledAt": "2026-12-08T21:27:15.599Z",
       "slug": "apprendista-hotelieria-e-gestione-alberghiera-kantonsspital-graubunden-chur",
       "slugByLocale": {
-        "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy",
+        "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
         "it": "apprendista-hotelieria-e-gestione-alberghiera-kantonsspital-graubunden-chur",
         "en": "apprentice-hotelier-and-housekeeping-kantonsspital-graubunden-chur",
         "fr": "apprenti-e-hotellerie-et-gestion-d-hotellerie-kantonsspital-graubunden-chur"
@@ -4585,7 +4613,8 @@
         "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
         "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
         "professionnels-professionnels-industrie-hoteliere-kantonsspital-graubunden-chur",
-        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982"
+        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982",
+        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4594,7 +4623,7 @@
           "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982"
         ],
         "de": [
-          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy"
         ],
         "en": [
           "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
@@ -4782,7 +4811,7 @@
           "physiotherapeute-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/physiotherapeut-in/92505d4d-9458-4fe8-8709-6641664ade1c",
       "streetAddressSource": "listing-source",
@@ -4855,7 +4884,7 @@
           "biomedizinische-r-analytiker-in-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/biomedizinische-r-analytiker-in/12ca8686-540d-4caa-82b0-a3aadb8e10a9",
       "streetAddressSource": "listing-source",
@@ -4928,7 +4957,7 @@
           "neuropsychologin-neuropsychologe-padiatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/neuropsychologin-neuropsychologe-paediatrie/9f0ec9c0-27a3-4ea2-8d72-f0482c5423bb",
       "streetAddressSource": "listing-source",
@@ -5220,7 +5249,7 @@
         "en": "expert-expert-intensive-care-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Expertin / Expertin Intensivpflege",
+        "de": "Expertin / Experte Intensivpflege",
         "en": "Expert / Expert Intensive Care",
         "it": "Esperta / Esperto di Terapia Intensiva",
         "fr": "Expert / Experte en Soins Intensifs"
@@ -5820,7 +5849,7 @@
         "en": "expert-expert-intensive-care-child-intensive-care-unit-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Expertin / Expertin Intensivpflege Kinderintensivstation",
+        "de": "Expertin / Experte Intensivpflege Kinderintensivstation",
         "en": "Expert / expert intensive care child intensive care unit",
         "it": "Esperta / Esperto in cure intensive pediatriche",
         "fr": "Expert(e) en soins intensifs pédiatriques"
@@ -5896,7 +5925,7 @@
         "en": "nursing-specialist-visceral-surgery-kantonsspital-graubunden-chur-f86fe2"
       },
       "titleByLocale": {
-        "de": "Pflegefachkraft für Viszeralchirurgie",
+        "de": "Pflegefachfrau / Pflegefachmann Viszeralchirurgie",
         "en": "Nursing specialist Visceral surgery",
         "it": "Infermiera / Infermiere Specializzata in Chirurgia Viscerale",
         "fr": "Infirmière / Infirmier Spécialisé(e) en Chirurgie Viscérale"
@@ -6221,7 +6250,7 @@
           "kaderarztin-kaderarzt-neuropadiatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/kaderaerztin-kaderarzt-neuropaediatrie/01e3ed06-aa79-4ab0-9a77-2ab0610ae757",
       "streetAddressSource": "listing-source",
@@ -6316,8 +6345,8 @@
     },
     {
       "id": "9474525",
-      "title": "Pflegepraktikant:in während Medizinstudium &#34;Häfelipraktikum&#34;",
-      "description": "Starte nach Vereinbarung als Pflegepraktikant:in während Medizinstudium &#34;Häfelipraktikum&#34; 100 - 100%\n\nEinige medizinische Fakultäten in der Schweiz fordern von ihren Studierenden ein vierwöchiges Praktikum im Bereich Pflege. Dieses «Häfelipraktikum» kannst du bei uns am Kantonsspital Graubünden an den Standorten Chur oder Walenstadt absolvieren.\n\nBist du Medizinstudent und möchtest in Graubünden praktische Erfahrungen sammeln? Perfekt, dann bist du bei uns genau richtig!\n\n## Das sind deine Aufgaben\n\n- Du unterstützt Pfleger:innen bei der Betreuung von Patientinnen und Patienten\n- Du führst in Zusammenarbeit mit den Pfleger:innen grundlegende Pflegeaufgaben wie Vitalzeichen messen oder Wundversorgung durch\n- Du dokumentierst Beobachtungen und hilfst bei administrativen Aufgaben mit\n- Du unterstützt Patientinnen und Patienten in ihrer Mobilität\n\n## Das bringst du mit\n\n- Du kannst einen Nachweis über eine bestandene Aufnahmeprüfung für das Studium der Humanmedizin vorlegen\n- Du bist empathisch und kommunikationsfreudig, sowohl im Umgang mit Patientinnen und Patienten als auch im Team\n- Du bist flexibel und anpassungsfähig, um dich in einem dynamischen und herausfordernden Umfeld zurechtzufinden\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen bin ich gerne für dich da:\nSilvana Brazerol, Sachbearbeiterin Bildung\nTelefon +41 81 256 66 35\nJob-ID 1247\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
+      "title": "Pflegepraktikant:in während Medizinstudium \"Häfelipraktikum\"",
+      "description": "Starte nach Vereinbarung als Pflegepraktikant:in während Medizinstudium \"Häfelipraktikum\" 100 - 100%\n\nEinige medizinische Fakultäten in der Schweiz fordern von ihren Studierenden ein vierwöchiges Praktikum im Bereich Pflege. Dieses «Häfelipraktikum» kannst du bei uns am Kantonsspital Graubünden an den Standorten Chur oder Walenstadt absolvieren.\n\nBist du Medizinstudent und möchtest in Graubünden praktische Erfahrungen sammeln? Perfekt, dann bist du bei uns genau richtig!\n\n## Das sind deine Aufgaben\n\n- Du unterstützt Pfleger:innen bei der Betreuung von Patientinnen und Patienten\n- Du führst in Zusammenarbeit mit den Pfleger:innen grundlegende Pflegeaufgaben wie Vitalzeichen messen oder Wundversorgung durch\n- Du dokumentierst Beobachtungen und hilfst bei administrativen Aufgaben mit\n- Du unterstützt Patientinnen und Patienten in ihrer Mobilität\n\n## Das bringst du mit\n\n- Du kannst einen Nachweis über eine bestandene Aufnahmeprüfung für das Studium der Humanmedizin vorlegen\n- Du bist empathisch und kommunikationsfreudig, sowohl im Umgang mit Patientinnen und Patienten als auch im Team\n- Du bist flexibel und anpassungsfähig, um dich in einem dynamischen und herausfordernden Umfeld zurechtzufinden\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen bin ich gerne für dich da:\nSilvana Brazerol, Sachbearbeiterin Bildung\nTelefon +41 81 256 66 35\nJob-ID 1247\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
       "url": "https://jobs.ksgr.ch/offene-stellen/pflegepraktikant-in-waehrend-medizinstudium-haefelipraktikum/994653d1-016d-49d3-85c9-f310242ac7f0",
       "company": "Kantonsspital Graubünden",
       "companyKey": "kantonsspital-graubuenden-ksgr",
@@ -6741,7 +6770,7 @@
           "assistenzarztin-assistenzarzt-kinder-und-jugendmedizin-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-kinder-und-jugendmedizin/48f50e40-fbb5-4b37-a11d-5b1a8881b0e0",
       "streetAddressSource": "listing-source",
@@ -6784,7 +6813,7 @@
         "fr": "coiffeuse-coiffeur-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Friseur / Friseur",
+        "de": "Coiffeuse / Coiffeur",
         "fr": "Coiffeur/coiffeuse",
         "it": "Parrucchiera / Parrucchiere",
         "en": "Hairdresser"
@@ -6891,7 +6920,7 @@
           "leitende-r-arztin-arzt-padiatrische-intensivmedizin-oder-neonatologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/leitende-r-aerztin-arzt-paediatrische-intensivmedizin-oder-neonatologie/59fd81fe-f3f3-48bd-9461-2b4a63ed90f4",
       "streetAddressSource": "listing-source",
@@ -7630,7 +7659,7 @@
           "weiterbildung-dipl-biomedizinische-r-analytiker-in-hf-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/weiterbildung-dipl-biomedizinische-r-analytiker-in-hf/d60496ed-4273-48c7-98e7-ea22f51e5631",
       "streetAddressSource": "to-enrich",
@@ -7746,7 +7775,7 @@
         "en": "structured-practical-year-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Geschichtliche Praxisjahre",
+        "de": "Strukturiertes Praxisjahr",
         "en": "Structured practical year",
         "it": "Anno di pratica strutturato",
         "fr": "Année de pratique structurée"
@@ -7779,7 +7808,7 @@
           "strukturiertes-praxisjahr-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/strukturiertes-praxisjahr/a6a19114-b682-4034-b345-5ece2782d194",
       "streetAddressSource": "to-enrich",

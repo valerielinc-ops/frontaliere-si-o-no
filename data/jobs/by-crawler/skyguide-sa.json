@@ -1,6 +1,6 @@
 {
   "crawlerKey": "skyguide-sa",
-  "assembledAt": "2026-12-08T21:19:58.637Z",
+  "assembledAt": "2026-12-13T20:25:18.212Z",
   "runId": "48161891466",
   "jobs": [
     {
@@ -157,7 +157,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.skyguide.ch/job/geneva-air-traffic-controller-acc-west-%28100%29/1276836301"
+      "sourceIdentity": "url:https://jobs.skyguide.ch/job/geneva-air-traffic-controller-acc-west-%28100%29/1276836301",
+      "needsRetranslation": true
     },
     {
       "title": "Application Owner - SKYSCOPE (80-100%)",
@@ -334,7 +335,7 @@
     },
     {
       "title": "System Monitoring and Control (SMC) Operator (80-100%)",
-      "slug": "system-monitoring-and-control-smc-operator-80-100-skyguide-geneva-ch",
+      "slug": "system-monitoring-and-control-smc-operatore-80-100-skyguide-geneva",
       "url": "https://jobs.skyguide.ch/job/Geneva-System-Monitoring-and-Control-%28SMC%29-Operator-%2880-100%29/1431936033/",
       "applyUrl": "https://jobs.skyguide.ch/talentcommunity/apply/1431936033/?locale=en_US",
       "company": "Skyguide",
@@ -385,6 +386,9 @@
           "system-monitoring-and-control-smc-operator-80-100-skyguide-geneva-ch"
         ],
         "fr": [
+          "system-monitoring-and-control-smc-operator-80-100-skyguide-geneva-ch"
+        ],
+        "it": [
           "system-monitoring-and-control-smc-operator-80-100-skyguide-geneva-ch"
         ]
       },

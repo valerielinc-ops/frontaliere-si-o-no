@@ -1,6 +1,6 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-08T21:28:09.955Z",
+  "assembledAt": "2026-12-13T20:34:07.193Z",
   "runId": "48163126070",
   "jobs": [
     {
@@ -283,7 +283,7 @@
       "slugByLocale": {
         "it": "assistente-di-pulizia-m-f-d-tschuggen-collection-ascona",
         "en": "housekeeping-attendant-m-f-d-tschuggen-collection-ascona",
-        "de": "housekeeping-attendant-m-w-d-tschuggen-ch",
+        "de": "housekeeping-attendant-m-w-d-tschuggen-collection-ascona",
         "fr": "agent-de-menage-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -329,8 +329,7 @@
       "department": "Housekeeping",
       "hotelName": "Hotel Eden Roc",
       "previousSlugs": [
-        "housekeeping-attendant-m-w-d-tschuggen-ch",
-        "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
+        "housekeeping-attendant-m-w-d-tschuggen-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -340,7 +339,7 @@
           "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
         "de": [
-          "housekeeping-attendant-m-w-d-tschuggen-collection-ascona"
+          "housekeeping-attendant-m-w-d-tschuggen-ch"
         ],
         "fr": [
           "housekeeping-attendant-m-w-d-tschuggen-ch"
@@ -458,7 +457,7 @@
       "slugByLocale": {
         "it": "dipendente-dell-ufficio-in-occupazione-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "office-employee-in-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "employe-de-bureau-in-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -516,7 +515,7 @@
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "de": [
-          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -625,7 +624,8 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:26:42.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tschuggen-1f63b6f48e4a",
@@ -888,7 +888,7 @@
       "slugByLocale": {
         "it": "fiorista-all-80-con-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "florist-80-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "fleuriste-a-80-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -948,7 +948,7 @@
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "de": [
-          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
           "florist-in-80-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -980,7 +980,7 @@
       "slugByLocale": {
         "it": "tecnico-nella-stagione-m-f-d-tschuggen-collection-ascona",
         "en": "technician-in-season-m-f-d-tschuggen-collection-ascona",
-        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "technicien-en-saison-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1037,7 +1037,7 @@
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
         ],
         "de": [
-          "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "techniker-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
           "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
@@ -1146,7 +1146,8 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:26:36.802Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tschuggen-7997f01c9e9a",
@@ -1154,7 +1155,7 @@
       "slugByLocale": {
         "it": "responsabile-ristorante-m-f-d-tschuggen-collection-ascona",
         "en": "restaurant-manager-m-f-d-tschuggen-collection-ascona",
-        "de": "restaurant-manager-m-w-d-tschuggen-ch",
+        "de": "restaurant-manager-m-w-d-tschuggen-collection-ascona",
         "fr": "gestionnaire-de-restaurant-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -1208,6 +1209,9 @@
           "restaurant-manager-m-w-d-tschuggen-ch"
         ],
         "fr": [
+          "restaurant-manager-m-w-d-tschuggen-ch"
+        ],
+        "de": [
           "restaurant-manager-m-w-d-tschuggen-ch"
         ]
       },
@@ -1433,12 +1437,12 @@
     },
     {
       "id": "tschuggen-f27cd8d1f81e",
-      "slug": "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch",
+      "slug": "chef-de-rang-ristorante-marina-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
       "slugByLocale": {
         "de": "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "it": "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "en": "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch",
-        "fr": "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+        "it": "chef-de-rang-ristorante-marina-in-impiego-stagionale-m-f-d-tschuggen-collection-ascona",
+        "en": "chef-de-rang-restaurant-marina-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
+        "fr": "chef-de-rang-restaurant-marina-dans-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -1502,16 +1506,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:26:33.164Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:26:33.164Z"
+      "firstSeenAt": "2026-12-08T21:26:33.164Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "en": [
+          "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ],
+        "fr": [
+          "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-rang-restaurant-marina-in-saisonanstellung-m-w-d-tschuggen-ch"
+      ]
     },
     {
       "id": "tschuggen-fff7af5384cb",
-      "slug": "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch",
+      "slug": "chef-de-rang-m-f-d-stagione-invernale-2026-2027-con-conoscenza-della-lingua-tedesca-tschuggen-collection-arosa",
       "slugByLocale": {
         "de": "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch",
-        "it": "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch",
-        "en": "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch",
-        "fr": "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch"
+        "it": "chef-de-rang-m-f-d-stagione-invernale-2026-2027-con-conoscenza-della-lingua-tedesca-tschuggen-collection-arosa",
+        "en": "chef-de-rang-m-f-d-winter-season-2026-2027-with-knowledge-of-german-tschuggen-collection-arosa",
+        "fr": "chef-de-rang-h-f-d-hiver-saison-2026-2027-avec-connaissance-de-l-allemand-tschuggen-collection-arosa"
       },
       "company": "Tschuggen Collection",
       "companyKey": "tschuggen",
@@ -1589,7 +1607,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:26:32.192Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:26:32.192Z"
+      "firstSeenAt": "2026-12-08T21:26:32.192Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch"
+        ],
+        "en": [
+          "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch"
+        ],
+        "fr": [
+          "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-rang-m-w-d-wintersaison-2026-2027-mit-deutschkenntnissen-tschuggen-ch"
+      ]
     }
   ]
 }

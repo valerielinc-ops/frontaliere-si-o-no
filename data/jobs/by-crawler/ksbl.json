@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksbl",
-  "assembledAt": "2026-12-08T21:28:37.267Z",
+  "assembledAt": "2026-12-13T20:13:03.705Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -198,7 +198,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:05.689Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-461de2f9be97",
@@ -285,7 +286,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:05.149Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-f6744a816954",
@@ -362,7 +364,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:04.275Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-c7be511e2713",
@@ -464,7 +467,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:03.829Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-7cb88693e024",
@@ -541,7 +545,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:03.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-20e1c631cea0",
@@ -658,7 +663,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:02.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-e0722529a275",
@@ -745,7 +751,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:02.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-5692a258e70a",
@@ -856,7 +863,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:01.630Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-f37cd000eb10",
@@ -972,7 +980,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:01.067Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-2783d9c24e6f",
@@ -980,7 +989,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal",
         "en": "registered-nurse-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "infirmier-diplome-e-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -1063,7 +1072,8 @@
         "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-c49e1ca61f",
         "infermiera-diplomata-infermiere-diplomato-a-kantonsspital-baselland-ksbl-liestal-1dc29276bf",
         "qualified-nurse-a-kantonsspital-baselland-ksbl-liestal",
-        "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal"
+        "infirmiere-diplomee-infirmier-diplome-a-kantonsspital-baselland-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1098,7 +1108,7 @@
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-66btc5",
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-h992hy"
         ],
         "fr": [
           "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal",
@@ -1128,7 +1138,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:28:00.523Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-9866a57a26d8",
@@ -1219,7 +1230,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:59.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-3443a38d605a",
@@ -1410,7 +1422,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-2",
         "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -1455,14 +1467,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
@@ -1482,7 +1495,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:58.036Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-1289cd8c48cb",
@@ -1893,7 +1907,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-5",
         "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -1938,14 +1952,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
@@ -1965,7 +1980,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:55.835Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-995ef65c57e8",
@@ -1973,7 +1989,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-6",
         "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "diplome-e-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -2018,14 +2034,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
@@ -2045,7 +2062,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:55.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-e109b21d8b46",
@@ -2469,7 +2487,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-7",
         "en": "diploma-in-nursing-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "diplome-en-soins-infirmiers-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -2514,14 +2532,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll"
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
@@ -2541,7 +2560,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:53.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-3123969891f9",
@@ -2895,7 +2915,7 @@
       "slugByLocale": {
         "it": "infermiera-a-kantonsspital-baselland-ksbl-liestal",
         "en": "dipl-nurse-a-kantonsspital-baselland-ksbl-liestal",
-        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd",
+        "de": "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
         "fr": "infirmiere-diplomee-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
@@ -2956,7 +2976,7 @@
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal"
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
@@ -2979,7 +2999,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:51.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-4c6d447f0fcd",
@@ -3326,7 +3347,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:50.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-37f4efa57ed3",
@@ -3592,7 +3614,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:48.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-fd8a76d938a8",
@@ -3669,7 +3692,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:48.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-75e37ed851b3",
@@ -3752,7 +3776,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-a8a6d327b59a",
@@ -3829,7 +3854,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:47.281Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-27583b38b05b",
@@ -3945,7 +3971,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:46.807Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-973fdbd46646",
@@ -5242,7 +5269,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:39.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-1c77ddc35d5b",
@@ -6003,7 +6031,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:35.448Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-a9ff0b8938e0",
@@ -6086,7 +6115,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:27:34.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-d22dfafe933f",
@@ -6539,7 +6569,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:32.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-cbba59b832bc",
@@ -6806,7 +6837,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:27:31.337Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-53cf4e3f96f6",
@@ -7064,7 +7096,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:29.944Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-b0599c4c87a1",
@@ -8096,13 +8129,14 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:24.989Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-1b6c1c8d1761",
-      "slug": "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+      "slug": "oss-a-kantonsspital-baselland-ksbl-liestal-48d4b6d5d8",
       "slugByLocale": {
-        "it": "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+        "it": "oss-a-kantonsspital-baselland-ksbl-liestal-48d4b6d5d8",
         "en": "healthcare-assistant-a-kantonsspital-baselland-ksbl-liestal",
         "de": "fage-a-ksbl-liestal",
         "fr": "assc-a-kantonsspital-baselland-ksbl-liestal"
@@ -8149,11 +8183,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fage-a-ksbl-liestal"
+        "fage-a-ksbl-liestal",
+        "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+        "oss-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fage-a-ksbl-liestal"
+          "fage-a-ksbl-liestal",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d5d445dc5",
+          "oss-a-kantonsspital-baselland-ksbl-liestal"
         ],
         "en": [
           "fage-a-ksbl-liestal"
@@ -8179,7 +8217,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:24.549Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-4843c4a30994",
@@ -8264,7 +8303,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:27:24.113Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-0e9ef0df0b91",
@@ -8352,9 +8392,9 @@
     },
     {
       "id": "ksbl-0e8cee3df5ef",
-      "slug": "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+      "slug": "oss-a-kantonsspital-baselland-ksbl-liestal-de8e928316",
       "slugByLocale": {
-        "it": "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+        "it": "oss-a-kantonsspital-baselland-ksbl-liestal-de8e928316",
         "en": "healthcare-assistant-a-kantonsspital-baselland-ksbl-liestal",
         "de": "fage-a-ksbl-liestal-f908ii",
         "fr": "assc-a-kantonsspital-baselland-ksbl-liestal"
@@ -8411,11 +8451,15 @@
           "fage-a-ksbl-liestal"
         ],
         "it": [
-          "fage-a-ksbl-liestal"
+          "fage-a-ksbl-liestal",
+          "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+          "oss-a-kantonsspital-baselland-ksbl-liestal"
         ]
       },
       "previousSlugs": [
-        "fage-a-ksbl-liestal"
+        "fage-a-ksbl-liestal",
+        "fage-a-kantonsspital-baselland-ksbl-liestal-8d3ca8a20c",
+        "oss-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
       "salaryMin": 88000,
@@ -8434,7 +8478,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:23.067Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-edd6c754b489",
@@ -8692,7 +8737,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:27:21.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-56d96a5dc824",
@@ -9021,7 +9067,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:27:19.196Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-c6e75f532e25",
@@ -9264,16 +9311,17 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:27:17.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-0cd170802673",
-      "slug": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal",
+      "slug": "tecnica-chirurgica-specialistica-hf-nella-molla-di-allenamento-2028-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal",
-        "it": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal",
-        "en": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal",
-        "fr": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal"
+        "it": "tecnica-chirurgica-specialistica-hf-nella-molla-di-allenamento-2028-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "specialist-surgical-technique-hf-in-training-spring-2028-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "technique-chirurgicale-specialisee-hf-en-formation-printemps-2028-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9335,16 +9383,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:16.991Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:16.991Z"
+      "firstSeenAt": "2026-12-08T21:27:16.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal"
+        ],
+        "en": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal"
+        ],
+        "fr": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruhling-2028-a-ksbl-liestal"
+      ]
     },
     {
       "id": "ksbl-5fee178b0c3c",
-      "slug": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal",
+      "slug": "specialista-specialist-operations-engineering-hf-in-formazione-autunno-2028-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal",
-        "it": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal",
-        "en": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal",
-        "fr": "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal"
+        "it": "specialista-specialist-operations-engineering-hf-in-formazione-autunno-2028-a-kantonsspital-baselland-ksbl-liestal",
+        "en": "specialist-specialist-operations-engineering-hf-in-training-autumn-2028-a-kantonsspital-baselland-ksbl-liestal",
+        "fr": "specialiste-specialiste-des-operations-ingenierie-hf-en-formation-automne-2028-a-kantonsspital-baselland-ksbl-liestal"
       },
       "company": "Kantonsspital Baselland (KSBL)",
       "companyKey": "ksbl",
@@ -9406,7 +9468,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:16.423Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:16.423Z"
+      "firstSeenAt": "2026-12-08T21:27:16.423Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal"
+        ],
+        "en": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal"
+        ],
+        "fr": [
+          "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a-ksbl-liestal"
+      ]
     },
     {
       "id": "ksbl-542fc0b91be8",
@@ -9577,7 +9654,8 @@
       "validThrough": "2027-02-03T21:40:49.632Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:28:06.248Z"
+      "crawlerMissAt": "2026-12-08T21:28:06.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksbl-7e106bd58e73",

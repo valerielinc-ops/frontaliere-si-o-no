@@ -1,6 +1,6 @@
 {
   "crawlerKey": "raiffeisen",
-  "assembledAt": "2026-12-08T21:29:32.008Z",
+  "assembledAt": "2026-12-13T20:22:33.497Z",
   "runId": "48162712698",
   "jobs": [
     {
@@ -617,7 +617,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:27:46.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-bae5f237816d",
@@ -854,7 +855,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:46.822Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-fa60e12614ea",
@@ -1081,7 +1083,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:46.811Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-ffb5899a0e6b",
@@ -1312,7 +1315,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:27:46.800Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-8acdb8426f52",
@@ -1395,7 +1399,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:27:46.796Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-519d069bd586",
@@ -1653,7 +1658,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:27:46.787Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-265dd80babe8",
@@ -2312,7 +2318,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:27:46.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-b47b8d71d8c0",
@@ -3116,7 +3123,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:27:46.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-6637506bbf78",
@@ -4024,7 +4032,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:27:46.695Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-bd792e624dd1",
@@ -4107,7 +4116,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:27:46.689Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-ffc2f85358ea",
@@ -4548,7 +4558,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:27:46.656Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-3f2dc63726f3",
@@ -5167,7 +5178,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:27:46.630Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-2f3a8abc5c7c",
@@ -5338,7 +5350,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:27:46.627Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-803d5d2d404a",
@@ -5537,7 +5550,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:27:46.618Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-43ce9d6d740f",
@@ -6039,7 +6053,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:27:46.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-528338915ca0",
@@ -6208,7 +6223,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:27:46.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-b9436ba03913",
@@ -7270,7 +7286,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:27:46.523Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-0a89c064b338",
@@ -7512,7 +7529,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:27:46.512Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-442e7d493379",
@@ -7679,7 +7697,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:27:46.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-ae20ce28f71a",
@@ -7926,7 +7945,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:27:46.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-98288b9cbaed",
@@ -8168,7 +8188,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:27:46.461Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-8683c05b91aa",
@@ -8500,7 +8521,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:27:46.443Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-14f773c64f36",
@@ -9004,7 +9026,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:27:46.413Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-843d5f432b9a",
@@ -9417,7 +9440,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:27:46.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-033db4558dd7",
@@ -10252,7 +10276,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:27:46.329Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-965436cd0e3c",
@@ -10337,7 +10362,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:27:46.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-7a2fcab23d0a",
@@ -10746,7 +10772,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:27:46.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-19d8fb0ef4d7",
@@ -11071,7 +11098,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:27:46.265Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "raiffeisen-4e586974ec6e",
@@ -11410,8 +11438,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil",
         "it": "collaboratore-trice-geldwaschereibekampfung-e-compliance-m-w-d-raiffeisen-recherswil",
-        "en": "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil",
-        "fr": "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil"
+        "en": "employees-anti-money-laundering-and-compliance-m-f-d-raiffeisen-recherswil",
+        "fr": "employes-anti-blanchiment-et-conformite-h-f-d-raiffeisen-recherswil"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11460,6 +11488,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil"
+        ],
+        "en": [
+          "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil"
+        ],
+        "fr": [
+          "mitarbeiter-geldwaschereibekampfung-und-compliance-w-m-d-raiffeisen-recherswil"
         ]
       },
       "previousSlugs": [
@@ -11485,12 +11519,12 @@
     },
     {
       "id": "raiffeisen-4735dde587ee",
-      "slug": "kundenberater-in-m-w-d-raiffeisen-frutigen",
+      "slug": "consulente-clienti-m-f-d-raiffeisen-frutigen",
       "slugByLocale": {
         "de": "kundenberater-in-m-w-d-raiffeisen-frutigen",
-        "it": "kundenberater-in-m-w-d-raiffeisen-frutigen",
-        "en": "kundenberater-in-m-w-d-raiffeisen-frutigen",
-        "fr": "kundenberater-in-m-w-d-raiffeisen-frutigen"
+        "it": "consulente-clienti-m-f-d-raiffeisen-frutigen",
+        "en": "customer-advisor-m-f-d-raiffeisen-frutigen",
+        "fr": "conseiller-ere-clientele-h-f-d-raiffeisen-frutigen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11552,16 +11586,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:46.194Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:46.194Z"
+      "firstSeenAt": "2026-12-08T21:27:46.194Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-m-w-d-raiffeisen-frutigen"
+        ],
+        "en": [
+          "kundenberater-in-m-w-d-raiffeisen-frutigen"
+        ],
+        "fr": [
+          "kundenberater-in-m-w-d-raiffeisen-frutigen"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-in-m-w-d-raiffeisen-frutigen"
+      ]
     },
     {
       "id": "raiffeisen-98a5b178324f",
-      "slug": "kundenberater-m-w-d-raiffeisen-mohlin",
+      "slug": "servizio-clienti-m-f-d-raiffeisen-mohlin",
       "slugByLocale": {
         "de": "kundenberater-m-w-d-raiffeisen-mohlin",
-        "it": "kundenberater-m-w-d-raiffeisen-mohlin",
-        "en": "kundenberater-m-w-d-raiffeisen-mohlin",
-        "fr": "kundenberater-m-w-d-raiffeisen-mohlin"
+        "it": "servizio-clienti-m-f-d-raiffeisen-mohlin",
+        "en": "customer-service-provider-m-f-d-raiffeisen-mohlin",
+        "fr": "fournisseur-de-services-a-la-clientele-h-f-d-raiffeisen-mohlin"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11623,7 +11671,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:46.191Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:46.191Z"
+      "firstSeenAt": "2026-12-08T21:27:46.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-m-w-d-raiffeisen-mohlin"
+        ],
+        "en": [
+          "kundenberater-m-w-d-raiffeisen-mohlin"
+        ],
+        "fr": [
+          "kundenberater-m-w-d-raiffeisen-mohlin"
+        ]
+      },
+      "previousSlugs": [
+        "kundenberater-m-w-d-raiffeisen-mohlin"
+      ]
     },
     {
       "id": "raiffeisen-0d81f651b630",
@@ -11706,12 +11768,12 @@
     },
     {
       "id": "raiffeisen-be7057eb00f4",
-      "slug": "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich",
+      "slug": "senior-software-engineer-backend-e-sistemi-guidati-dagli-eventi-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich",
-        "it": "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich",
+        "it": "senior-software-engineer-backend-e-sistemi-guidati-dagli-eventi-m-f-d-raiffeisen-zurich",
         "en": "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich",
-        "fr": "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich"
+        "fr": "ingenieur-logiciel-senior-backend-et-systemes-evenementiels-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11774,7 +11836,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:46.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:46.180Z"
+      "firstSeenAt": "2026-12-08T21:27:46.180Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-software-engineer-backend-amp-event-driven-systems-w-m-d-raiffeisen-zurich"
+      ]
     },
     {
       "id": "raiffeisen-6f93c19ab091",
@@ -11942,7 +12015,7 @@
     },
     {
       "id": "raiffeisen-ed5be22d39bc",
-      "slug": "system-ingegnere-unix-w-m-d-raiffeisen-st-gallen-1141c41871",
+      "slug": "system-ingegnere-unix-w-m-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "it": "system-ingegnere-unix-w-m-d-raiffeisen-st-gallen",
         "en": "system-engineer-unix-w-m-d-raiffeisen-st-gallen",
@@ -11993,11 +12066,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "system-engineer-unix-w-m-d-raiffeisen-st-gallen"
+        "system-engineer-unix-w-m-d-raiffeisen-st-gallen",
+        "system-ingegnere-unix-w-m-d-raiffeisen-st-gallen-1141c41871"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "system-engineer-unix-w-m-d-raiffeisen-st-gallen"
+          "system-engineer-unix-w-m-d-raiffeisen-st-gallen",
+          "system-ingegnere-unix-w-m-d-raiffeisen-st-gallen-1141c41871"
         ],
         "fr": [
           "system-engineer-unix-w-m-d-raiffeisen-st-gallen"
@@ -12192,7 +12267,8 @@
       "validThrough": "2027-02-15T21:34:41.875Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:28:54.396Z"
+      "crawlerMissAt": "2026-12-08T21:28:54.396Z",
+      "needsRetranslation": true
     }
   ]
 }

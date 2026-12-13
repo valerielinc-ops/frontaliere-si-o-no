@@ -1,16 +1,16 @@
 {
   "crawlerKey": "psgn",
-  "assembledAt": "2026-12-08T21:20:41.504Z",
+  "assembledAt": "2026-12-13T20:22:20.175Z",
   "runId": "48161689792",
   "jobs": [
     {
       "id": "psgn-c205de58d6a0",
-      "slug": "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers",
+      "slug": "pedagoga-sociale-pedagoga-sociale-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "sozialpadagogin-sozialpadagoge-psgn-pfafers",
-        "it": "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers",
-        "en": "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers",
-        "fr": "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers"
+        "de": "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers",
+        "it": "pedagoga-sociale-pedagoga-sociale-psychiatrie-st-gallen-pfafers",
+        "en": "social-pedagogue-social-pedagogue-psychiatrie-st-gallen-pfafers",
+        "fr": "pedagogue-sociale-pedagogue-sociale-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -57,11 +57,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialpadagogin-sozialpadagoge-psgn-pfafers",
+          "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "sozialpadagogin-sozialpadagoge-psgn-pfafers"
+        ],
+        "fr": [
+          "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "sozialpadagogin-sozialpadagoge-psgn-pfafers"
+        "sozialpadagogin-sozialpadagoge-psgn-pfafers",
+        "sozialpadagogin-sozialpadagoge-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -80,16 +91,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:19:42.758Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:19:42.758Z"
+      "firstSeenAt": "2026-12-08T21:19:42.758Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-94647d5c981f",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-b726442fe9",
+      "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-ae33a2ab05",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-b726442fe9",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-ae33a2ab05",
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -137,12 +149,25 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-b726442fe9",
+          "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-b726442fe9",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -165,12 +190,12 @@
     },
     {
       "id": "psgn-0222f1931233",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0b9b55a231",
+      "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-ff29f0bbcb",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0b9b55a231",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-ff29f0bbcb",
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -218,12 +243,26 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0b9b55a231",
+          "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-0b9b55a231",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -246,12 +285,12 @@
     },
     {
       "id": "psgn-7caa947964b2",
-      "slug": "fachperson-gesundheit-psgn-pfafers",
+      "slug": "salute-professionale-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "fachperson-gesundheit-psgn-pfafers",
-        "it": "fachperson-gesundheit-psgn-pfafers",
-        "en": "fachperson-gesundheit-psgn-pfafers",
-        "fr": "fachperson-gesundheit-psgn-pfafers"
+        "de": "fachperson-gesundheit-psychiatrie-st-gallen-pfafers",
+        "it": "salute-professionale-psychiatrie-st-gallen-pfafers",
+        "en": "health-professional-psychiatrie-st-gallen-pfafers",
+        "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -313,16 +352,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:19:40.987Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:19:40.987Z"
+      "firstSeenAt": "2026-12-08T21:19:40.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-psgn-pfafers"
+        ],
+        "en": [
+          "fachperson-gesundheit-psgn-pfafers"
+        ],
+        "de": [
+          "fachperson-gesundheit-psgn-pfafers"
+        ],
+        "fr": [
+          "fachperson-gesundheit-psgn-pfafers"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-psgn-pfafers"
+      ]
     },
     {
       "id": "psgn-a03e7c709e13",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-1f66c87621",
+      "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-6a78748f7e",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-1f66c87621",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-6a78748f7e",
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -370,12 +426,26 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-1f66c87621",
+          "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-1f66c87621",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -398,10 +468,10 @@
     },
     {
       "id": "psgn-63fac2e5acc3",
-      "slug": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers",
+      "slug": "dipl-specialista-di-cura-hf-fh-cura-intensiva-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-specialista-di-cura-hf-fh-cura-intensiva-psychiatrie-st-gallen-pfafers",
         "en": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers"
       },
@@ -450,11 +520,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-intensivbetreuung-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-care-specialist-hf-fh-intensive-care-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "dipl-specialiste-des-soins-hf-fh-soins-intensifs-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-intensivbetreuung-psgn-pfafers"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-intensivbetreuung-psgn-pfafers"
+        "dipl-pflegefachperson-hf-fh-intensivbetreuung-psgn-pfafers",
+        "dipl-care-specialist-hf-fh-intensive-care-psychiatrie-st-gallen-pfafers",
+        "dipl-specialiste-des-soins-hf-fh-soins-intensifs-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-intensivbetreuung-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -477,10 +560,10 @@
     },
     {
       "id": "psgn-4510ae827959",
-      "slug": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+      "slug": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
         "en": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
       },
@@ -529,11 +612,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+        "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers",
+        "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -552,16 +648,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:19:39.300Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:15:15.819Z"
+      "firstSeenAt": "2026-11-05T21:15:15.819Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-360280718b14",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-8cb58b4207",
+      "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-0ebe5df6bf",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-8cb58b4207",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-0ebe5df6bf",
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -609,12 +706,26 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-4",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-8cb58b4207",
+          "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-4",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-8cb58b4207",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -637,10 +748,10 @@
     },
     {
       "id": "psgn-aeb6d624abd4",
-      "slug": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil",
+      "slug": "dipl-infermiera-formazione-professionale-formazione-professionale-hf-fh-psychiatrie-st-gallen-wil",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psgn-wil",
-        "it": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil",
+        "de": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil",
+        "it": "dipl-infermiera-formazione-professionale-formazione-professionale-hf-fh-psychiatrie-st-gallen-wil",
         "en": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil",
         "fr": "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil"
       },
@@ -689,11 +800,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psgn-wil",
+          "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil"
+        ],
+        "en": [
+          "dipl-nurse-vocational-trainer-vocational-trainer-hf-fh-psychiatrie-st-gallen-wil"
+        ],
+        "fr": [
+          "dipl-infirmiere-formateur-professionnel-formateur-professionnel-hf-fh-psychiatrie-st-gallen-wil"
+        ],
+        "de": [
           "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psgn-wil"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psgn-wil"
+        "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psgn-wil",
+        "dipl-nurse-vocational-trainer-vocational-trainer-hf-fh-psychiatrie-st-gallen-wil",
+        "dipl-infirmiere-formateur-professionnel-formateur-professionnel-hf-fh-psychiatrie-st-gallen-wil",
+        "dipl-pflegefachperson-berufsbildnerin-berufsbildner-hf-fh-psychiatrie-st-gallen-wil"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -716,12 +840,12 @@
     },
     {
       "id": "psgn-dfbcfc2daad6",
-      "slug": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cf264fb3f9",
+      "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-9811cd84f6",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cf264fb3f9",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-9811cd84f6",
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -769,12 +893,26 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-5",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cf264fb3f9",
+          "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-5",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cf264fb3f9",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -801,7 +939,7 @@
       "slugByLocale": {
         "it": "terapeuta-dello-sport-terapeuta-dello-sport-psychiatrie-st-gallen-wil",
         "en": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
-        "de": "sporttherapeutin-sporttherapeut-psgn-wil",
+        "de": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
         "fr": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -860,7 +998,7 @@
           "sports-therapist-sport-therapist-psychiatrie-st-gallen-wil"
         ],
         "de": [
-          "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
+          "sporttherapeutin-sporttherapeut-psgn-wil"
         ],
         "fr": [
           "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
@@ -885,7 +1023,8 @@
       "validThrough": "2027-01-17T21:25:46.483Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:42.775Z"
+      "crawlerMissAt": "2026-12-08T21:19:42.775Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-5afa840089b9",
@@ -893,7 +1032,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
         "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers",
-        "de": "oberarztin-oberarzt-psgn-pfafers",
+        "de": "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers",
         "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -939,15 +1078,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers",
-        "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+        "oberarztin-oberarzt-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psgn-pfafers"
         ],
         "de": [
-          "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+          "oberarztin-oberarzt-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-10-29T09:23:02.355Z",
@@ -977,7 +1115,7 @@
       "slugByLocale": {
         "it": "impiegata-o-di-segreteria-psychiatrie-st-gallen-wil",
         "en": "secretariat-employee-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiter-in-sekretariat-psgn-wil",
+        "de": "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil",
         "fr": "collaborateur-collaboratrice-au-secretariat-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -1035,7 +1173,7 @@
           "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
         ],
         "de": [
-          "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
+          "mitarbeiter-in-sekretariat-psgn-wil"
         ],
         "fr": [
           "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
@@ -1060,7 +1198,8 @@
       "validThrough": "2027-03-03T21:25:45.538Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:42.775Z"
+      "crawlerMissAt": "2026-12-08T21:19:42.775Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-10fa0e07fb41",
@@ -1068,7 +1207,7 @@
       "slugByLocale": {
         "it": "salute-professionale-psychiatrie-st-gallen-wil",
         "en": "health-professional-psychiatrie-st-gallen-wil",
-        "de": "fachperson-gesundheit-psgn-wil",
+        "de": "fachperson-gesundheit-psychiatrie-st-gallen-wil",
         "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -1114,8 +1253,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachperson-gesundheit-psgn-wil",
-        "fachperson-gesundheit-psychiatrie-st-gallen-wil"
+        "fachperson-gesundheit-psgn-wil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1125,7 +1263,7 @@
           "fachperson-gesundheit-psgn-wil"
         ],
         "de": [
-          "fachperson-gesundheit-psychiatrie-st-gallen-wil"
+          "fachperson-gesundheit-psgn-wil"
         ],
         "fr": [
           "fachperson-gesundheit-psgn-wil"
@@ -1158,7 +1296,7 @@
       "slugByLocale": {
         "it": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
         "en": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
-        "de": "schreinerin-schreiner-psgn-pfafers",
+        "de": "schreinerin-schreiner-psychiatrie-st-gallen-pfafers",
         "fr": "charpentier-charpentier-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -1204,8 +1342,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "schreinerin-schreiner-psgn-pfafers",
-        "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+        "schreinerin-schreiner-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1215,7 +1352,7 @@
           "schreinerin-schreiner-psgn-pfafers"
         ],
         "de": [
-          "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+          "schreinerin-schreiner-psgn-pfafers"
         ],
         "fr": [
           "schreinerin-schreiner-psgn-pfafers"
@@ -1244,10 +1381,10 @@
     },
     {
       "id": "psgn-8211be356766",
-      "slug": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
+      "slug": "specialista-psicologo-specialista-psicologo-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "fachpsychologin-fachpsychologe-psgn-pfafers",
-        "it": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
+        "de": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
+        "it": "specialista-psicologo-specialista-psicologo-psychiatrie-st-gallen-pfafers",
         "en": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
         "fr": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
       },
@@ -1296,11 +1433,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachpsychologin-fachpsychologe-psgn-pfafers",
+          "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "specialist-psychologist-specialist-psychologist-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "psychologue-specialise-psychologue-specialise-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "fachpsychologin-fachpsychologe-psgn-pfafers"
         ]
       },
       "previousSlugs": [
-        "fachpsychologin-fachpsychologe-psgn-pfafers"
+        "fachpsychologin-fachpsychologe-psgn-pfafers",
+        "specialist-psychologist-specialist-psychologist-psychiatrie-st-gallen-pfafers",
+        "psychologue-specialise-psychologue-specialise-psychiatrie-st-gallen-pfafers",
+        "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1325,12 +1475,12 @@
     },
     {
       "id": "psgn-62aa0847d6e4",
-      "slug": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-00d68f7d09",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers-b0b9a70b95",
       "slugByLocale": {
-        "de": "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
-        "it": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-00d68f7d09",
-        "en": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
-        "fr": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        "de": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers-b0b9a70b95",
+        "en": "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers",
+        "fr": "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -1378,12 +1528,25 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-00d68f7d09",
+          "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
+        ],
+        "fr": [
           "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
-        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-00d68f7d09",
+        "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1404,16 +1567,17 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-13T09:19:20.253Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:42.775Z"
+      "crawlerMissAt": "2026-12-08T21:19:42.775Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-5c9e8d672dd7",
-      "slug": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-6872327ee7",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers-0e106aedfb",
       "slugByLocale": {
-        "de": "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
-        "it": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-6872327ee7",
-        "en": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
-        "fr": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        "de": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers-0e106aedfb",
+        "en": "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers",
+        "fr": "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -1461,12 +1625,26 @@
       "previousSlugsByLocale": {
         "it": [
           "assistenzpsychologin-assistenzpsychologe-psgn-pfafers-2",
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-6872327ee7",
+          "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
+          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
+        ],
+        "fr": [
           "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
         "assistenzpsychologin-assistenzpsychologe-psgn-pfafers-2",
-        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers-6872327ee7",
+        "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
+        "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1487,16 +1665,17 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-13T09:19:20.253Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:42.775Z"
+      "crawlerMissAt": "2026-12-08T21:19:42.775Z",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-d2a1656470f0",
-      "slug": "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
+      "slug": "dipl-infermiera-formazione-professionale-hf-fh-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers",
-        "it": "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
-        "en": "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
-        "fr": "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        "de": "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
+        "it": "dipl-infermiera-formazione-professionale-hf-fh-psychiatrie-st-gallen-pfafers",
+        "en": "dipl-nurse-vocational-training-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-infirmiere-formation-professionnelle-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -1543,11 +1722,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1572,10 +1762,10 @@
     },
     {
       "id": "psgn-85925a411205",
-      "slug": "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
+      "slug": "infermiere-a-diplomato-a-o-operatore-operatrice-sociosanitario-a-per-il-pool-infermieristico-psychiatrie-st-gallen",
       "slugByLocale": {
-        "de": "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
-        "it": "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers",
+        "it": "infermiere-a-diplomato-a-o-operatore-operatrice-sociosanitario-a-per-il-pool-infermieristico-psychiatrie-st-gallen",
         "en": "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers"
       },
@@ -1624,11 +1814,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
+          "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers"
+        ],
+        "en": [
+          "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers"
+        ],
+        "fr": [
+          "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers"
+        ],
+        "de": [
           "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
+        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers",
+        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,

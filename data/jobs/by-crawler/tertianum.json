@@ -1,6 +1,6 @@
 {
   "crawlerKey": "tertianum",
-  "assembledAt": "2026-12-08T21:35:47.626Z",
+  "assembledAt": "2026-12-13T20:33:04.510Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -172,12 +172,12 @@
     },
     {
       "id": "tertianum-ee0591e1c283",
-      "slug": "lernende-r-koch-kochin-ab-2027-tertianum-orpund",
+      "slug": "apprendista-cuoco-a-dal-2027-tertianum-orpund",
       "slugByLocale": {
         "de": "lernende-r-koch-kochin-ab-2027-tertianum-orpund",
-        "it": "lernende-r-koch-kochin-ab-2027-tertianum-orpund",
-        "en": "lernende-r-koch-kochin-ab-2027-tertianum-orpund",
-        "fr": "lernende-r-koch-kochin-ab-2027-tertianum-orpund"
+        "it": "apprendista-cuoco-a-dal-2027-tertianum-orpund",
+        "en": "trainee-cook-starting-in-2027-tertianum-orpund",
+        "fr": "apprenti-e-cuisinier-cuisiniere-a-partir-de-2027-tertianum-orpund"
       },
       "company": "Tertianum",
       "companyKey": "tertianum",
@@ -239,7 +239,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:34:31.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:31.936Z"
+      "firstSeenAt": "2026-12-08T21:34:31.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lernende-r-koch-kochin-ab-2027-tertianum-orpund"
+        ],
+        "en": [
+          "lernende-r-koch-kochin-ab-2027-tertianum-orpund"
+        ],
+        "fr": [
+          "lernende-r-koch-kochin-ab-2027-tertianum-orpund"
+        ]
+      },
+      "previousSlugs": [
+        "lernende-r-koch-kochin-ab-2027-tertianum-orpund"
+      ]
     },
     {
       "id": "tertianum-705fc590a64a",
@@ -317,7 +331,8 @@
       "streetAddress": "Schwerzenbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:34:31.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-5d87e6d251e9",
@@ -499,7 +514,8 @@
       "streetAddress": "Kirchlindach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:30.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-4875596785ea",
@@ -576,7 +592,8 @@
       "streetAddress": "Kirchlindach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:29.359Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-28c168be76d4",
@@ -878,7 +895,8 @@
       "streetAddress": "Oberlindach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:27.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-88e299deda1d",
@@ -961,7 +979,8 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:34:26.987Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-3b5ced338067",
@@ -1154,7 +1173,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:34:25.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e5b618f6f61c",
@@ -1237,7 +1257,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:34:25.045Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-2a68d7d45a34",
@@ -1406,7 +1427,8 @@
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:34:23.778Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d048da635bb3",
@@ -1599,7 +1621,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:22.280Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c72253ec29ba",
@@ -1760,7 +1783,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:34:21.089Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-9bfea87dacc7",
@@ -2089,7 +2113,8 @@
       "streetAddress": "Zizers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:34:18.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-a2266468e895",
@@ -2172,7 +2197,8 @@
       "streetAddress": "Kirchdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:34:18.003Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-84ea3d8cebf0",
@@ -2344,7 +2370,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T21:34:16.828Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-83c805560580",
@@ -2565,7 +2592,8 @@
       "streetAddress": "Kirchdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:15.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e8ec7e72fbbb",
@@ -2671,7 +2699,8 @@
       "streetAddress": "Unterterzen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:14.379Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-9eaa12d0c11d",
@@ -2840,7 +2869,8 @@
       "streetAddress": "Weesen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:34:13.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-7c8459fc5cce",
@@ -2944,7 +2974,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:12.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-5ed0a0ace9d4",
@@ -3029,7 +3060,8 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:34:11.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-f495d1dd5215",
@@ -3316,7 +3348,8 @@
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:09.969Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-b7404ed467e8",
@@ -3399,7 +3432,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:34:09.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-db9ccd4686a0",
@@ -3588,7 +3622,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:34:08.146Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-66b3195a4211",
@@ -3946,7 +3981,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:05.549Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-2f12873e7ef8",
@@ -4151,7 +4187,8 @@
       "streetAddress": "Nendaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:04.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-9802f2c64cf0",
@@ -4261,7 +4298,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:03.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-868452e62e00",
@@ -4416,7 +4454,8 @@
       "streetAddress": "Kirchlindach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:02.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-f5653069ccf8",
@@ -4688,7 +4727,8 @@
       "streetAddress": "Heimenschwand",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:56.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-93f43fd5becd",
@@ -5210,7 +5250,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:52.332Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-801be7233a2a",
@@ -5287,7 +5328,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:51.710Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-78ee92f290d0",
@@ -5746,7 +5788,8 @@
       "streetAddress": "Egnach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:48.662Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-75b803ae2654",
@@ -5932,7 +5975,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:47.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-aa405c17ece9",
@@ -6541,7 +6585,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:43.065Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d1b21c7847b7",
@@ -6732,7 +6777,8 @@
       "streetAddress": "Orpund",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:41.817Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e74a557f484e",
@@ -6811,7 +6857,8 @@
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:41.199Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-9a7b21ac8202",
@@ -6970,7 +7017,8 @@
       "streetAddress": "Richterswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:39.950Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c2240dae39f5",
@@ -7133,7 +7181,8 @@
       "streetAddress": "Zizers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:33:38.616Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-a59fc7214479",
@@ -7212,7 +7261,8 @@
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:37.975Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-8a9fe0c3d9d9",
@@ -7620,7 +7670,8 @@
       "streetAddress": "Nendaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:34.883Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-24630a76e5cd",
@@ -7703,7 +7754,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:34.263Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d3c08393de39",
@@ -7786,7 +7838,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:33:33.683Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-0811363bd9ed",
@@ -7863,7 +7916,8 @@
       "streetAddress": "Zizers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:33:33.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-81a798975b51",
@@ -8078,7 +8132,8 @@
       "streetAddress": "Kirchdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:31.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-a7a6ef024534",
@@ -8186,7 +8241,8 @@
       "streetAddress": "Kirchdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:31.197Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-90bc4cfffd58",
@@ -8272,7 +8328,8 @@
       "streetAddress": "Unterterzen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:30.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-5db735974191",
@@ -8550,7 +8607,8 @@
       "streetAddress": "Trimbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:28.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-0caac5d0fc64",
@@ -8641,7 +8699,8 @@
       "streetAddress": "Giessenplatz 1",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T21:33:27.961Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c7bd9524f1d4",
@@ -8815,7 +8874,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:33:26.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d4b9480248f2",
@@ -8934,7 +8994,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:26.141Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-f80f98b43c90",
@@ -9275,7 +9336,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:33:23.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-73e2f49375d0",
@@ -9363,7 +9425,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:33:22.949Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e7950ca4b8d4",
@@ -9446,7 +9509,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:22.240Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-05eaaece7d47",
@@ -9688,7 +9752,8 @@
       "streetAddress": "Berg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:33:20.361Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-ad384e8e94ca",
@@ -9771,7 +9836,8 @@
       "streetAddress": "Richterswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:33:19.784Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-57c530a5b052",
@@ -10051,7 +10117,8 @@
       "streetAddress": "Gampelen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:17.957Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d7edfb481d0c",
@@ -10166,7 +10233,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:17.286Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-2245e3e2122f",
@@ -10270,7 +10338,8 @@
       "streetAddress": "Gampelen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:16.674Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-0fc12a2c7f6a",
@@ -10663,7 +10732,8 @@
       "streetAddress": "Richterswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:14.224Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-98c999f75ac7",
@@ -10782,7 +10852,8 @@
       "streetAddress": "Richterswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:13.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-13c55d08428a",
@@ -11414,7 +11485,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:09.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-6d3f2b8b40e5",
@@ -11494,7 +11566,8 @@
       "streetAddress": "Degersheim",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:08.520Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-1c8fe2456b69",
@@ -11602,7 +11675,8 @@
       "streetAddress": "Trimbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:07.925Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-79d759e8a725",
@@ -11890,7 +11964,8 @@
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:06.029Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-ea3e1b3c9fff",
@@ -11999,7 +12074,8 @@
       "streetAddress": "Meilen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:05.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-df34094f965c",
@@ -12289,7 +12365,8 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:03.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-be51ce9aa957",
@@ -12380,7 +12457,8 @@
       "streetAddress": "Giessenplatz 1",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-19T21:33:02.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e1be81a68d79",
@@ -12674,7 +12752,8 @@
       "streetAddress": "Orpund",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:01.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-dfb18bdcdb2f",
@@ -13089,7 +13168,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:58.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-89871a9e54df",
@@ -13199,7 +13279,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:57.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-b2a047d1d3ca",
@@ -13862,7 +13943,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:54.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-7ecd959d3efe",
@@ -14029,7 +14111,8 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:32:53.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-74705645d55a",
@@ -14356,7 +14439,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:50.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-8bd8beb1a33b",
@@ -14845,7 +14929,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:47.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-3be2317eab11",
@@ -14953,7 +15038,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:46.591Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-110381763340",
@@ -15064,7 +15150,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:45.961Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c55a588556fc",
@@ -15174,7 +15261,8 @@
       "streetAddress": "Gommiswald",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:45.239Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-57603910de06",
@@ -15282,7 +15370,8 @@
       "streetAddress": "Wattwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:44.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d88f5775079e",
@@ -15397,7 +15486,8 @@
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:43.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-101f368135f5",
@@ -15832,7 +15922,8 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:40.976Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-78a0e1d33b33",
@@ -15908,7 +15999,8 @@
       "streetAddress": "Bazenheid",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:40.360Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-a55a6e37108c",
@@ -16102,7 +16194,8 @@
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:32:39.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c5d211aa2ff6",
@@ -16185,7 +16278,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:32:38.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-e7e162e949eb",
@@ -16268,7 +16362,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:32:37.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-dc1fe752d64a",
@@ -16978,7 +17073,8 @@
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:32:32.937Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-cade33acda7f",
@@ -17063,7 +17159,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:32:32.317Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-4e6bdd94ced9",
@@ -17171,7 +17268,8 @@
       "streetAddress": "Wald",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:31.708Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c7b3baedbf19",
@@ -17337,7 +17435,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:30.471Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d59bad4a49bb",
@@ -17445,7 +17544,8 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:29.887Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-2f69b12f31cb",
@@ -17556,7 +17656,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:29.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-57ed76794779",
@@ -17669,7 +17770,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:28.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-92ffc95c02ec",
@@ -17777,7 +17879,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:27.894Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-b96924954296",
@@ -18235,7 +18338,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:24.852Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-fb381ee3286e",
@@ -18260,7 +18364,7 @@
       "descriptionByLocale": {
         "it": "Descrizione\n\nIl tuo cuore batte per le persone anziane? La professione infermieristica è la tua vocazione? Vedete opportunità per contribuire in modo significativo con le vostre competenze ed esperienze al fine di avere un impatto positivo sulla vita dei nostri clienti? Allora sei perfetto per noi!\n\nCerchiamo subito o su appuntamento qualcuno per la Haus Friedau in Turgovia\n\nAssistente infermieristica / Assistente infermieristica CRS 80% -100%\n\nCompiti\n\n- Supervisione e supporto degli ospiti assegnati\n- Supporto con l'igiene personale, l'esercizio fisico e altre attività quotidiane\n- Offrire ai nostri ospiti attività quotidiane con attività creative, passeggiate, ecc.\n- Assumere compiti come persona di riferimento vivente secondo le istruzioni\n- Partecipare alle relazioni infermieristiche e inoltrare osservazioni importanti\n- Scrivi le voci di assistenza nel nostro sistema di documentazione di assistenza CareCoach (mobile possibile con lo smartphone CareCoach)\n- Assistenza nelle attività logistiche e di housekeeping\n\nRequisiti\n\n- Corso infermieristico SRK completato con tirocinio completato nell'assistenza a lungo termine\n- L'esperienza professionale nell'assistenza a lungo termine è un vantaggio\n- Un atteggiamento caloroso e divertente\n- Divertiti con una varietà di sfide\n- Conoscenza della lingua tedesca parlata e scritta\n\nOffriamo\n\nPer noi è importante che i nostri dipendenti possano conciliare facilmente la loro vita professionale e privata. Ciò include una vasta gamma di vantaggi diversi, ad esempio:\n\n- Opportunità di formazione interna ed esterna\n- Giorno libero aggiuntivo nel mese del compleanno\n- Pranzo giornaliero a CHF 10\n- Abbonamenti mobile e Internet scontati con Sunrise\n- Sconti su selezionate assicurazioni sanitarie integrative\n- Abbonamento FFS a metà prezzo\n- Vari sconti per la flotta\n\nPuoi trovare ulteriori vantaggi sul nostro sito web.\n\nSei interessato?\n\nTi offriamo una prospettiva entusiasmante: con noi puoi utilizzare le tue capacità e conoscenze specialistiche in un team motivato e flessibile. Ti assumi la responsabilità e contribuisci a plasmare il futuro del Tertianum. Candidati ora ed entra a far parte del nostro team.\n\nContatto\n\nNon vediamo l'ora di ricevere la tua candidatura online completa tramite il nostro strumento di candidatura. Clicca su «",
         "en": "Your heart beats for older people? Is the nursing profession your calling? Do you see opportunities to use your skills and experience in a meaningful way in order to have a positive impact on the lives of our customers? Then you fit perfectly with us!\n\nFor the house Friedau in the Thurgau region we are looking for an\n\nNursing assistant / nursing assistant SRK 80% -100 %\n\nTheir tasks\n\n· Care and accompaniment of the assigned guests\n\n· Support in personal care, movement and other everyday activities Offering everyday life for our guests with creative activities, walks, etc.\n\n· Takeover of\n• Tasks as reference person Living according to guidance\n\n· Participation in care reports and forwarding of important observations Care entries write in our care documentation system CareCoach (mobile possible with CareCoach smartphone)\n\n· Assistance in logistical and domestic activities\n\nYour profile\n\n· Completed SRC nursing course with completed internship in long-term care\n\n· Professional experience in long-term care is beneficial\n\n· A warm and humorous basic attitude\n\n· Enjoying multiple challenges\n\n· Knowledge of German in words and writing\n\nWhy Tertianum?\nIt is important to us that our employees can reconcile work and private life well. This includes a diverse range of different benefits, such as:\n\n· Internal and external training opportunities\n\n· Additional free day in the birthday month\n\n· Daily lunch for CHF 10\n\n· Reduced mobile and Internet subscriptions at Sunrise\n\n· Discounts on selected health insurance supplementary insurance\n\n· SBB half-ax subscription\n\n· Miscellaneous fleet rebates\n\nFurther benefits can be found on our website.\n\nAre you interested?\n\n• We offer you an exciting perspective: With us, you can use your skills and expertise in a motivated and flexible team. They take responsibility and help shape the future of Tertianum. Apply now and become part of our team.\n\nWe look forward to your complete online application via our application tool. Click on “Apply now” and create your personal account.\n\n​",
-        "de": "Ihr Herz schlägt für ältere Menschen? Ist der Pflegeberuf Ihre Berufung? Sehen Sie Möglichkeiten, Ihre Fähigkeiten und Erfahrungen sinnstiftend bei uns einzubringen, um einen positiven Einfluss auf das Leben unserer Kundinnen und Kunden zu haben? Dann passen Sie perfekt zu uns!\n\nFür das Haus Friedau in der Region Thurgau suchen wir per sofort oder nach Vereinbarung eine/einen\n\nPflegehelferin / Pflegehelfer SRK 80% -100%\n\nIhre Aufgaben\n\n· Betreuung und Begleitung der zugeteilten Gäste\n\n· Unterstützung bei der Körperpflege, in der Bewegung und in weiteren alltäglichen Tätigkeiten Anbieten von Alltagsgestaltung für unsere Gäste mit kreativen Beschäftigungen, Spaziergängen, usw.\n\n· Übernahme von \n• Aufgaben als Bezugsperson Wohnen nach Anleitung\n\n· Teilnahme an Pflegerapporten und Weiterleitung von wichtigen Beobachtungen Pflegeeinträge schreiben in unserem Pflegedokumentationssystem CareCoach (Mobil möglich mit CareCoach-Smartphone)\n\n· Mithilfe bei logistischen und hauswirtschaftlichen Tätigkeiten\n\nIhr Profil\n\n· Abgeschlossener SRK-Pflegekurs mit absolviertem Praktikum in der Langzeitpflege\n\n· Berufserfahrung in der Langzeitpflege von Vorteil\n\n· Eine herzliche und humorvolle Grundeinstellung\n\n· Freude an vielseitigen Herausforderungen\n\n· Deutschkenntnisse in Wort und Schrift\n\nWarum Tertianum?\nUns ist wichtig, dass unsere Mitarbeitenden Beruf und Privatleben gut miteinander vereinbaren können. Dazu gehört ein vielfältiges Angebot an unterschiedlichen Benefits, z.B.:\n\n· Interne und externe Weiterbildungsmöglichkeiten\n\n· Zusätzlicher freier Tag im Geburtstagsmonat\n\n· Tägliches Mittagessen für CHF 10\n\n· Vergünstigte Mobile- und Internet-Abos bei Sunrise\n\n· Rabatte auf ausgewählte Krankenkassen-Zusatzversicherungen\n\n· SBB-Halbtaxabonnement\n\n· Diverse Flottenrabatte\n\nWeitere Benefits finden Sie auf unserer Website .\n\nSind Sie interessiert?\nWir bieten Ihnen eine spannende Perspektive: Bei uns können Sie Ihre Fähigkeiten und Ihr Fachwissen in einem motivierten und flexiblen Team einsetzen. Sie übernehmen Verantwortung und helfen mit, die Zukunft von Tertianum zu gestalten. Bewerben Sie sich jetzt und werden Sie Teil unseres Teams.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung über unser Bewerbungs-Tool. Klicken Sie auf «Jetzt bewerben» und erstellen Sie Ihr persönliches Konto.\n\n​",
+        "de": "Ihr Herz schlägt für ältere Menschen? Ist der Pflegeberuf Ihre Berufung? Sehen Sie Möglichkeiten, Ihre Fähigkeiten und Erfahrungen sinnstiftend bei uns einzubringen, um einen positiven Einfluss auf das Leben unserer Kundinnen und Kunden zu haben? Dann passen Sie perfekt zu uns!\n\nFür das Haus Friedau in der Region Thurgau suchen wir per sofort oder nach Vereinbarung eine/einen\n\nPflegehelferin / Pflegehelfer SRK 80% -100%\n\nIhre Aufgaben\n\n·      Betreuung und Begleitung der zugeteilten Gäste\n\n·      Unterstützung bei der Körperpflege, in der Bewegung und in weiteren alltäglichen Tätigkeiten Anbieten von Alltagsgestaltung für unsere Gäste mit kreativen Beschäftigungen, Spaziergängen, usw.\n\n·      Übernahme von \n• Aufgaben als Bezugsperson Wohnen nach Anleitung\n\n·      Teilnahme an Pflegerapporten und Weiterleitung von wichtigen Beobachtungen Pflegeeinträge schreiben in unserem Pflegedokumentationssystem CareCoach (Mobil möglich mit CareCoach-Smartphone)\n\n·      Mithilfe bei logistischen und hauswirtschaftlichen Tätigkeiten\n\nIhr Profil\n\n·         Abgeschlossener SRK-Pflegekurs mit absolviertem Praktikum in der Langzeitpflege\n\n·         Berufserfahrung in der Langzeitpflege von Vorteil\n\n·         Eine herzliche und humorvolle Grundeinstellung\n\n·         Freude an vielseitigen Herausforderungen\n\n·         Deutschkenntnisse in Wort und Schrift\n\nWarum Tertianum?\n Uns ist wichtig, dass unsere Mitarbeitenden Beruf und Privatleben gut miteinander vereinbaren können. Dazu gehört ein vielfältiges Angebot an unterschiedlichen Benefits, z.B.:\n\n·         Interne und externe Weiterbildungsmöglichkeiten\n\n·         Zusätzlicher freier Tag im Geburtstagsmonat\n\n·         Tägliches Mittagessen für CHF 10\n\n·         Vergünstigte Mobile- und Internet-Abos bei Sunrise\n\n·         Rabatte auf ausgewählte Krankenkassen-Zusatzversicherungen\n\n·         SBB-Halbtaxabonnement\n\n·         Diverse Flottenrabatte\n\nWeitere Benefits finden Sie auf unserer Website .\n\nSind Sie interessiert?\n \n• Wir bieten Ihnen eine spannende Perspektive: Bei uns können Sie Ihre Fähigkeiten und Ihr Fachwissen in einem motivierten und flexiblen Team einsetzen. Sie übernehmen Verantwortung und helfen mit, die Zukunft von Tertianum zu gestalten. Bewerben Sie sich jetzt und werden Sie Teil unseres Teams.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung über unser Bewerbungs-Tool. Klicken Sie auf «Jetzt bewerben» und erstellen Sie Ihr persönliches Konto.\n\n​",
         "fr": "Descriptif\n\nVotre cœur bat-il pour les personnes âgées ? La profession d'infirmière est-elle votre vocation ? Voyez-vous des opportunités de nous apporter de manière significative vos compétences et votre expérience afin d’avoir un impact positif sur la vie de nos clients ? Alors vous êtes la personne idéale pour nous !\n\nNous recherchons immédiatement ou sur rendez-vous quelqu'un pour Haus Friedau dans la région de Thurgovie.\n\nInfirmière auxiliaire / aide-soignante SRK 80% -100%\n\nTâches\n\n- Supervision et accompagnement des invités assignés\n- Soutien à l'hygiène personnelle, à l'exercice et à d'autres activités quotidiennes\n- Proposer à nos hôtes des activités quotidiennes avec des activités créatives, des balades, etc.\n- Assumer des tâches de personne de référence vivante selon les instructions\n- Participer aux rapports infirmiers et transmettre les observations importantes\n- Rédiger les entrées de soins dans notre système de documentation de soins CareCoach (mobile possible avec le smartphone CareCoach)\n- Assistance aux activités logistiques et ménagères\n\nExigences\n\n- Cours d'infirmière SRK terminé avec stage effectué en soins de longue durée\n- Une expérience professionnelle en soins de longue durée est un avantage\n- Une attitude chaleureuse et humoristique\n- Profitez d'une variété de défis\n- Connaissance de l'allemand parlé et écrit\n\nNous offrons\n\nIl est important pour nous que nos collaborateurs puissent facilement concilier vie professionnelle et vie privée. Cela comprend un large éventail d’avantages différents, par exemple :\n\n- Possibilités de formation interne et externe\n- Jour de congé supplémentaire le mois de l'anniversaire\n- Déjeuner quotidien pour 10 CHF\n- Abonnements mobile et Internet à prix réduit avec Sunrise\n- Des réductions sur certaines complémentaires santé\n- Abonnement demi-tarif CFF\n- Diverses réductions sur la flotte\n\nVous trouverez d’autres avantages sur notre site Internet.\n\nÊtes-vous intéressé?\n\nNous vous offrons une perspective passionnante : avec nous, vous pouvez utiliser vos compétences et vos connaissances spécialisées au sein d'une équipe motivée et flexible. Vous prenez vos responsabilités et contribuez à façonner l’avenir de Tertianum. Postulez maintenant et faites partie de notre équipe.\n\nContacter\n\nNous sommes impatients de recevoir votre candidature complète en ligne via notre outil de candidature. Cliquez sur «"
       },
       "location": "Frauenfeld",
@@ -18351,7 +18455,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:24.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-8d741107c9a5",
@@ -18523,7 +18628,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:23.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-00f8464e8d14",
@@ -18608,7 +18714,8 @@
       "streetAddress": "Dotzigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:22.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-00432cb58274",
@@ -18888,7 +18995,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:32:20.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-b8c0e9a69dd8",
@@ -19001,7 +19109,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:19.774Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-627f0148dc08",
@@ -19164,7 +19273,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-12T21:32:18.377Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c205e2d6f321",
@@ -19438,7 +19548,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:16.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-8855524af5e7",
@@ -19546,7 +19657,8 @@
       "streetAddress": "Nidau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:15.925Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-a9b0dcbe806e",
@@ -19631,7 +19743,8 @@
       "streetAddress": "Nidau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:32:15.295Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-7f6e01a284df",
@@ -20055,7 +20168,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:12.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-d8d523b8d61e",
@@ -20228,7 +20342,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:32:11.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-3d7315621ed8",
@@ -20311,7 +20426,8 @@
       "streetAddress": "Stadel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T21:32:10.478Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-12bc809048f7",
@@ -20611,7 +20727,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:08.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-ac4da3ed9cc9",
@@ -20688,7 +20805,8 @@
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:07.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-4ac9bb566e9a",
@@ -20886,7 +21004,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:06.613Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-fa0bc7fdf440",
@@ -21164,7 +21283,8 @@
       "streetAddress": "Gommiswald",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:04.723Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-0f68233a83ee",
@@ -21252,7 +21372,8 @@
       "streetAddress": "Weesen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:04.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-8e1ce45604b9",
@@ -21632,7 +21753,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:01.661Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-ef5a4d3db414",
@@ -21726,7 +21848,8 @@
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:32:01.047Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-733913bf573f",
@@ -22037,7 +22160,8 @@
       "streetAddress": "Berlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:59.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-cbf0c16e13d0",
@@ -22114,7 +22238,8 @@
       "streetAddress": "Zollikerberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:58.531Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c9352753f383",
@@ -22197,7 +22322,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:31:57.903Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-72b7db1e26fe",
@@ -22310,7 +22436,8 @@
       "streetAddress": "Unterterzen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:57.277Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-38d652a023d1",
@@ -22512,7 +22639,8 @@
       "streetAddress": "Berg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:31:56.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-1e77af447639",
@@ -22755,7 +22883,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:54.767Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-6a9c99c665d6",
@@ -22838,7 +22967,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:31:54.144Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-56973b15e625",
@@ -23005,7 +23135,8 @@
       "streetAddress": "Orpund",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:31:52.993Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-357c3c92af65",
@@ -23283,7 +23414,8 @@
       "streetAddress": "Richterswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:51.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-da457a2b7c69",
@@ -24069,7 +24201,8 @@
       "streetAddress": "Unterterzen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:46.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-7785d395cb2f",
@@ -24244,7 +24377,8 @@
       "streetAddress": "Yverdon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:31:45.512Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-aa6eb1909416",
@@ -24352,7 +24486,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:31:44.895Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-c559f1dc761a",
@@ -24571,7 +24706,8 @@
       "validThrough": "2027-01-06T21:48:27.540Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:34:33.436Z"
+      "crawlerMissAt": "2026-12-08T21:34:33.436Z",
+      "needsRetranslation": true
     },
     {
       "id": "tertianum-871bfa0db1ad",

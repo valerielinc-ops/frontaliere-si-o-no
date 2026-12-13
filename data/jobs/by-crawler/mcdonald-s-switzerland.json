@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mcdonald-s-switzerland",
-  "assembledAt": "2026-12-08T22:00:06.458Z",
+  "assembledAt": "2026-12-13T20:15:24.407Z",
   "runId": "48164974998",
   "jobs": [
     {
@@ -1310,7 +1310,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/guest-experience-leader/job/P8-319061-1",
-      "slug": "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1",
+      "slug": "leader-dell-esperienza-degli-ospiti-mcdonald-s-switzerland-basel",
       "location": "BASEL",
       "addressLocality": "BASEL",
       "addressRegion": "BS",
@@ -1337,8 +1337,8 @@
         "de": "Gasterlebnisleiter"
       },
       "slugByLocale": {
-        "de": "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1",
-        "it": "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1",
+        "de": "gasterlebnisleiter-mcdonald-s-switzerland-basel",
+        "it": "leader-dell-esperienza-degli-ospiti-mcdonald-s-switzerland-basel",
         "en": "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1",
         "fr": "guest-experience-leader-mcdonald-s-switzerland-basel"
       },
@@ -1367,7 +1367,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/guest-experience-leader/job/P8-319061-1",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:59:27.445Z"
+      "firstSeenAt": "2026-12-08T21:59:27.445Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1"
+        ],
+        "de": [
+          "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1"
+        ]
+      },
+      "previousSlugs": [
+        "guest-experience-leader-mcdonalds-switzerland-basel-p8-319061-1"
+      ]
     },
     {
       "title": "Guest Experience Leader",
@@ -2270,7 +2281,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-309879-8",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2485,7 +2497,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319397-7",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2566,7 +2579,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-323943-1",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2649,7 +2663,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-400874-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2730,7 +2745,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-309918-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2811,7 +2827,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318881-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2892,7 +2909,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318878-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -2973,7 +2991,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317876-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3054,7 +3073,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317875-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3135,7 +3155,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317877-1",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3216,7 +3237,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317874-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3297,7 +3319,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317873-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3380,7 +3403,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-401852-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3592,7 +3616,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317813-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3673,7 +3698,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319500-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3754,7 +3780,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319499-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -3925,7 +3952,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-309963-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4006,7 +4034,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318798-1",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4087,7 +4116,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318797-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4244,7 +4274,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318645-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4325,7 +4356,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-309941-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4429,7 +4461,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319581-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4510,7 +4543,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318796-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4598,7 +4632,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318644-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4686,7 +4721,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318741-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4767,7 +4803,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318739-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4848,7 +4885,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-396692-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -4929,7 +4967,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318612-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5010,7 +5049,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318611-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5091,7 +5131,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318610-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5274,7 +5315,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-320635-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5351,7 +5393,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317756-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5428,7 +5471,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317976-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5436,7 +5480,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-421125-1",
-      "slug": "crew-mcdonalds-switzerland-pratteln-p8-421125-1",
+      "slug": "equipaggio-mcdonald-s-switzerland-pratteln",
       "location": "PRATTELN",
       "addressLocality": "PRATTELN",
       "addressRegion": "BL",
@@ -5463,8 +5507,8 @@
         "de": "Team"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-pratteln-p8-421125-1",
-        "it": "crew-mcdonalds-switzerland-pratteln-p8-421125-1",
+        "de": "team-mcdonald-s-switzerland-pratteln",
+        "it": "equipaggio-mcdonald-s-switzerland-pratteln",
         "en": "crew-mcdonalds-switzerland-pratteln-p8-421125-1",
         "fr": "crew-mcdonald-s-switzerland-pratteln"
       },
@@ -5493,7 +5537,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-421125-1",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:59:27.432Z"
+      "firstSeenAt": "2026-12-08T21:59:27.432Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-pratteln-p8-421125-1"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-pratteln-p8-421125-1"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-pratteln-p8-421125-1"
+      ]
     },
     {
       "title": "Crew",
@@ -5568,7 +5623,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318100-5",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5649,7 +5705,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317754-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5726,7 +5783,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317755-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -5734,7 +5792,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318097-11",
-      "slug": "crew-mcdonalds-switzerland-buchs-p8-318097-11",
+      "slug": "equipaggio-mcdonald-s-switzerland-buchs",
       "location": "BUCHS",
       "addressLocality": "BUCHS",
       "addressRegion": "SG",
@@ -5761,8 +5819,8 @@
         "de": "Team"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-buchs-p8-318097-11",
-        "it": "crew-mcdonalds-switzerland-buchs-p8-318097-11",
+        "de": "team-mcdonald-s-switzerland-buchs",
+        "it": "equipaggio-mcdonald-s-switzerland-buchs",
         "en": "crew-mcdonalds-switzerland-buchs-p8-318097-11",
         "fr": "crew-mcdonald-s-switzerland-buchs"
       },
@@ -5791,7 +5849,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318097-11",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:37.360Z"
+      "firstSeenAt": "2026-11-21T21:43:37.360Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-buchs-p8-318097-11"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-buchs-p8-318097-11"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-buchs-p8-318097-11"
+      ]
     },
     {
       "title": "Crew",
@@ -5947,7 +6016,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318192-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -6027,7 +6097,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318099-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -6102,7 +6173,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318189-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -6470,7 +6542,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317521-6",
-      "slug": "crew-mcdonalds-switzerland-romanshorn-p8-317521-6",
+      "slug": "equipaggio-mcdonald-s-switzerland-romanshorn",
       "location": "ROMANSHORN",
       "addressLocality": "ROMANSHORN",
       "addressRegion": "TG",
@@ -6497,8 +6569,8 @@
         "de": "Team"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-romanshorn-p8-317521-6",
-        "it": "crew-mcdonalds-switzerland-romanshorn-p8-317521-6",
+        "de": "team-mcdonald-s-switzerland-romanshorn",
+        "it": "equipaggio-mcdonald-s-switzerland-romanshorn",
         "en": "crew-mcdonalds-switzerland-romanshorn-p8-317521-6",
         "fr": "crew-mcdonald-s-switzerland-romanshorn"
       },
@@ -6527,7 +6599,18 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317521-6",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T09:35:23.047Z"
+      "firstSeenAt": "2026-10-05T09:35:23.047Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-romanshorn-p8-317521-6"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-romanshorn-p8-317521-6"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-romanshorn-p8-317521-6"
+      ]
     },
     {
       "title": "Crew",
@@ -6562,7 +6645,7 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
+        "de": "besatzung-mcdonald-s-switzerland-yvorne",
         "it": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
         "en": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
         "fr": "crew-mcdonald-s-switzerland-yvorne"
@@ -6604,7 +6687,7 @@
         "crew-mcdonalds-switzerland-yvorne-p8-319430-5-03f7b464",
         "squadra-mcdonald-s-switzerland-yvorne-1dfe37fc",
         "equipaggio-mcdonald-s-switzerland-yvorne",
-        "besatzung-mcdonald-s-switzerland-yvorne"
+        "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6634,7 +6717,7 @@
         ],
         "de": [
           "crew-mcdonalds-switzerland-yvorne-p8-319430-5",
-          "besatzung-mcdonald-s-switzerland-yvorne"
+          "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
         ]
       },
       "id": "mcdonald-s-switzerland-9247a9a6ca90",
@@ -6826,7 +6909,8 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317520-2",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:37.359Z"
+      "firstSeenAt": "2026-11-21T21:43:37.359Z",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -6898,7 +6982,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317519-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -6978,7 +7063,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317564-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7055,7 +7141,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318020-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7119,7 +7206,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317318-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7183,7 +7271,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317317-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7247,7 +7336,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317316-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7454,7 +7544,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318367-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7518,7 +7609,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317957-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7607,7 +7699,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317956-4",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7685,7 +7778,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318660-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7693,7 +7787,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318244-2",
-      "slug": "crew-mcdonalds-switzerland-renens-p8-318244-2",
+      "slug": "equipaggio-mcdonald-s-switzerland-renens",
       "location": "RENENS",
       "addressLocality": "RENENS",
       "addressRegion": "VD",
@@ -7720,9 +7814,9 @@
         "fr": "Crew"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-renens-p8-318244-2",
+        "it": "equipaggio-mcdonald-s-switzerland-renens",
         "en": "crew-mcdonalds-switzerland-renens-p8-318244-2",
-        "de": "crew-mcdonalds-switzerland-renens-p8-318244-2",
+        "de": "besatzung-mcdonald-s-switzerland-renens",
         "fr": "crew-mcdonald-s-switzerland-renens"
       },
       "descriptionByLocale": {
@@ -7750,7 +7844,18 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318244-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-renens-p8-318244-2"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-renens-p8-318244-2"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-renens-p8-318244-2"
+      ]
     },
     {
       "title": "Crew",
@@ -7904,7 +8009,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318658-4",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -7978,7 +8084,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318659-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8042,7 +8149,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318657-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8050,7 +8158,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318242-4",
-      "slug": "crew-mcdonalds-switzerland-etoy-p8-318242-4",
+      "slug": "equipaggio-mcdonald-s-switzerland-etoy",
       "location": "ETOY",
       "addressLocality": "ETOY",
       "addressRegion": "VD",
@@ -8077,9 +8185,9 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-etoy-p8-318242-4",
+        "it": "equipaggio-mcdonald-s-switzerland-etoy",
         "en": "crew-mcdonalds-switzerland-etoy-p8-318242-4",
-        "de": "crew-mcdonalds-switzerland-etoy-p8-318242-4",
+        "de": "besatzung-mcdonald-s-switzerland-etoy",
         "fr": "crew-mcdonald-s-switzerland-etoy"
       },
       "descriptionByLocale": {
@@ -8106,7 +8214,18 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318242-4",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-etoy-p8-318242-4"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-etoy-p8-318242-4"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-etoy-p8-318242-4"
+      ]
     },
     {
       "title": "Crew",
@@ -8114,7 +8233,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318241-2",
-      "slug": "crew-mcdonalds-switzerland-crissier-p8-318241-2",
+      "slug": "equipaggio-mcdonald-s-switzerland-crissier",
       "location": "CRISSIER",
       "addressLocality": "CRISSIER",
       "addressRegion": "VD",
@@ -8141,9 +8260,9 @@
         "fr": "Crew"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-crissier-p8-318241-2",
+        "it": "equipaggio-mcdonald-s-switzerland-crissier",
         "en": "crew-mcdonalds-switzerland-crissier-p8-318241-2",
-        "de": "crew-mcdonalds-switzerland-crissier-p8-318241-2",
+        "de": "besatzung-mcdonald-s-switzerland-crissier",
         "fr": "crew-mcdonald-s-switzerland-crissier"
       },
       "descriptionByLocale": {
@@ -8171,7 +8290,18 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318241-2",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-crissier-p8-318241-2"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-crissier-p8-318241-2"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-crissier-p8-318241-2"
+      ]
     },
     {
       "title": "Crew",
@@ -8258,7 +8388,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317382-1",
-      "slug": "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1",
+      "slug": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
       "location": "CHATEL-ST-DENIS",
       "addressLocality": "CHATEL-ST-DENIS",
       "addressRegion": "FR",
@@ -8285,9 +8415,9 @@
         "fr": "Crew"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1",
+        "it": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
         "en": "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1",
-        "de": "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1",
+        "de": "besatzung-mcdonald-s-switzerland-chatel-st-denis",
         "fr": "crew-mcdonald-s-switzerland-chatel-st-denis"
       },
       "descriptionByLocale": {
@@ -8315,7 +8445,18 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317382-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1"
+      ]
     },
     {
       "title": "Crew",
@@ -8392,7 +8533,8 @@
       "previousSlugs": [
         "crew-mcdonalds-switzerland-moutier-p8-318487-3",
         "crew-mcdonald-s-switzerland-moutier"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8472,7 +8614,8 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318485-3",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:37.355Z"
+      "firstSeenAt": "2026-11-21T21:43:37.355Z",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8544,7 +8687,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318362-2",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8608,7 +8752,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318361-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8682,7 +8827,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318484-3",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8746,7 +8892,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318360-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8810,7 +8957,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318359-1",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8874,7 +9022,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319211-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -8963,7 +9112,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318718-5",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9027,7 +9177,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317651-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9091,7 +9242,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317650-1",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9244,7 +9396,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318949-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9413,7 +9566,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317649-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9477,7 +9631,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317648-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9628,7 +9783,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319363-4",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9692,7 +9848,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318945-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9764,7 +9921,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317759-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9836,7 +9994,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317757-3",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -9844,7 +10003,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318430-2",
-      "slug": "crew-mcdonalds-switzerland-oftringen-p8-318430-2",
+      "slug": "equipaggio-mcdonald-s-switzerland-oftringen",
       "location": "OFTRINGEN",
       "addressLocality": "OFTRINGEN",
       "addressRegion": "AG",
@@ -9871,9 +10030,9 @@
         "fr": "Crew"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-oftringen-p8-318430-2",
+        "it": "equipaggio-mcdonald-s-switzerland-oftringen",
         "en": "crew-mcdonalds-switzerland-oftringen-p8-318430-2",
-        "de": "crew-mcdonalds-switzerland-oftringen-p8-318430-2",
+        "de": "besatzung-mcdonald-s-switzerland-oftringen",
         "fr": "crew-mcdonald-s-switzerland-oftringen"
       },
       "descriptionByLocale": {
@@ -9901,7 +10060,18 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318430-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-oftringen-p8-318430-2"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-oftringen-p8-318430-2"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-oftringen-p8-318430-2"
+      ]
     },
     {
       "title": "Crew",
@@ -9979,7 +10149,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318435-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Crew",
@@ -10063,7 +10234,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319048-2",
-      "slug": "crew-mcdonalds-switzerland-basel-p8-319048-2",
+      "slug": "equipaggio-mcdonald-s-switzerland-basel",
       "location": "BASEL",
       "addressLocality": "BASEL",
       "addressRegion": "BS",
@@ -10090,8 +10261,8 @@
         "de": "Team"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-basel-p8-319048-2",
-        "it": "crew-mcdonalds-switzerland-basel-p8-319048-2",
+        "de": "team-mcdonald-s-switzerland-basel",
+        "it": "equipaggio-mcdonald-s-switzerland-basel",
         "en": "crew-mcdonalds-switzerland-basel-p8-319048-2",
         "fr": "crew-mcdonald-s-switzerland-basel"
       },
@@ -10107,12 +10278,14 @@
         "crew-mcdonald-s-switzerland-basel",
         "crew-mcdonalds-switzerland-basel-p8-319046-1",
         "crew-member-mcdonald-s-switzerland-basel",
-        "besatzung-mcdonald-s-switzerland-basel"
+        "besatzung-mcdonald-s-switzerland-basel",
+        "crew-mcdonalds-switzerland-basel-p8-319048-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "crew-mcdonalds-switzerland-basel-p8-319048-1",
-          "crew-mcdonalds-switzerland-basel-p8-319046-1"
+          "crew-mcdonalds-switzerland-basel-p8-319046-1",
+          "crew-mcdonalds-switzerland-basel-p8-319048-2"
         ],
         "en": [
           "crew-mcdonalds-switzerland-basel-p8-319048-1",
@@ -10121,7 +10294,8 @@
         "de": [
           "crew-mcdonalds-switzerland-basel-p8-319048-1",
           "crew-mcdonald-s-switzerland-basel",
-          "besatzung-mcdonald-s-switzerland-basel"
+          "besatzung-mcdonald-s-switzerland-basel",
+          "crew-mcdonalds-switzerland-basel-p8-319048-2"
         ]
       },
       "id": "mcdonald-s-switzerland-b5a5b7cbbeb9",
@@ -10220,7 +10394,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/P8-318692-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Coordinateur / Coordinatrice de quart",
@@ -10428,7 +10603,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-317570-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Coordinateur / Coordinatrice de quart",
@@ -10509,7 +10685,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/P8-317402-2",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Coordinateur / Coordinatrice de quart",
@@ -10995,7 +11172,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/P8-309865-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Coordinateur / Coordinatrice de quart",
@@ -11279,7 +11457,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-318045-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Coordinateur / Coordinatrice de quart",
@@ -11419,7 +11598,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-319884-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Assistant(e) Manager de Restaurant",
@@ -11494,7 +11674,8 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-319878-1",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Assistant(e) Manager de Restaurant",
@@ -11502,7 +11683,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-309876-1",
-      "slug": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",
+      "slug": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
       "location": "ZUERICH",
       "addressLocality": "ZUERICH",
       "addressRegion": "ZH",
@@ -11529,9 +11710,9 @@
         "de": "Assistent(e) Manager de Restaurant"
       },
       "slugByLocale": {
-        "de": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",
-        "it": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",
-        "en": "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1",
+        "de": "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich",
+        "it": "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
+        "en": "restaurant-manager-assistant-mcdonald-s-switzerland-zuerich",
         "fr": "assistant-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich"
       },
       "descriptionByLocale": {
@@ -11541,21 +11722,21 @@
         "de": "Unternehmenspräsentation\n\nJeder Tag bei McDonalds ist eine Gelegenheit, Fortschritte zu machen, zu führen und einen Unterschied zu machen! Unser Team arbeitet gerne zusammen, unterstützt sich gegenseitig und bietet Gästen und Kollegen unvergessliche Momente. Wenn Sie nach einer dynamischen Position mit echten Devolutionsaussichten suchen, sind Sie am richtigen Ort!\n\nBeschreibung der Post\n\nAls Restaurant Manager unterstützen Sie den Manager bei der Leitung des Teams und dem reibungslosen Ablauf des Betriebs. Sie übernehmen zusätzliche Verantwortung für Qualität, Lebensmittelsicherheit, Service und Hygiene und tragen zum Erfolg des Restaurants bei. Sie coachen und motivieren Teammitglieder, koordinieren Prioritäten und fördern eine positive und respektvolle Atmosphäre.\n\nHauptzuständigkeiten\n\n• Führen Sie das Team mit Empathie, Respekt und Geduld\n\n• Offen kommunizieren und Konflikte konstruktiv bewältigen\n\n• Definieren Sie strategische Prioritäten und koordinieren Sie das Tagesgeschäft\n\n• Coach und Unterstützung von Shift Leaders und Crews für optimale Leistung\n\n• Gewährleistung von Lebensmittelsicherheit, Qualität, Service, Sauberkeit und Hygienestandards\n\n• Verwenden Sie Management-Tools für Planung, Cashing, Bestellung und Inventar\n\n• KPIs analysieren und Restaurantentwicklungsinitiativen unterstützen\n\n• Teilnahme an Rekrutierung, Integration, Schulung und Mitarbeiterbindung\n\n• Verwalten Sie Beschwerden und erstellen Sie \"Wohlfühlmomente\" für Gastgeber\n\n• Geräte warten und Probleme lösen\n Qualifikationen erforderlich\n\n• Erfahrung im Teammanagement oder geschätzte Restaurierung\n\n• Hervorragende Kommunikations- und Konfliktmanagementfähigkeiten\n\n• Analytische, organisierte und komfortable Denkweise mit Technologie\n\n• Proaktiv, lösungsorientiert und lernbegierig\n\n• Zuverlässig, vertrauenswürdig und in der Lage unter Druck zu arbeiten\n\n• Gute Beherrschung der lokalen Sprache (mündlich und schriftlich)\n Vorteile\n\n• Flexible Arbeitszeiten für eine bessere Balance zwischen Privatsphäre - Arbeitsleben\n\n• Multikulturelles und solidarisches Team\n\n• Training und Möglichkeiten für die Evolution – viele Restaurantmanager haben als Assistent begonnen!\n\n• Vergütung und Beschäftigungsbedingungen gemäß den Bestimmungen der GKKB\n\n• 50% auf unsere Produkte in Restaurants in der Schweiz\n\n• Sunrise Abonnements zu reduzierten Preisen\n\n• Zugang zur Corporate Benefits Plattform\n\n• Zusätzliche Ferien für über 50\n\n• Freier Zugang zur größten Online-Schulungsbibliothek\n Wie man anwendet\n\nBereit für einen weiteren Schritt in Ihrer Karriere? Bewerben Sie sich jetzt und starten Sie Ihr Abenteuer bei McDonald's. Wir freuen uns auf Sie!"
       },
       "previousSlugs": [
-        "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
-        "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich",
-        "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1"
+        "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+        "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistente-responsabile-del-ristorante-mcdonald-s-switzerland-zuerich",
-          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1"
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1"
         ],
         "en": [
-          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1"
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1"
         ],
         "de": [
-          "assistent-e-manager-de-restaurant-mcdonald-s-switzerland-zuerich",
-          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1"
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-319885-1",
+          "assistant-e-manager-de-restaurant-mcdonalds-switzerland-zuerich-p8-309876-1"
         ]
       },
       "id": "mcdonald-s-switzerland-32f35228937c",
@@ -11576,7 +11757,8 @@
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/assistant-e-manager-de-restaurant/job/P8-309876-1",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:18:50.820Z"
+      "firstSeenAt": "2026-12-02T15:18:50.820Z",
+      "needsRetranslation": true
     },
     {
       "title": "Apprenti·e en restauration de système CFC",

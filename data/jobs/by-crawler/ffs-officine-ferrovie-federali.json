@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ffs-officine-ferrovie-federali",
-  "assembledAt": "2026-12-08T21:37:57.534Z",
+  "assembledAt": "2026-12-13T20:02:22.801Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:15.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-c906e6924aa7",
@@ -490,7 +491,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:15.193Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-f2cd0d19573a",
@@ -892,7 +894,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:37:15.550Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-7fa6067069fe",
@@ -972,7 +975,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:37:15.567Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-cdb651b105ef",
@@ -1052,7 +1056,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:37:15.771Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-aa8e8c501242",
@@ -1594,16 +1599,17 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:37:16.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-99fc33ab0c8f",
-      "slug": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
+      "slug": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
+        "it": "addetto-a-alla-pianificazione-gbm-ffs-officine-ferrovie-federali-bern",
         "en": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
         "de": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern",
-        "fr": "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
+        "fr": "planificateur-rice-gbm-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -1665,7 +1671,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:37:16.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:37:16.182Z"
+      "firstSeenAt": "2026-12-08T21:37:16.182Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
+        ]
+      },
+      "previousSlugs": [
+        "disponent-in-gbm-ffs-officine-ferrovie-federali-bern"
+      ]
     },
     {
       "id": "sbb-e73d67b7a715",
@@ -1827,7 +1844,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:37:16.238Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-e2b920295b2f",
@@ -2077,7 +2095,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:37:16.499Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-67b61d53c471",
@@ -2102,7 +2121,7 @@
       "descriptionByLocale": {
         "it": "Product Manager Application Platform (m/f/x) Dettagli della posizione | SBB CFF FFS\n\nUtilizziamo i cookie per offrirti la migliore esperienza possibile sul sito web. Le tue impostazioni relative ai cookie vengono salvate nella memoria locale del tuo browser. Ciò include i cookie tecnicamente necessari per il funzionamento del sito web. Inoltre, puoi decidere liberamente se accettare i cookie e modificare tale scelta in qualsiasi momento. Puoi anche rifiutare i cookie utilizzati per migliorare le prestazioni del sito web e i cookie utilizzati per visualizzare contenuti personalizzati in base ai tuoi interessi. Se non accetti tutti i cookie, ciò potrebbe avere ripercussioni sulla tua esperienza sul sito e sui servizi da noi offerti.\n\nModifica impostazioni cookie\nRifiuta tutti i cookie\nAccetta tutti i cookie\nVai al contenuto principale\n- Posizioni aperte\n- Impostazioni cookie\n- Posizioni aperte\n- Impostazioni cookie\nLingua\n- Tedesco (Svizzera)\n- Tedesco (Germania)\n- Francese (Francia)\n- Italiano (Italia)\nVisualizza profilo\nSeleziona la frequenza (in giorni) con cui desideri ricevere una notifica:\nCrea notifica\n×\nSeleziona la frequenza (in giorni) con cui desideri ricevere una notifica:\nProduct Manager Application Platform (m/f/x)",
         "en": "Product Manager Application Platform (m/f/d) Job Details | SBB CFF FFS\n\nWe use cookies to provide you with the best possible experience on the website. Your cookie settings are stored in the local storage of your browser. This includes cookies that are technically necessary for the website. In addition, you can freely decide whether to accept cookies and change this at any time. You can also reject cookies for improving website performance as well as cookies for displaying content tailored to your interests. If you do not , this may have an impact on your experience on the site and the services we offer.\n\nChange cookie settings\nReject all cookies\n\nTo main content\n- Open Positions\n- Cookie Settings\n- Open Positions\n- Cookie Settings\nLanguage\n-\nGerman (Switzerland)\n-\nGerman (Germany)\n-\nFrench (France)\n-\nItalian (Italy)\nView profile\nSelect how often (in days) you would like to receive a notification:\nCreate notification\n×\nSelect how often (in days) you would like to receive a notification:\nProduct Manager Application Platform (m/f/d)",
-        "de": "-\n-\n-\nProduct Manager Application Platform (m/w/d) Stellendetails | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\nWir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\nCookie-Einstellungen ändern\nAlle Cookies ablehnen\nAlle Cookies akzeptieren\nZum Hauptinhalt\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\nSprache\n-\nDeutsch (Schweiz)\n-\nDeutsch (Deutschland)\n-\nFrançais (France)\n-\nItaliano (Italia)\nProfil anzeigen\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nBenachrichtigung erstellen\n×\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nProduct Manager Application Platform (m/w/d)",
+        "de": "-\n-\n-\nProduct Manager Application Platform (m/w/d) Stellendetails | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\nWir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\nCookie-Einstellungen ändern\nAlle Cookies ablehnen\nAlle Cookies akzeptieren\nZum Hauptinhalt\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\nSprache\n-\nDeutsch (Schweiz)\n-\nDeutsch (Deutschland)\n-\nFrançais (France)\n-\nItaliano (Italia)\nProfil anzeigen\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nBenachrichtigung erstellen\n×\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nProduct Manager Application Platform (m/w/d)\nJetzt bewerben »\nDatum: 28.11.2026\nStandort:\nBern, CH\nUnternehmen:\nSBB CFF FFS\nDarauf kannst du dich freuen.\nDie Solution \"IT Base Infrastructure\" stellt Cloud- und Plattform-Services, Daten- und Messaging-Infrastruktur, API Management sowie Developer Experience für die ganze SBB bereit.\nUnser Agile Release Train Application Platform liefert die Basisinfrastruktur, damit Business Applikationen schnell, sicher und skalierbar umgesetzt und betrieben werden können.\nDu übernimmst eine Schlüsselrolle an der Schnittstelle von Plattform-Services wie Datenbanken, Container, IaaS, Monitoring, API Management und Messaging. Es sind Services, auf denen hunderte Applikationen laufen und die das Rückgrat der digitalen SBB bilden. Du hältst den Betrieb am Laufen, treibst die Weiterentwicklung voran und behältst die Wirtschaftlichkeit im Griff. Gleichzeitig hast du das Ohr am Markt und bei den Digital Solution Organisationen, um früh zu erkennen, wo neue Technologien oder Services gefragt sind. Validieren, ausprobieren, bei Misserfolg abstellen, bei Erfolg massiv skalieren - mit eingebauter Qualität - das ist dein Spielfeld.\nEine Rolle mit grosser Wirkung und viel Gestaltungsraum.\nDas kannst du bewegen.\n- Als Product Manager (m/w/d) Application Platform verantwortest du Plattformen, die den digitalen Grundstein der SBB bilden und damit die Basis für den Bahnbetrieb der Schweiz sind.\n- Du gestaltest ein anspruchsvolles und sehr breites Wirkungsfeld in einer IT, die auf höchste Verfügbarkeit, Standardisierung und Skalierung ausgelegt sein muss und in der deine Entscheide direkt spürbar werden.\n- Du arbeitest eng mit ARTs wie Identity & Accessmanagement, Development Experience und Cloud Foundation zusammen, um gemeinsam noch bessere, skalierte und wirtschaftliche Plattformen und Praktiken zu etablieren.\n- Du sorgst dafür, dass Technologie nicht Selbstzweck bleibt, sondern Menschen täglich zuverlässig von A nach B bringt.\n- Ebenfalls arbeitest aktiv in der ART-Leitung an der Weiterentwicklung des ART mit und initiierst sowie treibst ART-übergreifende Initiativen voran.\n- Im engen Austausch mit Product Ownern, Entwicklung, Betrieb und SaaS Anbietern balancierst du Anforderungen und sorgst für tragfähige Entscheide im Zusammenspiel mit Security, Architektur und Business IT.\nDas bringst du mit.\n- Starke Leadership-Skills, um Themen proaktiv voranzutreiben, Teams und Mitarbeitende weiterzuentwickeln, Selbstverantwortung zu fördern und im Shared-Leadership-Modell wirkungsvoll zu agieren.\n- Gewinnendes Auftreten, Neugier für Technologietrends, unternehmerisches Denken und die Hartnäckigkeit, Themen über viele Stakeholder hinweg zum Fliegen zu bringen.\n- Souveränes Stakeholder-Management und zielgruppenorientierte Kommunikation in einem komplexen Spannungsfeld zwischen Betrieb, Entwicklung, Business-IT, Security und Architektur. Starke Storytelling-Fähigkeiten und Executive Presence, um komplexe Plattform-Themen verständlich zu vermitteln.\n- Fundiertes Verständnis von Infrastruktur- und Plattform-Technologien, um mit Architekt:innen und Entwickler:innen auf Augenhöhe zu arbeiten und Technologieentscheide mitzutragen.\n- Mehrjährige Erfahrung im Product Management von Plattform-Services in einem skalierten, agilen Umfeld mit vielen Abnehmern.\n- Validierungsgetriebene Arbeitsweise mit dem Mut, Neues gezielt auszuprobieren, mit Abnehmern zu bewerten und bei Bedarf zu skalieren.\nAlle Informationen anzeigen.\nJetzt bewerben »\nÄhnliche Stellen suchen:\n×\n\n## Notwendige Cookies\nDiese Cookies sind für die Verwendung dieser Website erforderlich und können nicht deaktiviert werden.\nNotwendige Cookies\nMehr Details anzeigen\nNotwendige Cookies\nAnbieter\nBeschreibung\nAktiviert\nSAP as service provider\nWir verwenden die folgenden Sitzungs-Cookies, die alle für die Funktionsfähigkeit der Website erforderlich sind:\n- \"route\" wird für Sitzungs-Stickiness verwendet\n- \"careerSiteCompanyId\" wird verwendet, um die Anforderung an das richtige Rechenzentrum zu senden\n- \"JSESSIONID\" wird während der Sitzung auf dem Gerät des Besuchers abgelegt, damit der Server den Besucher identifizieren kann\n- \"Load balancer cookie\" (tatsächlicher Cookie-Name kann abweichen) verhindert, dass ein Besucher von einer Instanz zu einer anderen springt\nCookies vom Anbieter SAPasserviceprovider sind notwendig und können nicht deaktiviert werden.\nMeine Auswahl bestätigen\nAlle Cookies ablehnen\nAlle Cookies akzeptieren",
         "fr": "Product Manager Application Platform (m/w/d) Détails du poste | SBB CFF FFS\n\nNous utilisons des cookies afin de vous offrir la meilleure expérience possible sur notre site web. Vos paramètres de cookies sont stockés dans le stockage local de votre navigateur. Cela inclut les cookies techniquement nécessaires au fonctionnement du site web. En outre, vous êtes libre de décider si vous acceptez les cookies et vous pouvez modifier ce choix à tout moment. Vous pouvez également refuser les cookies destinés à améliorer les performances du site web ainsi que les cookies utilisés pour afficher des contenus adaptés à vos intérêts. Si vous n'acceptez pas tous les cookies, cela peut avoir des répercussions sur votre expérience sur le site et sur les services que nous proposons.\n\nModifier les paramètres des cookies\nRefuser tous les cookies\nAccepter tous les cookies\nAccéder au contenu principal\n- Offres d'emploi\n- Paramètres des cookies\n- Offres d'emploi\n- Paramètres des cookies\nLangue\n-\nAllemand (Suisse)\n-\nAllemand (Allemagne)\n-\nFrançais (France)\n-\nItalien (Italie)\nAfficher le profil\nChoisissez la fréquence (en jours) à laquelle vous souhaitez recevoir une notification :\nCréer une notification\n×\nChoisissez la fréquence (en jours) à laquelle vous souhaitez recevoir une notification :\nProduct Manager Application Platform (m/w/d)"
       },
       "requirements": [],
@@ -2244,7 +2263,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:37:16.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-6973d76eaffb",
@@ -2890,12 +2910,12 @@
     },
     {
       "id": "sbb-86f710880da0",
-      "slug": "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern",
+      "slug": "esperienza-nello-sviluppo-di-system-architect-m-f-d-ffs-officine-ferrovie-federali-bern",
       "slugByLocale": {
-        "it": "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern",
+        "it": "esperienza-nello-sviluppo-di-system-architect-m-f-d-ffs-officine-ferrovie-federali-bern",
         "en": "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern",
         "de": "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern",
-        "fr": "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern"
+        "fr": "experience-en-developpement-d-architectes-systeme-h-f-d-ffs-officine-ferrovie-federali-bern"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -2911,7 +2931,7 @@
       "descriptionByLocale": {
         "it": "Descrizione\n\nSystem Architect Development Experience (m/f) Dettagli della posizione | SBB CFF FFS\n\nUtilizziamo i cookie per offrirti la migliore esperienza possibile sul sito web. Le tue impostazioni relative ai cookie vengono salvate nella memoria locale del tuo browser. Ciò include i cookie tecnicamente necessari per il funzionamento del sito web. Inoltre, puoi decidere liberamente se accettare i cookie e modificare questa scelta in qualsiasi momento. Puoi anche rifiutare i cookie utilizzati per migliorare le prestazioni del sito web e i cookie utilizzati per visualizzare contenuti personalizzati in base ai tuoi interessi. Se non accetti tutti i cookie, ciò potrebbe avere ripercussioni sulla tua esperienza sul sito e sui servizi da noi offerti.\n\nModificare le impostazioni dei cookie\nRifiutare tutti i cookie\nAccettare tutti i cookie\nVai al contenuto principale\n\n- Posizioni aperte\n- Impostazioni dei cookie\n- Posizioni aperte\n- Impostazioni dei cookie\n\nLingua\n\n- Tedesco (Svizzera)\n- Tedesco (Germania)\n- Francese (Francia)\n- Italiano (Italia)\n\nMostra profilo\n\nSeleziona la frequenza (in giorni) con cui desideri ricevere una notifica:\nCrea notifica\n×\nSeleziona la frequenza (in giorni) con cui desideri ricevere una notifica:\nSystem Architect Development Experience (m/f)",
         "en": "Description\n\nSystem Architect Development Experience (m/f/d) Job Details, SBB CFF FFS\n\nWe use cookies to provide you with the best possible experience with the website. Your cookie settings are stored in your browser's local storage, including cookies that are technically necessary for the website. In addition, you can freely decide whether you accept cookies and change them at any time. You can also refuse cookies to improve website performance and cookies to display content tailored to your interests.\n\nIf you do not accept all cookies, this may affect your experience on the Site and the services we offer.\n\nChange cookie settings reject all cookies accept all cookies Skip to main content\n\n- Open positions - Cookie settings - Open positions - Cookie settings\n\nLanguage\n\n- German (Switzerland) - German (Germany) - Français (France) - Italiano (Italy)\n\nShow Profile\n\nChoose how often (in days) you want to receive a notification: Create notification × Choose how often (in days) you want to receive a notification: System Architect Development Experience (m/f/d)",
-        "de": "Beschreibung\n\nSystem Architect Development Experience (m/w/d) Stellendetails | SBB CFF FFS\n\nWir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\n\nCookie-Einstellungen ändern\nAlle Cookies ablehnen\nAlle Cookies akzeptieren\nZum Hauptinhalt\n\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\n\nSprache\n\n- Deutsch (Schweiz)\n- Deutsch (Deutschland)\n- Français (France)\n- Italiano (Italia)\n\nProfil anzeigen\n\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nBenachrichtigung erstellen\n×\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nSystem Architect Development Experience (m/w/d)",
+        "de": "-\n-\n-\nSystem Architect Development Experience (m/w/d) Stellendetails | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\nWir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\nCookie-Einstellungen ändern\nAlle Cookies ablehnen\nAlle Cookies akzeptieren\nZum Hauptinhalt\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\nSprache\n-\nDeutsch (Schweiz)\n-\nDeutsch (Deutschland)\n-\nFrançais (France)\n-\nItaliano (Italia)\nProfil anzeigen\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nBenachrichtigung erstellen\n×\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nSystem Architect Development Experience (m/w/d)\nJetzt bewerben »\nDatum: 04.12.2026\nStandort:\nBern, Bern 65, CH\nUnternehmen:\nSBB CFF FFS\nDarauf kannst du dich freuen.\nDer Agile Release Train (ART) Development Experience entwickelt und betreibt Werkzeuge und Plattformen für die Softwareentwicklung der SBB. Zudem unterstützt der ART die BizDevOps-Teams dabei, ihre Entwicklungsumgebungen und Arbeitsweisen weiterzuentwickeln.\nFür den ART suchen wir einen System Architect (m/w/d). In dieser Rolle gestaltest du die Architektur der Development Experience über einzelne Produkte und Teams hinaus. Du verbindest strategische Zielbilder mit umsetzbaren technischen Entscheidungen und begleitest Vorhaben von der Konzeption bis zur Einführung.\nBenefits wie kostenloses GA, vergünstigtes Reisen im Ausland - auch für die Familie - findest du auf unserer Website unter Benefits.\nDas kannst du bewegen.\n- Du gibst dem ART Development Experience Richtung: Mit einer klaren Architekturvision prägst du den Software Development Lifecycle der Zukunft, eine moderne DevOps-Toollandschaft mit KI (Spec-Driven-Development) und den neuen Entwicklungsstack der SBB.\n- Mit deinem Blick auf das Ganze gestaltest du im ART die Architektur so, dass DevOps, eine durchgängige Continuous Delivery Pipeline, Release on Demand und eingebaute Qualität gestärkt werden.\n- Gemeinsam mit dem Produktmanagement konkretisierst du Themen, priorisierst Enabler-Features und bereitest Entscheide vor.\n- In enger Zusammenarbeit mit Solution Architect und weiteren Stakeholdern entwirfst und planst du die Umsetzung von Enabler Epics über mehrere Teams hinweg.\n- Du vertrittst den ART in übergreifenden Architekturvorhaben und stellst einen bidirektionalen Informationsfluss sicher.\n- Technische Lösungsvarianten beurteilst du gemeinsam mit den Engineering-Teams, berätst bei Entscheiden und stellst die Einhaltung von IT-Vorgaben, Richtlinien und Rahmenbedingungen des Solution Context sicher. Zudem planst du den zukünftigen Einsatz von Technologien und Stacks entlang Bedarf, Markttrends, Hersteller-Support und Kompatibilität.\nDas bringst du mit.\n- Mit deiner Fähigkeit, komplexe Architekturvorhaben zu strukturieren, führst du tragfähige technische Entscheide herbei und begleitest deren Umsetzung über mehrere Teams.\n- Durch deine mehrjährige Praxis in der Applikationsentwicklung oder im Systems Engineering verstehst du die Perspektive der Engineering-Teams und triffst fundierte Entscheidungen.\n- Moderne Softwareentwicklungsprozesse, Developer-Plattformen und Development-Tools setzt du aus der Praxis ein und verbindest sie mit DevOps, Automatisierung, Continuous Integration und Continuous Delivery sowie Sicherheits- und Integrationsaspekten.\n- Mit Erfahrung in Java-Anwendungen und cloud-nativen Architekturen wählst du geeignete Technologie-Stacks aus und planst deren Weiterentwicklung.\n- Du hast eine höhere Ausbildung in Informatik oder eine vergleichbare Qualifikation und bringst mehrjährige Erfahrung in der Software- oder Systemarchitektur mit.\n- In der Kommunikation überzeugst du adressatengerecht, moderierst unterschiedliche Interessen und arbeitest sicher in Deutsch mindestens C1 und in Englisch mindestens B2.\nJetzt bewerben »\nÄhnliche Stellen suchen:\n×\n\n## Manager für Cookie-Einwilligungen\nWenn Sie eine Website besuchen, kann diese Informationen zu Ihrem Browser - meistens in Form von Cookies - speichern und abrufen. Da wir Ihr Recht auf Privatsphäre respektieren, können Sie bestimmte Cookies ablehnen. Wenn Sie jedoch bestimmte Cookies blockieren, kann sich dies negativ auf Ihre Erfahrung auf der Site und die von uns angebotenen Services auswirken.\n\n## Notwendige Cookies\nDiese Cookies sind für die Verwendung dieser Website erforderlich und können nicht deaktiviert werden.\nNotwendige Cookies\nMehr Details anzeigen\nNotwendige Cookies\nAnbieter\nBeschreibung\nAktiviert\nSAP as service provider\nWir verwenden die folgenden Sitzungs-Cookies, die alle für die Funktionsfähigkeit der Website erforderlich sind:\n- \"route\" wird für Sitzungs-Stickiness verwendet\n- \"careerSiteCompanyId\" wird verwendet, um die Anforderung an das richtige Rechenzentrum zu senden\n- \"JSESSIONID\" wird während der Sitzung auf dem Gerät des Besuchers abgelegt, damit der Server den Besucher identifizieren kann\n- \"Load balancer cookie\" (tatsächlicher Cookie-Name kann abweichen) verhindert, dass ein Besucher von einer Instanz zu einer anderen springt\nCookies vom Anbieter SAPasserviceprovider sind notwendig und können nicht deaktiviert werden.\nMeine Auswahl bestätigen\nAlle Cookies ablehnen\nAlle Cookies akzeptieren",
         "fr": "Désignation des marchandises\n\nExpérience de développement d'architectes système (h/f/d) Détails de l'emploi, CFF CFF FFS\n\nNous utilisons des cookies pour vous fournir la meilleure expérience possible sur le site. Vos paramètres de cookies sont stockés dans le stockage local de votre navigateur, y compris les cookies qui sont techniquement nécessaires pour le site. En outre, vous pouvez librement décider si vous acceptez les cookies et les modifier à tout moment. Vous pouvez également refuser les cookies pour améliorer les performances du site et les cookies pour afficher des contenus adaptés à vos centres d'intérêts.\n\nSi vous n'acceptez pas tous les cookies, cela pourrait affecter votre expérience sur le Site et les services que nous offrons.\n\nChanger les paramètres des cookies rejette tous les cookies accepter tous les cookies Passer au contenu principal\n\n- Positions ouvertes - Paramètres des cookies - Positions ouvertes - Paramètres des cookies\n\nLangue\n\n- Allemand (Suisse) - Allemand (Allemagne) - Français (France) - Italiano (Italie)\n\nAfficher le profil\n\nChoisissez la fréquence (en jours) que vous souhaitez recevoir: Créer une notification × Choisissez la fréquence (en jours) que vous voulez recevoir une notification: Expérience de développement d'architectes système (h/f/d)"
       },
       "requirements": [],
@@ -2954,7 +2974,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:37:17.149Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 2,
+      "previousSlugsByLocale": {
+        "it": [
+          "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern"
+        ],
+        "fr": [
+          "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern"
+        ]
+      },
+      "previousSlugs": [
+        "system-architect-development-experience-m-w-d-ffs-officine-ferrovie-federali-bern"
+      ]
     },
     {
       "id": "sbb-37d1e68b85fa",
@@ -5471,7 +5502,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:37:18.932Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-aba980529b28",
@@ -5888,7 +5920,8 @@
       "streetAddress": "Hägendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:19.156Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-31472f054d10",
@@ -7006,7 +7039,7 @@
       "descriptionByLocale": {
         "it": "Designazione delle merci\n-\n-\n-\n- Project manager:in ingegneria Dettagli del lavoro, FFS FFS CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\n- Utilizziamo i cookie per fornire la migliore esperienza possibile con il sito. Le impostazioni dei cookie vengono memorizzate nella memorizzazione locale del browser, inclusi i cookie tecnicamente necessari per il sito. Inoltre, è possibile decidere liberamente se accettare i cookie e modificarli in qualsiasi momento. È inoltre possibile rifiutare i cookie per migliorare le prestazioni del sito e i cookie per visualizzare contenuti personalizzati ai vostri interessi. Se non si accettano tutti i cookie, ciò potrebbe influenzare la vostra esperienza sul sito e i servizi che offriamo.\n- Cambia le impostazioni dei cookie\n- Rifiuta tutti i cookie\n- Accetta tutti i cookie\n- Contenuto principale\n- Posizioni aperte\n- Impostazioni dei cookie\n- Posizioni aperte\n- Impostazioni dei cookie\n- Lingua\n-\n- Tedesco (Svizzera)\n-\n- Tedesco (Germania)\n-\n- Francese (Francia)\n-\n- Italiano (Italia)\n- Mostra profilo\n- Scegli la frequenza (in giorni) di ricevere una notifica:\n- Crea notifica\n- ×\n- Scegli la frequenza (in giorni) di ricevere una notifica:\n- Responsabile del progetto:in ingegneria",
         "en": "Project Manager: Structural Engineering Job Details | SBB CFF FFS\n\nWe use cookies to provide you with the best possible experience on the website. Your cookie settings are stored in the local storage of your browser. This includes cookies that are technically necessary for the website. In addition, you can freely decide whether to accept cookies and change this at any time. You can also reject cookies for improving website performance as well as cookies for displaying content tailored to your interests. If you do not , this may affect your experience on the site and the services we offer.\n\nChange cookie settings\nReject all cookies\n\nTo main content\n- Open Positions\n- Cookie Settings\n- Open Positions\n- Cookie Settings\nLanguage\n-\nGerman (Switzerland)\n-\nGerman (Germany)\n-\nFrench (France)\n-\nItalian (Italy)\nView profile\nSelect how often (in days) you would like to receive a notification:\nCreate notification\n×\nSelect how often (in days) you would like to receive a notification:\nProject Manager: Structural Engineering",
-        "de": "Beschreibung\n-\n-\n-\n- Projektleiter:in Ingenieurbau Stellendetails | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\n- Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\n- Cookie-Einstellungen ändern\n- Alle Cookies ablehnen\n- Alle Cookies akzeptieren\n- Zum Hauptinhalt\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\n- Sprache\n-\n- Deutsch (Schweiz)\n-\n- Deutsch (Deutschland)\n-\n- Français (France)\n-\n- Italiano (Italia)\n- Profil anzeigen\n- Wählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\n- Benachrichtigung erstellen\n- ×\n- Wählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\n- Projektleiter:in Ingenieurbau",
+        "de": "-\n-\n-\nProjektleiter:in Ingenieurbau Stellendetails | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\nWir verwenden Cookies, um Ihnen die bestmögliche Erfahrung mit der Website bieten zu können. Ihre Cookie-Einstellungen werden im lokalen Speicher Ihres Browsers gespeichert. Dazu gehören Cookies, die für die Website technisch notwendig sind. Darüber hinaus können Sie frei entscheiden, ob Sie Cookies akzeptieren, und dies jederzeit ändern. Sie können auch Cookies zur Verbesserung der Website-Leistung sowie Cookies zum Anzeigen von Inhalten, die auf Ihre Interessen zugeschnitten sind, ablehnen. Wenn Sie nicht alle Cookies akzeptieren, kann dies Auswirkungen auf Ihre Erfahrung auf der Site und die von uns angebotenen Services haben.\nCookie-Einstellungen ändern\nAlle Cookies ablehnen\nAlle Cookies akzeptieren\nZum Hauptinhalt\n- Offene Stellen\n- Cookie-Einstellungen\n- Offene Stellen\n- Cookie-Einstellungen\nSprache\n-\nDeutsch (Schweiz)\n-\nDeutsch (Deutschland)\n-\nFrançais (France)\n-\nItaliano (Italia)\nProfil anzeigen\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nBenachrichtigung erstellen\n×\nWählen Sie aus, wie oft (in Tagen) Sie eine Benachrichtigung erhalten möchten:\nProjektleiter:in Ingenieurbau\nJetzt bewerben »\nDatum: 18.11.2026\nStandort:\nArth-Goldau, CH\nUnternehmen:\nSBB CFF FFS\nDarauf kannst du dich freuen.\nAuf dich wartet ein fortschrittliches Arbeitsumfeld, in dem du grosse Veränderungen anstossen und so zur Digitalisierung der SBB beitragen kannst. Gemeinsam mit deinen Teamkolleginnen und -kollegen erarbeitest du neue Lösungswege für aktuelle Herausforderungen und setzt diese als Teammitglied um. Zudem kannst du Weiterbildungen für deine individuelle berufliche Entwicklung besuchen.\nDas kannst du bewegen.\n- In dieser sehr interessanten Funktion leitest du komplexe Infrastrukturprojekte des Geschäftsbereichs Ingenieurbau, wie zum Beispiel den Bau und die Instandhaltung von Bahnhöfen, Kunstbauten oder Bahnlinien. Du sorgst dafür, dass die Projektziele hinsichtlich Kosten, Termine, Qualität und Sicherheit eingehalten werden.\n- Zu deinem Verantwortungsbereich gehört auch die Erarbeitung sämtlicher Projektphasen von der Studie bis zur Umsetzung.\n- Du arbeitest eng mit den Bahntechnik-Spezialisten der SBB und mit externen Projektpartnern zusammen.\n- Du verwaltest ausserdem externe Planungs- und Umsetzungsleistungen sowie die entsprechenden Verträge.\n- Schliesslich sorgst du für die Qualität der Werke und Anlagen gemäss dem neuesten Stand der Technik sowie den Vorschriften und Bestimmungen der SBB und förderst so die Innovation.\nDas bringst du mit.\n- Du zeichnest dich durch grosse Kooperations- und Kommunikationsfähigkeit sowie ausgeprägtes Verantwortungsbewusstsein aus und bist es gewohnt, anspruchsvolle Aufgaben dynamisch und selbstständig zu erfüllen.\n- Du verfügst über ein abgeschlossenes Universitäts- oder Fachhochschulstudium als Bauingenieur/-in.\n- Kenntnisse des BIM-Systems (Building Information Modelling) sind von Vorteil.\n- Du verfügst über hervorragende Deutschkenntnisse; Italienischkenntnisse sind von Vorteil.\nJetzt bewerben »\nÄhnliche Stellen suchen:\n×\n\n## Manager für Cookie-Einwilligungen\nWenn Sie eine Website besuchen, kann diese Informationen zu Ihrem Browser - meistens in Form von Cookies - speichern und abrufen. Da wir Ihr Recht auf Privatsphäre respektieren, können Sie bestimmte Cookies ablehnen. Wenn Sie jedoch bestimmte Cookies blockieren, kann sich dies negativ auf Ihre Erfahrung auf der Site und die von uns angebotenen Services auswirken.\n\n## Notwendige Cookies\nDiese Cookies sind für die Verwendung dieser Website erforderlich und können nicht deaktiviert werden.\nNotwendige Cookies\nMehr Details anzeigen\nNotwendige Cookies\nAnbieter\nBeschreibung\nAktiviert\nSAP as service provider\nWir verwenden die folgenden Sitzungs-Cookies, die alle für die Funktionsfähigkeit der Website erforderlich sind:\n- \"route\" wird für Sitzungs-Stickiness verwendet\n- \"careerSiteCompanyId\" wird verwendet, um die Anforderung an das richtige Rechenzentrum zu senden\n- \"JSESSIONID\" wird während der Sitzung auf dem Gerät des Besuchers abgelegt, damit der Server den Besucher identifizieren kann\n- \"Load balancer cookie\" (tatsächlicher Cookie-Name kann abweichen) verhindert, dass ein Besucher von einer Instanz zu einer anderen springt\nCookies vom Anbieter SAPasserviceprovider sind notwendig und können nicht deaktiviert werden.\nMeine Auswahl bestätigen\nAlle Cookies ablehnen\nAlle Cookies akzeptieren",
         "fr": "Description\n-\n-\n-\n- Chef de projet:ge construction d'ingénierie Détails du poste | SBB CFF FFS\n-\n-\n-\n-\n-\n-\n-\n-\n- Nous utilisons des cookies afin de vous offrir la meilleure expérience possible sur le site web. Vos paramètres de cookies sont stockés dans le stockage local de votre navigateur. Cela inclut les cookies techniquement nécessaires au fonctionnement du site. En outre, vous êtes libre de décider si vous acceptez les cookies et vous pouvez modifier ce choix à tout moment. Vous pouvez également refuser les cookies destinés à améliorer les performances du site ainsi que les cookies utilisés pour afficher des contenus adaptés à vos intérêts. Si vous n'acceptez pas tous les cookies, cela peut avoir des répercussions sur votre expérience sur le site et sur les services que nous proposons.\n- Modifier les paramètres des cookies\n- Refuser tous les cookies\n- Accepter tous les cookies\n- Aller au contenu principal\n- Offres d'emploi\n- Paramètres des cookies\n- Offres d'emploi\n- Paramètres des cookies\n- Langue\n-\n- Allemand (Suisse)\n-\n- Allemand (Allemagne)\n-\n- Français (France)\n-\n- Italien (Italie)\n- Afficher le profil\n- Veuillez sélectionner la fréquence (en jours) à laquelle vous souhaitez recevoir une notification :\n- Créer une notification\n- ×\n- Veuillez sélectionner la fréquence (en jours) à laquelle vous souhaitez recevoir une notification :\n- Chef de projet:ge construction d'ingénierie"
       },
       "requirements": [],
@@ -7909,9 +7942,9 @@
       "slug": "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "responsabile-di-progetto-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino",
-        "en": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino",
+        "en": "project-manager-owner-s-representative-for-technical-systems-ffs-officine-ferrovie-federali-ticino",
         "de": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino",
-        "fr": "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino"
+        "fr": "responsable-de-projet-representation-du-maitre-d-ouvrage-pour-les-installations-techniques-ffs-officine-ferrovie"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -7954,6 +7987,12 @@
       "crawledAt": "2026-12-08T21:37:20.713Z",
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
           "projektleiter-in-bauherrenvertretung-technische-anlagen-ffs-officine-ferrovie-federali-ticino"
         ]
       },
@@ -9322,9 +9361,9 @@
       "slug": "cambio-carriera-kundenbegleiter-in-per-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino",
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-per-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino",
-        "en": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino",
+        "en": "lateral-entry-as-a-customer-attendant-for-ticket-inspection-ffs-officine-ferrovie-federali-ticino",
         "de": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino",
-        "fr": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino"
+        "fr": "reconversion-en-tant-qu-agent-e-d-accompagnement-clientele-pour-le-controle-des-titres-de-transport-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -9367,6 +9406,12 @@
       "crawledAt": "2026-12-08T21:37:21.571Z",
       "previousSlugsByLocale": {
         "it": [
+          "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "en": [
+          "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino"
+        ],
+        "fr": [
           "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-ticino"
         ]
       },
@@ -9474,7 +9519,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:21.804Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-f1e295a1aa7f",
@@ -9635,7 +9681,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:21.894Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-44e79587bc9b",
@@ -10897,7 +10944,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:37:22.627Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-4778e79bb395",
@@ -11065,7 +11113,8 @@
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:37:22.878Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-63264ec56302",
@@ -12827,9 +12876,9 @@
       "slug": "cambio-carriera-kundenbegleiter-in-per-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich",
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-per-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich",
-        "en": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich",
+        "en": "lateral-entry-as-a-customer-attendant-for-ticket-inspection-ffs-officine-ferrovie-federali-zurich",
         "de": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich",
-        "fr": "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich"
+        "fr": "reconversion-en-tant-qu-agent-e-d-accompagnement-clientele-pour-le-controle-des-titres-de-transport-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -12872,6 +12921,12 @@
       "crawledAt": "2026-12-08T21:37:24.002Z",
       "previousSlugsByLocale": {
         "it": [
+          "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "en": [
+          "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "fr": [
           "quereinstieg-kundenbegleiter-in-fur-fahrausweiskontrolle-ffs-officine-ferrovie-federali-zurich"
         ]
       },
@@ -13019,9 +13074,9 @@
       "slug": "cambio-carriera-kundenbegleiter-in-per-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich",
       "slugByLocale": {
         "it": "cambio-carriera-kundenbegleiter-in-per-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich",
-        "en": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich",
+        "en": "lateral-entry-as-a-customer-attendant-for-passenger-counting-08-2027-ffs-officine-ferrovie-federali-zurich",
         "de": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich",
-        "fr": "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich"
+        "fr": "reconversion-en-tant-qu-agent-e-d-accompagnement-clientele-pour-le-releve-de-frequentation-aout-2027-ffs-officine"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -13064,6 +13119,12 @@
       "crawledAt": "2026-12-08T21:37:24.198Z",
       "previousSlugsByLocale": {
         "it": [
+          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "en": [
+          "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich"
+        ],
+        "fr": [
           "quereinstieg-kundenbegleiter-in-fur-frequenzerfassung-08-2027-ffs-officine-ferrovie-federali-zurich"
         ]
       },
@@ -13819,7 +13880,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:24.682Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-17139454d01a",
@@ -14237,11 +14299,11 @@
     },
     {
       "id": "sbb-1a1ea538b11b",
-      "slug": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen",
+      "slug": "elettricita-trader-mercati-elettrici-ffs-officine-ferrovie-federali-zollikofen",
       "slugByLocale": {
-        "it": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen",
-        "en": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen",
-        "de": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen",
+        "it": "elettricita-trader-mercati-elettrici-ffs-officine-ferrovie-federali-zollikofen",
+        "en": "electricity-trader-electricity-markets-ffs-officine-ferrovie-federali-zollikofen",
+        "de": "stromhandler-strommarkte-ffs-officine-ferrovie-federali-zollikofen",
         "fr": "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
       },
       "company": "FFS Officine (Ferrovie Federali)",
@@ -14304,16 +14366,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:37:25.000Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:37:25.000Z"
+      "firstSeenAt": "2026-12-08T21:37:25.000Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
+        ],
+        "en": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
+        ],
+        "de": [
+          "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
+        ]
+      },
+      "previousSlugs": [
+        "negociant-e-en-electricite-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
+      ]
     },
     {
       "id": "sbb-7606aa8147c5",
-      "slug": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen",
+      "slug": "trader-di-energia-mercati-elettrici-ffs-officine-ferrovie-federali-zollikofen",
       "slugByLocale": {
-        "it": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen",
-        "en": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen",
+        "it": "trader-di-energia-mercati-elettrici-ffs-officine-ferrovie-federali-zollikofen",
+        "en": "energy-trader-in-electricity-markets-ffs-officine-ferrovie-federali-zollikofen",
         "de": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen",
-        "fr": "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen"
+        "fr": "negociateur-rice-en-energie-marches-de-l-electricite-ffs-officine-ferrovie-federali-zollikofen"
       },
       "company": "FFS Officine (Ferrovie Federali)",
       "companyKey": "ffs-officine-ferrovie-federali",
@@ -14375,7 +14452,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:37:25.019Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:37:25.019Z"
+      "firstSeenAt": "2026-12-08T21:37:25.019Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen"
+        ],
+        "en": [
+          "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen"
+        ],
+        "fr": [
+          "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen"
+        ]
+      },
+      "previousSlugs": [
+        "energiehandler-in-strommarkte-ffs-officine-ferrovie-federali-zollikofen"
+      ]
     },
     {
       "id": "sbb-5d883fc7252e",
@@ -14627,7 +14719,8 @@
       "validThrough": "2027-02-16T21:34:52.987Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:37:25.211Z"
+      "crawlerMissAt": "2026-12-08T21:37:25.211Z",
+      "needsRetranslation": true
     },
     {
       "id": "sbb-6ff698a9c4c8",
@@ -14956,7 +15049,8 @@
       "validThrough": "2027-02-15T21:34:55.103Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:37:25.211Z"
+      "crawlerMissAt": "2026-12-08T21:37:25.211Z",
+      "needsRetranslation": true
     }
   ]
 }

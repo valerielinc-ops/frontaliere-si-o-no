@@ -1,6 +1,6 @@
 {
   "crawlerKey": "solina",
-  "assembledAt": "2026-12-08T21:21:10.237Z",
+  "assembledAt": "2026-12-13T20:26:46.362Z",
   "runId": "48162091065",
   "jobs": [
     {
@@ -543,12 +543,12 @@
     },
     {
       "id": "solina-7d121cd12d80",
-      "slug": "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez",
+      "slug": "assistente-sanitario-a-e-sociale-ausiliario-a-di-cura-stiftung-solina-spiez",
       "slugByLocale": {
         "de": "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez",
-        "it": "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez",
-        "en": "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez",
-        "fr": "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
+        "it": "assistente-sanitario-a-e-sociale-ausiliario-a-di-cura-stiftung-solina-spiez",
+        "en": "health-and-social-care-assistant-nursing-assistant-stiftung-solina-spiez",
+        "fr": "assistant-e-en-sante-et-social-aide-soignant-e-stiftung-solina-spiez"
       },
       "company": "Stiftung Solina",
       "companyKey": "solina",
@@ -624,7 +624,22 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:20:59.394Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:59.394Z"
+      "firstSeenAt": "2026-12-08T21:20:59.394Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
+        ],
+        "en": [
+          "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
+        ],
+        "fr": [
+          "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
+      ]
     },
     {
       "id": "solina-bfa5fb757003",
@@ -1362,7 +1377,8 @@
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:20:56.741Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "solina-4f13d23c1c99",
@@ -1445,7 +1461,8 @@
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:20:56.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "solina-460daa09dbe8",
@@ -2037,7 +2054,8 @@
       "streetAddress": "Standortübergreifend",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:20:53.689Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "solina-f31e697c58fd",
@@ -2235,7 +2253,8 @@
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:20:52.891Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "solina-63368d42267e",
@@ -2323,12 +2342,12 @@
     },
     {
       "id": "solina-66ce0d6fa064",
-      "slug": "pflegehelfer-in-solina-steffisburg-ziegelei",
+      "slug": "assistente-di-cura-stiftung-solina-steffisburg-ziegelei",
       "slugByLocale": {
-        "it": "pflegehelfer-in-solina-steffisburg-ziegelei",
-        "en": "pflegehelfer-in-solina-steffisburg-ziegelei",
+        "it": "assistente-di-cura-stiftung-solina-steffisburg-ziegelei",
+        "en": "care-assistant-stiftung-solina-steffisburg-ziegelei",
         "de": "pflegehelfer-in-solina-steffisburg-ziegelei",
-        "fr": "pflegehelfer-in-solina-steffisburg-ziegelei"
+        "fr": "auxiliaire-de-soins-stiftung-solina-steffisburg-ziegelei"
       },
       "company": "Stiftung Solina",
       "companyKey": "solina",
@@ -2388,7 +2407,22 @@
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:20:52.120Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-solina-steffisburg-ziegelei"
+        ],
+        "en": [
+          "pflegehelfer-in-solina-steffisburg-ziegelei"
+        ],
+        "fr": [
+          "pflegehelfer-in-solina-steffisburg-ziegelei"
+        ]
+      },
+      "previousSlugs": [
+        "pflegehelfer-in-solina-steffisburg-ziegelei"
+      ]
     },
     {
       "id": "solina-92ebe19519c8",
@@ -2481,7 +2515,8 @@
       "validThrough": "2027-01-06T21:20:20.234Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:21:01.965Z"
+      "crawlerMissAt": "2026-12-08T21:21:01.965Z",
+      "needsRetranslation": true
     }
   ]
 }

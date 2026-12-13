@@ -1,6 +1,6 @@
 {
   "crawlerKey": "transgourmet",
-  "assembledAt": "2026-12-08T21:22:55.022Z",
+  "assembledAt": "2026-12-13T20:33:50.034Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -501,7 +501,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:36.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-e39980d5-59b",
@@ -1110,7 +1111,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:21:36.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-7cbf3c38-70b",
@@ -1606,7 +1608,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:21:36.848Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-c9f49360-dcf",
@@ -1706,7 +1709,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-26T21:21:36.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-aa016fbb-c47",
@@ -2109,7 +2113,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:21:36.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-1393a068-319",
@@ -2310,7 +2315,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:21:36.837Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "transgourmet-90746f2a-52f",
@@ -2498,8 +2504,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel",
         "it": "mitarbeiterin-addetto-a-alle-vendite-kasse-e-check-in-transgourmet-biel",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        "en": "sales-associate-cashier-and-check-in-transgourmet-biel",
+        "fr": "employee-employe-de-vente-caisse-et-enregistrement-transgourmet-biel"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2562,6 +2568,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
         ]
       },

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spitex-ch",
-  "assembledAt": "2026-12-08T21:21:38.276Z",
+  "assembledAt": "2026-12-13T20:29:32.980Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -181,7 +181,8 @@
       },
       "streetAddress": "Tobel",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-44019abaad17",
@@ -264,7 +265,8 @@
       },
       "streetAddress": "Diessenhofen/Steckborn",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-2a0632ab12ae",
@@ -503,7 +505,8 @@
       },
       "streetAddress": "Oberwil BL",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-0c325801d550",
@@ -946,7 +949,8 @@
       },
       "streetAddress": "Urdorferstrasse 100",
       "streetAddressSource": "zefix-registry",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-a723ec42f15a",
@@ -1110,7 +1114,8 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-36ba15fd7e46",
@@ -1436,7 +1441,8 @@
       },
       "streetAddress": "Meilen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-c601f32ddc9a",
@@ -1600,8 +1606,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und",
         "it": "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-con-funktion-in-der-berufsbildung-e-fallfuhrung-spitex-region-arbon",
-        "en": "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und",
-        "fr": "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und"
+        "en": "dipl-nursing-specialist-fh-bsc-in-nursing-50-100-with-function-in-vocational-training-and-case-management-spitex-region",
+        "fr": "dipl-specialiste-des-soins-infirmiers-fh-bsc-in-nursing-50-100-avec-fonction-en-formation-professionnelle-et-gestion-de"
       },
       "company": "Spitex Region Arbon",
       "companyKey": "spitex-ch",
@@ -1649,6 +1655,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und"
+        ],
+        "en": [
+          "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und"
+        ],
+        "fr": [
           "dipl-pflegefachperson-fh-bsc-in-pflege-50-100-mit-funktion-in-der-berufsbildung-und"
         ]
       },
@@ -1925,7 +1937,8 @@
       "streetAddress": "Steinmaur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:20:28.538Z"
+      "firstSeenAt": "2026-12-08T21:20:28.538Z",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-c6815328456b",
@@ -2083,14 +2096,15 @@
       "streetAddress": "Steinmaur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:20:27.367Z"
+      "firstSeenAt": "2026-12-08T21:20:27.367Z",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-059b608b4419",
-      "slug": "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal",
+      "slug": "operatrice-operatore-sociosanitario-oss-afc-al-50-100-spitex-regio-liestal-liestal",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal",
-        "it": "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal",
+        "it": "operatrice-operatore-sociosanitario-oss-afc-al-50-100-spitex-regio-liestal-liestal",
         "en": "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal",
         "fr": "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal"
       },
@@ -2169,7 +2183,23 @@
       "streetAddress": "Hammerstrasse 49",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-10-16T21:16:21.703Z"
+      "firstSeenAt": "2026-10-16T21:16:21.703Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "professional-health-fage-efz-50-100-spitex-regio-liestal-liestal"
+        ],
+        "fr": [
+          "sante-professionnelle-fage-efz-50-100-spitex-regio-liestal-liestal"
+        ],
+        "it": [
+          "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "professional-health-fage-efz-50-100-spitex-regio-liestal-liestal",
+        "sante-professionnelle-fage-efz-50-100-spitex-regio-liestal-liestal",
+        "fachfrau-fachmann-gesundheit-fage-efz-zu-50-100-spitex-ch-liestal"
+      ]
     },
     {
       "id": "spitex-ch-06151e7a99a7",
@@ -2507,7 +2537,8 @@
       },
       "streetAddress": "Industriestrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-b361f5d4bc17",
@@ -2584,7 +2615,8 @@
       },
       "streetAddress": "Muhen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-f6c04e53ae8c",
@@ -3094,7 +3126,8 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:20:45.259Z"
+      "crawlerMissAt": "2026-12-08T21:20:45.259Z",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-6eec5027672e",
@@ -3179,7 +3212,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:20:45.259Z"
+      "crawlerMissAt": "2026-12-08T21:20:45.259Z",
+      "needsRetranslation": true
     },
     {
       "id": "spitex-ch-12c0f8597ecb",

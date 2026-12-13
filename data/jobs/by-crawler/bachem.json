@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bachem",
-  "assembledAt": "2026-12-08T21:40:32.577Z",
+  "assembledAt": "2026-12-13T19:52:11.527Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -421,14 +421,15 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:39:57.108Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-847bf4dc753a",
-      "slug": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
+      "slug": "laboratorio-tecnico-qc-ipc-a-100-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
-        "it": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
+        "it": "laboratorio-tecnico-qc-ipc-a-100-bachem-ag-bubendorf",
         "en": "lab-technician-qc-ipc-a-100-bachem-bubendorf",
         "fr": "lab-technician-qc-ipc-a-100-bachem-bubendorf"
       },
@@ -504,16 +505,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:39:56.500Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-05-20T11:01:12.075Z"
+      "firstSeenAt": "2026-05-20T11:01:12.075Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lab-technician-qc-ipc-a-100-bachem-bubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "lab-technician-qc-ipc-a-100-bachem-bubendorf"
+      ]
     },
     {
       "id": "bachem-139ce5fb03dd",
-      "slug": "plant-engineering-specialista-bereich-reinraume-e-lyophilisatoren-a-100-bachem-ag-bubendorf",
+      "slug": "specialista-di-ingegneria-di-stabilimento-settore-camere-bianche-e-liofilizzatori-a-100-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf",
-        "it": "plant-engineering-specialista-bereich-reinraume-e-lyophilisatoren-a-100-bachem-ag-bubendorf",
-        "en": "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf",
-        "fr": "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf"
+        "it": "specialista-di-ingegneria-di-stabilimento-settore-camere-bianche-e-liofilizzatori-a-100-bachem-ag-bubendorf",
+        "en": "plant-engineering-specialist-cleanrooms-and-lyophilizers-a-100-bachem-ag-bubendorf",
+        "fr": "specialiste-en-ingenierie-des-installations-secteur-des-salles-blanches-et-des-lyophilisateurs-a-100-bachem-ag-bubendorf"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -560,11 +569,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf",
+          "plant-engineering-specialista-bereich-reinraume-e-lyophilisatoren-a-100-bachem-ag-bubendorf"
+        ],
+        "en": [
+          "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf"
+        ],
+        "fr": [
           "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf"
         ]
       },
       "previousSlugs": [
-        "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf"
+        "plant-engineering-specialist-bereich-reinraume-und-lyophilisatoren-a-100-bachem-bubendorf",
+        "plant-engineering-specialista-bereich-reinraume-e-lyophilisatoren-a-100-bachem-ag-bubendorf"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -1346,7 +1363,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:39:51.130Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-a4eb13e87e90",
@@ -1971,7 +1989,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:39:46.939Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-b94d589573bf",
@@ -2062,7 +2081,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-19T21:39:46.274Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-578c51939d98",
@@ -2360,9 +2380,9 @@
     },
     {
       "id": "bachem-7c826902a5c4",
-      "slug": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+      "slug": "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-725099fbb8",
       "slugByLocale": {
-        "it": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+        "it": "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-725099fbb8",
         "en": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
         "de": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf",
         "fr": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2"
@@ -2410,11 +2430,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz"
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf"
       ],
       "previousSlugsByLocale": {
         "de": [
           "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz"
+        ],
+        "it": [
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf"
         ]
       },
       "firstSeenAt": "2026-12-03T09:24:36.168Z",
@@ -3075,7 +3101,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:39:39.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-912f6f43ba4e",
@@ -3262,7 +3289,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:39:38.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-4edddf8d3326",
@@ -3450,9 +3478,9 @@
     },
     {
       "id": "bachem-c03291bc9432",
-      "slug": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+      "slug": "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-7d02894e92",
       "slugByLocale": {
-        "it": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+        "it": "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-7d02894e92",
         "en": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
         "de": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf",
         "fr": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4"
@@ -3500,11 +3528,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko"
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf"
       ],
       "previousSlugsByLocale": {
         "de": [
           "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko"
+        ],
+        "it": [
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf"
         ]
       },
       "firstSeenAt": "2026-12-03T09:24:36.168Z",
@@ -4424,13 +4458,14 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-12T21:39:30.257Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-5216ec758cfd",
-      "slug": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf",
+      "slug": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf-f4b6c37024",
       "slugByLocale": {
-        "it": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf",
+        "it": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf-f4b6c37024",
         "en": "lab-technician-r-d-a-100-bachem-bubendorf-mcpfbu",
         "de": "lab-technician-r-d-a-100-bachem-bubendorf-mcpfbu",
         "fr": "lab-technician-r-d-a-100-bachem-bubendorf-mcpfbu"
@@ -4481,7 +4516,8 @@
         "lab-technician-r-d-a-100-bachem-bubendorf",
         "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58",
         "lab-technician-r-d-a-100-bachem-ag-bubendorf",
-        "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
+        "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b",
+        "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4489,7 +4525,8 @@
           "lab-technician-r-d-a-100-bachem-bubendorf",
           "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58",
           "lab-technician-r-d-a-100-bachem-ag-bubendorf",
-          "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b",
+          "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf"
         ],
         "en": [
           "lab-technician-r-d-a-100-bachem-bubendorf"
@@ -4533,12 +4570,12 @@
     },
     {
       "id": "bachem-f3510373e57d",
-      "slug": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
+      "slug": "scienziato-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
       "slugByLocale": {
-        "en": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
-        "it": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
+        "en": "scientist-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
+        "it": "scienziato-peptide-active-compounds-r-d-m-f-d-100-1-bachem-ag-bubendorf",
         "de": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf",
-        "fr": "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
+        "fr": "composes-actifs-du-peptide-scientifique-r-d-h-f-d-100-1-bachem-ag-bubendorf"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -4611,7 +4648,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:39:29.024Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:39:29.024Z"
+      "firstSeenAt": "2026-12-08T21:39:29.024Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
+        ],
+        "en": [
+          "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
+        ],
+        "fr": [
+          "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "scientist-peptidwirkstoffe-r-d-w-m-d-100-1-bachem-bubendorf"
+      ]
     },
     {
       "id": "bachem-661420a19b7a",
@@ -5305,7 +5356,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:39:24.253Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-5702cf0f22ad",
@@ -5404,7 +5456,7 @@
       "slug": "senior-capex-controller-a-100-bachem-bubendorf",
       "slugByLocale": {
         "it": "senior-capex-controller-a-100-bachem-bubendorf",
-        "en": "senior-capex-controller-a-100-bachem-bubendorf",
+        "en": "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf",
         "de": "senior-capex-controller-a-100-bachem-bubendorf",
         "fr": "controleur-principal-du-capex-a-100-bachem-ag-bubendorf"
       },
@@ -5452,11 +5504,11 @@
       "previousSlugs": [
         "controleur-principal-capex-a-100-bachem-ag-bubendorf",
         "senior-capex-controller-a-100-bachem-ag-bubendorf",
-        "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf"
+        "senior-capex-controller-a-100-bachem-bubendorf"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf"
+          "senior-capex-controller-a-100-bachem-bubendorf"
         ],
         "fr": [
           "controleur-principal-capex-a-100-bachem-ag-bubendorf",
@@ -5495,9 +5547,9 @@
     },
     {
       "id": "bachem-e0767d77c67e",
-      "slug": "lab-technician-r-d-a-100-bachem-bubendorf",
+      "slug": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf-7aa2c343e3",
       "slugByLocale": {
-        "it": "lab-technician-r-d-a-100-bachem-bubendorf",
+        "it": "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf-7aa2c343e3",
         "en": "lab-technician-r-d-a-100-bachem-bubendorf",
         "de": "lab-technician-r-d-a-100-bachem-bubendorf",
         "fr": "lab-technician-r-d-a-100-bachem-bubendorf"
@@ -5544,11 +5596,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lab-technician-r-d-a-100-bachem-bubendorf-2"
+        "lab-technician-r-d-a-100-bachem-bubendorf-2",
+        "lab-technicien-r-d-a-100-bachem-ag-bubendorf",
+        "lab-technician-r-d-a-100-bachem-bubendorf",
+        "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lab-technician-r-d-a-100-bachem-bubendorf-2"
+          "lab-technician-r-d-a-100-bachem-bubendorf-2",
+          "lab-technician-r-d-a-100-bachem-bubendorf",
+          "tecnico-a-di-laboratorio-r-s-a-100-bachem-ag-bubendorf"
+        ],
+        "fr": [
+          "lab-technicien-r-d-a-100-bachem-ag-bubendorf"
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:20.771Z",
@@ -5667,7 +5727,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:39:21.908Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-1d7fd73675c5",
@@ -5758,7 +5819,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:39:21.305Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-fe9e379f6e9a",

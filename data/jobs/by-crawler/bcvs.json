@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bcvs",
-  "assembledAt": "2026-12-08T21:29:33.204Z",
+  "assembledAt": "2026-12-13T19:53:26.957Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -110,7 +110,8 @@
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:29:26.094Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bcvs-4a8aa35a96ea",
@@ -640,7 +641,8 @@
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:29:22.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bcvs-a7ac7dab4c55",
@@ -739,7 +741,8 @@
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:29:22.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bcvs-2f9d01b68292",
@@ -844,7 +847,8 @@
       "streetAddress": "Rue des Cèdres 8",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:29:21.441Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bcvs-53c8ca0b7344",
@@ -852,7 +856,7 @@
       "slugByLocale": {
         "it": "consulente-per-clienti-privati-banque-cantonale-du-valais-visp",
         "en": "private-customer-advisor-banque-cantonale-du-valais-visp",
-        "de": "privatkundenberater-in-bcvs-visp",
+        "de": "privatkundenberater-in-banque-cantonale-du-valais-visp",
         "fr": "conseiller-ere-clientele-privee-banque-cantonale-du-valais-visp"
       },
       "company": "Banque Cantonale du Valais",
@@ -909,7 +913,7 @@
           "privatkundenberater-in-banque-cantonale-du-valais-visp"
         ],
         "de": [
-          "privatkundenberater-in-banque-cantonale-du-valais-visp"
+          "privatkundenberater-in-bcvs-visp"
         ],
         "fr": [
           "privatkundenberater-in-banque-cantonale-du-valais-visp"
@@ -942,7 +946,7 @@
         "it": "centro-commerciale-advisor-ere-clientele-banque-cantonale-du-valais-sion",
         "en": "conseiller-ere-clientele-sales-center-bcvs-sion",
         "de": "advisor-ere-clientele-verkaufszentrum-banque-cantonale-du-valais-sion",
-        "fr": "conseiller-ere-clientele-sales-center-bcvs-sion"
+        "fr": "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
       },
       "company": "Banque Cantonale du Valais",
       "companyKey": "bcvs",
@@ -995,8 +999,7 @@
       ],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "conseiller-ere-clientele-sales-center-bcvs-sion",
-        "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
+        "conseiller-ere-clientele-sales-center-bcvs-sion"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1006,7 +1009,7 @@
           "conseiller-ere-clientele-sales-center-bcvs-sion"
         ],
         "fr": [
-          "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion"
+          "conseiller-ere-clientele-sales-center-bcvs-sion"
         ]
       },
       "firstSeenAt": "2026-12-02T15:08:59.548Z",

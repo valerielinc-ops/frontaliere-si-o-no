@@ -1,13 +1,13 @@
 {
   "crawlerKey": "elettra-1938",
-  "assembledAt": "2026-12-08T21:39:23.133Z",
+  "assembledAt": "2026-12-13T19:59:40.855Z",
   "runId": "48163738920",
   "jobs": [
     {
       "id": "elettra-1938-b734b498aa38",
-      "slug": "hw-engineer-elettra-1938-ch",
+      "slug": "hw-engineer-elettra-1938-sede-stabio-svizzera",
       "slugByLocale": {
-        "it": "hw-engineer-elettra-1938-ch",
+        "it": "hw-engineer-elettra-1938-sede-stabio-svizzera",
         "en": "h-engine-elettra-1938-sede-stabio-svizzera",
         "de": "hw-ingenieur-elettra-1938-sede-stabio-svizzera",
         "fr": "hw-ingenieur-elettra-1938-sede-stabio-svizzera"
@@ -54,12 +54,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "hw-engineer-elettra-1938-ch",
-        "hw-engineer-elettra-1938-sede-stabio-svizzera"
+        "hw-engineer-elettra-1938-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "hw-engineer-elettra-1938-sede-stabio-svizzera"
+          "hw-engineer-elettra-1938-ch"
         ],
         "en": [
           "hw-engineer-elettra-1938-ch"

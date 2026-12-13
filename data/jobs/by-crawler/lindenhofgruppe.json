@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lindenhofgruppe",
-  "assembledAt": "2026-12-08T21:55:47.975Z",
+  "assembledAt": "2026-12-13T20:14:15.463Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -258,7 +258,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.636Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-62cd2aa90bdf",
@@ -335,7 +336,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.634Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-22e5eedaa78e",
@@ -965,7 +967,8 @@
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.624Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-b6f3dc76ff8e",
@@ -1404,7 +1407,8 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-c4eabe488ec3",
@@ -1579,12 +1583,12 @@
     },
     {
       "id": "lindenhofgruppe-f6b643b447c5",
-      "slug": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
+      "slug": "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital-91ab8c4e90",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
-        "en": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
+        "it": "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital-91ab8c4e90",
+        "en": "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
         "de": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
-        "fr": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch"
+        "fr": "infirmier-ere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -1629,12 +1633,22 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
-        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
+        "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
-          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-c262d47c01",
+          "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch"
         ]
       },
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
@@ -1654,7 +1668,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.610Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-f89b0000afb1",
@@ -1905,7 +1920,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-4d4d1ff6f773",
@@ -2075,16 +2091,17 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:54:52.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-0054633c9421",
-      "slug": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
+      "slug": "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital-9925795dbc",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
-        "en": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
+        "it": "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital-9925795dbc",
+        "en": "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
         "de": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
-        "fr": "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2"
+        "fr": "infirmier-ere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -2129,12 +2146,22 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
-        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+        "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
+        "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
-          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-2d08a79020",
+          "infermiera-infermiere-diplomata-o-sup-sss-lindenhofgruppe-lindenhofspital"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2"
         ]
       },
       "firstSeenAt": "2026-07-18T21:58:23.063Z",
@@ -2154,7 +2181,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.600Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-786cee972fff",
@@ -2419,7 +2447,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-lindenhofgruppe-sonnenhofspital",
         "en": "qualified-physiotherapist-lindenhofgruppe-sonnenhofspital",
-        "de": "dipl-physiotherapeut-in-lindenhofgruppe-ch",
+        "de": "dipl-physiotherapeut-in-lindenhofgruppe-sonnenhofspital",
         "fr": "physiotherapeute-diplome-e-lindenhofgruppe-sonnenhofspital"
       },
       "company": "Lindenhofgruppe",
@@ -2476,7 +2504,7 @@
           "dipl-physiotherapeut-in-lindenhofgruppe-sonnenhofspital"
         ],
         "de": [
-          "dipl-physiotherapeut-in-lindenhofgruppe-sonnenhofspital"
+          "dipl-physiotherapeut-in-lindenhofgruppe-ch"
         ],
         "fr": [
           "dipl-physiotherapeut-in-lindenhofgruppe-sonnenhofspital"
@@ -2596,7 +2624,7 @@
       "slugByLocale": {
         "it": "codificatore-medico-lindenhofgruppe-muristalden",
         "en": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
-        "de": "medizinische-r-codierer-in-lindenhofgruppe-ch",
+        "de": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
         "fr": "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
       },
       "company": "Lindenhofgruppe",
@@ -2655,7 +2683,7 @@
           "medical-coder-lindenhofgruppe-muristalden"
         ],
         "de": [
-          "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
+          "medizinische-r-codierer-in-lindenhofgruppe-ch"
         ],
         "fr": [
           "codeur-medical-lindenhofgruppe-muristalden"
@@ -2847,7 +2875,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:54:52.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-a4aa6d37edea",
@@ -3027,7 +3056,7 @@
       "slugByLocale": {
         "it": "assistente-di-cura-presso-il-centro-di-emergenza-lindenhofgruppe-lindenhofspital",
         "en": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
-        "de": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+        "de": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
         "fr": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
@@ -3085,7 +3114,7 @@
           "nursing-assistant-emergency-center-lindenhofgruppe-lindenhofspital"
         ],
         "de": [
-          "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
+          "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
         ]
       },
       "firstSeenAt": "2026-10-30T21:52:58.589Z",
@@ -3105,7 +3134,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:54:52.577Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-9e092b3b79c9",
@@ -3193,9 +3223,9 @@
     },
     {
       "id": "lindenhofgruppe-5e062c8b217b",
-      "slug": "technische-r-steriliationsassistent-in-o-medizinproduktetechnologe-login-cfc-lindenhofspital-lindenhofgruppe-lindenhofspital",
+      "slug": "assistente-tecnico-a-alla-sterilizzazione-o-tecnologo-a-dei-dispositivi-medici-efz-lindenhofspital-lindenhofgruppe",
       "slugByLocale": {
-        "it": "technische-r-steriliationsassistent-in-o-medizinproduktetechnologe-login-cfc-lindenhofspital-lindenhofgruppe-lindenhofspital",
+        "it": "assistente-tecnico-a-alla-sterilizzazione-o-tecnologo-a-dei-dispositivi-medici-efz-lindenhofspital-lindenhofgruppe",
         "en": "technical-sterilization-assistant-or-medical-device-technologist-efz-lindenhofspital-lindenhofgruppe-lindenhofspital",
         "de": "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz",
         "fr": "assistant-e-technique-en-sterilisation-ou-technologue-en-dispositifs-medicaux-cfc-lindenhofspital-lindenhofgruppe"
@@ -3242,11 +3272,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz"
+        "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz",
+        "technische-r-steriliationsassistent-in-o-medizinproduktetechnologe-login-cfc-lindenhofspital-lindenhofgruppe-lindenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz"
+          "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz",
+          "technische-r-steriliationsassistent-in-o-medizinproduktetechnologe-login-cfc-lindenhofspital-lindenhofgruppe-lindenhofspital"
         ],
         "en": [
           "technische-r-steriliationsassistent-in-oder-medizinproduktetechnologe-login-efz"
@@ -3277,9 +3309,9 @@
     },
     {
       "id": "lindenhofgruppe-b133dd9cc9a8",
-      "slug": "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-sonnenhofspital",
+      "slug": "operatore-trice-sociosanitario-a-assistente-di-studio-medico-lindenhofgruppe-sonnenhofspital",
       "slugByLocale": {
-        "it": "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-sonnenhofspital",
+        "it": "operatore-trice-sociosanitario-a-assistente-di-studio-medico-lindenhofgruppe-sonnenhofspital",
         "en": "healthcare-specialist-medical-practice-assistant-lindenhofgruppe-sonnenhofspital",
         "de": "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch",
         "fr": "assistant-e-en-soins-et-sante-communautaire-assistant-e-medical-e-lindenhofgruppe-sonnenhofspital"
@@ -3326,11 +3358,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch"
+        "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch",
+        "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-sonnenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch"
+          "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch",
+          "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-sonnenhofspital"
         ],
         "en": [
           "fachfrau-mann-gesundheit-medizinische-praxisassistenz-lindenhofgruppe-ch"
@@ -3361,12 +3395,12 @@
     },
     {
       "id": "lindenhofgruppe-ca09b830090e",
-      "slug": "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-lindenhofspital",
+      "slug": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-lindenhofspital",
       "slugByLocale": {
         "de": "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch",
-        "it": "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-lindenhofspital",
-        "en": "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch",
-        "fr": "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch"
+        "it": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-lindenhofspital",
+        "en": "diploma-qualified-operating-theatre-specialist-hf-lindenhofspital-lindenhofgruppe-lindenhofspital",
+        "fr": "specialiste-diplome-e-en-technique-operatoire-es-lindenhofspital-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
       "companyKey": "lindenhofgruppe",
@@ -3413,11 +3447,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch",
+          "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-lindenhofspital"
+        ],
+        "en": [
+          "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch"
+        ],
+        "fr": [
           "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch"
         ]
       },
       "previousSlugs": [
-        "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch"
+        "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-ch",
+        "dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital-lindenhofgruppe-lindenhofspital"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -3521,7 +3563,8 @@
       "validThrough": "2027-01-06T21:37:43.495Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:55:13.493Z"
+      "crawlerMissAt": "2026-12-08T21:55:13.493Z",
+      "needsRetranslation": true
     }
   ]
 }

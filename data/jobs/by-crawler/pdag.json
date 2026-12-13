@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pdag",
-  "assembledAt": "2026-12-08T21:36:00.196Z",
+  "assembledAt": "2026-12-13T20:19:52.526Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -403,7 +403,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.608Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-2ec46e8aebc8",
@@ -624,7 +625,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.607Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-0f920b42cf1c",
@@ -719,7 +721,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-47b5904bc220",
@@ -890,7 +893,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-45d5e4981aca",
@@ -1576,9 +1580,9 @@
     },
     {
       "id": "pdag-91072171dd37",
-      "slug": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch-8e211c0763",
       "slugByLocale": {
-        "it": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch",
+        "it": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch-8e211c0763",
         "en": "senior-physician-senior-physician-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "oberarztin-oberarzt-pdag-windisch",
         "fr": "medecin-superieur-medecin-superieur-psychiatrische-dienste-aargau-pdag-windisch"
@@ -1628,12 +1632,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "oberarztin-oberarzt-pdag-windisch",
-        "oberarztin-oberarzt-pdag-windisch-qej02p"
+        "oberarztin-oberarzt-pdag-windisch-qej02p",
+        "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-pdag-windisch",
-          "oberarztin-oberarzt-pdag-windisch-qej02p"
+          "oberarztin-oberarzt-pdag-windisch-qej02p",
+          "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch"
         ],
         "de": [
           "oberarztin-oberarzt-pdag-windisch-qej02p"
@@ -2514,7 +2520,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T21:34:27.595Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-0a317f9a75c0",
@@ -2675,7 +2682,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.595Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-0a12b2a0b5c1",
@@ -2758,7 +2766,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:34:27.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-d7d0ee849e8b",
@@ -2844,12 +2853,12 @@
     },
     {
       "id": "pdag-10152eacf03b",
-      "slug": "oberarztin-oberarzt-pdag-windisch-2",
+      "slug": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch-234a4fc5c2",
       "slugByLocale": {
-        "it": "oberarztin-oberarzt-pdag-windisch-2",
-        "en": "oberarztin-oberarzt-pdag-windisch-2",
+        "it": "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch-234a4fc5c2",
+        "en": "senior-physician-senior-physician-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "oberarztin-oberarzt-pdag-windisch",
-        "fr": "oberarztin-oberarzt-pdag-windisch-2"
+        "fr": "medecin-superieur-medecin-superieur-psychiatrische-dienste-aargau-pdag-windisch"
       },
       "company": "Psychiatrische Dienste Aargau (PDAG)",
       "companyKey": "pdag",
@@ -2910,7 +2919,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:34:27.593Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-pdag-windisch-2",
+          "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-pdag-windisch-2"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-pdag-windisch-2"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-pdag-windisch-2",
+        "medico-senior-medico-senior-psychiatrische-dienste-aargau-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-d5013f08ac6e",
@@ -3033,7 +3058,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:34:27.592Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-315b200a9c20",
@@ -3815,7 +3841,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:34:27.587Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-953b05fe615c",
@@ -4413,12 +4440,12 @@
     },
     {
       "id": "pdag-a92d2b769a59",
-      "slug": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-633cec443e",
       "slugByLocale": {
-        "it": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
-        "en": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-633cec443e",
+        "en": "assistant-psychologist-assistant-psychologist-psychiatrische-dienste-aargau-pdag-windisch",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
-        "fr": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+        "fr": "assistant-psychologue-assistant-psychologue-psychiatrische-dienste-aargau-pdag-windisch"
       },
       "company": "Psychiatrische Dienste Aargau (PDAG)",
       "companyKey": "pdag",
@@ -4478,7 +4505,24 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:34:27.581Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+          "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+        ],
+        "en": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+        ],
+        "fr": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-dde07ec27ccf",
@@ -4560,9 +4604,9 @@
     },
     {
       "id": "pdag-0e7f18170291",
-      "slug": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau",
+      "slug": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau-pdag-aarau-4ab10002b0",
       "slugByLocale": {
-        "it": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau",
+        "it": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau-pdag-aarau-4ab10002b0",
         "en": "specialist-psychologist-specialist-psychologist-or-assistant-psychologist-assistant-psychologist-psychiatrische-dienste",
         "de": "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-aarau",
         "fr": "psychologue-specialise-psychologue-specialise-ou-psychologue-adjoint-psychologue-adjoint-psychiatrische-dienste-aargau"
@@ -4610,11 +4654,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-aarau"
+        "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-aarau",
+        "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-aarau"
+          "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-aarau",
+          "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau"
         ]
       },
       "firstSeenAt": "2026-10-08T09:42:52.061Z",
@@ -4633,13 +4679,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:34:27.580Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-25d994928041",
-      "slug": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-5913acf947",
       "slugByLocale": {
-        "it": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-5913acf947",
         "en": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3"
@@ -4702,7 +4749,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:34:27.580Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+          "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-pdag-windisch-3",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-9186824c3988",
@@ -4870,9 +4928,9 @@
     },
     {
       "id": "pdag-516208c5d48d",
-      "slug": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-e6eb63bf0e",
       "slugByLocale": {
-        "it": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch-e6eb63bf0e",
         "en": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
         "de": "assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4"
@@ -4935,7 +4993,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:34:27.577Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
+          "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-pdag-windisch-4",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-dienste-aargau-pdag-windisch"
+      ]
     },
     {
       "id": "pdag-5909f2986fb2",
@@ -5149,7 +5218,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:34:27.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-056c2ff37b82",
@@ -5394,7 +5464,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:34:27.573Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-3b87b6f1e690",
@@ -5994,16 +6065,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:27.540Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-e0e9884e7e86",
-      "slug": "ergotherapeutin-ergotherapeut-pdag-windisch-2",
+      "slug": "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch",
       "slugByLocale": {
-        "it": "ergotherapeutin-ergotherapeut-pdag-windisch-2",
+        "it": "terapeuta-del-lavoro-psychiatrische-dienste-aargau-pdag-windisch",
         "en": "ergotherapeutin-ergotherapeut-pdag-windisch-2",
         "de": "ergotherapeutin-ergotherapeut-pdag-windisch",
-        "fr": "ergotherapeutin-ergotherapeut-pdag-windisch-2"
+        "fr": "ergotherapeute-psychiatrische-dienste-aargau-pdag-windisch"
       },
       "company": "Psychiatrische Dienste Aargau (PDAG)",
       "companyKey": "pdag",
@@ -6063,7 +6135,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:34:27.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch"
+        ],
+        "it": [
+          "ergotherapeutin-ergotherapeut-pdag-windisch-2"
+        ],
+        "fr": [
+          "ergotherapeutin-ergotherapeut-pdag-windisch-2"
+        ]
+      },
+      "previousSlugs": [
+        "occupational-therapist-psychiatrische-dienste-aargau-pdag-windisch",
+        "ergotherapeutin-ergotherapeut-pdag-windisch-2"
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "pdag-b6e4c93e8da0",
@@ -6245,9 +6333,9 @@
     },
     {
       "id": "pdag-145dcc986a02",
-      "slug": "leiterin-leiter-personalpool-e-mitglied-der-bereichsleitung-pflege-bildung-e-sozialdienst-pbs-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "responsabile-del-pool-del-personale-e-membro-della-direzione-dell-area-cure-formazione-e-servizio-sociale-pbs",
       "slugByLocale": {
-        "it": "leiterin-leiter-personalpool-e-mitglied-der-bereichsleitung-pflege-bildung-e-sozialdienst-pbs-psychiatrische-dienste-aargau-pdag-windisch",
+        "it": "responsabile-del-pool-del-personale-e-membro-della-direzione-dell-area-cure-formazione-e-servizio-sociale-pbs",
         "en": "head-of-staff-pool-and-member-of-divisional-management-care-education-and-social-service-pbs-psychiatrische-dienste",
         "de": "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und",
         "fr": "chef-du-groupe-d-employes-et-membre-de-la-direction-des-soins-de-l-education-et-des-services-sociaux-pbs-psychiatrische"
@@ -6296,11 +6384,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und"
+        "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und",
+        "leiterin-leiter-personalpool-e-mitglied-der-bereichsleitung-pflege-bildung-e-sozialdienst-pbs-psychiatrische-dienste-aargau-pdag-windisch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und"
+          "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und",
+          "leiterin-leiter-personalpool-e-mitglied-der-bereichsleitung-pflege-bildung-e-sozialdienst-pbs-psychiatrische-dienste-aargau-pdag-windisch"
         ],
         "en": [
           "leiterin-leiter-personalpool-und-mitglied-der-bereichsleitung-pflege-bildung-und"
@@ -6578,13 +6668,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:34:27.533Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdag-2897b915605a",
-      "slug": "fachpsychologin-fachpsychologe-o-assistenzpsychologin-assistenzpsychologe-psychiatrische-dienste-aargau-pdag-windisch",
+      "slug": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau-pdag-de908714ef",
       "slugByLocale": {
-        "it": "fachpsychologin-fachpsychologe-o-assistenzpsychologin-assistenzpsychologe-psychiatrische-dienste-aargau-pdag-windisch",
+        "it": "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau-pdag-de908714ef",
         "en": "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
         "de": "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch",
         "fr": "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
@@ -6632,11 +6723,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+        "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+        "fachpsychologin-fachpsychologe-o-assistenzpsychologin-assistenzpsychologe-psychiatrische-dienste-aargau-pdag-windisch",
+        "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2"
+          "fachpsychologin-fachpsychologe-oder-assistenzpsychologin-assistenzpsychologe-pdag-windisch-2",
+          "fachpsychologin-fachpsychologe-o-assistenzpsychologin-assistenzpsychologe-psychiatrische-dienste-aargau-pdag-windisch",
+          "psicologa-specialista-psicologo-specialista-o-psicologa-assistente-psicologo-assistente-psychiatrische-dienste-aargau"
         ]
       },
       "firstSeenAt": "2026-11-12T21:37:47.412Z",
@@ -6655,7 +6750,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:34:27.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

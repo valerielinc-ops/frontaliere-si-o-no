@@ -1,16 +1,16 @@
 {
   "crawlerKey": "kidston-ch",
-  "assembledAt": "2026-12-08T21:42:29.626Z",
+  "assembledAt": "2026-12-13T20:11:31.716Z",
   "runId": "48163738920",
   "jobs": [
     {
       "id": "kidston-ch-00fc418aecb7",
-      "slug": "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
+      "slug": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern",
       "slugByLocale": {
         "de": "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
-        "it": "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
-        "en": "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch",
-        "fr": "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
+        "it": "junior-tester-50-regione-di-berna-temporary-kidston-people-gmbh-bern",
+        "en": "junior-tester-50-bern-region-temporary-kidston-people-gmbh-bern",
+        "fr": "testeur-junior-50-region-de-berne-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -73,16 +73,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:41:45.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:41:45.345Z"
+      "firstSeenAt": "2026-12-08T21:41:45.345Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "en": [
+          "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "junior-tester-50-bern-region-temporar-bern-region-kidston-ch-ch"
+      ]
     },
     {
       "id": "kidston-ch-31577cff0364",
-      "slug": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch",
+      "slug": "ingegnere-sicurezza-it-f5-iam-svizzera-settentrionale-bs-b-contratto-kidston-people-gmbh-bern",
       "slugByLocale": {
-        "de": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch",
-        "it": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch",
-        "en": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch",
-        "fr": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+        "de": "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-kidston-people-gmbh-bern",
+        "it": "ingegnere-sicurezza-it-f5-iam-svizzera-settentrionale-bs-b-contratto-kidston-people-gmbh-bern",
+        "en": "it-security-engineer-f5-iam-northern-switzerland-bs-b-contract-kidston-people-gmbh-bern",
+        "fr": "ingenieur-e-en-securite-informatique-f5-iam-suisse-du-nord-bs-b-contrat-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -144,16 +158,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:41:45.343Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:41:45.343Z"
+      "firstSeenAt": "2026-12-08T21:41:45.343Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+        ],
+        "en": [
+          "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+        ],
+        "de": [
+          "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "it-security-engineer-f5-iam-nordschweiz-bs-b-vertrag-bern-region-kidston-ch-ch"
+      ]
     },
     {
       "id": "kidston-ch-585399fd26a6",
-      "slug": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
+      "slug": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern",
       "slugByLocale": {
         "de": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
-        "it": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
+        "it": "ict-business-owner-iam-regione-di-berna-permanente-kidston-people-gmbh-bern",
         "en": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch",
-        "fr": "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
+        "fr": "proprietaire-d-entreprise-iam-bern-region-de-berne-permanent-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -216,16 +247,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:41:45.342Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:41:45.342Z"
+      "firstSeenAt": "2026-12-08T21:41:45.342Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "ict-business-owner-iam-bern-region-permanent-bern-region-kidston-ch-ch"
+      ]
     },
     {
       "id": "kidston-ch-41361062b23b",
-      "slug": "collaboratore-trice-projektierung-elektro-zurich-region-temporar-kidston-people-gmbh-bern",
+      "slug": "collaboratore-trice-progettazione-elettrica-regione-di-zurigo-temporaneo-kidston-people-gmbh-bern",
       "slugByLocale": {
         "de": "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch",
-        "it": "collaboratore-trice-projektierung-elektro-zurich-region-temporar-kidston-people-gmbh-bern",
-        "en": "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch",
-        "fr": "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch"
+        "it": "collaboratore-trice-progettazione-elettrica-regione-di-zurigo-temporaneo-kidston-people-gmbh-bern",
+        "en": "electrical-project-planning-employee-zurich-region-temporary-kidston-people-gmbh-bern",
+        "fr": "collaborateur-trice-en-etudes-electriques-region-de-zurich-temporaire-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -273,11 +315,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch",
+          "collaboratore-trice-projektierung-elektro-zurich-region-temporar-kidston-people-gmbh-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch"
+        "mitarbeiter-in-projektierung-elektro-zurich-region-temporar-bern-region-kidston-ch-ch",
+        "collaboratore-trice-projektierung-elektro-zurich-region-temporar-kidston-people-gmbh-bern"
       ],
       "salaryMin": 77000,
       "salaryMax": 116500,
@@ -299,12 +349,12 @@
     },
     {
       "id": "kidston-ch-5eae6e275f74",
-      "slug": "collaboratore-trice-planung-techn-kv-zurich-region-temporar-kidston-people-gmbh-bern",
+      "slug": "collaboratore-trice-pianificazione-tecnica-kv-regione-di-zurigo-temporaneo-kidston-people-gmbh-bern",
       "slugByLocale": {
         "de": "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch",
-        "it": "collaboratore-trice-planung-techn-kv-zurich-region-temporar-kidston-people-gmbh-bern",
-        "en": "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch",
-        "fr": "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch"
+        "it": "collaboratore-trice-pianificazione-tecnica-kv-regione-di-zurigo-temporaneo-kidston-people-gmbh-bern",
+        "en": "planning-employee-technical-office-zurich-region-temporary-kidston-people-gmbh-bern",
+        "fr": "collaborateur-trice-en-planification-employe-e-de-commerce-technique-region-de-zurich-temporaire-kidston-people-gmbh"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -352,11 +402,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch",
+          "collaboratore-trice-planung-techn-kv-zurich-region-temporar-kidston-people-gmbh-bern"
+        ],
+        "en": [
+          "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch"
+        "mitarbeiter-in-planung-techn-kv-zurich-region-temporar-bern-region-kidston-ch-ch",
+        "collaboratore-trice-planung-techn-kv-zurich-region-temporar-kidston-people-gmbh-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -378,12 +436,12 @@
     },
     {
       "id": "kidston-ch-a3de18ad8035",
-      "slug": "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+      "slug": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
       "slugByLocale": {
-        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
-        "it": "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "en": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
-        "fr": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
+        "de": "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "it": "impiegato-a-commerciale-per-sondaggi-svizzera-occidentale-temporaneo-kidston-people-gmbh-bern",
+        "en": "commercial-employee-survey-west-switzerland-temporary-kidston-people-gmbh-bern",
+        "fr": "collaborateur-trice-commercial-e-en-enquete-suisse-occidentale-temporaire-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -432,11 +490,23 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+          "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
+        ],
+        "en": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
+        ],
+        "de": [
           "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
         ]
       },
       "previousSlugs": [
-        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch"
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-bern-region-kidston-ch-ch",
+        "kaufm-collaboratore-trice-befragung-west-switzerland-temporar-kidston-people-gmbh-bern",
+        "kaufm-mitarbeiter-in-befragung-west-switzerland-temporar-kidston-people-gmbh-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -458,10 +528,10 @@
     },
     {
       "id": "kidston-ch-2835e96f2a18",
-      "slug": "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+      "slug": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
       "slugByLocale": {
-        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-        "it": "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "de": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "it": "responsabile-senior-di-progetto-ict-iam-80-100-svizzera-settentrionale-bs-b-temporaneo-kidston-people-gmbh-bern",
         "en": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
         "fr": "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
       },
@@ -512,11 +582,16 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+          "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
+        ],
+        "de": [
           "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
         ]
       },
       "previousSlugs": [
-        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
+        "senior-ict-projektleiter-in-iam-80-100-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+        "senior-ict-responsabile-di-progetto-iam-80-100-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
       ],
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -538,12 +613,12 @@
     },
     {
       "id": "kidston-ch-382470ab72bf",
-      "slug": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+      "slug": "project-management-officer-pmo-northern-switzerland-bs-b-temporary-kidston-people-gmbh-bern",
       "slugByLocale": {
-        "de": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
-        "it": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "en": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
-        "fr": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
+        "de": "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern",
+        "it": "project-management-officer-pmo-northern-switzerland-bs-b-temporary-kidston-people-gmbh-bern",
+        "en": "project-management-officer-pmo-northern-switzerland-bs-b-temporary-kidston-people-gmbh-bern",
+        "fr": "agent-de-gestion-de-projet-pmo-nord-de-la-suisse-bs-b-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -591,11 +666,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+          "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
+        ],
+        "en": [
+          "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
+        ],
+        "de": [
           "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
         ]
       },
       "previousSlugs": [
-        "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch"
+        "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-bern-region-kidston-ch-ch",
+        "projektmanagement-officer-pmo-nordschweiz-bs-b-temporar-kidston-people-gmbh-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -613,16 +699,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:41:45.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:41:45.332Z"
+      "firstSeenAt": "2026-12-08T21:41:45.332Z",
+      "needsRetranslation": true
     },
     {
       "id": "kidston-ch-9424b75bb6e1",
-      "slug": "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch",
+      "slug": "ingegnere-devops-90-100-regione-di-berna-temporaneo-kidston-people-gmbh-bern",
       "slugByLocale": {
         "de": "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch",
-        "it": "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch",
-        "en": "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch",
-        "fr": "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch"
+        "it": "ingegnere-devops-90-100-regione-di-berna-temporaneo-kidston-people-gmbh-bern",
+        "en": "devops-engineer-90-100-bern-region-temporary-kidston-people-gmbh-bern",
+        "fr": "devops-engineer-90-100-region-de-berne-temporaire-kidston-people-gmbh-bern"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -684,7 +771,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:41:45.330Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:41:45.330Z"
+      "firstSeenAt": "2026-12-08T21:41:45.330Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "en": [
+          "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "devops-engineer-90-100-bern-region-temporar-bern-region-kidston-ch-ch"
+      ]
     }
   ]
 }

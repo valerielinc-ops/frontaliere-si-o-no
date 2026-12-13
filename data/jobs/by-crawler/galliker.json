@@ -1,13 +1,13 @@
 {
   "crawlerKey": "galliker",
-  "assembledAt": "2026-12-08T21:20:04.093Z",
+  "assembledAt": "2026-12-13T20:03:39.665Z",
   "runId": "48160849642",
   "jobs": [
     {
       "id": "galliker-455029ef2b3d",
       "slug": "autisti-c-ce-a-galliker-transport-ag-altishofen-89cc8cc58d",
       "slugByLocale": {
-        "de": "chauffeure-c-ce-a-galliker-altishofen",
+        "de": "chauffeure-c-ce-a-galliker-transport-ag-altishofen",
         "it": "autisti-c-ce-a-galliker-transport-ag-altishofen-89cc8cc58d",
         "en": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen",
         "fr": "chauffeure-c-ce-a-galliker-altishofen"
@@ -62,6 +62,9 @@
         "it": [
           "chauffeure-c-ce-a-galliker-altishofen",
           "autisti-c-ce-a-galliker-transport-ag-altishofen"
+        ],
+        "de": [
+          "chauffeure-c-ce-a-galliker-altishofen"
         ]
       },
       "previousSlugs": [
@@ -89,12 +92,12 @@
     },
     {
       "id": "galliker-a88ae1ec7d71",
-      "slug": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
+      "slug": "autista-c-ce-formatore-di-apprendisti-stf-efz-a-jona-galliker-transport-ag-jona",
       "slugByLocale": {
         "de": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "it": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "en": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "fr": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        "it": "autista-c-ce-formatore-di-apprendisti-stf-efz-a-jona-galliker-transport-ag-jona",
+        "en": "chauffeur-c-ce-apprentice-trainer-stf-efz-a-jona-galliker-transport-ag-jona",
+        "fr": "chauffeur-c-ce-apprenti-formateur-stf-efz-a-jonas-galliker-transport-ag-jona"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -157,7 +160,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:16.456Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:19:16.456Z"
+      "firstSeenAt": "2026-12-08T21:19:16.456Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ],
+        "en": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ],
+        "fr": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ]
+      },
+      "previousSlugs": [
+        "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+      ]
     },
     {
       "id": "galliker-3c8369f2e52d",
@@ -243,7 +261,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:16.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-4b321675ea60",
@@ -416,7 +435,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:15.284Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-f54fe7d116b7",
@@ -658,7 +678,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:14.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-921865899618",
@@ -742,7 +763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:19:13.721Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-3d654ebdd74a",
@@ -824,7 +846,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:13.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-d4ae36ec6cf3",
@@ -1231,7 +1254,7 @@
       "slugByLocale": {
         "it": "team-leader-a-galliker-transport-ag-altishofen-31b11d3606",
         "en": "team-leader-a-galliker-transport-ag-altishofen",
-        "de": "teamleiter-a-galliker-altishofen",
+        "de": "teamleiter-a-galliker-transport-ag-altishofen",
         "fr": "chef-d-equipe-a-galliker-transport-ag-altishofen"
       },
       "company": "Galliker Transport AG",
@@ -1279,8 +1302,7 @@
       "externalId": "0470",
       "previousSlugs": [
         "teamleiter-a-galliker-altishofen",
-        "team-leader-a-galliker-transport-ag-altishofen",
-        "teamleiter-a-galliker-transport-ag-altishofen"
+        "team-leader-a-galliker-transport-ag-altishofen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1288,7 +1310,7 @@
           "team-leader-a-galliker-transport-ag-altishofen"
         ],
         "de": [
-          "teamleiter-a-galliker-transport-ag-altishofen"
+          "teamleiter-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-10-01T09:14:03.236Z",
@@ -1307,7 +1329,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:10.992Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-b8fc273a2c70",
@@ -1387,7 +1410,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:10.602Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-6a2c770d68de",
@@ -1552,7 +1576,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:09.823Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-64f35221fe2e",
@@ -1636,7 +1661,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:19:09.424Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-97994bb7ec4f",
@@ -1716,7 +1742,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:07.778Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-a2ce3b63e07c",
@@ -3381,7 +3408,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:00.757Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-d388462152bf",
@@ -3461,7 +3489,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:00.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-30880e088bbc",
@@ -3725,9 +3754,9 @@
     },
     {
       "id": "galliker-2a13fff5cfb8",
-      "slug": "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55",
+      "slug": "autisti-c-ce-a-galliker-transport-ag-altishofen",
       "slugByLocale": {
-        "it": "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55",
+        "it": "autisti-c-ce-a-galliker-transport-ag-altishofen",
         "en": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen",
         "de": "chauffeure-c-ce-a-galliker-altishofen",
         "fr": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen"
@@ -3778,12 +3807,12 @@
       "externalId": "0042",
       "previousSlugs": [
         "chauffeure-c-ce-a-galliker-altishofen",
-        "autisti-c-ce-a-galliker-transport-ag-altishofen"
+        "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55"
       ],
       "previousSlugsByLocale": {
         "it": [
           "chauffeure-c-ce-a-galliker-altishofen",
-          "autisti-c-ce-a-galliker-transport-ag-altishofen"
+          "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55"
         ]
       },
       "firstSeenAt": "2026-07-04T10:54:39.706Z",

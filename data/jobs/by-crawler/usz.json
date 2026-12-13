@@ -1,6 +1,6 @@
 {
   "crawlerKey": "usz",
-  "assembledAt": "2026-12-08T21:21:52.892Z",
+  "assembledAt": "2026-12-13T20:35:28.078Z",
   "runId": "48161891466",
   "jobs": [
     {
@@ -336,7 +336,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-dbef1c934966",
@@ -773,7 +774,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.891Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-3a68cce36703",
@@ -1717,7 +1719,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.888Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-a54011d9a1dd",
@@ -2462,7 +2465,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.884Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-66cbf8d40279",
@@ -3953,7 +3957,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.877Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-c7d8c3a209a9",
@@ -4200,7 +4205,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.876Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-e0bc7ca43032",
@@ -4950,7 +4956,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.872Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-2bb7c7a83dc8",
@@ -5286,7 +5293,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:18:55.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-1553a25bb762",
@@ -7072,7 +7080,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:18:55.861Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-9253bf1dbeb2",
@@ -8131,7 +8140,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:18:55.852Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-1d7abeeb19c6",
@@ -8299,7 +8309,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:18:55.851Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-c8ad7b074072",
@@ -8392,7 +8403,7 @@
       "slugByLocale": {
         "it": "ricercatore-ricercatrice-clinico-a-in-scienze-infermieristiche-60-80-universitatsspital-zurich-usz-zurich",
         "en": "clinical-nursing-scientist-60-80-universitatsspital-zurich-usz-zurich",
-        "de": "klinische-r-pflegewissenschaftler-in-60-80-usz-ch",
+        "de": "klinische-r-pflegewissenschaftler-in-60-80-universitatsspital-zurich-usz-zurich",
         "fr": "scientifique-clinique-en-sciences-infirmieres-60-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -8449,7 +8460,7 @@
           "klinische-r-pflegewissenschaftler-in-60-80-universitatsspital-zurich-usz-zurich"
         ],
         "de": [
-          "klinische-r-pflegewissenschaftler-in-60-80-universitatsspital-zurich-usz-zurich"
+          "klinische-r-pflegewissenschaftler-in-60-80-usz-ch"
         ],
         "fr": [
           "klinische-r-pflegewissenschaftler-in-60-80-universitatsspital-zurich-usz-zurich"
@@ -8647,7 +8658,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:18:55.849Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-2e268593ad36",
@@ -8889,7 +8901,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:18:55.848Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-3780ae139696",
@@ -8974,7 +8987,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:18:55.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-1f7677521cba",
@@ -9228,7 +9242,7 @@
       "slugByLocale": {
         "it": "tecnico-a-degli-ambienti-e-delle-attrezzature-20-40-universitatsspital-zurich-usz-zurich",
         "en": "room-and-equipmenttechnician-20-40-universitatsspital-zurich-usz-zurich",
-        "de": "raum-und-geratetechniker-in-20-40-usz-ch",
+        "de": "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich",
         "fr": "technicien-de-locaux-et-d-appareils-dans-20-40-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -9286,7 +9300,7 @@
           "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich"
         ],
         "de": [
-          "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich"
+          "raum-und-geratetechniker-in-20-40-usz-ch"
         ],
         "fr": [
           "raum-und-geratetechniker-in-20-40-universitatsspital-zurich-usz-zurich"
@@ -9560,7 +9574,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:18:55.844Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-455bebd9a0c0",
@@ -9815,7 +9830,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:18:55.843Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-88a2529f2bb9",
@@ -9898,7 +9914,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:18:55.842Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-dff01734c712",
@@ -9983,7 +10000,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:18:55.842Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-d1dfefa90303",
@@ -10074,7 +10092,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-gastronomie-60-universitatsspital-zurich-usz-zurich",
         "en": "associate-gastronomie-60-universitatsspital-zurich-usz-zurich",
-        "de": "mitarbeiter-in-gastronomie-60-usz-ch",
+        "de": "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich",
         "fr": "collaborateur-trice-gastronomie-60-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -10130,7 +10148,7 @@
           "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
         ],
         "de": [
-          "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
+          "mitarbeiter-in-gastronomie-60-usz-ch"
         ],
         "fr": [
           "mitarbeiter-in-gastronomie-60-universitatsspital-zurich-usz-zurich"
@@ -10153,7 +10171,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:18:55.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-7a16fbbfef21",
@@ -10865,7 +10884,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:18:55.836Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-fa768c8f0768",
@@ -11498,7 +11518,7 @@
       "slugByLocale": {
         "it": "formatore-trice-professionale-in-cure-infermieristiche-reparto-di-degenza-di-cardiologia-e-cardiochirurgia-80-100",
         "en": "vocational-trainer-in-nursing-for-the-cardiology-cardiac-surgery-inpatient-ward-80-100-universitatsspital-zurich-usz",
-        "de": "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch",
+        "de": "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "formateur-trice-professionnel-le-en-soins-infirmiers-unite-d-hospitalisation-de-cardiologie-et-de-chirurgie-cardiaque-80"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -11543,8 +11563,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch",
-        "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich"
+        "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11554,7 +11573,7 @@
           "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
         ],
         "de": [
-          "berufsbildner-in-pflege-bettenstation-kardiologie-herzchirurgie-80-100-universitatsspital-zurich-usz-zurich"
+          "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
         ],
         "fr": [
           "berufsbildner-in-pflege-bettenstation-kardiologie-amp-herzchirurgie-80-100-usz-ch"
@@ -11818,7 +11837,7 @@
       "slugByLocale": {
         "it": "automazione-degli-edifici-80-100-universitatsspital-zurich-usz-zurich",
         "en": "building-automation-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "gebaudeautomatiker-in-80-100-usz-ch",
+        "de": "gebaudeautomatiker-in-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "automatisation-des-batiments-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -11863,15 +11882,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gebaudeautomatiker-in-80-100-usz-ch",
-        "gebaudeautomatiker-in-80-100-universitatsspital-zurich-usz-zurich"
+        "gebaudeautomatiker-in-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gebaudeautomatiker-in-80-100-usz-ch"
         ],
         "de": [
-          "gebaudeautomatiker-in-80-100-universitatsspital-zurich-usz-zurich"
+          "gebaudeautomatiker-in-80-100-usz-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:11:10.360Z",
@@ -12532,7 +12550,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-diplomato-a-80-universitatsspital-zurich-usz-zurich",
         "en": "qualified-social-worker-80-universitatsspital-zurich-usz-zurich",
-        "de": "dipl-sozialarbeiter-in-80-usz-ch",
+        "de": "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich",
         "fr": "assistant-e-social-e-diplome-e-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -12577,8 +12595,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-sozialarbeiter-in-80-usz-ch",
-        "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+        "dipl-sozialarbeiter-in-80-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -12588,7 +12605,7 @@
           "dipl-sozialarbeiter-in-80-usz-ch"
         ],
         "de": [
-          "dipl-sozialarbeiter-in-80-universitatsspital-zurich-usz-zurich"
+          "dipl-sozialarbeiter-in-80-usz-ch"
         ],
         "fr": [
           "dipl-sozialarbeiter-in-80-usz-ch"
@@ -13434,7 +13451,7 @@
       "slugByLocale": {
         "it": "specialista-ict-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
         "en": "ict-specialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
-        "de": "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
+        "de": "ict-spezialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "specialiste-des-tic-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -13479,8 +13496,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ict-spezialist-uc-amp-telefonie-80-100-usz-ch",
-        "ict-spezialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich"
+        "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13490,7 +13506,7 @@
           "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
         ],
         "de": [
-          "ict-spezialist-uc-telefonie-80-100-universitatsspital-zurich-usz-zurich"
+          "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
         ],
         "fr": [
           "ict-spezialist-uc-amp-telefonie-80-100-usz-ch"
@@ -13520,7 +13536,7 @@
       "slug": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "it": "fellowship-clinica-in-microchirurgia-linfatica-robotica-e-biologia-lymfatica-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
+        "en": "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich",
         "de": "clinical-fellow-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich",
         "fr": "bourse-clinique-en-microchirurgie-lymphatique-robotique-et-biologie-lymphatique-80-100-universitatsspital-zurich-usz"
       },
@@ -13566,15 +13582,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch",
-        "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich"
+        "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
         ],
         "en": [
-          "clinical-fellowship-in-robotic-lymphatic-microsurgery-lymphatic-biology-80-100-universitatsspital-zurich-usz-zurich"
+          "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
         ],
         "de": [
           "clinical-fellowship-in-robotic-lymphatic-microsurgery-amp-lymphatic-biology-80-100-usz-ch"
@@ -13600,7 +13615,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:18:55.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-69254ed270ee",
@@ -13677,7 +13693,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:18:55.818Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-da35777a8ef3",
@@ -13923,7 +13940,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:18:55.817Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-b846dd0807f0",
@@ -14501,7 +14519,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:18:55.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-4b0cdafed4e8",
@@ -15668,7 +15687,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:18:55.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-61cacd9189ce",
@@ -16417,7 +16437,7 @@
       "slugByLocale": {
         "it": "ergoterapista-fh-chirurgia-60-80-universitatsspital-zurich-usz-zurich",
         "en": "occupational-therapist-fh-surgery-60-80-universitatsspital-zurich-usz-zurich",
-        "de": "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
+        "de": "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich",
         "fr": "ergotherapie-en-chirurgie-fh-60-80-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
@@ -16462,8 +16482,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ergotherapeut-in-fh-chirurgie-60-80-usz-ch",
-        "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich"
+        "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -16473,7 +16492,7 @@
           "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
         ],
         "de": [
-          "ergotherapeut-in-fh-chirurgie-60-80-universitatsspital-zurich-usz-zurich"
+          "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
         ],
         "fr": [
           "ergotherapeut-in-fh-chirurgie-60-80-usz-ch"
@@ -16496,7 +16515,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:18:55.799Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-a35ce213fe25",
@@ -17880,7 +17900,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:18:55.790Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-b55e4394625e",
@@ -18468,9 +18489,9 @@
     },
     {
       "id": "usz-3d8b78f12be9",
-      "slug": "berufsbildner-in-mpa-fage-per-la-ambulante-dermatologie-80-90-universitatsspital-zurich-usz-zurich",
+      "slug": "formatore-trice-professionale-mpa-fage-per-la-dermatologia-ambulatoriale-80-90-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
-        "it": "berufsbildner-in-mpa-fage-per-la-ambulante-dermatologie-80-90-universitatsspital-zurich-usz-zurich",
+        "it": "formatore-trice-professionale-mpa-fage-per-la-dermatologia-ambulatoriale-80-90-universitatsspital-zurich-usz-zurich",
         "en": "vocational-trainer-mpa-fage-for-outpatient-dermatology-80-90-universitatsspital-zurich-usz-zurich",
         "de": "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch",
         "fr": "formateur-trice-professionnel-le-pour-assistant-e-medical-e-assc-en-dermatologie-ambulatoire-80-90-universitatsspital"
@@ -18517,11 +18538,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch"
+        "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch",
+        "berufsbildner-in-mpa-fage-per-la-ambulante-dermatologie-80-90-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch"
+          "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch",
+          "berufsbildner-in-mpa-fage-per-la-ambulante-dermatologie-80-90-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "berufsbildner-in-mpa-fage-fur-die-ambulante-dermatologie-80-90-usz-ch"
@@ -18551,9 +18574,9 @@
     },
     {
       "id": "usz-b95409bc4501",
-      "slug": "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-50-60-universitatsspital-zurich-usz-zurich",
+      "slug": "segretario-a-amministrativo-a-per-la-clinica-delle-malattie-infettive-e-dell-igiene-ospedaliera-50-60-universitatsspital",
       "slugByLocale": {
-        "it": "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-50-60-universitatsspital-zurich-usz-zurich",
+        "it": "segretario-a-amministrativo-a-per-la-clinica-delle-malattie-infettive-e-dell-igiene-ospedaliera-50-60-universitatsspital",
         "en": "administrative-secretary-for-the-clinic-for-infectious-diseases-and-hospital-hygiene-50-60-universitatsspital-zurich-usz",
         "de": "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60",
         "fr": "secretaire-administratif-ve-pour-la-clinique-des-maladies-infectieuses-et-de-l-hygiene-hospitaliere-50-60"
@@ -18600,11 +18623,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60"
+        "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60",
+        "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-50-60-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60"
+          "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60",
+          "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-50-60-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-50-60"
@@ -18634,9 +18659,9 @@
     },
     {
       "id": "usz-16374f67c811",
-      "slug": "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-70-80-universitatsspital-zurich-usz-zurich",
+      "slug": "segretario-a-amministrativo-a-per-la-clinica-delle-malattie-infettive-e-dell-igiene-ospedaliera-70-80-universitatsspital",
       "slugByLocale": {
-        "it": "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-70-80-universitatsspital-zurich-usz-zurich",
+        "it": "segretario-a-amministrativo-a-per-la-clinica-delle-malattie-infettive-e-dell-igiene-ospedaliera-70-80-universitatsspital",
         "en": "administrative-secretary-for-the-clinic-for-infectious-diseases-and-hospital-hygiene-70-80-universitatsspital-zurich-usz",
         "de": "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80",
         "fr": "secretaire-administratif-ve-pour-la-clinique-des-maladies-infectieuses-et-de-l-hygiene-hospitaliere-70-80"
@@ -18683,11 +18708,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80"
+        "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80",
+        "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-70-80-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80"
+          "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80",
+          "verwaltungssekretar-in-per-la-klinik-per-infektionskrankheiten-e-spitalhygiene-70-80-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "verwaltungssekretar-in-fur-die-klinik-fur-infektionskrankheiten-und-spitalhygiene-70-80"
@@ -18717,9 +18744,9 @@
     },
     {
       "id": "usz-1f5349198506",
-      "slug": "spezialpflege-pflegehelfer-in-srk-per-la-intensivstation-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specialistica-assistente-di-cura-crs-per-il-reparto-di-terapia-intensiva-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
-        "it": "spezialpflege-pflegehelfer-in-srk-per-la-intensivstation-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "assistenza-specialistica-assistente-di-cura-crs-per-il-reparto-di-terapia-intensiva-80-100-universitatsspital-zurich-usz",
         "en": "specialized-care-swiss-red-cross-nursing-assistant-for-the-intensive-care-unit-80-100-universitatsspital-zurich-usz",
         "de": "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch",
         "fr": "soins-specialises-auxiliaire-de-sante-crs-pour-l-unite-de-soins-intensifs-80-100-universitatsspital-zurich-usz-zurich"
@@ -18766,11 +18793,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch"
+        "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch",
+        "spezialpflege-pflegehelfer-in-srk-per-la-intensivstation-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch"
+          "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch",
+          "spezialpflege-pflegehelfer-in-srk-per-la-intensivstation-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "spezialpflege-pflegehelfer-in-srk-fur-die-intensivstation-80-100-usz-ch"
@@ -18796,13 +18825,14 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:18:55.781Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-9669a7698fd1",
-      "slug": "psychologe-psychologin-m-w-d-per-la-klinik-per-konsiliarpsychiatrie-e-psychosomatik-50-80-universitatsspital-zurich-usz-zurich",
+      "slug": "psicologo-a-m-f-d-per-la-clinica-di-psichiatria-di-consultazione-e-psicosomatica-50-80-universitatsspital-zurich-usz",
       "slugByLocale": {
-        "it": "psychologe-psychologin-m-w-d-per-la-klinik-per-konsiliarpsychiatrie-e-psychosomatik-50-80-universitatsspital-zurich-usz-zurich",
+        "it": "psicologo-a-m-f-d-per-la-clinica-di-psichiatria-di-consultazione-e-psicosomatica-50-80-universitatsspital-zurich-usz",
         "en": "psychologist-psychologist-m-f-d-for-the-clinic-of-consiliar-psychiatry-and-psychosomatics-50-80-universitatsspital",
         "de": "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50",
         "fr": "psychologue-psychologue-h-f-d-pour-la-clinique-de-psychiatrie-consiliaire-et-psychosomatique-50-80-universitatsspital"
@@ -18849,11 +18879,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50"
+        "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50",
+        "psychologe-psychologin-m-w-d-per-la-klinik-per-konsiliarpsychiatrie-e-psychosomatik-50-80-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50"
+          "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50",
+          "psychologe-psychologin-m-w-d-per-la-klinik-per-konsiliarpsychiatrie-e-psychosomatik-50-80-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "psychologe-psychologin-m-w-d-fur-die-klinik-fur-konsiliarpsychiatrie-und-psychosomatik-50"
@@ -19040,9 +19072,9 @@
     },
     {
       "id": "usz-d5d7ddf13660",
-      "slug": "sachbearbeiter-in-per-la-patientenaufnahme-e-telefonzentrale-in-der-klinik-per-ohren-nasen-hals-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "impiegato-a-addetto-a-all-accettazione-dei-pazienti-e-al-centralino-presso-la-clinica-di-chirurgia-otorinolaringoiatrica",
       "slugByLocale": {
-        "it": "sachbearbeiter-in-per-la-patientenaufnahme-e-telefonzentrale-in-der-klinik-per-ohren-nasen-hals-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich",
+        "it": "impiegato-a-addetto-a-all-accettazione-dei-pazienti-e-al-centralino-presso-la-clinica-di-chirurgia-otorinolaringoiatrica",
         "en": "clerk-for-patient-admissions-and-the-telephone-switchboard-in-the-clinic-for-ear-nose-throat-and-facial-surgery-80-100",
         "de": "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren",
         "fr": "collaborateur-trice-administratif-ve-pour-l-admission-des-patients-et-le-standard-telephonique-a-la-clinique-d-oto-rhino"
@@ -19089,11 +19121,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
+        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren",
+        "sachbearbeiter-in-per-la-patientenaufnahme-e-telefonzentrale-in-der-klinik-per-ohren-nasen-hals-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
+          "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren",
+          "sachbearbeiter-in-per-la-patientenaufnahme-e-telefonzentrale-in-der-klinik-per-ohren-nasen-hals-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-zurich"
         ],
         "en": [
           "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
@@ -19281,16 +19315,17 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:18:55.776Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "usz-bd504350d89e",
-      "slug": "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80",
+      "slug": "assistenza-specialistica-specialista-esperto-m-f-d-unita-di-terapia-intensiva-focalizzata-sulla-medicina-interna-80-100",
       "slugByLocale": {
         "de": "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80",
-        "it": "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80",
-        "en": "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80",
-        "fr": "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80"
+        "it": "assistenza-specialistica-specialista-esperto-m-f-d-unita-di-terapia-intensiva-focalizzata-sulla-medicina-interna-80-100",
+        "en": "specialist-care-specialist-expert-m-f-d-intensive-care-unit-focus-on-internal-medicine-80-100-universitatsspital-zurich",
+        "fr": "soins-specialises-l-unite-specialisee-de-soins-intensifs-h-f-d-se-concentre-sur-la-medecine-interne-80-100"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -19352,16 +19387,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:18:55.775Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:55.775Z"
+      "firstSeenAt": "2026-12-08T21:18:55.775Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80"
+        ],
+        "en": [
+          "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80"
+        ],
+        "fr": [
+          "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80"
+        ]
+      },
+      "previousSlugs": [
+        "spezialpflege-fachexpertin-fachexperte-w-m-d-intensivstation-schwerpunkt-innere-medizin-80"
+      ]
     },
     {
       "id": "usz-f98a5247cc30",
-      "slug": "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch",
+      "slug": "infermieristica-specialistica-fage-presso-l-unita-di-terapia-intensiva-con-specializzazione-in-ustioni-80-100",
       "slugByLocale": {
         "de": "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch",
-        "it": "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch",
-        "en": "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch",
-        "fr": "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch"
+        "it": "infermieristica-specialistica-fage-presso-l-unita-di-terapia-intensiva-con-specializzazione-in-ustioni-80-100",
+        "en": "special-care-fage-intensive-care-unit-with-focus-on-burn-injuries-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-speciaux-unite-de-soins-intensifs-fage-axee-sur-les-brulures-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -19423,16 +19472,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:18:55.774Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:55.774Z"
+      "firstSeenAt": "2026-12-08T21:18:55.774Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch"
+        ],
+        "en": [
+          "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch"
+        ],
+        "fr": [
+          "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "spezialpflege-fage-intensivstation-mit-dem-schwerpunkt-brandverletzungen-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-4063aa321b6e",
-      "slug": "spezialpflege-pflegefachperson-per-das-herzkatheterlabor-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specialistica-infermiere-a-per-il-laboratorio-di-cateterismo-cardiaco-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch",
-        "it": "spezialpflege-pflegefachperson-per-das-herzkatheterlabor-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch",
-        "fr": "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch"
+        "it": "assistenza-specialistica-infermiere-a-per-il-laboratorio-di-cateterismo-cardiaco-80-100-universitatsspital-zurich-usz",
+        "en": "special-care-care-specialist-for-the-cardiac-catheter-laboratory-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-speciaux-specialiste-des-soins-pour-le-laboratoire-du-catheter-cardiaque-80-100-universitatsspital-zurich-usz"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -19479,11 +19542,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch",
+          "spezialpflege-pflegefachperson-per-das-herzkatheterlabor-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch"
+        ],
+        "fr": [
           "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
-        "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch"
+        "spezialpflege-pflegefachperson-fur-das-herzkatheterlabor-80-100-usz-ch",
+        "spezialpflege-pflegefachperson-per-das-herzkatheterlabor-80-100-universitatsspital-zurich-usz-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -19506,12 +19577,12 @@
     },
     {
       "id": "usz-09763ae34d19",
-      "slug": "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch",
+      "slug": "tirocinante-universitario-a-in-analisi-dei-processi-e-dei-dati-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch",
-        "it": "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch",
-        "en": "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch",
-        "fr": "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch"
+        "it": "tirocinante-universitario-a-in-analisi-dei-processi-e-dei-dati-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "university-intern-process-and-data-analytics-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "stagiaire-universitaire-en-analyse-des-processus-et-des-donnees-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -19573,7 +19644,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:18:55.771Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-10T21:28:17.181Z"
+      "firstSeenAt": "2026-11-10T21:28:17.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch"
+        ],
+        "en": [
+          "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch"
+        ],
+        "fr": [
+          "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch"
+        ]
+      },
+      "previousSlugs": [
+        "hochschulpraktikant-in-process-and-data-analytics-80-100-usz-ch"
+      ]
     },
     {
       "id": "usz-f934f5fdda4e",

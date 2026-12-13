@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mobiliar",
-  "assembledAt": "2026-12-08T21:23:44.857Z",
+  "assembledAt": "2026-12-13T20:17:18.849Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -106,12 +106,12 @@
     },
     {
       "id": "mobiliar-2bc56c733a60",
-      "slug": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-meilen-die-mobiliar-meilen",
+      "slug": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-meilen-die-mobiliar-meilen",
       "slugByLocale": {
         "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch",
-        "it": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-meilen-die-mobiliar-meilen",
-        "en": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch",
-        "fr": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch"
+        "it": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-meilen-die-mobiliar-meilen",
+        "en": "employee-sales-support-m-f-d-general-agency-miles-die-mobiliar-meilen",
+        "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-miles-die-mobiliar-meilen"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -172,11 +172,19 @@
       "sfJobId": "1458382974",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch",
+          "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-meilen-die-mobiliar-meilen"
+        ],
+        "en": [
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch"
+        ],
+        "fr": [
           "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch"
+        "mitarbeiter-verkaufssupport-w-m-d-generalagentur-meilen-mobiliar-ch",
+        "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-meilen-die-mobiliar-meilen"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -293,7 +301,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:23:07.003Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-5fff252acdfd",
@@ -912,12 +921,12 @@
     },
     {
       "id": "mobiliar-2e0fc3f5be63",
-      "slug": "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+      "slug": "addetto-a-al-servizio-e-al-supporto-vendite-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
       "slugByLocale": {
-        "it": "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
-        "en": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
+        "it": "addetto-a-al-servizio-e-al-supporto-vendite-m-f-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf",
+        "en": "employee-service-sales-sales-support-m-f-d-general-agency-seetal-rontal-die-mobiliar-hochdorf",
         "de": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar",
-        "fr": "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        "fr": "service-aux-employes-ventes-soutien-aux-ventes-h-f-d-agence-generale-seetal-rontal-die-mobiliar-hochdorf"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -977,12 +986,20 @@
       "sfJobId": "1164412255",
       "previousSlugs": [
         "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
-        "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar"
+        "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar",
+        "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2",
-          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar"
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar",
+          "collaboratore-trice-service-vertrieb-verkaufssupport-m-w-d-agenzia-generale-seetal-rontal-die-mobiliar-hochdorf"
+        ],
+        "en": [
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
+        ],
+        "fr": [
+          "mitarbeiter-service-vertrieb-verkaufssupport-w-m-d-generalagentur-seetal-rontal-mobiliar-2"
         ]
       },
       "firstSeenAt": "2026-10-21T09:19:58.839Z",
@@ -1606,7 +1623,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:22:56.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-ad2881016a5c",
@@ -2165,7 +2183,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:22:51.186Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-85649f85efa1",
@@ -2173,7 +2192,7 @@
       "slugByLocale": {
         "it": "specialista-di-danni-m-f-die-mobiliar-glattpark",
         "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
-        "de": "schadenspezialist-w-m-mobiliar-ch",
+        "de": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "fr": "schadenspezialist-w-m-die-mobiliar-glattpark"
       },
       "company": "die Mobiliar",
@@ -2241,7 +2260,7 @@
           "schadenspezialist-w-m-die-mobiliar-glattpark"
         ],
         "de": [
-          "schadenspezialist-w-m-die-mobiliar-glattpark"
+          "schadenspezialist-w-m-mobiliar-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T09:16:41.869Z",
@@ -2452,7 +2471,7 @@
       "slugByLocale": {
         "it": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
         "en": "sales-support-staff-with-heart-m-f-die-mobiliar-weinfelden",
-        "de": "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
+        "de": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden",
         "fr": "support-commercial-avec-coeur-h-f-die-mobiliar-weinfelden"
       },
       "company": "die Mobiliar",
@@ -2526,7 +2545,7 @@
           "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
         ],
         "de": [
-          "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+          "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch"
         ],
         "fr": [
           "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
@@ -2550,7 +2569,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:22:47.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-bd6ed57fcef7",
@@ -2657,7 +2677,8 @@
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:22:46.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-d8b9e0071da6",
@@ -2865,7 +2886,7 @@
       "slugByLocale": {
         "it": "proprietario-epico-m-f-d-die-mobiliar-bern",
         "en": "epic-owner-m-f-d-die-mobiliar-bern",
-        "de": "epic-owner-w-m-d-mobiliar-ch",
+        "de": "epic-owner-w-m-d-die-mobiliar-bern",
         "fr": "proprietaire-epic-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
@@ -2935,6 +2956,9 @@
           "epic-owner-w-m-d-mobiliar-ch"
         ],
         "fr": [
+          "epic-owner-w-m-d-mobiliar-ch"
+        ],
+        "de": [
           "epic-owner-w-m-d-mobiliar-ch"
         ]
       },
@@ -3262,7 +3286,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:22:40.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-f20912c48d44",
@@ -3657,7 +3682,8 @@
       "streetAddress": "XpertCenter AG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:22:36.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-c6853a40f40d",
@@ -3762,7 +3788,7 @@
       "slugByLocale": {
         "it": "danni-stranieri-del-personale-m-f-d-die-mobiliar-xpertcenter-ag",
         "en": "personnel-foreign-damage-m-f-d-die-mobiliar-xpertcenter-ag",
-        "de": "sachbearbeiter-auslandschaden-w-m-d-mobiliar-ch",
+        "de": "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag",
         "fr": "personnel-endommage-a-l-etranger-h-f-d-die-mobiliar-xpertcenter-ag"
       },
       "company": "die Mobiliar",
@@ -3820,7 +3846,7 @@
           "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
         ],
         "de": [
-          "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
+          "sachbearbeiter-auslandschaden-w-m-d-mobiliar-ch"
         ],
         "fr": [
           "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
@@ -4046,7 +4072,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:22:32.820Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-d282adcf6d10",
@@ -4721,7 +4748,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:22:27.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-f61e2b2fedac",
@@ -4729,7 +4757,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-clienti-m-f-d-die-mobiliar-basel",
         "en": "customer-service-m-f-d-die-mobiliar-basel",
-        "de": "mitarbeiter-kundendienst-w-m-d-mobiliar-ch",
+        "de": "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel",
         "fr": "service-client-h-f-d-die-mobiliar-basel"
       },
       "company": "die Mobiliar",
@@ -4787,7 +4815,7 @@
           "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
         ],
         "de": [
-          "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
+          "mitarbeiter-kundendienst-w-m-d-mobiliar-ch"
         ],
         "fr": [
           "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
@@ -4930,7 +4958,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:25.397Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-7990919cab22",
@@ -5472,7 +5501,7 @@
       "slugByLocale": {
         "it": "it-security-architetto-w-m-d-die-mobiliar-bern",
         "en": "it-security-architect-w-m-d-mobiliar-ch",
-        "de": "it-security-architect-w-m-d-mobiliar-ch",
+        "de": "it-security-architect-w-m-d-die-mobiliar-bern",
         "fr": "it-security-architecte-w-m-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
@@ -5531,15 +5560,14 @@
       },
       "sfJobId": "1458328674",
       "previousSlugs": [
-        "it-security-architect-w-m-d-mobiliar-ch",
-        "it-security-architect-w-m-d-die-mobiliar-bern"
+        "it-security-architect-w-m-d-mobiliar-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "it-security-architect-w-m-d-mobiliar-ch"
         ],
         "de": [
-          "it-security-architect-w-m-d-die-mobiliar-bern"
+          "it-security-architect-w-m-d-mobiliar-ch"
         ],
         "fr": [
           "it-security-architect-w-m-d-mobiliar-ch"
@@ -6603,10 +6631,10 @@
     },
     {
       "id": "mobiliar-5ec432642a8a",
-      "slug": "maklerbetreuer-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
+      "slug": "referente-per-broker-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
       "slugByLocale": {
         "de": "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch",
-        "it": "maklerbetreuer-m-w-d-agenzia-generale-basel-die-mobiliar-basel",
+        "it": "referente-per-broker-m-f-d-agenzia-generale-di-basilea-die-mobiliar-basel",
         "en": "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch",
         "fr": "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch"
       },
@@ -6655,11 +6683,13 @@
       "sfJobId": "1458379974",
       "previousSlugsByLocale": {
         "it": [
-          "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch"
+          "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch",
+          "maklerbetreuer-m-w-d-agenzia-generale-basel-die-mobiliar-basel"
         ]
       },
       "previousSlugs": [
-        "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch"
+        "maklerbetreuer-w-m-d-generalagentur-basel-mobiliar-ch",
+        "maklerbetreuer-m-w-d-agenzia-generale-basel-die-mobiliar-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -6688,8 +6718,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch",
         "it": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-affoltern-am-albis-die-mobiliar-affoltern-am-albis",
-        "en": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-die-mobiliar-affoltern-am-albis",
-        "fr": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
+        "en": "employee-sales-support-m-f-d-general-agency-affoltern-am-albis-die-mobiliar-affoltern-am-albis",
+        "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -6738,10 +6768,17 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch"
+        ],
+        "en": [
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
+        ],
+        "fr": [
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch"
+        "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-mobiliar-ch",
+        "mitarbeiter-verkaufssupport-w-m-d-generalagentur-affoltern-am-albis-die-mobiliar-affoltern-am-albis"
       ],
       "salaryMin": 83000,
       "salaryMax": 127500,
@@ -7149,7 +7186,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:04.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-5b2e0d0beb6f",
@@ -7429,7 +7467,8 @@
       "streetAddress": "Generalagentur Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:01.633Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-52e20ab9544d",
@@ -7615,7 +7654,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:59.818Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kuehne-nagel",
-  "assembledAt": "2026-12-08T21:27:14.823Z",
+  "assembledAt": "2026-12-13T20:13:22.983Z",
   "runId": "48162712698",
   "jobs": [
     {
@@ -324,14 +324,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:26:43.614Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kuehne-nagel-62cc4900a0fe",
       "slug": "intern-working-student-post-graduate-kuehne-nagel-basel",
       "slugByLocale": {
         "it": "intern-working-student-post-graduate-kuehne-nagel-basel",
-        "en": "intern-working-student-post-graduate-kuehne-nagel-basel",
+        "en": "intern-working-student-postgraduate-kuehne-nagel-basel",
         "de": "intern-working-student-post-graduate-kuehne-nagel-basel",
         "fr": "intern-working-student-post-graduate-kuehne-nagel-basel"
       },
@@ -395,16 +396,24 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:26:43.156Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "intern-working-student-post-graduate-kuehne-nagel-basel"
+        ]
+      },
+      "previousSlugs": [
+        "intern-working-student-post-graduate-kuehne-nagel-basel"
+      ]
     },
     {
       "id": "kuehne-nagel-1af91e037b1d",
-      "slug": "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk",
+      "slug": "leader-globale-del-prodotto-aerospaziale-m-f-d-kuehne-nagel-schiphol-rijk",
       "slugByLocale": {
         "en": "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk",
-        "it": "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk",
-        "de": "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk",
-        "fr": "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk"
+        "it": "leader-globale-del-prodotto-aerospaziale-m-f-d-kuehne-nagel-schiphol-rijk",
+        "de": "globaler-produktleiter-fur-die-luft-und-raumfahrt-m-w-d-kuehne-nagel-schiphol-rijk",
+        "fr": "produit-aerospatiale-mondial-plomb-h-f-d-kuehne-nagel-schiphol-rijk"
       },
       "company": "Kuehne+Nagel",
       "companyKey": "kuehne-nagel",
@@ -468,7 +477,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:26:42.821Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:26:42.821Z"
+      "firstSeenAt": "2026-12-08T21:26:42.821Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk"
+        ],
+        "de": [
+          "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk"
+        ],
+        "fr": [
+          "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk"
+        ]
+      },
+      "previousSlugs": [
+        "global-aerospace-product-lead-m-f-d-kuehne-nagel-schiphol-rijk"
+      ]
     }
   ]
 }

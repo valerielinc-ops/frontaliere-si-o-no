@@ -1,16 +1,16 @@
 {
   "crawlerKey": "givaudan",
-  "assembledAt": "2026-12-08T21:29:19.066Z",
+  "assembledAt": "2026-12-13T20:04:39.618Z",
   "runId": "48164359364",
   "jobs": [
     {
       "id": "givaudan-4c04d8d360c1",
-      "slug": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
+      "slug": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
       "slugByLocale": {
         "en": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "it": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "de": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "fr": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        "it": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
+        "de": "verkehrs-und-handelsvertreter-m-w-s-befristeter-vertrag-endet-am-31-dezember-2027-givaudan-vernier",
+        "fr": "representant-pour-les-transports-et-le-commerce-m-m-s-contrat-a-duree-determinee-prenant-fin-le-31-decembre-2027"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -72,7 +72,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:28:39.910Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:28:39.910Z"
+      "firstSeenAt": "2026-12-08T21:28:39.910Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ],
+        "de": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ],
+        "fr": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ]
+      },
+      "previousSlugs": [
+        "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+      ]
     },
     {
       "id": "givaudan-7cd1aef18ba1",
@@ -334,7 +348,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:28:38.709Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-e77a5faa9ec5",
@@ -417,7 +432,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:28:38.444Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-3320446babc7",
@@ -500,7 +516,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:28:37.918Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-b8a3f07d9442",
@@ -583,7 +600,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:28:37.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-c28a80656dc1",
@@ -832,7 +850,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:28:35.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-0fe1bc8e75b2",
@@ -998,7 +1017,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:28:34.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-42fcf3959781",
@@ -1250,7 +1270,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:28:32.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-50434ba70ea9",
@@ -1333,7 +1354,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-12T21:28:31.777Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-6ac69795be6d",
@@ -1415,7 +1437,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:28:31.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-8813c58cc0f2",
@@ -2321,7 +2344,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:28:25.805Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "givaudan-f75709082460",

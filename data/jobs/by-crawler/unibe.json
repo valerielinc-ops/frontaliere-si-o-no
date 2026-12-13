@@ -1,6 +1,6 @@
 {
   "crawlerKey": "unibe",
-  "assembledAt": "2026-12-08T21:37:39.232Z",
+  "assembledAt": "2026-12-13T20:34:34.758Z",
   "runId": "48164153697",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:36:42.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-5190bc20586a",
@@ -337,7 +338,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:36:42.282Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-3c5ae0243c35",
@@ -422,7 +424,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:36:42.281Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-8ece5de9c21c",
@@ -430,7 +433,7 @@
       "slugByLocale": {
         "it": "assistente-di-direzione-amministrazione-e-sostituzione-hr-universitat-bern-bern",
         "en": "executive-assistant-administration-hr-deputy-universitat-bern-bern",
-        "de": "direktionsassistent-in-administration-amp-stellvertretung-hr-unibe-bern",
+        "de": "direktionsassistent-in-administration-stellvertretung-hr-universitat-bern-bern",
         "fr": "assistant-e-de-direction-administration-suppleance-rh-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -488,7 +491,7 @@
           "direktionsassistent-in-administration-stellvertretung-hr-universitat-bern-bern"
         ],
         "de": [
-          "direktionsassistent-in-administration-stellvertretung-hr-universitat-bern-bern"
+          "direktionsassistent-in-administration-amp-stellvertretung-hr-unibe-bern"
         ],
         "fr": [
           "direktionsassistent-in-administration-stellvertretung-hr-universitat-bern-bern"
@@ -510,14 +513,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:36:42.280Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-9ee400ee3bbc",
       "slug": "posizione-post-dottorale-in-rilevazione-a-raman-di-micro-e-nanoplastici-mnp-universitat-bern-dubendorf",
       "slugByLocale": {
         "it": "posizione-post-dottorale-in-rilevazione-a-raman-di-micro-e-nanoplastici-mnp-universitat-bern-dubendorf",
-        "en": "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe",
+        "en": "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-universitat-bern-dubendorf",
         "de": "postdoktorandenposition-beim-raman-basierten-nachweis-von-mikro-und-nanoplastik-mnp-universitat-bern-dubendorf",
         "fr": "position-postdoctorale-dans-la-detection-des-micro-et-nanoplastiques-pnm-par-raman-universitat-bern-dubendorf"
       },
@@ -565,15 +569,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe",
-        "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-universitat-bern-dubendorf"
+        "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe"
       ],
       "previousSlugsByLocale": {
         "it": [
           "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe"
         ],
         "en": [
-          "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-universitat-bern-dubendorf"
+          "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe"
         ],
         "de": [
           "postdoctoral-position-in-raman-based-detection-of-micro-and-nanoplastics-mnp-unibe"
@@ -606,7 +609,7 @@
       "slugByLocale": {
         "it": "assistenza-scientifica-universitat-bern-bern",
         "en": "scientific-assistance-universitat-bern-bern",
-        "de": "wissenschaftliche-assistenz-unibe-bern",
+        "de": "wissenschaftliche-assistenz-universitat-bern-bern",
         "fr": "assistance-scientifique-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -674,7 +677,7 @@
         ],
         "de": [
           "wissenschaftliche-assistenz-universitat-bern-bern-0ire3h",
-          "wissenschaftliche-assistenz-universitat-bern-bern"
+          "wissenschaftliche-assistenz-unibe-bern"
         ],
         "fr": [
           "wissenschaftliche-assistenz-universitat-bern-bern",
@@ -782,7 +785,7 @@
       "slug": "comunicazioni-e-responsabile-marketing-universitat-bern-bern",
       "slugByLocale": {
         "it": "comunicazioni-e-responsabile-marketing-universitat-bern-bern",
-        "en": "communications-and-br-marketing-officer-unibe-bern",
+        "en": "communications-and-br-marketing-officer-universitat-bern-bern",
         "de": "kommunikation-und-br-marketing-officer-universitat-bern-bern",
         "fr": "communications-et-br-specialiste-du-marketing-universitat-bern-bern"
       },
@@ -829,15 +832,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "communications-and-br-marketing-officer-unibe-bern",
-        "communications-and-br-marketing-officer-universitat-bern-bern"
+        "communications-and-br-marketing-officer-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "communications-and-br-marketing-officer-unibe-bern"
         ],
         "en": [
-          "communications-and-br-marketing-officer-universitat-bern-bern"
+          "communications-and-br-marketing-officer-unibe-bern"
         ],
         "de": [
           "communications-and-br-marketing-officer-unibe-bern"
@@ -862,7 +864,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:36:42.253Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-c60a4fed7221",
@@ -954,7 +957,7 @@
       "slugByLocale": {
         "it": "wissenschaftliche-assistenz-universitat-bern-bern",
         "en": "wissenschaftliche-assistenz-universitat-bern-bern",
-        "de": "wissenschaftliche-assistenz-unibe-bern",
+        "de": "wissenschaftliche-assistenz-universitat-bern-bern",
         "fr": "wissenschaftliche-assistenz-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1001,11 +1004,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "wissenschaftliche-assistenz-unibe-bern-2"
+        "wissenschaftliche-assistenz-unibe-bern-2",
+        "assistenza-scientifica-universitat-bern-bern",
+        "scientific-assistance-universitat-bern-bern",
+        "assistance-scientifique-universitat-bern-bern",
+        "wissenschaftliche-assistenz-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "wissenschaftliche-assistenz-unibe-bern-2"
+          "wissenschaftliche-assistenz-unibe-bern-2",
+          "assistenza-scientifica-universitat-bern-bern"
+        ],
+        "en": [
+          "scientific-assistance-universitat-bern-bern"
+        ],
+        "fr": [
+          "assistance-scientifique-universitat-bern-bern"
+        ],
+        "de": [
+          "wissenschaftliche-assistenz-unibe-bern"
         ]
       },
       "firstSeenAt": "2026-09-19T23:13:09.252Z",
@@ -1116,7 +1133,7 @@
       "slugByLocale": {
         "it": "amministrazione-e-finanza-dei-dipendenti-universitat-bern-bern",
         "en": "employee-administration-finance-universitat-bern-bern",
-        "de": "mitarbeiterin-administration-amp-finanzen-unibe-bern",
+        "de": "mitarbeiterin-administration-finanzen-universitat-bern-bern",
         "fr": "administration-et-finances-des-employes-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1174,7 +1191,7 @@
           "mitarbeiterin-administration-finanzen-universitat-bern-bern"
         ],
         "de": [
-          "mitarbeiterin-administration-finanzen-universitat-bern-bern"
+          "mitarbeiterin-administration-amp-finanzen-unibe-bern"
         ],
         "fr": [
           "mitarbeiterin-administration-finanzen-universitat-bern-bern"
@@ -1204,7 +1221,7 @@
       "slugByLocale": {
         "it": "project-manager-nel-registro-medico-universitat-bern-bern",
         "en": "project-manager-in-medical-registry-universitat-bern-bern",
-        "de": "projektmanager-in-medizinisches-register-unibe-bern",
+        "de": "projektmanager-in-medizinisches-register-universitat-bern-bern",
         "fr": "gestionnaire-de-projet-dans-le-registre-medical-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1250,8 +1267,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "projektmanager-in-medizinisches-register-unibe-bern",
-        "projektmanager-in-medizinisches-register-universitat-bern-bern"
+        "projektmanager-in-medizinisches-register-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1261,7 +1277,7 @@
           "projektmanager-in-medizinisches-register-unibe-bern"
         ],
         "de": [
-          "projektmanager-in-medizinisches-register-universitat-bern-bern"
+          "projektmanager-in-medizinisches-register-unibe-bern"
         ],
         "fr": [
           "projektmanager-in-medizinisches-register-unibe-bern"
@@ -1283,7 +1299,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:36:42.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-ce9e339305f9",
@@ -1291,7 +1308,7 @@
       "slugByLocale": {
         "it": "wissenschaftliche-hilfsassistenz-universitat-bern-bern",
         "en": "wissenschaftliche-hilfsassistenz-universitat-bern-bern",
-        "de": "wissenschaftliche-hilfsassistenz-unibe-bern",
+        "de": "wissenschaftliche-hilfsassistenz-universitat-bern-bern",
         "fr": "wissenschaftliche-hilfsassistenz-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1341,8 +1358,7 @@
         "wissenschaftliche-hilfsassistenz-unibe-bern",
         "assistenza-scientifica-universitat-bern-bern",
         "scientific-assistance-universitat-bern-bern",
-        "assistance-scientifique-universitat-bern-bern",
-        "wissenschaftliche-hilfsassistenz-universitat-bern-bern"
+        "assistance-scientifique-universitat-bern-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1353,7 +1369,7 @@
           "scientific-assistance-universitat-bern-bern"
         ],
         "de": [
-          "wissenschaftliche-hilfsassistenz-universitat-bern-bern"
+          "wissenschaftliche-hilfsassistenz-unibe-bern"
         ],
         "fr": [
           "assistance-scientifique-universitat-bern-bern"
@@ -1382,7 +1398,7 @@
       "slug": "student-ricerca-assistant-universitat-bern-bern",
       "slugByLocale": {
         "it": "student-ricerca-assistant-universitat-bern-bern",
-        "en": "student-research-assistant-unibe-bern",
+        "en": "student-research-assistant-universitat-bern-bern",
         "de": "student-forschung-assistent-universitat-bern-bern",
         "fr": "student-recherche-assistant-universitat-bern-bern"
       },
@@ -1429,15 +1445,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "student-research-assistant-unibe-bern",
-        "student-research-assistant-universitat-bern-bern"
+        "student-research-assistant-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "student-research-assistant-unibe-bern"
         ],
         "en": [
-          "student-research-assistant-universitat-bern-bern"
+          "student-research-assistant-unibe-bern"
         ],
         "de": [
           "student-research-assistant-unibe-bern"
@@ -1462,7 +1477,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:36:42.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-980109e5d643",
@@ -1556,7 +1572,7 @@
       "slugByLocale": {
         "it": "assistente-di-studio-veterinario-a-universitat-bern-bern",
         "en": "veterinary-practice-assistant-universitat-bern-bern",
-        "de": "tiermedizinische-r-praxisassistent-in-unibe-bern",
+        "de": "tiermedizinische-r-praxisassistent-in-universitat-bern-bern",
         "fr": "assistant-e-en-medecine-veterinaire-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1614,7 +1630,7 @@
           "tiermedizinische-r-praxisassistent-in-universitat-bern-bern"
         ],
         "de": [
-          "tiermedizinische-r-praxisassistent-in-universitat-bern-bern"
+          "tiermedizinische-r-praxisassistent-in-unibe-bern"
         ],
         "fr": [
           "tiermedizinische-r-praxisassistent-in-universitat-bern-bern"
@@ -1636,7 +1652,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:36:42.242Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-43df1496de00",
@@ -1729,7 +1746,7 @@
         "it": "ph-d-in-letteratura-e-media-francesi-universitat-bern-berne",
         "en": "ph-d-in-french-literature-and-media-universitat-bern-berne",
         "de": "ph-d-in-franzosischer-literatur-und-medien-universitat-bern-berne",
-        "fr": "poste-de-doctorant-e-en-litterature-francaise-et-medias-unibe-berne"
+        "fr": "poste-de-doctorant-e-en-litterature-francaise-et-medias-universitat-bern-berne"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -1775,8 +1792,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "poste-de-doctorant-e-en-litterature-francaise-et-medias-unibe-berne",
-        "poste-de-doctorant-e-en-litterature-francaise-et-medias-universitat-bern-berne"
+        "poste-de-doctorant-e-en-litterature-francaise-et-medias-unibe-berne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1789,7 +1805,7 @@
           "poste-de-doctorant-e-en-litterature-francaise-et-medias-unibe-berne"
         ],
         "fr": [
-          "poste-de-doctorant-e-en-litterature-francaise-et-medias-universitat-bern-berne"
+          "poste-de-doctorant-e-en-litterature-francaise-et-medias-unibe-berne"
         ]
       },
       "firstSeenAt": "2026-11-17T21:50:47.422Z",
@@ -1816,7 +1832,7 @@
       "slugByLocale": {
         "it": "doktorandin-o-doktorand-100-universitat-bern",
         "en": "doctoral-candidate-100-universitat-bern-bern",
-        "de": "doktorandin-oder-doktorand-100-unibe-bern",
+        "de": "doktorandin-oder-doktorand-100-universitat-bern-bern",
         "fr": "candidat-au-doctorat-100-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1862,8 +1878,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "doktorandin-oder-doktorand-100-unibe-bern",
-        "doktorandin-oder-doktorand-100-universitat-bern-bern"
+        "doktorandin-oder-doktorand-100-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1873,7 +1888,7 @@
           "doktorandin-oder-doktorand-100-unibe-bern"
         ],
         "de": [
-          "doktorandin-oder-doktorand-100-universitat-bern-bern"
+          "doktorandin-oder-doktorand-100-unibe-bern"
         ],
         "fr": [
           "doktorandin-oder-doktorand-100-unibe-bern"
@@ -1895,7 +1910,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:36:42.239Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-ba8b24e64c52",
@@ -1903,7 +1919,7 @@
       "slugByLocale": {
         "it": "forschungspraktikum-elipse-universitat-bern-bern",
         "en": "forschungspraktikum-elipse-universitat-bern-bern",
-        "de": "forschungspraktikum-elipse-unibe-bern",
+        "de": "forschungspraktikum-elipse-universitat-bern-bern",
         "fr": "forschungspraktikum-elipse-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -1953,8 +1969,7 @@
         "forschungspraktikum-elipse-unibe-bern",
         "interno-di-ricerca-elipse-universitat-bern-bern",
         "research-internship-elipse-universitat-bern-bern",
-        "stage-de-recherche-elipse-universitat-bern-bern",
-        "forschungspraktikum-elipse-universitat-bern-bern"
+        "stage-de-recherche-elipse-universitat-bern-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1965,7 +1980,7 @@
           "research-internship-elipse-universitat-bern-bern"
         ],
         "de": [
-          "forschungspraktikum-elipse-universitat-bern-bern"
+          "forschungspraktikum-elipse-unibe-bern"
         ],
         "fr": [
           "stage-de-recherche-elipse-universitat-bern-bern"
@@ -2406,7 +2421,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:36:42.233Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-32d943fd4ffc",
@@ -2497,7 +2513,7 @@
       "slugByLocale": {
         "it": "dentalassistentin-cfc-universitat-bern-bern",
         "en": "dental-assistant-efz-universitat-bern-bern",
-        "de": "dentalassistentin-efz-unibe-bern",
+        "de": "dentalassistentin-efz-universitat-bern-bern",
         "fr": "assistant-dentaire-efz-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -2556,7 +2572,7 @@
           "dentalassistentin-efz-universitat-bern-bern"
         ],
         "de": [
-          "dentalassistentin-efz-universitat-bern-bern"
+          "dentalassistentin-efz-unibe-bern"
         ],
         "fr": [
           "dentalassistentin-efz-universitat-bern-bern"
@@ -2586,7 +2602,7 @@
       "slugByLocale": {
         "it": "ict-supporter-professional-s2-universitat-bern-bern",
         "en": "ict-supporter-professional-s2-universitat-bern-bern",
-        "de": "ict-supporter-in-professional-s2-unibe-bern",
+        "de": "ict-supporter-in-professional-s2-universitat-bern-bern",
         "fr": "professionnel-de-soutien-tic-s2-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -2633,8 +2649,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ict-supporter-in-professional-s2-unibe-bern",
-        "ict-supporter-in-professional-s2-universitat-bern-bern"
+        "ict-supporter-in-professional-s2-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2644,7 +2659,7 @@
           "ict-supporter-in-professional-s2-unibe-bern"
         ],
         "de": [
-          "ict-supporter-in-professional-s2-universitat-bern-bern"
+          "ict-supporter-in-professional-s2-unibe-bern"
         ],
         "fr": [
           "ict-supporter-in-professional-s2-unibe-bern"
@@ -2846,7 +2861,7 @@
       "slugByLocale": {
         "it": "dottorato-dottorato-studente-universitat-bern-bern",
         "en": "doctoral-student-doctoral-student-universitat-bern-bern",
-        "de": "doktorandin-doktorand-unibe-bern",
+        "de": "doktorandin-doktorand-universitat-bern-bern",
         "fr": "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -2893,8 +2908,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "doktorandin-doktorand-unibe-bern",
-        "doktorandin-doktorand-universitat-bern-bern"
+        "doktorandin-doktorand-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2904,7 +2918,7 @@
           "doktorandin-doktorand-unibe-bern"
         ],
         "de": [
-          "doktorandin-doktorand-universitat-bern-bern"
+          "doktorandin-doktorand-unibe-bern"
         ],
         "fr": [
           "doktorandin-doktorand-unibe-bern"
@@ -3176,7 +3190,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:36:42.224Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-29b428d7cb79",
@@ -3353,7 +3368,7 @@
       "slug": "postdoctoral-ricerca-positions-universitat-bern-bern",
       "slugByLocale": {
         "it": "postdoctoral-ricerca-positions-universitat-bern-bern",
-        "en": "postdoctoral-research-positions-unibe-bern",
+        "en": "postdoctoral-research-positions-universitat-bern-bern",
         "de": "postdoctoral-forschung-positions-universitat-bern-bern",
         "fr": "postdoctoral-recherche-positions-universitat-bern-bern"
       },
@@ -3401,15 +3416,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "postdoctoral-research-positions-unibe-bern",
-        "postdoctoral-research-positions-universitat-bern-bern"
+        "postdoctoral-research-positions-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "postdoctoral-research-positions-unibe-bern"
         ],
         "en": [
-          "postdoctoral-research-positions-universitat-bern-bern"
+          "postdoctoral-research-positions-unibe-bern"
         ],
         "de": [
           "postdoctoral-research-positions-unibe-bern"
@@ -3526,7 +3540,7 @@
       "slugByLocale": {
         "it": "responsabile-della-comunicazione-e-dei-flussi-di-lavoro-universitat-bern-bern",
         "en": "communications-and-workflow-manager-universitat-bern-bern",
-        "de": "verantwortliche-r-kommunikation-und-workflows-unibe-bern",
+        "de": "verantwortliche-r-kommunikation-und-workflows-universitat-bern-bern",
         "fr": "responsable-communication-et-flux-de-travail-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -3586,7 +3600,7 @@
           "verantwortliche-r-kommunikation-und-workflows-universitat-bern-bern"
         ],
         "de": [
-          "verantwortliche-r-kommunikation-und-workflows-universitat-bern-bern"
+          "verantwortliche-r-kommunikation-und-workflows-unibe-bern"
         ],
         "fr": [
           "verantwortliche-r-kommunikation-und-workflows-universitat-bern-bern"
@@ -3691,7 +3705,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:36:42.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-05bfd909db0c",
@@ -4035,7 +4050,7 @@
       "slugByLocale": {
         "it": "assistente-di-studio-veterinario-universitat-bern-bern",
         "en": "veterinary-practice-assistant-universitat-bern-bern",
-        "de": "tiermedizinische-r-praxisassistent-in-unibe-bern",
+        "de": "tiermedizinische-r-praxisassistent-in-universitat-bern-bern",
         "fr": "assistant-e-en-medecine-veterinaire-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -4082,14 +4097,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "tiermedizinische-r-praxisassistent-in-unibe-bern-2",
-        "tiermedizinische-r-praxisassistent-in-universitat-bern-bern"
+        "tiermedizinische-r-praxisassistent-in-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "tiermedizinische-r-praxisassistent-in-unibe-bern-2"
         ],
         "de": [
-          "tiermedizinische-r-praxisassistent-in-universitat-bern-bern"
+          "tiermedizinische-r-praxisassistent-in-unibe-bern"
         ]
       },
       "firstSeenAt": "2026-11-17T09:40:33.747Z",
@@ -4108,7 +4123,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:36:42.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-8b453d2737df",
@@ -4116,7 +4132,7 @@
       "slugByLocale": {
         "it": "specialista-ict-universitat-bern-bern",
         "en": "ict-specialist-universitat-bern-bern",
-        "de": "ict-fachspezialist-in-unibe-bern",
+        "de": "ict-fachspezialist-in-universitat-bern-bern",
         "fr": "specialiste-ict-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -4163,8 +4179,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ict-fachspezialist-in-unibe-bern",
-        "ict-fachspezialist-in-universitat-bern-bern"
+        "ict-fachspezialist-in-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4174,7 +4189,7 @@
           "ict-fachspezialist-in-unibe-bern"
         ],
         "de": [
-          "ict-fachspezialist-in-universitat-bern-bern"
+          "ict-fachspezialist-in-unibe-bern"
         ],
         "fr": [
           "ict-fachspezialist-in-unibe-bern"
@@ -4363,7 +4378,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:36:42.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-aa7497a06f6d",
@@ -4448,7 +4464,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:36:42.207Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-45d5e9161d21",
@@ -4539,7 +4556,7 @@
       "slugByLocale": {
         "it": "responsabile-dei-servizi-v-m-f-d-universitat-bern-bern",
         "en": "service-manager-v-m-f-d-universitat-bern-bern",
-        "de": "service-manager-in-v-w-m-d-unibe-bern",
+        "de": "service-manager-in-v-w-m-d-universitat-bern-bern",
         "fr": "responsable-de-service-v-h-f-d-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -4586,8 +4603,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "service-manager-in-v-w-m-d-unibe-bern",
-        "service-manager-in-v-w-m-d-universitat-bern-bern"
+        "service-manager-in-v-w-m-d-unibe-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4597,7 +4613,7 @@
           "service-manager-in-v-w-m-d-unibe-bern"
         ],
         "de": [
-          "service-manager-in-v-w-m-d-universitat-bern-bern"
+          "service-manager-in-v-w-m-d-unibe-bern"
         ],
         "fr": [
           "service-manager-in-v-w-m-d-unibe-bern"
@@ -4627,7 +4643,7 @@
       "slugByLocale": {
         "it": "specialista-hr-per-cattedre-e-docenze-universitat-bern-bern",
         "en": "hr-specialist-professorships-and-lectureships-universitat-bern-bern",
-        "de": "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
+        "de": "hr-fachspezialist-in-professuren-und-dozenturen-universitat-bern-bern",
         "fr": "specialiste-rh-des-postes-de-professeur-et-de-charge-de-cours-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -4675,8 +4691,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern",
-        "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern",
-        "hr-fachspezialist-in-professuren-und-dozenturen-universitat-bern-bern"
+        "risorse-umane-fachspezialist-in-professuren-e-dozenturen-universitat-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4687,7 +4702,7 @@
           "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
         ],
         "de": [
-          "hr-fachspezialist-in-professuren-und-dozenturen-universitat-bern-bern"
+          "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
         ],
         "fr": [
           "hr-fachspezialist-in-professuren-und-dozenturen-unibe-bern"
@@ -4876,16 +4891,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:36:42.195Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-73efe83dcf4f",
-      "slug": "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern",
+      "slug": "responsabile-delle-applicazioni-uniprint-unicard-service-manager-80-universitat-bern-bern",
       "slugByLocale": {
-        "it": "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern",
+        "it": "responsabile-delle-applicazioni-uniprint-unicard-service-manager-80-universitat-bern-bern",
         "en": "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern",
-        "de": "applikationsverantwortliche-r-uniprint-amp-unicard-service-manager-in-80-unibe-bern",
-        "fr": "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern"
+        "de": "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern",
+        "fr": "responsable-des-applications-uniprint-unicard-responsable-de-service-80-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -4930,11 +4946,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "applikationsverantwortliche-r-uniprint-amp-unicard-service-manager-in-80-unibe-bern"
+        "applikationsverantwortliche-r-uniprint-amp-unicard-service-manager-in-80-unibe-bern",
+        "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "applikationsverantwortliche-r-uniprint-amp-unicard-service-manager-in-80-unibe-bern",
+          "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern"
+        ],
+        "de": [
           "applikationsverantwortliche-r-uniprint-amp-unicard-service-manager-in-80-unibe-bern"
+        ],
+        "fr": [
+          "applikationsverantwortliche-r-uniprint-unicard-service-manager-in-80-universitat-bern-bern"
         ]
       },
       "firstSeenAt": "2026-12-07T21:40:43.774Z",
@@ -4957,11 +4981,11 @@
     },
     {
       "id": "unibe-865105e9582f",
-      "slug": "responsabile-zentrale-dienste-universitat-bern",
+      "slug": "responsabile-dei-servizi-centrali-universitat-bern-bern",
       "slugByLocale": {
-        "it": "responsabile-zentrale-dienste-universitat-bern",
+        "it": "responsabile-dei-servizi-centrali-universitat-bern-bern",
         "en": "head-of-central-services-universitat-bern-bern",
-        "de": "leiter-in-zentrale-dienste-unibe-bern",
+        "de": "leiter-in-zentrale-dienste-universitat-bern-bern",
         "fr": "responsable-des-services-centraux-universitat-bern-bern"
       },
       "company": "Universität Bern",
@@ -5008,16 +5032,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leiter-in-zentrale-dienste-unibe-bern"
+        "leiter-in-zentrale-dienste-unibe-bern",
+        "responsabile-zentrale-dienste-universitat-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-zentrale-dienste-unibe-bern"
+          "leiter-in-zentrale-dienste-unibe-bern",
+          "responsabile-zentrale-dienste-universitat-bern"
         ],
         "en": [
           "leiter-in-zentrale-dienste-unibe-bern"
         ],
         "fr": [
+          "leiter-in-zentrale-dienste-unibe-bern"
+        ],
+        "de": [
           "leiter-in-zentrale-dienste-unibe-bern"
         ]
       },
@@ -5041,9 +5070,9 @@
     },
     {
       "id": "unibe-43dbdc02d083",
-      "slug": "laborant-laborantin-per-elektrochemische-metallabscheidung-e-elementanalytik-universitat-bern",
+      "slug": "tecnico-a-di-laboratorio-per-la-deposizione-elettrochimica-dei-metalli-e-l-analisi-elementare-universitat-bern-bern",
       "slugByLocale": {
-        "it": "laborant-laborantin-per-elektrochemische-metallabscheidung-e-elementanalytik-universitat-bern",
+        "it": "tecnico-a-di-laboratorio-per-la-deposizione-elettrochimica-dei-metalli-e-l-analisi-elementare-universitat-bern-bern",
         "en": "laboratory-assistant-for-electrochemical-metal-deposition-and-elemental-analysis-universitat-bern-bern",
         "de": "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern",
         "fr": "assistant-de-laboratoire-pour-le-depot-electrochimique-de-metaux-et-l-analyse-elementaire-universitat-bern-bern"
@@ -5091,11 +5120,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern"
+        "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern",
+        "laborant-laborantin-per-elektrochemische-metallabscheidung-e-elementanalytik-universitat-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern"
+          "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern",
+          "laborant-laborantin-per-elektrochemische-metallabscheidung-e-elementanalytik-universitat-bern"
         ],
         "en": [
           "laborant-laborantin-fur-elektrochemische-metallabscheidung-und-elementanalytik-unibe-bern"
@@ -5120,16 +5151,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:36:42.190Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unibe-4274576e25d8",
-      "slug": "phd-student-unibe-bern",
+      "slug": "dottorato-di-ricerca-universitat-bern-bern",
       "slugByLocale": {
-        "en": "phd-student-unibe-bern",
-        "it": "phd-student-unibe-bern",
-        "de": "phd-student-unibe-bern",
-        "fr": "phd-student-unibe-bern"
+        "en": "phd-student-universitat-bern-bern",
+        "it": "dottorato-di-ricerca-universitat-bern-bern",
+        "de": "doktorand-universitat-bern-bern",
+        "fr": "etudiant-au-doctorat-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5191,7 +5223,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:36:42.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:13:09.263Z"
+      "firstSeenAt": "2026-09-19T23:13:09.263Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-student-unibe-bern"
+        ],
+        "en": [
+          "phd-student-unibe-bern"
+        ],
+        "de": [
+          "phd-student-unibe-bern"
+        ],
+        "fr": [
+          "phd-student-unibe-bern"
+        ]
+      },
+      "previousSlugs": [
+        "phd-student-unibe-bern"
+      ]
     }
   ]
 }

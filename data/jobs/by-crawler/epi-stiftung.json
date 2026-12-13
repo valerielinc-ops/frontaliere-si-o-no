@@ -1,6 +1,6 @@
 {
   "crawlerKey": "epi-stiftung",
-  "assembledAt": "2026-12-08T21:26:54.475Z",
+  "assembledAt": "2026-12-13T20:00:53.874Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -297,7 +297,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:25:43.381Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-7ef2f9c13a84",
@@ -468,7 +469,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:25:43.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-22e6f31bd353",
@@ -547,7 +549,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:25:43.370Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-3ab3568d869e",
@@ -993,7 +996,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:25:43.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-35a2ecbd314b",
@@ -1241,7 +1245,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:43.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-09T21:17:18.659Z"
+      "firstSeenAt": "2026-10-09T21:17:18.659Z",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-7f30e06ad45a",
@@ -1325,12 +1330,12 @@
     },
     {
       "id": "epi-stiftung-16a5352445e2",
-      "slug": "apprendistato-come-fachmann-frau-betreuung-fabe-cfc-menschen-con-beeintrachtigung-schweizerische-epilepsie-stiftung-epi-zurich",
+      "slug": "posto-di-apprendistato-come-operatore-operatrice-socioassistenziale-fabe-efz-per-persone-con-disabilita-schweizerische",
       "slugByLocale": {
         "de": "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung",
-        "it": "apprendistato-come-fachmann-frau-betreuung-fabe-cfc-menschen-con-beeintrachtigung-schweizerische-epilepsie-stiftung-epi-zurich",
-        "en": "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung",
-        "fr": "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung"
+        "it": "posto-di-apprendistato-come-operatore-operatrice-socioassistenziale-fabe-efz-per-persone-con-disabilita-schweizerische",
+        "en": "apprenticeship-as-a-care-specialist-fabe-efz-for-people-with-disabilities-schweizerische-epilepsie-stiftung-epi-zurich",
+        "fr": "place-d-apprentissage-d-assistant-e-socio-educatif-ve-ase-cfc-personnes-en-situation-de-handicap-schweizerische"
       },
       "company": "Schweizerische Epilepsie-Stiftung (EPI)",
       "companyKey": "epi-stiftung",
@@ -1378,11 +1383,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung",
+          "apprendistato-come-fachmann-frau-betreuung-fabe-cfc-menschen-con-beeintrachtigung-schweizerische-epilepsie-stiftung-epi-zurich"
+        ],
+        "en": [
+          "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung"
+        ],
+        "fr": [
           "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung"
+        "lehrstelle-als-fachmann-frau-betreuung-fabe-efz-menschen-mit-beeintrachtigung-epi-stiftung",
+        "apprendistato-come-fachmann-frau-betreuung-fabe-cfc-menschen-con-beeintrachtigung-schweizerische-epilepsie-stiftung-epi-zurich"
       ],
       "salaryMin": 82000,
       "salaryMax": 114500,
@@ -1404,10 +1417,10 @@
     },
     {
       "id": "epi-stiftung-ee78eb4e7a27",
-      "slug": "apprendistato-come-assistent-in-gesundheit-e-soziales-ags-afp-schweizerische-epilepsie-stiftung-epi-zurich",
+      "slug": "posto-di-apprendistato-come-assistente-in-ambito-sanitario-e-sociale-ags-eba-schweizerische-epilepsie-stiftung-epi",
       "slugByLocale": {
         "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich",
-        "it": "apprendistato-come-assistent-in-gesundheit-e-soziales-ags-afp-schweizerische-epilepsie-stiftung-epi-zurich",
+        "it": "posto-di-apprendistato-come-assistente-in-ambito-sanitario-e-sociale-ags-eba-schweizerische-epilepsie-stiftung-epi",
         "en": "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich",
         "fr": "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich"
       },
@@ -1457,11 +1470,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich"
+          "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich",
+          "apprendistato-come-assistent-in-gesundheit-e-soziales-ags-afp-schweizerische-epilepsie-stiftung-epi-zurich"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich"
+        "lehrstelle-als-assistent-in-gesundheit-und-soziales-ags-eba-epi-stiftung-zurich",
+        "apprendistato-come-assistent-in-gesundheit-e-soziales-ags-afp-schweizerische-epilepsie-stiftung-epi-zurich"
       ],
       "salaryMin": 82000,
       "salaryMax": 114500,
@@ -1479,14 +1494,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:43.327Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-18T09:50:35.445Z"
+      "firstSeenAt": "2026-08-18T09:50:35.445Z",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-5a287f6115c2",
-      "slug": "apprendistato-come-fachmann-frau-gesundheit-fage-cfc-schweizerische-epilepsie-stiftung-epi-zurich",
+      "slug": "posto-di-apprendistato-come-operatore-trice-sociosanitario-a-fage-afc-schweizerische-epilepsie-stiftung-epi-zurich",
       "slugByLocale": {
         "de": "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich",
-        "it": "apprendistato-come-fachmann-frau-gesundheit-fage-cfc-schweizerische-epilepsie-stiftung-epi-zurich",
+        "it": "posto-di-apprendistato-come-operatore-trice-sociosanitario-a-fage-afc-schweizerische-epilepsie-stiftung-epi-zurich",
         "en": "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich",
         "fr": "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich"
       },
@@ -1536,11 +1552,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich"
+          "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich",
+          "apprendistato-come-fachmann-frau-gesundheit-fage-cfc-schweizerische-epilepsie-stiftung-epi-zurich"
         ]
       },
       "previousSlugs": [
-        "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich"
+        "lehrstelle-als-fachmann-frau-gesundheit-fage-efz-epi-stiftung-zurich",
+        "apprendistato-come-fachmann-frau-gesundheit-fage-cfc-schweizerische-epilepsie-stiftung-epi-zurich"
       ],
       "salaryMin": 82000,
       "salaryMax": 114500,
@@ -1724,7 +1742,8 @@
       "validThrough": "2027-02-07T21:15:20.110Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:47.955Z"
+      "crawlerMissAt": "2026-12-08T21:25:47.955Z",
+      "needsRetranslation": true
     },
     {
       "id": "epi-stiftung-663b6586ceae",

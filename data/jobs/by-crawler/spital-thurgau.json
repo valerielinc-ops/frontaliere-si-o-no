@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-thurgau",
-  "assembledAt": "2026-12-08T21:24:51.380Z",
+  "assembledAt": "2026-12-13T20:28:48.687Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -183,7 +183,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:10.919Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-9d8463383dd3",
@@ -538,7 +539,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:06.981Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-473ebd112ba1",
@@ -735,7 +737,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:05.034Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-691f1532b03c",
@@ -913,7 +916,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:24:03.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-e956e2ca6a85",
@@ -1377,7 +1381,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:58.217Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-a64b11589827",
@@ -2068,7 +2073,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:51.616Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-7edc20c676d1",
@@ -2509,7 +2515,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:46.885Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-90d80e340f8c",
@@ -3600,7 +3607,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:36.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-07a5645fdbb5",
@@ -3692,7 +3700,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:35.636Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-e14d6fa1325e",
@@ -3794,7 +3803,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:34.706Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-b6184a6ad14a",
@@ -3890,7 +3900,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:33.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-044cb5d52cf5",
@@ -4357,7 +4368,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:29.069Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-996f580a7882",
@@ -5449,7 +5461,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:17.642Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-0f886743962a",
@@ -5534,7 +5547,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:16.710Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-2e77270a34be",
@@ -5623,7 +5637,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:15.770Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-4512413b56bc",
@@ -5882,7 +5897,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:12.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-84f66951c99b",
@@ -5969,7 +5985,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:12.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-db4e050db281",
@@ -6490,7 +6507,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:06.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-af3a24f74b98",
@@ -6591,7 +6609,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:05.624Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-0fadac3ad4a1",
@@ -6755,7 +6774,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:03.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-915084911655",
@@ -6902,7 +6922,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:23:02.834Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-408602d5a9b7",
@@ -7622,7 +7643,8 @@
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:22:57.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-7881c7b4305e",
@@ -8523,7 +8545,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:22:51.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-1e49170a67e9",
@@ -8611,7 +8634,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:22:50.705Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-830122fe1926",
@@ -9141,7 +9165,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:22:46.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-f4d723c6ec9e",
@@ -9230,7 +9255,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:22:45.812Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-1923a02efd79",
@@ -9792,7 +9818,8 @@
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:41.608Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-52d2a6ae8903",
@@ -9876,7 +9903,8 @@
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:22:40.673Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-82d95fbaf332",
@@ -9961,7 +9989,8 @@
       "streetAddress": "Kantonsspital Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:22:39.771Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-365800cfb5fd",
@@ -10048,7 +10077,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:38.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-58ffb5ebe38a",
@@ -10134,7 +10164,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:22:37.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-3b32ca9b798d",
@@ -10313,7 +10344,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:22:36.038Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-8680f350ff7c",
@@ -10403,7 +10435,8 @@
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:22:35.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-23636ae125ec",
@@ -11664,7 +11697,8 @@
       "streetAddress": "Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:22:22.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-f9149e6e2d23",
@@ -12198,7 +12232,8 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:22:16.852Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-1bf8c4bebff2",
@@ -12375,7 +12410,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:22:15.002Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-a1acf1806b8d",
@@ -12984,16 +13020,17 @@
       "streetAddress": "Kantonsspital Münsterlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:22:09.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-4d70d6cb187f",
-      "slug": "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch",
+      "slug": "farmacista-per-la-preparazione-centralizzata-di-citostatici-spital-thurgau-stgag-kantonsspital-munsterlingen",
       "slugByLocale": {
         "de": "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch",
-        "it": "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch",
-        "en": "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch",
-        "fr": "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch"
+        "it": "farmacista-per-la-preparazione-centralizzata-di-citostatici-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "en": "pharmacist-central-cytostatic-preparation-spital-thurgau-stgag-kantonsspital-munsterlingen",
+        "fr": "pharmacien-ne-en-preparation-centralisee-des-cytostatiques-spital-thurgau-stgag-kantonsspital-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13057,7 +13094,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:22:08.311Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:22:08.311Z"
+      "firstSeenAt": "2026-12-08T21:22:08.311Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch"
+        ],
+        "en": [
+          "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch"
+        ],
+        "fr": [
+          "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "apotheker-in-zentrale-zytostatikaherstellung-stgag-ch"
+      ]
     },
     {
       "id": "spital-thurgau-4c55c2e54a71",
@@ -13682,7 +13733,8 @@
       "validThrough": "2027-01-06T21:29:26.278Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:11.469Z"
+      "crawlerMissAt": "2026-12-08T21:24:11.469Z",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-f97aff157def",
@@ -13771,7 +13823,8 @@
       "validThrough": "2027-01-06T21:28:57.872Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:11.469Z"
+      "crawlerMissAt": "2026-12-08T21:24:11.469Z",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-bc63d70fdd64",

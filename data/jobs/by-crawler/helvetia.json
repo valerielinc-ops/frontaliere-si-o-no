@@ -1,6 +1,6 @@
 {
   "crawlerKey": "helvetia",
-  "assembledAt": "2026-12-08T21:17:39.661Z",
+  "assembledAt": "2026-12-13T20:06:19.455Z",
   "runId": "48160638464",
   "jobs": [
     {
@@ -363,7 +363,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:15:32.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-f72faef68f27",
@@ -711,7 +712,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:15:32.684Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-a79e72ddf986",
@@ -1918,7 +1920,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:15:32.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-d9d4a1229854",
@@ -3166,7 +3169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:15:32.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-3f3f61078562",
@@ -3417,7 +3421,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-13T21:15:32.592Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-6e94479dfa1c",
@@ -3584,7 +3589,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:15:32.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-3baa5a99571f",
@@ -3923,7 +3929,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T21:15:32.578Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-7cdf86e2dcd5",
@@ -5403,7 +5410,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-31T21:15:32.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-0b0969b427fc",
@@ -5991,7 +5999,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:15:32.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-bff50060ba72",
@@ -7947,7 +7956,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:15:32.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-2a3653a7690b",
@@ -8390,7 +8400,7 @@
       "slugByLocale": {
         "it": "technical-accounting-process-governance-lead-qualsiasi-genere-part-time-o-full-time-helvetia-versicherungen-basel",
         "en": "technical-accounting-amp-process-governance-lead-all-gender-teilzeit-oder-vollzeit",
-        "de": "technical-accounting-amp-process-governance-lead-all-gender-teilzeit-oder-vollzeit",
+        "de": "technical-accounting-process-governance-lead-all-gender-teilzeit-oder-vollzeit-helvetia-versicherungen-basel",
         "fr": "comptabilite-technique-et-gouvernance-des-processus-responsable-tous-les-sexes-a-temps-partiel-ou-a-temps-plein-helvetia"
       },
       "company": "Helvetia Versicherungen",
@@ -8439,8 +8449,7 @@
         "technical-accounting-amp-process-governance-lead-all-gender-teilzeit-oder-vollzeit",
         "responsabile-di-contabilita-tecnica-e-governance-dei-processi-tutti-i-generi-a-tempo-parziale-o-a-tempo-pieno-helvetia",
         "responsabile-della-contabilita-tecnica-e-della-governance-dei-processi-tutti-i-generi-a-tempo-parziale-o-a-tempo-pieno",
-        "technical-accounting-process-governance-lead-all-gender-teilzeit-o-vollzeit-helvetia-versicherungen-basel",
-        "technical-accounting-process-governance-lead-all-gender-teilzeit-oder-vollzeit-helvetia-versicherungen-basel"
+        "technical-accounting-process-governance-lead-all-gender-teilzeit-o-vollzeit-helvetia-versicherungen-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8450,7 +8459,7 @@
           "technical-accounting-process-governance-lead-all-gender-teilzeit-o-vollzeit-helvetia-versicherungen-basel"
         ],
         "de": [
-          "technical-accounting-process-governance-lead-all-gender-teilzeit-oder-vollzeit-helvetia-versicherungen-basel"
+          "technical-accounting-amp-process-governance-lead-all-gender-teilzeit-oder-vollzeit"
         ],
         "fr": [
           "technical-accounting-amp-process-governance-lead-all-gender-teilzeit-oder-vollzeit"
@@ -8472,7 +8481,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:15:32.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-4bd7137c73bf",
@@ -8641,7 +8651,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:15:32.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-7e91f80de885",
@@ -8724,7 +8735,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:15:32.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-a031fe17c4a6",
@@ -8988,7 +9000,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:15:32.376Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-f95d55c09fa3",
@@ -9308,7 +9321,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:15:32.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-a62a09e68e69",
@@ -9659,7 +9673,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:15:32.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-d1f759215b6b",
@@ -9836,7 +9851,7 @@
       "slug": "responsabile-investment-accounting-regulatory-affairs-all-genders-part-time-tempo-pieno-helvetia-versicherungen-basel",
       "slugByLocale": {
         "it": "responsabile-investment-accounting-regulatory-affairs-all-genders-part-time-tempo-pieno-helvetia-versicherungen-basel",
-        "en": "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime",
+        "en": "head-of-investment-accounting-regulatory-affairs-all-genders-parttime-fulltime-helvetia-versicherungen-basel-hauptsitz",
         "de": "leiter-investment-accounting-regulatory-affairs-all-genders-teilzeit-vollzeit-helvetia-versicherungen-basel-hauptsitz",
         "fr": "responsable-investment-accounting-regulatory-affairs-all-genders-temps-partiel-temps-plein-helvetia-versicherungen-basel"
       },
@@ -9883,15 +9898,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime",
-        "head-of-investment-accounting-regulatory-affairs-all-genders-parttime-fulltime-helvetia-versicherungen-basel-hauptsitz"
+        "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime"
       ],
       "previousSlugsByLocale": {
         "it": [
           "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime"
         ],
         "en": [
-          "head-of-investment-accounting-regulatory-affairs-all-genders-parttime-fulltime-helvetia-versicherungen-basel-hauptsitz"
+          "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime"
         ],
         "de": [
           "head-of-investment-accounting-amp-regulatory-affairs-all-genders-parttime-fulltime"
@@ -10337,7 +10351,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:15:32.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-9bf98a123d0d",
@@ -10669,7 +10684,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:15:32.285Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-9d8f37a8c2fa",
@@ -10939,7 +10955,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:15:32.276Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-3bfd001340c2",
@@ -11129,7 +11146,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:15:32.245Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-ee195b8c15ad",
@@ -11373,7 +11391,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:15:32.235Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-e77baf3c0214",
@@ -11787,7 +11806,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:15:32.222Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-93efe2978220",
@@ -11869,7 +11889,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:15:32.220Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-136ad60aa83c",
@@ -11952,7 +11973,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T21:15:32.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-a026c8ae9ea9",
@@ -12119,7 +12141,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:15:32.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-60073d1f9364",
@@ -12202,7 +12225,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:15:32.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-bb283efbe22a",
@@ -12311,7 +12335,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:15:32.208Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-9788f0ef8d31",
@@ -12767,7 +12792,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:15:32.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-f50850986b02",
@@ -12850,7 +12876,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:15:32.194Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-d1c12d97ff4b",
@@ -12933,7 +12960,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:15:32.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-79c88d607632",
@@ -13012,7 +13040,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:15:32.189Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-9ce200143235",
@@ -13184,13 +13213,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:15:32.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-3d8cfdcb2d22",
-      "slug": "data-protection-counsel-m-w-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-versicherungen-basel-hauptsitz",
+      "slug": "consulente-per-la-protezione-dei-dati-m-f-d-part-time-full-time-temporaneo-02-27-10-27-helvetia-versicherungen-basel",
       "slugByLocale": {
-        "it": "data-protection-counsel-m-w-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-versicherungen-basel-hauptsitz",
+        "it": "consulente-per-la-protezione-dei-dati-m-f-d-part-time-full-time-temporaneo-02-27-10-27-helvetia-versicherungen-basel",
         "en": "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel",
         "de": "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel",
         "fr": "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel"
@@ -13239,11 +13269,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel"
+        "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel",
+        "data-protection-counsel-m-w-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-versicherungen-basel-hauptsitz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel"
+          "data-protection-counsel-w-m-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-basel",
+          "data-protection-counsel-m-w-d-teilzeit-vollzeit-befristet-02-27-10-27-helvetia-versicherungen-basel-hauptsitz"
         ]
       },
       "firstSeenAt": "2026-12-07T21:15:56.966Z",
@@ -13495,12 +13527,12 @@
     },
     {
       "id": "helvetia-bb56924808ce",
-      "slug": "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel",
+      "slug": "business-partner-controlling-m-f-d-part-time-fulltime-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel",
-        "it": "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel",
-        "en": "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel",
-        "fr": "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        "it": "business-partner-controlling-m-f-d-part-time-fulltime-helvetia-versicherungen-basel",
+        "en": "business-partner-controlling-m-f-d-part-time-full-time-helvetia-versicherungen-basel",
+        "fr": "business-partner-controlling-h-f-d-temps-partiel-temps-plein-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -13562,16 +13594,30 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:15:32.174Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:32.174Z"
+      "firstSeenAt": "2026-12-08T21:15:32.174Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        ],
+        "en": [
+          "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        ],
+        "fr": [
+          "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        ]
+      },
+      "previousSlugs": [
+        "business-partner-controlling-w-m-d-teilzeit-vollzeit-helvetia-basel"
+      ]
     },
     {
       "id": "helvetia-62a90ac7c1e8",
-      "slug": "aushilfe-m-w-d-datenqualitatssupport-befristet-per-ein-jahr-teilzeit-vollzeit-helvetia-versicherungen-basel",
+      "slug": "collaboratore-temporaneo-m-w-d-per-il-supporto-alla-qualita-dei-dati-a-tempo-determinato-per-un-anno-part-time-full-time-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia",
-        "it": "aushilfe-m-w-d-datenqualitatssupport-befristet-per-ein-jahr-teilzeit-vollzeit-helvetia-versicherungen-basel",
-        "en": "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia",
-        "fr": "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia"
+        "it": "collaboratore-temporaneo-m-w-d-per-il-supporto-alla-qualita-dei-dati-a-tempo-determinato-per-un-anno-part-time-full-time-helvetia-versicherungen-basel",
+        "en": "m-f-d-data-quality-support-limited-to-one-year-part-time-full-time-helvetia-versicherungen-basel",
+        "fr": "prise-en-charge-de-la-qualite-des-donnees-h-f-d-limitee-a-un-an-temps-partiel-temps-plein-helvetia-versicherungen-basel"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -13619,11 +13665,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia",
+          "aushilfe-m-w-d-datenqualitatssupport-befristet-per-ein-jahr-teilzeit-vollzeit-helvetia-versicherungen-basel"
+        ],
+        "en": [
+          "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia"
+        ],
+        "fr": [
           "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia"
         ]
       },
       "previousSlugs": [
-        "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia"
+        "aushilfe-w-m-d-datenqualitatssupport-befristet-fur-ein-jahr-teilzeit-vollzeit-helvetia",
+        "aushilfe-m-w-d-datenqualitatssupport-befristet-per-ein-jahr-teilzeit-vollzeit-helvetia-versicherungen-basel"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -13644,10 +13698,10 @@
     },
     {
       "id": "helvetia-da7645160469",
-      "slug": "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster",
+      "slug": "consulente-clienti-m-f-d-regione-di-assicurazione-uster-part-time-full-time-helvetia-versicherungen-uster",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster",
-        "it": "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster",
+        "it": "consulente-clienti-m-f-d-regione-di-assicurazione-uster-part-time-full-time-helvetia-versicherungen-uster",
         "en": "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster",
         "fr": "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster"
       },
@@ -13711,16 +13765,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:15:32.166Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-23T11:50:49.511Z"
+      "firstSeenAt": "2026-06-23T11:50:49.511Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "customer-advisor-m-f-d-insurance-region-uster-part-time-full-time-helvetia-versicherungen-uster"
+        ],
+        "it": [
+          "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster"
+        ]
+      },
+      "previousSlugs": [
+        "customer-advisor-m-f-d-insurance-region-uster-part-time-full-time-helvetia-versicherungen-uster",
+        "kundenberater-w-m-d-versicherung-region-uster-teilzeit-vollzeit-helvetia-uster"
+      ]
     },
     {
       "id": "helvetia-f7cec566f6ac",
-      "slug": "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
+      "slug": "sales-broker-service-specialista-w-m-d-teilzeit-vollzeit-helvetia-versicherungen-dubendorf",
       "slugByLocale": {
         "de": "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "it": "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "en": "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf",
-        "fr": "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        "it": "sales-broker-service-specialista-w-m-d-teilzeit-vollzeit-helvetia-versicherungen-dubendorf",
+        "en": "sales-broker-service-specialist-m-f-d-part-time-full-time-helvetia-versicherungen-dubendorf",
+        "fr": "sales-broker-service-specialiste-w-m-d-teilzeit-vollzeit-helvetia-versicherungen-dubendorf"
       },
       "company": "Helvetia Versicherungen",
       "companyKey": "helvetia",
@@ -13782,7 +13848,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:15:32.154Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:15:32.154Z"
+      "firstSeenAt": "2026-12-08T21:15:32.154Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ],
+        "en": [
+          "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ],
+        "fr": [
+          "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "sales-amp-broker-service-specialist-w-m-d-teilzeit-vollzeit-helvetia-dubendorf"
+      ]
     },
     {
       "id": "helvetia-75f45e142929",
@@ -13942,10 +14023,10 @@
     },
     {
       "id": "helvetia-cc55813eeed7",
-      "slug": "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel",
+      "slug": "business-engineer-vendite-m-f-d-part-time-tempo-pieno-helvetia-versicherungen-basel",
       "slugByLocale": {
         "de": "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel",
-        "it": "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel",
+        "it": "business-engineer-vendite-m-f-d-part-time-tempo-pieno-helvetia-versicherungen-basel",
         "en": "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel",
         "fr": "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel"
       },
@@ -14009,7 +14090,20 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:15:32.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-01T21:13:29.341Z"
+      "firstSeenAt": "2026-10-01T21:13:29.341Z",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "business-engineer-sales-m-f-d-part-time-full-time-helvetia-versicherungen-basel"
+        ],
+        "it": [
+          "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel"
+        ]
+      },
+      "previousSlugs": [
+        "business-engineer-sales-m-f-d-part-time-full-time-helvetia-versicherungen-basel",
+        "business-engineer-vertrieb-w-m-d-teilzeit-vollzeit-helvetia-basel"
+      ]
     },
     {
       "id": "helvetia-f12589546e57",
@@ -14132,9 +14226,9 @@
     },
     {
       "id": "helvetia-903f650a9426",
-      "slug": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo-pieno-helvetia-versicherungen-biasca-92d5067166",
+      "slug": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo",
       "slugByLocale": {
-        "it": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo-pieno-helvetia-versicherungen-biasca-92d5067166",
+        "it": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo",
         "en": "customer-advisor-m-f-d-air-zone-insurance-high-leventine-part-time-full-time-helvetia-versicherungen-biasca",
         "de": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-teilzeit-tempo-pieno-helvetia-versicherungen",
         "fr": "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-temps-partiel-tempo-pieno-helvetia"
@@ -14201,11 +14295,11 @@
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T21:16:15.498Z",
       "previousSlugs": [
-        "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo"
+        "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo-pieno-helvetia-versicherungen-biasca-92d5067166"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo"
+          "consulente-alla-clientela-f-m-d-assicurazione-zona-airolo-alta-leventina-part-time-tempo-pieno-helvetia-versicherungen-biasca-92d5067166"
         ]
       }
     },
@@ -14294,7 +14388,8 @@
       "validThrough": "2027-02-07T21:15:57.229Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:15.498Z"
+      "crawlerMissAt": "2026-12-08T21:16:15.498Z",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-71da2676624f",
@@ -14379,14 +14474,15 @@
       "validThrough": "2027-02-07T21:15:57.228Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:15.498Z"
+      "crawlerMissAt": "2026-12-08T21:16:15.498Z",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-4cb6638cb33e",
       "slug": "responsabile-delle-soluzioni-it-attuariali-e-di-sottoscrizione-per-la-riassicurazione-tutti-i-generi-a-tempo-pieno-o",
       "slugByLocale": {
         "it": "responsabile-delle-soluzioni-it-attuariali-e-di-sottoscrizione-per-la-riassicurazione-tutti-i-generi-a-tempo-pieno-o",
-        "en": "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time",
+        "en": "head-actuarial-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time-helvetia-versicherungen-st-gallen",
         "de": "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time",
         "fr": "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time"
       },
@@ -14433,15 +14529,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time",
-        "head-actuarial-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time-helvetia-versicherungen-st-gallen"
+        "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time"
       ],
       "previousSlugsByLocale": {
         "it": [
           "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time"
         ],
         "en": [
-          "head-actuarial-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time-helvetia-versicherungen-st-gallen"
+          "head-actuarial-amp-underwriting-it-solutions-reinsurance-all-gender-full-time-or-part-time"
         ]
       },
       "firstSeenAt": "2026-11-20T21:23:07.548Z",
@@ -14462,7 +14557,8 @@
       "validThrough": "2027-02-18T21:15:57.184Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:15.498Z"
+      "crawlerMissAt": "2026-12-08T21:16:15.498Z",
+      "needsRetranslation": true
     },
     {
       "id": "helvetia-53d6c3f71824",
@@ -14635,7 +14731,8 @@
       "validThrough": "2027-02-28T21:15:57.122Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:15.498Z"
+      "crawlerMissAt": "2026-12-08T21:16:15.498Z",
+      "needsRetranslation": true
     }
   ]
 }

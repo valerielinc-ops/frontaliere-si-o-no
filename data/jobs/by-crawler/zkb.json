@@ -1,6 +1,6 @@
 {
   "crawlerKey": "zkb",
-  "assembledAt": "2026-12-08T21:21:38.743Z",
+  "assembledAt": "2026-12-13T20:37:38.036Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -1157,7 +1157,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-01-07T21:20:48.115Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-0c797ccfb9ff",
@@ -2025,7 +2026,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-27T21:20:43.767Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-8322a8da765c",
@@ -2448,7 +2450,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-01-07T21:20:41.605Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-4c84fdbda227",
@@ -3272,7 +3275,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:20:37.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-9f0aa2196f66",
@@ -4023,7 +4027,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-03T21:20:33.360Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-1f680fe9cc13",
@@ -4104,7 +4109,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-03T21:20:32.934Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-bb3748fa484f",
@@ -4692,7 +4698,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-07T21:20:29.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zkb-3a8a1b97f6bb",
@@ -4864,12 +4871,12 @@
     },
     {
       "id": "zkb-bb7e4612aab1",
-      "slug": "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich",
+      "slug": "responsabile-investimenti-private-equity-venture-capital-m-f-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich",
-        "it": "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich",
+        "it": "responsabile-investimenti-private-equity-venture-capital-m-f-d-zurcher-kantonalbank-zurich",
         "en": "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich",
-        "fr": "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich"
+        "fr": "gestionnaire-de-placements-private-equity-capital-de-risque-h-f-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -4933,7 +4940,18 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-08T21:20:28.575Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:28.575Z"
+      "firstSeenAt": "2026-12-08T21:20:28.575Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich"
+        ],
+        "fr": [
+          "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "investment-manager-private-equity-venture-capital-m-w-d-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-1a48b6615366",
@@ -5577,12 +5595,12 @@
     },
     {
       "id": "zkb-0839ca040274",
-      "slug": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich",
+      "slug": "consulente-clienti-aziendali-edilizia-immobili-focus-sull-acquisizione-di-nuovi-clienti-in-argovia-zurcher-kantonalbank",
       "slugByLocale": {
         "de": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich",
-        "it": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich",
-        "en": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich",
-        "fr": "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich"
+        "it": "consulente-clienti-aziendali-edilizia-immobili-focus-sull-acquisizione-di-nuovi-clienti-in-argovia-zurcher-kantonalbank",
+        "en": "corporate-client-advisor-construction-real-estate-focus-on-new-customer-acquisition-aargau-zurcher-kantonalbank-zurich",
+        "fr": "charge-e-de-clientele-entreprises-construction-immobilier-priorite-a-l-acquisition-de-nouveaux-clients-argovie-zurcher"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -5645,16 +5663,30 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-08T21:20:24.627Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:24.627Z"
+      "firstSeenAt": "2026-12-08T21:20:24.627Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich"
+        ],
+        "en": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich"
+        ],
+        "fr": [
+          "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "firmenkundenbetreuer-in-bau-immobilien-fokus-neukundenakquise-aargau-zkb-zurich"
+      ]
     },
     {
       "id": "zkb-3c3ffbbae6e5",
-      "slug": "sales-manager-in-firmenkunden-zkb-zurich",
+      "slug": "responsabile-vendite-clienti-aziendali-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "sales-manager-in-firmenkunden-zkb-zurich",
-        "it": "sales-manager-in-firmenkunden-zkb-zurich",
-        "en": "sales-manager-in-firmenkunden-zkb-zurich",
-        "fr": "sales-manager-in-firmenkunden-zkb-zurich"
+        "it": "responsabile-vendite-clienti-aziendali-zurcher-kantonalbank-zurich",
+        "en": "corporate-client-sales-manager-zurcher-kantonalbank-zurich",
+        "fr": "responsable-des-ventes-clientele-entreprises-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -5717,7 +5749,21 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-08T21:20:24.197Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:24.197Z"
+      "firstSeenAt": "2026-12-08T21:20:24.197Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-manager-in-firmenkunden-zkb-zurich"
+        ],
+        "en": [
+          "sales-manager-in-firmenkunden-zkb-zurich"
+        ],
+        "fr": [
+          "sales-manager-in-firmenkunden-zkb-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "sales-manager-in-firmenkunden-zkb-zurich"
+      ]
     }
   ]
 }

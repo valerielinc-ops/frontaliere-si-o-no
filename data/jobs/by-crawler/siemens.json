@@ -1,6 +1,6 @@
 {
   "crawlerKey": "siemens",
-  "assembledAt": "2026-12-08T21:17:47.157Z",
+  "assembledAt": "2026-12-13T20:26:14.585Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -238,7 +238,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:51.276Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-86e008d03aba",
@@ -681,7 +682,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:16:31.501Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-81dcaa9d6eb4",
@@ -752,7 +754,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:16:28.834Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-19cf0adb52c4",
@@ -1099,7 +1102,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:16:12.953Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-b2725fc9bf89",
@@ -1334,7 +1338,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:16:00.643Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-6c05f5f21f66",
@@ -1405,7 +1410,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:15:55.893Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-e74ace015673",
@@ -1767,7 +1773,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:15:44.139Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-a2a2216ac72b",
@@ -2115,7 +2122,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:15:35.180Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-9ecd09f6bfb3",
@@ -3010,7 +3018,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:15:01.428Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-df8546660f1f",
@@ -3520,7 +3529,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:14:41.262Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-510c2dc46a52",
@@ -3690,7 +3700,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:14:34.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-46b6d56f567d",
@@ -3769,7 +3780,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:14:29.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-0f13102c09dc",
@@ -3858,12 +3870,12 @@
     },
     {
       "id": "siemens-e20537bb8c74",
-      "slug": "digital-real-estate-property-manager-80-100-siemens-zug",
+      "slug": "responsabile-digitale-per-immobili-e-proprieta-80-100-siemens-zug",
       "slugByLocale": {
         "de": "digital-real-estate-property-manager-80-100-siemens-zug",
-        "it": "digital-real-estate-property-manager-80-100-siemens-zug",
+        "it": "responsabile-digitale-per-immobili-e-proprieta-80-100-siemens-zug",
         "en": "digital-real-estate-property-manager-80-100-siemens-zug",
-        "fr": "digital-real-estate-property-manager-80-100-siemens-zug"
+        "fr": "gestionnaire-immobilier-et-immobilier-numerique-80-100-siemens-zug"
       },
       "company": "Siemens",
       "companyKey": "siemens",
@@ -3928,7 +3940,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:14:24.439Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:14:24.439Z"
+      "firstSeenAt": "2026-12-08T21:14:24.439Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-real-estate-property-manager-80-100-siemens-zug"
+        ],
+        "fr": [
+          "digital-real-estate-property-manager-80-100-siemens-zug"
+        ]
+      },
+      "previousSlugs": [
+        "digital-real-estate-property-manager-80-100-siemens-zug"
+      ]
     },
     {
       "id": "siemens-a250fc98923d",
@@ -4017,7 +4040,8 @@
       "validThrough": "2027-01-06T21:17:29.861Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:58.128Z"
+      "crawlerMissAt": "2026-12-08T21:16:58.128Z",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-155edabb58cd",
@@ -4205,9 +4229,9 @@
     },
     {
       "id": "siemens-e09630e3d024",
-      "slug": "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen-6aee12ac9d",
+      "slug": "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen",
       "slugByLocale": {
-        "it": "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen-6aee12ac9d",
+        "it": "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen",
         "en": "systems-salesengineer-building-services-80-100-siemens-ostermundigen",
         "de": "systemverkaufsingenieur-in-gebaudetechnik-80-100-siemens-ostermundigen",
         "fr": "engineer-de-vente-de-systeme-dans-la-technologie-du-batiment-80-100-siemens-ostermundigen"
@@ -4258,12 +4282,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "systemverkaufsingenieur-in-gebaudetechnik-80-100-siemens-ostermundigen",
-        "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen"
+        "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen-6aee12ac9d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "systemverkaufsingenieur-in-gebaudetechnik-80-100-siemens-ostermundigen",
-          "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen"
+          "ingegnere-a-commerciale-per-sistemi-di-tecnica-degli-edifici-80-100-siemens-ostermundigen-6aee12ac9d"
         ]
       },
       "firstSeenAt": "2026-09-03T13:31:12.601Z",
@@ -4371,7 +4395,8 @@
       "validThrough": "2027-02-24T21:15:29.503Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:58.128Z"
+      "crawlerMissAt": "2026-12-08T21:16:58.128Z",
+      "needsRetranslation": true
     },
     {
       "id": "siemens-cd50df8abbb2",
@@ -4542,7 +4567,8 @@
       "validThrough": "2027-03-01T21:15:09.816Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:16:58.128Z"
+      "crawlerMissAt": "2026-12-08T21:16:58.128Z",
+      "needsRetranslation": true
     }
   ]
 }
