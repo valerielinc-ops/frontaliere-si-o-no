@@ -50,23 +50,57 @@ eval "$(node /opt/crawler-runner/wave-state.mjs resolve)"
 export WAVE_NUMERIC_ID WAVE_SITE_COMMIT
 log "sito allo SHA ${WAVE_SITE_COMMIT} (id numerico ondata ${WAVE_NUMERIC_ID}, documento creato da questo task: ${WAVE_CREATED_BY_THIS_TASK})"
 
-# 2. Clone sparse del sito allo SHA. Il remote NON porta credenziali: il PAT
-#    entra solo in modo commit, dopo il clone (set-url piu' sotto).
+# 2. Clone sparse del sito allo SHA: solo i file che servono al gruppo.
+#    Il filesystem del task e' in memoria e conta nel limite, il budget e' a byte scaricati:
+#    niente `/*` con esclusioni. La chiusura di import dei crawler del gruppo + i dati letti
+#    (condivisi e per chiave dei membri) si calcola a giri con scripts/ci/crawler-runner-closure.mjs:
+#    clone parziale senza blob, albero dello SHA (solo metadati), poi a ogni giro si scaricano i
+#    file scoperti. Il remote NON porta credenziali: il PAT entra solo in modo commit, dopo.
+mem_mb() { # byte -> MiB, o n/d
+  case "${1:-}" in ''|*[!0-9]*) printf 'n/d' ;; *) printf '%s' $(( $1 / 1048576 )) ;; esac
+}
+cg_read() { cat "/sys/fs/cgroup/$1" 2>/dev/null || echo n/d; }
 SITE_URL="https://github.com/valerielinc-ops/frontaliere-si-o-no.git"
 retry() { local n=0; until "$@"; do n=$((n + 1)); [ "$n" -ge 3 ] && return 1; log "tentativo $n fallito: $*; riprovo tra $((n * 30))s"; sleep $((n * 30)); done; }
+TREE="$RUNNER_TEMP/tree.txt"
+CLONE_T0=$(date +%s)
 cd "$WORK"
 rm -rf site
 retry git clone --filter=blob:none --no-checkout --depth 50 --quiet "$SITE_URL" site
 cd site
 git config advice.detachedHead false
 git sparse-checkout init --no-cone
-git sparse-checkout set --no-cone --stdin < /opt/crawler-runner/sparse-paths.txt
+# Giro 0: solo lo strumento della chiusura, il workflow del gruppo e package.json.
+printf '%s\n' "/scripts/ci/crawler-runner-closure.mjs" "/.github/workflows/crawler-group-$GROUP.yml" "/package.json" \
+  | git sparse-checkout set --no-cone --stdin
 retry git fetch --depth 50 --quiet origin "$WAVE_SITE_COMMIT"
+git ls-tree -r --name-only "$WAVE_SITE_COMMIT" > "$TREE"
 git checkout --detach --quiet "$WAVE_SITE_COMMIT"
 ln -s /opt/site-deps/node_modules node_modules
 git config user.name "frontaliere-automation[bot]"
 git config user.email "frontaliere-automation[bot]@users.noreply.github.com"
-log "checkout ok: $(git rev-parse --short HEAD), $(git ls-files | wc -l | tr -d ' ') file tracciati"
+[ -f scripts/ci/crawler-runner-closure.mjs ] || die "lo SHA $WAVE_SITE_COMMIT non ha scripts/ci/crawler-runner-closure.mjs: usa uno SHA con la PR del runner" 2
+git_mib() { echo $(( $(du -sk .git/objects | cut -f1) / 1024 )); }
+PEAK_PHASE0="$(cg_read memory.peak)"; GIT_MIB_PHASE0=$(git_mib)
+log "checkout giro 0: $(find . -path ./.git -prune -o -path ./node_modules -prune -o -type f -print | wc -l | tr -d ' ') file, albero $(wc -l < "$TREE" | tr -d ' ') path, oggetti git ${GIT_MIB_PHASE0} MiB, picco memoria $(mem_mb "$PEAK_PHASE0") MiB"
+CLOSURE_ROUNDS=0
+while :; do
+  CLOSURE_ROUNDS=$((CLOSURE_ROUNDS + 1))
+  [ "$CLOSURE_ROUNDS" -le 40 ] || die "la chiusura non converge dopo 40 giri" 4
+  node scripts/ci/crawler-runner-closure.mjs --group "$GROUP" --tree "$TREE" --root . > "$RUNNER_TEMP/closure-$GROUP.json"
+  PENDING="$(jq '.pending | length' "$RUNNER_TEMP/closure-$GROUP.json")"
+  [ "$PENDING" = 0 ] && break
+  jq -r '.sparse[]' "$RUNNER_TEMP/closure-$GROUP.json" > "$RUNNER_TEMP/sparse-$GROUP.txt"
+  retry bash -c 'git sparse-checkout set --no-cone --stdin < "$1"' _ "$RUNNER_TEMP/sparse-$GROUP.txt"
+done
+CLONE_SECONDS=$(( $(date +%s) - CLONE_T0 ))
+PEAK_CHECKOUT="$(cg_read memory.peak)"; CUR_CHECKOUT="$(cg_read memory.current)"
+log "MISURE-CHECKOUT gruppo=$GROUP durata_clone_s=${CLONE_SECONDS} giri_chiusura=${CLOSURE_ROUNDS} membri=$(jq -r .members "$RUNNER_TEMP/closure-$GROUP.json") file_codice=$(jq -r .stats.codeFiles "$RUNNER_TEMP/closure-$GROUP.json") file_dati=$(jq -r .stats.dataFiles "$RUNNER_TEMP/closure-$GROUP.json") file_su_disco=$(find . -path ./.git -prune -o -path ./node_modules -prune -o -type f -print | wc -l | tr -d ' ') oggetti_git_mib=$(git_mib) albero_di_lavoro_mib=$(( $(du -sk --exclude=.git --exclude=node_modules . | cut -f1) / 1024 )) picco_memoria_checkout_mib=$(mem_mb "$PEAK_CHECKOUT") memoria_corrente_mib=$(mem_mb "$CUR_CHECKOUT")"
+# Prova che non manca niente: ogni accesso fallito sotto data/, scripts/, ... finisce in una traccia
+# che a fine task si confronta con l'albero dello SHA (runner-gaps.mjs).
+export FS_TRACE_ROOT="$WORK/site" FS_TRACE_DIR="$RUNNER_TEMP/fs-trace"
+mkdir -p "$FS_TRACE_DIR"
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import=/opt/crawler-runner/fs-trace.mjs"
 
 # 3. Credenziali: Remote Config con il token del metadata server (nessuna chiave).
 export REMOTE_CONFIG_PROJECT_ID="$GOOGLE_CLOUD_PROJECT"
@@ -80,6 +114,8 @@ unset JOBS_SOURCE_RELAY_URL JOBS_SOURCE_RELAY_REQUIRED JOBS_SOURCE_RELAY_ID_TOKE
 export CRAWLER_GENERATION_TOKEN="${WAVE_NUMERIC_ID}-1"
 export DATA_PIPELINE_LEASE_OWNER="cloud-run:crawler-wave:${WAVE_ID}:${GROUP}"
 export AI_CACHE_PATH=".cache/jobs-ai-cache.json"
+# Tetto del parallelismo dei membri: la memoria del task e' condivisa da tutti i worker.
+export CRAWLER_RUNNER_MAX_PARALLEL_CAP="${CRAWLER_RUNNER_MAX_PARALLEL_CAP:-4}"
 mkdir -p .cache data/translation-cache
 
 if [ "$MODE" = commit ]; then
@@ -122,6 +158,9 @@ set +e
 RUN_EXIT=$?
 set -e
 RUN_SECONDS=$(( $(date +%s) - RUN_START ))
+GAPS_EXIT=0
+env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root "$WORK/site" --tree "$TREE" --trace "$FS_TRACE_DIR" \
+  --logs "$RUNNER_TEMP/crawler-generation" --out "$RUNNER_TEMP/gaps-$GROUP.json" || GAPS_EXIT=$?
 MAX_RSS_KB="$(awk -F: '/Maximum resident set size/ {gsub(/ /,"",$2); print $2}' "$RUNNER_TEMP/time-$GROUP.txt" 2>/dev/null || echo n/d)"
 CGROUP_PEAK="$(cat /sys/fs/cgroup/memory.peak 2>/dev/null || cat /sys/fs/cgroup/memory/memory.max_usage_in_bytes 2>/dev/null || echo n/d)"
 log "MISURE gruppo=$GROUP durata=${RUN_SECONDS}s uscita=${RUN_EXIT} maxrss_kb(processo piu' grande)=${MAX_RSS_KB} cgroup_peak_bytes=${CGROUP_PEAK}"
@@ -136,10 +175,10 @@ if [ "$MODE" = shadow ]; then
   ( cd "$WORK/site" && git status --porcelain --untracked-files=all -- data | awk '{print $2}' | grep -E '^data/(jobs/by-crawler|jobs/expired/by-crawler|jobs-crawler-summaries)/' > "$OUT/changed-paths.txt" || true )
   ( cd "$WORK/site" && tar -czf "$OUT/data.tgz" -T "$OUT/changed-paths.txt" 2>/dev/null || true )
   tar -czf "$OUT/state.tgz" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null || true
-  cp "$RUNNER_TEMP/wave-plan-$GROUP.json" "$RUNNER_TEMP/time-$GROUP.txt" "$OUT/" 2>/dev/null || true
-  printf '{"group":"%s","waveId":"%s","numericId":"%s","siteCommit":"%s","exit":%s,"durationSeconds":%s,"maxRssKb":"%s","cgroupPeakBytes":"%s"}\n' \
-    "$GROUP" "$WAVE_ID" "$WAVE_NUMERIC_ID" "$WAVE_SITE_COMMIT" "$RUN_EXIT" "$RUN_SECONDS" "$MAX_RSS_KB" "$CGROUP_PEAK" > "$OUT/result.json"
-  for f in data.tgz state.tgz result.json wave-plan-$GROUP.json time-$GROUP.txt due-slugs.txt changed-paths.txt; do
+  cp "$RUNNER_TEMP/wave-plan-$GROUP.json" "$RUNNER_TEMP/time-$GROUP.txt" "$RUNNER_TEMP/gaps-$GROUP.json" "$RUNNER_TEMP/closure-$GROUP.json" "$OUT/" 2>/dev/null || true
+  printf '{"group":"%s","waveId":"%s","numericId":"%s","siteCommit":"%s","exit":%s,"durationSeconds":%s,"maxRssKb":"%s","cgroupPeakBytes":"%s","checkoutPeakBytes":"%s","cloneSeconds":%s,"gapsExit":%s}\n' \
+    "$GROUP" "$WAVE_ID" "$WAVE_NUMERIC_ID" "$WAVE_SITE_COMMIT" "$RUN_EXIT" "$RUN_SECONDS" "$MAX_RSS_KB" "$CGROUP_PEAK" "$PEAK_CHECKOUT" "$CLONE_SECONDS" "$GAPS_EXIT" > "$OUT/result.json"
+  for f in data.tgz state.tgz result.json wave-plan-$GROUP.json time-$GROUP.txt due-slugs.txt changed-paths.txt gaps-$GROUP.json closure-$GROUP.json; do
     [ -f "$OUT/$f" ] && gcs_put "$OUT/$f" "shadow/$WAVE_ID/$GROUP/$f" && log "caricato gs://$BUCKET/shadow/$WAVE_ID/$GROUP/$f"
   done
 else
@@ -147,5 +186,7 @@ else
   tar -czf "$RUNNER_TEMP/state.tgz" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null && gcs_put "$RUNNER_TEMP/state.tgz" "commit-logs/$WAVE_ID/$GROUP/state.tgz" || true
 fi
 
-log "fine task: uscita $RUN_EXIT dopo $(( $(date +%s) - START_EPOCH ))s"
+log "fine task: uscita $RUN_EXIT, lacune $GAPS_EXIT, dopo $(( $(date +%s) - START_EPOCH ))s"
+# Una lacuna dello sparse in shadow e' un fallimento: il crawler ha lavorato con dati diversi da quelli di produzione.
+if [ "$RUN_EXIT" -eq 0 ] && [ "$GAPS_EXIT" -ne 0 ] && [ "$MODE" = shadow ]; then exit 6; fi
 exit "$RUN_EXIT"

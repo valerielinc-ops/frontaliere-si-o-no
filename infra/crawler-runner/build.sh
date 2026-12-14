@@ -20,7 +20,7 @@ if [ "${1:-}" = "--print-tag" ]; then echo "$TAG"; exit 0; fi
 
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/crawler-runner-ctx.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
-cp "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/sparse-paths.txt" "$HERE/.gcloudignore" "$STAGE/"
+cp "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" "$HERE/.gcloudignore" "$STAGE/"
 cp "$ROOT/package.json" "$ROOT/package-lock.json" "$ROOT/.npmrc" "$STAGE/"
 echo "contesto: $(du -sk "$STAGE" | cut -f1) KiB, immagine $IMAGE"
 gcloud builds submit "$STAGE" --project "$PROJECT" --region "$REGION" --tag "$IMAGE" \

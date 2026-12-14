@@ -6,8 +6,8 @@ import {
   GROUP_IDS,
   STEP,
   CLOUD_RUN_CALLER_REPOSITORY,
+  capGroupParallelism,
   cloudContext,
-  crawlerSparsePatterns,
   evaluateExpression,
   filterAggregateBody,
   interpolate,
@@ -131,10 +131,21 @@ describe('piano di gruppo derivato dal workflow generato', () => {
     expect(restrictExpectedCrawlers(env, null)).toBe(env);
   });
 
-  it('la ricetta sparse del clone e\' quella del generatore e quella dell\'immagine', async () => {
-    const patterns = await crawlerSparsePatterns();
-    expect(patterns[0]).toBe('/*');
-    const committed = fs.readFileSync(path.join(REPO, 'infra/crawler-runner/sparse-paths.txt'), 'utf8').trimEnd().split('\n');
-    expect(committed).toEqual(patterns);
+  it('il parallelismo del gruppo non supera il tetto del runner, ma i valori piu\' bassi restano', () => {
+    const base = { CRAWLER_GROUP_MAX_PARALLEL: '8' };
+    expect(capGroupParallelism(base)).toEqual({ capped: true, from: 8, to: 4 });
+    expect(base.CRAWLER_GROUP_MAX_PARALLEL).toBe('4');
+    const low = { CRAWLER_GROUP_MAX_PARALLEL: '3' };
+    expect(capGroupParallelism(low).capped).toBe(false);
+    expect(low.CRAWLER_GROUP_MAX_PARALLEL).toBe('3');
+    const custom = { CRAWLER_GROUP_MAX_PARALLEL: '8', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '2' };
+    capGroupParallelism(custom);
+    expect(custom.CRAWLER_GROUP_MAX_PARALLEL).toBe('2');
+    const bogus = { CRAWLER_GROUP_MAX_PARALLEL: 'x' };
+    expect(capGroupParallelism(bogus).capped).toBe(false);
+    expect(bogus.CRAWLER_GROUP_MAX_PARALLEL).toBe('x');
+    // Il gruppo 24 chiede 8 e i gruppi 15/16 chiedono 3 nei workflow committati.
+    expect(loadGroupPlan('24').jobEnv.CRAWLER_GROUP_MAX_PARALLEL).toBe('8');
+    expect(loadGroupPlan('15').jobEnv.CRAWLER_GROUP_MAX_PARALLEL).toBe('3');
   });
 });

@@ -63,6 +63,23 @@ export function loadCommittedGroupWorkflow(group, { repoRoot = REPO_ROOT } = {})
   return fs.readFileSync(workflowPathFor(group, repoRoot), 'utf8');
 }
 
+export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = 4;
+
+/**
+ * Lowers `CRAWLER_GROUP_MAX_PARALLEL` in `env` to `CRAWLER_RUNNER_MAX_PARALLEL_CAP`
+ * (default 4) when the workflow asks for more; a lower workflow value (groups 15
+ * and 16 use 3) is kept. Mutates `env`; an unset or non-numeric value is untouched
+ * so the group's own "Invalid CRAWLER_GROUP_MAX_PARALLEL" check still speaks.
+ */
+export function capGroupParallelism(env) {
+  const rawCap = Number(env.CRAWLER_RUNNER_MAX_PARALLEL_CAP ?? DEFAULT_RUNNER_MAX_PARALLEL_CAP);
+  const cap = Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP;
+  const current = Number(env.CRAWLER_GROUP_MAX_PARALLEL);
+  if (!Number.isInteger(current) || current <= cap) return { capped: false, from: env.CRAWLER_GROUP_MAX_PARALLEL ?? null, to: env.CRAWLER_GROUP_MAX_PARALLEL ?? null };
+  env.CRAWLER_GROUP_MAX_PARALLEL = String(cap);
+  return { capped: true, from: current, to: cap };
+}
+
 /** The same workflows rendered right now by the generator (no file written). */
 export async function renderGeneratedGroupWorkflows() {
   const { generate } = await import('../generate-crawler-group-workflows.mjs');
@@ -386,6 +403,10 @@ export async function runGroup({
     ...Object.fromEntries(Object.entries(resolved.jobEnv).map(([key, value]) => [key, interpolate(String(value), context)])),
   };
   for (const key of Object.keys(baseEnv)) if (key.startsWith(RELAY_ENV_PREFIX)) delete baseEnv[key];
+  // Memory guard of the Cloud Run runner: the workflow value is a CI choice
+  // (group 24 uses 8 on a 4-core hosted runner), here every worker shares 8 GiB.
+  const parallelCap = capGroupParallelism(baseEnv);
+  if (parallelCap.capped) log(`crawler group ${groupId}: CRAWLER_GROUP_MAX_PARALLEL ${parallelCap.from} -> ${parallelCap.to} (CRAWLER_RUNNER_MAX_PARALLEL_CAP)`);
   let counter = 0;
   const executed = [];
 

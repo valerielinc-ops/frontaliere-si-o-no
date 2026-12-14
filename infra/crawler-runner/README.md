@@ -9,8 +9,21 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
 1. `wave-state.mjs` fissa uno SHA del sito per tutta l'ondata (`crawler_waves/<execution>`
    in Firestore, creato con precondizione `exists:false` dal primo task; `SITE_CODE_COMMIT`
    vince su `origin/main`).
-2. Clone sparse (`sparse-paths.txt`, la ricetta di produzione, generata da
-   `crawler-group-launcher.mjs sparse-paths` e verificata da un test).
+2. Clone sparse **solo dei file che servono al gruppo** (niente `/*` con esclusioni): clone parziale
+   senza blob, albero dello SHA (`git ls-tree`, solo metadati), poi `scripts/ci/crawler-runner-closure.mjs`
+   calcola a giri la chiusura di import del gruppo (radici fisse + `scripts/...` citati nel suo
+   workflow), i dati condivisi letti dai crawler e i file dati dei soli membri (slice attiva,
+   archivio scaduto e shard, summary, spec prospector). Ogni giro scarica i file scoperti
+   (`git sparse-checkout set` con path esatti) finche' `pending` e' vuoto. Il log `MISURE-CHECKOUT`
+   riporta durata del clone, oggetti git (byte scaricati), albero di lavoro e picco di memoria prima
+   dei crawler.
+   **Prova che non manca niente:** `fs-trace.mjs` (`NODE_OPTIONS --import`) registra gli ENOENT e gli
+   `existsSync` falsi sotto `data/`, `scripts/`, `functions/`, `build-plugins/`, `packages/`...;
+   a fine task `runner-gaps.mjs` li confronta con l'albero dello SHA: ogni path che esiste nel
+   repository e manca dal checkout e' una lacuna e in shadow il task esce 6 con l'elenco
+   (`RUNNER_GAP <file|dir> <path>` e `gaps-<NN>.json` nel bucket). Una lacuna si aggiunge a
+   `SHARED_DATA_PATHS` / `FIXED_CODE_ROOTS`, non si ignora. Gli elenchi di cartella parziali
+   (`RUNNER_PARTIAL_LISTING`) sono informativi.
 3. Remote Config con il token del metadata server (`REMOTE_CONFIG_ACCESS_TOKEN`).
 4. `crawler-wave-plan.mjs`: membri dovuti per fascia (top 100 ogni giorno, 101-300 ogni
    2, resto ogni 4; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
@@ -41,5 +54,7 @@ il ledger per token).
   della ricetta di produzione porta circa 3,9 GB di `data/` (di cui `data/jobs` 2,0 GB e
   `data/all-known-job-slugs` 0,83 GB) e con 4Gi il `git checkout` e' stato ucciso (exit 137, esecuzione
   `crawler-wave-xllfs`); con 8Gi il picco cgroup misurato fino alla fine del gruppo 25 e' 6,38 GB
-  (`crawler-wave-m6twg`). Ridurre il checkout (fase 2 della SPEC) e' il passo per tornare a 4Gi.
+  (`crawler-wave-m6twg`). La ricetta ridotta (sopra) e il tetto di parallelismo
+  (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, default 4: il gruppo 24 passa da 8 a 4, i gruppi 15 e 16
+  restano a 3) servono a restare entro 8Gi.
 - Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.

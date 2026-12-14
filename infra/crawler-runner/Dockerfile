@@ -33,7 +33,7 @@ RUN npm ci --no-audit --no-fund
 RUN npx playwright install --with-deps chromium \
  && rm -rf /var/lib/apt/lists/* /root/.npm/_logs
 
-COPY crawler-entry.sh wave-state.mjs sparse-paths.txt /opt/crawler-runner/
+COPY crawler-entry.sh wave-state.mjs fs-trace.mjs runner-gaps.mjs /opt/crawler-runner/
 RUN chmod +x /opt/crawler-runner/crawler-entry.sh
 
 WORKDIR /work

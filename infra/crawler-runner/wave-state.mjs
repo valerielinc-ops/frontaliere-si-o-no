@@ -17,6 +17,7 @@
  * serve solo ai test e alle prove fuori da Cloud Run.
  */
 import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const SITE_GIT_URL = 'https://github.com/valerielinc-ops/frontaliere-si-o-no.git';
@@ -119,7 +120,7 @@ export function shellAssignments(wave) {
   ].join('\n');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   const [command] = process.argv.slice(2);
   if (command !== 'resolve') {
     console.error('usage: wave-state.mjs resolve');
