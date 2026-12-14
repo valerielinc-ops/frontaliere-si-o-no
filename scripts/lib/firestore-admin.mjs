@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { getServiceAccountAccessToken } from './google-service-account-token.mjs';
+import { usesAmbientCloudCredentials } from './global-data-pipeline-lease.mjs';
 
 export const FIRESTORE_READ_METRIC = 'custom.googleapis.com/firestore/reads_by_caller';
 export const FIRESTORE_PROJECT_ID = 'frontaliere-ticino';
@@ -575,7 +576,10 @@ function getActiveCounter(env = process.env) {
 export async function getFirestoreDb(projectId = FIRESTORE_PROJECT_ID, { adminModules = null } = {}) {
   const hasInlineCredentials = Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const credPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
-  if (!hasInlineCredentials && (!credPath || !fs.existsSync(credPath))) {
+  // Cloud Run Job (crawler-wave): credenziali ambientali del service account
+  // del job, nessuna chiave JSON. Vedi scripts/lib/cloud-run-adc.mjs.
+  const ambientCredentials = usesAmbientCloudCredentials(process.env);
+  if (!hasInlineCredentials && !ambientCredentials && (!credPath || !fs.existsSync(credPath))) {
     throw new Error('GOOGLE_APPLICATION_CREDENTIALS required (Firebase service account JSON).');
   }
   if (adminModules ? activeAdminModulesFirestoreDb : activeFirestoreDb) return adminModules ? activeAdminModulesFirestoreDb : activeFirestoreDb;
