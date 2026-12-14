@@ -59,7 +59,11 @@ log "sito allo SHA ${WAVE_SITE_COMMIT} (id numerico ondata ${WAVE_NUMERIC_ID}, d
 mem_mb() { # byte -> MiB, o n/d
   case "${1:-}" in ''|*[!0-9]*) printf 'n/d' ;; *) printf '%s' $(( $1 / 1048576 )) ;; esac
 }
-cg_read() { cat "/sys/fs/cgroup/$1" 2>/dev/null || echo n/d; }
+cg_read() { # memory.peak|memory.current: cgroup v2, altrimenti il corrispondente v1
+  local v1
+  case "$1" in memory.peak) v1=memory/memory.max_usage_in_bytes ;; memory.current) v1=memory/memory.usage_in_bytes ;; *) v1="$1" ;; esac
+  cat "/sys/fs/cgroup/$1" 2>/dev/null || cat "/sys/fs/cgroup/$v1" 2>/dev/null || echo n/d
+}
 SITE_URL="https://github.com/valerielinc-ops/frontaliere-si-o-no.git"
 retry() { local n=0; until "$@"; do n=$((n + 1)); [ "$n" -ge 3 ] && return 1; log "tentativo $n fallito: $*; riprovo tra $((n * 30))s"; sleep $((n * 30)); done; }
 TREE="$RUNNER_TEMP/tree.txt"
@@ -139,7 +143,17 @@ gcs_get "cache/jobs-ai-cache.json" "$AI_CACHE_PATH" 2>/dev/null && log "cache AI
 if [ "$MODE" = commit ]; then
   node scripts/lib/crawler-group-lease.mjs acquire "$GROUP" 21600 || die "gruppo $GROUP gia' protetto da una lease viva (exit $?)" 3
 fi
-release_lease() { [ "$MODE" = commit ] && node scripts/lib/crawler-group-lease.mjs release "$GROUP" || true; }
+# Le lacune dello sparse si leggono anche quando il task muore prima della fine (p.es. un piano che non trova un file).
+GAPS_DONE=""
+gaps_report() {
+  GAPS_DONE=1
+  env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root "$WORK/site" --tree "$TREE" --trace "$FS_TRACE_DIR" \
+    --logs "$RUNNER_TEMP/crawler-generation" --out "$RUNNER_TEMP/gaps-$GROUP.json"
+}
+release_lease() {
+  [ -n "$GAPS_DONE" ] || gaps_report || true
+  [ "$MODE" = commit ] && node scripts/lib/crawler-group-lease.mjs release "$GROUP" || true
+}
 trap release_lease EXIT
 
 # 6. Membri dovuti (fasce) e lancio con lo stesso launcher dei workflow.
@@ -159,8 +173,7 @@ RUN_EXIT=$?
 set -e
 RUN_SECONDS=$(( $(date +%s) - RUN_START ))
 GAPS_EXIT=0
-env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root "$WORK/site" --tree "$TREE" --trace "$FS_TRACE_DIR" \
-  --logs "$RUNNER_TEMP/crawler-generation" --out "$RUNNER_TEMP/gaps-$GROUP.json" || GAPS_EXIT=$?
+gaps_report || GAPS_EXIT=$?
 MAX_RSS_KB="$(awk -F: '/Maximum resident set size/ {gsub(/ /,"",$2); print $2}' "$RUNNER_TEMP/time-$GROUP.txt" 2>/dev/null || echo n/d)"
 CGROUP_PEAK="$(cat /sys/fs/cgroup/memory.peak 2>/dev/null || cat /sys/fs/cgroup/memory/memory.max_usage_in_bytes 2>/dev/null || echo n/d)"
 log "MISURE gruppo=$GROUP durata=${RUN_SECONDS}s uscita=${RUN_EXIT} maxrss_kb(processo piu' grande)=${MAX_RSS_KB} cgroup_peak_bytes=${CGROUP_PEAK}"

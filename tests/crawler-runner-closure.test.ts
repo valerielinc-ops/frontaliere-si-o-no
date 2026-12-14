@@ -127,6 +127,8 @@ describe('chiusura di import del runner: sul repository', () => {
     expect(foreign).toBeTruthy();
     expect(paths.has(`scripts/update-${foreign}-jobs.mjs`)).toBe(false);
     expect(paths.has(`data/jobs/by-crawler/${foreign}.json`)).toBe(false);
+    // il piano a fasce legge tutti e 25 i workflow dei gruppi
+    for (let n = 1; n <= 25; n += 1) expect(paths.has(`.github/workflows/crawler-group-${String(n).padStart(2, '0')}.yml`), String(n)).toBe(true);
     // dati: i membri, mai le cartelle intere delle slice, mai il corpus di slug noti
     expect(paths.has('data/jobs/by-crawler/seco-jobroom.json')).toBe(true);
     expect(result.paths.some((p: string) => p.startsWith('data/all-known-job-slugs/'))).toBe(false);

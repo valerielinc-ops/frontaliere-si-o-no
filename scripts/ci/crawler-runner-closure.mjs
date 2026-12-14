@@ -243,7 +243,10 @@ export function groupClosure({ group, treeList, root = '.' }) {
   for (const dir of SHARED_DATA_DIRS) for (const file of treeList) if (file.startsWith(dir)) dataFiles.add(file);
   for (const file of memberDataPaths(keys, treeSet, treeList)) dataFiles.add(file);
   const codeFromData = [...dataFiles].filter((file) => !file.startsWith('data/'));
-  const paths = [...new Set([...closure.files, ...codeFromData, ...dataFiles])].sort();
+  // Il piano a fasce classifica TUTTI i membri dei 25 gruppi (crawler-wave-plan.mjs, allRosterMembers):
+  // servono i 25 workflow generati (testo, nessun import), ma non gli script degli altri gruppi.
+  const allGroupWorkflows = treeList.filter((file) => /^\.github\/workflows\/crawler-group-\d{2}\.yml$/u.test(file));
+  const paths = [...new Set([...closure.files, ...codeFromData, ...dataFiles, ...allGroupWorkflows])].sort();
   const dataPaths = paths.filter((file) => file.startsWith('data/'));
   return {
     group: id,
