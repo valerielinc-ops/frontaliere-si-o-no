@@ -1,46 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-13T19:12:02.637Z",
+  "lastRunAt": "2026-12-14T21:00:18.119Z",
   "findings": {
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch/en/find-jobs-st-gallen/production-mechanic-all-rounder-fachkraft-ch-gmbh-wil-sg-st-gallen-5b6d3adc/": {
+    "cloudflare-5xx-persistent|https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json": {
       "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch/en/find-jobs-st-gallen/production-mechanic-all-rounder-fachkraft-ch-gmbh-wil-sg-st-gallen-5b6d3adc/",
+      "url": "https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-13T19:12:02.637Z",
-      "lastSeenAt": "2026-12-13T19:12:02.637Z",
-      "detail": "edge=503 count=2 live=503 surface=worker-shard"
+      "firstSeenAt": "2026-12-14T21:00:18.119Z",
+      "lastSeenAt": "2026-12-14T21:00:18.119Z",
+      "detail": "edge=502 count=8 live=502 surface=other"
     },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch/en/find-jobs-zurich/falegname-per-la-produzione-e-la-lavorazione-cnc-fachkraft-ch-gmbh-wil-sg-st-gallen/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch/en/find-jobs-zurich/falegname-per-la-produzione-e-la-lavorazione-cnc-fachkraft-ch-gmbh-wil-sg-st-gallen/",
+    "cloudflare-5xx-unverified|source:cloudflare-5xx-unverified": {
+      "code": "cloudflare-5xx-unverified",
+      "url": "source:cloudflare-5xx-unverified",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-13T19:12:02.637Z",
-      "lastSeenAt": "2026-12-13T19:12:02.637Z",
-      "detail": "edge=503 count=1 live=503 surface=worker-shard"
-    },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch/en/find-jobs-ticino/galenica-coop-vitality-assistente-di-farmacia-afc-haag/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch/en/find-jobs-ticino/galenica-coop-vitality-assistente-di-farmacia-afc-haag/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-13T19:12:02.637Z",
-      "lastSeenAt": "2026-12-13T19:12:02.637Z",
-      "detail": "edge=503 count=1 live=503 surface=worker-shard"
-    },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch/de/jobs-im-aargau/surgelateur-d-installation-congelateur-coop-genossenschaft-schafisheim-cc1280/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch/de/jobs-im-aargau/surgelateur-d-installation-congelateur-coop-genossenschaft-schafisheim-cc1280/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-13T19:12:02.637Z",
-      "lastSeenAt": "2026-12-13T19:12:02.637Z",
-      "detail": "edge=503 count=1 live=503 surface=worker-shard"
-    },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch/en/find-jobs-zurich/meccanico-a-di-macchine-agricole-con-competenze-nella-saldatura-tig-e-mag-sta-personal-ag-wil-sg/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch/en/find-jobs-zurich/meccanico-a-di-macchine-agricole-con-competenze-nella-saldatura-tig-e-mag-sta-personal-ag-wil-sg/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-13T19:12:02.637Z",
-      "lastSeenAt": "2026-12-13T19:12:02.637Z",
-      "detail": "edge=503 count=1 live=503 surface=worker-shard"
+      "firstSeenAt": "2026-12-14T21:00:18.119Z",
+      "lastSeenAt": "2026-12-14T21:00:18.119Z",
+      "detail": "count=126 sampled-out-or-unprobed; no live recovery asserted"
     }
   },
   "cleanRuns": 0,
