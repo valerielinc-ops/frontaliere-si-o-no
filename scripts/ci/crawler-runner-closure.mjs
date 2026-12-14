@@ -101,6 +101,65 @@ const CODE_EXT = /\.(?:mjs|cjs|js|mts|cts|ts|tsx)$/u;
 const SCAN_EXT = /\.(?:mjs|cjs|js|mts|cts|ts|tsx|sh)$/u;
 const RESOLVE_SUFFIXES = ['', '.mjs', '.js', '.json', '.cjs', '.ts', '.tsx', '.mts', '/index.mjs', '/index.js', '/index.ts'];
 const IMPORT_RE = /(?:import\s+(?:[^'"()]*?\s+from\s+)?|export\s+(?:\*(?:\s+as\s+\w+)?|\{[^}]*\})\s+from\s+|import\(\s*|require\(\s*|createRequire[^)]*\)\(\s*)['"]([^'"]+)['"]/gu;
+/**
+ * Script di shell: i fratelli si chiamano per nome relativo alla cartella dello script
+ * (`$(dirname "$0")/x.mjs`, `${BASH_SOURCE%/*}/x.sh`, `../ci/y.mjs`), e `fs-trace` non vede la shell:
+ * un file mancante finisce in `exit 127` a meta' consegna (C1, 2026-12-14: clear-checkout-git-credentials.sh).
+ * Si leggono i nomi di file delle righe non commentate e si risolvono rispetto alla cartella dello script.
+ */
+/** Tutti gli script di shell di scripts/: sono piccoli (74 file, circa 1,1 MB) e la shell non ha una traccia degli accessi. */
+export const SHELL_DELIVERY_RE = /^scripts\/.*\.sh$/u;
+const SHELL_SIBLING_RE = /(?<![\w.$-])((?:\.\.\/)*(?:[\w-]+\/)*[\w][\w.-]*\.(?:sh|mjs|cjs|js))(?![\w-])/gu;
+
+export function shellSiblingRefs(rel, text, treeSet) {
+  const found = new Set();
+  const code = text.split('\n').filter((line) => !/^\s*#/u.test(line)).join('\n');
+  SHELL_SIBLING_RE.lastIndex = 0;
+  let match;
+  while ((match = SHELL_SIBLING_RE.exec(code))) {
+    const token = match[1];
+    for (const candidate of [normalizeRel(`${path.posix.dirname(rel)}/${token}`), normalizeRel(token)]) {
+      if (candidate !== rel && treeSet.has(candidate) && !candidate.startsWith('data/')) found.add(candidate);
+    }
+  }
+  return [...found];
+}
+
+/** Tutti i riferimenti di uno script di shell: fratelli per nome e path letterali `scripts/...`, non dati. */
+export function shellRefs(rel, text, treeSet) {
+  const found = new Set(shellSiblingRefs(rel, text, treeSet));
+  const code = text.split('\n').filter((line) => !/^\s*#/u.test(line)).join('\n');
+  const literal = new RegExp(SCRIPT_LITERAL_RE.source, 'gu');
+  let match;
+  while ((match = literal.exec(code))) {
+    const target = resolveInTree(rel, match[1].startsWith('.') ? match[1] : match[1], treeSet);
+    if (target && !target.startsWith('data/') && target !== rel) found.add(target);
+  }
+  return [...found];
+}
+
+/**
+ * Prova sul disco del checkout (stesso controllo che la chiusura fa sull'albero): ogni `.sh` tracciato
+ * sotto scripts/ deve esserci e ogni file che uno script di shell presente chiama deve esserci. Un file
+ * mancante e' una lacuna, come per gli accessi di Node. Restituisce [{ from, path }].
+ */
+export function shellMissingRefs({ root, treeList, scanFiles = null }) {
+  const treeSet = new Set(treeList);
+  const missing = [];
+  const onDisk = (rel) => { try { fs.lstatSync(path.join(root, rel)); return true; } catch { return false; } };
+  for (const rel of treeList) {
+    if (!SHELL_DELIVERY_RE.test(rel)) continue;
+    if (!onDisk(rel)) { missing.push({ from: '(tutti i .sh di scripts/)', path: rel }); continue; }
+  }
+  // I riferimenti si seguono dagli script raggiungibili dalla chiusura (la consegna), non da ogni .sh.
+  for (const rel of (scanFiles ?? treeList).filter((file) => file.endsWith('.sh'))) {
+    let text;
+    try { text = fs.readFileSync(path.join(root, rel), 'utf8'); } catch { continue; }
+    for (const ref of shellRefs(rel, text, treeSet)) if (!onDisk(ref)) missing.push({ from: rel, path: ref });
+  }
+  return missing;
+}
+
 const SCRIPT_LITERAL_RE = /(?:^|[^\w./-])((?:\.\.?\/)*(?:scripts|functions\/src|build-plugins|packages\/articles\/engine|services|components|constants|\.github\/actions)\/[\w@./-]+\.(?:mjs|cjs|js|mts|cts|tsx?|sh|json|yml))(?![\w/-])/gu;
 const DATA_LITERAL_RE = /['"`]((?:\.\.?\/)*data\/[\w@./${}-]+\.(?:json|jsonl|txt|csv))['"`]/gu;
 
@@ -201,6 +260,7 @@ export function computeClosure({ roots, treeSet, readFile }) {
         add(resolveInTree(rel, specifier, treeSet));
       }
     }
+    if (rel.endsWith('.sh')) for (const sibling of shellRefs(rel, text, treeSet)) add(sibling);
     SCRIPT_LITERAL_RE.lastIndex = 0;
     let match;
     while ((match = SCRIPT_LITERAL_RE.exec(text))) {
@@ -253,13 +313,17 @@ export function groupClosure({ group, treeList, root = '.' }) {
   // Il piano a fasce classifica TUTTI i membri dei 25 gruppi (crawler-wave-plan.mjs, allRosterMembers):
   // servono i 25 workflow generati (testo, nessun import), ma non gli script degli altri gruppi.
   const allGroupWorkflows = treeList.filter((file) => /^\.github\/workflows\/crawler-group-\d{2}\.yml$/u.test(file));
-  const paths = [...new Set([...closure.files, ...codeFromData, ...dataFiles, ...allGroupWorkflows])].sort();
+  // Tutti i .sh di scripts/ (74 file, circa 1,1 MB): la shell non ha una traccia degli accessi e un
+  // `source`, un `.` o un `$(dirname)` mancato farebbe fallire la consegna a meta' (C1, exit 127).
+  const allShell = treeList.filter((file) => SHELL_DELIVERY_RE.test(file));
+  const paths = [...new Set([...closure.files, ...codeFromData, ...dataFiles, ...allGroupWorkflows, ...allShell])].sort();
   const dataPaths = paths.filter((file) => file.startsWith('data/'));
   return {
     group: id,
     members: keys.length,
     memberKeys: keys,
     paths,
+    reachable: closure.files,
     sparse: paths.map(escapeSparsePath),
     pending: closure.pending,
     dataRefs: closure.dataRefs.filter((ref) => !dataFiles.has(ref)),

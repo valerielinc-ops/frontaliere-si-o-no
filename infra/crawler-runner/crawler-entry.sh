@@ -148,7 +148,7 @@ GAPS_DONE=""
 gaps_report() {
   GAPS_DONE=1
   env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root "$WORK/site" --tree "$TREE" --trace "$FS_TRACE_DIR" \
-    --logs "$RUNNER_TEMP/crawler-generation" --out "$RUNNER_TEMP/gaps-$GROUP.json"
+    --logs "$RUNNER_TEMP/crawler-generation" --closure "$RUNNER_TEMP/closure-$GROUP.json" --out "$RUNNER_TEMP/gaps-$GROUP.json"
 }
 release_lease() {
   [ -n "$GAPS_DONE" ] || gaps_report || true
@@ -171,7 +171,7 @@ set +e
   node scripts/ci/crawler-group-launcher.mjs run "$GROUP" \
     --mode "$MODE" --wave-id "$WAVE_NUMERIC_ID" --generation-token "$CRAWLER_GENERATION_TOKEN" \
     --state-dir "$RUNNER_TEMP" --due "$DUE" \
-    --gap-check "env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root '$WORK/site' --tree '$TREE' --trace '$FS_TRACE_DIR' --logs '$RUNNER_TEMP/crawler-generation' --out '$RUNNER_TEMP/gaps-$GROUP.json'" \
+    --gap-check "env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root '$WORK/site' --tree '$TREE' --trace '$FS_TRACE_DIR' --logs '$RUNNER_TEMP/crawler-generation' --closure '$RUNNER_TEMP/closure-$GROUP.json' --out '$RUNNER_TEMP/gaps-$GROUP.json'" \
     --before-commit 'node scripts/ci/crawler-wave-diff.mjs'
 RUN_EXIT=$?
 set -e
