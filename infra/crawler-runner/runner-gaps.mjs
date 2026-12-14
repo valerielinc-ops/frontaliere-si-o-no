@@ -82,17 +82,33 @@ function readLogs(dir) {
 
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   const flags = parseArgs(process.argv.slice(2));
-  if (!flags.root || !flags.tree || !flags.trace) { console.error('usage: runner-gaps.mjs --root <checkout> --tree <ls-tree.txt> --trace <dir> [--logs <dir>] [--out file]'); process.exit(2); }
+  if (!flags.root || !flags.tree || !flags.trace) { console.error('usage: runner-gaps.mjs --root <checkout> --tree <ls-tree.txt> --trace <dir> [--logs <dir>] [--closure <closure.json>] [--out file]'); process.exit(2); }
   const result = analyze({
     root: path.resolve(flags.root),
     treeLines: fs.readFileSync(flags.tree, 'utf8').split('\n').filter(Boolean),
     traceLines: readTrace(flags.trace),
     logText: readLogs(flags.logs),
   });
+  // Prova statica del percorso di consegna (git-commit-data.sh non ha una modalita' a secco): la shell
+  // non passa da fs-trace, quindi ogni .sh di scripts/ e ogni file chiamato da uno script raggiungibile
+  // dalla chiusura deve esserci sul disco prima di qualsiasi commit.
+  try {
+    const closureTool = path.join(path.resolve(flags.root), 'scripts/ci/crawler-runner-closure.mjs');
+    if (fs.existsSync(closureTool)) {
+      const { shellMissingRefs } = await import(pathToFileURL(closureTool).href);
+      const treeList = fs.readFileSync(flags.tree, 'utf8').split('\n').filter(Boolean);
+      const closure = flags.closure && fs.existsSync(flags.closure) ? JSON.parse(fs.readFileSync(flags.closure, 'utf8')) : null;
+      for (const miss of shellMissingRefs({ root: path.resolve(flags.root), treeList, scanFiles: closure?.reachable ?? null })) {
+        result.gaps.push({ kind: 'shell', path: miss.path, from: miss.from });
+      }
+    }
+  } catch (error) {
+    result.moduleErrors.push(`controllo shell non eseguibile: ${error?.message ?? error}`);
+  }
   const json = JSON.stringify(result);
   if (flags.out) fs.writeFileSync(flags.out, `${json}\n`);
   console.log(`RUNNER_GAPS ${JSON.stringify({ gaps: result.gaps.length, partialListings: result.partialListings.length, moduleErrors: result.moduleErrors.length, counts: result.counts })}`);
-  for (const gap of result.gaps) console.log(`RUNNER_GAP ${gap.kind} ${gap.path}`);
+  for (const gap of result.gaps) console.log(`RUNNER_GAP ${gap.kind} ${gap.path}${gap.from ? ` (chiamato da ${gap.from})` : ''}`);
   for (const item of result.partialListings.slice(0, 30)) console.log(`RUNNER_PARTIAL_LISTING ${item.dir} repo=${item.inRepo} mancanti=${item.missing} es=${item.sample.join(',')}`);
   for (const error of result.moduleErrors) console.log(`RUNNER_MODULE_ERROR ${error}`);
   process.exit(result.gaps.length > 0 || result.moduleErrors.length > 0 ? 6 : 0);
