@@ -760,6 +760,49 @@ exec ${JSON.stringify(process.execPath)} "$@"
     }
   });
 
+  it('still filters a NEW claim in a group batch: the unchanged-slice shortcut never skips a changed slice', () => {
+    const { originDir, repoDir } = initClonePair();
+    const runnerTemp = mkdtempSync(join(tmpdir(), 'gcd-grouped-runner-'));
+    const otherDir = mkdtempSync(join(tmpdir(), 'gcd-grouped-other-'));
+    try {
+      mkdirSync(join(repoDir, 'data/jobs/by-crawler'), { recursive: true });
+      const slice = (crawlerKey: string, jobs: unknown[]) => JSON.stringify({ crawlerKey, jobs }, null, 2) + '\n';
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/a.json'), slice('a', []));
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/b.json'), slice('b', []));
+      execFileSync('git', ['add', '.'], { cwd: repoDir });
+      execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoDir });
+      execFileSync('git', ['push', '-q', 'origin', 'HEAD:main'], { cwd: repoDir });
+
+      // Another writer publishes b with the URL first; ours then claims the same URL in a.
+      const url = 'https://jobs.example.test/offene-stellen/group-batch-new-claim';
+      const other = join(otherDir, 'clone');
+      execFileSync('git', ['clone', '-q', originDir, other]);
+      execFileSync('git', ['config', 'user.email', 'other@example.com'], { cwd: other });
+      execFileSync('git', ['config', 'user.name', 'Other'], { cwd: other });
+      writeFileSync(join(other, 'data/jobs/by-crawler/b.json'), slice('b', [{ url }]));
+      execFileSync('git', ['commit', '-q', '-am', 'b publishes first'], { cwd: other });
+      execFileSync('git', ['push', '-q', 'origin', 'HEAD:main'], { cwd: other });
+
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/a.json'), slice('a', [{ url }]));
+      expect(deferGroupCommit(repoDir, runnerTemp, 'a').status).toBe(0);
+      const batch = commitGroup(repoDir, runnerTemp);
+      const log = `${batch.stdout}${batch.stderr}`;
+      expect(batch.status, log).toBe(0);
+      expect(log).toContain('ownership-view prepared');
+      expect(log).toContain('ownership guard filtered claims from data/jobs/by-crawler/a.json');
+      execFileSync('git', ['fetch', '-q', 'origin', 'main'], { cwd: repoDir });
+      const publishedA = JSON.parse(execFileSync('git', ['show', 'origin/main:data/jobs/by-crawler/a.json'], { cwd: repoDir, encoding: 'utf8' }));
+      const publishedB = JSON.parse(execFileSync('git', ['show', 'origin/main:data/jobs/by-crawler/b.json'], { cwd: repoDir, encoding: 'utf8' }));
+      expect(publishedA.jobs).toEqual([]);
+      expect(publishedB.jobs).toEqual([{ url }]);
+    } finally {
+      rmSync(originDir, { recursive: true, force: true });
+      rmSync(repoDir, { recursive: true, force: true });
+      rmSync(runnerTemp, { recursive: true, force: true });
+      rmSync(otherDir, { recursive: true, force: true });
+    }
+  });
+
   it('still builds the remote ownership view when the primary slice changes', () => {
     const { originDir, repoDir } = initClonePair();
     const runnerTemp = mkdtempSync(join(tmpdir(), 'gcd-grouped-runner-'));
