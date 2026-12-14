@@ -1,11 +1,15 @@
 # Immagine dei crawler su Cloud Run Jobs (europe-west6): dipendenze e browser,
 # NON il codice. Il codice dei crawler si clona a runtime allo SHA dell'ondata
-# (crawler-entry.sh), cosi' l'immagine si ricostruisce solo se cambia
-# package-lock.json (tag = primi 12 caratteri dello sha256 del lock).
+# (crawler-entry.sh), cosi' l'immagine si ricostruisce solo se cambiano le
+# dipendenze o i file qui sotto. Tag = primi 12 caratteri dello sha256 di
+# package.json, package-lock.json, .npmrc e dei file di infra/crawler-runner
+# copiati nell'immagine (Dockerfile compreso, quindi anche il digest della base).
 #
 # Contesto di build: infra/crawler-runner/build.sh prepara una cartella con
 # questi file + package.json, package-lock.json e .npmrc del sito.
-FROM node:22-bookworm-slim
+# Base fissata per digest (indice multi-architettura di node:22-bookworm-slim del 2026-12-14):
+# un aggiornamento della base e' una modifica di questo file, quindi cambia il tag.
+FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
 
 ENV DEBIAN_FRONTEND=noninteractive \
     NODE_OPTIONS="--disable-warning=DEP0040 --disable-warning=DEP0169" \

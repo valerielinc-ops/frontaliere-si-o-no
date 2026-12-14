@@ -21,7 +21,10 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
    `existsSync` falsi sotto `data/`, `scripts/`, `functions/`, `build-plugins/`, `packages/`...;
    a fine task `runner-gaps.mjs` li confronta con l'albero dello SHA: ogni path che esiste nel
    repository e manca dal checkout e' una lacuna e in shadow il task esce 6 con l'elenco
-   (`RUNNER_GAP <file|dir> <path>` e `gaps-<NN>.json` nel bucket). Una lacuna si aggiunge a
+   (`RUNNER_GAP <file|dir> <path>` e `gaps-<NN>.json` nel bucket). In modo commit lo stesso controllo
+   gira PRIMA della consegna (`crawler-group-launcher.mjs run --gap-check`, dopo i crawler e prima del
+   filtro dei timestamp e di `git-commit-data.sh --group-batch`): con una lacuna niente commit, niente
+   finalizzatore, niente ledger, exit 6. Una lacuna si aggiunge a
    `SHARED_DATA_PATHS` / `FIXED_CODE_ROOTS`, non si ignora. Gli elenchi di cartella parziali
    (`RUNNER_PARTIAL_LISTING`) sono informativi.
 3. Remote Config con il token del metadata server (`REMOTE_CONFIG_ACCESS_TOKEN`).
@@ -39,8 +42,9 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
   (TTL 6 h), un commit di gruppo con le guardie di sempre.
 
 ## Chiamante e token
-`cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = secondi epoch della creazione
-dell'ondata; token `<callerRunId>-1`, uguale per i 25 gruppi (il delivery gate raggruppa
+`cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = millisecondi epoch della creazione
+dell'ondata seguiti da tre cifre di un hash dell'id dell'esecuzione (unico anche per due ondate nello stesso
+secondo); token `<callerRunId>-1`, uguale per i 25 gruppi (il delivery gate raggruppa
 il ledger per token).
 
 ## Costruire l'immagine
@@ -48,7 +52,7 @@ il ledger per token).
 
 ## Risorse e job (misurato)
 - Progetto `frontaliere-ticino`, regione `europe-west6`; job `crawler-wave`, service account
-  `crawler-runner` (senza chiavi JSON), immagine `crawler/crawler-runner:<12 hex di sha256(package-lock.json)>`.
+  `crawler-runner` (senza chiavi JSON), immagine `crawler/crawler-runner:<12 hex di sha256 dei file che entrano nell'immagine>`: dipendenze, `Dockerfile` (base `node:22-bookworm-slim` fissata per digest) e i file copiati. Un tag non viene mai riscritto con un contenuto diverso; il job usa comunque il digest.
 - `--tasks 25 --parallelism 8 --cpu 2 --max-retries 0 --task-timeout 21000s`.
 - **Memoria: 8Gi, non 4Gi.** Il filesystem di un task Cloud Run Job e' in memoria: il clone sparse
   della ricetta di produzione porta circa 3,9 GB di `data/` (di cui `data/jobs` 2,0 GB e

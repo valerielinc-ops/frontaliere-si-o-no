@@ -80,7 +80,14 @@ export const SHARED_DATA_PATHS = Object.freeze([
  * `data/orphan-*`, `data/job-canton-pins.json`, `data/jobs-stats-history.json`, `data/gsc-*`:
  * li legge solo `assemble-jobs-dataset.mjs`, che con CRAWLER_SLICE_ONLY=1 esce prima.
  */
-export const SHARED_DATA_DIRS = Object.freeze(['data/url-first-seen/']);
+/**
+ * `data/jobs-crawler-adapters/` (circa 1,7 MB): `loadCompanyAdapters()` di shared-jobs-crawler.mjs
+ * legge TUTTI gli adapter del registro, non solo quelli dei membri del gruppo, e un file mancante
+ * viene saltato in silenzio (`readJson(abs, null)`): con il solo registro il gruppo 24 vedeva 166
+ * adapter in meno e il crawler condiviso lavorava con una configurazione diversa. Provato dal
+ * controllo delle lacune di S2 (crawler-wave-r522h).
+ */
+export const SHARED_DATA_DIRS = Object.freeze(['data/url-first-seen/', 'data/jobs-crawler-adapters/']);
 
 /**
  * Bersagli di symlink che il checkout dei crawler non porta (parita' con la ricetta di produzione,

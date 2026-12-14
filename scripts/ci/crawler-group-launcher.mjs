@@ -63,17 +63,19 @@ export function loadCommittedGroupWorkflow(group, { repoRoot = REPO_ROOT } = {})
   return fs.readFileSync(workflowPathFor(group, repoRoot), 'utf8');
 }
 
-export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = 4;
+/** Tetto duro del parallelismo dei membri su 8 GiB: la variabile puo' abbassarlo, mai alzarlo. */
+export const HARD_RUNNER_MAX_PARALLEL = 4;
+export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = HARD_RUNNER_MAX_PARALLEL;
 
 /**
- * Lowers `CRAWLER_GROUP_MAX_PARALLEL` in `env` to `CRAWLER_RUNNER_MAX_PARALLEL_CAP`
- * (default 4) when the workflow asks for more; a lower workflow value (groups 15
+ * Lowers `CRAWLER_GROUP_MAX_PARALLEL` in `env` to `min(CRAWLER_RUNNER_MAX_PARALLEL_CAP, 4)`
+ * (the variable can lower the cap, never raise it above HARD_RUNNER_MAX_PARALLEL) when the workflow asks for more; a lower workflow value (groups 15
  * and 16 use 3) is kept. Mutates `env`; an unset or non-numeric value is untouched
  * so the group's own "Invalid CRAWLER_GROUP_MAX_PARALLEL" check still speaks.
  */
 export function capGroupParallelism(env) {
   const rawCap = Number(env.CRAWLER_RUNNER_MAX_PARALLEL_CAP ?? DEFAULT_RUNNER_MAX_PARALLEL_CAP);
-  const cap = Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP;
+  const cap = Math.min(HARD_RUNNER_MAX_PARALLEL, Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP);
   const current = Number(env.CRAWLER_GROUP_MAX_PARALLEL);
   if (!Number.isInteger(current) || current <= cap) return { capped: false, from: env.CRAWLER_GROUP_MAX_PARALLEL ?? null, to: env.CRAWLER_GROUP_MAX_PARALLEL ?? null };
   env.CRAWLER_GROUP_MAX_PARALLEL = String(cap);
@@ -453,6 +455,17 @@ export async function runGroup({
 
   const dueCrawlerIds = effectiveDue ? activeMembers.map((member) => member.crawlerId) : null;
   if (mode === 'commit' && aggregateCode === 0 && (waitOutcome === 'success' || waitOutcome === 'failure')) {
+    // Prima di qualsiasi consegna: una lacuna dello sparse (un input che esiste nel repository ma
+    // manca dal checkout) significa che il crawler ha lavorato con dati diversi da quelli di
+    // produzione. Con una lacuna non parte nessun commit, nessun finalizzatore, nessun ledger.
+    if (hooks.gapCheck) {
+      const gapCode = await hooks.gapCheck({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'gap-output.txt') });
+      if (gapCode !== 0) {
+        log(`crawler group ${groupId}: controllo delle lacune fallito (exit ${gapCode}): nessuna consegna`);
+        result.ok = false; result.phase = 'gap-check'; result.exitCode = gapCode;
+        return result;
+      }
+    }
     if (hooks.beforeCommit) {
       const hookCode = await hooks.beforeCommit({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'hook-output.txt') });
       if (hookCode !== 0) {
@@ -504,13 +517,13 @@ async function main(argv) {
     const token = flags['generation-token'] ?? process.env.CRAWLER_GENERATION_TOKEN;
     if (!flags['wave-id'] || !token || !flags['state-dir']) throw new Error('run requires --wave-id, --state-dir and a generation token');
     const hooks = {};
-    if (flags['before-commit']) {
-      hooks.beforeCommit = (env) => new Promise((resolve) => {
-        const child = spawn('bash', ['-c', flags['before-commit']], { env, stdio: 'inherit' });
-        child.on('close', (code) => resolve(code ?? 1));
-        child.on('error', () => resolve(127));
-      });
-    }
+    const hookRunner = (command) => (env) => new Promise((resolve) => {
+      const child = spawn('bash', ['-c', command], { env, stdio: 'inherit' });
+      child.on('close', (code) => resolve(code ?? 1));
+      child.on('error', () => resolve(127));
+    });
+    if (flags['before-commit']) hooks.beforeCommit = hookRunner(flags['before-commit']);
+    if (flags['gap-check']) hooks.gapCheck = hookRunner(flags['gap-check']);
     const result = await runGroup({
       group: groupArg,
       mode,

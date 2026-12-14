@@ -123,9 +123,41 @@ export function expandTiers(tiersDoc) {
   return out;
 }
 
+const VALID_TIERS = new Set(TIER_DEFINITIONS.map((definition) => definition.tier));
+
+/**
+ * Errori del file delle fasce, tutti insieme e prima di pianificare: una fascia fuori da 1/2/4
+ * (nella forma per stringhe o in un override) darebbe un errore a meta' del piano, quando
+ * `intervalHoursForTier` incontra il membro, dopo avere gia' valutato gli altri.
+ */
+export function validateTiersDoc(tiersDoc) {
+  const errors = [];
+  if (!tiersDoc) return errors;
+  const allowed = [...VALID_TIERS].join('/');
+  for (const [tier, value] of Object.entries(tiersDoc.tiers ?? {})) {
+    // forma impacchettata: la chiave e' la fascia; forma per chiave: il valore e' la fascia
+    const isPacked = typeof value === 'string';
+    const effective = isPacked ? Number(tier) : value;
+    if (!VALID_TIERS.has(effective)) errors.push(`tiers.${tier}: fascia ${JSON.stringify(effective)} non ammessa (${allowed})`);
+  }
+  for (const [key, entry] of Object.entries(tiersDoc.overrides ?? {})) {
+    const tier = entry?.tier;
+    if (!VALID_TIERS.has(tier)) errors.push(`overrides.${key}.tier: ${JSON.stringify(tier)} non ammesso (${allowed})`);
+  }
+  return errors;
+}
+
+export function assertValidTiersDoc(tiersDoc) {
+  const errors = validateTiersDoc(tiersDoc);
+  if (errors.length > 0) throw new Error(`crawler-wave-tiers.json non valido, nessun piano calcolato: ${errors.join('; ')}`);
+}
+
 export function tierOf(key, tiersDoc, computedTiers) {
   const override = tiersDoc?.overrides?.[key]?.tier;
-  if (override !== undefined) return override;
+  if (override !== undefined) {
+    if (!VALID_TIERS.has(override)) throw new Error(`override della fascia di ${key}: ${JSON.stringify(override)} non ammesso (${[...VALID_TIERS].join('/')})`);
+    return override;
+  }
   return expandTiers(tiersDoc)[key] ?? computedTiers[key] ?? 4;
 }
 
@@ -134,6 +166,7 @@ export function tierOf(key, tiersDoc, computedTiers) {
  * @returns {{group, due: string[], skipped: object[], forced: string|null, quarantine: boolean}}
  */
 export function planGroup({ group, health, tiersDoc = null, now = new Date(), plan = null, repoRoot = REPO_ROOT }) {
+  assertValidTiersDoc(tiersDoc);
   const groupPlan = plan ?? loadGroupPlan(group, { repoRoot });
   const members = groupPlan.members;
   const nowMs = now.getTime();

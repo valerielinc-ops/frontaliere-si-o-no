@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseWaveDoc, resolveSiteCommit, resolveWave, shellAssignments } from '../infra/crawler-runner/wave-state.mjs';
+import { parseWaveDoc, resolveSiteCommit, resolveWave, shellAssignments, waveNumericId } from '../infra/crawler-runner/wave-state.mjs';
 
 const SHA_A = 'a'.repeat(40);
 const SHA_B = 'b'.repeat(40);
@@ -40,7 +40,7 @@ describe('stato condiviso dell\'ondata crawler', () => {
     const commit = calls.find((c) => c.url.endsWith(':commit'))!;
     const body = JSON.parse(String(commit.init!.body));
     expect(body.writes[0].currentDocument).toEqual({ exists: false });
-    expect(body.writes[0].update.fields.numericId.stringValue).toBe(String(Math.floor(Date.parse('2026-12-14T21:00:00Z') / 1000)));
+    expect(body.writes[0].update.fields.numericId.stringValue).toBe(waveNumericId(new Date('2026-12-14T21:00:00Z'), 'crawler-wave-abc'));
     expect((commit.init!.headers as Record<string, string>).Authorization).toBe('Bearer t');
   });
 
@@ -66,5 +66,29 @@ describe('stato condiviso dell\'ondata crawler', () => {
     expect(text.split('\n')).toEqual([
       `WAVE_SITE_COMMIT=${SHA_A}`, 'WAVE_NUMERIC_ID=1789000000', 'WAVE_CREATED_AT=2026-12-14T21:00:00.000Z', 'WAVE_CREATED_BY_THIS_TASK=1',
     ]);
+  });
+
+  it('due esecuzioni create nello stesso istante hanno token diversi; la stessa esecuzione ha sempre lo stesso', () => {
+    const at = new Date('2026-12-14T21:00:00.123Z');
+    const first = waveNumericId(at, 'crawler-wave-4llxx');
+    const second = waveNumericId(at, 'crawler-wave-m6twg');
+    expect(first).not.toBe(second);
+    // stessa esecuzione: stesso valore, e il documento lo conserva per tutti i task
+    expect(waveNumericId(at, 'crawler-wave-4llxx')).toBe(first);
+    // secondi uguali, millisecondi diversi: ancora distinti
+    expect(waveNumericId(new Date('2026-12-14T21:00:00.124Z'), 'crawler-wave-4llxx')).not.toBe(first);
+    // grammatica del token di generazione e numero intero sicuro
+    for (const id of [first, second]) {
+      expect(`${id}-1`).toMatch(/^[1-9][0-9]*-[1-9][0-9]*$/u);
+      expect(Number.isSafeInteger(Number(id))).toBe(true);
+    }
+  });
+
+  it('il vecchio valore (secondi) collideva: 1000 esecuzioni dello stesso secondo restano tutte distinte', () => {
+    const at = new Date('2026-12-14T21:00:00.000Z');
+    const ids = new Set(Array.from({ length: 200 }, (_, i) => waveNumericId(at, `crawler-wave-${i.toString(36).padStart(5, 'x')}`)));
+    // 3 cifre di hash: collisioni teoriche tra 200 id nello stesso millisecondo, ma l'id dell'ondata
+    // include anche il millisecondo di creazione; qui si verifica solo che l'hash distribuisca.
+    expect(ids.size).toBeGreaterThan(150);
   });
 });

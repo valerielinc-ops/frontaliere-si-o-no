@@ -156,7 +156,10 @@ release_lease() {
 }
 trap release_lease EXIT
 
-# 6. Membri dovuti (fasce) e lancio con lo stesso launcher dei workflow.
+# 6. Membri dovuti (fasce) e lancio con lo stesso launcher dei workflow. In modo commit il launcher
+#    esegue prima i crawler (commit di membro differiti), poi `--gap-check` (lacune dello sparse:
+#    exit 6 = nessun commit di gruppo, nessun finalizzatore, nessun ledger), poi il filtro dei
+#    timestamp e solo dopo la consegna `git-commit-data.sh --group-batch`.
 mkdir -p "$STATE_DIR"
 node scripts/ci/crawler-wave-plan.mjs --group "$GROUP" --json > "$RUNNER_TEMP/wave-plan-$GROUP.json"
 DUE="$(jq -r '.due | join(",")' "$RUNNER_TEMP/wave-plan-$GROUP.json")"
@@ -168,6 +171,7 @@ set +e
   node scripts/ci/crawler-group-launcher.mjs run "$GROUP" \
     --mode "$MODE" --wave-id "$WAVE_NUMERIC_ID" --generation-token "$CRAWLER_GENERATION_TOKEN" \
     --state-dir "$RUNNER_TEMP" --due "$DUE" \
+    --gap-check "env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs --root '$WORK/site' --tree '$TREE' --trace '$FS_TRACE_DIR' --logs '$RUNNER_TEMP/crawler-generation' --out '$RUNNER_TEMP/gaps-$GROUP.json'" \
     --before-commit 'node scripts/ci/crawler-wave-diff.mjs'
 RUN_EXIT=$?
 set -e
@@ -200,6 +204,8 @@ else
 fi
 
 log "fine task: uscita $RUN_EXIT, lacune $GAPS_EXIT, dopo $(( $(date +%s) - START_EPOCH ))s"
-# Una lacuna dello sparse in shadow e' un fallimento: il crawler ha lavorato con dati diversi da quelli di produzione.
-if [ "$RUN_EXIT" -eq 0 ] && [ "$GAPS_EXIT" -ne 0 ] && [ "$MODE" = shadow ]; then exit 6; fi
+# Una lacuna dello sparse e' un fallimento in ogni modo: il crawler ha lavorato con dati diversi da quelli di
+# produzione. In commit la consegna e' gia' stata bloccata dal controllo prima del commit (--gap-check);
+# questo secondo controllo copre cio' che si legge dopo (finalizzatore, ledger).
+if [ "$RUN_EXIT" -eq 0 ] && [ "$GAPS_EXIT" -ne 0 ]; then exit 6; fi
 exit "$RUN_EXIT"

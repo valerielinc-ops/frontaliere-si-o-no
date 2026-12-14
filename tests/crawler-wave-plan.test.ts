@@ -13,6 +13,7 @@ import {
   planGroup,
   regenerateTiers,
   tierOf,
+  validateTiersDoc,
 } from '../scripts/ci/crawler-wave-plan.mjs';
 import { loadGroupPlan } from '../scripts/ci/crawler-group-launcher.mjs';
 
@@ -94,5 +95,36 @@ describe('membri dovuti di un gruppo', () => {
 
   it('i path usati non sono assoluti', () => {
     expect(path.isAbsolute(path.relative(process.cwd(), TIERS_PATH))).toBe(false);
+  });
+});
+
+describe('validazione del file delle fasce', () => {
+  it('un override fuori da 1/2/4 e\' un errore esplicito', () => {
+    expect(() => tierOf('a', { overrides: { a: { tier: 3 } } }, {})).toThrow(/override della fascia di a.*3.*non ammesso/u);
+    expect(() => tierOf('a', { overrides: { a: { tier: 'x' } } }, {})).toThrow(/non ammesso/u);
+    expect(tierOf('a', { overrides: { a: { tier: 2 } } }, {})).toBe(2);
+  });
+
+  it('validateTiersDoc elenca tutti gli errori insieme: fasce impacchettate, per chiave e override', () => {
+    expect(validateTiersDoc(null)).toEqual([]);
+    expect(validateTiersDoc({ tiers: { 1: 'a', 2: 'b', 4: 'c' }, overrides: { d: { tier: 4 } } })).toEqual([]);
+    const errors = validateTiersDoc({ tiers: { 3: 'a,b', 1: 'c', z: 7 }, overrides: { d: { tier: 5 }, e: {} } });
+    expect(errors).toHaveLength(4);
+    expect(errors.join('\n')).toMatch(/tiers\.3/u);
+    expect(errors.join('\n')).toMatch(/overrides\.d\.tier/u);
+    expect(errors.join('\n')).toMatch(/overrides\.e\.tier/u);
+  });
+
+  it('planGroup rifiuta il file non valido PRIMA di valutare qualsiasi membro, con tutti gli errori', () => {
+    const plan = loadGroupPlan('02');
+    const slug = plan.members[0].slug;
+    expect(() => planGroup({
+      group: '02',
+      health: { crawlers: {} },
+      tiersDoc: { tiers: {}, overrides: { [healthKeyOf(plan.members[0])]: { tier: 3 }, altro: { tier: 8 } } },
+      now: NOW,
+      plan,
+    })).toThrow(/nessun piano calcolato.*overrides\./su);
+    expect(slug).toBeTruthy();
   });
 });

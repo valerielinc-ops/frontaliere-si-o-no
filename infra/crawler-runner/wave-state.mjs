@@ -24,6 +24,24 @@ export const SITE_GIT_URL = 'https://github.com/valerielinc-ops/frontaliere-si-o
 const METADATA_TOKEN_URL = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
 const COMMIT_RE = /^[0-9a-f]{40}$/u;
 
+/**
+ * Id numerico dell'ondata = callerRunId = prima parte del token di generazione (`<id>-1`, grammatica
+ * `[1-9][0-9]*-[1-9][0-9]*`). Il vecchio valore (secondi di createdAt) coincideva per due
+ * esecuzioni create nello stesso secondo: stesso token, quindi stessa generazione per ondate diverse.
+ * Ora: epoch in millisecondi seguito da tre cifre di un hash FNV-1a dell'id dell'esecuzione (unico).
+ * 13 + 3 cifre restano sotto 2^53 fino al 2255; la stessa esecuzione da' sempre lo stesso valore
+ * (il documento lo conserva e tutti i task lo rileggono).
+ */
+export function waveNumericId(createdAt, execution) {
+  let hash = 0x811c9dc5;
+  for (const byte of Buffer.from(String(execution), 'utf8')) {
+    hash ^= byte;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  const millis = BigInt(createdAt.getTime());
+  return String(millis * 1000n + BigInt(hash % 1000));
+}
+
 export function docUrl(projectId, execution) {
   return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/crawler_waves/${encodeURIComponent(execution)}`;
 }
@@ -89,7 +107,7 @@ export async function resolveWave({
         fields: {
           siteCodeCommit: { stringValue: siteCodeCommit },
           createdAt: { timestampValue: createdAt.toISOString() },
-          numericId: { stringValue: String(Math.floor(createdAt.getTime() / 1000)) },
+          numericId: { stringValue: waveNumericId(createdAt, execution) },
           mode: { stringValue: mode },
           job: { stringValue: job },
           execution: { stringValue: execution },

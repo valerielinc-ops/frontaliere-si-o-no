@@ -6,7 +6,7 @@
 # Il contesto caricato contiene SOLO i file di infra/crawler-runner/ e i tre file
 # di dipendenza del sito (package.json, package-lock.json, .npmrc): il sito e'
 # enorme e non va mai spedito a Cloud Build. Tag = primi 12 caratteri dello
-# sha256 di package-lock.json (l'immagine non contiene codice del sito).
+# sha256 dei file che entrano nell'immagine (l'immagine non contiene codice del sito).
 # Richiede gcloud autenticato sul progetto (CLOUDSDK_CONFIG gia' impostato).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,7 +14,9 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 PROJECT="${GCP_PROJECT:-frontaliere-ticino}"
 REGION="${GCP_REGION:-europe-west6}"
 REPOSITORY="${AR_REPOSITORY:-crawler}"
-TAG="$( (shasum -a 256 "$ROOT/package-lock.json" 2>/dev/null || sha256sum "$ROOT/package-lock.json") | cut -c1-12)"
+# Il tag identifica TUTTO cio' che entra nell'immagine: dipendenze, Dockerfile (con il digest della
+# base) e i file copiati. Cosi' un tag non viene mai riscritto con un contenuto diverso.
+TAG="$(cat "$ROOT/package.json" "$ROOT/package-lock.json" "$ROOT/.npmrc" "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" | (shasum -a 256 2>/dev/null || sha256sum) | cut -c1-12)"
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPOSITORY/crawler-runner:$TAG"
 if [ "${1:-}" = "--print-tag" ]; then echo "$TAG"; exit 0; fi
 

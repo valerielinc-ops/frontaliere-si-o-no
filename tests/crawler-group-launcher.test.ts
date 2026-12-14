@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
@@ -6,7 +7,9 @@ import {
   GROUP_IDS,
   STEP,
   CLOUD_RUN_CALLER_REPOSITORY,
+  HARD_RUNNER_MAX_PARALLEL,
   capGroupParallelism,
+  runGroup,
   cloudContext,
   evaluateExpression,
   filterAggregateBody,
@@ -141,11 +144,75 @@ describe('piano di gruppo derivato dal workflow generato', () => {
     const custom = { CRAWLER_GROUP_MAX_PARALLEL: '8', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '2' };
     capGroupParallelism(custom);
     expect(custom.CRAWLER_GROUP_MAX_PARALLEL).toBe('2');
+    // la variabile abbassa il tetto ma non lo alza oltre il limite duro
+    const raised = { CRAWLER_GROUP_MAX_PARALLEL: '8', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '16' };
+    expect(capGroupParallelism(raised)).toEqual({ capped: true, from: 8, to: HARD_RUNNER_MAX_PARALLEL });
+    expect(raised.CRAWLER_GROUP_MAX_PARALLEL).toBe('4');
+    expect(HARD_RUNNER_MAX_PARALLEL).toBe(4);
     const bogus = { CRAWLER_GROUP_MAX_PARALLEL: 'x' };
     expect(capGroupParallelism(bogus).capped).toBe(false);
     expect(bogus.CRAWLER_GROUP_MAX_PARALLEL).toBe('x');
     // Il gruppo 24 chiede 8 e i gruppi 15/16 chiedono 3 nei workflow committati.
     expect(loadGroupPlan('24').jobEnv.CRAWLER_GROUP_MAX_PARALLEL).toBe('8');
     expect(loadGroupPlan('15').jobEnv.CRAWLER_GROUP_MAX_PARALLEL).toBe('3');
+  });
+
+  describe('controllo delle lacune prima della consegna', () => {
+    function syntheticPlan(markers: string) {
+      const step = (run: string, extra: Record<string, unknown> = {}) => ({ run, ...extra });
+      return {
+        group: '07',
+        jobEnv: {},
+        members: [{
+          slug: 'uno', crawlerId: 'uno', slice: 'data/jobs/by-crawler/uno.json', minutes: 5, relayInYaml: false, command: 'true',
+          launch: step(`echo launched >> ${markers}/calls.txt`), result: step(`echo result >> ${markers}/calls.txt`),
+        }],
+        sharedLauncher: step(`echo shared >> ${markers}/calls.txt`),
+        aggregate: step(`aggregate_crawler_member() { :; }\necho wait_outcome=success >> "$GITHUB_OUTPUT"\naggregate_crawler_member 'uno'\necho aggregate >> ${markers}/calls.txt`),
+        commit: step(`echo COMMIT >> ${markers}/calls.txt`),
+        finalizer: step(`echo FINALIZER >> ${markers}/calls.txt`, { env: { CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[{"crawlerId":"uno"}]' } }),
+        ledger: step(`echo LEDGER >> ${markers}/calls.txt`),
+        failGate: step(`echo failgate >> ${markers}/calls.txt`),
+      };
+    }
+    const run = async (gapCode: number, mode: 'commit' | 'shadow') => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gap-check-'));
+      const calls = path.join(dir, 'calls.txt');
+      fs.writeFileSync(calls, '');
+      const hookCalls: string[] = [];
+      const result = await runGroup({
+        group: '07', mode, waveId: '1', token: '1-1', stateDir: path.join(dir, 'state'), workDir: dir, plan: syntheticPlan(dir) as never,
+        log: () => {},
+        hooks: {
+          gapCheck: async () => { hookCalls.push('gap'); return gapCode; },
+          beforeCommit: async () => { hookCalls.push('before-commit'); return 0; },
+        },
+      });
+      return { result, calls: fs.readFileSync(calls, 'utf8').split('\n').filter(Boolean), hookCalls };
+    };
+
+    it('con una lacuna in modo commit non parte nessuna consegna: ne commit, ne finalizzatore, ne ledger', async () => {
+      const { result, calls, hookCalls } = await run(6, 'commit');
+      expect(result.ok).toBe(false);
+      expect(result.phase).toBe('gap-check');
+      expect(result.exitCode).toBe(6);
+      expect(hookCalls).toEqual(['gap']);          // neppure il filtro dei timestamp
+      expect(calls).toContain('aggregate');         // i crawler hanno girato
+      for (const forbidden of ['COMMIT', 'FINALIZER', 'LEDGER']) expect(calls).not.toContain(forbidden);
+    });
+
+    it('senza lacune la consegna parte, dopo il controllo e dopo il filtro dei timestamp', async () => {
+      const { result, calls, hookCalls } = await run(0, 'commit');
+      expect(result.ok).toBe(true);
+      expect(hookCalls).toEqual(['gap', 'before-commit']);
+      expect(calls).toEqual(expect.arrayContaining(['COMMIT', 'FINALIZER', 'LEDGER']));
+      expect(calls.indexOf('aggregate')).toBeLessThan(calls.indexOf('COMMIT'));
+    });
+
+    it('in shadow non si consegna mai e il controllo prima della consegna non gira', async () => {
+      const { calls, hookCalls } = await run(6, 'shadow');
+      expect(hookCalls).toEqual([]);
+      for (const forbidden of ['COMMIT', 'FINALIZER', 'LEDGER']) expect(calls).not.toContain(forbidden);
+    });
   });
 });

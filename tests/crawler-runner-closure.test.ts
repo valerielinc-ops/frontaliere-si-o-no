@@ -112,6 +112,8 @@ describe('chiusura di import del runner: sul repository', () => {
   it('ogni dato condiviso e ogni radice fissa esistono nell\'albero', () => {
     for (const entry of [...FIXED_CODE_ROOTS, ...SHARED_DATA_PATHS]) expect(trackedSet.has(entry), entry).toBe(true);
     for (const dir of SHARED_DATA_DIRS) expect(tracked.some((file) => file.startsWith(dir)), dir).toBe(true);
+    // il caricatore del crawler condiviso legge ogni adapter del registro, in silenzio se manca
+    expect(SHARED_DATA_DIRS).toContain('data/jobs-crawler-adapters/');
   });
 
   it('il gruppo 24 prende il suo codice e i suoi dati, non l\'albero del progetto', () => {
@@ -134,6 +136,10 @@ describe('chiusura di import del runner: sul repository', () => {
     expect(result.paths.some((p: string) => p.startsWith('data/all-known-job-slugs/'))).toBe(false);
     expect(result.paths.some((p: string) => p.startsWith('data/jobs/by-crawler/') && !result.memberKeys.some((k: string) => p === `data/jobs/by-crawler/${k}.json`))).toBe(false);
     expect(paths.has('data/slug-registry.json')).toBe(true);
+    // il crawler condiviso legge ogni adapter del registro (S2: 166 mancanti, saltati in silenzio)
+    const adapters = tracked.filter((file: string) => file.startsWith('data/jobs-crawler-adapters/'));
+    expect(adapters.length).toBeGreaterThan(100);
+    for (const adapter of adapters) expect(paths.has(adapter), adapter).toBe(true);
     expect(result.sparse.every((line: string) => line.startsWith('/') && !/(^|[^\\])\*/u.test(line))).toBe(true);
     // ordine di grandezza: centinaia di file di codice, non migliaia
     expect(result.stats.codeFiles).toBeLessThan(1500);
