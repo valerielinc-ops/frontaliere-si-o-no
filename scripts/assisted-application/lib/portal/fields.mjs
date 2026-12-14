@@ -1384,8 +1384,15 @@ function nativeQuestionText(value, counter = null) {
   // `type=text` while keeping the password label and the show-password
   // affordance. Preserve the semantic type so account detection and the
   // planner never treat that control as a candidate answer.
-  const PASSWORD_FIELD_LABEL_RE = /^(?:[\p{L}\d][\p{L}\d'’.-]*\s+)*(?:password|passwort|kennwort|mot\s+de\s+passe|contraseña|senha|parola\s+(?:d['’]ordine|chiave))(?:\s+(?:again|confirmation|confirm|repeat|retype|verify|wiederholen|bestätigen|bestatigen|di\s+nuovo|conferma|confermare|verifica|vérifier|répéter|confirmer))?(?:\s*[*:!?]|\s*\((?:required|mandatory|erforderlich|obbligatorio|obligatoire|obligatorisch)\))*\s*$/iu;
-  const PASSWORD_IDENTIFIER_RE = /(?:^|[^\p{L}\d])(?:password|passwort|kennwort|mot\s+de\s+passe|contraseña|senha|parola\s+(?:d['’]ordine|chiave))(?:(?:[^\p{L}\d](?:again|confirmation|confirm|repeat|retype|verify|wiederholen|bestätigen|bestatigen|di\s+nuovo|conferma|confermare|verifica|vérifier|répéter|confirmer))?[^\p{L}\d]*)$/iu;
+  const PASSWORD_REPEAT_HINT = String.raw`(?:again|confirmation|confirm|repeat|retype|verify|wiederholen|bestätigen|bestatigen|erneut(?:\s+eingeben)?|di\s+nuovo|conferma|confermare|verifica|vérifier|répéter|confirmer)`;
+  const PASSWORD_FIELD_LABEL_RE = new RegExp(
+    String.raw`^(?:[\p{L}\d][\p{L}\d'’.-]*\s+)*(?:password|passwort|kennwort|mot\s+de\s+passe|contraseña|senha|parola\s+(?:d['’]ordine|chiave))(?:\s+${PASSWORD_REPEAT_HINT})?(?:\s*[*:!?]|\s*\((?:required|mandatory|erforderlich|obbligatorio|obligatoire|obligatorisch)\))*\s*$`,
+    'iu',
+  );
+  const PASSWORD_IDENTIFIER_RE = new RegExp(
+    String.raw`(?:^|[^\p{L}\d])(?:password|passwort|kennwort|mot\s+de\s+passe|contraseña|senha|parola\s+(?:d['’]ordine|chiave))(?:(?:[^\p{L}\d](?:${PASSWORD_REPEAT_HINT}))?[^\p{L}\d]*)$`,
+    'iu',
+  );
   const normalizeIdentifier = (value) => clean(value)
     .replace(/([a-z\d])([A-Z])/g, '$1 $2')
     .replace(/([\p{L}])([\d])/gu, '$1 $2')

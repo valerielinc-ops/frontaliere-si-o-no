@@ -178,6 +178,30 @@ const SF_ITALIAN_REGISTRATION = SF_REGISTRATION
   .replace('id="p2" type="password"', 'id="p2" type="text"')
   .replace('<button type="button" id="create">', '<button type="button" id="create" disabled>');
 
+const SF_GERMAN_REGISTRATION = SF_REGISTRATION
+  .replace('Career Opportunities: Create an Account', 'Konto anlegen')
+  .replace('Email Address: *', 'E-Mail-Adresse: *')
+  .replace('Retype Email Address: *', 'E-Mail-Adresse erneut eingeben: *')
+  .replace('Choose Password: *</label>', 'Wählen Sie ein Kennwort: * <button type="button">Anzeigen</button></label>')
+  .replace('Retype Password: *</label>', 'Kennwort erneut eingeben: * <button type="button">Anzeigen</button></label>')
+  .replace('First Name: *', 'Vorname: *')
+  .replace('Last Name: *', 'Nachname: *')
+  .replace(
+    'Country/Region of Residence:*</label><select id="country" name="country"><option value="">Select -</option><option value="CH">Switzerland</option><option value="IT">Italy</option><option value="DE">Germany</option>',
+    'Land/Region des Wohnorts:*</label><select id="country" name="country"><option value="">- Bitte auswählen -</option><option value="CH">Schweiz</option><option value="IT">Italien</option><option value="DE">Deutschland</option>',
+  )
+  .replace('Notification:', 'Jobs-News Stadt Zürich')
+  .replace('Terms of Use:*', '')
+  .replace('Read and accept the data privacy statement.', 'Lesen und akzeptieren Sie die Datenschutzerklärung.')
+  .replace('Create Account', 'Konto anlegen')
+  .replace('id="p1" type="password"', 'id="p1" type="text"')
+  .replace('id="p2" type="password"', 'id="p2" type="text"')
+  .replace(
+    '<input type="hidden" id="consent" value="">',
+    '<div><label><input type="radio" id="visibility-all" name="visibility" value="all" required>Alle Recruiter*innen der Stadt Zürich (mehrere Hundert Personen in allen Organisationseinheiten; erforderlich, damit Ihr Profil gefunden und berücksichtigt werden kann)</label><label><input type="radio" id="visibility-none" name="visibility" value="none">Nein</label></div><input type="hidden" id="consent" value="">',
+  )
+  .replace('<button type="button" id="create">', '<button type="button" id="create" disabled>');
+
 /** The tenant's side: no statement without a country; the account only with every required field. */
 function wireSuccessFactors(fixture: ReturnType<typeof fakePage>) {
   const { element, window } = fixture;
@@ -267,7 +291,15 @@ const plannerLocalizing = async ({ prompt }: any) => {
 };
 
 async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTRATION, url = 'https://career55.sapsf.eu/career', candidate = sfCandidate(), { wireNotice = true, candidateLocale = 'en' } = {}) {
-  const fixture = fakePage([markup], { url });
+  const applicationUrl = new URL(url);
+  if (!applicationUrl.pathname.endsWith('/')) applicationUrl.pathname += '/';
+  applicationUrl.searchParams.set('company', 'tenant1');
+  applicationUrl.searchParams.set('career_job_req_id', '20604');
+  applicationUrl.searchParams.set('career_ns', 'job_application');
+  const applyUrl = applicationUrl.href;
+  const postingUrl = 'https://jobs.fictional-employer.test/job/synthetic-role/990021/';
+  const postingRouteProof = { via: 'successfactors', applyUrl, postingUrl };
+  const fixture = fakePage([markup], { url: applyUrl });
   const seen = wireSuccessFactors(fixture);
   const onBeforeSubmitCalls: unknown[] = [];
   if (!wireNotice) {
@@ -281,7 +313,8 @@ async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTR
   const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
   const accounts: string[] = [];
   const result = await submitViaPortal({
-    applyUrl: page.url(), job: { title: 'Synthetic role', company: 'Example SpA' }, language: 'en', candidateLocale,
+    applyUrl, postingUrl, postingRouteProof,
+    job: { title: 'Synthetic role', company: 'Example SpA', requirementId: '20604' }, language: 'en', candidateLocale,
     candidate, files: {}, skipPostingCheck: true, maxSteps: 1, codex, launch: async () => browser,
     // Fail closed if this account-page replay ever reaches the final application submit.
     onBeforeSubmit: async (input: unknown) => {
@@ -490,6 +523,31 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
     expect(accounts).toEqual(['save', 'mark:created']);
   });
 
+  it('keeps German account confirmation fields out of the candidate questions and asks about recruiter visibility', async () => {
+    const { auth, eventType, questions, reason, seen, accounts, onBeforeSubmitCalls } = await register(
+      plannerLocalizing,
+      SF_GERMAN_REGISTRATION,
+      'https://career2.successfactors.eu/career',
+      sfCandidate(),
+      { candidateLocale: 'it' },
+    );
+    const recruiterOption = 'Alle Recruiter*innen der Stadt Zürich (mehrere Hundert Personen in allen Organisationseinheiten; erforderlich, damit Ihr Profil gefunden und berücksichtigt werden kann)';
+    expect(eventType).toBe('submit_needs_candidate');
+    expect(reason).not.toBe('question_localization_unavailable');
+    expect(auth).toMatchObject({ kind: 'create', outcome: 'questions', privacy: 'accepted' });
+    expect(questions).toEqual([
+      expect.objectContaining({
+        applicationQuestion: recruiterOption,
+        applicationOptions: [recruiterOption, 'Nein'],
+        question: expect.stringContaining('Localized:'),
+      }),
+    ]);
+    expect(questions.some((question: any) => /Kennwort|password/i.test(question.applicationQuestion || ''))).toBe(false);
+    expect(seen).toMatchObject({ noticeClicks: 1, opened: 1, accepted: 1, ctaClicks: 0, created: 0 });
+    expect(accounts).toEqual([]);
+    expect(onBeforeSubmitCalls).toEqual([]);
+  });
+
   it('keeps an account handoff subcause candidate-free when building its stop report', () => {
     const report = portal.stopReportFrom({
       url: 'https://career2.successfactors.eu/career?token=synthetic-secret',
@@ -531,6 +589,19 @@ describe('SuccessFactors password field signals', () => {
         expect.objectContaining({ domId: 'p1', label: 'Scegliere la password: *', inputType: 'password', value: '' }),
         expect.objectContaining({ domId: 'p2', label: 'Digitare di nuovo la password: *', inputType: 'password', value: '' }),
       ]);
+      expect(snapshot.passwordVisible).toBe(true);
+    }
+  });
+
+  it('recognizes German Kennwort erneut eingeben labels as password controls in both collectors', () => {
+    const markup = '<label for="p2">Kennwort erneut eingeben: * <button type="button">Anzeigen</button></label><input id="p2" type="text">';
+    for (const snapshot of passwordSnapshots(markup)) {
+      expect(snapshot.fields).toContainEqual(expect.objectContaining({
+        domId: 'p2',
+        label: 'Kennwort erneut eingeben: *',
+        inputType: 'password',
+        value: '',
+      }));
       expect(snapshot.passwordVisible).toBe(true);
     }
   });
