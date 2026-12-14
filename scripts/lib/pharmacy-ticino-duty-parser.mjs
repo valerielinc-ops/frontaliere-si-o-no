@@ -9,7 +9,7 @@
  * exists. This avoids inventing an expiry when the source page is truncated.
  */
 import { localDateTimeToIso } from '../../services/pharmacies/time.mjs';
-import { slugify } from './crawler-template.mjs';
+import { pharmacyIdFromNameAndCity } from './pharmacy-duty-identity.mjs';
 import { OFCT_REGIONS } from './pharmacy-ticino-parser.mjs';
 
 const DUTY_TABLE_ID = 'tabella_mese_corrente_compatta';
@@ -129,10 +129,6 @@ export function parsePharmacyDutyRows(html) {
   return { rows, skipped, warnings };
 }
 
-function makePharmacyId(name, city) {
-  return `ti-${slugify(`${name} ${city}`)}`;
-}
-
 export function markDutyConflicts(duties) {
   const sorted = [...duties].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const conflicts = new Set();
@@ -193,7 +189,7 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
       warnings.push(`${region.key}: non-increasing duty boundary at row ${index + 1}`);
       continue;
     }
-    const pharmacyId = makePharmacyId(row.name, row.city);
+    const pharmacyId = pharmacyIdFromNameAndCity(row.name, row.city);
     const endsAt = next.startsAt;
     const isExpired = Date.parse(endsAt) <= fetchedAtMs;
     duties.push({

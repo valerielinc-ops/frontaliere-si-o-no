@@ -6,6 +6,7 @@ import {
   fetchTicinoPdfByRanges,
   fetchTicinoPdfDocument,
   fetchTicinoOfctCatalogue,
+  selectTicinoDutyCatalogueSupplementRows,
 } from '../scripts/import-pharmacies-border.mjs';
 import { detectMissingSecondaryProvenance } from '../scripts/check-pharmacy-data-health.mjs';
 import {
@@ -20,6 +21,7 @@ import {
   mirrorTicinoPharmacyPdfUrl,
 } from '../scripts/lib/pharmacy-border-parser.mjs';
 import { OFCT_REGIONS } from '../scripts/lib/pharmacy-ticino-parser.mjs';
+import { pharmacyIdFromNameAndCity } from '../scripts/lib/pharmacy-duty-identity.mjs';
 
 describe('Ticino pharmacy PDF source fallback', () => {
   it('rehydrates availability metadata when carrying forward an older catalogue', () => {
@@ -396,6 +398,59 @@ describe('Ticino pharmacy PDF source fallback', () => {
     expect(result.rows).toHaveLength(OFCT_REGIONS.length);
     expect(result.sourceRegions).toEqual(OFCT_REGIONS.map((region) => region.key));
     expect(result.rows.every((row) => row.sourceUrl.startsWith('https://www.ofct.ch/'))).toBe(true);
+  });
+
+  it('selects a unique official anagraphic row only from the matching duty region', () => {
+    const region = OFCT_REGIONS.find(({ key }) => key === 'biasca-e-valli')!;
+    const pharmacyId = pharmacyIdFromNameAndCity('Farmacia Blénio', 'Malvaglia');
+    const exactRow = {
+      name: 'Farmacia Blénio',
+      address: 'Via Campagnora 12',
+      postalCode: '6713',
+      city: 'Malvaglia',
+      sourceUrl: region.url,
+    };
+    const rows = selectTicinoDutyCatalogueSupplementRows([
+      exactRow,
+      { ...exactRow, name: 'Farmacia Blenio Centro' },
+      { ...exactRow, sourceUrl: OFCT_REGIONS.find(({ key }) => key === 'luganese')!.url },
+    ], [{
+      pharmacyId,
+      coverageName: region.name,
+      sourceUrl: region.url,
+      sourceType: 'official',
+    }], [pharmacyId]);
+
+    expect(pharmacyId).toBe('ti-farmacia-blenio-malvaglia');
+    expect(rows).toEqual([exactRow]);
+  });
+
+  it('keeps missing or ambiguous official duty identities unresolved', () => {
+    const region = OFCT_REGIONS.find(({ key }) => key === 'biasca-e-valli')!;
+    const pharmacyId = 'ti-farmacia-blenio-malvaglia';
+    const row = {
+      name: 'Farmacia Blenio',
+      address: 'Via Campagnora 12',
+      postalCode: '6713',
+      city: 'Malvaglia',
+      sourceUrl: region.url,
+    };
+    const duty = {
+      pharmacyId,
+      coverageName: region.name,
+      sourceUrl: region.url,
+      sourceType: 'official',
+    };
+
+    expect(selectTicinoDutyCatalogueSupplementRows([row, row], [duty], [pharmacyId])).toEqual([]);
+    expect(selectTicinoDutyCatalogueSupplementRows([row], [{
+      ...duty,
+      sourceUrl: OFCT_REGIONS.find(({ key }) => key === 'luganese')!.url,
+    }], [pharmacyId])).toEqual([]);
+    expect(selectTicinoDutyCatalogueSupplementRows([row], [{
+      ...duty,
+      sourceType: 'association',
+    }], [pharmacyId])).toEqual([]);
   });
 
   it('merges OFCT recovery rows without dropping the preserved Locarnese portion', () => {

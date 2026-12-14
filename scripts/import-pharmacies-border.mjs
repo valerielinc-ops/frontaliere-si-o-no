@@ -67,6 +67,7 @@ import {
   validatePharmacyEnrichmentConfig,
 } from './lib/pharmacy-enrichment.mjs';
 import { TICINO_DUTY_REGIONS } from './lib/pharmacy-duty-regions.mjs';
+import { pharmacyIdFromNameAndCity } from './lib/pharmacy-duty-identity.mjs';
 
 const execFileAsync = promisify(execFile);
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -675,6 +676,50 @@ export async function fetchTicinoOfctCatalogue(
   };
 }
 
+/**
+ * Selects only a unique anagraphic record from the same official OFCT region
+ * as a current official duty. The source row's exact name+locality identity
+ * must reproduce the duty pharmacyId; unknown and ambiguous rows stay out.
+ */
+export function selectTicinoDutyCatalogueSupplementRows(rows, duties, missingIds) {
+  const requiredIds = new Set(Array.isArray(missingIds)
+    ? missingIds.filter((id) => typeof id === 'string' && id.trim())
+    : []);
+  if (requiredIds.size === 0) return [];
+
+  const dutySourceUrls = new Map();
+  for (const duty of Array.isArray(duties) ? duties : []) {
+    if (!requiredIds.has(duty?.pharmacyId) || duty?.sourceType !== 'official') continue;
+    const region = OFCT_REGIONS.find((candidate) => (
+      candidate.name === duty.coverageName && candidate.url === duty.sourceUrl
+    ));
+    if (!region) continue;
+    const urls = dutySourceUrls.get(duty.pharmacyId) || new Set();
+    urls.add(region.url);
+    dutySourceUrls.set(duty.pharmacyId, urls);
+  }
+
+  const candidatesById = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!row || typeof row !== 'object'
+      || typeof row.name !== 'string' || !row.name.trim()
+      || typeof row.address !== 'string' || !row.address.trim()
+      || !/^\d{4}$/.test(String(row.postalCode || ''))
+      || typeof row.city !== 'string' || !row.city.trim()) continue;
+    const region = OFCT_REGIONS.find((candidate) => candidate.url === row.sourceUrl);
+    if (!region) continue;
+    const id = pharmacyIdFromNameAndCity(row.name, row.city);
+    if (!requiredIds.has(id) || !dutySourceUrls.get(id)?.has(region.url)) continue;
+    const matches = candidatesById.get(id) || [];
+    matches.push(row);
+    candidatesById.set(id, matches);
+  }
+
+  return [...candidatesById.values()]
+    .filter((matches) => matches.length === 1)
+    .map(([row] => row);
+}
+
 async function readTicinoPdfText() {
   if (localTicinoText) return { text: await readFile(resolve(localTicinoText), 'utf8'), source: localTicinoText };
   if (noTicinoPdf) return { text: '', source: null };
@@ -994,6 +1039,58 @@ async function main() {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         sourceError ||= `Ticino PDF parse produced only ${ticinoParsed.rows.length} records and OFCT recovery failed: ${message}`;
+      }
+    }
+    if (ticinoParsed.rows.length >= BORDER_MINIMUMS.ticino && !noTicinoPdf) {
+      const previousIds = new Set((previous?.pharmacies || []).map((pharmacy) => pharmacy?.id).filter(Boolean));
+      const parsedDutyIdCounts = new Map();
+      for (const row of ticinoParsed.rows) {
+        const id = pharmacyIdFromNameAndCity(row?.name, row?.city);
+        parsedDutyIdCounts.set(id, (parsedDutyIdCounts.get(id) || 0) + 1);
+      }
+      const missingDutyIds = dutyPharmacyIds.filter((id) => (
+        !previousIds.has(id) && parsedDutyIdCounts.get(id) !== 1
+      ));
+      const hasOfficialOfctDuty = dutiesSnapshot.duties.some((duty) => (
+        missingDutyIds.includes(duty?.pharmacyId)
+        && duty?.sourceType === 'official'
+        && OFCT_REGIONS.some((region) => region.name === duty.coverageName && region.url === duty.sourceUrl)
+      ));
+
+      if (hasOfficialOfctDuty) {
+        try {
+          let catalogueRows = secondaryRows;
+          if (catalogueRows.length === 0) {
+            const secondary = await fetchTicinoOfctCatalogue();
+            catalogueRows = secondary.rows;
+            secondaryWarnings.push(...secondary.warnings);
+          }
+          const supplementRows = selectTicinoDutyCatalogueSupplementRows(
+            catalogueRows,
+            dutiesSnapshot.duties,
+            missingDutyIds,
+          );
+          const supplementedIds = new Set(supplementRows.map((row) => pharmacyIdFromNameAndCity(row.name, row.city)));
+          if (supplementRows.length > 0) {
+            ticinoParsed.rows.push(...supplementRows);
+            secondarySourceRegions = [...new Set(supplementRows
+              .map((row) => OFCT_REGIONS.find((region) => region.url === row.sourceUrl)?.key)
+              .filter(Boolean))];
+            secondarySourceUrls = [...new Set(supplementRows.map((row) => row.sourceUrl))];
+            secondaryWarnings.push(`OFCT anagraphic pages supplied ${supplementRows.length} exact identity record(s) required by current official duties`);
+          }
+          const unresolvedIds = missingDutyIds.filter((id) => !supplementedIds.has(id));
+          if (unresolvedIds.length > 0) {
+            const warning = `OFCT anagraphic pages did not uniquely resolve current official duty identities: ${unresolvedIds.join(', ')}`;
+            secondaryWarnings.push(warning);
+            console.warn(`[import-pharmacies-border] ${warning}`);
+          }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error);
+          const warning = `OFCT anagraphic pages could not resolve current official duty identities: ${message}`;
+          secondaryWarnings.push(warning);
+          console.warn(`[import-pharmacies-border] ${warning}`);
+        }
       }
     }
     ticinoOutput = buildTicinoCatalogueSnapshot({

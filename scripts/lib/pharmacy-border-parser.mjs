@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BORDER_MINIMUMS } from './pharmacy-border-release-validation.mjs';
+import { pharmacyIdFromNameAndCity } from './pharmacy-duty-identity.mjs';
 
 const DAY_NAMES = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 const OSM_DAY_NAMES = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -864,13 +865,22 @@ export function buildTicinoCompleteRecords(pdfRows, { previous = [], fetchedAt, 
   const usedIds = new Set();
   const usedSlugs = new Set();
   const usedOsmElementKeys = new Set();
+  const requiredIdSet = new Set(requiredIds);
+  const dutyIdCounts = new Map();
+  for (const row of pdfRows || []) {
+    const id = pharmacyIdFromNameAndCity(row?.name, row?.city);
+    dutyIdCounts.set(id, (dutyIdCounts.get(id) || 0) + 1);
+  }
   const records = [];
   for (const row of pdfRows || []) {
     const previousRecord = matchPreviousTicino(row, previous);
     const baseSlug = slugifyPharmacy(`${row.name} ${row.city}`);
     const addressOverride = TICINO_ADDRESS_OVERRIDES.get(`${row.postalCode}|${normalizeText(row.city)}|${slugifyPharmacy(row.name)}`);
     const address = row.address || addressOverride?.address || previousRecord?.address || '';
-    const idBase = previousRecord?.id || `ti-ofct-${row.postalCode}-${baseSlug}`;
+    const dutyId = pharmacyIdFromNameAndCity(row.name, row.city);
+    const idBase = requiredIdSet.has(dutyId) && dutyIdCounts.get(dutyId) === 1
+      ? dutyId
+      : previousRecord?.id || `ti-ofct-${row.postalCode}-${baseSlug}`;
     let id = idBase;
     let idSuffix = 2;
     while (usedIds.has(id)) id = `${idBase}-${idSuffix++}`;

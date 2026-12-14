@@ -19,6 +19,7 @@
 // ./prospector/public-fetch-policy.mjs -> npm `undici` and kill that observer
 // at module load. Guarded by scripts/ci/check-dependency-free-import-closure.mjs.
 import { slugify } from './slugify.mjs';
+import { pharmacyIdFromNameAndCity } from './pharmacy-duty-identity.mjs';
 
 export const OFCT_REGIONS = [
   { key: 'mendrisiotto', name: 'Mendrisiotto', url: 'https://www.ofct.ch/mendrisiotto/' },
@@ -106,7 +107,7 @@ export function buildPharmacyRecords(html, region, fetchedAt) {
   const records = rows.map((row) => {
     const slug = slugify(`${row.name} ${row.city}`);
     return {
-      id: `ti-${slug}`,
+      id: pharmacyIdFromNameAndCity(row.name, row.city),
       name: row.name,
       slug,
       address: row.address,

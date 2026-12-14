@@ -62,6 +62,38 @@ describe('readPharmacyBorderRegistry', () => {
 });
 
 describe('buildTicinoCompleteRecords', () => {
+  it('uses the exact identity from a current duty for a newly listed official pharmacy', () => {
+    const [pharmacy] = buildTicinoCompleteRecords([{
+      name: 'Farmacia Blenio',
+      address: 'Via Campagnora 12',
+      postalCode: '6713',
+      city: 'Malvaglia',
+      sourceUrl: 'https://www.ofct.ch/biasca-e-valli/',
+    }], {
+      fetchedAt: '2026-12-14T12:00:00.000Z',
+      requiredIds: ['ti-farmacia-blenio-malvaglia'],
+    });
+
+    expect(pharmacy).toMatchObject({
+      id: 'ti-farmacia-blenio-malvaglia',
+      name: 'Farmacia Blenio',
+      city: 'Malvaglia',
+      sourceUrl: 'https://www.ofct.ch/biasca-e-valli/',
+    });
+  });
+
+  it('does not assign one duty identity to duplicate official rows', () => {
+    const records = buildTicinoCompleteRecords([
+      { name: 'Farmacia Blenio', address: 'Via Campagnora 12', postalCode: '6713', city: 'Malvaglia' },
+      { name: 'Farmacia Blenio', address: 'Via Campagnora 14', postalCode: '6713', city: 'Malvaglia' },
+    ], {
+      fetchedAt: '2026-12-14T12:00:00.000Z',
+      requiredIds: ['ti-farmacia-blenio-malvaglia'],
+    });
+
+    expect(records.some((record) => record.id === 'ti-farmacia-blenio-malvaglia')).toBe(false);
+  });
+
   it('reconciles an exact pharmacy identity across locality labels and retains its old detail URL', () => {
     // The two previous records and the PDF row mirror the live Castagnola/Lugano
     // collision reported by the 2026-10-10 pharmacy health run.
