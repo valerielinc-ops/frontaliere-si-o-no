@@ -1,0 +1,64 @@
+# crawler-runner: i crawler degli annunci su Cloud Run Jobs (europe-west6)
+
+Sostituisce l'esecuzione dei 25 workflow `crawler-group-NN` nelle Actions
+dell'account sospeso. Il codice dei crawler resta qui, nel sito; l'immagine
+contiene solo le dipendenze (`npm ci` completo) e Chromium.
+
+## Come gira
+Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX + 1`).
+1. `wave-state.mjs` fissa uno SHA del sito per tutta l'ondata (`crawler_waves/<execution>`
+   in Firestore, creato con precondizione `exists:false` dal primo task; `SITE_CODE_COMMIT`
+   vince su `origin/main`).
+2. Clone sparse **solo dei file che servono al gruppo** (niente `/*` con esclusioni): clone parziale
+   senza blob, albero dello SHA (`git ls-tree`, solo metadati), poi `scripts/ci/crawler-runner-closure.mjs`
+   calcola a giri la chiusura di import del gruppo (radici fisse + `scripts/...` citati nel suo
+   workflow), i dati condivisi letti dai crawler e i file dati dei soli membri (slice attiva,
+   archivio scaduto e shard, summary, spec prospector). Ogni giro scarica i file scoperti
+   (`git sparse-checkout set` con path esatti) finche' `pending` e' vuoto. Il log `MISURE-CHECKOUT`
+   riporta durata del clone, oggetti git (byte scaricati), albero di lavoro e picco di memoria prima
+   dei crawler.
+   **Prova che non manca niente:** `fs-trace.mjs` (`NODE_OPTIONS --import`) registra gli ENOENT e gli
+   `existsSync` falsi sotto `data/`, `scripts/`, `functions/`, `build-plugins/`, `packages/`...;
+   a fine task `runner-gaps.mjs` li confronta con l'albero dello SHA: ogni path che esiste nel
+   repository e manca dal checkout e' una lacuna e in shadow il task esce 6 con l'elenco
+   (`RUNNER_GAP <file|dir> <path>` e `gaps-<NN>.json` nel bucket). In modo commit lo stesso controllo
+   gira PRIMA della consegna (`crawler-group-launcher.mjs run --gap-check`, dopo i crawler e prima del
+   filtro dei timestamp e di `git-commit-data.sh --group-batch`): con una lacuna niente commit, niente
+   finalizzatore, niente ledger, exit 6. Una lacuna si aggiunge a
+   `SHARED_DATA_PATHS` / `FIXED_CODE_ROOTS`, non si ignora. Gli elenchi di cartella parziali
+   (`RUNNER_PARTIAL_LISTING`) sono informativi.
+3. Remote Config con il token del metadata server (`REMOTE_CONFIG_ACCESS_TOKEN`).
+4. `crawler-wave-plan.mjs`: membri dovuti per fascia (top 100 ogni giorno, 101-300 ogni
+   2, resto ogni 4; almeno uno per gruppo; il gruppo di quarantena esegue tutto).
+5. `crawler-group-launcher.mjs run`: esegue i passi del workflow generato (stessi `run:`,
+   stessi `env:`), relay spento, e in modo `commit` filtra le slice "solo timestamp"
+   (`crawler-wave-diff.mjs`, battito 24 h / 72 h / 5 giorni), poi
+   `git-commit-data.sh --group-batch`, finalizzatore e ledger.
+
+## Modi
+- `WAVE_MODE=shadow` (default): niente PAT, niente lease, niente push. Le uscite vanno in
+  `gs://frontaliere-ticino-crawler/shadow/<execution>/<NN>/` (`data.tgz`, `state.tgz`, `result.json`).
+- `WAVE_MODE=commit`: PAT del sito da Remote Config, lease `ci_leases/crawler-group-live-NN`
+  (TTL 6 h), un commit di gruppo con le guardie di sempre.
+
+## Chiamante e token
+`cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = secondi epoch della creazione dell'ondata seguiti
+dal suffisso dell'esecuzione (5 caratteri base 36) scritto in decimale a 8 cifre: 18 cifre, codifica iniettiva
+dell'esecuzione (altri nomi: `9` + secondi + byte a 3 cifre); token `<callerRunId>-1`, uguale per i 25 gruppi (il delivery gate raggruppa
+il ledger per token).
+
+## Costruire l'immagine
+`infra/crawler-runner/build.sh` (Cloud Build; contesto = solo questa cartella + i file di dipendenza).
+
+## Risorse e job (misurato)
+- Progetto `frontaliere-ticino`, regione `europe-west6`; job `crawler-wave`, service account
+  `crawler-runner` (senza chiavi JSON), immagine `crawler/crawler-runner:<12 hex di sha256 dei file che entrano nell'immagine>`: dipendenze, `Dockerfile` (base `node:22-bookworm-slim` fissata per digest) e i file copiati. Un tag non viene mai riscritto con un contenuto diverso; il job usa comunque il digest.
+- `--tasks 25 --parallelism 8 --cpu 2 --max-retries 0 --task-timeout 21000s`.
+- **Memoria: 8Gi, non 4Gi.** Il filesystem di un task Cloud Run Job e' in memoria: il clone sparse
+  della ricetta di produzione porta circa 3,9 GB di `data/` (di cui `data/jobs` 2,0 GB e
+  `data/all-known-job-slugs` 0,83 GB) e con 4Gi il `git checkout` e' stato ucciso (exit 137, esecuzione
+  `crawler-wave-xllfs`); con 8Gi il picco cgroup misurato fino alla fine del gruppo 25 e' 6,38 GB
+  (`crawler-wave-m6twg`). La ricetta ridotta (sopra) e il tetto di parallelismo
+  (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, default 4: il gruppo 24 passa da 8 a 4, i gruppi 15 e 16
+  restano a 3) servono a restare entro 8Gi.
+- Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
