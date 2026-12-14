@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { isInvokedDirectly } from './is-invoked-directly.mjs';
 /**
  * Cross-repository Firestore lease helper for the canonical jobs-data writer
