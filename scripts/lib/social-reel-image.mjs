@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { truncateAtWordBoundary } from './social-text.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -34,10 +35,7 @@ function readFontPair() {
 
 function truncate(text, maxChars) {
   const value = String(text || '');
-  if (value.length <= maxChars) return value;
-  const cut = value.slice(0, maxChars);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${(lastSpace > maxChars * 0.6 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+  return truncateAtWordBoundary(value, maxChars);
 }
 
 function brandFooter() {

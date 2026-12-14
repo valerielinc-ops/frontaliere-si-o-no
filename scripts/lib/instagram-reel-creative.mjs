@@ -10,6 +10,7 @@
 
 import { instagramEngagementMechanic } from './instagram-engagement.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-pack.mjs';
+import { truncateAtWordBoundary } from './social-text.mjs';
 
 export const INSTAGRAM_REEL_VARIANTS = Object.freeze([
   Object.freeze({
@@ -129,10 +130,7 @@ function safeText(value, fallback = '') {
 
 function boundedText(value, maxLength) {
   const text = safeText(value).replace(/[\u0000-\u001f\u007f]/gu, ' ').replace(/\s+/gu, ' ').trim();
-  if (text.length <= maxLength) return text;
-  const cut = text.slice(0, maxLength);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${(lastSpace > maxLength * 0.6 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+  return truncateAtWordBoundary(text, maxLength);
 }
 
 function sourceIdText(value) {
@@ -251,10 +249,11 @@ export function buildInstagramReelContent({ kind, dayLabel, item, creative, soci
     .map(narratedSentence)
     .join(' '));
   const voiceScript = subtitleSegments.join(' ');
+  const validSource = Boolean(sourceId && hasSourceTitle && displayTitle.length <= 90 && hasViews);
   const productionKit = {
     schemaVersion: 2,
-    valid: Boolean(sourceId && hasSourceTitle && title.length <= 90 && hasViews),
-    invalidReason: sourceId && hasSourceTitle && title.length <= 90 && hasViews
+    valid: validSource,
+    invalidReason: validSource
       ? null
       : 'verified-source-fact-exceeds-renderer-contract-or-is-missing',
     channel: 'instagram',

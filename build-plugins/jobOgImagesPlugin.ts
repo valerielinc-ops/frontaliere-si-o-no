@@ -37,6 +37,7 @@ import { fileURLToPath } from 'url';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { DatasetReadError, jobsFromParsedDataset } from './shared/readJobsDatasetStrict';
 import { peelDanglingClauseTail } from './shared/clauseTail.mjs';
+import { truncateAtWordBoundary } from '../scripts/lib/social-text.mjs';
 import { Worker } from 'worker_threads';
 import type { Plugin } from 'vite';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
@@ -321,11 +322,11 @@ const EMPLOYMENT_LABEL_IT: Record<string, string> = JOB_EMPLOYMENT_LABELS_BY_LOC
 function truncateText(s: string, maxChars: number): string {
   if (!s) return '';
   if (s.length <= maxChars) return s;
-  // Cut at word boundary
-  const slice = s.slice(0, maxChars);
-  const lastSpace = slice.lastIndexOf(' ');
+  const clipped = truncateAtWordBoundary(s, maxChars);
+  const withoutEllipsis = clipped.endsWith('…') ? clipped.slice(0, -1).trim() : clipped;
   // Shared peel — a word-boundary cut still stops mid-clause.
-  return peelDanglingClauseTail((lastSpace > maxChars * 0.6 ? slice.slice(0, lastSpace) : slice).trim()) + '…';
+  const peeled = peelDanglingClauseTail(withoutEllipsis);
+  return peeled ? `${peeled}…` : '…';
 }
 
 interface CardModel {

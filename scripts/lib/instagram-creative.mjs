@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { instagramEngagementMechanic } from './instagram-engagement.mjs';
 import { AUTONOMOUS_PROMOTION_PROTOCOL_READY } from './instagram-insights-decision.mjs';
 import { isGeneratedSocialCopyMode } from './social-copy-mode.mjs';
+import { truncateAtWordBoundary } from './social-text.mjs';
 
 export const INSTAGRAM_CREATIVE_FORMATS = Object.freeze({
   proof: Object.freeze({
@@ -500,10 +501,7 @@ function plainProductionText(value) {
 
 function productionText(value, maxLength) {
   const text = plainProductionText(value);
-  if (text.length <= maxLength) return text;
-  const cut = text.slice(0, maxLength);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${(lastSpace > maxLength * 0.6 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+  return truncateAtWordBoundary(text, maxLength);
 }
 
 function productionSourceId(value) {

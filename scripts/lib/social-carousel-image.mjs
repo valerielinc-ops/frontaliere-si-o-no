@@ -25,6 +25,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { truncateAtWordBoundary } from './social-text.mjs';
 import {
   INSTAGRAM_CAROUSEL_SAFE_AREA,
   instagramCarouselBackgroundForId,
@@ -50,10 +51,7 @@ function readFontPair() {
 
 function truncate(text, maxChars) {
   const s = String(text || '');
-  if (s.length <= maxChars) return s;
-  const cut = s.slice(0, maxChars);
-  const lastSpace = cut.lastIndexOf(' ');
-  return `${(lastSpace > maxChars * 0.6 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+  return truncateAtWordBoundary(s, maxChars);
 }
 
 function brandFooter(theme) {

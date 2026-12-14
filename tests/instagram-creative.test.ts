@@ -6,6 +6,7 @@ import {
   INSTAGRAM_CREATIVE_VARIANTS,
   INSTAGRAM_MAX_CAPTION_LENGTH,
   buildInstagramCaption,
+  buildInstagramCarouselProductionKit,
   chooseInstagramCreative,
   instagramSocialVisualCopy,
   enrichInstagramCreativeLedgerEntry,
@@ -289,6 +290,23 @@ describe('Instagram creative system', () => {
 });
 
 describe('carousel closing CTA contract', () => {
+  it('keeps long Unicode cover copy within the production text limit', () => {
+    const kit = buildInstagramCarouselProductionKit({
+      kind: 'article',
+      dayLabel: '10 ottobre 2026',
+      items: [{ title: 'Titolo verificato', statLabel: 'Visualizzazioni', statValue: '12', footerNote: 'Ieri' }],
+      sourceItems: [{ sourceId: 'articolo-verificato', title: 'Titolo verificato' }],
+      creative: chooseInstagramCreative({ kind: 'article', day: '2026-10-10' }),
+      visualCopy: { coverTitle: '🙂'.repeat(50) },
+      caption: 'Aggiornamento verificato.',
+    });
+
+    expect(kit.valid).toBe(true);
+    expect(kit.renderInput.title.length).toBeLessThanOrEqual(90);
+    expect(kit.renderInput.title.endsWith('…')).toBe(true);
+    expect(kit.renderInput.title).not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/u);
+  });
+
   it('appends exactly one objective-specific CTA slide after the ranked items', () => {
     const plan = buildCarouselSlidePlan({
       kicker: 'PARLIAMONE',

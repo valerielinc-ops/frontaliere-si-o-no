@@ -118,6 +118,42 @@ describe('Instagram Reel creative experiment', () => {
     expect(content.slides[2].body).toBe('');
   });
 
+  it('keeps long Unicode source titles intact while rendering within the title limit', () => {
+    const sourceTitle = '🙂'.repeat(50);
+    const content = buildInstagramReelContent({
+      kind: 'article',
+      dayLabel: '10 ottobre 2026',
+      item: { ...ITEM, title: sourceTitle },
+      creative: chooseInstagramReelCreative({ kind: 'article' }),
+    });
+    const renderedTitle = content.productionKit.renderInput.slides[1].title;
+
+    expect(content.productionKit.valid).toBe(true);
+    expect(content.productionKit.sourceFacts[0].title).toBe(sourceTitle);
+    expect(renderedTitle.length).toBeLessThanOrEqual(90);
+    expect(renderedTitle.endsWith('…')).toBe(true);
+    expect(renderedTitle).not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/u);
+  });
+
+  it('keeps missing source facts and metrics invalid', () => {
+    const creative = chooseInstagramReelCreative({ kind: 'article' });
+    const missingTitle = buildInstagramReelContent({
+      kind: 'article',
+      dayLabel: '10 ottobre 2026',
+      item: { ...ITEM, title: '' },
+      creative,
+    });
+    const missingViews = buildInstagramReelContent({
+      kind: 'article',
+      dayLabel: '10 ottobre 2026',
+      item: { ...ITEM, views: undefined },
+      creative,
+    });
+
+    expect(missingTitle.productionKit.valid).toBe(false);
+    expect(missingViews.productionKit.valid).toBe(false);
+  });
+
   it('uses a direct follow CTA without a keyword, DM, or promised reply', () => {
     const article = chooseInstagramReelCreative({ kind: 'article' });
     const job = chooseInstagramReelCreative({ kind: 'job' });

@@ -44,6 +44,7 @@ describe('active job social image metadata', () => {
     expect(CARD_SOURCE).toContain('const italianTitle = getItalianJobTitle(job)');
     expect(CARD_SOURCE).toContain('if (!slug || !italianTitle)');
     expect(CARD_SOURCE).toContain('title: truncateText(italianTitle, 82)');
+    expect(CARD_SOURCE).toContain('truncateAtWordBoundary(s, maxChars)');
   });
 
   it('renders the card with Italian employment labels', () => {
