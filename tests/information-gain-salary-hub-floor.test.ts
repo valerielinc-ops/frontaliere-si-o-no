@@ -91,11 +91,35 @@ const SHARED_METHOD_QUESTION = {
   fr: 'Comment le net de chaque scénario est-il calculé ?',
 } as const;
 
-const REPEATED_METHOD_HEADING = {
-  it: 'Come si calcola lo stipendio netto',
-  en: 'How net salary is calculated',
-  de: 'Wie das Nettogehalt berechnet wird',
-  fr: 'Comment le salaire net est calculé',
+const REMOVED_SHARED_HEADINGS = {
+  it: [
+    'Come si calcola lo stipendio netto',
+    'Il regime fiscale applicato',
+    'Impatto della situazione familiare',
+    'La zona di distanza dal confine',
+    'Budget mensile indicativo',
+  ],
+  en: [
+    'How net salary is calculated',
+    'Tax regime applied',
+    'Family situation impact',
+    'Border distance zone',
+    'Indicative monthly budget',
+  ],
+  de: [
+    'Wie das Nettogehalt berechnet wird',
+    'Angewandtes Steuerregime',
+    'Auswirkung der Familiensituation',
+    'Grenz-Distanzzone',
+    'Indikatives Monatsbudget',
+  ],
+  fr: [
+    'Comment le salaire net est calculé',
+    'Régime fiscal appliqué',
+    'Impact de la situation familiale',
+    'Zone de distance frontalière',
+    'Budget mensuel indicatif',
+  ],
 } as const;
 
 describe('information gain dei calcolatori di stipendio, misurato sull’output del plugin', () => {
@@ -158,7 +182,9 @@ describe('information gain dei calcolatori di stipendio, misurato sull’output 
       const indexHtml = buildScenarioIndexHtml({ locale, allScenarios: scenarios, distDir: DIST });
 
       expect(leafHtml).toContain(`href="${SCENARIO_INDEX_PATH[locale]}"`);
-      expect(leafHtml).not.toContain(REPEATED_METHOD_HEADING[locale]);
+      for (const heading of REMOVED_SHARED_HEADINGS[locale]) {
+        expect(leafHtml).not.toContain(heading);
+      }
       expect(visibleWords.length, `${locale}: la pagina scenario è sotto 50 parole`).toBeGreaterThanOrEqual(50);
       expect(indexHtml).toContain(SHARED_METHOD_QUESTION[locale]);
     }

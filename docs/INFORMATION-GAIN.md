@@ -512,6 +512,26 @@ che fa la stessa misura del gate ma sull'output del plugin, su tutti e quattro i
 locali, con soglia 5,5 % (il misurato meno un punto, e comunque sopra il floor
 5 % del gate).
 
+### Opportunity #21481: limite dei dati per il 40 %
+
+Il live scan del 2026-12-09 ha misurato `it:/calcola-stipendio/stipendio-netto-~2dbb39`
+al 7,1 % su 11 pagine. Il replay locale del renderer, dopo aver tolto dalle foglie
+le cinque spiegazioni identiche su metodo, regime, famiglia, distanza e budget
+(il metodo resta nell'indice degli scenari), misura la coorte completa di 18
+pagine all'**11,1 %**. La rimozione migliora il rapporto senza cambiare il floor
+del gate o la maschera dei numeri; il 40 % resta un obiettivo informativo.
+
+Qui il profilo è fisso: nuovo frontaliere, single, senza figli, entro 20 km. Tra le
+18 pagine varia solo il lordo; il netto, le imposte e le altre righe sono risultati
+numerici dello stesso modello. `scenarioLeverComparison.ts` già traduce in prosa
+le relazioni calcolate fra le leve, senza trasformare cifre in parole. Il dataset
+statico non contiene fatti personali per pagina come comune di residenza, età,
+premio LAMal individuale o età dei figli: gli altri parametri restano valori
+predefiniti condivisi. La misura non può arrivare al 40 % con altri fatti testuali
+senza una nuova variabile verificata per scenario o senza riformulare i numeri
+mascherati come parole. L'osservatore continua a tenere i risultati sopra il floor;
+il target riparte quando il dataset offre un dato indipendente reale.
+
 ## Cosa è cambiato con #7594 — la prima famiglia a payload numerico
 
 `build-plugins/shared/peerCohortComparison.ts` dice dove la pagina sta nella

@@ -881,8 +881,11 @@ export function generatePageHtml(
   //    AdSense slot render below the data area. Shared methodology is summarized
   //    on the scenario index; repeating regime, family, distance, and budget
   //    explanations here diluted the page-specific facts because the metric
-  //    masks their numeric differences. The leaf retains its results and tax
-  //    table FAQ. See docs/INFORMATION-GAIN.md.
+  //    masks their numeric differences. For a fixed cohort such as #21481,
+  //    only gross salary varies; the remaining outputs are numerical and the
+  //    audit masks them by design. Do not spell those values out as words to
+  //    inflate IGS: a higher target needs another verified per-scenario fact.
+  //    The leaf retains its results and tax-table FAQ. See docs/INFORMATION-GAIN.md.
   const leverHtml = renderScenarioLeverComparison({
     scenario,
     allScenarios,
