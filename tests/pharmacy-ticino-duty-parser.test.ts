@@ -22,10 +22,18 @@ describe('OFCT Ticino duty parser', () => {
     expect(result.warnings).toContain('mendrisiotto: last source row retained as boundary-only and not published');
   });
 
-  it('keeps an unrecognised pharmacy pending review', () => {
+  it('keeps an unrecognised pharmacy unresolved instead of emitting a dangling catalogue reference', () => {
     const result = buildPharmacyDuties(HTML, REGION, '2026-09-09T00:00:00.000Z', new Set());
-    expect(result.duties[0].status).toBe('pending_review');
-    expect(result.duties[0].verifiedAt).toBeUndefined();
+    expect(result.duties).toEqual([]);
+    expect(result.unresolved).toEqual([
+      expect.objectContaining({
+        name: 'Alchemilla',
+        postalCode: '6850',
+        city: 'Mendrisio',
+        startsAt: '2026-09-08T06:00:00.000Z',
+        reason: 'no matching Ticino catalogue identity',
+      }),
+    ]);
   });
 
   it('keeps nested cell markup and unquoted class attributes intact', () => {
@@ -37,7 +45,12 @@ describe('OFCT Ticino duty parser', () => {
 
   it('does not bridge a malformed row', () => {
     const html = `<table id="tabella_mese_corrente_compatta"><tr><td class="cella_farma_compatta_data">08/09/2026</td><td class="cella_farma_compatta_orario">08:00</td><td class="cella_farma_compatta_nome">Alchemilla</td><td class="cella_farma_compatta_localita">6850 Mendrisio</td></tr><tr><td class="cella_farma_compatta_data">10/09/2026</td><td class="cella_farma_compatta_orario">08:00</td><td class="cella_farma_compatta_nome">Riga incompleta</td></tr><tr><td class="cella_farma_compatta_data">12/09/2026</td><td class="cella_farma_compatta_orario">08:00</td><td class="cella_farma_compatta_nome">Amavita</td><td class="cella_farma_compatta_localita">6826 Riva San Vitale</td></tr><tr><td class="cella_farma_compatta_data">16/09/2026</td><td class="cella_farma_compatta_orario">08:00</td><td class="cella_farma_compatta_nome">Farmacia successiva</td><td class="cella_farma_compatta_localita">6900 Lugano</td></tr></table>`;
-    const result = buildPharmacyDuties(html, REGION, '2026-09-09T00:00:00.000Z');
+    const result = buildPharmacyDuties(
+      html,
+      REGION,
+      '2026-09-09T00:00:00.000Z',
+      new Set(['ti-alchemilla-mendrisio', 'ti-amavita-riva-san-vitale']),
+    );
     expect(result.duties).toHaveLength(1);
     expect(result.duties[0]).toMatchObject({
       startsAt: '2026-09-12T06:00:00.000Z',

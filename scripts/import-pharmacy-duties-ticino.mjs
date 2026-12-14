@@ -185,7 +185,17 @@ async function main() {
         : buildPharmacyDuties(html, region, attemptedAt, pharmacyIds);
       assertCompleteDutyResult(result, region);
       if (result.unresolved?.length) {
-        throw new Error(`${result.unresolved.length} Locarnese row(s) have no unique Ticino catalogue identity`);
+        const unresolvedDetails = result.unresolved
+          .map((row) => [
+            row.name,
+            [row.postalCode, row.city].filter(Boolean).join(' '),
+            row.startsAt,
+          ].filter(Boolean).join(' — '))
+          .join('; ');
+        throw new Error(
+          String(result.unresolved.length) + ' duty row(s) have no unique Ticino catalogue identity'
+          + (unresolvedDetails ? ': ' + unresolvedDetails : ''),
+        );
       }
       if (result.duties.length === 0) throw new Error(result.warnings.join('; ') || 'zero duty intervals parsed');
       duties.push(...result.duties);

@@ -161,15 +161,16 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
   const parsed = parsePharmacyDutyRows(html);
   const warnings = [...parsed.warnings];
   const duties = [];
+  const unresolved = [];
   const regionKey = typeof region?.key === 'string' && region.key.trim() ? region.key : 'unknown-region';
   if (!region || typeof region.name !== 'string' || !region.name.trim() || !isHttpsUrl(region.url)) {
     warnings.push(`${regionKey}: invalid duty source; no Ticino duty intervals emitted`);
-    return { duties, skipped: parsed.skipped, warnings };
+    return { duties, unresolved, skipped: parsed.skipped, warnings };
   }
   const fetchedAtMs = Date.parse(fetchedAt);
   if (!Number.isFinite(fetchedAtMs)) {
     warnings.push('invalid fetchedAt; no Ticino duty intervals emitted');
-    return { duties, skipped: parsed.skipped, warnings };
+    return { duties, unresolved, skipped: parsed.skipped, warnings };
   }
 
   // Boundary markers belong to the source order. Sorting first could pair a
@@ -179,7 +180,7 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
     && Date.parse(row.startsAt) <= Date.parse(rows[index - 1].startsAt));
   if (nonChronological) {
     warnings.push(`${region.key}: source rows are not chronological; no duty intervals emitted`);
-    return { duties, skipped: parsed.skipped, warnings };
+    return { duties, unresolved, skipped: parsed.skipped, warnings };
   }
 
   for (let index = 0; index < rows.length - 1; index += 1) {
@@ -194,6 +195,17 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
       continue;
     }
     const pharmacyId = makePharmacyId(row.name, row.city);
+    if (!pharmacyIds.has(pharmacyId)) {
+      unresolved.push({
+        name: row.name,
+        postalCode: row.postalCode,
+        city: row.city,
+        startsAt: row.startsAt,
+        sourceUrl: region.url,
+        reason: 'no matching Ticino catalogue identity',
+      });
+      continue;
+    }
     const endsAt = next.startsAt;
     const isExpired = Date.parse(endsAt) <= fetchedAtMs;
     duties.push({
@@ -204,16 +216,16 @@ export function buildPharmacyDuties(html, region, fetchedAt, pharmacyIds = new S
       startsAt: row.startsAt,
       endsAt,
       dutyType: 'day',
-      status: isExpired ? 'expired' : (pharmacyIds.has(pharmacyId) ? 'verified' : 'pending_review'),
+      status: isExpired ? 'expired' : 'verified',
       sourceUrl: region.url,
       sourceType: 'official',
       fetchedAt,
-      verifiedAt: !isExpired && pharmacyIds.has(pharmacyId) ? fetchedAt : undefined,
+      verifiedAt: !isExpired ? fetchedAt : undefined,
     });
   }
   if (parsed.rows.length > 0) warnings.push(`${region.key}: last source row retained as boundary-only and not published`);
   if (duties.length === 0) warnings.push(`${region.key}: no complete duty intervals found`);
-  return { duties: markDutyConflicts(duties), skipped: parsed.skipped, warnings };
+  return { duties: markDutyConflicts(duties), unresolved, skipped: parsed.skipped, warnings };
 }
 
 export function regionForDutyUrl(url) {
