@@ -72,12 +72,13 @@ describe('git-commit-data.sh GitHub auth hardening', () => {
       expect(command).toContain('git archive --format=tar');
       expect(command).not.toMatch(/--remote|https?:\/\/|ssh:\/\//u);
     }
-    // the history API lookup, the fetch of the retry loop, three pulls, two pushes.
+    // the history API lookup, the batch fetch-pack of the missing ownership slices, the fetch of the
+    // retry loop, three pulls, two pushes.
     expect(networkOps.map(({ text }) =>
       /TIMEOUT_SECONDS" "gh (\w+)/.exec(text)?.[1]
       ?? /TIMEOUT_SECONDS" (?:\\$|"git (\w+))/.exec(text)?.[1]
       ?? 'push')).toEqual([
-      'api', 'fetch', 'push', 'pull', 'pull', 'pull', 'push',
+      'api', 'fetch', 'fetch', 'push', 'pull', 'pull', 'pull', 'push',
     ]);
 
     const refreshedJustBefore = (line: { number: number }) => {
@@ -97,7 +98,7 @@ describe('git-commit-data.sh GitHub auth hardening', () => {
     const fetchLoop = bodyOf('git_fetch_retry');
     const historyLookup = bodyOf('lookup_remote_path_history');
     const direct = networkOps.filter((op) => !inBody(fetchLoop, op) && !inBody(historyLookup, op));
-    expect(direct).toHaveLength(5);
+    expect(direct).toHaveLength(6);
     for (const op of direct) {
       expect(refreshedJustBefore(op), `missing ensure_git_auth before line ${op.number}: ${op.text.trim()}`).toBe(true);
     }

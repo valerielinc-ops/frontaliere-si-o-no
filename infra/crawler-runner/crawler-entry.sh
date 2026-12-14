@@ -73,6 +73,15 @@ rm -rf site
 retry git clone --filter=blob:none --no-checkout --depth 50 --quiet "$SITE_URL" site
 cd site
 git config advice.detachedHead false
+# Niente gc ne' manutenzione in background nel checkout del runner: il suo filesystem e' in memoria e
+# conta nel limite, e un `gc --auto`/`maintenance run --auto` dopo i fetch del download minimo rallenta
+# i `git fetch` successivi (il finalizzatore ha 30 s: C1 del 2026-12-14 e' uscito con remote_fetch_failed).
+git config gc.auto 0
+git config maintenance.auto false
+git config fetch.writeCommitGraph false
+# Diagnosi dei tempi di git (opt-in): CRAWLER_RUNNER_GIT_TRACE=1 salva la traccia delle prestazioni di ogni
+# comando git del task (anche quelli lanciati dal finalizzatore) e la carica nel bucket a fine task.
+if [ "${CRAWLER_RUNNER_GIT_TRACE:-0}" = 1 ]; then export GIT_TRACE_PERFORMANCE="$RUNNER_TEMP/git-perf.log"; fi
 git sparse-checkout init --no-cone
 # Giro 0: solo lo strumento della chiusura, il workflow del gruppo e package.json.
 printf '%s\n' "/scripts/ci/crawler-runner-closure.mjs" "/.github/workflows/crawler-group-$GROUP.yml" "/package.json" \
@@ -203,6 +212,7 @@ else
   tar -czf "$RUNNER_TEMP/state.tgz" -C "$RUNNER_TEMP" "crawler-generation" 2>/dev/null && gcs_put "$RUNNER_TEMP/state.tgz" "commit-logs/$WAVE_ID/$GROUP/state.tgz" || true
 fi
 
+[ -s "$RUNNER_TEMP/git-perf.log" ] && gcs_put "$RUNNER_TEMP/git-perf.log" "$([ "$MODE" = shadow ] && echo shadow || echo commit-logs)/$WAVE_ID/$GROUP/git-perf.log" text/plain || true
 log "fine task: uscita $RUN_EXIT, lacune $GAPS_EXIT, dopo $(( $(date +%s) - START_EPOCH ))s"
 # Una lacuna dello sparse e' un fallimento in ogni modo: il crawler ha lavorato con dati diversi da quelli di
 # produzione. In commit la consegna e' gia' stata bloccata dal controllo prima del commit (--gap-check);
