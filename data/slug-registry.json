@@ -1185166,7 +1185166,10 @@
   "id|admin.ch|c8687313-9022-408b-9cad-868b1c207182": {
     "canonicalSlug": "spezialist-in-hlks-swiss-armed-forces-vtg-bern-9zxgva",
     "slugByLocale": {
-      "de": "spezialist-in-hlks-swiss-armed-forces-vtg-lavey-village"
+      "de": "spezialist-in-hlks-swiss-armed-forces-vtg-lavey-village",
+      "it": "spezialist-in-hlks-swiss-armed-forces-vtg-bern-9zxgva",
+      "en": "spezialist-in-hlks-swiss-armed-forces-vtg-bern-9zxgva",
+      "fr": "spezialist-in-hlks-swiss-armed-forces-vtg-bern-9zxgva"
     },
     "createdAt": "2026-12-04",
     "canton": "VD"
@@ -1186886,7 +1186889,10 @@
   "id|admin.ch|3c18f23e-1ed5-4a57-9347-45daca3cd785": {
     "canonicalSlug": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-zimmerwald-be-wqz9lh",
     "slugByLocale": {
-      "de": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-wald"
+      "de": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-wald",
+      "it": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-zimmerwald-be-wqz9lh",
+      "en": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-zimmerwald-be-wqz9lh",
+      "fr": "ict-system-spezialist-in-professional-swiss-armed-forces-vtg-zimmerwald-be-wqz9lh"
     },
     "createdAt": "2026-12-04",
     "canton": "BE"
@@ -1218723,5 +1218729,56 @@
     },
     "createdAt": "2026-12-13",
     "canton": "BS"
+  },
+  "id|admin.ch|79d79835-b068-48fa-aa43-323f4dd500c8": {
+    "canonicalSlug": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
+    "slugByLocale": {
+      "en": "legal-counsel-defense-law-swiss-armed-forces-vtg-bern",
+      "de": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
+      "fr": "juriste-en-droit-de-la-defense-swiss-armed-forces-vtg-bern"
+    },
+    "createdAt": "2026-12-14",
+    "canton": "BE"
+  },
+  "id|admin.ch|a09aa22a-de89-4864-9bdb-95636f8147e0": {
+    "canonicalSlug": "spezialist-in-infrastruktur-e-dlp-planer-in-swiss-armed-forces-vtg-bern-o1mdp3",
+    "slugByLocale": {
+      "it": "spezialist-in-infrastruktur-e-dlp-planer-in-swiss-armed-forces-vtg-bern-o1mdp3",
+      "de": "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern-o1mdp3"
+    },
+    "createdAt": "2026-12-14",
+    "canton": "BE"
+  },
+  "id|admin.ch|c5df1b64-40ff-4910-a010-daa95cc123aa": {
+    "canonicalSlug": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
+    "slugByLocale": {
+      "it": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
+      "en": "operations-specialist-control-systems-swiss-armed-forces-vtg-bern",
+      "de": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
+      "fr": "specialiste-de-l-exploitation-des-systemes-de-conduite-swiss-armed-forces-vtg-bern"
+    },
+    "createdAt": "2026-12-14",
+    "canton": "BE"
+  },
+  "id|admin.ch|0628806d-a722-45aa-ae03-534217268374": {
+    "canonicalSlug": "cyber-ingegnere-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern-67ui23",
+    "slugByLocale": {
+      "it": "cyber-ingegnere-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern-67ui23",
+      "en": "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern-67ui23",
+      "de": "cyber-ingenieur-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern-67ui23"
+    },
+    "createdAt": "2026-12-14",
+    "canton": "BE"
+  },
+  "id|admin.ch|8171c9b7-0830-4f43-9c84-eae02833d3aa": {
+    "canonicalSlug": "centro-di-reclutamento-psicologo-psicologo-mels-35-swiss-armed-forces-vtg-mels",
+    "slugByLocale": {
+      "it": "centro-di-reclutamento-psicologo-psicologo-mels-35-swiss-armed-forces-vtg-mels",
+      "en": "psychologist-recruitment-center-mels-35-swiss-armed-forces-vtg-mels-0l4r3d",
+      "de": "psychologe-psychologin-rekrutierungszentrum-mels-35-swiss-armed-forces-vtg-mels-0l4r3d",
+      "fr": "centre-de-recrutement-de-psychologues-mels-35-swiss-armed-forces-vtg-mels-0l4r3d"
+    },
+    "createdAt": "2026-12-14",
+    "canton": "SG"
   }
 }
