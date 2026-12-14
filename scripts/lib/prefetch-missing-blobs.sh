@@ -7,8 +7,8 @@
 # on its own, one pack per blob: 729 crawler slices took 446 s on a Cloud Run job (2026-12-14),
 # and the 729 packs and loose objects left the checkout in a state where the next
 # `git fetch --depth=2000` of the group finalizer ran past its 30 s cap. The ids are listed
-# first (metadata only, no lazy fetch) and fetched together, which is what git does itself for a
-# batch of known ids, so the archive that follows finds everything locally.
+# first (metadata only, no lazy fetch) and fetched together with one `git fetch-pack --stdin`, so the
+# archive that follows finds everything locally.
 #
 # Never fatal for the caller's correctness: if this fails, the archive still fetches on demand.
 set -euo pipefail
@@ -32,5 +32,8 @@ if [ "$count" -eq 0 ]; then
 fi
 
 started="$SECONDS"
-git fetch --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin "$remote" < "$ids_file"
+# `git fetch <remote> <blob id>` cannot be used: its connectivity check expects commits ("bad revision",
+# "did not send all necessary objects"). fetch-pack takes the ids as wants and writes one pack.
+url="$(git remote get-url "$remote")"
+git fetch-pack --stdin --no-progress "$url" < "$ids_file" > /dev/null
 echo "prefetch-missing-blobs: $count blobs under $path fetched in one request in $((SECONDS - started))s"

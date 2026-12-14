@@ -41,12 +41,13 @@ function fixture() {
 const missing = (repo: string, rev: string) => git(repo, 'rev-list', '--objects', '--missing=print', `${rev}:data/jobs/by-crawler`)
   .split('\n').filter((line) => line.startsWith('?')).length;
 
-/** Fetches that git starts on its own towards the promisor, or that the script starts, for blobs. */
+/** Requests towards the remote for objects: promisor fetches that git starts on its own, and the script's fetch-pack. */
 function blobFetches(trace: string): number {
   if (!existsSync(trace)) return 0;
   return readFileSync(trace, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
-    .filter((event) => event.event === 'child_start' && Array.isArray(event.argv)
-      && event.argv.includes('fetch') && event.argv.includes('--stdin')).length;
+    .filter((event) => Array.isArray(event.argv)
+      && ((event.event === 'child_start' && event.argv.includes('fetch') && event.argv.includes('--stdin'))
+        || (event.event === 'start' && event.argv.includes('fetch-pack')))).length;
 }
 
 const run = (runner: string, trace: string, ...args: string[]) => spawnSync(BASH_BIN, [SCRIPT, ...args], {
