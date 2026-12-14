@@ -823,8 +823,7 @@
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.624Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-b6f3dc76ff8e",
@@ -1620,8 +1619,7 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:54:52.605Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-4d4d1ff6f773",
@@ -1791,8 +1789,7 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:54:52.601Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-786cee972fff",
@@ -2485,8 +2482,7 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:54:52.585Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-a4aa6d37edea",
@@ -2744,8 +2740,7 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T21:54:52.577Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-9e092b3b79c9",
@@ -3173,8 +3168,7 @@
       "validThrough": "2027-01-06T21:37:43.495Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:55:13.493Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:55:13.493Z"
     }
   ]
 }

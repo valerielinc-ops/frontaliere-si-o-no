@@ -1063,8 +1063,7 @@
       "streetAddress": "Chêne-Bourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:24:27.861Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-d43187499a0e",
@@ -1175,8 +1174,7 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:24:27.860Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-d80a67c03804",
@@ -1770,8 +1768,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:24:27.855Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-6de748d88e94",
@@ -2020,8 +2017,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:24:27.854Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-865d22739b92",
@@ -3105,8 +3101,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.843Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-30fc07631af7",
@@ -3190,8 +3185,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.843Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-6c3e8bba77e5",
@@ -3362,8 +3356,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:24:27.841Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-199ab5ee1edf",
@@ -4128,8 +4121,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:24:27.835Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-276f0d0c7a8a",
@@ -4462,8 +4454,7 @@
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:24:27.827Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-fa3d399eb9eb",
@@ -5552,8 +5543,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:27.808Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-1c3f18ccfe94",
@@ -5637,8 +5627,7 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:27.806Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hug-68ffb650004d",
@@ -6135,7 +6124,6 @@
       "validThrough": "2027-03-08T21:24:27.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.794Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-en-logistique-100-hug-geneve"
@@ -6222,7 +6210,6 @@
       "validThrough": "2027-03-08T21:24:27.793Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.793Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "conseiller-ou-conseillere-juridique-80-a-100-hug-geneve"
@@ -6309,7 +6296,6 @@
       "validThrough": "2027-03-08T21:24:27.791Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.791Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "psychologue-psychotherapeute-70-a-80-hug-puplinge"
@@ -6396,7 +6382,6 @@
       "validThrough": "2027-03-08T21:24:27.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.783Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "specialiste-rh-en-gestion-des-litiges-80-a-100-hug-geneve"
@@ -6569,7 +6554,6 @@
       "validThrough": "2027-03-08T21:24:27.780Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.780Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "stage-data-analyst-migration-de-tableaux-de-bord-vers-qlik-sense-100-hug-geneve"
@@ -7259,8 +7243,7 @@
       "validThrough": "2027-02-22T21:25:08.798Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:27.878Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:24:27.878Z"
     },
     {
       "id": "hug-a67f037f62c1",

@@ -417,8 +417,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:25:52.056Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-4218f2de2254",
@@ -488,8 +487,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:25:51.085Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-bfcea79bfe77",
@@ -734,7 +732,6 @@
       "validThrough": "2027-03-08T21:25:48.475Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:25:48.475Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
@@ -1089,8 +1086,7 @@
       "validThrough": "2027-03-07T21:15:13.043Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:25:55.560Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:25:55.560Z"
     },
     {
       "id": "planzer-5d71559a0083",

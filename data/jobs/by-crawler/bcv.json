@@ -115,8 +115,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:01.352Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-d498783ebcbc",
@@ -382,8 +381,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:21:59.274Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-e18d41db539c",
@@ -639,8 +637,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:57.270Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-1f84b3d537fe",
@@ -734,8 +731,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:21:56.605Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-b6033672a7dd",
@@ -914,8 +910,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:55.301Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-11af5c449c40",
@@ -1169,8 +1164,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:53.288Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-b8e3ada134c5",
@@ -1260,8 +1254,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-12T21:21:52.619Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-d0f07647c4ee",
@@ -2607,8 +2600,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:42.248Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-db9241ae070e",
@@ -2697,8 +2689,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-05T21:21:41.568Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-92aca8b98e5a",
@@ -2782,8 +2773,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:40.923Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-b1620f533e64",
@@ -2870,8 +2860,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:21:40.166Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-8fce1c7108a5",
@@ -2958,8 +2947,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:21:39.498Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-5e76431e9e02",
@@ -3048,8 +3036,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:38.642Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-e96d207349d9",
@@ -3138,8 +3125,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:37.938Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bcv-8800f4b231a5",
@@ -3315,8 +3301,7 @@
       "validThrough": "2027-02-08T21:21:31.567Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:22:01.666Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:22:01.666Z"
     }
   ]
 }

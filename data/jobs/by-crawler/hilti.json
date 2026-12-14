@@ -84,8 +84,7 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:59.403Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-19799-en",
@@ -334,8 +333,7 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:21:59.401Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-21354-de",
@@ -604,8 +602,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:21:59.399Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-21397-de",
@@ -790,8 +787,7 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:21:59.393Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-21637-en",
@@ -957,8 +953,7 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:21:59.391Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-22392-de",
@@ -1041,8 +1036,7 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:21:59.390Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-22371-fr",
@@ -1291,8 +1285,7 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:21:59.385Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hilti-22747-de",
@@ -1530,7 +1523,6 @@
       "validThrough": "2027-03-08T21:21:59.379Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:21:59.379Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "teamlead-hr-operations-m-w-d-hilti-ch"
