@@ -3,8 +3,8 @@ import {
   CLOUD_RUN_CALLER_REPOSITORY,
   isCloudRunCaller,
   isCrawlerCallerRepository,
-} from '../scripts/lib/crawler-generation-caller.mjs';
-import { validateCrawlerGenerationLedgerEntry } from '../scripts/lib/crawler-generation-ledger.mjs';
+} from '../scripts/lib/crawler-generation-ledger.mjs';
+import { createCrawlerGenerationLedgerEntry, validateCrawlerGenerationLedgerEntry } from '../scripts/lib/crawler-generation-ledger.mjs';
 
 describe('chiamante cloud-run delle generazioni crawler', () => {
   it('accetta owner/repo e il chiamante Cloud Run, nient\'altro', () => {
@@ -17,10 +17,23 @@ describe('chiamante cloud-run delle generazioni crawler', () => {
     expect(isCloudRunCaller('valerielinc-ops/frontaliere-si-o-no')).toBe(false);
   });
 
-  it('la riga di ledger con il chiamante Cloud Run non e\' scartata per il chiamante', () => {
-    const errors = (callerRepository: string) => (validateCrawlerGenerationLedgerEntry({ callerRepository } as never) as { errors: string[] }).errors;
-    const read = (value: string[]) => value;
-    expect(read(errors(CLOUD_RUN_CALLER_REPOSITORY))).not.toContain('invalid_caller_repository');
-    expect(read(errors('cloud-run:altro/job'))).toContain('invalid_caller_repository');
+  it('la riga di ledger con il chiamante Cloud Run e\' valida, con un altro chiamante no', () => {
+    const manifest = (callerRepository: string) => ({
+      group: '07',
+      generationToken: '1797236113-1',
+      callerRepository,
+      callerRunId: '1797236113',
+      callerRunAttempt: 1,
+      checkedAt: '2026-12-14T21:00:00.000Z',
+      remote: { commit: 'a'.repeat(40) },
+      digest: `sha256:${'b'.repeat(64)}`,
+      valid: true,
+      reasons: [],
+    });
+    const ok = validateCrawlerGenerationLedgerEntry(createCrawlerGenerationLedgerEntry(manifest(CLOUD_RUN_CALLER_REPOSITORY)) as never);
+    expect(ok).toMatchObject({ valid: true });
+    const bad = validateCrawlerGenerationLedgerEntry(createCrawlerGenerationLedgerEntry(manifest('cloud-run:altro/job')) as never);
+    expect(bad).toMatchObject({ valid: false });
+    expect((bad as { errors: string[] }).errors).toContain('invalid_caller_repository');
   });
 });

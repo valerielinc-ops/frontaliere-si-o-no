@@ -4,7 +4,7 @@ import {
   fetchMetadataAccessToken,
   isCloudRunJob,
   usesAmbientCloudCredentials,
-} from '../scripts/lib/cloud-run-adc.mjs';
+} from '../scripts/lib/global-data-pipeline-lease.mjs';
 import { acquireLease, releaseLease } from '../scripts/lib/global-data-pipeline-lease.mjs';
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });

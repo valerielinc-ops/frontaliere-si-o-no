@@ -2,7 +2,7 @@
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import { hasPostingDateProvenance, mergeSourcePostingDates } from './lib/source-posting-date.mjs';
-import { usesAmbientCloudCredentials } from './lib/cloud-run-adc.mjs';
+import { usesAmbientCloudCredentials } from './lib/global-data-pipeline-lease.mjs';
 import {
   cachedRegisteredCompanyAddress,
   readJobpostingAddressCache,

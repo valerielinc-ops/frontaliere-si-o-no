@@ -1,5 +1,5 @@
 import { canonicalJson, digestDocument } from './canonical-json-digest.mjs';
-import { GROUP_MANIFEST_REASON_CODES } from './crawler-generation-ledger.mjs';
+import { GROUP_MANIFEST_REASON_CODES, isCrawlerCallerRepository } from './crawler-generation-ledger.mjs';
 import { validateCrawlerGenerationReceipt } from './crawler-generation-receipt.mjs';
 import { isCrawlerGenerationToken } from './crawler-generation-token.mjs';
 import {
@@ -9,7 +9,6 @@ import {
   normalizeCrawlerGroupIds,
 } from './crawler-generation-group-ids.mjs';
 import { GITHUB_WORKFLOW_DISPATCH_API_VERSION } from '../../functions/src/githubApiHeaders.js';
-import { isCrawlerCallerRepository } from './crawler-generation-caller.mjs';
 
 export { canonicalJson, digestDocument, isCrawlerGenerationToken };
 

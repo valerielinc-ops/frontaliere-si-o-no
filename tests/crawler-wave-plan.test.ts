@@ -48,7 +48,7 @@ describe('fasce delle ondate crawler', () => {
 });
 
 describe('membri dovuti di un gruppo', () => {
-  const plan = loadGroupPlan('01');
+  const plan = loadGroupPlan('02');
   const keys = plan.members.map(healthKeyOf);
   const health = (age: Record<string, number>, extra: Record<string, object> = {}) => ({
     crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1, _lastObservedFreshnessAt: hoursAgo(age[key] ?? 0), ...(extra[key] ?? {}) }])),
@@ -57,14 +57,14 @@ describe('membri dovuti di un gruppo', () => {
 
   it('e\' dovuto da (intervallo - 4 h) in poi', () => {
     const [a, b] = keys;
-    const result = planGroup({ group: '01', plan, health: health({ [a]: 24 - DUE_SLACK_HOURS, [b]: 24 - DUE_SLACK_HOURS - 1 }), tiersDoc, now: NOW });
+    const result = planGroup({ group: '02', plan, health: health({ [a]: 24 - DUE_SLACK_HOURS, [b]: 24 - DUE_SLACK_HOURS - 1 }), tiersDoc, now: NOW });
     expect(result.due).toContain(plan.members[0].slug);
     expect(result.due).not.toContain(plan.members[1].slug);
     expect(result.forced).toBeNull();
   });
 
   it('un gruppo ha sempre almeno un membro (altrimenti il ledger lo legge not_persisted)', () => {
-    const result = planGroup({ group: '01', plan, health: health({}), tiersDoc, now: NOW });
+    const result = planGroup({ group: '02', plan, health: health({}), tiersDoc, now: NOW });
     expect(result.due).toHaveLength(1);
     expect(result.forced).toBe(result.due[0]);
   });
@@ -72,7 +72,7 @@ describe('membri dovuti di un gruppo', () => {
   it('un membro in cooldown con ripresa futura non e\' dovuto', () => {
     const [a] = keys;
     const result = planGroup({
-      group: '01', plan, tiersDoc, now: NOW,
+      group: '02', plan, tiersDoc, now: NOW,
       health: health({ [a]: 100 }, { [a]: { status: 'rate-limited-cooldown', _lastObservedRateLimit: { nextAttemptAfter: new Date(NOW.getTime() + 3_600_000).toISOString() } } }),
     });
     expect(result.due).not.toContain(plan.members[0].slug);
@@ -81,7 +81,7 @@ describe('membri dovuti di un gruppo', () => {
 
   it('senza freschezza nota e\' dovuto; il gruppo di quarantena esegue tutto', () => {
     const noFreshness = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1 }])) };
-    expect(planGroup({ group: '01', plan, health: noFreshness, tiersDoc, now: NOW }).due).toHaveLength(plan.members.length);
+    expect(planGroup({ group: '02', plan, health: noFreshness, tiersDoc, now: NOW }).due).toHaveLength(plan.members.length);
     const quarantine = loadGroupPlan('25');
     const result = planGroup({ group: '25', plan: quarantine, health: { crawlers: {} }, now: NOW });
     expect(result.quarantine).toBe(true);

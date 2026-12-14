@@ -33,7 +33,7 @@ import YAML from 'yaml';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
-import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-caller.mjs';
+import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
 export { CLOUD_RUN_CALLER_REPOSITORY };
 export const GROUP_IDS = Object.freeze(Array.from({ length: 25 }, (_, i) => String(i + 1).padStart(2, '0')));
 

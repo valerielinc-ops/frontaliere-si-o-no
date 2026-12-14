@@ -1,7 +1,6 @@
 import { digestDocument } from './canonical-json-digest.mjs';
 import { isCrawlerGroupId } from './crawler-generation-group-ids.mjs';
 import { isCrawlerGenerationToken } from './crawler-generation-token.mjs';
-import { isCrawlerCallerRepository } from './crawler-generation-caller.mjs';
 
 export const GROUP_MANIFEST_REASON_CODES = Object.freeze([
   'wait_failed',
@@ -19,6 +18,29 @@ export const GROUP_MANIFEST_REASON_CODES = Object.freeze([
   'duplicate_slice_ownership',
   'manifest_internal_error',
 ]);
+
+/**
+ * Chi puo' firmare un manifest/ledger di generazione crawler: un repository
+ * GitHub (`owner/repo`, il workflow di gruppo) oppure il Cloud Run Job
+ * `crawler-wave`, il cui `callerRunId` e' l'id numerico dell'ondata
+ * (secondi epoch della creazione di `crawler_waves/<execution>`) e il cui
+ * token `<callerRunId>-<tentativo>` e' lo stesso per i 25 gruppi dell'ondata.
+ * Il barrier GitHub continua a pretendere il repository del workflow: i
+ * manifest cloud-run entrano nel ledger e nel delivery gate, non
+ * nell'osservatore GitHub. Vive qui (e non in un modulo a parte) per non
+ * allargare la chiusura di import hash-bound dei workflow di gruppo.
+ */
+export const CLOUD_RUN_CALLER_REPOSITORY = 'cloud-run:frontaliere-ticino/crawler-wave';
+const GITHUB_REPOSITORY_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
+export function isCrawlerCallerRepository(value) {
+  return typeof value === 'string'
+    && (GITHUB_REPOSITORY_RE.test(value) || value === CLOUD_RUN_CALLER_REPOSITORY);
+}
+
+export function isCloudRunCaller(value) {
+  return value === CLOUD_RUN_CALLER_REPOSITORY;
+}
 
 const LEDGER_COMMIT_RE = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const LEDGER_HASH_RE = /^sha256:[a-f0-9]{64}$/;

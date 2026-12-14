@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import { getServiceAccountAccessToken } from './google-service-account-token.mjs';
-import { usesAmbientCloudCredentials } from './cloud-run-adc.mjs';
+import { usesAmbientCloudCredentials } from './global-data-pipeline-lease.mjs';
 
 export const FIRESTORE_READ_METRIC = 'custom.googleapis.com/firestore/reads_by_caller';
 export const FIRESTORE_PROJECT_ID = 'frontaliere-ticino';
