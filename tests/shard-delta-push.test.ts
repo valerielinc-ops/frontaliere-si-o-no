@@ -286,11 +286,26 @@ function runPush(
   const curlStub = join(binDir, 'curl');
   const realCurl = execFileSync('sh', ['-c', 'command -v curl'], { encoding: 'utf8' }).trim();
   const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
-  if (extraEnv.SHARD_TEST_LAYOUT_PROBE_ERROR === '1') {
+  if (extraEnv.SHARD_TEST_LAYOUT_PROBE_ERROR === '1' || extraEnv.SHARD_TEST_EXPECT_PAT_AUTH) {
     const gitStub = join(binDir, 'git');
     writeFileSync(gitStub, [
       '#!/bin/sh',
-      'if [ "$#" -ge 5 ] && [ "$1" = "-C" ] && [ "$3" = "cat-file" ] && [ "$4" = "-t" ]; then',
+      'is_clone=0',
+      'for arg in "$@"; do [ "$arg" = "clone" ] && is_clone=1; done',
+      'if [ -n "${SHARD_TEST_EXPECT_PAT_AUTH:-}" ] && [ "$is_clone" = 1 ]; then',
+      '  if [ "$#" -lt 5 ] || [ "$1" != "-c" ] || [ "$2" != "credential.helper=" ] || [ "$3" != "-c" ] || [ "$5" != "clone" ]; then',
+      '    echo "PAT baseline clone did not configure the credential helper" >&2; exit 97',
+      '  fi',
+      '  if [ "${SHARD_PUSH_TOKEN:-}" != "$SHARD_TEST_EXPECT_PAT_AUTH" ]; then',
+      '    echo "PAT baseline clone did not receive the selected token" >&2; exit 98',
+      '  fi',
+      '  credentials="$(printf "protocol=https\\nhost=github.com\\npath=owner/repo.git\\n\\n" | '
+        + `${JSON.stringify(realGit)} "$1" "$2" "$3" "$4" credential fill 2>/dev/null)`" || exit 99`,
+      '  case "$credentials" in *"password=$SHARD_TEST_EXPECT_PAT_AUTH"*) ;; *) echo "PAT credential helper did not return the selected token" >&2; exit 100 ;; esac',
+      '  case "$*" in *"$SHARD_TEST_EXPECT_PAT_AUTH"*) echo "PAT leaked into Git argv" >&2; exit 101 ;; esac',
+      '  printf "verified\\n" > "$SHARD_TEST_PAT_AUTH_CAPTURE"',
+      'fi',
+      'if [ "${SHARD_TEST_LAYOUT_PROBE_ERROR:-}" = "1" ] && [ "$#" -ge 5 ] && [ "$1" = "-C" ] && [ "$3" = "cat-file" ] && [ "$4" = "-t" ]; then',
       '  case "$5" in',
       '    HEAD:*_tree) echo "simulated remote layout read failure" >&2; exit 128 ;;',
       '  esac',
@@ -1359,10 +1374,13 @@ describe('delta push degli shard', () => {
             GITHUB_PAT: 'test-pat',
             SHARD_REPO_OVERRIDE: testCase.fakeRepo,
             GIT_CONFIG_GLOBAL: configureUrlRewrite(scenario, testCase.fakeRepo),
+            SHARD_TEST_EXPECT_PAT_AUTH: 'test-pat',
+            SHARD_TEST_PAT_AUTH_CAPTURE: join(scenario.root, 'pat-baseline-auth'),
           },
           testCase.target,
         );
         expect(result.status).toBe(0);
+        expect(readFileSync(join(scenario.root, 'pat-baseline-auth'), 'utf8').trim()).toBe('verified');
         expect(result.output).toContain('deploy key missing — reading the current tree over HTTPS before the PAT fallback');
         expect(result.output).toContain('pushed via the PAT fallback after deploy-key missing');
         expect(treeFiles(scenario.remote)).toContain(testCase.path);

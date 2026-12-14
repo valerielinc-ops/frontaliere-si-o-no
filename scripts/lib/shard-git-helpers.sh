@@ -1384,6 +1384,26 @@ shard_orphan_init() {
 # world-readable on a runner) and never in a `set -x` trace of the push.
 _SHARD_CRED_HELPER='!f() { test "$1" = get && printf "username=x-access-token\npassword=%s\n" "$SHARD_PUSH_TOKEN"; }; f'
 
+# shard_git_with_optional_pat <token> <git arguments...>
+# Use the same token-only credential helper for private HTTPS reads (notably
+# the baseline clone before the PAT fallback push). An empty token preserves
+# the caller's existing SSH/editorial credential setup. The PAT stays in the
+# environment, never in a remote URL or Git's argv.
+shard_git_with_optional_pat() {
+  if [ "$#" -lt 2 ]; then
+    echo "::error::shard_git_with_optional_pat requires a token slot and Git command" >&2
+    return 1
+  fi
+  local token="$1"
+  shift
+  if [ -z "$token" ]; then
+    git "$@"
+    return $?
+  fi
+  SHARD_PUSH_TOKEN="$token" GIT_TERMINAL_PROMPT=0 \
+    git -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" "$@"
+}
+
 # Normalize the PAT fallback delay before it reaches `sleep` or arithmetic.
 # Bash 3.2 has integer-only arithmetic, while `sleep` accepts fractions; keep
 # the fractional value for the wait and use awk for the bounded doubling.

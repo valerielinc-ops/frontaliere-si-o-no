@@ -554,7 +554,7 @@ push_section_shard() {
         fi
         echo "$section-$loc shard: deploy key missing — reading the current tree over HTTPS before the PAT fallback"
       fi
-      if git clone -q --depth 1 --filter=blob:none --no-checkout \
+      if shard_git_with_optional_pat "$fallback_token" clone -q --depth 1 --filter=blob:none --no-checkout \
            "$clone_repo" "$stage" 2>/dev/null \
          && [ -d "$stage/.git" ]; then
         if git -C "$stage" rev-parse -q --verify HEAD >/dev/null 2>&1; then

@@ -385,7 +385,7 @@ push_shard() {
       fi
       echo "$loc shard: deploy key missing — reading the current tree over HTTPS before the PAT fallback"
     fi
-    if git clone -q --depth 1 --filter=blob:none --no-checkout \
+    if shard_git_with_optional_pat "$fallback_token" clone -q --depth 1 --filter=blob:none --no-checkout \
          "$clone_repo" "$stage" 2>/dev/null \
        && [ -d "$stage/.git" ]; then
       # A listed-but-unreadable marker is not a zero: flatten the staged
