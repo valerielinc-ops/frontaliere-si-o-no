@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 import {
   FIXED_CODE_ROOTS,
   SHARED_DATA_DIRS,
+  shellSiblingRefs,
+  shellRefs,
+  shellMissingRefs,
+  SHELL_DELIVERY_RE,
   SHARED_DATA_PATHS,
   computeClosure,
   escapeSparsePath,
@@ -105,6 +109,39 @@ describe('chiusura di import del runner: pezzi', () => {
   });
 });
 
+describe('script di shell: fratelli chiamati per nome', () => {
+  const tree = new Set(['scripts/lib/a.sh', 'scripts/lib/b.sh', 'scripts/lib/c.mjs', 'scripts/ci/d.mjs', 'scripts/lib/solo-commento.sh', 'data/x.js']);
+  it('trova i nomi rispetto alla cartella dello script, anche con ../ e senza il path', () => {
+    const text = [
+      '# chiama solo-commento.sh in un commento',
+      'bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/b.sh"',
+      'node "$(dirname "$0")/c.mjs" --x',
+      'node "$(dirname "$0")/../ci/d.mjs"',
+      'echo data/x.js',
+    ].join('\n');
+    expect(shellSiblingRefs('scripts/lib/a.sh', text, tree).sort()).toEqual(['scripts/ci/d.mjs', 'scripts/lib/b.sh', 'scripts/lib/c.mjs']);
+  });
+});
+
+describe('script di shell: prova sul disco del checkout', () => {
+  it('un fratello mancante e un .sh di scripts/ mancante sono lacune; con tutto presente non ce ne sono', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shell-gaps-'));
+    const write = (rel: string, text: string) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); };
+    const tree = ['scripts/lib/deliver.sh', 'scripts/lib/clear.sh', 'scripts/lib/helper.mjs', 'scripts/lib/non-chiamato.sh'];
+    write('scripts/lib/deliver.sh', 'bash "$(dirname "$0")/clear.sh"\nnode "$(dirname "$0")/helper.mjs"\nnode scripts/lib/helper.mjs\n');
+    write('scripts/lib/non-chiamato.sh', 'echo ok\n');
+    // clear.sh e helper.mjs non sono sul disco
+    const missing = shellMissingRefs({ root: dir, treeList: tree, scanFiles: ['scripts/lib/deliver.sh'] });
+    expect([...new Set(missing.map((m: { path: string }) => m.path))].sort()).toEqual(['scripts/lib/clear.sh', 'scripts/lib/helper.mjs']);
+    write('scripts/lib/clear.sh', 'echo\n');
+    write('scripts/lib/helper.mjs', '//\n');
+    expect(shellMissingRefs({ root: dir, treeList: tree, scanFiles: ['scripts/lib/deliver.sh'] })).toEqual([]);
+    fs.rmSync(path.join(dir, 'scripts/lib/non-chiamato.sh'));
+    expect(shellMissingRefs({ root: dir, treeList: tree }).map((m: { path: string }) => m.path)).toEqual(['scripts/lib/non-chiamato.sh']);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
 describe('chiusura di import del runner: sul repository', () => {
   const tracked = trackedFiles();
   const trackedSet = new Set(tracked);
@@ -136,6 +173,19 @@ describe('chiusura di import del runner: sul repository', () => {
     expect(result.paths.some((p: string) => p.startsWith('data/all-known-job-slugs/'))).toBe(false);
     expect(result.paths.some((p: string) => p.startsWith('data/jobs/by-crawler/') && !result.memberKeys.some((k: string) => p === `data/jobs/by-crawler/${k}.json`))).toBe(false);
     expect(paths.has('data/slug-registry.json')).toBe(true);
+    // la shell non ha una traccia: tutti i .sh di scripts/ ci sono, e ogni file che uno script
+    // raggiungibile chiama (`node "$dir/x.mjs"`, `node scripts/...`, `source`, `bash`) e' nella chiusura
+    for (const shell of tracked.filter((file: string) => SHELL_DELIVERY_RE.test(file))) expect(paths.has(shell), shell).toBe(true);
+    const calledFromShell: string[] = [];
+    for (const shell of result.reachable.filter((file: string) => file.endsWith('.sh'))) {
+      for (const ref of shellRefs(shell, fs.readFileSync(path.join(REPO, shell), 'utf8'), trackedSet)) {
+        calledFromShell.push(ref);
+        expect(paths.has(ref), `${shell} -> ${ref}`).toBe(true);
+      }
+    }
+    expect(calledFromShell.some((ref) => ref.endsWith('.mjs'))).toBe(true);
+    // la consegna (git-commit-data.sh) chiama script fratelli per nome: C1 del 2026-12-14 e' uscito 127 senza questo
+    for (const sibling of ['scripts/lib/clear-checkout-git-credentials.sh', 'scripts/lib/configure-main-push-auth.sh', 'scripts/lib/git-push-rejection.sh']) expect(paths.has(sibling), sibling).toBe(true);
     // il crawler condiviso legge ogni adapter del registro (S2: 166 mancanti, saltati in silenzio)
     const adapters = tracked.filter((file: string) => file.startsWith('data/jobs-crawler-adapters/'));
     expect(adapters.length).toBeGreaterThan(100);
