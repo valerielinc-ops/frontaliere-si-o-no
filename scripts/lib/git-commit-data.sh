@@ -2412,18 +2412,19 @@ grouped_ownership_view_prepare() {
       ownership_missing=unknown
     fi
     ownership_total="$(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only "$remote_sha" -- data/jobs/by-crawler 2>/dev/null | grep -c . || true)"
-    # One request for every missing slice: `git archive` alone asks the promisor once per blob
-    # (729 slices took 446 s and left the checkout with 729 packs on a Cloud Run job). A failure
-    # here only costs the time of the on-demand path below.
+    # One request for every missing slice: left to lazy fetching they arrive one by one and one of the
+    # lazy fetches pulled 1,4 GB (446-600 s on a Cloud Run job, 97 MB and ~100 s when batched). The
+    # slices are then written with extract-tree-paths.sh, not `git archive`, which keeps fetching
+    # blobs outside the pathspec. A failure here only costs the time of the on-demand path below.
     if [[ "$ownership_missing" =~ ^[0-9]+$ ]] && [ "$ownership_missing" -gt 0 ]; then
       ensure_git_auth
-      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS" "git fetch-pack of missing ownership slices" \
-        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/prefetch-missing-blobs.sh" "$remote_sha" data/jobs/by-crawler origin \
+      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS" "git fetch of missing ownership slices" \
+        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/prefetch-missing-blobs.sh" "$remote_sha" data/jobs/by-crawler \
         || echo "⚠️ grouped-isolated: batch prefetch of ${ownership_missing} slices failed; falling back to on-demand fetch"
     fi
-    if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "git archive remote crawler ownership view" \
-      bash -o pipefail -c 'git archive --format=tar "$1" data/jobs/by-crawler | tar -xf - -C "$2"' \
-      crawler-ownership-view "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot"; then
+    if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "extract remote crawler ownership view" \
+      bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract-tree-paths.sh" \
+      "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" data/jobs/by-crawler; then
       echo "❌ grouped-isolated: could not materialise remote crawler slices for ownership guard"
       return 1
     fi
@@ -2463,9 +2464,9 @@ grouped_ownership_view_refresh() {
       fi
     done < "$changed_file_list"
     if [ "${#present_paths[@]}" -gt 0 ]; then
-      if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "git archive changed crawler ownership slices" \
-        bash -o pipefail -c 'sha=$1; dest=$2; shift 2; git archive --format=tar "$sha" -- "$@" | tar -xf - -C "$dest"' \
-        crawler-ownership-delta "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" "${present_paths[@]}"; then
+      if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "extract changed crawler ownership slices" \
+        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract-tree-paths.sh" \
+        "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" "${present_paths[@]}"; then
         echo "❌ grouped-isolated: could not refresh changed remote crawler slices for ownership guard"
         return 1
       fi

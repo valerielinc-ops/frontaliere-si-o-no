@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const SCRIPT = resolve(import.meta.dirname, '../scripts/lib/prefetch-missing-blobs.sh');
+const EXTRACT = resolve(import.meta.dirname, '../scripts/lib/extract-tree-paths.sh');
 const BASH_BIN = ['/opt/homebrew/bin/bash', '/usr/local/bin/bash'].find(existsSync) ?? 'bash';
 const SLICES = 12;
 
@@ -31,6 +32,9 @@ function fixture() {
   for (let index = 0; index < SLICES; index += 1) {
     writeFileSync(join(seed, `data/jobs/by-crawler/s${index}.json`), `${JSON.stringify([{ id: `s${index}`, pad: 'x'.repeat(500 + index) }])}\n`);
   }
+  // `git archive` reads the .gitattributes of every directory above the path; a blobless clone lacks them too.
+  writeFileSync(join(seed, '.gitattributes'), '*.json text eol=lf\n');
+  writeFileSync(join(seed, 'data/.gitattributes'), '*.json -diff\n');
   git(seed, 'add', '-A');
   git(seed, 'commit', '-q', '-m', 'seed');
   git(seed, 'push', '-q', 'origin', 'HEAD:main');
@@ -41,13 +45,12 @@ function fixture() {
 const missing = (repo: string, rev: string) => git(repo, 'rev-list', '--objects', '--missing=print', `${rev}:data/jobs/by-crawler`)
   .split('\n').filter((line) => line.startsWith('?')).length;
 
-/** Requests towards the remote for objects: promisor fetches that git starts on its own, and the script's fetch-pack. */
+/** Requests towards the remote for objects: promisor fetches that git starts on its own (child_start) and the script's own `git fetch --stdin` (start). */
 function blobFetches(trace: string): number {
   if (!existsSync(trace)) return 0;
   return readFileSync(trace, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
-    .filter((event) => Array.isArray(event.argv)
-      && ((event.event === 'child_start' && event.argv.includes('fetch') && event.argv.includes('--stdin'))
-        || (event.event === 'start' && event.argv.includes('fetch-pack')))).length;
+    .filter((event) => Array.isArray(event.argv) && (event.event === 'child_start' || event.event === 'start')
+      && event.argv.includes('fetch') && event.argv.includes('--stdin')).length;
 }
 
 const run = (runner: string, trace: string, ...args: string[]) => spawnSync(BASH_BIN, [SCRIPT, ...args], {
@@ -64,9 +67,13 @@ describe('prefetch-missing-blobs.sh', () => {
       const trace = join(root, 'trace-prefetch.json');
       const result = run(runner, trace, rev, 'data/jobs/by-crawler');
       expect(result.status, `${result.stdout}${result.stderr}`).toBe(0);
-      expect(result.stdout).toContain(`${SLICES} blobs under data/jobs/by-crawler fetched in one request`);
+      expect(result.stdout).toContain(`${SLICES + 2} blobs under data/jobs/by-crawler fetched in one request`);
       expect(blobFetches(trace)).toBe(1);
       expect(missing(runner, rev)).toBe(0);
+      // the attribute blobs of the parent directories are local too: archive would otherwise fetch them lazily
+      for (const attr of ['.gitattributes', 'data/.gitattributes']) {
+        expect(spawnSync('git', ['cat-file', '-e', `${rev}:${attr}`], { cwd: runner, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } }).status, attr).toBe(0);
+      }
 
       // Parity: the archive of the prefetched tree is the whole tree, with no further fetch.
       const archiveTrace = join(root, 'trace-archive.json');
@@ -95,7 +102,60 @@ describe('prefetch-missing-blobs.sh', () => {
       expect(blobFetches(join(root, 't2.json'))).toBe(0);
       const unknown = run(runner, join(root, 't3.json'), rev, 'data/no-such-dir');
       expect(unknown.status).toBe(0);
-      expect(unknown.stdout).toContain('nothing to prefetch');
+      expect(unknown.stdout).toContain('0 blobs missing');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  it('uses `git fetch --stdin` with no negotiation, never fetch-pack (no https transport) and never a bare `git fetch <oid>`', () => {
+    const code = readFileSync(SCRIPT, 'utf8').split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
+    expect(code).not.toMatch(/fetch-pack/u);
+    expect(code).toContain('fetch.negotiationAlgorithm=noop');
+    expect(code).toMatch(/fetch "\$remote"[\s\S]*--filter=blob:none --stdin/u);
+  });
+
+  it('extract-tree-paths.sh writes the same files as git archive, after the prefetch, with no further request', () => {
+    const { root, runner } = fixture();
+    try {
+      const rev = git(runner, 'rev-parse', 'origin/main');
+      expect(run(runner, join(root, 'trace-prefetch.json'), rev, 'data/jobs/by-crawler').status).toBe(0);
+
+      const extracted = join(root, 'extracted');
+      const trace = join(root, 'trace-extract.json');
+      const result = spawnSync(BASH_BIN, [EXTRACT, rev, extracted, 'data/jobs/by-crawler'], {
+        cwd: runner, encoding: 'utf8', env: { ...process.env, GIT_TRACE2_EVENT: trace, GIT_NO_LAZY_FETCH: '1' },
+      });
+      expect(result.status, `${result.stdout}${result.stderr}`).toBe(0);
+      expect(result.stdout).toContain(`${SLICES} files from`);
+      expect(blobFetches(trace)).toBe(0);
+
+      const archived = join(root, 'archived');
+      mkdirSync(archived);
+      execFileSync(BASH_BIN, ['-c', 'git archive --format=tar "$1" data/jobs/by-crawler | tar -xf - -C "$2"', 'x', rev, archived], { cwd: runner });
+      for (let index = 0; index < SLICES; index += 1) {
+        const rel = `data/jobs/by-crawler/s${index}.json`;
+        expect(readFileSync(join(extracted, rel), 'utf8')).toBe(readFileSync(join(archived, rel), 'utf8'));
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  it('extract-tree-paths.sh takes several paths and leaves everything else out', () => {
+    const { root, runner } = fixture();
+    try {
+      const rev = git(runner, 'rev-parse', 'origin/main');
+      expect(run(runner, join(root, 't.json'), rev, 'data/jobs/by-crawler/s1.json', 'data/jobs/by-crawler/s2.json').status).toBe(0);
+      const out = join(root, 'out');
+      const result = spawnSync(BASH_BIN, [EXTRACT, rev, out, 'data/jobs/by-crawler/s1.json', 'data/jobs/by-crawler/s2.json'], {
+        cwd: runner, encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1' },
+      });
+      expect(result.status, `${result.stdout}${result.stderr}`).toBe(0);
+      expect(existsSync(join(out, 'data/jobs/by-crawler/s1.json'))).toBe(true);
+      expect(existsSync(join(out, 'data/jobs/by-crawler/s2.json'))).toBe(true);
+      expect(existsSync(join(out, 'data/jobs/by-crawler/s3.json'))).toBe(false);
+      expect(existsSync(join(out, '.gitattributes'))).toBe(false);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
