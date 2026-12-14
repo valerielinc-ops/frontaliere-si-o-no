@@ -10,7 +10,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
-import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import {
+  carryReplacedExpiredEntry,
+  collapseDuplicateRouteEntries,
+  localeRouteKeys,
+} from '../scripts/lib/expired-jobs-archive.mjs';
 
 type Row = Record<string, any>;
 
@@ -102,6 +106,7 @@ function activeJob(id: string, slug: string, source: number, extra: Row = {}): R
 
 beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   root = mkdtempSync(path.join(tmpdir(), 'backfill-expired-routes-'));
   clock = Math.floor((NOW - 90 * DAY) / 1000);
   mkdirSync(path.dirname(activePath()), { recursive: true });
@@ -112,6 +117,51 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   rmSync(root, { recursive: true, force: true });
+});
+
+describe('history backfill: route ownership before writes', () => {
+  it('refuses an ambiguous active-route owner without changing either target file', () => {
+    const route = 'operatore-lugano';
+    const historicalActive = activeJob('acme-owner', route, 1, { firstSeenAt: daysAgo(45) });
+    const activeOwner = activeJob('acme-owner', route, 1);
+    const ambiguousExpired = record(route, 2);
+    delete ambiguousExpired.sourceIdentity;
+
+    commit({ active: [historicalActive, unrelatedDrop()], expired: [ambiguousExpired] });
+    commit({ active: [activeOwner], expired: [ambiguousExpired] });
+    const activeBefore = readFileSync(activePath());
+    const expiredBefore = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.refusedOwnership).toBe(1);
+    expect(readFileSync(activePath())).toEqual(activeBefore);
+    expect(readFileSync(expiredPath())).toEqual(expiredBefore);
+    expect(JSON.parse(readFileSync(activePath(), 'utf8'))[0].id).toBe('acme-owner');
+  });
+
+  it('refuses an active owner of an alias planned by the same backfill run', () => {
+    const expiredRows = [record('expired-a', 1, { previousSlugs: ['shared-route'] }),
+      record('expired-b', 2, { previousSlugs: ['shared-route'] })];
+    const planned = collapseDuplicateRouteEntries(structuredClone(expiredRows), { source: 'test' }).entries;
+    const plannedAlias = [...routesOf(planned)].find((route) => (
+      route.startsWith('it:shared-route-') && /-[0-9a-f]{8}$/u.test(route)
+    ));
+    expect(plannedAlias).toBeDefined();
+    const activeOwner = activeJob('acme-alias-owner', plannedAlias!.slice('it:'.length), 3);
+
+    commit({ active: [activeOwner, unrelatedDrop()], expired: expiredRows });
+    commit({ active: [activeOwner], expired: expiredRows });
+    const activeBefore = readFileSync(activePath());
+    const expiredBefore = readFileSync(expiredPath());
+
+    const result = run();
+
+    expect(result?.refusedOwnership).toBe(1);
+    expect(readFileSync(activePath())).toEqual(activeBefore);
+    expect(readFileSync(expiredPath())).toEqual(expiredBefore);
+    expect(JSON.parse(readFileSync(activePath(), 'utf8'))[0].id).toBe('acme-alias-owner');
+  });
 });
 
 describe('history backfill: served expired routes', () => {

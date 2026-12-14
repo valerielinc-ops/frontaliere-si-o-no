@@ -56,7 +56,11 @@ import {
 } from './lib/expired-slice-store.mjs';
 import { historySinceArgs } from './ci/prefetch-history-blobs.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
-import { archiveRecordSourceIdentities, buildStableJobIdentity } from './lib/job-identity.mjs';
+import {
+  archiveRecordNamesPosting,
+  archiveRecordSourceIdentities,
+  buildStableJobIdentity,
+} from './lib/job-identity.mjs';
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 
@@ -510,13 +514,6 @@ export function processSlice(sliceFile, {
   const metadata = historicalIndex.enrich([...bySlug.values()]);
   const activeMetadata = historicalIndex.enrichActive(currentJobs);
 
-  if (activeMetadata.enrichedEntries > 0 && !DRY_RUN) {
-    const nextPayload = Array.isArray(currentPayload)
-      ? currentJobs
-      : { ...(currentPayload || {}), jobs: currentJobs };
-    writeJsonAtomic(currentPath, nextPayload);
-  }
-
   let added = 0;
   // Indexed after the enrichment, which gives legacy rows their sourceIdentity.
   const lostIdentityIndex = indexArchive();
@@ -561,6 +558,63 @@ export function processSlice(sliceFile, {
     [...bySlug.values()].sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
     { source: 'backfill-expired-from-history' },
   ).entries;
+  // `archived` includes aliases planned by the collapse above. Verify their
+  // ownership against every active row in this crawler slice before either
+  // target file is written; locale presence alone cannot distinguish an
+  // active owner from an unrelated expired claim.
+  const activeOwnersByRoute = new Map();
+  for (const activeJob of currentJobs) {
+    for (const route of localeRouteKeys(activeJob)) {
+      const owners = activeOwnersByRoute.get(route) || [];
+      owners.push(activeJob);
+      activeOwnersByRoute.set(route, owners);
+    }
+  }
+  const expiredOwnersByRoute = new Map();
+  for (const expiredJob of archived) {
+    for (const route of localeRouteKeys(expiredJob)) {
+      const owners = expiredOwnersByRoute.get(route) || [];
+      owners.push(expiredJob);
+      expiredOwnersByRoute.set(route, owners);
+    }
+  }
+  const hasProvenSamePosting = (left, right) => {
+    // `archiveRecordNamesPosting` deliberately retains a legacy fallback when
+    // neither side has stable identity. That fallback is not enough to prove
+    // route ownership here: missing/unknown identity must remain ambiguous.
+    if (archiveRecordSourceIdentities(left).size === 0
+      || archiveRecordSourceIdentities(right).size === 0) return false;
+    return archiveRecordNamesPosting(left, right);
+  };
+  const ownershipConflicts = new Set();
+  for (const [route, expiredOwners] of expiredOwnersByRoute) {
+    const owners = [...expiredOwners, ...(activeOwnersByRoute.get(route) || [])];
+    for (let index = 0; index < expiredOwners.length; index += 1) {
+      const expiredOwner = expiredOwners[index];
+      for (const other of owners) {
+        if (other === expiredOwner) continue;
+        if (!hasProvenSamePosting(expiredOwner, other)) ownershipConflicts.add(route);
+      }
+    }
+  }
+  if (ownershipConflicts.size > 0) {
+    const routes = [...ownershipConflicts];
+    console.error(
+      `::error::backfill-expired-from-history/${sliceFile}: refusing to write the slice, `
+      + `${routes.length} emitted route(s) have conflicting or unproven ownership `
+      + `(${routes.slice(0, 10).join(', ')})`,
+    );
+    return {
+      crawlerKey,
+      scannedCommits: sliceCommits.length,
+      lost: lostById.size,
+      added: 0,
+      recovered: 0,
+      enriched: 0,
+      activeEnriched: 0,
+      refusedOwnership: routes.length,
+    };
+  }
   // Last boundary before the write: whatever step caused it, a route the
   // archive served on entry and nobody serves now would become a 404. Keep the
   // archive on disk untouched and say which routes were at stake.
@@ -578,11 +632,17 @@ export function processSlice(sliceFile, {
       added: 0,
       recovered: 0,
       enriched: 0,
-      activeEnriched: activeMetadata.enrichedEntries,
+      activeEnriched: 0,
       refusedRoutes: droppedRoutes.length,
     };
   }
   if (!DRY_RUN) {
+    if (activeMetadata.enrichedEntries > 0) {
+      const nextPayload = Array.isArray(currentPayload)
+        ? currentJobs
+        : { ...(currentPayload || {}), jobs: currentJobs };
+      writeJsonAtomic(currentPath, nextPayload);
+    }
     // Shard placement + the 90 MB ceiling on every file.
     writeExpiredSliceRows(crawlerKey, archived, { dir: expiredDir, existing: existingShards });
   }
@@ -629,7 +689,7 @@ function main() {
     summary.scannedTotal += result.scannedCommits;
     if (result.lost > 0) summary.withDrops++;
     summary.lostTotal += result.lost;
-    if (result.refusedRoutes > 0) summary.refusedArchives++;
+    if (result.refusedRoutes > 0 || result.refusedOwnership > 0) summary.refusedArchives++;
     summary.addedTotal += result.added;
     summary.recoveredTotal += result.recovered;
     summary.enrichedTotal += result.enriched;
@@ -648,7 +708,7 @@ function main() {
   console.log(`   Archives enriched: ${summary.enrichedTotal} entries across ${summary.withMetadata} crawlers`);
   console.log(`   Active slices enriched: ${summary.activeEnrichedTotal} jobs`);
   console.log(`   Total commits scanned: ${summary.scannedTotal}`);
-  console.log(`   Archives left untouched (route loss refused): ${summary.refusedArchives}`);
+  console.log(`   Archives left untouched (route safety refused): ${summary.refusedArchives}`);
 }
 
 // Importing the module (tests) must not start a repository-wide backfill.
