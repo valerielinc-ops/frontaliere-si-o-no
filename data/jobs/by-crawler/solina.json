@@ -625,7 +625,6 @@
       "validThrough": "2027-01-07T21:20:59.394Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:20:59.394Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-gesundheit-soziales-pflegehelfer-in-solina-spiez"
@@ -1377,8 +1376,7 @@
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-07T21:20:56.741Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "solina-4f13d23c1c99",
@@ -1461,8 +1459,7 @@
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:20:56.365Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "solina-460daa09dbe8",
@@ -2054,8 +2051,7 @@
       "streetAddress": "Standortübergreifend",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:20:53.689Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "solina-f31e697c58fd",
@@ -2258,7 +2254,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:20:52.891Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "assistente-di-cura-stiftung-solina-steffisburg-ziegelei": "BE",
@@ -2448,8 +2443,7 @@
       "validThrough": "2027-01-06T21:20:20.234Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:21:01.965Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:21:01.965Z"
     }
   ]
 }

@@ -399,8 +399,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:20:32.953Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-2e3142eab3a1",
@@ -899,8 +898,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-14T21:20:32.948Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-2c20daa03a1d",
@@ -983,8 +981,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-14T21:20:32.946Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-364233e35278",
@@ -1152,8 +1149,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:20:32.942Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-82e3960246bb",
@@ -1891,8 +1887,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:20:32.929Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-9a8002c51493",
@@ -2208,8 +2203,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:20:32.916Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-d8f754b5e1f7",
@@ -2278,8 +2272,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:20:32.906Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-ff4b14fd44fe",
@@ -2483,8 +2476,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:20:32.902Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-542b173a9a8c",
@@ -2616,8 +2608,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:20:32.895Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-d84f63f74ec2",
@@ -3540,8 +3531,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T21:20:32.872Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-43df3cc1eaa3",
@@ -3624,8 +3614,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T21:20:32.871Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-aa028edc38cf",
@@ -4753,8 +4742,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:20:32.849Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-c8cbd8772254",
@@ -5800,8 +5788,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:20:32.819Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-dcc3f4249088",
@@ -6275,8 +6262,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:20:32.799Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "emil-frey-5fe10aa61f6f",
@@ -6923,7 +6909,6 @@
       "validThrough": "2027-03-08T21:20:32.770Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:20:32.770Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "chef-des-ventes-occasions-emil-frey-les-acacias"
@@ -7263,8 +7248,7 @@
       "validThrough": "2027-03-02T21:14:47.544Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:20:32.972Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:20:32.972Z"
     }
   ]
 }

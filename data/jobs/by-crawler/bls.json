@@ -268,8 +268,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "bls-4c9d688c1511",
@@ -639,8 +638,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bönigen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "bls-d6dabb34a823",
@@ -928,8 +926,7 @@
       "addressRegion": "BE",
       "streetAddress": "Hasle bei Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "bls-9d7c2dfda76b",

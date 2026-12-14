@@ -100,8 +100,7 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.965Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zindel-united-swiss-13fcdd2e8e4a",
@@ -198,8 +197,7 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.963Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "zindel-united-swiss-70297c4d7ea9",
@@ -689,8 +687,7 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:38:27.952Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

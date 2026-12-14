@@ -198,8 +198,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:11.645Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "orell-fuessli-thalia-730a3693c147",
@@ -355,8 +354,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:27:11.641Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "orell-fuessli-thalia-19c5f36afdd1",
@@ -434,8 +432,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:11.640Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "orell-fuessli-thalia-5444e3a466dc",
@@ -766,8 +763,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:11.634Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "orell-fuessli-thalia-12c9d96b2373",
@@ -845,8 +841,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:27:11.619Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "orell-fuessli-thalia-e0857c3f3a5b",
@@ -1441,8 +1436,7 @@
       "validThrough": "2027-01-06T21:40:30.507Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:27:11.652Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:27:11.652Z"
     },
     {
       "id": "orell-fuessli-thalia-a600e5cf2fee",
@@ -1616,8 +1610,7 @@
       "validThrough": "2027-02-28T21:40:30.479Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:27:11.652Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-08T21:27:11.652Z"
     }
   ]
 }
