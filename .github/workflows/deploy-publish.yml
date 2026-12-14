@@ -209,7 +209,7 @@ jobs:
       build_id: ${{ steps.plan.outputs.build_id }}
       source_run_attempt: ${{ needs.validate-source-build.outputs.source_run_attempt }}
       # Resolve once outside any locale/Pages environment.
-      editorial_marker_transport: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}
+      editorial_marker_transport: protected-oidc-v1
       healthy_locales: ${{ steps.plan.outputs.healthy_locales }}
       stale_locales: ${{ steps.plan.outputs.stale_locales }}
       stale_reasons: ${{ steps.plan.outputs.stale_reasons }}
@@ -251,6 +251,12 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+
+      - name: Validate protected marker configuration before publication work
+        env:
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts --configuration-only
 
       - name: Read source matrix jobs
         env:
@@ -1301,8 +1307,6 @@ jobs:
           SHARD_VALLESE_IT_DEPLOY_KEY: ${{ secrets.SHARD_VALLESE_IT_DEPLOY_KEY }}
           SHARD_ZUGO_IT_DEPLOY_KEY: ${{ secrets.SHARD_ZUGO_IT_DEPLOY_KEY }}
           SHARD_SANGALLO_IT_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
           SHARD_PUSH_MODE: ${{ vars.SHARD_PUSH_MODE == 'delta' && 'delta' || 'full' }}
           FANOUT_AUTO_THRESHOLD_PCT: ${{ vars.FANOUT_AUTO_THRESHOLD_PCT || '40' }}
           SHARD_DELTA_CDN_REWRITE: ${{ vars.SHARD_DELTA_CDN_REWRITE == '' && 'changed' || vars.SHARD_DELTA_CDN_REWRITE }}
@@ -1517,30 +1521,18 @@ jobs:
           fi
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
-      - name: Heartbeat excluded articolisvizzera IT shard
-        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
+      - name: Verify excluded articolisvizzera IT marker
+        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' }}
         env:
           EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
-          GH_TOKEN: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.GITHUB_TOKEN || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
-          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
-          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
-          DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY || '' }}
-        run: |
-          set -euo pipefail
-          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
-            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
-            exit 0
-          fi
-          export GITHUB_SHA="$DEPLOY_HEAD_SHA"
-          timeout --verbose --signal=TERM --kill-after=120s 4200s \
-            node scripts/ci/with-shard-writer-lock.mjs \
-              --section articolisvizzera --locale it --policy wait --timeout-ms 3600000 -- \
-              bash scripts/lib/heartbeat-section-shard.sh articolisvizzera it
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
       - name: Download IT root source artifact
         uses: actions/download-artifact@v8
         with:
@@ -2537,43 +2529,26 @@ jobs:
           CDN_JOB_FINISH_RESERVE_S: 180
         run: GITHUB_RUN_ID="$CDN_IT_RUN_ID" bash scripts/lib/wait-cdn-build-id.sh "$DEPLOY_BUILD_ID"
 
-      # This write must happen before the durable-receipt fast path below. A
-      # receipt proves that a previous publisher completed the locale tail; it
-      # does not prove that an older attempt advanced the excluded
-      # articolisvizzera shard's generation marker. Keep the marker write in a
-      # separate step so both the normal and the receipt-reuse paths share the
-      # same fail-closed gate.
-      - name: Heartbeat excluded articolisvizzera non-IT shard
-        id: heartbeat-excluded-articolisvizzera-nonit
-        if: matrix.locale != 'it' && (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false')
-        continue-on-error: true
+      # Verify the private Forgejo marker before either the durable-receipt
+      # fast path or any shard push. A prior locale receipt cannot authorize a
+      # new source generation.
+      - name: Verify excluded articolisvizzera marker
+        id: verify-excluded-articolisvizzera-marker
+        if: matrix.locale != 'it'
         env:
           EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
-          GH_TOKEN: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.GITHUB_TOKEN || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
-          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
-          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
-          DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY || '' }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY || '' }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY || '' }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY || '' }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
         run: |
           set -euo pipefail
           cd "$PUBLISHER_ROOT"
-          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
-            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
-          else
-            export GITHUB_SHA="$DEPLOY_HEAD_SHA"
-            timeout --verbose --signal=TERM --kill-after=120s 4200s \
-              node scripts/ci/with-shard-writer-lock.mjs \
-                --section articolisvizzera --locale "${BUILD_LOCALE}" --policy wait --timeout-ms 3600000 -- \
-                bash scripts/lib/heartbeat-section-shard.sh articolisvizzera "${BUILD_LOCALE}"
-          fi
-          echo 'articolisvizzera_heartbeat_succeeded=true' >> "$GITHUB_OUTPUT"
+          node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+          echo 'articolisvizzera_marker_verified=true' >> "$GITHUB_OUTPUT"
 
       # A duplicate publisher can have passed the matrix-level resolver before
       # the first publisher wrote its receipt. Re-read after this locale job has
@@ -2732,14 +2707,6 @@ jobs:
           SHARD_SANGALLO_EN_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_EN_DEPLOY_KEY }}
           SHARD_SANGALLO_DE_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_DE_DEPLOY_KEY }}
           SHARD_SANGALLO_FR_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           SHARD_PUSH_MODE: ${{ vars.SHARD_PUSH_MODE == 'delta' && 'delta' || 'full' }}
           FANOUT_AUTO_THRESHOLD_PCT: ${{ vars.FANOUT_AUTO_THRESHOLD_PCT || '40' }}
           # Default to rewriting only the files a delta push reads; the staged
@@ -2852,16 +2819,8 @@ jobs:
             echo "::error::could not order the section list — refusing to push a partial set of shards"
             exit 1
           }
-          # deploy-shard-sections.sh intentionally omits externally served
-          # article sections. When articolisvizzera emission is skipped, this
-          # tail still has one required marker-only write, so include it in the
-          # bounded fan-out explicitly; otherwise push_one never receives the
-          # section and the fail-closed gate can only report false.
-          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] \
-            && ! printf '%s\n' "$order" | grep -Fxq articolisvizzera; then
-            order="${order}"$'\n'articolisvizzera
-            echo "section push order: added articolisvizzera heartbeat section"
-          fi
+          # Externally served article sections have no payload push here.
+          # Their same-generation marker is verified before this fan-out.
           echo "section push order (longest-first): $(echo "$order" | tr '\n' ' ')"
 
           export BP_FAILED_FILE="$RUNNER_TEMP/shard-push-failed-$loc.txt"
@@ -2876,20 +2835,19 @@ jobs:
           exit "$fail"
 
       # Section pushes are normally resilient: a failed remote keeps serving
-      # its last-known-good payload. The build-skipped articolisvizzera shard is
-      # different because this heartbeat is its only generation write. Promote
-      # that one failure out of the continue-on-error step so the matrix job is
-      # red, no locale receipt is admitted, and deploy remains skipped.
-      - name: Require excluded articolisvizzera heartbeat
-        id: require-excluded-articolisvizzera-heartbeat
+      # its last-known-good payload. The build-skipped articolisvizzera shard
+      # has no payload push in this workflow, so its private marker proof is a
+      # hard precondition for the locale receipt and Pages deployment.
+      - name: Require excluded articolisvizzera marker
+        id: require-excluded-articolisvizzera-marker
         if: always() && matrix.locale != 'it'
         env:
           ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
-          HEARTBEAT_SUCCEEDED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_succeeded || 'false' }}
+          MARKER_VERIFIED: ${{ steps.verify-excluded-articolisvizzera-marker.outputs.articolisvizzera_marker_verified || 'false' }}
         run: |
           set -euo pipefail
-          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$HEARTBEAT_SUCCEEDED" != true ]; then
-            echo "::error::articolisvizzera-${{ matrix.locale }} heartbeat did not update .shard-source; refusing a green non-IT tail"
+          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$MARKER_VERIFIED" != true ]; then
+            echo "::error::articolisvizzera-${{ matrix.locale }} marker verification failed; refusing a green non-IT tail"
             exit 1
           fi
 
@@ -3699,7 +3657,7 @@ jobs:
         if: >-
           ${{ always() && matrix.locale != 'it' &&
               env.DURABLE_LOCALE_PUBLISHED != 'true' &&
-              steps.require-excluded-articolisvizzera-heartbeat.outcome == 'success' &&
+              steps.require-excluded-articolisvizzera-marker.outcome == 'success' &&
               steps.push-section-shards-nonit.outcome == 'success' &&
               steps.push-shard.outcome == 'success' }}
         env:

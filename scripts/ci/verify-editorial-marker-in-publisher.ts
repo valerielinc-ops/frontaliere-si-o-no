@@ -2,6 +2,7 @@
 import { createPublicKey } from 'node:crypto';
 import { resolveEditorialMarkerOriginAdmission } from './editorial-marker-origin-admission.ts';
 import { verifyExcludedEditorialMarkers } from '../lib/editorial-marker-publisher-adapter.mjs';
+import { validateEditorialMarkerTargets } from '../lib/editorial-marker-receipt-verifier.mjs';
 import { fetchSignedEditorialMarker } from '../lib/editorial-marker-protected-transport.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
@@ -69,7 +70,14 @@ function configureTrust(env: NodeJS.ProcessEnv) {
       && target.ref === 'refs/heads/main' && typeof target.path === 'string'
       && target.path.split('/')[1] === `frontaliere-articolisvizzera-${locale}`, 'Invalid editorial shard target configuration');
   }
+  validateEditorialMarkerTargets(targets);
   return { publicKeys: { receipt, approval }, targets };
+}
+
+/** Validate trusted configuration without network access or publisher mutation. */
+export function validateEditorialMarkerConfiguration(env: NodeJS.ProcessEnv): true {
+  configureTrust(env);
+  return true;
 }
 
 function jobScope(env: NodeJS.ProcessEnv): { phase: 'publisher' | 'pages'; locale: string | undefined } {
@@ -114,7 +122,12 @@ export async function verifyEditorialMarkerInPublisher(env: NodeJS.ProcessEnv, {
 
 if (isInvokedDirectly(import.meta.url)) {
   try {
-    process.stdout.write(JSON.stringify(await verifyEditorialMarkerInPublisher(process.env)) + '\n');
+    if (process.argv[2] === '--configuration-only') {
+      validateEditorialMarkerConfiguration(process.env);
+      process.stdout.write('Editorial marker trust configuration is valid.\n');
+    } else {
+      process.stdout.write(JSON.stringify(await verifyEditorialMarkerInPublisher(process.env)) + '\n');
+    }
   } catch {
     process.stderr.write('Editorial marker hold: trusted context, origin admission, packet or live projection verification failed.\n');
     process.exitCode = 1;

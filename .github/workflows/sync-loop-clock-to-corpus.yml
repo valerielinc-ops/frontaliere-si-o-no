@@ -32,6 +32,7 @@ jobs:
             /scripts/ci/patch-corpus-loop-clock-workflow.mjs
             /scripts/ci/sync-loop-clock-to-corpus.sh
             /scripts/ci/lib/corpus-account-pause.mjs
+            /scripts/ci/lib/corpus-transport-guard.sh
             /scripts/lib/corpus-github-pat.mjs
             /scripts/lib/corpus-identity.mjs
             /scripts/lib/corpus-identity.json

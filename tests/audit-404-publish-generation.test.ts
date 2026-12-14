@@ -613,13 +613,13 @@ describe('generationSummary — the deferral is bounded, not open-ended', () => 
   });
 });
 
-describe('publish generation heartbeat for build-skipped article shards', () => {
-  it('advances all four articolisvizzera generations without re-enabling a full payload push', () => {
-    expect(PUBLISH_WORKFLOW).toContain('Heartbeat excluded articolisvizzera IT shard');
-    expect(PUBLISH_WORKFLOW).toContain('bash scripts/lib/heartbeat-section-shard.sh articolisvizzera it');
-    expect(PUBLISH_WORKFLOW).toContain('Heartbeat excluded articolisvizzera non-IT shard');
-    expect(PUBLISH_WORKFLOW).toContain('bash scripts/lib/heartbeat-section-shard.sh articolisvizzera "${BUILD_LOCALE}"');
-    expect(PUBLISH_WORKFLOW).toContain('order="${order}"$\'\\n\'articolisvizzera');
+describe('publish generation marker verification for build-skipped article shards', () => {
+  it('verifies the private marker for all four locales without a GitHub heartbeat or payload push', () => {
+    expect(PUBLISH_WORKFLOW).toContain('Verify excluded articolisvizzera IT marker');
+    expect(PUBLISH_WORKFLOW).toContain('Verify excluded articolisvizzera marker');
+    expect(PUBLISH_WORKFLOW).toContain('node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts');
+    expect(PUBLISH_WORKFLOW).not.toContain('heartbeat-section-shard.sh articolisvizzera');
+    expect(PUBLISH_WORKFLOW).not.toContain('order="${order}"$\'\\n\'articolisvizzera');
     expect(PUBLISH_WORKFLOW).toContain('BUILD_EMIT_SKIP=true — excluded from full-replace push');
   });
 
@@ -630,43 +630,46 @@ describe('publish generation heartbeat for build-skipped article shards', () => 
     expect(HEARTBEAT_SCRIPT).not.toMatch(/git[^\n]*push[^\n]*(?:\s-f\b|--force)/);
   });
 
-  it('turns a non-IT heartbeat failure red despite the resilient section-push step', () => {
+  it('makes non-IT marker verification a hard precondition for shard receipts', () => {
     const pushStart = PUBLISH_WORKFLOW.indexOf('id: push-section-shards-nonit');
-    const gateStart = PUBLISH_WORKFLOW.indexOf('- name: Require excluded articolisvizzera heartbeat');
+    const markerStart = PUBLISH_WORKFLOW.indexOf('- name: Verify excluded articolisvizzera marker');
+    const gateStart = PUBLISH_WORKFLOW.indexOf('- name: Require excluded articolisvizzera marker');
     const gateEnd = PUBLISH_WORKFLOW.indexOf('\n      - name:', gateStart + 1);
     const receiptStart = PUBLISH_WORKFLOW.indexOf('- name: Write durable locale shard receipt');
-    const pushBlock = PUBLISH_WORKFLOW.slice(pushStart, gateStart);
+    const markerEnd = PUBLISH_WORKFLOW.indexOf('\n      - name:', markerStart + 1);
+    const markerBlock = PUBLISH_WORKFLOW.slice(markerStart, markerEnd);
     const gateBlock = PUBLISH_WORKFLOW.slice(gateStart, gateEnd);
 
-    expect(pushBlock).toContain('continue-on-error: true');
-    expect(PUBLISH_WORKFLOW).toContain('id: heartbeat-excluded-articolisvizzera-nonit');
-    expect(PUBLISH_WORKFLOW).toContain("echo 'articolisvizzera_heartbeat_succeeded=true' >> \"$GITHUB_OUTPUT\"");
+    expect(PUBLISH_WORKFLOW).toContain('id: verify-excluded-articolisvizzera-marker');
+    expect(PUBLISH_WORKFLOW).toContain("echo 'articolisvizzera_marker_verified=true' >> \"$GITHUB_OUTPUT\"");
+    expect(markerBlock).not.toContain('continue-on-error: true');
     expect(gateBlock).toContain("if: always() && matrix.locale != 'it'");
-    expect(gateBlock).toContain('id: require-excluded-articolisvizzera-heartbeat');
-    expect(gateBlock).toContain('HEARTBEAT_SUCCEEDED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_succeeded');
-    expect(gateBlock).toContain('[ "$HEARTBEAT_SUCCEEDED" != true ]');
+    expect(gateBlock).toContain('id: require-excluded-articolisvizzera-marker');
+    expect(gateBlock).toContain('MARKER_VERIFIED: ${{ steps.verify-excluded-articolisvizzera-marker.outputs.articolisvizzera_marker_verified');
+    expect(gateBlock).toContain('[ "$MARKER_VERIFIED" != true ]');
     expect(gateBlock).toContain('exit 1');
+    expect(markerStart).toBeLessThan(pushStart);
+    expect(pushStart).toBeLessThan(gateStart);
     expect(gateStart).toBeLessThan(receiptStart);
-    const heartbeatStart = PUBLISH_WORKFLOW.indexOf('- name: Heartbeat excluded articolisvizzera non-IT shard');
-    expect(heartbeatStart).toBeGreaterThan(-1);
-    expect(heartbeatStart).toBeLessThan(receiptStart);
+    const legacyHeartbeatStart = PUBLISH_WORKFLOW.indexOf('- name: Heartbeat excluded articolisvizzera non-IT shard');
+    expect(legacyHeartbeatStart).toBe(-1);
     expect(PUBLISH_WORKFLOW.slice(gateStart, gateEnd)).not.toContain('DURABLE_LOCALE_PUBLISHED');
     expect(PUBLISH_WORKFLOW.slice(receiptStart, receiptStart + 700))
-      .toContain("steps.require-excluded-articolisvizzera-heartbeat.outcome == 'success'");
+      .toContain("steps.require-excluded-articolisvizzera-marker.outcome == 'success'");
     expect(PUBLISH_WORKFLOW.slice(receiptStart, receiptStart + 700))
       .toContain("steps.push-section-shards-nonit.outcome == 'success'");
     expect(PUBLISH_WORKFLOW).toContain("needs.publish-nonit-shards.result == 'success'");
   });
 
-  it('keeps the separate IT heartbeat as a hard finalizer step', () => {
-    const heartbeatStart = PUBLISH_WORKFLOW.indexOf('- name: Heartbeat excluded articolisvizzera IT shard');
-    const heartbeatEnd = PUBLISH_WORKFLOW.indexOf('\n      - name:', heartbeatStart + 1);
-    const heartbeatBlock = PUBLISH_WORKFLOW.slice(heartbeatStart, heartbeatEnd);
+  it('keeps the separate IT marker verification as a hard finalizer step', () => {
+    const markerStart = PUBLISH_WORKFLOW.indexOf('- name: Verify excluded articolisvizzera IT marker');
+    const markerEnd = PUBLISH_WORKFLOW.indexOf('\n      - name:', markerStart + 1);
+    const markerBlock = PUBLISH_WORKFLOW.slice(markerStart, markerEnd);
 
-    expect(heartbeatStart).toBeGreaterThan(-1);
-    expect(heartbeatBlock).toContain('bash scripts/lib/heartbeat-section-shard.sh articolisvizzera it');
-    expect(heartbeatBlock).toContain('timeout --verbose --signal=TERM --kill-after=120s 4200s');
-    expect(heartbeatBlock).not.toContain('continue-on-error: true');
+    expect(markerStart).toBeGreaterThan(-1);
+    expect(markerBlock).toContain('node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts');
+    expect(markerBlock).not.toContain('continue-on-error: true');
+    expect(markerBlock).not.toContain('SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY');
     expect(PUBLISH_WORKFLOW).toContain("needs.finalize-it-publish.result == 'success'");
   });
 });

@@ -34,19 +34,22 @@ describe('getRemoteConfigValue — in-flight coalescing', () => {
     vi.restoreAllMocks();
   });
 
-  it('reads the corpus PAT from the server template', async () => {
+  it('does not read the retired corpus PAT while corpus access is paused', async () => {
     const getTemplate = vi.fn();
-    const getString = vi.fn(() => 'corpus-test-token');
+    const getString = vi.fn(() => 'retired-corpus-token');
     const getServerTemplate = vi.fn(async () => ({ evaluate: () => ({ getString }) }));
     vi.doMock('firebase-admin/remote-config', () => ({
       getRemoteConfig: () => ({ getTemplate, getServerTemplate }),
     }));
 
-    const { getRemoteConfigValue } = await import('../../functions/src/remoteConfigSecrets.js');
-    await expect(getRemoteConfigValue('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART')).resolves.toBe('corpus-test-token');
-    expect(getServerTemplate).toHaveBeenCalledOnce();
+    const { getRemoteConfigValue, getRemoteConfigValueWithinMaxStaleAge } = await import('../../functions/src/remoteConfigSecrets.js');
+    await expect(getRemoteConfigValue('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART'))
+      .rejects.toThrow('corpus_account_paused');
+    await expect(getRemoteConfigValueWithinMaxStaleAge('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART'))
+      .rejects.toThrow('corpus_account_paused');
+    expect(getServerTemplate).not.toHaveBeenCalled();
     expect(getTemplate).not.toHaveBeenCalled();
-    expect(getString).toHaveBeenCalledWith('GITHUB_PAT_CONSOLATOLIECHTENSTEIN_ART');
+    expect(getString).not.toHaveBeenCalled();
   });
 
   it('fires a single getTemplate() call for concurrent readers on a cold cache', async () => {

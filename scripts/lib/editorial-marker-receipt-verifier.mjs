@@ -95,6 +95,14 @@ function validateTarget(target) {
     && host.split('.').every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
 }
 
+export function validateEditorialMarkerTargets(targets) {
+  requireMatch(recordShape(targets, LOCALES) && Object.values(targets).every(validateTarget)
+    && ['repoId', 'path', 'remote', 'deployKeySha256'].every((key) =>
+      new Set(Object.values(targets).map((target) => target[key])).size === LOCALES.length),
+  'Invalid or overlapping marker target bindings');
+  return true;
+}
+
 function verifyPacket(packet, binding, keys, now) {
   requireMatch(recordShape(packet, ['receipt', 'approval']), 'Invalid marker packet');
   const receipt = verifyEnvelope(packet.receipt, keys.receipt, 'receipt');
@@ -150,10 +158,7 @@ export function verifyEditorialMarkerReceipts({
   const locales = phase === 'pages' ? LOCALES : [locale];
   requireMatch(recordShape(admission.locales, LOCALES)
     && locales.every((language) => admission.locales[language] === true), 'Marker locale is not admitted');
-  requireMatch(recordShape(targets, LOCALES) && Object.values(targets).every(validateTarget)
-    && ['repoId', 'path', 'remote', 'deployKeySha256'].every((key) =>
-      new Set(Object.values(targets).map((target) => target[key])).size === LOCALES.length),
-  'Invalid or overlapping marker target bindings');
+  validateEditorialMarkerTargets(targets);
   requireMatch(recordShape(packets, locales), 'Invalid marker packet population');
 
   if (phase === 'pages') {
