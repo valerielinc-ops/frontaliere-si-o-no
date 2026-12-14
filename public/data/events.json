@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T20:57:24.193Z",
+  "generatedAt": "2026-12-14T05:17:28.895Z",
   "totalEvents": 20573,
   "events": [
     {
@@ -610856,11 +610856,6 @@
         {
           "canton": "TI",
           "comune": "Mendrisio",
-          "slug": "bertille-bak-voci-dalla-terra-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-07-07"
         },
         {
@@ -610877,6 +610872,11 @@
           "canton": "TI",
           "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Mendrisio",
+          "slug": "bertille-bak-voci-dalla-terra-2026-12-12"
         },
         {
           "canton": "TI",
@@ -616152,11 +616152,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-20"
         },
         {
@@ -616173,6 +616168,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-25-2"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-12"
         },
         {
           "canton": "TI",
@@ -618513,7 +618513,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento è un mercato con uno stand dedicato ai creatori. Si svolge a Ginevra.",
+      "descriptionByLocale": {
+        "it": "L’evento è un mercato con uno stand dedicato ai creatori. Si svolge a Ginevra.",
+        "en": "This event is a market with a stand dedicated to creators. It takes place in Geneva.",
+        "de": "Die Veranstaltung ist ein Markt mit einem Stand für Kreative. Sie findet in Genf statt.",
+        "fr": "Ce rendez-vous est un marché avec un stand consacré aux créateurs. Il se tient à Genève."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:marche-1312",
@@ -620767,11 +620775,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "planetario-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "planetario-2026-10-17"
         },
         {
@@ -620798,6 +620801,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "planetario-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "planetario-2026-12-12"
         },
         {
           "canton": "TI",
@@ -621485,12 +621493,12 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "robot-esposizione-interattiva-2026-12-12"
+          "slug": "robot-esposizione-interattiva-2026-09-19"
         },
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "robot-esposizione-interattiva-2026-09-19"
+          "slug": "robot-esposizione-interattiva-2026-12-12"
         },
         {
           "canton": "TI",
@@ -622678,11 +622686,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "sentimento-e-osservazione-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-16"
         },
         {
@@ -622709,6 +622712,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "sentimento-e-osservazione-2026-12-12"
         },
         {
           "canton": "TI",
@@ -624239,11 +624247,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "umberto-boccioni-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "umberto-boccioni-2026-09-15"
         },
         {
@@ -624255,6 +624258,11 @@
           "canton": "TI",
           "comune": "lugano",
           "slug": "umberto-boccioni-2026-08-15"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "umberto-boccioni-2026-12-12"
         },
         {
           "canton": "TI",
@@ -624679,11 +624687,6 @@
         {
           "canton": "TI",
           "comune": "Bellinzona",
-          "slug": "uomo-e-ambiente-il-distruttore-2026-12-12"
-        },
-        {
-          "canton": "TI",
-          "comune": "Bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-25"
         },
         {
@@ -624695,6 +624698,11 @@
           "canton": "TI",
           "comune": "bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-16"
+        },
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "uomo-e-ambiente-il-distruttore-2026-12-12"
         },
         {
           "canton": "TI",
@@ -634176,7 +634184,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Samnaun, la visita guidata si svolge nel museo della valle. La raccolta di oggetti comuni offre uno scorcio sulla vita di un tempo nell’alta valle.",
+      "descriptionByLocale": {
+        "it": "A Samnaun, la visita guidata si svolge nel museo della valle. La raccolta di oggetti comuni offre uno scorcio sulla vita di un tempo nell’alta valle.",
+        "en": "This guided visit introduces the Valley Museum in Samnaun. Its local-history collection uses ordinary objects to illuminate earlier life in the high valley.",
+        "de": "In Samnaun führt ein Rundgang durch das Talmuseum und seine heimatkundliche Sammlung. Alltagsgegenstände vermitteln Einblicke in das frühere Leben im Hochtal.",
+        "fr": "À Samnaun, cette visite guidée présente le musée régional de la vallée. Sa collection d’objets courants éclaire les conditions de vie d’autrefois dans la haute vallée."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ow-agenda:87455",
@@ -635405,7 +635421,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "È una visita guidata serale a Stein am Rhein. Il percorso si svolge dopo il calare del buio in compagnia del guardiano notturno.",
+      "descriptionByLocale": {
+        "it": "È una visita guidata serale a Stein am Rhein. Il percorso si svolge dopo il calare del buio in compagnia del guardiano notturno.",
+        "en": "This city tour takes place after dark in Stein am Rhein. A night watchman accompanies the route.",
+        "de": "Die Stadtführung führt nach Einbruch der Dunkelheit durch Stein am Rhein. Ein Nachtwächter begleitet den Rundgang.",
+        "fr": "Cette visite urbaine se déroule de nuit à Stein am Rhein. Un veilleur de nuit accompagne le parcours."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "tio-agenda:65204",
@@ -640620,7 +640644,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il tour guidato di Heiden comprende una degustazione. Nel percorso si affrontano le origini del villaggio, l’incendio, il suo passato termale e alcune figure legate alla regione.",
+      "descriptionByLocale": {
+        "it": "Il tour guidato di Heiden comprende una degustazione. Nel percorso si affrontano le origini del villaggio, l’incendio, il suo passato termale e alcune figure legate alla regione.",
+        "en": "A guided tour in Heiden includes a tasting. It considers the village’s beginnings, the fire, its spa-town past, and figures associated with the region.",
+        "de": "Die Führung durch Heiden beinhaltet eine Degustation. Dabei geht es um die Anfänge des Dorfes, den Brand, seine Vergangenheit als Kurort und Persönlichkeiten mit Bezug zur Region.",
+        "fr": "Une visite guidée à Heiden comprend une dégustation. Elle aborde les débuts du village, l’incendie, son passé de station thermale et des personnalités liées à la région."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:vitamin-party",
@@ -642597,7 +642629,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata è legata a Idaplatz, a Zurigo, e presenta la gastronomia cittadina. Comprende assaggi e informazioni sulla scena culinaria locale.",
+      "descriptionByLocale": {
+        "it": "La visita guidata è legata a Idaplatz, a Zurigo, e presenta la gastronomia cittadina. Comprende assaggi e informazioni sulla scena culinaria locale.",
+        "en": "This guided city tour is associated with Idaplatz in Zurich and focuses on the city's food culture. The programme includes samples and information about the local culinary scene.",
+        "de": "Die Stadtführung ist mit dem Idaplatz in Zürich verbunden und widmet sich der Gastronomie der Stadt. Zum Programm gehören Kostproben und Informationen zur lokalen kulinarischen Szene.",
+        "fr": "Cette visite guidée est associée à Idaplatz, à Zurich, et porte sur la gastronomie de la ville. Elle comprend des dégustations et des informations sur la scène culinaire locale."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:d391dba5d5a14b0ab8b9dbf21545c629",
@@ -646860,7 +646900,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso a Grindelwald affronta i fondamenti della tecnica sciistica nella neve profonda e propone consigli pratici. Comprende esercizi che si possono riprendere in autonomia durante successive giornate sugli sci.",
+      "descriptionByLocale": {
+        "it": "Il corso a Grindelwald affronta i fondamenti della tecnica sciistica nella neve profonda e propone consigli pratici. Comprende esercizi che si possono riprendere in autonomia durante successive giornate sugli sci.",
+        "en": "The Grindelwald course covers the fundamentals of skiing in deep snow and offers practical guidance. It includes exercises that participants can practise independently on later ski days.",
+        "de": "Der Kurs in Grindelwald vermittelt grundlegende Skitechnik für Tiefschnee und gibt praktische Hinweise. Dazu gehören Übungen, die sich an späteren Skitagen selbstständig wiederholen lassen.",
+        "fr": "À Grindelwald, le cours aborde les bases du ski en neige profonde et fournit des conseils pratiques. Il comprend des exercices que les participants peuvent reprendre seuls lors de journées de ski ultérieures."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:a499faad6cb34f6ea8083cfdb77db98a",
@@ -651105,7 +651153,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita invernale a Churwalden ripercorre la storia di un antico itinerario di transito alpino. Tocca il trasporto con muli, il passato di località di cura e il legame del luogo con il Bündnerfleisch.",
+      "descriptionByLocale": {
+        "it": "La visita invernale a Churwalden ripercorre la storia di un antico itinerario di transito alpino. Tocca il trasporto con muli, il passato di località di cura e il legame del luogo con il Bündnerfleisch.",
+        "en": "The winter visit in Churwalden focuses on the history of an old Alpine transit route. It also covers mule transport, the area's former role as a health resort and its connection with Bündnerfleisch.",
+        "de": "Die Winterführung in Churwalden behandelt die Geschichte eines alten alpinen Verkehrswegs. Dabei kommen der Maultiertransport, die frühere Bedeutung als Kurort und der Bezug des Ortes zu Bündnerfleisch zur Sprache.",
+        "fr": "La visite hivernale à Churwalden retrace l’histoire d’un ancien axe de transit alpin. Elle évoque le transport par mulets, l’ancien rôle de station thermale et le lien du lieu avec le Bündnerfleisch."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AbFaK4s",
@@ -665179,7 +665235,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione guidata con le racchette parte dalla stazione a monte di Giw, a Visperterminen. L’appuntamento comprende un aperitivo e una raclette.",
+      "descriptionByLocale": {
+        "it": "L’escursione guidata con le racchette parte dalla stazione a monte di Giw, a Visperterminen. L’appuntamento comprende un aperitivo e una raclette.",
+        "en": "This guided snowshoe outing begins at the Giw mountain station in Visperterminen. An aperitif and raclette are part of the event.",
+        "de": "Die geführte Schneeschuhtour beginnt bei der Bergstation Giw in Visperterminen. Zum Programm gehören ein Apéro und Raclette.",
+        "fr": "Cette sortie guidée en raquettes débute à la station supérieure de Giw, à Visperterminen. Elle prévoit un apéritif et une raclette."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AQ9v2Ci",
@@ -672836,7 +672900,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Visita guidata della città; data: 2027-01-02; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Visita guidata della città; data: 2027-01-02; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Visita guidata della città; date: 2027-01-02; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Visita guidata della città; datum: 2027-01-02; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Visita guidata della città; date: 2027-01-02; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:atelier-creez-tablette-chocolat-3",
@@ -675199,7 +675271,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Museum.BL di Liestal, una visita guidata in forma teatrale presenta il lavoro legato alla tessitura dei nastri di seta nel Baselbiet. Il percorso affronta anche la vita di una lavoratrice di questo settore.",
+      "descriptionByLocale": {
+        "it": "Al Museum.BL di Liestal, una visita guidata in forma teatrale presenta il lavoro legato alla tessitura dei nastri di seta nel Baselbiet. Il percorso affronta anche la vita di una lavoratrice di questo settore.",
+        "en": "A theatrical guided visit at Museum.BL in Liestal presents silk-ribbon weaving in the Baselbiet region. It also focuses on the life of a woman working in this craft.",
+        "de": "Eine szenische Führung im Museum.BL in Liestal behandelt die Herstellung von Seidenbändern im Baselbiet. Zudem steht das Leben einer Bandweberin im Mittelpunkt.",
+        "fr": "Au Museum.BL de Liestal, une visite théâtralisée présente le tissage des rubans de soie dans le Baselbiet. Elle évoque aussi la vie d’une ouvrière de ce métier."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:f5da6620aa654160944bcc398d74efae",
@@ -679767,7 +679847,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata ad Aarau presenta la storia del centro antico e la sua evoluzione. Il percorso tratta la vita medievale, l’approvvigionamento idrico, i frontoni dipinti e include la visita a un Ehgraben.",
+      "descriptionByLocale": {
+        "it": "La visita guidata ad Aarau presenta la storia del centro antico e la sua evoluzione. Il percorso tratta la vita medievale, l’approvvigionamento idrico, i frontoni dipinti e include la visita a un Ehgraben.",
+        "en": "The guided walk in Aarau explores the old town’s history and its development over time. It covers medieval life, water supply, painted roof gables and a visit to an Ehgraben.",
+        "de": "Die Führung in Aarau behandelt die Entwicklung des historischen Stadtkerns und ordnet dessen Geschichte ein. Themen sind das Leben im Mittelalter, die Wasserversorgung, bemalte Dachgiebel sowie ein Besuch in einem Ehgraben.",
+        "fr": "Cette visite guidée à Aarau porte sur l’histoire du centre ancien et son évolution. Le parcours évoque la vie médiévale, l’approvisionnement en eau, les pignons peints et comprend la découverte d’un Ehgraben."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:222766ae202247bba8d1c2776dbe92cb",
@@ -680692,7 +680780,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Brig, l’evento mette in relazione un’opera storica e il presente. Tra i nomi associati figurano Merci Leo Andenmatten e Spiez.",
+      "descriptionByLocale": {
+        "it": "A Brig, l’evento mette in relazione un’opera storica e il presente. Tra i nomi associati figurano Merci Leo Andenmatten e Spiez.",
+        "en": "In Brig, the event places a historical work in relation to the present. Merci Leo Andenmatten and Spiez are names associated with the programme.",
+        "de": "In Brig setzt die Veranstaltung ein historisches Werk in Beziehung zur Gegenwart. Mit dem Programm verbunden sind Merci Leo Andenmatten und Spiez.",
+        "fr": "À Brig, l’événement met en regard une œuvre historique et le présent. Les noms Merci Leo Andenmatten et Spiez sont associés au programme."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ah4Yue5",
@@ -683514,7 +683610,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Naturhistorisches Museum Basel si tiene una visita guidata in francese. Il percorso riguarda una mostra temporanea dedicata alla fotografia naturalistica e presenta una selezione di immagini della natura.",
+      "descriptionByLocale": {
+        "it": "Al Naturhistorisches Museum Basel si tiene una visita guidata in francese. Il percorso riguarda una mostra temporanea dedicata alla fotografia naturalistica e presenta una selezione di immagini della natura.",
+        "en": "A guided tour in French takes place at Naturhistorisches Museum Basel. It focuses on a temporary exhibition about wildlife photography and features a selection of nature images.",
+        "de": "Im Naturhistorischen Museum Basel findet eine Führung auf Französisch statt. Sie widmet sich einer temporären Ausstellung zur Tierfotografie und einer Auswahl von Naturaufnahmen.",
+        "fr": "Une visite guidée en français a lieu au Naturhistorisches Museum Basel, à Bâle. Elle porte sur une exposition temporaire consacrée à la photographie animalière et présente une sélection d’images de nature."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AdLDb7v",
@@ -709761,7 +709865,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Durante la visita all’Osservatorio Urania di Zurigo, i partecipanti ricevono un primo orientamento sui temi astronomici. Le guide illustrano anche diversi fenomeni celesti con spiegazioni accessibili.",
+      "descriptionByLocale": {
+        "it": "Durante la visita all’Osservatorio Urania di Zurigo, i partecipanti ricevono un primo orientamento sui temi astronomici. Le guide illustrano anche diversi fenomeni celesti con spiegazioni accessibili.",
+        "en": "At Urania Observatory in Zurich, the guided visit introduces key ideas from astronomy. The guides also discuss a range of celestial phenomena in accessible terms.",
+        "de": "In der Urania-Sternwarte Zürich vermittelt die Führung einen ersten Zugang zu astronomischen Themen. Zudem werden verschiedene Erscheinungen am Himmel verständlich erläutert.",
+        "fr": "La visite à l’Observatoire Urania de Zurich propose une première approche de l’astronomie. Les guides présentent également plusieurs phénomènes célestes dans des termes accessibles."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AVpkx9W",
@@ -713888,7 +714000,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata si svolge al Berghotel Schatzalp, a Davos. È dedicata alla storia dell’edificio, un tempo utilizzato come sanatorio di lusso.",
+      "descriptionByLocale": {
+        "it": "La visita guidata si svolge al Berghotel Schatzalp, a Davos. È dedicata alla storia dell’edificio, un tempo utilizzato come sanatorio di lusso.",
+        "en": "This guided visit takes place at Berghotel Schatzalp in Davos. It explores the building’s former role as a luxury sanatorium.",
+        "de": "Die Führung findet im Berghotel Schatzalp in Davos statt. Sie befasst sich mit der früheren Nutzung des Gebäudes als luxuriöses Sanatorium.",
+        "fr": "La visite se déroule au Berghotel Schatzalp, à Davos. Elle aborde l’ancienne fonction du bâtiment comme sanatorium de luxe."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:93441547d20f4ac697c1765fa5a6e6ad",
@@ -721678,7 +721798,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Sono previste due lezioni di sci di fondo di due ore ciascuna, con scelta tra stile classico e skating. Il programma comprende anche una breve escursione con le racchette da neve, seguita da una fondue in una baita alpina.",
+      "descriptionByLocale": {
+        "it": "Sono previste due lezioni di sci di fondo di due ore ciascuna, con scelta tra stile classico e skating. Il programma comprende anche una breve escursione con le racchette da neve, seguita da una fondue in una baita alpina.",
+        "en": "The course includes two two-hour cross-country ski lessons, with a choice of classic or skating technique. It also features a short snowshoe outing followed by fondue in an alpine hut.",
+        "de": "Zum Programm gehören zwei jeweils zweistündige Langlauflektionen, wahlweise im klassischen Stil oder Skating. Dazu kommt eine kurze Schneeschuhwanderung mit anschliessendem Fondue in einer Alphütte.",
+        "fr": "Le cours comprend deux séances de ski de fond de deux heures, en style classique ou en skating. Une courte sortie en raquettes est également prévue, suivie d’une fondue dans un refuge alpin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:f226ea87d9d9411e8fec267c667ee9c4",
@@ -726547,7 +726675,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Questa visita pubblica percorre il centro storico di Olten. Una guida esperta accompagna il gruppo lungo le vie della città.",
+      "descriptionByLocale": {
+        "it": "Questa visita pubblica percorre il centro storico di Olten. Una guida esperta accompagna il gruppo lungo le vie della città.",
+        "en": "This public walking tour explores Olten’s historic centre. An experienced guide leads the group through the city streets.",
+        "de": "Bei diesem öffentlichen Rundgang lernen die Teilnehmenden die historische Altstadt von Olten kennen. Eine erfahrene Führungsperson begleitet die Gruppe durch die Gassen.",
+        "fr": "Cette visite guidée publique permet de découvrir le centre historique d’Olten. Une guide expérimentée accompagne le groupe dans les rues de la ville."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:6a97f9be2d1b44ed832fae6c3f056014",
@@ -727301,7 +727437,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata presso Bergbahnen Disentis AG illustra il funzionamento degli impianti a fune. I tecnici presentano gli aspetti operativi delle installazioni.",
+      "descriptionByLocale": {
+        "it": "La visita guidata presso Bergbahnen Disentis AG illustra il funzionamento degli impianti a fune. I tecnici presentano gli aspetti operativi delle installazioni.",
+        "en": "This guided company visit at Bergbahnen Disentis AG explains how its ropeway installations operate. Technicians present the equipment and its functions.",
+        "de": "Bei der Betriebsführung der Bergbahnen Disentis AG geht es um die Abläufe einer Seilbahn. Fachleute erläutern die Funktion der Anlagen.",
+        "fr": "Cette visite d’entreprise chez Bergbahnen Disentis AG présente le fonctionnement des installations de remontée mécanique. Des techniciens en expliquent les aspects opérationnels."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AA2BJmG",
@@ -732396,7 +732540,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Una visita guidata ad Aarau esplora i vicoli del centro storico e ripercorre l’evoluzione della città. L’itinerario affronta la vita medievale, il ruolo dell’acqua e i frontoni dipinti dei tetti.",
+      "descriptionByLocale": {
+        "it": "Una visita guidata ad Aarau esplora i vicoli del centro storico e ripercorre l’evoluzione della città. L’itinerario affronta la vita medievale, il ruolo dell’acqua e i frontoni dipinti dei tetti.",
+        "en": "A guided walk in Aarau explores the historic centre and traces the city’s development. Topics include medieval life, the importance of water supply and the painted gables above the old streets.",
+        "de": "Eine geführte Tour durch Aarau widmet sich der Geschichte des Stadtkerns und seiner Entwicklung. Dabei geht es um das mittelalterliche Leben, die Bedeutung der Wasserversorgung und bemalte Dachgiebel.",
+        "fr": "Une promenade guidée à Aarau explore le centre ancien et son évolution urbaine. Le parcours aborde le quotidien médiéval, l’approvisionnement en eau et les pignons peints des maisons."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AwqikcY",
@@ -734576,7 +734728,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Chur; cantone: GR; categoria: Event; partecipante: Interventionen; data: 2027-02-07. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Chur; cantone: GR; categoria: Event; partecipante: Interventionen; data: 2027-02-07. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Chur; canton: GR; category: Event; participant: Interventionen; date: 2027-02-07. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Chur; kanton: GR; kategorie: Event; mitwirkender: Interventionen; datum: 2027-02-07. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Chur; canton: GR; catégorie: Event; participant: Interventionen; date: 2027-02-07. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:ee4b15451b1c4f848d1c53febc51aa24",
@@ -735428,7 +735588,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum.BL; comune: Liestal; cantone: BL; categoria: Visita guidata al museo locale /; data: 2027-02-07; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum.BL; comune: Liestal; cantone: BL; categoria: Visita guidata al museo locale /; data: 2027-02-07; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Museum.BL; municipality: Liestal; canton: BL; category: Visita guidata al museo locale /; date: 2027-02-07; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Museum.BL; gemeinde: Liestal; kanton: BL; kategorie: Visita guidata al museo locale /; datum: 2027-02-07; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Museum.BL; commune: Liestal; canton: BL; catégorie: Visita guidata al museo locale /; date: 2027-02-07; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AJuSnFq",
@@ -735561,7 +735729,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Naturhistorisches Museum Basel, una visita guidata esplora una mostra speciale dedicata alla fotografia naturalistica. Le immagini presentate riguardano la fauna selvatica e altri soggetti del mondo naturale.",
+      "descriptionByLocale": {
+        "it": "Al Naturhistorisches Museum Basel, una visita guidata esplora una mostra speciale dedicata alla fotografia naturalistica. Le immagini presentate riguardano la fauna selvatica e altri soggetti del mondo naturale.",
+        "en": "A guided visit at the Naturhistorisches Museum Basel explores a special exhibition devoted to nature photography. The display brings together images of wildlife and other subjects from the natural world.",
+        "de": "Im Naturhistorisches Museum Basel führt ein Rundgang durch eine Sonderausstellung zur Naturfotografie. Im Mittelpunkt stehen Aufnahmen von Wildtieren und weitere Bilder aus der Natur.",
+        "fr": "Au Naturhistorisches Museum Basel, une visite guidée permet de découvrir une exposition consacrée à la photographie naturaliste. Les images présentées portent sur la faune et d’autres sujets du monde naturel."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:4bbdf534e57b4ad491661cb040fa2ccb",
@@ -743376,7 +743552,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A San Gallo è previsto un percorso interattivo in una mostra, pensato per le famiglie. Janine Hofstetter e una mediatrice culturale sono associate all’attività.",
+      "descriptionByLocale": {
+        "it": "A San Gallo è previsto un percorso interattivo in una mostra, pensato per le famiglie. Janine Hofstetter e una mediatrice culturale sono associate all’attività.",
+        "en": "The event in St. Gallen is an interactive exhibition tour intended for families. Janine Hofstetter and a cultural mediator are associated with the program.",
+        "de": "In Sankt Gallen wird ein interaktiver Rundgang durch eine Ausstellung für Familien angeboten. Mit der Veranstaltung sind Janine Hofstetter und eine Kulturvermittlerin verbunden.",
+        "fr": "À Saint-Gall, le programme propose aux familles un parcours interactif au sein d’une exposition. Janine Hofstetter et une médiatrice culturelle sont associées à l’activité."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:7072273582e84e81bbd693d5bcc8ccbb",
@@ -743796,7 +743980,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento dedicato all’arte si svolge al Kunstmuseum Appenzell, ad Appenzell. Wiesenkultur è indicato come performer.",
+      "descriptionByLocale": {
+        "it": "L’evento dedicato all’arte si svolge al Kunstmuseum Appenzell, ad Appenzell. Wiesenkultur è indicato come performer.",
+        "en": "This art event takes place at the Kunstmuseum Appenzell in Appenzell. Wiesenkultur is listed as its performer.",
+        "de": "Die Kunstveranstaltung findet im Kunstmuseum Appenzell in Appenzell statt. Wiesenkultur wird als Performer genannt.",
+        "fr": "Cette manifestation artistique se tient au Kunstmuseum Appenzell, à Appenzell. Wiesenkultur est mentionné comme interprète."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:de6a27730f6c4475a82ff416291b5e8e",
@@ -749912,7 +750104,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il mercato di Lenk propone prodotti locali acquistabili direttamente da agricoltori e produttori. La vendita si svolge sulla Kronenplatz.",
+      "descriptionByLocale": {
+        "it": "Il mercato di Lenk propone prodotti locali acquistabili direttamente da agricoltori e produttori. La vendita si svolge sulla Kronenplatz.",
+        "en": "The market in Lenk features goods offered by local farmers and producers. Purchases take place directly at Kronenplatz.",
+        "de": "Der Markt in Lenk bietet Erzeugnisse von Bauern und Produzenten aus der Region an. Der Verkauf erfolgt direkt auf dem Kronenplatz.",
+        "fr": "Le marché de Lenk présente des produits locaux proposés par des agriculteurs et des producteurs. L’achat se fait directement au Kronenplatz."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:An4KmZU",
@@ -753229,7 +753429,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bahnhof SBB; comune: Olten; cantone: SO; categoria: Visita guidata della città; data: 2027-02-21; ora: 13:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bahnhof SBB; comune: Olten; cantone: SO; categoria: Visita guidata della città; data: 2027-02-21; ora: 13:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Bahnhof SBB; municipality: Olten; canton: SO; category: Visita guidata della città; date: 2027-02-21; time: 13:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Bahnhof SBB; gemeinde: Olten; kanton: SO; kategorie: Visita guidata della città; datum: 2027-02-21; uhrzeit: 13:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Bahnhof SBB; commune: Olten; canton: SO; catégorie: Visita guidata della città; date: 2027-02-21; heure: 13:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3521c7df8dea4407a49d8ea5c71bbcbc",
@@ -759768,7 +759976,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata ad Aarau approfondisce la storia delle osterie e l’evoluzione della cultura dei locali nel corso dei secoli. Insegne storiche, fotografie d’epoca e aneddoti offrono spunti per mettere in relazione le tracce del passato con la vita dei locali oggi.",
+      "descriptionByLocale": {
+        "it": "La visita guidata ad Aarau approfondisce la storia delle osterie e l’evoluzione della cultura dei locali nel corso dei secoli. Insegne storiche, fotografie d’epoca e aneddoti offrono spunti per mettere in relazione le tracce del passato con la vita dei locali oggi.",
+        "en": "This guided tour in Aarau explores the history of its pubs and how local tavern culture has changed over the centuries. Historic inn signs, old photographs and anecdotes provide material for considering both earlier times and present-day pub life.",
+        "de": "Der Rundgang in Aarau behandelt die Geschichte der Gaststätten und den Wandel der Beizenkultur im Lauf der Jahrhunderte. Wirtshausschilder, alte Fotografien und Anekdoten geben Einblick in frühere Zeiten und in das heutige lokale Gaststättenleben.",
+        "fr": "Cette visite guidée à Aarau retrace l’histoire des établissements et l’évolution de la culture des tavernes au fil des siècles. Des enseignes d’auberge, d’anciennes photographies et des anecdotes servent de repères pour évoquer les pratiques d’autrefois et celles d’aujourd’hui."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AbKQwjJ",
@@ -765942,7 +766158,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione si svolge tra i vigneti nei dintorni di Salgesch. Il percorso permette di osservare gli uccelli migratori che tornano presto e si fanno sentire nelle siepi tra i filari.",
+      "descriptionByLocale": {
+        "it": "L’escursione si svolge tra i vigneti nei dintorni di Salgesch. Il percorso permette di osservare gli uccelli migratori che tornano presto e si fanno sentire nelle siepi tra i filari.",
+        "en": "This outing explores the vineyard landscape near Salgesch. It focuses on migratory birds that arrive early in the year and sing from hedges between the vines.",
+        "de": "Die Exkursion erkundet die Rebflächen rund um Salgesch. Im Mittelpunkt stehen Zugvögel, die schon früh im Jahr zurückkehren und sich in Hecken zwischen den Reben bemerkbar machen.",
+        "fr": "La sortie parcourt les vignes autour de Salgesch. Elle porte attention aux oiseaux migrateurs revenus tôt dans l’année, qui se signalent dans les haies entre les rangs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AtMH9bv",
@@ -766325,7 +766549,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata attraversa il parco della Stadtgärtnerei Zürich, a Zurigo, tra i primi fiori della stagione. Il percorso mette in risalto le fioriture che annunciano la primavera.",
+      "descriptionByLocale": {
+        "it": "La visita guidata attraversa il parco della Stadtgärtnerei Zürich, a Zurigo, tra i primi fiori della stagione. Il percorso mette in risalto le fioriture che annunciano la primavera.",
+        "en": "A guided visit explores the park at Stadtgärtnerei Zürich, where early spring flowers are featured. The focus is on seasonal signs that mark spring’s arrival.",
+        "de": "Eine Führung erkundet den Park der Stadtgärtnerei Zürich mit seinen frühen Frühlingsblühern. Im Mittelpunkt stehen die ersten Zeichen des Frühlings.",
+        "fr": "Une visite guidée parcourt le parc de la Stadtgärtnerei Zürich, consacré aux premières floraisons printanières. Elle met en évidence les plantes qui annoncent l’arrivée du printemps."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:23013d91a7034fcc9be4e60bb64ac828",
@@ -769557,7 +769789,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata ad Aarau ripercorre l’evoluzione del centro storico e della sua pianificazione. Il percorso affronta la vita nel Medioevo, l’approvvigionamento idrico, i frontoni dipinti e l’Ehgraben.",
+      "descriptionByLocale": {
+        "it": "La visita guidata ad Aarau ripercorre l’evoluzione del centro storico e della sua pianificazione. Il percorso affronta la vita nel Medioevo, l’approvvigionamento idrico, i frontoni dipinti e l’Ehgraben.",
+        "en": "A guided walk in Aarau examines the town’s historical development and urban layout. Stops address medieval life, water provision, painted roof gables and the Ehgraben.",
+        "de": "Die Führung durch Aarau zeichnet die Entwicklung des alten Stadtkerns und seiner Stadtplanung nach. Behandelt werden Alltag im Mittelalter, die Wasserversorgung, bemalte Dachgiebel und der Ehgraben.",
+        "fr": "La promenade guidée à Aarau retrace l’évolution du cœur ancien et de son aménagement urbain. Elle évoque le quotidien médiéval, l’approvisionnement en eau, les pignons peints et l’Ehgraben."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ACmre7u",
@@ -773108,7 +773348,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Naturhistorisches Museum Basel si tiene una visita guidata in inglese dedicata alla fotografia naturalistica. Il percorso presenta immagini di fauna e altri soggetti della natura in una mostra temporanea.",
+      "descriptionByLocale": {
+        "it": "Al Naturhistorisches Museum Basel si tiene una visita guidata in inglese dedicata alla fotografia naturalistica. Il percorso presenta immagini di fauna e altri soggetti della natura in una mostra temporanea.",
+        "en": "Naturhistorisches Museum Basel offers an English-language tour focused on wildlife photography. It presents nature images as part of a special exhibition.",
+        "de": "Im Naturhistorischen Museum Basel führt ein Rundgang auf Englisch durch eine Sonderausstellung zur Tierfotografie. Dabei ist eine Auswahl fotografischer Naturmotive zu sehen.",
+        "fr": "Le Naturhistorisches Museum Basel propose une visite guidée en anglais consacrée à la photographie animalière. Elle présente une sélection d’images de nature dans le cadre d’une exposition temporaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Adubxqq",
@@ -773480,7 +773728,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-03-08; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-03-08; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Escursione; date: 2027-03-08; time: 17:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Escursione; datum: 2027-03-08; uhrzeit: 17:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Escursione; date: 2027-03-08; heure: 17:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:216893a36fa34e23ba7e8fe474d46aee",
@@ -779510,7 +779766,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-03-12; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-03-12; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Escursione; date: 2027-03-12; time: 17:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Escursione; datum: 2027-03-12; uhrzeit: 17:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Escursione; date: 2027-03-12; heure: 17:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AJGxFLS",
@@ -800932,7 +801196,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Musée historique de Lausanne, i bambini dai due ai tre anni partecipano a una visita del museo accompagnati dal loro peluche. L’attività propone di osservare oggetti, muoversi davanti a opere, cantare e giocare alla cucina, oltre a realizzare un ritratto.",
+      "descriptionByLocale": {
+        "it": "Al Musée historique de Lausanne, i bambini dai due ai tre anni partecipano a una visita del museo accompagnati dal loro peluche. L’attività propone di osservare oggetti, muoversi davanti a opere, cantare e giocare alla cucina, oltre a realizzare un ritratto.",
+        "en": "At the Musée historique de Lausanne, children aged two to three take part in a museum visit with their cuddly toys. They explore objects, move in front of artworks, sing and play at a pretend kitchen, as well as make a portrait.",
+        "de": "Im Musée historique de Lausanne besuchen Kinder im Alter von zwei bis drei Jahren zusammen mit ihrem Kuscheltier das Museum. Sie erkunden Gegenstände, bewegen sich vor einzelnen Kunstwerken, singen und spielen Küche; außerdem gestalten sie ein Porträt.",
+        "fr": "Au Musée historique de Lausanne, les enfants de deux à trois ans participent à une visite du musée avec leur doudou. Le parcours associe observation d’objets, mouvement devant quelques œuvres, chansons et jeu de cuisine, avec la création d’un portrait."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AZS7drR",
@@ -807356,7 +807628,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-04-02; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-04-02; ora: 17:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Escursione; date: 2027-04-02; time: 17:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Escursione; datum: 2027-04-02; uhrzeit: 17:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Escursione; date: 2027-04-02; heure: 17:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ApAjXQn",
@@ -810808,7 +811088,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Questa visita classica di Laufenburg ripercorre le tracce degli Asburgo e la storia della città divisa. Il percorso tratta anche l’industrializzazione e la posizione transfrontaliera della città sul Reno.",
+      "descriptionByLocale": {
+        "it": "Questa visita classica di Laufenburg ripercorre le tracce degli Asburgo e la storia della città divisa. Il percorso tratta anche l’industrializzazione e la posizione transfrontaliera della città sul Reno.",
+        "en": "This recurring classic tour in Laufenburg explores the town’s Habsburg heritage and its history as a divided city. It also covers industrialization and the town’s cross-border setting on the Rhine.",
+        "de": "Die klassische Stadtführung in Laufenburg behandelt die Habsburgerzeit und die Geschichte der geteilten Stadt. Auch die Industrialisierung und die grenzüberschreitende Lage am Rhein kommen zur Sprache.",
+        "fr": "Cette visite classique de Laufenburg aborde l’héritage des Habsbourg ainsi que l’histoire de la ville divisée. Elle évoque aussi l’industrialisation et la situation transfrontalière de la ville sur le Rhin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:e4ea9ce0181d4c14a585f346fdd0f2d1",
@@ -811910,7 +812198,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Museum.BL di Liestal, la visita è pensata per persone con o senza disabilità visiva e si svolge attorno a una mostra sul nastro di seta. Oggetti originali offrono occasioni per ascoltare e toccare elementi del processo di realizzazione di un nastro di seta.",
+      "descriptionByLocale": {
+        "it": "Al Museum.BL di Liestal, la visita è pensata per persone con o senza disabilità visiva e si svolge attorno a una mostra sul nastro di seta. Oggetti originali offrono occasioni per ascoltare e toccare elementi del processo di realizzazione di un nastro di seta.",
+        "en": "At Museum.BL in Liestal, the guided visit is designed for people with and without visual impairments and explores an exhibition about silk ribbon. Original objects provide sound- and touch-based insight into how a silk ribbon is made.",
+        "de": "Im Museum.BL in Liestal führt die Veranstaltung durch eine Ausstellung zum Seidenband und richtet sich an Menschen mit oder ohne Sehbehinderung. Originalobjekte vermitteln den Herstellungsprozess sowohl über Klänge als auch durch ertastbare Eindrücke.",
+        "fr": "Au Museum.BL de Liestal, la visite guidée dans une exposition consacrée au ruban de soie s’adresse aux personnes avec ou sans déficience visuelle. Des objets originaux donnent à percevoir, par le son et le toucher, la fabrication d’un ruban de soie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3abf3d4414c64e58b8b328814eae9aae",
@@ -814105,7 +814401,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Dal punto di partenza presso la stazione di Salgesch, l’escursione attraversa un ambiente di pianura alluvionale. Il percorso offre l’occasione di ascoltare i richiami degli uccelli presenti in zona, compresi quelli che vi trascorrono l’inverno.",
+      "descriptionByLocale": {
+        "it": "Dal punto di partenza presso la stazione di Salgesch, l’escursione attraversa un ambiente di pianura alluvionale. Il percorso offre l’occasione di ascoltare i richiami degli uccelli presenti in zona, compresi quelli che vi trascorrono l’inverno.",
+        "en": "Starting near Salgesch station, the outing explores a local alluvial landscape. Participants can listen for calls from birds found in the area, including species that remain through winter.",
+        "de": "Von der Station Salgesch aus geht es in ein nahegelegenes Auengebiet. Dort richtet sich die Aufmerksamkeit auf Vogelrufe, darunter auch von Arten, die hier heimisch sind oder überwintern.",
+        "fr": "Au départ de la gare de Salgesch, la sortie permet de découvrir un milieu alluvial. L’écoute porte sur les oiseaux présents dans la région, notamment les espèces locales et celles qui y passent l’hiver."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AfbMf98",
@@ -817241,7 +817545,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione a Gipf-Oberfrick esplora il paesaggio locale, i ciliegi e il valore naturale dei frutteti. Il programma comprende una degustazione di prodotti locali a base di ciliegie e una zona attrezzata per grigliare; si può terminare lì oppure proseguire a piedi fino al paese.",
+      "descriptionByLocale": {
+        "it": "L’escursione a Gipf-Oberfrick esplora il paesaggio locale, i ciliegi e il valore naturale dei frutteti. Il programma comprende una degustazione di prodotti locali a base di ciliegie e una zona attrezzata per grigliare; si può terminare lì oppure proseguire a piedi fino al paese.",
+        "en": "The hike in Gipf-Oberfrick explores the local landscape, cherry trees and the natural value of orchards. It includes a tasting of local cherry products and access to a fire area for grilling, with the option to finish there or continue on foot to the village.",
+        "de": "Die Wanderung in Gipf-Oberfrick vermittelt Einblicke in die Landschaftsgeschichte, die Kirschbäume und den natürlichen Wert von Obstgärten. Zum Programm gehören eine Degustation lokaler Kirschprodukte und eine Feuerstelle zum Grillieren; die Teilnehmenden können dort enden oder zu Fuss ins Dorf zurückgehen.",
+        "fr": "La randonnée à Gipf-Oberfrick présente l’histoire du paysage, les cerisiers et la valeur naturelle des vergers. Une dégustation de produits locaux à base de cerises est prévue, et une aire de feu permet de faire des grillades; les personnes participantes peuvent terminer sur place ou poursuivre jusqu’au village."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:31fca7734ada4851bc1749f49d26a187",
@@ -822520,7 +822832,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione attraversa aree agricole e ambienti di steppa rocciosa nei dintorni di Brentjong, a Leuk. Il tema è il ritorno dall’Africa degli uccelli migratori.",
+      "descriptionByLocale": {
+        "it": "L’escursione attraversa aree agricole e ambienti di steppa rocciosa nei dintorni di Brentjong, a Leuk. Il tema è il ritorno dall’Africa degli uccelli migratori.",
+        "en": "This excursion explores the agricultural and rocky-steppe habitats around Brentjong in Leuk. It focuses on migratory birds returning from Africa.",
+        "de": "Die Exkursion führt durch landwirtschaftlich geprägte Flächen und Felsensteppe bei Brentjong in Leuk. Im Mittelpunkt stehen Zugvögel, die aus Afrika zurückkehren.",
+        "fr": "Cette excursion parcourt les terres cultivées et les milieux de steppe rocheuse autour de Brentjong, à Leuk. Elle porte sur les oiseaux migrateurs qui reviennent d’Afrique."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AvmHsCS",
@@ -827445,7 +827765,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Brunnehof; cantone: ZH; categoria: Escursione; partecipante: Vogelbeobachtungen; data: 2027-04-18; ora: 07:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Brunnehof; cantone: ZH; categoria: Escursione; partecipante: Vogelbeobachtungen; data: 2027-04-18; ora: 07:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Brunnehof; canton: ZH; category: Escursione; participant: Vogelbeobachtungen; date: 2027-04-18; time: 07:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Brunnehof; kanton: ZH; kategorie: Escursione; mitwirkender: Vogelbeobachtungen; datum: 2027-04-18; uhrzeit: 07:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Brunnehof; canton: ZH; catégorie: Escursione; participant: Vogelbeobachtungen; date: 2027-04-18; heure: 07:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:1c141301d41c4036a2ff480b1d9e97af",
@@ -829058,7 +829386,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione a Mandach è incentrata sulle piante selvatiche commestibili e si svolge tra boschi e prati. Durante il percorso si parla di come distinguere le specie commestibili da quelle velenose e si condividono indicazioni sulla preparazione e sui significati attribuiti alle erbe.",
+      "descriptionByLocale": {
+        "it": "L’escursione a Mandach è incentrata sulle piante selvatiche commestibili e si svolge tra boschi e prati. Durante il percorso si parla di come distinguere le specie commestibili da quelle velenose e si condividono indicazioni sulla preparazione e sui significati attribuiti alle erbe.",
+        "en": "This hike in Mandach focuses on edible wild plants in woodland and meadow settings. It covers how to distinguish edible species from poisonous ones, along with information about preparing herbs and their attributed meanings.",
+        "de": "Die Wanderung in Mandach widmet sich essbaren Wildpflanzen in Wald- und Wiesenlandschaften. Thematisiert werden die Unterscheidung essbarer und giftiger Arten sowie Hinweise zur Zubereitung und zu den Bedeutungen von Kräutern.",
+        "fr": "Cette randonnée à Mandach porte sur les plantes sauvages comestibles dans des milieux boisés et des prés. Elle aborde la distinction entre espèces comestibles et toxiques, ainsi que des conseils de préparation et les significations associées aux herbes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ATZJgAr",
@@ -829615,7 +829951,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Leukerfeld l’uscita si concentra sull’osservazione degli uccelli in movimento. Riguarda sia quelli già rientrati dalle aree di svernamento sia i migratori che fanno una sosta lungo il percorso verso nord o le altitudini.",
+      "descriptionByLocale": {
+        "it": "Al Leukerfeld l’uscita si concentra sull’osservazione degli uccelli in movimento. Riguarda sia quelli già rientrati dalle aree di svernamento sia i migratori che fanno una sosta lungo il percorso verso nord o le altitudini.",
+        "en": "The outing in Leukerfeld focuses on observing birds on the move. It includes birds that have already left their wintering grounds and migrants pausing on their way north or into higher country.",
+        "de": "Im Leukerfeld richtet sich die Exkursion auf die Beobachtung ziehender Vögel. Im Blick stehen sowohl Tiere, die bereits aus ihren Winterquartieren zurückgekehrt sind, als auch Zugvögel, die auf dem Weg nach Norden oder in höhere Lagen rasten.",
+        "fr": "La sortie au Leukerfeld porte sur l’observation des oiseaux en déplacement. Elle concerne à la fois ceux qui sont déjà revenus de leurs quartiers d’hiver et ceux qui font une halte pendant leur migration vers le nord ou les reliefs."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AVp17HN",
@@ -838640,7 +838984,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’uscita a Salgesch attraversa il bosco golenale lungo il Rodano e comprende anche ambienti umidi. Il percorso permette di ascoltare gli uccelli al mattino e di cercarli con binocoli o cannocchiali.",
+      "descriptionByLocale": {
+        "it": "L’uscita a Salgesch attraversa il bosco golenale lungo il Rodano e comprende anche ambienti umidi. Il percorso permette di ascoltare gli uccelli al mattino e di cercarli con binocoli o cannocchiali.",
+        "en": "The Salgesch outing takes place in floodplain woodland by the Rhône and includes wetland habitats. It offers a chance to listen to birds in the morning and look for them with binoculars or a spotting scope.",
+        "de": "Die Exkursion führt in den Auenwald am Rotten bei Salgesch und schliesst Feuchtgebiete ein. Dabei lassen sich Vogelstimmen am Morgen hören und Vögel mit Fernglas oder Fernrohr suchen.",
+        "fr": "La sortie à Salgesch se déroule dans la forêt alluviale bordant le Rhône et s’intéresse aussi aux milieux humides. Elle permet d’écouter les oiseaux le matin et de tenter de les repérer avec des jumelles ou une longue-vue."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A7Pm91b",
@@ -842193,7 +842545,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione si svolge a Bözberg e ruota attorno a Beltane, festa legata alle tradizioni celtiche e all’inizio dell’estate. Il programma combina una camminata con caffè e tè e attività di benessere nel bosco, tra cui meditazione, esercizi di respirazione e immersione nella natura.",
+      "descriptionByLocale": {
+        "it": "L’escursione si svolge a Bözberg e ruota attorno a Beltane, festa legata alle tradizioni celtiche e all’inizio dell’estate. Il programma combina una camminata con caffè e tè e attività di benessere nel bosco, tra cui meditazione, esercizi di respirazione e immersione nella natura.",
+        "en": "Set in Bözberg, the outing explores Beltane through Celtic seasonal traditions and the arrival of summer. It combines a hike and coffee and tea with forest-based wellbeing activities, including meditation, breathing exercises and time immersed in nature.",
+        "de": "Der Ausflug in Bözberg greift Beltane als Fest aus dem keltischen Jahreskreis und den Übergang zur warmen Jahreszeit auf. Zur Wanderung gehören ein Empfang mit Kaffee und Tee sowie Übungen im Wald, darunter Meditation, Atemarbeit und Waldbaden.",
+        "fr": "Cette sortie à Bözberg aborde Beltane à travers les traditions saisonnières celtiques et l’arrivée de l’été. Elle associe une randonnée et un accueil avec café et thé à des pratiques de bien-être en forêt, comme la méditation, les exercices respiratoires et le bain de forêt."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:5cc72690dd5b459db2fb6064ba1071b7",
@@ -843063,7 +843423,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione propone di cercare rettili e di osservare gli ambienti in cui vivono. Tra gli animali indicati vi sono la lucertola smeraldina e la coronella liscia, oltre ad altre specie di serpenti autoctoni.",
+      "descriptionByLocale": {
+        "it": "L’escursione propone di cercare rettili e di osservare gli ambienti in cui vivono. Tra gli animali indicati vi sono la lucertola smeraldina e la coronella liscia, oltre ad altre specie di serpenti autoctoni.",
+        "en": "The excursion explores reptiles and the habitats they occupy. Examples include the emerald lizard and smooth snake, along with other native snake species.",
+        "de": "Bei der Exkursion geht es um Reptilien und die Lebensräume, in denen sie vorkommen. Genannt werden unter anderem die Smaragdeidechse, die Schlingnatter und weitere einheimische Schlangenarten.",
+        "fr": "La sortie propose de rechercher des reptiles et d’examiner les milieux qu’ils occupent. Les espèces évoquées comprennent le lézard vert, la coronelle lisse et d’autres serpents indigènes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AnjXpuQ",
@@ -844003,7 +844371,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La serata a Mandach esplora le erbe spontanee locali, dalla raccolta e conservazione alle loro proprietà e ai diversi modi di prepararle. Si realizzano un unguento e una tintura, con attenzione alle piante primaverili.",
+      "descriptionByLocale": {
+        "it": "La serata a Mandach esplora le erbe spontanee locali, dalla raccolta e conservazione alle loro proprietà e ai diversi modi di prepararle. Si realizzano un unguento e una tintura, con attenzione alle piante primaverili.",
+        "en": "This evening in Mandach focuses on local wild herbs, including their collection, preservation, properties and possible preparations. Participants will make a salve and a tincture while learning about plants associated with spring.",
+        "de": "Der Abend in Mandach widmet sich heimischen Wildkräutern und behandelt ihre Gewinnung, Trocknung, Eigenschaften und verschiedene Verarbeitungsweisen. Dabei entstehen eine Salbe und eine Tinktur; zugleich geht es um Pflanzen, die im Frühling besondere Bedeutung haben.",
+        "fr": "À Mandach, cette soirée porte sur les plantes sauvages locales, leur récolte, leur séchage, leurs propriétés et plusieurs façons de les préparer. Une pommade et une teinture sont réalisées, tandis que l’attention se tourne vers les plantes printanières."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AMJtTg4",
@@ -844674,7 +845050,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’uscita a Salgesch è dedicata all’osservazione dell’usignolo, un uccello dal piumaggio bruno-rossiccio poco appariscente. Per avvistarlo servono pazienza e attenzione, e può essere necessaria anche un po’ di fortuna.",
+      "descriptionByLocale": {
+        "it": "L’uscita a Salgesch è dedicata all’osservazione dell’usignolo, un uccello dal piumaggio bruno-rossiccio poco appariscente. Per avvistarlo servono pazienza e attenzione, e può essere necessaria anche un po’ di fortuna.",
+        "en": "The Salgesch excursion focuses on the nightingale, a bird with understated reddish-brown plumage. Spotting it calls for patience and attention, and may also depend on luck.",
+        "de": "Bei der Exkursion in Salgesch steht die Nachtigall im Mittelpunkt, ein Vogel mit unauffälligem braun-rötlichem Gefieder. Für eine Sichtung braucht es Geduld und Aufmerksamkeit, manchmal auch etwas Glück.",
+        "fr": "L’excursion à Salgesch est consacrée au rossignol, un oiseau au plumage brun-roux discret. Pour l’apercevoir, il faut de la patience et de l’attention, et un peu de chance peut être nécessaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:96310",
@@ -848053,7 +848437,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione a Guttet-Feschel è dedicata agli uccelli della steppa rocciosa. L’ambiente ospita varie specie di silvidi e zigoli; vicino a edifici e giardini si trovano anche codirossi.",
+      "descriptionByLocale": {
+        "it": "L’escursione a Guttet-Feschel è dedicata agli uccelli della steppa rocciosa. L’ambiente ospita varie specie di silvidi e zigoli; vicino a edifici e giardini si trovano anche codirossi.",
+        "en": "This excursion in Guttet-Feschel focuses on birds of the rocky steppe. The habitat includes warblers and buntings, while redstarts are also found near buildings and gardens.",
+        "de": "Die Exkursion in Guttet-Feschel widmet sich den Vögeln der Felsensteppe. Das Gebiet bietet Lebensraum für Grasmücken und Ammern; nahe Gebäuden und Gärten kommen auch Rotschwänze vor.",
+        "fr": "Cette excursion à Guttet-Feschel porte sur l’avifaune de la steppe rocheuse. On y trouve notamment des fauvettes et des bruants, tandis que des rougequeues fréquentent aussi les abords des bâtiments et des jardins."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:93913",
@@ -848180,7 +848572,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’iniziativa propone una visita incentrata sull’architettura per chi si interessa al vino. Si svolge al Vitra Campus e per questo appuntamento è indicato il tedesco.",
+      "descriptionByLocale": {
+        "it": "L’iniziativa propone una visita incentrata sull’architettura per chi si interessa al vino. Si svolge al Vitra Campus e per questo appuntamento è indicato il tedesco.",
+        "en": "The event is an architecture-focused tour for people interested in wine. It takes place at Vitra Campus, with German indicated as the language for this session.",
+        "de": "Die Veranstaltung ist eine Architekturführung für Menschen mit Interesse an Wein. Sie findet auf dem Vitra Campus statt; als Sprache für diesen Termin ist Deutsch angegeben.",
+        "fr": "Cette activité propose une visite axée sur l’architecture destinée aux personnes intéressées par le vin. Elle se déroule au Vitra Campus, et l’allemand est indiqué comme langue pour cette séance."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:875ee258a1ac4a17b26845cc00f3f016",
@@ -850425,7 +850825,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Tourist Information Rorschach; comune: Rorschach; cantone: SG; categoria: Escursione; data: 2027-05-15; ora: 11:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Tourist Information Rorschach; comune: Rorschach; cantone: SG; categoria: Escursione; data: 2027-05-15; ora: 11:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Tourist Information Rorschach; municipality: Rorschach; canton: SG; category: Escursione; date: 2027-05-15; time: 11:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Tourist Information Rorschach; gemeinde: Rorschach; kanton: SG; kategorie: Escursione; datum: 2027-05-15; uhrzeit: 11:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Tourist Information Rorschach; commune: Rorschach; canton: SG; catégorie: Escursione; date: 2027-05-15; heure: 11:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:71aa2aed01084669b0fbbe436216a735",
@@ -851225,7 +851633,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione è incentrata sul gipeto e sull’ambiente alpino della Gemmi. Mette inoltre in evidenza i legami tra paesaggio, fauna e flora.",
+      "descriptionByLocale": {
+        "it": "L’escursione è incentrata sul gipeto e sull’ambiente alpino della Gemmi. Mette inoltre in evidenza i legami tra paesaggio, fauna e flora.",
+        "en": "The excursion focuses on the bearded vulture and the alpine habitat of the Gemmi. It also highlights connections between the landscape, wildlife and plant life.",
+        "de": "Die Exkursion befasst sich mit dem Bartgeier und dem alpinen Lebensraum an der Gemmi. Sie thematisiert zudem Zusammenhänge zwischen Landschaft, Tierwelt und Pflanzenwelt.",
+        "fr": "L’excursion porte sur le gypaète barbu et son habitat alpin dans la région de la Gemmi. Elle met aussi en lumière les liens entre le paysage, la faune et la flore."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AKA9D1j",
@@ -851722,7 +852138,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione nei dintorni di Leuk attraversa la steppa rocciosa, i campi e una zona colpita da un incendio boschivo. In questi ambienti si cercheranno diverse specie di uccelli, osservandole o ascoltandone i richiami.",
+      "descriptionByLocale": {
+        "it": "L’escursione nei dintorni di Leuk attraversa la steppa rocciosa, i campi e una zona colpita da un incendio boschivo. In questi ambienti si cercheranno diverse specie di uccelli, osservandole o ascoltandone i richiami.",
+        "en": "The outing near Leuk covers rocky steppe, farmland and terrain affected by a forest fire. Participants can look and listen for a range of bird species across these habitats.",
+        "de": "Die Tour bei Leuk führt durch Felssteppe, landwirtschaftlich genutzte Flächen und ein von einem Waldbrand geprägtes Gebiet. Dort lassen sich unterschiedliche Vogelarten durch Beobachten und Hören wahrnehmen.",
+        "fr": "La sortie autour de Leuk traverse une steppe rocheuse, des terres agricoles et un secteur marqué par un feu de forêt. Ces milieux permettent de repérer différentes espèces d’oiseaux à la vue ou à l’écoute."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:067cd09e16a34f50a92057dc429ee7c1",
@@ -853239,7 +853663,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Kandergrund, il mercato propone piante e prodotti naturali e regionali. È concepito come un’esperienza di mercato e ricorre regolarmente.",
+      "descriptionByLocale": {
+        "it": "A Kandergrund, il mercato propone piante e prodotti naturali e regionali. È concepito come un’esperienza di mercato e ricorre regolarmente.",
+        "en": "The Kandergrund market features plants alongside natural and regional goods. It is described as an experiential market and takes place on a recurring basis.",
+        "de": "In Kandergrund gibt es einen Markt mit Pflanzen sowie natürlichen und regionalen Produkten. Die Veranstaltung ist als erlebnisorientierter Markt angelegt und findet wiederkehrend statt.",
+        "fr": "À Kandergrund, le marché propose des plantes ainsi que des produits naturels et régionaux. Il est conçu comme une expérience de marché et revient régulièrement."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AXyevNZ",
@@ -856014,7 +856446,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Hellikon, l’escursione approfondisce i pipistrelli e la loro attività notturna. Il gruppo usa rilevatori per ascoltarne i richiami lungo un itinerario che comprende il bosco, il Möhlinbach e uno stagno protetto.",
+      "descriptionByLocale": {
+        "it": "A Hellikon, l’escursione approfondisce i pipistrelli e la loro attività notturna. Il gruppo usa rilevatori per ascoltarne i richiami lungo un itinerario che comprende il bosco, il Möhlinbach e uno stagno protetto.",
+        "en": "This excursion in Hellikon focuses on bats and their nocturnal activity. Detectors are used to listen for their calls along a walk that includes woodland, the Möhlinbach and a protected pond.",
+        "de": "Die Exkursion in Hellikon widmet sich Fledermäusen und ihrer nächtlichen Aktivität. Der Spaziergang führt durch den Wald, zum Möhlinbach und an einen Naturschutzweiher; mit Detektoren werden die Rufe der Tiere hörbar gemacht.",
+        "fr": "À Hellikon, la sortie présente les chauves-souris et leur activité nocturne. La marche passe par la forêt, le Möhlinbach et un étang protégé; des détecteurs servent à écouter les cris des animaux."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:96301",
@@ -857200,7 +857640,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-05-28; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-05-28; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Escursione; date: 2027-05-28; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Escursione; datum: 2027-05-28; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Escursione; date: 2027-05-28; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AfnGgYn",
@@ -858528,7 +858976,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione si svolge nella zona di Gansingen e Leidikon, associata a racconti tramandati nel tempo. Le narrazioni comprendono creature inquietanti, streghe, apparizioni misteriose e vicende di ingiustizia.",
+      "descriptionByLocale": {
+        "it": "L’escursione si svolge nella zona di Gansingen e Leidikon, associata a racconti tramandati nel tempo. Le narrazioni comprendono creature inquietanti, streghe, apparizioni misteriose e vicende di ingiustizia.",
+        "en": "This walk explores local lore associated with Gansingen and Leidikon. Its stories range from uncanny beings and witches to mysterious apparitions and accounts of injustice.",
+        "de": "Die Wanderung führt durch die Gegend um Gansingen und Leidikon und greift örtliche Überlieferungen auf. Dabei geht es unter anderem um unheimliche Gestalten, Hexen, Erscheinungen und Erzählungen von erlittenem Unrecht.",
+        "fr": "Cette randonnée se déroule dans la région de Gansingen et Leidikon, associée à des récits transmis localement. Ceux-ci évoquent des êtres inquiétants, des sorcières, des apparitions et des histoires d’injustice."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ar42ewP",
@@ -859532,7 +859988,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Naturhistorisches Museum Basel è in programma una visita guidata in francese dedicata a una mostra temporanea. Il percorso propone di osservare una selezione di fotografie naturalistiche.",
+      "descriptionByLocale": {
+        "it": "Al Naturhistorisches Museum Basel è in programma una visita guidata in francese dedicata a una mostra temporanea. Il percorso propone di osservare una selezione di fotografie naturalistiche.",
+        "en": "The Natural History Museum Basel hosts a French-language guided visit connected with a temporary exhibition. The tour focuses on a selection of photographs depicting nature.",
+        "de": "Im Naturhistorischen Museum Basel findet eine französischsprachige Führung im Zusammenhang mit einer temporären Ausstellung statt. Dabei richtet sich der Blick auf eine Auswahl von Naturfotografien.",
+        "fr": "Le Naturhistorisches Museum Basel accueille une visite guidée en français liée à une exposition temporaire. Elle propose de découvrir un choix de photographies consacrées à la nature."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AMdpPV8",
@@ -859883,7 +860347,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione a Mandach tratta il legame tra api e piante. Il programma affronta la produzione del miele, il ruolo dell’impollinazione per la biodiversità e le piante medicinali.",
+      "descriptionByLocale": {
+        "it": "L’escursione a Mandach tratta il legame tra api e piante. Il programma affronta la produzione del miele, il ruolo dell’impollinazione per la biodiversità e le piante medicinali.",
+        "en": "The excursion in Mandach explores the relationship between bees and plants. Its subjects include honey production, pollination’s contribution to biodiversity and medicinal herbs.",
+        "de": "Bei der Exkursion in Mandach steht das Verhältnis von Bienen und Pflanzen im Mittelpunkt. Behandelt werden die Honigproduktion, die Bedeutung der Bestäubung für die Artenvielfalt und Heilpflanzen.",
+        "fr": "Cette excursion à Mandach explore les interactions entre les abeilles et les plantes. Elle aborde la production du miel, le rôle de la pollinisation dans la biodiversité et les plantes médicinales."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:94855",
@@ -859993,7 +860465,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Questa uscita ornitologica si svolge presso la stazione di Turtmann e si concentra sul gruccione europeo. L’uccello si riconosce per il piumaggio vivace e per il richiamo udibile anche a distanza.",
+      "descriptionByLocale": {
+        "it": "Questa uscita ornitologica si svolge presso la stazione di Turtmann e si concentra sul gruccione europeo. L’uccello si riconosce per il piumaggio vivace e per il richiamo udibile anche a distanza.",
+        "en": "This bird-watching outing takes place by Turtmann station and focuses on the European bee-eater. The species is notable for its colourful plumage and distinctive call, which can carry over a distance.",
+        "de": "Die ornithologische Exkursion führt zum Bahnhof Turtmann und richtet den Blick auf den Bienenfresser. Sein auffällig gefärbtes Gefieder und der charakteristische Ruf gehören zu den Merkmalen der Art.",
+        "fr": "Cette sortie ornithologique se déroule à la gare de Turtmann et porte sur le guêpier. Son plumage vivement coloré et son cri caractéristique peuvent être remarqués à distance."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9b952bd2b5444c72b5ee19df99e64147",
@@ -863471,7 +863951,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Da Frick parte un’escursione in bicicletta elettrica attraverso il paesaggio del Fricktal, con osservazioni sulla natura e sull’agricoltura locale. Il percorso comprende una sosta con prodotti contadini e offre spunti sulla storia mineraria di Herznach, prima del rientro a Frick.",
+      "descriptionByLocale": {
+        "it": "Da Frick parte un’escursione in bicicletta elettrica attraverso il paesaggio del Fricktal, con osservazioni sulla natura e sull’agricoltura locale. Il percorso comprende una sosta con prodotti contadini e offre spunti sulla storia mineraria di Herznach, prima del rientro a Frick.",
+        "en": "The e-bike excursion starts in Frick and crosses the Fricktal landscape, with a focus on local farming and the area’s natural variety. Along the way, participants can sample farm-produced food and learn about the mining history of Herznach before returning to Frick.",
+        "de": "Die E-Bike-Exkursion beginnt in Frick und führt durch die Landschaft des Fricktals; dabei stehen Obstbau, Landwirtschaft und die Vielfalt der Natur im Blick. Eine Pause mit Erzeugnissen eines Hofs ergänzt unterwegs den Einblick in die frühere Eisenerzgewinnung bei Herznach, ehe die Route nach Frick zurückführt.",
+        "fr": "Au départ de Frick, cette sortie à vélo électrique parcourt les paysages du Fricktal et fait découvrir l’agriculture locale ainsi que la diversité naturelle de la région. Une halte autour de produits fermiers précède un aperçu de l’histoire minière de Herznach, avant le retour à Frick."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AxhUZvF",
@@ -865241,7 +865729,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione approfondisce la presenza della lince nei boschi e le sue abitudini, spesso difficili da osservare. Si parlerà del suo ruolo ecologico, dell’andamento della popolazione, della diversità genetica e delle questioni legate alla sua tutela nel Canton Argovia.",
+      "descriptionByLocale": {
+        "it": "L’escursione approfondisce la presenza della lince nei boschi e le sue abitudini, spesso difficili da osservare. Si parlerà del suo ruolo ecologico, dell’andamento della popolazione, della diversità genetica e delle questioni legate alla sua tutela nel Canton Argovia.",
+        "en": "This outing examines the lynx’s elusive way of life and its place in forest ecosystems. It also addresses population trends, genetic diversity and the challenges of conserving the species in Aargau.",
+        "de": "Die Exkursion behandelt die verborgene Lebensweise des Luchses und seine Funktion im Ökosystem. Im Mittelpunkt stehen außerdem die Entwicklung der Population, genetische Vielfalt und Fragen des gesellschaftlichen Umgangs mit der Art.",
+        "fr": "Cette sortie présente les habitudes discrètes du lynx et son rôle dans l’écosystème forestier. Elle aborde également l’évolution de ses effectifs, la diversité génétique et les enjeux liés à sa protection dans le canton d’Argovie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:a8d610f53f194ab1ad85f980a626660b",
@@ -869199,7 +869695,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’uscita a Salgesch riguarda i pipistrelli e prevede osservazioni nel loro ambiente e attività di cattura. Il programma comprende risposte alle domande dei partecipanti; con condizioni meteorologiche sfavorevoli è prevista una presentazione.",
+      "descriptionByLocale": {
+        "it": "L’uscita a Salgesch riguarda i pipistrelli e prevede osservazioni nel loro ambiente e attività di cattura. Il programma comprende risposte alle domande dei partecipanti; con condizioni meteorologiche sfavorevoli è prevista una presentazione.",
+        "en": "This excursion in Salgesch focuses on bats, including observation of their habitat and capture activities. Participants can also ask questions, while a presentation is planned if weather conditions are poor.",
+        "de": "Bei der Exkursion in Salgesch stehen Fledermäuse und Beobachtungen in ihrem Lebensraum im Mittelpunkt; auch Fangaktivitäten gehören zum Programm. Fragen können beantwortet werden, und bei ungünstigem Wetter ist eine Präsentation vorgesehen.",
+        "fr": "Cette sortie à Salgesch porte sur les chauves-souris et permet d’observer leur milieu de vie ainsi que des activités de capture. Des réponses aux questions sont prévues, avec une présentation en remplacement si le temps est défavorable."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A8usawR",
@@ -869670,7 +870174,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Bözberg, l’escursione al chiaro di luna attraversa il paesaggio estivo e raggiunge la Linner Linde, dove è previsto un aperitivo. Lungo il percorso si ascoltano racconti legati alla luna e al tiglio.",
+      "descriptionByLocale": {
+        "it": "A Bözberg, l’escursione al chiaro di luna attraversa il paesaggio estivo e raggiunge la Linner Linde, dove è previsto un aperitivo. Lungo il percorso si ascoltano racconti legati alla luna e al tiglio.",
+        "en": "At Bözberg, a summer full-moon walk crosses the evening landscape and reaches Linner Linde, where an aperitif is planned. Stories about the moon and the linden tree are part of the route.",
+        "de": "Die Vollmondtour führt durch die sommerliche Landschaft des Bözbergs zur Linner Linde; dort ist ein Aperitif vorgesehen. Unterwegs geht es in Erzählungen um den Mond und die Linde.",
+        "fr": "À Bözberg, une randonnée sous la pleine lune traverse le paysage estival jusqu’à la Linner Linde, où un apéritif est prévu. Des récits autour de la lune et du tilleul ponctuent le parcours."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Ahuv1Rp",
@@ -871926,7 +872438,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bushaltestelle / Arrêt du Bus :; comune: Leukerbad; cantone: VS; categoria: Escursione; data: 2027-06-26; ora: 10:15. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bushaltestelle / Arrêt du Bus :; comune: Leukerbad; cantone: VS; categoria: Escursione; data: 2027-06-26; ora: 10:15. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Bushaltestelle / Arrêt du Bus :; municipality: Leukerbad; canton: VS; category: Escursione; date: 2027-06-26; time: 10:15. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Bushaltestelle / Arrêt du Bus :; gemeinde: Leukerbad; kanton: VS; kategorie: Escursione; datum: 2027-06-26; uhrzeit: 10:15. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Bushaltestelle / Arrêt du Bus :; commune: Leukerbad; canton: VS; catégorie: Escursione; date: 2027-06-26; heure: 10:15. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AdAe4De",
@@ -871968,7 +872488,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Wittnau, l’escursione notturna è incentrata sulle lucciole e sul Glögglifrosch. In seguito è possibile trascorrere la notte in una tenda medievale.",
+      "descriptionByLocale": {
+        "it": "A Wittnau, l’escursione notturna è incentrata sulle lucciole e sul Glögglifrosch. In seguito è possibile trascorrere la notte in una tenda medievale.",
+        "en": "The night walk in Wittnau centres on fireflies and the Glögglifrosch. An overnight stay in a medieval tent is also possible afterward.",
+        "de": "Bei der nächtlichen Wanderung in Wittnau stehen Glühwürmchen und der Glögglifrosch im Mittelpunkt. Danach können Interessierte in einem mittelalterlichen Zelt über Nacht bleiben.",
+        "fr": "À Wittnau, la marche nocturne met en lumière les lucioles et le Glögglifrosch. Après la promenade, il est possible de passer la nuit dans une tente médiévale."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:570d711af2664bffb612fc2cd88cc3ad",
@@ -873838,7 +874366,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata al castello presenta Adrian von Bubenberg, barone di Spiez e proprietario del castello. Il programma comprende una breve relazione, musica e un aperitivo.",
+      "descriptionByLocale": {
+        "it": "La visita guidata al castello presenta Adrian von Bubenberg, barone di Spiez e proprietario del castello. Il programma comprende una breve relazione, musica e un aperitivo.",
+        "en": "The guided castle visit presents Adrian von Bubenberg as a baron of Spiez and castle owner. The program includes a short talk, music and an aperitif.",
+        "de": "Die Führung im Schloss stellt Adrian von Bubenberg als Freiherrn von Spiez und Schlossbesitzer vor. Zum Programm gehören ein kurzer Vortrag, Musik und ein Apéro.",
+        "fr": "La visite guidée du château présente Adrian von Bubenberg, baron de Spiez et propriétaire du château. Le programme comprend une brève intervention, de la musique et un apéritif."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A95Y1FX",
@@ -876325,7 +876861,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il mercato si svolge a Estavayer, presso Estavayer-le-Lac Région, nel cantone di Friburgo. L’iniziativa estiva presenta lavori artigianali e oggetti realizzati a mano.",
+      "descriptionByLocale": {
+        "it": "Il mercato si svolge a Estavayer, presso Estavayer-le-Lac Région, nel cantone di Friburgo. L’iniziativa estiva presenta lavori artigianali e oggetti realizzati a mano.",
+        "en": "The market takes place in Estavayer, at Estavayer-le-Lac Région in the canton of Fribourg. It features artisan work and handmade items.",
+        "de": "Der Markt findet in Estavayer bei Estavayer-le-Lac Région im Kanton Freiburg statt. Die Sommerveranstaltung präsentiert handwerkliche Arbeiten und von Hand gefertigte Stücke.",
+        "fr": "Le marché se tient à Estavayer, à Estavayer-le-Lac Région, dans le canton de Fribourg. L’événement estival présente des pièces artisanales fabriquées à la main."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AbUZEYx",
@@ -879341,7 +879885,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schloss Hünegg; comune: Hilterfingen; cantone: BE; categoria: Visita guidata del castello; data: 2027-08-08; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schloss Hünegg; comune: Hilterfingen; cantone: BE; categoria: Visita guidata del castello; data: 2027-08-08; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Schloss Hünegg; municipality: Hilterfingen; canton: BE; category: Visita guidata del castello; date: 2027-08-08; time: 11:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Schloss Hünegg; gemeinde: Hilterfingen; kanton: BE; kategorie: Visita guidata del castello; datum: 2027-08-08; uhrzeit: 11:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Schloss Hünegg; commune: Hilterfingen; canton: BE; catégorie: Visita guidata del castello; date: 2027-08-08; heure: 11:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:fd82469ba75f45f98fd2ef8b50df73b2",
@@ -879680,7 +880232,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il Vitra Campus ospita una visita guidata di architettura rivolta a chi è interessato al vino. L’attività si svolge in inglese e mette in relazione architettura e vino.",
+      "descriptionByLocale": {
+        "it": "Il Vitra Campus ospita una visita guidata di architettura rivolta a chi è interessato al vino. L’attività si svolge in inglese e mette in relazione architettura e vino.",
+        "en": "The Vitra Campus hosts an architecture tour for people interested in wine. The tour is conducted in English and brings architecture and wine together.",
+        "de": "Auf dem Vitra Campus findet eine Architekturführung für Weininteressierte statt. Die Führung wird auf Englisch angeboten und verbindet architektonische Themen mit Wein.",
+        "fr": "Au Vitra Campus, une visite guidée consacrée à l’architecture s’adresse aux personnes qui s’intéressent au vin. Elle est proposée en anglais et associe les thèmes de l’architecture et du vin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AYqP5Ck",
@@ -886482,7 +887042,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Una visita guidata al Vitra Campus mette in relazione l’architettura con il tema del vino. L’attività si svolge in tedesco.",
+      "descriptionByLocale": {
+        "it": "Una visita guidata al Vitra Campus mette in relazione l’architettura con il tema del vino. L’attività si svolge in tedesco.",
+        "en": "At the Vitra Campus, architecture and wine are paired as themes for a guided visit. This session is in German.",
+        "de": "Architektur und Wein sind die beiden Themen einer Führung auf dem Vitra Campus. Die Besichtigung findet auf Deutsch statt.",
+        "fr": "Une visite guidée au Vitra Campus associe les thèmes de l’architecture et du vin. Elle se déroule en allemand."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:cc9e93722d8b4dac98af1da65970bfb0",
@@ -887526,7 +888094,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione segue un itinerario circolare attraverso il paesaggio culturale di Erschmatt. Steppe rocciose, pascoli, prati e campi mostrano il legame tra natura e attività umana.",
+      "descriptionByLocale": {
+        "it": "L’escursione segue un itinerario circolare attraverso il paesaggio culturale di Erschmatt. Steppe rocciose, pascoli, prati e campi mostrano il legame tra natura e attività umana.",
+        "en": "This circular hike explores the cultural landscape of Erschmatt. Rocky steppes, pastures, meadows and fields illustrate the relationship between nature and human activity.",
+        "de": "Die Wanderung führt als Rundweg durch die Kulturlandschaft von Erschmatt. Felsensteppen, Weiden, Wiesen und Äcker veranschaulichen das Zusammenspiel von Natur und menschlicher Nutzung.",
+        "fr": "Cette randonnée en boucle traverse le paysage culturel d’Erschmatt. Steppes rocheuses, pâturages, prairies et champs témoignent des liens entre les milieux naturels et les usages humains."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ADW4ujF",
@@ -888451,7 +889027,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata si svolge al castello di Werdenberg e racconta delle persone che vi abitavano e lo frequentavano. Al termine è previsto un aperitivo nel bistrot.",
+      "descriptionByLocale": {
+        "it": "La visita guidata si svolge al castello di Werdenberg e racconta delle persone che vi abitavano e lo frequentavano. Al termine è previsto un aperitivo nel bistrot.",
+        "en": "The guided tour takes place at Schloss Werdenberg and focuses on the people who lived there and came and went. An aperitif at the bistro follows the tour.",
+        "de": "Die Führung durch Schloss Werdenberg handelt von den Menschen, die dort wohnten und ein- und ausgingen. Anschliessend gibt es einen Apéro im Bistro.",
+        "fr": "La visite guidée du château de Werdenberg évoque les personnes qui y vivaient et le fréquentaient. Elle est suivie d’un apéritif au bistrot."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aaa1K2L",
@@ -888716,7 +889300,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Laufenburg Tourismus; comune: Laufenburg; cantone: AG; categoria: Escursione; data: 2027-10-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Laufenburg Tourismus; comune: Laufenburg; cantone: AG; categoria: Escursione; data: 2027-10-11; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Laufenburg Tourismus; municipality: Laufenburg; canton: AG; category: Escursione; date: 2027-10-11; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Laufenburg Tourismus; gemeinde: Laufenburg; kanton: AG; kategorie: Escursione; datum: 2027-10-11; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Laufenburg Tourismus; commune: Laufenburg; canton: AG; catégorie: Escursione; date: 2027-10-11; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Af4WwAQ",
@@ -889518,7 +890110,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione a Salgesch è dedicata al rapporto tra le caratteristiche del terreno e la viticoltura. Prende in considerazione i suoli calcarei e quelli di arenaria in relazione ai vini.",
+      "descriptionByLocale": {
+        "it": "L’escursione a Salgesch è dedicata al rapporto tra le caratteristiche del terreno e la viticoltura. Prende in considerazione i suoli calcarei e quelli di arenaria in relazione ai vini.",
+        "en": "This excursion in Salgesch explores the connection between local geology and wine growing. It considers limestone and sandstone soils in relation to wine.",
+        "de": "Die Exkursion in Salgesch widmet sich dem Zusammenhang zwischen Geologie und Weinbau. Im Mittelpunkt stehen die örtlichen Böden aus Kalk- und Sandstein und ihr Bezug zum Wein.",
+        "fr": "Cette excursion à Salgesch s’intéresse aux liens entre la géologie locale et la viticulture. Elle aborde les sols calcaires et gréseux ainsi que leur rapport avec le vin."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:f69def6297264865b651c196cd806dd0",
@@ -891191,7 +891791,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’escursione riguarda il sostegno alle donnole nel proprio territorio di caccia. L’attività pratica si rivolge a persone in formazione venatoria e ad altri interessati alla caccia, e si svolge presso le rovine di Schenkenberg.",
+      "descriptionByLocale": {
+        "it": "L’escursione riguarda il sostegno alle donnole nel proprio territorio di caccia. L’attività pratica si rivolge a persone in formazione venatoria e ad altri interessati alla caccia, e si svolge presso le rovine di Schenkenberg.",
+        "en": "The excursion concerns supporting weasels in a hunting area. This hands-on activity is for people training in hunting and others interested in the subject, and takes place at the Schenkenberg ruins.",
+        "de": "Bei der Exkursion geht es darum, Wiesel im eigenen Revier zu fördern. Die praktische Veranstaltung richtet sich an Personen in der Jagdausbildung und andere Jagdinteressierte und findet an der Ruine Schenkenberg statt.",
+        "fr": "Cette excursion porte sur le soutien aux belettes dans un territoire de chasse. L’activité pratique s’adresse aux personnes en formation à la chasse ainsi qu’à d’autres personnes intéressées par la chasse, et se déroule aux ruines de Schenkenberg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:93418",
@@ -891606,7 +892214,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Solothurn; cantone: SO; categoria: Event; data: 2027-10-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Solothurn; cantone: SO; categoria: Event; data: 2027-10-28. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Solothurn; canton: SO; category: Event; date: 2027-10-28. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Solothurn; kanton: SO; kategorie: Event; datum: 2027-10-28. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Solothurn; canton: SO; catégorie: Event; date: 2027-10-28. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AyvKZDx",
@@ -892328,7 +892944,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita guidata a Laufenburg si svolge con Graf Hans IV. come figura storica di riferimento. È presentato come l’ultimo conte di Laufenburg.",
+      "descriptionByLocale": {
+        "it": "La visita guidata a Laufenburg si svolge con Graf Hans IV. come figura storica di riferimento. È presentato come l’ultimo conte di Laufenburg.",
+        "en": "This guided city tour takes place in Laufenburg and features Graf Hans IV. He is presented as the last count of Laufenburg.",
+        "de": "Die Stadtführung in Laufenburg führt mit Graf Hans IV. als historischer Figur durch die Stadt. Er wird als letzter Graf von Laufenburg bezeichnet.",
+        "fr": "Cette visite guidée de Laufenburg se déroule avec Graf Hans IV comme figure historique. Il est présenté comme le dernier comte de Laufenburg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9dea84db277f49e4b2619bc5a2b64aee",
@@ -896416,7 +897040,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-11-20; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: St.Gallen-Bodensee Tourismus; cantone: SG; categoria: Escursione; data: 2027-11-20; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: St.Gallen-Bodensee Tourismus; canton: SG; category: Escursione; date: 2027-11-20; time: 13:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: St.Gallen-Bodensee Tourismus; kanton: SG; kategorie: Escursione; datum: 2027-11-20; uhrzeit: 13:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: St.Gallen-Bodensee Tourismus; canton: SG; catégorie: Escursione; date: 2027-11-20; heure: 13:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AviGFAa",
@@ -896757,7 +897389,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Castello di Chillon è prevista una visita guidata in costume storico. Il percorso si concentra sulle donne del castello e sulla loro vita quotidiana, nel contesto di una mostra temporanea.",
+      "descriptionByLocale": {
+        "it": "Al Castello di Chillon è prevista una visita guidata in costume storico. Il percorso si concentra sulle donne del castello e sulla loro vita quotidiana, nel contesto di una mostra temporanea.",
+        "en": "Château de Chillon hosts a guided visit in period costume. It focuses on the women of the castle and their everyday lives in connection with a temporary exhibition.",
+        "de": "Im Château de Chillon findet eine Führung in historischer Kleidung statt. Sie behandelt die Geschichte der Frauen im Schloss und ihren Alltag im Zusammenhang mit einer Wechselausstellung.",
+        "fr": "Au Château de Chillon, la visite guidée se déroule en tenue d’époque. Elle aborde la vie quotidienne des femmes du château dans le cadre d’une exposition temporaire."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AnYJv6V",
