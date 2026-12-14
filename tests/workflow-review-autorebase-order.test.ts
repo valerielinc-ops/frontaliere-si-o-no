@@ -3,9 +3,14 @@ import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
 
 const workflow = readFileSync(new URL('../.github/workflows/tests.yml', import.meta.url), 'utf8');
+const followupDrainer = readFileSync(new URL('../.github/workflows/followup-drainer.yml', import.meta.url), 'utf8');
 const collisionWorkflow = readFileSync(new URL('../.github/workflows/pr-collision-detector.yml', import.meta.url), 'utf8');
 const workflowJobs = (YAML.parse(workflow) as {
-  jobs?: Record<string, { if?: string; steps?: Array<{ name?: string; if?: string }> }>;
+  jobs?: Record<string, {
+    if?: string;
+    concurrency?: { group?: string; 'cancel-in-progress'?: boolean };
+    steps?: Array<{ name?: string; if?: string }>;
+  }>;
 }).jobs ?? {};
 const reviewGate = readFileSync(new URL('../scripts/ci/review-gate.mjs', import.meta.url), 'utf8');
 const staleRescuer = readFileSync(new URL('../.github/workflows/stale-pr-rescuer.yml', import.meta.url), 'utf8');
@@ -18,6 +23,20 @@ const translatePendingLogic = readFileSync(new URL('../.github/workflows/transla
 const housekeepingLogic = readFileSync(new URL('../.github/workflows/housekeeping-jobs-logic.yml', import.meta.url), 'utf8');
 
 describe('review → autorebase ordering', () => {
+  it('serializza il writer autorebase col riconciliatore senza serializzare i test required', () => {
+    const drainer = YAML.parse(followupDrainer) as {
+      jobs?: Record<string, { concurrency?: { group?: string; 'cancel-in-progress'?: boolean } }>;
+    };
+    const postReviewLock = workflowJobs['post-review']?.concurrency;
+    const drainerLock = drainer.jobs?.drain?.concurrency;
+
+    expect(postReviewLock?.group).toBe('followup-daily-${{ github.repository }}');
+    expect(postReviewLock?.group).toBe(drainerLock?.group);
+    expect(postReviewLock?.['cancel-in-progress']).toBe(false);
+    expect(drainerLock?.['cancel-in-progress']).toBe(false);
+    expect(workflowJobs.vitest?.concurrency).toBeUndefined();
+  });
+
   it('rileva le collisioni sul percorso PR con codice trusted e lock separato', () => {
     const parsed = YAML.parse(collisionWorkflow) as {
       on?: { pull_request_target?: { branches?: string[]; types?: string[] } };

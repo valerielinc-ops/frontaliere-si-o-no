@@ -819,6 +819,10 @@ describe('wiring: pre-flight e drainer chiudono, non lasciano maybe-resolved', (
 
   it('il drainer riconcilia gli hand-off prima di promuovere, con GITHUB_TOKEN e senza bloccare il drain', () => {
     const document = YAML.parse(readFileSync('.github/workflows/followup-drainer.yml', 'utf8')) as any;
+    expect(document.jobs.drain.concurrency).toEqual({
+      group: 'followup-daily-${{ github.repository }}',
+      'cancel-in-progress': false,
+    });
     const steps = Object.values(document.jobs ?? {}).flatMap((job: any) => job.steps ?? []) as any[];
     const reconcile = steps.findIndex((step) => step.run === 'node scripts/ci/reconcile-conflict-handoffs.mjs');
     const drain = steps.findIndex((step) => typeof step.run === 'string' && step.run.includes('node scripts/ci/followup-drainer.mjs'));

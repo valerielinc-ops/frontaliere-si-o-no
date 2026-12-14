@@ -5039,6 +5039,11 @@ jobs:
     # segnale redcheck solo dopo che `vitest` è davvero concluso. Gli step di
     # autorebase/auto-merge restano gated sui due output sotto.
     if: always() && (needs.vitest.outputs.automerge == 'true' || needs.vitest.outputs.autorebase == 'true' || ((github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && needs.vitest.result == 'failure'))
+    # Repo-wide conflict handoffs share the drainer's mutex. Keep the required
+    # tests lane parallel per PR+HEAD; only these post-review writers serialize.
+    concurrency:
+      group: followup-daily-${{ github.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Anche ogni step e' `continue-on-error`: il check-run di questo job resta
