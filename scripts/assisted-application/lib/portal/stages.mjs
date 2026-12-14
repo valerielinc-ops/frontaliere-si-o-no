@@ -3,6 +3,7 @@ import { fachkraftApplicationUrl, sameFachkraftApplicationRoute } from '../../..
 import { avaturePortalDirectory, avaturePostingJobKey, sameAvaturePortal } from './protocol.mjs';
 import { isCvDocumentLabel } from './document-labels.mjs';
 import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
+import { concorsiTiAddress, concorsiTiRouteMatchesSelected } from './concorsi-ti-route.mjs';
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayJobRoute } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
@@ -458,6 +459,9 @@ function invalidPostingKey(value, protocol = null) {
 export function isApplicationRouteBound(url, applyUrl, sourceProtocol = null, workdayApplicationEntryProven = false) {
   if (invalidPostingKey(url) || invalidPostingKey(applyUrl, sourceProtocol)) return false;
   if (fachkraftApplicationUrl(applyUrl)) return sameFachkraftApplicationRoute(url, applyUrl);
+  if (concorsiTiAddress(url)?.kind === 'application') {
+    return concorsiTiRouteMatchesSelected(url, applyUrl);
+  }
   if (!isWorkdayTenantUrl(applyUrl)) return true;
   if (isWorkdayTenantAccountRoute(url, applyUrl)) return workdayApplicationEntryProven === true;
   return isWorkdayJobRouteBound(url, applyUrl);

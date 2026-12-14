@@ -2335,3 +2335,93 @@ describe('Fachkraft posting application transition', () => {
     expect(f.click).not.toHaveBeenCalled();
   });
 });
+
+describe('Canton Ticino root application entry', () => {
+  it('recovers an empty root through the exact selected posting before opening its form', async () => {
+    const postingUrl = "https://www.concorsi.ti.ch/offerte-d%27impieghi.html?yid=4059";
+    const applicationUrl = 'https://www.concorsi.ti.ch/forma-di-lavoro.html?yid=4059';
+    const job = { url: postingUrl, title: 'Synthetic Role', company: 'Amministrazione Cantonale Ticino' };
+    const root = { ...snapshot('https://www.concorsi.ti.ch/', '', []), text: '', title: '', heading: '', fields: [], buttons: [], links: [] };
+    const posting = {
+      ...snapshot(postingUrl, `${job.title}\n${job.company}`, [
+        { id: 'apply', text: 'candidatura online »', href: applicationUrl },
+      ]),
+      text: `${job.title}\n${job.company}`,
+      title: job.title,
+      heading: job.title,
+    };
+    const form = {
+      ...snapshot(applicationUrl, `${job.title}\nDati anagrafici`, [{ id: 'send', text: 'Invia' }]),
+      text: `${job.title}\nDati anagrafici`,
+      title: 'Application form',
+      heading: 'Application form',
+      fields: [
+        { id: 'name', label: 'Nome *', kind: 'text', inputType: 'text', required: true, formId: 'application', frame: 0, value: '' },
+      ],
+    };
+    const f = fixture(root, null, review, null, {
+      applyUrl: 'https://www.concorsi.ti.ch/',
+      postingUrl,
+      job,
+      channelType: 'employer_site',
+      buttonTransitions: {
+        '[data-aa-id="apply"]': async () => { state.snapshot = form; },
+      },
+      onGoto: url => { if (url === postingUrl) state.snapshot = posting; },
+    });
+
+    const result = await f.run();
+
+    expect(f.page.goto).toHaveBeenCalledWith(postingUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    expect(result.evidence.entryClicked).toBe(true);
+    expect(result.event).toMatchObject({ type: 'submit_needs_candidate' });
+    expect(f.page.url()).toBe(applicationUrl);
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+
+  it('opens the selected yid-bound form from the fieldless portal root', async () => {
+    const postingUrl = "https://www.concorsi.ti.ch/offerte-d%27impieghi.html?yid=4059";
+    const applicationUrl = 'https://www.concorsi.ti.ch/forma-di-lavoro.html?yid=4059';
+    const job = { url: postingUrl, title: 'Synthetic Role', company: 'Amministrazione Cantonale Ticino' };
+    const rootUrl = 'https://www.concorsi.ti.ch/';
+    const root = {
+      ...snapshot(rootUrl, `${job.title}\n${job.company}`, [
+        { id: 'back', text: 'Indietro', href: postingUrl },
+        { id: 'apply', text: 'candidatura online »', href: applicationUrl },
+      ]),
+      text: `${job.title}\n${job.company}`,
+      title: job.title,
+      heading: job.title,
+      fields: [],
+    };
+    const form = {
+      ...snapshot(applicationUrl, `${job.title}\nDati anagrafici`, [{ id: 'send', text: 'Invia' }]),
+      text: `${job.title}\nDati anagrafici`,
+      title: 'Application form',
+      heading: 'Application form',
+      fields: [
+        { id: 'name', label: 'Nome *', kind: 'text', inputType: 'text', required: true, formId: 'application', frame: 0, value: '' },
+      ],
+    };
+    const f = fixture(root, null, review, null, {
+      applyUrl: postingUrl,
+      postingUrl,
+      job,
+      channelType: 'employer_site',
+      applyTarget: applicationUrl,
+      applySnapshot: form,
+      buttonTransitions: {
+        '[data-aa-id="apply"]': async () => { state.snapshot = form; },
+      },
+    });
+
+    const result = await f.run();
+
+    expect(result.evidence.entryClicked).toBe(true);
+    expect(result.event).toMatchObject({ type: 'submit_needs_candidate' });
+    expect(f.page.url()).toBe(applicationUrl);
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+  });
+});

@@ -2896,6 +2896,81 @@ ${job.title}`;
     expect(applicationEntryCarriesPostingId('https://apply.example.test/555555555555/apply', addressedPosting)).toBe(false);
   });
 
+  it('binds the Canton Ticino form only through its canonical route and one exact yid', () => {
+    const postingUrl = "https://www.concorsi.ti.ch/offerte-d%27impieghi.html?yid=4059&sid=fixture";
+    const applicationUrl = 'https://www.concorsi.ti.ch/forma-di-lavoro.html?yid=4059';
+
+    expect(applicationEntryCarriesPostingId(applicationUrl, postingUrl)).toBe(true);
+    expect(applicationEntryCarriesPostingId(applicationUrl.replace('4059', '4060'), postingUrl)).toBe(false);
+    expect(applicationEntryCarriesPostingId(`${applicationUrl}&yid=4059`, postingUrl)).toBe(false);
+    expect(applicationEntryCarriesPostingId(`${applicationUrl}&YID=4059`, postingUrl)).toBe(false);
+    expect(applicationEntryCarriesPostingId(applicationUrl.replace('www.concorsi.ti.ch', 'www.concorsi.ti.ch.example.test'), postingUrl)).toBe(false);
+    expect(applicationEntryCarriesPostingId(applicationUrl, `${postingUrl}&yid=4059`)).toBe(false);
+  });
+
+  it('binds the Canton Ticino application surface to the selected posting yid', () => {
+    const postingUrl = "https://www.concorsi.ti.ch/offerte-d%27impieghi.html?yid=4059";
+    const applicationUrl = 'https://www.concorsi.ti.ch/forma-di-lavoro.html?yid=4059';
+    const job = { title: 'Synthetic Role', company: 'Amministrazione Cantonale Ticino' };
+    const formText = 'Application form\nDati anagrafici';
+    const selectedContext = { pageUrl: applicationUrl, applyUrl: postingUrl, postingUrl, paidPostingUrl: postingUrl };
+
+    expect(formPostingMatch(formText, job, selectedContext)).toBe('match');
+    expect(formPostingMatch(formText, job, {
+      ...selectedContext,
+      pageUrl: applicationUrl.replace('4059', '4060'),
+    })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, {
+      ...selectedContext,
+      pageUrl: `${applicationUrl}&YID=4059`,
+    })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, {
+      ...selectedContext,
+      pageUrl: applicationUrl.replace('www.concorsi.ti.ch', 'www.concorsi.ti.ch.example.test'),
+    })).toBe('mismatch');
+    expect(formPostingMatch('Other Role application form', job, selectedContext)).toBe('mismatch');
+    expect(formPostingMatch(formText, job, {
+      ...selectedContext,
+      postingUrl: `${postingUrl}&yid=4059`,
+    })).toBe('mismatch');
+  });
+
+  it('recognizes the selected Ticino application link from a fieldless portal root', () => {
+    const postingUrl = "https://www.concorsi.ti.ch/offerte-d%27impieghi.html?yid=4059";
+    const applicationUrl = 'https://www.concorsi.ti.ch/forma-di-lavoro.html?yid=4059';
+    const back = { text: 'Indietro', href: postingUrl };
+    const apply = { text: 'candidatura online »', href: applicationUrl };
+    const root = {
+      url: 'https://www.concorsi.ti.ch/',
+      fields: [],
+      dialogs: [],
+      buttons: [back, apply],
+    };
+    const context = {
+      applyUrl: postingUrl,
+      postingUrl,
+      job: { url: postingUrl, title: 'Synthetic Role', company: 'Amministrazione Cantonale Ticino' },
+    };
+
+    expect(applicationEntryControls(root, context)).toEqual([apply]);
+    expect(applicationEntryControls({
+      url: postingUrl,
+      fields: [],
+      buttons: [apply],
+      links: [],
+    }, context)).toEqual([apply]);
+    expect(applicationEntryControls({
+      ...root,
+      buttons: [back, { ...apply, href: applicationUrl.replace('4059', '4060') }],
+    }, context)).toEqual([]);
+    expect(applicationEntryControls({ ...root, url: 'https://www.concorsi.ti.ch/?yid=4060' }, context)).toEqual([]);
+    expect(applicationEntryControls({ ...root, url: 'https://www.concorsi.ti.ch.example.test/' }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...root,
+      buttons: [back, apply, { ...apply, href: applicationUrl.replace('4059', '4060') }],
+    }, context)).toEqual([]);
+  });
+
   it('normalizes explicit posting ids before matching apply-link ids', () => {
     expect(applicationEntryCarriesPostingId(
       'https://ats.example.test/apply/?postingid=AbC',

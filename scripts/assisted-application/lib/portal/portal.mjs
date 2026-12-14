@@ -36,6 +36,7 @@ import { browserEngine, isStealthBrowser, launchStealthOrChromium } from '../../
 import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPostingUrl, sameFachkraftApplicationRoute } from '../../../lib/fachkraft-application-route.mjs';
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
+import { concorsiTiAddress, concorsiTiApplicationRouteMatches, concorsiTiEntryCarriesPostingId, concorsiTiSelectedPostingUrl, concorsiTiSelectedYid, concorsiTiRouteMatchesSelected } from './concorsi-ti-route.mjs';
 import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
 import { BRASSRING_HOME_WITH_PRELOAD_RE, brassRingActiveFields, isBrassRingPrivacyGateText, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
 import { COVER_LETTER_DOCUMENT_CONTEXT_RE, COVER_LETTER_DOCUMENT_TERMS, CV_DOCUMENT_CONTEXT_RE, CV_DOCUMENT_TERMS } from './document-labels.mjs';
@@ -2763,6 +2764,47 @@ function genericUmantisApplicationEntryBelongsToPosting(control, snapshot, conte
     && titleMatchesJob(`${snapshot?.text || ''}\n${snapshot?.title || ''}\n${context.pageTitle || ''}`, context.job));
 }
 
+/** A root redirect can still expose the selected Canton Ticino application form by its exact, matching yid. */
+function concorsiTiRootApplicationEntry(snapshot, context, controls) {
+  const current = concorsiTiAddress(snapshot?.url);
+  if (current?.kind !== 'root' || !current.validYid
+    || !Array.isArray(snapshot?.fields) || snapshot.fields.length !== 0
+    || (Array.isArray(snapshot?.dialogs) && snapshot.dialogs.length > 0)) return [];
+  const selectedYid = concorsiTiSelectedYid([
+    context.postingUrl,
+    context.applyUrl,
+    context.job?.url,
+    context.job?.postingUrl,
+    context.job?.applyUrl,
+  ]);
+  if (!selectedYid || (current.yid && current.yid !== selectedYid)) return [];
+  const applicationEntries = controls.filter((control) => !control?.disabled
+    && (Number(control?.frame) || 0) === 0
+    && startsApplication(control?.text || control?.label));
+  if (applicationEntries.length !== 1) return [];
+  const [entry] = applicationEntries;
+  if (socialApplicationEntry(entry) || entry?.menuItem === true || entry?.popup === true || !entry?.href) return [];
+  let target;
+  try {
+    target = concorsiTiAddress(new URL(String(entry.href), snapshot.url).href);
+  } catch {
+    return [];
+  }
+  return target?.kind === 'application' && target.validYid && target.yid === selectedYid ? [entry] : [];
+}
+
+function concorsiTiPostingApplicationEntry(snapshot, controls) {
+  const posting = concorsiTiAddress(snapshot?.url);
+  if (posting?.kind !== 'posting' || !posting.validYid || !posting.yid
+    || !Array.isArray(snapshot?.fields) || snapshot.fields.length !== 0) return [];
+  const entries = controls.filter((control) => !control?.disabled && !control?.chrome
+    && startsApplication(control?.text || control?.label));
+  if (entries.length !== 1) return [];
+  const [entry] = entries;
+  if (socialApplicationEntry(entry) || entry?.menuItem === true || entry?.popup === true || !entry?.href) return [];
+  return concorsiTiEntryCarriesPostingId(entry.href, snapshot.url) ? [entry] : [];
+}
+
 const SUCCESS_FACTORS_EMPLOYER_JOB_ROUTE_RE = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+\/\d+\/?$/i;
 
 function isSuccessFactorsCustomPostingRoute(snapshot = {}, context = {}) {
@@ -2909,6 +2951,10 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
     && workdayScriptEntries.length === 1 && workdayEntries.length === 1) return workdayScriptEntries;
   const ownMatching = matching.filter((control) => !socialApplicationEntry(control));
   if (ownMatching.length) return ownMatching;
+  const concorsiTiEntries = concorsiTiRootApplicationEntry(snapshot, context, controls);
+  if (concorsiTiEntries.length) return concorsiTiEntries;
+  const concorsiTiPostingEntry = concorsiTiPostingApplicationEntry(snapshot, controls);
+  if (concorsiTiPostingEntry.length) return concorsiTiPostingEntry;
   if (matching.length || context.allowSingleExternalApplicationEntry !== true) return matching;
 
   if (jobRoomExternalApplicationEntryProven(snapshot, context)) {
@@ -4913,6 +4959,45 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (publicRecovery.searched && !publicSearchSearched) publicSearchSearched = true;
     snapshot = publicRecovery.snapshot || snapshot;
+    const concorsiTiRoot = concorsiTiAddress(page.url());
+    const concorsiTiAddresses = [
+      stageContext?.postingUrl,
+      stageContext?.applyUrl,
+      stageContext?.job?.url,
+      stageContext?.job?.postingUrl,
+      stageContext?.job?.applyUrl,
+    ];
+    const concorsiTiSelectedPosting = concorsiTiSelectedPostingUrl(concorsiTiAddresses);
+    const concorsiTiSelectedPostingId = concorsiTiSelectedYid(concorsiTiAddresses);
+    const rootHasNoControls = !snapshot?.fields?.length
+      && !(snapshot?.buttons || []).length && !(snapshot?.links || []).length
+      && !(snapshot?.dialogs || []).length;
+    if (hop === 0 && concorsiTiRoot?.kind === 'root' && concorsiTiRoot.validYid
+      && rootHasNoControls && concorsiTiSelectedPosting
+      && (!concorsiTiRoot.yid || concorsiTiRoot.yid === concorsiTiSelectedPostingId)) {
+      const response = await page.goto(concorsiTiSelectedPosting, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      const rateLimit = portalRateLimitOf(response);
+      if (rateLimit) return result({ handoff: 'portal_rate_limited', rateLimit });
+      await settle(page);
+      if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
+      if (!concorsiTiRouteMatchesSelected(page.url(), concorsiTiSelectedPosting, ...concorsiTiAddresses)) {
+        return result({ handoff: 'posting_mismatch' });
+      }
+      await page.waitForTimeout(1200);
+      snapshot = await extractFields(page, NAVIGATION);
+      resolvedPostingUrl = concorsiTiSelectedPosting;
+      stageContext = {
+        ...(stageContext || {}),
+        applyUrl: concorsiTiSelectedPosting,
+        postingUrl: concorsiTiSelectedPosting,
+        allowSingleExternalApplicationEntry: true,
+      };
+      reportNavigation({
+        hop: hop + 1, phase: 'direct_route', cookieStatus: cookies.status,
+        controls: [], ownedEntries: [],
+      });
+      continue;
+    }
     const allControls = [
       ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
       ...(Array.isArray(snapshot.links) ? snapshot.links : []),
@@ -6715,6 +6800,10 @@ function postingAddressIds(postingUrl) {
  * the requisition both addresses name; the ATS host alone is not.
  */
 export function applicationEntryCarriesPostingId(href, postingUrl) {
+  const concorsiPosting = concorsiTiAddress(postingUrl);
+  if (concorsiPosting?.kind === 'posting') {
+    return concorsiTiEntryCarriesPostingId(href, postingUrl);
+  }
   const ids = postingAddressIds(postingUrl);
   if (!ids.size) return false;
   try {
@@ -7270,6 +7359,10 @@ export function formPostingMatch(formText, job = {}, {
   const brassRingRouteExpected = sameBrassRingPostingAddress(applyUrl, brassRingRouteAddress);
   const brassRingRouteBound = brassRingRouteExpected && sameBrassRingPostingAddress(pageUrl, brassRingRouteAddress);
   const workdayRouteExpected = isWorkdayTenantUrl(applyUrl);
+  const concorsiTiSelectedAddresses = [applyUrl, formPostingUrl, postingUrl, paidPostingUrl, job?.url, job?.postingUrl, job?.applyUrl];
+  const concorsiTiRouteExpected = concorsiTiAddress(pageUrl)?.kind === 'application';
+  const concorsiTiRouteBound = concorsiTiRouteExpected
+    && concorsiTiApplicationRouteMatches(pageUrl, ...concorsiTiSelectedAddresses);
   const workdayRouteBound = workdayRouteExpected && (
     isWorkdayTenantAccountRoute(pageUrl, applyUrl)
       ? applicationEntry === true
@@ -7295,9 +7388,11 @@ export function formPostingMatch(formText, job = {}, {
   const postingBinding = resolvePostingBinding({
     currentUrl: pageUrl,
     postingUrl: formPostingUrl,
-    routeKind: workdayRouteExpected ? 'workday' : brassRingRouteExpected ? 'brassring' : bound ? 'ats-route' : '',
-    routeExpected: workdayRouteExpected || brassRingRouteExpected,
-    routeBound: bound || workdayRouteBound || brassRingRouteBound,
+    routeKind: workdayRouteExpected ? 'workday'
+      : brassRingRouteExpected ? 'brassring'
+        : concorsiTiRouteExpected ? 'concorsi-ti' : bound ? 'ats-route' : '',
+    routeExpected: workdayRouteExpected || brassRingRouteExpected || concorsiTiRouteExpected,
+    routeBound: bound || workdayRouteBound || brassRingRouteBound || concorsiTiRouteBound,
     selectedPostingRoute: Boolean(postingMatched
       && (samePostingAddress(pageUrl, formPostingUrl)
         || sameBrassRingPostingAddress(pageUrl, formPostingUrl))),
@@ -7407,7 +7502,8 @@ export function formPostingMatch(formText, job = {}, {
     && rawDirect === 'mismatch'
     && hasExplicitFormRoleHeading(formText, job);
   if (explicitRoleConflict && !trustedUmantisApplication
-    && (direct === 'match' || (roleOnlyPostingBound && (postingEntry || Boolean(job.company))))) return decide('explicit_role_conflict');
+    && (direct === 'match' || concorsiTiRouteBound
+      || (roleOnlyPostingBound && (postingEntry || Boolean(job.company))))) return decide('explicit_role_conflict');
   if (ambiguousBrandHeading && !verifiedFormBinding) return 'unknown';
   if (brassRingPrivacyGateForm && roleHeading !== 'mismatch' && !headingConflict) return 'match';
   // A verified `/portalcareer` or `/careers` auth continuation is already bound
@@ -14365,6 +14461,13 @@ export async function submitViaPortal(ctx) {
       postingUrl = opened.resolvedPostingUrl;
       postingVacancyMatched = true;
       startupNavigationHint = '';
+      if (concorsiTiAddress(ctx.applyUrl)?.kind === 'root'
+        && concorsiTiAddress(opened.resolvedPostingUrl)?.kind === 'posting'
+        && concorsiTiRouteMatchesSelected(opened.resolvedPostingUrl, opened.resolvedPostingUrl,
+          ctx.job?.url, ctx.job?.postingUrl, ctx.job?.applyUrl)) {
+        ctx.applyUrl = opened.resolvedPostingUrl;
+        ctx.postingUrl = opened.resolvedPostingUrl;
+      }
     }
     enteredThroughApplicationEntry = opened.enteredThroughApplicationEntry === true;
     applicationEntryUrl = opened.applicationEntryUrl || '';
