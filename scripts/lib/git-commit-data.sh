@@ -105,6 +105,8 @@ GIT_COMMIT_DATA_PUSH_GUARD_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_PUSH_GUARD_TIMEOUT
 # ownership proof was reported as a failed commit.  Keep the operation bounded
 # while giving the sparse checkout enough time to materialise the proof.
 GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS:-600}"
+# The batch download of the missing slices ahead of that archive is a network operation of its own.
+GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS:-600}"
 
 run_bounded() {
   local seconds="$1" label="$2"
@@ -2414,7 +2416,8 @@ grouped_ownership_view_prepare() {
     # (729 slices took 446 s and left the checkout with 729 packs on a Cloud Run job). A failure
     # here only costs the time of the on-demand path below.
     if [[ "$ownership_missing" =~ ^[0-9]+$ ]] && [ "$ownership_missing" -gt 0 ]; then
-      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "prefetch of missing remote crawler slices" \
+      ensure_git_auth
+      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS" "git fetch-pack of missing ownership slices" \
         bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/prefetch-missing-blobs.sh" "$remote_sha" data/jobs/by-crawler origin \
         || echo "⚠️ grouped-isolated: batch prefetch of ${ownership_missing} slices failed; falling back to on-demand fetch"
     fi

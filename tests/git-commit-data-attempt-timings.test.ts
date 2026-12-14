@@ -369,7 +369,7 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       expect(status, log).toBe(0);
       expect(log).toContain('grouped-isolated ownership-view prepared before lease: 5 of 8 remote slices fetched on demand');
       expect(log).toContain('1 remote slice(s) refreshed since last snapshot');
-      expect(log).toContain('ownership guard filtered new claims from data/jobs/by-crawler/s0.json');
+      expect(log).toContain('ownership guard filtered claims from data/jobs/by-crawler/s0.json');
 
       const orderLines = readFileSync(order, 'utf8').trim().split('\n');
       const firstArchive = orderLines.findIndex((line) => line.startsWith('archive '));
