@@ -80,7 +80,7 @@ export function regenerateTiers({ health, previous = null, now = new Date(), rep
   return {
     generatedAt: now.toISOString(),
     rule: 'rank by _lastObservedJobs: top 100 -> 1 day, 101-300 -> 2 days, rest -> 4 days',
-    tiers: computeTiers(health, keys),
+    tiers: packTiers(computeTiers(health, keys)),
     overrides: previous?.overrides ?? {},
   };
 }
@@ -96,10 +96,37 @@ function cooldownUntil(entry) {
   return Number.isNaN(time) ? null : time;
 }
 
+/**
+ * Il file delle fasce tiene una stringa per fascia (`{"1": "a,b", "2": "c"}`)
+ * e non una riga per chiave: 721 chiavi come stringhe JSON separate farebbero
+ * scattare lo sweep dei file gemelli su centinaia di file senza alcun legame
+ * con la logica. `expandTiers` accetta anche la forma per chiave.
+ */
+export function packTiers(byKey) {
+  const groups = {};
+  for (const [key, tier] of Object.entries(byKey)) (groups[tier] ??= []).push(key);
+  return Object.fromEntries(Object.entries(groups).map(([tier, keys]) => [tier, keys.sort().join(',')]));
+}
+
+const expandedCache = new WeakMap();
+export function expandTiers(tiersDoc) {
+  const packed = tiersDoc?.tiers;
+  if (!packed) return {};
+  if (expandedCache.has(packed)) return expandedCache.get(packed);
+  const out = {};
+  for (const [tier, value] of Object.entries(packed)) {
+    if (typeof value === 'string') {
+      for (const key of value.split(',').filter(Boolean)) out[key] = Number(tier);
+    } else out[tier] = value;
+  }
+  expandedCache.set(packed, out);
+  return out;
+}
+
 export function tierOf(key, tiersDoc, computedTiers) {
   const override = tiersDoc?.overrides?.[key]?.tier;
   if (override !== undefined) return override;
-  return tiersDoc?.tiers?.[key] ?? computedTiers[key] ?? 4;
+  return expandTiers(tiersDoc)[key] ?? computedTiers[key] ?? 4;
 }
 
 /**

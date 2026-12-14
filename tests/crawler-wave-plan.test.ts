@@ -6,6 +6,8 @@ import {
   TIERS_PATH,
   allRosterMembers,
   computeTiers,
+  expandTiers,
+  packTiers,
   healthKeyOf,
   intervalHoursForTier,
   planGroup,
@@ -34,6 +36,7 @@ describe('fasce delle ondate crawler', () => {
   it('un override per chiave vince su file e calcolo', () => {
     expect(tierOf('a', { tiers: { a: 4 }, overrides: { a: { tier: 1 } } }, { a: 2 })).toBe(1);
     expect(tierOf('a', { tiers: { a: 4 } }, { a: 2 })).toBe(4);
+    expect(tierOf('a', { tiers: { 4: 'a,b', 1: 'c' } }, { a: 2 })).toBe(4);
     expect(tierOf('a', null, { a: 2 })).toBe(2);
     expect(tierOf('nuovo', null, {})).toBe(4);
   });
@@ -42,7 +45,8 @@ describe('fasce delle ondate crawler', () => {
     const doc = JSON.parse(fs.readFileSync(TIERS_PATH, 'utf8'));
     const keys = allRosterMembers().map(healthKeyOf);
     expect(keys).toHaveLength(721);
-    expect(new Set(Object.keys(doc.tiers))).toEqual(new Set(keys));
+    expect(new Set(Object.keys(expandTiers(doc)))).toEqual(new Set(keys));
+    expect(packTiers(expandTiers(doc))).toEqual(doc.tiers);
     expect(regenerateTiers({ health: { crawlers: {} }, previous: doc, now: NOW }).overrides).toEqual(doc.overrides);
   });
 });

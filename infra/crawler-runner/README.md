@@ -32,3 +32,14 @@ il ledger per token).
 
 ## Costruire l'immagine
 `infra/crawler-runner/build.sh` (Cloud Build; contesto = solo questa cartella + i file di dipendenza).
+
+## Risorse e job (misurato)
+- Progetto `frontaliere-ticino`, regione `europe-west6`; job `crawler-wave`, service account
+  `crawler-runner` (senza chiavi JSON), immagine `crawler/crawler-runner:<12 hex di sha256(package-lock.json)>`.
+- `--tasks 25 --parallelism 8 --cpu 2 --max-retries 0 --task-timeout 21000s`.
+- **Memoria: 8Gi, non 4Gi.** Il filesystem di un task Cloud Run Job e' in memoria: il clone sparse
+  della ricetta di produzione porta circa 3,9 GB di `data/` (di cui `data/jobs` 2,0 GB e
+  `data/all-known-job-slugs` 0,83 GB) e con 4Gi il `git checkout` e' stato ucciso (exit 137, esecuzione
+  `crawler-wave-xllfs`); con 8Gi il picco cgroup misurato fino alla fine del gruppo 25 e' 6,38 GB
+  (`crawler-wave-m6twg`). Ridurre il checkout (fase 2 della SPEC) e' il passo per tornare a 4Gi.
+- Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
