@@ -39,15 +39,19 @@ export async function readSectionTreeLayoutRegistry({
   retryBackoffMs = READ_RETRY_BACKOFF_MS,
 } = {}) {
   let response;
+  let body;
   for (let attempt = 0; ; attempt += 1) {
     const retriesLeft = attempt < retryBackoffMs.length;
     let failure;
     try {
+      // The body read belongs to the retryable operation: a connection reset
+      // while streaming a 200 is as transient as a 5xx status.
       response = await request({ method: 'GET', key: SECTION_TREE_LAYOUT_REGISTRY_KEY });
+      if (response.status === 404) return { ...emptySectionTreeLayoutRegistry(), etag: null };
+      body = await responseBody(response);
       if (!isTransientReadStatus(response.status)) break;
       failure = `status ${response.status}`;
       if (!retriesLeft) break;
-      await responseBody(response).catch(() => '');
     } catch (error) {
       if (!retriesLeft) {
         throw new Error(`[section-tree-layout] R2 registry read failed (${error instanceof Error ? error.message : String(error)})`);
@@ -58,8 +62,6 @@ export async function readSectionTreeLayoutRegistry({
     console.warn(`[section-tree-layout] R2 registry read ${failure}; retry ${attempt + 1}/${retryBackoffMs.length} in ${delay} ms`);
     await sleep(delay);
   }
-  if (response.status === 404) return { ...emptySectionTreeLayoutRegistry(), etag: null };
-  const body = await responseBody(response);
   if (body.length > MAX_REGISTRY_BYTES) {
     throw new Error('[section-tree-layout] R2 registry exceeds the size limit');
   }

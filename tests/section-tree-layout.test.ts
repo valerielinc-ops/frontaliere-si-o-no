@@ -155,6 +155,20 @@ describe('automatic section tree fan-out policy', () => {
       .rejects.toThrow('R2 registry read failed (fetch failed)');
     expect(unreachable).toHaveBeenCalledTimes(4);
 
+    const resetBody = {
+      status: 200,
+      headers: new Headers({ etag: '"8"' }),
+      text: async () => { throw new TypeError('terminated: other side closed'); },
+    };
+    const bodyAnswers: Array<() => unknown> = [
+      () => resetBody,
+      () => new Response(JSON.stringify(registry), { status: 200, headers: { etag: '"9"' } }),
+    ];
+    const resetThenOk = vi.fn(async () => bodyAnswers.shift()!());
+    const afterReset = await readSectionTreeLayoutRegistry({ request: resetThenOk, sleep: async () => {} });
+    expect(afterReset.etag).toBe('"9"');
+    expect(resetThenOk).toHaveBeenCalledTimes(2);
+
     const forbidden = vi.fn(async () => new Response('', { status: 403 }));
     await expect(readSectionTreeLayoutRegistry({ request: forbidden, sleep: async () => {} }))
       .rejects.toThrow('R2 registry read failed (403)');
