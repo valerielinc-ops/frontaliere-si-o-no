@@ -156,8 +156,7 @@
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:22:59.793Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "idorsia-2854f468cd8f",
@@ -479,8 +478,7 @@
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:22:57.811Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "idorsia-ae2e9ec1b0ea",
@@ -563,7 +561,6 @@
       "validThrough": "2027-03-08T21:22:57.281Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:22:57.281Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "payroll-specialist-idorsia-allschwil"

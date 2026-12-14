@@ -494,8 +494,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-6898182c18e4",
@@ -1053,8 +1052,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-8112f4105415",
@@ -1393,8 +1391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-1a55b48e5020",
@@ -1563,8 +1560,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-19fc4ba91b9a",
@@ -1903,8 +1899,7 @@
       },
       "streetAddress": "Aarburg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-6d8124086285",
@@ -2072,8 +2067,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-2cc9c89f5ac6",
@@ -2412,8 +2406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-d2f9e6ea5d20",
@@ -2836,8 +2829,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-0f0607d4876f",
@@ -3972,8 +3964,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-070cf4752f70",
@@ -4057,8 +4048,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-eefed447208b",
@@ -4751,8 +4741,7 @@
       },
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-81b8e96ca5dc",
@@ -5425,8 +5414,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-2b5f7d674432",
@@ -5510,8 +5498,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-fcbfad09aca2",
@@ -5595,8 +5582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-75bd4db24c9f",
@@ -6352,8 +6338,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true
+      "validThroughSource": "source"
     },
     {
       "id": "kanton-aargau-76f2a564d853",
@@ -7018,7 +7003,6 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-08T21:41:40.496Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "praktikum-mediothek-50-90-kanton-aargau-ch"

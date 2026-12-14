@@ -58,6 +58,63 @@ describe('Git URL rewrite guard', () => {
     }
   });
 
+  it('reads repeated insteadOf values as separate matching records', () => {
+    const { dir, env } = makeConfigRepo();
+    try {
+      const key = 'url.https://github.com/.insteadOf';
+      execFileSync('git', [
+        '-C', dir,
+        'config',
+        '--add',
+        key,
+        'https://another-forgejo.example.invalid/',
+      ]);
+      execFileSync('git', [
+        '-C', dir,
+        'config',
+        '--add',
+        key,
+        'https://forgejo.example.invalid/',
+      ]);
+
+      expect(() => assertNoGitUrlRewrite('https://forgejo.example.invalid/owner/corpus.git', {
+        cwd: dir,
+        env,
+      })).toThrow('Git URL rewrite applies to corpus source; refusing access');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('bounds the synchronous config read and fails closed on timeout', () => {
+    let options: Record<string, unknown> | undefined;
+    const timeout = Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' });
+
+    expect(() => assertNoGitUrlRewrite('https://forgejo.example.invalid/owner/corpus.git', {
+      spawnSyncImpl: (_command, _args, spawnOptions) => {
+        options = spawnOptions;
+        return { error: timeout, status: null, stdout: '', stderr: '' };
+      },
+    })).toThrow('cannot verify Git URL rewrite configuration for corpus source');
+
+    expect(options).toMatchObject({ timeout: 5_000, maxBuffer: 1024 * 1024 });
+  });
+
+  it('fails closed when the config output exceeds maxBuffer', () => {
+    const overflow = Object.assign(new Error('output exceeded maxBuffer'), {
+      code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER',
+    });
+
+    expect(() => assertNoGitUrlRewrite('https://forgejo.example.invalid/owner/corpus.git', {
+      spawnSyncImpl: () => ({
+        error: overflow,
+        status: null,
+        stdout: '',
+        stderr: '',
+      }),
+    })).toThrow('cannot verify Git URL rewrite configuration for corpus source');
+  });
+
   it('fails closed when effective Git configuration cannot be read', () => {
     expect(() => assertNoGitUrlRewrite('https://forgejo.example.invalid/owner/corpus.git', {
       cwd: path.join(os.tmpdir(), 'missing-git-url-rewrite-cwd'),

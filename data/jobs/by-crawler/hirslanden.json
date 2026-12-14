@@ -831,8 +831,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:31.404Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:31.404Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:29:31.404Z"
     },
     {
       "id": "hirslanden-fcf0ffa9d8e5",
@@ -1415,7 +1414,6 @@
       "validThrough": "2027-02-25T21:29:24.039Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-21T09:18:38.843Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "assistant-physician-assistant-physician-visceral-surgery-100-hirslanden-klinik-hirslanden-klinik-beau-site"
@@ -1629,7 +1627,7 @@
       "slug": "capo-capo-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-        "it": "capo-capo-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "it": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital",
         "en": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
         "fr": "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
       },
@@ -1678,13 +1676,11 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital"
+          "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital",
-        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-klinik-hirslanden-salem-spital"
+        "leiterin-leiter-a-op-salem-spital-80-100-hirslanden-hirslanden-salem-spital"
       ],
       "salaryMin": 115000,
       "salaryMax": 160000,
@@ -1703,8 +1699,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:21.289Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:24:22.288Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-13T21:24:22.288Z"
     },
     {
       "id": "hirslanden-7a5010df63f2",
@@ -1777,7 +1772,6 @@
       "validThrough": "2027-02-25T21:29:20.359Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:48:29.514Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "study-nurse-a-80-100-hirslanden-quality-of-life-stiftung"
@@ -2476,8 +2470,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:12.977Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T21:30:50.148Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-10-23T21:30:50.148Z"
     },
     {
       "id": "hirslanden-a598fbdd7bd4",
@@ -2819,8 +2812,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:09.254Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:25:58.886Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-17T21:25:58.886Z"
     },
     {
       "id": "hirslanden-46a27488a08c",
@@ -3139,7 +3131,6 @@
       "validThrough": "2027-02-25T21:29:05.558Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:29:05.558Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-radiologie-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
@@ -3744,8 +3735,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:28:59.156Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T09:16:57.354Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-23T09:16:57.354Z"
     },
     {
       "id": "hirslanden-e48576b32e4e",
@@ -4162,7 +4152,6 @@
       "validThrough": "2027-02-25T21:28:54.532Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:28:54.532Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "op-lagerungspfleger-lagerungspflegerin-a-60-100-hirslanden-hirslanden-klinik-aarau"
@@ -4514,8 +4503,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:28:49.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T09:34:29.177Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-17T09:34:29.177Z"
     },
     {
       "id": "hirslanden-df053bdf37fc",
@@ -5098,7 +5086,6 @@
       "validThrough": "2027-02-25T21:28:43.283Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:28:43.283Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "vorpraktikum-fhs-bsc-100-e-hirslanden-hirslanden-klinik-stephanshorn"
@@ -5278,8 +5265,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:28:41.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-12T10:18:55.672Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-08-12T10:18:55.672Z"
     },
     {
       "id": "hirslanden-7a86fe600a65",
@@ -5438,7 +5424,6 @@
       "validThrough": "2027-02-25T21:28:39.524Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-30T21:27:20.330Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-notfallaufnahme-a-80-100-hirslanden-hirslanden-klinik"
@@ -6793,7 +6778,6 @@
       "validThrough": "2027-02-25T21:28:24.521Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:28:24.521Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "professional-it-supporterin-professional-it-supporter-vip-services-a-80-100-hirslanden"
@@ -6877,7 +6861,6 @@
       "validThrough": "2027-02-25T21:28:23.590Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T21:23:59.075Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "medizinische-kodiererin-medizinscher-kodierer-a-50-70-hirslanden-hirslanden-corporate"
@@ -7794,7 +7777,6 @@
       "validThrough": "2027-02-25T21:28:13.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:28:13.402Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeutin-physiotherapeut-a-40-hirslanden-hirslanden-klinik-aarau"
@@ -7881,7 +7863,6 @@
       "validThrough": "2027-02-25T21:28:12.476Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-17T21:25:56.782Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "praktikantin-praktikant-pflege-a-3-6-monate-wochenbett-chirurgie-100-hirslanden-hirslanden"
@@ -8656,7 +8637,6 @@
       "validThrough": "2027-02-25T21:28:03.640Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:28:03.640Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sportphysiotherapeutin-sportphysiotherapeut-a-80-100-hirslanden-hirslanden-klinik-aarau"
@@ -8937,7 +8917,6 @@
       "validThrough": "2027-02-25T21:28:00.611Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-16T09:14:26.608Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistentin-pflegeassistent-schwerpunkt-urologie-a-80-hirslanden-hirslanden-klinik"
@@ -9787,7 +9766,6 @@
       "validThrough": "2027-02-25T21:27:50.752Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-28T20:14:06.116Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dosimetristin-dosimetrist-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
@@ -9878,8 +9856,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:27:49.776Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:49.776Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:27:49.776Z"
     },
     {
       "id": "hirslanden-4b96cfc9f685",
@@ -10032,7 +10009,6 @@
       "validThrough": "2027-02-25T21:27:47.839Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:27:47.839Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ergotherapeutin-ergotherapeut-a-50-90-hirslanden-hirslanden-klinik-hirslanden"
@@ -10119,7 +10095,6 @@
       "validThrough": "2027-02-25T21:27:46.890Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:27:46.890Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "studierende-expertin-studierender-experte-anasthesiepflege-nds-a-90-100-hirslanden"
@@ -10465,7 +10440,6 @@
       "validThrough": "2027-02-25T21:27:41.054Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:27:41.054Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "diatkochin-diatkoch-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
@@ -11837,7 +11811,6 @@
       "validThrough": "2027-02-25T21:27:24.228Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-19T22:54:26.660Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistentin-pflegeassistent-mitarbeitenden-pool-a-hirslanden-hirslanden-klinik"
@@ -12778,7 +12751,6 @@
       "validThrough": "2027-02-25T21:27:13.620Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-29T14:57:41.812Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-a-hamatologie-onkologie-80-100-hirslanden-hirslanden-klinik"
@@ -12958,8 +12930,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:27:11.642Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:11.642Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:27:11.642Z"
     },
     {
       "id": "hirslanden-e027154711ff",
@@ -13032,7 +13003,6 @@
       "validThrough": "2027-02-25T21:27:10.718Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:27:10.718Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "assistenzarztin-assistenzarzt-a-notfallzentrum-80-100-ab-januar-2027-hirslanden-hirslanden"
@@ -13119,7 +13089,6 @@
       "validThrough": "2027-02-25T21:27:09.769Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:27:09.769Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "studierende-expertin-studierender-experte-intensivpflege-nds-a-90-100-hirslanden"
@@ -14140,7 +14109,6 @@
       "validThrough": "2027-02-25T21:26:58.252Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:26:58.252Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "studierende-expertin-studierender-experte-notfallpflege-nds-a-100-hirslanden-hirslanden"
@@ -14227,7 +14195,6 @@
       "validThrough": "2027-02-25T21:26:57.333Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:26:57.333Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachfrau-fachmann-gesundheit-efz-a-50-100-schwerpunkt-herz-gefass-hirslanden-hirslanden"
@@ -15586,7 +15553,6 @@
       "validThrough": "2027-02-25T21:26:33.301Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-23T23:43:00.775Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "en": [
           "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-hirslanden-klinik-permanence"
@@ -16967,8 +16933,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:26:18.443Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:26:18.443Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:26:18.443Z"
     },
     {
       "id": "hirslanden-6303c752c52f",
@@ -17222,8 +17187,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:26:15.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T13:48:34.332Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-09-09T13:48:34.332Z"
     },
     {
       "id": "hirslanden-22c20251a667",
@@ -17561,8 +17525,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:26:11.760Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:33:40.195Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-21T21:33:40.195Z"
     },
     {
       "id": "hirslanden-cbfff2b1cd9d",
@@ -18059,7 +18022,6 @@
       "validThrough": "2027-02-25T21:26:05.824Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:26:05.824Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "studierende-expertin-studierender-experte-intensivpflege-nds-hf-80-100-hirslanden"
@@ -18081,7 +18043,7 @@
       "slug": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-        "it": "infermiere-a-diplomato-a-per-la-sala-risveglio-a-60-opera-bern-giorni-lavorativi-lun-ven-hirslanden-klinik-hirslanden-opera-bern-ag",
+        "it": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag",
         "en": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
         "fr": "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
       },
@@ -18130,13 +18092,11 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
+          "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden",
-        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden-klinik-hirslanden-opera-bern-ag"
+        "dipl-pflegefachfrau-mann-aufwachraum-a-60-opera-bern-arbeitstage-mo-fr-hirslanden"
       ],
       "salaryMin": 51000,
       "salaryMax": 71400,
@@ -18671,8 +18631,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:56.939Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T09:21:19.173Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-27T09:21:19.173Z"
     },
     {
       "id": "hirslanden-379f2d1186ae",
@@ -19110,7 +19069,7 @@
       "slug": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-        "it": "capo-della-reception-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
+        "it": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital",
         "en": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
         "fr": "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
       },
@@ -19159,13 +19118,11 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
+          "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital",
-        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-klinik-hirslanden-salem-spital"
+        "leiterin-leiter-rezeption-hirslanden-bern-a-100-hirslanden-hirslanden-salem-spital"
       ],
       "salaryMin": 115000,
       "salaryMax": 160000,
@@ -19681,7 +19638,6 @@
       "validThrough": "2027-02-25T21:25:45.181Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:25:45.181Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site"
@@ -20544,8 +20500,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:30.395Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-03T23:20:35.805Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-09-03T23:20:35.805Z"
     },
     {
       "id": "hirslanden-b6bd7e246b7a",
@@ -21036,7 +20991,6 @@
       "validThrough": "2027-02-25T21:25:23.116Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-06-10T12:15:08.115Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "studierende-expertin-studierender-experte-anasthesiepflege-nds-hf-a-100-start-ab-mai-2027"
@@ -21130,8 +21084,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:22.095Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T09:17:33.082Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-10-08T09:17:33.082Z"
     },
     {
       "id": "hirslanden-d2ad3273332b",
@@ -21641,8 +21594,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:16.179Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-17T21:25:57.761Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-17T21:25:57.761Z"
     },
     {
       "id": "hirslanden-82bed4722ac2",
@@ -21814,8 +21766,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:14.193Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T09:25:27.503Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-06T09:25:27.503Z"
     },
     {
       "id": "hirslanden-99648bbc26bb",
@@ -22146,7 +22097,6 @@
       "validThrough": "2027-02-25T21:25:10.113Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:25:10.113Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-unterassistentin-notfallzentrum-a-100-hirslanden-hirslanden-klinik-st-anna"
@@ -22412,8 +22362,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:07.104Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-12T10:18:55.672Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-08-12T10:18:55.672Z"
     },
     {
       "id": "hirslanden-110bfbdede77",
@@ -22499,8 +22448,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:25:06.091Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:25:06.091Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:25:06.091Z"
     },
     {
       "id": "hirslanden-721059eed565",
@@ -23513,7 +23461,6 @@
       "validThrough": "2027-02-25T21:24:53.098Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:39:29.671Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "med-praxisassistentin-med-praxisassistent-sportmedizin-physiotherapie-a-80-100-hirslanden"
@@ -24116,7 +24063,6 @@
       "validThrough": "2027-02-25T21:24:44.224Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-07T09:22:24.087Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-80-flexible-hirslanden-hirslanden-clinique-cecil"
@@ -24289,7 +24235,6 @@
       "validThrough": "2027-02-25T21:24:42.244Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-23T23:42:58.403Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "1er-ere-infirmier-ere-aux-imc-a-100-hirslanden-hirslanden-clinique-cecil"
@@ -24633,8 +24578,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:24:37.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-24T21:25:00.763Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-11-24T21:25:00.763Z"
     },
     {
       "id": "hirslanden-854fedc2da2b",
@@ -25323,8 +25267,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:24:28.245Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:28.245Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-08T21:24:28.245Z"
     },
     {
       "id": "hirslanden-7a6e7a65945c",
@@ -25397,7 +25340,6 @@
       "validThrough": "2027-03-03T21:24:27.220Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:27.220Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "stagiaire-en-hotellerie-a-100-en-cdd-hirslanden-hirslanden-clinique-cecil"
@@ -26166,7 +26108,6 @@
       "validThrough": "2027-03-03T21:24:16.693Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:16.693Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hebamme-wochenbett-gynakologie-a-80-100-hirslanden-hirslanden-klinik"
@@ -26511,7 +26452,6 @@
       "validThrough": "2027-03-04T21:24:12.504Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:12.504Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "versorgungsassistentin-versorgungsassistent-a-50-60-hirslanden-hirslanden-klinik-beau-site"
@@ -26767,7 +26707,6 @@
       "validThrough": "2027-03-04T21:24:09.355Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:09.355Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "diatkoch-diatkochin-a-80-100-hirslanden-hirslanden-klinik-st-anna"
@@ -27112,7 +27051,6 @@
       "validThrough": "2027-03-04T21:24:05.298Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:05.298Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-fachperson-op-technik-hf-robotik-innovation-urologie-viszeralchirurgie-a-60-100-mo-fr"
@@ -27371,7 +27309,6 @@
       "validThrough": "2027-03-07T21:24:02.268Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:02.268Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "hr-operations-specialist-a-100-hirslanden-hirslanden-corporate-office"
@@ -27874,7 +27811,6 @@
       "validThrough": "2027-03-08T21:23:56.109Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-28T20:03:53.553Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistentin-pflegeassistent-a-80-hirslanden-hirslanden-salem-spital"
@@ -27961,7 +27897,6 @@
       "validThrough": "2027-03-08T21:23:53.998Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:23:53.998Z",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "case-manager-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil"
