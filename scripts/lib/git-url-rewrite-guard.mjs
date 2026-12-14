@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process';
 
 const INSTEAD_OF_CONFIG_KEY = /^url\..+\.insteadof$/iu;
+const CONFIG_READ_TIMEOUT_MS = 5_000;
+const CONFIG_MAX_BUFFER_BYTES = 1024 * 1024;
 
 /**
  * Refuse a source URL that Git would rewrite before a corpus request starts.
@@ -19,7 +21,13 @@ export function assertNoGitUrlRewrite(
   const result = spawnSyncImpl(
     'git',
     ['config', '--null', '--get-regexp', '^url\\..*\\.insteadof$'],
-    { cwd, env, encoding: 'utf8', maxBuffer: 1024 * 1024 },
+    {
+      cwd,
+      env,
+      encoding: 'utf8',
+      maxBuffer: CONFIG_MAX_BUFFER_BYTES,
+      timeout: CONFIG_READ_TIMEOUT_MS,
+    },
   );
   const output = typeof result.stdout === 'string' ? result.stdout : '';
   const stderr = typeof result.stderr === 'string' ? result.stderr.trim() : '';
