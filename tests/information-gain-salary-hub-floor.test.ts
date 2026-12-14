@@ -34,7 +34,7 @@
  * regressione.
  */
 import { describe, it, expect } from 'vitest';
-import { fingerprintPage, scoreCohorts } from '@/scripts/lib/informationGain.mjs';
+import { extractVisibleText, fingerprintPage, scoreCohorts } from '@/scripts/lib/informationGain.mjs';
 import {
   generateAllScenarios,
   scenarioToInputs,
@@ -43,6 +43,7 @@ import {
 import { generatePageHtml } from '@/build-plugins/salaryHubContent';
 import { calculateSimulation } from '@/services/calculationService';
 import { scenarioLeverSentences } from '@/build-plugins/shared/scenarioLeverComparison';
+import { buildScenarioIndexHtml, SCENARIO_INDEX_PATH } from '@/build-plugins/salaryHubIndex';
 import { SCAN_TEST_TIMEOUT_MS } from './helpers/distHtmlScan';
 
 const DIST = '/tmp/information-gain-salary-hub';
@@ -81,6 +82,20 @@ const PAIR_PREFIXES = {
   en: { step: 'The comparison that moves fastest', closest: 'The two levers that come closest' },
   de: { step: 'Entlang der Bruttolohnleiter', closest: 'Die beiden Hebel, die sich hier am nächsten kommen' },
   fr: { step: 'La comparaison qui bouge', closest: 'Les deux leviers qui se valent' },
+} as const;
+
+const SHARED_METHOD_QUESTION = {
+  it: 'Come si calcola il netto mostrato negli scenari?',
+  en: 'How is the net shown in each scenario calculated?',
+  de: 'Wie wird der Nettolohn in den Szenarien berechnet?',
+  fr: 'Comment le net de chaque scénario est-il calculé ?',
+} as const;
+
+const REPEATED_METHOD_HEADING = {
+  it: 'Come si calcola lo stipendio netto',
+  en: 'How net salary is calculated',
+  de: 'Wie das Nettogehalt berechnet wird',
+  fr: 'Comment le salaire net est calculé',
 } as const;
 
 describe('information gain dei calcolatori di stipendio, misurato sull’output del plugin', () => {
@@ -130,6 +145,22 @@ describe('information gain dei calcolatori di stipendio, misurato sull’output 
     // misura, cioè AGENTS.md #1 al contrario. Le coorti devono restare poche.
     for (const locale of LOCALES) {
       expect(cohortsFor(locale).length, `${locale}: coorti frammentate`).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it('spiega il metodo condiviso nell’indice e mantiene pagine scenario non sottili', () => {
+    const scenario = scenarios[0]!;
+    const result = results.get(scenario)!;
+
+    for (const locale of LOCALES) {
+      const leafHtml = generatePageHtml(scenario, result, locale, scenarios, DIST);
+      const visibleWords = extractVisibleText(leafHtml).match(/[\p{L}\p{N}]+/gu) ?? [];
+      const indexHtml = buildScenarioIndexHtml({ locale, allScenarios: scenarios, distDir: DIST });
+
+      expect(leafHtml).toContain(`href="${SCENARIO_INDEX_PATH[locale]}"`);
+      expect(leafHtml).not.toContain(REPEATED_METHOD_HEADING[locale]);
+      expect(visibleWords.length, `${locale}: la pagina scenario è sotto 50 parole`).toBeGreaterThanOrEqual(50);
+      expect(indexHtml).toContain(SHARED_METHOD_QUESTION[locale]);
     }
   });
 });

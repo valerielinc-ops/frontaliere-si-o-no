@@ -1,12 +1,12 @@
 /**
  * Salary Hub SEO — Parameterized content templates for 4 locales.
  *
- * Each page contains: H1, results table, 5-7 editorial paragraphs,
- * FAQ schema, related scenario links, CTA to full calculator, and
- * contextual affiliate recommendations.
+ * Each page contains its H1, results table, scenario-specific FAQ and lever
+ * comparison, related scenarios, calculator CTA, and affiliate guidance.
+ * Shared calculation methodology lives once on the localized scenario index.
  *
- * Templates are deterministic (no AI) — each produces unique content
- * because the numbers, tax tables, and explanations vary per scenario.
+ * Templates are deterministic (no AI). Per-scenario comparisons come from the
+ * same calculation model used by the interactive calculator.
  */
 
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
@@ -23,6 +23,7 @@ import { renderAuthoritativeSourcesHtml } from './shared/authoritativeSources';
 import { buildNearestExchangeAmountPath } from '../services/exchangeSsgPaths';
 import { formatExchangeRateAttribution } from './shared/publishedMeasurements.mjs';
 import { renderScenarioLeverComparison } from './shared/scenarioLeverComparison';
+import { SCENARIO_INDEX_PATH } from './salaryHubIndex';
 import {
   renderSalaryLandingShell,
   type SalaryLandingData,
@@ -83,6 +84,7 @@ interface Labels {
   familyAllowance: string;
   personalizeBtn: string;
   relatedTitle: string;
+  scenarioIndexLabel: string;
   faqTitle: string;
   breadcrumbCalc: string;
   oldFrontier: string;
@@ -211,6 +213,7 @@ const IT: Labels = {
   familyAllowance: 'Assegni familiari',
   personalizeBtn: 'Personalizza questa simulazione',
   relatedTitle: 'Scenari correlati',
+  scenarioIndexLabel: 'Indice degli scenari e metodo di calcolo',
   faqTitle: 'Domande frequenti',
   breadcrumbCalc: 'Calcola Stipendio',
   oldFrontier: 'vecchio frontaliere',
@@ -342,6 +345,7 @@ const EN: Labels = {
   familyAllowance: 'Family allowances',
   personalizeBtn: 'Customize this simulation',
   relatedTitle: 'Related scenarios',
+  scenarioIndexLabel: 'Scenario index and calculation method',
   faqTitle: 'Frequently asked questions',
   breadcrumbCalc: 'Calculate Salary',
   oldFrontier: 'old cross-border worker',
@@ -473,6 +477,7 @@ const DE: Labels = {
   monthly: 'monatlich',
   personalizeBtn: 'Diese Simulation anpassen',
   relatedTitle: 'Verwandte Szenarien',
+  scenarioIndexLabel: 'Szenarioindex und Berechnungsmethode',
   faqTitle: 'Häufig gestellte Fragen',
   breadcrumbCalc: 'Gehalt berechnen',
   oldFrontier: 'alter Grenzgänger',
@@ -578,6 +583,7 @@ const FR: Labels = {
   monthly: 'mensuel',
   personalizeBtn: 'Personnaliser cette simulation',
   relatedTitle: 'Scénarios similaires',
+  scenarioIndexLabel: 'Index des scénarios et méthode de calcul',
   faqTitle: 'Questions fréquentes',
   breadcrumbCalc: 'Calculer salaire',
   oldFrontier: 'ancien frontalier',
@@ -871,14 +877,12 @@ export function generatePageHtml(
   //    of the new SEO-landing shell — instead of below the H1 as before.
   const dataAreaHtmlOverride = `<section class="salary-hub-page">${resultsTableHtml(result, l)}<div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div></section>`;
 
-  // 2. The 5 long-form explanations + related grid + tail AdSense slot
-  //    become the "long prose" block rendered at the bottom of the shell
-  //    (CLAUDE.md rule 16 — filler below the data area, never above the fold).
-  // The one block on the page that its 400+ siblings cannot carry: the weight
-  // ORDER of the levers around this exact combination (issue #7385). Everything
-  // else here differs from the siblings only in figures, and figures are masked
-  // by the information-gain engine by construction — see
-  // shared/scenarioLeverComparison.ts.
+  // 2. The scenario comparison, affiliate note, related grid, sources, and tail
+  //    AdSense slot render below the data area. Shared methodology is summarized
+  //    on the scenario index; repeating regime, family, distance, and budget
+  //    explanations here diluted the page-specific facts because the metric
+  //    masks their numeric differences. The leaf retains its results and tax
+  //    table FAQ. See docs/INFORMATION-GAIN.md.
   const leverHtml = renderScenarioLeverComparison({
     scenario,
     allScenarios,
@@ -888,12 +892,8 @@ export function generatePageHtml(
   });
 
   const editorialHtml = `<section class="salary-hub-page">
-    <h2>${l.howToCalcTitle}</h2><p>${l.howToCalc(scenario.salary, scenario, result)}</p>
+    <p><a href="${SCENARIO_INDEX_PATH[locale]}">${l.scenarioIndexLabel}</a></p>
     ${leverHtml}
-    <h2>${l.regimeTitle}</h2><p>${l.regimeExplain(scenario, result)}</p>
-    <h2>${l.familyTitle}</h2><p>${l.familyExplain(scenario, result)}</p>
-    <h2>${l.distanceTitle}</h2><p>${l.distanceExplain(scenario, result)}</p>
-    <h2>${l.budgetTitle}</h2><p>${l.budgetExplain(scenario, result)}</p>
     <h2>${l.tipsTitle}</h2><p>${l.tipsExplain(scenario, result)}</p>
     ${renderRevenueNoteHtml(locale)}
     <h2>${l.relatedTitle}</h2><div class="related-grid">${relatedHtml}</div>

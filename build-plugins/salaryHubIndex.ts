@@ -323,6 +323,26 @@ const LABELS: Record<Locale, IndexLabels> = {
   },
 };
 
+/** Shared calculation methodology belongs on the index, not repeated on every scenario leaf. */
+const SHARED_CALCULATION_FAQ: Record<Locale, { q: string; a: string }> = {
+  it: {
+    q: 'Come si calcola il netto mostrato negli scenari?',
+    a: 'La stima parte dal lordo annuo e sottrae contributi sociali e imposta svizzera alla fonte; per i nuovi frontalieri include anche l\u2019eventuale saldo IRPEF italiano dopo il credito per l\u2019imposta svizzera. La pagina mostra le singole voci e il confronto con un residente CH. Affitto e costo della vita non sono inclusi.',
+  },
+  en: {
+    q: 'How is the net shown in each scenario calculated?',
+    a: 'The estimate starts from annual gross pay and subtracts social contributions and Swiss withholding tax; for new cross-border workers it also includes any Italian IRPEF balance after the Swiss tax credit. Each page shows the individual estimated items and the comparison with a Swiss resident. Rent and cost of living are not included.',
+  },
+  de: {
+    q: 'Wie wird der Nettolohn in den Szenarien berechnet?',
+    a: 'Die Sch\u00e4tzung geht vom Jahresbrutto aus und zieht Sozialabz\u00fcge sowie die Schweizer Quellensteuer ab; bei neuen Grenzg\u00e4ngern kommt gegebenenfalls der italienische IRPEF-Saldo nach Anrechnung der Schweizer Steuer hinzu. Jede Seite zeigt die einzelnen gesch\u00e4tzten Positionen und den Vergleich mit einem Einwohner der Schweiz. Miete und Lebenshaltungskosten sind nicht enthalten.',
+  },
+  fr: {
+    q: 'Comment le net de chaque scénario est-il calculé ?',
+    a: 'L\u2019estimation part du salaire brut annuel et soustrait les cotisations sociales et l\u2019impôt suisse à la source ; pour les nouveaux frontaliers, elle inclut aussi l\u2019éventuel solde d\u2019IRPEF italien après le crédit pour l\u2019impôt suisse. Chaque page détaille les postes estimés et la comparaison avec un résident suisse. Le loyer et le coût de la vie ne sont pas inclus.',
+  },
+};
+
 // ── Grouping ───────────────────────────────────────────────────────────────
 
 interface ScenarioGroup {
@@ -464,6 +484,7 @@ export function buildScenarioIndexHtml(opts: ScenarioIndexPageOpts): string {
   const page = opts.page ?? 1;
   const totalPages = opts.totalPages ?? 1;
   const l = LABELS[locale];
+  const faqs = [...l.faqs, SHARED_CALCULATION_FAQ[locale]];
 
   const indexPath = SCENARIO_INDEX_PATH[locale];
   const calcHubPath = CALC_HUB_PATH[locale];
@@ -499,7 +520,7 @@ export function buildScenarioIndexHtml(opts: ScenarioIndexPageOpts): string {
 
   const faqHtml = `<section class="faq">
     <h2>${esc(l.faqTitle)}</h2>
-    ${l.faqs
+    ${faqs
       .map((f) => `<div><div class="faq-q">${esc(f.q)}</div><div class="faq-a">${esc(f.a)}</div></div>`)
       .join('\n')}
   </section>`;
@@ -560,7 +581,7 @@ export function buildScenarioIndexHtml(opts: ScenarioIndexPageOpts): string {
   const faqLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: l.faqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
