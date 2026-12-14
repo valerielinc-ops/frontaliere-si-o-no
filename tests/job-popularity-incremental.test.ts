@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parse } from 'yaml';
 
 /**
  * The daily popularity snapshot went incremental because `job_views` grew from
@@ -71,5 +72,38 @@ describe('job popularity snapshot stays incremental', () => {
     expect(workflow).not.toContain('scripts/lib/git-push-with-retry.sh');
     expect(workflow).toContain('pull-requests: write');
     expect(workflow).toContain('Closes #10490');
+  });
+
+  it('retries a transient sparse checkout failure once before running the refresh', () => {
+    const parsed = parse(workflow) as {
+      jobs?: Record<string, { steps?: Array<Record<string, any>> }>;
+    };
+    const steps = parsed.jobs?.refresh?.steps ?? [];
+    const primary = steps.find((step) => step.id === 'checkout_primary');
+    const retry = steps.find((step) => step.id === 'checkout_retry');
+    const backoff = steps.find((step) => step.name === 'Backoff 30s before checkout retry');
+    const ready = steps.find((step) => step.id === 'checkout');
+    const setupNodeIndex = steps.findIndex((step) => step.name === 'Setup Node.js');
+    const report = steps.find((step) => step.name === 'Report failure to GitHub Issues');
+
+    expect(primary).toMatchObject({
+      uses: 'actions/checkout@v7',
+      'continue-on-error': true,
+    });
+    expect(retry).toMatchObject({
+      uses: 'actions/checkout@v7',
+      if: "steps.checkout_primary.outcome == 'failure'",
+    });
+    expect(retry?.['continue-on-error']).toBeUndefined();
+    expect(retry?.with?.['sparse-checkout']).toBe(primary?.with?.['sparse-checkout']);
+    expect(retry?.with?.['sparse-checkout-cone-mode']).toBe(false);
+    expect(backoff).toMatchObject({
+      if: "steps.checkout_primary.outcome == 'failure'",
+    });
+    expect(backoff?.run).toContain('sleep 30');
+    expect(ready?.if).toContain('always()');
+    expect(ready?.if).toContain("steps.checkout_retry.outcome == 'success'");
+    expect(setupNodeIndex).toBeGreaterThan(steps.indexOf(ready));
+    expect(report?.if).toContain("steps.checkout.outcome == 'success'");
   });
 });

@@ -37,8 +37,10 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout (attempt 1/2)
+        id: checkout_primary
         uses: actions/checkout@v7
+        continue-on-error: true
         with:
           persist-credentials: false
           # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
@@ -62,6 +64,45 @@ jobs:
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
           sparse-checkout-cone-mode: false
+
+      - name: Backoff 30s before checkout retry
+        if: steps.checkout_primary.outcome == 'failure'
+        run: |
+          echo "First sparse checkout failed; retrying in 30s"
+          sleep 30
+
+      - name: Checkout (attempt 2/2)
+        id: checkout_retry
+        if: steps.checkout_primary.outcome == 'failure'
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # Keep the generated sparse profile identical on the retry.
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/data/jobs/
+            !/data/url-first-seen/
+            !/data/translation-cache/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/data/related-search-candidates.json
+            !/data/cf-hot-404s.json
+            !/data/jobs-ai-cache.json
+            !/data/dist-size-history.jsonl
+            !/data/jobs-stats-history.json
+            !/data/url-first-seen.json
+            !/data/jobs-snapshots-history/
+            !/data/slug-registry.json
+            !/data/evidence-index.json
+            !/data/health-premiums/
+            !/data/jobs-crawler-summaries/
+          sparse-checkout-cone-mode: false
+
+      - name: Confirm checkout succeeded
+        id: checkout
+        if: always() && (steps.checkout_primary.outcome == 'success' || steps.checkout_retry.outcome == 'success')
+        run: "true"
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -130,7 +171,7 @@ jobs:
             --body-file "$body"
 
       - name: Report failure to GitHub Issues
-        if: failure()
+        if: failure() && steps.checkout.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
