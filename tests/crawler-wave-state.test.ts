@@ -68,27 +68,61 @@ describe('stato condiviso dell\'ondata crawler', () => {
     ]);
   });
 
-  it('due esecuzioni create nello stesso istante hanno token diversi; la stessa esecuzione ha sempre lo stesso', () => {
+  describe('id dell\'ondata: codifica iniettiva dell\'esecuzione', () => {
     const at = new Date('2026-12-14T21:00:00.123Z');
-    const first = waveNumericId(at, 'crawler-wave-4llxx');
-    const second = waveNumericId(at, 'crawler-wave-m6twg');
-    expect(first).not.toBe(second);
-    // stessa esecuzione: stesso valore, e il documento lo conserva per tutti i task
-    expect(waveNumericId(at, 'crawler-wave-4llxx')).toBe(first);
-    // secondi uguali, millisecondi diversi: ancora distinti
-    expect(waveNumericId(new Date('2026-12-14T21:00:00.124Z'), 'crawler-wave-4llxx')).not.toBe(first);
-    // grammatica del token di generazione e numero intero sicuro
-    for (const id of [first, second]) {
-      expect(`${id}-1`).toMatch(/^[1-9][0-9]*-[1-9][0-9]*$/u);
-      expect(Number.isSafeInteger(Number(id))).toBe(true);
-    }
-  });
+    const fnv = (text: string) => {
+      let hash = 0x811c9dc5;
+      for (const byte of Buffer.from(text, 'utf8')) { hash ^= byte; hash = Math.imul(hash, 0x01000193) >>> 0; }
+      return hash;
+    };
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    const suffixOf = (n: number) => Array.from({ length: 5 }, (_, i) => alphabet[Math.floor(n / 36 ** i) % 36]).join('');
 
-  it('il vecchio valore (secondi) collideva: 1000 esecuzioni dello stesso secondo restano tutte distinte', () => {
-    const at = new Date('2026-12-14T21:00:00.000Z');
-    const ids = new Set(Array.from({ length: 200 }, (_, i) => waveNumericId(at, `crawler-wave-${i.toString(36).padStart(5, 'x')}`)));
-    // 3 cifre di hash: collisioni teoriche tra 200 id nello stesso millisecondo, ma l'id dell'ondata
-    // include anche il millisecondo di creazione; qui si verifica solo che l'hash distribuisca.
-    expect(ids.size).toBeGreaterThan(150);
+    it('due esecuzioni con lo stesso createdAt e suffissi diversi danno token diversi', () => {
+      expect(waveNumericId(at, 'crawler-wave-4llxx')).not.toBe(waveNumericId(at, 'crawler-wave-m6twg'));
+    });
+
+    it('anche quando il vecchio residuo FNV-1a modulo 1000 coincide (caso costruito)', () => {
+      const seen = new Map<number, string>();
+      let pair: [string, string] | null = null;
+      for (let n = 0; n < 5000 && !pair; n += 1) {
+        const name = `crawler-wave-${suffixOf(n)}`;
+        const residue = fnv(name) % 1000;
+        if (seen.has(residue)) pair = [seen.get(residue)!, name]; else seen.set(residue, name);
+      }
+      expect(pair).not.toBeNull();
+      const [first, second] = pair!;
+      expect(fnv(first) % 1000).toBe(fnv(second) % 1000);
+      expect(first).not.toBe(second);
+      expect(waveNumericId(at, first)).not.toBe(waveNumericId(at, second));
+    });
+
+    it('la stessa esecuzione da\' sempre lo stesso token; secondi diversi, token diversi', () => {
+      const id = waveNumericId(at, 'crawler-wave-4llxx');
+      expect(waveNumericId(new Date(at.getTime()), 'crawler-wave-4llxx')).toBe(id);
+      expect(waveNumericId(new Date('2026-12-14T21:00:01.000Z'), 'crawler-wave-4llxx')).not.toBe(id);
+    });
+
+    it('forma standard: 18 cifre, grammatica del token e 18 cifre nel limite di 20 della stazione', () => {
+      const id = waveNumericId(at, 'crawler-wave-zzzzz');
+      expect(id).toMatch(/^[1-9][0-9]{17}$/u);
+      expect(`${id}-1`).toMatch(/^[1-9][0-9]*-[1-9][0-9]*$/u);
+      expect(waveNumericId(at, 'crawler-wave-00000')).toMatch(/^[1-9][0-9]{17}$/u);
+    });
+
+    it('iniettiva su un insieme grande di suffissi (stessi secondi) e sui nomi non standard', () => {
+      const ids = new Set<string>();
+      const total = 40000;
+      for (let n = 0; n < total; n += 1) ids.add(waveNumericId(at, `crawler-wave-${suffixOf(n * 1511)}`));
+      expect(ids.size).toBe(total);
+      const other = ['local-1797240000', 'crawler-wave-ab', 'crawler-wave-ABCDE', 'altro-job-abcde', 'crawler-wave-abcdef'];
+      const otherIds = other.map((name) => waveNumericId(at, name));
+      expect(new Set(otherIds).size).toBe(other.length);
+      for (const id of otherIds) {
+        expect(id).toMatch(/^[1-9][0-9]*$/u);
+        expect(id.length).not.toBe(18);   // mai uguale alla lunghezza della forma standard
+        expect(ids.has(id)).toBe(false);
+      }
+    });
   });
 });

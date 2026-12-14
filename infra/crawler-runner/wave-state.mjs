@@ -26,20 +26,31 @@ const COMMIT_RE = /^[0-9a-f]{40}$/u;
 
 /**
  * Id numerico dell'ondata = callerRunId = prima parte del token di generazione (`<id>-1`, grammatica
- * `[1-9][0-9]*-[1-9][0-9]*`). Il vecchio valore (secondi di createdAt) coincideva per due
- * esecuzioni create nello stesso secondo: stesso token, quindi stessa generazione per ondate diverse.
- * Ora: epoch in millisecondi seguito da tre cifre di un hash FNV-1a dell'id dell'esecuzione (unico).
- * 13 + 3 cifre restano sotto 2^53 fino al 2255; la stessa esecuzione da' sempre lo stesso valore
- * (il documento lo conserva e tutti i task lo rileggono).
+ * `[1-9][0-9]*-[1-9][0-9]*`). Il vecchio valore (secondi di createdAt) coincideva per due esecuzioni
+ * create nello stesso secondo: stesso token, quindi stessa generazione per ondate diverse.
+ *
+ * Codifica INIETTIVA dell'esecuzione, solo cifre (il ledger, il contratto e l'osservatore trattano
+ * callerRunId come stringa `[1-9][0-9]*` e non lo convertono mai in numero; la seconda parte, il
+ * tentativo, resta 1 e quella si' viene letta con Number()):
+ *   - nome `crawler-wave-<5 caratteri [a-z0-9]>` (formato di Cloud Run): secondi epoch della
+ *     creazione (10 cifre) + suffisso letto in base 36 e scritto a 8 cifre con zeri a sinistra
+ *     (36^5 = 60466176 < 10^8). Sempre 18 cifre; due esecuzioni distinte danno id distinti
+ *     perche' o i secondi o il suffisso differiscono. 18 cifre stanno anche nel limite di 20 cifre
+ *     dell'identita' di stazione (`check-crawler-generation-token.mjs`).
+ *   - qualunque altro nome (prova locale, job con altro nome): `9` + secondi + il nome in byte,
+ *     tre cifre per byte. Lunghezza 11 + 3n: mai 18, quindi non collide con la forma sopra; due nomi
+ *     diversi danno byte diversi.
+ * La stessa esecuzione da' sempre lo stesso valore (il documento lo conserva e tutti i task lo rileggono).
  */
+const STANDARD_EXECUTION_RE = /^crawler-wave-([a-z0-9]{5})$/u;
+
 export function waveNumericId(createdAt, execution) {
-  let hash = 0x811c9dc5;
-  for (const byte of Buffer.from(String(execution), 'utf8')) {
-    hash ^= byte;
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  const millis = BigInt(createdAt.getTime());
-  return String(millis * 1000n + BigInt(hash % 1000));
+  const name = String(execution);
+  const seconds = String(Math.floor(createdAt.getTime() / 1000));
+  const standard = STANDARD_EXECUTION_RE.exec(name);
+  if (standard) return `${seconds}${String(parseInt(standard[1], 36)).padStart(8, '0')}`;
+  const bytes = [...Buffer.from(name, 'utf8')].map((byte) => String(byte).padStart(3, '0')).join('');
+  return `9${seconds}${bytes}`;
 }
 
 export function docUrl(projectId, execution) {

@@ -42,9 +42,9 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
   (TTL 6 h), un commit di gruppo con le guardie di sempre.
 
 ## Chiamante e token
-`cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = millisecondi epoch della creazione
-dell'ondata seguiti da tre cifre di un hash dell'id dell'esecuzione (unico anche per due ondate nello stesso
-secondo); token `<callerRunId>-1`, uguale per i 25 gruppi (il delivery gate raggruppa
+`cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = secondi epoch della creazione dell'ondata seguiti
+dal suffisso dell'esecuzione (5 caratteri base 36) scritto in decimale a 8 cifre: 18 cifre, codifica iniettiva
+dell'esecuzione (altri nomi: `9` + secondi + byte a 3 cifre); token `<callerRunId>-1`, uguale per i 25 gruppi (il delivery gate raggruppa
 il ledger per token).
 
 ## Costruire l'immagine
