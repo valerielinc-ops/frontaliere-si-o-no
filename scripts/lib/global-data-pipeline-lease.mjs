@@ -20,6 +20,7 @@ import { isInvokedDirectly } from './is-invoked-directly.mjs';
 import fs from 'node:fs';
 import { createSign } from 'node:crypto';
 import { isTransientFetchError } from './transient-fetch.mjs';
+import { ambientCloudProjectId, fetchMetadataAccessToken, usesAmbientCloudCredentials } from './cloud-run-adc.mjs';
 
 export const GLOBAL_DATA_PIPELINE_LEASE_DOC = 'ci_leases/jobs-data-pipeline';
 export const GLOBAL_DATA_PIPELINE_LEASE_TTL_MS = 60 * 60 * 1000;
@@ -256,6 +257,12 @@ function credentialsFromEnvironment() {
       throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON: ' + (error?.message || String(error)));
     }
   }
+  // Cloud Run Job (crawler-wave): niente chiave JSON, il token arriva dal
+  // metadata server del service account del job. Solo se nessuna delle due
+  // variabili storiche e' impostata (vedi usesAmbientCloudCredentials).
+  if (usesAmbientCloudCredentials(process.env)) {
+    return { ambient: true, project_id: ambientCloudProjectId(process.env) };
+  }
   throw new Error('GOOGLE_APPLICATION_CREDENTIALS is not set');
 }
 
@@ -446,7 +453,9 @@ async function createFirestoreContext(credentials, requestTimeoutMs = REQUEST_TI
   if (!projectId) throw new Error('service account project_id is missing');
   const baseUrl = 'https://firestore.googleapis.com/v1/projects/'
     + encodeURIComponent(projectId) + '/databases/(default)/documents';
-  const token = await exchangeAssertionForToken(createJwtAssertion(credentials), requestTimeoutMs);
+  const token = credentials.ambient === true
+    ? await fetchMetadataAccessToken({ timeoutMs: Math.max(1, Math.min(REQUEST_TIMEOUT_MS, Math.floor(requestTimeoutMs))) })
+    : await exchangeAssertionForToken(createJwtAssertion(credentials), requestTimeoutMs);
   return { projectId, baseUrl, token };
 }
 

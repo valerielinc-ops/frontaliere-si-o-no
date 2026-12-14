@@ -1,0 +1,140 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import YAML from 'yaml';
+import {
+  GROUP_IDS,
+  STEP,
+  CLOUD_RUN_CALLER_REPOSITORY,
+  cloudContext,
+  crawlerSparsePatterns,
+  evaluateExpression,
+  filterAggregateBody,
+  interpolate,
+  launchMemberLines,
+  loadGroupPlan,
+  planFromWorkflowText,
+  renderGeneratedGroupWorkflows,
+  restrictExpectedCrawlers,
+  sharedLauncherScript,
+  stripRelayEnv,
+  stripRelayLines,
+  supportsDueFilter,
+} from '../scripts/ci/crawler-group-launcher.mjs';
+
+const REPO = path.resolve(__dirname, '..');
+const context = cloudContext({ waveId: '1789000000', token: '1789000000-1', group: '07', mode: 'shadow', tempDir: '/tmp/x', steps: { 'crawler-launch-a': { outcome: 'success' } } });
+
+describe('valutazione delle espressioni GitHub nel contesto cloud-run', () => {
+  it('risolve le forme usate dai workflow di gruppo', () => {
+    expect(evaluateExpression("inputs.timeout_ms || ''", context)).toBe('');
+    expect(evaluateExpression("inputs.strict_localization || '1'", context)).toBe('1');
+    expect(evaluateExpression("inputs.generation_token || format('{0}-{1}', github.run_id, github.run_attempt)", context)).toBe('1789000000-1');
+    expect(evaluateExpression("steps['crawler-launch-a'].outcome", context)).toBe('success');
+    expect(evaluateExpression("steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket", context)).toBe('');
+    expect(evaluateExpression("steps.crawler_aggregate.outputs.wait_outcome || 'failure'", context)).toBe('failure');
+    expect(evaluateExpression("inputs.strict_localization == 'false' && '0' || '1'", context)).toBe('1');
+    expect(evaluateExpression('github.repository', context)).toBe(CLOUD_RUN_CALLER_REPOSITORY);
+  });
+
+  it('non inventa contesti sconosciuti', () => {
+    expect(() => evaluateExpression('matrix.os', context)).toThrow(/unsupported context/);
+    expect(() => evaluateExpression('toJSON(github)', context)).toThrow();
+  });
+
+  it('mantiene il backslash che precede un\'espressione, come GitHub', () => {
+    expect(interpolate("\\${{ inputs.skip_ai_translation || '0' }}", context)).toBe('\\0');
+  });
+});
+
+describe('piano di gruppo derivato dal workflow generato', () => {
+  const generated = renderGeneratedGroupWorkflows();
+
+  it('i 25 gruppi committati sono identici a quelli che il generatore produce ora', async () => {
+    const results = await generated;
+    expect(results).toHaveLength(25);
+    for (const result of results) {
+      const committed = fs.readFileSync(path.join(REPO, '.github/workflows', result.fileName), 'utf8');
+      const marker = '# AUTO-GENERATED';
+      expect(committed.slice(committed.indexOf(marker)), result.fileName).toBe(result.content.slice(result.content.indexOf(marker)));
+    }
+  }, 120_000);
+
+  it('per ogni gruppo membri e comandi coincidono con il roster del generatore', async () => {
+    const results = await generated;
+    let total = 0;
+    for (const result of results) {
+      const group = String(result.groupIndex).padStart(2, '0');
+      const plan = loadGroupPlan(group);
+      expect(plan.members.map((m) => m.slug), group).toEqual(result.members);
+      const yamlPlan = planFromWorkflowText(result.content);
+      expect(yamlPlan.members.map((m) => m.slug)).toEqual(result.members);
+      for (const [index, member] of plan.members.entries()) {
+        expect(member.command.length, `${group}/${member.slug}`).toBeGreaterThan(0);
+        expect(member.minutes).toBeGreaterThan(0);
+        expect(member.crawlerId).toBe(yamlPlan.members[index].crawlerId);
+        expect(member.command).toBe(yamlPlan.members[index].command);
+        expect(member.slice).toMatch(/^data\/jobs\/by-crawler\/.+\.json$/);
+      }
+      total += plan.members.length;
+      const lines = launchMemberLines(plan);
+      expect(lines).toHaveLength(plan.members.length);
+      expect(lines[0]).toMatch(/^launch_member \S+ \S+ \d+ \S/);
+    }
+    expect(total).toBe(721);
+  }, 120_000);
+
+  it('il launcher condiviso e\' quello del workflow, senza copie', () => {
+    for (const group of GROUP_IDS) {
+      const plan = loadGroupPlan(group);
+      const doc = YAML.parse(fs.readFileSync(path.join(REPO, `.github/workflows/crawler-group-${group}.yml`), 'utf8'));
+      const job = Object.values(doc.jobs)[0] as { steps: Array<{ name?: string; run?: string }> };
+      expect(sharedLauncherScript(plan)).toBe(job.steps.find((step) => step.name === STEP.sharedLauncher)!.run);
+      expect(sharedLauncherScript(plan)).toContain('flock');
+    }
+  });
+
+  it('il relay e\' spento per costruzione in ogni gruppo', () => {
+    let relayMembers = 0;
+    for (const group of GROUP_IDS) {
+      const plan = loadGroupPlan(group);
+      for (const member of plan.members) {
+        if (member.relayInYaml) relayMembers += 1;
+        expect(stripRelayLines(member.launch.run), `${group}/${member.slug}`).not.toMatch(/RELAY/);
+        expect(Object.keys(stripRelayEnv(member.launch.env ?? {})).filter((key) => key.startsWith('JOBS_SOURCE_RELAY'))).toEqual([]);
+      }
+    }
+    expect(relayMembers).toBe(42);
+  });
+
+  it('filtra l\'aggregazione sui membri dovuti e resta identica quando lo sono tutti', () => {
+    for (const group of GROUP_IDS) {
+      const plan = loadGroupPlan(group);
+      const slugs = plan.members.map((m) => m.slug);
+      if (!supportsDueFilter(plan)) {
+        expect(group).toBe('25');
+        continue;
+      }
+      expect(filterAggregateBody(plan.aggregate.run, slugs, slugs)).toBe(plan.aggregate.run);
+      if (slugs.length > 1) {
+        const subset = slugs.slice(0, 2);
+        const body = filterAggregateBody(plan.aggregate.run, subset, slugs);
+        const kept = body.split('\n').filter((l) => /^\s*aggregate_crawler_member '/.test(l));
+        expect(kept).toHaveLength(2);
+      }
+    }
+  });
+
+  it('restringe il roster del finalizzatore ai membri dovuti', () => {
+    const env = JSON.stringify([{ crawlerId: 'a', primarySlice: 'data/jobs/by-crawler/a.json' }, { crawlerId: 'b', primarySlice: 'data/jobs/by-crawler/b.json' }]);
+    expect(JSON.parse(restrictExpectedCrawlers(env, ['b']))).toEqual([{ crawlerId: 'b', primarySlice: 'data/jobs/by-crawler/b.json' }]);
+    expect(restrictExpectedCrawlers(env, null)).toBe(env);
+  });
+
+  it('la ricetta sparse del clone e\' quella del generatore e quella dell\'immagine', async () => {
+    const patterns = await crawlerSparsePatterns();
+    expect(patterns[0]).toBe('/*');
+    const committed = fs.readFileSync(path.join(REPO, 'infra/crawler-runner/sparse-paths.txt'), 'utf8').trimEnd().split('\n');
+    expect(committed).toEqual(patterns);
+  });
+});

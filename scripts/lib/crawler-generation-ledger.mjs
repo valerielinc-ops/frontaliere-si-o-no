@@ -1,6 +1,7 @@
 import { digestDocument } from './canonical-json-digest.mjs';
 import { isCrawlerGroupId } from './crawler-generation-group-ids.mjs';
 import { isCrawlerGenerationToken } from './crawler-generation-token.mjs';
+import { isCrawlerCallerRepository } from './crawler-generation-caller.mjs';
 
 export const GROUP_MANIFEST_REASON_CODES = Object.freeze([
   'wait_failed',
@@ -61,7 +62,7 @@ export function validateCrawlerGenerationLedgerEntry(entry) {
   if (entry.schemaVersion !== 1) errors.push('unsupported_schema_version');
   if (!isCrawlerGroupId(entry.group)) errors.push('invalid_group');
   if (entry.generationToken !== null && !isCrawlerGenerationToken(entry.generationToken)) errors.push('invalid_generation_token');
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.callerRepository ?? '')) errors.push('invalid_caller_repository');
+  if (!isCrawlerCallerRepository(entry.callerRepository)) errors.push('invalid_caller_repository');
   if (!/^[1-9][0-9]*$/.test(entry.callerRunId ?? '')) errors.push('invalid_caller_run_id');
   if (!Number.isInteger(entry.callerRunAttempt) || entry.callerRunAttempt < 1) errors.push('invalid_caller_run_attempt');
   if (typeof entry.checkedAt !== 'string' || Number.isNaN(Date.parse(entry.checkedAt))) errors.push('invalid_checked_at');

@@ -1,0 +1,94 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  DUE_SLACK_HOURS,
+  TIERS_PATH,
+  allRosterMembers,
+  computeTiers,
+  healthKeyOf,
+  intervalHoursForTier,
+  planGroup,
+  regenerateTiers,
+  tierOf,
+} from '../scripts/ci/crawler-wave-plan.mjs';
+import { loadGroupPlan } from '../scripts/ci/crawler-group-launcher.mjs';
+
+const NOW = new Date('2026-12-15T21:00:00Z');
+const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
+
+describe('fasce delle ondate crawler', () => {
+  it('top 100 -> 1 giorno, 101-300 -> 2, resto -> 4 (721 membri)', () => {
+    const keys = Array.from({ length: 721 }, (_, i) => `k${String(i).padStart(3, '0')}`);
+    const crawlers = Object.fromEntries(keys.map((key, i) => [key, { _lastObservedJobs: 1000 - i }]));
+    const tiers = computeTiers({ crawlers }, keys);
+    const count = (t: number) => Object.values(tiers).filter((v) => v === t).length;
+    expect([count(1), count(2), count(4)]).toEqual([100, 200, 421]);
+    expect(tiers.k000).toBe(1);
+    expect(tiers.k100).toBe(2);
+    expect(tiers.k300).toBe(4);
+    expect([1, 2, 4].map(intervalHoursForTier)).toEqual([24, 48, 96]);
+    expect(() => intervalHoursForTier(3)).toThrow();
+  });
+
+  it('un override per chiave vince su file e calcolo', () => {
+    expect(tierOf('a', { tiers: { a: 4 }, overrides: { a: { tier: 1 } } }, { a: 2 })).toBe(1);
+    expect(tierOf('a', { tiers: { a: 4 } }, { a: 2 })).toBe(4);
+    expect(tierOf('a', null, { a: 2 })).toBe(2);
+    expect(tierOf('nuovo', null, {})).toBe(4);
+  });
+
+  it('il file delle fasce committato copre esattamente il roster', () => {
+    const doc = JSON.parse(fs.readFileSync(TIERS_PATH, 'utf8'));
+    const keys = allRosterMembers().map(healthKeyOf);
+    expect(keys).toHaveLength(721);
+    expect(new Set(Object.keys(doc.tiers))).toEqual(new Set(keys));
+    expect(regenerateTiers({ health: { crawlers: {} }, previous: doc, now: NOW }).overrides).toEqual(doc.overrides);
+  });
+});
+
+describe('membri dovuti di un gruppo', () => {
+  const plan = loadGroupPlan('01');
+  const keys = plan.members.map(healthKeyOf);
+  const health = (age: Record<string, number>, extra: Record<string, object> = {}) => ({
+    crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1, _lastObservedFreshnessAt: hoursAgo(age[key] ?? 0), ...(extra[key] ?? {}) }])),
+  });
+  const tiersDoc = { tiers: Object.fromEntries(keys.map((key) => [key, 1])), overrides: {} };
+
+  it('e\' dovuto da (intervallo - 4 h) in poi', () => {
+    const [a, b] = keys;
+    const result = planGroup({ group: '01', plan, health: health({ [a]: 24 - DUE_SLACK_HOURS, [b]: 24 - DUE_SLACK_HOURS - 1 }), tiersDoc, now: NOW });
+    expect(result.due).toContain(plan.members[0].slug);
+    expect(result.due).not.toContain(plan.members[1].slug);
+    expect(result.forced).toBeNull();
+  });
+
+  it('un gruppo ha sempre almeno un membro (altrimenti il ledger lo legge not_persisted)', () => {
+    const result = planGroup({ group: '01', plan, health: health({}), tiersDoc, now: NOW });
+    expect(result.due).toHaveLength(1);
+    expect(result.forced).toBe(result.due[0]);
+  });
+
+  it('un membro in cooldown con ripresa futura non e\' dovuto', () => {
+    const [a] = keys;
+    const result = planGroup({
+      group: '01', plan, tiersDoc, now: NOW,
+      health: health({ [a]: 100 }, { [a]: { status: 'rate-limited-cooldown', _lastObservedRateLimit: { nextAttemptAfter: new Date(NOW.getTime() + 3_600_000).toISOString() } } }),
+    });
+    expect(result.due).not.toContain(plan.members[0].slug);
+    expect(result.skipped.find((item: { slug: string }) => item.slug === plan.members[0].slug)?.reason).toBe('cooldown');
+  });
+
+  it('senza freschezza nota e\' dovuto; il gruppo di quarantena esegue tutto', () => {
+    const noFreshness = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1 }])) };
+    expect(planGroup({ group: '01', plan, health: noFreshness, tiersDoc, now: NOW }).due).toHaveLength(plan.members.length);
+    const quarantine = loadGroupPlan('25');
+    const result = planGroup({ group: '25', plan: quarantine, health: { crawlers: {} }, now: NOW });
+    expect(result.quarantine).toBe(true);
+    expect(result.due).toEqual(quarantine.members.map((m: { slug: string }) => m.slug));
+  });
+
+  it('i path usati non sono assoluti', () => {
+    expect(path.isAbsolute(path.relative(process.cwd(), TIERS_PATH))).toBe(false);
+  });
+});
