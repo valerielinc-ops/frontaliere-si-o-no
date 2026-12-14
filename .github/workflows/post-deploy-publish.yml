@@ -474,7 +474,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /scripts/ci/collect-job-canon-vacancy-native-inputs.mjs
+            /scripts/ci/publish-job-canon-vacancy-proof.mjs
             /scripts/lib/
+            /infra/cloudflare-worker/section-tree-layout-schema.js
+            /infra/cloudflare-worker/ticino-tree-bucket.js
           sparse-checkout-cone-mode: false
       - name: Collect exact native vacancy publisher inputs
         id: vacancy-native-inputs
@@ -510,6 +513,28 @@ jobs:
           retention-days: 2
           if-no-files-found: error
           overwrite: false
+      - name: Publish exact job-canon vacancy receipt and verify Worker readback
+        id: vacancy-proof-publication
+        if: success() && steps.live_identity.outputs.status == 'match' && inputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VACANCY_PLAN_SHA256: ${{ inputs.vacancy_plan_sha256 }}
+          VACANCY_BUILD_ID: ${{ inputs.vacancy_build_id }}
+          VACANCY_SOURCE_RUN_ID: ${{ env.EFFECTIVE_DEPLOY_RUN_ID }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ inputs.vacancy_source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ env.EFFECTIVE_DEPLOY_REF }}
+        run: node vacancy-collector/scripts/ci/publish-job-canon-vacancy-proof.mjs
+      - name: Require exact vacancy receipt publication before route activation
+        id: require-vacancy-proof-publication
+        if: success() && steps.live_identity.outputs.status == 'match' && inputs.vacancy_plan_sha256 != ''
+        env:
+          VACANCY_PROOF_PUBLICATION_OUTCOME: ${{ steps.vacancy-proof-publication.outcome }}
+        run: |
+          if [ "$VACANCY_PROOF_PUBLICATION_OUTCOME" != success ]; then
+            echo "::error::Exact job-canon vacancy receipt was not published and read back for this source attempt; shard-proof routes remain held."
+            exit 1
+          fi
       - name: Sync previous-slug winners registry
         # The build in deploy.yml may update data/previous-slug-winners.json.
         # The updated file is downloaded from the winners artifact above.
