@@ -40873,9 +40873,8 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "ict-system-ingegnere-network-a-spital-emmental-burgdorf",
-        "en": "ict-system-ingegnere-network-a-spital-emmental-burgdorf",
-        "de": "ict-system-ingegnere-network-a-spital-emmental-burgdorf",
-        "fr": "ict-system-ingegnere-network-a-spital-emmental-burgdorf"
+        "de": "ict-system-engineer-network-a-spital-emmental-burgdorf",
+        "fr": "ict-system-ingenieur-network-a-spital-emmental-burgdorf"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/ict-system-ingegnere-network-a-spital-emmental-burgdorf",
@@ -40889,6 +40888,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -48529,7 +48529,7 @@
         {
           "query": "lehrstellen schaffhausen",
           "clicks": 0,
-          "impressions": 6
+          "impressions": 7
         },
         {
           "query": "lehrstellen magadino",
@@ -48612,7 +48612,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 98,
+      "totalImpressions": 99,
       "totalClicks": 0,
       "topQuery": "praktikum tessin",
       "title": "Lehrstellen",
