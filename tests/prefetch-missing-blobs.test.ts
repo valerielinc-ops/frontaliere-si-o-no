@@ -160,4 +160,39 @@ describe('prefetch-missing-blobs.sh', () => {
       rmSync(root, { recursive: true, force: true });
     }
   }, 60_000);
+
+  it('extract-tree-paths.sh fails closed: a symlink slice, a failing ls-tree and a missing revision all refuse the view', () => {
+    const { root, runner } = fixture();
+    try {
+      const rev = git(runner, 'rev-parse', 'origin/main');
+      expect(run(runner, join(root, 't.json'), rev, 'data/jobs/by-crawler').status).toBe(0);
+
+      // a revision that does not exist: ls-tree fails, nothing is accepted and nothing is left half-written
+      const out = join(root, 'out-missing');
+      const missingRev = spawnSync(BASH_BIN, [EXTRACT, '0'.repeat(40), out, 'data/jobs/by-crawler'], { cwd: runner, encoding: 'utf8' });
+      expect(missingRev.status).not.toBe(0);
+      expect(missingRev.stderr).toContain('ownership view refused');
+      expect(existsSync(join(out, 'data/jobs/by-crawler/s0.json'))).toBe(false);
+
+      // a slice that is a symlink in the tree (git archive used to extract it): refused
+      const seed = join(root, 'seed2');
+      execFileSync('git', ['clone', '-q', join(root, 'origin.git'), seed]);
+      git(seed, 'config', 'user.email', 'test@example.com');
+      git(seed, 'config', 'user.name', 'Test');
+      execFileSync('ln', ['-s', 's0.json', join(seed, 'data/jobs/by-crawler/linked.json')]);
+      git(seed, 'add', '-A');
+      git(seed, 'commit', '-q', '-m', 'symlink slice');
+      git(seed, 'push', '-q', 'origin', 'HEAD:main');
+      git(runner, 'fetch', '-q', 'origin', 'main');
+      const linkedRev = git(runner, 'rev-parse', 'origin/main');
+      expect(run(runner, join(root, 't2.json'), linkedRev, 'data/jobs/by-crawler').status).toBe(0);
+      const linkedOut = join(root, 'out-linked');
+      const linked = spawnSync(BASH_BIN, [EXTRACT, linkedRev, linkedOut, 'data/jobs/by-crawler'], { cwd: runner, encoding: 'utf8' });
+      expect(linked.status).toBe(4);
+      expect(linked.stderr).toContain('data/jobs/by-crawler/linked.json is not a regular file');
+      expect(linked.stderr).toContain('ownership view refused');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 });
