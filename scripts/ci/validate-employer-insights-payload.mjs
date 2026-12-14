@@ -97,11 +97,6 @@ export function validateEmployerInsightsPayload(
   }
   if (!Array.isArray(documents) || documents.length === 0) {
     errors.push('payload.documents must be a non-empty array');
-  } else if (expectedCount != null && expectedCount > 0) {
-    const minimumDocuments = Math.ceil(expectedCount * coverageFloor);
-    if (documents.length < minimumDocuments) {
-      errors.push(`document coverage is below 90%: ${documents.length}/${expectedCount}`);
-    }
   }
 
   const expectedWindow = window ? expectedDocumentWindow(window) : null;
@@ -121,6 +116,26 @@ export function validateEmployerInsightsPayload(
     if (document?.coverage?.source !== expectedSource) {
       errors.push(`document coverage source is not ${expectedSource}: ${companyKey || '<missing>'}`);
     }
+    const eventCoverage = document?.coverage;
+    const observedEvents = finiteNumber(eventCoverage?.observed);
+    const attributedEvents = finiteNumber(eventCoverage?.attributed);
+    const residualEvents = finiteNumber(eventCoverage?.residualTotal);
+    const residuals = eventCoverage?.residuals;
+    const residualBreakdown = residuals && typeof residuals === 'object' && !Array.isArray(residuals)
+      ? Object.values(residuals).map(finiteNumber)
+      : null;
+    if (observedEvents == null || attributedEvents == null || residualEvents == null
+      || residualBreakdown == null || residualBreakdown.some((count) => count == null || count < 0)
+      || observedEvents < 0 || attributedEvents < 0 || residualEvents < 0) {
+      errors.push(`document event identity coverage is missing or invalid: ${companyKey || '<missing>'}`);
+    } else {
+      const residualBreakdownTotal = residualBreakdown.reduce((sum, count) => sum + count, 0);
+      if (eventCoverage.invariant !== true
+        || attributedEvents + residualEvents !== observedEvents
+        || residualBreakdownTotal !== residualEvents) {
+        errors.push(`document event identity coverage is not conserved: ${companyKey || '<missing>'}`);
+      }
+    }
     if (document?.limits?.events?.truncated !== false) {
       errors.push(`event coverage is truncated: ${companyKey || '<missing>'}`);
     }
@@ -132,6 +147,8 @@ export function validateEmployerInsightsPayload(
     }
   }
 
+  const firstDocumentCoverage = Array.isArray(documents) ? documents[0]?.coverage : null;
+
   return {
     ok: errors.length === 0,
     errors,
@@ -141,6 +158,9 @@ export function validateEmployerInsightsPayload(
       ratio: sourceObserved > 0 && returned != null ? returned / sourceObserved : null,
       documents: Array.isArray(documents) ? documents.length : 0,
       currentDocuments: expectedCount,
+      eventsObserved: finiteNumber(firstDocumentCoverage?.observed),
+      eventsAttributed: finiteNumber(firstDocumentCoverage?.attributed),
+      eventsResidual: finiteNumber(firstDocumentCoverage?.residualTotal),
     },
   };
 }
@@ -179,8 +199,9 @@ function main() {
     `- source: ${expectedSource}`,
     `- window: ${payload.window.from} → ${payload.window.to} (${payload.window.timezone})`,
     `- source events returned: ${result.coverage.returned}/${result.coverage.sourceObserved} (${(result.coverage.ratio * 100).toFixed(2)}%)`,
-    `- companies: ${result.coverage.documents}/${result.coverage.currentDocuments} (floor ${(EMPLOYER_INSIGHTS_COVERAGE_FLOOR * 100).toFixed(0)}%)`,
-    '- source/window/provenance/truncation checks: pass',
+    `- company documents emitted: ${result.coverage.documents} (existing source snapshots: ${result.coverage.currentDocuments})`,
+    `- event identity: ${result.coverage.eventsAttributed} attributed + ${result.coverage.eventsResidual} residual = ${result.coverage.eventsObserved} observed`,
+    '- source/window/provenance/truncation/identity checks: pass',
   ].join('\n');
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) fs.appendFileSync(summaryPath, summary + '\n');

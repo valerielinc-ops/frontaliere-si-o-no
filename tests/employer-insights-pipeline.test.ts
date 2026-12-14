@@ -100,7 +100,14 @@ function gatePayload(overrides: Record<string, unknown> = {}) {
       companyKey: `company-${index}`,
       source: 'posthog',
       window: { ...WINDOW, inclusive: '[from,to)' },
-      coverage: { source: 'posthog', observed: 1 },
+      coverage: {
+        source: 'posthog',
+        observed: 1,
+        attributed: 1,
+        residualTotal: 0,
+        residuals: {},
+        invariant: true,
+      },
       limits: {
         events: { returned: 100, truncated: false },
         adsSerialized: { limit: null, truncated: false },
@@ -158,6 +165,41 @@ describe('employer insights event coverage', () => {
     });
 
     expect(result).toMatchObject({ ok: true, coverage: { returned: 100, sourceObserved: 100 } });
+  });
+
+  it('does not compare event-bearing companies with historical source roots', () => {
+    const template = gatePayload().documents[0];
+    const documents = Array.from({ length: 621 }, (_, index) => ({
+      ...template,
+      companyKey: `company-${index}`,
+    }));
+    const result = validateEmployerInsightsPayload(gatePayload({ documents }), {
+      currentDocumentCount: 692,
+      expectedSource: 'posthog',
+    });
+
+    expect(result).toMatchObject({
+      ok: true,
+      coverage: { documents: 621, currentDocuments: 692 },
+    });
+  });
+
+  it('rejects a dry-run document whose event identity ledger is not conserved', () => {
+    const payload = gatePayload();
+    Object.assign(payload.documents[0].coverage, {
+      attributed: 99,
+      residualTotal: 0,
+      residuals: {},
+      invariant: false,
+    });
+
+    const result = validateEmployerInsightsPayload(payload, {
+      currentDocumentCount: 10,
+      expectedSource: 'posthog',
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errors).toContain('document event identity coverage is not conserved: company-0');
   });
 
   it('treats document windows with reordered keys as equivalent', () => {
