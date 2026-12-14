@@ -33,17 +33,11 @@ export const METADATA_TOKEN_URL =
   'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
 export const DEFAULT_CLOUD_PROJECT_ID = 'frontaliere-ticino';
 
-export function isCloudRunJob(env = process.env) {
-  return typeof env.CLOUD_RUN_JOB === 'string' && env.CLOUD_RUN_JOB.length > 0;
-}
+// Defined in a shebang-free module so that importers reachable from
+// vite.config.ts do not pull this executable script into the config bundle.
+import { isCloudRunJob, usesAmbientCloudCredentials } from './cloud-run-credentials.mjs';
 
-/** True when this process must authenticate through the metadata server. */
-export function usesAmbientCloudCredentials(env = process.env) {
-  if (!isCloudRunJob(env)) return false;
-  if (typeof env.GOOGLE_APPLICATION_CREDENTIALS === 'string' && env.GOOGLE_APPLICATION_CREDENTIALS.length > 0) return false;
-  if (typeof env.FIREBASE_SERVICE_ACCOUNT_JSON === 'string' && env.FIREBASE_SERVICE_ACCOUNT_JSON.length > 0) return false;
-  return true;
-}
+export { isCloudRunJob, usesAmbientCloudCredentials };
 
 export function ambientCloudProjectId(env = process.env) {
   return env.GOOGLE_CLOUD_PROJECT || env.GCLOUD_PROJECT || DEFAULT_CLOUD_PROJECT_ID;
