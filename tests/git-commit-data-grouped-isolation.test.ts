@@ -752,7 +752,7 @@ exec ${JSON.stringify(process.execPath)} "$@"
       expect(log).toMatch(/snapshot operations by class \(excludes unchanged\):.*summary:modify=1/);
       expect(log).toContain('Pushed successfully');
       expect(log).not.toContain('ownership-view prepared');
-      expect(log).not.toContain('git archive remote crawler ownership view');
+      expect(log).not.toContain('extract remote crawler ownership view');
     } finally {
       rmSync(originDir, { recursive: true, force: true });
       rmSync(repoDir, { recursive: true, force: true });
