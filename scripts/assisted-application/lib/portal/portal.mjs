@@ -1468,6 +1468,38 @@ function samePostingAddress(firstUrl, secondUrl) {
   }
 }
 
+const PEMSA_JOB_HOSTS = new Set(['pemsa.ch', 'www.pemsa.ch']);
+const PEMSA_JOB_DETAIL_PATH_RE = /^\/it\/job\/[^/]+\/?$/iu;
+
+function isPemsaJobDetailRoute(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return url.protocol === 'https:' && !url.username && !url.password
+      && PEMSA_JOB_HOSTS.has(url.hostname.toLowerCase())
+      && PEMSA_JOB_DETAIL_PATH_RE.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function hasPemsaApplicationFieldBundle(labels) {
+  if (!Array.isArray(labels)) return false;
+  const normalized = labels.map(normalizeWords).filter(Boolean);
+  const hasLabelPhrase = (phrases) => normalized.some((label) => phrases.some((phrase) =>
+    ` ${label} `.includes(` ${phrase} `)));
+  const hasName = hasLabelPhrase(['prenom', 'first name', 'given name', 'vorname', 'nome']);
+  const hasSurname = hasLabelPhrase(['nom', 'last name', 'family name', 'surname', 'nachname', 'cognome']);
+  const hasEmail = hasLabelPhrase(['email', 'e mail', 'email address', 'adresse email', 'courriel']);
+  const hasPhone = hasLabelPhrase(['telefono', 'telephone', 'phone', 'phone number', 'mobile', 'numero di telefono']);
+  const hasCv = hasLabelPhrase(['cv', 'curriculum vitae', 'resume', 'lebenslauf']);
+  const hasTermsAndPrivacy = normalized.some((label) => {
+    const words = new Set(label.split(' '));
+    return words.has('privacy') && ['term', 'terms', 'termini', 'condizione', 'condizioni', 'conditions', 'bedingungen']
+      .some((word) => words.has(word));
+  });
+  return hasName && hasSurname && hasEmail && hasPhone && hasCv && hasTermsAndPrivacy;
+}
+
 const STADT_ZUERICH_PUBLIC_HOSTS = new Set(['stadt-zuerich.ch', 'www.stadt-zuerich.ch']);
 const STADT_ZUERICH_PUBLIC_JOB_SEARCH_PATH = '/de/politik-und-verwaltung/arbeiten-bei-der-stadt/jobs.html';
 const STADT_ZUERICH_PUBLIC_JOB_DETAIL_RE = [
@@ -7423,6 +7455,18 @@ export function formPostingMatch(formText, job = {}, {
     ? boundPostingConflictText(employerTextWithoutNativeQuestionLines, job, { pageUrl, postingUrl: formPostingUrl })
     : employerTextWithoutNativeQuestionLines;
   const boundPinpointApplication = bound && isPinpointPostingEntry({ applyUrl: pageUrl, postingUrl: postingUrl || paidPostingUrl });
+  const pemsaBoundApplicationForm = postingMatched === true
+    && isPemsaJobDetailRoute(pageUrl)
+    && samePostingAddress(pageUrl, postingUrl)
+    && samePostingAddress(pageUrl, applyUrl)
+    && roleHeading === 'match'
+    && hasPemsaApplicationFieldBundle(formFieldLabels);
+  // PEMSA's job page can name a placement client in its copy. Treat that as
+  // page content only when both addresses identify the exact selected detail
+  // route, the posting was already verified, the role heading matches, and
+  // the form exposes candidate identity, contact, CV, and consent fields. A
+  // conflicting heading or role still fails above.
+  if (direct === 'match' && pemsaBoundApplicationForm && !headingConflict) return 'match';
   if (headingConflict && !trustedUmantisApplication && !sameBoundPosting && !successFactorsBound) return decide('heading_conflict');
   if (direct === 'match' && !talentSoftAlias
     && (trustedUmantisApplication

@@ -102,6 +102,80 @@ describe('portal form binding identity', () => {
     })).toBe('unknown');
   });
 
+  it('recognizes the reported mixed-language PEMSA form on its verified job route', () => {
+    const applicationUrl = 'https://www.pemsa.ch/it/job/fixture-role';
+    const job = { company: 'PEMSA SA', title: 'Operatore edile' };
+    const fieldLabels = [
+      'Prénom',
+      'Nom',
+      'Telefono',
+      'Email*',
+      'Carica il tuo CV*',
+      'Voglio inviare altri documenti',
+      'Accetto i Termini e condizioni e confermo di aver letto la Privacy Policy.*',
+    ];
+    const formText = [
+      'Operatore edile - PEMSA SA',
+      'PEMSA SA per Cliente dimostrativo SA',
+      'SVIZZERA +41',
+      'Conferma la mia candidatura',
+      'Candidarsi',
+      'CANDIDARSI PER QUESTO LAVORO',
+      'ULTERIORI INFORMAZIONI',
+      'INVIA IL MIO CV',
+      'GÉRER LE CONSENTEMENT',
+      ...fieldLabels,
+    ].join('\n');
+    const options = {
+      postingMatched: true,
+      postingEntry: true,
+      applicationEntry: true,
+      applicationEntryUrl: applicationUrl,
+      pageUrl: applicationUrl,
+      postingUrl: applicationUrl,
+      applyUrl: applicationUrl,
+      pageHeading: job.title,
+      pageHeadings: [job.title],
+      formFieldLabels: fieldLabels,
+    };
+
+    expect(namesAnotherEmployer('PEMSA SA per Cliente dimostrativo SA', job)).toBe(true);
+    expect(formPostingMatch(formText, job, options)).toBe('match');
+  });
+
+  it('keeps the PEMSA exception bounded to the exact verified role, route, and form fields', () => {
+    const applicationUrl = 'https://www.pemsa.ch/it/job/fixture-role';
+    const job = { company: 'PEMSA SA', title: 'Operatore edile' };
+    const fieldLabels = [
+      '• PRÉNOM', '* nOM', 'TÉLÉPHONE', 'E-MAIL*', 'Upload your CV*',
+      'I accept the terms and conditions and have read the privacy policy.*',
+      'NOM',
+    ];
+    const formText = [
+      'Operatore edile - PEMSA SA',
+      'PEMSA SA per Cliente dimostrativo SA',
+      'CANDIDARSI PER QUESTO LAVORO',
+      ...fieldLabels,
+    ].join('\n');
+    const options = {
+      postingMatched: true,
+      applicationEntry: true,
+      applicationEntryUrl: applicationUrl,
+      pageUrl: applicationUrl,
+      postingUrl: applicationUrl,
+      applyUrl: applicationUrl,
+      pageHeading: job.title,
+      pageHeadings: [job.title],
+      formFieldLabels: fieldLabels,
+    };
+
+    expect(formPostingMatch(formText, job, { ...options, pageUrl: 'https://www.pemsa.ch/fr/job/fixture-role' })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, { ...options, pageUrl: 'https://careers.pemsa.ch/it/job/fixture-role' })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, { ...options, postingMatched: false })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, { ...options, formFieldLabels: fieldLabels.slice(0, -2) })).toBe('mismatch');
+    expect(formPostingMatch(formText, job, { ...options, pageHeading: 'Cliente dimostrativo SA', pageHeadings: ['Cliente dimostrativo SA'] })).toBe('mismatch');
+  });
+
   it.each([
     ['Pinpoint',
       'https://kempinski.pinpointhq.com/en/postings/9d8a7c6b-5e4f-4321-9abc-0123456789de',
