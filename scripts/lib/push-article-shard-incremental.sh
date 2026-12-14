@@ -151,6 +151,9 @@ SHARD_REPO="git@github.com:$SHARD_OWNER/frontaliere-$section-$loc.git"
 if [ -n "${SHARD_REPO_OVERRIDE:-}" ]; then
   SHARD_REPO="$SHARD_REPO_OVERRIDE"
 fi
+if ! shard_guard_legacy_article_shard_write "$section" "$SHARD_REPO"; then
+  exit 1
+fi
 
 if [ -z "${RUNNER_TEMP:-}" ]; then
   RUNNER_TEMP="$(mktemp -d)"

@@ -124,6 +124,8 @@ import { promisify } from 'node:util';
 import https from 'node:https';
 import { flatString } from './lib/flat-string.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
+import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
+import { CORPUS_ARTICLE_SHARD_OWNER } from './lib/corpus-identity.mjs';
 // Exercise the REAL newsletter URL builder, not a frozen copy of the bug — so
 // check (B) auto-resolves once companyPageUrl is fixed AND catches any future
 // prefix/slug regression (the builder is the single source of truth).
@@ -262,6 +264,19 @@ const JSON_OUT = args.get('json')
   : null;
 
 const log = (...m) => process.stderr.write(m.join(' ') + '\n');
+
+function assertCorpusArticleShardReadsAllowed() {
+  if (NO_SHARDS || !CORPUS_ACCOUNT_PAUSED) return;
+  const pausedTargets = Object.entries(SECTION_SHARD_REPOS)
+    .flatMap(([section, repos]) => Object.entries(repos)
+      .filter(([, repo]) => repo.startsWith(`${CORPUS_ARTICLE_SHARD_OWNER}/`))
+      .map(([locale, repo]) => `${section}-${locale} (${repo})`));
+  if (pausedTargets.length > 0) {
+    throw new Error(
+      `corpus-owned article section shard reads are paused; refusing to clone ${pausedTargets.join(', ')}`,
+    );
+  }
+}
 
 // ── HTTPS GET with timeout + one-redirect-follow (stdlib only) ───────────────
 function fetchText(url, timeoutMs = 30_000) {
@@ -1155,6 +1170,7 @@ function splitHubOffenders(
 
 // ───────────────────────────────────────────────────────────────────────────
 async function main() {
+  assertCorpusArticleShardReadsAllowed();
   log('[404] building served-path set (main IT + shards) …');
   const { served, meta } = await buildServedSet();
   // Which deploy the sitemap side of the comparison came from. Published by
