@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-14T05:01:28.621Z",
+  "generatedAt": "2026-12-14T22:38:30.400Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -31380,6 +31380,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T00:49:33.406Z"
     },
+    "guidle:A3ZtFA8::127e8d4c45d2946690b25e11f1ba47ecee809fd1bc33b327f0a87d2f40a6e0d3": {
+      "id": "guidle:A3ZtFA8",
+      "sourceDescriptionHash": "127e8d4c45d2946690b25e11f1ba47ecee809fd1bc33b327f0a87d2f40a6e0d3",
+      "description": "La visita guidata del paese ha sede presso l’ufficio turistico di Ernen. Fra i luoghi presentati ci sono il museo Jost-Sigristen, il municipio e la chiesa; nel municipio si trova una camera delle torture.",
+      "descriptionByLocale": {
+        "it": "La visita guidata del paese ha sede presso l’ufficio turistico di Ernen. Fra i luoghi presentati ci sono il museo Jost-Sigristen, il municipio e la chiesa; nel municipio si trova una camera delle torture.",
+        "en": "The guided tour takes place in Ernen, with the tourist office as its venue. It includes the Jost-Sigristen museum and the church, as well as the town hall, which contains a torture chamber.",
+        "de": "Die geführte Erkundung findet in Ernen statt; als Veranstaltungsort ist das Tourismusbüro angegeben. Besichtigt werden unter anderem das Jost-Sigristen-Museum und die Kirche sowie das Rathaus, zu dem eine Folterkammer gehört.",
+        "fr": "La sortie guidée présente plusieurs lieux d’Ernen et se tient au bureau du tourisme local. Le parcours comprend notamment le musée Jost-Sigristen et l’église, ainsi que l’hôtel de ville, qui abrite une chambre de torture."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:24:48.040Z"
+    },
     "guidle:A41AnsR::b9df2068730eeb79b075e94e5116992959260fbea3e1d08260b6a4cd38ce8970": {
       "id": "guidle:A41AnsR",
       "sourceDescriptionHash": "b9df2068730eeb79b075e94e5116992959260fbea3e1d08260b6a4cd38ce8970",
@@ -38954,6 +38968,20 @@
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T12:25:56.593Z"
     },
+    "guidle:AaFEeyX::e07568ce67833399f830ef6e47c22153e67f70af0b05463c9225a6a27e0c060b": {
+      "id": "guidle:AaFEeyX",
+      "sourceDescriptionHash": "e07568ce67833399f830ef6e47c22153e67f70af0b05463c9225a6a27e0c060b",
+      "description": "Al Kunstmuseum Appenzell è in programma una visita guidata dedicata alla mostra di Florian Germann. La curatrice accompagna il pubblico nell’esposizione e presenta aspetti del lavoro dell’artista.",
+      "descriptionByLocale": {
+        "it": "Al Kunstmuseum Appenzell è in programma una visita guidata dedicata alla mostra di Florian Germann. La curatrice accompagna il pubblico nell’esposizione e presenta aspetti del lavoro dell’artista.",
+        "en": "The Kunstmuseum Appenzell hosts a curator-led visit to an exhibition by Florian Germann. The tour introduces aspects of the artist’s work while moving through the exhibition.",
+        "de": "Im Kunstmuseum Appenzell findet ein von der Kuratorin begleiteter Rundgang durch die Ausstellung von Florian Germann statt. Dabei werden verschiedene Aspekte des künstlerischen Werks erläutert.",
+        "fr": "Le Kunstmuseum Appenzell accueille une visite de l’exposition de Florian Germann menée par la commissaire. Le parcours présente certains aspects du travail de l’artiste."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:17:40.723Z"
+    },
     "guidle:AaFH3yM::2ffe008bb4b005e7c12459cdaba3d6657ba790c89743da28d2344f31cbd5c34f": {
       "id": "guidle:AaFH3yM",
       "sourceDescriptionHash": "2ffe008bb4b005e7c12459cdaba3d6657ba790c89743da28d2344f31cbd5c34f",
@@ -41081,6 +41109,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-20T16:17:29.669Z"
+    },
+    "guidle:AbFaK4s::71bef1aea9725121ef2fd47aaeb02a41c4e62276ad2ce5144dfc9e88c203c2ab": {
+      "id": "guidle:AbFaK4s",
+      "sourceDescriptionHash": "71bef1aea9725121ef2fd47aaeb02a41c4e62276ad2ce5144dfc9e88c203c2ab",
+      "description": "A Lenzerheide, la visita guidata tratta lo sviluppo del turismo nel territorio. Il percorso tematico considera il passaggio da valle d’alta quota a meta per gli sport invernali.",
+      "descriptionByLocale": {
+        "it": "A Lenzerheide, la visita guidata tratta lo sviluppo del turismo nel territorio. Il percorso tematico considera il passaggio da valle d’alta quota a meta per gli sport invernali.",
+        "en": "The guided tour examines the development of tourism in Lenzerheide. It looks at the area’s evolution from a high valley to a recognized winter-sports destination.",
+        "de": "Im Mittelpunkt der Führung stehen der Tourismus in Lenzerheide und seine Entwicklung. Dabei geht es um den Wandel des Hochtals hin zu einem bekannten Wintersportgebiet.",
+        "fr": "La visite porte sur le développement touristique à Lenzerheide. Elle évoque l’évolution de cette haute vallée vers une destination connue pour les sports d’hiver."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:18:01.233Z"
     },
     "guidle:AbfgYvU::fb4fe6c5c90ae6b53460e68d95952b2015a200495dc630a6e0c3536228574f93": {
       "id": "guidle:AbfgYvU",
@@ -47914,6 +47956,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-21T12:16:37.426Z"
     },
+    "guidle:AE55gRq::54628cd1cd3cd070424edeffc82566b9067b512968c135b156261455f5ddd119": {
+      "id": "guidle:AE55gRq",
+      "sourceDescriptionHash": "54628cd1cd3cd070424edeffc82566b9067b512968c135b156261455f5ddd119",
+      "description": "La visita guidata presenta le parti più antiche di Visperterminen. L’accompagnamento offre informazioni sulla storia del luogo e sulla vita della comunità.",
+      "descriptionByLocale": {
+        "it": "La visita guidata presenta le parti più antiche di Visperterminen. L’accompagnamento offre informazioni sulla storia del luogo e sulla vita della comunità.",
+        "en": "This guided tour introduces the older areas of Visperterminen. It also offers information about the village’s history and its residents.",
+        "de": "Bei der Führung lernen Teilnehmende die älteren Dorfbereiche von Visperterminen kennen. Zudem erhalten sie Einblicke in die Geschichte des Ortes und in das Leben seiner Bevölkerung.",
+        "fr": "La visite guidée fait découvrir les quartiers anciens de Visperterminen. Elle apporte aussi des informations sur l’histoire du village et sur ses habitants."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:29:05.881Z"
+    },
     "guidle:Ae58xty::a469d5f6f6e2817dcd27b6d836b1022caf9f0e8c224966139a2027b5d560b1ee": {
       "id": "guidle:Ae58xty",
       "sourceDescriptionHash": "a469d5f6f6e2817dcd27b6d836b1022caf9f0e8c224966139a2027b5d560b1ee",
@@ -49229,6 +49285,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T16:16:24.157Z"
+    },
+    "guidle:AELg7N5::77dba57a0ac1ea7637275b9a8c517ffb47121ae1b6049a74f5712c0aac1f96df": {
+      "id": "guidle:AELg7N5",
+      "sourceDescriptionHash": "77dba57a0ac1ea7637275b9a8c517ffb47121ae1b6049a74f5712c0aac1f96df",
+      "description": "La visita guidata a Compatsch, nel comune di Samnaun, è condotta da Arno Jäger e presenta la storia della valle. Tra i temi figurano l’insediamento, la vita in quota, i cambiamenti nella lingua e nell’agricoltura e lo status di zona franca; è prevista anche una visita alla chiesa di San Giacomo e il tour si svolge in tedesco.",
+      "descriptionByLocale": {
+        "it": "La visita guidata a Compatsch, nel comune di Samnaun, è condotta da Arno Jäger e presenta la storia della valle. Tra i temi figurano l’insediamento, la vita in quota, i cambiamenti nella lingua e nell’agricoltura e lo status di zona franca; è prevista anche una visita alla chiesa di San Giacomo e il tour si svolge in tedesco.",
+        "en": "The guided walk in Compatsch, Samnaun, is led by Arno Jäger and explores the valley’s history. Topics include settlement, life at high altitude, changes in language and farming, and the duty-free status; the route also includes a visit to St. Jakob’s church, and the tour is conducted in German.",
+        "de": "Die Führung durch Compatsch in Samnaun wird von Arno Jäger geleitet und beleuchtet die Geschichte des Tals. Behandelt werden unter anderem die Besiedlung, das Leben im Hochtal, Veränderungen bei Sprache und Landwirtschaft sowie der Zollfreistatus; auch ein Besuch der Kirche St. Jakob gehört dazu, und die Führung findet auf Deutsch statt.",
+        "fr": "La visite guidée à Compatsch, dans la commune de Samnaun, est menée par Arno Jäger et présente l’histoire de la vallée. Elle aborde notamment le peuplement, la vie en altitude, l’évolution des langues et de l’agriculture ainsi que le statut hors taxes; le parcours comprend aussi une visite de l’église St. Jakob et se déroule en allemand."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:30:05.750Z"
     },
     "guidle:AeLQagw::5cb5adb49e148049218e44c4d5ceb09b64942059d9162d0c2960e3ab8a440ce6": {
       "id": "guidle:AeLQagw",
@@ -56089,6 +56159,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-21T15:17:07.489Z"
+    },
+    "guidle:AhJ535p::f33413b5b917dd235402f6bbc4406da98086422e3f9a7657a0ee4a056498619c": {
+      "id": "guidle:AhJ535p",
+      "sourceDescriptionHash": "f33413b5b917dd235402f6bbc4406da98086422e3f9a7657a0ee4a056498619c",
+      "description": "L’escursione propone di seguire le tracce lasciate dagli animali selvatici nel Gantrisch. Markus Flückiger illustra come i segni nel paesaggio possano offrire indicazioni sul percorso e sul comportamento degli animali.",
+      "descriptionByLocale": {
+        "it": "L’escursione propone di seguire le tracce lasciate dagli animali selvatici nel Gantrisch. Markus Flückiger illustra come i segni nel paesaggio possano offrire indicazioni sul percorso e sul comportamento degli animali.",
+        "en": "This hike explores how to follow traces left by wild animals in the Gantrisch area. Markus Flückiger explains how details in the landscape can provide clues about an animal’s route and behavior.",
+        "de": "Bei der Wanderung im Gantrisch geht es darum, Spuren von Wildtieren zu lesen. Markus Flückiger erläutert, welche Hinweise im Gelände etwas über den Weg und das Verhalten der Tiere erkennen lassen.",
+        "fr": "Cette randonnée dans le Gantrisch porte sur le repérage des traces laissées par les animaux sauvages. Markus Flückiger explique comment les indices du terrain peuvent renseigner sur leurs déplacements et leur comportement."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:24:23.061Z"
     },
     "guidle:AHj7fP2::1dc9ddc4689f0d98d8f5b1faba1b948bd653e98175c6e30a201655c82bf986fb": {
       "id": "guidle:AHj7fP2",
@@ -64126,6 +64210,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T16:16:37.609Z"
     },
+    "guidle:ALncYch::c76b8a5ca99b6d4bb7102bb1dbc865749feefe1b8eed5d7c300f49cc7382acf6": {
+      "id": "guidle:ALncYch",
+      "sourceDescriptionHash": "c76b8a5ca99b6d4bb7102bb1dbc865749feefe1b8eed5d7c300f49cc7382acf6",
+      "description": "Nell’Appenzellerland si svolge un’escursione invernale di due giorni per persone single. Il punto d’incontro è presso il parcheggio della Kastenbahn a Brülisau.",
+      "descriptionByLocale": {
+        "it": "Nell’Appenzellerland si svolge un’escursione invernale di due giorni per persone single. Il punto d’incontro è presso il parcheggio della Kastenbahn a Brülisau.",
+        "en": "A two-day winter hike for singles takes place in Appenzellerland. The meeting point is the parking area at Kastenbahn in Brülisau.",
+        "de": "Im Appenzellerland findet eine zweitägige Winterwanderung für Singles statt. Treffpunkt ist der Parkplatz der Kastenbahn in Brülisau.",
+        "fr": "Une randonnée hivernale de deux jours pour célibataires se déroule en Appenzellerland. Le rendez-vous est au parking de la Kastenbahn à Brülisau."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:18:44.905Z"
+    },
     "guidle:ALNPZdm::9cf86bc1944f5cf21dac31debd278654892efab45de294dbc2a53526236cd58c": {
       "id": "guidle:ALNPZdm",
       "sourceDescriptionHash": "9cf86bc1944f5cf21dac31debd278654892efab45de294dbc2a53526236cd58c",
@@ -64181,6 +64279,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:30:10.476Z"
+    },
+    "guidle:ALpNtU2::d6eca7d4a50bd2c99a280bf956335e6a2169e5fd61a355f747c0f4bc01fb89b8": {
+      "id": "guidle:ALpNtU2",
+      "sourceDescriptionHash": "d6eca7d4a50bd2c99a280bf956335e6a2169e5fd61a355f747c0f4bc01fb89b8",
+      "description": "Una passeggiata a Schupfart collega diverse tappe dedicate alle pratiche Kneipp, fra cui un bagno per le braccia presso una fontana, il cammino nell’acqua e un tratto da percorrere a piedi nudi. L’itinerario passa anche dalla cappella di Fatima e si conclude con un aperitivo alle erbe selvatiche e un momento conviviale.",
+      "descriptionByLocale": {
+        "it": "Una passeggiata a Schupfart collega diverse tappe dedicate alle pratiche Kneipp, fra cui un bagno per le braccia presso una fontana, il cammino nell’acqua e un tratto da percorrere a piedi nudi. L’itinerario passa anche dalla cappella di Fatima e si conclude con un aperitivo alle erbe selvatiche e un momento conviviale.",
+        "en": "This walk in Schupfart follows a village route with Kneipp practice stops, including an arm bath at a fountain, water treading and a barefoot section. It also passes the Fatima chapel and ends with a wild-herb aperitif and an informal gathering.",
+        "de": "Die Wanderung in Schupfart verbindet mehrere Kneipp-Anwendungen im Dorf, darunter ein Armbad an einem Brunnen, Wassertreten und einen Barfusspfad. Über die Fatima-Kapelle führt der Rundgang zu einem Abschluss mit Wildkräuter-Apéro und gemeinsamem Beisammensein.",
+        "fr": "À Schupfart, cette randonnée relie plusieurs étapes de pratique Kneipp dans le village, avec un bain des bras à une fontaine, de la marche dans l’eau et un parcours pieds nus. Elle passe aussi par la chapelle de Fatima et se termine autour d’un apéritif aux herbes sauvages et d’un moment partagé."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:33:13.098Z"
     },
     "guidle:ALpZdM9::526af971c3567a975fb4ef987c4746aa85c684a8750cdf1a529d8e59c98d1671": {
       "id": "guidle:ALpZdM9",
@@ -88807,6 +88919,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:15:58.269Z"
+    },
+    "guidle:AxqSLVw::3e8ffb4574db6cb475f17f1ec1b77ed66da8c48196e323f804c73e5187c70a23": {
+      "id": "guidle:AxqSLVw",
+      "sourceDescriptionHash": "3e8ffb4574db6cb475f17f1ec1b77ed66da8c48196e323f804c73e5187c70a23",
+      "description": "Questa escursione a Laufenburg conduce in una galleria sotterranea dove si osserva il gneiss. Il percorso tratta anche gli effetti della glaciazione sul Reno e le forme distinguibili nella roccia.",
+      "descriptionByLocale": {
+        "it": "Questa escursione a Laufenburg conduce in una galleria sotterranea dove si osserva il gneiss. Il percorso tratta anche gli effetti della glaciazione sul Reno e le forme distinguibili nella roccia.",
+        "en": "This geology excursion in Laufenburg visits an underground passage where gneiss can be examined. It also considers glacial effects on the nearby Rhine and shapes discernible in the rock.",
+        "de": "Die Exkursion in Laufenburg führt in einen unterirdischen Gang, in dem der Gneis des Untergrunds betrachtet wird. Zudem geht es um glaziale Einflüsse auf den nahe gelegenen Rhein und um erkennbare Formen im Gestein.",
+        "fr": "Cette excursion à Laufenburg passe par une galerie souterraine où l’on peut observer le gneiss. Elle aborde également les effets de la glaciation sur le Rhin voisin et les formes visibles dans la roche."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:27:21.605Z"
     },
     "guidle:AxqvPsB::0dc564eb0cb0c38a4de4a715169ea83f7b8c1f314eb6c69e6df61d342daac20f": {
       "id": "guidle:AxqvPsB",
@@ -191960,6 +192086,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T00:21:05.283Z"
     },
+    "myswitzerland:cfaa5607a947400c96e399b7dc1f3b30::4d16e4fd1008228ae5fef0dc84abba197e09c6ba770316bf141f71ecc3286639": {
+      "id": "myswitzerland:cfaa5607a947400c96e399b7dc1f3b30",
+      "sourceDescriptionHash": "4d16e4fd1008228ae5fef0dc84abba197e09c6ba770316bf141f71ecc3286639",
+      "description": "A Kreuzlingen il mercatino di Natale riunisce bancarelle allestite con cura e un programma vario di intrattenimento. L’evento si svolge in un contesto festivo.",
+      "descriptionByLocale": {
+        "it": "A Kreuzlingen il mercatino di Natale riunisce bancarelle allestite con cura e un programma vario di intrattenimento. L’evento si svolge in un contesto festivo.",
+        "en": "The Christmas market in Kreuzlingen features carefully arranged stalls and a varied programme of entertainment. The event has a festive setting.",
+        "de": "Der Weihnachtsmarkt in Kreuzlingen bietet sorgfältig gestaltete Stände und ein vielseitiges Unterhaltungsprogramm. Die Veranstaltung findet in festlicher Atmosphäre statt.",
+        "fr": "Le marché de Noël de Kreuzlingen rassemble des stands aménagés avec soin et propose un programme d’animations diversifié. L’événement se déroule dans une ambiance de fête."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:17:12.765Z"
+    },
     "myswitzerland:cfac0d00e2f7486d8ff7a18c082eaa5f::4a4de307c35cde6aea056c01cac1c482cc490ffca75821390284b7725a6de394": {
       "id": "myswitzerland:cfac0d00e2f7486d8ff7a18c082eaa5f",
       "sourceDescriptionHash": "4a4de307c35cde6aea056c01cac1c482cc490ffca75821390284b7725a6de394",
@@ -192800,6 +192940,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T09:15:59.958Z"
     },
+    "myswitzerland:d128d0cac2c5401b8545c25c06b9754b::c8c9159b8f6806d3db244650fc86b75f218a3efffe2dea9e59ef2351dea62f3b": {
+      "id": "myswitzerland:d128d0cac2c5401b8545c25c06b9754b",
+      "sourceDescriptionHash": "c8c9159b8f6806d3db244650fc86b75f218a3efffe2dea9e59ef2351dea62f3b",
+      "description": "Le strade di Brienz si esplorano a piedi in compagnia di una guida del posto. Il percorso offre informazioni sulla storia del villaggio e sulle sue tradizioni di intaglio del legno.",
+      "descriptionByLocale": {
+        "it": "Le strade di Brienz si esplorano a piedi in compagnia di una guida del posto. Il percorso offre informazioni sulla storia del villaggio e sulle sue tradizioni di intaglio del legno.",
+        "en": "The event takes the form of a guided walk through Brienz. It covers the village’s history and traditions connected with woodcarving.",
+        "de": "Brienz wird bei einem geführten Spaziergang erkundet. Thematisch geht es um die Geschichte des Ortes und um die örtliche Holzschnitztradition.",
+        "fr": "Le rendez-vous prend la forme d’une promenade guidée dans Brienz. Il évoque le passé du village ainsi que les traditions locales de sculpture sur bois."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:18:01.206Z"
+    },
     "myswitzerland:d1356ea4ae08473d9b13a1c565710c6e::9c9b3469856bcb14b0cdf7602767a4d6aee99c33c527c97f84c3be2bd819f836": {
       "id": "myswitzerland:d1356ea4ae08473d9b13a1c565710c6e",
       "sourceDescriptionHash": "9c9b3469856bcb14b0cdf7602767a4d6aee99c33c527c97f84c3be2bd819f836",
@@ -193625,6 +193779,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-18T00:15:30.408Z"
+    },
+    "myswitzerland:d29cf5334f314b27bd189b535628d960::c9158cc65fc58d1442b82e3abd777d6b6a0f7ec7dd732f3e9eab3d6dd1aa0483": {
+      "id": "myswitzerland:d29cf5334f314b27bd189b535628d960",
+      "sourceDescriptionHash": "c9158cc65fc58d1442b82e3abd777d6b6a0f7ec7dd732f3e9eab3d6dd1aa0483",
+      "description": "A Mels / Heiligkreuz è previsto un appuntamento serale dedicato alla musica. La serata ha una tematica invernale.",
+      "descriptionByLocale": {
+        "it": "A Mels / Heiligkreuz è previsto un appuntamento serale dedicato alla musica. La serata ha una tematica invernale.",
+        "en": "A musical evening is scheduled in Mels / Heiligkreuz. The event has a winter theme.",
+        "de": "In Mels / Heiligkreuz ist ein musikalischer Abend vorgesehen. Die Veranstaltung steht unter einem winterlichen Thema.",
+        "fr": "Une soirée musicale est prévue à Mels / Heiligkreuz. L’événement est placé sous le thème de l’hiver."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-14T22:17:32.924Z"
     },
     "myswitzerland:d2a8578f1ef84f7cae0bac0040cc40af::8fb8630dea3a0c3a93bd2e8520ad709fa85e71e5d7c57d5e5caf61e92a7d6576": {
       "id": "myswitzerland:d2a8578f1ef84f7cae0bac0040cc40af",
@@ -232270,15 +232438,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A3ZtFA8::127e8d4c45d2946690b25e11f1ba47ecee809fd1bc33b327f0a87d2f40a6e0d3": {
-      "id": "guidle:A3ZtFA8",
-      "sourceDescriptionHash": "127e8d4c45d2946690b25e11f1ba47ecee809fd1bc33b327f0a87d2f40a6e0d3",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:24:15.736Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A46qq8L::2f3fadf4680dedfd9172b14384474de67ffe7892496fb308209cd393c4b5a68d": {
       "id": "guidle:A46qq8L",
       "sourceDescriptionHash": "2f3fadf4680dedfd9172b14384474de67ffe7892496fb308209cd393c4b5a68d",
@@ -232301,8 +232460,8 @@
       "id": "guidle:A4C1mDL",
       "sourceDescriptionHash": "20faa0c1703b818acd8db76bcd375612c8772b73f12994673c6f14f38f4aaa5a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:24:42.439Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:19:01.877Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232606,9 +232765,9 @@
     "guidle:A8y61UD::0a253f2ffb8e076cdff0328962f176447d1dd5f362243603de2ce21eb80b6513": {
       "id": "guidle:A8y61UD",
       "sourceDescriptionHash": "0a253f2ffb8e076cdff0328962f176447d1dd5f362243603de2ce21eb80b6513",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:28:59.201Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:19:57.605Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232675,15 +232834,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AaFEeyX::e07568ce67833399f830ef6e47c22153e67f70af0b05463c9225a6a27e0c060b": {
-      "id": "guidle:AaFEeyX",
-      "sourceDescriptionHash": "e07568ce67833399f830ef6e47c22153e67f70af0b05463c9225a6a27e0c060b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:36:17.362Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AAfFuC8::6a8c8e376eeb5c5440844544eca140203d265ef356e59ddfc17a2cbf9e1876bc": {
       "id": "guidle:AAfFuC8",
       "sourceDescriptionHash": "6a8c8e376eeb5c5440844544eca140203d265ef356e59ddfc17a2cbf9e1876bc",
@@ -232744,15 +232894,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T08:18:27.722Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AbFaK4s::71bef1aea9725121ef2fd47aaeb02a41c4e62276ad2ce5144dfc9e88c203c2ab": {
-      "id": "guidle:AbFaK4s",
-      "sourceDescriptionHash": "71bef1aea9725121ef2fd47aaeb02a41c4e62276ad2ce5144dfc9e88c203c2ab",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:25:45.973Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232885,9 +233026,9 @@
     "guidle:AcnuM2S::070404d3a17bbad52bb7cf1d35153c998ce579964a9c81b78f3c4611187cf198": {
       "id": "guidle:AcnuM2S",
       "sourceDescriptionHash": "070404d3a17bbad52bb7cf1d35153c998ce579964a9c81b78f3c4611187cf198",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:38:54.964Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:24:04.289Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -232933,6 +233074,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T13:46:15.823Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:ADA2mKp::71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e": {
+      "id": "guidle:ADA2mKp",
+      "sourceDescriptionHash": "71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-14T22:18:47.518Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233030,8 +233180,8 @@
       "id": "guidle:AdW3h6T",
       "sourceDescriptionHash": "098e6a3a1cb57d5818eeb38ac99a9d833136b687ce81edc08ce34b4918132335",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:38:51.307Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:26:11.566Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233050,15 +233200,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-01T01:23:12.189Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AE55gRq::54628cd1cd3cd070424edeffc82566b9067b512968c135b156261455f5ddd119": {
-      "id": "guidle:AE55gRq",
-      "sourceDescriptionHash": "54628cd1cd3cd070424edeffc82566b9067b512968c135b156261455f5ddd119",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:31:30.629Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233102,8 +233243,8 @@
       "id": "guidle:AeFrmNW",
       "sourceDescriptionHash": "294fd69797dc5ca0a636877437950a3e3c27cfb590627dde8b035bc1e45f5ae6",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:43:50.327Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:34:21.194Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233149,15 +233290,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T21:22:59.819Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AELg7N5::77dba57a0ac1ea7637275b9a8c517ffb47121ae1b6049a74f5712c0aac1f96df": {
-      "id": "guidle:AELg7N5",
-      "sourceDescriptionHash": "77dba57a0ac1ea7637275b9a8c517ffb47121ae1b6049a74f5712c0aac1f96df",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:32:51.608Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233413,15 +233545,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AhJ535p::f33413b5b917dd235402f6bbc4406da98086422e3f9a7657a0ee4a056498619c": {
-      "id": "guidle:AhJ535p",
-      "sourceDescriptionHash": "f33413b5b917dd235402f6bbc4406da98086422e3f9a7657a0ee4a056498619c",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:35:30.553Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AHKswwj::c3ecfc33c6b8f91f577d6ad59d3e0c81da09d3be050e3752fc42b101b6141ea6": {
       "id": "guidle:AHKswwj",
       "sourceDescriptionHash": "c3ecfc33c6b8f91f577d6ad59d3e0c81da09d3be050e3752fc42b101b6141ea6",
@@ -233509,6 +233632,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-19T20:26:18.107Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AiULAhp::768695d63e0b040081a357467e68ed41264b86d745da39c817c034a80d88d8bc": {
+      "id": "guidle:AiULAhp",
+      "sourceDescriptionHash": "768695d63e0b040081a357467e68ed41264b86d745da39c817c034a80d88d8bc",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-14T22:19:49.356Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233836,30 +233968,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:ALncYch::c76b8a5ca99b6d4bb7102bb1dbc865749feefe1b8eed5d7c300f49cc7382acf6": {
-      "id": "guidle:ALncYch",
-      "sourceDescriptionHash": "c76b8a5ca99b6d4bb7102bb1dbc865749feefe1b8eed5d7c300f49cc7382acf6",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:27:46.083Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ALPKH3L::6ef82a6f9435ec396781593f954b96efb1016b145686b46caa52f0831ad01c6f": {
       "id": "guidle:ALPKH3L",
       "sourceDescriptionHash": "6ef82a6f9435ec396781593f954b96efb1016b145686b46caa52f0831ad01c6f",
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-13T16:35:32.822Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ALpNtU2::d6eca7d4a50bd2c99a280bf956335e6a2169e5fd61a355f747c0f4bc01fb89b8": {
-      "id": "guidle:ALpNtU2",
-      "sourceDescriptionHash": "d6eca7d4a50bd2c99a280bf956335e6a2169e5fd61a355f747c0f4bc01fb89b8",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:54:33.269Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234011,8 +234125,8 @@
       "id": "guidle:AmwEYx1",
       "sourceDescriptionHash": "77bc53aa1d77982ea476ad0d232bc04e770661905025c8b808c89fab5d353ed5",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:46:30.600Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:23:36.161Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234272,8 +234386,8 @@
       "id": "guidle:APQ9Zhq",
       "sourceDescriptionHash": "4f4641ff5b0e1c483d25b9174478cb9c8a64235197c947325b7c9b2f7e84cb54",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:34:25.895Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:27:20.993Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234299,8 +234413,8 @@
       "id": "guidle:APy38wc",
       "sourceDescriptionHash": "ca77ba97e748c6c6c593894404ef8bcecb5d7f40efbdf141dac24821e81d9941",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:26:25.368Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:25:34.010Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234308,8 +234422,8 @@
       "id": "guidle:AQ7rXa5",
       "sourceDescriptionHash": "0dea7b917297c9db055411d55caffd4b694fb7a362208b9520b60407dcd4b891",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:42:50.528Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:24:50.901Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -234803,8 +234917,8 @@
       "id": "guidle:Au5Gw9M",
       "sourceDescriptionHash": "9de4cd9000d794b260c584970a4b36ca6575737aab43cc7ddab3a51b56602eac",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:34:06.494Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:21:42.315Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235100,8 +235214,8 @@
       "id": "guidle:AWhEYEM",
       "sourceDescriptionHash": "a57484f49ab2e195781813428a535abaf94ba193fd9316e35fe28d02f19c6230",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:29:29.769Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:25:23.536Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235348,15 +235462,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AxqSLVw::3e8ffb4574db6cb475f17f1ec1b77ed66da8c48196e323f804c73e5187c70a23": {
-      "id": "guidle:AxqSLVw",
-      "sourceDescriptionHash": "3e8ffb4574db6cb475f17f1ec1b77ed66da8c48196e323f804c73e5187c70a23",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:44:54.691Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AxrRj16::8b555382eaa877540537708ab5786d25166fd2b9b0918c12c9461aa675fbf51a": {
       "id": "guidle:AxrRj16",
       "sourceDescriptionHash": "8b555382eaa877540537708ab5786d25166fd2b9b0918c12c9461aa675fbf51a",
@@ -235379,8 +235484,8 @@
       "id": "guidle:AXsx6i2",
       "sourceDescriptionHash": "cb7eb7ffe7131aed9cca55fd8f6f18e7a39c7171eac584efb8d294f7357d744a",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:46:27.830Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:31:00.762Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238924,9 +239029,9 @@
     "myswitzerland:cfe489ed267c41958ac66c860aab91f1::2fb9c6c16bcf7879748c794a1e4b5acf34085f64c9de1576ff4806c67ec8a1e5": {
       "id": "myswitzerland:cfe489ed267c41958ac66c860aab91f1",
       "sourceDescriptionHash": "2fb9c6c16bcf7879748c794a1e4b5acf34085f64c9de1576ff4806c67ec8a1e5",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:30:23.004Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:26:30.845Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238952,8 +239057,8 @@
       "id": "myswitzerland:d0311b30eb1b43dcaa97ca365c948051",
       "sourceDescriptionHash": "eee1b1e57627d2983a857ff09a857d3bf49395c79ecff34e82de802df8ed9db3",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:30:57.519Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:18:26.060Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238979,8 +239084,8 @@
       "id": "myswitzerland:d1a3eeead10642c386eb12919d80a308",
       "sourceDescriptionHash": "4433b40053d778a1a880e0d6f8b51ff00e3958773e8025575d675c07a4116348",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:37:25.709Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:28:23.225Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238988,8 +239093,8 @@
       "id": "myswitzerland:d1c8ce7bad8a4d769a40e0ef163a4ca2",
       "sourceDescriptionHash": "631550cac9064a8c8260535344f31faee05ed2014b7b552918d1287f3386a624",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:26:40.438Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:20:08.976Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -240851,8 +240956,8 @@
       "id": "tio-agenda:65391",
       "sourceDescriptionHash": "95f5aa703d167b44af77aaa257d4fd92de5b27973aadd93f2311dbde70f43914",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-14T04:29:24.348Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-14T22:22:36.304Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
