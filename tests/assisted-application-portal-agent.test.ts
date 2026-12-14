@@ -1176,6 +1176,36 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     expect(refusal({ action: 'fill' }, { ...button, button: false, tag: 'div' })).toBe('not_editable');
   });
 
+  it('allows the Adecco Swiss German posting CTA while keeping search fields and final sends guarded', () => {
+    const snapshot = {
+      url: 'https://www.adecco.com/de-ch/jobsuche/beruf/rolle/',
+      fields: [
+        { label: 'Jobs suchen', kind: 'text', inputType: 'text' },
+        { label: 'Standort', kind: 'combobox', inputType: 'text' },
+      ],
+      buttons: [
+        'language SWITZERLAND (DEUTSCH) expand_more', 'JOBS FINDEN expand_more', 'BERUFSGRUPPE',
+        'KARRIERE-SERVICES', 'search', 'more_horiz', 'JOBSUCHE', 'AUF DEN JOB BEWERBEN',
+        'JOB SPEICHERN', 'COOKIE-EINSTELLUNGEN',
+      ].map(text => ({ text, chrome: text !== 'AUF DEN JOB BEWERBEN' })),
+    };
+    const apply = snapshot.buttons.find(control => control.text === 'AUF DEN JOB BEWERBEN')!;
+    const applyButton = {
+      button: true, submits: false, leaves: false, inList: false, editable: false, tag: 'button', inputType: '',
+      ...apply, name: apply.text, inForm: false,
+    };
+
+    expect(snapshot.fields.map(field => [field.label, field.kind])).toEqual([
+      ['Jobs suchen', 'text'], ['Standort', 'combobox'],
+    ]);
+    expect(refusal({ action: 'click' }, applyButton, { allowApplicationEntry: true })).toBe('');
+    expect(refusal({ action: 'click' }, applyButton)).toBe('final_submit_reserved');
+    expect(refusal({ action: 'click' }, { ...applyButton, inForm: true, submits: true }, { allowApplicationEntry: true }))
+      .toBe('final_submit_reserved');
+    expect(refusal({ action: 'click' }, { ...applyButton, name: 'Bewerbung abschließen' }, { allowApplicationEntry: true }))
+      .toBe('final_submit_reserved');
+  });
+
   it('reads dates in the usual formats and matches them to the candidate data', () => {
     expect([...isoDates('nato il 12.5.1990, o 1990-05-12, o 12/05/1990')]).toEqual(['1990-05-12']);
     const known = knownValuesOf({ answers: { dob: '12.05.1990' }, profile: {}, portalQuestionsAnswered: [] });
