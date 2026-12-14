@@ -86,15 +86,11 @@ function git(args, { quiet = false, cwd = ROOT } = {}) {
 }
 
 function readJobsFromSlice(blob) {
-  let parsed;
   try {
-    parsed = JSON.parse(blob);
+    return readJobsFromParsedSlice(JSON.parse(blob));
   } catch {
     return [];
   }
-  if (Array.isArray(parsed)) return parsed;
-  if (parsed && typeof parsed === 'object' && Array.isArray(parsed.jobs)) return parsed.jobs;
-  return [];
 }
 
 function parseSlice(blob) {
@@ -103,6 +99,33 @@ function parseSlice(blob) {
   } catch {
     return null;
   }
+}
+
+function readJobsFromParsedSlice(parsed) {
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && typeof parsed === 'object' && Array.isArray(parsed.jobs)) return parsed.jobs;
+  return [];
+}
+
+function listBlobOids(sha, relPaths, cwd) {
+  const raw = git([
+    'ls-tree', '-rz', '--full-tree', sha, '--',
+    ...relPaths.map((relPath) => `:(literal)${relPath}`),
+  ], { quiet: true, cwd });
+  const oids = new Map();
+  for (const entry of raw.split('\0')) {
+    if (!entry) continue;
+    const separator = entry.indexOf('\t');
+    if (separator < 0) continue;
+    const [, type, oid] = entry.slice(0, separator).split(' ');
+    if (type === 'blob' && oid) oids.set(entry.slice(separator + 1), oid);
+  }
+  return oids;
+}
+
+function readHistoricalJobs(oid, cwd) {
+  const blob = git(['cat-file', 'blob', oid], { quiet: true, cwd });
+  return readJobsFromSlice(blob);
 }
 
 function buildExpiredEntry(job) {
@@ -297,6 +320,7 @@ export function processSlice(sliceFile, {
   rootDir = ROOT,
   byCrawlerDir = path.join(rootDir, 'data', 'jobs', 'by-crawler'),
   expiredDir = path.join(rootDir, 'data', 'jobs', 'expired', 'by-crawler'),
+  deduplicateHistoricalBlobs = true,
 } = {}) {
   const crawlerKey = path.basename(sliceFile, '.json');
   const currentRel = `data/jobs/by-crawler/${sliceFile}`;
@@ -313,7 +337,7 @@ export function processSlice(sliceFile, {
 
   const currentBlob = fs.readFileSync(currentPath, 'utf-8');
   const currentPayload = parseSlice(currentBlob);
-  const currentJobs = readJobsFromSlice(currentBlob);
+  const currentJobs = readJobsFromParsedSlice(currentPayload);
   const currentIds = new Set(currentJobs.map((j) => j.id).filter(Boolean));
   const currentSlugs = new Set(currentJobs.map((j) => j.slug).filter(Boolean));
 
@@ -353,42 +377,43 @@ export function processSlice(sliceFile, {
   const historicalIndex = createFirstSeenMetadataIndex();
   const listingIdentities = createListingIdentityCollector();
   listingIdentities.addVersion(currentJobs);
-  let previousActiveBlob = null;
+  const historicalPaths = [currentRel, ...expiredRels];
+  const processedActiveOids = new Set();
+  const processedExpiredOids = new Map(expiredRels.map((relPath) => [relPath, new Set()]));
+  let previousActiveOid = null;
   for (const sha of sliceCommits) {
-    let blob = null;
-    try {
-      blob = git(['show', `${sha}:${currentRel}`], { quiet: true, cwd: rootDir });
-    } catch {
-      // File didn't exist at that commit (rename predecessor) — skip
-    }
-    if (blob != null) {
-      const jobs = readJobsFromSlice(blob);
-      // Most commits touch only the archive: do not re-scan an unchanged slice.
-      if (blob !== previousActiveBlob) listingIdentities.addVersion(jobs);
-      previousActiveBlob = blob;
-      for (const job of jobs) {
-        historicalIndex.add(job);
-        if (!job?.id || !job?.slug) continue;
-        if (currentIds.has(job.id)) continue;
-        if (currentSlugs.has(job.slug)) continue; // same slug, different id — treat as kept
-        if (lostById.has(job.id) || heldLostIds.has(job.id)) continue;
-        if (isHeldFromPublication(job)) {
-          heldLostIds.add(job.id);
-          continue;
+    const oids = listBlobOids(sha, historicalPaths, rootDir);
+    const activeOid = oids.get(currentRel);
+    if (activeOid != null) {
+      const repeatedActiveBlob = deduplicateHistoricalBlobs && processedActiveOids.has(activeOid);
+      if (!repeatedActiveBlob) {
+        const jobs = readHistoricalJobs(activeOid, rootDir);
+        processedActiveOids.add(activeOid);
+        // Most commits touch only the archive: do not re-scan an unchanged slice.
+        if (activeOid !== previousActiveOid) listingIdentities.addVersion(jobs);
+        for (const job of jobs) {
+          historicalIndex.add(job);
+          if (!job?.id || !job?.slug) continue;
+          if (currentIds.has(job.id)) continue;
+          if (currentSlugs.has(job.slug)) continue; // same slug, different id — treat as kept
+          if (lostById.has(job.id) || heldLostIds.has(job.id)) continue;
+          if (isHeldFromPublication(job)) {
+            heldLostIds.add(job.id);
+            continue;
+          }
+          lostById.set(job.id, job);
         }
-        lostById.set(job.id, job);
       }
+      previousActiveOid = activeOid;
     }
 
     for (const expiredRel of expiredRels) {
-      let expiredBlob = null;
-      try {
-        expiredBlob = git(['show', `${sha}:${expiredRel}`], { quiet: true, cwd: rootDir });
-      } catch {
-        // The per-crawler archive (or this shard) did not exist at that commit.
-      }
-      if (expiredBlob == null) continue;
-      for (const entry of readJobsFromSlice(expiredBlob)) {
+      const expiredOid = oids.get(expiredRel);
+      if (expiredOid == null) continue;
+      const seenExpiredOids = processedExpiredOids.get(expiredRel);
+      if (deduplicateHistoricalBlobs && seenExpiredOids.has(expiredOid)) continue;
+      seenExpiredOids.add(expiredOid);
+      for (const entry of readHistoricalJobs(expiredOid, rootDir)) {
         if (!entry?.slug) continue;
         const previous = historicalExpiredBySlug.get(entry.slug);
         if (!previous || compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {

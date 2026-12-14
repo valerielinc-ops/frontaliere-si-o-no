@@ -115,6 +115,81 @@ afterEach(() => {
 });
 
 describe('history backfill: served expired routes', () => {
+  it('walks history by blob OID: identical output with and without dedup, one parse per distinct blob', () => {
+    const keep = activeJob('acme-oid-keep', 'synthetic-oid-keep', 700);
+    const lost = activeJob('acme-oid-lost', 'synthetic-oid-lost', 701);
+    const firstActive = [keep, lost];
+    const secondActive = [keep];
+    const archivedA = record('synthetic-oid-archived-a', 710);
+    const archivedB = record('synthetic-oid-archived-b', 711);
+    const firstExpired = [archivedA];
+    const secondExpired = [archivedA, archivedB];
+    const firstActiveBlob = `${JSON.stringify(firstActive, null, 2)}\n`;
+    const secondActiveBlob = `${JSON.stringify(secondActive, null, 2)}\n`;
+    const firstExpiredBlob = `${JSON.stringify(firstExpired, null, 2)}\n`;
+    const secondExpiredBlob = `${JSON.stringify(secondExpired, null, 2)}\n`;
+
+    // Commits that change only the other file repeat the same blob OID. The
+    // lost posting is absent from today's active slice, while the current
+    // expired archive already contains every historical expired row.
+    commit({ active: firstActive, expired: firstExpired });
+    commit({ active: firstActive, expired: secondExpired });
+    commit({ active: secondActive, expired: secondExpired });
+
+    const currentActive = [{ ...keep, crawledAt: daysAgo(1) }];
+    const currentActiveBlob = `${JSON.stringify(currentActive, null, 2)}\n`;
+    const currentExpiredBlob = `${JSON.stringify(secondExpired)}\n`;
+    writeFileSync(activePath(), currentActiveBlob);
+    writeFileSync(expiredPath(), currentExpiredBlob);
+
+    const historyBlobs = new Set([
+      firstActiveBlob,
+      secondActiveBlob,
+      firstExpiredBlob,
+      secondExpiredBlob,
+    ]);
+    const parseSpy = vi.spyOn(JSON, 'parse');
+    const parseCounts = () => {
+      const counts = new Map<string, number>();
+      for (const [source] of parseSpy.mock.calls) {
+        if (typeof source !== 'string' || !historyBlobs.has(source)) continue;
+        counts.set(source, (counts.get(source) || 0) + 1);
+      }
+      return counts;
+    };
+
+    const dedupResult = processSlice(FILE, { rootDir: root, deduplicateHistoricalBlobs: true });
+    const dedupCounts = parseCounts();
+    const dedupArchive = readArchive();
+    const dedupActive = readFileSync(activePath(), 'utf8');
+
+    parseSpy.mockClear();
+    rmSync(path.dirname(expiredPath()), { recursive: true, force: true });
+    mkdirSync(path.dirname(expiredPath()), { recursive: true });
+    writeFileSync(activePath(), currentActiveBlob);
+    writeFileSync(expiredPath(), currentExpiredBlob);
+
+    const plainResult = processSlice(FILE, { rootDir: root, deduplicateHistoricalBlobs: false });
+    const plainCounts = parseCounts();
+    const plainArchive = readArchive();
+    const plainActive = readFileSync(activePath(), 'utf8');
+
+    expect(dedupResult).toEqual(plainResult);
+    expect(dedupArchive).toEqual(plainArchive);
+    expect(dedupActive).toBe(plainActive);
+    expect(dedupResult?.lost).toBe(1);
+    expect(dedupResult?.added).toBeGreaterThan(0);
+    expect(dedupResult?.recovered).toBe(0);
+    expect(dedupArchive.map((row) => row.slug)).toEqual(expect.arrayContaining([
+      'synthetic-oid-archived-a',
+      'synthetic-oid-archived-b',
+      'synthetic-oid-lost',
+    ]));
+    for (const blob of historyBlobs) expect(dedupCounts.get(blob)).toBe(1);
+    expect(plainCounts.get(firstActiveBlob)).toBeGreaterThan(1);
+    expect(plainCounts.get(secondExpiredBlob)).toBeGreaterThan(1);
+  });
+
   it('keeps every route when a newer lost job reuses the slug under another source identity', () => {
     const archived = record('magazziniere-chiasso', 1, {
       slugByLocale: { it: 'magazziniere-chiasso', de: 'lagerist-chiasso' },
