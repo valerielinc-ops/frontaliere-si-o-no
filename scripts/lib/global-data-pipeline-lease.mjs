@@ -21,6 +21,60 @@ import fs from 'node:fs';
 import { createSign } from 'node:crypto';
 import { isTransientFetchError } from './transient-fetch.mjs';
 
+// ---------------------------------------------------------------------------
+// Credenziali ambientali dei Cloud Run Jobs (crawler-wave): nessuna chiave JSON,
+// token dal metadata server. Regola: ramo ammesso SOLO se CLOUD_RUN_JOB e'
+// impostata e ne' GOOGLE_APPLICATION_CREDENTIALS ne' FIREBASE_SERVICE_ACCOUNT_JSON
+// sono presenti (una variabile storica esplicita vince sempre). Vive in questo
+// modulo, gia' nella chiusura hash-bound dei workflow di gruppo, per non
+// allargarla; firestore-admin e assemble-jobs-dataset lo importano da qui.
+// ---------------------------------------------------------------------------
+export const METADATA_TOKEN_URL =
+  'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
+export const DEFAULT_CLOUD_PROJECT_ID = 'frontaliere-ticino';
+
+export function isCloudRunJob(env = process.env) {
+  return typeof env.CLOUD_RUN_JOB === 'string' && env.CLOUD_RUN_JOB.length > 0;
+}
+
+/** True when this process must authenticate through the metadata server. */
+export function usesAmbientCloudCredentials(env = process.env) {
+  if (!isCloudRunJob(env)) return false;
+  if (typeof env.GOOGLE_APPLICATION_CREDENTIALS === 'string' && env.GOOGLE_APPLICATION_CREDENTIALS.length > 0) return false;
+  if (typeof env.FIREBASE_SERVICE_ACCOUNT_JSON === 'string' && env.FIREBASE_SERVICE_ACCOUNT_JSON.length > 0) return false;
+  return true;
+}
+
+export function ambientCloudProjectId(env = process.env) {
+  return env.GOOGLE_CLOUD_PROJECT || env.GCLOUD_PROJECT || DEFAULT_CLOUD_PROJECT_ID;
+}
+
+/**
+ * Access token of the job's service account. `fetchImpl` is injectable for
+ * tests; the metadata server only answers inside Google Cloud.
+ */
+export async function fetchMetadataAccessToken({
+  fetchImpl = fetch,
+  timeoutMs = 5_000,
+  url = METADATA_TOKEN_URL,
+} = {}) {
+  const response = await fetchImpl(url, {
+    headers: { 'Metadata-Flavor': 'Google' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) {
+    const error = new Error(`metadata server token request failed (HTTP ${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
+  const body = await response.json();
+  if (typeof body?.access_token !== 'string' || body.access_token.length === 0) {
+    throw new Error('metadata server token response has no access_token');
+  }
+  return body.access_token;
+}
+
+
 export const GLOBAL_DATA_PIPELINE_LEASE_DOC = 'ci_leases/jobs-data-pipeline';
 export const GLOBAL_DATA_PIPELINE_LEASE_TTL_MS = 60 * 60 * 1000;
 // Group jobs finish in a deliberately narrow wall-clock band. Give their
@@ -256,6 +310,12 @@ function credentialsFromEnvironment() {
       throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON: ' + (error?.message || String(error)));
     }
   }
+  // Cloud Run Job (crawler-wave): niente chiave JSON, il token arriva dal
+  // metadata server del service account del job. Solo se nessuna delle due
+  // variabili storiche e' impostata (vedi usesAmbientCloudCredentials).
+  if (usesAmbientCloudCredentials(process.env)) {
+    return { ambient: true, project_id: ambientCloudProjectId(process.env) };
+  }
   throw new Error('GOOGLE_APPLICATION_CREDENTIALS is not set');
 }
 
@@ -446,7 +506,9 @@ async function createFirestoreContext(credentials, requestTimeoutMs = REQUEST_TI
   if (!projectId) throw new Error('service account project_id is missing');
   const baseUrl = 'https://firestore.googleapis.com/v1/projects/'
     + encodeURIComponent(projectId) + '/databases/(default)/documents';
-  const token = await exchangeAssertionForToken(createJwtAssertion(credentials), requestTimeoutMs);
+  const token = credentials.ambient === true
+    ? await fetchMetadataAccessToken({ timeoutMs: Math.max(1, Math.min(REQUEST_TIMEOUT_MS, Math.floor(requestTimeoutMs))) })
+    : await exchangeAssertionForToken(createJwtAssertion(credentials), requestTimeoutMs);
   return { projectId, baseUrl, token };
 }
 

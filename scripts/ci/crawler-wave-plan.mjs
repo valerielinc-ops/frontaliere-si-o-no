@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+/**
+ * Pianificazione delle ondate crawler a fasce (Cloud Run Jobs).
+ *
+ * Fasce per rango di annunci osservati (`_lastObservedJobs` in
+ * data/crawler-health.json): i primi 100 ogni giorno, 101-300 ogni 2 giorni, il
+ * resto ogni 4. Il membro e' "dovuto" quando la sua ultima freschezza
+ * osservata (`_lastObservedFreshnessAt`) ha almeno `intervallo - 4 h`.
+ *
+ * La decisione e' calcolata a runtime e non scrive stato. `crawler-wave-tiers.json`
+ * e' un file DERIVATO (`--regen-tiers`): fotografa le fasce; i membri nuovi, non
+ * ancora nel file, ricevono la fascia calcolata al momento.
+ *
+ * Regole che tengono in piedi il resto del sistema:
+ * - un gruppo ha sempre almeno un membro dovuto, altrimenti non scrive la sua
+ *   riga di ledger e il delivery gate lo legge come `not_persisted`;
+ * - il gruppo di quarantena (aggregazione non filtrabile) esegue sempre tutti;
+ * - un membro `rate-limited-cooldown` con `nextAttemptAfter` nel futuro non e'
+ *   dovuto (il cooldown Workday lo rispetta anche il crawler, qui si risparmia
+ *   il lancio).
+ *
+ * Uso:
+ *   node scripts/ci/crawler-wave-plan.mjs --group 07 [--now ISO] [--json]
+ *   node scripts/ci/crawler-wave-plan.mjs --regen-tiers [--write]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  GROUP_IDS,
+  loadGroupPlan,
+  normalizeGroup,
+  supportsDueFilter,
+} from './crawler-group-launcher.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+export const TIERS_PATH = path.join(__dirname, 'crawler-wave-tiers.json');
+export const HEALTH_PATH = path.join(REPO_ROOT, 'data', 'crawler-health.json');
+
+export const TIER_DEFINITIONS = Object.freeze([
+  { tier: 1, upTo: 100, intervalHours: 24 },
+  { tier: 2, upTo: 300, intervalHours: 48 },
+  { tier: 4, upTo: Infinity, intervalHours: 96 },
+]);
+export const DUE_SLACK_HOURS = 4;
+const HOUR_MS = 3_600_000;
+
+export function intervalHoursForTier(tier) {
+  const found = TIER_DEFINITIONS.find((definition) => definition.tier === tier);
+  if (!found) throw new Error(`unknown crawler wave tier ${JSON.stringify(tier)}`);
+  return found.intervalHours;
+}
+
+/** Key of a member in crawler-health.json: basename of its primary slice. */
+export function healthKeyOf(member) {
+  return member.slice ? path.basename(member.slice, '.json') : member.crawlerId;
+}
+
+/** Rank members by observed jobs (desc), ties by key, and assign the tier. */
+export function computeTiers(health, keys) {
+  const crawlers = health?.crawlers ?? {};
+  const ranked = [...new Set(keys)].sort((a, b) => {
+    const diff = (Number(crawlers[b]?._lastObservedJobs) || 0) - (Number(crawlers[a]?._lastObservedJobs) || 0);
+    return diff !== 0 ? diff : (a < b ? -1 : a > b ? 1 : 0);
+  });
+  const tiers = {};
+  ranked.forEach((key, index) => {
+    tiers[key] = TIER_DEFINITIONS.find((definition) => index < definition.upTo).tier;
+  });
+  return tiers;
+}
+
+export function allRosterMembers({ repoRoot = REPO_ROOT } = {}) {
+  return GROUP_IDS.flatMap((group) => loadGroupPlan(group, { repoRoot }).members.map((member) => ({ ...member, group })));
+}
+
+export function regenerateTiers({ health, previous = null, now = new Date(), repoRoot = REPO_ROOT } = {}) {
+  const keys = allRosterMembers({ repoRoot }).map(healthKeyOf);
+  return {
+    generatedAt: now.toISOString(),
+    rule: 'rank by _lastObservedJobs: top 100 -> 1 day, 101-300 -> 2 days, rest -> 4 days',
+    tiers: packTiers(computeTiers(health, keys)),
+    overrides: previous?.overrides ?? {},
+  };
+}
+
+function freshnessOf(entry) {
+  const time = Date.parse(entry?._lastObservedFreshnessAt ?? '');
+  return Number.isNaN(time) ? null : time;
+}
+
+function cooldownUntil(entry) {
+  if (entry?.status !== 'rate-limited-cooldown') return null;
+  const time = Date.parse(entry?._lastObservedRateLimit?.nextAttemptAfter ?? '');
+  return Number.isNaN(time) ? null : time;
+}
+
+/**
+ * Il file delle fasce tiene una stringa per fascia (`{"1": "a,b", "2": "c"}`)
+ * e non una riga per chiave: 721 chiavi come stringhe JSON separate farebbero
+ * scattare lo sweep dei file gemelli su centinaia di file senza alcun legame
+ * con la logica. `expandTiers` accetta anche la forma per chiave.
+ */
+export function packTiers(byKey) {
+  const groups = {};
+  for (const [key, tier] of Object.entries(byKey)) (groups[tier] ??= []).push(key);
+  return Object.fromEntries(Object.entries(groups).map(([tier, keys]) => [tier, keys.sort().join(',')]));
+}
+
+const expandedCache = new WeakMap();
+export function expandTiers(tiersDoc) {
+  const packed = tiersDoc?.tiers;
+  if (!packed) return {};
+  if (expandedCache.has(packed)) return expandedCache.get(packed);
+  const out = {};
+  for (const [tier, value] of Object.entries(packed)) {
+    if (typeof value === 'string') {
+      for (const key of value.split(',').filter(Boolean)) out[key] = Number(tier);
+    } else out[tier] = value;
+  }
+  expandedCache.set(packed, out);
+  return out;
+}
+
+const VALID_TIERS = new Set(TIER_DEFINITIONS.map((definition) => definition.tier));
+
+/**
+ * Errori del file delle fasce, tutti insieme e prima di pianificare: una fascia fuori da 1/2/4
+ * (nella forma per stringhe o in un override) darebbe un errore a meta' del piano, quando
+ * `intervalHoursForTier` incontra il membro, dopo avere gia' valutato gli altri.
+ */
+export function validateTiersDoc(tiersDoc) {
+  const errors = [];
+  if (!tiersDoc) return errors;
+  const allowed = [...VALID_TIERS].join('/');
+  for (const [tier, value] of Object.entries(tiersDoc.tiers ?? {})) {
+    // forma impacchettata: la chiave e' la fascia; forma per chiave: il valore e' la fascia
+    const isPacked = typeof value === 'string';
+    const effective = isPacked ? Number(tier) : value;
+    if (!VALID_TIERS.has(effective)) errors.push(`tiers.${tier}: fascia ${JSON.stringify(effective)} non ammessa (${allowed})`);
+  }
+  for (const [key, entry] of Object.entries(tiersDoc.overrides ?? {})) {
+    const tier = entry?.tier;
+    if (!VALID_TIERS.has(tier)) errors.push(`overrides.${key}.tier: ${JSON.stringify(tier)} non ammesso (${allowed})`);
+  }
+  return errors;
+}
+
+export function assertValidTiersDoc(tiersDoc) {
+  const errors = validateTiersDoc(tiersDoc);
+  if (errors.length > 0) throw new Error(`crawler-wave-tiers.json non valido, nessun piano calcolato: ${errors.join('; ')}`);
+}
+
+export function tierOf(key, tiersDoc, computedTiers) {
+  const override = tiersDoc?.overrides?.[key]?.tier;
+  if (override !== undefined) {
+    if (!VALID_TIERS.has(override)) throw new Error(`override della fascia di ${key}: ${JSON.stringify(override)} non ammesso (${[...VALID_TIERS].join('/')})`);
+    return override;
+  }
+  return expandTiers(tiersDoc)[key] ?? computedTiers[key] ?? 4;
+}
+
+/**
+ * Due members of one group at `now`.
+ * @returns {{group, due: string[], skipped: object[], forced: string|null, quarantine: boolean}}
+ */
+export function planGroup({ group, health, tiersDoc = null, now = new Date(), plan = null, repoRoot = REPO_ROOT }) {
+  assertValidTiersDoc(tiersDoc);
+  const groupPlan = plan ?? loadGroupPlan(group, { repoRoot });
+  const members = groupPlan.members;
+  const nowMs = now.getTime();
+  if (!supportsDueFilter(groupPlan)) {
+    return { group: groupPlan.group, due: members.map((m) => m.slug), skipped: [], forced: null, quarantine: true };
+  }
+  const computed = computeTiers(health, allRosterMembers({ repoRoot }).map(healthKeyOf));
+  const evaluated = members.map((member) => {
+    const key = healthKeyOf(member);
+    const entry = health?.crawlers?.[key];
+    const tier = tierOf(key, tiersDoc, computed);
+    const interval = intervalHoursForTier(tier) * HOUR_MS;
+    const freshness = freshnessOf(entry);
+    const cooldown = cooldownUntil(entry);
+    const ageMs = freshness === null ? Infinity : nowMs - freshness;
+    const overdue = ageMs - (interval - DUE_SLACK_HOURS * HOUR_MS);
+    const coolingDown = cooldown !== null && cooldown > nowMs;
+    return { slug: member.slug, key, tier, ageHours: Number.isFinite(ageMs) ? Math.round(ageMs / HOUR_MS) : null, overdue, coolingDown, due: overdue >= 0 && !coolingDown };
+  });
+  let due = evaluated.filter((item) => item.due).map((item) => item.slug);
+  let forced = null;
+  if (due.length === 0) {
+    const candidates = evaluated.filter((item) => !item.coolingDown);
+    const pool = candidates.length > 0 ? candidates : evaluated;
+    forced = [...pool].sort((a, b) => b.overdue - a.overdue || (a.slug < b.slug ? -1 : 1))[0].slug;
+    due = [forced];
+  }
+  const dueSet = new Set(due);
+  return {
+    group: groupPlan.group,
+    due: members.filter((m) => dueSet.has(m.slug)).map((m) => m.slug),
+    skipped: evaluated.filter((item) => !dueSet.has(item.slug)).map((item) => ({ slug: item.slug, tier: item.tier, ageHours: item.ageHours, reason: item.coolingDown ? 'cooldown' : 'not-due' })),
+    forced,
+    quarantine: false,
+  };
+}
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function parseArgs(argv) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json' || arg === '--write' || arg === '--regen-tiers') out[arg.slice(2)] = true;
+    else if (arg.startsWith('--')) { out[arg.slice(2)] = argv[i + 1]; i += 1; }
+    else out._.push(arg);
+  }
+  return out;
+}
+
+export function main(argv, { healthPath = HEALTH_PATH, tiersPath = TIERS_PATH, out = (text) => process.stdout.write(text) } = {}) {
+  const args = parseArgs(argv);
+  const now = args.now ? new Date(args.now) : new Date();
+  if (Number.isNaN(now.getTime())) throw new Error('invalid --now');
+  const health = readJson(healthPath);
+  const previous = fs.existsSync(tiersPath) ? readJson(tiersPath) : null;
+  if (args['regen-tiers']) {
+    const doc = regenerateTiers({ health, previous, now });
+    const text = `${JSON.stringify(doc, null, 2)}\n`;
+    if (args.write) fs.writeFileSync(tiersPath, text);
+    else out(text);
+    return 0;
+  }
+  if (!args.group) throw new Error('usage: crawler-wave-plan.mjs --group NN [--now ISO] [--json] | --regen-tiers [--write]');
+  const result = planGroup({ group: normalizeGroup(args.group), health, tiersDoc: previous, now });
+  if (args.json) out(`${JSON.stringify({ ...result, now: now.toISOString() }, null, 1)}\n`);
+  else out(`${result.due.join(',')}\n`);
+  return 0;
+}
+
+if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })()) {
+  try { process.exitCode = main(process.argv.slice(2)); } catch (error) { console.error(error?.message || String(error)); process.exitCode = 2; }
+}
