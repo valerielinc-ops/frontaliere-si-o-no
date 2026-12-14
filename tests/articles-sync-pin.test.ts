@@ -284,6 +284,26 @@ describe('pull-articles-corpus: the corpus follows the published API, not the br
       .toBe('must survive a skipped sync\n');
   });
 
+  it('fails before API access when Git would rewrite the source URL', async () => {
+    const site = makeSiteCheckout();
+    cleanup.push(site);
+    const requestsBefore = requestCount;
+
+    const { code, out } = await runScript(CORPUS_SCRIPT, site, {
+      ARTICLES_API_BASE: apiBase,
+      ARTICLES_CORPUS_REMOTE: 'https://forgejo.example.invalid/owner/corpus.git',
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'url.file:///nonexistent-corpus/.insteadOf',
+      GIT_CONFIG_VALUE_0: 'https://forgejo.example.invalid/',
+    });
+
+    expect(code).not.toBe(0);
+    expect(out).toContain('Git URL rewrite applies to corpus source; refusing access');
+    expect(requestCount).toBe(requestsBefore);
+    expect(fs.readFileSync(path.join(site, 'packages/articles/content/sentinel.txt'), 'utf8'))
+      .toBe('must survive a skipped sync\n');
+  });
+
   it('checks out the commit the manifest names even when the mirror has moved past it', async () => {
     const remote = makeCorpusRemote();
     const site = makeSiteCheckout();
