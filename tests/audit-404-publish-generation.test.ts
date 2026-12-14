@@ -617,6 +617,10 @@ describe('publish generation marker verification for build-skipped article shard
   it('verifies the private marker for all four locales without a GitHub heartbeat or payload push', () => {
     expect(PUBLISH_WORKFLOW).toContain('Verify excluded articolisvizzera IT marker');
     expect(PUBLISH_WORKFLOW).toContain('Verify excluded articolisvizzera marker');
+    // The legacy transport (the default without the opt-in variable) has no
+    // GitHub writer either: it only records the explicit `paused` state.
+    expect(PUBLISH_WORKFLOW).toContain('Record excluded articolisvizzera IT shard state (legacy transport)');
+    expect(PUBLISH_WORKFLOW).toContain('Record excluded articolisvizzera shard state (legacy transport)');
     expect(PUBLISH_WORKFLOW).toContain('node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts');
     expect(PUBLISH_WORKFLOW).not.toContain('heartbeat-section-shard.sh articolisvizzera');
     expect(PUBLISH_WORKFLOW).not.toContain('order="${order}"$\'\\n\'articolisvizzera');
@@ -647,6 +651,7 @@ describe('publish generation marker verification for build-skipped article shard
     expect(gateBlock).toContain('id: require-excluded-articolisvizzera-marker');
     expect(gateBlock).toContain('MARKER_VERIFIED: ${{ steps.verify-excluded-articolisvizzera-marker.outputs.articolisvizzera_marker_verified');
     expect(gateBlock).toContain('[ "$MARKER_VERIFIED" != true ]');
+    expect(gateBlock).toContain('[ "$ARTICLE_SHARD_STATE" != paused ]');
     expect(gateBlock).toContain('exit 1');
     expect(markerStart).toBeLessThan(pushStart);
     expect(pushStart).toBeLessThan(gateStart);
