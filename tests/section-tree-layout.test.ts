@@ -129,6 +129,39 @@ describe('automatic section tree fan-out policy', () => {
     expect(store.puts).toBe(staticFloorWriteCount);
   });
 
+  it('retries a transient registry read and still fails closed once the retries are exhausted', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const registry = { version: 1, sections: {} };
+    const sleeps: number[] = [];
+    const sleep = async (ms: number) => { sleeps.push(ms); };
+    const answers: Array<() => Response> = [
+      () => new Response('internal', { status: 500 }),
+      () => { throw new TypeError('fetch failed'); },
+      () => new Response(JSON.stringify(registry), { status: 200, headers: { etag: '"7"' } }),
+    ];
+    const flaky = vi.fn(async () => answers.shift()!());
+    const recovered = await readSectionTreeLayoutRegistry({ request: flaky, sleep });
+    expect(recovered.etag).toBe('"7"');
+    expect(flaky).toHaveBeenCalledTimes(3);
+    expect(sleeps).toEqual([500, 2000]);
+
+    const alwaysDown = vi.fn(async () => new Response('', { status: 503 }));
+    await expect(readSectionTreeLayoutRegistry({ request: alwaysDown, sleep: async () => {} }))
+      .rejects.toThrow('R2 registry read failed (503)');
+    expect(alwaysDown).toHaveBeenCalledTimes(4);
+
+    const unreachable = vi.fn(async () => { throw new TypeError('fetch failed'); });
+    await expect(readSectionTreeLayoutRegistry({ request: unreachable, sleep: async () => {} }))
+      .rejects.toThrow('R2 registry read failed (fetch failed)');
+    expect(unreachable).toHaveBeenCalledTimes(4);
+
+    const forbidden = vi.fn(async () => new Response('', { status: 403 }));
+    await expect(readSectionTreeLayoutRegistry({ request: forbidden, sleep: async () => {} }))
+      .rejects.toThrow('R2 registry read failed (403)');
+    expect(forbidden).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
   it('combines the newest locale metrics across targeted source-run attempts', async () => {
     const metricsDir = tempDir('section-tree-layout-attempts-');
     const sourceRunId = '4321';
