@@ -3271,29 +3271,34 @@
       },
       "queries": [
         {
-          "query": "apprendistato ticino posti liberi",
-          "clicks": 0,
-          "impressions": 14
-        },
-        {
           "query": "apprendistato ticino 2026",
           "clicks": 0,
-          "impressions": 13
+          "impressions": 16
+        },
+        {
+          "query": "apprendistato ticino posti liberi",
+          "clicks": 0,
+          "impressions": 16
         },
         {
           "query": "apprendistato ticino",
-          "clicks": 0,
-          "impressions": 10
+          "clicks": 1,
+          "impressions": 13
         },
         {
           "query": "offerte lavoro parrucchiere turgovia",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 10
         },
         {
           "query": "apprendistato in ticino per italiani",
           "clicks": 1,
           "impressions": 5
+        },
+        {
+          "query": "apprendistati ticino",
+          "clicks": 1,
+          "impressions": 4
         },
         {
           "query": "apprendistato ticino",
@@ -3306,8 +3311,13 @@
           "impressions": 4
         },
         {
-          "query": "apprendistati ticino",
-          "clicks": 1,
+          "query": "apprendistato in svizzera",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "apprendistato svizzera",
+          "clicks": 0,
           "impressions": 3
         },
         {
@@ -3327,6 +3337,11 @@
         },
         {
           "query": "posti apprendistato ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "posti di apprendistato in ticino",
           "clicks": 0,
           "impressions": 2
         },
@@ -3354,26 +3369,11 @@
           "query": "apprendistati ticino",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "apprendistato",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "apprendistato in ticino per italiani",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "offerte di lavoro canton ticino per frontalieri",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 100,
-      "totalClicks": 2,
-      "topQuery": "apprendistato ticino posti liberi",
+      "totalImpressions": 120,
+      "totalClicks": 3,
+      "topQuery": "apprendistato ticino 2026",
       "title": "Apprendistato",
       "titleByLocale": {
         "it": "",
@@ -9209,6 +9209,64 @@
         "en": "/en/find-jobs-ticino/assistente-di-cura-o-associate-alle-cure-sociosanitarie-eoc-ente-ospedaliero-cantonale-bel",
         "de": "/de/jobs-im-tessin/assistente-di-cura-o-associate-alle-cure-sociosanitarie-eoc-ente-ospedaliero-cantonale-bel",
         "fr": "/fr/trouver-emploi-tessin/assistente-di-cura-o-associate-alle-cure-sociosanitarie-eoc-ente-ospedaliero-cantonale-bel"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich/"
+      },
+      "queries": [
+        {
+          "query": "offerte di lavoro negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offerte di lavoro negli ultimi 3 giorni",
+      "title": "Assistente di cura srk con retribuzione oraria regione thalwil horgen wadenswil senevita",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "en": "assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "de": "assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "fr": "assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "en": "/en/find-jobs-zurich/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "de": "/de/jobs-im-zurich/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich",
+        "fr": "/fr/trouver-emploi-zurich/assistente-di-cura-srk-con-retribuzione-oraria-regione-thalwil-horgen-wadenswil-senevita-zurich"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -15681,6 +15739,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+      "locale": "it",
+      "path": "/cerca-lavoro-san-gallo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-san-gallo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau/"
+      },
+      "queries": [
+        {
+          "query": "job gossau",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "job gossau",
+      "title": "Carpentiere per ristrutturazioni rinnovi fachkraft ch gmbh",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Gossau",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "en": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "de": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "fr": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "en": "/en/find-jobs-st-gallen/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "de": "/de/jobs-im-st-gallen/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau",
+        "fr": "/fr/trouver-emploi-saint-gall/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-gossau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -42723,6 +42839,64 @@
       ]
     },
     {
+      "slug": "installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+      "locale": "it",
+      "path": "/cerca-lavoro-san-gallo/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-san-gallo/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg/"
+      },
+      "queries": [
+        {
+          "query": "offerte di lavoro negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offerte di lavoro negli ultimi 3 giorni",
+      "title": "Installatore installatrice elettrico per impianti fotovoltaici fachkraft ch gmbh sg",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Wil",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "en": "installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "de": "installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "fr": "installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "en": "/en/find-jobs-st-gallen/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "de": "/de/jobs-im-st-gallen/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg",
+        "fr": "/fr/trouver-emploi-saint-gall/installatore-installatrice-elettrico-a-per-impianti-fotovoltaici-fachkraft-ch-gmbh-wil-sg"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen",
       "locale": "it",
       "path": "/cerca-lavoro-obvaldo/installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen",
@@ -61761,6 +61935,64 @@
       ]
     },
     {
+      "slug": "plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+      "locale": "it",
+      "path": "/cerca-lavoro-vallese/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-vallese/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig/"
+      },
+      "queries": [
+        {
+          "query": "opus brig",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "opus brig",
+      "title": "Plaster opus personal ag zweigniederlassung altdorf",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Brig",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "en": "plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "de": "plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "fr": "plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vallese/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "en": "/en/find-jobs-valais/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "de": "/de/jobs-im-wallis/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig",
+        "fr": "/fr/trouver-emploi-valais/plaster-m-f-d-opus-personal-ag-zweigniederlassung-altdorf-brig"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "pleigne",
       "locale": "de",
       "path": "/de/jobs-im-jura/pleigne/",
@@ -64148,6 +64380,74 @@
         "de": "/de/jobs-im-aargau/production-technician-polymechanic-m-f-yellowshark-ag-magenwil",
         "fr": "/fr/trouver-emploi-argovie/production-technician-polymechanic-m-f-yellowshark-ag-magenwil",
         "it": "/cerca-lavoro-argovia/production-technician-polymechanic-m-f-yellowshark-ag-magenwil"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "produits-alimentaires-vendus-coop-genossenschaft-olten",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-soleure/produits-alimentaires-vendus-coop-genossenschaft-olten/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-soleure/produits-alimentaires-vendus-coop-genossenschaft-olten/"
+      },
+      "queries": [
+        {
+          "query": "coop city olten jobs",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "coop city olten offene stellen",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "coop olten",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "coop city olten jobs",
+      "title": "Produits alimentaires vendus coop genossenschaft",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Olten",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "en": "produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "de": "produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "fr": "produits-alimentaires-vendus-coop-genossenschaft-olten"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-soletta/produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "en": "/en/find-jobs-solothurn/produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "de": "/de/jobs-im-solothurn/produits-alimentaires-vendus-coop-genossenschaft-olten",
+        "fr": "/fr/trouver-emploi-soleure/produits-alimentaires-vendus-coop-genossenschaft-olten"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -88958,6 +89258,69 @@
         "en": "/en/find-jobs-ticino/tecnico-a-di-radiologia-100-eoc-bellinzona",
         "de": "/de/jobs-im-tessin/tecnico-a-di-radiologia-100-eoc-bellinzona",
         "fr": "/fr/trouver-emploi-tessin/tecnico-a-di-radiologia-100-eoc-bellinzona"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern/"
+      },
+      "queries": [
+        {
+          "query": "lindenhofspital jobs",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "lindenhofspital jobs",
+      "title": "Tecnico di sala operatoria diplomato sss lindenhofspital lindenhofgruppe",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "en": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "de": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "fr": "tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "en": "/en/find-jobs-bern/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "de": "/de/jobs-im-bern/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern",
+        "fr": "/fr/trouver-emploi-berne/tecnico-a-di-sala-operatoria-diplomato-a-sss-lindenhofspital-lindenhofgruppe-bern"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
