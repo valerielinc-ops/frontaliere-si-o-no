@@ -2410,6 +2410,14 @@ grouped_ownership_view_prepare() {
       ownership_missing=unknown
     fi
     ownership_total="$(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only "$remote_sha" -- data/jobs/by-crawler 2>/dev/null | grep -c . || true)"
+    # One request for every missing slice: `git archive` alone asks the promisor once per blob
+    # (729 slices took 446 s and left the checkout with 729 packs on a Cloud Run job). A failure
+    # here only costs the time of the on-demand path below.
+    if [[ "$ownership_missing" =~ ^[0-9]+$ ]] && [ "$ownership_missing" -gt 0 ]; then
+      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "prefetch of missing remote crawler slices" \
+        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/prefetch-missing-blobs.sh" "$remote_sha" data/jobs/by-crawler origin \
+        || echo "⚠️ grouped-isolated: batch prefetch of ${ownership_missing} slices failed; falling back to on-demand fetch"
+    fi
     if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "git archive remote crawler ownership view" \
       bash -o pipefail -c 'git archive --format=tar "$1" data/jobs/by-crawler | tar -xf - -C "$2"' \
       crawler-ownership-view "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot"; then
@@ -3101,7 +3109,12 @@ commit_isolated_from_worktree() {
       esac
       if [[ "$f" == data/jobs/by-crawler/*.json ]]; then
         if [ "$GROUP_BATCH" = true ]; then
-          [ "${_BATCH_SNAPSHOT_STATE[$f]:-absent}" = present ] && has_primary_slice=true
+          # An unchanged slice is attribution-only (the per-file loop below skips it) and brings no
+          # new claim to check, exactly as in grouped_ownership_view_needed(): counting it here
+          # downloaded the whole remote slice set (1.5 GB, 446 s on a Cloud Run job) to commit a
+          # summary-only change.
+          [ "${_BATCH_SNAPSHOT_STATE[$f]:-absent}" = present ] \
+            && [ "${_BATCH_SNAPSHOT_OPERATION[$f]:-unchanged}" != unchanged ] && has_primary_slice=true
         elif [ -f "$f" ]; then
           has_primary_slice=true
         fi

@@ -729,6 +729,60 @@ exec ${JSON.stringify(process.execPath)} "$@"
     }
   });
 
+  it('does not build the remote ownership view for a batch whose primary slice is unchanged', () => {
+    // A summary-only change used to download every remote slice (1,5 GB, 446 s on a Cloud Run job)
+    // because the in-attempt check counted the unchanged, attribution-only slice as a primary slice.
+    const { originDir, repoDir } = initClonePair();
+    const runnerTemp = mkdtempSync(join(tmpdir(), 'gcd-grouped-runner-'));
+    const summaryPath = 'data/jobs-crawler-summaries/by-crawler/a.json';
+    try {
+      mkdirSync(join(repoDir, 'data/jobs/by-crawler'), { recursive: true });
+      mkdirSync(dirname(join(repoDir, summaryPath)), { recursive: true });
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/a.json'), '[{"id":"a1"}]\n');
+      writeFileSync(join(repoDir, summaryPath), '{"state":"first"}\n');
+      execFileSync('git', ['add', '.'], { cwd: repoDir });
+      execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoDir });
+      execFileSync('git', ['push', '-q', 'origin', 'HEAD:main'], { cwd: repoDir });
+
+      writeFileSync(join(repoDir, summaryPath), '{"state":"second"}\n');
+      expect(deferGroupCommit(repoDir, runnerTemp, 'a', [summaryPath]).status).toBe(0);
+      const batch = commitGroup(repoDir, runnerTemp);
+      const log = `${batch.stdout}${batch.stderr}`;
+      expect(batch.status, log).toBe(0);
+      expect(log).toMatch(/snapshot operations by class \(excludes unchanged\):.*summary:modify=1/);
+      expect(log).toContain('Pushed successfully');
+      expect(log).not.toContain('ownership-view prepared');
+      expect(log).not.toContain('git archive remote crawler ownership view');
+    } finally {
+      rmSync(originDir, { recursive: true, force: true });
+      rmSync(repoDir, { recursive: true, force: true });
+      rmSync(runnerTemp, { recursive: true, force: true });
+    }
+  });
+
+  it('still builds the remote ownership view when the primary slice changes', () => {
+    const { originDir, repoDir } = initClonePair();
+    const runnerTemp = mkdtempSync(join(tmpdir(), 'gcd-grouped-runner-'));
+    try {
+      mkdirSync(join(repoDir, 'data/jobs/by-crawler'), { recursive: true });
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/a.json'), '[{"id":"a1"}]\n');
+      execFileSync('git', ['add', '.'], { cwd: repoDir });
+      execFileSync('git', ['commit', '-q', '-m', 'seed'], { cwd: repoDir });
+      execFileSync('git', ['push', '-q', 'origin', 'HEAD:main'], { cwd: repoDir });
+
+      writeFileSync(join(repoDir, 'data/jobs/by-crawler/a.json'), '[{"id":"a1"},{"id":"a2"}]\n');
+      expect(deferGroupCommit(repoDir, runnerTemp, 'a').status).toBe(0);
+      const batch = commitGroup(repoDir, runnerTemp);
+      const log = `${batch.stdout}${batch.stderr}`;
+      expect(batch.status, log).toBe(0);
+      expect(log).toContain('ownership-view prepared');
+    } finally {
+      rmSync(originDir, { recursive: true, force: true });
+      rmSync(repoDir, { recursive: true, force: true });
+      rmSync(runnerTemp, { recursive: true, force: true });
+    }
+  });
+
   it('keeps create, unchanged and explicit delete semantics distinct for non-job descriptor paths', () => {
     const { originDir, repoDir } = initClonePair();
     const runnerTemp = mkdtempSync(join(tmpdir(), 'gcd-grouped-runner-'));

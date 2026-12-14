@@ -23,4 +23,16 @@ describe('immagine del runner: tag e base riproducibili', () => {
       expect(build, file).toContain(`"$HERE/${file}"`);   // e finisce nel contesto di build
     }
   });
+
+  it('il checkout del runner non lancia gc ne\' manutenzione in background', () => {
+    const entry = read('crawler-entry.sh');
+    const clone = entry.indexOf('git clone --filter=blob:none');
+    const gc = entry.indexOf('git config gc.auto 0');
+    expect(clone).toBeGreaterThan(0);
+    expect(gc).toBeGreaterThan(clone);
+    expect(entry).toContain('git config maintenance.auto false');
+    // prima del primo fetch del download minimo e prima del lancio dei crawler
+    expect(gc).toBeLessThan(entry.indexOf('git fetch --depth 50 --quiet origin "$WAVE_SITE_COMMIT"'));
+    expect(gc).toBeLessThan(entry.indexOf('crawler-group-launcher.mjs run'));
+  });
 });

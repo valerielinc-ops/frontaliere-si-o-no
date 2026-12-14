@@ -23,7 +23,8 @@ export const GROUP_MANIFEST_REASON_CODES = Object.freeze([
  * Chi puo' firmare un manifest/ledger di generazione crawler: un repository
  * GitHub (`owner/repo`, il workflow di gruppo) oppure il Cloud Run Job
  * `crawler-wave`, il cui `callerRunId` e' l'id numerico dell'ondata
- * (secondi epoch della creazione di `crawler_waves/<execution>`) e il cui
+ * (secondi epoch della creazione di `crawler_waves/<execution>` e suffisso
+ * dell'esecuzione in decimale: iniettivo, 18 cifre) e il cui
  * token `<callerRunId>-<tentativo>` e' lo stesso per i 25 gruppi dell'ondata.
  * Il barrier GitHub continua a pretendere il repository del workflow: i
  * manifest cloud-run entrano nel ledger e nel delivery gate, non

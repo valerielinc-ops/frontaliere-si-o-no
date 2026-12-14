@@ -306,6 +306,8 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       expect(log).toMatch(
         new RegExp(`grouped-isolated ownership-view prepared before lease: ${changed.length} of ${keys.length} remote slices fetched on demand`, 'u'),
       );
+      // The missing slices arrive in one request, not one promisor fetch per blob during `git archive`.
+      expect(log).toContain(`prefetch-missing-blobs: ${changed.length} blobs under data/jobs/by-crawler fetched in one request`);
     } finally {
       t.cleanup();
     }
