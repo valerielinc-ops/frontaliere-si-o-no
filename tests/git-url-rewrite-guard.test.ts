@@ -97,7 +97,11 @@ describe('Git URL rewrite guard', () => {
       },
     })).toThrow('cannot verify Git URL rewrite configuration for corpus source');
 
-    expect(options).toMatchObject({ timeout: 5_000, maxBuffer: 1024 * 1024 });
+    expect(options).toMatchObject({
+      timeout: 5_000,
+      killSignal: 'SIGKILL',
+      maxBuffer: 1024 * 1024,
+    });
   });
 
   it('fails closed when the config output exceeds maxBuffer', () => {
