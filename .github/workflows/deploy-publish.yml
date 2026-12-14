@@ -208,8 +208,16 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       build_id: ${{ steps.plan.outputs.build_id }}
       source_run_attempt: ${{ needs.validate-source-build.outputs.source_run_attempt }}
-      # Resolve once outside any locale/Pages environment.
-      editorial_marker_transport: protected-oidc-v1
+      # Resolve once outside any locale/Pages environment. The protected
+      # Forgejo transport is opt-in: it needs EDITORIAL_MARKER_PUBLIC_KEYS and
+      # EDITORIAL_MARKER_TARGETS, which exist only once the owner has set them
+      # up. Without the explicit repository variable the publisher uses the
+      # legacy transport (the one that ran before #21674).
+      editorial_marker_transport: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}
+      # Single source of truth for the article-shard pause: read once from
+      # scripts/ci/lib/corpus-account-pause.mjs (fail closed on anything but
+      # true/false) and consumed by every job below through `needs`.
+      legacy_article_shard_writes_paused: ${{ steps.article-shard-pause.outputs.paused }}
       healthy_locales: ${{ steps.plan.outputs.healthy_locales }}
       stale_locales: ${{ steps.plan.outputs.stale_locales }}
       stale_reasons: ${{ steps.plan.outputs.stale_reasons }}
@@ -252,7 +260,22 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Read legacy article shard write pause
+        id: article-shard-pause
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes)"
+          case "$paused" in
+            true|false) ;;
+            *) echo "::error::invalid legacy article shard write pause state '$paused'"; exit 1 ;;
+          esac
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = true ]; then
+            echo "::notice::legacy article shard writes are paused: articolifrontaliere/articolisvizzera are served from R2 and are neither written nor probed on GitHub"
+          fi
+
       - name: Validate protected marker configuration before publication work
+        if: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' }}
         env:
           EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
           EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
@@ -1533,6 +1556,28 @@ jobs:
           EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
           EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
         run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+      # Legacy transport: the excluded shard's generation marker used to be
+      # advanced by a heartbeat commit on its GitHub repository. That writer is
+      # gone from this workflow on purpose (#21674: no article shard deploy key,
+      # no access to the former corpus account). While
+      # LEGACY_ARTICLE_SHARD_WRITES_PAUSED is true the article shards are served
+      # from R2, so this step only records the explicit state `paused` without
+      # touching GitHub: no marker is written and none is faked. With the pause
+      # lifted the legacy transport has no writer, so it fails closed until the
+      # protected transport (or a reviewed PR) provides one.
+      - name: Record excluded articolisvizzera IT shard state (legacy transport)
+        id: article-shard-state-it
+        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
+        env:
+          LEGACY_ARTICLE_SHARD_WRITES_PAUSED: ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused }}
+        run: |
+          set -euo pipefail
+          if [ "$LEGACY_ARTICLE_SHARD_WRITES_PAUSED" != true ]; then
+            echo '::error::articolisvizzera-it has no legacy marker writer: set EDITORIAL_MARKER_TRANSPORT=protected-oidc-v1 or restore the writer in a reviewed PR'
+            exit 1
+          fi
+          echo '::notice::articolisvizzera-it is served from R2: no GitHub marker is read or written (legacy article shard writes paused)'
+          echo 'articolisvizzera_shard_state=paused' >> "$GITHUB_OUTPUT"
       - name: Download IT root source artifact
         uses: actions/download-artifact@v8
         with:
@@ -2534,7 +2579,7 @@ jobs:
       # new source generation.
       - name: Verify excluded articolisvizzera marker
         id: verify-excluded-articolisvizzera-marker
-        if: matrix.locale != 'it'
+        if: matrix.locale != 'it' && needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1'
         env:
           EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -2549,6 +2594,24 @@ jobs:
           cd "$PUBLISHER_ROOT"
           node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
           echo 'articolisvizzera_marker_verified=true' >> "$GITHUB_OUTPUT"
+
+      # Legacy transport counterpart of the marker verification above, with
+      # the same `paused` contract as the IT step: no GitHub access while the
+      # article shards are served from R2, no invented marker, and a hard
+      # failure (before any shard effect) once the pause is lifted.
+      - name: Record excluded articolisvizzera shard state (legacy transport)
+        id: article-shard-state-nonit
+        if: matrix.locale != 'it' && needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false'
+        env:
+          LEGACY_ARTICLE_SHARD_WRITES_PAUSED: ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused }}
+        run: |
+          set -euo pipefail
+          if [ "$LEGACY_ARTICLE_SHARD_WRITES_PAUSED" != true ]; then
+            echo "::error::articolisvizzera-${BUILD_LOCALE} has no legacy marker writer: set EDITORIAL_MARKER_TRANSPORT=protected-oidc-v1 or restore the writer in a reviewed PR"
+            exit 1
+          fi
+          echo "::notice::articolisvizzera-${BUILD_LOCALE} is served from R2: no GitHub marker is read or written (legacy article shard writes paused)"
+          echo 'articolisvizzera_shard_state=paused' >> "$GITHUB_OUTPUT"
 
       # A duplicate publisher can have passed the matrix-level resolver before
       # the first publisher wrote its receipt. Re-read after this locale job has
@@ -2844,10 +2907,15 @@ jobs:
         env:
           ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           MARKER_VERIFIED: ${{ steps.verify-excluded-articolisvizzera-marker.outputs.articolisvizzera_marker_verified || 'false' }}
+          # `paused` = legacy transport while the article shards are served from
+          # R2 and legacy GitHub writes are paused. Anything else (empty, failed
+          # step) keeps the tail red.
+          ARTICLE_SHARD_STATE: ${{ steps.article-shard-state-nonit.outputs.articolisvizzera_shard_state || 'none' }}
         run: |
           set -euo pipefail
-          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$MARKER_VERIFIED" != true ]; then
-            echo "::error::articolisvizzera-${{ matrix.locale }} marker verification failed; refusing a green non-IT tail"
+          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$MARKER_VERIFIED" != true ] \
+            && [ "$ARTICLE_SHARD_STATE" != paused ]; then
+            echo "::error::articolisvizzera-${{ matrix.locale }} marker not verified and shard state not recorded; refusing a green non-IT tail"
             exit 1
           fi
 
@@ -4953,7 +5021,7 @@ jobs:
   # watchdog also runs on the build's completion (when the CDN half lands) and
   # on its schedule.
   runtime-watchdog:
-    needs: [deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
+    needs: [resolve-publish-plan, deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
     if: >-
       ${{ always() &&
           needs.deploy.result == 'success' }}
@@ -5008,9 +5076,15 @@ jobs:
       # has just repaired. Use explicit workflow_dispatch rather than a
       # workflow_run subscription; this caller is itself started with
       # GITHUB_TOKEN, so its completion is not a reliable downstream event.
+      #
+      # Both article rerender writers publish to the legacy GitHub article
+      # shards. While those writes are paused the writers are disabled and hold
+      # before any side effect, so dispatching them could only turn a green
+      # publish red.
       - name: Dispatch article hub rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:
@@ -5030,7 +5104,8 @@ jobs:
       # is the durable publication point.
       - name: Dispatch article corpus rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:
