@@ -1,7 +1,7 @@
 {
   "crawlerKey": "skan",
-  "assembledAt": "2026-12-08T21:36:43.539Z",
-  "runId": "48165172577",
+  "assembledAt": "2026-12-14T23:25:32.669Z",
+  "runId": "179728859014460047",
   "jobs": [
     {
       "id": "skan-4ebca8c52ac9",
@@ -34,7 +34,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Process-Validation-Engineer/1348986457/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:36:26.107Z",
+      "crawledAt": "2026-12-14T22:59:50.707Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T21:36:26.107Z",
+      "validThrough": "2027-02-14T22:59:50.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Commissioning-&-Qualification-Engineer-%28inhouse-&-onsite%29/1369906157/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:36:26.106Z",
+      "crawledAt": "2026-12-14T22:59:50.706Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T21:36:26.106Z",
+      "validThrough": "2027-02-21T22:59:50.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "slug": "biology-laboratory-specialista-for-bi-production-skan-ag-allschwil",
       "slugByLocale": {
         "it": "biology-laboratory-specialista-for-bi-production-skan-ag-allschwil",
-        "en": "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch",
+        "en": "biology-laboratory-specialist-for-bi-production-allschwil-skan-com-ch",
         "de": "biology-laboratory-spezialist-for-bi-production-skan-ag-allschwil",
         "fr": "biology-laboratory-specialiste-for-bi-production-skan-ag-allschwil"
       },
@@ -235,7 +235,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Biology-Laboratory-Specialist-for-BI-Production/1379294957/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:36:26.087Z",
+      "crawledAt": "2026-12-14T22:59:50.701Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -257,13 +257,16 @@
         "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
       ],
       "previousSlugsByLocale": {
-        "it": [
-          "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
-        ],
         "de": [
           "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
         ],
         "fr": [
+          "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
+        ],
+        "en": [
+          "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
+        ],
+        "it": [
           "biology-laboratory-specialist-for-bi-production-allschwil-skan-ch"
         ]
       },
@@ -298,7 +301,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T21:36:26.087Z",
+      "validThrough": "2027-03-04T22:59:50.701Z",
       "validThroughSource": "last-observed-window"
     }
   ]

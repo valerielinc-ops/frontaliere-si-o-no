@@ -96,6 +96,15 @@ jobs:
             /services/borderWaitFormat.ts
           sparse-checkout-cone-mode: false
 
+      - name: Hold suspended corpus transport before credential loading
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          if [ "$paused" != false ]; then
+            echo "::error::the former GitHub corpus transport is paused by owner decision"
+            exit 1
+          fi
+
       - name: Guard - target branch must not be nanako's default branch
         id: guard-branch
         env:

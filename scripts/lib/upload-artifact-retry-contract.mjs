@@ -82,7 +82,60 @@ function allowedEntry(allowed, job, stepName) {
     && entry.reason.trim().length > 0);
 }
 
-function checkFirstAttempt(steps, index) {
+const IMMUTABLE_SIDECARS = {
+  'publish-nonit-shards/upload-vacancy-final-nonit': {
+    name: 'job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
+  'finalize-it-publish/upload-vacancy-final-it': {
+    name: 'job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
+  'publish/upload-vacancy-native-inputs': {
+    name: 'job-canon-vacancy-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-native-inputs/',
+    writer: "steps.vacancy-native-inputs.outcome == 'success'",
+  },
+  'publish-nonit-shards/upload-vacancy-output-nonit': {
+    name: 'job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-upload/upload.json',
+    writer: "steps.vacancy-upload-output.outcome == 'success'",
+  },
+  'publish-nonit-shards/upload-vacancy-witness-nonit': {
+    name: 'job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-pack/',
+    writer: "steps.vacancy-plan.outcome == 'success'",
+  },
+  'push-it-shard-groups/upload-vacancy-output-it': {
+    name: 'job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-upload/upload.json',
+    writer: "steps.vacancy-upload-output.outcome == 'success'",
+  },
+  'push-it-shard-groups/upload-vacancy-witness-it': {
+    name: 'job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-pack/',
+    writer: "steps.vacancy-plan.outcome == 'success'",
+  },
+  'publish-it-cdn/upload-vacancy-plan': {
+    name: 'job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-plan/*.json',
+    writer: "steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != ''",
+  },
+  'build-locale/upload-editorial-marker-exclusion': {
+    name: 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/editorial-marker-exclusion.json',
+    writer: "!cancelled() && steps.write-editorial-marker-exclusion.outcome == 'success'",
+  },
+  'prep/upload_article_mirror': {
+    name: 'article-link-mirror-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/article-mirror-input/',
+    writer: "steps.article_mirror_mode.outputs.mode == 'mirror'",
+  },
+};
+
+function checkFirstAttempt(steps, index, job) {
   const firstAttempt = steps[index];
   const retry = steps[index + 1];
 
@@ -107,11 +160,25 @@ function checkFirstAttempt(steps, index) {
     return 'first attempt if not inherited';
   }
 
-  if (retry.with?.overwrite !== true) {
+  const originalWith = firstAttempt.with ?? {};
+  const immutableSidecar = IMMUTABLE_SIDECARS[`${job}/${firstAttempt.id}`];
+  if (immutableSidecar) {
+    if (originalWith.name !== immutableSidecar.name
+      || originalWith.path !== immutableSidecar.path
+      || removeOuterParentheses(firstAttempt.if) !== immutableSidecar.writer) {
+      return 'immutable sidecar lacks exact attempt scope or qualified writer';
+    }
+    const requiredRetryIf = `(${removeOuterParentheses(firstAttempt.if)}) && ${outcomeReference(firstAttempt.id)}`;
+    if (removeOuterParentheses(retry.if) !== requiredRetryIf || retry['continue-on-error'] !== true) {
+      return 'immutable sidecar retry must remain optional and run only on the first attempt failure';
+    }
+    if (originalWith.overwrite !== false || retry.with?.overwrite !== false) {
+      return 'immutable sidecar upload and retry require overwrite: false';
+    }
+  } else if (retry.with?.overwrite !== true) {
     return 'retry lacks overwrite: true';
   }
 
-  const originalWith = firstAttempt.with ?? {};
   const retryWith = retry.with ?? {};
 
   for (const key of Object.keys(originalWith)) {
@@ -261,7 +328,7 @@ export function findUploadArtifactStepsWithoutRetry(workflowDoc, { allowed = [] 
         continue;
       }
 
-      const reason = checkFirstAttempt(steps, index);
+      const reason = checkFirstAttempt(steps, index, job);
       if (!reason) continue;
 
       const stepName = typeof step.name === 'string' ? step.name : '';

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-08T22:02:06.785Z",
+  "assembledAt": "2026-12-13T20:21:06.190Z",
   "runId": "48164974998",
   "jobs": [
     {
@@ -116,7 +116,7 @@
       "slugByLocale": {
         "it": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
         "en": "team-management-financial-planning-postfinance-bern",
-        "de": "teamleitung-finanzplanung-postfinance",
+        "de": "teamleitung-finanzplanung-postfinance-bern",
         "fr": "planification-financiere-de-la-gestion-de-l-equipe-postfinance-bern"
       },
       "sourceLang": "de",
@@ -142,8 +142,7 @@
       },
       "id": "postfinance-d7aef0876caa",
       "previousSlugs": [
-        "teamleitung-finanzplanung-postfinance",
-        "teamleitung-finanzplanung-postfinance-bern"
+        "teamleitung-finanzplanung-postfinance"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -153,7 +152,7 @@
           "teamleitung-finanzplanung-postfinance"
         ],
         "de": [
-          "teamleitung-finanzplanung-postfinance-bern"
+          "teamleitung-finanzplanung-postfinance"
         ],
         "fr": [
           "teamleitung-finanzplanung-postfinance"
@@ -563,7 +562,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance",
+        "de": "architecture-owner-w-m-d-postfinance-bern",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -589,8 +588,7 @@
       },
       "id": "postfinance-db3ae37bd0a1",
       "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance",
-        "architecture-owner-w-m-d-postfinance-bern"
+        "architecture-owner-w-m-d-postfinance"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -600,7 +598,7 @@
           "architecture-owner-w-m-d-postfinance"
         ],
         "de": [
-          "architecture-owner-w-m-d-postfinance-bern"
+          "architecture-owner-w-m-d-postfinance"
         ],
         "fr": [
           "architecture-owner-w-m-d-postfinance"
@@ -820,7 +818,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-privati-postfinance-stans",
         "en": "private-customer-advisor-postfinance-stans",
-        "de": "kundenberater-in-privatkunden-postfinance",
+        "de": "kundenberater-in-privatkunden-postfinance-stans",
         "fr": "conseiller-conseillere-clientele-privee-postfinance-stans"
       },
       "sourceLang": "de",
@@ -858,7 +856,7 @@
           "kundenberater-in-privatkunden-postfinance-stans"
         ],
         "de": [
-          "kundenberater-in-privatkunden-postfinance-stans"
+          "kundenberater-in-privatkunden-postfinance"
         ],
         "fr": [
           "kundenberater-in-privatkunden-postfinance-stans"
@@ -1768,7 +1766,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
         "en": "customer-advisor-postfinance-corner-postfinance-baden",
-        "de": "kundenberater-in-postfinance-corner-postfinance",
+        "de": "kundenberater-in-postfinance-corner-postfinance-baden",
         "fr": "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-baden"
       },
       "sourceLang": "de",
@@ -1806,7 +1804,7 @@
           "kundenberater-in-postfinance-corner-postfinance-baden"
         ],
         "de": [
-          "kundenberater-in-postfinance-corner-postfinance-baden"
+          "kundenberater-in-postfinance-corner-postfinance"
         ],
         "fr": [
           "kundenberater-in-postfinance-corner-postfinance-baden"
@@ -2113,7 +2111,7 @@
       "slugByLocale": {
         "it": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
         "en": "corporate-account-manager-postfinance-zurich-oerlikon",
-        "de": "accountmanager-in-firmenkunden-postfinance",
+        "de": "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon",
         "fr": "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
@@ -2139,8 +2137,7 @@
       },
       "id": "postfinance-057b318c04d5",
       "previousSlugs": [
-        "accountmanager-in-firmenkunden-postfinance",
-        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+        "accountmanager-in-firmenkunden-postfinance"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2150,7 +2147,7 @@
           "accountmanager-in-firmenkunden-postfinance"
         ],
         "de": [
-          "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+          "accountmanager-in-firmenkunden-postfinance"
         ],
         "fr": [
           "accountmanager-in-firmenkunden-postfinance"
@@ -2466,12 +2463,12 @@
         "en": "Financing Advisor",
         "fr": "Conseiller·ère clientèle en financement"
       },
-      "slug": "kundenberater-in-finanzieren-postfinance-aarau",
+      "slug": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
       "slugByLocale": {
-        "de": "kundenberater-in-finanzieren-postfinance",
-        "it": "kundenberater-in-finanzieren-postfinance-aarau",
-        "en": "kundenberater-in-finanzieren-postfinance-aarau",
-        "fr": "kundenberater-in-finanzieren-postfinance-aarau"
+        "de": "kundenberater-in-finanzieren-postfinance-aarau",
+        "it": "consulente-clienti-per-i-finanziamenti-postfinance-aarau",
+        "en": "financing-advisor-postfinance-aarau",
+        "fr": "conseiller-ere-clientele-en-financement-postfinance-aarau"
       },
       "sourceLang": "de",
       "department": [
@@ -2497,11 +2494,22 @@
       "id": "postfinance-475f6ba7d7b2",
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-in-finanzieren-postfinance",
+          "kundenberater-in-finanzieren-postfinance-aarau"
+        ],
+        "en": [
+          "kundenberater-in-finanzieren-postfinance-aarau"
+        ],
+        "de": [
           "kundenberater-in-finanzieren-postfinance"
+        ],
+        "fr": [
+          "kundenberater-in-finanzieren-postfinance-aarau"
         ]
       },
       "previousSlugs": [
-        "kundenberater-in-finanzieren-postfinance"
+        "kundenberater-in-finanzieren-postfinance",
+        "kundenberater-in-finanzieren-postfinance-aarau"
       ],
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -2552,12 +2560,12 @@
         "en": "IT Auditor - Internal Audit (m/f/d)",
         "fr": "Auditeur TI - Vérification interne (h/f/d)"
       },
-      "slug": "it-auditor-interne-revision-w-m-d-postfinance",
+      "slug": "auditore-it-audit-interno-m-f-d-postfinance-bern",
       "slugByLocale": {
         "de": "it-auditor-interne-revision-w-m-d-postfinance",
-        "it": "it-auditor-interne-revision-w-m-d-postfinance",
-        "en": "it-auditor-interne-revision-w-m-d-postfinance",
-        "fr": "it-auditor-interne-revision-w-m-d-postfinance"
+        "it": "auditore-it-audit-interno-m-f-d-postfinance-bern",
+        "en": "it-auditor-internal-audit-m-f-d-postfinance-bern",
+        "fr": "auditeur-ti-verification-interne-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2601,7 +2609,21 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T22:01:07.833Z"
+      "firstSeenAt": "2026-12-08T22:01:07.833Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-auditor-interne-revision-w-m-d-postfinance"
+        ],
+        "en": [
+          "it-auditor-interne-revision-w-m-d-postfinance"
+        ],
+        "fr": [
+          "it-auditor-interne-revision-w-m-d-postfinance"
+        ]
+      },
+      "previousSlugs": [
+        "it-auditor-interne-revision-w-m-d-postfinance"
+      ]
     }
   ]
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readJsonFile } from './lib/read-large-json.mjs';
+import { readAllAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 /**
  * Dedicated EOC (Ente Ospedaliero Cantonale) crawler runner.
  * Runs only EOC hospital jobs (Umantis ATS at recruitingapp-2761.umantis.com)
@@ -18,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
-  writeJobsCrawlerSlice,
+  writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard,
   assembleJobsDataset,
@@ -50,14 +51,13 @@ const EOC_KEY = 'eoc-ente-ospedaliero-cantonale';
 const DATA_JOBS = crawlerScratchPathFor(EOC_KEY);
 const HQ = getCompanyDefaults(EOC_KEY);
 
-/**
- * Umantis listing URL for ALL EOC institutes.
- * CompanyID parameter covers every hospital/clinic:
- *   67|65|63|61|59|57|55|42|40|38|36|34|32|30|28|26|24|22|1
- * lang=ita returns Italian listing (source language).
- */
-const UMANTIS_LISTING_URL =
-  'https://recruitingapp-2761.umantis.com/Jobs/4?CompanyID=67|65|63|61|59|57|55|42|40|38|36|34|32|30|28|26|24|22|1&DesignID=10003&lang=ita&Reset=G&Search=Cerca';
+// Separate institute filters published by EOC's "Offerte di lavoro" and
+// "Candidature spontanee" pages. Umantis drops this scope on continuation
+// requests containing only the search token.
+const EOC_LISTING_INSTITUTES = {
+  vacancies: '67|65|63|61|59|57|55|42|40|38|36|34|32|30|28|26|24|22|1',
+  spontaneous: '68|66|64|62|60|58|56|54|53|52|51|50|49|48|47|46|45|44',
+};
 
 /**
  * Umantis ATS uses a connector-table pagination system.
@@ -70,7 +70,7 @@ const UMANTIS_BASE = 'https://recruitingapp-2761.umantis.com';
 const UMANTIS_TABLE_ID = '66856';
 const UMANTIS_ITEMS_PER_PAGE = 10;
 const MAX_PAGES = 100000; // uncapped — loop breaks when a page returns 0 new vacancy IDs
-const VACANCY_HREF_RE = /\/Vacancies\/(\d+)\/Description\/\d+/g;
+
 
 // Maximum number of previousSlugs to retain per job.
 // Each slug generates a redirect page at build time — unbounded growth causes
@@ -230,8 +230,11 @@ async function fetchPage(url, timeoutMs = 15000) {
  */
 function extractVacancyIds(html) {
   const ids = new Set();
-  for (const m of html.matchAll(VACANCY_HREF_RE)) {
-    ids.add(m[1]);
+  for (const { raw } of scanMarkupStartTags(html, 'a')) {
+    const hrefs = readAllAttr(raw, 'href');
+    if (hrefs.length !== 1) continue;
+    const vacancy = hrefs[0].match(/^\/Vacancies\/(\d+)\/Description\/4$/);
+    if (vacancy) ids.add(vacancy[1]);
   }
   return ids;
 }
@@ -264,7 +267,13 @@ export async function fetchEocJobDetailUrls(options = {}) {
   let duplicateIdentity = 0;
   let termination = '';
 
-  const page1Html = await fetchPageImpl(UMANTIS_LISTING_URL);
+  const view = options.view ?? 'vacancies';
+  if (!Object.hasOwn(EOC_LISTING_INSTITUTES, view)) throw new Error('Unknown EOC listing view.');
+  const listingUrl = new URL('/Jobs/4', UMANTIS_BASE);
+  listingUrl.search = new URLSearchParams({
+    CompanyID: EOC_LISTING_INSTITUTES[view], DesignID: '10003', lang: 'ita',
+  }).toString();
+  const page1Html = await fetchPageImpl(`${listingUrl}&Reset=G&Search=Cerca`);
   if (!page1Html) {
     throw new Error('EOC discovery failed: Umantis listing page 1 was unavailable.');
   }
@@ -292,7 +301,7 @@ export async function fetchEocJobDetailUrls(options = {}) {
   if (page1Ids.size < UMANTIS_ITEMS_PER_PAGE) termination = 'partial';
 
   for (let pageNum = 2; !termination && pageNum <= MAX_PAGES; pageNum++) {
-    const pageUrl = `${UMANTIS_BASE}/Jobs/4?lang=ita&tc${UMANTIS_TABLE_ID}=p${pageNum}&_search_token${UMANTIS_TABLE_ID}=${searchToken}&ContentOnly=`;
+    const pageUrl = `${listingUrl}&tc${UMANTIS_TABLE_ID}=p${pageNum}&_search_token${UMANTIS_TABLE_ID}=${searchToken}&ContentOnly=`;
     const html = await fetchPageImpl(pageUrl);
     if (!html) {
       throw new Error(`EOC discovery failed: Umantis listing page ${pageNum} was unavailable.`);
@@ -781,14 +790,22 @@ function postProcessEocJobs() {
 // Stats & validation
 // ──────────────────────────────────────────────────────────────
 
-function logEocJobStats(beforeSnapshot = new Map()) {
-  if (!fs.existsSync(DATA_JOBS)) {
-    console.log('ℹ️ jobs.json non trovato — nessuna statistica disponibile.');
-    return { total: 0, ticino: 0, crawlDiff: { newJobs: [], updatedJobs: [], removedJobs: [], unchangedCount: 0, unchangedJobs: [] } };
-  }
-  const raw = readJsonFile(DATA_JOBS);
-  const allJobs = Array.isArray(raw) ? raw : [];
-  const eocJobs = allJobs.filter(isEocJob);
+// Preserve missing/ambiguous rows for normal expiry. Only an identity
+// explicitly returned by EOC's spontaneous pool and absent from the
+// concurrently fetched vacancies view is a confirmed non-vacancy.
+export function partitionEocVacancies(current, previous, vacancies, spontaneous) {
+  const open = new Set(vacancies);
+  const poolOnly = new Set(spontaneous.filter((url) => !open.has(url)));
+  const confirmed = (job) => poolOnly.has(job.url);
+  return {
+    jobs: current.filter((job) => !confirmed(job)),
+    housekeepingProof: previous.filter(confirmed).map((job) => ({
+      job, definitive: true, reason: 'eoc-spontaneous-application',
+    })),
+  };
+}
+
+function logEocJobStats(eocJobs, beforeSnapshot) {
   const ticinoJobs = eocJobs.filter((job) => normalize(job?.canton) === 'ti');
   const nonTicino = eocJobs.length - ticinoJobs.length;
 
@@ -838,51 +855,44 @@ async function main() {
   registerCrawlerSummaryGuard(EOC_KEY, 'EOC');
   console.log('🏥 Running dedicated EOC – Ente Ospedaliero Cantonale jobs crawler...');
 
-  // 1. Fetch all job detail URLs from paginated Umantis listing
   const discovery = await fetchEocJobDetailUrls();
-  const detailUrls = discovery.urls;
+  const pool = await fetchEocJobDetailUrls({ view: 'spontaneous' });
+  const previous = readExistingCrawlerJobs(EOC_KEY, DATA_JOBS).filter(isEocJob);
+  const beforeSnapshot = snapshotJobSlugs(previous);
+  let current = previous;
 
-  if (discovery.sourceZero) {
-    console.log('ℹ️ Umantis returned a verified empty EOC snapshot. Exiting OK without changing the adapter.');
+  if (!discovery.sourceZero) {
+    ensureAdapterSeedUrls(discovery.urls);
+    await runBaseCrawler();
+    postProcessEocJobs();
+    stabilizeEocSlugs();
+    const raw = readJsonFile(DATA_JOBS);
+    if (!Array.isArray(raw) || !raw.some(isEocJob)) {
+      throw new Error('EOC listing contains vacancies, but the crawler returned no EOC jobs.');
+    }
+    current = raw.filter(isEocJob);
+  }
+
+  const { jobs, housekeepingProof } = partitionEocVacancies(current, previous, discovery.urls, pool.urls);
+  if (discovery.sourceZero && housekeepingProof.length === 0) {
+    console.log('ℹ️ Verified empty EOC vacancies view. No source-confirmed pool rows to retire.');
     return;
   }
 
-  // 2. Update the adapter with the complete discovered detail URLs
-  ensureAdapterSeedUrls(detailUrls);
-
-  // Snapshot company jobs before crawl for diff summary
-    const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(EOC_KEY, DATA_JOBS).filter(isEocJob))
-
-  await runBaseCrawler();
-
-  // 3. Post-process EOC jobs: fix company name, location, description
-  postProcessEocJobs();
-
-  // 4. Stabilize slugs: revert location-driven slug changes by comparing with
-  //    pre-crawl slice data. Must run AFTER post-processing but BEFORE writing
-  //    the new slice. The slice file is still the pre-crawl version at this point.
-  stabilizeEocSlugs();
-
-  // Log stats
-  const stats = logEocJobStats(_beforeSnapshot);
-  const crawlDiff = stats.crawlDiff;
-  if (stats.total === 0) {
-    console.log('ℹ️ Nessun job EOC trovato in questa esecuzione. Nessun errore — uscita OK.');
-    return;
-  }
-
-  validateEocLocaleCoverage();
-
-  // Write per-crawler slice and reassemble global dataset
+  // Validate and report exactly the active population we are going to write.
+  writeJsonAtomic(DATA_JOBS, jobs);
+  if (jobs.length) validateEocLocaleCoverage();
+  const { crawlDiff } = logEocJobStats(jobs, beforeSnapshot);
   const _durationMs = getCrawlerElapsedMs();
-  const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
-  const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isEocJob) : [];
-  writeJobsCrawlerSlice(EOC_KEY, _sliceJobs);
+  await writeJobsCrawlerSliceVerified(EOC_KEY, jobs, {
+    housekeepingProof, verifyUnprovenHousekeeping: true,
+    observedJobs: jobs.filter((job) => discovery.urls.includes(job.url)),
+  });
   writeSummaryCrawlerSlice({
     key: EOC_KEY,
     label: 'EOC',
     generatedAt: new Date().toISOString(),
-    total: _sliceJobs.length,
+    total: jobs.length,
     newCount: crawlDiff.newJobs.length,
     updatedCount: crawlDiff.updatedJobs.length,
     removedCount: crawlDiff.removedJobs.length,

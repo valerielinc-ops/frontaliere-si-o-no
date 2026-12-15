@@ -12,6 +12,7 @@ import {
 import { getTicinoTaxRate } from '@/services/calculationService';
 import {
  getOfficialWithholdingTaxTableGroups,
+ withholdingCodeGuideLink,
  OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
 } from '@/services/fisco/officialWithholdingTaxTables';
 import { buildPath } from '@/services/router';
@@ -523,6 +524,7 @@ function computeRate(code: TableCode, income: number): number {
 export default function WithholdingRatesHub() {
  const [locale] = useLocale();
  const copy = COPY_BY_LOCALE[locale];
+ const guide = withholdingCodeGuideLink(locale);
 
  return (
  <div className="space-y-6">
@@ -556,6 +558,7 @@ export default function WithholdingRatesHub() {
  <h2 className="text-2xl font-bold font-display text-heading">{copy.officialSourcesTitle}</h2>
  </div>
  <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{copy.officialSourcesIntro}</p>
+ <a href={guide.href} className="mt-2 inline-block font-semibold text-link underline">{guide.label}</a>
  {getOfficialWithholdingTaxTableGroups(2026).map((group) => {
  const titleId = `withholding-table-group-${group.id}`;
  return (

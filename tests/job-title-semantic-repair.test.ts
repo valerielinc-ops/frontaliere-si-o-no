@@ -18,6 +18,35 @@ function fixture() {
     slug: 'nazioni-unite', slugByLocale: { en: 'united-nations', fr: 'crew' }, previousSlugs: ['crew-old'],
     description: '', location: 'Lugano', canton: 'TI' };
 }
+describe('SECO Job-Room occupational titles', () => {
+  it.each([
+    ['Cuoco', { it: 'Kaley Cuoco', de: 'Cuoco', en: 'Cook', fr: 'Cuo' },
+      { it: 'Cuoco', de: 'Koch', en: 'Cook', fr: 'Cuisinier' }],
+    ['Infermiere', { it: ' INFERIORE ', de: 'Infermiere', en: 'Inferred', fr: 'Infe\u0301re\u0301' },
+      { it: 'Infermiere', de: 'Pflegefachperson', en: 'Nurse', fr: 'Infirmier' }],
+  ] as const)('repairs persisted %s slots without changing route identity', async (title, slots, expected) => {
+    const job = { ...fixture(), title, companyKey: 'seco-jobroom', sourceLang: 'de', titleByLocale: { ...slots } };
+    const urls = structuredClone([job.slug, job.slugByLocale, job.previousSlugs]);
+    const enriched = await enrichJobLocalesDCC(job, { aiLocalizationEnabled: false }, {});
+    expect(enriched.titleByLocale).toEqual(expected);
+    normalizeParsedJobsForSlice([job]);
+    expect(job.titleByLocale).toEqual(expected);
+    expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+    expect([job.slug, job.slugByLocale, job.previousSlugs]).toEqual(urls);
+  });
+
+  it('preserves valid alternatives and unrelated or qualified titles', () => {
+    const record = { companyKey: 'seco-jobroom', title: 'Cuoco', titleByLocale: { it: 'Cuoco', de: 'Küchenkoch', en: 'Chef', fr: 'Chef cuisinier' } };
+    for (const job of [record, { ...record, title: 'Kaley Cuoco' }, { ...record, title: '• Aiuto cuoco' }, {
+      ...record, companyKey: 'another-crawler', titleByLocale: { it: 'Kaley Cuoco' },
+    }]) {
+      const original = structuredClone(job);
+      expect(repairJobTitleSemanticsInPlace(job)).toBe(0);
+      expect(job).toEqual(original);
+    }
+  });
+});
+
 describe('source-backed restaurant Crew semantic repair', () => {
   it('repairs corruptions without moving canonical URLs or aliases and is idempotent', () => {
     const job = fixture();

@@ -1,0 +1,27 @@
+{
+  "companyKey": "rey-technology-com",
+  "companyName": "Rey Technology AG",
+  "companyHost": "rey-technology.com",
+  "verifiedEmployerDomain": "rey-technology.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.rey-technology.com/en/career/vacancies/"
+  ],
+  "detailTemplate": "/en/career/vacancies/position/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Read more",
+    "Read more",
+    "Read more",
+    "Read more",
+    "Read more"
+  ],
+  "canton": "TG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-13T21:16:52.113Z",
+  "candidateKey": "rey-technology@sirnach"
+}

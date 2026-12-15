@@ -366,6 +366,22 @@ describe('native job route ownership with interned prefixes', () => {
     )).toBe(false);
   });
 
+  it('does not treat a vetoed registry alias or a rival same-leaf prefix as Worker recovery', () => {
+    const old = '/de/jobs-im-tessin/old-posting/';
+    const rival = '/de/jobs-in-zurich/rival-posting/';
+    const sibling = '/de/jobs-in-zurich/old-posting/';
+    const index = buildNativeJobPrefixIndex({}, prefixes, sections, new Set());
+    const reject = () => false;
+    for (const destination of [rival, sibling]) {
+      const tracking = { 'old-posting': { de: destination } };
+      expect(nativeJobPathRecoveredByWorker('de', 'old-posting', old, tracking, index)).toBe(true);
+      expect(nativeJobPathRecoveredByWorker('de', 'old-posting', old, tracking, index, reject)).toBe(false);
+      expect(nativeJobPathRecoveredByWorker('de', 'old-posting', old, tracking, index,
+        (locale, slug, target) => locale === 'de' && ['old-posting', 'rival-posting'].includes(slug)
+          && target === destination)).toBe(true);
+    }
+  });
+
   it('keeps active master identifiers and expired locale variants in the bounded snapshot', () => {
     // Active jobs whose master slug differs from the localized route used to
     // be omitted when the snapshot was filtered only by currentSlugs. The

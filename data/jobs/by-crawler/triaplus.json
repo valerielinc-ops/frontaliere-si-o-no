@@ -1,6 +1,6 @@
 {
   "crawlerKey": "triaplus",
-  "assembledAt": "2026-12-08T21:21:48.945Z",
+  "assembledAt": "2026-12-13T20:33:53.057Z",
   "runId": "48162305119",
   "jobs": [
     {
@@ -422,7 +422,7 @@
       "slugByLocale": {
         "it": "pulizia-della-linea-m-f-d-triaplus-ag-oberwil",
         "en": "line-cleaning-m-f-d-triaplus-ag-oberwil",
-        "de": "leitung-reinigung-m-w-d-triaplus-leitung-reinigung-m-w-d",
+        "de": "leitung-reinigung-m-w-d-triaplus-ag-oberwil",
         "fr": "nettoyage-de-ligne-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -479,7 +479,7 @@
           "leitung-reinigung-m-w-d-triaplus-ag-oberwil"
         ],
         "de": [
-          "leitung-reinigung-m-w-d-triaplus-ag-oberwil"
+          "leitung-reinigung-m-w-d-triaplus-leitung-reinigung-m-w-d"
         ],
         "fr": [
           "leitung-reinigung-m-w-d-triaplus-ag-oberwil"
@@ -1992,7 +1992,7 @@
       "slugByLocale": {
         "it": "contabilita-finanziaria-m-f-d-triaplus-ag-oberwil",
         "en": "financial-accountants-m-f-d-triaplus-ag-oberwil",
-        "de": "finanzbuchhalter-m-w-d-triaplus-finanzbuchhalter-m-w-d",
+        "de": "finanzbuchhalter-m-w-d-triaplus-ag-oberwil",
         "fr": "comptables-financiers-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -2049,7 +2049,7 @@
           "finanzbuchhalter-m-w-d-triaplus-ag-oberwil"
         ],
         "de": [
-          "finanzbuchhalter-m-w-d-triaplus-ag-oberwil"
+          "finanzbuchhalter-m-w-d-triaplus-finanzbuchhalter-m-w-d"
         ],
         "fr": [
           "finanzbuchhalter-m-w-d-triaplus-ag-oberwil"
@@ -2254,7 +2254,7 @@
       "slugByLocale": {
         "it": "cappellano-m-f-d-triaplus-ag-oberwil",
         "en": "chaplain-m-f-d-triaplus-ag-oberwil",
-        "de": "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d",
+        "de": "seelsorgerin-w-m-d-triaplus-ag-oberwil",
         "fr": "aumonier-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -2299,8 +2299,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d",
-        "seelsorgerin-w-m-d-triaplus-ag-oberwil"
+        "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2310,7 +2309,7 @@
           "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
         ],
         "de": [
-          "seelsorgerin-w-m-d-triaplus-ag-oberwil"
+          "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
         ],
         "fr": [
           "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"

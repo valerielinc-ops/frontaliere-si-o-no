@@ -649,7 +649,7 @@ describe('runtime reliability watchdog', () => {
     const cathedralStart = job.indexOf('- name: Dispatch exact published dist to Cathedral SEO gates');
     const watchdogStep = job.slice(watchdogStart, job.indexOf('\n      - name:', watchdogStart + 1));
     const cathedralStep = job.slice(cathedralStart);
-    expect(job).toContain('needs: [deploy, resolve-nonit-publish, validate-dist, validate-live, publish]');
+    expect(job).toContain('needs: [resolve-publish-plan, deploy, resolve-nonit-publish, validate-dist, validate-live, publish]');
     expect(job).toMatch(/if:\s*>-\s*\n\s*\$\{\{ always\(\)/);
     expect(job).toContain("needs.deploy.result == 'success'");
     // The old gate skipped the watchdog exactly when the live site was broken.

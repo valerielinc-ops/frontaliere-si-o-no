@@ -13,6 +13,9 @@ import {
   urlLocale,
 } from '../../scripts/ci/build-sitemap-family-bridge-evidence.mjs';
 import {
+  SITEMAP_DEMAND_NOINDEX_DECISION_REASON,
+  SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
+  SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
   SITEMAP_LEFT_OUT_RECEIPT_KIND,
   evaluateSitemapFamilyCoverage,
   sitemapLeftOutReceiptName,
@@ -446,5 +449,91 @@ describe('bridge evidence and the low-yield removals of a retention family', () 
     const withoutReceipts = buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir });
     const broken = evaluateSitemapFamilyCoverage(previousSnapshot, currentSnapshot, { version: 1, decreases: [] }, withoutReceipts);
     expect(broken.regressions.map(({ family }: { family: string }) => family)).toContain('orphan-landings');
+  });
+});
+
+describe('retention builder: event details the P1 demand gate set noindex,follow', () => {
+  const FAMILY = SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES.events;
+  const ORIGIN = 'https://frontaliereticino.ch';
+  // Invented event, four languages.
+  const urls = [
+    `${ORIGIN}/eventi/zurigo/borgo-finto/serata-inventata-2027-03-20/`,
+    `${ORIGIN}/en/events/zurich/borgo-finto/serata-inventata-2027-03-20/`,
+    `${ORIGIN}/de/veranstaltungen/zurich/borgo-finto/serata-inventata-2027-03-20/`,
+    `${ORIGIN}/fr/evenements/zurich/borgo-finto/serata-inventata-2027-03-20/`,
+  ];
+  const keep = `${ORIGIN}/eventi/ticino/citta-finta/festa-inventata-2027-01-01/`;
+  const page = (url: string, robots = 'noindex,follow', canonical = url) =>
+    `<html><head><meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}"></head><body>x</body></html>`;
+  const route = (url: string) => new URL(url).pathname.replace(/^\/+|\/+$/gu, '');
+
+  function build(opts: { receipt: boolean; decision?: Record<string, string | number>; pages: Record<string, string>; family?: string }) {
+    const root = tempRoot();
+    for (const [url, html] of Object.entries(opts.pages)) writeFile(root, `${route(url)}/index.html`, html);
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const listed = opts.receipt ? urls.filter((u) => urlLocale(u) === locale) : [];
+      writeFile(root, `assets/${sitemapLeftOutReceiptName(FAMILY, locale)}`, JSON.stringify({
+        schemaVersion: 1, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family: FAMILY, locale, urls: listed,
+        decisions: Object.fromEntries(listed.map((u) => [u, opts.decision ?? { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 0, windowDays: 90 }])),
+      }));
+    }
+    const family = opts.family ?? 'sitemap-eventi.xml';
+    return buildSitemapFamilyRetentionEvidence({
+      previousSnapshot: { version: 3, perSitemap: { [family]: [keep, ...urls] } },
+      currentSnapshot: { version: 3, perSitemap: { [family]: [keep] } },
+      distDir: root,
+      leftOutDir: path.join(root, 'assets'),
+    });
+  }
+  const conforming = () => Object.fromEntries(urls.map((u) => [u, page(u)]));
+
+  it('accepts a receipt-listed detail whose real page is noindex,follow with a self canonical, and hashes the file', () => {
+    const evidence = build({ receipt: true, pages: conforming() });
+    expect(evidence.complete).toBe(true);
+    expect(evidence.notRetained).toEqual([]);
+    expect(evidence.entries).toHaveLength(4);
+    for (const entry of evidence.entries) {
+      expect(entry).toMatchObject({ family: 'events', robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_DEMAND_NOINDEX_REASON });
+      expect(entry.hash).toBe(crypto.createHash('sha256').update(page(entry.url)).digest('hex'));
+    }
+  });
+
+  it('refuses every URL when the receipt does not list it', () => {
+    const evidence = build({ receipt: false, pages: conforming() });
+    expect(evidence.entries).toEqual([]);
+    expect(evidence.notRetained).toHaveLength(4);
+  });
+
+  it('refuses a listed URL whose page is index, canonical elsewhere or absent', () => {
+    const [it, en, de] = urls;
+    const evidence = build({
+      receipt: true,
+      pages: { [it]: page(it, 'index,follow'), [en]: page(en, 'noindex,follow', `${ORIGIN}/en/events/altro/`), [de]: page(de) },
+    });
+    expect(evidence.entries.map((e: { url: string }) => e.url)).toEqual([de]);
+    expect(evidence.notRetained.map((n: { reason: string }) => n.reason).sort()).toEqual([
+      'demand-gated page is not noindex,follow',
+      'page canonical is not the page itself',
+      'page file is absent from dist',
+    ]);
+  });
+
+  it('refuses a listed URL whose decision is missing, from another reason, or read impressions', () => {
+    expect(build({ receipt: true, decision: { reason: 'low-yield-sitemap-left-out', impressions: 0 }, pages: conforming() }).entries).toEqual([]);
+    expect(build({ receipt: true, decision: { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 2 }, pages: conforming() }).entries).toEqual([]);
+    expect(build({ receipt: true, decision: {}, pages: conforming() }).entries).toEqual([]);
+  });
+
+  it('does not cover a removed URL of a family that is not events (the receipt family is events only)', () => {
+    const root = tempRoot();
+    const other = [`${ORIGIN}/lavoro/a/`, `${ORIGIN}/lavoro/b/`];
+    for (const url of other) writeFile(root, `${route(url)}/index.html`, page(url));
+    const evidence = buildSitemapFamilyRetentionEvidence({
+      previousSnapshot: { version: 3, perSitemap: { 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`, ...other] } },
+      currentSnapshot: { version: 3, perSitemap: { 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`] } },
+      distDir: root,
+      leftOutDir: path.join(root, 'assets'),
+    });
+    expect(evidence.entries).toEqual([]);
   });
 });

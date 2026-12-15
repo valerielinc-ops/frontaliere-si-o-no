@@ -62,22 +62,24 @@ describe('git-commit-data.sh GitHub auth hardening', () => {
       /\brun_bounded "(?:\$GIT_COMMIT_DATA_[A-Z_]+_TIMEOUT_SECONDS|\$push_timeout|\$PUSH_TIMEOUT)"/.test(text));
     const localArchiveOps = boundedOps.filter(({ text }) => text.includes('GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS'));
     const networkOps = boundedOps.filter(({ text }) => !text.includes('GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS'));
-    expect(localArchiveOps.map(({ text }) => /"git archive ([^"]+)"/.exec(text)?.[1])).toEqual([
+    expect(localArchiveOps.map(({ text }) => /"extract ([^"]+)"/.exec(text)?.[1])).toEqual([
       'remote crawler ownership view',
       'changed crawler ownership slices',
     ]);
     for (const operation of localArchiveOps) {
       const index = code.findIndex(({ number }) => number === operation.number);
       const command = code.slice(index, index + 2).map(({ text }) => text).join('\n');
-      expect(command).toContain('git archive --format=tar');
+      // reads blobs already local (prefetched in one request): no remote, no URL
+      expect(command).toContain('extract-tree-paths.sh');
       expect(command).not.toMatch(/--remote|https?:\/\/|ssh:\/\//u);
     }
-    // the history API lookup, the fetch of the retry loop, three pulls, two pushes.
+    // the history API lookup, the batch fetch-pack of the missing ownership slices, the fetch of the
+    // retry loop, three pulls, two pushes.
     expect(networkOps.map(({ text }) =>
       /TIMEOUT_SECONDS" "gh (\w+)/.exec(text)?.[1]
       ?? /TIMEOUT_SECONDS" (?:\\$|"git (\w+))/.exec(text)?.[1]
       ?? 'push')).toEqual([
-      'api', 'fetch', 'push', 'pull', 'pull', 'pull', 'push',
+      'api', 'fetch', 'fetch', 'push', 'pull', 'pull', 'pull', 'push',
     ]);
 
     const refreshedJustBefore = (line: { number: number }) => {
@@ -97,7 +99,7 @@ describe('git-commit-data.sh GitHub auth hardening', () => {
     const fetchLoop = bodyOf('git_fetch_retry');
     const historyLookup = bodyOf('lookup_remote_path_history');
     const direct = networkOps.filter((op) => !inBody(fetchLoop, op) && !inBody(historyLookup, op));
-    expect(direct).toHaveLength(5);
+    expect(direct).toHaveLength(6);
     for (const op of direct) {
       expect(refreshedJustBefore(op), `missing ensure_git_auth before line ${op.number}: ${op.text.trim()}`).toBe(true);
     }

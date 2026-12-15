@@ -1,0 +1,27 @@
+{
+  "companyKey": "neovac-ag",
+  "companyName": "NeoVac AG",
+  "companyHost": "recruitingapp-2781.umantis.com",
+  "verifiedEmployerDomain": "neovac.ch",
+  "platform": "umantis.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://recruitingapp-2781.umantis.com/Jobs/1?lang=ger&ContentOnly=&message="
+  ],
+  "detailTemplate": "/Vacancies/*/Description/1",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Teamleiter:in Logistik",
+    "Sachbearbeiter:in Energieabrechnung mit Italienisch-Kenntnissen",
+    "Sachbearbeiter:in Montageplanung",
+    "Servicetechniker:in Raum Zürich/Baar",
+    "Software Engineer:in C#/.NET"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:20:05.482Z",
+  "candidateKey": "neovac@oberriet-sg"
+}

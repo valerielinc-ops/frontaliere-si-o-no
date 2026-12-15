@@ -1,0 +1,27 @@
+{
+  "companyKey": "bonita-de",
+  "companyName": "BONITA (Schweiz) Retail AG",
+  "companyHost": "bonita.de",
+  "verifiedEmployerDomain": "bonita.de",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.bonita.de/de/de/jobs/list"
+  ],
+  "detailTemplate": "/de/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 112,
+  "sampleTitles": [
+    "Zum Job",
+    "Zum Job",
+    "Zum Job",
+    "Zum Job",
+    "Zum Job"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-14T22:42:02.058Z",
+  "candidateKey": "bonita-retail@zug"
+}

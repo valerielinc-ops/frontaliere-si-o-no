@@ -66,10 +66,20 @@ jobs:
             /scripts/lib/corpus-identity.mjs
             /scripts/lib/corpus-identity.json
             /scripts/lib/corpus-github-pat.mjs
+            /scripts/ci/lib/corpus-account-pause.mjs
             /scripts/lib/google-service-account-token.mjs
             /scripts/lib/remote-config-template-url.mjs
             /scripts/ci/export-corpus-github-pat.mjs
           sparse-checkout-cone-mode: false
+
+      - name: Hold suspended corpus transport before credential loading
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          if [ "$paused" != false ]; then
+            echo "::error::the former GitHub corpus transport is paused by owner decision"
+            exit 1
+          fi
 
       - name: Guard - target branch must not be nanako's default branch
         id: guard

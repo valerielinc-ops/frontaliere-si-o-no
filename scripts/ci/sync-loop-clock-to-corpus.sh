@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
+source "$site_root/scripts/ci/lib/corpus-transport-guard.sh"
+
+target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
+target_url=${LOOP_CLOCK_CORPUS_URL:-https://github.com/${target_repo}.git}
+corpus_transport_guard 'loop-clock' "$target_url" "$site_root"
 : "${CORPUS_GITHUB_PAT:?CORPUS_GITHUB_PAT is required for the loop-clock corpus transport}"
 : "${GITHUB_SHA:?GITHUB_SHA is required for a deterministic transport branch}"
 
-site_root=${GITHUB_WORKSPACE:-$(git rev-parse --show-toplevel)}
-target_repo=${CORPUS_REPOSITORY:-$(node "$site_root/scripts/lib/corpus-identity.mjs" fullName)}
-target_url=${LOOP_CLOCK_CORPUS_URL:-https://github.com/${target_repo}.git}
 target_branch=loop-clock-triage-sweep-contract-sync
 target_path=.github/workflows/issue-triage-sweep.yml
 work=$(mktemp -d)

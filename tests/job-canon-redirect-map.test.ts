@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -248,6 +249,72 @@ describe('jobCanonRedirectMapPlugin', () => {
     }
     expect(logicalDigest.digest('hex')).toBe(manifest.logical.canonicalEntriesSha256);
   });
+
+  it('binds the exact canton-root scope to producer and native publication digests', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-canton-root-'));
+    const slug = 'archived-zurich-fixture';
+    const output = path.join(root, 'dist', 'job-canon');
+    const shardName = `${jobCanonV2ShardKey(slug)}.json`;
+    const shardFile = path.join(output, 'v2', shardName);
+    const manifestPath = path.join(output, 'manifest.json');
+    const overrideFile = path.join(root, 'data', 'job-canonical-overrides.json');
+    const prefix = { it: '/cerca-lavoro-zurigo', en: '/en/find-jobs-zurich' };
+    const policy = { slug, locale: 'de', path: '/de/jobs-in-zurich/' };
+    const runConfig = async (config: string) => {
+      fs.writeFileSync(overrideFile, config);
+      setJobCanonOrderingFields([]);
+      const plugin = jobCanonRedirectMapPlugin(root);
+      await (plugin.closeBundle as () => Promise<void>).call(plugin);
+    };
+    const run = (scope: unknown) => runConfig(JSON.stringify({ overrides: {}, cantonRootRedirects: scope }));
+    const publicationGate = () => execFileSync('bash', [
+      '-c', 'source scripts/lib/deploy-it-pages-prep.sh && _validate_pages_job_canon_release "$1" 1001',
+      'validate', output,
+    ], { encoding: 'utf8', stdio: 'pipe' });
+    try {
+      fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+      fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });
+      fs.writeFileSync(path.join(root, 'data', 'jobs.json'), '[]');
+      fs.writeFileSync(path.join(root, 'dist', 'data', 'jobs-slug-map.json'), '[]');
+      writeAllKnownJobSlugs({
+        [slug]: { it: `${prefix.it}/${slug}/`, en: `${prefix.en}/${slug}/` },
+      }, root);
+      await run([policy]);
+      const authorized = { ...prefix, cantonRootRedirects: { de: policy.path } };
+      const raw = fs.readFileSync(shardFile);
+      expect(JSON.parse(raw.toString())).toEqual({ [slug]: authorized });
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const canonicalHash = createHash('sha256').update(`${JSON.stringify(slug)}:${JSON.stringify(authorized)}\n`).digest('hex');
+      expect(manifest.v2.files[shardName].sha256).toBe(createHash('sha256').update(raw).digest('hex'));
+      expect(manifest.v2.files[shardName].canonicalEntriesSha256).toBe(canonicalHash);
+      expect(manifest.logical.canonicalEntriesSha256).toBe(canonicalHash);
+      expect(() => publicationGate()).not.toThrow();
+
+      const changed = JSON.stringify({ [slug]: { ...authorized, cantonRootRedirects: { de: '/de/jobs-in-bern/' } } });
+      fs.writeFileSync(shardFile, changed);
+      manifest.v2.files[shardName].bytes = Buffer.byteLength(changed);
+      manifest.v2.files[shardName].sha256 = createHash('sha256').update(changed).digest('hex');
+      fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+      try {
+        publicationGate();
+        throw new Error('The publication gate accepted a modified canton-root scope');
+      } catch (error) {
+        expect(String((error as { stderr?: string }).stderr)).toMatch(/canonical digest does not match manifest/);
+      }
+
+      await expect(runConfig(`{"cantonRootRedirects":[${JSON.stringify(policy)}],"cantonRootRedirects":[]}`))
+        .rejects.toThrow(/duplicate JSON object key "cantonRootRedirects"/);
+      await expect(runConfig(`{"cantonRootRedirects":[{"path":"/de/jobs-in-bern/",${JSON.stringify(policy).slice(1)}]}`))
+        .rejects.toThrow(/duplicate JSON object key "path"/);
+      await expect(run([policy, policy])).rejects.toThrow(/Duplicate job-canon canton-root locale/);
+      await expect(run([{ ...policy, slug: 'unknown-zurich' }])).rejects.toThrow(/scope names an unknown slug/);
+      await expect(run([{ ...policy, locale: 'en', path: '/en/find-jobs-zurich/' }])).rejects.toThrow(/conflicts with route ownership/);
+      await expect(run([{ ...policy, path: '/de/artikel-schweiz/' }])).rejects.toThrow(/Invalid canonical canton-root redirect target/);
+      await expect(run([{ ...policy, path: '/de/jobs-in-schweiz/' }])).rejects.toThrow(/Invalid canonical canton-root redirect target/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 
   it('emits a v2 shard larger than the former size threshold with valid integrity metadata', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-large-v2-shard-'));

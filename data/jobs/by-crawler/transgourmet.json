@@ -1,6 +1,6 @@
 {
   "crawlerKey": "transgourmet",
-  "assembledAt": "2026-12-08T21:22:55.022Z",
+  "assembledAt": "2026-12-13T20:33:50.034Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -2498,8 +2498,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel",
         "it": "mitarbeiterin-addetto-a-alle-vendite-kasse-e-check-in-transgourmet-biel",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        "en": "sales-associate-cashier-and-check-in-transgourmet-biel",
+        "fr": "employee-employe-de-vente-caisse-et-enregistrement-transgourmet-biel"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2562,6 +2562,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-kasse-und-check-in-transgourmet-biel"
         ]
       },

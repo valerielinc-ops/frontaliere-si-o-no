@@ -93,6 +93,7 @@ import { LEGACY_FUEL_SECTIONS } from '../scripts/lib/fuel-station-aliases.mjs';
 import { FUEL_ITALY_SLUG, FUEL_SECTION_SLUG } from './shared/fuelRouteSlugs.mjs';
 import { generateRelatedLinksBlock, JOB_LISTING_ROOT, renderAboveFoldJobCta } from './shared/relatedLinks';
 import {
+  buildFuelIndexPath,
   generateFuelIndexPages,
   isFuelLeafEmitted,
   renderFuelIndexHubLinks,
@@ -378,6 +379,7 @@ interface SwissStation {
   };
   sp95SourceQuality?: string | null;
   dieselSourceQuality?: string | null;
+  source?: string;
   inventorySource?: string;
   inventoryId?: string;
   inventoryObservedAt?: string | null;
@@ -412,6 +414,7 @@ interface FuelPricesDataset {
    * national URLs.
    */
   national?: {
+    country?: string;
     scope?: 'national' | string;
     coverageType?: 'provider-snapshot' | 'registry-plus-price-snapshot' | string;
     inventoryCompleteness?: 'not-verified' | string;
@@ -1728,6 +1731,44 @@ function renderRecentMonthsArchiveNav(args: {
   </aside>`;
 }
 
+/** Show the national sample separately from the regional price in the heading. */
+function renderSwissFuelComparison(dataset: FuelPricesDataset, fuel: FuelType, locale: FuelDailyLocale): string {
+  const snapshot = dataset.national;
+  if (snapshot?.country !== 'CH' || snapshot.scope !== 'national'
+    || snapshot.source?.sourceId !== 'tcs-benzinpreis-cloud-function'
+    || snapshot.source.timestampKind !== 'retrieved-snapshot') return '';
+
+  const acquiredAt = snapshot.source.observedAt;
+  if (!acquiredAt || !Number.isFinite(Date.parse(acquiredAt))) return '';
+  // The national registry also contains unpriced OSM inventory. Only include
+  // the requested fuel from the TCS acquisition to which the date refers.
+  const prices: number[] = [];
+  for (const station of snapshot.stations ?? []) {
+    if (station.source !== snapshot.source.sourceId || station.observedAt !== acquiredAt) continue;
+    if (station.priceStatus?.[fuel === 'diesel' ? 'diesel' : 'sp95'] !== 'available') continue;
+    const price = pricesFromStation(station)?.[fuel];
+    if (price != null) prices.push(price);
+  }
+  const average = mean(prices);
+  if (average === null) return '';
+
+  const price = formatPrice(average, locale);
+  const date = formatFuelDateDisplay(new Date(acquiredAt));
+  const count = prices.length.toLocaleString(`${locale}-CH`);
+  const label = FUEL_TYPE_LABEL[locale][fuel];
+  const copy = {
+    it: { heading: `Prezzo ${fuel === 'diesel' ? 'del gasolio (diesel)' : 'della benzina'} in Svizzera`, detail: `Media del campione TCS di ${count} stazioni con prezzo disponibile, rilevato il ${date}.`, link: 'Confronta i prezzi delle stazioni per cantone' },
+    en: { heading: `${label} price in Switzerland`, detail: `Average for the TCS sample of ${count} stations with a price, collected on ${date}.`, link: 'Compare station prices by canton' },
+    de: { heading: `${label}preis in der Schweiz`, detail: `Durchschnitt der TCS-Stichprobe aus ${count} Tankstellen mit Preisangabe, erhoben am ${date}.`, link: 'Tankstellenpreise nach Kanton vergleichen' },
+    fr: { heading: `Prix ${frFuelOf(label)} en Suisse`, detail: `Moyenne de l’échantillon TCS de ${count} stations avec un prix disponible, relevé le ${date}.`, link: 'Comparer les prix des stations par canton' },
+  }[locale];
+  return `<section aria-labelledby="fuelSwissComparison" class="s-card">
+    <h2 id="fuelSwissComparison" class="s-h2">${esc(copy.heading)}</h2>
+    <p><strong>${esc(price)} CHF/l</strong> · ${esc(copy.detail)}</p>
+    <a class="text-accent font-semibold underline" href="${buildFuelIndexPath(locale, fuel, 'swissStations')}">${esc(copy.link)}</a>
+  </section>`;
+}
+
 function renderPage(inp: PageInputs): string {
   const { locale, fuel, zone, dataset, history, archivePaths, canonicalPath, today, alternates, distDir, rootDir, stationContexts, emittedStationPaths } = inp;
   const copy = COPY[locale];
@@ -2121,6 +2162,7 @@ function renderPage(inp: PageInputs): string {
     </div>
   </section>
   ${euroRateNoteHtml}
+  ${zone ? '' : renderSwissFuelComparison(dataset, fuel, locale)}
   ${unavailableNoteHtml}
   ${renderAboveFoldJobCta(locale)}
   <section class="s-card" style="margin:0 0 24px" aria-labelledby="fuelReview">

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2026-12-08T21:33:41.232Z",
+  "assembledAt": "2026-12-13T20:04:35.854Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -1324,12 +1324,12 @@
     },
     {
       "id": "ghol-beed86ed5b7d",
-      "slug": "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires",
+      "slug": "infermiera-polivalente-in-pediatria-emergenza-pediatrica-consulzioni-ambulatoriali-groupement-hospitalier-de-l-ouest",
       "slugByLocale": {
         "fr": "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires",
-        "it": "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires",
-        "en": "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires",
-        "de": "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
+        "it": "infermiera-polivalente-in-pediatria-emergenza-pediatrica-consulzioni-ambulatoriali-groupement-hospitalier-de-l-ouest",
+        "en": "multipurpose-nurse-in-pediatrics-pediatric-emergency-ambulatory-consultations-groupement-hospitalier-de-l-ouest",
+        "de": "mehrzweck-krankenschwester-in-der-padiatrie-padiatrischen-notfall-ambulanz-konsultationen-groupement-hospitalier-de-l"
       },
       "company": "Groupement Hospitalier de l'Ouest Lémanique",
       "companyKey": "ghol",
@@ -1387,7 +1387,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:33:04.941Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:33:04.941Z"
+      "firstSeenAt": "2026-12-08T21:33:04.941Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
+        ],
+        "en": [
+          "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
+        ],
+        "de": [
+          "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
+      ]
     }
   ]
 }

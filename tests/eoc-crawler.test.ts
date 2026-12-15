@@ -20,6 +20,7 @@ import {
   ensureAdapterSeedUrls,
   fetchEocJobDetailUrls,
   postProcessEocJobsInMemory,
+  partitionEocVacancies,
   stabilizeEocSlugsInMemory,
 } from '@/scripts/update-eoc-jobs.mjs';
 
@@ -45,6 +46,25 @@ describe('EOC authoritative Umantis discovery', () => {
     expect(new Set(result.urls).size).toBe(11);
   });
 
+  it.each(['vacancies', 'spontaneous'])('preserves the source institute filter across every %s page', async (view) => {
+    const requests: URL[] = [];
+    const fetchPageImpl = async (input: string) => {
+      const url = new URL(input);
+      requests.push(url);
+      return requests.length === 1
+        ? eocListing(Array.from({ length: 10 }, (_, index) => 1000 + index))
+        : eocListing([2851]) + '<!-- <a href="/Vacancies/888/Description/4"> -->'
+          + '<a href="https://other.umantis.com/Vacancies/777/Description/4">other tenant</a>'
+          + '<a HREF="/Vacancies/666/Description/4" href="/Vacancies/667/Description/4">ambiguous</a>';
+    };
+    const result = await fetchEocJobDetailUrls({ view, fetchPageImpl, delayMs: 0 });
+    expect(result.urls).toHaveLength(11);
+    expect(requests[0].searchParams.get('CompanyID')?.split('|')[0]).toBe(view === 'vacancies' ? '67' : '68');
+    expect(requests[1].searchParams.get('CompanyID')).toBe(requests[0].searchParams.get('CompanyID'));
+    expect(requests[1].searchParams.get('DesignID')).toBe('10003');
+    expect(requests[1].searchParams.get('Reset')).toBeNull();
+  });
+
   it('fails closed on unavailable pagination or a missing filtered-listing token', async () => {
     const page1 = eocListing(Array.from({ length: 10 }, (_, index) => 2001 + index));
     const unavailable = async (url: string) => String(url).includes('tc66856=p2') ? null : page1;
@@ -65,6 +85,19 @@ describe('EOC authoritative Umantis discovery', () => {
       pagesFetched: 1,
       duplicateIdentity: 0,
     });
+  });
+});
+
+describe('EOC vacancy publication', () => {
+  it('retires only confirmed pool identities, preserving prior routes as proof', () => {
+    const url = (id: string) => `https://recruitingapp-2761.umantis.com/Vacancies/${id}/Description/4`;
+    const previous = ['1950', '2851', '1000', '1001'].map((id) => ({ url: url(id), slug: 'old-' + id }));
+    const foreign = { url: 'https://other.umantis.com/Vacancies/1950/Description/4', slug: 'other' };
+    const current = [...previous.map((job) => ({ ...job, slug: job.slug + '-new' })), foreign, {url: url('1002')}];
+    const result = partitionEocVacancies(current, previous, [url('2851'), url('1000')], [url('1950'), url('1000'), url('1002')]);
+    expect(result.jobs).toEqual([current[1], current[2], current[3], foreign]);
+    expect(result.housekeepingProof).toEqual([{ job: previous[0], definitive: true, reason: 'eoc-spontaneous-application' }]);
+    expect(partitionEocVacancies(current, previous, [], []).jobs).toEqual(current);
   });
 });
 

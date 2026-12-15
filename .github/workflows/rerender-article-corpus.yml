@@ -162,6 +162,8 @@ on:
       - 'build-plugins/blogImageCdnFinalizePlugin.ts'
       - 'scripts/rerender-article-corpus.mjs'
       - 'scripts/lib/article-corpus-overlay.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - 'scripts/lib/article-image-postcondition.mjs'
       - 'scripts/lib/remote-hero-sizes.mjs'
       - 'scripts/lib/corpus-canton-exclusion.mjs'
@@ -320,7 +322,6 @@ jobs:
     concurrency:
       group: rerender-corpus-${{ matrix.section }}
       cancel-in-progress: false
-    environment: shard-secrets-overflow
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -355,6 +356,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      - name: Hold legacy article shard publisher before side effects
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes)"
+          if [ "$paused" != false ]; then
+            echo "::error::legacy GitHub article shard publishing is paused until the Forgejo release publisher passes qualification"
+            exit 1
+          fi
 
       - name: Install article renderer runtime dependencies
         run: bash scripts/lib/install-article-renderer-runtime-deps.sh
@@ -401,14 +411,6 @@ jobs:
           # on the section; keep the shared npm bootstrap short and give this
           # entrypoint the same bounded 30m budget for both sections.
           PINNED_TSX_ENTRYPOINT_TIMEOUT_SECONDS: '1800'
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           # Dispatch inputs reach the shell as DATA, never as script text.
           INPUT_SECTION: ${{ matrix.section }}
           INPUT_LOCALE: ${{ inputs.locale || 'all' }}

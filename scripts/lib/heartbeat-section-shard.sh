@@ -45,6 +45,9 @@ if ! [[ "$source_sha" =~ ^[0-9a-fA-F]{40}$ ]]; then
 fi
 
 shard_repo="${SHARD_REPO_OVERRIDE:-git@github.com:$shard_owner/frontaliere-$section-$loc.git}"
+if ! shard_guard_legacy_article_shard_write "$section" "$shard_repo"; then
+  exit 1
+fi
 label="$section-$loc heartbeat"
 section_upper="$(printf '%s' "$section" | LC_ALL=C tr '[:lower:]' '[:upper:]')"
 loc_upper="$(printf '%s' "$loc" | LC_ALL=C tr '[:lower:]' '[:upper:]')"

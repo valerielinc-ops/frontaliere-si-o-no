@@ -91,6 +91,15 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Hold legacy corpus reads
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          if [ "$paused" != false ]; then
+            echo '::error::corpus drift check is paused until the private Forgejo manifest reader is qualified'
+            exit 1
+          fi
+
       # Nessun `npm ci`: lo script usa solo builtin Node piu' `fetch`. Aggiungere
       # una install da ~1,4 GB a un controllo di sola lettura lo renderebbe il
       # workflow piu' lento del repo per nessun guadagno.

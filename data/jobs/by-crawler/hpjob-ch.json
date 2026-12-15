@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-08T21:24:35.988Z",
+  "assembledAt": "2026-12-13T20:07:45.976Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "logistiker-cfc-hp-job-gmbh-trubbach",
         "en": "efz-logistics-hp-job-gmbh-trubbach-st-gallen",
-        "de": "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
+        "de": "logistiker-efz-hp-job-gmbh-trubbach",
         "fr": "efz-logistique-hp-job-gmbh-trubbach-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -66,7 +66,7 @@
           "logistiker-efz-hp-job-gmbh-trubbach"
         ],
         "de": [
-          "logistiker-efz-hp-job-gmbh-trubbach"
+          "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
         ],
         "fr": [
           "logistiker-efz-hp-job-gmbh-trubbach"
@@ -96,7 +96,7 @@
       "slugByLocale": {
         "it": "produzione-cnc-polimeccanica-in-funzionamento-a-3-turni-hp-job-gmbh-heiden-appenzell-ausserrhoden",
         "en": "polymechanic-cnc-production-in-3-shift-operation-hp-job-gmbh-heiden-appenzell-ausserrhoden",
-        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
+        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden",
         "fr": "production-de-cnc-polymecanique-en-3-equipes-hp-job-gmbh-heiden-appenzell-ausserrhoden"
       },
       "company": "HP Job GmbH",
@@ -142,8 +142,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
-        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
+        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -153,7 +152,7 @@
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ],
         "de": [
-          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ],
         "fr": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
@@ -179,12 +178,12 @@
     },
     {
       "id": "hpjob-ch-d9115fe928c8",
-      "slug": "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
+      "slug": "pianificatore-della-produzione-con-potenziale-per-diventare-responsabile-pps-hp-job-gmbh-trubbach",
       "slugByLocale": {
-        "it": "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
-        "en": "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
-        "de": "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
-        "fr": "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
+        "it": "pianificatore-della-produzione-con-potenziale-per-diventare-responsabile-pps-hp-job-gmbh-trubbach",
+        "en": "production-planner-with-potential-to-head-pps-hp-job-gmbh-trubbach",
+        "de": "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
+        "fr": "planificateur-de-production-avec-potentiel-de-tete-de-pps-hp-job-gmbh-trubbach"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -229,11 +228,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch"
+        "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
+        "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
+        "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
+          "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
+        ],
+        "en": [
+          "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
+        ],
+        "de": [
           "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch"
+        ],
+        "fr": [
+          "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
         ]
       },
       "firstSeenAt": "2026-12-07T21:16:12.323Z",
@@ -256,12 +267,12 @@
     },
     {
       "id": "hpjob-ch-f6b91e5cfae3",
-      "slug": "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs",
+      "slug": "dipendente-di-produzione-avor-hp-job-gmbh-buchs",
       "slugByLocale": {
-        "it": "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs",
-        "en": "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs",
-        "de": "produktionsmitarbeiterin-avor-buchs-st-gallen-hpjob-ch-ch",
-        "fr": "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs"
+        "it": "dipendente-di-produzione-avor-hp-job-gmbh-buchs",
+        "en": "production-employee-avor-hp-job-gmbh-buchs",
+        "de": "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs",
+        "fr": "employe-de-production-avor-hp-job-gmbh-buchs"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -306,11 +317,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "produktionsmitarbeiterin-avor-buchs-st-gallen-hpjob-ch-ch"
+        "produktionsmitarbeiterin-avor-buchs-st-gallen-hpjob-ch-ch",
+        "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmitarbeiterin-avor-buchs-st-gallen-hpjob-ch-ch",
+          "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs"
+        ],
+        "en": [
+          "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs"
+        ],
+        "de": [
           "produktionsmitarbeiterin-avor-buchs-st-gallen-hpjob-ch-ch"
+        ],
+        "fr": [
+          "produktionsmitarbeiterin-avor-hp-job-gmbh-buchs"
         ]
       },
       "firstSeenAt": "2026-12-07T21:16:12.321Z",

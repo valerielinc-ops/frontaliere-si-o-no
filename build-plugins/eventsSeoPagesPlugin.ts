@@ -67,7 +67,11 @@ import { inlineScriptJson } from './shared/inlineJsonScript';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
-import { SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES } from '../scripts/lib/sitemap-family-coverage.mjs';
+import {
+  SITEMAP_DEMAND_NOINDEX_DECISION_REASON,
+  SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
+  SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
+} from '../scripts/lib/sitemap-family-coverage.mjs';
 import {
   LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
   createLowYieldSitemapRule,
@@ -5317,6 +5321,38 @@ function eventDetailDemandGate(rootDir: string): (entry: { canton: string; comun
     || demand.hasImpressions(LOCALES.map((locale) => pathForEventDetail(locale, comune, slug, canton)));
 }
 
+/**
+ * Receipt of the upcoming details the P1 demand gate set `demandIndexable=false`
+ * in this build (the gate answers false only when it is active, the canton is
+ * not a border canton and none of the four language URLs had an impression in
+ * the 90-day window, so the impressions read are 0 by construction). Every
+ * language URL of such a detail is listed with the decision, because the four
+ * hreflang URLs share one verdict. Details the gate did not decide on are never
+ * listed. Feeds the coverage gate's `event-demand-noindex-follow` retention.
+ */
+export function writeDemandNoindexReceipts(
+  distDir: string,
+  entries: Iterable<{ canton: string; comune: string; slug: string }>,
+  demandIndexable: (entry: { canton: string; comune: string; slug: string }, isPast: boolean) => boolean,
+): number {
+  const paths: string[] = [];
+  const decisions = new Map<string, Record<string, string | number>>();
+  for (const entry of entries) {
+    if (demandIndexable(entry, false)) continue;
+    for (const locale of LOCALES) {
+      const urlPath = pathForEventDetail(locale, entry.comune, entry.slug, entry.canton);
+      paths.push(urlPath);
+      decisions.set(urlPath, { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 0, windowDays: 90 });
+    }
+  }
+  return writeLowYieldLeftOutReceipts({
+    distDir,
+    family: SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES.events,
+    leftOutPaths: paths,
+    decisions,
+  });
+}
+
 export function eventsSeoPagesPlugin(rootDir: string): Plugin {
   return {
     name: 'events-seo-pages',
@@ -5881,6 +5917,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths });
       // Same schema and folder, own family key: only hub URLs, never event details.
       writeLowYieldLeftOutReceipts({ distDir, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [...noindexHubPaths] });
+      // Upcoming details the demand gate set noindex,follow in this build.
+      writeDemandNoindexReceipts(distDir, detailSlugs.values(), demandIndexable);
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');
