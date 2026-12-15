@@ -1,7 +1,7 @@
 {
   "key": "migros-hq",
   "label": "Migros HQ Zürich",
-  "generatedAt": "2026-12-08T21:54:48.364Z",
+  "generatedAt": "2026-12-15T19:05:12.495Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -15,12 +15,12 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 1,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 5170,
-  "avgDurationMs": 5170,
+  "durationMs": 10902,
+  "avgDurationMs": 10902,
   "durationHistory": [
-    5170
+    10902
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migros-genossenschafts-bund/application-manager-wmd/c7a8f09b-0219-4d8c-b9ba-8926d74095c9",
       "source": "Migros-Genossenschafts-Bund National Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:54:31.442Z",
+      "crawledAt": "2026-12-15T19:04:58.788Z",
       "addressLocality": "Zürich",
       "streetAddress": "Limmatstrasse 152",
       "postalCode": "8001",
@@ -59,7 +59,7 @@
       "salaryMax": 126000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:54:31.442Z",
+      "validThrough": "2027-01-14T19:04:58.788Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -70,58 +70,7 @@
       }
     }
   ],
-  "removedJobs": [
-    {
-      "id": "migros-hq-c13ef844ed5b",
-      "slug": "ingegnere-software-fullstack-senior-m-w-d-migros-genossenschafts-bund-zurich-6tysqi",
-      "company": "Migros HQ Zürich",
-      "companyKey": "migros-hq",
-      "companyDomain": "migros.ch",
-      "title": "(Senior) Fullstack Software Engineer (w/m/d)",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migros-genossenschafts-bund/senior-fullstack-software-engineer-wmd/09ccf7b4-dac3-4044-8c6b-e99ce019a15e",
-      "source": "Migros-Genossenschafts-Bund National Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:02.412Z",
-      "addressLocality": "Zürich",
-      "streetAddress": "Limmatstrasse 152",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Retail",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-28T00:43:25+02:00",
-      "postedDate": "2026-09-28T00:43:25+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migros-genossenschafts-bund/senior-fullstack-software-engineer-wmd/09ccf7b4-dac3-4044-8c6b-e99ce019a15e",
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 5304,
-      "retranslationAttempts": 4,
-      "firstSeenAt": "2026-07-08T11:17:49.458Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:35:02.412Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-07T22:03:43.932Z",
-      "_qualityScore": 99,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "migros-hq-453100a7e7dc",
@@ -135,7 +84,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migros-genossenschafts-bund/product-owner-it-service-management-prozesse-wmd/1154b515-4e45-4735-a454-ac9d1965f08c",
       "source": "Migros-Genossenschafts-Bund National Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:54:31.438Z",
+      "crawledAt": "2026-12-15T19:04:58.783Z",
       "addressLocality": "Zürich",
       "streetAddress": "Limmatstrasse 152",
       "postalCode": "8001",
@@ -158,7 +107,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:54:31.438Z",
+      "validThrough": "2027-01-14T19:04:58.783Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -180,7 +129,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migros-genossenschafts-bund/product-owner-servicenow-plattform-basis-wmd/5ebe9a24-db13-4fee-a3b1-b041531b7f2b",
       "source": "Migros-Genossenschafts-Bund National Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:54:31.402Z",
+      "crawledAt": "2026-12-15T19:04:58.688Z",
       "addressLocality": "Zürich",
       "streetAddress": "Limmatstrasse 152",
       "postalCode": "8001",
@@ -203,7 +152,7 @@
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:54:31.402Z",
+      "validThrough": "2027-01-14T19:04:58.688Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -214,5 +163,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "28cfa2feb924b6ecd18fad734ccf7c926169bba9"
 }

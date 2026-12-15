@@ -1,10 +1,10 @@
 {
   "key": "rehaklinik-seewis",
   "label": "Kurhaus",
-  "generatedAt": "2026-12-08T21:56:57.719Z",
+  "generatedAt": "2026-12-15T19:04:26.168Z",
   "total": 3,
-  "discovered": 3,
-  "parsed": 3,
+  "discovered": 2,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "rehaklinik-seewis",
@@ -12,7 +12,7 @@
       "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 3,
     "httpStatuses": [
       {
         "status": 200,
@@ -21,10 +21,6 @@
       {
         "status": 200,
         "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft"
-      },
-      {
-        "status": 200,
-        "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2561019-oberarzt-oberarztin-a-mbf-fur-orthopadie-und-traumatologie-80-100?name=%C3%84rzteschaft"
       },
       {
         "status": 200,
@@ -40,25 +36,23 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 3,
+  "detailCandidates": 2,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 7005,
-  "avgDurationMs": 7005,
+  "unchangedCount": 1,
+  "durationMs": 11304,
+  "avgDurationMs": 11304,
   "durationHistory": [
-    7005
+    11304
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
       "slug": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
@@ -71,7 +65,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:56:39.216Z",
+      "crawledAt": "2026-12-15T19:04:13.279Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -94,7 +88,7 @@
       "salaryMax": 120000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:56:39.216Z",
+      "validThrough": "2027-01-14T19:04:13.279Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -104,6 +98,54 @@
         "completeness": 25
       }
     },
+    {
+      "id": "rehaklinik-seewis-e3e5d3fe5aab",
+      "slug": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
+      "company": "Kurhaus",
+      "companyKey": "rehaklinik-seewis",
+      "companyDomain": "vitrea-gesundheit.ch",
+      "title": "Psychologe / Psychologin (a) 60-100%",
+      "location": "Seewis im Prättigau",
+      "canton": "GR",
+      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
+      "source": "Kurhaus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T19:04:13.277Z",
+      "addressLocality": "Seewis im Prättigau",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7212",
+      "streetAddress": "Seewis im Prättigau",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12",
+      "postedDate": "2026-11-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
+      "firstSeenAt": "2026-10-11T09:42:52.841Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-10T19:04:13.277Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "rehaklinik-seewis-8079a59da204",
       "slug": "medico-caposervizio-medica-caposervizio-a-con-funzione-speciale-per-ortopedia-e-traumatologia-80-100-kurhaus-dussnang",
@@ -141,51 +183,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:56:39.215Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "rehaklinik-seewis-e3e5d3fe5aab",
-      "slug": "psicologo-psicologo-a-80-100-kurhaus-seewis-im-prattigau-e4d225b469",
-      "company": "Kurhaus",
-      "companyKey": "rehaklinik-seewis",
-      "companyDomain": "vitrea-gesundheit.ch",
-      "title": "Psychologe / Psychologin (a) 60-100%",
-      "location": "Seewis im Prättigau",
-      "canton": "GR",
-      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
-      "source": "Kurhaus Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:56:39.210Z",
-      "addressLocality": "Seewis im Prättigau",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7212",
-      "streetAddress": "Seewis im Prättigau",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
-      "firstSeenAt": "2026-10-11T09:42:52.841Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:56:39.210Z",
-      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T19:04:13.284Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -195,5 +194,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "28cfa2feb924b6ecd18fad734ccf7c926169bba9"
 }

@@ -491,7 +491,41 @@
     "expiredAt": "2026-11-27T21:47:47.002Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.postfinance.ch/job/mitarbeiterin-customer-care-firmenkunden-%28wmd%29/75343-de_de"
+    "sourceIdentity": "url:https://jobs.postfinance.ch/job/mitarbeiterin-customer-care-firmenkunden-%28wmd%29/75343-de_de",
+    "previousSlugsByLocale": {
+      "it": [
+        "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
+        "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen"
+      ],
+      "en": [
+        "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen",
+        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"
+      ],
+      "fr": [
+        "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen",
+        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen": "GL",
+        "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen": "GL"
+      },
+      "en": {
+        "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen": "GL",
+        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance": "GL"
+      },
+      "fr": {
+        "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen": "GL",
+        "mitarbeiter-in-customer-care-firmenkunden-w-m-d-postfinance": "GL"
+      }
+    },
+    "previousSlugs": [
+      "addetto-a-all-assistenza-clienti-aziendali-m-f-d-postfinance-niederurnen",
+      "collaboratore-trice-customer-care-firmenkunden-m-w-d-postfinance-niederurnen",
+      "customer-care-employee-corporate-clients-m-f-d-postfinance-niederurnen",
+      "collaborateur-rice-au-service-clientele-des-entreprises-h-f-d-postfinance-niederurnen"
+    ]
   },
   {
     "id": "postfinance-5149afc9b3ce",
