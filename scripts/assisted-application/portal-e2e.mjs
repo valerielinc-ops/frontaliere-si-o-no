@@ -291,7 +291,7 @@ export function fakePortal() {
   // umantis, 2026-10-03: the application form itself asks for the account's password.
   const umantis = { accounts: new Map(), applications: [], refused: [] };
   // Workday, 2026-10-07: one page for «Create Account» and «Sign In», answered by script after the click.
-  const workday = { accounts: new Map(), verifiedAccounts: new Set(), resetEmails: [], resetLinksClaimed: 0, resetLinkSent: false, recoveryUsed: false, recoveryHistoryChecked: false, historyUnavailable: false, activationResends: 0, activationLinksClaimed: 0, alreadyApplied: false, silent: false, cover: false, resumed: false, uploadFails: false, coverLetterUploadFails: false, coverLetterUploads: 0, additionalCvField: false, cvUploads: 0, additionalCvUploads: 0, nativeCvSelector: false, nativeCvSelectorClicks: 0, routeChangesBeforeUpload: false, tenantMode: false, tenantRouteMode: false, routeLandOnHomeAfterLogin: false, routeSessionSequence: 0, nativeCvMultipartUploads: 0, talentPoolRequests: 0, refusedOnce: new Set(), deletedFiles: 0, dropped: 0, registrations: 0, logins: 0, headerSignIns: 0, choiceClicks: { autofill: 0, lastApplication: 0 }, tenantRequests: [], forms: [] };
+  const workday = { accounts: new Map(), verifiedAccounts: new Set(), resetEmails: [], resetLinksClaimed: 0, resetLinkSent: false, recoveryUsed: false, recoveryHistoryChecked: false, historyUnavailable: false, candidateHomeButton: false, activationResends: 0, activationLinksClaimed: 0, alreadyApplied: false, silent: false, cover: false, resumed: false, uploadFails: false, coverLetterUploadFails: false, coverLetterUploads: 0, additionalCvField: false, cvUploads: 0, additionalCvUploads: 0, nativeCvSelector: false, nativeCvSelectorClicks: 0, routeChangesBeforeUpload: false, tenantMode: false, tenantRouteMode: false, routeLandOnHomeAfterLogin: false, routeSessionSequence: 0, nativeCvMultipartUploads: 0, talentPoolRequests: 0, refusedOnce: new Set(), deletedFiles: 0, dropped: 0, registrations: 0, logins: 0, headerSignIns: 0, choiceClicks: { autofill: 0, lastApplication: 0 }, tenantRequests: [], forms: [] };
   const page = (title, body) => `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title}</title></head><body><main>${body}</main></body></html>`;
   const form = (action, inner, multipart = false) => `<form method="post" action="${receiptQuery(action)}"${multipart ? ' enctype="multipart/form-data"' : ''}>${inner}</form>`;
   const registrationForm = ({ submit = true, error = '', includePermit = state.registrationNeedsAnswer, invalidEmail = false } = {}) => {
@@ -484,7 +484,7 @@ export function fakePortal() {
     const signInRoute = tenantMode ? `${WORKDAY_MANUAL_JOB_PATH}?view=sign-in` : '/wd/sign-in';
     const createRoute = tenantMode ? `${WORKDAY_MANUAL_JOB_PATH}?view=create` : '/wd/apply';
     const resetRoute = tenantMode ? `${WORKDAY_MANUAL_JOB_PATH}?view=password-reset-request` : '/wd/password-reset-request';
-    const destination = tenantMode ? `${WORKDAY_MANUAL_JOB_PATH}?view=${workday.recoveryUsed ? 'home' : 'form'}` : `/wd/${workday.recoveryUsed ? 'home' : 'form'}`;
+    const destination = tenantMode ? `${WORKDAY_MANUAL_JOB_PATH}?view=${workday.recoveryUsed && !workday.candidateHomeButton ? 'home' : 'form'}` : `/wd/${workday.recoveryUsed ? 'home' : 'form'}`;
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Careers</title></head><body>
     <header><button id="util" type="button" data-automation-id="utilityButtonSignIn">Sign In</button></header>
     <div id="popup" role="dialog" aria-modal="true" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#fff">
@@ -946,11 +946,16 @@ export function fakePortal() {
           ? send(page('My Applications', '<h1>My Applications</h1><p>You have already applied to Consultant_R-12345-1.</p>'))
           : send(page('My Applications', '<h1>My Applications</h1><p>You have no applications yet.</p>'));
       }
+      if (view === 'user-home') {
+        if (!state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=sign-in`);
+        if (workday.recoveryUsed) workday.recoveryHistoryChecked = true;
+        return send(page('Home page candidato', '<h1>Home page candidato</h1><h2>Le mie candidature</h2><p>Attive (1)</p><p>Inattive (0)</p><p>Verkaufsberater/in — Stato della candidatura: Non inviata</p><button type="button">Continua candidatura</button>'));
+      }
       if (view === 'form') {
         if (!state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=sign-in`);
         // The application form is served by the shared Workday form route below.
       } else {
-        if (state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=${workday.recoveryUsed && !workday.recoveryHistoryChecked ? 'home' : 'form'}`);
+        if (state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=${workday.recoveryUsed && !workday.recoveryHistoryChecked ? (workday.candidateHomeButton ? 'form' : 'home') : 'form'}`);
         return send(workdayAccountPage(view === 'sign-in' ? 'sign_in' : 'create', { buttonSignIn: true, tenantMode: true }));
       }
     }
@@ -1028,7 +1033,7 @@ export function fakePortal() {
           <header><p>Acme Careers</p></header><main><h1>Verkaufsberater/in</h1><h2>Something went wrong</h2><p>Please refresh the page and then try again.</p><p>Error Code: VPS|0000</p></main></body></html>`);
       }
       return send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Create Account</title></head><body>
-        <header><button type="button" aria-haspopup="listbox" aria-label="settingsSelectorButton">English</button><p>Acme Careers</p></header>
+        <header><button type="button" aria-haspopup="listbox" aria-label="settingsSelectorButton">English</button><p>Acme Careers</p>${workday.candidateHomeButton ? `<button type="button" onclick="location.href='${WORKDAY_MANUAL_JOB_PATH}?view=user-home'">Home page candidato</button>` : ''}</header>
         <main><h1>Verkaufsberater/in</h1>
           ${workday.tenantRouteMode ? `<a href="${WORKDAY_MY_APPLICATIONS_PATH}">Mes candidatures</a>` : ''}
           <h2>My Information</h2>
@@ -2298,6 +2303,36 @@ async function workdayAccountChecks({ base, tenantBase, state, workday, files, e
     && workday.resetEmails.length === 1
     && state.applications.length === applicationsBeforeUncertainHistory);
   workday.historyUnavailable = false;
+  workday.candidateHomeButton = true;
+  workday.alreadyApplied = false;
+  workday.accounts.set(ALIAS, 'synthetic-unknown-old-password');
+  workday.verifiedAccounts.delete(ALIAS);
+  workday.resetEmails.length = 0;
+  workday.resetLinksClaimed = 0;
+  workday.resetLinkSent = false;
+  workday.recoveryUsed = false;
+  workday.recoveryHistoryChecked = false;
+  workday.activationResends = 0;
+  workday.activationLinksClaimed = 0;
+  saved.set(tenantRecoveryHost, {
+    email: null, password: null, createdAt: null, verifiedAt: null, status: 'exists_unknown_password',
+  });
+  state.sessions.clear();
+  const applicationsBeforeCandidateHome = state.applications.length;
+  const viaCandidateHome = await runTenantWorkday();
+  check('Workday: recovered session verifies draft-only history via Home page candidato button and submits once',
+    viaCandidateHome.event.type === 'submit_succeeded'
+    && viaCandidateHome.evidence.accountRecovery?.applicationCheck?.status === 'no_application_found'
+    && viaCandidateHome.evidence.accountRecovery?.applicationCheck?.matchedBy === 'workday_draft_only'
+    && workday.recoveryHistoryChecked === true
+    && state.applications.length === applicationsBeforeCandidateHome + 1,
+    {
+      ...stopContext(viaCandidateHome),
+      accountRecovery: viaCandidateHome.evidence.accountRecovery || null,
+      recoveryHistoryChecked: workday.recoveryHistoryChecked,
+      appDelta: state.applications.length - applicationsBeforeCandidateHome,
+    });
+  workday.candidateHomeButton = false;
 }
 
 async function hiddenFutureStepFileCheck({ executablePath, check }) {
