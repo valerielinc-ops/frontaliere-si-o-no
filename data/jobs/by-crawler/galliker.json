@@ -1,13 +1,13 @@
 {
   "crawlerKey": "galliker",
-  "assembledAt": "2026-12-08T21:20:04.093Z",
+  "assembledAt": "2026-12-13T20:03:39.665Z",
   "runId": "48160849642",
   "jobs": [
     {
       "id": "galliker-455029ef2b3d",
       "slug": "autisti-c-ce-a-galliker-transport-ag-altishofen-89cc8cc58d",
       "slugByLocale": {
-        "de": "chauffeure-c-ce-a-galliker-altishofen",
+        "de": "chauffeure-c-ce-a-galliker-transport-ag-altishofen",
         "it": "autisti-c-ce-a-galliker-transport-ag-altishofen-89cc8cc58d",
         "en": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen",
         "fr": "chauffeure-c-ce-a-galliker-altishofen"
@@ -61,13 +61,18 @@
         ],
         "it": [
           "chauffeure-c-ce-a-galliker-altishofen",
-          "autisti-c-ce-a-galliker-transport-ag-altishofen"
+          "autisti-c-ce-a-galliker-transport-ag-altishofen",
+          "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55"
+        ],
+        "de": [
+          "chauffeure-c-ce-a-galliker-altishofen"
         ]
       },
       "previousSlugs": [
         "chauffeurs-c-ce-a-galliker-transport-ag-altishofen",
         "chauffeure-c-ce-a-galliker-altishofen",
-        "autisti-c-ce-a-galliker-transport-ag-altishofen"
+        "autisti-c-ce-a-galliker-transport-ag-altishofen",
+        "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -85,16 +90,29 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:16.846Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T10:54:39.706Z"
+      "firstSeenAt": "2026-07-04T10:54:39.706Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "autisti-c-ce-a-galliker-transport-ag-altishofen": "LU",
+          "chauffeure-c-ce-a-galliker-altishofen": "LU",
+          "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55": "LU"
+        },
+        "de": {
+          "chauffeure-c-ce-a-galliker-altishofen": "LU"
+        },
+        "fr": {
+          "chauffeurs-c-ce-a-galliker-transport-ag-altishofen": "LU"
+        }
+      }
     },
     {
       "id": "galliker-a88ae1ec7d71",
-      "slug": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
+      "slug": "autista-c-ce-formatore-di-apprendisti-stf-efz-a-jona-galliker-transport-ag-jona",
       "slugByLocale": {
         "de": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "it": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "en": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona",
-        "fr": "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        "it": "autista-c-ce-formatore-di-apprendisti-stf-efz-a-jona-galliker-transport-ag-jona",
+        "en": "chauffeur-c-ce-apprentice-trainer-stf-efz-a-jona-galliker-transport-ag-jona",
+        "fr": "chauffeur-c-ce-apprenti-formateur-stf-efz-a-jonas-galliker-transport-ag-jona"
       },
       "company": "Galliker Transport AG",
       "companyKey": "galliker",
@@ -157,7 +175,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:19:16.456Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:19:16.456Z"
+      "firstSeenAt": "2026-12-08T21:19:16.456Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ],
+        "en": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ],
+        "fr": [
+          "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+        ]
+      },
+      "previousSlugs": [
+        "chauffeur-c-ce-lehrlings-ausbilder-stf-efz-a-jona-galliker-jona"
+      ]
     },
     {
       "id": "galliker-3c8369f2e52d",
@@ -1231,7 +1263,7 @@
       "slugByLocale": {
         "it": "team-leader-a-galliker-transport-ag-altishofen-31b11d3606",
         "en": "team-leader-a-galliker-transport-ag-altishofen",
-        "de": "teamleiter-a-galliker-altishofen",
+        "de": "teamleiter-a-galliker-transport-ag-altishofen",
         "fr": "chef-d-equipe-a-galliker-transport-ag-altishofen"
       },
       "company": "Galliker Transport AG",
@@ -1279,8 +1311,7 @@
       "externalId": "0470",
       "previousSlugs": [
         "teamleiter-a-galliker-altishofen",
-        "team-leader-a-galliker-transport-ag-altishofen",
-        "teamleiter-a-galliker-transport-ag-altishofen"
+        "team-leader-a-galliker-transport-ag-altishofen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1288,7 +1319,7 @@
           "team-leader-a-galliker-transport-ag-altishofen"
         ],
         "de": [
-          "teamleiter-a-galliker-transport-ag-altishofen"
+          "teamleiter-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-10-01T09:14:03.236Z",
@@ -3719,89 +3750,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:19:54.532Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:19:16.853Z"
-    },
-    {
-      "id": "galliker-2a13fff5cfb8",
-      "slug": "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55",
-      "slugByLocale": {
-        "it": "autisti-c-ce-a-galliker-transport-ag-altishofen-e45c062b55",
-        "en": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen",
-        "de": "chauffeure-c-ce-a-galliker-altishofen",
-        "fr": "chauffeurs-c-ce-a-galliker-transport-ag-altishofen"
-      },
-      "company": "Galliker Transport AG",
-      "companyKey": "galliker",
-      "companyDomain": "galliker.com",
-      "title": "Chauffeure C / CE (a)",
-      "titleByLocale": {
-        "it": "Autisti C / CE (a)",
-        "en": "Chauffeurs C / CE (a)",
-        "de": "Chauffeure C / CE (a)",
-        "fr": "Chauffeurs C / CE (a)"
-      },
-      "description": "Chauffeure C / CE (a)\n Von unserem Logistikzentrum in Altishofen aus beliefern wir mit unserem topmodernen Fuhrpark die gesamte Schweiz in den Bereichen Stückgut, Food, Frigo und Healthcare . Zur Erweiterung unseres engagierten und erfahrenen Fahrerteams suchen wir ab sofort oder nach Vereinbarung Chauffeure oder Chauffeusen C / CE als Verstärkung in allen Bereichen.\n Aufgabengebiet\n\n• Verteilung von Stückgut, Food, Frigo und Healthcareprodukten\n• Spannende Touren in der ganzen Schweiz\n• Ansprechpartner vor Ort für unsere Kunden\n• Tagestouren im Schichtbetrieb möglich\n Anforderungsprofil\n\n• Führerausweis C oder CE\n• Leidenschaft am Transport von Waren\n• Freude an regem Kundenkontakt\n• Flexibel, motiviert und selbstständig\n• Gute Deutschkenntnisse\n Angebot\n\n• Spannender und abwechslungsreicher Arbeitsplatz mit viel Eigenverantwortung\n• Modernste Fahrzeugtechnologie\n• Einwandfrei gewarteter Fuhrpark durch eigene LKW-Werkstatt\n• Weiterbildungsmöglichkeiten in unserer betriebseigenen Fahrschule\n• asa-anerkannte Weiterbildungsstätte für CZV\n Haben wir dein Interesse geweckt?\nDann freuen wir uns auf dein Bewerbungsdossier.\nPaolo Studer, Human Resources, Telefon: +41 62 748 82 02.",
-      "descriptionByLocale": {
-        "it": "Caffeurs C / CE (a) Dal nostro centro logistico di Altishofen, la nostra flotta di veicoli all'avanguardia fornisce tutta la Svizzera nelle aree di carico, cibo, Frigo e assistenza sanitaria. Per espandere il nostro team di driver dedicato ed esperto, stiamo cercando autista o autista C / CE come rinforzi in tutte le aree da ora in poi o per accordo. Settore\n• Distribuzione di merci, prodotti alimentari, Frigo e prodotti sanitari\n• Escursioni emozionanti in tutta la Svizzera\n• Contatto locale per i nostri clienti\n• Tour diurni nel funzionamento a turni possibile Profilo di richiesta\n• Patente di guida C o CE\n• Passione per il trasporto di merci\n• Godere di brisk contatto cliente\n• Flessibile, motivato e indipendente\n• Buona conoscenza del tedesco Offerta\n• Posti di lavoro emozionanti e diversificati con un sacco di responsabilità personale\n• L'ultima tecnologia del veicolo\n• Propermanente flotta da proprio laboratorio di camion\n• Ulteriori opportunità di istruzione nella nostra scuola di guida\n• istituto di formazione riconosciuto per CZV Abbiamo avuto il tuo interesse? Attendiamo con ansia la vostra applicazione. Paolo Studer, Risorse Umane, telefono: +41 62 748 82 02.",
-        "en": "Chauffeurs C / CE (a) From our logistics centre in Altishofen, our state-of-the-art vehicle fleet supplies the whole of Switzerland in the areas of general cargo, food, Frigo and healthcare. To expand our dedicated and experienced driver team, we are looking for chauffeurs or chauffeurs C / CE as reinforcements in all areas from now on or by agreement. Task area\n• Distribution of general cargo, food, Frigo and healthcare products\n• Exciting tours throughout Switzerland\n• Local contact for our customers\n• Day tours in shift operation possible Requirement profile\n• Driving licence C or CE\n• Passion for transporting goods\n• Enjoying brisk customer contact\n• Flexible, motivated and independent\n• Good knowledge of German Offer\n• Exciting and varied workplace with a lot of personal responsibility\n• The latest vehicle technology\n• Properly maintained fleet by own truck workshop\n• Further education opportunities in our own driving school\n• asa-recognized training institution for CZV Did we get your interest? We look forward to your application. Paolo Studer, Human Resources, telephone: +41 62 748 82 02.",
-        "de": "Chauffeure C / CE (a)\nVon unserem Logistikzentrum in Altishofen aus beliefern wir mit unserem topmodernen Fuhrpark die gesamte Schweiz in den Bereichen Stückgut, Food, Frigo und Healthcare . Zur Erweiterung unseres engagierten und erfahrenen Fahrerteams suchen wir ab sofort oder nach Vereinbarung Chauffeure oder Chauffeusen C / CE als Verstärkung in allen Bereichen.\nAufgabengebiet\n\n• Verteilung von Stückgut, Food, Frigo und Healthcareprodukten\n• Spannende Touren in der ganzen Schweiz\n• Ansprechpartner vor Ort für unsere Kunden\n• Tagestouren im Schichtbetrieb möglich\nAnforderungsprofil\n\n• Führerausweis C oder CE\n• Leidenschaft am Transport von Waren\n• Freude an regem Kundenkontakt\n• Flexibel, motiviert und selbstständig\n• Gute Deutschkenntnisse\nAngebot\n\n• Spannender und abwechslungsreicher Arbeitsplatz mit viel Eigenverantwortung\n• Modernste Fahrzeugtechnologie\n• Einwandfrei gewarteter Fuhrpark durch eigene LKW-Werkstatt\n• Weiterbildungsmöglichkeiten in unserer betriebseigenen Fahrschule\n• asa-anerkannte Weiterbildungsstätte für CZV\nHaben wir dein Interesse geweckt?\nDann freuen wir uns auf dein Bewerbungsdossier.\nPaolo Studer, Human Resources, Telefon: +41 62 748 82 02.",
-        "fr": "Chauffeurs C / CE (a) Depuis notre centre logistique à Altishofen, notre flotte de véhicules ultramodernes alimente toute la Suisse dans les domaines de la cargaison générale, de la nourriture, du Frigo et des soins de santé. Pour développer notre équipe de chauffeurs dévoués et expérimentés, nous recherchons désormais des chauffeurs ou des chauffeurs C / CE comme renforts dans tous les domaines. Domaine d ' activité\n• Distribution de marchandises générales, d'aliments, de Frigo et de produits de santé\n• Visites passionnantes en Suisse\n• Contact local pour nos clients\n• Visites de jour en service de quart possible Profil des besoins\n• Permis de conduire C ou CE\n• Passion pour le transport de marchandises\n• Profitez d'un contact rapide avec le client\n• Flexible, motivé et indépendant\n• Bonne connaissance de l'allemand Offre\n• Un lieu de travail passionnant et varié avec beaucoup de responsabilités personnelles\n• La dernière technologie du véhicule\n• Une flotte bien entretenue par son propre atelier de camionnage\n• Possibilités de formation continue dans notre propre école de conduite\n• établissement de formation reconnu pour la CZV On a eu votre intérêt ? Nous attendons avec impatience votre candidature. Paolo Studer, Ressources humaines, téléphone: +41 62 748 82 02."
-      },
-      "needsRetranslation": false,
-      "location": "Altishofen",
-      "canton": "LU",
-      "url": "https://apply.refline.ch/878019/0042/pub/42/index.html",
-      "source": "Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:19:45.103Z",
-      "addressLocality": "Altishofen",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6246",
-      "streetAddress": "Kantonsstrasse 2",
-      "category": "Autisti / Chauffeur",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Logistica / Trasporti",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-03-21T14:14:35.464856+00:00",
-      "postedDate": "2024-03-21T14:14:35.464856+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/878019/0042/pub/42/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "0042",
-      "previousSlugs": [
-        "chauffeure-c-ce-a-galliker-altishofen",
-        "autisti-c-ce-a-galliker-transport-ag-altishofen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "chauffeure-c-ce-a-galliker-altishofen",
-          "autisti-c-ce-a-galliker-transport-ag-altishofen"
-        ]
-      },
-      "firstSeenAt": "2026-07-04T10:54:39.706Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:19:45.103Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T21:19:16.853Z"

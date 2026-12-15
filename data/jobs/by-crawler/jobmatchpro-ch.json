@@ -1,6 +1,6 @@
 {
   "crawlerKey": "jobmatchpro-ch",
-  "assembledAt": "2026-12-08T21:35:33.760Z",
+  "assembledAt": "2026-12-13T20:09:35.960Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -10,7 +10,7 @@
         "it": "driver-di-lavoro-m-f-jobmatch-pro-sarl-bulle",
         "en": "work-driver-m-f-jobmatch-pro-sarl-bulle",
         "de": "fahrer-m-w-jobmatch-pro-sarl-bulle",
-        "fr": "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch"
+        "fr": "conducteur-de-travaux-h-f-jobmatch-pro-sarl-bulle"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -64,6 +64,9 @@
         ],
         "de": [
           "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "conducteur-de-travaux-h-f-bulle-fr-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -88,12 +91,12 @@
     },
     {
       "id": "jobmatchpro-ch-981cbe411a3b",
-      "slug": "disponent-m-w-d-jobmatch-pro-sarl-lausanne",
+      "slug": "disponibile-m-f-jobmatch-pro-sarl-lausanne",
       "slugByLocale": {
-        "it": "disponent-m-w-d-jobmatch-pro-sarl-lausanne",
+        "it": "disponibile-m-f-jobmatch-pro-sarl-lausanne",
         "en": "available-m-f-jobmatch-pro-sarl-lausanne",
         "de": "verfugbar-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "disponent-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -138,16 +141,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "disponent-m-w-d-jobmatch-pro-sarl-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
+          "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch",
+          "disponent-m-w-d-jobmatch-pro-sarl-lausanne"
         ],
         "en": [
           "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
         "de": [
+          "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
           "disponent-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
@@ -176,7 +184,7 @@
         "it": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
         "en": "production-worker-jobmatch-pro-sarl-villeneuve",
         "de": "produktionsarbeiter-jobmatch-pro-sarl-villeneuve",
-        "fr": "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        "fr": "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -230,6 +238,9 @@
         ],
         "de": [
           "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -259,7 +270,7 @@
         "it": "cfc-carver-m-f-jobmatch-pro-sarl-vevey",
         "en": "cfc-carver-m-f-jobmatch-pro-sarl-vevey",
         "de": "cfc-carver-m-w-jobmatch-pro-sarl-vevey",
-        "fr": "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        "fr": "carreleur-cfc-h-f-jobmatch-pro-sarl-vevey"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -313,6 +324,9 @@
         ],
         "de": [
           "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "carreleur-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -342,7 +356,7 @@
         "it": "carpenter-cfc-m-f-jobmatch-pro-sarl-vevey",
         "en": "cfc-carpenter-m-f-jobmatch-pro-sarl-vevey",
         "de": "cfc-tischler-m-w-jobmatch-pro-sarl-vevey",
-        "fr": "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        "fr": "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -396,6 +410,9 @@
         ],
         "de": [
           "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -425,7 +442,7 @@
         "it": "capo-della-squadra-di-paesaggio-m-f-jobmatch-pro-sarl-vevey",
         "en": "head-of-landscape-team-m-f-jobmatch-pro-sarl-vevey",
         "de": "leiter-des-landschaftsteams-m-w-jobmatch-pro-sarl-vevey",
-        "fr": "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch"
+        "fr": "chef-d-equipe-paysagiste-h-f-jobmatch-pro-sarl-vevey"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -479,6 +496,9 @@
         ],
         "de": [
           "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "chef-d-equipe-paysagiste-h-f-vevey-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -508,7 +528,7 @@
         "it": "meccanismo-di-costruzione-meccanico-m-f-jobmatch-pro-sarl-lausanne",
         "en": "mechanic-construction-machinery-m-f-jobmatch-pro-sarl-lausanne",
         "de": "maschinenbaumaschinen-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -562,6 +582,9 @@
         ],
         "de": [
           "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -591,7 +614,7 @@
         "it": "armadio-m-f-jobmatch-pro-sarl-vevey",
         "en": "locker-m-f-jobmatch-pro-sarl-vevey",
         "de": "schlie-fach-m-w-jobmatch-pro-sarl-vevey",
-        "fr": "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch"
+        "fr": "serrurier-h-f-jobmatch-pro-sarl-vevey"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -645,6 +668,9 @@
         ],
         "de": [
           "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "serrurier-h-f-vevey-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -674,7 +700,7 @@
         "it": "painter-di-costruzione-cfc-m-f-jobmatch-pro-sarl-lausanne",
         "en": "building-painter-cfc-m-f-jobmatch-pro-sarl-lausanne",
         "de": "baumaler-cfc-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -728,6 +754,9 @@
         ],
         "de": [
           "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -757,7 +786,7 @@
         "it": "operatore-del-paesaggio-cfc-m-f-jobmatch-pro-sarl-lausanne",
         "en": "landscape-operator-cfc-m-f-jobmatch-pro-sarl-lausanne",
         "de": "landschaftsbetreiber-cfc-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -811,6 +840,9 @@
         ],
         "de": [
           "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -840,7 +872,7 @@
         "it": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
         "en": "technical-secretary-m-f-jobmatch-pro-sarl-lausanne",
         "de": "technischer-sekretar-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -894,6 +926,9 @@
         ],
         "de": [
           "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -923,7 +958,7 @@
         "it": "operatore-di-lavoro-di-tenuta-m-f-jobmatch-pro-sarl-lausanne",
         "en": "sealing-work-operator-m-f-jobmatch-pro-sarl-lausanne",
         "de": "versiegelungsarbeiter-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -977,6 +1012,9 @@
         ],
         "de": [
           "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -1006,7 +1044,7 @@
         "it": "driver-bom-cat-m-f-jobmatch-pro-sarl-lausanne",
         "en": "bom-driver-cat-m-f-jobmatch-pro-sarl-lausanne",
         "de": "stucklistenfahrer-kat-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "fr": "chauffeur-bom-cat-c-h-f-jobmatch-pro-sarl-lausanne"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -1060,6 +1098,9 @@
         ],
         "de": [
           "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "chauffeur-bom-cat-c-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ]
       },
       "previousSlugs": [
@@ -1089,7 +1130,7 @@
         "it": "carist-shopkeeper-m-f-jobmatch-pro-sarl-bulle",
         "en": "carist-shopkeeper-m-f-jobmatch-pro-sarl-bulle",
         "de": "carrier-shopkeeper-m-w-jobmatch-pro-sarl-bulle",
-        "fr": "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
+        "fr": "magasinier-cariste-h-f-jobmatch-pro-sarl-bulle"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
@@ -1142,6 +1183,9 @@
           "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
         ],
         "de": [
+          "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
+        ],
+        "fr": [
           "magasinier-cariste-h-f-bulle-fr-jobmatchpro-ch-ch"
         ]
       },

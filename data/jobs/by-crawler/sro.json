@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sro",
-  "assembledAt": "2026-12-08T21:17:55.377Z",
+  "assembledAt": "2026-12-13T20:30:01.006Z",
   "runId": "48161891466",
   "jobs": [
     {
@@ -2744,9 +2744,9 @@
     },
     {
       "id": "sro-1c91f4ecace2",
-      "slug": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal",
+      "slug": "infermiera-infermiere-diplomato-a-sss-in-psichiatria-stazionaria-80-100-sro-ag-spital-region-oberaargau-langenthal",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "it": "infermiera-infermiere-diplomato-a-sss-in-psichiatria-stazionaria-80-100-sro-ag-spital-region-oberaargau-langenthal",
         "en": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
         "de": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
         "fr": "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
@@ -2799,11 +2799,13 @@
       "validThrough": "2027-01-05T23:59:59.999Z",
       "department": "Gesundheitswesen",
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
+        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
+        "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal"
+          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-langenthal",
+          "dipl-pflegefachfrau-mann-hf-stationare-psychiatrie-80-100-sro-ag-spital-region-oberaargau-langenthal"
         ]
       },
       "firstSeenAt": "2026-12-07T21:29:21.147Z",

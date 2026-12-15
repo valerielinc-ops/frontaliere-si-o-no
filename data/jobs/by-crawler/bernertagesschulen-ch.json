@@ -1,16 +1,16 @@
 {
   "crawlerKey": "bernertagesschulen-ch",
-  "assembledAt": "2026-12-08T21:29:35.616Z",
+  "assembledAt": "2026-12-13T19:53:27.376Z",
   "runId": "48164565120",
   "jobs": [
     {
       "id": "bernertagesschulen-ch-c1482e822daf",
-      "slug": "anstellung-come-schulpraktikant-in-verein-berner-tagesschulen-bern",
+      "slug": "impiego-come-praticante-scolastico-a-verein-berner-tagesschulen-bern",
       "slugByLocale": {
-        "it": "anstellung-come-schulpraktikant-in-verein-berner-tagesschulen-bern",
-        "en": "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-schulpraktikant-in-bern-bernertagesschulen-ch-ch",
-        "fr": "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern"
+        "it": "impiego-come-praticante-scolastico-a-verein-berner-tagesschulen-bern",
+        "en": "employment-as-a-school-intern-verein-berner-tagesschulen-bern",
+        "de": "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern",
+        "fr": "engagement-en-tant-que-stagiaire-scolaire-verein-berner-tagesschulen-bern"
       },
       "company": "Verein Berner Tagesschulen",
       "companyKey": "bernertagesschulen-ch",
@@ -55,11 +55,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "anstellung-als-schulpraktikant-in-bern-bernertagesschulen-ch-ch"
+        "anstellung-als-schulpraktikant-in-bern-bernertagesschulen-ch-ch",
+        "anstellung-come-schulpraktikant-in-verein-berner-tagesschulen-bern",
+        "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "anstellung-als-schulpraktikant-in-bern-bernertagesschulen-ch-ch",
+          "anstellung-come-schulpraktikant-in-verein-berner-tagesschulen-bern"
+        ],
+        "en": [
+          "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern"
+        ],
+        "de": [
           "anstellung-als-schulpraktikant-in-bern-bernertagesschulen-ch-ch"
+        ],
+        "fr": [
+          "anstellung-als-schulpraktikant-in-verein-berner-tagesschulen-bern"
         ]
       },
       "firstSeenAt": "2026-12-07T21:46:54.873Z",
@@ -82,11 +94,11 @@
     },
     {
       "id": "bernertagesschulen-ch-77bd5396bbc8",
-      "slug": "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern",
+      "slug": "impiego-come-educatrice-dell-infanzia-afc-m-f-d-verein-berner-tagesschulen-bern",
       "slugByLocale": {
-        "it": "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern",
+        "it": "impiego-come-educatrice-dell-infanzia-afc-m-f-d-verein-berner-tagesschulen-bern",
         "en": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
-        "de": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
+        "de": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern",
         "fr": "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-verein-berner-tagesschulen-bern"
       },
       "company": "Verein Berner Tagesschulen",
@@ -132,10 +144,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch"
+        "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
+        "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch",
+          "anstellung-come-fachfrau-betreuung-kind-cfc-m-w-d-verein-berner-tagesschulen-bern"
+        ],
+        "de": [
           "anstellung-als-fachfrau-betreuung-kind-efz-w-m-d-3007-bern-bernertagesschulen-ch-ch"
         ]
       },
@@ -163,7 +180,7 @@
       "slugByLocale": {
         "it": "anstellung-come-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
         "en": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
-        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne",
+        "de": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-soleil-verein-berner-tagesschulen-bienne",
         "fr": "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
       },
       "company": "Verein Berner Tagesschulen",
@@ -214,6 +231,9 @@
       "previousSlugsByLocale": {
         "it": [
           "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
+        ],
+        "de": [
+          "anstellung-als-leiterin-leiter-stadtische-kitas-bozingen-amp-soleil-biel-bienne"
         ]
       },
       "needsRetranslation": true,
@@ -237,11 +257,11 @@
     },
     {
       "id": "bernertagesschulen-ch-c13631d674d0",
-      "slug": "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+      "slug": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
       "slugByLocale": {
-        "it": "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
+        "it": "assunzione-come-professionista-dell-assistenza-all-infanzia-fabek-verein-berner-tagesschulen-spiez",
         "en": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
-        "de": "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
+        "de": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez",
         "fr": "anstellung-als-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       },
       "company": "Verein Berner Tagesschulen",
@@ -287,10 +307,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch"
+        "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
+        "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch",
+          "anstellung-come-fachperson-betreuung-kind-fabek-verein-berner-tagesschulen-spiez"
+        ],
+        "de": [
           "anstellung-als-fachperson-betreuung-kind-fabek-3700-spiez-bernertagesschulen-ch-ch"
         ]
       },

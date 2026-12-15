@@ -95,13 +95,6 @@ jobs:
     outputs:
       notify_search_engines: ${{ steps.stage_indexing_summary.outputs.notify }}
     timeout-minutes: 20
-    # shard-secrets-overflow: same environment deploy.yml's build-locale job
-    # declares — repo-level Actions secrets already hit GitHub's 100/repo cap
-    # (89 section-shard deploy keys), so the SHARD_ARTICOLIFRONTALIERE_*/
-    # SHARD_ARTICOLISVIZZERA_* deploy keys live in this environment's
-    # separate 100-slot secrets pool instead. No new secrets needed — reuses
-    # the exact keys deploy.yml's own shard-push step already reads.
-    environment: shard-secrets-overflow
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -153,6 +146,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      - name: Hold legacy article shard publisher before side effects
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes)"
+          if [ "$paused" != false ]; then
+            echo "::error::legacy GitHub article shard publishing is paused until the Forgejo release publisher passes qualification"
+            exit 1
+          fi
 
       # The shard writer lease is a Firestore transaction shared with the full
       # publisher and the history compactor. Keep the full runtime cached so a
@@ -496,14 +498,6 @@ jobs:
       - name: Push locale shards (parallel, fault-tolerant)
         if: steps.render.outcome == 'success' && steps.acquire_chunk_lock.outcome == 'success' && steps.renew_chunk_lock.outcome == 'success' && steps.verify_chunk_lock_before_publish.outcome == 'success' && steps.verify_chunk_lock_after_publish.outcome == 'success' && steps.check_chunk_source.outputs.current == 'true' && steps.publish_chunks.outcome == 'success' && inputs.dry_run != true && inputs.dry_run != 'true'
         env:
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |

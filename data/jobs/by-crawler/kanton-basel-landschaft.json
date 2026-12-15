@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-basel-landschaft",
-  "assembledAt": "2026-12-08T21:25:36.231Z",
+  "assembledAt": "2026-12-13T20:10:29.519Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -3342,9 +3342,9 @@
     },
     {
       "id": "kanton-basel-landschaft-4e53eae8a04d",
-      "slug": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim",
+      "slug": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-844e086c57",
       "slugByLocale": {
-        "it": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "it": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-844e086c57",
         "en": "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim",
         "de": "klassenlehrperson-kanton-basel-landschaft-arlesheim",
         "fr": "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim"
@@ -3393,33 +3393,40 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "klassenlehrperson-kanton-basel-landschaft-arlesheim",
-        "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-844e086c57",
         "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-fdb4e4e3db",
         "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
         "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
         "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
         "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
-        "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea"
+        "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
+        "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-52f6cf6315",
+        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
       ],
       "previousSlugsByLocale": {
         "it": [
           "klassenlehrperson-kanton-basel-landschaft-arlesheim",
-          "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-844e086c57",
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-fdb4e4e3db",
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
           "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
-          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2"
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
+          "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim",
+          "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-52f6cf6315"
         ],
         "en": [
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-          "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea"
+          "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
         ],
         "de": [
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
         ],
         "fr": [
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-          "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea"
+          "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
         ]
       },
       "firstSeenAt": "2026-11-24T21:20:16.529Z",
@@ -3438,7 +3445,26 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:24:11.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-52f6cf6315": "BL",
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2": "BL",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim": "BL",
+          "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim": "BL"
+        },
+        "en": {
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2": "BL",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx": "BL"
+        },
+        "de": {
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim": "BL"
+        },
+        "fr": {
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2": "BL",
+          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx": "BL"
+        }
+      }
     },
     {
       "id": "kanton-basel-landschaft-e853cb5d6bf0",
@@ -3609,7 +3635,7 @@
       "slugByLocale": {
         "it": "specialista-medico-ambulatorio-prima-stazionario-avos-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "medical-specialist-outpatient-before-stationary-avos-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel",
+        "de": "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "medecin-specialise-patient-externe-avant-l-arret-avos-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -3656,8 +3682,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel",
-        "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kantonale-verwaltung-basel-landschaft-liestal"
+        "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3667,7 +3692,7 @@
           "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel"
         ],
         "de": [
-          "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kantonale-verwaltung-basel-landschaft-liestal"
+          "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel"
         ],
         "fr": [
           "arztliche-fachexpertin-arztlicher-fachexperte-ambulant-vor-stationar-avos-kanton-basel"
@@ -3697,7 +3722,7 @@
       "slugByLocale": {
         "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-diepflingen",
         "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-diepflingen",
-        "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-diepflingen",
+        "de": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen",
         "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-diepflingen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -3755,7 +3780,7 @@
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen"
         ],
         "de": [
-          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen"
+          "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-diepflingen"
         ],
         "fr": [
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen"
@@ -3785,7 +3810,7 @@
       "slugByLocale": {
         "it": "esperto-a-edile-in-manutenzione-e-ripristino-con-responsabilita-di-direzione-kantonale-verwaltung-basel-landschaft",
         "en": "construction-expert-maintenance-and-repair-with-management-responsibility-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kanton",
+        "de": "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft",
         "fr": "expert-en-construction-entretien-et-reparation-avec-responsabilite-de-gestion-kantonale-verwaltung-basel-landschaft"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -3845,7 +3870,7 @@
           "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft"
         ],
         "de": [
-          "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft"
+          "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kanton"
         ],
         "fr": [
           "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft"
@@ -3875,7 +3900,7 @@
       "slugByLocale": {
         "it": "capo-aggiunto-delle-imposte-speciali-kantonale-verwaltung-basel-landschaft-frenkendorf",
         "en": "deputy-head-of-special-taxation-kantonale-verwaltung-basel-landschaft-frenkendorf",
-        "de": "bereichsleitung-stellvertretung-spezialsteuern-kanton-basel-landschaft-frenkendorf",
+        "de": "bereichsleitung-stellvertretung-spezialsteuern-kantonale-verwaltung-basel-landschaft-frenkendorf",
         "fr": "chef-adjoint-de-la-fiscalite-speciale-kantonale-verwaltung-basel-landschaft-frenkendorf"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -3934,7 +3959,7 @@
           "bereichsleitung-stellvertretung-spezialsteuern-kantonale-verwaltung-basel-landschaft-frenkendorf"
         ],
         "de": [
-          "bereichsleitung-stellvertretung-spezialsteuern-kantonale-verwaltung-basel-landschaft-frenkendorf"
+          "bereichsleitung-stellvertretung-spezialsteuern-kanton-basel-landschaft-frenkendorf"
         ],
         "fr": [
           "bereichsleitung-stellvertretung-spezialsteuern-kantonale-verwaltung-basel-landschaft-frenkendorf"
@@ -3964,7 +3989,7 @@
       "slugByLocale": {
         "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-birsfelden",
         "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-birsfelden",
-        "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-birsfelden",
+        "de": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden",
         "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-birsfelden"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4022,7 +4047,7 @@
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden"
         ],
         "de": [
-          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden"
+          "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-birsfelden"
         ],
         "fr": [
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden"
@@ -4135,7 +4160,7 @@
       "slugByLocale": {
         "it": "speech-pediatra-logopaedia-kantonale-verwaltung-basel-landschaft-laufen-e5a0fd0ec7",
         "en": "speech-pediatrician-logopaedia-kantonale-verwaltung-basel-landschaft-laufen",
-        "de": "logopadin-logopade-kanton-basel-landschaft-laufen",
+        "de": "logopadin-logopade-kantonale-verwaltung-basel-landschaft-laufen",
         "fr": "discours-pediatre-logopedie-kantonale-verwaltung-basel-landschaft-laufen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4183,8 +4208,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "logopadin-logopade-kanton-basel-landschaft-laufen",
-        "speech-pediatra-logopaedia-kantonale-verwaltung-basel-landschaft-laufen",
-        "logopadin-logopade-kantonale-verwaltung-basel-landschaft-laufen"
+        "speech-pediatra-logopaedia-kantonale-verwaltung-basel-landschaft-laufen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4192,7 +4216,7 @@
           "speech-pediatra-logopaedia-kantonale-verwaltung-basel-landschaft-laufen"
         ],
         "de": [
-          "logopadin-logopade-kantonale-verwaltung-basel-landschaft-laufen"
+          "logopadin-logopade-kanton-basel-landschaft-laufen"
         ]
       },
       "firstSeenAt": "2026-11-26T21:16:09.877Z",
@@ -4219,7 +4243,7 @@
       "slugByLocale": {
         "it": "meccanica-kantonale-verwaltung-basel-landschaft-reinach",
         "en": "mechanic-kantonale-verwaltung-basel-landschaft-reinach",
-        "de": "mechanikerin-mechaniker-kanton-basel-landschaft-reinach",
+        "de": "mechanikerin-mechaniker-kantonale-verwaltung-basel-landschaft-reinach",
         "fr": "mecanique-kantonale-verwaltung-basel-landschaft-reinach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4266,8 +4290,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mechanikerin-mechaniker-kanton-basel-landschaft-reinach",
-        "mechanikerin-mechaniker-kantonale-verwaltung-basel-landschaft-reinach"
+        "mechanikerin-mechaniker-kanton-basel-landschaft-reinach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4277,7 +4300,7 @@
           "mechanikerin-mechaniker-kanton-basel-landschaft-reinach"
         ],
         "de": [
-          "mechanikerin-mechaniker-kantonale-verwaltung-basel-landschaft-reinach"
+          "mechanikerin-mechaniker-kanton-basel-landschaft-reinach"
         ],
         "fr": [
           "mechanikerin-mechaniker-kanton-basel-landschaft-reinach"
@@ -4302,96 +4325,12 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "kanton-basel-landschaft-98610495de6b",
-      "slug": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-      "slugByLocale": {
-        "it": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
-        "en": "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
-        "de": "klassenlehrperson-kanton-basel-landschaft-arlesheim",
-        "fr": "klassenlehrperson-kanton-basel-landschaft-arlesheim-2"
-      },
-      "company": "Kantonale Verwaltung Basel-Landschaft",
-      "companyKey": "kanton-basel-landschaft",
-      "companyDomain": "baselland.ch",
-      "title": "Klassenlehrperson",
-      "titleByLocale": {
-        "it": "Istruttore di classe",
-        "en": "Class instructor",
-        "de": "Klassenlehrperson",
-        "fr": "instructeur de classe"
-      },
-      "description": "Aufteilung auf 2 Personen möglich\nPrimarstufe Arlesheim\nArlesheim\nper 4.1.2027 bis mindestens 5.2.2027\n\n## Ihre Aufgaben\n• Unterricht im 2. Zyklus (6. Klasse)\n• Enge Zusammenarbeit im Klassenteam sowie mit dem Schulteam\n• Mitgestaltung eines unterstützenden und lernförderlichen Schulalltages\n• Aktive Mitarbeit in der Schulentwicklung\n\n## Was Sie mitbringen\n• Eine abgeschlossene Ausbildung als Lehrperson Primarstufe oder in Ausbildung dazu (mind. 5 Semester absolviert)\n• Freude an der Arbeit mit Kindern im 2. Zyklus\n• Grosses Interesse an Teamarbeit und gemeinsamer Unterrichtsentwicklung\n• Engagement, Flexibilität, Offenheit und eine wertschätzende Haltung gegenüber Schülerinnen, Schülern und Eltern\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Primarstufe Arlesheim\nKinder stärken, Beziehungen gestalten, Schule mitprägen. Die Primarschule Arlesheim ist ein lebendiger Lern- und Begegnungsort. Wir begleiten Kinder auf dem Weg mit Wertschätzung, Neugier und Vertrauen in ihre Fähigkeiten. Ein respektvolles Miteinander, enge Zusammenarbeit im Team sowie eine fördernde Lernumgebung stehen bei uns im Mittelpunkt.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nPrimarstufe Arlesheim\nMattweg 58\n4144 Arlesheim\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Possibile distribuzione di 2 persone\nArlesheim primario\nArlesheim\na partire da 4.1.2027 fino ad almeno 5.2.2027\n\n## I loro compiti\n• Lezioni nel secondo ciclo (6 ° grado)\n• Una stretta collaborazione nella squadra di classe e con il team scolastico\n• Co-creazione di una giornata scolastica di sostegno e di apprendimento\n• Partecipazione attiva allo sviluppo scolastico\n\n## Cosa porti\n• Formazione completa come insegnante a livello primario o in formazione (almeno 5 semestri completati)\n• Gioia di lavorare con i bambini nel secondo ciclo\n• Grande interesse per il lavoro di squadra e lo sviluppo comune dell'insegnamento\n• Impegno, flessibilità, apertura e un atteggiamento apprezzativo verso studenti e genitori\nI tuoi vantaggi con noi\n\n## Dipendenti del Centro\nApprezzamento, rispetto e affidabilità caratterizzano la nostra collaborazione. Poiché i nostri dipendenti sono importanti per noi, proteggiamo e promuoviamo la loro salute e assicuriamo la sicurezza sul posto di lavoro.\n\n## Definire il futuro per il grande pubblico\nCreiamo valore aggiunto sociale. Lavorare al cantone significa essere vicino alla popolazione e fare qualcosa per loro. I processi politici svolgono spesso un ruolo importante.\n\n## Lavorare in modo flessibile nel tempo\nIl modello dell'orario di lavoro annuale consente il coordinamento personale delle attività professionali e non professionali. Ore lavorative flessibili e lavoro part-time supportano i modelli di vita individuali. Ci sono anche opzioni interessanti per la pensione prematura o parziale.\n\n## Lavoro mobile\nAlcuni lavori possono essere fatti da casa o altrove. Ciò aumenta la flessibilità dell'organizzazione del lavoro e il vostro equilibrio di vita-lavoro.\n\n## Generoso in vacanze e vacanze\nTutti i dipendenti hanno diritto ad almeno cinque settimane di vacanza. Inoltre, c'è la possibilità del 13. Convertire salari mensili in congedo supplementare o ricevere congedo non pagato.\n\n## Numerose professioni in un ambiente emozionante\nSiamo il più grande datore di lavoro nell'offerta di Basilea e abbiamo impiegato professionisti in una vasta gamma di professioni dal 1833. Continuiamo con i tempi e anche rimanere sulla palla nello sviluppo digitale.\n\n## Sicurezza professionale e sociale\nIl cantone offre posti di lavoro sicuri e si assume la responsabilità dei propri dipendenti. È anche caratterizzato da solide prestazioni sociali.\n\n## Posizione centrale e ben collegato\nIl posto di lavoro si trova nel mezzo dell'offerta di Basilea e dispone di comodi collegamenti con i trasporti pubblici. Varie possibilità di mangiare varia, ha qui così come grande svago e offerte culturali per rilassarsi dopo il lavoro.\n\n## Sconti giusti e trasparenti\nIl cantone vive il suo ruolo di esempio e si impegna chiaramente ad una politica salariale equa. Usiamo un sistema salariale trasparente e comprensibile. Buone prestazioni e lavoro impegnato hanno un effetto positivo sullo sviluppo del salario personale.\n\n## Lavoro interamente remunerato\nMolte volte dovrebbe essere compensato. Per questo, registriamo l'orario di lavoro.\n\n## Inizio della carriera\nGli apprendisti professionali di alta qualità in molti settori diversi forniscono una conoscenza approfondita e consentono una vasta gamma di opzioni per le carriere successive. Durante la formazione come professionista, sosteniamo soggiorni linguistici e la visita di soggetti liberi. Il campo di apprendistato annuale è un punto culminante speciale.\n\n## Progresso grazie a una prospettiva a lungo termine\nLa nostra pianificazione del personale è sostenibile e progettata a lungo termine. Questo include in particolare la promozione dello sviluppo personale e professionale di dipendenti, specialisti e manager.\nScopri di più sulle nostre condizioni di lavoro\n\n## Arlesheim primario\nRafforzare i bambini, le relazioni di forma, le scuole di forma. La Scuola Primaria di Arlesheim è un luogo di apprendimento e di incontro vivace. Accompagniamo i bambini lungo la strada con apprezzamento, curiosità e fiducia nelle loro capacità. La cooperazione rispettosa, la stretta cooperazione nel team e un ambiente di apprendimento di supporto sono il nostro obiettivo.\nIl datore di lavoro Cantone di Basilea-Landschaft è attivamente impegnato nella parità di trattamento e di uguaglianza di tutti i dipendenti e apprezza la loro diversità.\nLe applicazioni sono benvenute indipendentemente dal sesso, dalla disabilità, dall'età, dall'origine, dal modo di vita o dalla religione.\n\n## Il tuo posto di lavoro\nArlesheim primario\nMattweg 58\n4144 Arlesheim\nApplicazione online e altre posizioni su bl.ch/jobs",
-        "en": "Possible distribution of 2 persons\nArlesheim primary\nArlesheim\nas of 4.1.2027 until at least 5.2.2027\n\n## Their tasks\n• Lessons in the 2nd cycle (6th grade)\n• Close cooperation in the class team as well as with the school team\n• Co-creation of a supportive and learning-promoting school day\n• Active participation in school development\n\n## What you bring\n• Completed training as a teacher at primary level or in training (at least 5 semesters completed)\n• Joy of working with children in the 2nd Cycle\n• Great interest in teamwork and joint teaching development\n• Commitment, flexibility, openness and an appreciative attitude towards students and parents\nYour advantages with us\n\n## Employees at the Centre\nAppreciation, respect and reliability characterise our cooperation. Because our employees are important to us, we protect and promote their health and ensure safety in the workplace.\n\n## Shaping the future for the general public\nWe create social added value. Working at the canton means being close to the population and doing something for them. Political processes often play an important role.\n\n## Working flexibly in time\nThe model of annual working hours allows for personal coordination of professional and non-professional activities. Flexible working hours and part-time work support individual life models. There are also interesting options for premature or partial retirement.\n\n## Mobile work\nSome work can be done from home or elsewhere. This increases the flexibility of work organization and your work-life balance.\n\n## Generous on holidays and holidays\nAll employees are entitled to at least five weeks of vacation. In addition, there is the possibility of the 13. Convert monthly wages into additional leave or receive unpaid leave.\n\n## Numerous professions in an exciting environment\nWe are the largest employer in the Basel bid and have employed professionals in a wide variety of professions since 1833. We keep up with the times and also stay on the ball in digital development.\n\n## Professional and social security\nThe canton offers secure jobs and bears the responsibility for its employees. It is also characterised by solid social benefits.\n\n## Centrally located and well connected\nThe workplace is located in the middle of the Basel bid and has comfortable public transport connections. Various possibilities to eat varied, it has here as well as great leisure and cultural offers to relax after work.\n\n## Fair and transparent wages\nThe canton lives its role as an example and clearly commits itself to a fair wage policy. We use a transparent and comprehensible wage system. Good performance and committed work have a positive effect on personal wage development.\n\n## Work fully remunerated\nSeveral times should be compensated. For this, we record the working time.\n\n## Start of the career\nThe high-quality vocational apprenticeships in many different fields provide in-depth knowledge and enable a wide range of options for later careers. During training as a professional, we support language stays and the visit of free subjects. The annual apprentice camp is a special highlight.\n\n## Progress thanks to a long-term perspective\nOur personnel planning is sustainable and designed in the long term. This includes in particular the promotion of the personal and professional development of employees, specialists and managers.\nLearn more about our employment conditions\n\n## Arlesheim primary\nStrengthen children, shape relationships, shape schools. The Arlesheim Primary School is a lively learning and meeting place. We accompany children along the way with appreciation, curiosity and confidence in their abilities. Respectful cooperation, close cooperation in the team and a supportive learning environment are our focus.\nThe employer Canton of Basel-Landschaft is actively committed to the equal treatment and equality of all employees and appreciates their diversity.\nApplications are welcome regardless of gender, disability, age, origin, way of life or religion.\n\n## Your place of work\nArlesheim primary\nMattweg 58\n4144 Arlesheim\nOnline application and other positions on bl.ch/jobs",
-        "de": "Aufteilung auf 2 Personen möglich\nPrimarstufe Arlesheim\nArlesheim\nper 4.1.2027 bis mindestens 5.2.2027\n\n## Ihre Aufgaben\n• Unterricht im 2. Zyklus (6. Klasse)\n• Enge Zusammenarbeit im Klassenteam sowie mit dem Schulteam\n• Mitgestaltung eines unterstützenden und lernförderlichen Schulalltages\n• Aktive Mitarbeit in der Schulentwicklung\n\n## Was Sie mitbringen\n• Eine abgeschlossene Ausbildung als Lehrperson Primarstufe oder in Ausbildung dazu (mind. 5 Semester absolviert)\n• Freude an der Arbeit mit Kindern im 2. Zyklus\n• Grosses Interesse an Teamarbeit und gemeinsamer Unterrichtsentwicklung\n• Engagement, Flexibilität, Offenheit und eine wertschätzende Haltung gegenüber Schülerinnen, Schülern und Eltern\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Primarstufe Arlesheim\nKinder stärken, Beziehungen gestalten, Schule mitprägen. Die Primarschule Arlesheim ist ein lebendiger Lern- und Begegnungsort. Wir begleiten Kinder auf dem Weg mit Wertschätzung, Neugier und Vertrauen in ihre Fähigkeiten. Ein respektvolles Miteinander, enge Zusammenarbeit im Team sowie eine fördernde Lernumgebung stehen bei uns im Mittelpunkt.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nPrimarstufe Arlesheim\nMattweg 58\n4144 Arlesheim\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-        "fr": "Distribution possible de 2 personnes\nArlesheim primaire\nArlesheim\nà compter du 4.1.2027 jusqu'au 5.2.2027 au moins\n\n## Leurs tâches\n• Enseignements du 2e cycle (6e année)\n• Coopération étroite dans l'équipe de classe ainsi qu'avec l'équipe scolaire\n• Co-création d'une journée scolaire favorable à l'apprentissage\n• Participation active au développement scolaire\n\n## Ce que vous apportez\n• Formation complète en tant qu'enseignant au niveau primaire ou en formation (au moins 5 semestres terminés)\n• Joy de travailler avec les enfants dans le 2ème cycle\n• Grand intérêt pour le travail d'équipe et le développement de l'enseignement commun\n• Engagement, flexibilité, ouverture et appréciation envers les élèves et les parents\nVos avantages avec nous\n\n## Employés du Centre\nAppréciation, respect et fiabilité caractérisent notre coopération. Comme nos employés sont importants pour nous, nous protégeons et faisons la promotion de leur santé et nous assurons la sécurité en milieu de travail.\n\n## L'avenir du grand public\nNous créons une valeur ajoutée sociale. Travailler dans le canton signifie être proche de la population et faire quelque chose pour elle. Les processus politiques jouent souvent un rôle important.\n\n## Travailler avec souplesse dans le temps\nLe modèle du temps de travail annuel permet une coordination personnelle des activités professionnelles et non professionnelles. Les horaires flexibles et le travail à temps partiel soutiennent les modèles de vie individuels. Il existe également des options intéressantes pour la retraite prématurée ou partielle.\n\n## Travail mobile\nCertains travaux peuvent être effectués à domicile ou ailleurs. Cela augmente la flexibilité de l'organisation du travail et votre équilibre entre le travail et la vie personnelle.\n\n## Généreux pendant les vacances\nTous les employés ont droit à au moins cinq semaines de vacances. En outre, il y a la possibilité du 13. Conversion du salaire mensuel en congé supplémentaire ou en congé non payé.\n\n## De nombreuses professions dans un environnement passionnant\nNous sommes le plus grand employeur dans la soumission de Bâle et avons employé des professionnels dans une grande variété de professions depuis 1833. Nous suivons les temps et nous restons sur le terrain dans le développement numérique.\n\n## Sécurité professionnelle et sociale\nLe canton offre des emplois sécurisés et assume la responsabilité de ses employés. Elle se caractérise également par de solides avantages sociaux.\n\n## Idéalement situé et bien relié\nLe lieu de travail est situé au milieu de l'offre de Bâle et dispose de liaisons de transport en commun confortables. Diverses possibilités de manger varié, il a ici ainsi que de grands loisirs et des offres culturelles pour se détendre après le travail.\n\n## Salaire équitable et transparent\nLe canton demeure un exemple et s'engage clairement dans une politique salariale équitable. Nous utilisons un système salarial transparent et compréhensible. Une bonne performance et un travail engagé ont un effet positif sur le développement des salaires personnels.\n\n## Travail entièrement rémunéré\nPlusieurs fois, il faut être indemnisé. Pour cela, nous enregistrons le temps de travail.\n\n## Début de la carrière\nLes apprentissages professionnels de haute qualité dans de nombreux domaines différents fournissent des connaissances approfondies et permettent un large éventail d'options pour des carrières ultérieures. Pendant la formation professionnelle, nous soutenons les séjours linguistiques et la visite de sujets gratuits. Le camp annuel d'apprentis est un point fort.\n\n## Progrès réalisés grâce à une perspective à long terme\nNotre planification du personnel est durable et conçue à long terme. Cela comprend notamment la promotion du perfectionnement personnel et professionnel des employés, des spécialistes et des gestionnaires.\nEn savoir plus sur nos conditions d'emploi\n\n## Arlesheim primaire\nRenforcer les enfants, façonner les relations, façonner les écoles. L'école primaire d'Arlesheim est un lieu d'apprentissage et de rencontre animé. Nous accompagnons les enfants en chemin avec reconnaissance, curiosité et confiance dans leurs capacités. La coopération respectueuse, la coopération étroite au sein de l'équipe et un environnement d'apprentissage favorable sont nos priorités.\nL'employeur Canton de Bâle-Landschaft s'engage activement en faveur de l'égalité de traitement et d'égalité de tous les salariés et apprécie leur diversité.\nLes demandes sont acceptées indépendamment du sexe, du handicap, de l'âge, de l'origine, du mode de vie ou de la religion.\n\n## Votre lieu de travail\nArlesheim primaire\nMattweg 58\n4144 Arlesheim\nApplication en ligne et autres postes sur bl.ch/emplois"
-      },
-      "location": "Arlesheim",
-      "canton": "BL",
-      "url": "https://jobs.baselland.ch/offene-stellen/klassenlehrperson/e5015be8-b299-4b48-a7a7-5e1243dfa6a8",
-      "source": "Kantonale Verwaltung Basel-Landschaft Dedicated Parser (Prospective medium 1571)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:11.181Z",
-      "addressLocality": "Arlesheim",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4144",
-      "streetAddress": "Mattweg 58",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.baselland.ch/offene-stellen/klassenlehrperson/e5015be8-b299-4b48-a7a7-5e1243dfa6a8",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
-        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "klassenlehrperson-kanton-basel-landschaft-arlesheim-2"
-        ],
-        "en": [
-          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
-        ],
-        "fr": [
-          "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T21:20:16.529Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:24:11.181Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "kanton-basel-landschaft-262fbba7a8d7",
       "slug": "investigatore-investigatore-general-criminal-orders-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "it": "investigatore-investigatore-general-criminal-orders-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "investigator-investigator-general-criminal-orders-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kanton",
+        "de": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft",
         "fr": "enqueteur-enqueteur-ordonnances-penales-generales-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4450,7 +4389,7 @@
           "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft"
         ],
         "de": [
-          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft"
+          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kanton"
         ],
         "fr": [
           "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft"
@@ -4480,7 +4419,7 @@
       "slugByLocale": {
         "it": "lehrperson-per-physik-kantonale-verwaltung-basel-landschaft-laufen",
         "en": "physics-teacher-kantonale-verwaltung-basel-landschaft-laufen",
-        "de": "lehrperson-fur-physik-kanton-basel-landschaft-laufen",
+        "de": "lehrperson-fur-physik-kantonale-verwaltung-basel-landschaft-laufen",
         "fr": "professeur-de-physique-kantonale-verwaltung-basel-landschaft-laufen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4527,8 +4466,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-fur-physik-kanton-basel-landschaft-laufen",
-        "lehrperson-fur-physik-kantonale-verwaltung-basel-landschaft-laufen"
+        "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4538,7 +4476,7 @@
           "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
         ],
         "de": [
-          "lehrperson-fur-physik-kantonale-verwaltung-basel-landschaft-laufen"
+          "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
         ],
         "fr": [
           "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
@@ -4568,7 +4506,7 @@
       "slugByLocale": {
         "it": "responsabile-del-posto-di-lavoro-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "workplace-managers-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "workplace-manager-kanton-basel-landschaft-liestal",
+        "de": "workplace-manager-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "gestionnaire-du-lieu-de-travail-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4615,8 +4553,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "workplace-manager-kanton-basel-landschaft-liestal",
-        "workplace-manager-kantonale-verwaltung-basel-landschaft-liestal"
+        "workplace-manager-kanton-basel-landschaft-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4626,7 +4563,7 @@
           "workplace-manager-kanton-basel-landschaft-liestal"
         ],
         "de": [
-          "workplace-manager-kantonale-verwaltung-basel-landschaft-liestal"
+          "workplace-manager-kanton-basel-landschaft-liestal"
         ],
         "fr": [
           "workplace-manager-kanton-basel-landschaft-liestal"
@@ -4742,7 +4679,7 @@
       "slugByLocale": {
         "it": "gestione-della-scuola-kantonale-verwaltung-basel-landschaft-lampenberg",
         "en": "school-management-kantonale-verwaltung-basel-landschaft-lampenberg",
-        "de": "schulleitung-kanton-basel-landschaft-lampenberg",
+        "de": "schulleitung-kantonale-verwaltung-basel-landschaft-lampenberg",
         "fr": "gestion-des-ecoles-kantonale-verwaltung-basel-landschaft-lampenberg"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4789,8 +4726,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "schulleitung-kanton-basel-landschaft-lampenberg",
-        "schulleitung-kantonale-verwaltung-basel-landschaft-lampenberg"
+        "schulleitung-kanton-basel-landschaft-lampenberg"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4800,7 +4736,7 @@
           "schulleitung-kanton-basel-landschaft-lampenberg"
         ],
         "de": [
-          "schulleitung-kantonale-verwaltung-basel-landschaft-lampenberg"
+          "schulleitung-kanton-basel-landschaft-lampenberg"
         ],
         "fr": [
           "schulleitung-kanton-basel-landschaft-lampenberg"
@@ -4830,7 +4766,7 @@
       "slugByLocale": {
         "it": "insegnante-3a-e-4a-classe-kantonale-verwaltung-basel-landschaft-runenberg",
         "en": "teacher-3rd-4th-class-kantonale-verwaltung-basel-landschaft-runenberg",
-        "de": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
+        "de": "lehrperson-3-4-klasse-kantonale-verwaltung-basel-landschaft-runenberg",
         "fr": "enseignant-3e-et-4e-classes-kantonale-verwaltung-basel-landschaft-runenberg"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4877,8 +4813,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
-        "lehrperson-3-4-klasse-kantonale-verwaltung-basel-landschaft-runenberg"
+        "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4888,7 +4823,7 @@
           "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
         ],
         "de": [
-          "lehrperson-3-4-klasse-kantonale-verwaltung-basel-landschaft-runenberg"
+          "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
         ],
         "fr": [
           "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
@@ -4914,9 +4849,9 @@
     },
     {
       "id": "kanton-basel-landschaft-4e396df3b286",
-      "slug": "mitarbeiterin-collaboratore-trice-betrieblicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach",
+      "slug": "addetta-addetto-alla-manutenzione-aziendale-kantonale-verwaltung-basel-landschaft-sissach",
       "slugByLocale": {
-        "it": "mitarbeiterin-collaboratore-trice-betrieblicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach",
+        "it": "addetta-addetto-alla-manutenzione-aziendale-kantonale-verwaltung-basel-landschaft-sissach",
         "en": "employee-operator-of-operational-maintenance-kantonale-verwaltung-basel-landschaft-sissach",
         "de": "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach",
         "fr": "employe-exploitant-de-maintenance-operationnelle-kantonale-verwaltung-basel-landschaft-sissach"
@@ -4964,11 +4899,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
+        "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach",
+        "mitarbeiterin-collaboratore-trice-betrieblicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
+          "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach",
+          "mitarbeiterin-collaboratore-trice-betrieblicher-unterhalt-kantonale-verwaltung-basel-landschaft-sissach"
         ],
         "en": [
           "mitarbeiterin-mitarbeiter-betrieblicher-unterhalt-kanton-basel-landschaft-sissach"
@@ -5001,7 +4938,7 @@
       "slugByLocale": {
         "it": "addetta-alle-pulizie-addetto-alle-pulizie-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
         "en": "cleaner-at-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
-        "de": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
+        "de": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
         "fr": "agent-e-d-entretien-du-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5047,8 +4984,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
-        "raumpflegerin-raumpfleger-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein"
+        "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5058,7 +4994,7 @@
           "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
         ],
         "de": [
-          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein"
+          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
         ],
         "fr": [
           "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
@@ -5088,7 +5024,7 @@
       "slugByLocale": {
         "it": "capo-della-scuola-di-musica-coro-kantonale-verwaltung-basel-landschaft-allschwil",
         "en": "head-of-music-school-choir-kantonale-verwaltung-basel-landschaft-allschwil",
-        "de": "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
+        "de": "leitung-musikschulchor-kantonale-verwaltung-basel-landschaft-allschwil",
         "fr": "chef-de-la-chorale-de-l-ecole-de-musique-kantonale-verwaltung-basel-landschaft-allschwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5135,8 +5071,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "leitung-musikschulchor-kanton-basel-landschaft-allschwil",
-        "leitung-musikschulchor-kantonale-verwaltung-basel-landschaft-allschwil"
+        "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5146,7 +5081,7 @@
           "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
         ],
         "de": [
-          "leitung-musikschulchor-kantonale-verwaltung-basel-landschaft-allschwil"
+          "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
         ],
         "fr": [
           "leitung-musikschulchor-kanton-basel-landschaft-allschwil"
@@ -5176,7 +5111,7 @@
       "slugByLocale": {
         "it": "maestro-canto-classico-pop-kantonale-verwaltung-basel-landschaft-allschwil",
         "en": "teacher-singing-classical-pop-kantonale-verwaltung-basel-landschaft-allschwil",
-        "de": "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
+        "de": "lehrperson-gesang-klassik-pop-kantonale-verwaltung-basel-landschaft-allschwil",
         "fr": "enseignant-chanter-classique-pop-kantonale-verwaltung-basel-landschaft-allschwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5222,8 +5157,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil",
-        "lehrperson-gesang-klassik-pop-kantonale-verwaltung-basel-landschaft-allschwil"
+        "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5233,7 +5167,7 @@
           "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
         ],
         "de": [
-          "lehrperson-gesang-klassik-pop-kantonale-verwaltung-basel-landschaft-allschwil"
+          "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
         ],
         "fr": [
           "lehrperson-gesang-klassik-amp-pop-kanton-basel-landschaft-allschwil"
@@ -5263,7 +5197,7 @@
       "slugByLocale": {
         "it": "educatore-sociale-educatore-sociale-kantonale-verwaltung-basel-landschaft-binningen",
         "en": "social-educator-social-educator-kantonale-verwaltung-basel-landschaft-binningen",
-        "de": "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen",
+        "de": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen",
         "fr": "educateur-social-educateur-social-kantonale-verwaltung-basel-landschaft-binningen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5321,7 +5255,7 @@
           "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
         ],
         "de": [
-          "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
+          "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen"
         ],
         "fr": [
           "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
@@ -5351,7 +5285,7 @@
       "slugByLocale": {
         "it": "responsabile-del-team-di-gestione-degli-acquisti-e-dei-contratti-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "team-leader-procurement-and-contract-management-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft",
+        "de": "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "chef-d-equipe-gestion-des-achats-et-des-contrats-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5411,7 +5345,7 @@
           "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
         ],
         "de": [
-          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
+          "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kanton-basel-landschaft"
         ],
         "fr": [
           "teamleiterin-teamleiter-beschaffungs-und-vertragsmanagement-kantonale-verwaltung-basel-landschaft-liestal"
@@ -5441,7 +5375,7 @@
       "slugByLocale": {
         "it": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil",
         "en": "teacher-2nd-class-kantonale-verwaltung-basel-landschaft-therwil",
-        "de": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
+        "de": "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil",
         "fr": "enseignant-2e-classe-kantonale-verwaltung-basel-landschaft-therwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5488,8 +5422,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
-        "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5499,7 +5432,7 @@
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ],
         "de": [
-          "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ],
         "fr": [
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
@@ -5529,7 +5462,7 @@
       "slugByLocale": {
         "it": "assistente-chimico-presso-la-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "chemical-assistant-at-the-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal",
+        "de": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "assistant-en-chimie-au-lycee-liestal-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5587,7 +5520,7 @@
           "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
         ],
         "de": [
-          "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
+          "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal"
         ],
         "fr": [
           "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
@@ -5617,7 +5550,7 @@
       "slugByLocale": {
         "it": "insegnante-di-classe-4a-classe-kantonale-verwaltung-basel-landschaft-niederdorf",
         "en": "class-teacher-4th-class-kantonale-verwaltung-basel-landschaft-niederdorf",
-        "de": "klassenlehrperson-4-klasse-kanton-basel-landschaft-niederdorf",
+        "de": "klassenlehrperson-4-klasse-kantonale-verwaltung-basel-landschaft-niederdorf",
         "fr": "professeur-de-classe-4e-classe-kantonale-verwaltung-basel-landschaft-niederdorf"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5676,7 +5609,7 @@
           "klassenlehrperson-4-klasse-kantonale-verwaltung-basel-landschaft-niederdorf"
         ],
         "de": [
-          "klassenlehrperson-4-klasse-kantonale-verwaltung-basel-landschaft-niederdorf"
+          "klassenlehrperson-4-klasse-kanton-basel-landschaft-niederdorf"
         ],
         "fr": [
           "klassenlehrperson-4-klasse-kantonale-verwaltung-basel-landschaft-niederdorf"
@@ -5706,7 +5639,7 @@
       "slugByLocale": {
         "it": "ingegnere-forestale-distrettuale-kantonale-verwaltung-basel-landschaft-sissach",
         "en": "district-forestry-engineer-kantonale-verwaltung-basel-landschaft-sissach",
-        "de": "kreisforstingenieurin-kreisforstingenieur-kanton-basel-landschaft-sissach",
+        "de": "kreisforstingenieurin-kreisforstingenieur-kantonale-verwaltung-basel-landschaft-sissach",
         "fr": "ingenieur-forestier-de-district-kantonale-verwaltung-basel-landschaft-sissach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5765,7 +5698,7 @@
           "kreisforstingenieurin-kreisforstingenieur-kantonale-verwaltung-basel-landschaft-sissach"
         ],
         "de": [
-          "kreisforstingenieurin-kreisforstingenieur-kantonale-verwaltung-basel-landschaft-sissach"
+          "kreisforstingenieurin-kreisforstingenieur-kanton-basel-landschaft-sissach"
         ],
         "fr": [
           "kreisforstingenieurin-kreisforstingenieur-kantonale-verwaltung-basel-landschaft-sissach"
@@ -5883,7 +5816,7 @@
       "slugByLocale": {
         "it": "maestro-3a-classe-kantonale-verwaltung-basel-landschaft-reinach",
         "en": "teacher-3rd-class-kantonale-verwaltung-basel-landschaft-reinach",
-        "de": "lehrperson-3-klasse-kanton-basel-landschaft-reinach",
+        "de": "lehrperson-3-klasse-kantonale-verwaltung-basel-landschaft-reinach",
         "fr": "enseignant-3e-classe-kantonale-verwaltung-basel-landschaft-reinach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5930,8 +5863,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-3-klasse-kanton-basel-landschaft-reinach",
-        "lehrperson-3-klasse-kantonale-verwaltung-basel-landschaft-reinach"
+        "lehrperson-3-klasse-kanton-basel-landschaft-reinach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5941,7 +5873,7 @@
           "lehrperson-3-klasse-kanton-basel-landschaft-reinach"
         ],
         "de": [
-          "lehrperson-3-klasse-kantonale-verwaltung-basel-landschaft-reinach"
+          "lehrperson-3-klasse-kanton-basel-landschaft-reinach"
         ],
         "fr": [
           "lehrperson-3-klasse-kanton-basel-landschaft-reinach"
@@ -5971,7 +5903,7 @@
       "slugByLocale": {
         "it": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil-9f4446",
         "en": "teacher-2nd-class-kantonale-verwaltung-basel-landschaft-therwil-9f4446",
-        "de": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
+        "de": "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil",
         "fr": "enseignant-2e-classe-kantonale-verwaltung-basel-landschaft-therwil-9f4446"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6019,7 +5951,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2",
-        "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6029,7 +5961,7 @@
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2"
         ],
         "de": [
-          "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ],
         "fr": [
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2"
@@ -6231,7 +6163,7 @@
       "slugByLocale": {
         "it": "maestro-asilo-nido-kantonale-verwaltung-basel-landschaft-reinach",
         "en": "teacher-kindergarten-kantonale-verwaltung-basel-landschaft-reinach",
-        "de": "lehrperson-kindergarten-kanton-basel-landschaft-reinach",
+        "de": "lehrperson-kindergarten-kantonale-verwaltung-basel-landschaft-reinach",
         "fr": "maternelle-kantonale-verwaltung-basel-landschaft-reinach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6277,8 +6209,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-kindergarten-kanton-basel-landschaft-reinach",
-        "lehrperson-kindergarten-kantonale-verwaltung-basel-landschaft-reinach"
+        "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6288,7 +6219,7 @@
           "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
         ],
         "de": [
-          "lehrperson-kindergarten-kantonale-verwaltung-basel-landschaft-reinach"
+          "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
         ],
         "fr": [
           "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
@@ -6318,7 +6249,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-in-qualita-di-rappresentante-della-committenza-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "project-manager-project-manager-as-client-representative-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "projektleiterin-projektleiter-als-bauherrenvertretung-kanton-basel-landschaft-liestal",
+        "de": "projektleiterin-projektleiter-als-bauherrenvertretung-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-en-tant-que-representant-client-kantonale-verwaltung-basel-landschaft"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6378,7 +6309,7 @@
           "projektleiterin-projektleiter-als-bauherrenvertretung-kantonale-verwaltung-basel-landschaft-liestal"
         ],
         "de": [
-          "projektleiterin-projektleiter-als-bauherrenvertretung-kantonale-verwaltung-basel-landschaft-liestal"
+          "projektleiterin-projektleiter-als-bauherrenvertretung-kanton-basel-landschaft-liestal"
         ],
         "fr": [
           "projektleiterin-projektleiter-als-bauherrenvertretung-kantonale-verwaltung-basel-landschaft-liestal"
@@ -6408,7 +6339,7 @@
       "slugByLocale": {
         "it": "assistenza-individuale-kantonale-verwaltung-basel-landschaft-oberwil",
         "en": "individual-assistance-kantonale-verwaltung-basel-landschaft-oberwil",
-        "de": "individualassistenz-kanton-basel-landschaft-oberwil",
+        "de": "individualassistenz-kantonale-verwaltung-basel-landschaft-oberwil",
         "fr": "aide-individuelle-kantonale-verwaltung-basel-landschaft-oberwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6467,7 +6398,7 @@
           "individualassistenz-kantonale-verwaltung-basel-landschaft-oberwil"
         ],
         "de": [
-          "individualassistenz-kantonale-verwaltung-basel-landschaft-oberwil"
+          "individualassistenz-kanton-basel-landschaft-oberwil"
         ],
         "fr": [
           "individualassistenz-kantonale-verwaltung-basel-landschaft-oberwil"
@@ -6580,7 +6511,7 @@
       "slugByLocale": {
         "it": "maestro-3-4-categoria-kantonale-verwaltung-basel-landschaft-zunzgen",
         "en": "teacher-3-4-category-kantonale-verwaltung-basel-landschaft-zunzgen",
-        "de": "lehrperson-3-4-klasse-kanton-basel-landschaft-zunzgen",
+        "de": "lehrperson-3-4-klasse-kantonale-verwaltung-basel-landschaft-zunzgen",
         "fr": "enseignant-3-4-categorie-kantonale-verwaltung-basel-landschaft-zunzgen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6636,6 +6567,9 @@
         ],
         "fr": [
           "lehrperson-3-4-klasse-kanton-basel-landschaft-zunzgen"
+        ],
+        "de": [
+          "lehrperson-3-4-klasse-kanton-basel-landschaft-zunzgen"
         ]
       },
       "previousSlugs": [
@@ -6660,12 +6594,12 @@
     },
     {
       "id": "kanton-basel-landschaft-837c85b349f3",
-      "slug": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
+      "slug": "meccatronica-automobilistica-tecnico-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
-        "it": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kanton-basel-landschaft-liestal",
-        "fr": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
+        "it": "meccatronica-automobilistica-tecnico-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "automotive-mechatronics-technician-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
+        "de": "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "technicien-en-mecatronique-automobile-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6711,11 +6645,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "automobilmechatronikerin-automobilmechatroniker-lw-nw-kanton-basel-landschaft-liestal"
+        "automobilmechatronikerin-automobilmechatroniker-lw-nw-kanton-basel-landschaft-liestal",
+        "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "automobilmechatronikerin-automobilmechatroniker-lw-nw-kanton-basel-landschaft-liestal",
+          "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "en": [
+          "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "de": [
           "automobilmechatronikerin-automobilmechatroniker-lw-nw-kanton-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "automobilmechatronikerin-automobilmechatroniker-lw-nw-kantonale-verwaltung-basel-landschaft-liestal"
         ]
       },
       "firstSeenAt": "2026-12-07T21:22:04.541Z",
@@ -6742,7 +6687,7 @@
       "slugByLocale": {
         "it": "allenatore-pratitore-kantonale-verwaltung-basel-landschaft-niederdorf",
         "en": "trainee-practitioner-labouragogics-kantonale-verwaltung-basel-landschaft-niederdorf",
-        "de": "praktikantin-praktikant-arbeitsagogik-kanton-basel-landschaft-niederdorf",
+        "de": "praktikantin-praktikant-arbeitsagogik-kantonale-verwaltung-basel-landschaft-niederdorf",
         "fr": "stagiaire-praticien-kantonale-verwaltung-basel-landschaft-niederdorf"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6798,6 +6743,9 @@
         ],
         "fr": [
           "praktikantin-praktikant-arbeitsagogik-kanton-basel-landschaft-niederdorf"
+        ],
+        "de": [
+          "praktikantin-praktikant-arbeitsagogik-kanton-basel-landschaft-niederdorf"
         ]
       },
       "previousSlugs": [
@@ -6826,7 +6774,7 @@
       "slugByLocale": {
         "it": "interno-interno-nell-asilo-kantonale-verwaltung-basel-landschaft-tecknau",
         "en": "intern-intern-in-kindergarten-kantonale-verwaltung-basel-landschaft-tecknau",
-        "de": "praktikantin-praktikant-im-kindergarten-kanton-basel-landschaft-tecknau",
+        "de": "praktikantin-praktikant-im-kindergarten-kantonale-verwaltung-basel-landschaft-tecknau",
         "fr": "stagiaire-interne-a-la-maternelle-kantonale-verwaltung-basel-landschaft-tecknau"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6882,6 +6830,9 @@
         ],
         "fr": [
           "praktikantin-praktikant-im-kindergarten-kanton-basel-landschaft-tecknau"
+        ],
+        "de": [
+          "praktikantin-praktikant-im-kindergarten-kanton-basel-landschaft-tecknau"
         ]
       },
       "previousSlugs": [
@@ -6908,7 +6859,7 @@
       "id": "kanton-basel-landschaft-1ddcdd88d08f",
       "slug": "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-4e67bbdfe1",
       "slugByLocale": {
-        "de": "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
+        "de": "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz",
         "it": "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-4e67bbdfe1",
         "en": "court-clerk-kantonale-verwaltung-basel-landschaft-muttenz",
         "fr": "greffier-kantonale-verwaltung-basel-landschaft-muttenz"
@@ -6958,12 +6909,25 @@
       "previousSlugsByLocale": {
         "it": [
           "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
-          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz"
+          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz",
+          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-38061aa8c2",
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
+        ],
+        "de": [
+          "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz"
+        ],
+        "en": [
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
+        ],
+        "fr": [
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
         ]
       },
       "previousSlugs": [
         "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
-        "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz"
+        "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz",
+        "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-38061aa8c2",
+        "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -6981,7 +6945,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:24:11.119Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T09:23:12.330Z"
+      "firstSeenAt": "2026-11-27T09:23:12.330Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-38061aa8c2": "BL",
+          "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz": "BL",
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz": "BL",
+          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz": "BL"
+        },
+        "en": {
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz": "BL"
+        },
+        "de": {
+          "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz": "BL"
+        },
+        "fr": {
+          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz": "BL"
+        }
+      }
     },
     {
       "id": "kanton-basel-landschaft-666c3d9cd0ae",
@@ -6989,8 +6970,8 @@
       "slugByLocale": {
         "de": "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal",
         "it": "wiss-mitarbeiterin-collaboratore-trice-weiterbildungsmanagement-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal",
-        "fr": "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal"
+        "en": "know-employee-training-management-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "je-sais-gestion-de-la-formation-des-employes-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -7040,6 +7021,12 @@
       "previousSlugsByLocale": {
         "it": [
           "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal"
+        ],
+        "en": [
+          "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "wiss-mitarbeiterin-mitarbeiter-weiterbildungsmanagement-kanton-basel-landschaft-liestal"
         ]
       },
       "previousSlugs": [
@@ -7065,12 +7052,12 @@
     },
     {
       "id": "kanton-basel-landschaft-e780ea8247d8",
-      "slug": "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim",
+      "slug": "maestro-power-train-p-kantonale-verwaltung-basel-landschaft-arlesheim",
       "slugByLocale": {
-        "de": "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim",
-        "it": "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim",
-        "en": "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim",
-        "fr": "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+        "de": "lehrperson-leistungszug-p-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "it": "maestro-power-train-p-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "en": "teacher-power-train-p-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "fr": "enseignant-formation-electrique-p-kantonale-verwaltung-basel-landschaft-arlesheim"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -7132,16 +7119,33 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:24:11.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:24:11.117Z"
+      "firstSeenAt": "2026-12-08T21:24:11.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+        ],
+        "en": [
+          "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+        ],
+        "de": [
+          "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+        ],
+        "fr": [
+          "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+        ]
+      },
+      "previousSlugs": [
+        "lehrperson-leistungszug-p-kanton-basel-landschaft-arlesheim"
+      ]
     },
     {
       "id": "kanton-basel-landschaft-146613c82d63",
-      "slug": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen",
+      "slug": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-lausen",
       "slugByLocale": {
-        "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-lausen",
-        "it": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen",
-        "en": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen",
-        "fr": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen"
+        "de": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen",
+        "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-lausen",
+        "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-lausen",
+        "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-lausen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -7190,11 +7194,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-lausen",
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen"
+        ],
+        "de": [
           "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-lausen"
+        ],
+        "fr": [
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen"
         ]
       },
       "previousSlugs": [
-        "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-lausen"
+        "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-lausen",
+        "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-lausen"
       ],
       "salaryMin": 88000,
       "salaryMax": 123000,
@@ -7218,7 +7233,7 @@
       "id": "kanton-basel-landschaft-5ba661db47cc",
       "slug": "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9249ee05c6",
       "slugByLocale": {
-        "de": "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
+        "de": "konrektorin-konrektor-kantonale-verwaltung-basel-landschaft-frenkendorf",
         "it": "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9249ee05c6",
         "en": "vice-president-kantonale-verwaltung-basel-landschaft-frenkendorf",
         "fr": "vice-president-kantonale-verwaltung-basel-landschaft-frenkendorf"
@@ -7268,12 +7283,23 @@
       "previousSlugsByLocale": {
         "it": [
           "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
-          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf"
+          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf",
+          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9a50c230a3"
+        ],
+        "de": [
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf"
+        ],
+        "en": [
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf"
+        ],
+        "fr": [
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf"
         ]
       },
       "previousSlugs": [
         "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
-        "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf"
+        "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf",
+        "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9a50c230a3"
       ],
       "salaryMin": 119000,
       "salaryMax": 166000,
@@ -7291,95 +7317,23 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:24:11.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-09T09:44:58.687Z"
-    },
-    {
-      "id": "kanton-basel-landschaft-e644f2c4f620",
-      "slug": "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9a50c230a3",
-      "slugByLocale": {
-        "it": "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9a50c230a3",
-        "en": "vice-president-kantonale-verwaltung-basel-landschaft-frenkendorf",
-        "de": "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
-        "fr": "vice-president-kantonale-verwaltung-basel-landschaft-frenkendorf"
-      },
-      "company": "Kantonale Verwaltung Basel-Landschaft",
-      "companyKey": "kanton-basel-landschaft",
-      "companyDomain": "baselland.ch",
-      "title": "Konrektorin/Konrektor",
-      "titleByLocale": {
-        "it": "Vicepresidente",
-        "en": "Vice President",
-        "de": "Konrektorin/Konrektor",
-        "fr": "Vice-président"
-      },
-      "description": "Pensum kann durch Unterricht ergänzt werden\nSekundarschule Frenkendorf\nFrenkendorf\nper 1. August 2027\n\n## Ihre Verantwortung\n• Als Konrektorin oder Konrektor führen Sie die Schule operativ im Rahmen der gesetzlichen Grundlagen in pädagogischer, personeller, finanzieller, organisatorischer und administrativer Hinsicht im Dreierteam der Schulleitung.\n• Als Konrektorin oder Konrektor tragen Sie die Mitverantwortung für die gesamtschulische Entwicklung und übernehmen bereichsübergreifende Führungsaufgaben.\n• Die Ressortzuweisung wird mit Ihnen definiert und Sie besitzen die Fähigkeit, einzelne Schulleitungsressorts selbständig zu betreuen. Sie sind zuständig und verantwortlich für eine Klassenstufe in pädagogischer und personeller Hinsicht.\n\n## Ihr Hintergrund\n• Sie verfügen über natürliche Führungsfähigkeiten, sind belastbar und wirken dank guter Teamarbeit und Kommunikationsfähigkeit integrativ.\n• Voraussetzung sind mehrere Jahre Berufserfahrung als Lehrperson Sek I sowie eine pädagogische Ausbildung.\n• Als Konrektorin oder Konrektor pflegen Sie eine enge Zusammenarbeit mit der lokalen Gemeinschaft und regionalen Behörden, um die Vernetzung der Schule im sozialen Umfeld aktiv zu fördern und gemeinsame Projekte zu unterstützen.\n• Dank lhrer Team- und Kommunikationsfähigkeit können Sie unterschiedliche Meinungen zusammenführen und sind in der Lage, Entwicklungsprozesse in der Schule anzugehen und zu begleiten.\n• Sie arbeiten gerne im Team, sind verantwortungsbewusst und zeichnen sich durch ihre lösungsorientierte Herangehensweise, eine strukturierte Denk- und Handlungsweise sowie gute ICT-Kenntnisse aus.\n• Als Konrektorin oder Konrektor fördern Sie eine offene Führungsstruktur, bei der das Team aktiv in Entscheidungsprozesse eingebunden wird.\n• Sie verfügen über eine Schulleitungsausbildung oder sind bereit, diese bei Stellenübernahme zu absolvieren.\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Sekundarschule Frenkendorf\nAn der Sekundarschule Frenkendorf unterrichten wir Schüler*innen aller Niveaus unter einem Dach. „Integration als Prinzip“ leitet uns in der pädagogischen Arbeit, der Gestaltung gelingender Beziehungen und dem Willen zur Kooperation. Der Weg zur Zusammenarbeit im KlassenTeam ist nicht nur ein Lippenbekenntnis, sondern Programm.\nDie Sekundarschule Frenkendorf umfasst 23 Klassen mit rund 430 Schüler*innen, die von gut 85 Lehrpersonen unterrichtet werden.\n\n## Zusatzinformationen\nDie Erstrundengespräche finden voraussichtlich am 13. Januar 2027 am Nachmittag statt.\nDie Assessments finden voraussichtlich am 21. Januar 2027 statt.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nSekundarschule Frenkendorf\nSchulstrasse 12\n4402 Frenkendorf\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-      "descriptionByLocale": {
-        "it": "Pensum può essere completato da insegnamento\nScuola secondaria Frenkendorf\nFrenkendorf\nal 1 agosto 2027\n\n## La tua responsabilità\n• In qualità di preside, si guida la scuola in modo operativo nel quadro delle basi giuridiche in termini pedagogici, personale, finanziari, organizzativi e amministrativi nel team a tre vie della gestione scolastica.\n• In qualità di Preside, siete congiuntamente responsabili dello sviluppo scolastico generale e assumete compiti di gestione trasversale.\n• L'assegnazione del dipartimento è definita con voi e avete la capacità di supervisionare in modo indipendente i singoli dipartimenti di gestione della scuola. Sono responsabili e responsabili di un livello di classe in termini pedagogici e di personale.\n\n## Il tuo sfondo\n• Hanno capacità di leadership naturali, sono resilienti e hanno un effetto integrativo grazie a buone capacità di lavoro di squadra e di comunicazione.\n• Il prerequisito è diversi anni di esperienza professionale come insegnante Sek I e una formazione educativa.\n• In qualità di preside, si mantiene una stretta collaborazione con la comunità locale e le autorità regionali al fine di promuovere attivamente la rete della scuola nell'ambiente sociale e di sostenere progetti comuni.\n• Grazie al vostro team e alle competenze di comunicazione, potrete riunire diverse opinioni e poter affrontare e accompagnare i processi di sviluppo a scuola.\n• Essi amano lavorare in un team, sono responsabili e sono caratterizzati dal loro approccio orientato alla soluzione, un modo strutturato di pensare e agire così come una buona conoscenza ICT.\n• In qualità di preside, si promuove una struttura di gestione aperta in cui il team è attivamente coinvolto nei processi decisionali.\n• Hai la formazione di gestione scolastica o sei pronto a completarlo quando si assume il lavoro.\nI tuoi vantaggi con noi\n\n## Dipendenti del Centro\nApprezzamento, rispetto e affidabilità caratterizzano la nostra collaborazione. Poiché i nostri dipendenti sono importanti per noi, proteggiamo e promuoviamo la loro salute e assicuriamo la sicurezza sul posto di lavoro.\n\n## Il futuro del pubblico\nCreiamo valore aggiunto sociale. Lavorare al cantone significa stare vicino alla popolazione e fare qualcosa per loro. I processi politici svolgono spesso un ruolo importante.\n\n## Lavorare in modo flessibile nel tempo\nIl modello dell'orario di lavoro annuale consente il coordinamento personale delle attività professionali e non professionali. Ore lavorative flessibili e lavoro part-time supportano i modelli di vita individuali. Ci sono anche opzioni interessanti per la pensione prematura o parziale.\n\n## Lavoro mobile\nAlcuni lavori possono essere fatti da casa o altrove. Questo aumenta la flessibilità dell'organizzazione del lavoro e il vostro equilibrio di vita-lavoro.\n\n## Generoso in vacanze e vacanze\nTutti i dipendenti hanno diritto ad almeno cinque settimane di vacanza. Inoltre, c'è la possibilità del 13. Convertire salari mensili in congedo supplementare o ricevere congedo non pagato.\n\n## Numerose professioni in un ambiente emozionante\nSiamo il più grande datore di lavoro nell'offerta di Basilea e abbiamo impiegato professionisti in una vasta gamma di professioni dal 1833. Continuiamo con i tempi e anche rimanere sulla palla nello sviluppo digitale.\n\n## Sicurezza professionale e sociale\nIl cantone offre posti di lavoro sicuri e si assume la responsabilità dei propri dipendenti. È anche caratterizzato da solide prestazioni sociali.\n\n## Posizione centrale e ben collegato\nIl posto di lavoro si trova al centro dell'offerta di Basilea e dispone di comodi collegamenti con i trasporti pubblici. Varie possibilità di mangiare varia, ha qui così come grande svago e offerte culturali per rilassarsi dopo il lavoro.\n\n## Sconti giusti e trasparenti\nIl cantone vive fino al suo ruolo di modello ed è chiaramente impegnato in una politica salariale equa. Usiamo un sistema salariale trasparente e comprensibile. Buone prestazioni e lavoro impegnato hanno un effetto positivo sullo sviluppo del salario personale.\n\n## Lavori interamente remunerati\nPiù tempo dovrebbe essere compensato. Con questo scopo, registriamo l'orario di lavoro.\n\n## Inizio della carriera\nGli apprendisti di alta qualità in molti campi diversi forniscono una conoscenza approfondita e consentono una vasta gamma di opzioni per le carriere successive. Durante la formazione come professionista, sosteniamo soggiorni linguistici e la visita di soggetti liberi. Il campo di apprendistato annuale è un punto culminante speciale.\n\n## Progresso grazie a una prospettiva a lungo termine\nLa nostra pianificazione del personale è sostenibile e progettata a lungo termine. Questo include in particolare la promozione dello sviluppo personale e professionale di dipendenti, specialisti e manager.\nScopri di più sulle nostre condizioni di lavoro\n\n## Scuola secondaria Frenkendorf\nAlla scuola secondaria Frenkendorf insegniamo agli studenti di tutti i livelli sotto un tetto. “L’Integrazione come principio” ci guida nel lavoro pedagogico, nella formazione di relazioni di successo e nella volontà di collaborare. Il percorso di collaborazione nel team di classe non è solo un servizio di labbra, ma un programma.\nLa scuola secondaria Frenkendorf comprende 23 classi con circa 430 allievi che sono insegnati da un buon 85 insegnanti.\n\n## Ulteriori informazioni\nSi prevede che il primo turno si svolgerà il 13. Gennaio 2027 nel pomeriggio.\nLe valutazioni dovrebbero essere effettuate il 21 gennaio 2027.\nIl datore di lavoro Cantone di Basilea-Landschaft è attivamente impegnato a pari trattamento e uguaglianza di tutti i dipendenti e apprezza la loro diversità.\nLe applicazioni sono benvenute indipendentemente dal sesso, dalla disabilità, dall'età, dall'origine, dal modo di vita o dalla religione.\n\n## Il tuo posto di lavoro\nScuola secondaria Frenkendorf\nSchulstrasse 12\n4402 Frenkendorf\nApplicazione online e altre posizioni su bl.ch/jobs",
-        "en": "Pensum can be supplemented by teaching\nSecondary School Frenkendorf\nFrenkendorf\nper 1 August 2027\n\n## Your responsibility\n• As a Principal, you lead the school operationally within the framework of the legal foundations in pedagogical, personnel, financial, organizational and administrative terms in the three-way team of the school management.\n• As a Principal, you are jointly responsible for overall school development and assume cross-divisional management tasks.\n• The department assignment is defined with you and you have the ability to independently supervise individual school management departments. They are responsible and responsible for a class level in pedagogical and personnel terms.\n\n## Your background\n• They have natural leadership skills, are resilient and have an integrative effect thanks to good teamwork and communication skills.\n• The prerequisite is several years of professional experience as a teacher Sek I as well as an educational training.\n• As a Principal, you maintain close cooperation with the local community and regional authorities in order to actively promote the networking of the school in the social environment and to support joint projects.\n• Thanks to your team and communication skills, you can bring together different opinions and are able to tackle and accompany development processes at school.\n• They enjoy working in a team, are responsible and are characterized by their solution-oriented approach, a structured way of thinking and acting as well as good ICT knowledge.\n• As a Principal, you promote an open management structure in which the team is actively involved in decision-making processes.\n• You have school management training or are ready to complete it when you take up the job.\nYour advantages with us\n\n## Employees at the Centre\nAppreciation, respect and reliability characterise our cooperation. Because our employees are important to us, we protect and promote their health and ensure safety in the workplace.\n\n## Shaping the future for the general public\nWe create social added value. Working at the canton means being close to the population and doing something for them. Political processes often play an important role.\n\n## Working flexibly in time\nThe model of annual working hours allows for personal coordination of professional and non-professional activities. Flexible working hours and part-time work support individual life models. There are also interesting options for premature or partial retirement.\n\n## Mobile work\nSome work can be done from home or elsewhere. This increases the flexibility of work organization and your work-life balance.\n\n## Generous on holidays and holidays\nAll employees are entitled to at least five weeks of vacation. In addition, there is the possibility of the 13. Convert monthly wages into additional leave or receive unpaid leave.\n\n## Numerous professions in an exciting environment\nWe are the largest employer in the Basel bid and have employed professionals in a wide variety of professions since 1833. We keep up with the times and also stay on the ball in digital development.\n\n## Professional and social security\nThe canton offers secure jobs and bears the responsibility for its employees. It is also characterised by solid social benefits.\n\n## Centrally located and well connected\nThe workplace is located in the middle of the Basel bid and has comfortable public transport connections. Various possibilities to eat varied, it has here as well as great leisure and cultural offers to relax after work.\n\n## Fair and transparent wages\nThe canton lives up to its role as a model and is clearly committed to a fair wage policy. We use a transparent and comprehensible wage system. Good performance and committed work have a positive effect on personal wage development.\n\n## Work fully remunerated\nMore time should be compensated. For this purpose, we record the working time.\n\n## Start of the career\nThe high-quality apprenticeships in many different fields provide in-depth knowledge and enable a wide range of options for later careers. During training as a professional, we support language stays and the visit of free subjects. The annual apprentice camp is a special highlight.\n\n## Progress thanks to a long-term perspective\nOur personnel planning is sustainable and designed in the long term. This includes in particular the promotion of the personal and professional development of employees, specialists and managers.\nLearn more about our employment conditions\n\n## Secondary School Frenkendorf\nAt the Frenkendorf secondary school, we teach students of all levels under one roof. “Integration as a principle” guides us in pedagogical work, the formation of successful relationships and the will to cooperate. The path to collaboration in the class team is not just lip service, but a program.\nThe Frenkendorf secondary school comprises 23 classes with around 430 pupils who are taught by a good 85 teachers.\n\n## Additional information\nThe first round talks are expected to take place on 13. January 2027 in the afternoon.\nThe assessments are expected to take place on 21 January 2027.\nThe employer Canton of Basel-Landschaft is actively committed to equal treatment and equality of all employees and appreciates their diversity.\nApplications are welcome regardless of gender, disability, age, origin, way of life or religion.\n\n## Your place of work\nSecondary School Frenkendorf\nSchulstrasse 12\n4402 Frenkendorf\nOnline application and other positions on bl.ch/jobs",
-        "de": "Pensum kann durch Unterricht ergänzt werden\nSekundarschule Frenkendorf\nFrenkendorf\nper 1. August 2027\n\n## Ihre Verantwortung\n• Als Konrektorin oder Konrektor führen Sie die Schule operativ im Rahmen der gesetzlichen Grundlagen in pädagogischer, personeller, finanzieller, organisatorischer und administrativer Hinsicht im Dreierteam der Schulleitung.\n• Als Konrektorin oder Konrektor tragen Sie die Mitverantwortung für die gesamtschulische Entwicklung und übernehmen bereichsübergreifende Führungsaufgaben.\n• Die Ressortzuweisung wird mit Ihnen definiert und Sie besitzen die Fähigkeit, einzelne Schulleitungsressorts selbständig zu betreuen. Sie sind zuständig und verantwortlich für eine Klassenstufe in pädagogischer und personeller Hinsicht.\n\n## Ihr Hintergrund\n• Sie verfügen über natürliche Führungsfähigkeiten, sind belastbar und wirken dank guter Teamarbeit und Kommunikationsfähigkeit integrativ.\n• Voraussetzung sind mehrere Jahre Berufserfahrung als Lehrperson Sek I sowie eine pädagogische Ausbildung.\n• Als Konrektorin oder Konrektor pflegen Sie eine enge Zusammenarbeit mit der lokalen Gemeinschaft und regionalen Behörden, um die Vernetzung der Schule im sozialen Umfeld aktiv zu fördern und gemeinsame Projekte zu unterstützen.\n• Dank lhrer Team- und Kommunikationsfähigkeit können Sie unterschiedliche Meinungen zusammenführen und sind in der Lage, Entwicklungsprozesse in der Schule anzugehen und zu begleiten.\n• Sie arbeiten gerne im Team, sind verantwortungsbewusst und zeichnen sich durch ihre lösungsorientierte Herangehensweise, eine strukturierte Denk- und Handlungsweise sowie gute ICT-Kenntnisse aus.\n• Als Konrektorin oder Konrektor fördern Sie eine offene Führungsstruktur, bei der das Team aktiv in Entscheidungsprozesse eingebunden wird.\n• Sie verfügen über eine Schulleitungsausbildung oder sind bereit, diese bei Stellenübernahme zu absolvieren.\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Sekundarschule Frenkendorf\nAn der Sekundarschule Frenkendorf unterrichten wir Schüler*innen aller Niveaus unter einem Dach. „Integration als Prinzip“ leitet uns in der pädagogischen Arbeit, der Gestaltung gelingender Beziehungen und dem Willen zur Kooperation. Der Weg zur Zusammenarbeit im KlassenTeam ist nicht nur ein Lippenbekenntnis, sondern Programm.\nDie Sekundarschule Frenkendorf umfasst 23 Klassen mit rund 430 Schüler*innen, die von gut 85 Lehrpersonen unterrichtet werden.\n\n## Zusatzinformationen\nDie Erstrundengespräche finden voraussichtlich am 13. Januar 2027 am Nachmittag statt.\nDie Assessments finden voraussichtlich am 21. Januar 2027 statt.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nSekundarschule Frenkendorf\nSchulstrasse 12\n4402 Frenkendorf\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-        "fr": "Pensum peut être complété par l'enseignement\nÉcole secondaire Frenkendorf\nFrenkendorf\npour le 1er août 2027\n\n## Votre responsabilité\n• En tant que directeur, vous dirigez l'école de façon opérationnelle dans le cadre des fondements juridiques en termes pédagogiques, de personnel, financiers, organisationnels et administratifs dans l'équipe à trois directions de la direction de l'école.\n• En tant que directeur, vous êtes conjointement responsable du développement scolaire et assumez des tâches de gestion interdivisions.\n• L'affectation du département est définie avec vous et vous avez la capacité de superviser de façon indépendante les différents départements de gestion de l'école. Ils sont responsables et responsables d'un niveau de classe en termes pédagogiques et de personnel.\n\n## Vos antécédents\n• Ils ont des compétences naturelles en leadership, sont résilients et ont un effet intégratif grâce à de bonnes compétences en travail d'équipe et en communication.\n• La condition préalable est plusieurs années d'expérience professionnelle en tant qu'enseignant Sek I ainsi qu'une formation éducative.\n• En tant que principal, vous maintenez une coopération étroite avec la communauté locale et les autorités régionales afin de promouvoir activement la mise en réseau de l'école dans l'environnement social et de soutenir des projets communs.\n• Grâce à vos compétences en équipe et en communication, vous pouvez rassembler différentes opinions et être en mesure d'aborder et d'accompagner les processus de développement à l'école.\n• Ils aiment travailler en équipe, sont responsables et se caractérisent par leur approche axée sur la solution, une façon structurée de penser et d'agir ainsi que de bonnes connaissances en TIC.\n• En tant que principal, vous favorisez une structure de gestion ouverte dans laquelle l'équipe participe activement aux processus décisionnels.\n• Vous avez une formation de gestion scolaire ou êtes prêt à la terminer lorsque vous prenez le poste.\nVos avantages avec nous\n\n## Employés du Centre\nAppréciation, respect et fiabilité caractérisent notre coopération. Comme nos employés sont importants pour nous, nous protégeons et faisons la promotion de leur santé et nous assurons la sécurité au travail.\n\n## L'avenir du grand public\nNous créons une valeur ajoutée sociale. Travailler dans le canton signifie être proche de la population et faire quelque chose pour eux. Les processus politiques jouent souvent un rôle important.\n\n## Travailler avec souplesse dans le temps\nLe modèle du temps de travail annuel permet la coordination personnelle des activités professionnelles et non professionnelles. Les horaires flexibles et le travail à temps partiel soutiennent les modèles de vie individuels. Il existe également des options intéressantes pour la retraite prématurée ou partielle.\n\n## Travaux mobiles\nCertains travaux peuvent être effectués à domicile ou ailleurs. Cela augmente la flexibilité de l'organisation du travail et votre équilibre entre le travail et la vie personnelle.\n\n## Généreux pendant les vacances\nTous les employés ont droit à au moins cinq semaines de vacances. En outre, il y a la possibilité du 13. Conversion du salaire mensuel en congé supplémentaire ou en congé non rémunéré.\n\n## De nombreuses professions dans un environnement passionnant\nNous sommes le plus grand employeur dans la soumission de Bâle et avons employé des professionnels dans une grande variété de professions depuis 1833. Nous suivons les temps et restons également sur le ballon dans le développement numérique.\n\n## Sécurité professionnelle et sociale\nLe canton offre des emplois sécurisés et assume la responsabilité de ses employés. Elle se caractérise également par de solides avantages sociaux.\n\n## Emplacement central et bien relié\nLe lieu de travail est situé au milieu de l'offre de Bâle et dispose de liaisons de transport en commun confortables. Diverses possibilités de manger varié, il a ici ainsi que de grands loisirs et des offres culturelles pour se détendre après le travail.\n\n## Salaire équitable et transparent\nLe canton est à la hauteur de son rôle de modèle et est clairement attaché à une politique salariale équitable. Nous utilisons un système de salaires transparent et compréhensible. Une bonne performance et un travail engagé ont un effet positif sur le développement des salaires personnels.\n\n## Travail entièrement rémunéré\nPlus de temps devrait être compensé. Pour cela, nous enregistrons le temps de travail.\n\n## Début de la carrière\nLes apprentissages de haute qualité dans de nombreux domaines différents fournissent des connaissances approfondies et permettent un large éventail d'options pour des carrières ultérieures. Pendant la formation professionnelle, nous soutenons les séjours linguistiques et la visite de sujets gratuits. Le camp annuel d'apprentis est un point fort.\n\n## Progrès réalisés grâce à une perspective à long terme\nNotre planification du personnel est durable et conçue à long terme. Cela comprend notamment la promotion du perfectionnement personnel et professionnel des employés, des spécialistes et des gestionnaires.\nEn savoir plus sur nos conditions d'emploi\n\n## École secondaire Frenkendorf\nAu lycée de Frenkendorf, nous enseignons aux élèves de tous niveaux sous un même toit. L'intégration en tant que principe nous guide dans le travail pédagogique, la formation de relations réussies et la volonté de coopérer. Le chemin vers la collaboration au sein de l'équipe de classe n'est pas seulement un service lipique, mais un programme.\nL'école secondaire de Frenkendorf comprend 23 classes avec environ 430 élèves qui sont enseignés par un bon 85 enseignants.\n\n## Informations complémentaires\nLes premiers pourparlers devraient avoir lieu le 13. Janvier 2027 dans l'après-midi.\nLes évaluations devraient avoir lieu le 21 janvier 2027.\nL'employeur Canton de Bâle-Landschaft s'engage activement en faveur de l'égalité de traitement et de l'égalité de tous les salariés et apprécie leur diversité.\nLes candidatures sont les bienvenues indépendamment du sexe, du handicap, de l'âge, de l'origine, du mode de vie ou de la religion.\n\n## Votre lieu de travail\nÉcole secondaire Frenkendorf\nSchulstrasse 12\n4402 Frenkendorf\nApplication en ligne et autres postes sur bl.ch/emplois"
-      },
-      "needsRetranslation": false,
-      "location": "Frenkendorf",
-      "canton": "BL",
-      "url": "https://jobs.baselland.ch/offene-stellen/konrektorin-konrektor/1e03cedd-ba81-4370-ba4b-04489fbc052f",
-      "source": "Kantonale Verwaltung Basel-Landschaft Dedicated Parser (Prospective medium 1571)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:04.725Z",
-      "addressLocality": "Frenkendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4402",
-      "streetAddress": "Schulstrasse 12",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.baselland.ch/offene-stellen/konrektorin-konrektor/1e03cedd-ba81-4370-ba4b-04489fbc052f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
-        "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf",
-          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf"
-        ],
-        "en": [
-          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf"
-        ],
-        "fr": [
-          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf"
-        ]
-      },
       "firstSeenAt": "2026-11-09T09:44:58.687Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
-          "unitText": "YEAR"
+      "previousSlugCantonByLocale": {
+        "it": {
+          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf": "BL",
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf": "BL",
+          "vicepresidente-kantonale-verwaltung-basel-landschaft-frenkendorf-9a50c230a3": "BL"
+        },
+        "en": {
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf": "BL"
+        },
+        "de": {
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf": "BL"
+        },
+        "fr": {
+          "konrektorin-konrektor-kanton-basel-landschaft-frenkendorf": "BL"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:22:04.725Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:50.106Z"
+      }
     },
     {
       "id": "kanton-basel-landschaft-f025144aa882",
@@ -7725,99 +7679,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:22:04.659Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:50.106Z"
-    },
-    {
-      "id": "kanton-basel-landschaft-d4e990394537",
-      "slug": "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-38061aa8c2",
-      "slugByLocale": {
-        "it": "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz-38061aa8c2",
-        "en": "court-clerk-kantonale-verwaltung-basel-landschaft-muttenz",
-        "de": "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
-        "fr": "greffier-kantonale-verwaltung-basel-landschaft-muttenz"
-      },
-      "company": "Kantonale Verwaltung Basel-Landschaft",
-      "companyKey": "kanton-basel-landschaft",
-      "companyDomain": "baselland.ch",
-      "title": "Gerichtsschreiberin/Gerichtsschreiber",
-      "titleByLocale": {
-        "it": "Corte di giustizia",
-        "en": "Court clerk",
-        "de": "Gerichtsschreiberin/Gerichtsschreiber",
-        "fr": "Greffier"
-      },
-      "description": "mit Hauptschwerpunkt im Bereich des Zwangsmassnahmengerichts\nGerichte\nStrafgericht\nMuttenz\nnach Vereinbarung\n\n## Ihre Verantwortung\n• Selbstständige Bearbeitung dringlicher Verfahren unter Einhaltung kurzer gesetzlicher Fristen\n• Vorbereitung von Verhandlungen des Zwangsmassnahmengerichts und des Strafgerichts\n• Hauptschwerpunkt Zwangsmassnahmengericht: Prüfung von Haftfällen (erstmalige Anordnung betr. Untersuchungs- oder Sicherheitshaft), von Haftverlängerungsgesuchen und von weiteren Anträgen im Bereich strafprozessualer Zwangsmassnahmen (betr. geheime Überwachungsmassnahmen, Entsiegelungsverfahren etc.)\n• profunde Aktenkenntnis sowie Übersicht betr. die zugeteilten Verfahren\n• gründliches, vorausschauendes Mitdenken und wirksame Unterstützung des fallzuständigen (Vize-)Präsidiums\n• Protokollführung und freundliches, selbstsicheres Auftreten\n• Ausüben des Fragerechts und Beteiligung an der Entscheidberatung\n• Ausarbeitung juristisch fundierter Entscheide und Verfügungen des Zwangsmassnahmengerichts und des Strafgerichts\n\n## Ihr Hintergrund\n• Abgeschlossenes juristisches Studium\n• Fundierte Praxiserfahrung im Gerichtswesen, vorzugsweise im Bereich des Strafrechts und des Strafprozessrechts\n• Ausgeprägte Teamfähigkeit sowie Flexibilität\n• Hohes Verantwortungs- und Pflichtbewusstsein sowie Belastbarkeit (insbesondere bei engen Fristen)\n• Sehr gute sprachliche Ausdrucksfähigkeit und stilsicheres Formulieren\n• Selbstständige, strukturierte und effiziente Arbeitsweise\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Gerichte des Kantons Basel-Landschaft\nDie Gerichte des Kantons Basel-Landschaft sind für die Rechtsprechung des Kantons verantwortlich. Sie bestehen auf der Ebene der ersten Instanz aus zwei Zivilkreisgerichten, dem Strafgericht, Jugendgericht und Zwangsmassnahmengericht sowie dem Steuer- und Enteignungsgericht. Die zweite Instanz bildet das Kantonsgericht mit vier Abteilungen. Dem Kantonsgericht angegliedert ist die Gerichtsverwaltung.\n\n## Strafgericht\nDas Strafgericht ist als erste kantonale Gerichtsinstanz zuständig für die Beurteilung von Straftäterinnen und Straftätern. Es prüft, ob die von der Staatsanwaltschaft angeklagte Person freizusprechen oder zu verurteilen ist. Bei einer Verurteilung legt es die angemessene Strafe / Massnahme fest. Ausserdem beurteilt das Strafgericht Einsprachen gegen Strafbefehle der Staatsanwaltschaft.\nDas Zwangsmassnahmengericht ist zuständig für die Anordnung und Überprüfung strafprozessualer Haft gegen beschuldigte Personen, insbesondere der Untersuchungs- und Sicherheitshaft. Zudem beurteilt es Haftverlängerungs- und Haftentlassungsgesuche sowie die Rechtmässigkeit weiterer strafprozessualer Zwangsmassnahmen, insbesondere geheimer Überwachungsmassnahmen. Dabei stellt es sicher, dass staatliche Eingriffe in die Grundrechte der betroffenen Personen den gesetzlichen Voraussetzungen entsprechen.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nGerichte\nGrenzacherstrasse 8\n4132 Muttenz\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-      "descriptionByLocale": {
-        "it": "con focus principale nell'area della Corte di Coercive Measures\nCorti\nCorte penale\nMuttenz\nAccordo\n\n## La tua responsabilità\n• Trattamento indipendente delle procedure urgenti in conformità alle scadenze legali\n• Preparazione delle audizioni della Corte di giustizia e della Corte penale\n• Concentrazione principale del tribunale delle misure coercitive: esame dei casi di detenzione (prima puntata). Pregiudiziale o detenzione di sicurezza), richiesta di proroga di detenzione e di ulteriori domande nel settore delle misure procedurali coercitive (misure di sorveglianza segrete, procedure non sigillanti, ecc.)\n• profonda conoscenza del file e scommettitore di visione. le procedure assegnate:\n• pensiero approfondito e previsionale ed efficace sostegno del Consiglio (Vice) responsabile del caso\n• Gestione del protocollo e aspetto amichevole e sicuro\n• Esercizio del diritto di domanda e partecipazione al processo decisionale\n• Preparazione delle decisioni e degli ordini legalmente validi della Corte di giustizia e della Corte penale\n\n## Il tuo sfondo\n• Studi legali completi\n• Esperienza pratica approfondita nel sistema giudiziario, preferibilmente nel campo del diritto penale e del diritto penale\n• Forte lavoro di squadra e flessibilità\n• Alto senso di responsabilità e dovere, nonché resilienza (specialmente in caso di scadenze strette)\n• Molto buona espressività linguistica e formulazione elegante\n• Metodi di lavoro indipendenti, strutturati ed efficienti\nI tuoi vantaggi con noi\n\n## Dipendenti del Centro\nApprezzamento, rispetto e affidabilità caratterizzano la nostra collaborazione. Poiché i nostri dipendenti sono importanti per noi, proteggiamo e promuoviamo la loro salute e assicuriamo la sicurezza sul posto di lavoro.\n\n## Definire il futuro per il grande pubblico\nCreiamo valore aggiunto sociale. Lavorare al cantone significa essere vicino alla popolazione e fare qualcosa per loro. I processi politici svolgono spesso un ruolo importante.\n\n## Lavorare in modo flessibile nel tempo\nIl modello dell'orario di lavoro annuale consente il coordinamento personale delle attività professionali e non professionali. Ore lavorative flessibili e lavoro part-time supportano i modelli di vita individuali. Ci sono anche opzioni interessanti per la pensione prematura o parziale.\n\n## Lavoro mobile\nAlcuni lavori possono essere fatti da casa o altrove. Ciò aumenta la flessibilità dell'organizzazione del lavoro e il vostro equilibrio di vita-lavoro.\n\n## Generoso in vacanze e vacanze\nTutti i dipendenti hanno diritto ad almeno cinque settimane di vacanza. Inoltre, c'è la possibilità del 13. Convertire salari mensili in congedo supplementare o ricevere congedo non pagato.\n\n## Numerose professioni in un ambiente emozionante\nSiamo il più grande datore di lavoro nell'offerta di Basilea e abbiamo impiegato professionisti in una vasta gamma di professioni dal 1833. Continuiamo con i tempi e anche rimanere sulla palla nello sviluppo digitale.\n\n## Sicurezza professionale e sociale\nIl cantone offre posti di lavoro sicuri e si assume la responsabilità dei propri dipendenti. È anche caratterizzato da solide prestazioni sociali.\n\n## Posizione centrale e ben collegato\nIl posto di lavoro si trova nel mezzo dell'offerta di Basilea e dispone di comodi collegamenti con i trasporti pubblici. Varie possibilità di mangiare varia, ha qui così come grande svago e offerte culturali per rilassarsi dopo il lavoro.\n\n## Sconti giusti e trasparenti\nIl cantone vive il suo ruolo di esempio e si impegna chiaramente ad una politica salariale equa. Usiamo un sistema salariale trasparente e comprensibile. Buone prestazioni e lavoro impegnato hanno un effetto positivo sullo sviluppo del salario personale.\n\n## Lavoro interamente remunerato\nPiù tempo dovrebbe essere compensato. Per questo, registriamo l'orario di lavoro.\n\n## Inizio della carriera\nGli apprendisti professionali di alta qualità in molti settori diversi forniscono una conoscenza approfondita e consentono una vasta gamma di opzioni per le carriere successive. Durante la formazione come professionista, sosteniamo soggiorni linguistici e la visita di soggetti liberi. Il campo di apprendistato annuale è un punto culminante speciale.\n\n## Progresso grazie a una prospettiva a lungo termine\nLa nostra pianificazione del personale è sostenibile e progettata a lungo termine. Questo include in particolare la promozione dello sviluppo personale e professionale di dipendenti, specialisti e manager.\nScopri di più sulle nostre condizioni di lavoro\n\n## Corti del Cantone di Basilea-Landschaft\nI tribunali del Cantone di Basilea-Landschaft sono responsabili della giurisdizione del Cantone. A livello della prima istanza, sono costituiti da due tribunali distrettuali civili, il tribunale penale, il tribunale minorile e le misure coercitive, nonché il tribunale fiscale ed espropriazione. La seconda istanza è il tribunale cantonale con quattro dipartimenti. L'amministrazione del tribunale è allegata al tribunale cantonale.\n\n## Corte penale\nIl Tribunale penale è il primo tribunale cantonale competente per la valutazione dei criminali. Controlla se la persona accusata dal pubblico ministero debba essere assolta o condannata. Nel caso di una condanna, stabilisce la punizione / misura appropriata. Inoltre, il tribunale penale giudica obiezioni contro gli ordini penali dell'ufficio del pubblico ministero.\nIl giudice delle misure coercitive è responsabile dell'ordine e della revisione della detenzione procedurale penale delle persone accusate, in particolare della detenzione pre-triale e di sicurezza. Inoltre, valuta le domande di proroga della detenzione e del rilascio nonché la legalità di ulteriori misure coercitive nei procedimenti penali, in particolare misure di sorveglianza segreta. In tal modo, assicura che le interferenze di stato con i diritti fondamentali delle persone interessate soddisfino i requisiti legali.\nIl datore di lavoro Cantone di Basilea-Landschaft è attivamente impegnato nella parità di trattamento e di uguaglianza di tutti i dipendenti e apprezza la loro diversità.\nLe applicazioni sono benvenute indipendentemente dal sesso, dalla disabilità, dall'età, dall'origine, dal modo di vita o dalla religione.\n\n## Il tuo posto di lavoro\nCorti\nGrenzacherstrasse 8\n4132 Muttenz\nApplicazione online e altre posizioni su bl.ch/jobs",
-        "en": "with main focus in the area of the Coercive Measures Court\nCourts\nCriminal Court\nMuttenz\nBy agreement\n\n## Your responsibility\n• Independent processing of urgent procedures in compliance with short legal deadlines\n• Preparation of hearings of the Coercive Measures Court and the Criminal Court\n• Main focus of the coercive measures court: examination of detention cases (first order betr). Preliminary or security detention), requests for extension of detention and further applications in the area of coercive criminal procedural measures (secret surveillance measures, unsealing procedures, etc.)\n• profound knowledge of the file and overview betr. the assigned procedures:\n• thorough, forward-looking thinking and effective support of the (Vice) Board responsible for the case\n• Protocol management and friendly, confident appearance\n• Exercise of the right to question and participation in decision-making\n• Preparation of legally sound decisions and orders of the Coercive Measures Court and the Criminal Court\n\n## Your background\n• Completed legal studies\n• In-depth practical experience in the judicial system, preferably in the field of criminal law and criminal procedure law\n• Strong teamwork and flexibility\n• High sense of responsibility and duty as well as resilience (especially in the case of tight deadlines)\n• Very good linguistic expressiveness and stylish formulation\n• Independent, structured and efficient working methods\nYour advantages with us\n\n## Employees at the Centre\nAppreciation, respect and reliability characterise our cooperation. Because our employees are important to us, we protect and promote their health and ensure safety in the workplace.\n\n## Shaping the future for the general public\nWe create social added value. Working at the canton means being close to the population and doing something for them. Political processes often play an important role.\n\n## Working flexibly in time\nThe model of annual working hours allows for personal coordination of professional and non-professional activities. Flexible working hours and part-time work support individual life models. There are also interesting options for premature or partial retirement.\n\n## Mobile work\nSome work can be done from home or elsewhere. This increases the flexibility of work organization and your work-life balance.\n\n## Generous on holidays and holidays\nAll employees are entitled to at least five weeks of vacation. In addition, there is the possibility of the 13. Convert monthly wages into additional leave or receive unpaid leave.\n\n## Numerous professions in an exciting environment\nWe are the largest employer in the Basel bid and have employed professionals in a wide variety of professions since 1833. We keep up with the times and also stay on the ball in digital development.\n\n## Professional and social security\nThe canton offers secure jobs and bears the responsibility for its employees. It is also characterised by solid social benefits.\n\n## Centrally located and well connected\nThe workplace is located in the middle of the Basel bid and has comfortable public transport connections. Various possibilities to eat varied, it has here as well as great leisure and cultural offers to relax after work.\n\n## Fair and transparent wages\nThe canton lives its role as an example and clearly commits itself to a fair wage policy. We use a transparent and comprehensible wage system. Good performance and committed work have a positive effect on personal wage development.\n\n## Work fully remunerated\nMore time should be compensated. For this, we record the working time.\n\n## Start of the career\nThe high-quality vocational apprenticeships in many different fields provide in-depth knowledge and enable a wide range of options for later careers. During training as a professional, we support language stays and the visit of free subjects. The annual apprentice camp is a special highlight.\n\n## Progress thanks to a long-term perspective\nOur personnel planning is sustainable and designed in the long term. This includes in particular the promotion of the personal and professional development of employees, specialists and managers.\nLearn more about our employment conditions\n\n## Courts of the Canton of Basel-Landschaft\nThe courts of the Canton of Basel-Landschaft are responsible for the jurisdiction of the canton. At the level of the first instance, they consist of two civil district courts, the criminal court, juvenile court and coercive measures court as well as the tax and expropriation court. The second instance is the cantonal court with four departments. The court administration is attached to the cantonal court.\n\n## Criminal Court\nThe Criminal Court is the first cantonal court competent for the assessment of criminals. It checks whether the person accused by the public prosecutor should be acquitted or convicted. In the case of a conviction, it sets out the appropriate punishment / measure. In addition, the criminal court judges objections against penal orders of the public prosecutor's office.\nThe coercive measures court is responsible for ordering and reviewing criminal procedural detention of accused persons, in particular pre-trial and security detention. In addition, it assesses applications for extension of detention and release as well as the legality of further coercive measures in criminal proceedings, in particular secret surveillance measures. In doing so, it ensures that state interference with the fundamental rights of the persons concerned meets the legal requirements.\nThe employer Canton of Basel-Landschaft is actively committed to the equal treatment and equality of all employees and appreciates their diversity.\nApplications are welcome regardless of gender, disability, age, origin, way of life or religion.\n\n## Your place of work\nCourts\nGrenzacherstrasse 8\n4132 Muttenz\nOnline application and other positions on bl.ch/jobs",
-        "de": "mit Hauptschwerpunkt im Bereich des Zwangsmassnahmengerichts\nGerichte\nStrafgericht\nMuttenz\nnach Vereinbarung\n\n## Ihre Verantwortung\n• Selbstständige Bearbeitung dringlicher Verfahren unter Einhaltung kurzer gesetzlicher Fristen\n• Vorbereitung von Verhandlungen des Zwangsmassnahmengerichts und des Strafgerichts\n• Hauptschwerpunkt Zwangsmassnahmengericht: Prüfung von Haftfällen (erstmalige Anordnung betr. Untersuchungs- oder Sicherheitshaft), von Haftverlängerungsgesuchen und von weiteren Anträgen im Bereich strafprozessualer Zwangsmassnahmen (betr. geheime Überwachungsmassnahmen, Entsiegelungsverfahren etc.)\n• profunde Aktenkenntnis sowie Übersicht betr. die zugeteilten Verfahren\n• gründliches, vorausschauendes Mitdenken und wirksame Unterstützung des fallzuständigen (Vize-)Präsidiums\n• Protokollführung und freundliches, selbstsicheres Auftreten\n• Ausüben des Fragerechts und Beteiligung an der Entscheidberatung\n• Ausarbeitung juristisch fundierter Entscheide und Verfügungen des Zwangsmassnahmengerichts und des Strafgerichts\n\n## Ihr Hintergrund\n• Abgeschlossenes juristisches Studium\n• Fundierte Praxiserfahrung im Gerichtswesen, vorzugsweise im Bereich des Strafrechts und des Strafprozessrechts\n• Ausgeprägte Teamfähigkeit sowie Flexibilität\n• Hohes Verantwortungs- und Pflichtbewusstsein sowie Belastbarkeit (insbesondere bei engen Fristen)\n• Sehr gute sprachliche Ausdrucksfähigkeit und stilsicheres Formulieren\n• Selbstständige, strukturierte und effiziente Arbeitsweise\nIhre Vorteile bei uns\n\n## Mitarbeitende im Zentrum\nWertschätzung, Respekt und Verlässlichkeit prägen unsere Zusammenarbeit. Weil uns unsere Mitarbeitenden wichtig sind, schützen und fördern wir ihre Gesundheit und sorgen für Sicherheit am Arbeitsplatz.\n\n## Zukunft gestalten für die Allgemeinheit\nWir schaffen gesellschaftlichen Mehrwert. Arbeiten beim Kanton bedeutet, nahe bei der Bevölkerung zu sein und etwas für sie zu tun. Oft spielen dabei politische Prozesse eine wichtige Rolle.\n\n## Zeitlich flexibel arbeiten\nDas Modell der Jahresarbeitszeit erlaubt eine persönliche Abstimmung von beruflichen und ausserberuflichen Tätigkeiten. Flexible Arbeitszeiten und Teilzeitarbeit unterstützen individuelle Lebensmodelle. Zudem gibt es interessante Optionen für eine vorzeitige oder eine Teilpensionierung.\n\n## Mobiles Arbeiten\nTeilweise können Arbeiten von zu Hause oder von einem anderen Ort aus getätigt werden. Dies erhöht die Flexibilität der Arbeitsorganisation und Ihrer Work-Life-Balance.\n\n## Grosszügig bei Ferien und Urlaub\nAllen Mitarbeitenden stehen mindestens fünf Wochen Ferien zu. Darüber hinaus gibt es die Möglichkeit, den 13. Monatslohn in zusätzlichen Urlaub umzuwandeln oder unbezahlten Urlaub zu beziehen.\n\n## Zahlreiche Berufe in spannendem Umfeld\nWir sind der grösste Arbeitgeber im Baselbiet und beschäftigen seit 1833 Fachleute in ganz unterschiedlichen Berufen. Dabei gehen wir mit der Zeit und bleiben auch bei der digitalen Entwicklung am Ball.\n\n## Berufliche und soziale Sicherheit\nDer Kanton bietet sichere Arbeitsplätze und trägt die Verantwortung für seine Mitarbeitenden. Er zeichnet sich ausserdem durch solide Sozialleistungen aus.\n\n## Zentral gelegen und gut verbunden\nDer Arbeitsort liegt inmitten des Baselbiets und verfügt über komfortable ÖV-Verbindungen. Vielfältige Möglichkeiten, sich abwechslungsreich zu verpflegen, hat es hier ebenso wie tolle Freizeit- und Kulturangebote, um nach der Arbeit zu entspannen.\n\n## Faire und transparente Löhne\nDer Kanton lebt seine Vorbildfunktion und bekennt sich klar zu einer gerechten Lohnpolitik. Dabei verwenden wir ein transparentes und nachvollziehbares Lohnsystem. Gute Leistung und engagierte Arbeit wirken sich positiv auf die persönliche Lohnentwicklung aus.\n\n## Arbeit komplett vergütet\nMehrzeit soll kompensiert werden. Dafür wird bei uns die Arbeitszeit erfasst.\n\n## Start der Karriere\nDie hochwertigen Berufslehren in vielen verschiedenen Gebieten vermitteln fundierte Kenntnisse und ermöglichen vielfältige Optionen für die spätere Laufbahn. Während der Ausbildung zum Profi unterstützen wir Sprachaufenthalte und den Besuch von Freifächern. Das jährliche Lehrlingslager ist ein besonderes Highlight.\n\n## Weiterkommen dank langfristiger Perspektive\nUnsere Personalplanung ist nachhaltig und auf lange Sicht ausgelegt. Dazu gehören besonders die Förderung der persönlichen und fachlichen Weiterentwicklung von Mitarbeitenden, Fach- und Führungspersonen.\nErfahren Sie mehr über unsere Anstellungsbedingungen\n\n## Gerichte des Kantons Basel-Landschaft\nDie Gerichte des Kantons Basel-Landschaft sind für die Rechtsprechung des Kantons verantwortlich. Sie bestehen auf der Ebene der ersten Instanz aus zwei Zivilkreisgerichten, dem Strafgericht, Jugendgericht und Zwangsmassnahmengericht sowie dem Steuer- und Enteignungsgericht. Die zweite Instanz bildet das Kantonsgericht mit vier Abteilungen. Dem Kantonsgericht angegliedert ist die Gerichtsverwaltung.\n\n## Strafgericht\nDas Strafgericht ist als erste kantonale Gerichtsinstanz zuständig für die Beurteilung von Straftäterinnen und Straftätern. Es prüft, ob die von der Staatsanwaltschaft angeklagte Person freizusprechen oder zu verurteilen ist. Bei einer Verurteilung legt es die angemessene Strafe / Massnahme fest. Ausserdem beurteilt das Strafgericht Einsprachen gegen Strafbefehle der Staatsanwaltschaft.\nDas Zwangsmassnahmengericht ist zuständig für die Anordnung und Überprüfung strafprozessualer Haft gegen beschuldigte Personen, insbesondere der Untersuchungs- und Sicherheitshaft. Zudem beurteilt es Haftverlängerungs- und Haftentlassungsgesuche sowie die Rechtmässigkeit weiterer strafprozessualer Zwangsmassnahmen, insbesondere geheimer Überwachungsmassnahmen. Dabei stellt es sicher, dass staatliche Eingriffe in die Grundrechte der betroffenen Personen den gesetzlichen Voraussetzungen entsprechen.\nDer Arbeitgeber Kanton Basel-Landschaft setzt sich aktiv für die Gleichbehandlung und die Gleichstellung aller Mitarbeitenden ein und schätzt deren Vielfalt.\nWillkommen sind Bewerbungen unabhängig von Geschlecht, Behinderung, Alter, Herkunft, Lebensform oder Religionszugehörigkeit.\n\n## Ihr Arbeitsort\nGerichte\nGrenzacherstrasse 8\n4132 Muttenz\nOnline Bewerbung und weitere Stellen auf bl.ch/jobs",
-        "fr": "en particulier dans le domaine de la Cour des mesures coercitives\nTribunaux\nCour pénale\nMuttenz\nPar accord\n\n## Votre responsabilité\n• Traitement indépendant des procédures urgentes dans le respect de délais juridiques courts\n• Préparation des audiences du tribunal des mesures coercitives et du tribunal pénal\n• Principaux axes du tribunal des mesures coercitives: examen des cas de détention (première ordonnance). Détention préliminaire ou de sécurité), demandes de prolongation de la détention et autres demandes dans le domaine des mesures de procédure pénale coercitives (mesures de surveillance secrète, procédures de déballage, etc.)\n• une connaissance approfondie du dossier et d'une vue d'ensemble betr. les procédures assignées:\n• une réflexion approfondie, tournée vers l'avenir et un soutien efficace de la Commission (Vice) responsable du cas\n• Gestion du protocole et apparence amicale et confiante\n• Exercice du droit de questionner et de participer à la prise de décisions\n• Préparation de décisions et d ' ordonnances juridiquement rationnelles du tribunal des mesures coercitives et du tribunal pénal\n\n## Vos antécédents\n• Études juridiques achevées\n• Expérience pratique approfondie du système judiciaire, de préférence dans le domaine du droit pénal et du droit de la procédure pénale\n• Travail d'équipe et flexibilité\n• Sens élevé des responsabilités et du devoir ainsi que de la résilience (en particulier dans les délais serrés)\n• Très bonne expression linguistique et formulation élégante\n• Méthodes de travail indépendantes, structurées et efficaces\nVos avantages avec nous\n\n## Employés du Centre\nAppréciation, respect et fiabilité caractérisent notre coopération. Comme nos employés sont importants pour nous, nous protégeons et faisons la promotion de leur santé et nous assurons la sécurité en milieu de travail.\n\n## L'avenir du grand public\nNous créons une valeur ajoutée sociale. Travailler dans le canton signifie être proche de la population et faire quelque chose pour elle. Les processus politiques jouent souvent un rôle important.\n\n## Travailler avec souplesse dans le temps\nLe modèle du temps de travail annuel permet une coordination personnelle des activités professionnelles et non professionnelles. Les horaires flexibles et le travail à temps partiel soutiennent les modèles de vie individuels. Il existe également des options intéressantes pour la retraite prématurée ou partielle.\n\n## Travail mobile\nCertains travaux peuvent être effectués à domicile ou ailleurs. Cela augmente la flexibilité de l'organisation du travail et votre équilibre entre le travail et la vie personnelle.\n\n## Généreux pendant les vacances\nTous les employés ont droit à au moins cinq semaines de vacances. En outre, il y a la possibilité du 13. Conversion du salaire mensuel en congé supplémentaire ou en congé non payé.\n\n## De nombreuses professions dans un environnement passionnant\nNous sommes le plus grand employeur dans la soumission de Bâle et avons employé des professionnels dans une grande variété de professions depuis 1833. Nous suivons les temps et nous restons sur le terrain dans le développement numérique.\n\n## Sécurité professionnelle et sociale\nLe canton offre des emplois sécurisés et assume la responsabilité de ses employés. Elle se caractérise également par de solides avantages sociaux.\n\n## Idéalement situé et bien relié\nLe lieu de travail est situé au milieu de l'offre de Bâle et dispose de liaisons de transport en commun confortables. Diverses possibilités de manger varié, il a ici ainsi que de grands loisirs et des offres culturelles pour se détendre après le travail.\n\n## Salaire équitable et transparent\nLe canton demeure un exemple et s'engage clairement dans une politique salariale équitable. Nous utilisons un système salarial transparent et compréhensible. Une bonne performance et un travail engagé ont un effet positif sur le développement des salaires personnels.\n\n## Travail entièrement rémunéré\nPlus de temps devrait être compensé. Pour cela, nous enregistrons le temps de travail.\n\n## Début de la carrière\nLes apprentissages professionnels de haute qualité dans de nombreux domaines différents fournissent des connaissances approfondies et permettent un large éventail d'options pour des carrières ultérieures. Pendant la formation professionnelle, nous soutenons les séjours linguistiques et la visite de sujets gratuits. Le camp annuel d'apprentis est un point fort.\n\n## Progrès réalisés grâce à une perspective à long terme\nNotre planification du personnel est durable et conçue à long terme. Cela comprend notamment la promotion du perfectionnement personnel et professionnel des employés, des spécialistes et des gestionnaires.\nEn savoir plus sur nos conditions d'emploi\n\n## Tribunaux du canton de Bâle-Landschaft\nLes tribunaux du canton de Bâle-Landschaft sont responsables de la compétence du canton. Au niveau de la première instance, il s ' agit de deux tribunaux de district civil, le tribunal pénal, le tribunal pour mineurs et le tribunal des mesures coercitives, ainsi que le tribunal des impôts et des expropriations. La deuxième instance est le tribunal cantonal qui compte quatre départements. L'administration judiciaire est rattachée au tribunal cantonal.\n\n## Cour pénale\nLe tribunal pénal est le premier tribunal cantonal compétent pour l'évaluation des criminels. Il vérifie si la personne accusée par le ministère public doit être acquittée ou condamnée. Dans le cas d'une condamnation, elle énonce la peine ou la mesure appropriée. En outre, le tribunal pénal juge les objections contre les ordonnances pénales du ministère public.\nLe tribunal chargé des mesures coercitives est chargé d ' ordonner et de réexaminer la détention pénale des accusés, en particulier la détention provisoire et la détention préventive. En outre, il évalue les demandes de prolongation de la détention et de libération ainsi que la légalité de nouvelles mesures coercitives dans les procédures pénales, en particulier les mesures de surveillance secrète. Ce faisant, elle veille à ce que l'ingérence de l'État dans les droits fondamentaux des personnes concernées satisfasse aux exigences légales.\nL'employeur Canton de Bâle-Landschaft s'engage activement en faveur de l'égalité de traitement et d'égalité de tous les salariés et apprécie leur diversité.\nLes demandes sont acceptées indépendamment du sexe, du handicap, de l'âge, de l'origine, du mode de vie ou de la religion.\n\n## Votre lieu de travail\nTribunaux\nGrenzacherstrasse 8\n4132 Muttenz\nApplication en ligne et autres postes sur bl.ch/emplois"
-      },
-      "needsRetranslation": false,
-      "location": "Muttenz",
-      "canton": "BL",
-      "url": "https://jobs.baselland.ch/offene-stellen/gerichtsschreiberin-gerichtsschreiber/40fd84ef-0340-45b2-b048-d5c59fc541ed",
-      "source": "Kantonale Verwaltung Basel-Landschaft Dedicated Parser (Prospective medium 1571)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:04.648Z",
-      "addressLocality": "Muttenz",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4132",
-      "streetAddress": "Grenzacherstrasse 8",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.baselland.ch/offene-stellen/gerichtsschreiberin-gerichtsschreiber/40fd84ef-0340-45b2-b048-d5c59fc541ed",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
-        "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz",
-        "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gerichtsschreiberin-gerichtsschreiber-kanton-basel-landschaft-muttenz",
-          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz",
-          "corte-di-giustizia-kantonale-verwaltung-basel-landschaft-muttenz"
-        ],
-        "en": [
-          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
-        ],
-        "de": [
-          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
-        ],
-        "fr": [
-          "gerichtsschreiberin-gerichtsschreiber-kantonale-verwaltung-basel-landschaft-muttenz"
-        ]
-      },
-      "firstSeenAt": "2026-11-27T09:23:12.330Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:22:04.648Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T21:24:50.106Z"

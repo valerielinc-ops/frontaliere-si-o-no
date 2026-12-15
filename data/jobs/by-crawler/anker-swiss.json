@@ -1,6 +1,6 @@
 {
   "crawlerKey": "anker-swiss",
-  "assembledAt": "2026-12-08T21:33:10.811Z",
+  "assembledAt": "2026-12-13T19:50:53.044Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -16617,9 +16617,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -16668,12 +16668,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
-        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+        "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s"
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "en": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
@@ -19725,10 +19724,10 @@
     },
     {
       "id": "anker-swiss-85676b3a6466",
-      "slug": "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten",
+      "slug": "avor-project-manager-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
       "slugByLocale": {
         "de": "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
-        "it": "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten",
+        "it": "avor-project-manager-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
         "en": "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
         "fr": "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a"
       },
@@ -19779,11 +19778,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a"
+          "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
+          "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten"
         ]
       },
       "previousSlugs": [
-        "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a"
+        "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten-85676b3a",
+        "avor-projektleiter-100-anker-swiss-ticino-ag-mattstetten"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -19960,12 +19961,12 @@
     },
     {
       "id": "anker-swiss-396790749754",
-      "slug": "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074",
+      "slug": "specialista-di-saldatura-100-anker-swiss-ticino-ag-nidau-39679074",
       "slugByLocale": {
         "de": "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074",
-        "it": "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074",
-        "en": "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074",
-        "fr": "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074"
+        "it": "specialista-di-saldatura-100-anker-swiss-ticino-ag-nidau-39679074",
+        "en": "welding-specialist-100-anker-swiss-ticino-ag-nidau-39679074",
+        "fr": "specialiste-du-soudage-100-anker-swiss-ticino-ag-nidau-39679074"
       },
       "slugDisambiguator": "39679074",
       "company": "Anker Swiss Ticino AG",
@@ -20028,16 +20029,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:29.987Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:32:29.987Z"
+      "firstSeenAt": "2026-12-08T21:32:29.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074"
+        ],
+        "en": [
+          "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074"
+        ],
+        "fr": [
+          "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074"
+        ]
+      },
+      "previousSlugs": [
+        "schweissfachmann-100-anker-swiss-ticino-ag-nidau-39679074"
+      ]
     },
     {
       "id": "anker-swiss-3d4acb38f5b9",
-      "slug": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
+      "slug": "design-in-metallo-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
       "slugByLocale": {
         "de": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
-        "it": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
-        "en": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
-        "fr": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
+        "it": "design-in-metallo-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
+        "en": "metal-construction-designer-100-anker-swiss-ticino-ag-mamishaus-3d4acb38",
+        "fr": "designer-de-construction-metallique-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
       },
       "slugDisambiguator": "3d4acb38",
       "company": "Anker Swiss Ticino AG",
@@ -20100,7 +20115,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:29.986Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:32:29.986Z"
+      "firstSeenAt": "2026-12-08T21:32:29.986Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
+        ],
+        "en": [
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
+        ],
+        "fr": [
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
+        ]
+      },
+      "previousSlugs": [
+        "metallbaukonstrukteur-100-anker-swiss-ticino-ag-mamishaus-3d4acb38"
+      ]
     },
     {
       "id": "anker-swiss-c7c2a16c777b",
@@ -20108,8 +20137,8 @@
       "slugByLocale": {
         "de": "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c",
         "it": "industrie-e-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern",
-        "en": "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c",
-        "fr": "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c"
+        "en": "industrial-and-underlay-floor-builders-100-anker-swiss-ticino-ag-bern-c7c2a16c",
+        "fr": "constructeurs-de-planchers-industriels-et-sous-couches-100-anker-swiss-ticino-ag-bern-c7c2a16c"
       },
       "slugDisambiguator": "c7c2a16c",
       "company": "Anker Swiss Ticino AG",
@@ -20159,6 +20188,12 @@
       "previousSlugsByLocale": {
         "it": [
           "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c"
+        ],
+        "en": [
+          "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c"
+        ],
+        "fr": [
+          "industrie-und-unterlagsbodenbauer-100-anker-swiss-ticino-ag-bern-c7c2a16c"
         ]
       },
       "previousSlugs": [
@@ -20184,10 +20219,10 @@
     },
     {
       "id": "anker-swiss-e02195aca71f",
-      "slug": "informatik-leiter-100-anker-swiss-ticino-ag-muttenz",
+      "slug": "computer-science-manager-100-anker-swiss-ticino-ag-muttenz-e02195ac",
       "slugByLocale": {
         "de": "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac",
-        "it": "informatik-leiter-100-anker-swiss-ticino-ag-muttenz",
+        "it": "computer-science-manager-100-anker-swiss-ticino-ag-muttenz-e02195ac",
         "en": "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac",
         "fr": "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac"
       },
@@ -20238,11 +20273,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac"
+          "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac",
+          "informatik-leiter-100-anker-swiss-ticino-ag-muttenz"
         ]
       },
       "previousSlugs": [
-        "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac"
+        "informatik-leiter-100-anker-swiss-ticino-ag-muttenz-e02195ac",
+        "informatik-leiter-100-anker-swiss-ticino-ag-muttenz"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,

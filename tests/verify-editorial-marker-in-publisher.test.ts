@@ -2,7 +2,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { expect, test, vi } from 'vitest';
-import { verifyEditorialMarkerInPublisher } from '../scripts/ci/verify-editorial-marker-in-publisher';
+import {
+  validateEditorialMarkerConfiguration, verifyEditorialMarkerInPublisher,
+} from '../scripts/ci/verify-editorial-marker-in-publisher';
 import { resolveEditorialMarkerOriginAdmission } from '../scripts/ci/editorial-marker-origin-admission';
 import { canonicalJson } from '../scripts/lib/canonical-json-digest.mjs';
 import { bindNativeEditorialReceipt } from '../scripts/lib/editorial-marker-native-receipt.mjs';
@@ -76,6 +78,19 @@ function resolveFixture() {
     bindNativeReceipt: (request) => bindNativeEditorialReceipt({ ...request, admission: origin }),
   }));
 }
+
+test('configuration preflight validates the distinct keys and exact Forgejo target roster offline', () => {
+  expect(validateEditorialMarkerConfiguration(env)).toBe(true);
+  expect(() => validateEditorialMarkerConfiguration({
+    ...env,
+    EDITORIAL_MARKER_PUBLIC_KEYS: JSON.stringify({ receipt: publicKeyEnv.receipt, approval: publicKeyEnv.receipt }),
+  })).toThrow(/must be distinct/u);
+  const duplicateRepoId = structuredClone(targets);
+  duplicateRepoId.de.repoId = duplicateRepoId.en.repoId;
+  expect(() => validateEditorialMarkerConfiguration({
+    ...env, EDITORIAL_MARKER_TARGETS: JSON.stringify(duplicateRepoId),
+  })).toThrow(/overlapping marker target bindings/u);
+});
 
 test.each([
   ['finalize-it-publish', 'it'], ['publish-nonit-shards', 'en'], ['publish-nonit-shards', 'de'],

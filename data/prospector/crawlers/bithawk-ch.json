@@ -1,0 +1,26 @@
+{
+  "companyKey": "bithawk-ch",
+  "companyName": "BitHawk AG",
+  "companyHost": "bithawk.ch",
+  "verifiedEmployerDomain": "bithawk.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.bithawk.ch/unternehmen/jobs"
+  ],
+  "detailTemplate": "/unternehmen/jobs/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Senior System Engineer Compute & Storage, Virtualisierung und Backup 80–100 % Bereich Engineering Team Sursee Standort Sursee / Homeoffice Pensum 80-100%",
+    "Teamleader Workplace & Enduser Support 80-100% Bereich Operation 80-100% Team Sursee Standort Sursee / Homeoffice",
+    "Senior System Engineer im Bereich Operation 80-100% Bereich Operation Team Sursee Standort Sursee / Homeoffice Pensum 80-100%",
+    "Senior Workplace Engineer 80-100% Bereich Engineering Team Sursee Standort Sursee / Homeoffice Pensum 80-100%"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-12T21:21:13.991Z",
+  "candidateKey": "bithawk@sursee"
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ottos",
-  "assembledAt": "2026-12-08T21:29:43.678Z",
+  "assembledAt": "2026-12-13T20:19:16.663Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "impiegato-commerciale-con-funzionalita-a-tutto-tondo-otto-s-ag-dietlikon",
         "en": "sales-employee-with-all-round-functionality-otto-s-ag-dietlikon",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon",
         "fr": "employe-commercial-avec-fonctionnalites-polyvalentes-otto-s-ag-dietlikon"
       },
       "company": "OTTO'S AG",
@@ -72,7 +72,7 @@
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-dietlikon"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-dietlikon"
@@ -103,7 +103,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
         "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-sursee",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
         "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -154,15 +154,14 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-sursee",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
+        "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
         ]
       },
       "firstSeenAt": "2026-08-18T10:02:07.066Z",
@@ -593,7 +592,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
         "en": "sales-associate-with-all-round-responsibilities-otto-s-ag-frauenfeld",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
         "fr": "collaborateur-trice-de-vente-avec-fonction-polyvalente-otto-s-ag-frauenfeld"
       },
       "company": "OTTO'S AG",
@@ -654,7 +653,7 @@
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
@@ -2576,7 +2575,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-food-non-food-otto-s-ag-langnau",
         "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-langnau",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau",
         "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau"
       },
       "company": "OTTO'S AG",
@@ -2641,7 +2640,7 @@
           "sales-associate-food-non-food-otto-s-ag-langnau"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-langnau"
         ],
         "fr": [
           "collaborateur-rice-de-vente-alimentaire-non-alimentaire-otto-s-ag-langnau"
@@ -3615,12 +3614,12 @@
     },
     {
       "id": "ottos-39b33993e2f1",
-      "slug": "regionalverkaufsleiter-in-otto-s-ag-sursee",
+      "slug": "responsabile-regionale-delle-vendite-otto-s-ag-sursee",
       "slugByLocale": {
-        "it": "regionalverkaufsleiter-in-otto-s-ag-sursee",
-        "en": "regionalverkaufsleiter-in-otto-s-ag-sursee",
-        "de": "regionalverkaufsleiter-in-ottos-sursee",
-        "fr": "regionalverkaufsleiter-in-otto-s-ag-sursee"
+        "it": "responsabile-regionale-delle-vendite-otto-s-ag-sursee",
+        "en": "regional-sales-manager-otto-s-ag-sursee",
+        "de": "regionalverkaufsleiter-in-otto-s-ag-sursee",
+        "fr": "responsable-regional-e-des-ventes-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -3670,11 +3669,22 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "regionalverkaufsleiter-in-ottos-sursee"
+        "regionalverkaufsleiter-in-ottos-sursee",
+        "regionalverkaufsleiter-in-otto-s-ag-sursee"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "regionalverkaufsleiter-in-ottos-sursee",
+          "regionalverkaufsleiter-in-otto-s-ag-sursee"
+        ],
+        "en": [
+          "regionalverkaufsleiter-in-otto-s-ag-sursee"
+        ],
+        "de": [
           "regionalverkaufsleiter-in-ottos-sursee"
+        ],
+        "fr": [
+          "regionalverkaufsleiter-in-otto-s-ag-sursee"
         ]
       },
       "firstSeenAt": "2026-12-07T21:42:24.522Z",
@@ -4679,7 +4689,7 @@
         "it": "manager-m-f-otto-s-ag-lausanne",
         "en": "manager-m-f-otto-s-ag-lausanne",
         "de": "manager-m-w-otto-s-ag-lausanne",
-        "fr": "gerant-h-f-ottos-lausanne"
+        "fr": "gerant-h-f-otto-s-ag-lausanne"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -4729,8 +4739,7 @@
       "pensum": "100%",
       "previousSlugs": [
         "gerant-h-f-ottos-lausanne",
-        "gerant-m-w-d-otto-s-ag-lausanne",
-        "gerant-h-f-otto-s-ag-lausanne"
+        "gerant-m-w-d-otto-s-ag-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4745,7 +4754,7 @@
         ],
         "fr": [
           "gerant-m-w-d-otto-s-ag-lausanne",
-          "gerant-h-f-otto-s-ag-lausanne"
+          "gerant-h-f-ottos-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-11T09:45:21.664Z",
@@ -4773,7 +4782,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-tessile-sport-otto-s-ag-sursee",
         "en": "department-head-textiles-sport-otto-s-ag-sursee",
-        "de": "abteilungsleiter-in-textil-sport-ottos-sursee",
+        "de": "abteilungsleiter-in-textil-sport-otto-s-ag-sursee",
         "fr": "responsable-de-departement-textile-sport-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -4836,7 +4845,7 @@
           "abteilungsleiter-in-textil-sport-otto-s-ag-sursee"
         ],
         "de": [
-          "abteilungsleiter-in-textil-sport-otto-s-ag-sursee"
+          "abteilungsleiter-in-textil-sport-ottos-sursee"
         ],
         "fr": [
           "abteilungsleiter-in-textil-sport-otto-s-ag-sursee"
@@ -5057,7 +5066,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil",
         "en": "sales-associate-with-all-round-duties-otto-s-ag-amriswil",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-amriswil",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil",
         "fr": "employe-e-de-vente-polyvalent-e-otto-s-ag-amriswil"
       },
       "company": "OTTO'S AG",
@@ -5119,7 +5128,7 @@
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-amriswil"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil"
@@ -5625,7 +5634,7 @@
       "slugByLocale": {
         "it": "cassiere-a-otto-s-ag-wimmis",
         "en": "cashier-otto-s-ag-wimmis",
-        "de": "kassierer-in-ottos-wimmis",
+        "de": "kassierer-in-otto-s-ag-wimmis",
         "fr": "caissier-caissiere-otto-s-ag-wimmis"
       },
       "company": "OTTO'S AG",
@@ -5676,8 +5685,7 @@
       "pensumMax": 80,
       "pensum": "80%",
       "previousSlugs": [
-        "kassierer-in-ottos-wimmis",
-        "kassierer-in-otto-s-ag-wimmis"
+        "kassierer-in-ottos-wimmis"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5687,7 +5695,7 @@
           "kassierer-in-ottos-wimmis"
         ],
         "de": [
-          "kassierer-in-otto-s-ag-wimmis"
+          "kassierer-in-ottos-wimmis"
         ],
         "fr": [
           "kassierer-in-ottos-wimmis"
@@ -6752,7 +6760,7 @@
       "slugByLocale": {
         "it": "tesoriere-otto-s-ag-cham",
         "en": "treasurer-otto-s-ag-cham",
-        "de": "kassierer-in-ottos-cham",
+        "de": "kassierer-in-otto-s-ag-cham",
         "fr": "tresorier-otto-s-ag-cham"
       },
       "company": "OTTO'S AG",
@@ -6803,8 +6811,7 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "kassierer-in-ottos-cham",
-        "kassierer-in-otto-s-ag-cham"
+        "kassierer-in-ottos-cham"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6814,7 +6821,7 @@
           "kassierer-in-ottos-cham"
         ],
         "de": [
-          "kassierer-in-otto-s-ag-cham"
+          "kassierer-in-ottos-cham"
         ],
         "fr": [
           "kassierer-in-ottos-cham"
@@ -6949,7 +6956,7 @@
       "slugByLocale": {
         "it": "junior-branch-manager-otto-s-ag-biel",
         "en": "junior-branch-manager-otto-s-ag-biel",
-        "de": "nachwuchskraft-filialleiter-in-ottos-biel",
+        "de": "nachwuchskraft-filialleiter-in-otto-s-ag-biel",
         "fr": "directeur-junior-de-succursale-otto-s-ag-biel"
       },
       "company": "OTTO'S AG",
@@ -7011,7 +7018,7 @@
           "nachwuchskraft-filialleiter-in-otto-s-ag-biel"
         ],
         "de": [
-          "nachwuchskraft-filialleiter-in-otto-s-ag-biel"
+          "nachwuchskraft-filialleiter-in-ottos-biel"
         ],
         "fr": [
           "nachwuchskraft-filialleiter-in-otto-s-ag-biel"
@@ -7329,7 +7336,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-tessile-sport-otto-s-ag-langenthal",
         "en": "textiles-sports-department-manager-otto-s-ag-langenthal",
-        "de": "abteilungsleiter-in-textil-sport-ottos-langenthal",
+        "de": "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal",
         "fr": "responsable-de-rayon-textile-sport-otto-s-ag-langenthal"
       },
       "company": "OTTO'S AG",
@@ -7392,7 +7399,7 @@
           "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
         ],
         "de": [
-          "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
+          "abteilungsleiter-in-textil-sport-ottos-langenthal"
         ],
         "fr": [
           "abteilungsleiter-in-textil-sport-otto-s-ag-langenthal"
@@ -8022,7 +8029,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-alimentari-non-alimentari-otto-s-ag-weinfelden",
         "en": "sales-associate-food-non-food-otto-s-ag-weinfelden",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-weinfelden",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-weinfelden",
         "fr": "collaborateur-rice-de-vente-food-non-food-otto-s-ag-weinfelden"
       },
       "company": "OTTO'S AG",
@@ -8085,7 +8092,7 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-weinfelden"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-weinfelden"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-weinfelden"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-weinfelden"
@@ -9242,7 +9249,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
         "en": "sales-associate-with-an-all-round-role-otto-s-ag-sursee",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
         "fr": "collaborateur-trice-de-vente-polyvalent-e-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -9304,7 +9311,7 @@
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
@@ -10326,12 +10333,12 @@
     },
     {
       "id": "ottos-cb74bd25a5e4",
-      "slug": "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
+      "slug": "addetto-a-alle-vendite-reparto-tessile-sport-otto-s-ag-lyss",
       "slugByLocale": {
-        "de": "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
-        "it": "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
-        "en": "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
-        "fr": "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
+        "de": "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss",
+        "it": "addetto-a-alle-vendite-reparto-tessile-sport-otto-s-ag-lyss",
+        "en": "sales-associate-textiles-sport-otto-s-ag-lyss",
+        "fr": "collaborateur-rice-de-vente-textile-sport-otto-s-ag-lyss"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -10383,11 +10390,22 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "it": [
+          "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
+          "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
+        ],
+        "de": [
           "verkaufsmitarbeiter-in-textil-sport-ottos-lyss"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-textil-sport-ottos-lyss"
+        "verkaufsmitarbeiter-in-textil-sport-ottos-lyss",
+        "verkaufsmitarbeiter-in-textil-sport-otto-s-ag-lyss"
       ],
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -11470,7 +11488,7 @@
       "slugByLocale": {
         "it": "addetto-a-acquisti-junior-per-il-fabbisogno-interno-otto-s-ag-sursee",
         "en": "junior-buyer-internal-procurement-otto-s-ag-sursee",
-        "de": "junior-einkaufer-in-eigenbedarf-ottos-sursee",
+        "de": "junior-einkaufer-in-eigenbedarf-otto-s-ag-sursee",
         "fr": "acheteur-euse-junior-pour-les-achats-internes-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -11529,6 +11547,9 @@
           "junior-einkaufer-in-eigenbedarf-ottos-sursee"
         ],
         "fr": [
+          "junior-einkaufer-in-eigenbedarf-ottos-sursee"
+        ],
+        "de": [
           "junior-einkaufer-in-eigenbedarf-ottos-sursee"
         ]
       },
@@ -12220,7 +12241,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-nel-settore-alimentare-non-alimentare-otto-s-ag-langenthal",
         "en": "food-non-food-sales-associate-otto-s-ag-langenthal",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal",
         "fr": "collaborateur-trice-de-vente-alimentaire-non-alimentaire-otto-s-ag-langenthal"
       },
       "company": "OTTO'S AG",
@@ -12283,7 +12304,7 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-langenthal"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langenthal"
@@ -12314,7 +12335,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-vendita-di-prodotti-alimentari-non-alimentari-otto-s-ag-oberburg",
         "en": "sales-employee-food-non-food-otto-s-ag-oberburg",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg",
         "fr": "employe-e-de-vente-alimentaire-non-alimentaire-otto-s-ag-oberburg"
       },
       "company": "OTTO'S AG",
@@ -12377,7 +12398,7 @@
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
         ],
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-oberburg"
         ],
         "fr": [
           "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-oberburg"

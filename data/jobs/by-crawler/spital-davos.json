@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-davos",
-  "assembledAt": "2026-12-08T21:55:25.509Z",
+  "assembledAt": "2026-12-13T20:27:55.240Z",
   "runId": "48164768967",
   "jobs": [
     {
@@ -2145,12 +2145,12 @@
     },
     {
       "id": "spital-davos-412c499ad20e",
-      "slug": "controller-in-pensum-80-100-spital-davos-ch",
+      "slug": "controller-grado-di-occupazione-80-100-spital-davos-davos",
       "slugByLocale": {
         "de": "controller-in-pensum-80-100-spital-davos-ch",
-        "it": "controller-in-pensum-80-100-spital-davos-ch",
-        "en": "controller-in-pensum-80-100-spital-davos-ch",
-        "fr": "controller-in-pensum-80-100-spital-davos-ch"
+        "it": "controller-grado-di-occupazione-80-100-spital-davos-davos",
+        "en": "controller-80-100-workload-spital-davos-davos",
+        "fr": "controleur-euse-taux-d-occupation-80-100-spital-davos-davos"
       },
       "company": "Spital Davos",
       "companyKey": "spital-davos",
@@ -2217,7 +2217,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:54:55.018Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:54:55.018Z"
+      "firstSeenAt": "2026-12-08T21:54:55.018Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ],
+        "en": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ],
+        "fr": [
+          "controller-in-pensum-80-100-spital-davos-ch"
+        ]
+      },
+      "previousSlugs": [
+        "controller-in-pensum-80-100-spital-davos-ch"
+      ]
     },
     {
       "id": "spital-davos-391df091b826",

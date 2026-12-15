@@ -41,6 +41,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Hold legacy GitHub crawler-history reads
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          if [ "$paused" != false ]; then
+            echo '::error::crawler quarantine review is paused until private Forgejo receipts are qualified'
+            exit 1
+          fi
+
       # Il generatore dei gruppi importa `yaml`.
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund

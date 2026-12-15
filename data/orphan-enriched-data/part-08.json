@@ -13830,37 +13830,37 @@
         {
           "query": "case anziani ticino offerte di lavoro",
           "clicks": 128,
-          "impressions": 1547
+          "impressions": 1573
         },
         {
           "query": "offerte di lavoro casa di riposo svizzera",
-          "clicks": 107,
-          "impressions": 989
+          "clicks": 108,
+          "impressions": 995
         },
         {
           "query": "offerte lavoro casa di riposo svizzera",
           "clicks": 90,
-          "impressions": 928
+          "impressions": 939
         },
         {
           "query": "case anziani lugano posti di lavoro",
-          "clicks": 44,
-          "impressions": 500
+          "clicks": 45,
+          "impressions": 508
         },
         {
           "query": "offerte lavoro casa anziani ticino",
           "clicks": 33,
-          "impressions": 316
+          "impressions": 320
         },
         {
           "query": "casa anziani comunale bellinzona offerte di lavoro",
           "clicks": 23,
-          "impressions": 310
+          "impressions": 312
         },
         {
           "query": "offerte di lavoro casa anziani ticino",
-          "clicks": 37,
-          "impressions": 303
+          "clicks": 38,
+          "impressions": 307
         },
         {
           "query": "casa anziani chiasso lavoro",
@@ -13870,12 +13870,12 @@
         {
           "query": "case di riposo ticino lavora con noi",
           "clicks": 22,
-          "impressions": 184
+          "impressions": 185
         },
         {
           "query": "casa anziani offerte di lavoro",
           "clicks": 10,
-          "impressions": 153
+          "impressions": 158
         },
         {
           "query": "casa anziani mendrisio lavoro",
@@ -13898,29 +13898,29 @@
           "impressions": 76
         },
         {
+          "query": "concorso casa anziani bellinzona",
+          "clicks": 6,
+          "impressions": 60
+        },
+        {
           "query": "lavoro in strutture per anziani svizzera",
           "clicks": 4,
           "impressions": 59
         },
         {
-          "query": "concorso casa anziani bellinzona",
-          "clicks": 6,
-          "impressions": 58
-        },
-        {
           "query": "casa anziani giornico lavoro",
           "clicks": 6,
-          "impressions": 43
+          "impressions": 46
         },
         {
           "query": "offerte di lavoro presso casa anziani comunale",
-          "clicks": 8,
-          "impressions": 30
+          "clicks": 9,
+          "impressions": 40
         },
         {
           "query": "offerte di lavoro centri diurni ticino",
           "clicks": 1,
-          "impressions": 29
+          "impressions": 30
         },
         {
           "query": "assistente di cura ticino lavoro",
@@ -13928,8 +13928,8 @@
           "impressions": 26
         }
       ],
-      "totalImpressions": 6564,
-      "totalClicks": 594,
+      "totalImpressions": 6653,
+      "totalClicks": 598,
       "topQuery": "case anziani ticino offerte di lavoro",
       "title": "Case anziani",
       "titleByLocale": {
@@ -32730,16 +32730,16 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "gerant-e-denner-crissier",
-        "en": "gerant-e-denner-crissier",
-        "de": "gerant-e-denner-crissier",
-        "fr": "gerant-e-denner-crissier"
+        "fr": "gerant-e-denner-crissier",
+        "it": "gestione-denner-crissier",
+        "en": "gerant-e-denner",
+        "de": "gerant-e-denner"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/gerant-e-denner-crissier",
-        "en": "/en/find-jobs-ticino/gerant-e-denner-crissier",
-        "de": "/de/jobs-im-tessin/gerant-e-denner-crissier",
-        "fr": "/fr/trouver-emploi-tessin/gerant-e-denner-crissier"
+        "it": "/cerca-lavoro-vaud/gerant-e-denner-crissier",
+        "en": "/en/find-jobs-vaud/gerant-e-denner-crissier",
+        "de": "/de/jobs-in-der-waadt/gerant-e-denner-crissier",
+        "fr": "/fr/trouver-emploi-vaud/gerant-e-denner-crissier"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -32747,6 +32747,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -58046,6 +58047,99 @@
       ]
     },
     {
+      "slug": "physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-vaud/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-vaud/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains/"
+      },
+      "queries": [
+        {
+          "query": "emploi physiothérapeute",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "offre emploi physiothérapeute",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "physiothérapeute emploi",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "emploi physio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "emploi état de vaud",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offre d'emploi physiothérapeute",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "physiothérapeute salaire",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "poste physiothérapeute",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 12,
+      "totalClicks": 0,
+      "topQuery": "emploi physiothérapeute",
+      "title": "Physio pelvi perineologie dlm therapie manuelle physio swiss",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Yverdon-les-Bains",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "en": "physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "de": "physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "fr": "physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-vaud/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "en": "/en/find-jobs-vaud/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "de": "/de/jobs-im-waadt/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains",
+        "fr": "/fr/trouver-emploi-vaud/physio-pelvi-perineologie-dlm-therapie-manuelle-physio-swiss-yverdon-les-bains"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "physiotherapeute-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
       "locale": "de",
       "path": "/de/jobs-in-st-gallen/physiotherapeute-50-100-kantonsspital-st-gallen-kssg-hoch-festanstellung",
@@ -82592,10 +82686,10 @@
         "fr": "stv-filialleiter-in-denner-5"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-sciaffusa/stv-filialleiter-in-denner-5",
-        "en": "/en/find-jobs-schaffhausen/stv-filialleiter-in-denner-5",
+        "it": "/cerca-lavoro-zurigo/stv-filialleiter-in-denner-5",
+        "en": "/en/find-jobs-zurich/stv-filialleiter-in-denner-5",
         "de": "/de/jobs-im-zurich/stv-filialleiter-in-denner-5",
-        "fr": "/fr/trouver-emploi-schaffhouse/stv-filialleiter-in-denner-5"
+        "fr": "/fr/trouver-emploi-zurich/stv-filialleiter-in-denner-5"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -84880,6 +84974,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "technical-maintenance-employee-100-senevita-gais",
+      "locale": "en",
+      "path": "/en/find-jobs-appenzell/technical-maintenance-employee-100-senevita-gais/",
+      "observedPaths": {
+        "en": "/en/find-jobs-appenzell/technical-maintenance-employee-100-senevita-gais/"
+      },
+      "queries": [
+        {
+          "query": "senevita offene stellen",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "senevita offene stellen",
+      "title": "Technical maintenance employee senevita gais",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "technical-maintenance-employee-100-senevita-gais",
+        "en": "technical-maintenance-employee-100-senevita-gais",
+        "de": "technical-maintenance-employee-100-senevita-gais",
+        "fr": "technical-maintenance-employee-100-senevita-gais"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-appenzello/technical-maintenance-employee-100-senevita-gais",
+        "en": "/en/find-jobs-appenzell/technical-maintenance-employee-100-senevita-gais",
+        "de": "/de/jobs-im-appenzell/technical-maintenance-employee-100-senevita-gais",
+        "fr": "/fr/trouver-emploi-appenzell/technical-maintenance-employee-100-senevita-gais"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2026-12-08T21:35:06.586Z",
+  "generatedAt": "2026-12-14T22:54:29.813Z",
   "total": 1,
   "discovered": 25,
   "parsed": 21,
@@ -131,22 +131,20 @@
   "detailCandidates": 25,
   "detailGone": 0,
   "detailRejected": 0,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 33893,
-  "avgDurationMs": 33893,
+  "unchangedCount": 0,
+  "durationMs": 31763,
+  "avgDurationMs": 31763,
   "durationHistory": [
-    33893
+    31763
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "barockjob-2d00a72cdeec",
       "slug": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
@@ -159,7 +157,7 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:27.063Z",
+      "crawledAt": "2026-12-14T22:54:25.825Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -182,7 +180,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:34:27.063Z",
+      "validThrough": "2027-01-13T22:54:25.825Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -193,5 +191,7 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c1f765170a230a88dba65bc043805dac9c0c5591"
 }

@@ -1,0 +1,23 @@
+{
+  "companyKey": "chmedia-3",
+  "companyName": "CH Media",
+  "companyHost": "chmedia.recruitee.com",
+  "verifiedEmployerDomain": "chmedia.ch",
+  "platform": "recruitee.com",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://chmedia.recruitee.com/o/initiativbewerbung/c/new"
+  ],
+  "detailTemplate": "/o/initiativbewerbung/c/new",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Spontanbewerbung"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:19:38.648Z",
+  "candidateKey": "ch-media@st-gallen"
+}

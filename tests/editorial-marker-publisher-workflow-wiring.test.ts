@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { parse } from 'yaml';
 
-type Step = { id?: string; name?: string; run?: string; uses?: string; if?: string; env?: Record<string, string> };
+type Step = { id?: string; name?: string; run?: string; uses?: string; if?: string; env?: Record<string, string>;
+  'continue-on-error'?: boolean };
 type Job = { needs?: string | string[]; permissions?: Record<string, string>; outputs?: Record<string, string>;
   environment?: { name: string }; concurrency?: Record<string, unknown>; steps: Step[] };
 const path = new URL('../.github/workflows/deploy-publish.yml', import.meta.url);
@@ -19,49 +20,152 @@ const step = (job: Job, key: string) => {
 const resolver = 'needs.resolve-publish-plan.outputs.editorial_marker_transport';
 const protectedMode = `${resolver} == 'protected-oidc-v1'`;
 const legacy = `${resolver} != 'protected-oidc-v1'`;
-const heartbeat = 'heartbeat-excluded-articolisvizzera-nonit';
+const marker = 'verify-excluded-articolisvizzera-marker';
 const it = jobs['finalize-it-publish'];
 const nonIt = jobs['publish-nonit-shards'];
 const pages = jobs.deploy;
 
-test('transport mode is selected once by the resolver and the default remains legacy', () => {
+test('protected Forgejo marker transport is opt-in by an explicit repository variable and validated before publication work', () => {
   expect(jobs['resolve-publish-plan'].outputs?.editorial_marker_transport)
     .toBe("${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}");
-  expect(source.match(/vars\.EDITORIAL_MARKER_TRANSPORT/g)).toHaveLength(1);
+  // The variable is read in exactly the two places that decide the mode: the
+  // resolver output and the configuration validation guard.
+  expect(source.match(/vars\.EDITORIAL_MARKER_TRANSPORT/g)).toHaveLength(2);
+  const config = step(jobs['resolve-publish-plan'], 'Validate protected marker configuration before publication work');
+  expect(config.if).toBe("${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' }}");
+  expect(config.env?.EDITORIAL_MARKER_TARGETS).toBe('${{ secrets.EDITORIAL_MARKER_TARGETS }}');
+  expect(config.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toBe('${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}');
+  expect(config.run).toContain('--configuration-only');
+  expect(jobs['resolve-publish-plan'].steps.indexOf(config))
+    .toBeLessThan(jobs['resolve-publish-plan'].steps.indexOf(step(jobs['resolve-publish-plan'], 'Read source matrix jobs')));
   expect(Object.entries(jobs).filter(([, job]) => job.permissions?.['id-token'] === 'write').map(([id]) => id))
     .toEqual(['finalize-it-publish', 'publish-nonit-shards', 'deploy']);
-  for (const [job, key] of [[it, 'Heartbeat excluded articolisvizzera IT shard'], [nonIt, heartbeat]] as const) {
+  for (const [job, key] of [[it, 'Verify excluded articolisvizzera IT marker'], [nonIt, marker]] as const) {
     expect(job.needs).toContain('resolve-publish-plan');
     const current = step(job, key);
     expect(current.if).toContain(protectedMode);
-    expect(current.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toContain(protectedMode);
-    expect(current.env?.EDITORIAL_MARKER_TARGETS).toContain(protectedMode + ' && secrets.EDITORIAL_MARKER_TARGETS');
+    if (job === nonIt) expect(current.if).toContain("matrix.locale != 'it'");
+    expect(current.env?.EDITORIAL_MARKER_PUBLIC_KEYS).toBe('${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}');
+    expect(current.env?.EDITORIAL_MARKER_TARGETS).toBe('${{ secrets.EDITORIAL_MARKER_TARGETS }}');
     expect(current.env?.SOURCE_RUN_ATTEMPT).toContain('needs.resolve-publish-plan.outputs.source_run_attempt');
-    expect(current.env?.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY).toContain(legacy);
+    expect(current.env?.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY).toBeUndefined();
+    expect(current.run).toContain('verify-editorial-marker-in-publisher.ts');
+    expect(current.run).not.toContain('heartbeat-section-shard.sh articolisvizzera');
   }
 });
 
-test('non-IT keeps the exact original success output and never reports a held protected read as success', () => {
-  const current = step(nonIt, heartbeat);
-  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-heartbeat');
+test('the article shard pause is read once, fail closed, and published as a plan output', () => {
+  const plan = jobs['resolve-publish-plan'];
+  const read = step(plan, 'article-shard-pause');
+  expect(plan.outputs?.legacy_article_shard_writes_paused).toBe('${{ steps.article-shard-pause.outputs.paused }}');
+  expect(read.run).toContain('scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes');
+  const tmp = mkdtempSync(join(tmpdir(), 'publisher-article-pause-'));
+  try {
+    const output = join(tmp, 'output');
+    for (const [value, status, written] of [['true', 0, 'paused=true\n'], ['false', 0, 'paused=false\n'], ['maybe', 1, '']] as const) {
+      writeFileSync(output, '');
+      const result = spawnSync('bash', ['-c', `node() { printf '%s\\n' "$FIXTURE_PAUSE"; }\n${read.run}`], {
+        env: { ...process.env, FIXTURE_PAUSE: value, GITHUB_OUTPUT: output }, encoding: 'utf8',
+      });
+      expect(result.status).toBe(status);
+      expect(readFileSync(output, 'utf8')).toBe(written);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('with the article shard writes paused the legacy transport records an explicit state, touches no GitHub shard and the tail accepts only that state', () => {
+  const pausedExpr = '${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused }}';
+  const stateIt = step(it, 'article-shard-state-it');
+  const stateNonIt = step(nonIt, 'article-shard-state-nonit');
+  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-marker');
+  for (const state of [stateIt, stateNonIt]) {
+    expect(state.if).toContain(legacy);
+    expect(state.if).toContain("vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false'");
+    expect(state.env?.LEGACY_ARTICLE_SHARD_WRITES_PAUSED).toBe(pausedExpr);
+    expect(Object.keys(state.env ?? {}).filter((key) => key.startsWith('SHARD_') || key === 'GH_TOKEN')).toEqual([]);
+    // No access path to a GitHub shard: no script, no node, no git, no gh.
+    expect(state.run).not.toMatch(/heartbeat-section-shard|shard-git-helpers|with-shard-writer-lock|\bgit\b|\bgh\b|\bnode\b/);
+    expect(state['continue-on-error']).toBeUndefined();
+  }
+  expect(stateNonIt.if).toContain("matrix.locale != 'it'");
+  expect(nonIt.steps.indexOf(stateNonIt))
+    .toBeLessThan(nonIt.steps.indexOf(step(nonIt, 'Recheck durable locale receipt before shard side effects')));
+  expect(requireStep.env?.ARTICLE_SHARD_STATE)
+    .toContain("steps.article-shard-state-nonit.outputs.articolisvizzera_shard_state || 'none'");
+  expect(source).not.toContain('heartbeat-section-shard.sh articolisvizzera');
+
+  const tmp = mkdtempSync(join(tmpdir(), 'publisher-article-state-'));
+  try {
+    const output = join(tmp, 'output');
+    for (const state of [stateIt, stateNonIt]) {
+      for (const [paused, status, written] of [
+        ['true', 0, 'articolisvizzera_shard_state=paused\n'],
+        ['false', 1, ''],
+        ['', 1, ''],
+      ] as const) {
+        writeFileSync(output, '');
+        const result = spawnSync('bash', ['-c', state.run!], {
+          env: { ...process.env, LEGACY_ARTICLE_SHARD_WRITES_PAUSED: paused, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
+          encoding: 'utf8',
+        });
+        expect(result.status, `${state.id}/${paused}`).toBe(status);
+        expect(readFileSync(output, 'utf8')).toBe(written);
+      }
+    }
+    // Require step: protected proof or the explicit paused state are the only
+    // ways to a green tail; an empty or failed state stays red.
+    for (const [skip, verified, shardState, status] of [
+      ['true', 'true', 'none', 0], ['true', 'false', 'paused', 0],
+      ['true', 'false', 'none', 1], ['true', 'false', '', 1], ['true', 'false', 'written', 1],
+      ['false', 'false', 'none', 0],
+    ] as const) {
+      const result = spawnSync('bash', ['-c', requireStep.run!], {
+        env: { ...process.env, ARTICOLISVIZZERA_BUILD_EMIT_SKIP: skip, MARKER_VERIFIED: verified, ARTICLE_SHARD_STATE: shardState },
+        encoding: 'utf8',
+      });
+      expect(result.status, `${skip}/${verified}/${shardState}`).toBe(status);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('the post-publish dispatch of the article rerender writers is skipped while the article shard writes are paused', () => {
+  const watchdog = jobs['runtime-watchdog'];
+  expect(watchdog.needs).toContain('resolve-publish-plan');
+  for (const name of ['Dispatch article hub rerender after validated publish', 'Dispatch article corpus rerender after validated publish']) {
+    const dispatch = step(watchdog, name);
+    expect(dispatch.if).toContain("needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused != 'true'");
+    expect(dispatch.if).toContain("needs.publish.result == 'success'");
+  }
+  for (const name of ['Dispatch runtime reliability watchdog', 'Dispatch published dist audit']) {
+    expect(step(watchdog, name).if ?? '').not.toContain('legacy_article_shard_writes_paused');
+  }
+});
+
+test('non-IT marker verification fails before shard effects and never reports a held read as success', () => {
+  const current = step(nonIt, marker);
+  const requireStep = step(nonIt, 'require-excluded-articolisvizzera-marker');
   expect(requireStep.env?.ARTICOLISVIZZERA_BUILD_EMIT_SKIP).toContain(protectedMode);
-  expect(requireStep.env?.HEARTBEAT_SUCCEEDED).toContain("outputs.articolisvizzera_heartbeat_succeeded || 'false'");
+  expect(requireStep.env?.MARKER_VERIFIED).toContain("outputs.articolisvizzera_marker_verified || 'false'");
+  expect(current['continue-on-error']).toBeUndefined();
   expect(nonIt.steps.indexOf(current)).toBeLessThan(nonIt.steps.indexOf(step(nonIt, 'Recheck durable locale receipt before shard side effects')));
   const tmp = mkdtempSync(join(tmpdir(), 'publisher-mode-fixture-'));
   try {
     const output = join(tmp, 'output');
-    const shell = `function node() { [ "$GITHUB_SHA" = publisher-sha ] || return 99; return "$FIXTURE_CLI_EXIT"; }
-function timeout() { [ "$GITHUB_SHA" = source-sha ] || return 99; }
+    const shell = `function node() { return "$FIXTURE_CLI_EXIT"; }
 ${current.run}`;
-    for (const [mode, exitCode, want] of [['legacy', 99, 0], ['protected-oidc-v1', 0, 0], ['protected-oidc-v1', 42, 42]] as const) {
+    for (const [exitCode, want] of [[0, 0], [42, 42]] as const) {
       writeFileSync(output, '');
       const result = spawnSync('bash', ['-c', shell], {
-        env: { ...process.env, EDITORIAL_MARKER_TRANSPORT: mode, FIXTURE_CLI_EXIT: String(exitCode),
-          DEPLOY_HEAD_SHA: 'source-sha', GITHUB_SHA: 'publisher-sha', PUBLISHER_ROOT: tmp, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
+        env: { ...process.env, FIXTURE_CLI_EXIT: String(exitCode),
+          PUBLISHER_ROOT: tmp, GITHUB_OUTPUT: output, BUILD_LOCALE: 'en' },
         encoding: 'utf8',
       });
       expect(result.status).toBe(want);
-      expect(readFileSync(output, 'utf8')).toBe(want ? '' : 'articolisvizzera_heartbeat_succeeded=true\n');
+      expect(readFileSync(output, 'utf8')).toBe(want ? '' : 'articolisvizzera_marker_verified=true\n');
     }
   } finally {
     rmSync(tmp, { recursive: true, force: true });

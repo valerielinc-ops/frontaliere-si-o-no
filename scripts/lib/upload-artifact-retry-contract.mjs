@@ -83,6 +83,46 @@ function allowedEntry(allowed, job, stepName) {
 }
 
 const IMMUTABLE_SIDECARS = {
+  'publish-nonit-shards/upload-vacancy-final-nonit': {
+    name: 'job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
+  'finalize-it-publish/upload-vacancy-final-it': {
+    name: 'job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-final/projection.json',
+    writer: "steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'",
+  },
+  'publish/upload-vacancy-native-inputs': {
+    name: 'job-canon-vacancy-native-inputs-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-native-inputs/',
+    writer: "steps.vacancy-native-inputs.outcome == 'success'",
+  },
+  'publish-nonit-shards/upload-vacancy-output-nonit': {
+    name: 'job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-upload/upload.json',
+    writer: "steps.vacancy-upload-output.outcome == 'success'",
+  },
+  'publish-nonit-shards/upload-vacancy-witness-nonit': {
+    name: 'job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-pack/',
+    writer: "steps.vacancy-plan.outcome == 'success'",
+  },
+  'push-it-shard-groups/upload-vacancy-output-it': {
+    name: 'job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-upload/upload.json',
+    writer: "steps.vacancy-upload-output.outcome == 'success'",
+  },
+  'push-it-shard-groups/upload-vacancy-witness-it': {
+    name: 'job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-pack/',
+    writer: "steps.vacancy-plan.outcome == 'success'",
+  },
+  'publish-it-cdn/upload-vacancy-plan': {
+    name: 'job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}',
+    path: '${{ runner.temp }}/job-canon-vacancy-plan/*.json',
+    writer: "steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != ''",
+  },
   'build-locale/upload-editorial-marker-exclusion': {
     name: 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}',
     path: '${{ runner.temp }}/editorial-marker-exclusion.json',

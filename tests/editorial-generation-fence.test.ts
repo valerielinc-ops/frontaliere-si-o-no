@@ -4,12 +4,17 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { withEditorialGenerationFence } from '../scripts/lib/editorial-generation-fence.mjs';
+import {
+  bindEditorialPagesSubmission, claimEditorialPagesSubmission, readEditorialPagesSubmission, recordEditorialPagesNativeSuccess,
+  reserveEditorialPagesIntent, withEditorialGenerationFence,
+} from '../scripts/lib/editorial-generation-fence.mjs';
+import { submitEditorialPagesOnce } from '../scripts/lib/editorial-pages-native-submit.mjs';
 
 type Lease = { owner: string; leaseId: string; scope: string; expiresAtMs: number };
 
 function emulatorModel() {
   const records = new Map<string, Lease>();
+  let lostCleanup = false;
   const db = {
     collection: () => ({ doc: (id: string) => id }),
     runTransaction: async (action: (tx: unknown) => Promise<unknown>) => action({
@@ -19,16 +24,293 @@ function emulatorModel() {
       },
       set: (id: string, value: Lease) => records.set(id, value),
       update: (id: string, value: Partial<Lease>) => records.set(id, { ...records.get(id)!, ...value }),
-      delete: (id: string) => records.delete(id),
+      delete: (id: string) => {
+        if (lostCleanup) throw Error('fixture runner lost before release');
+        records.delete(id);
+      },
     }),
   };
   let generation = '1796795804684';
   const readGeneration = vi.fn(async () => ({ buildId: generation, observedAtMs: Date.now() }));
-  return { db, records, readGeneration, promote: () => { generation = '1797042527405'; } };
+  return { db, records, readGeneration, abandonCleanup: () => { lostCleanup = true; },
+    expireLeases: () => {
+      lostCleanup = false;
+      for (const [key, record] of records) {
+        if (record.leaseId) records.set(key, { ...record, expiresAtMs: Date.now() - 1 });
+      }
+    }, promote: () => { generation = '1797042527405'; } };
 }
 
 const oldMarker = { role: 'marker', locale: 'it', buildId: '1796795804684', sourceSha: 'a'.repeat(40) };
 const cdn = { role: 'cdn', locale: undefined, buildId: '1797042527405', previousBuildId: oldMarker.buildId, sourceSha: 'b'.repeat(40) };
+
+const pagesIntent = {
+  repositoryId: '1155425496', sourceRunId: '102', sourceRunAttempt: '1', sourceSha: oldMarker.sourceSha,
+  publisherRunId: '103', publisherRunAttempt: '2', publisherSha: 'c'.repeat(40),
+  artifactId: '104', artifactDigest: 'd'.repeat(64), buildId: oldMarker.buildId,
+};
+const pagesActor = {
+  repositoryId: pagesIntent.repositoryId,
+  publisherRunId: pagesIntent.publisherRunId,
+  publisherRunAttempt: pagesIntent.publisherRunAttempt,
+  publisherSha: pagesIntent.publisherSha,
+  workflowRef: 'valerielinc-ops/frontaliere-si-o-no/.github/workflows/deploy-publish.yml@refs/heads/main',
+  job: 'deploy',
+  environment: 'github-pages',
+};
+const nativePagesEndpoint = 'https://api.github.com/repos/valerielinc-ops/frontaliere-si-o-no/pages/deployments';
+const pagesArtifact = { ...pagesIntent, name: 'github-pages', expired: false };
+
+function nativePagesCreateResponse(body: object, url = nativePagesEndpoint) {
+  const response = Response.json(body);
+  return Object.defineProperty(response, 'url', { value: url });
+}
+
+test('submits the exact artifact once and binds only the explicit response deployment ID', async () => {
+  const env = emulatorModel();
+  const deploymentId = pagesIntent.publisherSha;
+  const send = vi.fn<typeof fetch>();
+  const options = { ...env, githubToken: 'fixture-token', oidcToken: 'test.pages.oidc', send };
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  await expect(submitEditorialPagesOnce(pagesIntent, pagesActor, { ...pagesArtifact, expired: true }, options))
+    .rejects.toThrow(/Missing exact Pages/);
+  await expect(submitEditorialPagesOnce(pagesIntent, pagesActor, { ...pagesArtifact, publisherRunAttempt: '3' }, options))
+    .rejects.toThrow(/Missing exact Pages/);
+  const unsafeId = '9007199254740993';
+  await expect(submitEditorialPagesOnce(
+    { ...pagesIntent, artifactId: unsafeId }, pagesActor, { ...pagesArtifact, artifactId: unsafeId }, options,
+  )).rejects.toThrow(/Missing exact Pages/);
+  expect(send).not.toHaveBeenCalled();
+  send.mockImplementationOnce(async () => {
+    expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options))
+      .toEqual({ status: 'held-unbound' });
+    return nativePagesCreateResponse({ id: deploymentId, status_url: `${nativePagesEndpoint}/${deploymentId}/status` });
+  });
+  expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options))
+    .toEqual({ status: 'held-bound', deploymentId, claimId: expect.any(String) });
+  expect(send).toHaveBeenCalledExactlyOnceWith(nativePagesEndpoint, expect.objectContaining({
+    method: 'POST', redirect: 'error',
+    headers: expect.objectContaining({
+      Authorization: 'Bearer fixture-token', Accept: 'application/vnd.github+json', 'Content-Type': 'application/json',
+    }),
+    body: JSON.stringify({ artifact_id: 104, pages_build_version: pagesIntent.publisherSha, oidc_token: 'test.pages.oidc' }),
+  }));
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-bound', deploymentId });
+  expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options))
+    .toEqual({ status: 'held-bound', deploymentId });
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+test('an ambiguous native submission stays fenced and is never re-sent', async () => {
+  const deploymentId = pagesIntent.publisherSha;
+  const result = { id: deploymentId, status_url: `${nativePagesEndpoint}/${deploymentId}/status` };
+  for (const makeResponse of [
+    () => { throw new Error('socket closed after transmission'); },
+    () => nativePagesCreateResponse({ status_url: result.status_url }),
+    () => nativePagesCreateResponse({ ...result, status_url: result.status_url.replace('frontaliere-si-o-no', 'other') }),
+    () => nativePagesCreateResponse(result, nativePagesEndpoint + '?unexpected=redirect'),
+    (aborter: AbortController) => { aborter.abort(); return nativePagesCreateResponse(result); },
+  ]) {
+    const env = emulatorModel();
+    const aborter = new AbortController();
+    const send = vi.fn<typeof fetch>(async () => makeResponse(aborter));
+    const options = { ...env, githubToken: 'fixture-token', oidcToken: 'test.pages.oidc', send };
+    await reserveEditorialPagesIntent(pagesIntent, env);
+    expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, { ...options, signal: aborter.signal }))
+      .toEqual({ status: 'held-unbound' });
+    expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options)).toEqual({ status: 'held-unbound' });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
+    expect(env.records.get('frontaliere-site')).toMatchObject({ state: 'unresolved', identity: pagesIntent });
+  }
+});
+
+test('aborting a stalled native response body cancels the stream and keeps the claim held', async () => {
+  const env = emulatorModel();
+  const aborter = new AbortController();
+  const cancel = vi.fn();
+  const send = vi.fn<typeof fetch>(async () => {
+    const body = new ReadableStream({
+      pull(controller) {
+        controller.enqueue(new TextEncoder().encode('{'));
+        setTimeout(() => aborter.abort(), 0);
+        return new Promise(() => {});
+      },
+      cancel,
+    });
+    return Object.defineProperty(new Response(body, { headers: { 'Content-Type': 'application/json' } }),
+      'url', { value: nativePagesEndpoint });
+  });
+  const options = { ...env, githubToken: 'fixture-token', oidcToken: 'test.pages.oidc', send };
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, { ...options, signal: aborter.signal }))
+    .toEqual({ status: 'held-unbound' });
+  await vi.waitFor(() => expect(cancel).toHaveBeenCalledOnce());
+  expect(await submitEditorialPagesOnce(pagesIntent, pagesActor, pagesArtifact, options))
+    .toEqual({ status: 'held-unbound' });
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+test('binds one native Pages ID to the exact intent and keeps writers fenced', async () => {
+  const env = emulatorModel();
+  const deploymentId = '48c839a32a2bb178706458538b1e86e7';
+  const otherClaim = 'a6a6af11-cba1-419c-a260-f72dd2702054';
+  await expect(readEditorialPagesSubmission(pagesIntent, env)).rejects.toThrow(/No matching/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/No matching/);
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
+  const sibling = { ...pagesIntent, publisherRunAttempt: '3' };
+  expect(() => claimEditorialPagesSubmission(pagesIntent, { ...pagesActor, publisherRunAttempt: '3' }, env))
+    .toThrow(/actor does not match/);
+  expect(() => claimEditorialPagesSubmission(pagesIntent, { ...pagesActor, job: 'finalize-it-publish' }, env))
+    .toThrow(/actor does not match/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/claim does not match/);
+  const claim = await claimEditorialPagesSubmission(pagesIntent, pagesActor, env);
+  if (claim.status !== 'claimed-for-submission') throw new Error('Claim was not acquired');
+  const { claimId } = claim;
+  expect(() => bindEditorialPagesSubmission(pagesIntent, claimId, 'other/path', env)).toThrow(/Invalid native/);
+  await expect(bindEditorialPagesSubmission(pagesIntent, otherClaim, deploymentId, env)).rejects.toThrow(/claim does not match/);
+  await expect(bindEditorialPagesSubmission(sibling, claimId, deploymentId, env)).rejects.toThrow(/No matching/);
+  const bound = { status: 'held-bound', deploymentId };
+  expect(await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env)).toEqual(bound);
+  expect(await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env)).toEqual(bound);
+  await expect(bindEditorialPagesSubmission(pagesIntent, claimId, 'different', env)).rejects.toThrow(/different native/);
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual(bound);
+  await expect(readEditorialPagesSubmission(sibling, env)).rejects.toThrow(/No matching/);
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual(bound);
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).resolves.toEqual({ status: 'held-existing-intent' });
+});
+
+test('a claimed intent with unknown submission outcome never authorizes another POST', async () => {
+  const env = emulatorModel();
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toMatchObject({
+    status: 'claimed-for-submission',
+  });
+  env.expireLeases();
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual({ status: 'held-unbound' });
+  expect(await readEditorialPagesSubmission(pagesIntent, env)).toEqual({ status: 'held-unbound' });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
+});
+
+test('records exact native success once and keeps the unresolved intent fenced', async () => {
+  const env = emulatorModel();
+  const deploymentId = '32eace771933ab83e885c24fd3d2e051';
+  const fetchStatus = vi.fn<typeof fetch>();
+  const options = { ...env, token: 'fixture-token', fetchStatus };
+  await reserveEditorialPagesIntent(pagesIntent, env);
+  const claim = await claimEditorialPagesSubmission(pagesIntent, pagesActor, env);
+  if (claim.status !== 'claimed-for-submission') throw new Error('Claim was not acquired');
+  const { claimId } = claim;
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual({ status: 'held' });
+  expect(fetchStatus).not.toHaveBeenCalled();
+  await bindEditorialPagesSubmission(pagesIntent, claimId, deploymentId, env);
+  const wrongClaim = 'a6a6af11-cba1-419c-a260-f72dd2702054';
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, wrongClaim, options)).toEqual({ status: 'held' });
+  expect(fetchStatus).not.toHaveBeenCalled();
+  fetchStatus.mockResolvedValueOnce(Response.json({ status: 'deployment_in_progress' }));
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual({ status: 'held' });
+  expect(env.records.get('frontaliere-site')).not.toHaveProperty('nativeSuccessObservedAtMs');
+
+  fetchStatus.mockImplementation(async () => Response.json({ status: 'succeed' }));
+  const receipt = await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options);
+  expect(receipt).toEqual({ status: 'held-native-success', deploymentId, observedAtMs: expect.any(Number) });
+  expect(fetchStatus).toHaveBeenLastCalledWith(
+    `https://api.github.com/repos/valerielinc-ops/frontaliere-si-o-no/pages/deployments/${deploymentId}`,
+    expect.objectContaining({ method: 'GET', redirect: 'error' }),
+  );
+  expect(await recordEditorialPagesNativeSuccess(pagesIntent, claimId, options)).toEqual(receipt);
+  expect(env.records.get('frontaliere-site')).toMatchObject({
+    state: 'unresolved', identity: pagesIntent, claimId, deploymentId,
+    nativeSuccessObservedAtMs: expect.any(Number),
+  });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, previousBuildId: undefined }, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(mutate).not.toHaveBeenCalled();
+  expect(await claimEditorialPagesSubmission(pagesIntent, pagesActor, env)).toEqual({ status: 'held-bound', deploymentId });
+});
+
+test('reservation requires exact artifact identity and the current CDN generation', async () => {
+  const env = emulatorModel();
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, publisherRunAttempt: '02' }, env))
+    .rejects.toThrow(/Invalid editorial Pages intent/);
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, artifactDigest: 'e'.repeat(63) }, env))
+    .rejects.toThrow(/Invalid editorial Pages intent/);
+  await expect(reserveEditorialPagesIntent({ ...pagesIntent, buildId: cdn.buildId }, env))
+    .rejects.toThrow(/Live CDN marker/);
+  expect(env.records.size).toBe(0);
+  await withEditorialGenerationFence(oldMarker, {
+    ...env,
+    mutate: async () => {
+      expect(await reserveEditorialPagesIntent(pagesIntent, env))
+        .toEqual({ status: 'busy', busy: ['articolisvizzera:it'] });
+    },
+  });
+  expect(env.records.size).toBe(0);
+});
+
+test('only well-formed nonfuture terminal CDN records permit Pages reservation', async () => {
+  const attempt = {
+    sourceRunId: 88, sourceAttempt: 1, publisherRunId: 89, publisherAttempt: 1,
+    sourceSha: 'a'.repeat(40), publisherSha: 'b'.repeat(40), buildId: '1796795804683',
+  };
+  const cases = [
+    ['frontaliere-cdn-main', { attempt, target: 'pages', state: 'complete', previousBuildId: '1796795804682',
+      oldTip: '1'.repeat(40), assetTip: '2'.repeat(40), markerTip: '3'.repeat(40) }, 'r2'],
+    ['frontaliere-cdn-r2', { attempt, target: 'r2', state: 'closed', token: '1'.repeat(33) }, 'pages'],
+  ] as const;
+  for (const [id, terminal, wrongTarget] of cases) {
+    const env = emulatorModel();
+    const invalid = [
+      { ...terminal, state: 'open' }, { state: terminal.state }, { ...terminal, target: wrongTarget },
+      { ...terminal, attempt: { ...attempt, buildId: cdn.buildId } },
+      { ...terminal, attempt: { ...attempt, sourceAttempt: '1' } },
+      { ...terminal, attempt: { ...attempt, publisherRunId: attempt.sourceRunId } },
+      id.endsWith('r2') ? { ...terminal, token: '1'.repeat(32) } : { ...terminal, markerTip: null },
+    ];
+    for (const record of invalid) {
+      await env.db.runTransaction(async (tx: any) => tx.set(id, record));
+      expect(await reserveEditorialPagesIntent(pagesIntent, env))
+        .toEqual({ status: 'held-pending-cdn-transition' });
+      expect([...env.records.keys()]).toEqual([id]);
+    }
+    await env.db.runTransaction(async (tx: any) => tx.set(id, terminal));
+    expect(await reserveEditorialPagesIntent(pagesIntent, env)).toEqual({ status: 'recorded-unresolved-intent' });
+  }
+});
+
+test('durable Pages intent holds protected CDN adapter and marker role after leases are gone', async () => {
+  const env = emulatorModel();
+  env.abandonCleanup();
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).rejects.toThrow(/runner lost before release/);
+  expect(env.records.size).toBe(5);
+  env.expireLeases();
+  expect(await reserveEditorialPagesIntent({ ...pagesIntent, artifactId: '105' }, env))
+    .toEqual({ status: 'held-existing-intent' });
+  expect([...env.records.keys()]).toEqual(['frontaliere-site']);
+  const append = vi.fn();
+  for (const locale of ['it', 'en', 'de', 'fr']) {
+    await expect(withEditorialGenerationFence({ ...oldMarker, locale }, { ...env, mutate: append }))
+      .rejects.toThrow(/Unresolved editorial Pages intent/);
+  }
+  expect(append).not.toHaveBeenCalled();
+  const { prepareEditorialPublisherCdn } = await import('../scripts/lib/editorial-cdn-promotion-adapter.mjs');
+  const runBounded = vi.fn();
+  await expect(prepareEditorialPublisherCdn({
+    ...env, mode: 'early', sourceSha: cdn.sourceSha, runBounded, verifyStableRetry: async () => true,
+    env: { DEPLOY_CDN_PUSH_ONLY: '1', CDN_TARGET: 'r2', DEPLOY_BUILD_ID: cdn.buildId },
+  })).rejects.toThrow(/Unresolved editorial Pages intent/);
+  expect(runBounded).not.toHaveBeenCalled();
+  expect(env.records.get('frontaliere-site')).toMatchObject({ state: 'unresolved', identity: pagesIntent });
+});
 
 test('writer holds its exact locale while CDN acquires all four only after release', async () => {
   const env = emulatorModel();
@@ -470,4 +752,57 @@ test('pending backend blocks protected target changes and all reuse before any r
     expect(observe).not.toHaveBeenCalled();
     expect(runBounded).not.toHaveBeenCalled();
   }
+});
+
+test('an unresolved marker holds its exact locale and any four-locale writer', async () => {
+  const env = emulatorModel();
+  await env.db.runTransaction(async (tx: any) => {
+    tx.set(env.db.collection('ciEditorialMarkerIntents').doc('it'), { state: 'pending' });
+  });
+  const mutate = vi.fn();
+  await expect(withEditorialGenerationFence(oldMarker, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial marker intent/);
+  await expect(withEditorialGenerationFence(cdn, { ...env, mutate }))
+    .rejects.toThrow(/Unresolved editorial marker intent/);
+  await expect(reserveEditorialPagesIntent(pagesIntent, env)).resolves.toEqual({ status: 'held-pending-marker-intent' });
+  expect(mutate).not.toHaveBeenCalled();
+  const unrelated = vi.fn();
+  await expect(withEditorialGenerationFence({ ...oldMarker, locale: 'de' }, { ...env, mutate: unrelated }))
+    .resolves.toMatchObject({ status: 'applied' });
+  expect(unrelated).toHaveBeenCalledOnce();
+});
+
+test('rechecks marker intent at the effect checkpoint without trapping its own reconciler', async () => {
+  const env = emulatorModel();
+  const document = env.db.collection('ciEditorialMarkerIntents').doc('it');
+  const sent = vi.fn();
+  await expect(withEditorialGenerationFence(oldMarker, {
+    ...env,
+    mutate: async ({ beforeMutation }: { beforeMutation: () => Promise<unknown> }) => {
+      // A document becomes visible between admission and checking the effect.
+      await env.db.runTransaction(async (tx: any) => { tx.set(document, { unexpected: true }); });
+      await beforeMutation();
+      sent();
+    },
+  })).rejects.toThrow(/Unresolved editorial marker intent/);
+  expect(sent).not.toHaveBeenCalled();
+  expect(env.records.has(document)).toBe(true);
+
+  // The dedicated reconciler uses the stock leases directly, outside writer admission.
+  const { acquireShardWriterLeases, releaseShardWriterLeases, runWithOwnedShardWriterLeaseTransaction }
+    = await import('../scripts/lib/shard-writer-lease.mjs');
+  const lease = await acquireShardWriterLeases([{ section: 'articolisvizzera', locale: 'it' }],
+    { db: env.db, policy: 'skip' });
+  expect(lease.acquired).toBe(true);
+  try {
+    await runWithOwnedShardWriterLeaseTransaction(lease, async (tx: any) => {
+      expect((await tx.get(document)).exists).toBe(true);
+      tx.delete(document);
+    });
+  } finally {
+    await releaseShardWriterLeases(lease);
+  }
+  await expect(withEditorialGenerationFence(oldMarker, { ...env, mutate: sent }))
+    .resolves.toMatchObject({ status: 'applied' });
+  expect(sent).toHaveBeenCalledOnce();
 });

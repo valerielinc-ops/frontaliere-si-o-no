@@ -90,7 +90,7 @@ describe('article corpus overlay mode', () => {
     try {
       expect(() => prepareCorpusContentOverlay({
         rootDir: root,
-        remote: path.join(root, 'missing-remote.git'),
+        remote: `file://${path.join(root, 'missing-remote.git')}`,
       })).toThrow(/clone corpus fallito/);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
@@ -249,7 +249,44 @@ describe('article corpus overlay mode', () => {
 });
 
 describe('corpus remote', () => {
-  it('clones from the live corpus account, not the suspended one', () => {
-    expect(CORPUS_REMOTE).toBe('https://github.com/consolatoliechtenstein-art/frontaliere-articles.git');
+  it('has no GitHub fallback and blocks GitHub transports before clone', () => {
+    expect(CORPUS_REMOTE).toBe('');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-remote-pause-'));
+    try {
+      expect(() => prepareCorpusContentOverlay({ rootDir: root })).toThrow(/no qualified corpus remote configured/u);
+      for (const remote of [
+        'https://github.com/owner/frontaliere-articles.git',
+        'git@github.com:owner/frontaliere-articles.git',
+      ]) {
+        expect(() => prepareCorpusContentOverlay({ rootDir: root, remote })).toThrow(/GitHub corpus transports are prohibited/u);
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('blocks a matching Git URL rewrite before the overlay can clone', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'corpus-rewrite-pause-'));
+    const rewriteEnv = {
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'url.file:///nonexistent-corpus/.insteadOf',
+      GIT_CONFIG_VALUE_0: 'https://forgejo.example.invalid/',
+    };
+    const previous = new Map(
+      Object.keys(rewriteEnv).map((key) => [key, process.env[key]]),
+    );
+    try {
+      Object.assign(process.env, rewriteEnv);
+      expect(() => prepareCorpusContentOverlay({
+        rootDir: root,
+        remote: 'https://forgejo.example.invalid/owner/corpus.git',
+      })).toThrow('Git URL rewrite applies to corpus source; refusing access');
+    } finally {
+      for (const [key, value] of previous) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 });

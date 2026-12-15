@@ -1,5 +1,6 @@
 import { createCantonResolvers } from '../../build-plugins/shared/cantonResolvers.mjs';
 import { loadCantonUrlSlugs } from './canton-url-slugs.mjs';
+import { JOB_CANON_VACANCY_SHARD_PROOF } from '../../infra/cloudflare-worker/job-canon-vacancy-proof.js';
 
 const LOCALES = ['it', 'en', 'de', 'fr'];
 const DETAIL_PATH = /^(?:(\/(en|de|fr))?\/[a-z-]+\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
@@ -32,7 +33,7 @@ export function isExactVacancyOwnerId(value) {
 /** Validate, then order exact vacancy paths for the release digest.
  * @param {unknown} value
  * @param {string} slug
- * @returns {Record<string, { destination: string, ownerId: string }>}
+ * @returns {Record<string, { destination: string, ownerId: string, proof?: typeof JOB_CANON_VACANCY_SHARD_PROOF }>}
  */
 export function canonicalJobCanonExactVacancyPaths(value, slug) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length) {
@@ -40,7 +41,9 @@ export function canonicalJobCanonExactVacancyPaths(value, slug) {
   }
   const entries = Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0);
   return Object.fromEntries(entries.map(([source, claim]) => {
-    if (!claim || typeof claim !== 'object' || Array.isArray(claim) || Object.keys(claim).length !== 2
+    const usesProof = claim && typeof claim === 'object' && Object.hasOwn(claim, 'proof');
+    if (!claim || typeof claim !== 'object' || Array.isArray(claim) || Object.keys(claim).length !== (usesProof ? 3 : 2)
+      || (usesProof && claim.proof !== JOB_CANON_VACANCY_SHARD_PROOF)
       || !isExactVacancyOwnerId(claim.ownerId)) throw new Error('Invalid exact vacancy owner');
     const { destination, ownerId } = claim;
     const from = exactVacancyPath(source);
@@ -48,6 +51,6 @@ export function canonicalJobCanonExactVacancyPaths(value, slug) {
     if (from.slug !== slug || from.root !== to.root || source === destination) {
       throw new Error('Invalid exact vacancy redirect scope');
     }
-    return [source, { destination, ownerId }];
+    return [source, usesProof ? { destination, ownerId, proof: JOB_CANON_VACANCY_SHARD_PROOF } : { destination, ownerId }];
   }));
 }

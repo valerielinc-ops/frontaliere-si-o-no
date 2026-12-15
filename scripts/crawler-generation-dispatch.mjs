@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
-import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
+import { corpusGitHubPatFailure, readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
 import { createCrawlerGenerationRelayGrantPublisher } from '../functions/src/crawlerGenerationRelayGrantPublisher.mjs';
@@ -112,9 +112,15 @@ function dispatchResponseRunId(body, repository) {
   }
 }
 
+class GitHubResponseTooLarge extends Error {
+  constructor() {
+    super('response_too_large');
+  }
+}
+
 async function boundedResponseBody(response) {
   const declared = Number(response.headers.get('content-length'));
-  if (Number.isFinite(declared) && declared > MAX_RESPONSE_BYTES) throw new Error('response_too_large');
+  if (Number.isFinite(declared) && declared > MAX_RESPONSE_BYTES) throw new GitHubResponseTooLarge();
   if (response.body === null) return null;
   const reader = response.body.getReader();
   const chunks = [];
@@ -125,7 +131,7 @@ async function boundedResponseBody(response) {
       if (done) break;
       size += value.byteLength;
       if (size > MAX_RESPONSE_BYTES) {
-        throw new Error('response_too_large');
+        throw new GitHubResponseTooLarge();
       }
       // A copy, never a view: over a bare ArrayBuffer `Buffer.from(value)`
       // shares the producer's memory, which a reader may reuse (#7483).
@@ -1195,6 +1201,56 @@ async function requestPreflightRead({ request, input, sleep }) {
   throw transportError;
 }
 
+class PreflightInfrastructureFailure extends Error {
+  constructor(stage, code, status = null) {
+    super(code);
+    this.diagnostic = {
+      stage,
+      code,
+      ...(Number.isInteger(status) && status >= 100 && status <= 599 ? { status } : {}),
+    };
+  }
+}
+
+async function requiredPreflightRead(stage, invalidResponseCode, options) {
+  let response;
+  try {
+    response = await requestPreflightRead(options);
+  } catch (error) {
+    throw new PreflightInfrastructureFailure(stage,
+      error instanceof GitHubResponseTooLarge ? 'response_too_large' : 'request_failed');
+  }
+  if (response?.status !== 200) {
+    throw new PreflightInfrastructureFailure(stage, invalidResponseCode, response?.status);
+  }
+  return response;
+}
+
+async function requiredPreflightContents(stage, options) {
+  const response = await requiredPreflightRead(stage, 'contents_response_invalid', options);
+  try {
+    return decodeContentsResponse(response);
+  } catch {
+    throw new PreflightInfrastructureFailure(stage, 'contents_response_invalid');
+  }
+}
+
+function readPreflightFile(stage, file) {
+  try {
+    return fs.readFileSync(file);
+  } catch {
+    throw new PreflightInfrastructureFailure(stage, 'file_unreadable');
+  }
+}
+
+function parsePreflightJson(stage, bytes) {
+  try {
+    return JSON.parse(bytes.toString('utf8'));
+  } catch {
+    throw new PreflightInfrastructureFailure(stage, 'invalid_json');
+  }
+}
+
 export async function mapWithConcurrency(items, concurrency, mapper) {
   const results = new Array(items.length);
   let nextIndex = 0;
@@ -1389,42 +1445,43 @@ async function measureSiteCodeLag({ request, sleep, siteCodeCommit, siteMainComm
 
 async function readPreflightSnapshot({ request, localContract, localObserver, sleep }) {
   // Read the ref directly. The commit endpoint can include a large file diff.
-  const refResponse = await requestPreflightRead({
+  const refResponse = await requiredPreflightRead('corpus_ref', 'corpus_commit_response_invalid', {
     request,
     sleep,
     input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/git/ref/heads/main`, apiVersion: GITHUB_API_VERSION },
   });
   const object = refResponse?.body?.object;
-  const corpusCodeCommit = refResponse?.status === 200
-    && refResponse.body?.ref === 'refs/heads/main'
+  const corpusCodeCommit = refResponse.body?.ref === 'refs/heads/main'
     && object?.type === 'commit'
     && COMMIT_RE.test(object.sha ?? '')
     ? object.sha
     : null;
-  if (corpusCodeCommit === null) throw new Error('corpus_commit_response_invalid');
+  if (corpusCodeCommit === null) {
+    throw new PreflightInfrastructureFailure('corpus_ref', 'corpus_commit_response_invalid');
+  }
   const contentRef = encodeURIComponent(corpusCodeCommit);
-  const remoteContract = JSON.parse(decodeContentsResponse(await requestPreflightRead({
+  const remoteContractBytes = await requiredPreflightContents('corpus_contract', {
     request, sleep,
     input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/contents/generator/data/crawler-cross-repo-contract.json?ref=${contentRef}`, apiVersion: GITHUB_API_VERSION },
-  })).toString('utf8'));
-  const remoteObserver = decodeContentsResponse(await requestPreflightRead({
+  });
+  const remoteContract = parsePreflightJson('corpus_contract', remoteContractBytes);
+  const remoteObserver = await requiredPreflightContents('corpus_observer', {
     request, sleep,
     input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/contents/${OBSERVER_TARGET}?ref=${contentRef}`, apiVersion: GITHUB_API_VERSION },
-  }));
+  });
   let remoteGroupIds = null;
   try { remoteGroupIds = deriveCrawlerGroupIdsFromContract(remoteContract); } catch { /* preflight reports contract_invalid */ }
   const remoteArtifacts = remoteGroupIds === null ? null : Object.fromEntries(await mapWithConcurrency(remoteGroupIds, PREFLIGHT_READ_CONCURRENCY, async (group) => {
     const file = `crawler-group-${group}.yml`;
-    return [file, decodeContentsResponse(await requestPreflightRead({
+    return [file, await requiredPreflightContents('corpus_group_workflow', {
       request, sleep,
       input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/contents/.github/workflows/${file}?ref=${contentRef}`, apiVersion: GITHUB_API_VERSION },
-    }))];
+    })];
   }));
-  const workflow = await requestPreflightRead({
+  const workflow = await requiredPreflightRead('corpus_observer_workflow', 'workflow_response_invalid', {
     request, sleep,
     input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/actions/workflows/${OBSERVER_WORKFLOW_FILE}`, apiVersion: GITHUB_API_VERSION },
   });
-  if (workflow.status !== 200) throw new Error('workflow_response_invalid');
   return {
     result: evaluateCrawlerGenerationPreflight({
       corpusCodeCommit,
@@ -1451,8 +1508,8 @@ export async function runPreflight({
   onTransientMismatch = () => {},
   siteMainCommit = null,
 }) {
-  const localContract = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
-  const localObserver = fs.readFileSync(observerPath);
+  const localContract = parsePreflightJson('local_contract', readPreflightFile('local_contract', contractPath));
+  const localObserver = readPreflightFile('local_observer', observerPath);
   const maxAttempts = PREFLIGHT_ALIGNMENT_BACKOFF_MS.length + 1;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const snapshot = await readPreflightSnapshot({ request, localContract, localObserver, sleep });
@@ -1579,13 +1636,33 @@ async function dispatchRequesterOptions(env, readPat) {
     token: await readPat(env),
     readFallbackToken: env.CRAWLER_GENERATION_READ_FALLBACK_TOKEN || null,
     onRateLimitRefusal: ({ method, path: pathname, status, remaining, reset, fallbackStatus }) => {
+      const quotaHeader = (value) => typeof value === 'string' && /^[0-9]{1,16}$/.test(value)
+        ? value
+        : 'unknown';
       process.stderr.write(
         `::warning::GitHub rate limit refused ${method} ${pathname} (status=${status},`
-        + ` remaining=${remaining ?? 'unknown'}, reset=${reset ?? 'unknown'},`
+        + ` remaining=${quotaHeader(remaining)}, reset=${quotaHeader(reset)},`
         + ` read_fallback_status=${fallbackStatus ?? 'not_used'})\n`,
       );
     },
   };
+}
+
+async function createPreflightRequester(env, readPat) {
+  let options;
+  try {
+    options = await dispatchRequesterOptions(env, readPat);
+  } catch (error) {
+    const credentialFailure = corpusGitHubPatFailure(error);
+    throw new PreflightInfrastructureFailure(
+      credentialFailure?.stage ?? 'corpus_credentials', 'credentials_unavailable', credentialFailure?.status,
+    );
+  }
+  try {
+    return createGitHubActionsRequester(options);
+  } catch {
+    throw new PreflightInfrastructureFailure('github_requester', 'configuration_invalid');
+  }
 }
 
 export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env, readPat = readCorpusGitHubPat) {
@@ -1593,7 +1670,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
   if (mode === 'preflight') {
     let result;
     try {
-      const request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
+      const request = await createPreflightRequester(env, readPat);
       result = await runPreflight({
         request,
         contractPath: path.resolve(values['--contract']),
@@ -1606,13 +1683,18 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
           );
         },
       });
-    } catch {
+    } catch (error) {
+      const diagnostic = error instanceof PreflightInfrastructureFailure
+        ? error.diagnostic
+        : { stage: 'preflight', code: 'unexpected_failure' };
       result = {
         ready: false,
         dispatchMode: 'blocked',
         corpusCodeCommit: null,
         reasons: ['preflight_infrastructure_error'],
+        diagnostic,
       };
+      process.stderr.write(`::error::crawler generation preflight diagnostic ${JSON.stringify(diagnostic)}\n`);
     }
     const reasonText = result.reasons?.length > 0 ? result.reasons.join(',') : 'none';
     const fallback = result.siteCodeFallback ?? null;

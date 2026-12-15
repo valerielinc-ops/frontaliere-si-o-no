@@ -34,6 +34,22 @@ describe('exact job-canon vacancy paths', () => {
     expect(redirects[deSource]).toEqual({destination:deTarget, ownerId});
   });
 
+  it('carries proof mode only from an exact understood source claim into canonical release bytes', () => {
+    withAggregate([raw], (aggregate) => {
+      const withProof = parseExactVacancyClaims([{ ...policy, proof: 'shard-v1' }]);
+      const binding = bindExactVacancyClaims(withProof, aggregate, (value) => value === destination, new Set());
+      binding.observeActiveRow(current);
+      const canonical = canonicalJobCanonExactVacancyPaths(binding.finish().get('previous-vacancy'), 'previous-vacancy');
+      expect(canonical).toEqual({ [source]: { destination, ownerId, proof: 'shard-v1' } });
+      const old = canonicalJobCanonExactVacancyPaths({ [source]: { destination, ownerId } }, 'previous-vacancy');
+      expect(JSON.stringify(canonical)).not.toBe(JSON.stringify(old));
+      for (const proof of ['', 'Shard-v1', true, null]) {
+        expect(() => parseExactVacancyClaims([{ ...policy, proof }])).toThrow();
+        expect(() => canonicalJobCanonExactVacancyPaths({ [source]: { destination, ownerId, proof } }, 'previous-vacancy')).toThrow();
+      }
+    });
+  });
+
   it.each([
     '/de/jobs-in-schaffhausen/current-vacancy/',
     '/cerca-lavoro-zurigo/current-vacancy/',

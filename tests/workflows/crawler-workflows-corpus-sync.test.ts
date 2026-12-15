@@ -48,6 +48,7 @@ describe('crawler workflow corpus transport', () => {
     const checkout = workflow.jobs.sync.steps.find((step: any) => step.uses === 'actions/checkout@v7');
     expect(checkout.with['sparse-checkout']).toContain('/.github/corpus-workflows/');
     expect(checkout.with['sparse-checkout']).toContain('/scripts/lib/corpus-github-pat.mjs');
+    expect(checkout.with['sparse-checkout']).toContain('/scripts/ci/lib/corpus-transport-guard.sh');
     expect(workflowSource).toContain('FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}');
     expect(workflowSource).toContain('const token = await readCorpusGitHubPat()');
     expect(workflowSource).toContain('CORPUS_GITHUB_PAT: token');
@@ -424,6 +425,7 @@ fi
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
         CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
+        CORPUS_TRANSPORT_TEST_FIXTURE: 'true',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -627,6 +629,7 @@ fi
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
         CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
+        CORPUS_TRANSPORT_TEST_FIXTURE: 'true',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -788,6 +791,7 @@ fi
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
       CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
+      CORPUS_TRANSPORT_TEST_FIXTURE: 'true',
       GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
       GITHUB_WORKSPACE: siteRoot,
       CRAWLER_SYNC_TARGET_URL: remote,

@@ -5,12 +5,14 @@
  * entries. The scheduled dispatcher controls editorial generation separately.
  * Entries of the `site` repository are unaffected.
  *
- * Re-enable: set this to `false` once the corpus repository is reachable
- * again. It lives in its own dependency-free file, separate from the table, so
- * flipping it does not touch the table contract that is mirrored to the corpus.
+ * Re-enable only after the Forgejo source and shared-claim path pass their
+ * private qualification gates. Keep it separate from the table so a pause
+ * does not alter the mirrored slot contract.
  */
-export const LOOP_CLOCK_CORPUS_PAUSED = false;
-export const LOOP_CLOCK_GENERATION_PAUSED = false;
+// Keep every legacy GitHub corpus entry closed until its Forgejo replacement
+// and shared claim path have passed the private qualification gates.
+export const LOOP_CLOCK_CORPUS_PAUSED = true;
+export const LOOP_CLOCK_GENERATION_PAUSED = true;
 
 /** Entries the clock may use under the given pause state. */
 export function withoutPausedCorpusEntries(entries, corpusPaused = LOOP_CLOCK_CORPUS_PAUSED) {

@@ -3632,7 +3632,7 @@
         {
           "query": "altenpfleger jobs lugano",
           "clicks": 0,
-          "impressions": 64
+          "impressions": 66
         },
         {
           "query": "altenpfleger bern",
@@ -3650,14 +3650,14 @@
           "impressions": 27
         },
         {
+          "query": "altenpflegerin nach mailand",
+          "clicks": 0,
+          "impressions": 16
+        },
+        {
           "query": "altenpfleger jobs basel",
           "clicks": 0,
           "impressions": 15
-        },
-        {
-          "query": "altenpflegerin nach mailand",
-          "clicks": 0,
-          "impressions": 14
         },
         {
           "query": "altenpfleger jobs genf",
@@ -3667,7 +3667,7 @@
         {
           "query": "alltagsbegleiter jobs lugano",
           "clicks": 0,
-          "impressions": 7
+          "impressions": 8
         },
         {
           "query": "alternative altenpflege",
@@ -3730,7 +3730,7 @@
           "impressions": 2
         }
       ],
-      "totalImpressions": 282,
+      "totalImpressions": 287,
       "totalClicks": 1,
       "topQuery": "altenpfleger jobs lugano",
       "title": "Altenpflege",
@@ -14409,6 +14409,63 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach/"
+      },
+      "queries": [
+        {
+          "query": "offerte di lavoro negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offerte di lavoro negli ultimi 3 giorni",
+      "title": "Carpentiere per ristrutturazioni rinnovi fachkraft ch gmbh bulach",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "en": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "de": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "fr": "carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "en": "/en/find-jobs-zurich/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "de": "/de/jobs-im-zurich/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach",
+        "fr": "/fr/trouver-emploi-zurich/carpentiere-a-per-ristrutturazioni-e-rinnovi-fachkraft-ch-gmbh-bulach"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {
@@ -49985,6 +50042,69 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "maintenance-specialist-micarna-gruppe-flawil",
+      "locale": "en",
+      "path": "/en/find-jobs-st-gallen/maintenance-specialist-micarna-gruppe-flawil/",
+      "observedPaths": {
+        "en": "/en/find-jobs-st-gallen/maintenance-specialist-micarna-gruppe-flawil/"
+      },
+      "queries": [
+        {
+          "query": "micarna jobs",
+          "clicks": 1,
+          "impressions": 6
+        },
+        {
+          "query": "job micarna",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 7,
+      "totalClicks": 1,
+      "topQuery": "micarna jobs",
+      "title": "Maintenance specialist micarna gruppe fla",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Wil",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "maintenance-specialist-micarna-gruppe-flawil",
+        "en": "maintenance-specialist-micarna-gruppe-flawil",
+        "de": "maintenance-specialist-micarna-gruppe-flawil",
+        "fr": "maintenance-specialist-micarna-gruppe-flawil"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/maintenance-specialist-micarna-gruppe-flawil",
+        "en": "/en/find-jobs-st-gallen/maintenance-specialist-micarna-gruppe-flawil",
+        "de": "/de/jobs-im-st-gallen/maintenance-specialist-micarna-gruppe-flawil",
+        "fr": "/fr/trouver-emploi-saint-gall/maintenance-specialist-micarna-gruppe-flawil"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -98366,10 +98486,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "verkaufer-in-denner-winterthur",
-        "en": "verkaufer-in-denner-winterthur",
         "de": "verkaufer-in-denner-winterthur",
-        "fr": "verkaufer-in-denner-winterthur"
+        "it": "addetto-a-alle-vendite-denner-winterthur-8daf6eee7c",
+        "en": "salesperson-denner-winterthur",
+        "fr": "vendeur-se-denner-winterthur"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/verkaufer-in-denner-winterthur",
@@ -98383,6 +98503,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]

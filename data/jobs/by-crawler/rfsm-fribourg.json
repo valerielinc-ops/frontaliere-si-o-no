@@ -1,6 +1,6 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2026-12-08T21:31:29.428Z",
+  "assembledAt": "2026-12-13T20:23:02.296Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -188,7 +188,7 @@
       "slugByLocale": {
         "it": "salute-professionale-fnpg-stazione-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "en": "professional-health-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
-        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
+        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "fr": "sante-professionnelle-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -234,8 +234,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
-        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -245,7 +244,7 @@
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
         ],
         "de": [
-          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
         ],
         "fr": [
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
@@ -375,7 +374,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-fnpg-villars-sur-glane-reparto-saturno-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "ward-manager-fnpg-villars-sur-glane-ward-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane",
+        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "fr": "responsable-de-station-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -420,8 +419,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane",
-        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -431,7 +429,7 @@
           "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
         ],
         "de": [
-          "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+          "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
         ],
         "fr": [
           "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
@@ -646,7 +644,7 @@
         "it": "icus-rfsm-villars-sur-glane-unita-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "de": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
+        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -690,8 +688,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane",
-        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -704,7 +701,7 @@
           "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
         ],
         "fr": [
-          "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+          "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
         ]
       },
       "firstSeenAt": "2026-11-13T09:36:49.884Z",

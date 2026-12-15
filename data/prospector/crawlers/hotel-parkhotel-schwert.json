@@ -1,0 +1,23 @@
+{
+  "companyKey": "hotel-parkhotel-schwert",
+  "companyName": "Hotel Parkhotel Schwert",
+  "companyHost": "my.jobalino.ch",
+  "verifiedEmployerDomain": "parkhotelschwert.ch",
+  "platform": "jobalino.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://my.jobalino.ch/job/ec07dcb6bf40f57d357ba0ea9fcccf78/parkhotel-schwert/spontanbewerbung_8387"
+  ],
+  "detailTemplate": "/job/ec07dcb6bf40f57d357ba0ea9fcccf78/parkhotel-schwert/spontanbewerbung_8387",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Spontanbewerbung / 100%"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:19:42.573Z",
+  "candidateKey": "hotel-parkhotel-schwert@weesen"
+}
