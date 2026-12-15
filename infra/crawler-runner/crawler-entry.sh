@@ -140,7 +140,18 @@ mkdir -p "$FS_TRACE_DIR"
 # serve a git, a Chromium e agli altri membri.
 NODE_HEAP_MB="${CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB:-4096}"
 case "$NODE_HEAP_MB" in ''|*[!0-9]*) die "CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB non numerico: $NODE_HEAP_MB" 2 ;; esac
-[ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144
+# Tetto: 75% del limite di memoria del container (8 Gi -> 6144 come prima; 16 Gi del job `crawler-wave-large` -> 12288),
+# 6144 se il limite non e' leggibile o non e' plausibile: lascia sempre un quarto a buffer, stack e processi figli.
+HEAP_CEIL_MB=6144
+CG_LIMIT=""
+for cg_file in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory/memory.limit_in_bytes; do
+  if [ -r "$cg_file" ]; then CG_LIMIT="$(cat "$cg_file" 2>/dev/null || true)"; break; fi
+done
+case "$CG_LIMIT" in
+  ''|*[!0-9]*) ;;
+  *) CG_CEIL_MB=$(( CG_LIMIT / 1048576 * 3 / 4 )); if [ "$CG_CEIL_MB" -ge 2048 ] && [ "$CG_CEIL_MB" -le 24576 ]; then HEAP_CEIL_MB=$CG_CEIL_MB; fi ;;
+esac
+[ "$NODE_HEAP_MB" -le "$HEAP_CEIL_MB" ] || NODE_HEAP_MB=$HEAP_CEIL_MB
 export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${NODE_HEAP_MB} --import=/opt/crawler-runner/fs-trace.mjs"
 # Diagnosi dei tempi (opt-in): ogni riga dei crawler porta i secondi dall'avvio del suo processo.
 if [ "${CRAWLER_RUNNER_LOG_TS:-0}" = 1 ]; then export NODE_OPTIONS="$NODE_OPTIONS --import=/opt/crawler-runner/console-ts.mjs"; fi

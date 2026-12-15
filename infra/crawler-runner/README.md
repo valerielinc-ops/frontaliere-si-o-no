@@ -65,7 +65,7 @@ il ledger per token).
   picco di memoria misurato resta sotto l'85% del limite.
 - Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
 
-- Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, massimo 6144) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
+- Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, tetto = 75% del limite di memoria del container: 6144 su 8 Gi, 12288 su 16 Gi; 6144 se il limite non e' leggibile) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
 
 ## Segnalazione dei guasti (issue GitHub)
 Decisione del proprietario (15-12-2026): i sistemi di issue reporting dei vecchi workflow restano e le issue vanno su
