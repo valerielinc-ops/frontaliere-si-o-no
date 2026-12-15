@@ -14,7 +14,7 @@ import {
   loopClockSlot,
 } from '../functions/src/loopClockDispatch.js';
 import { dueGenerationSlotEntries } from '../functions/src/generationSlotSchedule.js';
-import { LOOP_CLOCK_CORPUS_PAUSED } from '../functions/src/loopClockCorpusPause.js';
+import { LOOP_CLOCK_CORPUS_PAUSED, LOOP_CLOCK_GENERATION_PAUSED } from '../functions/src/loopClockCorpusPause.js';
 import {
   LOOP_CLOCK_CORPUS_REPOSITORY,
   LOOP_CLOCK_INPUT,
@@ -515,8 +515,9 @@ describe('loop clock dispatch', () => {
     const corpusEntry = { ...customEntry('corpus-paused-entry', 'corpus'), everyMinutes: 5 };
     const siteEntry = customEntry('site-running-entry');
 
-    it('enables recurring corpus workflows by default', () => {
-      expect(LOOP_CLOCK_CORPUS_PAUSED).toBe(false);
+    it('keeps legacy corpus entries paused until the Forgejo path is qualified', () => {
+      expect(LOOP_CLOCK_CORPUS_PAUSED).toBe(true);
+      expect(LOOP_CLOCK_GENERATION_PAUSED).toBe(true);
     });
 
     it('sends no request to the corpus, reads no corpus token and still dispatches site entries', async () => {

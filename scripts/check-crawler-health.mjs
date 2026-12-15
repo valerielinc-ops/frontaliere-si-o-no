@@ -112,6 +112,8 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
+import { isGitHubRemote } from './lib/corpus-identity.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { isSliceFile } from './lib/crawler-slice-files.mjs';
 import { buildScheda } from './lib/monitor-scheda.mjs';
@@ -159,9 +161,11 @@ const CRAWLER_QUARANTINE_PATH = path.join(ROOT, 'data', 'crawler-quarantine.json
 // monitor only uses one when its self-reported timestamp is strictly newer
 // than the local site observation. A newer site zero therefore still wins over
 // an older corpus non-zero and remains visible to the broken-run gate.
-const CORPUS_RECOVERY_DATA_BASE_URL =
-  process.env.CRAWLER_HEALTH_CORPUS_RECOVERY_DATA_BASE_URL ??
-  'https://raw.githubusercontent.com/consolatoliechtenstein-art/frontaliere-articles/main/data';
+function corpusRecoveryDataBaseUrl() {
+  if (CORPUS_ACCOUNT_PAUSED) return '';
+  const configured = String(process.env.CRAWLER_HEALTH_CORPUS_RECOVERY_DATA_BASE_URL ?? '').trim();
+  return isGitHubRemote(configured) ? '' : configured;
+}
 const CORPUS_RECOVERY_TIMEOUT_MS = 10_000;
 const CORPUS_RECOVERY_DEADLINE_MS = 8_000;
 const CORPUS_RECOVERY_CONCURRENCY = 6;
@@ -589,13 +593,14 @@ function corpusObservationFromPayloads(slug, data, summary) {
 async function inspectCorpusRecoveryCrawler(
   slug,
   {
-    baseUrl = CORPUS_RECOVERY_DATA_BASE_URL,
+    baseUrl = corpusRecoveryDataBaseUrl(),
     fetchImpl = globalThis.fetch,
     signal,
   } = {},
 ) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || !baseUrl) return null;
-  const base = baseUrl.replace(/\/+$/, '');
+  const selectedBase = String(baseUrl ?? '').trim();
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || !selectedBase || isGitHubRemote(selectedBase)) return null;
+  const base = selectedBase.replace(/\/+$/, '');
   const encodedSlug = encodeURIComponent(slug);
   const [data, summary] = await Promise.all([
     fetchJsonSafe(
@@ -620,7 +625,7 @@ async function inspectCorpusRecoveryCrawler(
 async function inspectCorpusRecoveryBatch(
   slugs,
   {
-    baseUrl = CORPUS_RECOVERY_DATA_BASE_URL,
+    baseUrl = corpusRecoveryDataBaseUrl(),
     fetchImpl = globalThis.fetch,
     concurrency = CORPUS_RECOVERY_CONCURRENCY,
     deadlineMs = CORPUS_RECOVERY_DEADLINE_MS,
@@ -628,7 +633,8 @@ async function inspectCorpusRecoveryBatch(
 ) {
   const candidates = [...new Set(slugs)];
   const results = new Map();
-  if (candidates.length === 0 || deadlineMs <= 0) return results;
+  if (candidates.length === 0 || deadlineMs <= 0 || !String(baseUrl ?? '').trim()
+      || isGitHubRemote(String(baseUrl))) return results;
 
   const controller = new AbortController();
   let cursor = 0;

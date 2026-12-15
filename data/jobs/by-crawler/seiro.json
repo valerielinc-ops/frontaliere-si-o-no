@@ -1,6 +1,6 @@
 {
   "crawlerKey": "seiro",
-  "assembledAt": "2026-12-08T21:30:46.601Z",
+  "assembledAt": "2026-12-13T20:25:39.614Z",
   "runId": "48163126070",
   "jobs": [
     {
@@ -409,10 +409,10 @@
     },
     {
       "id": "seiro-979a7626d86d",
-      "slug": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+      "slug": "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
-        "it": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+        "it": "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri",
         "en": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
         "fr": "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
       },
@@ -476,7 +476,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:29:44.645Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.484Z"
+      "firstSeenAt": "2026-10-22T21:24:10.484Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
+        ],
+        "it": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri",
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+      ]
     },
     {
       "id": "seiro-4633a43a5fef",
@@ -484,7 +496,7 @@
       "slugByLocale": {
         "it": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
         "en": "senior-physician-senior-physician-child-psychiatry-winterthur-seiro-seiro-gmbh-winterthur-zurich",
-        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
         "fr": "medecin-superieur-medecin-superieur-pedopsychiatrie-winterthur-seiro-seiro-gmbh-winterthur-zurich"
       },
       "company": "SEIRO GmbH",
@@ -541,7 +553,7 @@
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
         ],
         "de": [
-          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"

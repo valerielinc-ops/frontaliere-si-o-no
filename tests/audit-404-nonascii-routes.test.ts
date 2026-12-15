@@ -31,6 +31,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { SECTION_TREE_FANOUT_SECTIONS, sectionUsesHashFanout } from '../infra/cloudflare-worker/ticino-tree-bucket.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT = readFileSync(resolve(ROOT, 'scripts/audit-404-risk.mjs'), 'utf-8');
@@ -50,6 +51,8 @@ function loadHelpers() {
   };
   const src = `
     const HOST = 'https://frontaliereticino.ch';
+    const SECTION_TREE_FANOUT_SECTIONS = ${JSON.stringify(SECTION_TREE_FANOUT_SECTIONS)};
+    ${sectionUsesHashFanout.toString()}
     ${pick('normPath')}
     ${pick('treeEntryToRoute')}
     return { normPath, treeEntryToRoute };

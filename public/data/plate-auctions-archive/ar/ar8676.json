@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ar-1811",
+      "sourceKey": "AR",
+      "sourceRecordId": "1811",
+      "canton": "Appenzello Esterno",
+      "platePrefix": "AR",
+      "plateNumber": "8676",
+      "normalizedPlate": "AR8676",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 800,
+      "startingPriceChf": 750,
+      "bidCount": 1,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-13T17:00:00.000Z",
+      "closedAt": "2026-12-13T17:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/details/app?id=1811",
+      "sourceFetchedAt": "2026-12-13T13:25:40.969Z",
+      "lastVerifiedAt": "2026-12-13T13:25:40.969Z",
+      "firstSeenAt": "2026-11-29T20:36:33.889Z",
+      "lastSeenAt": "2026-12-13T13:25:40.969Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "86f4f7925e5b"
+    }
+  ]
+}

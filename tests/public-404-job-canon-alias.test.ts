@@ -96,6 +96,21 @@ describe('public/404.html job-canon alias locale validation', () => {
     return replacements;
   }
 
+  it('leaves exact scoped paths to the Worker even if a legacy alias also exists', async () => {
+    const slug = 'previous-scoped-vacancy';
+    const sourcePath = '/cerca-lavoro-argovia/' + slug + '/';
+    const destination = '/cerca-lavoro-argovia/current-vacancy/';
+    const fetcher = (async (reference: string) => reference.endsWith('/cdn-build-id.txt')
+      ? new Response('1001')
+      : Response.json({[slug]: {
+        alias:{ it:destination },
+        exactVacancyRedirects:{ [sourcePath]:{destination,ownerId:'fixture-owner'} },
+      }})) as typeof fetch;
+    expect(await runBrowser404(sourcePath, fetcher)).toEqual([]);
+    expect(await runBrowser404(sourcePath.slice(0, -1), fetcher)).toEqual([]);
+    expect(await runBrowser404('/cerca-lavoro-zurigo/' + slug + '/', fetcher)).toEqual([destination]);
+  });
+
   it('accepts aliases only inside the requested locale for all four languages', () => {
     expect(resolveAlias('/cerca-lavoro-zurigo/offerta-corrente', 'it'))
       .toBe('/cerca-lavoro-zurigo/offerta-corrente/');

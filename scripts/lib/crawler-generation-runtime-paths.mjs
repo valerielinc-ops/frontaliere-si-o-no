@@ -17,6 +17,7 @@ export const CRAWLER_GENERATION_RUNTIME_PATHS = Object.freeze([
   'scripts/lib/accumulator-byte-floor-guard.mjs',
   'scripts/lib/atomic-write-json.mjs',
   'scripts/lib/canonical-json-digest.mjs',
+  'scripts/lib/cloud-run-credentials.mjs',
   'scripts/lib/bounded-response-body.mjs',
   'scripts/lib/crawler-generation-contract.mjs',
   'scripts/lib/crawler-generation-group-ids.mjs',

@@ -618,6 +618,7 @@ jobs:
             public/sitemap-news.xml
             public/sitemap.xml
             public/canton-articles.json
+            public/data/border-wait-ranking.json
             public/images/blog
             public/images/generated
             data/blog-cover-ledger.json
@@ -682,6 +683,7 @@ jobs:
             --path public/sitemap-news.xml \
             --path public/sitemap.xml \
             --path public/canton-articles.json \
+            --path public/data/border-wait-ranking.json \
             --path public/images/blog \
             --optional-path public/images/generated \
             --path data/blog-cover-ledger.json \

@@ -15,12 +15,12 @@ import {
   CORPUS_PAGES_BASE,
   CORPUS_PAT_REMOTE_CONFIG,
   CORPUS_REPO,
-  corpusCloneUrl,
   corpusIdentityField,
+  isGitHubRemote,
 } from '../scripts/lib/corpus-identity.mjs';
 import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
-import { CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
-import { CORPUS_PAT_ENV, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
+import { CONSOLATO_SYNC_PAUSED, CORPUS_REPOSITORY } from '../scripts/ci/lib/corpus-account-pause.mjs';
+import { CORPUS_PAT_ENV, corpusGitHubPatFailure, readCorpusGitHubPat, resolveCorpusGitHubPat } from '../scripts/lib/corpus-github-pat.mjs';
 import { LOOP_CLOCK_CORPUS_REPOSITORY } from '../functions/src/loopClockTable.js';
 import { CORPUS_GITHUB_PAT_KEY } from '../functions/src/remoteConfigSecrets.js';
 import { CORPUS_REMOTE } from '../scripts/lib/article-corpus-overlay.mjs';
@@ -70,15 +70,33 @@ describe('corpus identity: the one place that names the corpus account', () => {
     expect(() => assertCorpusIdentityCoherent(null)).toThrow(/owner and repo/u);
   });
 
-  it('exports every field and a clone URL', () => {
+  it('exports the read identity and rejects GitHub-owned source transports', () => {
     expect(CORPUS_IDENTITY.fullName).toBe(identity.fullName);
     expect([CORPUS_OWNER, CORPUS_REPO, CORPUS_FULL_NAME, CORPUS_PAGES_BASE, CORPUS_ARTICLE_SHARD_OWNER])
       .toEqual([identity.owner, identity.repo, identity.fullName, identity.pagesBase, identity.articleShardOwner]);
     expect(CORPUS_PAT_REMOTE_CONFIG).toEqual(identity.patRemoteConfig);
-    expect(corpusCloneUrl()).toBe(`https://github.com/${identity.fullName}.git`);
-    expect(corpusCloneUrl('frontaliere-articolisvizzera-it', CORPUS_ARTICLE_SHARD_OWNER))
-      .toBe(`https://github.com/${identity.articleShardOwner}/frontaliere-articolisvizzera-it.git`);
     expect(Object.isFrozen(CORPUS_IDENTITY)).toBe(true);
+  });
+
+  it.each([
+    'https://github.com/owner/repo.git',
+    'https://api.github.com/repos/owner/repo',
+    'ssh://git@github.com/owner/repo.git',
+    'git@github.com:owner/repo.git',
+    'https://github.com.:443/owner/repo.git',
+    'https://raw.githubusercontent.com/owner/repo/main/file',
+    'https://owner.github.io/repo/',
+  ])('recognizes GitHub-owned transport host %s', (remote) => {
+    expect(isGitHubRemote(remote)).toBe(true);
+  });
+
+  it.each([
+    'https://forgejo.example.invalid/owner/repo.git',
+    'ssh://git@forgejo.example.invalid/owner/repo.git',
+    'https://github.com.attacker.invalid/owner/repo.git',
+    'file:///var/tmp/corpus.git',
+  ])('does not classify a non-GitHub transport as GitHub: %s', (remote) => {
+    expect(isGitHubRemote(remote)).toBe(false);
   });
 
   it.each(CORPUS_IDENTITY_FIELDS)('reads the dotted field %s', (field) => {
@@ -127,33 +145,35 @@ describe('corpus identity: the one place that names the corpus account', () => {
 });
 
 describe('everything on the site derives from the identity', () => {
-  it('pause repository and PAT key follow the JSON', async () => {
+  it('blocks the retired corpus PAT before environment or Remote Config reads', async () => {
     expect(CORPUS_REPOSITORY).toBe(identity.fullName);
-
-    const calls: string[] = [];
-    const token = await readCorpusGitHubPat(
+    expect(CONSOLATO_SYNC_PAUSED).toBe(true);
+    let accessTokenCalls = 0;
+    let remoteConfigCalls = 0;
+    const failure: unknown = await readCorpusGitHubPat(
       { FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ project_id: 'demo-project' }) },
       {
-        getAccessToken: async () => 'access-token-fixture',
-        fetchImpl: (async (url: URL) => {
-          calls.push(String(url));
-          return {
-            ok: true,
-            json: async () => ({
-              parameters: { [identity.patRemoteConfig.key]: { defaultValue: { value: ' pat-fixture ' } } },
-            }),
-          };
-        }) as unknown as typeof fetch,
+        getAccessToken: async () => { accessTokenCalls += 1; return 'access-token-fixture'; },
+        fetchImpl: async () => {
+          remoteConfigCalls += 1;
+          return new Response(JSON.stringify({
+            parameters: { [identity.patRemoteConfig.key]: { defaultValue: { value: 'pat-fixture' } } },
+          }));
+        },
       },
-    );
-    expect(token).toBe('pat-fixture');
-    expect(calls[0]).toContain(`/namespaces/${identity.patRemoteConfig.namespace}/remoteConfig`);
+    ).catch((error: unknown) => error);
+
+    expect(failure).toBeInstanceOf(Error);
+    expect((failure as Error).message).toBe('corpus_server_remote_config_auth_unavailable');
+    expect(corpusGitHubPatFailure(failure)).toEqual({ stage: 'corpus_paused', status: null });
+    expect(accessTokenCalls).toBe(0);
+    expect(remoteConfigCalls).toBe(0);
   });
 
-  it('prefers the PAT already in the environment over a Remote Config read', async () => {
+  it('does not accept the retired PAT from the environment', async () => {
     expect(CORPUS_PAT_ENV).toBe('CORPUS_GITHUB_PAT');
-    await expect(resolveCorpusGitHubPat({ CORPUS_GITHUB_PAT: ' from-env ' })).resolves.toBe('from-env');
-    await expect(resolveCorpusGitHubPat({})).rejects.toThrow('corpus_server_remote_config_auth_unavailable');
+    await expect(resolveCorpusGitHubPat({ CORPUS_GITHUB_PAT: ' retired-token ' })).rejects
+      .toThrow('corpus_server_remote_config_auth_unavailable');
   });
 
   it('keeps the browser-safe API default free of runtime dependencies', () => {
@@ -171,10 +191,12 @@ describe('parity for constants that cannot import the identity', () => {
     expect(BRIDGE_CORPUS_REPOSITORY).toBe(identity.fullName);
   });
 
-  it('the article overlay clones the identity, and ARTICLES_CORPUS_REMOTE stays the first choice', () => {
-    expect(CORPUS_REMOTE).toBe(`https://github.com/${identity.fullName}.git`);
+  it('the article overlay has no retired GitHub fallback and requires an explicit source', () => {
+    expect(CORPUS_REMOTE).toBe('');
     expect(read('scripts/lib/article-corpus-overlay.mjs'))
       .toContain('remote = process.env.ARTICLES_CORPUS_REMOTE || CORPUS_REMOTE');
+    expect(read('scripts/lib/article-corpus-overlay.mjs'))
+      .toContain('GitHub corpus transports are prohibited; use the qualified Forgejo source');
     for (const consumer of ['scripts/rerender-article-hubs.mjs', 'scripts/publish-article-fast.mjs']) {
       expect(read(consumer), consumer).not.toMatch(/nanakokyobashi-rgb\/frontaliere-articles'/u);
       expect(read(consumer), consumer).not.toContain('remote:');
@@ -291,6 +313,7 @@ describe('sparse checkouts that run a module depending on the identity also fetc
 describe('jobs that export the corpus PAT fetch everything the exporter needs', () => {
   const EXPORTER_FILES = [
     'scripts/ci/export-corpus-github-pat.mjs',
+    'scripts/ci/lib/corpus-account-pause.mjs',
     'scripts/lib/corpus-github-pat.mjs',
     'scripts/lib/google-service-account-token.mjs',
     'scripts/lib/remote-config-template-url.mjs',

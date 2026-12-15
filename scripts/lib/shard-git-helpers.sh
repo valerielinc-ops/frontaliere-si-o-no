@@ -1445,6 +1445,40 @@ shard_article_shard_owner() {
   printf '%s' "$CORPUS_ARTICLE_SHARD_OWNER"
 }
 
+# Fail closed before any Git transport to the former corpus-owned article
+# shards. A local bare repository override remains available to isolated
+# regression fixtures; no network remote can pass this exception.
+shard_guard_legacy_article_shard_write() {
+  local section="$1" remote="${2:-${SHARD_REPO_OVERRIDE:-}}" paused local_remote
+  case "$section" in
+    articolifrontaliere|articolisvizzera) ;;
+    *) return 0 ;;
+  esac
+
+  if ! paused="$(node "$SHARD_GIT_HELPERS_DIR/../ci/lib/corpus-account-pause.mjs" --legacy-article-shard-writes)"; then
+    echo "::error::cannot read the legacy article shard write pause; refusing remote access" >&2
+    return 1
+  fi
+  case "$paused" in
+    false) return 0 ;;
+    true) ;;
+    *) echo "::error::invalid legacy article shard write pause state; refusing remote access" >&2; return 1 ;;
+  esac
+
+  case "$remote" in
+    file://*) local_remote="${remote#file://}" ;;
+    /*) local_remote="$remote" ;;
+    *) local_remote='' ;;
+  esac
+  if [ -n "$local_remote" ] && [ "$(git -C "$local_remote" rev-parse --is-bare-repository 2>/dev/null || true)" = true ]; then
+    echo "::notice::legacy article shard write pause permits this local bare-repository fixture only" >&2
+    return 0
+  fi
+
+  echo "::error::legacy GitHub article shard writes are paused until the Forgejo release publisher passes qualification" >&2
+  return 1
+}
+
 shard_uses_editorial_server_auth() {
   local url owner path
   url="$(shard_https_push_url "$1")" || return 1
@@ -1651,7 +1685,7 @@ shard_report_largest_tree() {
   return 0
 }
 
-# shard_pat_push <push_dir> <shard_repo> <refspec> [label] [force] [reason]
+# shard_pat_push <push_dir> <shard_repo> <refspec> [label] [force] [reason] [expected_main_tip]
 # Last-resort force-push over HTTPS authenticated with a PAT selected by
 # shard_push_token_for_repo ($SHARD_PUSH_PAT override, then the owner-specific
 # PAT hydrated from Firebase Remote Config by scripts/load-rc-env.mjs). Exists
@@ -1678,6 +1712,9 @@ shard_pat_push() {
   local url out rc force_flag='' pat_delay pat_try
   pat_delay="$(shard_pat_retry_delay)"
   if [ "$force" = 1 ]; then force_flag='-f'; fi
+  if [ -n "${7:-}" ]; then
+    force_flag="$(shard_exact_main_lease_flag "$refspec" "$7")" || return 1
+  fi
   local editorial_server_auth=0
   if shard_uses_editorial_server_auth "$repo"; then
     editorial_server_auth=1
@@ -1772,7 +1809,17 @@ shard_refspec_has_source() {
   return 0
 }
 
-# shard_push_with_retry <push_dir> <shard_repo> <refspec> [label]
+# Exact CDN sends pin both sides of the main update, including the PAT lane.
+shard_exact_main_lease_flag() {
+  local refspec="$1" expected="$2"
+  [[ "$refspec" =~ ^[0-9a-f]{40}:refs/heads/main$ && "$expected" =~ ^[0-9a-f]{40}$ ]] || {
+    echo "::error::refusing an invalid exact main push lease" >&2
+    return 1
+  }
+  printf '%s\n' "--force-with-lease=refs/heads/main:$expected"
+}
+
+# shard_push_with_retry <push_dir> <shard_repo> <refspec> [label] [expected_main_tip]
 # Force-pushes <refspec> from <push_dir> to <shard_repo>, retrying up to 3
 # attempts with exponential backoff (5s, 10s — $SHARD_PUSH_RETRY_DELAY seeds
 # the first delay). An auth-class failure short-circuits the remaining SSH
@@ -1784,6 +1831,10 @@ shard_refspec_has_source() {
 shard_push_with_retry() {
   shard_refspec_has_source "${3:-}" "${4:-shard}" || return 1
   local dir="$1" repo="$2" refspec="$3" label="${4:-shard}"
+  local expected_tip="${5:-}" force_flag='-f'
+  if [ -n "$expected_tip" ]; then
+    force_flag="$(shard_exact_main_lease_flag "$refspec" "$expected_tip")" || return 1
+  fi
   local delay="${SHARD_PUSH_RETRY_DELAY:-5}" try out rc fallback_reason='unclassified SSH push failure' remote_line
   out="$(mktemp)"
   for try in 1 2 3; do
@@ -1802,11 +1853,15 @@ shard_push_with_retry() {
     # bare-subshell shape, where errexit IS live. The OR list makes this
     # call-context independent instead of accidentally fine.
     rc=0
-    git -C "$dir" push -f "$repo" "$refspec" 2>"$out" || rc=$?
+    git -C "$dir" push "$force_flag" "$repo" "$refspec" 2>"$out" || rc=$?
     cat "$out" >&2
     if [ "$rc" -eq 0 ]; then
       rm -f "$out"
       return 0
+    fi
+    if [ -n "$expected_tip" ] && grep -Fq 'stale info' "$out"; then
+      rm -f "$out"
+      return 1
     fi
     if shard_push_error_is_remote_object_limit "$out"; then
       fallback_reason="$(shard_push_failure_reason "$out")"
@@ -1827,7 +1882,7 @@ shard_push_with_retry() {
     fi
   done
   rm -f "$out"
-  shard_pat_push "$dir" "$repo" "$refspec" "$label" 1 "$fallback_reason"
+  shard_pat_push "$dir" "$repo" "$refspec" "$label" 1 "$fallback_reason" "$expected_tip"
 }
 
 # shard_orphan_flatten_and_push <stage_dir> <shard_repo> <commit_message> [label]

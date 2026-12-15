@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-08T21:19:58.626Z",
+  "assembledAt": "2026-12-13T20:07:41.712Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -3433,12 +3433,12 @@
     },
     {
       "id": "hopital-du-valais-4c4774119e55",
-      "slug": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
+      "slug": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "it": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "en": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "de": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        "it": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
+        "en": "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
+        "de": "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3484,19 +3484,17 @@
         "site": "SION"
       },
       "previousSlugs": [
-        "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
-        "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
-        "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
+        "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ],
         "en": [
-          "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ],
         "de": [
-          "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ]
       },
       "salaryMin": 69200,

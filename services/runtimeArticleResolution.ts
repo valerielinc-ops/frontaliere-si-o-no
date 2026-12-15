@@ -29,13 +29,17 @@
 import { cdnDataUrl } from '@/services/cdnDataBase';
 import { fetchArticleOverlay, type OverlayArticle, type OverlaySection } from '@/services/articlesOverlay';
 import { mergeArticleMetaOverlay, mergeRecoveredArticleBody } from '@/services/i18n';
-import { isArticleBodyPlaceholder } from '@/services/articleBodyRecovery';
+import { isArticleBodyPlaceholder, needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
+import { countArticleBodyWords } from '@/services/articleBodySegments';
 import type { Locale } from '@/services/i18n';
 import { articlesApiBase as corpusArticlesApiBase } from '@/services/articlesApiBase';
 import {
+  isStaticArticleFallbackInDocument,
   staticArticleFallback,
   staticArticleFallbackPath,
   normalizeArticlePath,
+  publishedArticleDocumentLocale,
+  publishedStaticArticleFallback,
 } from '@/services/staticArticleFallback';
 
 export type { OverlaySection };
@@ -529,6 +533,31 @@ export function staticArticleElement(expectedPath?: string): Element | null {
   return staticArticleFallback(expectedPath)?.querySelector('article.ft-blog-article') ?? null;
 }
 
+function isSubstantialStaticArticle(root: ParentNode): boolean {
+  const parts = articleBodyPartsFromStaticArticle(root.querySelector('article.ft-blog-article'));
+  return !needsArticleBodyRecovery(parts) && countArticleBodyWords(parts) >= 50;
+}
+
+/** A complete static article can keep owning its direct landing through a body API outage. */
+export function hasVerifiedLiveStaticArticle(path: string, locale: Locale): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !path.startsWith('/')) return false;
+  try {
+    const expected = new URL(path, window.location.origin);
+    const expectedPath = normalizeArticlePath(expected.pathname);
+    if (expected.origin !== window.location.origin
+      || expectedPath !== normalizeArticlePath(window.location.pathname)
+      || !isStaticArticleFallbackInDocument(expectedPath)) return false;
+
+    const owner = staticArticleFallback(expectedPath);
+    if (!owner || owner.hidden || window.getComputedStyle(owner).display === 'none') return false;
+    const snapshot = publishedStaticArticleFallback(expectedPath, locale, owner);
+    return snapshot !== null && isSubstantialStaticArticle(snapshot)
+      && (owner === snapshot || isSubstantialStaticArticle(owner));
+  } catch {
+    return false;
+  }
+}
+
 /** The article slug a shard URL ends in — the identity carried by the URL itself. */
 function slugFromPath(path: string): string {
   return normalizeArticlePath(path).split('/').filter(Boolean).pop() ?? '';
@@ -571,21 +600,80 @@ function articlePathForSlug(slug: string, explicit?: string): string {
  * full navigation would have loaded, so this adds no endpoint and no contract.
  */
 export async function fetchArticleBodyParts(path: string): Promise<string[]> {
-  if (typeof DOMParser === 'undefined') return [];
+  const doc = await fetchStaticArticleDocument(path);
+  return articleBodyPartsFromStaticArticle(doc?.querySelector('main.seo-static-content article.ft-blog-article') ?? null);
+}
+
+function excludesArticleFromIndex(directives: string | null): boolean {
+  return directives?.toLowerCase().split(/[\s,:]+/).some((directive) => directive === 'noindex' || directive === 'none') ?? false;
+}
+
+async function fetchStaticArticleDocument(path: string, exactUrl?: URL, signal?: AbortSignal): Promise<Document | null> {
+  if (typeof DOMParser === 'undefined' || signal?.aborted) return null;
   const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(path, { signal: controller.signal });
-    if (!res.ok) return [];
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    return articleBodyPartsFromStaticArticle(
-      doc.querySelector('main.seo-static-content article.ft-blog-article'),
-    );
+    const res = await fetch(path, {
+      signal: controller.signal,
+      ...(exactUrl ? { method: 'GET', redirect: 'error', mode: 'same-origin', cache: 'no-store' } : {}),
+    });
+    if (!res.ok || (exactUrl && (res.status !== 200 || res.redirected || res.url !== exactUrl.href
+      || res.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'text/html'
+      || excludesArticleFromIndex(res.headers.get('x-robots-tag'))))) return null;
+    return new DOMParser().parseFromString(await res.text(), 'text/html');
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+async function verifyPublishedArticleDocument(expected: URL, locale: Locale, signal?: AbortSignal): Promise<boolean> {
+  if (expected.origin !== window.location.origin || expected.search || expected.hash) return false;
+  const doc = await fetchStaticArticleDocument(expected.pathname, expected, signal);
+  if (!doc || signal?.aborted || publishedArticleDocumentLocale(doc, expected) !== locale) return false;
+  const excluded = Array.from(doc.head.querySelectorAll<HTMLMetaElement>('meta[name]')).some((meta) => (
+    ['robots', 'googlebot'].includes(meta.name.toLowerCase())
+    && excludesArticleFromIndex(meta.content)
+  ));
+  const owners = doc.querySelectorAll('main.seo-static-content');
+  return !excluded && owners.length === 1 && isSubstantialStaticArticle(owners[0]);
+}
+
+/** Verify an exact article document without navigating away from the list. */
+export async function hasVerifiedPublishedArticleDocument(
+  path: string,
+  locale: Locale,
+  signal: AbortSignal,
+): Promise<boolean> {
+  if (typeof window === 'undefined' || !path.startsWith('/') || signal.aborted) return false;
+  try {
+    return await verifyPublishedArticleDocument(new URL(path, window.location.origin), locale, signal);
+  } catch {
+    return false;
+  }
+}
+
+/** A verified list arrival can reload the exact static document, including its own head and ads. */
+export async function reloadVerifiedPublishedArticle(
+  path: string,
+  locale: Locale,
+  stillSelected: () => boolean,
+  reload = () => window.location.reload(),
+): Promise<boolean> {
+  if (typeof window === 'undefined' || !path.startsWith('/')) return false;
+  try {
+    const expected = new URL(path, window.location.origin);
+    const sameArticle = () => expected.href === window.location.href && stillSelected();
+    if (!sameArticle() || !await verifyPublishedArticleDocument(expected, locale) || !sameArticle()) return false;
+
+    reload();
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -620,9 +708,11 @@ export interface AdoptedArticle {
   slugs: Partial<Record<Locale, string>>;
   /**
    * True only when the SPA has everything it needs to render this article:
-   * the index record AND a body. False means "keep the static HTML".
+   * the index record and a body.
    */
   renderable: boolean;
+  /** The exact archive click can load the body after the record is adopted. */
+  bodyDeferred?: boolean;
 }
 
 /**
@@ -631,19 +721,20 @@ export interface AdoptedArticle {
  * Returns `null` when the id itself could not be resolved — the caller then has
  * nothing to do but leave the page as the shard served it.
  *
- * `renderable: false` is the other fail-open exit: we know WHICH article this
- * is (enough for canonical URLs, hreflang and analytics) but not enough to draw
- * it, so the static HTML must stay. Taking over with a title and an empty body
- * would be strictly worse than the page we found.
+ * A resolved ID without a body keeps the static HTML in place. A trusted
+ * archive click may instead defer body loading to the article view when
+ * the published index supplies its record.
  */
 export async function adoptRuntimeArticle(
   section: OverlaySection,
   locale: Locale,
   slug: string,
-  opts: { bodyParts?: string[]; path?: string } = {},
+  opts: { bodyParts?: string[]; path?: string; deferBodyToArticleView?: boolean } = {},
 ): Promise<AdoptedArticle | null> {
   const resolved = await resolveArticleBySlug(section, locale, slug).catch(() => null);
   if (!resolved) return null;
+  if (opts.deferBodyToArticleView && (!resolved.record || resolved.slugs[locale] !== slug
+    || (resolved.record.slug && resolved.record.slug !== slug))) return null;
 
   rememberRecord(section, resolved.record);
   if (resolved.record) {
@@ -651,6 +742,12 @@ export async function adoptRuntimeArticle(
     if (resolved.record.excerpt) meta[`blog.article.${resolved.id}.excerpt`] = resolved.record.excerpt;
     mergeArticleMetaOverlay(locale, meta);
     if (locale !== 'it') mergeArticleMetaOverlay('it', meta);
+  }
+
+  // A trusted archive click lets the article view load the body first and
+  // verify the exact published document once if the body API fails.
+  if (opts.deferBodyToArticleView) {
+    return { id: resolved.id, slugs: resolved.slugs, renderable: false, bodyDeferred: true };
   }
 
   // A body may only be published under an id we can PROVE it belongs to.

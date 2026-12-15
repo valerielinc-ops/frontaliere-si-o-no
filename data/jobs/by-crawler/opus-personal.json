@@ -1,6 +1,6 @@
 {
   "crawlerKey": "opus-personal",
-  "assembledAt": "2026-12-08T21:46:00.179Z",
+  "assembledAt": "2026-12-13T20:18:39.874Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -2429,12 +2429,12 @@
     },
     {
       "id": "opus-personal-e41ec25fe840",
-      "slug": "polybauer-in-lu-luzern-opus-personal-ch",
+      "slug": "ponteggiatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
       "slugByLocale": {
         "de": "polybauer-in-lu-luzern-opus-personal-ch",
-        "it": "polybauer-in-lu-luzern-opus-personal-ch",
-        "en": "polybauer-in-lu-luzern-opus-personal-ch",
-        "fr": "polybauer-in-lu-luzern-opus-personal-ch"
+        "it": "ponteggiatore-trice-opus-personal-ag-zweigniederlassung-altdorf-luzern",
+        "en": "scaffolder-opus-personal-ag-zweigniederlassung-altdorf-luzern",
+        "fr": "monteur-monteuse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-luzern"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -2498,7 +2498,8 @@
         "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern",
         "polybatisseur-euse-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
         "montatore-trice-di-ponteggi-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
-        "monteur-euse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern"
+        "monteur-euse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
+        "polybauer-in-lu-luzern-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2508,14 +2509,16 @@
           "polyfarmer-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
           "polybauer-in-region-lu-luzern-opus-personal-ch",
           "policostruttore-trice-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
-          "montatore-trice-di-ponteggi-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern"
+          "montatore-trice-di-ponteggi-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
+          "polybauer-in-lu-luzern-opus-personal-ch"
         ],
         "en": [
           "polybuilder-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
           "polyfarmer-opus-personal-ag-zweigniederlassung-altdorf-luzern",
           "polybauer-in-region-lu-luzern-opus-personal-ch",
           "polybuilder-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
-          "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern"
+          "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern",
+          "polybauer-in-lu-luzern-opus-personal-ch"
         ],
         "de": [
           "polybauer-in-opus-personal-ag-zweigniederlassung-altdorf-luzern",
@@ -2529,7 +2532,8 @@
           "polyagriculteur-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
           "polybauer-in-region-lu-luzern-opus-personal-ch",
           "polybatisseur-euse-opus-personal-ag-zweigniederlassung-altdorf-lu-luzern",
-          "monteur-euse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern"
+          "monteur-euse-d-echafaudages-opus-personal-ag-zweigniederlassung-altdorf-region-lu-luzern",
+          "polybauer-in-lu-luzern-opus-personal-ch"
         ]
       },
       "salaryMin": 69500,

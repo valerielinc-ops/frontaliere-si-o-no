@@ -33,12 +33,16 @@ const RUNTIME_DEPS_INSTALLER = 'scripts/lib/install-article-renderer-runtime-dep
 const PINNED_TSX_RUNNER = 'scripts/ci/run-pinned-tsx.sh';
 const CORPUS_OVERLAY_SOURCES = [
   'scripts/lib/article-corpus-overlay.mjs',
+  'scripts/lib/corpus-identity.mjs',
+  'scripts/lib/corpus-identity.json',
   'scripts/lib/article-image-postcondition.mjs',
   'scripts/lib/corpus-canton-exclusion.mjs',
   'scripts/lib/corpus-local-preserve.mjs',
 ];
 const HUB_OVERLAY_SOURCES = [
   'scripts/lib/article-corpus-overlay.mjs',
+  'scripts/lib/corpus-identity.mjs',
+  'scripts/lib/corpus-identity.json',
   'scripts/lib/corpus-canton-exclusion.mjs',
   'scripts/lib/corpus-local-preserve.mjs',
 ];

@@ -98,6 +98,8 @@ on:
       # changes to any
       # part of that shared overlay must rerender the hubs too.
       - 'scripts/lib/article-corpus-overlay.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - 'scripts/lib/articles-sync-pin.mjs'
       - 'scripts/lib/corpus-canton-exclusion.mjs'
       - 'scripts/lib/corpus-local-preserve.mjs'
@@ -313,7 +315,6 @@ jobs:
     concurrency:
       group: hub-rerender-${{ matrix.section }}
       cancel-in-progress: false
-    environment: shard-secrets-overflow
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -353,6 +354,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+
+      - name: Hold legacy article shard publisher before side effects
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes)"
+          if [ "$paused" != false ]; then
+            echo "::error::legacy GitHub article shard publishing is paused until the Forgejo release publisher passes qualification"
+            exit 1
+          fi
 
       - name: Install article renderer runtime dependencies
         run: bash scripts/lib/install-article-renderer-runtime-deps.sh
@@ -446,14 +456,6 @@ jobs:
       - name: Probe shard access (${{ matrix.section }})
         if: steps.mode.outputs.dry != 'true' && steps.ensure_shell_assets.outputs.deferred != 'true'
         env:
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           # Matrix values reach the shell as DATA, never as script text — the
           # matrix is derived from a dispatch input two jobs up.
           INPUT_SECTION: ${{ matrix.section }}
@@ -577,14 +579,6 @@ jobs:
           # 60-minute job ceiling above also covers the wrapper's retry/kill
           # budget before post-render lease checks, release and cleanup.
           PINNED_TSX_ENTRYPOINT_TIMEOUT_SECONDS: '2400'
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           GITHUB_SHA: ${{ github.sha }}
           INPUT_SECTION: ${{ matrix.section }}
           INPUT_DRY: ${{ steps.mode.outputs.dry }}

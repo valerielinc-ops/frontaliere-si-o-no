@@ -77,9 +77,26 @@ export function corpusIdentityField(field) {
   return value;
 }
 
-/** `https://github.com/<owner>/<repo>.git`, optionally for a sibling repo such as an article shard. */
-export function corpusCloneUrl(repo = CORPUS_REPO, owner = CORPUS_OWNER) {
-  return `https://github.com/${owner}/${repo}.git`;
+/** Whether a Git remote resolves to GitHub-owned hosts, including SCP-style SSH URLs. */
+export function isGitHubRemote(remote) {
+  if (typeof remote !== 'string' || !remote.trim()) return false;
+  const value = remote.trim();
+  const isGitHubHost = (hostname) => {
+    const host = String(hostname).toLowerCase().replace(/\.+$/u, '');
+    return host === 'github.com'
+      || host.endsWith('.github.com')
+      || host === 'githubusercontent.com'
+      || host.endsWith('.githubusercontent.com')
+      || host === 'github.io'
+      || host.endsWith('.github.io');
+  };
+
+  try {
+    return isGitHubHost(new URL(value).hostname);
+  } catch {
+    const scp = /^(?:[^/@:]+@)?([^/:]+):[^/].*$/u.exec(value);
+    return Boolean(scp && isGitHubHost(scp[1]));
+  }
 }
 
 /**

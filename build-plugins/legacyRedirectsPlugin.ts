@@ -25,6 +25,7 @@ import {
  type CantonLocale,
 } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
+import { articleRouteFromFlatPath, emitArticleFlatBridge } from './shared/articleFlatPath';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { loadArticleRedirects, loadArticleCanonicalOverrides, assertNoCanonicalOverrideRedirectTargets, assertNoCrossSourceChains, assertNoInternalChains, ARTICLE_REDIRECTS_FILE } from './shared/articleRedirects.mjs';
 import { loadJobsJson } from './shared/loadJobsJson';
@@ -674,6 +675,12 @@ function buildLegacyRedirectsPlugin(rootDir: string): Plugin {
  // `dist/foo/.env.bak.html` flat twin (and a hidden directory beside it).
  if (isDistPathOverFilesystemLimits(from)) { skippedFilesystemLimitPaths++; continue; }
  if (!isSafeDistPath(from)) { skippedUnsafeDistPaths++; continue; }
+ if (articleRouteFromFlatPath(from)) {
+   const result = emitArticleFlatBridge(distDir, from, to, unshippablePrefixes, 'legacy-redirects');
+   if (result === 'written') count++;
+   if (result === 'failed') skippedWriteErrors++;
+   continue;
+ }
  const safeTargets = getSafeDistPageTargets(distDir, from);
  if (!safeTargets) { skippedFilesystemLimitPaths++; continue; }
 
@@ -815,6 +822,13 @@ function buildLegacyRedirectsPlugin(rootDir: string): Plugin {
  }
  if (isDistPathOverFilesystemLimits(from)) { skippedFilesystemLimitPaths++; continue; }
  if (!isSafeDistPath(from)) { skippedUnsafeDistPaths++; continue; }
+ const articleRoute = articleRouteFromFlatPath(from);
+ if (articleRoute) {
+   const result = emitArticleFlatBridge(distDir, from, articleRoute.path, unshippablePrefixes, 'legacy-redirects');
+   if (result === 'written') compatCount++;
+   if (result === 'failed') skippedWriteErrors++;
+   continue;
+ }
  const safeTargets = getSafeDistPageTargets(distDir, from);
  if (!safeTargets) { skippedFilesystemLimitPaths++; continue; }
  // Apply the same ownership guard before any target-existence/fallback probe.

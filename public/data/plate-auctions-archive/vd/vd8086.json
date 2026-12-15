@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "vd-120998",
+      "sourceKey": "VD",
+      "sourceRecordId": "120998",
+      "canton": "Vaud",
+      "platePrefix": "VD",
+      "plateNumber": "8086",
+      "normalizedPlate": "VD8086",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 2000,
+      "bidCount": 0,
+      "endsAt": "2026-12-13T21:00:00.000Z",
+      "closedAt": "2026-12-13T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.encheres-vd.ch/fr/",
+      "officialDetailUrl": "https://www.encheres-vd.ch/fr/auction/120998",
+      "sourceFetchedAt": "2026-12-13T13:27:21.222Z",
+      "lastVerifiedAt": "2026-12-13T13:27:21.222Z",
+      "firstSeenAt": "2026-12-07T08:11:42.905Z",
+      "lastSeenAt": "2026-12-13T13:27:21.222Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "7237b23340fd"
+    }
+  ]
+}

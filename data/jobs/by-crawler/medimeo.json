@@ -1,6 +1,6 @@
 {
   "crawlerKey": "medimeo",
-  "assembledAt": "2026-12-08T21:19:49.582Z",
+  "assembledAt": "2026-12-13T20:16:02.140Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-in-ginecologia-con-senologia-60-100-centro-senologico-dkg-in-svizzera-medimeo-ag",
         "en": "senior-gynecology-with-senology-60-100-dkg-breast-centre-in-switzerland-medimeo-ag-solothurn",
-        "de": "oberarztin-oberarzt-gynakologie-mit-senologie-60-100-dkg-brustzentrum-in-der-schweiz-biel",
+        "de": "oberarztin-oberarzt-gynakologie-mit-senologie-60-100-dkg-brustzentrum-in-der-schweiz-medimeo-ag-solothurn",
         "fr": "gynecologie-senior-avec-senologie-60-a-100-dkg-breast-centre-en-suisse-medimeo-ag-solothurn"
       },
       "company": "Medimeo AG",
@@ -61,6 +61,9 @@
           "oberarztin-oberarzt-gynakologie-mit-senologie-60-100-dkg-brustzentrum-in-der-schweiz-biel"
         ],
         "fr": [
+          "oberarztin-oberarzt-gynakologie-mit-senologie-60-100-dkg-brustzentrum-in-der-schweiz-biel"
+        ],
+        "de": [
           "oberarztin-oberarzt-gynakologie-mit-senologie-60-100-dkg-brustzentrum-in-der-schweiz-biel"
         ]
       },
@@ -171,12 +174,12 @@
     },
     {
       "id": "medimeo-8ab72bffff0d",
-      "slug": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region",
+      "slug": "principale-medico-principale-psichiatria-medica-80-100-accompagnamento-di-pazienti-a-casa-medimeo-ag-bern",
       "slugByLocale": {
-        "de": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region",
-        "it": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region",
-        "en": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region",
-        "fr": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        "de": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-medimeo-ag-bern",
+        "it": "principale-medico-principale-psichiatria-medica-80-100-accompagnamento-di-pazienti-a-casa-medimeo-ag-bern",
+        "en": "principal-physician-principal-physician-psychiatry-80-100-accompaniment-of-patients-at-home-medimeo-ag-bern",
+        "fr": "medecin-principal-medecin-principal-psychiatrie-80-100-accompagnement-des-patients-a-domicile-medimeo-ag-bern"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -238,16 +241,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:19:07.525Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T21:17:36.026Z"
+      "firstSeenAt": "2026-11-11T21:17:36.026Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        ],
+        "de": [
+          "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        ]
+      },
+      "previousSlugs": [
+        "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+      ]
     },
     {
       "id": "medimeo-3646747d1a6c",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-ambulant-e-familienfreundlich-teilzeit-o-vollzeit-medimeo-ag-basel",
+      "slug": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-attivita-ambulatoriale-e-compatibile-con-la-vita",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit",
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-ambulant-e-familienfreundlich-teilzeit-o-vollzeit-medimeo-ag-basel",
-        "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit",
-        "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit"
+        "it": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-attivita-ambulatoriale-e-compatibile-con-la-vita",
+        "en": "specialist-gynecology-and-obstetrics-outpatient-and-family-friendly-part-time-or-full-time-medimeo-ag-basel",
+        "fr": "gynecologie-et-obstetrique-patient-ambulatoire-et-familial-a-temps-partiel-ou-a-temps-plein-medimeo-ag-basel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -293,11 +313,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-ambulant-e-familienfreundlich-teilzeit-o-vollzeit-medimeo-ag-basel"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit"
+        ],
+        "fr": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-ambulant-und-familienfreundlich-teilzeit",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-ambulant-e-familienfreundlich-teilzeit-o-vollzeit-medimeo-ag-basel"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -321,12 +349,12 @@
     },
     {
       "id": "medimeo-b9a10ed11a9a",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-eigene-sprechstunde-con-umsatzbeteiligung-medimeo-ag-zurich",
+      "slug": "medico-specialista-in-ginecologia-e-ostetricia-ambulatorio-proprio-con-partecipazione-al-fatturato-medimeo-ag-zurich",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung",
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-eigene-sprechstunde-con-umsatzbeteiligung-medimeo-ag-zurich",
-        "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung",
-        "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung"
+        "it": "medico-specialista-in-ginecologia-e-ostetricia-ambulatorio-proprio-con-partecipazione-al-fatturato-medimeo-ag-zurich",
+        "en": "specialist-specialist-gynecology-and-obstetrics-own-consultation-with-a-turnover-share-medimeo-ag-zurich",
+        "fr": "specialiste-specialiste-gynecologie-et-obstetrique-sa-propre-consultation-avec-une-part-de-chiffre-d-affaires-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -372,11 +400,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-eigene-sprechstunde-con-umsatzbeteiligung-medimeo-ag-zurich"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung"
+        ],
+        "fr": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-eigene-sprechstunde-mit-umsatzbeteiligung",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-eigene-sprechstunde-con-umsatzbeteiligung-medimeo-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -400,10 +436,10 @@
     },
     {
       "id": "medimeo-6d3f911885c9",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-praxisstart-stadtnah-zurich-con-hoher-umsatzbeteiligung-medimeo-ag-zurich",
+      "slug": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-avvio-di-uno-studio-vicino-al-centro-di-zurigo-con",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher",
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-praxisstart-stadtnah-zurich-con-hoher-umsatzbeteiligung-medimeo-ag-zurich",
+        "it": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-avvio-di-uno-studio-vicino-al-centro-di-zurigo-con",
         "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher",
         "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher"
       },
@@ -451,11 +487,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher"
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-praxisstart-stadtnah-zurich-con-hoher-umsatzbeteiligung-medimeo-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-praxisstart-stadtnah-zurich-mit-hoher",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-praxisstart-stadtnah-zurich-con-hoher-umsatzbeteiligung-medimeo-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -483,7 +521,7 @@
       "slugByLocale": {
         "it": "medico-senior-anestesia-medico-senior-50-100-ampia-area-di-responsabilita-direttamente-sul-lago-di-zurigo-medimeo-ag",
         "en": "senior-physician-senior-physician-anesthesia-50-100-broad-area-of-responsibility-directly-on-lake-zurich-medimeo-ag",
-        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
+        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-medimeo-ag-zurich",
         "fr": "anesthesie-medecin-senior-medecin-senior-50-100-vaste-zone-de-responsabilite-directement-sur-le-lac-zurich-medimeo-ag"
       },
       "company": "Medimeo AG",
@@ -527,8 +565,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
-        "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-medimeo-ag-zurich"
+        "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -538,7 +575,7 @@
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ],
         "de": [
-          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-medimeo-ag-zurich"
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ],
         "fr": [
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
@@ -738,10 +775,10 @@
     },
     {
       "id": "medimeo-87c3cf8f1f8b",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-60-90-mittelland-medimeo-ag-solothurn",
+      "slug": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-60-90-altopiano-svizzero-medimeo-ag-solothurn",
       "slugByLocale": {
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn",
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-60-90-mittelland-medimeo-ag-solothurn",
+        "it": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-60-90-altopiano-svizzero-medimeo-ag-solothurn",
         "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn",
         "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn"
       },
@@ -789,11 +826,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn"
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-60-90-mittelland-medimeo-ag-solothurn"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-60-90-mittelland-biel-solothurn",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-60-90-mittelland-medimeo-ag-solothurn"
       ],
       "salaryMin": 61700,
       "salaryMax": 93600,

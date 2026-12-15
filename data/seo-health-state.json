@@ -1,14 +1,22 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-10T19:48:08.525Z",
+  "lastRunAt": "2026-12-14T21:00:18.119Z",
   "findings": {
+    "cloudflare-5xx-persistent|https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://ci-corpus.frontaliereticino.ch/twin-manifest-projection.json",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-14T21:00:18.119Z",
+      "lastSeenAt": "2026-12-14T21:00:18.119Z",
+      "detail": "edge=502 count=8 live=502 surface=other"
+    },
     "cloudflare-5xx-unverified|source:cloudflare-5xx-unverified": {
       "code": "cloudflare-5xx-unverified",
       "url": "source:cloudflare-5xx-unverified",
       "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-10T19:48:08.525Z",
-      "lastSeenAt": "2026-12-10T19:48:08.525Z",
-      "detail": "count=205 sampled-out-or-unprobed; no live recovery asserted"
+      "firstSeenAt": "2026-12-14T21:00:18.119Z",
+      "lastSeenAt": "2026-12-14T21:00:18.119Z",
+      "detail": "count=126 sampled-out-or-unprobed; no live recovery asserted"
     }
   },
   "cleanRuns": 0,

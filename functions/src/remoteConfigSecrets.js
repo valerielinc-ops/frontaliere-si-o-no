@@ -13,6 +13,7 @@
  */
 
 import { getRemoteConfig } from 'firebase-admin/remote-config';
+import { LOOP_CLOCK_CORPUS_PAUSED } from './loopClockCorpusPause.js';
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const CACHE_MAX_STALE_MS = 60 * 60 * 1000; // 60 minutes
@@ -148,13 +149,19 @@ async function readCorpusGitHubPat() {
 }
 
 export async function getRemoteConfigValue(key) {
- if (key === CORPUS_GITHUB_PAT_KEY) return readCorpusGitHubPat();
+ if (key === CORPUS_GITHUB_PAT_KEY) {
+  if (LOOP_CLOCK_CORPUS_PAUSED) throw new Error('corpus_account_paused');
+  return readCorpusGitHubPat();
+ }
  await getRemoteConfigTemplate();
  return cachedRemoteConfigValue(key);
 }
 
 /** Read a feature-control value only while its cached template is within the stale limit. */
 export async function getRemoteConfigValueWithinMaxStaleAge(key) {
+  if (key === CORPUS_GITHUB_PAT_KEY && LOOP_CLOCK_CORPUS_PAUSED) {
+    throw new Error('corpus_account_paused');
+  }
   await getRemoteConfigTemplate();
   if (Date.now() - cacheTimestamp > CACHE_MAX_STALE_MS) {
     throw new Error('Remote Config template exceeds the maximum stale age');

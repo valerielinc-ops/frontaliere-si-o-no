@@ -28,8 +28,11 @@
  */
 
 let stashed: HTMLElement | null = null;
+let originalStaticArticle: HTMLElement | null = null;
 /** The path `stashed` was taken from. `null` only while nothing is stashed. */
 let stashedPath: string | null = null;
+/** Set only when the served document supplied one matching canonical before hydration. */
+let stashedPublishedLocale: string | null = null;
 
 /** Trailing slash, query and hash carry no article identity. */
 export function normalizeArticlePath(path: string): string {
@@ -43,6 +46,33 @@ function currentPath(): string {
     : '';
 }
 
+export function publishedArticleDocumentLocale(doc: Document, expected: URL): string | null {
+  const canonicals = Array.from(doc.head.querySelectorAll<HTMLLinkElement>('link[rel]'))
+    .filter((link) => link.rel.toLowerCase().split(/\s+/).includes('canonical'));
+  const href = canonicals[0]?.getAttribute('href');
+  if (canonicals.length !== 1 || !href) return null;
+  try {
+    const baseHref = doc.querySelector('base[href]')?.getAttribute('href');
+    const canonical = new URL(href, baseHref ? new URL(baseHref, expected) : expected);
+    return canonical.origin === expected.origin && !canonical.search && !canonical.hash
+      && normalizeArticlePath(canonical.pathname) === normalizeArticlePath(expected.pathname)
+      ? doc.documentElement.lang || null
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function readPublishedLocale(expectedPath: string): string | null {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return null;
+  try {
+    const expected = new URL(expectedPath, window.location.origin);
+    return expected.origin === window.location.origin ? publishedArticleDocumentLocale(document, expected) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Called by the entry, immediately before the fallback is moved into `#root`.
  *
@@ -54,7 +84,21 @@ export function stashStaticArticleFallback(fallback: HTMLElement, path?: string)
   const clone = fallback.cloneNode(true) as HTMLElement;
   clone.style.removeProperty('display');
   stashed = clone;
+  originalStaticArticle = fallback;
   stashedPath = normalizeArticlePath(path ?? currentPath());
+  stashedPublishedLocale = readPublishedLocale(stashedPath);
+}
+
+/** The original snapshot, with article identity established by the served head. */
+export function publishedStaticArticleFallback(
+  expectedPath: string,
+  locale: string,
+  owner: HTMLElement,
+): HTMLElement | null {
+  return (owner === originalStaticArticle || owner === stashed)
+    && stashedPath === normalizeArticlePath(expectedPath) && stashedPublishedLocale === locale
+    ? stashed
+    : null;
 }
 
 /** The path the stashed article was served at, for callers that must compare. */
@@ -130,5 +174,7 @@ export function restoreStaticArticleFallback(expectedPath?: string): boolean {
 /** Test seam. */
 export function __resetStaticArticleFallback(): void {
   stashed = null;
+  originalStaticArticle = null;
   stashedPath = null;
+  stashedPublishedLocale = null;
 }

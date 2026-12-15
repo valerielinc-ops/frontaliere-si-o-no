@@ -30,6 +30,7 @@ describe('p3b ag crawler parser', () => {
 
     it('rejects unrelated jobs', () => {
       expect(isP3bChJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
+      expect(isP3bChJob({ companyKey: 'other-company', company: 'Other', url: 'https://jobs.other.example/opening?next=p3b.ch' })).toBe(false);
     });
 
     it('handles null/undefined gracefully', () => {

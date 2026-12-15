@@ -67,6 +67,25 @@ function siteObservation(
 }
 
 describe("crawler-health corpus recovery evidence", () => {
+  it("does not request the retired corpus source while the account pause is active", async () => {
+    const fetchImpl = vi.fn();
+    const results = await inspectCorpusRecoveryBatch(["recruitingapp-2563"], { fetchImpl });
+
+    expect(results.size).toBe(0);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("rejects an explicit GitHub-owned recovery endpoint", async () => {
+    const fetchImpl = vi.fn();
+    const result = await inspectCorpusRecoveryCrawler("recruitingapp-2563", {
+      baseUrl: "https://raw.githubusercontent.com/owner/repo/main/data",
+      fetchImpl,
+    });
+
+    expect(result).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it("recovers #6660 from the newer corpus run while the site summary is stale", async () => {
     const site = siteObservation();
     const corpus = await inspectCorpusRecoveryCrawler("recruitingapp-2563", {
