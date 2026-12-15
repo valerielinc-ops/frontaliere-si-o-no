@@ -6,6 +6,7 @@ import {
   antiBotStepFor,
   createAntiBotFetcher,
   evaluateRobots,
+  sameSiteAfterRedirect,
 } from '../scripts/lib/antibot-fetch.mjs';
 
 const GOOD = '<html><head><title>Lavora con noi</title></head><body><h1>Posti vacanti</h1><p>Annuncio pubblico</p></body></html>';
@@ -200,6 +201,112 @@ describe('createAntiBotFetcher', () => {
   it('reports the tls rung as unavailable when impit is not installed', async () => {
     const fetcher = createAntiBotFetcher({ step: 'tls', log: () => {}, sleep: async () => {} });
     await expect(fetcher.fetchHtml('https://example.test/x')).rejects.toMatchObject({ antiBotUnavailable: 'impit_not_installed' });
+  });
+});
+
+describe('robots.txt policy per origin, redirects and the status of the navigation that produced the body', () => {
+  it('keeps the policy of http and https of one host apart', async () => {
+    const h = harness({
+      'http://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nDisallow: /private' }],
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nAllow: /private' }],
+      'http://example.test/private': [{ status: 200, body: GOOD }],
+      'https://example.test/private': [{ status: 200, body: GOOD }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml('http://example.test/private')).toBeNull();
+    expect(await fetcher.fetchHtml('https://example.test/private')).toBe(GOOD);
+    expect(h.calls.map((c) => c.url)).toEqual([
+      'http://example.test/robots.txt',
+      'https://example.test/robots.txt',
+      'https://example.test/private',
+    ]);
+  });
+
+  it('refuses a page or a robots.txt that a redirect moved to another site, and accepts www', async () => {
+    const h = harness({
+      'https://a.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      'https://a.test/moved': [{ status: 200, body: GOOD }],
+      'https://www.b.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      'https://www.b.test/ok': [{ status: 200, body: GOOD }],
+    });
+    const base = h.options.transport;
+    const options = { ...h.options, transport: async (url: string) => {
+      const page = await base(url);
+      if (url === 'https://a.test/moved') return { ...page, url: 'https://elsewhere.test/landing' };
+      if (url.startsWith('https://www.b.test')) return { ...page, url: url.replace('www.', '') };
+      return page;
+    } };
+    const fetcher = createAntiBotFetcher(options);
+    expect(await fetcher.fetchHtml('https://a.test/moved')).toBeNull();
+    expect(await fetcher.fetchHtml('https://www.b.test/ok')).toBe(GOOD);
+    expect(sameSiteAfterRedirect('https://a.test/x', 'https://sub.a.test/x')).toBe(false);
+  });
+
+  function fakeBrowser(script: (page: any) => void) {
+    const handlers: Array<(answer: any) => void> = [];
+    let html = '';
+    const frame = {};
+    const emit = (status: number, url: string) => handlers.forEach((handler) => handler({
+      status: () => status, url: () => url, frame: () => frame, request: () => ({ isNavigationRequest: () => true }),
+    }));
+    const page: any = {
+      on: (_event: string, handler: any) => handlers.push(handler),
+      mainFrame: () => frame,
+      content: async () => html,
+      waitForTimeout: async () => { page.onWait?.(); },
+      url: () => page.currentUrl,
+      evaluate: async () => '',
+      close: async () => {},
+      setHtml: (value: string) => { html = value; },
+      emit,
+    };
+    script(page);
+    const browser = { newContext: async () => ({ addInitScript: async () => {}, newPage: async () => page, close: async () => {} }), close: async () => {}, version: () => '140.0.0' };
+    return { launch: async () => browser, page };
+  }
+  const robotsOk = { 'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }] };
+
+  it('takes the status of the reload that produced the body: 403 challenge then 404 is a 404', async () => {
+    const { launch } = fakeBrowser((page) => {
+      page.currentUrl = 'https://example.test/x';
+      page.goto = async (url: string) => {
+        page.currentUrl = url;
+        page.setHtml(url.endsWith('robots.txt') ? 'User-agent: *' : CHALLENGE);
+        page.emit(url.endsWith('robots.txt') ? 200 : 403, url);
+        return { status: () => (url.endsWith('robots.txt') ? 200 : 403) };
+      };
+      page.reload = async () => { page.setHtml(GOOD); page.emit(404, page.currentUrl); return { status: () => 404 }; };
+    });
+    const fetcher = createAntiBotFetcher({ step: 'browser', launch, sleep: async () => {}, log: () => {} } as any);
+    expect(await fetcher.fetchHtml('https://example.test/x')).toBeNull();
+  });
+
+  it('accepts a challenge that cleared in place (its own 403 is the only response) and a reload that answers 200', async () => {
+    const inPlace = fakeBrowser((page) => {
+      page.goto = async (url: string) => {
+        page.currentUrl = url;
+        const robots = url.endsWith('robots.txt');
+        page.setHtml(robots ? 'User-agent: *' : CHALLENGE);
+        page.emit(robots ? 200 : 403, url);
+        if (!robots) page.onWait = () => page.setHtml(GOOD);
+        return { status: () => (robots ? 200 : 403) };
+      };
+    });
+    const first = createAntiBotFetcher({ step: 'browser', launch: inPlace.launch, sleep: async () => {}, log: () => {} } as any);
+    expect(await first.fetchHtml('https://example.test/x')).toBe(GOOD);
+
+    const reloaded = fakeBrowser((page) => {
+      page.goto = async (url: string) => {
+        page.currentUrl = url;
+        const robots = url.endsWith('robots.txt');
+        page.setHtml(robots ? 'User-agent: *' : CHALLENGE);
+        page.emit(robots ? 200 : 403, url);
+        return { status: () => (robots ? 200 : 403) };
+      };
+      page.reload = async () => { page.setHtml(GOOD); page.emit(200, page.currentUrl); return { status: () => 200 }; };
+    });
+    const second = createAntiBotFetcher({ step: 'browser', launch: reloaded.launch, sleep: async () => {}, log: () => {} } as any);
+    expect(await second.fetchHtml('https://example.test/x')).toBe(GOOD);
   });
 });
 

@@ -136,12 +136,28 @@ export function evaluateRobots(robotsText, path, agentToken = 'frontalierebot') 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * @typedef {{ status: number, body: string }} AntiBotPage
+ * Whether a response URL is still the site that was asked for: same scheme-less
+ * host once a leading `www.` is dropped. A redirect to another site was never
+ * checked against that site's robots.txt, so it is not accepted.
+ */
+export function sameSiteAfterRedirect(requestedUrl, finalUrl) {
+  if (!finalUrl) return true;
+  try {
+    const strip = (url) => new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    return strip(requestedUrl) === strip(finalUrl);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * @typedef {{ status: number, body: string, url?: string }} AntiBotPage
  * @param {object} options
  * @param {'browser'|'tls'|'cloakbrowser'} options.step
  * @param {number} [options.hostDelayMs]
  * @param {number} [options.timeoutMs]
  * @param {(url: string) => Promise<AntiBotPage>} [options.transport] tests: replaces the rung
+ * @param {typeof launchStealthOrChromium} [options.launch] tests: replaces the browser launcher
  * @param {() => number} [options.now]
  * @param {(ms: number) => Promise<void>} [options.sleep]
  * @param {(line: string) => void} [options.log]
@@ -151,13 +167,16 @@ export function createAntiBotFetcher({
   hostDelayMs = ANTIBOT_DEFAULT_HOST_DELAY_MS,
   timeoutMs = 45_000,
   transport,
+  launch = launchStealthOrChromium,
   now = Date.now,
   sleep = defaultSleep,
   log = (line) => console.warn(line),
 } = {}) {
   if (!ANTIBOT_STEPS.includes(step)) throw new TypeError(`antibot-fetch: unknown step "${step}"`);
   const nextSlotAt = new Map();
-  const robotsByHost = new Map();
+  // robots.txt is a policy of an origin (scheme, host and port), not of a host:
+  // http://example.test and https://example.test may say different things.
+  const robotsByOrigin = new Map();
   const stats = { requests: 0, challenged: 0, refused: 0, backoffs: 0, robotsBlocked: 0 };
   let session = null;
 
@@ -176,7 +195,7 @@ export function createAntiBotFetcher({
 
   async function browserTransport(url) {
     if (!session) {
-      const browser = await launchStealthOrChromium({
+      const browser = await launch({
         purpose: 'crawler',
         headless: true,
         locale: 'it-CH',
@@ -201,9 +220,21 @@ export function createAntiBotFetcher({
             extraHTTPHeaders: { 'Accept-Language': 'it-CH,it;q=0.9,de-CH;q=0.8,en;q=0.7' },
           });
       if (!stealth) await context.addInitScript(STEALTH_INIT_SCRIPT);
-      session = { browser, context, page: await context.newPage() };
+      const page = await context.newPage();
+      session = { browser, context, page, navigations: [] };
+      // Every main-frame document response, in order: the status of the one
+      // that produced the body we return is the last of them (a challenge
+      // answers 403, the page it reloads into answers for itself).
+      page.on('response', (answer) => {
+        try {
+          if (answer.request().isNavigationRequest() && answer.frame() === page.mainFrame()) {
+            session.navigations.push({ status: answer.status(), url: answer.url() });
+          }
+        } catch { /* a response that vanished with its frame proves nothing */ }
+      });
     }
     const { page } = session;
+    session.navigations.length = 0;
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: Math.max(timeoutMs, 30_000) });
     // A JavaScript challenge solves itself in the page and then reloads: give
     // it a bounded time, never more, and never touch a CAPTCHA.
@@ -222,17 +253,22 @@ export function createAntiBotFetcher({
         html = await page.content().catch(() => html);
       }
     }
-    let status = response?.status?.() ?? 0;
-    // The challenge page is a 403 and the page after the reload a 200: the
-    // status of the request that finished the navigation is the one to trust.
-    if (!looksLikeAntiBotChallenge(html) && status === 403) status = 200;
-    if (!html || !html.trim()) return { status, body: '' };
+    // The status of the navigation that produced this body, not of the first
+    // one: a challenge answers 403 and its reload answers for itself, so a reload
+    // that ends in 404 or 500 stays a 404 or 500. The one exception is a challenge
+    // that cleared WITHOUT another navigation (the interstitial rewrote the page
+    // in place): the only response seen is its own 403, and the body is the page.
+    const seen = session.navigations;
+    let status = seen.length ? seen[seen.length - 1].status : (response?.status?.() ?? 0);
+    if (seen.length <= 1 && status === 403 && !looksLikeAntiBotChallenge(html)) status = 200;
+    const finalUrl = page.url?.() || (seen.length ? seen[seen.length - 1].url : url);
+    if (!html || !html.trim()) return { status, body: '', url: finalUrl };
     // robots.txt is a text document: the browser wraps it in a <pre>.
     if (/\/robots\.txt(?:$|\?)/.test(url)) {
       const text = await page.evaluate(() => document.body?.innerText || '').catch(() => '');
-      return { status, body: text || html };
+      return { status, body: text || html, url: finalUrl };
     }
-    return { status, body: html };
+    return { status, body: html, url: finalUrl };
   }
 
   async function tlsTransport(url) {
@@ -248,22 +284,24 @@ export function createAntiBotFetcher({
     const response = await session.client.fetch(url, {
       headers: { 'Accept-Language': 'it-CH,it;q=0.9,de-CH;q=0.8,en;q=0.7' },
     });
-    return { status: response.status, body: await response.text() };
+    return { status: response.status, body: await response.text(), url: response.url };
   }
 
   // The promise is cached, not the verdict: concurrent first requests to a host
   // share ONE robots.txt read.
   function readRobots(origin, host) {
-    if (!robotsByHost.has(host)) robotsByHost.set(host, loadRobots(origin, host));
-    return robotsByHost.get(host);
+    if (!robotsByOrigin.has(origin)) robotsByOrigin.set(origin, loadRobots(origin, host));
+    return robotsByOrigin.get(origin);
   }
 
   async function loadRobots(origin, host) {
     await pace(host);
     let verdict;
     try {
-      const page = await rung(`${origin}/robots.txt`);
-      if (page.status === 404 || page.status === 410) verdict = { text: '', readable: true };
+      const robotsUrl = `${origin}/robots.txt`;
+      const page = await rung(robotsUrl);
+      if (!sameSiteAfterRedirect(robotsUrl, page.url)) verdict = { text: '', readable: false, reason: `robots.txt redirected to ${page.url}` };
+      else if (page.status === 404 || page.status === 410) verdict = { text: '', readable: true };
       else if (page.status >= 200 && page.status < 300 && !looksLikeAntiBotChallenge(page.body)) verdict = { text: page.body, readable: true };
       else verdict = { text: '', readable: false, reason: `robots.txt HTTP ${page.status}` };
     } catch (error) {
@@ -297,6 +335,12 @@ export function createAntiBotFetcher({
       await pace(host, rules.crawlDelayMs);
       stats.requests += 1;
       const page = await rung(rawUrl);
+      if (!sameSiteAfterRedirect(rawUrl, page.url)) {
+        // The other site's robots.txt was never read: not a page we may take.
+        stats.refused += 1;
+        log(`⚠️ antibot-fetch[${step}] ${host}: redirected to another site (${new URL(page.url).host}) for ${url.pathname}`);
+        return null;
+      }
       const challenged = looksLikeAntiBotChallenge(page.body);
       if (page.status >= 200 && page.status < 300 && !challenged && page.body.trim()) return page.body;
       if (challenged) stats.challenged += 1;
