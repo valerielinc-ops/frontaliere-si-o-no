@@ -467,9 +467,7 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
-      "retranslationAttempts": 1
+      "validThroughSource": "last-observed-window"
     },
     {
       "title": "Chef de Rang Bankett & Roomservice 80-100% (all genders)",
@@ -1779,7 +1777,7 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-15T05:37:27.421Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 2
     },
     {
       "title": "Front Office Supervisor 80-100% (all genders)",

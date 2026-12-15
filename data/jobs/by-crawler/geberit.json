@@ -617,7 +617,8 @@
       "validThrough": "2027-01-14T14:24:24.464Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-24T00:09:27.456Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "needsRetranslation": true
     },
     {
       "id": "geberit-2229",
@@ -2080,7 +2081,6 @@
           "You also have the following characteristics and skills:"
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "facharbeiter-produktion-flowfit-a-100-geberit-ch"

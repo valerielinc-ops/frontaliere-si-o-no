@@ -1762,10 +1762,6 @@
           "Méthode de travail absolument autonome, y compris dans des conditions difficiles"
         ]
       },
-      "previousSlugs": [
-        "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen",
-        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
@@ -1774,8 +1770,10 @@
           "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-07-04T11:46:10.669Z",
+      "previousSlugs": [
+        "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen",
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
+      ],
       "salaryMin": 72000,
       "salaryMax": 97000,
       "salarySource": "estimated",
@@ -1791,7 +1789,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-09T22:03:11.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-04T11:46:10.669Z"
     },
     {
       "id": "rheinmetall-air-defence-0a82d3d92ef4",
@@ -3229,7 +3228,6 @@
           "supplier-quality-coordinator-m-w-d-rheinmetall-air-defence-ag-zurich"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-08-25T10:03:20.256Z",
       "salaryMin": 73500,
       "salaryMax": 111500,

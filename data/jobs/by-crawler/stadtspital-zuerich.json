@@ -5205,12 +5205,6 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "51306",
-      "previousSlugs": [
-        "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
-        "infermiere-a-diplomato-a-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-632dc92ccf",
-        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
@@ -5219,8 +5213,12 @@
           "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-09-19T23:11:25.499Z",
+      "previousSlugs": [
+        "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
+        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich-dwaowz",
+        "infermiere-a-diplomato-a-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-632dc92ccf",
+        "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -5236,7 +5234,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-14T22:22:55.018Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-19T23:11:25.499Z"
     },
     {
       "id": "stadtspital-zuerich-00e4913c72c6",
@@ -6473,16 +6472,14 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "51928",
-      "previousSlugs": [
-        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-09-04T23:16:34.437Z",
+      "previousSlugs": [
+        "dipl-pflegefachperson-imc-fur-die-med-uberwachungsstation-befristet-stadtspital-zuerich"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -6498,7 +6495,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-14T22:22:55.018Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-04T23:16:34.437Z"
     },
     {
       "id": "stadtspital-zuerich-4aff9e2a4705",
@@ -6581,16 +6579,14 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52558",
-      "previousSlugs": [
-        "physiotherapeut-in-im-fachbereich-padiatrie-stadtspital-zuerich-52558"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-im-fachbereich-padiatrie-stadtspital-zuerich-52558"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.792Z",
+      "previousSlugs": [
+        "physiotherapeut-in-im-fachbereich-padiatrie-stadtspital-zuerich-52558"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -6606,7 +6602,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.792Z"
     },
     {
       "id": "stadtspital-zuerich-ba32b3b67099",
@@ -7101,16 +7098,14 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52544",
-      "previousSlugs": [
-        "medizinische-r-dokumentar-in-stadtspital-zuerich-52544"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-dokumentar-in-stadtspital-zuerich-52544"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.792Z",
+      "previousSlugs": [
+        "medizinische-r-dokumentar-in-stadtspital-zuerich-52544"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -7126,7 +7121,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.792Z"
     },
     {
       "id": "stadtspital-zuerich-6f4ebd691ea0",
@@ -7559,8 +7555,6 @@
       "previousSlugs": [
         "fachperson-gesundheit-efz-fur-unseren-pflegepool-stadtspital-zuerich-51509"
       ],
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.791Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -7576,7 +7570,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.791Z"
     },
     {
       "id": "stadtspital-zuerich-82b7258c43e5",
@@ -7756,18 +7751,16 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52564",
-      "previousSlugs": [
-        "praktikant-in-arztsekretariat-stadtspital-zuerich-52564",
-        "stagista-segreteria-medica-stadtspital-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-arztsekretariat-stadtspital-zuerich-52564",
           "stagista-segreteria-medica-stadtspital-zurich-zurich"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.791Z",
+      "previousSlugs": [
+        "praktikant-in-arztsekretariat-stadtspital-zuerich-52564",
+        "stagista-segreteria-medica-stadtspital-zurich-zurich"
+      ],
       "salaryMin": 82000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -7783,7 +7776,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.791Z"
     },
     {
       "id": "stadtspital-zuerich-cfd06b0de7cc",
@@ -7848,16 +7842,14 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52562",
-      "previousSlugs": [
-        "studentische-hilfskraft-fur-die-klinik-fur-herzchirurgie-stadtspital-zuerich-52562"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "studentische-hilfskraft-fur-die-klinik-fur-herzchirurgie-stadtspital-zuerich-52562"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.791Z",
+      "previousSlugs": [
+        "studentische-hilfskraft-fur-die-klinik-fur-herzchirurgie-stadtspital-zuerich-52562"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -7873,7 +7865,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.791Z"
     },
     {
       "id": "stadtspital-zuerich-274479f1701d",
@@ -7968,7 +7961,6 @@
         "dipl-pflegefachpersonen-und-fachpersonen-gesundheit-fur-unseren-pflegepool-stadtspital",
         "dipl-pflegefachperson-hf-fh-fur-unseren-pflegepool-stadtspital-zuerich-3291"
       ],
-      "needsRetranslation": true,
       "firstSeenAt": "2026-07-12T22:04:54.244Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -8173,8 +8165,6 @@
       "previousSlugs": [
         "oberarztin-oberarzt-palliative-care-stadtspital-zuerich-52061"
       ],
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-10-26T21:55:16.524Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
       "salarySource": "estimated",
@@ -8190,7 +8180,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T22:22:55.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-26T21:55:16.524Z"
     },
     {
       "id": "stadtspital-zuerich-f43b58bc3aa5",
@@ -8273,18 +8264,16 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52556",
-      "previousSlugs": [
-        "praktikant-in-arztsekretariat-stadtspital-zuerich-52556",
-        "stagista-segreteria-medica-stadtspital-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-arztsekretariat-stadtspital-zuerich-52556",
           "stagista-segreteria-medica-stadtspital-zurich-zurich"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.791Z",
+      "previousSlugs": [
+        "praktikant-in-arztsekretariat-stadtspital-zuerich-52556",
+        "stagista-segreteria-medica-stadtspital-zurich-zurich"
+      ],
       "salaryMin": 82000,
       "salaryMax": 114500,
       "salarySource": "estimated",
@@ -8300,7 +8289,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.014Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.791Z"
     },
     {
       "id": "stadtspital-zuerich-30b02999bfa4",
@@ -9090,16 +9080,14 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52574",
-      "previousSlugs": [
-        "sachbearbeiter-in-notfallaufnahme-stadtspital-zuerich-52574"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-notfallaufnahme-stadtspital-zuerich-52574"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T13:31:30.789Z",
+      "previousSlugs": [
+        "sachbearbeiter-in-notfallaufnahme-stadtspital-zuerich-52574"
+      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -9115,7 +9103,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:22:55.010Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:31:30.789Z"
     },
     {
       "id": "stadtspital-zuerich-404406e6a1ff",

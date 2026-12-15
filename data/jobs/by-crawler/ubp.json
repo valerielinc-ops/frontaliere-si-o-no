@@ -4168,16 +4168,14 @@
           "Excellentes compétences interpersonnelles et de communication, en anglais et en français."
         ]
       },
-      "previousSlugs": [
-        "soc-engineer-ubp-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "soc-engineer-ubp-ch"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-15T09:08:29.748Z",
+      "previousSlugs": [
+        "soc-engineer-ubp-ch"
+      ],
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -4194,7 +4192,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:53:05.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T09:08:29.748Z"
     },
     {
       "id": "ubp-4252d0197bbc",
