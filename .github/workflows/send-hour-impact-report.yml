@@ -117,7 +117,7 @@ jobs:
           # -8.7pp to +12.1pp on the same data.
           REPORT_MATURITY_HOURS: ${{ inputs.maturity_hours || '48' }}
         run: |
-          node scripts/report-send-hour-impact.mjs \
+          /usr/bin/time -f 'Report peak RSS: %M KiB' node scripts/report-send-hour-impact.mjs \
             --days "$REPORT_DAYS" \
             --since "$REPORT_SINCE" \
             --maturity-hours "$REPORT_MATURITY_HOURS" | tee /tmp/send-hour-impact.txt | tee -a "$GITHUB_STEP_SUMMARY"
