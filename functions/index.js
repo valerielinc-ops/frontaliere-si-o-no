@@ -3329,11 +3329,21 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
     if (!after?.exists) return;
     const before = event.data?.before?.exists ? event.data.before.data() : null;
     const data = after.data() || {};
-    if (data.billingMode === 'application_concierge' || data.cvProfileSourcePreserved === true
+    if (data.billingMode === 'application_concierge'
       || !data.cvStorageKey || data.cvStorageKey === before?.cvStorageKey) return;
     try {
+      const db = getAdminDb();
+      const enableDefault = data.candidateProposalEmailDefault === true
+        && importableApplicationCv(data, data.userId, event.params.orderId);
+      if (enableDefault && await authorizeProfileApplicationImport({ db, userId: data.userId })) {
+        await setCandidateProposalEmail({
+          db, userId: data.userId, enabled: true, locale: data.locale, onlyIfUnset: true,
+        });
+      }
+      // A reused CV already has a canonical profile source.
+      if (data.cvProfileSourcePreserved === true) return;
       const result = await enrichCandidateProfileFromCv({
-        db: getAdminDb(),
+        db,
         userId: data.userId,
         sourceId: event.params.orderId,
         sourceType: 'assisted_application',
@@ -3341,16 +3351,7 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
         applicantEmail: data.applicantEmail || data.customerEmail || '',
         uploadedAt: data.cvUploadedAt || null,
       });
-      if (data.userId) {
-        const db = getAdminDb();
-        if (data.candidateProposalEmailDefault === true && importableApplicationCv(data, data.userId, event.params.orderId)
-          && await authorizeProfileApplicationImport({ db, userId: data.userId })) {
-          await setCandidateProposalEmail({
-            db, userId: data.userId, enabled: true, locale: data.locale, onlyIfUnset: true,
-          });
-        }
-        await backfillAuthorizedApplicationCv({ db, userId: data.userId });
-      }
+      if (data.userId) await backfillAuthorizedApplicationCv({ db, userId: data.userId });
       console.log('[enrichAssistedApplicationProfile]', event.params.orderId, result.status);
     } catch (error) {
       console.error('[enrichAssistedApplicationProfile]', event.params.orderId, error instanceof Error ? error.message : String(error));
