@@ -92,7 +92,7 @@ export function compareMeasurements(before, after) {
     clicks: right.clicks - left.clicks, impressions: right.impressions - left.impressions,
     relativeClicks: left.clicks ? right.clicks / left.clicks - 1 : null,
   } : null;
-  const pageChange = (left, right) => {
+  const zeroFilledChange = (left, right) => {
     if (!left && !right) return null;
     const zero = { clicks: 0, impressions: 0 };
     return change(left ?? zero, right ?? zero);
@@ -100,10 +100,10 @@ export function compareMeasurements(before, after) {
   const by = (rows, key, value) => rows.find(row => row[key] === value);
   return {
     property: change(before.property, after.property),
-    jobListing: change(before.jobListing, after.jobListing),
+    jobListing: zeroFilledChange(before.jobListing, after.jobListing),
     pages: Object.fromEntries(pages.map(path => {
       const url = GSC_SITE_URL + path;
-      return [path, pageChange(by(before.pageRows, 'page', url), by(after.pageRows, 'page', url))];
+      return [path, zeroFilledChange(by(before.pageRows, 'page', url), by(after.pageRows, 'page', url))];
     })),
     // Compute the site's query balance independently of which of its pages rank.
     domainQueries: Object.fromEntries(queries.map(query => [query,

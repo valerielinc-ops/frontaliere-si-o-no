@@ -25,8 +25,10 @@ describe('SEO recovery plan', () => {
     expect(delta.domainQueries[query].clicks).toBe(0);
     expect(delta.pages['/']).toBeNull();
   });
-  it('treats omitted current or prior page rows as zero when the other period had data, keeping omitted queries null', () => {
+  it('treats omitted current or prior jobListing/page rows as zero when the other period had data, keeping omitted queries null', () => {
     const one = period(), two = period();
+    one.jobListing = { clicks: 4, impressions: 12, ctr: 4 / 12, position: 5 };
+    two.jobListing = null;
     const droppedPage = 'https://frontaliereticino.ch/prezzi-benzina/oggi/';
     const gainedPage = 'https://frontaliereticino.ch/prezzi-diesel/oggi/';
     const droppedQuery = 'eoc offerte di lavoro';
@@ -34,6 +36,7 @@ describe('SEO recovery plan', () => {
     two.pageRows = [{ page: gainedPage, clicks: 3, impressions: 15, ctr: 0.2, position: 4 }];
     one.domainQueries = [{ query: droppedQuery, clicks: 10, impressions: 50, ctr: 0.2, position: 3 }];
     const delta = compareMeasurements(one, two);
+    expect(delta.jobListing).toEqual({ clicks: -4, impressions: -12, relativeClicks: -1 });
     expect(delta.pages['/prezzi-benzina/oggi/']).toEqual({ clicks: -4, impressions: -12, relativeClicks: -1 });
     expect(delta.pages['/prezzi-diesel/oggi/']).toEqual({ clicks: 3, impressions: 15, relativeClicks: null });
     expect(delta.domainQueries[droppedQuery]).toBeNull();
