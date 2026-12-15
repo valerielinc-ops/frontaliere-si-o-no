@@ -16,13 +16,13 @@ REGION="${GCP_REGION:-europe-west6}"
 REPOSITORY="${AR_REPOSITORY:-crawler}"
 # Il tag identifica TUTTO cio' che entra nell'immagine: dipendenze, Dockerfile (con il digest della
 # base) e i file copiati. Cosi' un tag non viene mai riscritto con un contenuto diverso.
-TAG="$(cat "$ROOT/package.json" "$ROOT/package-lock.json" "$ROOT/.npmrc" "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" | (shasum -a 256 2>/dev/null || sha256sum) | cut -c1-12)"
+TAG="$(cat "$ROOT/package.json" "$ROOT/package-lock.json" "$ROOT/.npmrc" "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" "$HERE/console-ts.mjs" | (shasum -a 256 2>/dev/null || sha256sum) | cut -c1-12)"
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPOSITORY/crawler-runner:$TAG"
 if [ "${1:-}" = "--print-tag" ]; then echo "$TAG"; exit 0; fi
 
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/crawler-runner-ctx.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
-cp "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" "$HERE/.gcloudignore" "$STAGE/"
+cp "$HERE/Dockerfile" "$HERE/crawler-entry.sh" "$HERE/wave-state.mjs" "$HERE/fs-trace.mjs" "$HERE/runner-gaps.mjs" "$HERE/console-ts.mjs" "$HERE/.gcloudignore" "$STAGE/"
 cp "$ROOT/package.json" "$ROOT/package-lock.json" "$ROOT/.npmrc" "$STAGE/"
 echo "contesto: $(du -sk "$STAGE" | cut -f1) KiB, immagine $IMAGE"
 gcloud builds submit "$STAGE" --project "$PROJECT" --region "$REGION" --tag "$IMAGE" \
