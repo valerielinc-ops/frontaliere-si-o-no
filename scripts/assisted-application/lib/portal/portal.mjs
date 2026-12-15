@@ -8835,8 +8835,8 @@ export async function localizePortalQuestions(questions, { candidateLocale, appl
   const candidateLanguage = localeCode(candidateLocale);
   const applicationLanguageHint = localeCode(applicationLocale);
   if (!items.length || !candidateLanguage) return items;
-  const deterministic = items.map((item) => deterministicGermanLocalization(item, candidateLanguage)
-    || deterministicItalianSameLanguage(item, candidateLanguage));
+  const deterministic = items.map((item) => deterministicItalianSameLanguage(item, candidateLanguage)
+    || deterministicGermanLocalization(item, candidateLanguage));
   const unresolved = items.filter((_item, index) => !deterministic[index]);
   if (!unresolved.length) return deterministic;
   const sameLanguage = sameLanguagePortalLocalization(unresolved, candidateLanguage);
