@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
@@ -55,5 +56,59 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(run.status).toBe(0);
     expect(run.stdout).toMatch(/^\[\+\d+\.\ds\] uno\n\[\+\d+\.\ds\] \{ a: 1 \}\n$/u);
     expect(run.stderr).toMatch(/^\[\+\d+\.\ds\] due 3\n$/u);
+  });
+
+  describe('CRAWLER_RUNNER_SKIP_GROUPS: gruppi delegati a un altro job', () => {
+    const run = (env: Record<string, string>) => {
+      const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'entry-skip-'));
+      const result = spawnSync('bash', [path.join(INFRA, 'crawler-entry.sh')], {
+        encoding: 'utf8',
+        env: { PATH: process.env.PATH ?? '', HOME: work, WORK_DIR: work, CLOUD_RUN_EXECUTION: 'crawler-wave-test1', ...env },
+        timeout: 20_000,
+      });
+      const touched = fs.readdirSync(work);
+      fs.rmSync(work, { recursive: true, force: true });
+      return { status: result.status, out: `${result.stdout}${result.stderr}`, touched };
+    };
+
+    it('con 01 escluso il task del gruppo 01 esce 0 prima di ogni effetto e lo dice nel log', () => {
+      const result = run({ GROUP_OVERRIDE: '01', CRAWLER_RUNNER_SKIP_GROUPS: '01' });
+      expect(result.status).toBe(0);
+      expect(result.out).toContain('RUNNER_GROUP_DELEGATED gruppo=01 delegato a crawler-wave-large');
+      expect(result.touched).toEqual([]);                 // ne' /work/runner-temp, ne' clone, ne' stato
+      expect(result.out).not.toMatch(/sito allo SHA|lease acquisita|ERRORE/u);
+    });
+
+    it('legge l\'indice del task (task 0 = gruppo 01) e tollera spazi nella lista', () => {
+      const result = run({ CLOUD_RUN_TASK_INDEX: '0', CRAWLER_RUNNER_SKIP_GROUPS: '02, 01', CRAWLER_RUNNER_DELEGATE_TO: 'altro-job' });
+      expect(result.status).toBe(0);
+      expect(result.out).toContain('delegato a altro-job');
+    });
+
+    it('un gruppo non in lista, e la lista vuota o assente, non cambiano nulla: il task prosegue oltre il punto di esclusione', () => {
+      for (const env of [{ CRAWLER_RUNNER_SKIP_GROUPS: '' }, {}, { CRAWLER_RUNNER_SKIP_GROUPS: '02,03' }]) {
+        const result = run({ GROUP_OVERRIDE: '01', ...env });
+        expect(result.out).not.toContain('RUNNER_GROUP_DELEGATED');
+        expect(result.touched).toContain('runner-temp');   // ha superato l\'esclusione (poi si ferma: niente wave-state qui)
+      }
+    });
+
+    it('una lista malformata e\' un errore di configurazione (exit 2), non un\'esclusione ignorata in silenzio', () => {
+      for (const bad of ['1', '01;02', 'abc', '26', '00', '01,,02']) {
+        const result = run({ GROUP_OVERRIDE: '01', CRAWLER_RUNNER_SKIP_GROUPS: bad });
+        expect(result.status, bad).toBe(2);
+        expect(result.out, bad).toContain('CRAWLER_RUNNER_SKIP_GROUPS non valido');
+        expect(result.touched, bad).toEqual([]);
+      }
+    });
+
+    it('l\'esclusione sta prima di wave-state, clone, lease e launcher (quindi nessun report di fallimento ne\' riga di ledger)', () => {
+      const entry = read('crawler-entry.sh');
+      const skip = entry.indexOf('RUNNER_GROUP_DELEGATED');
+      expect(skip).toBeGreaterThan(0);
+      for (const later of ['wave-state.mjs resolve', 'git clone --filter=blob:none', 'crawler-group-launcher.mjs run', 'mkdir -p "$WORK"']) {
+        expect(entry.indexOf(later), later).toBeGreaterThan(skip);
+      }
+    });
   });
 });

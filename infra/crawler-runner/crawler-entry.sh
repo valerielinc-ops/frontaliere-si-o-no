@@ -6,6 +6,10 @@
 #   WAVE_MODE          shadow (default) | commit
 #   GROUP_OVERRIDE     NN, per girare un gruppo con --tasks 1
 #   SITE_CODE_COMMIT   SHA del sito da usare (altrimenti origin/main, fissato dal primo task)
+#   CRAWLER_RUNNER_SKIP_GROUPS  lista NN,NN di gruppi delegati a un altro job (es. 01 su
+#                      `crawler-wave-large`, 4 vCPU/16 Gi): il task esce 0 subito, prima di clone,
+#                      lease, crawl, commit e ledger; vuota/assente = nessun cambiamento
+#   CRAWLER_RUNNER_DELEGATE_TO  nome del job che li esegue (solo per il messaggio di log)
 #   CRAWLER_BUCKET     default frontaliere-ticino-crawler
 # Mai `set -x`: l'ambiente contiene secret caricati da Remote Config.
 set -euo pipefail
@@ -20,6 +24,23 @@ GROUP="${GROUP_OVERRIDE:-$(printf '%02d' $((TASK_INDEX + 1)))}"
 MODE="${WAVE_MODE:-shadow}"
 [[ "$MODE" == shadow || "$MODE" == commit ]] || die "WAVE_MODE non valido: $MODE" 2
 export WAVE_MODE="$MODE"
+# Gruppi delegati ad altro job: uscita pulita PRIMA di ogni effetto (ne' wave-state, ne' clone, ne' lease,
+# ne' launcher: quindi nessun report di fallimento e nessuna riga di ledger, il gruppo non e' ne' fallito
+# ne' mancante). Una lista malformata e' un errore di configurazione, non un ignorato silenzioso.
+SKIP_LIST="${CRAWLER_RUNNER_SKIP_GROUPS:-}"
+SKIP_LIST="${SKIP_LIST// /}"
+if [[ -n "$SKIP_LIST" ]]; then
+  IFS=',' read -r -a SKIP_ITEMS <<< "$SKIP_LIST"
+  GROUP_DELEGATED=0
+  for skip_item in "${SKIP_ITEMS[@]}"; do
+    [[ "$skip_item" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]] || die "CRAWLER_RUNNER_SKIP_GROUPS non valido: $SKIP_LIST" 2
+    [[ "$skip_item" == "$GROUP" ]] && GROUP_DELEGATED=1
+  done
+  if [[ "$GROUP_DELEGATED" == 1 ]]; then
+    log "RUNNER_GROUP_DELEGATED gruppo=$GROUP delegato a ${CRAWLER_RUNNER_DELEGATE_TO:-crawler-wave-large} (CRAWLER_RUNNER_SKIP_GROUPS=$SKIP_LIST): niente clone ne' crawl, commit o ledger in questo task"
+    exit 0
+  fi
+fi
 export CLOUD_RUN_EXECUTION="${CLOUD_RUN_EXECUTION:-local-$(date +%s)}"
 WAVE_ID="$CLOUD_RUN_EXECUTION"
 BUCKET="${CRAWLER_BUCKET:-frontaliere-ticino-crawler}"
