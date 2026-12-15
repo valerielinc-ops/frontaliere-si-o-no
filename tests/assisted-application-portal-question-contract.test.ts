@@ -476,4 +476,35 @@ describe('portal candidate question contract', () => {
       options: ['Yes', 'No'],
     });
   });
+
+  it('deterministically localizes Italian Workday contact, country, phone-device, and referral fields to English even when codex is unavailable', async () => {
+    const fields = [
+      { id: 'referral', kind: 'text', label: 'Come ci hai conosciuto?*', required: true },
+      { id: 'first', kind: 'text', label: 'Nome*', required: true },
+      { id: 'country', kind: 'select', label: 'Paese*', required: true, options: [{ value: 'IT', label: 'Italia' }, { value: 'CH', label: 'Svizzera' }] },
+      { id: 'device', kind: 'select', label: 'Tipo dispositivo telefonico*', required: true, options: [{ value: 'mob', label: 'Cellulare' }, { value: 'land', label: 'Telefono fisso' }] },
+      { id: 'phone', kind: 'text', label: 'N. telefono*', required: true },
+    ];
+    const missing = fields.map((item) => ({ fieldId: item.id, applicationQuestion: item.label, question: item.label, required: true }));
+    const requirements = portalRequirementsFromMissingRequired(fields, missing, { candidateLocale: 'en' });
+    const localized = await localizePortalQuestions(requirements.questions, {
+      candidateLocale: 'en',
+      applicationLocale: 'it',
+      codex: async () => { throw new Error('provider_down'); },
+    });
+
+    expect(localized.map((item) => ({ q: item.question, status: item.localizationStatus, src: item.applicationQuestionLocale }))).toEqual([
+      { q: 'How did you hear about us?', status: 'translated', src: 'it' },
+      { q: 'First name', status: 'translated', src: 'it' },
+      { q: 'Country', status: 'translated', src: 'it' },
+      { q: 'Phone device type', status: 'translated', src: 'it' },
+      { q: 'Phone number', status: 'translated', src: 'it' },
+    ]);
+    expect(localized[2].options).toEqual(['Italy', 'Switzerland']);
+    expect(localized[2].optionMap).toEqual([
+      { candidate: 'Italy', application: 'Italia' },
+      { candidate: 'Switzerland', application: 'Svizzera' },
+    ]);
+    expect(localized[3].options).toEqual(['Mobile', 'Landline']);
+  });
 });

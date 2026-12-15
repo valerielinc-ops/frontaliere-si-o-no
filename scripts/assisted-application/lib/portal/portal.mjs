@@ -8318,6 +8318,25 @@ const DETERMINISTIC_GERMAN_QUESTION_COPIES = Object.freeze({
     fr: 'J’accepte la politique de confidentialité',
     en: 'I accept the privacy policy',
   },
+  // Italian standard Workday / ATS contact & referral labels (needed when a
+  // candidate reading English/German/French receives an Italian portal form).
+  nome: { sourceLocale: 'it', key: 'first_name', it: 'Nome', de: 'Vorname', fr: 'Prénom', en: 'First name' },
+  cognome: { sourceLocale: 'it', key: 'last_name', it: 'Cognome', de: 'Nachname', fr: 'Nom de famille', en: 'Last name' },
+  'ho un nome preferito': { sourceLocale: 'it', key: 'preferred_name', it: 'Ho un nome preferito', de: 'Ich habe einen bevorzugten Namen', fr: 'J’ai un nom d’usage', en: 'I have a preferred name' },
+  'riga indirizzo 1': { sourceLocale: 'it', key: 'street', it: 'Riga indirizzo 1', de: 'Adresszeile 1', fr: 'Adresse ligne 1', en: 'Address line 1' },
+  'riga indirizzo 2': { sourceLocale: 'it', key: 'street2', it: 'Riga indirizzo 2', de: 'Adresszeile 2', fr: 'Adresse ligne 2', en: 'Address line 2' },
+  citta: { sourceLocale: 'it', key: 'city', it: 'Città', de: 'Ort', fr: 'Ville', en: 'City' },
+  'codice postale': { sourceLocale: 'it', key: 'postal_code', it: 'Codice postale', de: 'PLZ', fr: 'Code postal', en: 'Postal code' },
+  'prefisso internazionale': { sourceLocale: 'it', key: 'country_phone_code', it: 'Prefisso internazionale', de: 'Ländervorwahl', fr: 'Indicatif téléphonique', en: 'Country phone code' },
+  'n telefono': { sourceLocale: 'it', key: 'phone', it: 'Numero di telefono', de: 'Telefonnummer', fr: 'Numéro de téléphone', en: 'Phone number' },
+  'numero di telefono': { sourceLocale: 'it', key: 'phone', it: 'Numero di telefono', de: 'Telefonnummer', fr: 'Numéro de téléphone', en: 'Phone number' },
+  interno: { sourceLocale: 'it', key: 'phone_extension', it: 'Interno', de: 'Durchwahl', fr: 'Poste', en: 'Phone extension' },
+  paese: { sourceLocale: 'it', key: 'country', it: 'Paese', de: 'Land', fr: 'Pays', en: 'Country' },
+  stato: { sourceLocale: 'it', key: 'state', it: 'Stato / Provincia', de: 'Kanton / Bundesland', fr: 'Canton / État', en: 'State / Province' },
+  nazionalita: { sourceLocale: 'it', key: 'nationality', it: 'Nazionalità', de: 'Nationalität', fr: 'Nationalité', en: 'Nationality' },
+  'tipo dispositivo telefonico': { sourceLocale: 'it', key: 'phone_device_type', it: 'Tipo dispositivo telefonico', de: 'Telefontyp', fr: 'Type d’appareil téléphonique', en: 'Phone device type' },
+  'come ci hai conosciuto': { sourceLocale: 'it', key: 'referral', it: 'Come ci hai conosciuto?', de: 'Wie haben Sie von uns erfahren?', fr: 'Comment nous avez-vous connus ?', en: 'How did you hear about us?' },
+  'come hai saputo di questa posizione': { sourceLocale: 'it', key: 'referral', it: 'Come hai saputo di questa posizione?', de: 'Wie haben Sie von dieser Stelle erfahren?', fr: 'Comment avez-vous pris connaissance de ce poste ?', en: 'How did you hear about this position?' },
 });
 
 const DETERMINISTIC_GERMAN_OPTION_COPIES = Object.freeze({
@@ -8367,11 +8386,26 @@ const DETERMINISTIC_GERMAN_OPTION_COPIES = Object.freeze({
     zurich: { it: 'Zurigo', de: 'Zürich', fr: 'Zurich', en: 'Zurich' },
   }),
   referral: Object.freeze({
+    seleziona: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
+    'sito web aziendale': { it: 'Sito web aziendale', de: 'Unternehmenswebsite', fr: 'Site web de l’entreprise', en: 'Company website' },
+    'portale di lavoro': { it: 'Portale di lavoro', de: 'Stellenportal', fr: 'Portail d’emploi', en: 'Job board' },
+    altro: { it: 'Altro', de: 'Andere', fr: 'Autre', en: 'Other' },
     'stellenportal bund': { it: 'Portale di lavoro della Confederazione', de: 'Stellenportal Bund', fr: 'Portail d’emploi de la Confédération', en: 'Federal jobs portal' },
     'internet stellenportal': { it: 'Internet/portale di lavoro', de: 'Internet/Stellenportal', fr: 'Internet/portail d’emploi', en: 'Internet/job portal' },
     zeitung: { it: 'Giornale', de: 'Zeitung', fr: 'Journal', en: 'Newspaper' },
     'soziale medien': { it: 'Social media', de: 'Soziale Medien', fr: 'Réseaux sociaux', en: 'Social media' },
     empfehlung: { it: 'Raccomandazione', de: 'Empfehlung', fr: 'Recommandation', en: 'Recommendation' },
+  }),
+  phone_device_type: Object.freeze({
+    seleziona: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
+    cellulare: { it: 'Cellulare', de: 'Mobiltelefon', fr: 'Téléphone portable', en: 'Mobile' },
+    mobile: { it: 'Cellulare', de: 'Mobiltelefon', fr: 'Téléphone portable', en: 'Mobile' },
+    mobiltelefon: { it: 'Cellulare', de: 'Mobiltelefon', fr: 'Téléphone portable', en: 'Mobile' },
+    'telefono fisso': { it: 'Telefono fisso', de: 'Festnetz', fr: 'Téléphone fixe', en: 'Landline' },
+    festnetz: { it: 'Telefono fisso', de: 'Festnetz', fr: 'Téléphone fixe', en: 'Landline' },
+    abitazione: { it: 'Abitazione', de: 'Privat', fr: 'Domicile', en: 'Home' },
+    lavoro: { it: 'Lavoro', de: 'Geschäftlich', fr: 'Professionnel', en: 'Work' },
+    altro: { it: 'Altro', de: 'Andere', fr: 'Autre', en: 'Other' },
   }),
   birth_month: Object.freeze({
     januar: { it: 'Gennaio', de: 'Januar', fr: 'Janvier', en: 'January' },
@@ -8559,7 +8593,10 @@ function deterministicGermanOption(option, entry, language, applicationOptionVal
     if (localized) return localized;
   }
   if (entry.key === 'country' || entry.key === 'nationality') {
-    const region = localizedGermanRegionOption(text, language);
+    const sourceLocale = entry.sourceLocale || 'de';
+    const region = sourceLocale === 'de'
+      ? localizedGermanRegionOption(text, language)
+      : localizedRegionOption(text, language, [sourceLocale]);
     if (region) return region;
     if (entry.key === 'nationality') {
       const nationality = nationalityOf(text);
@@ -8598,12 +8635,13 @@ function deterministicGermanLocalization(item, language) {
     : [];
   if (applicationOptions.length && optionMap.length !== applicationOptions.length) return null;
   const fallback = LOCALIZATION_FALLBACKS[language] || LOCALIZATION_FALLBACKS.it;
-  const sameLanguage = language === 'de';
+  const sourceLocale = entry.sourceLocale || 'de';
+  const sameLanguage = language === sourceLocale;
   return {
     ...item,
     question: candidatePrompt || entry[language] || entry.en,
     applicationQuestion: sourceQuestion,
-    applicationQuestionLocale: 'de',
+    applicationQuestionLocale: sourceLocale,
     why: String(item.why || '').trim() || fallback.why,
     ...(applicationOptions.length ? { applicationOptions, options: optionMap.map((pair) => pair.candidate), optionMap } : {}),
     ...(item.validation ? { validation: { ...item.validation, message: String(item.validation.message || '').trim() || fallback.validation } } : {}),
@@ -12335,17 +12373,23 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     await parkRegistrationCredential(authStop);
     return noted({ handoff: 'portal_needs_candidate', authStop });
   };
-  const missingRegistrationHandoff = async (snapshotForQuestions, planForQuestions, { onlyQuestionBatch = false } = {}) => {
+  const missingRegistrationHandoff = async (snapshotForQuestions, planForQuestions, { onlyQuestionBatch = false, checkUnreadable = false, onHandoffStatus = 'park' } = {}) => {
+    const recordFailureStatus = async (reason) => {
+      if (onHandoffStatus === 'unanswered') await ctx.accounts.mark(host, { status: 'unanswered' });
+      else await parkRegistrationCredential(reason);
+    };
     const fields = (snapshotForQuestions?.fields || []).filter((field) => field.inputType !== 'password');
     const requirements = portalRequirementsFromMissingRequired(fields, planForQuestions.missingRequired, {
       candidate,
       candidateLocale: ctx.candidateLocale,
     });
-    if (!onlyQuestionBatch) {
+    if (!onlyQuestionBatch || checkUnreadable) {
       if (requirements.unreadableFields?.length) {
-        await parkRegistrationCredential('privacy_question_unreadable');
+        await recordFailureStatus('privacy_question_unreadable');
         return noted({ handoff: 'question_label_unreadable' });
       }
+    }
+    if (!onlyQuestionBatch) {
       const missingRequiredFieldIds = new Set((planForQuestions.missingRequired || []).map((item) => item.fieldId).filter(Boolean));
       const unhandledRequiredFiles = fields.filter((field) =>
         (field.required === true || field.invalid === true || missingRequiredFieldIds.has(field.id))
@@ -12353,7 +12397,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
         && !uploadIsSatisfied(field)
         && !planForQuestions.actions.some((action) => action.fieldId === field.id && action.action === 'upload'));
       if (unhandledRequiredFiles.length) {
-        await parkRegistrationCredential('privacy_required_file_unhandled');
+        await recordFailureStatus('privacy_required_file_unhandled');
         return noted({ handoff: 'portal_required_file_unhandled' });
       }
     }
@@ -12367,16 +12411,27 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
       });
     } catch (error) {
       if (error?.code === 'portal_question_localization_unavailable') {
-        await parkRegistrationCredential('privacy_question_localization_unavailable');
+        await recordFailureStatus('privacy_question_localization_unavailable');
         return noted({ handoff: 'question_localization_unavailable' });
       }
       throw error;
     }
     if (!request) return null;
-    await parkRegistrationCredential('privacy_question_missing');
+    await recordFailureStatus('privacy_question_missing');
     return noted(request);
   };
+  const registrationTransitionedToApplicationForm = (candidateSnapshot) => authPageKind(candidateSnapshot) === 'none'
+    && !hasExistingAccountPrompt(candidateSnapshot)
+    && !codeField(candidateSnapshot)
+    && !VERIFY_PAGE_RE.test(accountResponseText(candidateSnapshot))
+    && !candidateSnapshot?.passwordVisible
+    && !(candidateSnapshot?.fields || []).some((field) => field.inputType === 'password')
+    && (hasApplicationForm(candidateSnapshot) || Boolean(findButton(candidateSnapshot?.buttons, NEXT_RE) || findButton(candidateSnapshot?.buttons, SUBMIT_RE)));
   while (true) {
+    if (repairAttempts > 0 && registrationTransitionedToApplicationForm(registrationSnapshot)) {
+      await ctx.accounts.mark(host, { status: 'created' });
+      return noted({ snapshot: registrationSnapshot, reopen: true });
+    }
     const plannedActions = registrationPlan.actions.filter((action) => !registrationActionSatisfied(
       registrationSnapshot.fields.find((field) => field.id === action.fieldId), action,
     ));
@@ -12521,6 +12576,10 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
       }
       return noted(accountHandoff('account', 'account_exists', 'registration'));
     }
+    if (registrationTransitionedToApplicationForm(after)) {
+      await ctx.accounts.mark(host, { status: 'created' });
+      return noted({ snapshot: after, reopen: !after.passwordVisible });
+    }
     const outcome = registrationOutcome(after);
     if (outcome !== 'refused') {
       await ctx.accounts.mark(host, { status: 'created' });
@@ -12542,23 +12601,12 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     const repairSnapshot = accountRegistrationSnapshot({ ...after, fields: after.fields.filter((field) => field.inputType !== 'password') });
     const repairPlan = await planPage({ snapshot: repairSnapshot, candidate, candidateLocale: ctx.candidateLocale, codex: ctx.codex });
     if (repairPlan.missingRequired.length) {
-      const repairedRequirements = portalRequirementsFromMissingRequired(repairSnapshot.fields, repairPlan.missingRequired, { candidate, candidateLocale: ctx.candidateLocale });
-      if (repairedRequirements.unreadableFields?.length) {
-        await ctx.accounts.mark(host, { status: 'unanswered' });
-        return noted({ handoff: 'question_label_unreadable' });
-      }
-      const request = await portalRequirementsForCandidate(repairedRequirements, {
-        candidateLocale: ctx.candidateLocale,
-        applicationLocale: ctx.language,
-        codex: ctx.codex,
-        log: ctx.log,
+      const repairHandoff = await missingRegistrationHandoff(repairSnapshot, repairPlan, {
+        onlyQuestionBatch: true,
+        checkUnreadable: true,
+        onHandoffStatus: 'unanswered',
       });
-      if (request) {
-        // Keep the credential for this order: a candidate's answer resumes this
-        // registration, while a generic account flow can recreate it if absent.
-        await ctx.accounts.mark(host, { status: 'unanswered' });
-        return noted(request);
-      }
+      if (repairHandoff) return repairHandoff;
     }
 
     const retryableFields = accountRegistrationSnapshot(after).fields
