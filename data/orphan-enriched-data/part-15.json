@@ -14570,9 +14570,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
-        "en": "carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
-        "de": "carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
-        "fr": "carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich"
+        "en": "carpenter-for-service-and-maintenance-work-fachkraft-ch-gmbh-zurich",
+        "de": "schreiner-in-fur-service-und-unterhaltsarbeiten-zurich-zurich-fachkraft-ch",
+        "fr": "charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich"
       },
       "localePaths": {
         "it": "/cerca-lavoro-zurigo/carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
@@ -14580,12 +14580,13 @@
         "de": "/de/jobs-im-zurich/carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
         "fr": "/fr/trouver-emploi-zurich/carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/schreiner-in-zuerich-tryhire-321172",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -15550,9 +15551,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich",
-        "en": "charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich",
-        "de": "charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich",
+        "it": "carpentiere-per-lavori-di-assistenza-e-manutenzione-fachkraft-ch-gmbh-zurich",
+        "en": "carpenter-for-service-and-maintenance-work-fachkraft-ch-gmbh-zurich",
+        "de": "schreiner-in-fur-service-und-unterhaltsarbeiten-zurich-zurich-fachkraft-ch",
         "fr": "charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich"
       },
       "localePaths": {
@@ -15561,12 +15562,13 @@
         "de": "/de/jobs-im-zurich/charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich",
         "fr": "/fr/trouver-emploi-zurich/charpentier-pour-travaux-d-entretien-et-de-maintenance-fachkraft-ch-gmbh-zurich"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.fachkraft.ch/stellen/schreiner-in-zuerich-tryhire-321172",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -16624,6 +16626,11 @@
           "impressions": 3
         },
         {
+          "query": "concorsi chiasso",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "job chiasso",
           "clicks": 0,
           "impressions": 2
@@ -16644,11 +16651,6 @@
           "impressions": 1
         },
         {
-          "query": "concorsi chiasso",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
           "query": "ja",
           "clicks": 0,
           "impressions": 1
@@ -16664,7 +16666,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 23,
+      "totalImpressions": 24,
       "totalClicks": 0,
       "topQuery": "lehrstellen chiasso",
       "title": "chiasso",
@@ -16723,7 +16725,7 @@
         {
           "query": "job contact chiasso",
           "clicks": 0,
-          "impressions": 9
+          "impressions": 11
         },
         {
           "query": "job chiasso",
@@ -16732,6 +16734,16 @@
         },
         {
           "query": "jobs chiasso",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "lavoro a chiasso svizzera",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "offerte di lavoro chiasso svizzera",
           "clicks": 0,
           "impressions": 4
         },
@@ -16751,7 +16763,12 @@
           "impressions": 2
         },
         {
-          "query": "lavoro a chiasso svizzera",
+          "query": "comune di chiasso concorsi",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "easy work chiasso",
           "clicks": 0,
           "impressions": 2
         },
@@ -16762,11 +16779,6 @@
         },
         {
           "query": "offerte di lavoro chiasso",
-          "clicks": 0,
-          "impressions": 2
-        },
-        {
-          "query": "offerte di lavoro chiasso svizzera",
           "clicks": 0,
           "impressions": 2
         },
@@ -16794,19 +16806,9 @@
           "query": "agenzia di lavoro chiasso",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "agenzia lavoro chiasso",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "agenzie chiasso lavoro",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 110,
+      "totalImpressions": 121,
       "totalClicks": 0,
       "topQuery": "full time jobs near me",
       "title": "chiasso",
@@ -16853,14 +16855,14 @@
           "impressions": 4
         },
         {
-          "query": "job chiasso",
+          "query": "concorsi chiasso",
           "clicks": 0,
           "impressions": 3
         },
         {
-          "query": "concorsi chiasso",
+          "query": "job chiasso",
           "clicks": 0,
-          "impressions": 2
+          "impressions": 3
         },
         {
           "query": "lavoro a chiasso",
@@ -16879,6 +16881,11 @@
         },
         {
           "query": "annunci chiasso",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "comune di chiasso concorsi",
           "clicks": 0,
           "impressions": 1
         },
@@ -16903,7 +16910,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 19,
+      "totalImpressions": 21,
       "totalClicks": 0,
       "topQuery": "offerte di lavoro chiasso svizzera",
       "title": "chiasso",
@@ -16950,37 +16957,37 @@
         {
           "query": "lavoro a chiasso",
           "clicks": 0,
-          "impressions": 833
+          "impressions": 877
         },
         {
           "query": "lavoro chiasso",
           "clicks": 1,
-          "impressions": 61
+          "impressions": 63
         },
         {
           "query": "offerte lavoro chiasso",
           "clicks": 0,
-          "impressions": 52
+          "impressions": 54
         },
         {
           "query": "cerco lavoro chiasso",
           "clicks": 0,
-          "impressions": 44
+          "impressions": 45
         },
         {
           "query": "offerte di lavoro chiasso",
           "clicks": 0,
-          "impressions": 42
-        },
-        {
-          "query": "lavoro svizzera chiasso",
-          "clicks": 0,
-          "impressions": 39
+          "impressions": 45
         },
         {
           "query": "cerco lavoro a chiasso",
           "clicks": 0,
-          "impressions": 38
+          "impressions": 40
+        },
+        {
+          "query": "lavoro svizzera chiasso",
+          "clicks": 0,
+          "impressions": 40
         },
         {
           "query": "chiasso lavoro",
@@ -16990,11 +16997,16 @@
         {
           "query": "lavorare a chiasso",
           "clicks": 1,
-          "impressions": 28
+          "impressions": 29
         },
         {
           "query": "lavora con noi chiasso",
           "clicks": 2,
+          "impressions": 25
+        },
+        {
+          "query": "offerte lavoro chiasso per italiani",
+          "clicks": 0,
           "impressions": 24
         },
         {
@@ -17003,14 +17015,14 @@
           "impressions": 23
         },
         {
-          "query": "offerte lavoro chiasso per italiani",
-          "clicks": 0,
-          "impressions": 23
-        },
-        {
           "query": "lavoro chiasso svizzera",
           "clicks": 0,
-          "impressions": 20
+          "impressions": 21
+        },
+        {
+          "query": "offerte di lavoro a chiasso svizzera",
+          "clicks": 0,
+          "impressions": 19
         },
         {
           "query": "chiasso offerte di lavoro",
@@ -17018,12 +17030,12 @@
           "impressions": 18
         },
         {
-          "query": "offerte di lavoro a chiasso svizzera",
+          "query": "annunci chiasso",
           "clicks": 0,
-          "impressions": 18
+          "impressions": 16
         },
         {
-          "query": "annunci chiasso",
+          "query": "offerte di lavoro chiasso svizzera",
           "clicks": 0,
           "impressions": 16
         },
@@ -17033,14 +17045,9 @@
           "impressions": 15
         },
         {
-          "query": "offerte di lavoro chiasso svizzera",
-          "clicks": 0,
-          "impressions": 15
-        },
-        {
           "query": "offerte lavoro svizzera chiasso",
           "clicks": 0,
-          "impressions": 14
+          "impressions": 15
         },
         {
           "query": "agenzia lavoro chiasso",
@@ -17048,7 +17055,7 @@
           "impressions": 13
         }
       ],
-      "totalImpressions": 1645,
+      "totalImpressions": 1736,
       "totalClicks": 9,
       "topQuery": "lavoro a chiasso",
       "title": "chiasso",
@@ -28330,7 +28337,7 @@
         {
           "query": "offerte di lavoro educatrice svizzera italiana",
           "clicks": 25,
-          "impressions": 71
+          "impressions": 72
         },
         {
           "query": "offerte lavoro educatore ticino",
@@ -28355,7 +28362,7 @@
         {
           "query": "offerte di lavoro educatore ticino",
           "clicks": 4,
-          "impressions": 33
+          "impressions": 34
         },
         {
           "query": "offerte lavoro educatore canton ticino",
@@ -28423,7 +28430,7 @@
           "impressions": 19
         }
       ],
-      "totalImpressions": 1290,
+      "totalImpressions": 1301,
       "totalClicks": 124,
       "topQuery": "educatore sociale offerte lavoro ticino",
       "title": "Educatori",
@@ -29625,6 +29632,69 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "employee-facility-management-80-hirslanden-klinik-biel-bienne",
+      "locale": "en",
+      "path": "/en/find-jobs-bern/employee-facility-management-80-hirslanden-klinik-biel-bienne/",
+      "observedPaths": {
+        "en": "/en/find-jobs-bern/employee-facility-management-80-hirslanden-klinik-biel-bienne/"
+      },
+      "queries": [
+        {
+          "query": "hirslanden emploi",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "hirslanden stellen",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "hirslanden emploi",
+      "title": "Employee facility management hirslanden klinik bienne",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Biel",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "en": "employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "de": "employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "fr": "employee-facility-management-80-hirslanden-klinik-biel-bienne"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "en": "/en/find-jobs-bern/employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "de": "/de/jobs-im-bern/employee-facility-management-80-hirslanden-klinik-biel-bienne",
+        "fr": "/fr/trouver-emploi-berne/employee-facility-management-80-hirslanden-klinik-biel-bienne"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -37140,6 +37210,69 @@
       ]
     },
     {
+      "slug": "gossau",
+      "locale": "de",
+      "path": "/de/jobs-in-st-gallen/gossau/",
+      "observedPaths": {
+        "de": "/de/jobs-in-st-gallen/gossau/"
+      },
+      "queries": [
+        {
+          "query": "job gossau sg",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "jobs gossau",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "job gossau sg",
+      "title": "gossau",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Gossau",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "gossau",
+        "en": "gossau",
+        "de": "gossau",
+        "fr": "gossau"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-san-gallo/gossau",
+        "en": "/en/find-jobs-st-gallen/gossau",
+        "de": "/de/jobs-im-st-gallen/gossau",
+        "fr": "/fr/trouver-emploi-saint-gall/gossau"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "graduate-nurse-endoscopy-a-60-100-hirslanden-klinik-aarau",
       "locale": "it",
       "path": "/en/find-jobs-aargau/graduate-nurse-endoscopy-a-60-100-hirslanden-klinik-aarau",
@@ -42354,6 +42487,68 @@
         "gsc",
         "all-known-slugs",
         "slug-parsing"
+      ]
+    },
+    {
+      "slug": "installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+      "locale": "it",
+      "path": "/cerca-lavoro-grigioni/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-grigioni/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch/"
+      },
+      "queries": [
+        {
+          "query": "lavoro frontalieri svizzera offerte",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavoro svizzera frontalieri",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "lavoro frontalieri svizzera offerte",
+      "title": "Installatore meccanico muntener thomas personal und unternehmensberatung ag grusch",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "en": "installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "de": "installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "fr": "installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-grigioni/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "en": "/en/find-jobs-graubunden/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "de": "/de/jobs-im-graubunden/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+        "fr": "/fr/trouver-emploi-grisons/installatore-meccanico-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
       ]
     },
     {

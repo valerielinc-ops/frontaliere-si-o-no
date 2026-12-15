@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-44024",
+      "sourceKey": "ZH",
+      "sourceRecordId": "44024",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "54643",
+      "normalizedPlate": "ZH54643",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 560,
+      "bidCount": 13,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/44024",
+      "sourceFetchedAt": "2026-12-09T03:51:02.214Z",
+      "lastVerifiedAt": "2026-12-09T03:51:02.214Z",
+      "firstSeenAt": "2026-12-03T07:18:33.790Z",
+      "lastSeenAt": "2026-12-09T03:51:02.214Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "99338fd3607c"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sonarsource",
-  "assembledAt": "2026-12-08T21:44:15.798Z",
+  "assembledAt": "2026-12-13T20:27:10.375Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -1491,12 +1491,12 @@
     },
     {
       "id": "sonarsource-99559439c18e",
-      "slug": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch",
+      "slug": "enterprise-account-executive-spagnolo-e-altoparlante-italiano-sonarsource-sonar-geneva",
       "slugByLocale": {
         "en": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch",
-        "it": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch",
-        "de": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch",
-        "fr": "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch"
+        "it": "enterprise-account-executive-spagnolo-e-altoparlante-italiano-sonarsource-sonar-geneva",
+        "de": "enterprise-account-executive-spanischer-und-italienischer-sprecher-sonarsource-sonar-geneva",
+        "fr": "executif-de-compte-d-entreprise-president-espagnol-et-italien-sonarsource-sonar-geneva"
       },
       "company": "SonarSource (Sonar)",
       "companyKey": "sonarsource",
@@ -1558,14 +1558,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:44:04.365Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:44:04.365Z"
+      "firstSeenAt": "2026-12-08T21:44:04.365Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch"
+        ],
+        "de": [
+          "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch"
+        ],
+        "fr": [
+          "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch"
+        ]
+      },
+      "previousSlugs": [
+        "enterprise-account-executive-spanish-and-italian-speaker-sonarsource-ch"
+      ]
     },
     {
       "id": "sonarsource-3b0f6bcba4d5",
       "slug": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "gestione-dell-ingegneria-sonarsource-sonar-geneva",
-        "en": "engineering-manager-sonarsource-ch",
+        "en": "engineering-manager-sonarsource-sonar-geneva",
         "de": "technischer-leiter-sonarsource-sonar-geneva",
         "fr": "directeur-technique-sonarsource-sonar-geneva"
       },
@@ -1609,15 +1623,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "engineering-manager-sonarsource-ch",
-        "engineering-manager-sonarsource-sonar-geneva"
+        "engineering-manager-sonarsource-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "engineering-manager-sonarsource-ch"
         ],
         "en": [
-          "engineering-manager-sonarsource-sonar-geneva"
+          "engineering-manager-sonarsource-ch"
         ],
         "de": [
           "engineering-manager-sonarsource-ch"
@@ -1735,7 +1748,7 @@
       "slug": "ai-systems-ingegnere-sonarsource-sonar-geneva",
       "slugByLocale": {
         "it": "ai-systems-ingegnere-sonarsource-sonar-geneva",
-        "en": "ai-systems-engineer-sonarsource-ch",
+        "en": "ai-systems-engineer-sonarsource-sonar-geneva",
         "de": "ai-systems-ingenieur-sonarsource-sonar-geneva",
         "fr": "ai-systems-ingenieur-sonarsource-sonar-geneva"
       },
@@ -1779,15 +1792,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ai-systems-engineer-sonarsource-ch",
-        "ai-systems-engineer-sonarsource-sonar-geneva"
+        "ai-systems-engineer-sonarsource-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ai-systems-engineer-sonarsource-ch"
         ],
         "en": [
-          "ai-systems-engineer-sonarsource-sonar-geneva"
+          "ai-systems-engineer-sonarsource-ch"
         ],
         "de": [
           "ai-systems-engineer-sonarsource-ch"

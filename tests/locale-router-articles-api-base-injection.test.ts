@@ -7,6 +7,7 @@
  * and that with the switch off the pipeline is exactly the previous one.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
@@ -150,7 +151,7 @@ describe('switch on', () => {
     handler.element(el);
     handler.element(el);
     expect(seen).toEqual([[
-      '<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||"https://consolatoliechtenstein-art.github.io/frontaliere-articles"</script>',
+      `<script>window.__ARTICLES_API_BASE__=window.__ARTICLES_API_BASE__||${JSON.stringify(DEFAULT_ARTICLES_API_BASE)}</script>`,
       { html: true },
     ]]);
     // The tag executes: defined values win, undefined gets the CDN base.
@@ -159,7 +160,7 @@ describe('switch on', () => {
       new Function('window', articlesApiBaseScriptTag().replace(/^<script>|<\/script>$/g, ''))(w);
       return w.__ARTICLES_API_BASE__;
     };
-    expect(run()).toBe('https://consolatoliechtenstein-art.github.io/frontaliere-articles');
+    expect(run()).toBe(DEFAULT_ARTICLES_API_BASE);
     expect(run('http://127.0.0.1:1')).toBe('http://127.0.0.1:1');
   });
 

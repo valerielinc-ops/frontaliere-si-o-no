@@ -1,6 +1,6 @@
 {
   "crawlerKey": "zurzach-care",
-  "assembledAt": "2026-12-08T21:23:47.356Z",
+  "assembledAt": "2026-12-13T20:37:43.646Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -6428,8 +6428,8 @@
       "slugByLocale": {
         "de": "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach",
         "it": "service-mitarbeiterin-service-collaboratore-trice-speisesaal-40-zurzach-care-bad-zurzach",
-        "en": "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach",
-        "fr": "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach"
+        "en": "service-employee-service-employee-dining-room-40-zurzach-care-bad-zurzach",
+        "fr": "service-employe-service-employe-salle-a-manger-40-zurzach-care-bad-zurzach"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6477,6 +6477,12 @@
       "previousSlugsByLocale": {
         "it": [
           "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach"
+        ],
+        "en": [
+          "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach"
+        ],
+        "fr": [
+          "service-mitarbeiterin-service-mitarbeiter-speisesaal-40-zurzach-care-bad-zurzach"
         ]
       },
       "previousSlugs": [
@@ -6517,12 +6523,12 @@
     },
     {
       "id": "zurzach-care-b80d5b7afa55",
-      "slug": "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel",
+      "slug": "formazione-professionale-formazione-professionale-cura-100-zurzach-care-basel",
       "slugByLocale": {
         "de": "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel",
-        "it": "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel",
-        "en": "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel",
-        "fr": "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel"
+        "it": "formazione-professionale-formazione-professionale-cura-100-zurzach-care-basel",
+        "en": "vocational-trainer-vocational-trainer-care-100-zurzach-care-basel",
+        "fr": "entraineur-professionnel-entraineur-professionnel-soins-100-zurzach-care-basel"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6584,16 +6590,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:22:25.620Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:22:25.620Z"
+      "firstSeenAt": "2026-12-08T21:22:25.620Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel"
+        ],
+        "en": [
+          "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel"
+        ],
+        "fr": [
+          "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel"
+        ]
+      },
+      "previousSlugs": [
+        "berufsbildnerin-berufsbildner-pflege-100-zurzach-care-basel"
+      ]
     },
     {
       "id": "zurzach-care-ed7516793940",
-      "slug": "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden",
+      "slug": "massaggiatore-trice-wellness-con-retribuzione-oraria-20-zurzach-care-baden",
       "slugByLocale": {
         "de": "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden",
-        "it": "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden",
-        "en": "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden",
-        "fr": "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden"
+        "it": "massaggiatore-trice-wellness-con-retribuzione-oraria-20-zurzach-care-baden",
+        "en": "wellness-massage-therapist-on-an-hourly-basis-20-zurzach-care-baden",
+        "fr": "masseur-euse-bien-etre-remunere-e-a-l-heure-20-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6655,7 +6675,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:22:24.989Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:22:24.989Z"
+      "firstSeenAt": "2026-12-08T21:22:24.989Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden"
+        ],
+        "en": [
+          "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden"
+        ],
+        "fr": [
+          "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden"
+        ]
+      },
+      "previousSlugs": [
+        "wellnessmasseur-in-im-stundenlohn-20-zurzach-care-baden"
+      ]
     },
     {
       "id": "zurzach-care-f2474c823d27",

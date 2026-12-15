@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * pull-articles-corpus.mjs — bring the article CORPUS back from nanako.
+ * pull-articles-corpus.mjs — legacy corpus consumer with explicit private source.
  *
  * WHY THIS EXISTS
  * ───────────────
@@ -24,9 +24,9 @@
  * has to come back.
  *
  * DIRECTION AND OWNERSHIP. This is a CONSUMER pull, not a return of ownership.
- * nanako generates, renders and publishes; this repo copies the corpus in so
- * its bundle can list what already exists. It never writes back — that is what
- * `mirror-articles-corpus.yml` did and it stays retired.
+ * The source must be supplied explicitly through ARTICLES_CORPUS_REMOTE after
+ * the private transport is qualified. No retired GitHub repository is used as
+ * a default or fallback.
  *
  * SAFETY. Refuses rather than degrades, in the same posture as
  * pull-articles-api.mjs: a fetch failure, an empty tree, or a corpus that
@@ -98,7 +98,8 @@ import {
 import { articleExcerptFiles } from './ci/check-article-excerpt-completeness.mjs';
 import { repairArticleExcerptFiles } from './lib/article-excerpt-repair.mjs';
 import { emitSkip, pinVerdict, publishPin, readPin } from './lib/articles-sync-pin.mjs';
-import { PUBLISHER_SOURCE_REPOSITORY } from './ci/verify-publisher-dispatch.mjs';
+import { isGitHubRemote } from './lib/corpus-identity.mjs';
+import { assertNoGitUrlRewrite } from './lib/git-url-rewrite-guard.mjs';
 import { countFiles, isCantonCorpusPath, mirrorTree } from './lib/corpus-canton-exclusion.mjs';
 
 // Canton article sections stay in the corpus: served from R2 by the Worker,
@@ -118,8 +119,7 @@ const ALLOW_DELETIONS = process.argv.includes('--allow-deletions');
 const REGISTRY_FILES = ['routerBlogData.ts', 'routerSwissData.ts'];
 
 
-const REMOTE = process.env.ARTICLES_CORPUS_REMOTE
-  ?? `https://github.com/${PUBLISHER_SOURCE_REPOSITORY}.git`;
+const REMOTE = String(process.env.ARTICLES_CORPUS_REMOTE ?? '').trim();
 const BRANCH = process.env.ARTICLES_CORPUS_BRANCH ?? 'main';
 const ROOT = process.cwd();
 const DEST = path.join(ROOT, 'packages', 'articles', 'content');
@@ -414,6 +414,13 @@ function validateIncomingArticleExcerpts(contentRoot) {
 // Resolved BEFORE the clone, because a manifest we cannot read is a sync we must
 // not start: an unpinned clone is exactly the HEAD-vs-published-API skew that
 // reddens tests/blog-slugs-sitemap-sync.test.ts on every open branch.
+if (!REMOTE) {
+  throw new Error('ARTICLES_CORPUS_REMOTE is required; the retired GitHub corpus fallback is prohibited');
+}
+if (isGitHubRemote(REMOTE)) {
+  throw new Error('GitHub corpus transports are prohibited; configure the qualified private source');
+}
+assertNoGitUrlRewrite(REMOTE);
 const manifest = await fetchManifest();
 const pin = pinVerdict({ pinned: readPin(), manifestCommit: manifest?.commit });
 
@@ -620,8 +627,7 @@ try {
     }
     console.error(
       '[pull-articles-corpus] nothing written. Two legitimate ways forward:\n' +
-      '  (a) the article should live → restore it in the corpus repo, which OWNS it ' +
-      `(${PUBLISHER_SOURCE_REPOSITORY}), then re-run this sync;\n` +
+      '  (a) the article should live → restore it in the private corpus source, then re-run this sync;\n' +
       '  (b) the article should go → add its four locale URLs to the `redirects` table in ' +
       'build-plugins/legacyRedirectsPlugin.ts (pattern: PR #5299), then re-run.\n' +
       'Editing the sitemaps or the registry by hand is neither: the page stays live on the ' +

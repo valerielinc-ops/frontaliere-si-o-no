@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 import {
   loadArticleBodyApi,
+  loadArticlePublicationIndex,
   resetArticleBodyApiForTests,
   type ArticleBodyApiLocale,
 } from '@/services/articleBodyApi';
@@ -11,7 +13,7 @@ const META: { title: string; excerpt: string; imageAlt: string | null } = {
   title: 'Titolo verificato', excerpt: 'Estratto verificato', imageAlt: 'Alt verificato',
 };
 const TRANSLATIONS = { body1: 'Uno.', body2: 'Due.', body3: 'Tre.', faq: '[{"question":"D?","answer":"R."}]' };
-const BASE = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
+const BASE = DEFAULT_ARTICLES_API_BASE;
 
 async function revision(
   locale: ArticleBodyApiLocale,
@@ -120,6 +122,46 @@ afterEach(() => {
 });
 
 describe('published article body API', () => {
+  it('uses the validated publication manifest and locale index without fetching a body', async () => {
+    const hash = await revision('it');
+    const generatedAt = new Date(Date.now() - 60_000).toISOString();
+    const fetchMock = installFetch((url) => {
+      if (url.pathname.endsWith('/manifest.json')) return response({ ...manifest(), generatedAt });
+      expect(url.pathname).toMatch(/\/bodies\/frontaliere\/it\/index\.json$/);
+      return response(index('it', hash));
+    });
+    const controller = new AbortController();
+    await expect(loadArticlePublicationIndex('frontaliere', 'it', controller.signal)).resolves.toEqual({
+      publishedAt: Date.parse(generatedAt), ids: new Set([ARTICLE_ID]),
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not treat a missing timestamp or disagreeing index as publication evidence', async () => {
+    const generatedAt = new Date(Date.now() - 60_000).toISOString();
+    const fetchMock = installFetch((url) => url.pathname.endsWith('/manifest.json')
+      ? response({ ...manifest(2), generatedAt })
+      : response(index('it', 'a'.repeat(64))));
+    const controller = new AbortController();
+    await expect(loadArticlePublicationIndex('frontaliere', 'it', controller.signal)).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    resetArticleBodyApiForTests();
+    fetchMock.mockImplementationOnce(async () => response(manifest()));
+    await expect(loadArticlePublicationIndex('frontaliere', 'it', controller.signal)).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not start the list index after navigation aborts the manifest consumer', async () => {
+    const controller = new AbortController();
+    const fetchMock = installFetch(() => {
+      controller.abort();
+      return response({ ...manifest(), generatedAt: new Date(Date.now() - 60_000).toISOString() });
+    });
+    await expect(loadArticlePublicationIndex('frontaliere', 'it', controller.signal)).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+
   it('checks the identity and canonical SHA-256 revision before returning metadata, body and FAQ', async () => {
     const hash = await revision('it');
     const calls: string[] = [];

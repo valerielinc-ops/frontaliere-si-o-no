@@ -1,0 +1,24 @@
+{
+  "companyKey": "rutishauser-divino-ch",
+  "companyName": "Rutishauser-Divino SA",
+  "companyHost": "fenaco.com",
+  "verifiedEmployerDomain": "rutishauser-divino.ch",
+  "platform": "fenaco.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.fenaco.com/karriere/offene-stellen"
+  ],
+  "detailTemplate": "/karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Deine Karrierechancen",
+    "Dein Kontakt für Fragen"
+  ],
+  "canton": "SH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:35:24.200Z",
+  "candidateKey": "rutishauser-divino@winterthur"
+}

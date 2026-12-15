@@ -1,6 +1,6 @@
 {
   "crawlerKey": "swica",
-  "assembledAt": "2026-12-08T21:30:57.541Z",
+  "assembledAt": "2026-12-13T20:32:08.391Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -1436,7 +1436,7 @@
       "slugByLocale": {
         "it": "impiegato-a-amministrativo-a-in-telemedicina-con-ottime-conoscenze-del-francese-e-dell-inglese-tutti-sante24-winterthur",
         "en": "telemedicine-with-very-good-knowledge-of-french-and-english-all-sante24-winterthur",
-        "de": "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-swica",
+        "de": "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-sante24-winterthur",
         "fr": "telemedecine-avec-une-tres-bonne-connaissance-du-francais-et-de-l-anglais-tous-sante24-winterthur"
       },
       "company": "santé24",
@@ -1496,7 +1496,7 @@
           "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-sante24-winterthur"
         ],
         "de": [
-          "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-sante24-winterthur"
+          "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-swica"
         ],
         "fr": [
           "sachbearbeiter-telemedizin-mit-sehr-guten-franzosisch-und-englischkenntnissen-alle-sante24-winterthur"
@@ -1700,7 +1700,7 @@
       "slugByLocale": {
         "it": "psicologo-senior-tutti-sante24-winterthur",
         "en": "senior-psychologist-all-sante24-winterthur",
-        "de": "oberpsychologin-oberpsychologe-alle-swica-winterthur",
+        "de": "oberpsychologin-oberpsychologe-alle-sante24-winterthur",
         "fr": "psychologue-principal-tous-sante24-winterthur"
       },
       "company": "santé24",
@@ -1758,7 +1758,7 @@
           "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
         ],
         "de": [
-          "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
+          "oberpsychologin-oberpsychologe-alle-swica-winterthur"
         ],
         "fr": [
           "oberpsychologin-oberpsychologe-alle-sante24-winterthur"
@@ -1951,9 +1951,9 @@
     },
     {
       "id": "swica-7d3fe38fe6ff",
-      "slug": "gestionnaire-sante-ambulatoire-tous-swica-gesundheitsorganisation-lausanne",
+      "slug": "responsabile-salute-ambulatoria-tutti-swica-gesundheitsorganisation-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-sante-ambulatoire-tous-swica-gesundheitsorganisation-lausanne",
+        "it": "responsabile-salute-ambulatoria-tutti-swica-gesundheitsorganisation-lausanne",
         "en": "gestionnaire-sante-ambulatoire-tous-swica-lausanne",
         "de": "gestionnaire-sante-ambulatoire-tous-swica-lausanne",
         "fr": "gestionnaire-sante-ambulatoire-tous-swica-lausanne"
@@ -2001,11 +2001,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-sante-ambulatoire-tous-swica-lausanne"
+        "gestionnaire-sante-ambulatoire-tous-swica-lausanne",
+        "gestionnaire-sante-ambulatoire-tous-swica-gesundheitsorganisation-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-sante-ambulatoire-tous-swica-lausanne"
+          "gestionnaire-sante-ambulatoire-tous-swica-lausanne",
+          "gestionnaire-sante-ambulatoire-tous-swica-gesundheitsorganisation-lausanne"
         ]
       },
       "firstSeenAt": "2026-12-07T21:40:30.413Z",
@@ -2028,9 +2030,9 @@
     },
     {
       "id": "swica-451bbe0ead4c",
-      "slug": "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne",
+      "slug": "direttore-sanitario-stazionario-tutti-swica-gesundheitsorganisation-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne",
+        "it": "direttore-sanitario-stazionario-tutti-swica-gesundheitsorganisation-lausanne",
         "en": "gestionnaire-sante-stationnaire-tous-swica-lausanne",
         "de": "gestionnaire-sante-stationnaire-tous-swica-lausanne",
         "fr": "gestionnaire-sante-stationnaire-tous-swica-lausanne"
@@ -2078,11 +2080,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gestionnaire-sante-stationnaire-tous-swica-lausanne"
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne",
+        "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gestionnaire-sante-stationnaire-tous-swica-lausanne"
+          "gestionnaire-sante-stationnaire-tous-swica-lausanne",
+          "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne"
         ]
       },
       "firstSeenAt": "2026-08-19T10:15:49.785Z",

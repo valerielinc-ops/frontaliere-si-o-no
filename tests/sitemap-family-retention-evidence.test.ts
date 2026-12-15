@@ -19,6 +19,9 @@ import {
 } from '../scripts/ci/build-sitemap-family-bridge-evidence.mjs';
 import {
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+  SITEMAP_DEMAND_NOINDEX_DECISION_REASON,
+  SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
+  SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
   SITEMAP_FAMILY_NOINDEX_HUB_REASON,
   SITEMAP_FAMILY_RETENTION_REASON,
   SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
@@ -34,6 +37,7 @@ import {
   type LowYieldSitemapEvidence,
 } from '../build-plugins/shared/lowYieldSitemapPolicy';
 import { writeLowYieldLeftOutReceipts } from '../build-plugins/shared/lowYieldLeftOutReceipt';
+import { writeDemandNoindexReceipts } from '../build-plugins/eventsSeoPagesPlugin';
 
 const NO_DECLARATIONS = { version: 1, decreases: [] };
 const ORIGIN = 'https://frontaliereticino.ch';
@@ -928,5 +932,194 @@ describe('event hubs that turn noindex,follow (K10-B)', () => {
     const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf('profession-cantons', urls2));
     expect(result.retained).toEqual([]);
     expect(result.regressions).toHaveLength(1);
+  });
+});
+
+describe('upcoming event details the P1 demand gate set noindex,follow (EV)', () => {
+  const roots: string[] = [];
+  afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
+
+  const DEMAND_FAMILY = SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES.events;
+  const SITEMAP = 'sitemap-eventi.xml';
+  // Invented fixtures: one gated event in the four languages, plus unrelated URLs.
+  const gatedPaths = {
+    it: '/eventi/zurigo/borgo-finto/serata-inventata-2027-03-20/',
+    en: '/en/events/zurich/borgo-finto/serata-inventata-2027-03-20/',
+    de: '/de/veranstaltungen/zurich/borgo-finto/serata-inventata-2027-03-20/',
+    fr: '/fr/evenements/zurich/borgo-finto/serata-inventata-2027-03-20/',
+  };
+  const gated = Object.values(gatedPaths).map((p) => `${ORIGIN}${p}`);
+  const keep = `${ORIGIN}/eventi/ticino/citta-finta/festa-inventata-2027-01-01/`;
+  const route = (url: string) => new URL(url).pathname.replace(/^\/+|\/+$/gu, '');
+  const html = (url: string, robots = 'noindex,follow', canonical = url) =>
+    `<!doctype html><html><head><meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}"></head><body>x</body></html>`;
+
+  function distWith(files: Record<string, string>): string {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'demand-retention-'));
+    roots.push(root);
+    for (const [name, contents] of Object.entries(files)) {
+      const file = path.join(root, name, 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, contents);
+    }
+    return root;
+  }
+
+  /** The receipt as the plugin writes it: paths with their decisions. */
+  function writeDemandReceipt(
+    root: string,
+    listed: string[],
+    decision: Record<string, string | number> = { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 0, windowDays: 90 },
+  ) {
+    const paths = listed.map((u) => new URL(u).pathname);
+    writeLowYieldLeftOutReceipts({
+      distDir: root, family: DEMAND_FAMILY, leftOutPaths: paths, decisions: new Map(paths.map((p) => [p, decision])),
+    });
+    writeLowYieldLeftOutReceipts({ distDir: root, family: 'events', leftOutPaths: [] });
+    writeLowYieldLeftOutReceipts({ distDir: root, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [] });
+  }
+
+  function run(root: string, removed: string[]) {
+    const previous = snapshot({ [SITEMAP]: [keep, ...removed] });
+    const current = snapshot({ [SITEMAP]: [keep] });
+    const leftOutDir = path.join(root, 'assets');
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: root, leftOutDir });
+    const leftOut = loadSitemapLeftOutReceipts(leftOutDir);
+    return { retention, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention, leftOut) };
+  }
+
+  it('a demand-gated detail with receipt and a conforming noindex,follow page is accepted in all four languages', () => {
+    const root = distWith(Object.fromEntries(gated.map((u) => [route(u), html(u)])));
+    writeDemandReceipt(root, gated);
+    const { retention, result } = run(root, gated);
+    expect(retention.notRetained).toEqual([]);
+    expect(retention.entries).toHaveLength(4);
+    expect(retention.entries[0]).toMatchObject({
+      family: 'events', robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
+    });
+    expect(retention.entries[0].hash).toBe(crypto.createHash('sha256').update(html(retention.entries[0].url)).digest('hex'));
+    expect(result.regressions).toEqual([]);
+    expect(result.retained[0]).toMatchObject({ family: 'events', retainedCount: 4 });
+  });
+
+  it('without the demand receipt the same removal is refused and stays a regression', () => {
+    const root = distWith(Object.fromEntries(gated.map((u) => [route(u), html(u)])));
+    writeDemandReceipt(root, []);
+    const { retention, result } = run(root, gated);
+    expect(retention.entries).toEqual([]);
+    expect(retention.notRetained).toHaveLength(4);
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('4 removed URL(s) have no retention evidence');
+  });
+
+  it('with the receipt but an index page, a different canonical or an absent file the URL is refused', () => {
+    const [it, en, de, fr] = gated;
+    const root = distWith({
+      [route(it)]: html(it, 'index,follow'),
+      [route(en)]: html(en, 'noindex,follow', `${ORIGIN}/en/events/altro/`),
+      [route(de)]: html(de),
+    });
+    writeDemandReceipt(root, gated);
+    const { retention, result } = run(root, gated);
+    expect(retention.entries.map((e: { url: string }) => e.url)).toEqual([de]);
+    const reason = (u: string) => retention.notRetained.find((n: { url: string }) => n.url === u)?.reason;
+    expect(reason(it)).toBe('demand-gated page is not noindex,follow');
+    expect(reason(en)).toBe('page canonical is not the page itself');
+    expect(reason(fr)).toBe('page file is absent from dist');
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('a receipt without the gate decision (or with impressions read) covers nothing', () => {
+    const root = distWith(Object.fromEntries(gated.map((u) => [route(u), html(u)])));
+    writeDemandReceipt(root, gated, { reason: 'something-else', impressions: 0, windowDays: 90 });
+    expect(run(root, gated).retention.entries).toEqual([]);
+    const root2 = distWith(Object.fromEntries(gated.map((u) => [route(u), html(u)])));
+    writeDemandReceipt(root2, gated, { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 3, windowDays: 90 });
+    expect(run(root2, gated).retention.entries).toEqual([]);
+  });
+
+  it('a removed URL that is not an event keeps failing, even with a conforming noindex page', () => {
+    const lavoro = [`${ORIGIN}/lavoro/a/`, `${ORIGIN}/lavoro/b/`];
+    const root = distWith(Object.fromEntries(lavoro.map((u) => [route(u), html(u)])));
+    writeDemandReceipt(root, lavoro);
+    const previous = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`, ...lavoro] });
+    const current = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`] });
+    const leftOutDir = path.join(root, 'assets');
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: root, leftOutDir });
+    expect(retention.entries).toEqual([]);
+    const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention, loadSitemapLeftOutReceipts(leftOutDir));
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('an event URL the gate did not decide on (a thin or hub page) is not covered even with noindex,follow', () => {
+    const other = `${ORIGIN}/eventi/zurigo/borgo-finto/pagina-sottile-2027-02-02/`;
+    const root = distWith({ ...Object.fromEntries(gated.map((u) => [route(u), html(u)])), [route(other)]: html(other) });
+    writeDemandReceipt(root, gated);
+    const { retention, result } = run(root, [...gated, other]);
+    expect(retention.entries).toHaveLength(4);
+    expect(retention.notRetained).toEqual([
+      { family: 'events', url: other, reason: 'the low-yield rule did not leave this URL out' },
+    ]);
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('the validator refuses a demand entry the demand receipt does not back, and one on the wrong robots', () => {
+    const entries = gated.map((url) => ({
+      family: 'events', url, path: `${route(url)}/index.html`, hash: 'c'.repeat(64),
+      robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
+    }));
+    const evidence = { schemaVersion: 1, kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND, complete: true, entries, notRetained: [] };
+    const previous = snapshot({ [SITEMAP]: [keep, ...gated] });
+    const current = snapshot({ [SITEMAP]: [keep] });
+    for (const wrongFamily of ['events', SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events]) {
+      const refused = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf(wrongFamily, gated));
+      expect(refused.regressions).toHaveLength(1);
+      expect(refused.retentionEvidenceErrors.join('\n')).toContain('not backed by the left-out receipt');
+    }
+    expect(evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf(DEMAND_FAMILY, gated)).regressions).toEqual([]);
+    const wrong = evaluateSitemapFamilyCoverage(
+      previous, current, NO_DECLARATIONS, null,
+      { ...evidence, entries: entries.map((entry) => ({ ...entry, robots: 'index' })) }, leftOutOf(DEMAND_FAMILY, gated),
+    );
+    expect(wrong.regressions).toHaveLength(1);
+    expect(wrong.retentionEvidenceErrors.join('\n')).toContain('of a demand-gated detail is not noindex,follow');
+  });
+
+  it('the demand reason is reserved for events: another family cannot use it', () => {
+    const urls2 = [`${ORIGIN}/lavoro/a/`, `${ORIGIN}/lavoro/b/`];
+    const evidence = {
+      schemaVersion: 1, kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND, complete: true, notRetained: [],
+      entries: urls2.map((url) => ({
+        family: 'profession-cantons', url, path: `${route(url)}/index.html`, hash: 'c'.repeat(64),
+        robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
+      })),
+    };
+    const previous = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`, ...urls2] });
+    const current = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`] });
+    const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf('profession-cantons', urls2));
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('the plugin writes the receipt only for details the gate refused, in four languages, with the decision', () => {
+    const root = distWith({});
+    const entries = [
+      { canton: 'ZH', comune: 'zurich', slug: 'gated-2027-03-20' },
+      { canton: 'TI', comune: 'lugano', slug: 'exempt-2027-03-21' },
+    ];
+    const count = writeDemandNoindexReceipts(root, entries, (entry) => entry.canton === 'TI');
+    expect(count).toBe(4);
+    expect(sitemapLeftOutReceiptName(DEMAND_FAMILY, 'de')).toBe('sitemap-left-out-events-demand-noindex-de.json');
+    const de = JSON.parse(fs.readFileSync(path.join(root, 'assets', sitemapLeftOutReceiptName(DEMAND_FAMILY, 'de')), 'utf8'));
+    expect(de).toMatchObject({ schemaVersion: 1, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family: DEMAND_FAMILY, locale: 'de' });
+    expect(de.urls).toHaveLength(1);
+    expect(de.urls[0]).toContain('gated-2027-03-20');
+    expect(de.decisions[de.urls[0]]).toEqual({ reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 0, windowDays: 90 });
+    // all gates open -> an empty, complete receipt in every language (a real statement)
+    const root2 = distWith({});
+    expect(writeDemandNoindexReceipts(root2, entries, () => true)).toBe(0);
+    expect(JSON.parse(fs.readFileSync(path.join(root2, 'assets', sitemapLeftOutReceiptName(DEMAND_FAMILY, 'fr')), 'utf8'))).toMatchObject({ complete: true, urls: [], decisions: {} });
   });
 });

@@ -105,6 +105,8 @@ GIT_COMMIT_DATA_PUSH_GUARD_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_PUSH_GUARD_TIMEOUT
 # ownership proof was reported as a failed commit.  Keep the operation bounded
 # while giving the sparse checkout enough time to materialise the proof.
 GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS:-600}"
+# The batch download of the missing slices ahead of that archive is a network operation of its own.
+GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS="${GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS:-600}"
 
 run_bounded() {
   local seconds="$1" label="$2"
@@ -2410,9 +2412,19 @@ grouped_ownership_view_prepare() {
       ownership_missing=unknown
     fi
     ownership_total="$(GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only "$remote_sha" -- data/jobs/by-crawler 2>/dev/null | grep -c . || true)"
-    if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "git archive remote crawler ownership view" \
-      bash -o pipefail -c 'git archive --format=tar "$1" data/jobs/by-crawler | tar -xf - -C "$2"' \
-      crawler-ownership-view "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot"; then
+    # One request for every missing slice: left to lazy fetching they arrive one by one and one of the
+    # lazy fetches pulled 1,4 GB (446-600 s on a Cloud Run job, 97 MB and ~100 s when batched). The
+    # slices are then written with extract-tree-paths.sh, not `git archive`, which keeps fetching
+    # blobs outside the pathspec. A failure here only costs the time of the on-demand path below.
+    if [[ "$ownership_missing" =~ ^[0-9]+$ ]] && [ "$ownership_missing" -gt 0 ]; then
+      ensure_git_auth
+      run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_PREFETCH_TIMEOUT_SECONDS" "git fetch of missing ownership slices" \
+        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/prefetch-missing-blobs.sh" "$remote_sha" data/jobs/by-crawler \
+        || echo "⚠️ grouped-isolated: batch prefetch of ${ownership_missing} slices failed; falling back to on-demand fetch"
+    fi
+    if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "extract remote crawler ownership view" \
+      bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract-tree-paths.sh" \
+      "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" data/jobs/by-crawler; then
       echo "❌ grouped-isolated: could not materialise remote crawler slices for ownership guard"
       return 1
     fi
@@ -2452,9 +2464,9 @@ grouped_ownership_view_refresh() {
       fi
     done < "$changed_file_list"
     if [ "${#present_paths[@]}" -gt 0 ]; then
-      if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "git archive changed crawler ownership slices" \
-        bash -o pipefail -c 'sha=$1; dest=$2; shift 2; git archive --format=tar "$sha" -- "$@" | tar -xf - -C "$dest"' \
-        crawler-ownership-delta "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" "${present_paths[@]}"; then
+      if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "extract changed crawler ownership slices" \
+        bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract-tree-paths.sh" \
+        "$remote_sha" "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot" "${present_paths[@]}"; then
         echo "❌ grouped-isolated: could not refresh changed remote crawler slices for ownership guard"
         return 1
       fi
@@ -3101,7 +3113,12 @@ commit_isolated_from_worktree() {
       esac
       if [[ "$f" == data/jobs/by-crawler/*.json ]]; then
         if [ "$GROUP_BATCH" = true ]; then
-          [ "${_BATCH_SNAPSHOT_STATE[$f]:-absent}" = present ] && has_primary_slice=true
+          # An unchanged slice is attribution-only (the per-file loop below skips it) and brings no
+          # new claim to check, exactly as in grouped_ownership_view_needed(): counting it here
+          # downloaded the whole remote slice set (1.5 GB, 446 s on a Cloud Run job) to commit a
+          # summary-only change.
+          [ "${_BATCH_SNAPSHOT_STATE[$f]:-absent}" = present ] \
+            && [ "${_BATCH_SNAPSHOT_OPERATION[$f]:-unchanged}" != unchanged ] && has_primary_slice=true
         elif [ -f "$f" ]; then
           has_primary_slice=true
         fi

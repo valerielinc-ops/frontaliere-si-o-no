@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-231841",
+      "sourceKey": "BE",
+      "sourceRecordId": "231841",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "108009",
+      "normalizedPlate": "BE108009",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 0,
+      "endsAt": "2026-12-09T20:00:00.000Z",
+      "closedAt": "2026-12-09T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/231841",
+      "sourceFetchedAt": "2026-12-09T03:49:24.528Z",
+      "lastVerifiedAt": "2026-12-09T03:49:24.528Z",
+      "firstSeenAt": "2026-12-03T07:17:18.922Z",
+      "lastSeenAt": "2026-12-09T03:49:24.528Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "5d2e06d8b042"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "companyKey": "ganeos-ch",
+  "companyName": "Ganeos AG",
+  "companyHost": "ganeos.ch",
+  "verifiedEmployerDomain": "ganeos.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://ganeos.ch/de/karriere"
+  ],
+  "detailTemplate": "/files/content/06_karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Zertifikat Swiss Arbeitgeber Award 2025",
+    "Zertifikat MARKET PAY EQUITY"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:41:12.271Z",
+  "candidateKey": "ganeos@aadorf"
+}

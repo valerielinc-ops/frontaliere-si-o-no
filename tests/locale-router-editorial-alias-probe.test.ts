@@ -5,6 +5,7 @@
  * origin-articoli* host, which no longer exists.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 // @ts-expect-error — standalone JavaScript Worker.
 import worker, { CORPUS_PAGES_OWNER, __resetCorpusRegistryForTests } from '../infra/cloudflare-worker/locale-router.js';
 
@@ -25,7 +26,7 @@ function mockWorld(pagesLive: (pathname: string) => number) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     calls.push(url);
-    if (url.pathname.endsWith('/slugs.json')) return Response.json(registry);
+    if (url.href === `${DEFAULT_ARTICLES_API_BASE}/slugs.json`) return Response.json(registry);
     if (url.hostname === PAGES_HOST) return new Response('page', { status: pagesLive(url.pathname) });
     // Anything else (CDN pointers, markers, catalogs): absent.
     return new Response('absent', { status: 404 });

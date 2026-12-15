@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109862",
+      "sourceKey": "TG",
+      "sourceRecordId": "109862",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "75395",
+      "normalizedPlate": "TG75395",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 500,
+      "bidCount": 0,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109862",
+      "sourceFetchedAt": "2026-12-06T07:30:54.765Z",
+      "lastVerifiedAt": "2026-12-06T07:30:54.765Z",
+      "firstSeenAt": "2026-11-25T08:32:10.287Z",
+      "lastSeenAt": "2026-12-06T07:30:54.765Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "1d032888574f"
+    }
+  ]
+}

@@ -1090,6 +1090,81 @@
       },
       "subscribedWithoutCreatedAt": 0,
       "findings": []
+    },
+    {
+      "date": "2026-12-09",
+      "windowHours": 24,
+      "subscribersCreated": 93,
+      "authSubscribers": 74,
+      "accountsTotal": 94,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 93,
+        "stub": 0,
+        "missing": 1
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-11",
+      "windowHours": 24,
+      "subscribersCreated": 89,
+      "authSubscribers": 76,
+      "accountsTotal": 90,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 90,
+        "stub": 0,
+        "missing": 0
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-12",
+      "windowHours": 24,
+      "subscribersCreated": 63,
+      "authSubscribers": 49,
+      "accountsTotal": 64,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 63,
+        "stub": 0,
+        "missing": 1
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-13",
+      "windowHours": 24,
+      "subscribersCreated": 60,
+      "authSubscribers": 49,
+      "accountsTotal": 60,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 59,
+        "stub": 0,
+        "missing": 1
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
+    },
+    {
+      "date": "2026-12-15",
+      "windowHours": 24,
+      "subscribersCreated": 89,
+      "authSubscribers": 72,
+      "accountsTotal": 88,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 88,
+        "stub": 0,
+        "missing": 0
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
     }
   ]
 }

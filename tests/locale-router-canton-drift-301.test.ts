@@ -55,7 +55,7 @@ function seedJobAliasCache(source: string, value: Record<string, string>, ttl: n
   const normalizedPath = `${url.pathname.replace(/\/+$/, '')}/`;
   const locale = url.pathname.match(/^\/(en|de|fr)(?:\/|$)/)?.[1] ?? 'it';
   const key = new URL(url.origin);
-  key.pathname = `/__worker-cache/job-alias/${locale}${normalizedPath}`;
+  key.pathname = `/__worker-cache/job-alias-v2/${locale}${normalizedPath}`;
   key.searchParams.set('build_id', '1001');
   cacheEntries.set(key.toString(), new Response(JSON.stringify(value), {
     headers: {
@@ -990,7 +990,7 @@ describe('locale-router job alias edge cache', () => {
     expect(stored.headers.get('Cache-Control')).toBe('public, max-age=86400, s-maxage=86400');
     expect(await stored.clone().json()).toEqual({ kind: 'redirect', target: `${frTarget}/` });
     const [storedKey] = [...cacheEntries.keys()];
-    expect(new URL(storedKey ?? APEX).pathname).toBe(`/__worker-cache/job-alias/fr/fr/trouver-emploi-tessin/${itSlug}/`);
+    expect(new URL(storedKey ?? APEX).pathname).toBe(`/__worker-cache/job-alias-v2/fr/fr/trouver-emploi-tessin/${itSlug}/`);
     expect(new URL(storedKey ?? APEX).searchParams.get('build_id')).toBe('1001');
 
     fetchMock.mockClear();
@@ -1109,4 +1109,43 @@ describe('locale-router job alias edge cache', () => {
     expect(fetchMock.mock.calls.map(([input]) => fetchUrl(input))
       .every((url) => !url.includes('/job-canon/'))).toBe(true);
   });
+});
+
+
+it('requires exact vacancy custody for both slash forms despite an old legacy cache entry', async () => {
+  const slug = 'previous-scoped-vacancy';
+  const source = '/cerca-lavoro-argovia/' + slug + '/';
+  const target = '/cerca-lavoro-argovia/current-scoped-vacancy/';
+  const oldKey = new URL('/__worker-cache/job-alias/it' + source, APEX);
+  oldKey.searchParams.set('build_id', '1001');
+  cacheEntries.set(oldKey.href, Response.json({kind:'redirect',target}));
+  const targetRequests: Array<RequestInit & { cf?: { cacheEverything?: boolean } }> = [];
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+    const url = new URL(fetchUrl(input));
+    if (url.pathname === '/cdn-build-id.txt') return new Response('1001');
+    if (url.pathname.startsWith('/job-canon/')) {
+      return Response.json({[slug]: {
+        alias:{ it:target.slice(0,-1) },
+        exactVacancyRedirects:{ [source]:{ destination:target, ownerId:'fixture-vacancy' } },
+      }});
+    }
+    if (url.pathname === target) {
+      targetRequests.push(init ?? {});
+      return new Response('<html>unproven owner</html>', {headers:{'Content-Type':'text/html'}});
+    }
+    return new Response('missing', {status:404});
+  });
+  for (const method of ['GET','HEAD']) {
+    for (const requested of [source.slice(0,-1),source]) {
+      const response = await worker.fetch(new Request(APEX + requested, {method}), {}, ctx);
+      expect(response.status).toBe(503);
+      expect(response.headers.get('Location')).toBeNull();
+    }
+  }
+  await flushCacheWrites();
+  expect(targetRequests).toHaveLength(8);
+  expect(targetRequests.every((init) => init.redirect === 'manual')).toBe(true);
+  expect(targetRequests.filter((init) => init.cache === 'no-store')).toHaveLength(4);
+  expect(targetRequests.filter((init) => init.cf?.cacheEverything === true)).toHaveLength(4);
+  expect(cachePutCount).toBe(0);
 });

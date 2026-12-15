@@ -107,13 +107,13 @@ function enableLucernaFanoutRegistry(): void {
 
 function seedJobAliasRedirect(sourcePath: string, targetPath: string): void {
   const key = new URL(APEX);
-  key.pathname = `/__worker-cache/job-alias/fr${sourcePath}`;
+  key.pathname = `/__worker-cache/job-alias-v2/fr${sourcePath}`;
   key.searchParams.set('build_id', '1001');
   cacheStore.set(key.toString(), Response.json({ kind: 'redirect', target: targetPath }));
 }
 
 function aliasCacheKeys(): string[] {
-  return [...cacheStore.keys()].filter((key) => new URL(key).pathname.startsWith('/__worker-cache/job-alias/'));
+  return [...cacheStore.keys()].filter((key) => new URL(key).pathname.startsWith('/__worker-cache/job-alias-v2/'));
 }
 
 beforeEach(() => {
@@ -143,7 +143,7 @@ beforeEach(() => {
     }),
     put: vi.fn(async (req: Request, res: Response) => {
       const key = typeof req === 'string' ? req : req.url;
-      if (new URL(key).pathname.startsWith('/__worker-cache/job-alias/')) cacheAliasWriteCount += 1;
+      if (new URL(key).pathname.startsWith('/__worker-cache/job-alias-v2/')) cacheAliasWriteCount += 1;
       cacheStore.set(key, res.clone());
     }),
   };

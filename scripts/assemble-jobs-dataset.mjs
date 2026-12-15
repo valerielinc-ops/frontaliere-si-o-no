@@ -2,6 +2,7 @@
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import { hasPostingDateProvenance, mergeSourcePostingDates } from './lib/source-posting-date.mjs';
+import { usesAmbientCloudCredentials } from './lib/cloud-run-credentials.mjs';
 import {
   cachedRegisteredCompanyAddress,
   readJobpostingAddressCache,
@@ -5410,7 +5411,7 @@ async function persistQualityScoresToFirestore(summaries) {
     const { applicationDefault, getApps, initializeApp } = await import('firebase-admin/app');
     const { getFirestore } = await import('firebase-admin/firestore');
     if (!getApps().length) {
-      if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+      if (!process.env.GOOGLE_APPLICATION_CREDENTIALS && !usesAmbientCloudCredentials(process.env)) {
         console.log('ℹ️  [QualityScores] No GOOGLE_APPLICATION_CREDENTIALS — skipping Firestore persistence');
         return;
       }

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110021",
+      "sourceKey": "TG",
+      "sourceRecordId": "110021",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "21496",
+      "normalizedPlate": "TG21496",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110021",
+      "sourceFetchedAt": "2026-12-09T03:50:29.672Z",
+      "lastVerifiedAt": "2026-12-09T03:50:29.672Z",
+      "firstSeenAt": "2026-11-25T21:44:43.026Z",
+      "lastSeenAt": "2026-12-09T03:50:29.672Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "9b8927de5700"
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+#!/usr/bin/env node
+/**
+ * Launcher di un gruppo crawler per i Cloud Run Jobs, derivato dalla STESSA
+ * sorgente dei workflow Actions.
+ *
+ * Non copia il testo del launcher: lo legge dal workflow che
+ * `scripts/generate-crawler-group-workflows.mjs` produce (roster, assignments,
+ * funzioni di rendering) e ne esegue i passi `run:` cosi' come sono, con gli
+ * stessi `env:`. Le uniche trasformazioni sono dichiarate e testate:
+ *   1. le espressioni `${{ ... }}` sono valutate contro un contesto "cloud-run"
+ *      (stessa regola di GitHub: nessuna sostituzione dei backslash);
+ *   2. il relay e' spento per costruzione: via `JOBS_SOURCE_RELAY_*` dall'env
+ *      dei membri e via le righe `export CRAWLER_LAUNCH_RELAY_SLOT=` (che
+ *      darebbero al membro uno slot privato fuori dal semaforo di gruppo);
+ *   3. nel passo di aggregazione restano solo i membri "dovuti" (fasce).
+ *
+ * Con tutti i membri dovuti e relay assente, i corpi dei passi sono
+ * identici byte per byte a quelli del YAML.
+ *
+ * Uso:
+ *   node scripts/ci/crawler-group-launcher.mjs list <NN>            # elenco launch_member
+ *   node scripts/ci/crawler-group-launcher.mjs script <NN>          # launcher condiviso (worker+launcher)
+ *   node scripts/ci/crawler-group-launcher.mjs sparse-paths         # ricetta sparse del clone
+ *   node scripts/ci/crawler-group-launcher.mjs run <NN> --mode shadow|commit --wave-id <N> \
+ *        --state-dir <dir> [--due slug,slug] [--generation-token T]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import YAML from 'yaml';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
+import { reportGroupOutcome } from './crawler-wave-report.mjs';
+export { CLOUD_RUN_CALLER_REPOSITORY };
+export const GROUP_IDS = Object.freeze(Array.from({ length: 25 }, (_, i) => String(i + 1).padStart(2, '0')));
+
+export const STEP = Object.freeze({
+  sharedLauncher: 'Install shared crawler launcher',
+  aggregate: 'crawler_aggregate',
+  commit: 'Commit crawler group data atomically',
+  finalizer: 'crawler-generation-finalizer',
+  ledger: 'Persist crawler generation ledger',
+  failGate: 'Fail crawler group after all member outcomes',
+});
+
+export function normalizeGroup(value) {
+  const text = String(value ?? '').trim();
+  const digits = /^(\d{1,2})$/u.exec(text);
+  const group = digits ? digits[1].padStart(2, '0') : text;
+  if (!GROUP_IDS.includes(group)) throw new Error(`invalid crawler group: ${JSON.stringify(value)}`);
+  return group;
+}
+
+export function workflowPathFor(group, repoRoot = REPO_ROOT) {
+  return path.join(repoRoot, '.github', 'workflows', `crawler-group-${normalizeGroup(group)}.yml`);
+}
+
+/** The workflow text the runner executes: the committed, generator-checked artifact. */
+export function loadCommittedGroupWorkflow(group, { repoRoot = REPO_ROOT } = {}) {
+  return fs.readFileSync(workflowPathFor(group, repoRoot), 'utf8');
+}
+
+/** Tetto duro del parallelismo dei membri su 8 GiB: la variabile puo' abbassarlo, mai alzarlo. */
+export const HARD_RUNNER_MAX_PARALLEL = 4;
+export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = HARD_RUNNER_MAX_PARALLEL;
+
+/**
+ * Lowers `CRAWLER_GROUP_MAX_PARALLEL` in `env` to `min(CRAWLER_RUNNER_MAX_PARALLEL_CAP, 4)`
+ * (the variable can lower the cap, never raise it above HARD_RUNNER_MAX_PARALLEL) when the workflow asks for more; a lower workflow value (groups 15
+ * and 16 use 3) is kept. Mutates `env`; an unset or non-numeric value is untouched
+ * so the group's own "Invalid CRAWLER_GROUP_MAX_PARALLEL" check still speaks.
+ */
+export function capGroupParallelism(env) {
+  const rawCap = Number(env.CRAWLER_RUNNER_MAX_PARALLEL_CAP ?? DEFAULT_RUNNER_MAX_PARALLEL_CAP);
+  const cap = Math.min(HARD_RUNNER_MAX_PARALLEL, Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP);
+  const current = Number(env.CRAWLER_GROUP_MAX_PARALLEL);
+  if (!Number.isInteger(current) || current <= cap) return { capped: false, from: env.CRAWLER_GROUP_MAX_PARALLEL ?? null, to: env.CRAWLER_GROUP_MAX_PARALLEL ?? null };
+  env.CRAWLER_GROUP_MAX_PARALLEL = String(cap);
+  return { capped: true, from: current, to: cap };
+}
+
+/** The same workflows rendered right now by the generator (no file written). */
+export async function renderGeneratedGroupWorkflows() {
+  const { generate } = await import('../generate-crawler-group-workflows.mjs');
+  return generate({ write: false });
+}
+
+/** Sparse patterns of the production recipe, straight from the generator. */
+export async function crawlerSparsePatterns() {
+  const { crossRepoCrawlerSparsePatterns } = await import('../generate-crawler-group-workflows.mjs');
+  return crossRepoCrawlerSparsePatterns();
+}
+
+// ---------------------------------------------------------------------------
+// Expression evaluation (subset of the GitHub Actions syntax used by the group
+// workflows: contexts, string literals, format(), ||, &&, ==).
+// ---------------------------------------------------------------------------
+
+function tokenizeExpression(source) {
+  const tokens = [];
+  const re = /\s*(?:('(?:[^']|'')*')|(\|\||&&|==|!=|\(|\)|,)|([A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z_][A-Za-z0-9_-]*|\['[^']*'\]|\.\*)*\(?)|(\d+))/y;
+  let index = 0;
+  while (index < source.length) {
+    re.lastIndex = index;
+    const match = re.exec(source);
+    if (!match || match.index !== index) {
+      if (/^\s*$/u.test(source.slice(index))) break;
+      throw new Error(`unsupported expression syntax near ${JSON.stringify(source.slice(index, index + 20))}`);
+    }
+    index = re.lastIndex;
+    if (match[1] !== undefined) tokens.push({ type: 'str', value: match[1].slice(1, -1).replace(/''/g, "'") });
+    else if (match[2] !== undefined) tokens.push({ type: 'op', value: match[2] });
+    else if (match[3] !== undefined) {
+      if (match[3].endsWith('(')) { tokens.push({ type: 'fn', value: match[3].slice(0, -1) }); tokens.push({ type: 'op', value: '(' }); }
+      else tokens.push({ type: 'path', value: match[3] });
+    } else tokens.push({ type: 'num', value: Number(match[4]) });
+  }
+  return tokens;
+}
+
+function lookupPath(context, dotted) {
+  const parts = [];
+  for (const part of dotted.matchAll(/([A-Za-z_][A-Za-z0-9_-]*)|\['([^']*)'\]/g)) parts.push(part[1] ?? part[2]);
+  let value = context;
+  for (const part of parts) {
+    if (value === undefined || value === null || typeof value !== 'object') return undefined;
+    value = value[part];
+  }
+  return value;
+}
+
+const truthy = (value) => !(value === undefined || value === null || value === false || value === 0 || value === '');
+
+export function evaluateExpression(source, context) {
+  const tokens = tokenizeExpression(source);
+  let position = 0;
+  const peek = () => tokens[position];
+  const take = () => tokens[position++];
+  const isOp = (value) => peek()?.type === 'op' && peek().value === value;
+  function parseOr() {
+    let left = parseAnd();
+    while (isOp('||')) { take(); const right = parseAnd(); left = truthy(left) ? left : right; }
+    return left;
+  }
+  function parseAnd() {
+    let left = parseEq();
+    while (isOp('&&')) { take(); const right = parseEq(); left = truthy(left) ? right : left; }
+    return left;
+  }
+  function parseEq() {
+    const left = parsePrimary();
+    if (isOp('==') || isOp('!=')) {
+      const op = take().value;
+      const right = parsePrimary();
+      const same = String(left ?? '').toLowerCase() === String(right ?? '').toLowerCase();
+      return op === '==' ? same : !same;
+    }
+    return left;
+  }
+  function parsePrimary() {
+    const token = take();
+    if (!token) throw new Error('unexpected end of expression');
+    if (token.type === 'str' || token.type === 'num') return token.value;
+    if (token.type === 'op' && token.value === '(') {
+      const value = parseOr();
+      if (!isOp(')')) throw new Error('missing )');
+      take();
+      return value;
+    }
+    if (token.type === 'fn') {
+      take(); // (
+      const args = [];
+      while (!isOp(')')) { args.push(parseOr()); if (isOp(',')) take(); }
+      take();
+      if (token.value !== 'format') throw new Error(`unsupported function ${token.value}()`);
+      return String(args[0]).replace(/\{(\d+)\}/g, (_m, n) => String(args[Number(n) + 1] ?? ''));
+    }
+    if (token.type === 'path') {
+      if (token.value === 'true') return true;
+      if (token.value === 'false') return false;
+      const root = token.value.split(/[.[]/u)[0];
+      if (!['inputs', 'github', 'runner', 'steps', 'secrets', 'env', 'vars'].includes(root)) {
+        throw new Error(`unsupported context ${JSON.stringify(token.value)}`);
+      }
+      return lookupPath(context, token.value);
+    }
+    throw new Error(`unexpected token ${JSON.stringify(token)}`);
+  }
+  const value = parseOr();
+  if (position !== tokens.length) throw new Error('trailing tokens in expression');
+  return value === undefined || value === null ? '' : String(value);
+}
+
+/** GitHub semantics: every `${{ expr }}` is replaced, adjacent text (even a backslash) is kept. */
+export function interpolate(text, context) {
+  if (typeof text !== 'string') return text;
+  return text.replace(/\$\{\{([\s\S]*?)\}\}/g, (_m, expr) => evaluateExpression(expr.trim(), context));
+}
+
+export function cloudContext({ waveId, token, group, mode, tempDir, inputs = {}, ghToken = '', steps = {} }) {
+  return {
+    inputs: { timeout_ms: '', strict_localization: '', skip_ai_translation: '', generation_token: token, ...inputs },
+    github: {
+      repository: CLOUD_RUN_CALLER_REPOSITORY,
+      run_id: String(waveId),
+      run_attempt: '1',
+      ref_name: 'main',
+      event_name: 'cloud-run-job',
+      workflow: `crawler-wave-${group}-${mode}`,
+    },
+    runner: { temp: tempDir, os: 'Linux' },
+    secrets: { GITHUB_TOKEN: ghToken },
+    steps,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Plan
+// ---------------------------------------------------------------------------
+
+const RELAY_ENV_PREFIX = 'JOBS_SOURCE_RELAY';
+const RELAY_SLOT_LINE = /^[ \t]*export CRAWLER_LAUNCH_RELAY_SLOT=.*\n?/gmu;
+
+/** Remove the private relay slot: without the relay a member joins the group semaphore. */
+export function stripRelayLines(body) {
+  return body.replace(RELAY_SLOT_LINE, '');
+}
+
+export function stripRelayEnv(env = {}) {
+  return Object.fromEntries(Object.entries(env).filter(([key]) => !key.startsWith(RELAY_ENV_PREFIX)));
+}
+
+function unquoteShellQuoted(text) {
+  return text.replace(/'\\''/g, "'");
+}
+
+/** The crawler command a launch step writes into its member script. */
+export function extractMemberCommand(launchRun) {
+  const match = /printf '%s\\n' '([\s\S]*?)' > "\$script_path"/u.exec(launchRun);
+  if (!match) throw new Error('launch step has no member script');
+  const script = unquoteShellQuoted(match[1]).split('\n');
+  const start = script.findIndex((line) => line.trim() === 'set +e');
+  const end = script.findIndex((line) => line.trim() === 'crawler_exit=$?');
+  if (start < 0 || end < start) throw new Error('member script has no crawler command');
+  return script.slice(start + 1, end).filter((line) => line.trim() !== '' && !line.trim().startsWith('#')).join('\n');
+}
+
+function stepKey(step) {
+  return step.id ?? step.name;
+}
+
+export function planFromWorkflowText(text) {
+  const doc = YAML.parse(text);
+  const [jobKey] = Object.keys(doc.jobs);
+  const job = doc.jobs[jobKey];
+  const steps = job.steps;
+  const launchSteps = steps.filter((step) => typeof step.id === 'string' && step.id.startsWith('crawler-launch-'));
+  const byId = new Map(steps.filter((step) => step.id).map((step) => [step.id, step]));
+  const byName = new Map(steps.filter((step) => step.name).map((step) => [step.name, step]));
+  const need = (value, label) => { if (!value) throw new Error(`group workflow has no ${label} step`); return value; };
+  const members = launchSteps.map((launch) => {
+    const slug = launch.id.slice('crawler-launch-'.length);
+    const result = need(byId.get(`crawler-${slug}`), `result step of ${slug}`);
+    const minutes = /CRAWLER_LAUNCH_MINUTES=(\d+)/u.exec(launch.run);
+    const relaySlot = /export CRAWLER_LAUNCH_RELAY_SLOT='([^']+)'/u.exec(launch.run);
+    return {
+      slug,
+      crawlerId: launch.env?.JOBS_HOUSEKEEPING_SCOPE ?? slug,
+      slice: launch.env?.JOBS_SLICE_FILE ?? null,
+      minutes: minutes ? Number(minutes[1]) : null,
+      relayInYaml: Boolean(relaySlot),
+      command: extractMemberCommand(launch.run),
+      launch,
+      result,
+    };
+  });
+  return {
+    jobEnv: job.env ?? {},
+    members,
+    sharedLauncher: need(byName.get(STEP.sharedLauncher), 'shared launcher'),
+    aggregate: need(byId.get(STEP.aggregate), 'aggregate'),
+    commit: need(byName.get(STEP.commit), 'group commit'),
+    finalizer: need(byId.get(STEP.finalizer), 'finalizer'),
+    ledger: need(byName.get(STEP.ledger), 'ledger'),
+    failGate: need(byName.get(STEP.failGate), 'fail gate'),
+  };
+}
+
+export function loadGroupPlan(group, options = {}) {
+  return { group: normalizeGroup(group), ...planFromWorkflowText(loadCommittedGroupWorkflow(group, options)) };
+}
+
+/** `launch_member <slug> <crawlerId> <minutes> <command...>`: the member list of a group. */
+export function launchMemberLines(plan) {
+  return plan.members.map((member) => (
+    `launch_member ${member.slug} ${member.crawlerId} ${member.minutes} ${member.command.replace(/\n/g, ' ; ')}`
+  ));
+}
+
+/** The shared worker/launcher installer, exactly as the workflow runs it. */
+export function sharedLauncherScript(plan) {
+  return plan.sharedLauncher.run;
+}
+
+/** True when the aggregate step lists members through `aggregate_crawler_member` (every group but the quarantine one). */
+export function supportsDueFilter(plan) {
+  const calls = plan.aggregate.run.split('\n').filter((line) => /^\s*aggregate_crawler_member '/u.test(line)).length;
+  return calls === plan.members.length;
+}
+
+/** Keep only due members in the aggregate step; identical when all are due. */
+export function filterAggregateBody(body, dueSlugs, allSlugs) {
+  if (!dueSlugs) return body;
+  const due = new Set(dueSlugs);
+  const lines = body.split('\n');
+  const kept = lines.filter((line) => {
+    const match = /^\s*aggregate_crawler_member '([^']+)'/u.exec(line);
+    return !match || due.has(match[1]);
+  });
+  const removed = lines.length - kept.length;
+  const expected = allSlugs.filter((slug) => !due.has(slug)).length;
+  if (removed !== expected) {
+    throw new Error(`aggregate body filtering removed ${removed} lines, expected ${expected}: the aggregate form changed`);
+  }
+  return kept.join('\n');
+}
+
+/** Narrow the finalizer roster to the members that actually ran. */
+export function restrictExpectedCrawlers(envValue, dueCrawlerIds) {
+  if (!dueCrawlerIds) return envValue;
+  const due = new Set(dueCrawlerIds);
+  const roster = JSON.parse(envValue);
+  return JSON.stringify(roster.filter((entry) => due.has(entry.crawlerId)));
+}
+
+// ---------------------------------------------------------------------------
+// Execution
+// ---------------------------------------------------------------------------
+
+function runBash(scriptPath, env, { cwd }) {
+  return new Promise((resolve) => {
+    const child = spawn('bash', ['-e', scriptPath], { cwd, env, stdio: 'inherit' });
+    child.on('error', () => resolve(127));
+    child.on('close', (code, signal) => resolve(code ?? (signal ? 128 : 1)));
+  });
+}
+
+function readOutputs(file) {
+  const outputs = {};
+  if (!fs.existsSync(file)) return outputs;
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    const match = /^([A-Za-z0-9_-]+)=(.*)$/u.exec(line);
+    if (match) outputs[match[1]] = match[2];
+  }
+  return outputs;
+}
+
+/**
+ * Run a group. `hooks.beforeCommit(env)` runs between aggregation and the group
+ * commit (the "solo timestamp" filter); a non-zero return aborts the commit.
+ */
+export async function runGroup({
+  group,
+  mode = 'shadow',
+  waveId,
+  token,
+  stateDir,
+  workDir = process.cwd(),
+  dueSlugs = null,
+  inputs = {},
+  ghToken = '',
+  env = process.env,
+  plan = null,
+  hooks = {},
+  log = (line) => console.log(line),
+}) {
+  if (!['shadow', 'commit'].includes(mode)) throw new Error(`invalid mode ${mode}`);
+  const resolved = plan ?? loadGroupPlan(group);
+  const groupId = resolved.group;
+  const tempDir = path.resolve(stateDir);
+  fs.mkdirSync(tempDir, { recursive: true });
+  const stepsContext = {};
+  const context = cloudContext({ waveId, token, group: groupId, mode, tempDir, inputs, ghToken, steps: stepsContext });
+  const allSlugs = resolved.members.map((member) => member.slug);
+  // The quarantine group unrolls its aggregate member by member: it cannot be
+  // narrowed line by line, so every member of that group is due, every time.
+  const filterable = supportsDueFilter(resolved);
+  if (dueSlugs && !filterable) log(`crawler group ${groupId}: aggregate form does not support a due subset; running every member`);
+  const effectiveDue = filterable ? dueSlugs : null;
+  const activeMembers = effectiveDue ? resolved.members.filter((member) => effectiveDue.includes(member.slug)) : resolved.members;
+  if (activeMembers.length === 0) throw new Error(`group ${groupId} has no due member`);
+  const summaryFile = path.join(tempDir, 'step-summary.md');
+  const baseEnv = {
+    ...env,
+    RUNNER_TEMP: tempDir,
+    GITHUB_STEP_SUMMARY: summaryFile,
+    GITHUB_REPOSITORY: context.github.repository,
+    GITHUB_RUN_ID: context.github.run_id,
+    GITHUB_RUN_ATTEMPT: context.github.run_attempt,
+    GITHUB_REF_NAME: context.github.ref_name,
+    GITHUB_EVENT_NAME: context.github.event_name,
+    ...Object.fromEntries(Object.entries(resolved.jobEnv).map(([key, value]) => [key, interpolate(String(value), context)])),
+  };
+  for (const key of Object.keys(baseEnv)) if (key.startsWith(RELAY_ENV_PREFIX)) delete baseEnv[key];
+  // Memory guard of the Cloud Run runner: the workflow value is a CI choice
+  // (group 24 uses 8 on a 4-core hosted runner), here every worker shares 8 GiB.
+  const parallelCap = capGroupParallelism(baseEnv);
+  if (parallelCap.capped) log(`crawler group ${groupId}: CRAWLER_GROUP_MAX_PARALLEL ${parallelCap.from} -> ${parallelCap.to} (CRAWLER_RUNNER_MAX_PARALLEL_CAP)`);
+  let counter = 0;
+  const executed = [];
+
+  async function execute(step, { id = stepKey(step), run = step.run, extraEnv = {} } = {}) {
+    counter += 1;
+    const outputFile = path.join(tempDir, `output-${counter}.txt`);
+    fs.writeFileSync(outputFile, '');
+    const scriptPath = path.join(tempDir, `step-${String(counter).padStart(3, '0')}.sh`);
+    fs.writeFileSync(scriptPath, `${interpolate(run, context)}\n`, { mode: 0o700 });
+    const stepEnv = {
+      ...baseEnv,
+      ...Object.fromEntries(Object.entries(stripRelayEnv(step.env ?? {})).map(([key, value]) => [key, interpolate(String(value), context)])),
+      ...extraEnv,
+      GITHUB_OUTPUT: outputFile,
+      GITHUB_ENV: path.join(tempDir, 'github-env.txt'),
+    };
+    const code = await runBash(scriptPath, stepEnv, { cwd: workDir });
+    stepsContext[id] = { outcome: code === 0 ? 'success' : 'failure', conclusion: code === 0 ? 'success' : 'failure', outputs: readOutputs(outputFile), exitCode: code };
+    executed.push({ id, code });
+    return code;
+  }
+
+  const sharedCode = await execute(resolved.sharedLauncher);
+  if (sharedCode !== 0) {
+    log(`crawler group ${groupId}: shared launcher installation failed (exit ${sharedCode})`);
+    return { ok: false, phase: 'shared-launcher', exitCode: sharedCode, executed };
+  }
+  stepsContext.crawler_group_setup = { outcome: 'success', outputs: {} };
+
+  // Launch every due member (they start detached), then wait for each result.
+  for (const member of activeMembers) {
+    await execute(member.launch, { id: `crawler-launch-${member.slug}`, run: stripRelayLines(member.launch.run) });
+  }
+  for (const member of activeMembers) {
+    await execute(member.result, { id: `crawler-${member.slug}` });
+  }
+  const aggregateRun = filterAggregateBody(resolved.aggregate.run, effectiveDue ? activeMembers.map((m) => m.slug) : null, allSlugs);
+  const aggregateCode = await execute(resolved.aggregate, { id: STEP.aggregate, run: aggregateRun });
+  const waitOutcome = stepsContext[STEP.aggregate].outputs.wait_outcome || 'failure';
+  const aggregate = { ...stepsContext[STEP.aggregate].outputs };
+
+  const result = { ok: true, group: groupId, mode, aggregate, aggregateExitCode: aggregateCode, executed, commit: null, finalizer: null, ledger: null, failGate: null };
+  if (fs.existsSync(summaryFile)) log(fs.readFileSync(summaryFile, 'utf8'));
+
+  const dueCrawlerIds = effectiveDue ? activeMembers.map((member) => member.crawlerId) : null;
+  if (mode === 'commit' && aggregateCode === 0 && (waitOutcome === 'success' || waitOutcome === 'failure')) {
+    // Prima di qualsiasi consegna: una lacuna dello sparse (un input che esiste nel repository ma
+    // manca dal checkout) significa che il crawler ha lavorato con dati diversi da quelli di
+    // produzione. Con una lacuna non parte nessun commit, nessun finalizzatore, nessun ledger.
+    if (hooks.gapCheck) {
+      const gapCode = await hooks.gapCheck({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'gap-output.txt') });
+      if (gapCode !== 0) {
+        log(`crawler group ${groupId}: controllo delle lacune fallito (exit ${gapCode}): nessuna consegna`);
+        result.ok = false; result.phase = 'gap-check'; result.exitCode = gapCode;
+        return result;
+      }
+    }
+    if (hooks.beforeCommit) {
+      const hookCode = await hooks.beforeCommit({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'hook-output.txt') });
+      if (hookCode !== 0) {
+        result.ok = false; result.phase = 'before-commit'; result.exitCode = hookCode;
+        return result;
+      }
+    }
+    result.commit = await execute(resolved.commit, { id: STEP.commit });
+    stepsContext[STEP.finalizer] = { outcome: 'skipped', outputs: {} };
+    const finalizerEnv = {
+      CRAWLER_GENERATION_EXPECTED_CRAWLERS: restrictExpectedCrawlers(
+        interpolate(resolved.finalizer.env.CRAWLER_GENERATION_EXPECTED_CRAWLERS, context), dueCrawlerIds),
+    };
+    result.finalizer = await execute(resolved.finalizer, { id: STEP.finalizer, extraEnv: finalizerEnv });
+    if (result.finalizer === 0) result.ledger = await execute(resolved.ledger, { id: 'ledger' });
+    if (result.commit !== 0) { result.ok = false; result.phase = 'commit'; result.exitCode = result.commit; }
+    else if (result.finalizer !== 0) { result.ok = false; result.phase = 'finalizer'; result.exitCode = result.finalizer; }
+    else if (result.ledger !== 0) { result.ok = false; result.phase = 'ledger'; result.exitCode = result.ledger; }
+  }
+  // Informational, as in Actions the verdict of the group lists failed members.
+  result.failGate = await execute(resolved.failGate, { id: 'fail-gate' });
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// CLI
+// ---------------------------------------------------------------------------
+
+function parseFlags(argv) {
+  const flags = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i].startsWith('--')) { flags[argv[i].slice(2)] = argv[i + 1]; i += 1; }
+  }
+  return flags;
+}
+
+async function main(argv) {
+  const [command, groupArg, ...rest] = argv;
+  if (command === 'sparse-paths') {
+    process.stdout.write(`${(await crawlerSparsePatterns()).join('\n')}\n`);
+    return 0;
+  }
+  const plan = loadGroupPlan(groupArg);
+  if (command === 'list') { process.stdout.write(`${launchMemberLines(plan).join('\n')}\n`); return 0; }
+  if (command === 'script') { process.stdout.write(`${sharedLauncherScript(plan)}\n`); return 0; }
+  if (command === 'run') {
+    const flags = parseFlags(rest);
+    const mode = flags.mode ?? 'shadow';
+    const token = flags['generation-token'] ?? process.env.CRAWLER_GENERATION_TOKEN;
+    if (!flags['wave-id'] || !token || !flags['state-dir']) throw new Error('run requires --wave-id, --state-dir and a generation token');
+    const hooks = {};
+    const hookRunner = (command) => (env) => new Promise((resolve) => {
+      const child = spawn('bash', ['-c', command], { env, stdio: 'inherit' });
+      child.on('close', (code) => resolve(code ?? 1));
+      child.on('error', () => resolve(127));
+    });
+    if (flags['before-commit']) hooks.beforeCommit = hookRunner(flags['before-commit']);
+    if (flags['gap-check']) hooks.gapCheck = hookRunner(flags['gap-check']);
+    const result = await runGroup({
+      group: groupArg,
+      mode,
+      waveId: flags['wave-id'],
+      token,
+      stateDir: flags['state-dir'],
+      dueSlugs: flags.due ? flags.due.split(',').filter(Boolean) : null,
+      ghToken: mode === 'commit' ? (process.env.GITHUB_PAT ?? '') : '',
+      plan,
+      hooks,
+    });
+    // Segnalazione del guasto di GRUPPO (gruppo non consegnato, ledger invalido, aggregato condiviso).
+    // Solo in commit; fail-open: un errore di GitHub non cambia l'uscita del task.
+    await reportGroupOutcome({ group: groupArg, result: { ...result, mode }, stateDir: flags['state-dir'], mode });
+    console.log(`CRAWLER_WAVE_GROUP_RESULT ${JSON.stringify({ group: result.group ?? groupArg, mode, ok: result.ok, phase: result.phase ?? null, aggregate: result.aggregate ?? null, failGate: result.failGate ?? null })}`);
+    return result.ok ? 0 : (result.exitCode || 1);
+  }
+  console.error('usage: crawler-group-launcher.mjs list|script <NN> | run <NN> --mode ... | sparse-paths');
+  return 2;
+}
+
+if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })()) {
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => {
+    console.error(error?.stack || String(error));
+    process.exitCode = 1;
+  });
+}

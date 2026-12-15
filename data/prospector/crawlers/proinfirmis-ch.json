@@ -1,0 +1,24 @@
+{
+  "companyKey": "proinfirmis-ch",
+  "companyName": "Pro Infirmis Schweiz",
+  "companyHost": "proinfirmis.ch",
+  "verifiedEmployerDomain": "proinfirmis.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.proinfirmis.ch/ueber-uns/karriere.html"
+  ],
+  "detailTemplate": "/fileadmin/bilder/4_Ueber_uns/Karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Grundsätze in Leichter Sprache (PDF) Lädt PDF herunter",
+    "Grundsätze (PDF) Lädt PDF herunter"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:40:05.360Z",
+  "candidateKey": "pro-infirmis"
+}

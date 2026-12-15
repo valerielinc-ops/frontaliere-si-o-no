@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vitrea-gesundheit",
-  "assembledAt": "2026-12-08T21:20:51.782Z",
+  "assembledAt": "2026-12-13T20:36:16.225Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -762,12 +762,12 @@
     },
     {
       "id": "vitrea-gesundheit-36103ee93865",
-      "slug": "collaboratore-trice-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
+      "slug": "addetto-a-al-servizio-ospiti-ristorazione-80-vitrea-gesundheit-tschugg",
       "slugByLocale": {
         "de": "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
-        "it": "collaboratore-trice-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
-        "en": "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
-        "fr": "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
+        "it": "addetto-a-al-servizio-ospiti-ristorazione-80-vitrea-gesundheit-tschugg",
+        "en": "guest-services-catering-employee-80-vitrea-gesundheit-tschugg",
+        "fr": "collaborateur-rice-au-service-clientele-restauration-80-vitrea-gesundheit-tschugg"
       },
       "company": "Vitrea Gesundheit",
       "companyKey": "vitrea-gesundheit",
@@ -814,11 +814,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
+          "collaboratore-trice-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
+        ],
+        "en": [
+          "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
+        ],
+        "fr": [
           "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
+        "mitarbeiter-in-gasteservice-restauration-80-vitrea-gesundheit-tschugg",
+        "collaboratore-trice-gasteservice-restauration-80-vitrea-gesundheit-tschugg"
       ],
       "salaryMin": 54000,
       "salaryMax": 67600,

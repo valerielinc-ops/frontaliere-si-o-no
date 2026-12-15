@@ -1,16 +1,16 @@
 {
   "crawlerKey": "givaudan",
-  "assembledAt": "2026-12-08T21:29:19.066Z",
+  "assembledAt": "2026-12-13T20:04:39.618Z",
   "runId": "48164359364",
   "jobs": [
     {
       "id": "givaudan-4c04d8d360c1",
-      "slug": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
+      "slug": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
       "slugByLocale": {
         "en": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "it": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "de": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december",
-        "fr": "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        "it": "rappresentante-per-i-trasporti-e-gli-affari-commerciali-m-w-s-contratto-a-tempo-determinato-che-termina-il-31-dicembre",
+        "de": "verkehrs-und-handelsvertreter-m-w-s-befristeter-vertrag-endet-am-31-dezember-2027-givaudan-vernier",
+        "fr": "representant-pour-les-transports-et-le-commerce-m-m-s-contrat-a-duree-determinee-prenant-fin-le-31-decembre-2027"
       },
       "company": "Givaudan",
       "companyKey": "givaudan",
@@ -72,7 +72,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:28:39.910Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:28:39.910Z"
+      "firstSeenAt": "2026-12-08T21:28:39.910Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ],
+        "de": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ],
+        "fr": [
+          "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+        ]
+      },
+      "previousSlugs": [
+        "transport-and-trade-affairs-representative-m-w-s-fixed-term-contract-ending-on-31-december"
+      ]
     },
     {
       "id": "givaudan-7cd1aef18ba1",

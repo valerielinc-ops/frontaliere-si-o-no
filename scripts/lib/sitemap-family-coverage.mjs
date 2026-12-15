@@ -54,7 +54,9 @@ export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
  * `municipalHub`) and leaves sitemap-eventi.xml. That is not churn the gate
  * tolerates, it is a retention case with its own receipt
  * (SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES, SITEMAP_FAMILY_NOINDEX_HUB_REASON below):
- * every such URL needs a hub receipt entry, event DETAIL URLs do not qualify.
+ * every such URL needs a hub receipt entry, event DETAIL URLs do not qualify through
+ * the hub receipt. A detail the P1 demand gate set noindex,follow in this build has its
+ * own receipt and reason (SITEMAP_FAMILY_DEMAND_NOINDEX_REASON below).
  * A decrease WITH retention evidence is a different case and is accepted (see
  * SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND): the page stays at the same URL,
  * `index`, canonical on itself, byte-identical to the build output, which is a
@@ -101,6 +103,34 @@ export const SITEMAP_FAMILY_NOINDEX_HUB_REASON = 'event-hub-noindex-follow';
  */
 export const SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES = Object.freeze({
   events: 'events-noindex-hubs',
+});
+/**
+ * Third retention reason: an UPCOMING event detail the P1 demand gate
+ * (`eventDetailDemandGate`, build-plugins/eventsSeoPagesPlugin.ts) set
+ * `demandIndexable=false` in THIS build: no Search Console impression in the
+ * 90-day window and not a border canton. The page stays at the same URL,
+ * `noindex,follow`, canonical on itself, and leaves sitemap-eventi.xml by
+ * construction (the sitemap lists only demand-qualified details). The daily
+ * evidence refresh moves this boundary (#21708 dropped 8 events at once), so
+ * the two decided mechanisms must agree: the demand gate's outcome is a
+ * retention case with its own receipt, not a lost page.
+ *
+ * Receipt: `sitemap-left-out-events-demand-noindex-<locale>.json`, same schema
+ * and folder as the others, plus a `decisions` map (url -> {reason,
+ * impressions, windowDays}) the evidence builder cross-checks. It lists only
+ * the details the gate really decided on, so a hub, a thin page or any other
+ * removed URL can never be covered through it.
+ */
+export const SITEMAP_FAMILY_DEMAND_NOINDEX_REASON = 'event-demand-noindex-follow';
+export const SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES = Object.freeze({
+  events: 'events-demand-noindex',
+});
+/** `decisions[url].reason` the plugin records for a demand-gated detail. */
+export const SITEMAP_DEMAND_NOINDEX_DECISION_REASON = 'gsc-demand-gate-no-impressions';
+/** Retention reason -> (family -> receipt family key) for every noindex,follow retention case. */
+const NOINDEX_RETENTION_RECEIPTS = Object.freeze({
+  [SITEMAP_FAMILY_NOINDEX_HUB_REASON]: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
+  [SITEMAP_FAMILY_DEMAND_NOINDEX_REASON]: SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
 });
 /**
  * Families whose build applies the low-yield sitemap rule
@@ -158,6 +188,7 @@ export function sitemapUrlLocale(url) {
 export function loadSitemapLeftOutReceipts(dir, families = [
   ...SITEMAP_FAMILY_RETENTION_FAMILIES,
   ...Object.values(SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES),
+  ...Object.values(SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES),
 ]) {
   const receipts = new Map();
   if (!dir) return receipts;
@@ -179,6 +210,34 @@ export function loadSitemapLeftOutReceipts(dir, families = [
     receipts.set(family, byLocale);
   }
   return receipts;
+}
+
+/**
+ * Decisions the plugin recorded next to a demand-noindex receipt:
+ * `Map<url, {reason, impressions, windowDays}>` for one family and language,
+ * only from a receipt that is valid for its own slot (same checks as
+ * {@link loadSitemapLeftOutReceipts}) and only for URLs the receipt lists.
+ */
+export function loadSitemapDemandNoindexDecisions(dir, family, locale) {
+  const decisions = new Map();
+  if (!dir) return decisions;
+  try {
+    const receipt = JSON.parse(fs.readFileSync(path.join(dir, sitemapLeftOutReceiptName(family, locale)), 'utf8'));
+    if (receipt?.kind !== SITEMAP_LEFT_OUT_RECEIPT_KIND
+      || receipt.schemaVersion !== SITEMAP_LEFT_OUT_RECEIPT_VERSION
+      || receipt.complete !== true
+      || receipt.family !== family
+      || receipt.locale !== locale
+      || !Array.isArray(receipt.urls)
+      || !receipt.decisions || typeof receipt.decisions !== 'object' || Array.isArray(receipt.decisions)) {
+      return decisions;
+    }
+    const listed = new Set(receipt.urls.map(String));
+    for (const [url, decision] of Object.entries(receipt.decisions)) {
+      if (listed.has(url) && decision && typeof decision === 'object') decisions.set(url, decision);
+    }
+  } catch { /* absent or unreadable: no decisions */ }
+  return decisions;
 }
 
 function leftOutSetFor(leftOutReceipts, family, url) {
@@ -407,7 +466,7 @@ export function validateSitemapFamilyRetentionEvidence(
   const errors = [];
   const removedSet = new Set(removedUrls);
   const retainedByUrl = new Map();
-  const hubUrls = new Set();
+  const noindexReceiptByUrl = new Map();
   for (const entry of entries) {
     const url = String(entry?.url ?? '');
     if (!url || retainedByUrl.has(url)) {
@@ -419,21 +478,28 @@ export function validateSitemapFamilyRetentionEvidence(
       continue;
     }
     let entryOk = true;
+    // A noindex,follow retention reason (municipal hub, demand-gated detail) is
+    // backed by its own receipt family; the standard reason demands `index`.
+    const noindexReceipts = NOINDEX_RETENTION_RECEIPTS[entry.reason];
+    const isNoindex = noindexReceipts !== undefined;
     const isHub = entry.reason === SITEMAP_FAMILY_NOINDEX_HUB_REASON;
-    if (isHub && SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] === undefined) {
+    if (isNoindex && noindexReceipts[family] === undefined) {
       errors.push(`${family}: retention evidence reason is unsupported for ${url}`);
       entryOk = false;
     }
     if (!entryPathIsSafe(entry.path)) { errors.push(`${family}: retention evidence path is invalid for ${url}`); entryOk = false; }
     if (!/^[0-9a-f]{64}$/u.test(String(entry.hash ?? '').toLowerCase())) { errors.push(`${family}: retention evidence hash is invalid for ${url}`); entryOk = false; }
-    if (isHub) {
-      if (entry.robots !== 'noindex,follow') { errors.push(`${family}: retention evidence of a hub is not noindex,follow for ${url}`); entryOk = false; }
+    if (isNoindex) {
+      if (entry.robots !== 'noindex,follow') {
+        errors.push(`${family}: retention evidence of ${isHub ? 'a hub' : 'a demand-gated detail'} is not noindex,follow for ${url}`);
+        entryOk = false;
+      }
     } else if (entry.robots !== 'index') { errors.push(`${family}: retention evidence is not index for ${url}`); entryOk = false; }
     if (entry.canonicalSelf !== true) { errors.push(`${family}: retention evidence canonical is not the page itself for ${url}`); entryOk = false; }
-    if (!isHub && entry.reason !== SITEMAP_FAMILY_RETENTION_REASON) { errors.push(`${family}: retention evidence reason is unsupported for ${url}`); entryOk = false; }
+    if (!isNoindex && entry.reason !== SITEMAP_FAMILY_RETENTION_REASON) { errors.push(`${family}: retention evidence reason is unsupported for ${url}`); entryOk = false; }
     if (entryOk) {
       retainedByUrl.set(url, entry);
-      if (isHub) hubUrls.add(url);
+      if (isNoindex) noindexReceiptByUrl.set(url, noindexReceipts[family]);
     }
   }
 
@@ -457,8 +523,9 @@ export function validateSitemapFamilyRetentionEvidence(
   // entry from a different or faulty builder cannot cover a URL the rule kept.
   const unreceipted = [];
   for (const url of [...retainedByUrl.keys()]) {
-    // A hub entry is backed by the hub receipt, never by the low-yield one.
-    const receiptFamily = hubUrls.has(url) ? SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] : family;
+    // A noindex,follow entry (hub, demand-gated detail) is backed by its own
+    // receipt, never by the low-yield one.
+    const receiptFamily = noindexReceiptByUrl.get(url) ?? family;
     const leftOut = leftOutSetFor(leftOutReceipts, receiptFamily, url);
     if (!leftOut || !leftOut.has(url)) {
       retainedByUrl.delete(url);

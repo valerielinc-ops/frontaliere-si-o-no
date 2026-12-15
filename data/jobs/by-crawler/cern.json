@@ -1,6 +1,6 @@
 {
   "crawlerKey": "cern",
-  "assembledAt": "2026-12-08T21:24:01.295Z",
+  "assembledAt": "2026-12-13T19:56:00.194Z",
   "runId": "48162915573",
   "jobs": [
     {
@@ -4967,12 +4967,12 @@
     },
     {
       "id": "cern-e5348831e2d7",
-      "slug": "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland",
+      "slug": "direttore-operativo-del-cern-pension-fund-pf-op-2026-243-ld-cern-geneva",
       "slugByLocale": {
         "en": "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland",
-        "it": "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland",
-        "de": "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland",
-        "fr": "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland"
+        "it": "direttore-operativo-del-cern-pension-fund-pf-op-2026-243-ld-cern-geneva",
+        "de": "leiter-des-operativen-geschafts-cern-pensionsfonds-pf-op-2026-243-ld-cern-geneva",
+        "fr": "directeur-des-operations-de-la-caisse-de-retraite-du-cern-pf-op-2026-243-ld-cern-geneva"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -5035,7 +5035,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:23:07.046Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:23:07.046Z"
+      "firstSeenAt": "2026-12-08T21:23:07.046Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland"
+        ],
+        "de": [
+          "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland"
+        ],
+        "fr": [
+          "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "chief-operating-officer-cern-pension-fund-pf-op-2026-243-ld-cern-geneva-geneva-switzerland"
+      ]
     },
     {
       "id": "cern-8c2139f85cb3",
@@ -5111,12 +5125,12 @@
     },
     {
       "id": "cern-f5d8a04012c6",
-      "slug": "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland",
+      "slug": "mechanical-design-technical-ingegnere-te-msc-smt-2026-241-ld-cern-geneva",
       "slugByLocale": {
         "en": "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland",
-        "it": "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland",
-        "de": "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland",
-        "fr": "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland"
+        "it": "mechanical-design-technical-ingegnere-te-msc-smt-2026-241-ld-cern-geneva",
+        "de": "mechanical-design-technical-ingenieur-te-msc-smt-2026-241-ld-cern-geneva",
+        "fr": "mechanical-design-technical-ingenieur-te-msc-smt-2026-241-ld-cern-geneva"
       },
       "company": "CERN",
       "companyKey": "cern",
@@ -5179,7 +5193,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:23:07.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:23:07.029Z"
+      "firstSeenAt": "2026-12-08T21:23:07.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland"
+        ],
+        "de": [
+          "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland"
+        ],
+        "fr": [
+          "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "mechanical-design-technical-engineer-te-msc-smt-2026-241-ld-cern-geneva-geneva-switzerland"
+      ]
     },
     {
       "id": "cern-1f7efae0a834",

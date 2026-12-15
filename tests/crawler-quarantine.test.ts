@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import YAML from 'yaml';
 import {
   QUARANTINE_OUTCOMES_NOTICE_TITLE,
@@ -88,6 +88,27 @@ describe('the committed quarantine registry', () => {
       issue: 16277,
     });
     expect(registry.retired.company.reason).toContain('58d04dc2dce');
+  });
+});
+
+describe('legacy crawler quarantine reader pause', () => {
+  it('fails before GitHub history reads and before credential loading', () => {
+    const result = spawnSync(process.execPath, ['scripts/crawler-quarantine-review.mjs'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, GH_TOKEN: '', APP_TOKEN: '' },
+    });
+    const output = `${result.stdout}${result.stderr}`;
+    expect(result.status).toBe(1);
+    expect(output).toContain('paused until its private receipt reader replaces GitHub Actions history');
+
+    const workflow = YAML.parse(fs.readFileSync(path.join(ROOT, '.github/workflows/crawler-quarantine-review.yml'), 'utf8'));
+    const steps = workflow.jobs.review.steps as Array<{ name?: string; run?: string }>;
+    const hold = steps.findIndex((step) => step.name === 'Hold legacy GitHub crawler-history reads');
+    expect(hold).toBeGreaterThanOrEqual(0);
+    expect(hold).toBeLessThan(steps.findIndex((step) => step.name === 'Install dependencies'));
+    expect(hold).toBeLessThan(steps.findIndex((step) => step.name === 'Mint App token'));
+    expect(steps[hold]?.run).toContain('corpus-account-pause.mjs --consolato-sync');
   });
 });
 

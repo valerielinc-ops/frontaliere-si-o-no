@@ -1,0 +1,24 @@
+{
+  "companyKey": "zam-care",
+  "companyName": "ZAM.care AG",
+  "companyHost": "zam.care",
+  "verifiedEmployerDomain": "zam.care",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://zam.care/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Pflege Pflegehelferin SRK (w/m/d) 10-30% Region Zürich Arbeitsort Adliswil / Leimbach / Thalwil Link title",
+    "Pflege Pflegehelferin SRK (w/m/d) 10-20% oder stundenweise Region Horgen Link title"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:47:45.375Z",
+  "candidateKey": "zam-care@zurich"
+}

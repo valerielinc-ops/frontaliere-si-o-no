@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "zh-43900",
+      "sourceKey": "ZH",
+      "sourceRecordId": "43900",
+      "canton": "Zurigo",
+      "platePrefix": "ZH",
+      "plateNumber": "325000",
+      "normalizedPlate": "ZH325000",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1100,
+      "bidCount": 103,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion.stva.zh.ch/de/?plate_sub_type=&plate_type=car",
+      "officialDetailUrl": "https://www.auktion.stva.zh.ch/de/auction/43900",
+      "sourceFetchedAt": "2026-12-09T03:51:02.214Z",
+      "lastVerifiedAt": "2026-12-09T03:51:02.214Z",
+      "firstSeenAt": "2026-12-03T07:18:33.790Z",
+      "lastSeenAt": "2026-12-09T03:51:02.214Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "81da6f3c0823"
+    }
+  ]
+}

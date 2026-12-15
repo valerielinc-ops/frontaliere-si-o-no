@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { CORPUS_ACCOUNT_PAUSED } from './ci/lib/corpus-account-pause.mjs';
 /**
  * crawler-quarantine-review.mjs — applica recovery e escalation della quarantena.
  *
@@ -347,6 +348,9 @@ function changedWorkflowPaths() {
 }
 
 async function main() {
+  if (CORPUS_ACCOUNT_PAUSED) {
+    throw new Error('crawler quarantine review is paused until its private receipt reader replaces GitHub Actions history');
+  }
   const args = parseArgs(process.argv.slice(2));
   const registry = loadQuarantineRegistry(QUARANTINE_PATH);
   if (!registry) throw new Error(`${path.relative(ROOT, QUARANTINE_PATH)} is missing`);

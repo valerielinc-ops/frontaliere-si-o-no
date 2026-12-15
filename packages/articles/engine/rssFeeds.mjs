@@ -58,6 +58,11 @@ export const BASE_URL = 'https://frontaliereticino.ch';
 export const RSS_LOCALES = ['it', 'en', 'de', 'fr'];
 export const RSS_MAX_ITEMS = 50;
 
+/** IDs whose evaluated registry rows explicitly declare an unknown date. */
+export function rssUnknownDateIds(registry) {
+  return new Set(registry.filter((a) => a && a.id && a.date === '').map((a) => a.id));
+}
+
 /**
  * Every frontaliere SEO chunk, including the one new articles are written to.
  *
@@ -622,9 +627,7 @@ export function buildSectionFeeds({ fs, path, rootDir, section, registry = [], l
   // SEO entry: the registry is the editorial decision, the SEO literal is not.
   // Only the explicit '' marker counts — a registry row without a `date` field
   // at all (image-only callers) says nothing about the date.
-  const unknownDateIds = new Set(
-    registry.filter((a) => a && a.id && a.date === '').map((a) => a.id),
-  );
+  const unknownDateIds = rssUnknownDateIds(registry);
   // A noindex page is not something to announce to subscribers and aggregators.
   // This is the opposite call from a canonical override, whose page stays
   // indexable through its winner and whose item therefore stays in the feed.

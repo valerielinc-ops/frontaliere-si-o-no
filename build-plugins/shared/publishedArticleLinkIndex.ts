@@ -39,6 +39,7 @@ type Reader = (rel: string) => Promise<string>;
 function makeReader(): Reader | null {
   const dir = process.env.ARTICLE_LINKS_API_DIR;
   if (dir) return async (rel) => fs.readFileSync(np.join(dir, rel), 'utf8');
+  if (process.env.ARTICLE_LINKS_REQUIRED === '1') throw new Error('Required article link mirror is absent');
   if (process.env.ARTICLE_LINKS_OFFLINE === '1' || process.env.VITEST) return null;
   const base = (process.env.ARTICLES_API_BASE ?? DEFAULT_API_BASE).replace(/\/+$/, '');
   return async (rel) => {
@@ -160,6 +161,9 @@ export function loadArticleLinkIndex(): Promise<ArticleLinkIndex | null> {
     for (let attempt = 1; attempt <= 2; attempt += 1) {
       try {
         const index = await loadOnce(read);
+        if (process.env.ARTICLE_LINKS_REQUIRED === '1' && LINK_LOCALES.some((locale) => !index.byLocale[locale].length)) {
+          throw new Error('Required article link mirror does not cover every locale');
+        }
         const total = LINK_LOCALES.reduce((n, l) => n + index.byLocale[l].length, 0);
         console.log(`[article-links] index @ ${index.commit.slice(0, 10)}: ${total} indexable links across 4 locales`);
         return index;
@@ -167,6 +171,7 @@ export function loadArticleLinkIndex(): Promise<ArticleLinkIndex | null> {
         console.warn(`[article-links] attempt ${attempt} failed: ${(err as Error).message}`);
       }
     }
+    if (process.env.ARTICLE_LINKS_REQUIRED === '1') throw new Error('Required article link mirror failed verification');
     console.warn('[article-links] index unavailable — keeping the previous article blocks');
     return null;
   })();

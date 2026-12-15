@@ -116,6 +116,57 @@ describe('deploy.yml artifact upload retry contract', () => {
     expect(findUploadArtifactStepsWithoutRetry(workflow(artifact(), retry()))).toEqual([]);
   });
 
+  describe('immutable editorial exclusion sidecar', () => {
+    const doc = () => YAML.parse(readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8'));
+    function sidecarPair() {
+      const workflow = doc();
+      const steps = workflow.jobs['build-locale'].steps;
+      const index = steps.findIndex(({ id }: { id?: string }) => id === 'upload-editorial-marker-exclusion');
+      return { workflow, first: steps[index], retry: steps[index + 1] };
+    }
+
+    it('requires explicit no-overwrite on both attempts', () => {
+      const { workflow, retry } = sidecarPair();
+      retry.with.overwrite = true;
+      expect(findUploadArtifactStepsWithoutRetry(workflow)).toMatchObject([
+        { reason: 'immutable sidecar upload and retry require overwrite: false' },
+      ]);
+    });
+
+    it('rejects a shared non-attempt artifact name', () => {
+      const { workflow, first, retry } = sidecarPair();
+      first.with.name = retry.with.name = 'editorial-marker-exclusion-${{ matrix.locale }}-${{ github.run_id }}';
+      expect(findUploadArtifactStepsWithoutRetry(workflow)).toMatchObject([
+        { reason: 'immutable sidecar lacks exact attempt scope or qualified writer' },
+      ]);
+    });
+
+    it('rejects a changed writer even when both conditions agree', () => {
+      const { workflow, first, retry } = sidecarPair();
+      first.if = first.if.replace('write-editorial-marker-exclusion', 'other-writer');
+      retry.if = retry.if.replace('write-editorial-marker-exclusion', 'other-writer');
+      expect(findUploadArtifactStepsWithoutRetry(workflow)).toMatchObject([
+        { reason: 'immutable sidecar lacks exact attempt scope or qualified writer' },
+      ]);
+    });
+
+    it('rejects a retry that drifts from the source file', () => {
+      const { workflow, retry } = sidecarPair();
+      retry.with.path = 'other.json';
+      expect(findUploadArtifactStepsWithoutRetry(workflow)).toMatchObject([
+        { reason: 'retry with.path differs' },
+      ]);
+    });
+
+    it('rejects bypassing the first-attempt failure condition', () => {
+      const { workflow, retry } = sidecarPair();
+      retry.if += ' || true';
+      expect(findUploadArtifactStepsWithoutRetry(workflow)).toMatchObject([
+        { reason: 'immutable sidecar retry must remain optional and run only on the first attempt failure' },
+      ]);
+    });
+  });
+
   it('reports an upload with no retry step', () => {
     expect(findUploadArtifactStepsWithoutRetry(workflow(artifact()))).toMatchObject([
       { stepName: 'Upload sample artifact', reason: 'no retry step follows' },

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ch",
-  "assembledAt": "2026-12-08T21:26:33.461Z",
+  "assembledAt": "2026-12-13T19:54:44.454Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -450,9 +450,9 @@
       "slug": "consulente-previdenziale-vbv-percorso-introduttivo-con-profilo-specialistico-vita-global-sana-bachenbulach",
       "slugByLocale": {
         "it": "consulente-previdenziale-vbv-percorso-introduttivo-con-profilo-specialistico-vita-global-sana-bachenbulach",
-        "en": "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-global-sana-bachenbulach",
+        "en": "vbv-preventive-consultant-entry-with-a-professional-profile-life-bachenbulach",
         "de": "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-global-sana-bachenbulach",
-        "fr": "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-global-sana-bachenbulach"
+        "fr": "consultant-en-prevention-du-vbv-entree-avec-un-profil-professionnel-vie-bachenbulach"
       },
       "company": "",
       "companyKey": "ch",
@@ -505,6 +505,12 @@
         ],
         "de": [
           "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-convit-central-gmbh-bachenbulach"
+        ],
+        "en": [
+          "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-global-sana-bachenbulach"
+        ],
+        "fr": [
+          "vbv-vorsorgeberater-einstieg-mit-fachprofil-leben-global-sana-bachenbulach"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.494Z",
@@ -533,9 +539,9 @@
       "slug": "consulente-previdenziale-vbv-profilo-vita-regione-mittelland-global-sana-convit-central-gmbh-meilen-switzerland",
       "slugByLocale": {
         "it": "consulente-previdenziale-vbv-profilo-vita-regione-mittelland-global-sana-convit-central-gmbh-meilen-switzerland",
-        "en": "vorsorgeberater-vbv-profil-leben-region-mittelland-global-sana-meilen",
+        "en": "pension-advisor-vbv-life-profile-swiss-plateau-region-meilen",
         "de": "vorsorgeberater-vbv-profil-leben-region-mittelland-global-sana-meilen",
-        "fr": "vorsorgeberater-vbv-profil-leben-region-mittelland-global-sana-meilen"
+        "fr": "conseiller-en-prevoyance-vbv-profil-vie-region-mittelland-meilen"
       },
       "company": "",
       "companyKey": "ch",
@@ -588,6 +594,12 @@
         ],
         "de": [
           "vorsorgeberater-vbv-profil-leben-region-mittelland-convit-central-gmbh-meilen-switzerland"
+        ],
+        "en": [
+          "vorsorgeberater-vbv-profil-leben-region-mittelland-global-sana-meilen"
+        ],
+        "fr": [
+          "vorsorgeberater-vbv-profil-leben-region-mittelland-global-sana-meilen"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.499Z",
@@ -616,9 +628,9 @@
       "slug": "consulente-clienti-per-servizi-di-base-global-sana-zurich",
       "slugByLocale": {
         "it": "consulente-clienti-per-servizi-di-base-global-sana-zurich",
-        "en": "kundenberater-in-basisdienstleistungen-global-sana-zurich",
-        "de": "kundenberater-in-basisdienstleistungen-global-sana-zurich",
-        "fr": "kundenberater-in-basisdienstleistungen-global-sana-zurich"
+        "en": "basic-services-customer-advisor-zurich",
+        "de": "kundenberater-in-basisdienstleistungen-zurich",
+        "fr": "conseiller-ere-clientele-services-de-base-zurich"
       },
       "company": "",
       "companyKey": "ch",
@@ -670,7 +682,14 @@
           "kundenberater-in-basisdienstleistungen-global-sana-zurich"
         ],
         "de": [
-          "kundenberater-in-basisdienstleistungen-thomson-consulting-ag-zurich-zurich-switzerland-ch"
+          "kundenberater-in-basisdienstleistungen-thomson-consulting-ag-zurich-zurich-switzerland-ch",
+          "kundenberater-in-basisdienstleistungen-global-sana-zurich"
+        ],
+        "en": [
+          "kundenberater-in-basisdienstleistungen-global-sana-zurich"
+        ],
+        "fr": [
+          "kundenberater-in-basisdienstleistungen-global-sana-zurich"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.493Z",
@@ -699,9 +718,9 @@
       "slug": "vbv-pension-consultant-profil-leben-consulenza-clienti-privata-global-sana-convit-central-gmbh-zurich-switzerland",
       "slugByLocale": {
         "it": "vbv-pension-consultant-profil-leben-consulenza-clienti-privata-global-sana-convit-central-gmbh-zurich-switzerland",
-        "en": "vbv-vorsorgeberater-profil-leben-privatkundenberatung-global-sana-zurich",
+        "en": "vbv-pension-consultant-profil-leben-private-client-consulting-zurich",
         "de": "vbv-vorsorgeberater-profil-leben-privatkundenberatung-global-sana-zurich",
-        "fr": "vbv-vorsorgeberater-profil-leben-privatkundenberatung-global-sana-zurich"
+        "fr": "consultant-en-pension-vbv-profil-leben-conseils-clients-prives-zurich"
       },
       "company": "",
       "companyKey": "ch",
@@ -754,6 +773,12 @@
         ],
         "de": [
           "vbv-vorsorgeberater-profil-leben-privatkundenberatung-convit-central-gmbh-zurich"
+        ],
+        "en": [
+          "vbv-vorsorgeberater-profil-leben-privatkundenberatung-global-sana-zurich"
+        ],
+        "fr": [
+          "vbv-vorsorgeberater-profil-leben-privatkundenberatung-global-sana-zurich"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.496Z",
@@ -782,9 +807,9 @@
       "slug": "consulente-per-clienti-aziendali-e-individuali-global-sana-zurich",
       "slugByLocale": {
         "it": "consulente-per-clienti-aziendali-e-individuali-global-sana-zurich",
-        "en": "firmen-und-individualkundenberater-in-global-sana-zurich",
-        "de": "firmen-und-individualkundenberater-in-global-sana-zurich",
-        "fr": "firmen-und-individualkundenberater-in-global-sana-zurich"
+        "en": "corporate-and-individual-customer-advisor-zurich",
+        "de": "firmen-und-individualkundenberater-in-zurich",
+        "fr": "conseiller-conseillere-clientele-entreprises-et-particuliers-zurich"
       },
       "company": "",
       "companyKey": "ch",
@@ -828,7 +853,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "firmen-und-individualkundenberater-in-thomson-consulting-ag-zurich-zurich-switzerland-ch",
-        "firmen-e-individualkundenberater-in-global-sana-zurich"
+        "firmen-e-individualkundenberater-in-global-sana-zurich",
+        "firmen-und-individualkundenberater-in-global-sana-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -836,7 +862,14 @@
           "firmen-e-individualkundenberater-in-global-sana-zurich"
         ],
         "de": [
-          "firmen-und-individualkundenberater-in-thomson-consulting-ag-zurich-zurich-switzerland-ch"
+          "firmen-und-individualkundenberater-in-thomson-consulting-ag-zurich-zurich-switzerland-ch",
+          "firmen-und-individualkundenberater-in-global-sana-zurich"
+        ],
+        "en": [
+          "firmen-und-individualkundenberater-in-global-sana-zurich"
+        ],
+        "fr": [
+          "firmen-und-individualkundenberater-in-global-sana-zurich"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.492Z",
@@ -865,9 +898,9 @@
       "slug": "consulente-previdenziale-vbv-per-clienti-privati-profilo-vita-global-sana-regensdorf",
       "slugByLocale": {
         "it": "consulente-previdenziale-vbv-per-clienti-privati-profilo-vita-global-sana-regensdorf",
-        "en": "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf",
+        "en": "vbv-pension-advisor-for-private-clients-profile-life-regensdorf",
         "de": "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf",
-        "fr": "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf"
+        "fr": "conseiller-en-pension-vbv-pour-les-clients-prives-profile-life-regensdorf"
       },
       "company": "",
       "companyKey": "ch",
@@ -911,7 +944,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "vbv-vorsorgeberater-fur-privatkunden-profil-leben-convit-central-gmbh-regensdorf",
-        "vbv-vorsorgeberater-per-privatkunden-profil-leben-global-sana-regensdorf"
+        "vbv-vorsorgeberater-per-privatkunden-profil-leben-global-sana-regensdorf",
+        "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -920,6 +954,12 @@
         ],
         "de": [
           "vbv-vorsorgeberater-fur-privatkunden-profil-leben-convit-central-gmbh-regensdorf"
+        ],
+        "en": [
+          "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf"
+        ],
+        "fr": [
+          "vbv-vorsorgeberater-fur-privatkunden-profil-leben-global-sana-regensdorf"
         ]
       },
       "firstSeenAt": "2026-11-19T21:24:57.496Z",
@@ -1037,9 +1077,9 @@
       "slug": "vbv-consulente-precauzionale-zona-clienti-svizzera-tedesca-global-sana-adliswil",
       "slugByLocale": {
         "it": "vbv-consulente-precauzionale-zona-clienti-svizzera-tedesca-global-sana-adliswil",
-        "en": "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil",
+        "en": "vbv-precautionary-consultant-customer-zone-german-speaking-switzerland-adliswil",
         "de": "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil",
-        "fr": "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil"
+        "fr": "vbv-precautionary-consultant-zone-client-suisse-alemanique-adliswil"
       },
       "company": "",
       "companyKey": "ch",
@@ -1093,10 +1133,12 @@
           "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil"
         ],
         "en": [
-          "vbv-precautionary-consultant-customer-zone-german-speaking-switzerland-global-sana-adliswil"
+          "vbv-precautionary-consultant-customer-zone-german-speaking-switzerland-global-sana-adliswil",
+          "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil"
         ],
         "fr": [
-          "vbv-precautionary-consultant-zone-client-suisse-alemanique-global-sana-adliswil"
+          "vbv-precautionary-consultant-zone-client-suisse-alemanique-global-sana-adliswil",
+          "vbv-vorsorgeberater-kundenzone-deutschschweiz-global-sana-adliswil"
         ],
         "de": [
           "vbv-vorsorgeberater-kundenzone-deutschschweiz-convit-central-gmbh-adliswil-switzerland-ch"

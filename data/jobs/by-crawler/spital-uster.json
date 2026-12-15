@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-uster",
-  "assembledAt": "2026-12-08T21:27:24.287Z",
+  "assembledAt": "2026-12-13T20:28:46.088Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -4531,12 +4531,12 @@
     },
     {
       "id": "spital-uster-584b1a8f29d7",
-      "slug": "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster",
+      "slug": "medico-specialista-in-cure-palliative-o-in-formazione-specialistica-in-cure-palliative-50-100-spital-uster-uster",
       "slugByLocale": {
         "de": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
-        "it": "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster",
-        "en": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
-        "fr": "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        "it": "medico-specialista-in-cure-palliative-o-in-formazione-specialistica-in-cure-palliative-50-100-spital-uster-uster",
+        "en": "specialist-palliative-care-or-with-further-education-goal-palliative-care-50-100-spital-uster-uster",
+        "fr": "soins-palliatifs-specialises-ou-avec-objectif-de-formation-continue-soins-palliatifs-50-a-100-spital-uster-uster"
       },
       "company": "Spital Uster",
       "companyKey": "spital-uster",
@@ -4584,11 +4584,19 @@
       "department": "Ärztliches Personal",
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
+          "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster"
+        ],
+        "en": [
+          "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        ],
+        "fr": [
           "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
         ]
       },
       "previousSlugs": [
-        "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100"
+        "facharztin-facharzt-palliative-care-oder-mit-weiterbildungsziel-palliative-care-50-100",
+        "facharztin-facharzt-palliative-care-o-con-weiterbildungsziel-palliative-care-50-100-spital-uster"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

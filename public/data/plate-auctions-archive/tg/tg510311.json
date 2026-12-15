@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109859",
+      "sourceKey": "TG",
+      "sourceRecordId": "109859",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "510311",
+      "normalizedPlate": "TG510311",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 0,
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "closedAt": "2026-12-09T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109859",
+      "sourceFetchedAt": "2026-12-09T03:50:29.672Z",
+      "lastVerifiedAt": "2026-12-09T03:50:29.672Z",
+      "firstSeenAt": "2026-11-25T08:32:10.287Z",
+      "lastSeenAt": "2026-12-09T03:50:29.672Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "d680ccb2d74b"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "apg-sga",
-  "assembledAt": "2026-12-08T21:40:59.516Z",
+  "assembledAt": "2026-12-13T19:50:53.806Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -324,12 +324,12 @@
     },
     {
       "id": "apg-sga-0cb421774a1d",
-      "slug": "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch",
+      "slug": "servizio-interno-del-consiglio-di-vendita-80-vernier-o-losanna-apg-sga-vernier",
       "slugByLocale": {
         "fr": "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch",
-        "it": "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch",
-        "en": "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch",
-        "de": "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch"
+        "it": "servizio-interno-del-consiglio-di-vendita-80-vernier-o-losanna-apg-sga-vernier",
+        "en": "sales-council-internal-service-80-vernier-or-lausanne-apg-sga-vernier",
+        "de": "verkaufsrat-interner-service-80-vernier-oder-lausanne-apg-sga-vernier"
       },
       "company": "APG|SGA",
       "companyKey": "apg-sga",
@@ -391,7 +391,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:40:26.499Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:40:26.499Z"
+      "firstSeenAt": "2026-12-08T21:40:26.499Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch"
+        ],
+        "en": [
+          "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch"
+        ],
+        "de": [
+          "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch"
+        ]
+      },
+      "previousSlugs": [
+        "conseil-de-vente-service-interne-80-vernier-ou-lausanne-apg-sga-ch"
+      ]
     }
   ]
 }

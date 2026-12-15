@@ -7,6 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DEFAULT_ARTICLES_API_BASE } from '../scripts/lib/articles-api-default-base.mjs';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
@@ -18,6 +19,7 @@ import { shardOriginForApexUrl } from '../scripts/lib/cf-worker-routes.mjs';
 const APEX = 'https://frontaliereticino.ch';
 const NOW = new Date('2026-11-30T12:00:00Z');
 const PAGES_HOST = `${router.CORPUS_PAGES_OWNER}.github.io`;
+const ARTICLE_REGISTRY_URL = `${DEFAULT_ARTICLES_API_BASE}/slugs.json`;
 const REL = '20261129T1200-run1';
 const ROOT = '/edge/shard-mirror';
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
@@ -634,13 +636,13 @@ describe('recovery chain on an R2 miss', () => {
   it('301s a corpus article alias when Pages lacks the target and R2 has it', async () => {
     goLive('articolifrontaliere-de');
     put('articolifrontaliere-de', 'de/grenzgaenger-artikel/artikel/index.html');
-    extraHandler = (url) => (url.pathname === '/frontaliere-articles/slugs.json'
+    extraHandler = (url) => (url.href === ARTICLE_REGISTRY_URL
       ? Response.json({ blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } })
       : undefined);
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe('/de/grenzgaenger-artikel/artikel/');
-    expect(fetchCalls.some((call) => call.url.pathname === '/frontaliere-articles/slugs.json')).toBe(true);
+    expect(fetchCalls.some((call) => call.url.href === ARTICLE_REGISTRY_URL)).toBe(true);
     // Pages is asked first, and it is the project pages of the corpus owner.
     const pagesTarget = fetchCalls.filter((call) => call.url.hostname === PAGES_HOST
       && call.url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/');
@@ -653,7 +655,7 @@ describe('recovery chain on an R2 miss', () => {
   it('301s an alias whose target Pages serves even when the mirror release does not have it yet', async () => {
     goLive('articolifrontaliere-de');
     extraHandler = (url) => {
-      if (url.pathname === '/frontaliere-articles/slugs.json') {
+      if (url.href === ARTICLE_REGISTRY_URL) {
         return Response.json({ blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } });
       }
       if (url.hostname === PAGES_HOST && url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/') {
@@ -673,15 +675,15 @@ describe('recovery chain on an R2 miss', () => {
     goLive('articolifrontaliere-de');
     const response = await get('/de/grenzgaenger-artikel/articolo/');
     expect(response.status).toBe(404);
-    expect(fetchCalls.some((call) => call.url.pathname === '/frontaliere-articles/slugs.json')).toBe(true);
-    expect(fetchCalls.some((call) => call.url.hostname.includes('github.io') && call.url.pathname !== '/frontaliere-articles/slugs.json'
+    expect(fetchCalls.some((call) => call.url.href === ARTICLE_REGISTRY_URL)).toBe(true);
+    expect(fetchCalls.some((call) => call.url.hostname.endsWith('.github.io')
       && !call.url.pathname.startsWith('/frontaliere-articolifrontaliere-de/'))).toBe(false);
   });
 
   it('reads the registry with the unit off or the switch off, and asks Pages alone for the target', async () => {
     const registry = { blog: { 'article-id': { it: 'articolo', de: 'artikel' } }, blogReverse: { it: { articolo: 'article-id' } } };
     extraHandler = (url) => {
-      if (url.pathname === '/frontaliere-articles/slugs.json') return Response.json(registry);
+      if (url.href === ARTICLE_REGISTRY_URL) return Response.json(registry);
       if (url.hostname === PAGES_HOST && url.pathname === '/frontaliere-articolifrontaliere-de/de/grenzgaenger-artikel/artikel/') {
         return new Response('<html>artikel</html>');
       }
@@ -735,7 +737,7 @@ describe('no origin-* request, in any combination', () => {
         const pages = fetchCalls.filter((call) => call.url.hostname === PAGES_HOST);
         expect(pages.length).toBeGreaterThan(0);
         for (const call of pages) {
-          expect(call.url.pathname.startsWith('/frontaliere-articol') || call.url.pathname === '/frontaliere-articles/slugs.json', call.url.href).toBe(true);
+          expect(units.some((unit) => call.url.pathname.startsWith(`/frontaliere-${unit}/`)), call.url.href).toBe(true);
         }
       }, 60_000);
     }

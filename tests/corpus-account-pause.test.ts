@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CORPUS_ACCOUNT_PAUSED,
   CORPUS_REPOSITORY,
+  LEGACY_ARTICLE_SHARD_WRITES_PAUSED,
   filterCorpusTargets,
 } from '../scripts/ci/lib/corpus-account-pause.mjs';
 import { bucketRepoToken } from '../scripts/ci/collect-followup-batch.mjs';
@@ -295,7 +296,8 @@ describe('corpus account pause switch', () => {
     expect(importedModules.length).toBeGreaterThan(0);
     expect(importedModules.every((specifier) => specifier.startsWith('node:') || specifier === '../../lib/corpus-identity.mjs')).toBe(true);
     expect((source.match(/CORPUS_ACCOUNT_PAUSED\s*=/gu) ?? [])).toHaveLength(1);
-    expect(CORPUS_ACCOUNT_PAUSED).toBe(false);
+    expect(CORPUS_ACCOUNT_PAUSED).toBe(true);
+    expect(LEGACY_ARTICLE_SHARD_WRITES_PAUSED).toBe(true);
     expect(CORPUS_REPOSITORY).toBe(corpusIdentity.fullName);
     expect(filterCorpusTargets(`valerielinc-ops/frontaliere-si-o-no ${corpusIdentity.fullName}`, true))
       .toBe('valerielinc-ops/frontaliere-si-o-no');
@@ -304,8 +306,12 @@ describe('corpus account pause switch', () => {
 
     const cli = spawnSync(process.execPath, [SWITCH], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('false');
+    expect(cli.stdout.trim()).toBe('true');
     expect(cli.stderr).toBe('');
+    const articleShardCli = spawnSync(process.execPath, [SWITCH, '--legacy-article-shard-writes'], { encoding: 'utf8' });
+    expect(articleShardCli.status).toBe(0);
+    expect(articleShardCli.stdout.trim()).toBe('true');
+    expect(articleShardCli.stderr).toBe('');
   });
 
   it('every sparse checkout that runs the switch also materialises the corpus identity', () => {
@@ -321,10 +327,10 @@ describe('corpus account pause switch', () => {
     }
   });
 
-  it('resumes only the migrated Consolato synchronization workflows', () => {
+  it('keeps the legacy corpus synchronization workflows paused', () => {
     const cli = spawnSync(process.execPath, [SWITCH, '--consolato-sync'], { encoding: 'utf8' });
     expect(cli.status).toBe(0);
-    expect(cli.stdout.trim()).toBe('false');
+    expect(cli.stdout.trim()).toBe('true');
 
     for (const file of [
       'mirror-articles-engine',
@@ -339,6 +345,42 @@ describe('corpus account pause switch', () => {
       for (const guard of guards) {
         expect(guard.run).toContain('corpus-account-pause.mjs --consolato-sync');
       }
+    }
+  });
+
+  it('blocks direct legacy Git transports before loading corpus credentials', () => {
+    for (const [file, job, guardName, credentialName] of [
+      ['.github/workflows/apply-generator-rewire-to-nanako.yml', 'apply', 'Hold suspended corpus transport before credential loading', 'Load the corpus credential and identity'],
+      ['.github/workflows/transport-generator-to-nanako.yml', 'transport', 'Hold suspended corpus transport before credential loading', 'Load the corpus credential and identity'],
+      ['.github/workflows/mirror-articles-corpus.yml', 'mirror', 'Hold suspended corpus transport before credential loading', 'Load the corpus credential and identity'],
+    ] as const) {
+      const { document } = readWorkflow(file);
+      const steps = document.jobs?.[job]?.steps ?? [];
+      const guard = steps.find((step) => step.name === guardName);
+      expect(guard?.run, `${file} guard`).toContain('scripts/ci/lib/corpus-account-pause.mjs');
+      expect(steps.indexOf(guard!), `${file} guard order`).toBeLessThan(steps.findIndex((step) => step.name === credentialName));
+    }
+  });
+
+  it('blocks direct corpus transport scripts before credentials or GitHub calls', () => {
+    for (const file of [
+      'scripts/ci/sync-crawler-workflows-to-corpus.sh',
+      'scripts/ci/sync-loop-clock-to-corpus.sh',
+    ]) {
+      const result = spawnSync('bash', [join(ROOT, file)], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          GITHUB_WORKSPACE: ROOT,
+          CORPUS_GITHUB_PAT: '',
+          GITHUB_SHA: '',
+        },
+      });
+      const output = `${result.stdout}${result.stderr}`;
+      expect(result.status, file).not.toBe(0);
+      expect(output, file).toContain('transport to the former corpus is paused');
+      expect(output, file).not.toContain('CORPUS_GITHUB_PAT is required');
     }
   });
 
@@ -477,13 +519,16 @@ describe('corpus account pause switch', () => {
   });
 
   it('con costante false conserva le condizioni effettive di origin/main', () => {
-    const changed = spawnSync('git', ['diff', '--name-only', 'origin/main...HEAD', '--', '.github/workflows'], {
+    // Solo i workflow MODIFICATI: uno aggiunto non ha una versione su origin/main da confrontare (`git show` fallirebbe)
+    // e uno rimosso non ha condizioni correnti. Una PR che non tocca nessun workflow non ha niente da confrontare: e'
+    // un esito valido (il test entra nella selezione dei test correlati anche per PR che toccano solo script CI del
+    // suo grafo di import, senza nessun workflow), non un'asserzione da forzare con `> 0`.
+    const changed = spawnSync('git', ['diff', '--name-only', '--diff-filter=M', 'origin/main...HEAD', '--', '.github/workflows'], {
       cwd: ROOT,
       encoding: 'utf8',
     });
     expect(changed.status).toBe(0);
     const workflowPaths = changed.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
-    expect(workflowPaths.length).toBeGreaterThan(0);
 
     for (const relativePath of workflowPaths) {
       const current = readWorkflow(relativePath).document;
@@ -496,8 +541,15 @@ describe('corpus account pause switch', () => {
         for (const [key, currentStep] of currentByKey) {
           const originStep = originByKey.get(key);
           if (!originStep) continue;
+          const currentCondition = normalizeIfWhenPauseIsFalse(currentStep.if)
+            // The publisher now verifies the private marker before receipts;
+            // this step replaced the old shard-heartbeat proof by design.
+            .replaceAll(
+              'steps.require-excluded-articolisvizzera-marker.outcome',
+              'steps.require-excluded-articolisvizzera-heartbeat.outcome',
+            );
           expect(
-            normalizeIfWhenPauseIsFalse(currentStep.if),
+            currentCondition,
             `${relativePath} / ${jobId} / ${key}`,
           ).toBe(normalizeIfWhenPauseIsFalse(originStep.if));
         }

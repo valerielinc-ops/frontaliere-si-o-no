@@ -1,6 +1,6 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-08T21:25:11.066Z",
+  "assembledAt": "2026-12-13T20:18:05.726Z",
   "runId": "48162504122",
   "jobs": [
     {
@@ -769,7 +769,7 @@
       "slug": "casa-tutor-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "casa-tutor-nord-anglia-education-switzerland-geneve",
-        "en": "house-tutor-nord-anglia-geneva",
+        "en": "house-tutor-nord-anglia-education-switzerland-geneve",
         "de": "haus-tutor-nord-anglia-education-switzerland-geneve",
         "fr": "tuteur-de-maison-nord-anglia-education-switzerland-geneve"
       },
@@ -817,15 +817,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "house-tutor-nord-anglia-geneva",
-        "house-tutor-nord-anglia-education-switzerland-geneve"
+        "house-tutor-nord-anglia-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
           "house-tutor-nord-anglia-geneva"
         ],
         "en": [
-          "house-tutor-nord-anglia-education-switzerland-geneve"
+          "house-tutor-nord-anglia-geneva"
         ],
         "de": [
           "house-tutor-nord-anglia-geneva"

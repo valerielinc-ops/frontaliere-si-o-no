@@ -2379,17 +2379,132 @@ describe('generation checkpoint and preflight', () => {
     const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
     await expect(runCrawlerGenerationDispatchCli([
       'preflight', '--contract', 'not-read.json', '--observer', 'not-read.yml',
-    ], { GITHUB_OUTPUT: output })).resolves.toEqual({
+    ], { GITHUB_OUTPUT: output }, async () => 'fixture-token')).resolves.toEqual({
       ready: false,
       dispatchMode: 'blocked',
       corpusCodeCommit: null,
       reasons: ['preflight_infrastructure_error'],
+      diagnostic: { stage: 'github_requester', code: 'configuration_invalid' },
     });
     expect(process.exitCode).toBe(1);
     expect(fs.readFileSync(output, 'utf8')).toContain('reasons=preflight_infrastructure_error');
     expect(stderr).toHaveBeenCalledWith(expect.stringContaining(
       'crawler generation preflight blocked (mode=blocked, reasons=preflight_infrastructure_error)',
     ));
+  });
+
+  it.each([
+    ['/git/ref/heads/main', 'corpus_ref', 'corpus_commit_response_invalid', 404],
+    ['/generator/data/crawler-cross-repo-contract.json?', 'corpus_contract', 'contents_response_invalid', 404],
+    ['/contents/.github/workflows/crawler-generation-observer-shadow.yml?', 'corpus_observer', 'contents_response_invalid', 404],
+    ['/contents/.github/workflows/crawler-group-01.yml?', 'corpus_group_workflow', 'contents_response_invalid', 404],
+    ['/actions/workflows/crawler-generation-observer-shadow.yml', 'corpus_observer_workflow', 'workflow_response_invalid', 404],
+    ['/git/ref/heads/main', 'corpus_ref', 'corpus_commit_response_invalid', 429],
+    ['/git/ref/heads/main', 'corpus_ref', 'response_too_large', null],
+  ])('diagnoses a failed GET at %s with %s/%s (status %s) without exposing the response', async (failedPath, stage, code, status) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-preflight-diagnostic-'));
+    tempRoots.push(root);
+    const observer = Buffer.from('observer-workflow\n');
+    const artifacts = groupArtifactFixture();
+    const contract = preflightFixture(observer, artifacts);
+    const contractPath = path.join(root, 'contract.json');
+    const observerPath = path.join(root, 'observer.yml');
+    const report = path.join(root, 'preflight.json');
+    const output = path.join(root, 'preflight.env');
+    fs.writeFileSync(contractPath, JSON.stringify(contract));
+    fs.writeFileSync(observerPath, observer);
+    const stdout = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const untrusted = 'sensitive-response-fixture';
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const parsed = new URL(String(url));
+      const pathname = parsed.pathname + parsed.search;
+      if (pathname.includes(failedPath)) {
+        if (status === null) return new Response(null, { headers: { 'content-length': '1048577' } });
+        return new Response(JSON.stringify({ message: untrusted }), {
+          status,
+          headers: { 'retry-after': '0', 'x-ratelimit-remaining': untrusted, 'x-ratelimit-reset': untrusted },
+        });
+      }
+      const response = preflightResponse({ path: pathname }, contract, observer, artifacts);
+      return new Response(JSON.stringify(response.body), { status: response.status });
+    });
+
+    const result = await runCrawlerGenerationDispatchCli([
+      'preflight', '--contract', contractPath, '--observer', observerPath,
+    ], {
+      GITHUB_API_URL: 'https://github.example.com',
+      GENERATION_PREFLIGHT_OUTPUT: report,
+      GITHUB_OUTPUT: output,
+    }, async () => 'private-pat-fixture');
+
+    expect(result).toEqual({
+      ready: false, dispatchMode: 'blocked', corpusCodeCommit: null,
+      reasons: ['preflight_infrastructure_error'],
+      diagnostic: { stage, code, ...(status === null ? {} : { status }) },
+    });
+    expect(JSON.parse(fs.readFileSync(report, 'utf8'))).toEqual(result);
+    expect(process.exitCode).toBe(1);
+    expect(fetchMock).toHaveBeenCalled();
+    expect(fetchMock.mock.calls.every(([, options]) => options?.method === 'GET')).toBe(true);
+    const logged = [stdout.mock.calls, stderr.mock.calls, fs.readFileSync(report, 'utf8'), fs.readFileSync(output, 'utf8')].flat(2).join(' ');
+    expect(logged).not.toContain(untrusted);
+    expect(logged).not.toContain('private-pat-fixture');
+    expect(logged).toContain(stage);
+  });
+
+  it('reports credential errors without copying an untrusted exception', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch');
+    const stdout = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const marker = 'private-credential-error-fixture';
+    const result = await runCrawlerGenerationDispatchCli([
+      'preflight', '--contract', 'not-read.json', '--observer', 'not-read.yml',
+    ], { GITHUB_API_URL: 'https://github.example.com' }, async () => {
+      throw new Error(marker);
+    });
+    expect(result).toMatchObject({
+      ready: false,
+      diagnostic: { stage: 'corpus_credentials', code: 'credentials_unavailable' },
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect([...stdout.mock.calls, ...stderr.mock.calls].flat().join(' ')).not.toContain(marker);
+  });
+
+  it('keeps local JSON, remote JSON and transport failures distinct', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-preflight-failure-kind-'));
+    tempRoots.push(root);
+    const contractPath = path.join(root, 'contract.json');
+    const observerPath = path.join(root, 'observer.yml');
+    const request = vi.fn<(input: { path: string }) => Promise<{ status: number; body: unknown }>>();
+    const sleep = vi.fn(async () => {});
+    const options = { request, contractPath, observerPath, sleep };
+    fs.writeFileSync(contractPath, '{');
+    await expect(runPreflight(options)).rejects.toMatchObject({
+      diagnostic: { stage: 'local_contract', code: 'invalid_json' },
+    });
+    expect(request).not.toHaveBeenCalled();
+
+    const observer = Buffer.from('observer-workflow\n');
+    const artifacts = groupArtifactFixture();
+    const contract = preflightFixture(observer, artifacts);
+    fs.writeFileSync(contractPath, JSON.stringify(contract));
+    fs.writeFileSync(observerPath, observer);
+    request.mockImplementation(async (input) => {
+      const response = preflightResponse(input, contract, observer, artifacts);
+      return input.path.includes('/generator/data/crawler-cross-repo-contract.json?')
+        ? { status: 200, body: { encoding: 'base64', content: Buffer.from('{').toString('base64') } }
+        : response;
+    });
+    await expect(runPreflight(options)).rejects.toMatchObject({
+      diagnostic: { stage: 'corpus_contract', code: 'invalid_json' },
+    });
+
+    request.mockReset().mockRejectedValue(new Error('transport-error-fixture'));
+    await expect(runPreflight(options)).rejects.toMatchObject({
+      diagnostic: { stage: 'corpus_ref', code: 'request_failed' },
+    });
+    expect(request).toHaveBeenCalledTimes(3);
   });
 
   it('rejects a not-ready canonical dispatch before creating a checkpoint or sending a POST', async () => {

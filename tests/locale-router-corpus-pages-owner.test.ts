@@ -20,8 +20,7 @@ describe('corpus Pages owner of the Worker', () => {
     expect(router.CORPUS_PAGES_OWNER).toBe(owners[section]);
   });
 
-  it('is the owner of the corpus API base used by the build and the browser', () => {
-    expect(DEFAULT_ARTICLES_API_BASE).toBe(`https://${router.CORPUS_PAGES_OWNER}.github.io/frontaliere-articles`);
+  it('serves corpus alias lookup and browser injection from the shared API read endpoint', () => {
     expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(DEFAULT_ARTICLES_API_BASE);
   });
 

@@ -1,0 +1,24 @@
+{
+  "companyKey": "seox-ch",
+  "companyName": "SEOX GmbH",
+  "companyHost": "seox.ch",
+  "verifiedEmployerDomain": "seox.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://seox.ch/karriere/"
+  ],
+  "detailTemplate": "/karriere/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Performance Marketing Manager/in – Google Ads & Social (60-100%)",
+    "Praktikum Content & Social Media (80-100%)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:43:38.548Z",
+  "candidateKey": "seox"
+}

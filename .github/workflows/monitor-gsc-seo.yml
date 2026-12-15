@@ -105,10 +105,20 @@ jobs:
           # monitor's issue-creation path was always a silent no-op (PR #3322 review).
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          GSC_JOB_DISCOVERY_OUT: ${{ runner.temp }}/job-discovery-cohorts.json
         run: |
           ARGS=(--rich-missing-out /tmp/job-rich-missing.json)
           if [ "$INPUT_DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           node scripts/monitor-gsc-job-indexation.mjs "${ARGS[@]}"
+
+      - name: Save the daily active job discovery sample
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-discovery-cohorts
+          path: ${{ runner.temp }}/job-discovery-cohorts.json
+          if-no-files-found: warn
+          retention-days: 90
 
       - name: Hand the pages without Jobs rich result to the indexing job
         if: always()

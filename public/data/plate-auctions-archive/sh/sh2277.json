@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "sh-69775",
+      "id": "sh-69938",
       "sourceKey": "SH",
-      "sourceRecordId": "69775",
+      "sourceRecordId": "69938",
       "canton": "Sciaffusa",
       "platePrefix": "SH",
       "plateNumber": "2277",
@@ -12,18 +12,18 @@
       "listingType": "auction",
       "vehicleType": "trailer",
       "auctionStatus": "closed",
-      "currentBidChf": 100,
-      "bidCount": 0,
-      "endsAt": "2026-11-11T21:00:00.000Z",
-      "closedAt": "2026-11-11T21:00:00.000Z",
+      "currentBidChf": 110,
+      "bidCount": 2,
+      "endsAt": "2026-12-09T21:00:00.000Z",
+      "closedAt": "2026-12-09T21:00:00.000Z",
       "officialAuctionUrl": "https://www.auktion-stva.sh.ch/de/",
-      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69775",
-      "sourceFetchedAt": "2026-11-11T14:18:37.280Z",
-      "lastVerifiedAt": "2026-11-11T14:18:37.280Z",
-      "firstSeenAt": "2026-11-05T06:48:09.914Z",
-      "lastSeenAt": "2026-11-11T14:18:37.280Z",
+      "officialDetailUrl": "https://www.auktion-stva.sh.ch/de/auction/69938",
+      "sourceFetchedAt": "2026-12-09T20:53:57.148Z",
+      "lastVerifiedAt": "2026-12-09T20:53:57.148Z",
+      "firstSeenAt": "2026-12-03T07:17:51.746Z",
+      "lastSeenAt": "2026-12-09T20:53:57.148Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "27e307ccc92d"
+      "rawSnapshotHash": "c394fc093ab8"
     }
   ]
 }

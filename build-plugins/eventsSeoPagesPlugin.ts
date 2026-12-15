@@ -67,7 +67,16 @@ import { inlineScriptJson } from './shared/inlineJsonScript';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
-import { SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES } from '../scripts/lib/sitemap-family-coverage.mjs';
+import {
+  EVENT_DEMAND_RETAINED_FILE,
+  makeEventDemandGate,
+  readEventDemandRetained,
+} from '../scripts/lib/event-demand-retained.mjs';
+import {
+  SITEMAP_DEMAND_NOINDEX_DECISION_REASON,
+  SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
+  SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
+} from '../scripts/lib/sitemap-family-coverage.mjs';
 import {
   LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
   createLowYieldSitemapRule,
@@ -5307,14 +5316,59 @@ const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'V
  * Fail-safe: with the demand gate dormant (evidence missing, truncated or not
  * a 90-day window) every detail keeps its pre-P1 behaviour.
  *
+ * Hysteresis (owner decision 2026-12-15, after #21708 de-indexed 8 events at once):
+ * an upcoming detail that already had an impression or was listed in
+ * sitemap-eventi.xml stays indexable (scripts/lib/event-demand-retained.mjs).
+ *
  */
 function eventDetailDemandGate(rootDir: string): (entry: { canton: string; comune: string; slug: string }, isPast: boolean) => boolean {
   const demand = getTrafficEvidenceFilter(rootDir).gscDemand();
   if (!demand.active) return () => true;
-  return ({ canton, comune, slug }, isPast) =>
-    isPast
-    || DEMAND_EXEMPT_EVENT_CANTONS.has(canton.toUpperCase())
-    || demand.hasImpressions(LOCALES.map((locale) => pathForEventDetail(locale, comune, slug, canton)));
+  // Hysteresis: an upcoming detail Google already indexed (data/event-demand-retained.json,
+  // accumulated by the evidence refresh, never written by the build) stays indexable
+  // when its impressions age out of the 90-day window. An ABSENT file is the empty set
+  // (before the seed); a PRESENT but unreadable one throws and fails the build, because
+  // reading it as empty would silently take retained events out of the sitemap.
+  const retained = new Set(Object.keys(readEventDemandRetained(path.join(rootDir, EVENT_DEMAND_RETAINED_FILE))));
+  return makeEventDemandGate({
+    demand,
+    retained,
+    exemptCantons: DEMAND_EXEMPT_EVENT_CANTONS,
+    pathsFor: ({ canton, comune, slug }: { canton: string; comune: string; slug: string }) =>
+      LOCALES.map((locale) => pathForEventDetail(locale, comune, slug, canton)),
+  });
+}
+
+/**
+ * Receipt of the upcoming details the P1 demand gate set `demandIndexable=false`
+ * in this build (the gate answers false only when it is active, the canton is
+ * not a border canton and none of the four language URLs had an impression in
+ * the 90-day window, so the impressions read are 0 by construction). Every
+ * language URL of such a detail is listed with the decision, because the four
+ * hreflang URLs share one verdict. Details the gate did not decide on are never
+ * listed. Feeds the coverage gate's `event-demand-noindex-follow` retention.
+ */
+export function writeDemandNoindexReceipts(
+  distDir: string,
+  entries: Iterable<{ canton: string; comune: string; slug: string }>,
+  demandIndexable: (entry: { canton: string; comune: string; slug: string }, isPast: boolean) => boolean,
+): number {
+  const paths: string[] = [];
+  const decisions = new Map<string, Record<string, string | number>>();
+  for (const entry of entries) {
+    if (demandIndexable(entry, false)) continue;
+    for (const locale of LOCALES) {
+      const urlPath = pathForEventDetail(locale, entry.comune, entry.slug, entry.canton);
+      paths.push(urlPath);
+      decisions.set(urlPath, { reason: SITEMAP_DEMAND_NOINDEX_DECISION_REASON, impressions: 0, windowDays: 90 });
+    }
+  }
+  return writeLowYieldLeftOutReceipts({
+    distDir,
+    family: SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES.events,
+    leftOutPaths: paths,
+    decisions,
+  });
 }
 
 export function eventsSeoPagesPlugin(rootDir: string): Plugin {
@@ -5881,6 +5935,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths });
       // Same schema and folder, own family key: only hub URLs, never event details.
       writeLowYieldLeftOutReceipts({ distDir, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [...noindexHubPaths] });
+      // Upcoming details the demand gate set noindex,follow in this build.
+      writeDemandNoindexReceipts(distDir, detailSlugs.values(), demandIndexable);
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');

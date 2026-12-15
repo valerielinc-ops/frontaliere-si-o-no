@@ -5,8 +5,8 @@ name: Codex auth rotate
 # primo che deve rinfrescarlo consuma il refresh token e butta i token nuovi,
 # e ogni run successiva fallisce con `refresh_token_reused` (incidente del 2026-09-21, run 35577718786).
 # Questo workflow è l'unico che rinfresca: lo fa con margine, con la CLI
-# pinnata stessa, e riscrive il segreto in ogni repo target, così nessun altro
-# job arriva mai alla soglia di refresh della CLI (`access_token.exp - 5 min`,
+# pinnata stessa, e riscrive il segreto solo nel repository attivo del sito,
+# così nessun altro job arriva mai alla soglia di refresh della CLI (`access_token.exp - 5 min`,
 # codex-rs login/src/auth/manager.rs:2924 @ rust-v0.153.4). Dettagli, citazioni
 # e politica: scripts/ci/codex-auth-rotate.mjs.
 #
@@ -17,7 +17,7 @@ name: Codex auth rotate
 #             simulata, rete chiusa): verificabile da un branch.
 #   rotate  — solo su main, mai in dry run: preflight dei token di scrittura,
 #             prova generale, refresh reale, validazione, `gh secret set` su
-#             ogni target (sorgente per primo), poi la copia senza
+#             il solo repository del sito, poi la copia senza
 #             refresh_token nel parametro Remote Config CODEX_AUTH_JSON che il
 #             rung Codex delle Cloud Functions legge (e non rinfresca mai).
 #   report  — apre/aggiorna l'alert deduplicato «Codex auth down» su un
@@ -33,18 +33,15 @@ name: Codex auth rotate
 #      secret e solo il job `rotate` li deve vedere. NON creare
 #      CODEX_AUTH_JSON nell'environment: farebbe ombra al secret di
 #      repository (il job lo rileva e si ferma).
-#   2. Nell'environment, un fine-grained PAT per owner (un repo di account
-#      personale lo amministra solo il proprietario, e un fine-grained PAT ha un
-#      solo resource owner), permesso «Secrets: Read and write» sul solo repo:
+#   2. Nell'environment, un fine-grained PAT con permesso «Secrets: Read and
+#      write» sul solo repository del sito:
 #        CODEX_SECRET_WRITER_TOKEN  owner valerielinc-ops → frontaliere-si-o-no
-#      Consolato usa il PAT del corpus dal template firebase-server.
-#      Un altro target usa CODEX_SECRET_WRITER_TOKEN_<OWNER> (va
-#      aggiunto anche in `env` degli step «Preflight» e «Write»).
+#      Non aggiungere repository corpus o owner esterni: la rotazione è
+#      limitata al repository attivo del sito.
 #   3. Il login in CODEX_AUTH_JSON deve essere dedicato alla CI (mai usato da
-#      una sessione `codex` interattiva) e va caricato SOLO in questo repo: la
-#      rotazione lo propaga agli altri target. Target: variabile di repository
-#      CODEX_AUTH_ROTATE_TARGETS o input `targets` (il repo sorgente è
-#      obbligatorio e va per primo).
+#      una sessione `codex` interattiva) e va caricato SOLO in questo repo. La
+#      variabile `CODEX_AUTH_ROTATE_TARGETS` o l'input `targets` accettano solo
+#      il repository attivo del sito.
 #   4. Verifica: dispatch con dry_run=true, poi con force=true su main (la
 #      prima run reale popola anche la copia Remote Config delle functions;
 #      usa il secret di repository FIREBASE_SERVICE_ACCOUNT_JSON, che deve
@@ -79,7 +76,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CODEX_AUTH_ROTATE_TARGETS: ${{ inputs.targets || vars.CODEX_AUTH_ROTATE_TARGETS || 'valerielinc-ops/frontaliere-si-o-no consolatoliechtenstein-art/frontaliere-articles' }}
+  CODEX_AUTH_ROTATE_TARGETS: ${{ inputs.targets || vars.CODEX_AUTH_ROTATE_TARGETS || 'valerielinc-ops/frontaliere-si-o-no' }}
   CODEX_AUTH_ROTATE_SOURCE_REPO: ${{ github.repository }}
   CODEX_AUTH_REFRESH_MARGIN_HOURS: '48'
   CODEX_AUTH_MAX_AGE_HOURS: '96'

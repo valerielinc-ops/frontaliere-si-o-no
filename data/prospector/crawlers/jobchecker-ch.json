@@ -1,0 +1,27 @@
+{
+  "companyKey": "jobchecker-ch",
+  "companyName": "JobChecker GmbH",
+  "companyHost": "jobchecker.ch",
+  "verifiedEmployerDomain": "jobchecker.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobchecker.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Pflegehelfer/in SRK als Springer/in Spitex (m/w/d) – Schaffhausen Schaffhausen (SH) 10–50 % Temporär Pflegehelfer/in SRK",
+    "Fachfrau/-mann Gesundheit EFZ als Springer/in Spitex (m/w/d) – Schaffhausen Schaffhausen (SH) 10–50 % Temporär FaGe EFZ",
+    "Dipl. Pflegefachperson HF/FH als Springer/in Spitex (m/w/d) – Schaffhausen Schaffhausen (SH) 10–50 % Temporär Dipl. Pflege HF/FH",
+    "Dipl. Pflegefachperson HF/FH als Springer/in Spitex (m/w/d) – Region Thurgau Region Thurgau (TG) 10–50 % Temporär Dipl. Pflege HF/FH",
+    "Fachfrau/-mann Gesundheit EFZ als Springer/in Spitex (m/w/d) – Region Thurgau Region Thurgau (TG) 10–50 % Temporär FaGe EFZ"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-09T20:42:34.840Z",
+  "candidateKey": "jobchecker@frauenfeld"
+}

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sta",
-  "assembledAt": "2026-12-08T22:15:53.824Z",
+  "assembledAt": "2026-12-13T20:30:17.968Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -4864,12 +4864,12 @@
     },
     {
       "id": "sta-6838449b0c80",
-      "slug": "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
+      "slug": "saldatore-trice-per-produzione-su-misura-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "it": "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "en": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster",
-        "fr": "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
+        "it": "saldatore-trice-per-produzione-su-misura-sta-personal-ag-uster",
+        "en": "welder-for-custom-manufacturing-sta-personal-ag-uster",
+        "fr": "soudeur-euse-pour-la-fabrication-sur-mesure-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -4915,14 +4915,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+          "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
+          "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster"
         ],
         "de": [
           "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch"
+        "schweisser-in-fur-kundenspezifische-fertigung-uster-zurich-sta-ch",
+        "schweisser-in-per-kundenspezifische-fertigung-sta-personal-ag-uster",
+        "schweisser-in-fur-kundenspezifische-fertigung-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -9175,9 +9184,9 @@
     },
     {
       "id": "sta-6d5d204f0470",
-      "slug": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed",
+      "slug": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich",
       "slugByLocale": {
-        "it": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed",
+        "it": "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich",
         "en": "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich",
         "de": "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
         "fr": "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich"
@@ -9228,14 +9237,14 @@
         "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
         "carpenter-joiner-for-service-and-repair-work-sta-personal-ag-zurich-zurich",
         "menuisier-ere-pour-des-interventions-de-service-et-de-reparation-sta-personal-ag-zurich-zurich",
-        "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich"
+        "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
           "schreiner-in-per-service-e-reparatureinsatze-sta-personal-ag-zurich",
           "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-zurich",
-          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich"
+          "falegname-per-interventi-di-assistenza-e-riparazione-sta-personal-ag-zurich-85a5490aed"
         ],
         "en": [
           "schreiner-in-fur-service-und-reparatureinsatze-zurich-zurich-sta-ch",
@@ -16160,12 +16169,12 @@
     },
     {
       "id": "sta-414f2cc35c68",
-      "slug": "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich",
+      "slug": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
-        "it": "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich",
-        "en": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
-        "fr": "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        "it": "falegname-per-allestimenti-interni-e-interventi-di-assistenza-sta-personal-ag-zurich",
+        "en": "carpenter-for-interior-fit-out-and-service-calls-sta-personal-ag-zurich",
+        "fr": "menuisier-ere-pour-l-amenagement-interieur-et-les-interventions-de-service-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -16211,11 +16220,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
+          "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch"
+        "schreiner-in-fur-innenausbau-und-serviceeinsatze-zurich-zurich-sta-ch",
+        "schreiner-in-per-innenausbau-e-serviceeinsatze-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -16592,10 +16609,10 @@
     },
     {
       "id": "sta-da94b803fbc5",
-      "slug": "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster",
+      "slug": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "schreiner-in-fur-innenausbau-und-montage-sta-personal-ag-uster",
-        "it": "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster",
+        "it": "falegname-per-allestimenti-interni-e-montaggio-sta-personal-ag-uster",
         "en": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
         "fr": "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
       },
@@ -16643,14 +16660,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+          "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
+          "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster"
         ],
         "de": [
           "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch"
+        "schreiner-in-fur-innenausbau-und-montage-uster-zurich-sta-ch",
+        "schreiner-in-per-innenausbau-e-montage-sta-personal-ag-uster"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -24174,8 +24193,8 @@
       "slugByLocale": {
         "de": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm",
         "it": "schreiner-in-responsabile-di-progetto-per-ladenbauprojekte-sta-personal-ag-kulm",
-        "en": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm",
-        "fr": "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
+        "en": "carpenter-project-manager-for-shopfitting-projects-sta-personal-ag-kulm",
+        "fr": "menuisier-ere-chef-fe-de-projet-pour-des-projets-d-agencement-de-magasins-sta-personal-ag-kulm"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -24225,10 +24244,17 @@
         ],
         "de": [
           "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch"
+        ],
+        "en": [
+          "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
+        ],
+        "fr": [
+          "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
         ]
       },
       "previousSlugs": [
-        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch"
+        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-kulm-aargau-sta-ch",
+        "schreiner-in-projektleiter-in-fur-ladenbauprojekte-sta-personal-ag-kulm"
       ],
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -28637,12 +28663,12 @@
     },
     {
       "id": "sta-265de8f85dcc",
-      "slug": "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn",
+      "slug": "meccanico-a-di-produzione-produzione-cnc-per-assunzione-a-tempo-indeterminato-sta-personal-ag-solothurn",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
-        "it": "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn",
-        "en": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
-        "fr": "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        "it": "meccanico-a-di-produzione-produzione-cnc-per-assunzione-a-tempo-indeterminato-sta-personal-ag-solothurn",
+        "en": "production-mechanic-cnc-manufacturing-for-permanent-employment-sta-personal-ag-solothurn",
+        "fr": "mecanicien-ne-de-production-usinage-cnc-pour-poste-fixe-sta-personal-ag-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -28688,11 +28714,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
+          "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn"
+        ],
+        "en": [
+          "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        ],
+        "fr": [
           "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch"
+        "produktionsmechaniker-in-cnc-fertigung-fur-festanstellung-solothurn-solothurn-sta-ch",
+        "produktionsmechaniker-in-cnc-fertigung-per-festanstellung-sta-personal-ag-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -40440,12 +40474,12 @@
     },
     {
       "id": "sta-873a71d238f9",
-      "slug": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
+      "slug": "meccanico-a-polivalente-manutenzione-di-impianti-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "it": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "en": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden",
-        "fr": "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
+        "it": "meccanico-a-polivalente-manutenzione-di-impianti-sta-personal-ag-weinfelden",
+        "en": "polymechanic-maintenance-and-plant-servicing-sta-personal-ag-weinfelden",
+        "fr": "polymecanicien-ne-maintenance-et-entretien-des-installations-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -40491,14 +40525,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
         ],
         "de": [
           "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch"
+        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-weinfelden-thurgau-sta-ch",
+        "polymechaniker-in-instandhaltung-mit-anlagenunterhalt-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -44720,12 +44762,12 @@
     },
     {
       "id": "sta-d30416273654",
-      "slug": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
+      "slug": "meccanico-a-polivalente-produzione-cnc-con-controllo-fanuc-sta-personal-ag-uster",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-sta-personal-ag-uster",
-        "it": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
-        "en": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        "it": "meccanico-a-polivalente-produzione-cnc-con-controllo-fanuc-sta-personal-ag-uster",
+        "en": "polymechanic-cnc-manufacturing-with-fanuc-control-system-sta-personal-ag-uster",
+        "fr": "polymecanicien-ne-usinage-cnc-avec-commande-fanuc-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -44771,6 +44813,15 @@
       },
       "previousSlugsByLocale": {
         "de": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "it": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-mit-fanuc-steuerung-uster-zurich-sta-ch"
         ]
       },
@@ -48282,10 +48333,10 @@
     },
     {
       "id": "sta-7d9c721948fe",
-      "slug": "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur",
+      "slug": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-sta-personal-ag-winterthur",
-        "it": "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur",
+        "it": "meccanico-a-polivalente-produzione-cnc-di-componenti-singoli-di-precisione-sta-personal-ag-winterthur",
         "en": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
         "fr": "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
       },
@@ -48333,14 +48384,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-prazise-einzelteile-winterthur-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-prazise-einzelteile-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -49094,12 +49147,12 @@
     },
     {
       "id": "sta-23eb8ecf4b86",
-      "slug": "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn",
+      "slug": "polimeccanico-a-produzione-cnc-per-torni-a-tornitura-corta-sta-personal-ag-solothurn",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn",
-        "en": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-torni-a-tornitura-corta-sta-personal-ag-solothurn",
+        "en": "polymechanic-cnc-production-for-short-turning-lathes-sta-personal-ag-solothurn",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-tours-a-decolleter-sta-personal-ag-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -49145,11 +49198,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-kurzdrehmaschinen-solothurn-solothurn-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-kurzdrehmaschinen-sta-personal-ag-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -49174,10 +49235,10 @@
     },
     {
       "id": "sta-80d2a32660f1",
-      "slug": "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur",
+      "slug": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-mastercam-sta-personal-ag-winterthur",
-        "it": "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur",
+        "it": "polimeccanico-a-produzione-cnc-con-mastercam-sta-personal-ag-winterthur",
         "en": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
         "fr": "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
       },
@@ -49225,14 +49286,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur"
         ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-mastercam-winterthur-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-mastercam-sta-personal-ag-winterthur"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -55547,10 +55610,10 @@
     },
     {
       "id": "sta-a0320d638cac",
-      "slug": "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+      "slug": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
-        "it": "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld",
+        "it": "elettricista-di-montaggio-per-un-impiego-fisso-vario-sta-personal-ag-frauenfeld",
         "en": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
         "fr": "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
       },
@@ -55598,14 +55661,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+          "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
+          "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
         ],
         "de": [
           "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch"
+        "montage-elektriker-in-fur-vielseitige-festanstellung-frauenfeld-thurgau-sta-ch",
+        "montage-elektriker-in-per-vielseitige-festanstellung-sta-personal-ag-frauenfeld"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -55982,12 +56047,12 @@
     },
     {
       "id": "sta-c3e2386e6736",
-      "slug": "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich",
+      "slug": "elettricista-di-montaggio-per-installazioni-elettriche-stimolanti-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
-        "it": "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich",
-        "en": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
-        "fr": "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        "it": "elettricista-di-montaggio-per-installazioni-elettriche-stimolanti-sta-personal-ag-zurich",
+        "en": "installation-electrician-for-exciting-electrical-installations-sta-personal-ag-zurich",
+        "fr": "electricien-ne-de-montage-pour-installations-electriques-passionnantes-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56033,11 +56098,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
+          "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch"
+        "montage-elektriker-in-fur-spannende-elektroinstallationen-zurich-zurich-sta-ch",
+        "montage-elektriker-in-per-spannende-elektroinstallationen-sta-personal-ag-zurich"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -56422,10 +56495,10 @@
     },
     {
       "id": "sta-7ef5d905411e",
-      "slug": "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg",
+      "slug": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-wil-sg",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neu-und-umbauten-sta-personal-ag-wil-sg",
-        "it": "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg",
+        "it": "elettricista-di-montaggio-per-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-wil-sg",
         "en": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
         "fr": "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
       },
@@ -56473,14 +56546,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+          "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
+          "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg"
         ],
         "de": [
           "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch"
+        "montage-elektriker-in-fur-neu-und-umbauten-wil-sg-st-gallen-sta-ch",
+        "montage-elektriker-in-per-neu-e-umbauten-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -56943,12 +57018,12 @@
     },
     {
       "id": "sta-a227074bfc20",
-      "slug": "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen",
+      "slug": "elettricista-di-montaggio-per-lavori-di-installazione-e-assistenza-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
-        "it": "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen",
-        "en": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
-        "fr": "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        "it": "elettricista-di-montaggio-per-lavori-di-installazione-e-assistenza-sta-personal-ag-schaffhausen",
+        "en": "installation-electrician-for-installation-and-service-work-sta-personal-ag-schaffhausen",
+        "fr": "electricien-ne-de-montage-pour-travaux-d-installation-et-de-service-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -56994,11 +57069,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
+          "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen"
+        ],
+        "en": [
+          "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        ],
+        "fr": [
           "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
         ]
       },
       "previousSlugs": [
-        "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta"
+        "montage-elektriker-in-fur-installations-und-servicearbeiten-schaffhausen-schaffhausen-sta",
+        "montage-elektriker-in-per-installations-e-servicearbeiten-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -76336,12 +76419,12 @@
     },
     {
       "id": "sta-a2bfa8be6747",
-      "slug": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
+      "slug": "imbianchino-a-capocantiere-per-ristrutturazioni-di-facciate-sta-personal-ag-wil-sg",
       "slugByLocale": {
         "de": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "it": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "en": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg",
-        "fr": "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
+        "it": "imbianchino-a-capocantiere-per-ristrutturazioni-di-facciate-sta-personal-ag-wil-sg",
+        "en": "painter-site-supervisor-with-facade-renovations-sta-personal-ag-wil-sg",
+        "fr": "peintre-chef-cheffe-de-chantier-avec-renovations-de-facades-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -76387,14 +76470,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch",
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
         ],
         "de": [
           "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch"
+        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-wil-sg-st-gallen-sta-ch",
+        "maler-in-baustellenleiter-in-mit-fassadenrenovationen-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -77574,12 +77665,12 @@
     },
     {
       "id": "sta-487862a3cbed",
-      "slug": "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
+      "slug": "logista-con-contratto-a-tempo-indeterminato-sta-personal-ag-egerkingen",
       "slugByLocale": {
         "de": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen",
-        "it": "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
-        "en": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen",
-        "fr": "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
+        "it": "logista-con-contratto-a-tempo-indeterminato-sta-personal-ag-egerkingen",
+        "en": "logistics-specialist-for-a-permanent-position-sta-personal-ag-egerkingen",
+        "fr": "logisticien-ne-pour-un-emploi-fixe-sta-personal-ag-egerkingen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -77625,14 +77716,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+          "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch",
+          "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen"
         ],
         "de": [
           "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
+        ],
+        "fr": [
+          "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch"
+        "logistiker-in-fur-festanstellung-egerkingen-solothurn-sta-ch",
+        "logistiker-in-per-festanstellung-sta-personal-ag-egerkingen",
+        "logistiker-in-fur-festanstellung-sta-personal-ag-egerkingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -80149,12 +80249,12 @@
     },
     {
       "id": "sta-902b1cce18f4",
-      "slug": "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
+      "slug": "meccanico-a-di-macchine-agricole-per-manutenzione-e-impianti-di-produzione-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden",
-        "it": "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
-        "en": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden",
-        "fr": "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
+        "it": "meccanico-a-di-macchine-agricole-per-manutenzione-e-impianti-di-produzione-sta-personal-ag-weinfelden",
+        "en": "agricultural-machinery-mechanic-for-maintenance-and-production-facilities-sta-personal-ag-weinfelden",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-la-maintenance-et-les-installations-de-production-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -80200,14 +80300,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
+          "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden"
         ],
         "de": [
           "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+        ],
+        "en": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau"
+        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-weinfelden-thurgau",
+        "landmaschinenmechaniker-in-per-instandhaltung-e-produktionsanlagen-sta-personal-ag-weinfelden",
+        "landmaschinenmechaniker-in-fur-instandhaltung-und-produktionsanlagen-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -86886,10 +86995,10 @@
     },
     {
       "id": "sta-517b1a0cd27a",
-      "slug": "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen",
+      "slug": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
       "slugByLocale": {
         "de": "gartner-in-fur-gartenbau-und-pflege-sta-personal-ag-horgen",
-        "it": "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen",
+        "it": "giardiniere-a-per-orticoltura-e-manutenzione-sta-personal-ag-horgen",
         "en": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
         "fr": "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
       },
@@ -86937,14 +87046,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+          "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
+          "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen"
         ],
         "de": [
           "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch"
+        "gartner-in-fur-gartenbau-und-pflege-horgen-zurich-sta-ch",
+        "gartner-in-per-gartenbau-e-pflege-sta-personal-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -87229,10 +87340,10 @@
     },
     {
       "id": "sta-93de40786ea8",
-      "slug": "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden",
+      "slug": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
       "slugByLocale": {
         "de": "gartner-in-fur-garten-und-landschaftsbau-sta-personal-ag-baden",
-        "it": "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden",
+        "it": "giardiniere-a-per-giardinaggio-e-paesaggistica-sta-personal-ag-baden",
         "en": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
         "fr": "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
       },
@@ -87280,14 +87391,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+          "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
+          "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden"
         ],
         "de": [
           "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch"
+        "gartner-in-fur-garten-und-landschaftsbau-baden-aargau-sta-ch",
+        "gartner-in-per-garten-e-landschaftsbau-sta-personal-ag-baden"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -88198,12 +88311,12 @@
     },
     {
       "id": "sta-120c123ef28b",
-      "slug": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
+      "slug": "caposquadra-con-responsabilita-del-team-sta-personal-ag-dietikon",
       "slugByLocale": {
         "de": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "it": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "en": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon",
-        "fr": "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
+        "it": "caposquadra-con-responsabilita-del-team-sta-personal-ag-dietikon",
+        "en": "gardener-foreperson-with-team-responsibility-sta-personal-ag-dietikon",
+        "fr": "jardinier-iere-chef-cheffe-d-equipe-responsable-d-une-equipe-sta-personal-ag-dietikon"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -88249,14 +88362,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
         ],
         "de": [
           "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+        ],
+        "en": [
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
+        ],
+        "fr": [
+          "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch"
+        "gartner-in-vorarbeiter-in-mit-teamverantwortung-dietikon-zurich-sta-ch",
+        "gartner-in-vorarbeiter-in-mit-teamverantwortung-sta-personal-ag-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -91002,10 +91123,10 @@
     },
     {
       "id": "sta-fcbf44dfb9e9",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-gestione-del-team-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-gestione-del-team-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
       },
@@ -91053,11 +91174,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-teamfuhrung-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-teamfuhrung-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -91082,10 +91205,10 @@
     },
     {
       "id": "sta-1e3bd233489b",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-paesaggistica-con-responsabilita-di-team-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-paesaggistica-con-responsabilita-di-team-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
       },
@@ -91133,11 +91256,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-teamleitung-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-teamleitung-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -91432,10 +91557,10 @@
     },
     {
       "id": "sta-88a36107b44b",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-sta-personal-ag-bulach",
-        "it": "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-cura-delle-piante-sta-personal-ag-bulach",
         "en": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
       },
@@ -91483,14 +91608,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-pflanzenpflege-bulach-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-pflanzenpflege-sta-personal-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -92227,10 +92354,10 @@
     },
     {
       "id": "sta-8ce5d1a9c2b9",
-      "slug": "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-parco-macchine-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-parco-macchine-sta-personal-ag-schaffhausen",
         "en": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
       },
@@ -92278,11 +92405,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-mit-maschinenpark-schaffhausen-schaffhausen-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-con-maschinenpark-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -94185,10 +94314,10 @@
     },
     {
       "id": "sta-19a07d4d7e13",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-sta-personal-ag-pfaffikon",
-        "it": "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-la-realizzazione-di-campi-sportivi-sta-personal-ag-pfaffikon",
         "en": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
       },
@@ -94236,14 +94365,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-sportplatzbau-pfaffikon-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-sportplatzbau-sta-personal-ag-pfaffikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -94976,10 +95107,10 @@
     },
     {
       "id": "sta-ecef27a807f1",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden",
+      "slug": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-sta-personal-ag-weinfelden",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden",
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-sta-personal-ag-weinfelden",
         "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
       },
@@ -95027,14 +95158,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-weinfelden-thurgau-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -95059,10 +95192,10 @@
     },
     {
       "id": "sta-bf051a69552d",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-sta-personal-ag-horgen",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-e-modifiche-sta-personal-ag-horgen",
         "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
       },
@@ -95110,14 +95243,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-und-umanderungen-horgen-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-e-umanderungen-sta-personal-ag-horgen"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -96013,10 +96148,10 @@
     },
     {
       "id": "sta-97badb63f591",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-grandi-progetti-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-grandi-progetti-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
       },
@@ -96064,11 +96199,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-grossprojekte-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-grossprojekte-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -96895,12 +97032,12 @@
     },
     {
       "id": "sta-b692e71a8668",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-le-modifiche-ai-giardini-sta-personal-ag-schaffhausen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-le-modifiche-ai-giardini-sta-personal-ag-schaffhausen",
+        "en": "gardener-landscaping-for-garden-redesigns-sta-personal-ag-schaffhausen",
+        "fr": "jardinier-jardiniere-amenagement-paysager-pour-le-reamenagement-des-jardins-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -96946,11 +97083,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
+          "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        ],
+        "fr": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenumanderungen-schaffhausen-schaffhausen-sta",
+        "gartner-in-garten-e-landschaftsbau-per-gartenumanderungen-sta-personal-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -97267,10 +97412,10 @@
     },
     {
       "id": "sta-a37dd6a10ced",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-sta-personal-ag-zurich",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-cura-dei-giardini-sta-personal-ag-zurich",
         "en": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
       },
@@ -97318,11 +97463,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenpflege-zurich-zurich-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-gartenpflege-sta-personal-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -97613,10 +97760,10 @@
     },
     {
       "id": "sta-c4d259df4b0e",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-sta-personal-ag-kreuzlingen",
-        "it": "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen",
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-la-realizzazione-di-giardini-sta-personal-ag-kreuzlingen",
         "en": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
         "fr": "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
       },
@@ -97664,14 +97811,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
+          "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen"
         ],
         "de": [
           "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch"
+        "gartner-in-garten-und-landschaftsbau-fur-gartenanlagen-kreuzlingen-thurgau-sta-ch",
+        "gartner-in-garten-e-landschaftsbau-per-gartenanlagen-sta-personal-ag-kreuzlingen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -103338,8 +103487,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona",
         "it": "installatore-trice-elettrico-a-in-con-energietechnologien-sta-personal-ag-rapperswil-jona",
-        "en": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona",
-        "fr": "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
+        "en": "electrician-specializing-in-energy-technologies-sta-personal-ag-rapperswil-jona",
+        "fr": "electricien-electricienne-specialise-e-dans-les-technologies-energetiques-sta-personal-ag-rapperswil-jona"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -103389,10 +103538,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch"
+        "elektroinstallateur-in-mit-energietechnologien-rapperswil-jona-st-gallen-sta-ch",
+        "elektroinstallateur-in-mit-energietechnologien-sta-personal-ag-rapperswil-jona"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -104124,8 +104280,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
         "it": "installatore-trice-elettrico-a-in-con-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
-        "en": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
+        "en": "electrician-with-varied-tasks-sta-personal-ag-wil-sg",
+        "fr": "installateur-electricien-installatrice-electricienne-avec-des-taches-variees-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -104175,10 +104331,17 @@
         ],
         "de": [
           "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch"
+        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-wil-sg-st-gallen-sta-ch",
+        "elektroinstallateur-in-mit-abwechslungsreichen-aufgaben-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -104989,8 +105152,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld",
         "it": "installatore-trice-elettrico-a-in-per-vielseitige-installazioni-sta-personal-ag-frauenfeld",
-        "en": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld",
-        "fr": "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
+        "en": "electrician-for-a-wide-range-of-installations-sta-personal-ag-frauenfeld",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-des-installations-variees-sta-personal-ag-frauenfeld"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105040,10 +105203,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-vielseitige-installationen-frauenfeld-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-vielseitige-installationen-sta-personal-ag-frauenfeld"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -105781,8 +105951,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster",
         "it": "installatore-trice-elettrico-a-in-per-umbauten-e-service-sta-personal-ag-uster",
-        "en": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster",
-        "fr": "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
+        "en": "electrician-for-renovations-and-service-sta-personal-ag-uster",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-transformations-et-le-service-sta-personal-ag-uster"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105832,10 +106002,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch"
+        "elektroinstallateur-in-fur-umbauten-und-service-uster-zurich-sta-ch",
+        "elektroinstallateur-in-fur-umbauten-und-service-sta-personal-ag-uster"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -105863,8 +106040,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil",
         "it": "installatore-trice-elettrico-a-in-per-umbauten-e-servicearbeiten-sta-personal-ag-hinwil",
-        "en": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil",
-        "fr": "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
+        "en": "electrician-for-renovations-and-service-work-sta-personal-ag-hinwil",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-transformations-et-les-travaux-de-service-sta-personal-ag"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -105914,10 +106091,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch"
+        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-hinwil-zurich-sta-ch",
+        "elektroinstallateur-in-fur-umbauten-und-servicearbeiten-sta-personal-ag-hinwil"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -106835,8 +107019,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-stark-e-schwachstromanlagen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich",
+        "fr": "installateur-installatrice-electricien-ne-pour-installations-a-courant-fort-et-faible-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -106892,10 +107076,12 @@
           "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ],
         "en": [
-          "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich-zurich"
+          "electrical-installer-for-high-and-low-voltage-systems-sta-personal-ag-zurich-zurich",
+          "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ],
         "fr": [
-          "installateur-trice-electricien-ne-pour-les-installations-a-courant-fort-et-a-courant-faible-sta-personal-ag-zurich"
+          "installateur-trice-electricien-ne-pour-les-installations-a-courant-fort-et-a-courant-faible-sta-personal-ag-zurich",
+          "elektroinstallateur-in-fur-stark-und-schwachstromanlagen-zurich-zurich-sta-ch"
         ]
       },
       "salaryMin": 83000,
@@ -108727,8 +108913,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-servicearbeiten-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
+        "en": "electrician-for-service-work-sta-personal-ag-weinfelden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-travaux-de-maintenance-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -108778,10 +108964,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-servicearbeiten-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-servicearbeiten-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -109765,8 +109958,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon",
         "it": "installatore-trice-elettrico-a-in-per-service-e-installationsarbeiten-sta-personal-ag-arbon",
-        "en": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon",
-        "fr": "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
+        "en": "electrician-for-service-and-installation-work-sta-personal-ag-arbon",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-travaux-de-service-et-d-installation-sta-personal-ag-arbon"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -109816,10 +110009,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-arbon-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-service-und-installationsarbeiten-sta-personal-ag-arbon"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -110197,8 +110397,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach",
         "it": "installatore-trice-elettrico-a-in-per-service-e-unterhalt-sta-personal-ag-bulach",
-        "en": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach",
-        "fr": "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
+        "en": "electrician-for-service-and-maintenance-sta-personal-ag-bulach",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-le-service-et-la-maintenance-sta-personal-ag-bulach"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -110248,10 +110448,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch"
+        "elektroinstallateur-in-fur-service-und-unterhalt-bulach-zurich-sta-ch",
+        "elektroinstallateur-in-fur-service-und-unterhalt-sta-personal-ag-bulach"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -111675,8 +111882,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaikanlagen-sta-personal-ag-wil-sg",
-        "en": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg",
-        "fr": "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
+        "en": "electrician-for-photovoltaic-systems-sta-personal-ag-wil-sg",
+        "fr": "electricien-ne-en-installations-photovoltaiques-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -111726,10 +111933,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch"
+        "elektroinstallateur-in-fur-photovoltaikanlagen-wil-sg-st-gallen-sta-ch",
+        "elektroinstallateur-in-fur-photovoltaikanlagen-sta-personal-ag-wil-sg"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -112103,8 +112317,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur",
         "it": "installatore-trice-elettrico-a-in-per-photovoltaik-e-ladestationen-sta-personal-ag-winterthur",
-        "en": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur",
-        "fr": "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
+        "en": "electrician-for-photovoltaic-systems-and-charging-stations-sta-personal-ag-winterthur",
+        "fr": "electricien-ne-en-photovoltaique-et-bornes-de-recharge-sta-personal-ag-winterthur"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -112154,10 +112368,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch"
+        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-winterthur-zurich-sta-ch",
+        "elektroinstallateur-in-fur-photovoltaik-und-ladestationen-sta-personal-ag-winterthur"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -113048,8 +113269,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-schaffhausen",
-        "en": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        "en": "electrical-installer-for-new-builds-and-renovations-sta-personal-ag-schaffhausen",
+        "fr": "installateur-installatrice-en-electricite-pour-constructions-neuves-et-renovations-sta-personal-ag-schaffhausen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -113095,6 +113316,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-neu-und-umbauten-schaffhausen-schaffhausen-sta-ch"
         ]
       },
@@ -113429,11 +113656,35 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23"
+        ],
+        "en": [
+          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau"
+        ],
+        "de": [
+          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden"
+        ],
+        "fr": [
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
+        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
+        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
+        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
+        "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
+        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
+        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau",
+        "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
+        "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
+        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
+        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -113453,7 +113704,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:02.791Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-20T21:56:08.194Z"
+      "firstSeenAt": "2026-10-20T21:56:08.194Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23": "AG",
+          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423": "AG",
+          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch": "AG"
+        },
+        "en": {
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau": "AG",
+          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden": "AG"
+        },
+        "de": {
+          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden": "AG"
+        },
+        "fr": {
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau": "AG",
+          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden": "AG"
+        }
+      }
     },
     {
       "id": "sta-ae6b3d3fdc81",
@@ -113723,8 +113994,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauprojekte-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
+        "en": "electrician-for-new-build-and-renovation-projects-sta-personal-ag-weinfelden",
+        "fr": "electricien-ne-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -113774,10 +114045,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-neu-und-umbauprojekte-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-neu-und-umbauprojekte-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -114398,8 +114676,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-moderne-energietechnik-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        "en": "electrician-for-modern-energy-technology-sta-personal-ag-zurich",
+        "fr": "electricien-ne-en-technologies-energetiques-modernes-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -114446,6 +114724,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-moderne-energietechnik-zurich-zurich-sta-ch"
         ]
       },
       "previousSlugs": [
@@ -114477,8 +114761,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-mittel-e-niederspannungsnetze-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        "en": "electrician-for-medium-and-low-voltage-networks-sta-personal-ag-zurich",
+        "fr": "electricien-ne-en-reseaux-moyenne-et-basse-tension-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -114524,6 +114808,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-mittel-und-niederspannungsnetze-zurich-zurich-sta-ch"
         ]
       },
@@ -115236,8 +115526,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden",
         "it": "installatore-trice-elettrico-a-in-per-installazioni-e-serviceeinsatze-sta-personal-ag-baden",
-        "en": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden",
-        "fr": "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
+        "en": "electrician-for-installations-and-service-calls-sta-personal-ag-baden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-installations-et-les-interventions-de-service-sta-personal"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115287,10 +115577,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch"
+        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-baden-aargau-sta-ch",
+        "elektroinstallateur-in-fur-installationen-und-serviceeinsatze-sta-personal-ag-baden"
       ],
       "salaryMin": 72500,
       "salaryMax": 110500,
@@ -115571,8 +115868,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden",
         "it": "installatore-trice-elettrico-a-in-per-industrielle-instandhaltung-sta-personal-ag-weinfelden",
-        "en": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden",
-        "fr": "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
+        "en": "electrician-for-industrial-maintenance-sta-personal-ag-weinfelden",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-la-maintenance-industrielle-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -115622,10 +115919,17 @@
         ],
         "de": [
           "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch"
+        "elektroinstallateur-in-fur-industrielle-instandhaltung-weinfelden-thurgau-sta-ch",
+        "elektroinstallateur-in-fur-industrielle-instandhaltung-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -116357,8 +116661,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch",
         "it": "installatore-trice-elettrico-a-in-per-hlks-anlagen-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch",
-        "fr": "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        "en": "electrical-installer-for-heating-ventilation-air-conditioning-and-plumbing-systems-sta-personal-ag-zurich",
+        "fr": "installateur-electricien-installatrice-electricienne-pour-les-installations-cvcs-sta-personal-ag-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -116404,6 +116708,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        ],
+        "en": [
+          "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
+        ],
+        "fr": [
           "elektroinstallateur-in-fur-hlks-anlagen-zurich-zurich-sta-ch"
         ]
       },
@@ -121833,8 +122143,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige",
         "it": "installatore-trice-elettrico-a-in-responsabile-di-progetto-con-verantwortung-per-vielseitige-installationsprojekte-sta-personal-ag-zurich",
-        "en": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige",
-        "fr": "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        "en": "electrical-installer-project-manager-responsible-for-diverse-installation-projects-sta-personal-ag-zurich",
+        "fr": "installateur-electricien-installatrice-electricienne-chef-fe-de-projet-avec-responsabilite-pour-des-projets-d"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -121880,6 +122190,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        ],
+        "en": [
+          "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
+        ],
+        "fr": [
           "elektroinstallateur-in-projektleiter-in-mit-verantwortung-fur-vielseitige"
         ]
       },
@@ -126391,12 +126707,12 @@
     },
     {
       "id": "sta-10892fbe922a",
-      "slug": "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
+      "slug": "tecnico-a-di-automazione-per-la-tecnica-di-comando-e-azionamento-sta-personal-ag-weinfelden",
       "slugByLocale": {
         "de": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden",
-        "it": "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
-        "en": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden",
-        "fr": "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
+        "it": "tecnico-a-di-automazione-per-la-tecnica-di-comando-e-azionamento-sta-personal-ag-weinfelden",
+        "en": "automation-technician-for-control-and-drive-technology-sta-personal-ag-weinfelden",
+        "fr": "automaticien-ne-en-technique-de-commande-et-d-entrainement-sta-personal-ag-weinfelden"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -126442,14 +126758,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
+          "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden"
         ],
         "de": [
           "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+        ],
+        "en": [
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
+        ],
+        "fr": [
+          "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch"
+        "automatiker-in-fur-steuerungs-und-antriebstechnik-weinfelden-thurgau-sta-ch",
+        "automatiker-in-per-steuerungs-e-antriebstechnik-sta-personal-ag-weinfelden",
+        "automatiker-in-fur-steuerungs-und-antriebstechnik-sta-personal-ag-weinfelden"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -134313,17 +134638,17 @@
       "companyDomain": "sta.jobs",
       "title": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
       "titleByLocale": {
-        "it": "Anlagen- e Apparatebauer/in con TIG- e Orbitalschweissen",
-        "en": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
+        "it": "Costruttore/costruttrice di impianti e apparecchiature con saldatura TIG e orbitale",
+        "en": "Plant and Apparatus Fabricator with TIG and Orbital Welding",
         "de": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen",
-        "fr": "Anlagen- und Apparatebauer/in mit TIG- und Orbitalschweissen"
+        "fr": "Constructeur/constructrice d’installations et d’appareils avec soudage TIG et orbital"
       },
       "description": "Präzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\nAnforderungen\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\nAngebot\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
       "descriptionByLocale": {
-        "it": "Precisi componenti in acciaio inossidabile di lavoro e di unione sono al centro di questo compito impegnativo. L'azienda si concentra sulle tecnologie moderne e attribuisce grande importanza alla qualità e alla responsabilità personale. Per il nostro cliente stiamo cercando un\nAttività\n- Preparare raccordi e tubazioni per la fabbricazione\n- Cornici, tubazioni e componenti vegetali con saldatura TIG\n- Collegare i componenti dell'acciaio inossidabile precisamente per mezzo di saldatura orbitale\n- Eseguire il lavoro secondo la pianificazione e garantire standard di qualità richiesti\nRequisiti\n- Formazione completa come produttore di impianti e apparecchi o equivalente\n- Esperienza nella saldatura TIG e ideale nella saldatura orbitale\n- Sicuro nella lettura e nell'attuazione di piani tecnici\n- Metodo di lavoro indipendente, preciso e di qualità\nOfferta\n- Lavori in cantiere e costruzione di impianti\n- Produzione di alta qualità con processo di saldatura moderno\n- Un sacco di responsabilità personale nell'uso quotidiano\n- Prospettive a lungo termine in un'azienda specializzata",
-        "en": "Precise working and joining stainless steel components are at the heart of this challenging task. The company focuses on modern technologies and attaches great importance to quality and personal responsibility. For our client we are looking for a\nActivities\n- Prepare fittings and pipelines for manufacture\n- Frames, piping and plant components with TIG welding\n- Connect stainless steel components precisely by means of orbital welding\n- Perform work according to plan and ensure required quality standards\nRequirements\n- Completed training as plant and apparatus manufacturer or equivalent\n- Experience in TIG welding and ideally in orbital welding\n- Safe in reading and implementing technical plans\n- Independent, exact and quality-conscious working method\nOffer\n- Demanding work in pipeline and plant construction\n- High-quality production with modern welding process\n- A lot of personal responsibility in daily use\n- Long-term perspective in a specialized company",
-        "de": "Präzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\nAnforderungen\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\nAngebot\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
-        "fr": "Le travail précis et l'assemblage de composants en acier inoxydable sont au cœur de cette tâche difficile. L'entreprise se concentre sur les technologies modernes et attache une grande importance à la qualité et à la responsabilité personnelle. Pour notre client, nous cherchons\nActivités\n- Préparer les raccords et les pipelines pour la fabrication\n- Structures, tuyauteries et composants végétaux avec soudure TIG\n- Connecter les composants en acier inoxydable précisément au moyen du soudage orbital\n- Effectuer le travail selon le plan et assurer les normes de qualité requises\nExigences\n- Formation complète en tant que fabricant d'installations et d'appareils ou équivalent\n- Expérience en soudage TIG et idéalement en soudage orbital\n- Sécurité dans la lecture et la mise en œuvre des plans techniques\n- Méthode de travail indépendante, exacte et soucieuse de la qualité\nOffre\n- Demande de travaux dans la construction de pipelines et d'usines\n- Production de haute qualité avec procédé de soudage moderne\n- Beaucoup de responsabilité personnelle dans l'utilisation quotidienne\n- Perspectives à long terme dans une entreprise spécialisée"
+        "it": "Designazione delle merci\n\nIl lavoro con precisione e la connessione dei componenti in acciaio inossidabile sono al centro di questo impegnativo compito. L'azienda si affida alle moderne tecnologie e attribuisce grande importanza alla qualità e alla responsabilità personale.\n\nAttività\n\n- Preparazione di raccordi e tubi per la produzione\n- Telai, condotte e componenti di sistema saldati con TIG\n- Collegare i componenti in acciaio inossidabile con precisione mediante saldatura orbitale\n- Eseguire il lavoro secondo il piano e garantire gli standard di qualità richiesti\n\nRequisiti\n\n- Formazione completa come costruttore di impianti o comparabili\n- Esperienza nella saldatura TIG e idealmente nella saldatura orbitale\n- Sicurezza nella lettura e nell'attuazione dei piani tecnici\n- Metodi di lavoro autonomi, accurati e consapevoli della qualità\n\nOfferta\n\n- Lavori di ricerca in pipeline e impiantistica\n- Produzione di alta qualità con moderno processo di saldatura\n- Molte responsabilità personali nell'uso quotidiano\n- Prospettive a lungo termine in un'azienda specializzata",
+        "en": "Description\n\nPrecisely-Sized work and the connection of stainless steel components are the focus of this demanding task. The company relies on modern technologies and attaches great importance to quality and personal responsibility. For our client we are looking for a\n\nActivities\n\n- Prepare fittings and pipes for production\n- Weld frames, pipelines and system components with TIG\n- Connect stainless steel components precisely by means of orbital welding\n- Perform work according to plan and ensure required quality standards\n\nRequirements\n\n- Completed training as plant and plant builder or comparable\n- Experience in TIG welding and ideally in orbital welding\n- Safe in reading and implementing technical plans\n- Self-employed, accurate and quality-conscious working methods\n\nOffer\n\n- Demanding work in pipeline and plant engineering\n- High-quality production with modern welding process\n- Lots of personal responsibility in daily use\n- Long-term perspective in a specialized firm",
+        "de": "Beschreibung\n\nPräzises Arbeiten und das Verbinden von Edelstahlbauteilen stehen im Mittelpunkt dieser anspruchsvollen Aufgabe. Der Betrieb setzt auf moderne Technologien und legt grossen Wert auf Qualität und Eigenverantwortung. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Formstücke und Rohrleitungen für die Fertigung vorbereiten\n- Rahmen, Rohrleitungen und Anlagenkomponenten mit TIG schweissen\n- Edelstahlbauteile mittels Orbitalschweissen präzise verbinden\n- Arbeiten nach Plan ausführen und geforderte Qualitätsstandards sicherstellen\n\nAnforderungen\n\n- Abgeschlossene Ausbildung als Anlagen und Apparatebauer/in oder vergleichbar\n- Erfahrung im TIG Schweissen und idealerweise im Orbitalschweissen\n- Sicher im Lesen und Umsetzen technischer Pläne\n- Selbstständige, exakte und qualitätsbewusste Arbeitsweise\n\nAngebot\n\n- Anspruchsvolle Arbeiten im Rohrleitungs- und Anlagenbau\n- Hochwertige Fertigung mit modernem Schweissverfahren\n- Viel Eigenverantwortung im täglichen Einsatz\n- Langfristige Perspektive in einem spezialisierten Fachbetrieb",
+        "fr": "Désignation des marchandises\n\nLe travail précis et la connexion des composants en acier inoxydable sont au cœur de cette tâche exigeante. L'entreprise s'appuie sur des technologies modernes et attache une grande importance à la qualité et à la responsabilité personnelle.\n\nActivités\n\n- Préparer les raccords et tuyaux pour la production\n- Montures de soudure, pipelines et composants système avec TIG\n- Raccordez les composants en acier inoxydable précisément par soudage orbital\n- Effectuer des travaux selon le plan et assurer les normes de qualité requises\n\nBesoins\n\n- Formation complète en tant que constructeur d'usines ou de centrales ou comparable\n- Expérience en soudage TIG et idéalement en soudage orbital\n- Sécurité dans la lecture et la mise en œuvre des plans techniques\n- Méthodes de travail indépendantes, précises et soucieuses de la qualité\n\nOffre\n\n- Demande de travaux en génie des pipelines et des usines\n- Production de haute qualité avec procédé de soudage moderne\n- Beaucoup de responsabilité personnelle dans l'utilisation quotidienne\n- Perspectives à long terme dans une entreprise spécialisée"
       },
       "location": "Zürich, Zürich",
       "canton": "ZH",
@@ -134388,7 +134713,6 @@
           "anlagen-und-apparatebauer-in-mit-tig-und-orbitalschweissen-zurich-zurich-sta-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-10-31T22:39:22.301Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -134858,10 +135182,10 @@
     },
     {
       "id": "sta-fece84576336",
-      "slug": "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-sta-personal-ag-oensingen",
-        "it": "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen",
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-con-lavorazione-dei-metalli-e-saldatura-mag-sta-personal-ag-oensingen",
         "en": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
         "fr": "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
       },
@@ -134909,14 +135233,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+          "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
+          "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch"
+        "anlagen-und-apparatebauer-in-mit-metall-und-mag-schweissen-oensingen-solothurn-sta-ch",
+        "anlagen-e-apparatebauer-in-con-metall-e-mag-schweissen-sta-personal-ag-oensingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -137821,12 +138147,12 @@
     },
     {
       "id": "sta-70e0784da0f8",
-      "slug": "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-per-il-montaggio-e-la-lavorazione-dei-metalli-sta-personal-ag-bulach",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach",
-        "it": "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
-        "en": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach",
-        "fr": "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-il-montaggio-e-la-lavorazione-dei-metalli-sta-personal-ag-bulach",
+        "en": "plant-and-equipment-fabricator-for-assembly-and-metalworking-sta-personal-ag-bulach",
+        "fr": "constructeur-d-installations-et-d-appareils-constructrice-d-installations-et-d-appareils-pour-le-montage-et-le-travail"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -137872,14 +138198,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
+          "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach"
         ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-bulach-zurich-sta-ch",
+        "anlagen-e-apparatebauer-in-per-montage-e-metallverarbeitung-sta-personal-ag-bulach",
+        "anlagen-und-apparatebauer-in-fur-montage-und-metallverarbeitung-sta-personal-ag-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -142258,12 +142593,12 @@
     },
     {
       "id": "sta-3e8c5eebfc86",
-      "slug": "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
+      "slug": "carpentiere-a-metallico-a-per-lavori-di-manutenzione-e-revisione-sta-personal-ag-lenzburg",
       "slugByLocale": {
         "de": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "it": "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "en": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg",
-        "fr": "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
+        "it": "carpentiere-a-metallico-a-per-lavori-di-manutenzione-e-revisione-sta-personal-ag-lenzburg",
+        "en": "metalworker-for-maintenance-and-overhaul-work-sta-personal-ag-lenzburg",
+        "fr": "constructeur-metallique-constructrice-metallique-pour-travaux-d-entretien-et-de-revision-sta-personal-ag-lenzburg"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142309,14 +142644,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch",
+          "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg"
         ],
         "de": [
           "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+        ],
+        "en": [
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
+        ],
+        "fr": [
+          "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
         ]
       },
       "previousSlugs": [
-        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch"
+        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-lenzburg-aargau-sta-ch",
+        "metallbauer-in-per-unterhalts-e-revisionsarbeiten-sta-personal-ag-lenzburg",
+        "metallbauer-in-fur-unterhalts-und-revisionsarbeiten-sta-personal-ag-lenzburg"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -143041,10 +143385,10 @@
     },
     {
       "id": "sta-51dacc2761f6",
-      "slug": "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern",
+      "slug": "tecnico-a-di-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
-        "it": "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern",
+        "it": "tecnico-a-di-automazione-per-quadri-elettrici-e-sistemi-di-controllo-sta-personal-ag-luzern",
         "en": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
         "fr": "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
       },
@@ -143092,11 +143436,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+          "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
+          "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch"
+        "automatiker-in-fur-schaltanlagen-und-steuerungen-luzern-luzern-sta-ch",
+        "automatiker-in-per-schaltanlagen-e-steuerungen-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -143121,12 +143467,12 @@
     },
     {
       "id": "sta-d9e6b102695c",
-      "slug": "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern",
+      "slug": "montatore-trice-di-automazione-per-quadri-elettrici-e-modifiche-sta-personal-ag-luzern",
       "slugByLocale": {
         "de": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
-        "it": "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern",
-        "en": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
-        "fr": "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        "it": "montatore-trice-di-automazione-per-quadri-elettrici-e-modifiche-sta-personal-ag-luzern",
+        "en": "automation-assembler-for-switchgear-and-modifications-sta-personal-ag-luzern",
+        "fr": "monteur-automaticien-monteuse-automaticienne-pour-tableaux-electriques-et-transformations-sta-personal-ag-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -143172,11 +143518,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
+          "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        ],
+        "fr": [
           "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch"
+        "automatikmonteur-in-fur-schaltanlagen-und-umbauten-luzern-luzern-sta-ch",
+        "automatikmonteur-in-per-schaltanlagen-e-umbauten-sta-personal-ag-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -144510,10 +144864,10 @@
     },
     {
       "id": "sta-0b814f374b9e",
-      "slug": "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen",
+      "slug": "giardiniere-a-operaio-a-ausiliario-a-per-la-manutenzione-dei-giardini-sta-personal-ag-egerkingen",
       "slugByLocale": {
         "de": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-sta-personal-ag-egerkingen",
-        "it": "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen",
+        "it": "giardiniere-a-operaio-a-ausiliario-a-per-la-manutenzione-dei-giardini-sta-personal-ag-egerkingen",
         "en": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
         "fr": "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
       },
@@ -144561,14 +144915,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+          "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
+          "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen"
         ],
         "de": [
           "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
         ]
       },
       "previousSlugs": [
-        "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch"
+        "gartner-in-hilfsarbeiter-in-fur-gartenpflege-egerkingen-solothurn-sta-ch",
+        "gartner-in-hilfsarbeiter-in-per-gartenpflege-sta-personal-ag-egerkingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -149564,16 +149920,16 @@
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
         "it": "Maler/in per Einsatz im schönen Sörenberg",
-        "en": "Painter for assignment in beautiful Sörenberg",
+        "en": "Painter for work in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
-        "fr": "Peintre pour mission dans le beau Sörenberg"
+        "fr": "Peintre pour une mission dans le magnifique Sörenberg"
       },
       "description": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
       "descriptionByLocale": {
-        "it": "Lavori presso clienti privati e realizzi in modo pulito nuovi edifici e ristrutturazioni. Lavori di verniciatura e verniciatura nonché superfici decorative fanno parte di questo. L'azienda offre compiti di versatile e buone condizioni di lavoro. Per il nostro cliente stiamo cercando un\nAttività\n- Lavori di pittura dei clienti presso clienti privati\n- Oggetti nuovi e di ristrutturazione\n- Pittura e spruzzatura\n- Lavori decorativi\nRequisiti\n- Completato l'insegnamento come pittore\n- Pratica professionale fondata\n- Metodi di lavoro precisi e specifici\n- Comportamento di tipo \"cliente\"\n- Vantaggio del passaggio B del conducente\nOfferta\nUna vasta gamma di compiti in un'azienda a conduzione familiare e buone condizioni di lavoro sono solo due dei motivi per scegliere questa azienda.",
-        "en": "You work at private customers and cleanly implement new buildings and renovations. Paint and spray work as well as decorative surfaces are part of this. The company offers you versatile tasks and good employment conditions. For our client we are looking for a\nActivities\n- Customer painting work at private customers\n- New and renovation objects\n- Painting and spraying\n- Decorative works\nRequirements\n- Completed teaching as a painter\n- Well-founded professional practice\n- Exact and specific working methods\n- Customer-friendly behaviour\n- Driver's pass B advantage\nOffer\nA wide range of tasks in a family-run company and good employment conditions are just two of the reasons for choosing this company.",
-        "de": "Du arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\nAnforderungen\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\nAngebot\nEin vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
-        "fr": "Vous travaillez chez des clients privés et vous implémentez de nouveaux bâtiments et rénovations. Peinture et pulvérisation ainsi que des surfaces décoratives font partie de cette. L'entreprise vous offre des tâches polyvalentes et de bonnes conditions d'emploi.\nActivités\n- Travaux de peinture auprès de clients privés\n- Objets neufs et de rénovation\n- Peinture et pulvérisation\n- Ouvrages décoratifs\nBesoins\n- Enseignement achevé comme peintre\n- Pratique professionnelle bien fondée\n- Méthodes de travail exactes et spécifiques\n- Comportement favorable aux clients\n- Avantage du conducteur en dessous de B\nOffre\nUne large gamme de tâches dans une entreprise familiale et de bonnes conditions d'emploi ne sont que deux des raisons pour lesquelles cette entreprise est choisie."
+        "it": "Designazione delle merci\n\nLavori presso clienti privati e realizzi in modo pulito nuovi edifici e ristrutturazioni. Lavori di verniciatura e verniciatura nonché superfici decorative fanno parte di questo. L'azienda offre compiti di versatile e buone condizioni di lavoro. Per il nostro cliente stiamo cercando un\n\nAttività\n\n- Lavori di pittura dei clienti presso clienti privati\n- Oggetti nuovi e di ristrutturazione\n- Pittura e spruzzatura\n- Lavori decorativi\n\nRequisiti\n\n- Completato l'insegnamento come pittore\n- Pratica professionale fondata\n- Metodi di lavoro precisi e specifici\n- Comportamento di tipo \"cliente\"\n- Vantaggio del passaggio B del conducente\n\nOfferta\n\n- Una vasta gamma di compiti in un'azienda a conduzione familiare e buone condizioni di lavoro sono solo due dei motivi per scegliere questa azienda.",
+        "en": "Description\n\nYou work at private customers and cleanly implement new buildings and renovations. Paint and spray work as well as decorative surfaces are part of this. The company offers you versatile tasks and good employment conditions. For our client we are looking for a\n\nActivities\n\n- Customer painting work at private customers\n- New and renovation objects\n- Painting and spraying\n- Decorative works\n\nRequirements\n\n- Completed teaching as a painter\n- Well-founded professional practice\n- Exact and specific working methods\n- Customer-friendly behaviour\n- Driver's pass B advantage\n\nOffer\n\n- A wide range of tasks in a family-run company and good employment conditions are just two of the reasons for choosing this company.",
+        "de": "Beschreibung\n\nDu arbeitest bei Privatkundschaft und setzt Neubauten sowie Renovationen sauber um. Lackier- und Spritzarbeiten gehören ebenso dazu wie dekorative Oberflächen. Der Betrieb bietet dir vielseitige Aufgaben und gute Anstellungsbedingungen. Für unseren Auftraggeber suchen wir eine/n\n\nTätigkeiten\n\n- Kundenmalerarbeiten bei Privatkundschaft\n- Neubau- und Renovationsobjekte\n- Lackier- und Spritzarbeiten\n- Dekorative Arbeiten\n\nAnforderungen\n\n- Abgeschlossene Lehre als Maler/in\n- Fundierte Berufspraxis\n- Exakte und speditive Arbeitsweise\n- Kundenfreundliches Auftreten\n- Führerausweis B von Vorteil\n\nAngebot\n\n- Ein vielseitiges Aufgabenspektrum in einem familiär geführten Betrieb sowie gute Anstellungsbedingungen sind nur zwei der Gründe, sich für diese Unternehmung zu entscheiden.",
+        "fr": "Désignation des marchandises\n\nVous travaillez chez des clients privés et vous implémentez de nouveaux bâtiments et rénovations. Peinture et pulvérisation ainsi que des surfaces décoratives font partie de cette. L'entreprise vous offre des tâches polyvalentes et de bonnes conditions d'emploi.\n\nActivités\n\n- Travaux de peinture auprès de clients privés\n- Objets neufs et de rénovation\n- Peinture et pulvérisation\n- Ouvrages décoratifs\n\nBesoins\n\n- Enseignement achevé comme peintre\n- Pratique professionnelle bien fondée\n- Méthodes de travail exactes et spécifiques\n- Comportement favorable aux clients\n- Avantage du conducteur en dessous de B\n\nOffre\n\n- Une large gamme de tâches dans une entreprise familiale et de bonnes conditions d'emploi ne sont que deux des raisons pour lesquelles cette entreprise est choisie."
       },
       "location": "Willisau, Luzern",
       "canton": "LU",
@@ -149638,7 +149994,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:02.660Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "retranslationAttempts": 1
     },
     {
       "id": "sta-c36303d616b8",
@@ -155649,12 +156006,12 @@
     },
     {
       "id": "sta-208039d243ed",
-      "slug": "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
+      "slug": "cercasi-addetto-a-alla-logistica-con-esperienza-per-try-hire-sta-personal-ag-zofingen",
       "slugByLocale": {
         "de": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen",
-        "it": "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
-        "en": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen",
-        "fr": "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
+        "it": "cercasi-addetto-a-alla-logistica-con-esperienza-per-try-hire-sta-personal-ag-zofingen",
+        "en": "logistician-with-experience-wanted-for-try-hire-sta-personal-ag-zofingen",
+        "fr": "logisticien-ne-experimente-e-recherche-e-pour-try-hire-sta-personal-ag-zofingen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -155700,14 +156057,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+          "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
+          "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen"
         ],
         "de": [
           "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+        ],
+        "en": [
+          "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
-        "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch"
+        "logistiker-in-mit-erfahrung-fur-try-amp-hire-gesucht-zofingen-aargau-sta-ch",
+        "logistiker-in-con-erfahrung-per-try-hire-gesucht-sta-personal-ag-zofingen",
+        "logistiker-in-mit-erfahrung-fur-try-hire-gesucht-sta-personal-ag-zofingen"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -161390,107 +161756,6 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:11:46.954Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T22:15:03.132Z"
-    },
-    {
-      "id": "sta-c2147af5a30e",
-      "slug": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-b74a365d23",
-        "en": "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden-aargau",
-        "de": "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch",
-        "fr": "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden-aargau"
-      },
-      "company": "STA Personal AG",
-      "companyKey": "sta",
-      "companyDomain": "sta.jobs",
-      "title": "Elektroinstallateur/in für Neu- und Umbauten",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a/in per Neu- e Umbauten",
-        "en": "Electrical installer for new constructions and conversions",
-        "de": "Elektroinstallateur/in für Neu- und Umbauten",
-        "fr": "Installateur-électricien-ne pour les nouvelles constructions et les transformations"
-      },
-      "description": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-      "descriptionByLocale": {
-        "it": "Con il nostro cliente, è possibile effettuare una vasta gamma di lavori elettrici in modo indipendente e utilizzare il vostro know-how tecnico. L'azienda offre attrezzature di lavoro moderne e un ambiente piacevole con opportunità di sviluppo. Per il nostro cliente stiamo cercando un\nAttività\n- Esecuzione di impianti elettrici per edifici nuovi e rinnovati\n- Installare e commissionare sistemi forti e a bassa corrente\n- Localizzare le interruzioni e riprendere i lavori di riparazione e manutenzione\n- Organizzare il lavoro in modo indipendente e documentarlo\nRequisiti\n- Installatore elettrico/addestramentoEFZ completato\n- Buona conoscenza tecnica e comprensione\n- Metodo di lavoro indipendente, affidabile e di qualità\n- Lavoro di squadra e contatto con i clienti amichevole\nOfferta\n- Progetti elettrici variabili e versatili\n- Apparecchiature di lavoro moderne e infrastrutture contemporanee\n- Prospettive a lungo termine con ulteriori opportunità di istruzione",
-        "en": "With our client, you can carry out a wide range of electrical work independently and use your technical know-how. The company offers modern work equipment and a pleasant environment with development opportunities. For our client we are looking for a\nActivities\n- Execution of electrical installations for new and renovated buildings\n- Install and commission strong and low-current systems\n- Localize disruptions and take over repair and maintenance work\n- Organize work independently and document it cleanly\nRequirements\n- Electrical installer/EFZ training completed\n- Good technical knowledge and understanding\n- Independent, reliable and quality-conscious working method\n- Teamwork and friendly customer contact\nOffer\n- Varied and versatile electrical projects\n- Modern work equipment and contemporary infrastructure\n- Long-term perspective with further education opportunities",
-        "de": "Bei unserem Auftraggeber kannst du vielfältige Elektroarbeiten selbstständig ausführen und dabei dein technisches Know-how einsetzen. Der Betrieb bietet moderne Arbeitsmittel und ein angenehmes Umfeld mit Entwicklungsmöglichkeiten. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Elektroinstallationen bei Neu und Umbauten fachgerecht ausführen\n- Stark und Schwachstromanlagen installieren und in Betrieb nehmen\n- Störungen lokalisieren sowie Reparatur und Unterhaltsarbeiten übernehmen\n- Arbeiten selbstständig organisieren und sauber dokumentieren\nAnforderungen\n- Abgeschlossene Ausbildung als Elektroinstallateur/in EFZ\n- Gute Fachkenntnisse und technisches Verständnis\n- Selbstständige, zuverlässige und qualitätsbewusste Arbeitsweise\n- Teamfähigkeit sowie freundliches Auftreten im Kundenkontakt\nAngebot\n- Abwechslungsreiche und vielseitige Elektroprojekte\n- Moderne Arbeitsmittel und zeitgemässe Infrastruktur\n- Langfristige Perspektive mit Weiterbildungsmöglichkeiten",
-        "fr": "Avec notre client, vous pouvez effectuer un large éventail de travaux électriques indépendamment et utiliser votre savoir-faire technique. L'entreprise offre des équipements de travail modernes et un environnement agréable avec des possibilités de développement. Pour notre client, nous cherchons\nActivités\n- Exécution d'installations électriques pour bâtiments neufs et rénovés\n- Installer et commander des systèmes forts et à faible courant\n- Localiser les perturbations et reprendre les travaux de réparation et d'entretien\n- Organiser le travail de façon indépendante et le documenter clairement\nExigences\n- Formation d'installateur électrique/EFZ terminée\n- Bonnes connaissances et compréhension techniques\n- Méthode de travail indépendante, fiable et soucieuse de la qualité\n- Travail d'équipe et contact client amical\nOffre\n- Projets électriques variés et polyvalents\n- Équipement de travail moderne et infrastructure contemporaine\n- Perspectives à long terme et possibilités d'éducation"
-      },
-      "location": "Baden, Aargau",
-      "canton": "AG",
-      "url": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "source": "STA Personal AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:11:46.949Z",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20T00:00:00+02:00",
-      "postedDate": "2026-10-20T00:00:00+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.sta.jobs/stellen/elektroinstallateur-in-baden-dauerstelle-114698/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-        "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-        "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-        "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-        "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-        "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden",
-        "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden",
-        "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden",
-          "installatore-trice-elettrico-a-in-per-neu-e-umbauten-sta-personal-ag-baden-464d4a7423",
-          "elektroinstallateur-in-fur-neu-und-umbauten-baden-aargau-sta-ch"
-        ],
-        "en": [
-          "electrical-installer-for-new-construction-and-renovations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "electrical-installer-for-new-constructions-and-conversions-sta-personal-ag-baden"
-        ],
-        "de": [
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden"
-        ],
-        "fr": [
-          "installateur-trice-electricien-ne-pour-constructions-neuves-et-transformations-sta-personal-ag-baden-aargau",
-          "elektroinstallateur-in-fur-neu-und-umbauten-sta-personal-ag-baden",
-          "installateur-electricien-ne-pour-les-nouvelles-constructions-et-les-transformations-sta-personal-ag-baden"
-        ]
-      },
-      "firstSeenAt": "2026-10-20T21:56:08.194Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "5400",
-      "streetAddress": "Baden",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T22:11:46.949Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-08T22:15:03.132Z"

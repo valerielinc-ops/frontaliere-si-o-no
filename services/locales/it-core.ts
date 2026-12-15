@@ -954,7 +954,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.paidCta': 'Delega l’invio',
  'jobBoard.assisted.paidCtaWithPrice': 'Delega l’invio · {price}',
  'jobBoard.assisted.discount.reference': 'Prezzo pieno',
- 'jobBoard.assisted.discount.percent': '50% di sconto',
+ 'jobBoard.assisted.discount.percent': '{amount} di sconto',
  'jobBoard.assisted.discount.savings': 'Risparmi {amount}',
  'jobBoard.assisted.paidLoading': 'Apro il pagamento…',
  'jobBoard.assisted.priceNote': 'Pagamento unico · nessun abbonamento',

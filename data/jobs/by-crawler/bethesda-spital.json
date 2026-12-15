@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bethesda-spital",
-  "assembledAt": "2026-12-08T21:26:40.045Z",
+  "assembledAt": "2026-12-13T19:53:25.986Z",
   "runId": "48162091065",
   "jobs": [
     {
@@ -756,12 +756,12 @@
     },
     {
       "id": "bethesda-spital-8e7cfc59f779",
-      "slug": "psychologin-psychologe-100-palliative-care-bethesda-spital-basel",
+      "slug": "psicologo-100-cura-pallitiva-bethesda-spital-basel",
       "slugByLocale": {
         "de": "psychologin-psychologe-100-palliative-care-bethesda-spital-basel",
-        "it": "psychologin-psychologe-100-palliative-care-bethesda-spital-basel",
-        "en": "psychologin-psychologe-100-palliative-care-bethesda-spital-basel",
-        "fr": "psychologin-psychologe-100-palliative-care-bethesda-spital-basel"
+        "it": "psicologo-100-cura-pallitiva-bethesda-spital-basel",
+        "en": "psychologist-100-palliative-care-bethesda-spital-basel",
+        "fr": "psychologue-100-soins-palliatifs-bethesda-spital-basel"
       },
       "company": "Bethesda Spital",
       "companyKey": "bethesda-spital",
@@ -824,7 +824,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:26:18.672Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:26:18.672Z"
+      "firstSeenAt": "2026-12-08T21:26:18.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-psychologe-100-palliative-care-bethesda-spital-basel"
+        ],
+        "en": [
+          "psychologin-psychologe-100-palliative-care-bethesda-spital-basel"
+        ],
+        "fr": [
+          "psychologin-psychologe-100-palliative-care-bethesda-spital-basel"
+        ]
+      },
+      "previousSlugs": [
+        "psychologin-psychologe-100-palliative-care-bethesda-spital-basel"
+      ]
     }
   ]
 }

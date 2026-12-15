@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-06T21:32:02.116Z",
+  "assembledAt": "2026-12-13T20:31:42.069Z",
   "runId": "47703258548",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "supporto-ict-sulzer-winterthur",
         "en": "ict-support-specialist-sulzer-winterthur",
-        "de": "ict-supporter-sulzer-ch",
+        "de": "ict-supporter-sulzer-winterthur",
         "fr": "soutien-aux-tic-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -56,7 +56,7 @@
       "jobReqId": "JR105348",
       "previousSlugsByLocale": {
         "de": [
-          "ict-supporter-sulzer-winterthur"
+          "ict-supporter-sulzer-ch"
         ],
         "it": [
           "ict-supporter-sulzer-ch"
@@ -69,8 +69,7 @@
         ]
       },
       "previousSlugs": [
-        "ict-supporter-sulzer-ch",
-        "ict-supporter-sulzer-winterthur"
+        "ict-supporter-sulzer-ch"
       ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 73500,
@@ -428,7 +427,7 @@
       "slugByLocale": {
         "it": "gestione-account-sulzer-winterthur",
         "en": "accounting-manager-sulzer-winterthur",
-        "de": "accounting-manager-sulzer-ch",
+        "de": "accounting-manager-sulzer-winterthur",
         "fr": "directeur-comptable-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -476,7 +475,7 @@
       "previousSlugsByLocale": {
         "de": [
           "rechnungsfuhrer-sulzer-winterthur",
-          "accounting-manager-sulzer-winterthur"
+          "accounting-manager-sulzer-ch"
         ],
         "it": [
           "accounting-manager-sulzer-ch"
@@ -490,8 +489,7 @@
       },
       "previousSlugs": [
         "accounting-manager-sulzer-ch",
-        "rechnungsfuhrer-sulzer-winterthur",
-        "accounting-manager-sulzer-winterthur"
+        "rechnungsfuhrer-sulzer-winterthur"
       ],
       "firstSeenAt": "2026-11-09T09:41:51.032Z",
       "salaryMin": 117000,

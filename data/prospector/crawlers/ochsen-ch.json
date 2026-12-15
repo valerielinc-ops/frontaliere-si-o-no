@@ -1,0 +1,25 @@
+{
+  "companyKey": "ochsen-ch",
+  "companyName": "Hotel Gasthof zum Ochsen, Christoph Jenzer",
+  "companyHost": "ochsen.ch",
+  "verifiedEmployerDomain": "ochsen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.ochsen.ch/Jobs.htm"
+  ],
+  "detailTemplate": "/Jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Unsere Benefits �on top�",
+    "Praktikum Hotelfachschule",
+    "Laufend Gastro Talente gesucht"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-10T21:05:00.319Z",
+  "candidateKey": "hotel-gasthof-zum-ochsen-christoph-jenzer@arlesheim"
+}

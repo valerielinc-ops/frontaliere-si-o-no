@@ -56,6 +56,7 @@ section_shard_push_fast_forward() {
 # rebuilding from the still-live main tree. The checkpoint branch is keyed by
 # the base SHA and is deleted after successful promotion.
 section_shard_publish_resumable() {
+  SECTION_SHARD_ACCEPTED_MAIN_COMMIT=''
   local stage="$1" repo="$2" base_sha="$3" target_tree="$4"
   local checkpoint_ref="$5" main_message="$6" label="${7:-shard}"
   local files_per_checkpoint="${8:-10000}"
@@ -319,6 +320,7 @@ section_shard_publish_resumable() {
     rm -rf "$work" "$final_index" "$partial_index"
     return 1
   fi
+  SECTION_SHARD_ACCEPTED_MAIN_COMMIT="$final_commit"
   if ! git -C "$stage" push --force-with-lease="$checkpoint_ref:$checkpoint_parent" \
       "$repo" ":$checkpoint_ref" >/dev/null 2>&1; then
     echo "::warning::$label: complete tree is live but its private checkpoint ref cleanup failed; the leftover ref is not served from main" >&2

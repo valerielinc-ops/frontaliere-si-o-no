@@ -1,6 +1,6 @@
 {
   "crawlerKey": "livit",
-  "assembledAt": "2026-12-08T21:34:17.807Z",
+  "assembledAt": "2026-12-13T20:14:31.903Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -1507,12 +1507,12 @@
     },
     {
       "id": "livit-6485ee40c62e",
-      "slug": "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich",
+      "slug": "responsabile-della-gestione-immobiliare-con-responsabilita-di-leadership-livit-ag-zurich",
       "slugByLocale": {
         "de": "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich",
-        "it": "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich",
-        "en": "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich",
-        "fr": "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich"
+        "it": "responsabile-della-gestione-immobiliare-con-responsabilita-di-leadership-livit-ag-zurich",
+        "en": "property-manager-with-leadership-responsibilities-livit-ag-zurich",
+        "fr": "gestionnaire-immobilier-avec-responsabilites-d-encadrement-livit-ag-zurich"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1574,7 +1574,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:33:45.568Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:33:45.568Z"
+      "firstSeenAt": "2026-12-08T21:33:45.568Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich"
+        ],
+        "en": [
+          "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich"
+        ],
+        "fr": [
+          "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "immobilienbewirtschafter-in-mit-fuhrungsverantwortung-livit-zurich"
+      ]
     },
     {
       "id": "livit-2e9c68da96b9",

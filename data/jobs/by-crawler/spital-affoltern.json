@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-affoltern",
-  "assembledAt": "2026-12-08T21:35:32.253Z",
+  "assembledAt": "2026-12-13T20:27:33.402Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -662,12 +662,12 @@
     },
     {
       "id": "spital-affoltern-6beccac47ac1",
-      "slug": "mitarbeiterin-collaboratore-trice-hauswirtschaft-spital-affoltern-ag-affoltern-am-albis",
+      "slug": "addetta-addetto-ai-servizi-domestici-spital-affoltern-ag-affoltern-am-albis",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis",
-        "it": "mitarbeiterin-collaboratore-trice-hauswirtschaft-spital-affoltern-ag-affoltern-am-albis",
-        "en": "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis",
-        "fr": "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis"
+        "it": "addetta-addetto-ai-servizi-domestici-spital-affoltern-ag-affoltern-am-albis",
+        "en": "employee-housekeeping-staff-spital-affoltern-ag-affoltern-am-albis",
+        "fr": "employes-employes-de-maison-spital-affoltern-ag-affoltern-am-albis"
       },
       "company": "Spital Affoltern AG",
       "companyKey": "spital-affoltern",
@@ -714,11 +714,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis",
+          "mitarbeiterin-collaboratore-trice-hauswirtschaft-spital-affoltern-ag-affoltern-am-albis"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis"
+        "mitarbeiterin-mitarbeiter-hauswirtschaft-spital-affoltern-affoltern-am-albis",
+        "mitarbeiterin-collaboratore-trice-hauswirtschaft-spital-affoltern-ag-affoltern-am-albis"
       ],
       "salaryMin": 73000,
       "salaryMax": 91500,
@@ -2174,12 +2182,12 @@
     },
     {
       "id": "spital-affoltern-a28555df7430",
-      "slug": "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis",
+      "slug": "senior-medico-senior-medico-reparto-madre-figlio-spital-affoltern-ag-affoltern-am-albis",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis",
-        "it": "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis",
-        "en": "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis",
-        "fr": "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis"
+        "it": "senior-medico-senior-medico-reparto-madre-figlio-spital-affoltern-ag-affoltern-am-albis",
+        "en": "senior-physician-senior-physician-mother-child-department-spital-affoltern-ag-affoltern-am-albis",
+        "fr": "medecin-superieur-medecin-superieur-departement-mere-enfant-spital-affoltern-ag-affoltern-am-albis"
       },
       "company": "Spital Affoltern AG",
       "companyKey": "spital-affoltern",
@@ -2255,7 +2263,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:35:12.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:35:12.560Z"
+      "firstSeenAt": "2026-12-08T21:35:12.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis"
+        ]
+      },
+      "previousSlugs": [
+        "leitende-arztin-leitender-arzt-mutter-kind-abteilung-spital-affoltern-affoltern-am-albis"
+      ]
     },
     {
       "id": "spital-affoltern-44d731f63082",

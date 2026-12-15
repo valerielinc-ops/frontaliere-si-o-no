@@ -32,6 +32,8 @@ import type { Plugin } from 'vite';
 import { withPhaseInstrument } from './shared/phaseInstrument';
 import { earlyRejectEnabled } from './shared/midPluginFlags';
 import { BASE_URL, buildCanonicalBridgePage } from './constants';
+import { articleRouteFromFlatPath, emitArticleFlatBridge } from './shared/articleFlatPath';
+import { unshippableSectionPrefixes } from './shared/unshippableSections';
 import { resolveSearchConsoleCompatTarget } from './searchConsoleCompat';
 import { readCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
@@ -283,6 +285,7 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
       let skippedWriteErrors = 0;
 
       const earlyReject = earlyRejectEnabled();
+      const unshippablePrefixes = unshippableSectionPrefixes();
       const expiredOffensiveAliases = getExpiredOffensiveAliases();
       for (const { path: rawPath } of ordered) {
         const from = withSlash(rawPath);
@@ -307,6 +310,13 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
         }
         if (!isSafeDistPath(from)) {
           skippedUnsafeDistPaths++;
+          continue;
+        }
+        const articleRoute = articleRouteFromFlatPath(from);
+        if (articleRoute) {
+          const result = emitArticleFlatBridge(distDir, from, articleRoute.path, unshippablePrefixes, 'cf-hot-404-bridge');
+          if (result === 'written') emitted++;
+          if (result === 'failed') skippedWriteErrors++;
           continue;
         }
         const safeTargets = getSafeDistPageTargets(distDir, from);

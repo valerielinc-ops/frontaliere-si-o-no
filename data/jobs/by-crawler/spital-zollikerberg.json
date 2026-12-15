@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-zollikerberg",
-  "assembledAt": "2026-12-08T21:14:40.733Z",
+  "assembledAt": "2026-12-13T20:29:06.956Z",
   "runId": "48160638464",
   "jobs": [
     {
@@ -18,7 +18,7 @@
       "title": "Arztsekretärin / Arztsekretär / MPA im Bereich Telefondienst Ambulatorium Frauenklinik Medizintechnische Bereiche:Middle Office /",
       "titleByLocale": {
         "it": "Segretario medico / Segretario medico / MPA nell'area del servizio telefonico Ambulatorium Frauenklinik Medical Engineering Aree:Ufficio centrale /",
-        "en": "Medical Secretary / Medical Secretary / MPA in the area of telephone service Ambulatorium Frauenklinik Medical Engineering Areas:Middle Office /",
+        "en": "Medical Secretary / Medical Assistant / MPA in the area of telephone service Outpatient Department, Women's Clinic Medical Technology Areas: Middle Office /",
         "de": "Arztsekretärin / Arztsekretär / MPA im Bereich Telefondienst Ambulatorium Frauenklinik Medizintechnische Bereiche:Middle Office /",
         "fr": "Secrétaire médical / Secrétaire médical / MPA dans le domaine du service téléphonique Ambulatorium Frauenklinik Secteurs du génie médical :"
       },
@@ -339,9 +339,9 @@
     },
     {
       "id": "spital-zollikerberg-c8446f9b7abd",
-      "slug": "mpa-o-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg",
+      "slug": "mpa-o-fage-centro-di-emergenza-60-80-settori-di-tecnologia-medica-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
-        "it": "mpa-o-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg",
+        "it": "mpa-o-fage-centro-di-emergenza-60-80-settori-di-tecnologia-medica-spital-zollikerberg-zollikerberg",
         "en": "mpa-or-fage-emergency-center-60-80-medical-engineering-areas-spital-zollikerberg-zollikerberg",
         "de": "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg",
         "fr": "mpa-ou-fage-emergency-center-60-80-zones-de-genie-medical-spital-zollikerberg-zollikerberg"
@@ -389,11 +389,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg"
+        "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg",
+        "mpa-o-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg"
+          "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg",
+          "mpa-o-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg"
         ],
         "en": [
           "mpa-oder-fage-notfallzentrum-60-80-medizintechnische-bereiche-spital-zollikerberg"
@@ -423,9 +425,9 @@
     },
     {
       "id": "spital-zollikerberg-40af27749c81",
-      "slug": "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-e-beratung-spital-zollikerberg",
+      "slug": "dietista-dietista-bsc-hf-terapia-e-consulenza-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
-        "it": "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-e-beratung-spital-zollikerberg",
+        "it": "dietista-dietista-bsc-hf-terapia-e-consulenza-spital-zollikerberg-zollikerberg",
         "en": "nutritionist-nutritionist-bsc-hf-therapy-and-counselling-spital-zollikerberg-zollikerberg",
         "de": "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg",
         "fr": "nutritionniste-nutritionniste-bsc-hf-therapie-et-counseling-spital-zollikerberg-zollikerberg"
@@ -473,11 +475,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg"
+        "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg",
+        "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-e-beratung-spital-zollikerberg"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg"
+          "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg",
+          "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-e-beratung-spital-zollikerberg"
         ],
         "en": [
           "ernahrungsberaterin-ernahrungsberater-bsc-hf-therapie-und-beratung-spital-zollikerberg"

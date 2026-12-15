@@ -70,6 +70,8 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/cwv-monitor-history.json',
   'data/demand-vocabulary.json',
   'data/dist-size-history.jsonl',
+  // Accumulated daily by build-evidence-and-tune.yml next to the evidence index.
+  'data/event-demand-retained.json',
   'data/events-description-rewrites.json',
   'data/events-geocode-cache.json',
   'data/events-image-manifest.json',
@@ -923,6 +925,20 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     file: 'tests/url-first-seen-sharding-wiring.test.ts',
     roots: ['data/dist-size-history.jsonl', 'data/url-first-seen.json'],
     reason: 'the paths are expected workflow and sparse-checkout entries and fixtures under mkdtemp; the test reads workflow text, shell scripts and the bucket table, never the ledger or the history file',
+  },
+  {
+    file: 'tests/crawler-group-launcher.test.ts',
+    roots: ['data/jobs/'],
+    since: '2026-12-14',
+    evidence: 'review',
+    reason: 'the data/jobs/ strings are slice paths inside synthetic rosters and expected-crawler JSON passed to pure functions; from the checkout the test reads only the committed crawler-group workflows and the generator output, never a slice or summary',
+  },
+  {
+    file: 'tests/crawler-runner-closure.test.ts',
+    roots: ['data/all-known-job-slugs/', 'data/jobs-crawler-summaries/', 'data/jobs/', 'data/prospector/', 'data/slug-registry.json', 'packages/articles/content/', 'services/locales/'],
+    since: '2026-12-14',
+    evidence: 'review',
+    reason: 'the data paths are names compared against the tracked-file list (git ls-files, names only) or built in synthetic trees; the only content read from the checkout is the source of scripts under the import closure, never a slice, shard or registry',
   },
 ]);
 

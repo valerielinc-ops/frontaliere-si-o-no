@@ -6,6 +6,13 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { declaredTwinPaths, identicalTwinEntries } from '@/scripts/ci/corpus-ahead-check.mjs';
+import {
+  PROJECTION_URL,
+  assertIdenticalTwinsPresent,
+  fetchProjection,
+  projectManifest,
+  validateProjection,
+} from '@/scripts/ci/corpus-twin-manifest-projection.mjs';
 import { splitIntroducedHazards, transportPathsAtBase } from '@/scripts/ci/identical-twin-import-gate.mjs';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -141,6 +148,113 @@ describe('ambito condiviso con corpus-ahead-check', () => {
   });
 });
 
+describe('corpus twin manifest projection', () => {
+  const sha = '01'.repeat(20);
+  const path = 'scripts/ci/site.mjs';
+  const adapted = 'scripts/ci/adapted.mjs';
+  const source = {
+    files: [
+      { path: 'private/first.mjs', sitePath: path, mode: 'identical', baseline: { corpus: 'private' } },
+      { path: adapted, sitePath: '', mode: 'adapted' },
+      { path: 'private/second.mjs', sitePath: path, mode: 'identical' },
+      { path: 'private/only.mjs', mode: 'corpus-only' },
+      { path: 'private/pending.mjs', mode: 'corpus-only-pending' },
+    ],
+  };
+  const publicPaths = new Set([path, adapted]);
+
+  it('preserves declared paths and ordered identical rows while exposing only public paths', () => {
+    const projection = projectManifest(source, sha, publicPaths);
+    expect(identicalTwinEntries(projection)).toEqual(identicalTwinEntries(source));
+    expect(declaredTwinPaths(projection, ['transport.mjs'])).toEqual(declaredTwinPaths(source, ['transport.mjs']));
+    expect(projection).toEqual({
+      sourceSha: sha,
+      files: [{ path, mode: 'identical' }, { path, mode: 'identical' }, { path: adapted, mode: 'declared' }],
+    });
+  });
+
+  it('fails export when a gate input cannot be included as a public path', () => {
+    expect(() => projectManifest(source, sha, new Set([path]))).toThrow('absent from public origin/main');
+  });
+
+  it.each(['', '../bad.mjs', '/bad.mjs', 'a//b.mjs', 'a/.git/config', 'x/./bad.mjs', 'a\\b.mjs', 'a\nb.mjs'])(
+    'rejects an unsafe path %j',
+    (unsafe) => {
+      expect(() => validateProjection({ sourceSha: sha, files: [{ path: unsafe, mode: 'identical' }] })).toThrow(
+        'Invalid projected site path or mode',
+      );
+    },
+  );
+
+  it('rejects missing identity, empty scope, raw manifest rows and unsupported modes', () => {
+    const validFile = { path, mode: 'identical' };
+    expect(() => validateProjection({ sourceSha: '01', files: [validFile] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [validFile, source.files[0]] })).toThrow();
+    expect(() => validateProjection({ sourceSha: sha, files: [validFile, { path: adapted, mode: 'adapted' }] })).toThrow();
+  });
+});
+
+describe('live manifest projection (CDN)', () => {
+  const projection = {
+    sourceSha: 'ab'.repeat(20),
+    files: [{ path: 'scripts/ci/twin.mjs', mode: 'identical' }],
+  };
+  const noStore = { 'Cache-Control': 'no-store' };
+  const requestWith = (response: Response) => vi.fn<typeof fetch>().mockResolvedValueOnce(response);
+
+  it('reads the public CDN URL without credentials, redirects or caching', async () => {
+    const request = requestWith(Response.json(projection, { headers: noStore }));
+    await expect(fetchProjection({ request })).resolves.toEqual(projection);
+
+    expect(PROJECTION_URL).toBe('https://cdn.frontaliereticino.ch/edge/corpus-ci/twin-manifest-projection.json');
+    expect(request).toHaveBeenCalledTimes(1);
+    const [[url, init]] = request.mock.calls;
+    expect(url).toBe(PROJECTION_URL);
+    expect(init).toMatchObject({
+      redirect: 'error',
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache, no-store' },
+      signal: expect.any(AbortSignal),
+    });
+    expect(JSON.stringify(init?.headers ?? {})).not.toMatch(/authorization/i);
+  });
+
+  it.each([
+    [() => Response.json(projection), 'must send Cache-Control: no-store'],
+    [() => new Response('bad gateway', { status: 502, headers: noStore }), 'returned HTTP 502'],
+    [() => new Response('moved', { status: 302 }), 'returned HTTP 302'],
+    [() => new Response('broken', { headers: noStore }), 'contains invalid JSON'],
+    [() => new Response('x'.repeat(65_537), { headers: noStore }), 'exceeds the size limit'],
+    [() => Response.json({ sourceSha: 'ab', files: projection.files }, { headers: noStore }), 'full corpus commit SHA'],
+    [() => Response.json({ sourceSha: projection.sourceSha, files: [] }, { headers: noStore }), 'full corpus commit SHA'],
+    [
+      () => Response.json({ sourceSha: projection.sourceSha, files: [{ path: '../x.mjs', mode: 'identical' }] }, { headers: noStore }),
+      'Invalid projected site path or mode',
+    ],
+  ] as const)('fails closed for invalid projection responses', async (response, error) => {
+    await expect(fetchProjection({ request: requestWith(response()) })).rejects.toThrow(error);
+  });
+
+  it('propagates a network failure instead of passing the gate', async () => {
+    const request = vi.fn<typeof fetch>().mockRejectedValueOnce(new TypeError('fetch failed'));
+    await expect(fetchProjection({ request })).rejects.toThrow('fetch failed');
+  });
+
+  it('rejects a projection whose identical twin is absent from the checkout', () => {
+    const files = [
+      { path: 'scripts/ci/here.mjs', mode: 'identical' },
+      { path: 'scripts/ci/gone.mjs', mode: 'identical' },
+      { path: 'scripts/ci/declared-only.mjs', mode: 'declared' },
+    ];
+    const exists = (path: string) => path === 'scripts/ci/here.mjs';
+    expect(() => assertIdenticalTwinsPresent({ sourceSha: projection.sourceSha, files }, exists)).toThrow(
+      'absent from this checkout (1): scripts/ci/gone.mjs',
+    );
+    expect(() => assertIdenticalTwinsPresent({ sourceSha: projection.sourceSha, files: files.slice(0, 1) }, exists)).not.toThrow();
+  });
+});
+
 // Il cancello vero, su un repo git temporaneo con la forma del checkout di
 // `tests.yml`: HEAD e' il merge commit della PR su main, HEAD^1 la punta di main.
 describe('identical-twin-import-gate.mjs end-to-end', () => {
@@ -169,6 +283,11 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     for (const script of ['corpus-ahead-check.mjs', 'identical-twin-import-gate.mjs']) {
       write(root, `scripts/ci/${script}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci', script), 'utf8'));
     }
+    write(
+      root,
+      'scripts/ci/lib/corpus-account-pause.mjs',
+      fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci/lib/corpus-account-pause.mjs'), 'utf8'),
+    );
     // corpus-ahead-check.mjs takes its default corpus repository from the corpus identity.
     for (const file of ['corpus-identity.mjs', 'corpus-identity.json']) {
       write(root, `scripts/lib/${file}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/lib', file), 'utf8'));
@@ -299,7 +418,7 @@ describe('tests.yml', () => {
   it('il cancello e\' nel roster dei gate indipendenti, solo su PR e merge queue', () => {
     expect(workflow).toContain('expected_labels+=(twin-imports)');
     expect(workflow).toContain(
-      `start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
+      `start_gate twin-imports 'node scripts/ci/corpus-twin-manifest-projection.mjs materialize "$RUNNER_TEMP/twin-import-manifest.json" && node scripts/ci/identical-twin-import-gate.mjs --manifest "$RUNNER_TEMP/twin-import-manifest.json" \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
     );
     expect(workflow).toContain(
       'TWIN_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}',

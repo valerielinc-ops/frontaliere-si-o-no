@@ -1,6 +1,6 @@
 {
   "crawlerKey": "weisse-arena",
-  "assembledAt": "2026-12-08T21:26:14.880Z",
+  "assembledAt": "2026-12-13T20:37:10.864Z",
   "runId": "48162091065",
   "jobs": [
     {
@@ -178,7 +178,7 @@
       "slugByLocale": {
         "it": "portiere-notturno-weisse-arena-gruppe-laax",
         "en": "night-porter-weisse-arena-gruppe-laax",
-        "de": "nachtportier-weisse-arena-ch",
+        "de": "nachtportier-weisse-arena-gruppe-laax",
         "fr": "porteur-de-nuit-weisse-arena-gruppe-laax"
       },
       "company": "Weisse Arena Gruppe",
@@ -226,8 +226,7 @@
       "pensum": "60 - 80%",
       "contractLabel": "Saisonanstellung",
       "previousSlugs": [
-        "nachtportier-weisse-arena-ch",
-        "nachtportier-weisse-arena-gruppe-laax"
+        "nachtportier-weisse-arena-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -237,7 +236,7 @@
           "nachtportier-weisse-arena-ch"
         ],
         "de": [
-          "nachtportier-weisse-arena-gruppe-laax"
+          "nachtportier-weisse-arena-ch"
         ],
         "fr": [
           "nachtportier-weisse-arena-ch"

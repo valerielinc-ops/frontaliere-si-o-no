@@ -62,6 +62,7 @@
  *   their versioned release key comes from edge/sections/registry.json.
  */
 
+import { JOB_CANON_VACANCY_SHARD_PROOF, readJobCanonVacancyProof, verifyOriginBodyStream } from './job-canon-vacancy-proof.js';
 import { PHARMACY_DUTY_CITY_REDIRECTS } from '../../scripts/lib/pharmacySections.mjs';
 import {
   NEW_JOBS_SITEMAP_PATH,
@@ -1088,7 +1089,7 @@ const MAP_FETCH_TIMEOUT_MS = 2000;
 const JOB_CANON_CACHE_TTL = 21600; // 6 h — map changes only on deploy
 const JOB_ALIAS_REDIRECT_CACHE_TTL = 86400; // 24 h — verified slug mappings are stable
 const JOB_ALIAS_NEGATIVE_CACHE_TTL = 600; // 10 min — unknown slugs can appear in a later deploy
-const JOB_ALIAS_CACHE_KEY_PREFIX = '/__worker-cache/job-alias/';
+const JOB_ALIAS_CACHE_KEY_PREFIX = '/__worker-cache/job-alias-v2/';
 const JOB_ALIAS_CACHE_DIAGNOSTIC_HEADER = 'x-frontaliere-canon-cache';
 const CANTON_DRIFT_CANONICAL_NULL = Symbol('canton-drift-canonical-null');
 function isValidJobCanonBuildId(value) {
@@ -1098,13 +1099,14 @@ function isValidJobCanonBuildId(value) {
 
 // The CDN publish writes this marker after its complete payload. Bridge removal
 // relies on that ordering: a marker failure must prevent map-based redirects.
-async function fetchJobCanonBuildId() {
+async function fetchJobCanonBuildId(outerSignal) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), MAP_FETCH_TIMEOUT_MS);
+  const signal = outerSignal ?? controller.signal;
+  const timer = outerSignal ? undefined : setTimeout(() => controller.abort(), MAP_FETCH_TIMEOUT_MS);
   try {
     const markerUrl = new URL('/cdn-build-id.txt', CDN_BASE);
     const response = await fetch(markerUrl.toString(), {
-      signal: controller.signal,
+      signal,
       headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
       // The CDN rule excludes this path. Keep the Worker subrequest uncached
       // without Request.cache, which requires a compatibility flag not enabled
@@ -1119,7 +1121,7 @@ async function fetchJobCanonBuildId() {
     if (!isValidJobCanonBuildId(buildId)) return { kind: 'unavailable', reason: 'invalid' };
     return { kind: 'available', buildId };
   } catch {
-    return { kind: 'unavailable', reason: controller.signal.aborted ? 'timeout' : 'network' };
+    return { kind: 'unavailable', reason: signal.aborted ? 'timeout' : 'network' };
   } finally {
     clearTimeout(timer);
   }
@@ -1499,6 +1501,146 @@ function lowerSegment(seg) {
 //     writes a 200 copy there, so this is what recovers it.
 // The exact prefix wins; an alias is accepted only inside the request's own
 // locale prefix, so neither shape can produce a cross-locale 301.
+function exactJobCanonVacancyTarget(entry, sourcePath, slug, locale) {
+  const scopes = entry.exactVacancyRedirects;
+  if (!isPlainObject(scopes) || !Object.hasOwn(scopes, sourcePath)) return undefined;
+  const claim = scopes[sourcePath];
+  const target = claim?.destination;
+  const sourceRoute = matchSection(sourcePath);
+  const sourceMatch = JOB_DETAIL_RE.exec(sourcePath);
+  const targetMatch = typeof target === 'string' ? JOB_DETAIL_RE.exec(target) : null;
+  const exactLeaf = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const proof = isPlainObject(claim) && Object.hasOwn(claim, 'proof');
+  if (!isPlainObject(claim) || Object.keys(claim).length !== (proof ? 3 : 2)
+    || (proof && claim.proof !== JOB_CANON_VACANCY_SHARD_PROOF)
+    || typeof claim.ownerId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(claim.ownerId)
+    || !sourceRoute || sourceRoute.locale !== locale || sourceRoute.section === 'svizzera'
+    || sourceMatch?.[1] !== slug || sourceMatch[2] || !exactLeaf.test(slug)
+    || sourcePath !== sourceRoute.prefix + '/' + slug + '/'
+    || !targetMatch || targetMatch[2] || !exactLeaf.test(targetMatch[1]) || targetMatch[1] === slug
+    || COMPANY_PREFIX_RE.test(slug) || COMPANY_PREFIX_RE.test(targetMatch[1])
+    || target !== sourceRoute.prefix + '/' + targetMatch[1] + '/') return null;
+  return {...claim, source: sourcePath};
+}
+
+async function exactVacancyDestinationIsCurrent(response, expectedUrl, ownerId, buildId, allowMissingBuildId = false) {
+  const Rewriter = globalThis.HTMLRewriter;
+  if (typeof Rewriter !== 'function' || response.status !== 200 || response.redirected
+    || response.headers.has('Content-Range')
+    || !/^text\/html(?:\s*;|$)/i.test(response.headers.get('Content-Type') ?? '')
+    || !response.body) return false;
+
+  const generations = [];
+  const canonicals = [];
+  const postings = [];
+  let scriptText = '';
+  let invalid = false;
+  let headComplete = false;
+  let bodyComplete = false;
+  let vacancyBodies = 0;
+  const rewriter = new Rewriter()
+    .on('head', { element: (node) => node.onEndTag(() => { headComplete = true; }) })
+    .on('body', { element: (node) => node.onEndTag(() => { bodyComplete = true; }) })
+    .on('body main.static-job-page', { element: () => { vacancyBodies += 1; } })
+    .on('head > meta[name="ft-build-id"]', { element: (node) => generations.push(node.getAttribute('content')) })
+    .on('head > link[rel="canonical"]', { element: (node) => canonicals.push(node.getAttribute('href')) })
+    .on('head > script[type="application/ld+json"]', {
+      element(node) {
+        scriptText = '';
+        node.onEndTag(() => {
+          try {
+            const stack = [JSON.parse(scriptText)];
+            while (stack.length) {
+              const value = stack.pop();
+              if (!value || typeof value !== 'object') continue;
+              if (value['@type'] === 'JobPosting'
+                || (Array.isArray(value['@type']) && value['@type'].includes('JobPosting'))) postings.push(value);
+              for (const child of Object.values(value)) if (child && typeof child === 'object') stack.push(child);
+            }
+          } catch {
+            invalid = true;
+          } finally {
+            scriptText = '';
+          }
+        });
+      },
+      text(chunk) { scriptText += chunk.text; },
+    });
+  // Drain the document to catch truncated origin streams, retaining only
+  // structured head metadata. The origin probe timer also covers this read.
+  await rewriter.transform(response).body.pipeTo(new WritableStream());
+  return headComplete && bodyComplete && vacancyBodies === 1 && !invalid && (generations.length === 1 && generations[0] === buildId
+      || allowMissingBuildId && generations.length === 0)
+    && canonicals.length === 1 && canonicals[0] === expectedUrl
+    && postings.length === 1 && postings[0].identifier?.value === ownerId
+    && postings[0].url === expectedUrl;
+}
+
+async function verifyExactVacancyDestination(claim, search, ctx, buildId, probe) {
+  const route = matchSection(claim.destination);
+  const origin = route && SECTION_ORIGIN[route.section]?.[route.locale];
+  if (!origin) return false;
+  const fannedSections = await sectionTreeLayoutReader.sections({ ctx });
+  const expectedUrl = new URL(claim.destination, SOCIAL_REDIRECT_ORIGIN).href;
+  const physicalPaths = sectionShardPhysicalPaths(claim.destination, route, fannedSections);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
+  const observe = async (fetchOptions, proof) => {
+    for (const physical of physicalPaths) {
+      const upstream = new URL(physical, `https://${origin}`);
+      upstream.search = search;
+      const response = await fetch(upstream.href, {
+        ...fetchOptions, redirect: 'manual', signal: controller.signal,
+      });
+      if (response.status === 404) {
+        response.body?.cancel().catch(() => {});
+        continue;
+      }
+      // The detail route serves the first physical response other than 404.
+      // A valid lower-priority copy cannot vouch for a stale winning body.
+      const owned = (page, allowMissingBuildId = false) =>
+        exactVacancyDestinationIsCurrent(page, expectedUrl, claim.ownerId, buildId, allowMissingBuildId);
+      if (proof) {
+        const expectedSha256 = await proof(physical);
+        if (expectedSha256 && await verifyOriginBodyStream(response, expectedSha256, page => owned(page,true),
+          { signal: controller.signal })) return physical;
+      } else if (await owned(response)) return physical;
+      response.body?.cancel().catch(() => {});
+      break;
+    }
+    return null;
+  };
+  try {
+    // A fresh origin response and the copy served under the normal job
+    // delivery cache policy must prove the same current owner.
+    const useShardProof = claim.proof === JOB_CANON_VACANCY_SHARD_PROOF;
+    const proof = useShardProof ? await readJobCanonVacancyProof({
+      origin: CDN_BASE, generation: buildId, source: claim.source, target: claim.destination, ownerId: claim.ownerId, signal: controller.signal,
+    }) : null;
+    if (useShardProof && !proof) {
+      probe.cause = 'missing-current-vacancy-proof';
+      return false;
+    }
+    const [fresh, delivery] = await Promise.all([
+      observe({ cache: 'no-store' },proof),
+      observe({ cf: SHARD_ORIGIN_FETCH_CF },proof),
+    ]);
+    if (fresh && fresh === delivery) {
+      if (!proof) return true;
+      const live = await fetchJobCanonBuildId(controller.signal);
+      if (!controller.signal.aborted && live.kind === 'available' && live.buildId === buildId) return true;
+    }
+    probe.cause = 'no-current-owned-vacancy';
+    return false;
+  } catch (error) {
+    Object.assign(probe, verificationFailure(error, controller.signal));
+    return false;
+  } finally {
+    controller.abort();
+    clearTimeout(timer);
+  }
+}
+
 export function jobCanonTarget(entry, slug, locale) {
   if (!isPlainObject(entry)) return null;
   const prefix = entry[locale];
@@ -1512,9 +1654,11 @@ export function jobCanonTarget(entry, slug, locale) {
   return `${alias.replace(/\/+$/, '')}/`;
 }
 
-// Cache keys use the normalized source path, request locale, and release id,
-// but not the caller's query string: a cached target can preserve each
-// request's own query on the 301 Location. The synthetic path is never served.
+// Cache keys use the normalized source pathname, request locale, and release
+// id. Exact vacancy recovery uses the same trailing-slash equivalence, but
+// never writes a redirect or negative entry to this legacy alias cache.
+// Caller query strings are preserved on the 301 Location.
+// The synthetic path is never served.
 // buildId namespaces the cache so a rollback cannot reuse a prior map result.
 function jobAliasCacheKeyForUrl(url, locale, buildId) {
   if (!['it', 'en', 'de', 'fr'].includes(locale) || !JOB_DETAIL_RE.test(url.pathname)
@@ -1601,6 +1745,17 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
   // Per-locale object only: a legacy string value (IT-only map from a stale
   // deploy) or a missing per-locale prefix → null, so we never 301 cross-locale.
   if (!entry || typeof entry !== 'object') return CANTON_DRIFT_CANONICAL_NULL;
+  const exactPath = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+  const exactTarget = exactJobCanonVacancyTarget(entry, exactPath, slug, locale);
+  if (exactTarget !== undefined) {
+    const probe = {};
+    if (!exactTarget || !(await verifyExactVacancyDestination(exactTarget, url.search, ctx, buildId, probe))) {
+      return aliasVerificationUnavailable(url, 'job-canon-exact-vacancy', probe);
+    }
+    return new Response(null, { status: 301, headers: {
+      Location: exactTarget.destination + url.search + url.hash, 'Cache-Control': 'no-store',
+    } });
+  }
   const canonical = jobCanonTarget(entry, slug, locale);
   if (!canonical) return CANTON_DRIFT_CANONICAL_NULL; // unknown/expired slug for this locale → soft 404 fallback
   // Never 301 to the path we are already on (avoids a redirect loop).
@@ -3549,7 +3704,7 @@ async function recoverFuelStationAlias(url, origin) {
 // recoverCantonDriftOrphan, so on the 404 chain this is an edge-cache hit.
 // 'unknown' = the shard is absent or has no row for the slug; 'unavailable' =
 // the registry could not be read, which must not be mistaken for absence.
-async function jobCanonSlugState(slug, buildId, probe = null, requestMap = null) {
+async function jobCanonSlugState(slug, buildId, probe, requestMap, locale, sectionRoot) {
   if (!isValidJobCanonBuildId(buildId)) return 'unknown';
   const mapResult = await fetchJobCanonMapForRequest(slug, buildId, requestMap);
   if (mapResult.kind === 'missing') return 'unknown';
@@ -3557,9 +3712,22 @@ async function jobCanonSlugState(slug, buildId, probe = null, requestMap = null)
     if (probe) Object.assign(probe, mapResult.failure ?? { cause: 'invalid-shape' });
     return 'unavailable';
   }
-  return Object.prototype.hasOwnProperty.call(mapResult.map, slug) && isPlainObject(mapResult.map[slug])
-    ? 'known'
-    : 'unknown';
+  const entry = Object.hasOwn(mapResult.map, slug) ? mapResult.map[slug] : null;
+  if (!isPlainObject(entry)) return 'unknown';
+  // Scoped entries authorize only their exact canton roots. Other entries
+  // retain the historical registry-wide fallback.
+  if (Object.hasOwn(entry, 'cantonRootRedirects')) {
+    const roots = entry.cantonRootRedirects;
+    if (!isPlainObject(roots) || !Object.hasOwn(roots, locale) || roots[locale] !== sectionRoot
+      || Object.entries(roots).some(([key, root]) => {
+        const route = typeof root === 'string' && matchSection(root);
+        return !route || route.locale !== key || route.section === 'svizzera' || route.prefix + '/' !== root
+          || !JOB_DETAIL_RE.test(root + slug);
+      })) return 'unknown';
+  }
+  if (Object.hasOwn(entry, 'exactVacancyRedirects')
+    && !['it', 'en', 'de', 'fr', 'alias'].some((key) => Object.hasOwn(entry, key))) return 'unknown';
+  return 'known';
 }
 
 // Returns a 301 Response to the canton section root when the requested path is a
@@ -3585,7 +3753,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = 
   // beyond the section root), kept for parity with the sibling recoveries.
   if (url.pathname.replace(/\/+$/, '') + '/' === sectionRoot) return null;
   const probe = {};
-  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap);
+  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap, matchSection(url.pathname)?.locale, sectionRoot);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
   if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
@@ -5194,10 +5362,10 @@ export function stripStaleAssetIntegrity(request, response) {
 // apex HTML it already rewrites; the script only sets the global when nothing
 // defined it before, so a second injection is harmless. With
 // the switch off (setArticlesApiBaseInjectionForTests(false)) nothing here
-// runs and the pipeline is byte-identical to the one above. The configured
-// origin is deployed by the corpus publish-api workflow.
+// runs and the pipeline is byte-identical to the one above. The published
+// JSON read endpoint is on the CDN, separate from the corpus Pages host.
 export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
-export const ARTICLES_API_BASE_INJECTED_URL = `https://${EDITORIAL_PROJECT_PAGES_HOST}/frontaliere-articles`;
+export const ARTICLES_API_BASE_INJECTED_URL = `${CDN_BASE}/edge/articles-api`;
 const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
 
 let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;

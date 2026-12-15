@@ -1,6 +1,6 @@
 {
   "crawlerKey": "uzh",
-  "assembledAt": "2026-12-08T21:21:53.626Z",
+  "assembledAt": "2026-12-13T20:35:26.401Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -4524,7 +4524,7 @@
       "title": "Identity & Access Management Engineer (IAM)",
       "titleByLocale": {
         "it": "Identity & Access Management Ingegnere (IAM)",
-        "en": "Identity & Access Management Engineer (IAM)",
+        "en": "Identity and Access Management Engineer (IAM)",
         "de": "Identity & Access Management Engineer (IAM)",
         "fr": "Identity & Access Management Ingénieur (IAM)"
       },
@@ -8002,12 +8002,12 @@
     },
     {
       "id": "uzh-7ca728465561",
-      "slug": "it-praktikum-in-angewandter-ki-uzh-zurich",
+      "slug": "stage-it-in-ai-applicata-universitat-zurich-zurich",
       "slugByLocale": {
         "de": "it-praktikum-in-angewandter-ki-uzh-zurich",
-        "it": "it-praktikum-in-angewandter-ki-uzh-zurich",
-        "en": "it-praktikum-in-angewandter-ki-uzh-zurich",
-        "fr": "it-praktikum-in-angewandter-ki-uzh-zurich"
+        "it": "stage-it-in-ai-applicata-universitat-zurich-zurich",
+        "en": "it-internship-in-applied-ai-universitat-zurich-zurich",
+        "fr": "stage-informatique-en-ai-appliquee-universitat-zurich-zurich"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8069,7 +8069,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:18:46.597Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:46.597Z"
+      "firstSeenAt": "2026-12-08T21:18:46.597Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-praktikum-in-angewandter-ki-uzh-zurich"
+        ],
+        "en": [
+          "it-praktikum-in-angewandter-ki-uzh-zurich"
+        ],
+        "fr": [
+          "it-praktikum-in-angewandter-ki-uzh-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "it-praktikum-in-angewandter-ki-uzh-zurich"
+      ]
     },
     {
       "id": "uzh-f8805995f081",

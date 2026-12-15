@@ -29,8 +29,10 @@
  * Questi valori arrivano davvero a Vitest solo attraverso vitestChildEnv (sotto):
  * prima del 2026-09-30 la variabile ereditata li annullava tutti a 1.
  */
-const LARGE_RELATED_TEST_COUNT = 100;
-const LARGE_RELATED_WORKERS = '2';
+const MEDIUM_RELATED_TEST_COUNT = 4;
+const MEDIUM_RELATED_WORKERS = '2';
+const LARGE_RELATED_TEST_COUNT = 16;
+const LARGE_RELATED_WORKERS = '3';
 
 export function selectMaxWorkers({
   usedFullFallback,
@@ -41,9 +43,9 @@ export function selectMaxWorkers({
   if (usedFullFallback && maxWorkersFallback) return maxWorkersFallback;
   if (!usedFullFallback
     && maxWorkers === '1'
-    && Number.isInteger(relatedTestCount)
-    && relatedTestCount >= LARGE_RELATED_TEST_COUNT) {
-    return LARGE_RELATED_WORKERS;
+    && Number.isInteger(relatedTestCount)) {
+    if (relatedTestCount >= LARGE_RELATED_TEST_COUNT) return LARGE_RELATED_WORKERS;
+    if (relatedTestCount >= MEDIUM_RELATED_TEST_COUNT) return MEDIUM_RELATED_WORKERS;
   }
   return maxWorkers;
 }

@@ -4544,12 +4544,22 @@
       },
       "queries": [
         {
+          "query": "apprendistato ticino posti liberi",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
           "query": "posti apprendistato ticino",
           "clicks": 0,
           "impressions": 2
         },
         {
           "query": "tirocinio ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "commercial apprenticeship positions",
           "clicks": 0,
           "impressions": 2
         },
@@ -4570,11 +4580,6 @@
         },
         {
           "query": "apprendistato",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "apprendistato ticino posti liberi",
           "clicks": 0,
           "impressions": 1
         },
@@ -4624,9 +4629,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 18,
+      "totalImpressions": 22,
       "totalClicks": 1,
-      "topQuery": "posti apprendistato ticino",
+      "topQuery": "apprendistato ticino posti liberi",
       "title": "Apprenticeships",
       "titleByLocale": {
         "it": "",
@@ -6270,10 +6275,10 @@
         "fr": "assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
-        "en": "/en/find-jobs-ticino/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
-        "de": "/de/jobs-im-tessin/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
-        "fr": "/fr/trouver-emploi-tessin/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2"
+        "it": "/cerca-lavoro-zurigo/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
+        "en": "/en/find-jobs-zurich/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
+        "de": "/de/jobs-in-zurich/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2",
+        "fr": "/fr/trouver-emploi-zurich/assistant-commercial-alimentaire-coop-genossenschaft-mannedorf-pb43v2"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -10228,6 +10233,68 @@
       ]
     },
     {
+      "slug": "augenoptiker-w-m-d-fielmann-ch-y6rh91",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/augenoptiker-w-m-d-fielmann-ch-y6rh91/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/augenoptiker-w-m-d-fielmann-ch-y6rh91/"
+      },
+      "queries": [
+        {
+          "query": "fielmann bülach",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "fielman bülach",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 6,
+      "totalClicks": 0,
+      "topQuery": "fielmann bülach",
+      "title": "Augenoptiker fielmann ch y6rh91",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "en": "augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "de": "augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "fr": "augenoptiker-w-m-d-fielmann-ch-y6rh91"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "en": "/en/find-jobs-zurich/augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "de": "/de/jobs-im-zurich/augenoptiker-w-m-d-fielmann-ch-y6rh91",
+        "fr": "/fr/trouver-emploi-zurich/augenoptiker-w-m-d-fielmann-ch-y6rh91"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
       "slug": "ausbildung-zum-einzelhandelskaufmann-oder-assistenten-volg-orsieres",
       "locale": "de",
       "path": "/de/jobs-im-tessin/ausbildung-zum-einzelhandelskaufmann-oder-assistenten-volg-orsieres/",
@@ -11382,6 +11449,16 @@
           "impressions": 3
         },
         {
+          "query": "homeoffice jobs bellinzona",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "bellinzona concorsi",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "bitte links dazu",
           "clicks": 0,
           "impressions": 1
@@ -11392,17 +11469,12 @@
           "impressions": 1
         },
         {
-          "query": "homeoffice jobs bellinzona",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
           "query": "jobs im tessin",
           "clicks": 0,
           "impressions": 1
         }
       ],
-      "totalImpressions": 139,
+      "totalImpressions": 141,
       "totalClicks": 0,
       "topQuery": "jobs bellinzona",
       "title": "bellinzona",
@@ -11440,10 +11512,7 @@
       "locale": "en",
       "path": "/en/find-jobs-ticino/bellinzona/",
       "observedPaths": {
-        "de": "/de/jobs-im-tessin/bellinzona",
-        "fr": "/fr/trouver-emploi-tessin/bellinzona",
-        "it": "/cerca-lavoro-ticino/bellinzona",
-        "en": "/en/find-jobs-ticino/bellinzona"
+        "en": "/en/find-jobs-ticino/bellinzona/"
       },
       "queries": [
         {
@@ -11652,43 +11721,46 @@
       "locale": "it",
       "path": "/cerca-lavoro-ticino/bellinzona/",
       "observedPaths": {
-        "it": "/cerca-lavoro-ticino/bellinzona/"
+        "de": "/de/jobs-im-tessin/bellinzona",
+        "fr": "/fr/trouver-emploi-tessin/bellinzona",
+        "it": "/cerca-lavoro-ticino/bellinzona",
+        "en": "/en/find-jobs-ticino/bellinzona"
       },
       "queries": [
         {
           "query": "offerte di lavoro bellinzona",
           "clicks": 2,
-          "impressions": 37
+          "impressions": 40
         },
         {
           "query": "offerte lavoro bellinzona",
           "clicks": 1,
-          "impressions": 30
+          "impressions": 32
         },
         {
           "query": "lavoro bellinzona",
           "clicks": 0,
-          "impressions": 30
+          "impressions": 31
         },
         {
           "query": "bellinzona lavoro",
           "clicks": 0,
-          "impressions": 20
+          "impressions": 21
         },
         {
           "query": "bellinzona offerte di lavoro",
           "clicks": 0,
-          "impressions": 17
+          "impressions": 19
         },
         {
           "query": "agenzie lavoro bellinzona",
           "clicks": 0,
-          "impressions": 12
+          "impressions": 15
         },
         {
           "query": "offerte di lavoro a bellinzona",
           "clicks": 0,
-          "impressions": 12
+          "impressions": 13
         },
         {
           "query": "cerco lavoro a bellinzona",
@@ -11701,12 +11773,12 @@
           "impressions": 8
         },
         {
-          "query": "bellinzona lavora con noi",
+          "query": "lavori bellinzona",
           "clicks": 0,
-          "impressions": 7
+          "impressions": 8
         },
         {
-          "query": "lavori bellinzona",
+          "query": "bellinzona lavora con noi",
           "clicks": 0,
           "impressions": 7
         },
@@ -11731,32 +11803,32 @@
           "impressions": 5
         },
         {
+          "query": "posti di lavoro bellinzona",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
           "query": "bellinzona svizzera lavoro",
           "clicks": 0,
           "impressions": 4
         },
         {
-          "query": "posti di lavoro bellinzona",
-          "clicks": 0,
-          "impressions": 4
-        },
-        {
-          "query": "citta di bellinzona lavoro",
-          "clicks": 0,
-          "impressions": 3
-        },
-        {
-          "query": "il team bellinzona",
+          "query": "agenzia lavoro bellinzona",
           "clicks": 0,
           "impressions": 3
         },
         {
           "query": "agenzie di lavoro bellinzona",
           "clicks": 0,
-          "impressions": 2
+          "impressions": 3
+        },
+        {
+          "query": "citta di bellinzona lavoro",
+          "clicks": 0,
+          "impressions": 3
         }
       ],
-      "totalImpressions": 251,
+      "totalImpressions": 273,
       "totalClicks": 3,
       "topQuery": "offerte di lavoro bellinzona",
       "title": "bellinzona",
@@ -26662,6 +26734,73 @@
         "en": "/en/find-jobs-zurich/dipl-pflegefachperson-hf-fh-f-u00fcr-das-2-j-u00e4hrige-nds-zur-dipl-expertin-experte-2",
         "de": "/de/jobs-im-zurich/dipl-pflegefachperson-hf-fh-f-u00fcr-das-2-j-u00e4hrige-nds-zur-dipl-expertin-experte-2",
         "fr": "/fr/trouver-emploi-zurich/dipl-pflegefachperson-hf-fh-f-u00fcr-das-2-j-u00e4hrige-nds-zur-dipl-expertin-experte-2"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+      "locale": "fr",
+      "path": "/fr/trouver-emploi-lucerne/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch/",
+      "observedPaths": {
+        "fr": "/fr/trouver-emploi-lucerne/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch/"
+      },
+      "queries": [
+        {
+          "query": "emploi physio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offre d'emploi physiothérapeute",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "poste physiothérapeute",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 4,
+      "totalClicks": 0,
+      "topQuery": "emploi physio",
+      "title": "Dipl physiotherapeute dans physio swiss oberkirch",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "en": "dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "de": "dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "fr": "dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-lucerna/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "en": "/en/find-jobs-lucerne/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "de": "/de/jobs-im-luzern/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch",
+        "fr": "/fr/trouver-emploi-lucerne/dipl-physiotherapeute-dans-80-100-physio-swiss-oberkirch"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -52803,7 +52942,27 @@
           "impressions": 4
         },
         {
+          "query": "lavorare a mendrisio svizzera",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "jobs near me",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavoro in svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "lavoro svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte lavoro mendrisio svizzera",
           "clicks": 0,
           "impressions": 1
         },
@@ -52813,7 +52972,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 29,
+      "totalImpressions": 34,
       "totalClicks": 0,
       "topQuery": "lehrstellen mendrisio",
       "title": "mendrisio",
@@ -52885,6 +53044,11 @@
           "impressions": 3
         },
         {
+          "query": "lavoro svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
           "query": "part time jobs near me",
           "clicks": 0,
           "impressions": 3
@@ -52901,11 +53065,6 @@
         },
         {
           "query": "lavoro mendrisio",
-          "clicks": 0,
-          "impressions": 2
-        },
-        {
-          "query": "lavoro svizzera mendrisio",
           "clicks": 0,
           "impressions": 2
         },
@@ -52955,7 +53114,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 122,
+      "totalImpressions": 126,
       "totalClicks": 0,
       "topQuery": "full time jobs near me",
       "title": "mendrisio",
@@ -52997,6 +53156,26 @@
       },
       "queries": [
         {
+          "query": "agenzie lavoro mendrisio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "lavorare a mendrisio svizzera",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "lavoro in svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "agenzia lavoro svizzera mendrisio",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "indeed ch mendrisio",
           "clicks": 0,
           "impressions": 1
@@ -53007,12 +53186,17 @@
           "impressions": 1
         },
         {
-          "query": "lavoro in svizzera mendrisio",
+          "query": "lavoro svizzera mendrisio",
           "clicks": 0,
           "impressions": 1
         },
         {
           "query": "mendrisio lavoro",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte lavoro mendrisio svizzera",
           "clicks": 0,
           "impressions": 1
         },
@@ -53032,9 +53216,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 7,
+      "totalImpressions": 15,
       "totalClicks": 0,
-      "topQuery": "indeed ch mendrisio",
+      "topQuery": "agenzie lavoro mendrisio",
       "title": "mendrisio",
       "titleByLocale": {
         "it": "",
@@ -53079,27 +53263,27 @@
         {
           "query": "offerte di lavoro mendrisio negli ultimi 3 giorni",
           "clicks": 1,
-          "impressions": 77
+          "impressions": 82
         },
         {
           "query": "lavoro mendrisio",
           "clicks": 0,
-          "impressions": 65
+          "impressions": 67
         },
         {
           "query": "offerte di lavoro mendrisio",
           "clicks": 0,
-          "impressions": 25
+          "impressions": 27
         },
         {
           "query": "aziende mendrisio che assumono",
           "clicks": 1,
-          "impressions": 20
+          "impressions": 21
         },
         {
           "query": "offerte lavoro mendrisio",
           "clicks": 1,
-          "impressions": 19
+          "impressions": 21
         },
         {
           "query": "\"das\" \"assicurazioni\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
@@ -53109,7 +53293,12 @@
         {
           "query": "cerco lavoro mendrisio",
           "clicks": 0,
-          "impressions": 12
+          "impressions": 15
+        },
+        {
+          "query": "mendrisio lavoro",
+          "clicks": 0,
+          "impressions": 13
         },
         {
           "query": "lavoro mendrisio chiasso",
@@ -53117,17 +53306,22 @@
           "impressions": 12
         },
         {
-          "query": "mendrisio lavoro",
+          "query": "offerte di lavoro mendrisio svizzera",
           "clicks": 0,
           "impressions": 12
         },
         {
-          "query": "offerte di lavoro mendrisio svizzera",
+          "query": "lavoro in svizzera mendrisio",
           "clicks": 0,
-          "impressions": 11
+          "impressions": 8
         },
         {
-          "query": "lavoro in svizzera mendrisio",
+          "query": "cerco lavoro a mendrisio",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
+          "query": "job mendrisio",
           "clicks": 0,
           "impressions": 7
         },
@@ -53142,13 +53336,13 @@
           "impressions": 7
         },
         {
-          "query": "ti offro lavoro mendrisio",
-          "clicks": 1,
-          "impressions": 6
+          "query": "offerte lavoro mendrisio svizzera",
+          "clicks": 0,
+          "impressions": 7
         },
         {
-          "query": "cerco lavoro a mendrisio",
-          "clicks": 0,
+          "query": "ti offro lavoro mendrisio",
+          "clicks": 1,
           "impressions": 6
         },
         {
@@ -53157,7 +53351,7 @@
           "impressions": 6
         },
         {
-          "query": "offerte lavoro mendrisio svizzera",
+          "query": "lavoro mendrisio senza esperienza",
           "clicks": 0,
           "impressions": 6
         },
@@ -53165,19 +53359,9 @@
           "query": "offerte lavoro svizzera mendrisio",
           "clicks": 0,
           "impressions": 6
-        },
-        {
-          "query": "\"das\" \"assicurazioni\"",
-          "clicks": 0,
-          "impressions": 5
-        },
-        {
-          "query": "job mendrisio",
-          "clicks": 0,
-          "impressions": 5
         }
       ],
-      "totalImpressions": 466,
+      "totalImpressions": 503,
       "totalClicks": 7,
       "topQuery": "offerte di lavoro mendrisio negli ultimi 3 giorni",
       "title": "mendrisio",

@@ -1,0 +1,27 @@
+{
+  "companyKey": "safeguard-global-ag-safeguardglobal-com",
+  "companyName": "Safeguard Global AG",
+  "companyHost": "app.loxo.co",
+  "verifiedEmployerDomain": "safeguardglobal.com",
+  "platform": "loxo.co",
+  "mode": "template",
+  "seedUrls": [
+    "https://app.loxo.co/safeguard-global-recruiting"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "International Market Manager",
+    "Parkingeye - Senior QA Test Engineer",
+    "Field Project Manager",
+    "Inspection Technician",
+    "Global Student Recruitment Officer"
+  ],
+  "canton": "NE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-12T21:17:09.410Z",
+  "candidateKey": "safeguard-global@la-chaux-de-fonds"
+}

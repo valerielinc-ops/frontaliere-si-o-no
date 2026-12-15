@@ -16,6 +16,7 @@ const find = (steps: any[], name: string) => steps.find((s) => s.name === name);
 describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every PR', () => {
   const vitestJob = tests.jobs.vitest;
   const prStep = find(stepsOf(vitestJob), 'SEO source tests (same gate as deploy prep)');
+  const detachedStep = find(stepsOf(vitestJob), 'Start detached test & typecheck pipeline');
   const deployStep = find(stepsOf(deploy.jobs.prep), 'Run SEO source tests once per build');
 
   it('keeps the required check name', () => {
@@ -24,11 +25,16 @@ describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every 
 
   it('runs the same command with the same environment as the deploy prep step', () => {
     expect(prStep).toBeTruthy();
+    expect(detachedStep).toBeTruthy();
     expect(deployStep).toBeTruthy();
-    expect(prStep.run).toBe('npm run gate:seo-source');
+    expect(prStep.run).toContain('npm run gate:seo-source');
+    expect(prStep.run).toContain('wait-pipeline-phase.sh seo_source');
+    expect(detachedStep.run).toContain('npm run gate:seo-source');
     expect(deployStep.run).toBe('npm run gate:seo-source');
     expect(prStep.env.VITEST_SKIP_LIVE_DATA).toBe('true');
     expect(prStep.env.BUILD_LOCALE).toBe('');
+    expect(detachedStep.env.VITEST_SKIP_LIVE_DATA).toBe('true');
+    expect(detachedStep.env.BUILD_LOCALE).toBe('');
     expect(prStep.env.VITEST_SKIP_LIVE_DATA).toBe(deployStep.env.VITEST_SKIP_LIVE_DATA);
     expect(prStep.env.BUILD_LOCALE).toBe(deployStep.env.BUILD_LOCALE);
   });

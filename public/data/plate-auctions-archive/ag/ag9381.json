@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ag-58848",
+      "sourceKey": "AG",
+      "sourceRecordId": "58848",
+      "canton": "Argovia",
+      "platePrefix": "AG",
+      "plateNumber": "9381",
+      "normalizedPlate": "AG9381",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 5000,
+      "bidCount": 16,
+      "endsAt": "2026-12-09T20:00:00.000Z",
+      "closedAt": "2026-12-09T20:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-ag.ch/de/",
+      "officialDetailUrl": "https://www.auktion-ag.ch/de/auction/58848",
+      "sourceFetchedAt": "2026-12-09T03:49:19.239Z",
+      "lastVerifiedAt": "2026-12-09T03:49:19.239Z",
+      "firstSeenAt": "2026-11-26T08:20:20.394Z",
+      "lastSeenAt": "2026-12-09T03:49:19.239Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "15b6706f3f88"
+    }
+  ]
+}

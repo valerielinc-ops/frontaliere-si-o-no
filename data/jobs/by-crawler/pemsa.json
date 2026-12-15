@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pemsa",
-  "assembledAt": "2026-12-08T21:31:26.751Z",
+  "assembledAt": "2026-12-13T20:19:54.094Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "en": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "de": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne",
-        "fr": "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        "en": "tubing-installer-welder-in-the-vd-heating-industry-pemsa-lausanne",
+        "de": "rohrinstallateur-schwei-er-in-der-vd-heizungsindustrie-pemsa-lausanne",
+        "fr": "installateur-tubing-soudeur-dans-l-industrie-du-chauffage-vd-pemsa-lausanne"
       },
       "id": "pemsa-80e213ba22d0",
       "salaryMin": 71000,
@@ -67,7 +67,21 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-08T21:31:22.771Z"
+      "firstSeenAt": "2026-12-08T21:31:22.771Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ],
+        "de": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ],
+        "fr": [
+          "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "installatore-di-tubazioni-saldatore-nel-settore-del-riscaldamento-vd-pemsa-lausanne"
+      ]
     },
     {
       "title": "Disegnatore edile – Specializzazione in costruzioni metalliche (M/F/D)",
@@ -1765,10 +1779,22 @@
       "previousSlugsByLocale": {
         "it": [
           "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano"
+        ],
+        "en": [
+          "crane-operator-suva-b-driver-s-license-pemsa-lugano"
+        ],
+        "de": [
+          "kranfuhrer-suva-b-fuhrerschein-pemsa-lugano"
+        ],
+        "fr": [
+          "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano"
+        "operatore-di-gru-amp-8211-patente-suva-b-pemsa-lugano",
+        "crane-operator-suva-b-driver-s-license-pemsa-lugano",
+        "kranfuhrer-suva-b-fuhrerschein-pemsa-lugano",
+        "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-lugano"
       ]
     },
     {
@@ -1839,10 +1865,22 @@
       "previousSlugsByLocale": {
         "it": [
           "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona"
+        ],
+        "en": [
+          "crane-operator-suva-b-driver-s-license-pemsa-bellinzona"
+        ],
+        "de": [
+          "kranfuhrer-suva-b-fuhrerschein-pemsa-bellinzona"
+        ],
+        "fr": [
+          "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-bellinzona"
         ]
       },
       "previousSlugs": [
-        "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona"
+        "operatore-di-gru-amp-8211-patente-suva-b-pemsa-bellinzona",
+        "crane-operator-suva-b-driver-s-license-pemsa-bellinzona",
+        "kranfuhrer-suva-b-fuhrerschein-pemsa-bellinzona",
+        "operateur-de-grue-permis-de-conduire-vusa-b-pemsa-bellinzona"
       ]
     },
     {
@@ -1995,10 +2033,22 @@
       "previousSlugsByLocale": {
         "it": [
           "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
+        ],
+        "en": [
+          "compactor-roller-driver-m6-pemsa-lugano"
+        ],
+        "de": [
+          "verdichterrollentreiber-m6-pemsa-lugano"
+        ],
+        "fr": [
+          "pilote-a-rouleaux-compacteur-m6-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
+        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano",
+        "compactor-roller-driver-m6-pemsa-lugano",
+        "verdichterrollentreiber-m6-pemsa-lugano",
+        "pilote-a-rouleaux-compacteur-m6-pemsa-lugano"
       ]
     },
     {
@@ -2069,10 +2119,22 @@
       "previousSlugsByLocale": {
         "it": [
           "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-bellinzona"
+        ],
+        "en": [
+          "compactor-roller-driver-m6-pemsa-bellinzona"
+        ],
+        "de": [
+          "verdichterrollentreiber-m6-pemsa-bellinzona"
+        ],
+        "fr": [
+          "pilote-a-rouleaux-compacteur-m6-pemsa-bellinzona"
         ]
       },
       "previousSlugs": [
-        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-bellinzona"
+        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-bellinzona",
+        "compactor-roller-driver-m6-pemsa-bellinzona",
+        "verdichterrollentreiber-m6-pemsa-bellinzona",
+        "pilote-a-rouleaux-compacteur-m6-pemsa-bellinzona"
       ]
     },
     {
@@ -2634,10 +2696,21 @@
       "previousSlugsByLocale": {
         "it": [
           "lattoniere-amp-8211-copritetto-pemsa-lugano"
+        ],
+        "en": [
+          "lattoniere-cover-pemsa-lugano"
+        ],
+        "de": [
+          "lattoniere-cover-pemsa-lugano"
+        ],
+        "fr": [
+          "latteniere-couverture-pemsa-lugano"
         ]
       },
       "previousSlugs": [
-        "lattoniere-amp-8211-copritetto-pemsa-lugano"
+        "lattoniere-amp-8211-copritetto-pemsa-lugano",
+        "lattoniere-cover-pemsa-lugano",
+        "latteniere-couverture-pemsa-lugano"
       ]
     },
     {
@@ -2708,10 +2781,21 @@
       "previousSlugsByLocale": {
         "it": [
           "lattoniere-amp-8211-copritetto-pemsa-bellinzona"
+        ],
+        "en": [
+          "lattoniere-cover-pemsa-bellinzona"
+        ],
+        "de": [
+          "lattoniere-cover-pemsa-bellinzona"
+        ],
+        "fr": [
+          "latteniere-couverture-pemsa-bellinzona"
         ]
       },
       "previousSlugs": [
-        "lattoniere-amp-8211-copritetto-pemsa-bellinzona"
+        "lattoniere-amp-8211-copritetto-pemsa-bellinzona",
+        "lattoniere-cover-pemsa-bellinzona",
+        "latteniere-couverture-pemsa-bellinzona"
       ]
     },
     {
@@ -2871,7 +2955,23 @@
       "streetAddress": "Via al Mulino 22",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T23:48:15.835Z"
+      "firstSeenAt": "2026-09-23T23:48:15.835Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulation-pemsa-cadempino"
+        ],
+        "de": [
+          "idraulierung-pemsa-cadempino"
+        ],
+        "fr": [
+          "l-idraulation-pemsa-cadempino"
+        ]
+      },
+      "previousSlugs": [
+        "idraulation-pemsa-cadempino",
+        "idraulierung-pemsa-cadempino",
+        "l-idraulation-pemsa-cadempino"
+      ]
     },
     {
       "title": "Idraulico/a",

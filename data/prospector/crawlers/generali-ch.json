@@ -1,0 +1,25 @@
+{
+  "companyKey": "generali-ch",
+  "companyName": "Generali",
+  "companyHost": "recruitingapp-2717.umantis.com",
+  "verifiedEmployerDomain": "generali.ch",
+  "platform": "umantis.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://recruitingapp-2717.umantis.com/Jobs/1?lang=ger&CompanyID=17"
+  ],
+  "detailTemplate": "/Vacancies/*/Description/1",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Quereinsteiger Versicherungs- und Vorsorgeberater (m/w/d), Agentur Rapperswil",
+    "Versicherungs- und Vorsorgeberater (m/w/d), Agentur Rapperswil",
+    "Agenturleiter (m/w/d), Generali Zürich Oerlikon"
+  ],
+  "canton": "GR",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-14T22:03:50.118Z",
+  "candidateKey": "generali"
+}
