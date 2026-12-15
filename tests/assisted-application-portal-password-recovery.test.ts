@@ -698,4 +698,142 @@ describe('bounded Workday password-reset request surface', () => {
     expect(accounts.completeRecovery).toHaveBeenCalledWith(umantisHost);
     expect(accounts.abortRecovery).not.toHaveBeenCalled();
   }, 20_000);
+
+  it('recovers a Workday Italian account across scoped forgot-password and Verifica nuova password reset fields', async () => {
+    const itHost = 'acme.wd3.myworkdayjobs.com';
+    const loginUrl = `https://${itHost}/it-IT/acme/login`;
+    const resetLinkUrl = `https://${itHost}/it-IT/acme/password-reset?token=reset-tok-it-1`;
+    const appUrl = `https://${itHost}/it-IT/acme/job/Lugano/Role_JR1/apply/applyManually`;
+    let currentUrl = loginUrl;
+    let stagedPassword = '';
+    let status = 'exists_unknown_password';
+    const loginSnap = (error?: string) => ({
+      url: loginUrl,
+      title: 'Accedi',
+      heading: 'Accedi',
+      text: `Accedi Indirizzo e-mail* Password* ${error || ''}`,
+      fields: [
+        { id: 'email', kind: 'text', inputType: 'text', label: 'Indirizzo e-mail*', required: true, frame: 0, formId: 'f2', applicationScopeId: 'scope-1' },
+        { id: 'password', kind: 'text', inputType: 'password', label: 'Password*', required: true, frame: 0, formId: 'f2', applicationScopeId: 'scope-1' },
+      ],
+      buttons: [
+        { id: 'sign-in-submit', frame: 0, formId: 'f2', text: 'Accedi', disabled: false },
+        { id: 'create', frame: 0, formId: '', text: 'Crea account', dataAutomationId: 'createAccountLink', applicationScopeId: 'scope-1' },
+        { id: 'forgot', frame: 0, formId: '', text: 'Password dimenticata', dataAutomationId: 'forgotPasswordLink', applicationScopeId: 'scope-1' },
+      ],
+      links: [], dialogs: [], errors: error ? [error] : [], captcha: false, passwordVisible: true,
+    });
+    const resetRequestSnap = () => ({
+      url: loginUrl,
+      title: 'Password dimenticata',
+      heading: 'Reimposta password',
+      text: 'Inserisci il tuo indirizzo e-mail per reimpostare la password.',
+      fields: [
+        { id: 'reset-email', kind: 'text', inputType: 'text', label: 'Indirizzo e-mail*', required: true, frame: 0, formId: 'f2', autocomplete: 'email', value: '' },
+      ],
+      buttons: [
+        { id: 'reset-send', frame: 0, formId: 'f2', text: 'Reimposta password', disabled: false },
+      ],
+      links: [], dialogs: [], errors: [], captcha: false, passwordVisible: false,
+    });
+    const resetSetSnap = () => ({
+      url: resetLinkUrl,
+      title: 'Reimposta password',
+      heading: 'Reimposta password',
+      text: 'Nuova password Verifica nuova password Reimposta password',
+      fields: [
+        { id: 'new-pw', kind: 'text', inputType: 'password', label: 'Nuova password*', formId: 'set-form', required: true, frame: 0, value: '' },
+        { id: 'verify-pw', kind: 'text', inputType: 'password', label: 'Verifica nuova password*', formId: 'set-form', required: true, frame: 0, value: '' },
+      ],
+      buttons: [
+        { id: 'set-submit', frame: 0, formId: 'set-form', text: 'Reimposta password', disabled: false },
+      ],
+      links: [], dialogs: [], errors: [], captcha: false, passwordVisible: true,
+    });
+    const signedInSnap = () => ({
+      url: appUrl,
+      title: 'La mia candidatura',
+      heading: 'Informazioni personali',
+      text: 'Nome Cognome',
+      fields: [{ id: 'first-name', kind: 'text', label: 'Nome*', required: true, frame: 0 }],
+      buttons: [{ id: 'next', frame: 0, text: 'Salva e continua', disabled: false }],
+      links: [], dialogs: [], errors: [], captcha: false, passwordVisible: false,
+    });
+
+    recoveryState.snapshot = loginSnap('Sono stati immessi un indirizzo e-mail o una password errati.');
+    const frame: any = {
+      url: () => currentUrl,
+      goto: vi.fn(async (target: string) => {
+        currentUrl = target;
+        if (target === resetLinkUrl) recoveryState.snapshot = resetSetSnap();
+        else if (target === loginUrl) recoveryState.snapshot = loginSnap();
+      }),
+      evaluate: vi.fn(async () => recoveryState.snapshot),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        return {
+          first() { return this; },
+          isVisible: vi.fn(async () => true),
+          evaluate: vi.fn(async (fn: Function, arg: unknown) => {
+            const src = String(fn);
+            if (src.includes('element.value === value')) {
+              const typed = recoveryState.snapshot.fields.find((f: any) => f.id === id)?.value;
+              return typed === arg;
+            }
+            const btn = recoveryState.snapshot.buttons.find((b: any) => b.id === id);
+            return {
+              tagName: 'BUTTON', role: 'button', text: btn?.text || '', ariaLabel: '', title: '', labelledBy: '',
+              dataAutomationId: btn?.dataAutomationId || '', disabled: false, formId: btn?.formId || '',
+              formIdentityFields: [], formHasPassword: Boolean(btn?.formId), inChrome: false,
+            };
+          }),
+          click: vi.fn(async () => {
+            if (id === 'forgot') recoveryState.snapshot = resetRequestSnap();
+            else if (id === 'set-submit') {
+              currentUrl = appUrl;
+              recoveryState.snapshot = signedInSnap();
+            } else if (id === 'sign-in-submit') {
+              const typedPass = recoveryState.snapshot.fields.find((f: any) => f.id === 'password')?.value;
+              if (stagedPassword && typedPass === stagedPassword) {
+                currentUrl = appUrl;
+                recoveryState.snapshot = signedInSnap();
+              }
+            }
+          }),
+        };
+      }),
+    };
+    const page: any = {
+      url: () => currentUrl,
+      goto: frame.goto,
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+    };
+    const accounts: any = {
+      load: vi.fn(async () => ({ email: alias, password: stagedPassword || 'Stale-1!', status, verifiedAt: null })),
+      beginRecovery: vi.fn(async (_host: string, next: any) => {
+        status = 'recovering';
+        stagedPassword = next.password;
+        return { status: 'started', requestedAt: 1_700_000_000_000 };
+      }),
+      waitForPasswordReset: vi.fn(async () => ({ url: resetLinkUrl, messageId: 'm-it-1', receivedAt: 1_700_000_001_000 })),
+      completeRecovery: vi.fn(async () => {
+        status = 'created';
+        return true;
+      }),
+      abortRecovery: vi.fn(async () => true),
+      mark: vi.fn(async () => {}),
+    };
+    const result = await handleAuth({
+      page,
+      snapshot: recoveryState.snapshot as any,
+      ctx: { candidate: { identity: { email: alias } }, accounts } as any,
+    });
+    expect(result).toMatchObject({ snapshot: { url: appUrl }, accountRecovered: true });
+    expect(accounts.beginRecovery).toHaveBeenCalledTimes(1);
+    expect(accounts.completeRecovery).toHaveBeenCalledWith(itHost);
+    expect(accounts.abortRecovery).not.toHaveBeenCalled();
+  }, 20_000);
 });
