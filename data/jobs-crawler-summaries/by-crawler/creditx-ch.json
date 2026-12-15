@@ -1,7 +1,7 @@
 {
   "key": "creditx-ch",
   "label": "CreditX Sàrl",
-  "generatedAt": "2026-12-08T21:37:53.287Z",
+  "generatedAt": "2026-12-14T22:51:23.907Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 17434,
-  "avgDurationMs": 17434,
+  "durationMs": 16577,
+  "avgDurationMs": 16577,
   "durationHistory": [
-    17434
+    16577
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:37:10.414Z",
+      "crawledAt": "2026-12-14T22:51:19.960Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-07T21:37:10.414Z",
+      "validThrough": "2027-01-13T22:51:19.960Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:37:10.407Z",
+      "crawledAt": "2026-12-14T22:51:19.958Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -171,7 +171,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:37:10.407Z",
+      "validThrough": "2027-01-28T22:51:19.958Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -182,5 +182,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "c1f765170a230a88dba65bc043805dac9c0c5591"
 }

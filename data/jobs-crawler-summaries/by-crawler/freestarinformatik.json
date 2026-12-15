@@ -1,7 +1,7 @@
 {
   "key": "freestarinformatik",
   "label": "Freestar-Informatik AG",
-  "generatedAt": "2026-12-08T21:38:14.909Z",
+  "generatedAt": "2026-12-14T22:51:28.047Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5832,
-  "avgDurationMs": 5832,
+  "unchangedCount": 0,
+  "durationMs": 4349,
+  "avgDurationMs": 4349,
   "durationHistory": [
-    5832
+    4349
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "freestarinformatik-99396ec48bbb",
       "slug": "service-desk-collaboratore-trice-a-100-ref-2554-freestar-informatik-ag-bern",
@@ -38,7 +36,7 @@
       "url": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "source": "Freestar-Informatik AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:37:43.351Z",
+      "crawledAt": "2026-12-14T22:51:24.427Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -61,7 +59,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:37:43.351Z",
+      "validThrough": "2027-02-04T22:51:24.427Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c1f765170a230a88dba65bc043805dac9c0c5591"
 }

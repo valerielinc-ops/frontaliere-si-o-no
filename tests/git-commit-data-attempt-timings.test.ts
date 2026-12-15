@@ -306,7 +306,7 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       expect(log).toMatch(
         new RegExp(`grouped-isolated ownership-view prepared before lease: ${changed.length} of ${keys.length} remote slices fetched on demand`, 'u'),
       );
-      // The missing slices arrive in one request, not one promisor fetch per blob during `git archive`.
+      // The missing slices arrive in one request, not one promisor fetch per blob while the view is written.
       expect(log).toContain(`prefetch-missing-blobs: ${changed.length} blobs under data/jobs/by-crawler fetched in one request`);
     } finally {
       t.cleanup();
@@ -348,7 +348,8 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       const triggered = join(t.shimDir, 'lease-writer-triggered');
       t.shim('git', [
         '#!/bin/bash',
-        `if [ "\${1:-}" = archive ]; then printf 'archive %s\\n' "$*" >> '${order}'; fi`,
+        // the ownership view is written by extract-tree-paths.sh, which lists the files with `ls-tree -r -z`
+        `if [ "\${1:-}" = ls-tree ] && [ "\${2:-}" = -r ] && [ "\${3:-}" = -z ]; then printf 'archive %s\\n' "$*" >> '${order}'; fi`,
         `exec '${realGit}' "$@"`,
       ]);
       t.shim('node', [

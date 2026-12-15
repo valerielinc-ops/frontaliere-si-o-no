@@ -1,0 +1,27 @@
+{
+  "companyKey": "beeler-ag-ch",
+  "companyName": "Beeler AG",
+  "companyHost": "beeler-ag.ch",
+  "verifiedEmployerDomain": "beeler-ag.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.beeler-ag.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/details/id/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Bauleitender Heizungsinstallateur 09.05.2025 80 - 100 % Mehr erfahren &rsaquo; Heizung",
+    "Gebäudtechnikplaner/in Heizung 01.02.2024 60 - 100 % Mehr erfahren &rsaquo; Heizung",
+    "Heizungs- Sanitärplaner 01.02.2024 Mehr erfahren &rsaquo; Planung",
+    "Lehrstellen Heizung oder Sanitär 01.02.2024 Lehrstellen als: Heizungsinstallateur Sanitärinstallateur Gebäudtechnikplaner Heizung Gebäudtechnikplaner Sanitär Me",
+    "Sanitärinstallateur 09.05.2025 Mehr erfahren &rsaquo; Sanitär"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-14T22:39:35.272Z",
+  "candidateKey": "beeler@flums"
+}
