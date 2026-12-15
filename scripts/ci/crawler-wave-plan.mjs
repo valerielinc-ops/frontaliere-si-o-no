@@ -7,6 +7,10 @@
  * resto ogni 4. Il membro e' "dovuto" quando la sua ultima freschezza
  * osservata (`_lastObservedFreshnessAt`) ha almeno `intervallo - 4 h`.
  *
+ * Aggiungere un crawler NON richiede di toccare il file delle fasce: un membro assente riceve la fascia
+ * calcolata dal rango o, senza annunci osservati, quella da 4 giorni (`tierOf`); il file non puo' invece
+ * avere voci di membri che nel roster non ci sono piu' (lo verifica `tests/crawler-wave-plan.test.ts`).
+ *
  * La decisione e' calcolata a runtime e non scrive stato. `crawler-wave-tiers.json`
  * e' un file DERIVATO (`--regen-tiers`): fotografa le fasce; i membri nuovi, non
  * ancora nel file, ricevono la fascia calcolata al momento.
