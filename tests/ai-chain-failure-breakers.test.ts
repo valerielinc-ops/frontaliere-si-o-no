@@ -141,6 +141,20 @@ describe('callLLM: interruttore per run sui guasti consecutivi', () => {
     expect([...calls].sort()).toEqual(['vendor/m1', 'vendor/m2', 'vendor/m3']);
   });
 
+  it('recordScore:false: tre modelli falliti dello stesso provider lasciano il provider e i modelli disponibili per la cascata ordinaria', async () => {
+    const chain = ['nvidia/vendor/m1', 'nvidia/vendor/m2', 'nvidia/vendor/m3', 'groq/vendor/ok'];
+    behaviour['vendor/ok'] = ok;
+    const diagnostic = { ...opts(chain), recordScore: false };
+    // Piu' giri diagnostici: nessun modello raggiunge la soglia e il provider non si raffredda.
+    for (let i = 0; i < 4; i++) await expect(callLLM(messages, diagnostic)).resolves.toBe('tradotto');
+    expect(calls.filter((m) => m === 'vendor/m1')).toHaveLength(4);
+    expect(calls.filter((m) => m === 'vendor/m3')).toHaveLength(4);
+    // La cascata ordinaria successiva trova NVIDIA ancora disponibile: m1..m3 vengono tentati.
+    calls = [];
+    await expect(callLLM(messages, opts(chain))).resolves.toBe('tradotto');
+    expect(calls).toEqual(['vendor/m1', 'vendor/m2', 'vendor/m3', 'vendor/ok']);
+  });
+
   it('i 429 non contano come guasti di salute (hanno il loro cooldown)', async () => {
     const chain = ['nvidia/vendor/rate'];
     behaviour['vendor/rate'] = () => ({ status: 429, body: '{"error":"rate limit"}' });

@@ -4749,6 +4749,9 @@ function _breakerCauseWord(msg) {
 function _registerHealthFailure(model, provider, msg, { recordScore = true } = {}) {
   const none = { model: false, provider: null };
   if (process.env.AI_FAILURE_BREAKER_DISABLE === '1') return none;
+  // Le chiamate diagnostiche (`recordScore:false`) non toccano lo stato condiviso del run:
+  // non devono esaurire modelli ne' raffreddare provider prima delle chiamate normali.
+  if (!coerceRecordScore(recordScore)) return none;
   if (!model || _isLastResortProvider(model)) return none;
   if (provider === PROVIDER.CODEX_CLI || provider === PROVIDER.CLAUDE_CLI || provider === PROVIDER.GITHUB) return none;
   if (REQUEST_SHAPED_FAILURE_RE.test(String(msg || ''))) return none;
@@ -8080,8 +8083,10 @@ export async function callLLM(messages, opts = {}) {
         _consecutive429.delete(model); // FRO-325: reset 429 counter on success
         _resolverFlapCounts.delete(_flapKeyFor(model, provider, null));
         _clampedTimeouts.delete(model); // an answer clears the adaptive-ceiling doubt
-        _consecutiveModelFailures.delete(model);
-        _providerFailedModels.delete(provider);
+        if (coerceRecordScore(o.recordScore)) {
+          _consecutiveModelFailures.delete(model);
+          _providerFailedModels.delete(provider);
+        }
         _recordLastResortOutcome(model, 'served');
         if (provider === PROVIDER.CLAUDE_CLI) _claudeCliConsecutiveTimeouts = 0;
         if (provider === PROVIDER.OMNIROUTE) _omniRouteConsecutiveFailures = 0;
