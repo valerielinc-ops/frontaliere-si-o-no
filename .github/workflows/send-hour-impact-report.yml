@@ -53,6 +53,8 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
+    # Production benchmark: run 49518087819 took about 12 min for the report
+    # step alone. Leave room for checkout and growth of the anchored scan.
     timeout-minutes: 40
 
     steps:
