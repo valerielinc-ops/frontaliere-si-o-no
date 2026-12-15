@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   GROUP_IDS,
@@ -8,14 +11,18 @@ import {
   decideWave,
   demuxDockerLogs,
   isComplete,
+  main,
+  makeStateWriter,
   markInterrupted,
   memoryBytes,
   newWaveState,
   normalizeGroups,
   parseMeasures,
   pendingGroups,
+  readLocalDone,
   taskEnv,
   waveIdFor,
+  writeLocalDone,
 } from '../infra/crawler-runner/vm/run-wave.mjs';
 import { waveNumericId } from '../infra/crawler-runner/wave-state.mjs';
 
@@ -194,5 +201,97 @@ describe('log di docker', () => {
       return Buffer.concat([header, body]);
     };
     expect(demuxDockerLogs(Buffer.concat([frame(1, 'uno\n'), frame(2, 'due\n')]))).toBe('uno\ndue\n');
+  });
+});
+
+describe('durabilita` dello stato (i fallimenti del PUT si propagano)', () => {
+  const noWait = async () => {};
+
+  it('il writer ritenta con backoff un errore transitorio e poi riesce', async () => {
+    let calls = 0;
+    const waits: number[] = [];
+    const writer = makeStateWriter({
+      write: async () => { calls += 1; if (calls < 3) throw new Error('HTTP 503'); },
+      sleep: async (ms: number) => { waits.push(ms); },
+      baseMs: 100,
+    });
+    await writer.flush();
+    expect(calls).toBe(3);
+    expect(waits).toEqual([100, 200]);
+    expect(writer.failure).toBe(null);
+  });
+
+  it('dopo i tentativi il fallimento si propaga e resta rifiutato per ogni flush successivo', async () => {
+    const writer = makeStateWriter({ write: async () => { throw new Error('HTTP 500'); }, sleep: noWait, attempts: 3 });
+    await expect(writer.flush()).rejects.toThrow(/non durevole dopo 3 tentativi/);
+    await expect(writer.flush()).rejects.toThrow(/non durevole/);
+    expect(writer.failure).not.toBe(null);
+  });
+
+  // Ondata di un solo gruppo con docker e GCS finti: il gruppo finisce con uscita 0, ma il PUT dello stato
+  // a vm/waves/<WAVE_ID>.json fallisce sempre dal momento in cui il gruppo risulta `done`.
+  const runWave = async ({ failAfterDone, failTransient = 0 }: { failAfterDone: boolean; failTransient?: number }) => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-vm-test-'));
+    const objects = new Map<string, any>();
+    let transientLeft = failTransient;
+    const gcs = {
+      getJson: async (object: string) => (objects.has(object) ? JSON.parse(objects.get(object)) : null),
+      put: async (object: string, body: any) => {
+        const isWaveState = /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(object);
+        if (isWaveState && failAfterDone && body.groups?.['25']?.status === 'done') throw new Error('GCS put HTTP 503');
+        if (isWaveState && body.groups?.['25']?.status === 'done' && transientLeft > 0) { transientLeft -= 1; throw new Error('GCS put HTTP 503'); }
+        objects.set(object, typeof body === 'string' ? body : JSON.stringify(body));
+      },
+    };
+    const docker = {
+      remove: async () => {},
+      create: async () => ({ Id: 'container-25' }),
+      start: async () => {},
+      stop: async () => {},
+      wait: async () => ({ StatusCode: 0 }),
+      inspect: async () => ({ State: { OOMKilled: false } }),
+      logs: async () => 'fine',
+    };
+    const overridesText = JSON.stringify({ forceNew: true, mode: 'shadow', groups: ['25'], siteCodeCommit: 'c'.repeat(40) });
+    let outcome: { error?: Error; code?: number } = {};
+    try {
+      outcome.code = await main({
+        env: { STATE_DIR: stateDir, HOST_STATE: stateDir, WORK_ROOT: path.join(stateDir, 'work'), HOST_WORK: path.join(stateDir, 'work') },
+        deps: { gcs, docker, fileConfig: { image: IMAGE }, overridesText, sleep: noWait, backoffMs: 0, noSignals: true, now: at('2026-12-15T21:00:00Z') },
+      });
+    } catch (error) { outcome.error = error as Error; }
+    const durable = [...objects.entries()].filter(([k]) => /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(k)).map(([, v]) => JSON.parse(v))[0];
+    return { outcome, durable, stateDir };
+  };
+
+  it('PUT dello stato sempre fallito dopo il completamento di un gruppo: errore, ondata NON completa nello stato durevole', async () => {
+    const { outcome, durable, stateDir } = await runWave({ failAfterDone: true });
+    expect(outcome.error?.message).toMatch(/non durevole/);
+    expect(outcome.code).toBeUndefined(); // niente uscita 0: l'handler di main() termina con exit 1
+    expect(durable.complete).toBe(false);
+    expect(durable.groups['25'].status).toBe('running');
+    // ...ma il disco persistente ricorda che il gruppo ha consegnato: il prossimo boot non lo rilancia.
+    expect([...readLocalDone(stateDir, durable.waveId)]).toEqual(['25']);
+  });
+
+  it('un errore transitorio del PUT non fa fallire l\'ondata', async () => {
+    const { outcome, durable } = await runWave({ failAfterDone: false, failTransient: 2 });
+    expect(outcome.error).toBeUndefined();
+    expect(outcome.code).toBe(0);
+    expect(durable.complete).toBe(true);
+    expect(durable.groups['25'].status).toBe('done');
+  });
+
+  it('idempotenza: un gruppo `running` con marker locale di uscita 0 diventa done e non si rilancia', () => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-vm-test-'));
+    const state = newWaveState({ waveId: 'crawler-wave-aaaaa', config: buildConfig({ image: IMAGE }, { groups: ['25', '24'] }), now: at('2026-12-15T21:00:00Z') });
+    state.groups['25'].status = 'running';
+    state.groups['24'].status = 'running';
+    writeLocalDone(stateDir, 'crawler-wave-aaaaa', '25');
+    expect(markInterrupted(state, { maxAttempts: 2, localDone: readLocalDone(stateDir, 'crawler-wave-aaaaa') })).toEqual(['24', '25']);
+    expect(state.groups['25']).toMatchObject({ status: 'done', recoveredFrom: 'local-marker' });
+    expect(state.groups['24'].status).toBe('interrupted');
+    expect(pendingGroups(state)).toEqual(['24']);
+    expect(readLocalDone(stateDir, 'crawler-wave-bbbbb').size).toBe(0);
   });
 });

@@ -154,11 +154,23 @@ export function newWaveState({ waveId, config, now, manual = false }) {
   };
 }
 
-/** Un gruppo `running` al boot e' stato interrotto dallo spot: si rilancia (entro il tetto dei tentativi). */
-export function markInterrupted(state, { maxAttempts }) {
+/**
+ * Un gruppo `running` al boot e' stato interrotto dallo spot: si rilancia (entro il tetto dei tentativi).
+ * Eccezione (idempotenza): se il disco persistente porta il marker locale di un'uscita 0 di quel gruppo in
+ * quest'ondata (`localDone`), la consegna e' gia' avvenuta e solo la scrittura dello stato su GCS e' andata
+ * persa: il gruppo e' `done`, non si rilancia e non si consegna due volte.
+ */
+export function markInterrupted(state, { maxAttempts, localDone = new Set() }) {
   const changed = [];
   for (const [id, group] of Object.entries(state.groups)) {
     if (group.status !== 'running') continue;
+    if (localDone.has(id)) {
+      group.status = 'done';
+      group.recoveredFrom = 'local-marker';
+      group.endedAt = group.endedAt ?? new Date().toISOString();
+      changed.push(id);
+      continue;
+    }
     group.status = group.attempts >= maxAttempts ? 'failed' : 'interrupted';
     if (group.status === 'failed') group.failure = 'abandoned-after-interruptions';
     group.interruptedAt = new Date().toISOString();
@@ -169,6 +181,48 @@ export function markInterrupted(state, { maxAttempts }) {
 
 export function isComplete(state) {
   return Object.values(state.groups).every((group) => TERMINAL.includes(group.status));
+}
+
+/**
+ * Scrittore dello stato dell'ondata. Una transizione e' durevole solo se il PUT su GCS e' riuscito: dopo `attempts`
+ * tentativi con backoff esponenziale il fallimento si PROPAGA (`flush()` rifiuta, e resta rifiutato per sempre), cosi'
+ * l'orchestratore esce con errore invece di finire e spegnere la VM con lo stato durevole indietro rispetto alla realta'.
+ */
+export function makeStateWriter({ write, attempts = 6, baseMs = 2000, sleep: wait = sleep, log: note = () => {} }) {
+  let chain = Promise.resolve();
+  let failure = null;
+  const flush = () => {
+    if (failure) return Promise.reject(failure);
+    const run = chain.then(async () => {
+      if (failure) throw failure;
+      for (let n = 1; ; n += 1) {
+        try { await write(); return; } catch (error) {
+          if (n >= attempts) {
+            failure = new Error(`stato dell'ondata non durevole dopo ${attempts} tentativi: ${error.message}`);
+            throw failure;
+          }
+          note('stato-put-ritento', { tentativo: n, error: error.message });
+          await wait(baseMs * 2 ** (n - 1));
+        }
+      }
+    });
+    chain = run.catch(() => {});
+    return run;
+  };
+  return { flush, get failure() { return failure; } };
+}
+
+const doneMarker = (stateDir, waveId, group) => path.join(stateDir, 'vm', 'done', `${waveId}-${group}`);
+/** Marker sul disco persistente: il gruppo ha finito con uscita 0 (scritto PRIMA del PUT dello stato). */
+export function writeLocalDone(stateDir, waveId, group) {
+  const file = doneMarker(stateDir, waveId, group);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${new Date().toISOString()}\n`);
+}
+export function readLocalDone(stateDir, waveId) {
+  const found = new Set();
+  for (const group of GROUP_IDS) if (fs.existsSync(doneMarker(stateDir, waveId, group))) found.add(group);
+  return found;
 }
 
 /** Gruppi ancora da lanciare, i piu' lunghi per primi (LPT) usando la durata dell'ultima ondata. */
@@ -281,7 +335,7 @@ export function makeGcs({ bucket, fetchImpl = fetch }) {
       if (!response.ok) throw new Error(`GCS get ${object} HTTP ${response.status}`);
       return response.json();
     },
-    async put(object, body, contentType = 'application/json') {
+    async put(object, body, contentType = 'application/json', { attempts = 4 } = {}) {
       const payload = typeof body === 'string' ? body : JSON.stringify(body, null, 2);
       for (let attempt = 1; ; attempt += 1) {
         try {
@@ -291,7 +345,7 @@ export function makeGcs({ bucket, fetchImpl = fetch }) {
           if (response.ok) return;
           throw new Error(`GCS put ${object} HTTP ${response.status}`);
         } catch (error) {
-          if (attempt >= 4) throw error;
+          if (attempt >= attempts) throw error;
           await sleep(attempt * 2000);
         }
       }
@@ -433,7 +487,7 @@ async function reportFault({ group, waveId, config, docker, hostState, result, c
   }
 }
 
-export async function main({ env = process.env } = {}) {
+export async function main({ env = process.env, deps = {} } = {}) {
   const startedMs = Date.now();
   const stateDir = env.STATE_DIR || '/state';
   const hostState = env.HOST_STATE || stateDir;
@@ -441,12 +495,12 @@ export async function main({ env = process.env } = {}) {
   const hostWork = env.HOST_WORK || path.posix.join(hostState, 'work');
   const localWork = env.WORK_ROOT || path.join(stateDir, 'work');
   const bucket = env.CRAWLER_BUCKET || DEFAULT_CONFIG.bucket;
-  const gcs = makeGcs({ bucket });
-  const docker = makeDocker();
-  const now = new Date();
+  const gcs = deps.gcs ?? makeGcs({ bucket });
+  const docker = deps.docker ?? makeDocker();
+  const now = deps.now ?? new Date();
 
-  const fileConfig = JSON.parse(fs.readFileSync(path.join(stateDir, 'vm', 'config.json'), 'utf8'));
-  const overridesText = await metadataAttribute('wave-overrides').catch(() => '');
+  const fileConfig = deps.fileConfig ?? JSON.parse(fs.readFileSync(path.join(stateDir, 'vm', 'config.json'), 'utf8'));
+  const overridesText = deps.overridesText ?? await metadataAttribute('wave-overrides').catch(() => '');
   const overrides = overridesText ? JSON.parse(overridesText) : {};
   const config = buildConfig(fileConfig, overrides);
   const manual = Boolean(overridesText);
@@ -463,7 +517,7 @@ export async function main({ env = process.env } = {}) {
     state = await gcs.getJson(`vm/waves/${waveId}.json`);
     if (!state) throw new Error(`stato dell'ondata ${waveId} assente`);
     if (state.complete) { log('ondata-gia-completa', { waveId }); return 0; }
-    const changed = markInterrupted(state, { maxAttempts: config.maxAttemptsPerGroup });
+    const changed = markInterrupted(state, { maxAttempts: config.maxAttemptsPerGroup, localDone: readLocalDone(stateDir, waveId) });
     log('ripresa', { waveId, interrotti: changed });
   } else {
     waveId = waveIdFor(now);
@@ -473,8 +527,13 @@ export async function main({ env = process.env } = {}) {
   // In ripresa vale la configurazione dell'ondata: modo e immagine non cambiano a meta'.
   const effective = { ...config, mode: state.mode, image: state.image || config.image, siteCodeCommit: state.siteCodeCommit || config.siteCodeCommit };
   const stats = (await gcs.getJson('vm/stats.json')) ?? {};
-  let flushQueue = Promise.resolve();
-  const flush = () => { flushQueue = flushQueue.then(() => gcs.put(`vm/waves/${waveId}.json`, state)).catch((error) => log('stato-non-scritto', { error: error.message })); return flushQueue; };
+  const writer = makeStateWriter({
+    write: () => gcs.put(`vm/waves/${waveId}.json`, state, 'application/json', { attempts: 1 }),
+    sleep: deps.sleep ?? sleep,
+    baseMs: deps.backoffMs ?? 2000,
+    log,
+  });
+  const flush = writer.flush;
   await flush();
 
   let terminating = false;
@@ -483,10 +542,12 @@ export async function main({ env = process.env } = {}) {
     terminating = true;
     log('segnale', { signal });
     // I gruppi `running` restano tali: il prossimo boot li marca `interrotti` e li rilancia con lo stesso WAVE_ID.
-    flush().finally(() => process.exit(143));
+    flush().catch(() => {}).finally(() => process.exit(143));
   };
-  process.on('SIGTERM', () => onSignal('SIGTERM'));
-  process.on('SIGINT', () => onSignal('SIGINT'));
+  if (!deps.noSignals) {
+    process.on('SIGTERM', () => onSignal('SIGTERM'));
+    process.on('SIGINT', () => onSignal('SIGINT'));
+  }
 
   const queue = pendingGroups(state, { stats, retryFailed: config.retryFailedGroups });
   log('piano', { waveId, mode: effective.mode, gruppi: queue });
@@ -519,6 +580,8 @@ export async function main({ env = process.env } = {}) {
         continue;
       }
       const classification = classifyExit(result);
+      // Prima di ogni PUT: se lo stato su GCS non si scrive, il prossimo boot vede comunque che il gruppo ha consegnato.
+      if (classification.status === 'done') writeLocalDone(stateDir, waveId, group);
       const measures = parseMeasures(result.logText);
       Object.assign(entry, {
         status: classification.status, exit: result.exitCode, oomKilled: result.oomKilled, timedOut: result.timedOut,
@@ -544,7 +607,7 @@ export async function main({ env = process.env } = {}) {
   state.complete = isComplete(state);
   if (state.complete) state.completedAt = new Date().toISOString();
   state.vmSeconds = (state.vmSeconds ?? 0) + Math.round((Date.now() - startedMs) / 1000);
-  await flush();
+  await flush(); // rifiuta se lo stato finale non e' durevole: niente 'fine', niente uscita 0
   await gcs.put('vm/stats.json', stats).catch(() => {});
   const summary = Object.fromEntries(Object.entries(state.groups).map(([id, g]) => [id, g.status]));
   log('fine', { waveId, complete: state.complete, vmSecondsQuestoBoot: Math.round((Date.now() - startedMs) / 1000), gruppi: summary });
@@ -554,6 +617,7 @@ export async function main({ env = process.env } = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   main().then((code) => { process.exitCode = code; }).catch((error) => {
     console.error(JSON.stringify({ event: 'errore-fatale', error: error?.message ?? String(error) }));
-    process.exitCode = 1;
+    // I container dei gruppi tengono vivo l'event loop: l'uscita con errore dev'essere esplicita.
+    process.exit(1);
   });
 }
