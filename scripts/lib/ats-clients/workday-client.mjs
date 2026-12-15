@@ -49,6 +49,7 @@ import { truncateSlugAtWordBoundary } from '../slug-truncate.mjs';
 import { withSingleFlightLockAsync } from '../single-flight-lock.mjs';
 import { fetchSourceViaRelay } from '../source-relay-fetch.mjs';
 import { WORKDAY_COOLDOWN_ABORT_KIND } from '../crawler-fetch-outcome.mjs';
+import { createHostRefusalHold } from '../host-refusal-hold.mjs';
 import {
   WORKDAY_RETRY_AFTER_CAP_MS,
   checkWorkdayCooldown,
@@ -370,6 +371,61 @@ export function buildWorkdayApiBase(tenantHost, sitePath) {
   return `https://${host}/wday/cxs/${tenant}/${cleanSite}`;
 }
 
+/* ── 403 from a burst of requests vs. a 403 that denies us ─────────────── */
+
+/**
+ * Some Workday tenants answer a burst of requests with HTTP 403 instead of 429.
+ * That is a rate limit and is worth a polite retry; a 403 that denies access
+ * (an IP fence, a WAF block, a challenge) is not, and retrying it only repeats
+ * the refusal. Only POSITIVE evidence of throttling reclassifies a 403, because
+ * a 403 with none of it is indistinguishable from an access block (a facet the
+ * tenant refuses, a fenced IP) and retrying that would only delay the answer:
+ *
+ *  - the source sent `Retry-After` or a rate-limit header that says the budget
+ *    is spent (`RateLimit-Remaining: 0`, `X-RateLimit-Remaining: 0`); or
+ *  - the body says so in words (too many requests, rate limit, throttled,
+ *    slow down).
+ *
+ * A body that names a denial or a challenge (access denied, a Cloudflare/Akamai
+ * block page, a captcha) or a Cloudflare mitigation header overrides all of it:
+ * that is the access-control answer. A 401 and a bare 403 stay what they have
+ * always been. [inferito: Workday's own burst-403 shape is not documented; the
+ * first release logs the verdict so the rule can be tightened from real runs.]
+ */
+const WORKDAY_DENIAL_BODY_RE = /access denied|not authori[sz]ed|permission|forbidden by|blocked|captcha|just a moment|attention required|challenge|cf-ray|reference #|sign.?in|log.?in required/i;
+const WORKDAY_THROTTLE_BODY_RE = /too many requests|rate.?limit|throttl|slow down|try again (?:later|in)/i;
+
+/**
+ * @param {{ status: number, retryAfter?: string|null, body?: string, headers?: { get?: (name: string) => string|null } }} input
+ * @returns {'burst'|'denied'}
+ */
+export function classifyWorkdayForbidden({ status, retryAfter = null, body = '', headers = null }) {
+  if (Number(status) !== 403) return 'denied';
+  const text = String(body || '').slice(0, 4096);
+  if (WORKDAY_DENIAL_BODY_RE.test(text)) return 'denied';
+  // A Cloudflare mitigation header is a challenge, whatever the body says.
+  if (headers?.get?.('cf-mitigated')) return 'denied';
+  if (parseRetryAfterMs(retryAfter, { capMs: MAX_RETRY_AFTER_MS }) !== null) return 'burst';
+  for (const name of ['ratelimit-remaining', 'x-ratelimit-remaining']) {
+    if (String(headers?.get?.(name) ?? '').trim() === '0') return 'burst';
+  }
+  if (WORKDAY_THROTTLE_BODY_RE.test(text)) return 'burst';
+  return 'denied';
+}
+
+// One hold per tenant host for the whole process, shared by every request
+// context: the refusals of one burst count once.
+let workdayBurstHold = createHostRefusalHold();
+
+function workdayHostOf(url) {
+  try { return new URL(url).host.toLowerCase(); } catch { return ''; }
+}
+
+/** Test isolation for the process-wide burst state. */
+export function resetWorkdayBurstStateForTests(holdOptions) {
+  workdayBurstHold = createHostRefusalHold(holdOptions);
+}
+
 /* ── Internal HTTP helper ──────────────────────────────────────────────── */
 
 /**
@@ -405,6 +461,8 @@ async function fetchJsonWithRetry(url, options = {}) {
       async () => {
         const directRequest = async () => {
           if (typeof beforeDirectAttempt === 'function') await beforeDirectAttempt();
+          const host = workdayHostOf(url);
+          if (host) await workdayBurstHold.wait(host);
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), timeoutMs);
           try {
@@ -421,11 +479,41 @@ async function fetchJsonWithRetry(url, options = {}) {
             });
 
             if (res.status === 401 || res.status === 403) {
-              throw new WorkdayAuthError(
+              const denial = new WorkdayAuthError(
                 `Workday auth/anti-bot block (HTTP ${res.status}) for ${url}`,
                 res.status,
                 url,
               );
+              if (res.status !== 403) throw denial;
+              let forbiddenBody = '';
+              try { forbiddenBody = (await res.text()).slice(0, 4096); } catch { /* an unreadable body proves nothing */ }
+              const retryAfterHeader = res.headers?.get?.('retry-after') ?? null;
+              const verdict = classifyWorkdayForbidden({
+                status: res.status,
+                retryAfter: retryAfterHeader,
+                body: forbiddenBody,
+                headers: res.headers,
+              });
+              if (verdict !== 'burst') throw denial;
+              console.warn(`⚠️ Workday 403 read as a throttle (Retry-After/rate-limit evidence), holding ${host}: ${url}`);
+              // A burst: hold the whole host (refusals of one burst count once)
+              // and let the shared retry loop back off. If the retries run out
+              // the caller sees the same WorkdayAuthError as before.
+              const holdUntil = workdayBurstHold.refused(
+                host,
+                parseRetryAfterMs(retryAfterHeader, { capMs: retryAfterCapMs }),
+              );
+              const burst = new WorkdayApiError(
+                `Workday throttled the request with HTTP 403 for ${url}`,
+                403,
+                url,
+              );
+              burst.status = 403;
+              burst.retryable = true;
+              burst.burstForbidden = denial;
+              burst.retryAfter = retryAfterHeader;
+              burst.holdUntil = holdUntil;
+              throw burst;
             }
             if (!res.ok) {
               const err = new WorkdayApiError(
@@ -439,6 +527,7 @@ async function fetchJsonWithRetry(url, options = {}) {
               throw err;
             }
             const text = await res.text();
+            if (host) workdayBurstHold.served(host);
             try {
               return JSON.parse(text);
             } catch (parseErr) {
@@ -479,7 +568,11 @@ async function fetchJsonWithRetry(url, options = {}) {
         onTransientFailure,
       },
     );
-  } catch (err) {
+  } catch (caught) {
+    // The retries for a 403 that was a burst ran out: the answer is the access
+    // block it always was, with no browser replay of a throttled request.
+    if (caught?.burstForbidden) throw caught.burstForbidden;
+    const err = caught;
     const connectionLevelFailure = err instanceof WorkdayApiError
       ? err.statusCode === 0 && isTransientFetchError(err)
       : isConnectionLevelFetchError(err);
@@ -770,6 +863,7 @@ function implicitRateLimitState(apiBase) {
 export function resetWorkdayImplicitRateLimitStateForTests() {
   implicitRateLimitStates.clear();
   relayLedgers.clear();
+  resetWorkdayBurstStateForTests();
 }
 
 /**
