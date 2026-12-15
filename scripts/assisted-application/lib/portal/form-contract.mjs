@@ -3,7 +3,7 @@ export function installFinalFormGuardCaptureInPage(targetDocument = globalThis.d
   const document = targetDocument;
   const view = document?.defaultView || globalThis.window;
   if (!document || !view) return false;
-  const finalSendRe = /\b(?:submit|send|senden|absenden|abschicken|abschlie(?:ß|ss)en|invia|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)\b/iu;
+  const finalSendRe = /\b(?:submit|send|senden|absenden|abschicken|abschlie(?:ß|ss)en|invia|inoltr(?:a(?:re)?|o)|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)\b/iu;
   const finalConfirmationRe = /\b(?:best[aä]tig\w*|conferm\w*|confirm\w*)\b/iu;
   const applicationContextRe = /\b(?:application|bewerbung|bewerb(?:en)?|candidatur\w*|candidature\w*|candidatura\w*|postulation\w*|postul(?:er|ar)|cover\s+letter|resume|curriculum\s+vitae|lebenslauf|cv)\b/iu;
   const nonApplicationContextRe = /\b(?:cookie|preference|privacy\s+setting|consent|newsletter|marketing|subscription|job\s*alert|job[- ]?abo|stellenalarm)\b/iu;
