@@ -287,7 +287,29 @@ async function searchValueCommitted(page, field, locator, value) {
 
 /** A search box (fields.mjs `search`) already holds the answer: its chosen value names what would be typed. */
 export function searchHolds(shown, value) {
-  return Boolean(tidy(value)) && tidy(shown).includes(tidy(value));
+  const needle = tidy(value);
+  const haystack = tidy(shown);
+  if (!needle) return false;
+  if (/^\+\d+$/.test(needle)) {
+    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?:^|[^\\d])${escaped}(?=$|[^\\d])`).test(haystack);
+  }
+  return haystack.includes(needle);
+}
+
+/** Extract bare numeric figure for HTML `type="number"` / `inputmode="numeric"|"decimal"` inputs (ported from freehire/extension/lib/form.ts, MIT). */
+export function numericInputValue(value) {
+  const raw = String(value ?? '').trim();
+  const match = /(\d[\d.,'\u2019\s]*\d|\d)\s*(k\b)?/i.exec(raw);
+  if (!match?.[1]) return '';
+  const cleaned = match[1]
+    .replace(/[.,'\u2019\s](?=\d{3}(?!\d))/g, '')
+    .replace(/['\u2019]/g, '')
+    .replace(',', '.')
+    .replace(/\s+/g, '');
+  const numeric = Number(cleaned);
+  if (!Number.isFinite(numeric)) return '';
+  return String(match[2] ? Math.round(numeric * 1000) : numeric);
 }
 
 const normalizedChoice = (value) => String(value || '')
@@ -496,7 +518,10 @@ async function pickSuggestion(page, field, locator, value) {
       await page.waitForTimeout(300);
       if (await searchValueCommitted(page, field, locator, value)) return;
       const texts = await options.allInnerTexts().catch(() => []);
-      const index = texts.findIndex((text) => text.toLowerCase().includes(needle));
+      const phoneMatch = isPhoneCountryField(field) ? phoneCountryOptionLabel(value, texts) : '';
+      const index = phoneMatch
+        ? texts.findIndex((text) => normalizedChoice(text) === normalizedChoice(phoneMatch))
+        : texts.findIndex((text) => text.toLowerCase().includes(needle));
       if (index >= 0) await options.nth(index).click({ timeout: 4000 }).catch(() => {});
     }
     if (await searchValueCommitted(page, field, locator, value)) return;
@@ -832,12 +857,16 @@ async function comboContext(combo) {
 async function popupOwnedByCombo(frame, combo) {
   const relations = await Promise.all(['aria-controls', 'aria-owns'].map((attribute) => combo.getAttribute(attribute)));
   const ids = [...new Set(relations.flatMap((value) => String(value || '').split(/\s+/).filter(Boolean)))];
+  let fallback = null;
   for (const id of ids) {
     const escapedId = id.replace(/["\\]/g, '\\$&');
     const popup = frame.locator(`[id="${escapedId}"]`).first();
-    if (await popup.count()) return popup;
+    if (!await popup.count()) continue;
+    if (!fallback) fallback = popup;
+    const isListbox = await popup.evaluate((el) => el.getAttribute('role') === 'listbox' || Boolean(el.querySelector('[role="listbox"], [role="option"]'))).catch(() => false);
+    if (isListbox) return popup;
   }
-  return null;
+  return fallback;
 }
 
 async function chooseDatePickerYear(frame, combo, year) {
@@ -1375,14 +1404,17 @@ export async function applyActions(page, fields, actions, files, {
         // and chosen again, it would be the chosen value that gets clicked.
       } else {
         // A long text is shortened at a sentence end, never cut in the middle of one.
+        const topic = questionTopic(field.label, field.context, field);
         const value = action.preserveFullValue
           ? String(action.value ?? '')
-          : questionTopic(field.label, field.context, field) === 'phone'
+          : topic === 'phone'
             ? formatPhoneForField(action.value, {
               maxLength: field.maxLength,
               ...separatePhonePrefixMetadata(field, fields, action.value),
             })
-            : fitToLength(action.value, field.maxLength);
+            : (field.inputType === 'number' || /^(?:numeric|decimal)$/i.test(String(field.inputMode || '')))
+              ? fitToLength(numericInputValue(action.value) || action.value, field.maxLength)
+              : fitToLength(action.value, field.maxLength);
         if (action.preserveFullValue && Number.isFinite(field.maxLength) && field.maxLength > 0
           && value.length > field.maxLength && typeof locator?.evaluate === 'function') {
           // Some portal login inputs (e.g. Umantis #input_UserName maxlength="50") clamp client
