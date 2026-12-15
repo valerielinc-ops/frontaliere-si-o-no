@@ -1231,9 +1231,13 @@ jobs:
               return $?
             fi
             mkdir -p "$POLICY_DOWNLOAD_QUEUE_DIR"
+            touch "$POLICY_DOWNLOAD_QUEUE_DIR/destinations" "$POLICY_DOWNLOAD_QUEUE_DIR/pids"
+            if grep -Fqx -- "$destination" "$POLICY_DOWNLOAD_QUEUE_DIR/destinations"; then
+              return 0
+            fi
+            printf '%s\n' "$destination" >> "$POLICY_DOWNLOAD_QUEUE_DIR/destinations"
             local idx
-            idx=$(wc -l < "$POLICY_DOWNLOAD_QUEUE_DIR/roster" 2>/dev/null || echo 0)
-            printf '%s\n' "$path" >> "$POLICY_DOWNLOAD_QUEUE_DIR/roster"
+            idx=$(wc -l < "$POLICY_DOWNLOAD_QUEUE_DIR/destinations" | tr -d '[:space:]')
             while [[ "$(jobs -rp | wc -l | tr -d '[:space:]')" -ge 8 ]]; do
               sleep 0.05
             done
@@ -1318,7 +1322,6 @@ jobs:
           download_main scripts/lib/inline-comment-marker.mjs "$policy_root/scripts/lib/inline-comment-marker.mjs"
           download_main scripts/ci/claude-rate-limit.mjs "$policy_root/scripts/ci/claude-rate-limit.mjs"
           download_main scripts/ci/claude-rate-limit-contract.mjs "$policy_root/scripts/ci/claude-rate-limit-contract.mjs"
-          download_main scripts/lib/codex-fallback-contract.mjs "$policy_root/scripts/lib/codex-fallback-contract.mjs"
           download_main scripts/ci/lib/constants.mjs "$policy_root/scripts/ci/lib/constants.mjs"
           download_main scripts/ci/lib/fetchPrFiles.mjs "$policy_root/scripts/ci/lib/fetchPrFiles.mjs"
           download_main scripts/ci/lib/vitestCheck.mjs "$policy_root/scripts/ci/lib/vitestCheck.mjs"
@@ -3922,8 +3925,7 @@ jobs:
             scripts/ci/claude-codex-fallback.mjs \
             scripts/lib/codex-fallback-contract.mjs \
             scripts/ci/claude-rate-limit.mjs \
-            scripts/ci/claude-rate-limit-contract.mjs \
-            scripts/lib/codex-fallback-contract.mjs; do
+            scripts/ci/claude-rate-limit-contract.mjs; do
             download_main "${trusted_path}" "$policy_root/$trusted_path"
           done
           node --check "$policy_root/scripts/ci/claude-codex-fallback.mjs"
@@ -4860,7 +4862,6 @@ jobs:
             scripts/lib/inline-comment-marker.mjs \
             scripts/ci/claude-rate-limit.mjs \
             scripts/ci/claude-rate-limit-contract.mjs \
-            scripts/lib/codex-fallback-contract.mjs \
             scripts/ci/lib/constants.mjs \
             scripts/ci/lib/fetchPrFiles.mjs \
             scripts/ci/lib/vitestCheck.mjs \
