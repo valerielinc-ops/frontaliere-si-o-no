@@ -107,6 +107,7 @@ jobs:
             build-plugins/shared/articleSectionCore.mjs
             build-plugins/shared/redirectStubMarker.mjs
             build-plugins/shared/fuelRouteSlugs.mjs
+            build-plugins/shared/weeklyEmployersRoutes.mjs
             packages/articles/engine/shared/articleSectionCore.mjs
             packages/articles/engine/shared/cantonArticleSectionCore.generated.mjs
           sparse-checkout-cone-mode: false

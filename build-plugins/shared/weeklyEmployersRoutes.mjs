@@ -43,3 +43,16 @@ export const WEEKLY_EMPLOYERS_CITIES = Object.freeze([
   'bellinzona',
   'locarno',
 ]);
+
+// Only the Italian section had this alternate spelling. The root and current
+// city hubs are emitted every build, even without snapshots. Archive weeks and
+// employer leaves depend on inventory and must not get an unconditional 301.
+export const WEEKLY_EMPLOYERS_LEGACY_SECTION = 'aziende-assumono';
+const italianRoute = WEEKLY_EMPLOYERS_ROUTE_CONFIG.find(({ locale }) => locale === 'it');
+const permanentSuffixes = ['', ...WEEKLY_EMPLOYERS_CITIES.map(city => `${city}/${italianRoute.currentSlug}/`)];
+export const WEEKLY_EMPLOYERS_LEGACY_REDIRECTS = Object.freeze(Object.fromEntries(
+  permanentSuffixes.map(suffix => [
+    `/${WEEKLY_EMPLOYERS_LEGACY_SECTION}/${suffix}`,
+    `/${italianRoute.section}/${suffix}`,
+  ]),
+));

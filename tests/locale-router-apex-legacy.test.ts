@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import os from 'node:os';
 import path from 'node:path';
 import { readHardcodedRedirects } from '../build-plugins/shared/articleRedirects.mjs';
+import { buildCurrentWeekPath, WEEKLY_EMPLOYERS_CITIES } from '../build-plugins/weeklyEmployersData';
 import { buildOggiPath } from '../build-plugins/borderWaitData';
 import { SLUG_TABLES } from '../services/routeSlugs.data';
 import { legacyRedirectsPlugin } from '../build-plugins/legacyRedirectsPlugin';
@@ -134,6 +135,24 @@ describe('locale-router apex legacy routes', () => {
     const workerResponse = await worker.fetch(new Request(`${APEX}${from}`), {}, ctx);
     expect(workerResponse.status).toBe(301);
     expect(workerResponse.headers.get('Location')).toBe(target);
+  });
+
+  it('redirects the old Italian weekly employer section to permanent hubs in one hop', async () => {
+    const targets = ['/aziende-che-assumono/', ...WEEKLY_EMPLOYERS_CITIES.map(city => buildCurrentWeekPath('it', city))];
+    for (const target of targets) {
+      const legacy = target.replace('/aziende-che-assumono/', '/aziende-assumono/').slice(0, -1);
+      for (const suffix of ['', '/', '/index.html']) {
+        const response = await worker.fetch(new Request(`${APEX}${legacy}${suffix}?utm_source=gsc`), {}, ctx);
+        expect(response.status).toBe(301);
+        expect(response.headers.get('Location')).toBe(`${target}?utm_source=gsc`);
+      }
+      expect(apexLegacyResponse(new URL(target, APEX))).toBeNull();
+    }
+    for (const path of ['/en/aziende-assumono/', '/de/aziende-assumono/', '/fr/aziende-assumono/',
+      '/aziende-assumono/inesistente/settimana-corrente/', '/aziende-assumono/ticino/impresa/settimana-corrente/',
+      '/aziende-assumono/ticino/settimana-35-2026/', '/aziende-assumono-extra/ticino/settimana-corrente/']) {
+      expect(apexLegacyResponse(new URL(path, APEX))).toBeNull();
+    }
   });
 
   it('preserves query strings and normalizes slashless/index variants', () => {
