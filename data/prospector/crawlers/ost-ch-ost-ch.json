@@ -1,0 +1,24 @@
+{
+  "companyKey": "ost-ch-ost-ch",
+  "companyName": "OST - Ostschweizer",
+  "companyHost": "ost.ch",
+  "verifiedEmployerDomain": "ost.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.ost.ch/de/die-ost/services/career-services"
+  ],
+  "detailTemplate": "/de/die-ost/services/career-services/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Unsere Angebote für Studierende",
+    "Unsere Angebote für Arbeitgebende"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:25:50.939Z",
+  "candidateKey": "ost-ostschweizer"
+}

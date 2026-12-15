@@ -1,6 +1,6 @@
 {
   "crawlerKey": "empa",
-  "assembledAt": "2026-12-08T21:37:31.713Z",
+  "assembledAt": "2026-12-13T19:59:49.553Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -1776,12 +1776,12 @@
     },
     {
       "id": "empa-6b0944c64cf2",
-      "slug": "platform-engineer-architect-devops-ai-80-100-empa-dubendorf",
+      "slug": "platform-ingegnere-architetto-devops-ai-80-100-empa-dubendorf",
       "slugByLocale": {
         "en": "platform-engineer-architect-devops-ai-80-100-empa-dubendorf",
-        "it": "platform-engineer-architect-devops-ai-80-100-empa-dubendorf",
+        "it": "platform-ingegnere-architetto-devops-ai-80-100-empa-dubendorf",
         "de": "platform-engineer-architect-devops-ai-80-100-empa-dubendorf",
-        "fr": "platform-engineer-architect-devops-ai-80-100-empa-dubendorf"
+        "fr": "platform-ingenieur-architecte-devops-ai-80-100-empa-dubendorf"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1845,16 +1845,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:36:32.089Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:36:32.089Z"
+      "firstSeenAt": "2026-12-08T21:36:32.089Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "platform-engineer-architect-devops-ai-80-100-empa-dubendorf"
+        ],
+        "fr": [
+          "platform-engineer-architect-devops-ai-80-100-empa-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "platform-engineer-architect-devops-ai-80-100-empa-dubendorf"
+      ]
     },
     {
       "id": "empa-5b5e2d2f0253",
-      "slug": "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen",
+      "slug": "posizione-postdoc-nell-area-delle-reti-dinamiche-e-della-chimica-polimerica-empa-st-gallen",
       "slugByLocale": {
         "en": "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen",
-        "it": "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen",
-        "de": "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen",
-        "fr": "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen"
+        "it": "posizione-postdoc-nell-area-delle-reti-dinamiche-e-della-chimica-polimerica-empa-st-gallen",
+        "de": "postdoc-stelle-im-bereich-dynamische-netzwerke-und-polymerchemie-empa-st-gallen",
+        "fr": "position-postdoc-dans-le-domaine-des-reseaux-dynamiques-et-de-la-chimie-des-polymeres-empa-st-gallen"
       },
       "company": "Empa",
       "companyKey": "empa",
@@ -1918,7 +1929,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:36:32.085Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:36:32.085Z"
+      "firstSeenAt": "2026-12-08T21:36:32.085Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen"
+        ],
+        "de": [
+          "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen"
+        ],
+        "fr": [
+          "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "postdoc-position-in-the-area-of-dynamic-networks-and-polymer-chemistry-empa-st-gallen"
+      ]
     }
   ]
 }

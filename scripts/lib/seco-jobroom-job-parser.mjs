@@ -63,7 +63,9 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { hasPublishableTitles } from './translation-publication-hold.mjs';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
 
-export const SECO_JOBROOM_KEY = 'seco-jobroom';
+import { originalSecoRoleTitles, SECO_JOBROOM_KEY } from './job-title-semantic-repair.mjs';
+
+export { SECO_JOBROOM_KEY };
 export const SECO_JOBROOM_COMPANY_NAME = 'SECO Job-Room';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -357,7 +359,7 @@ export function classifyAdvertisement(row, now) {
         } : {}),
         employerDisclosed: !employer.undisclosed,
         title,
-        titleByLocale: { [language]: title },
+        titleByLocale: { ...(originalSecoRoleTitles(title) ?? { [language]: title }) },
         description,
         descriptionByLocale: { [language]: description },
         location: city,

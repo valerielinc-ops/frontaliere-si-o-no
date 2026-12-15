@@ -306,6 +306,8 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       expect(log).toMatch(
         new RegExp(`grouped-isolated ownership-view prepared before lease: ${changed.length} of ${keys.length} remote slices fetched on demand`, 'u'),
       );
+      // The missing slices arrive in one request, not one promisor fetch per blob while the view is written.
+      expect(log).toContain(`prefetch-missing-blobs: ${changed.length} blobs under data/jobs/by-crawler fetched in one request`);
     } finally {
       t.cleanup();
     }
@@ -346,7 +348,8 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       const triggered = join(t.shimDir, 'lease-writer-triggered');
       t.shim('git', [
         '#!/bin/bash',
-        `if [ "\${1:-}" = archive ]; then printf 'archive %s\\n' "$*" >> '${order}'; fi`,
+        // the ownership view is written by extract-tree-paths.sh, which lists the files with `ls-tree -r -z`
+        `if [ "\${1:-}" = ls-tree ] && [ "\${2:-}" = -r ] && [ "\${3:-}" = -z ]; then printf 'archive %s\\n' "$*" >> '${order}'; fi`,
         `exec '${realGit}' "$@"`,
       ]);
       t.shim('node', [
@@ -367,7 +370,7 @@ describe('git-commit-data: every isolated attempt says where its time went', () 
       expect(status, log).toBe(0);
       expect(log).toContain('grouped-isolated ownership-view prepared before lease: 5 of 8 remote slices fetched on demand');
       expect(log).toContain('1 remote slice(s) refreshed since last snapshot');
-      expect(log).toContain('ownership guard filtered new claims from data/jobs/by-crawler/s0.json');
+      expect(log).toContain('ownership guard filtered claims from data/jobs/by-crawler/s0.json');
 
       const orderLines = readFileSync(order, 'utf8').trim().split('\n');
       const firstArchive = orderLines.findIndex((line) => line.startsWith('archive '));

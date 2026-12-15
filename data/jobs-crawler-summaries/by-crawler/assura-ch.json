@@ -1,7 +1,7 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-08T21:38:52.436Z",
+  "generatedAt": "2026-12-14T22:56:21.338Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 61372,
-  "avgDurationMs": 61372,
+  "durationMs": 294400,
+  "avgDurationMs": 294400,
   "durationHistory": [
-    61372
+    294400
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/business-anali-lausanne",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:37:48.636Z",
+      "crawledAt": "2026-12-14T22:51:56.660Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -60,13 +60,13 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T21:37:48.636Z",
+      "validThrough": "2027-02-06T22:51:56.660Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 23,
+        "translation": 25,
         "completeness": 23
       }
     }
@@ -85,7 +85,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:37:48.623Z",
+      "crawledAt": "2026-12-14T22:51:56.657Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T21:37:48.623Z",
+      "validThrough": "2027-02-06T22:51:56.657Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "c1f765170a230a88dba65bc043805dac9c0c5591"
 }

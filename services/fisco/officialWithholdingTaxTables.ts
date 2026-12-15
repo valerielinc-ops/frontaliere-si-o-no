@@ -1,3 +1,5 @@
+import { SLUG_TABLES } from '../routeSlugs.data';
+
 export type WithholdingTableLocale = 'it' | 'en' | 'de' | 'fr';
 type WithholdingTableCode = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
 type LocalizedText = Readonly<Record<WithholdingTableLocale, string>>;
@@ -17,6 +19,24 @@ type OfficialWithholdingTaxTableGroup = {
 
 export const OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL =
   'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte';
+
+export const WITHHOLDING_CODE_GUIDE_SLUGS: LocalizedText = {
+  it: 'imposta-alla-fonte-ticino-tabelle-a-b-c-h',
+  en: 'withholding-tax-ticino-tables-a-b-c-h',
+  de: 'quellensteuer-tessin-tabellen-a-b-c-h',
+  fr: 'impot-source-tessin-baremes-a-b-c-h',
+};
+
+export function withholdingCodeGuideLink(locale: WithholdingTableLocale) {
+  const label = {
+    it: 'Come individuare il codice di imposta alla fonte sul cedolino',
+    en: 'Identify the withholding tax code on your payslip',
+    de: 'Den Quellensteuercode auf der Lohnabrechnung bestimmen',
+    fr: 'Identifier le code du barème sur votre fiche de salaire',
+  }[locale];
+  const prefix = locale === 'it' ? '' : `/${locale}`;
+  return { href: `${prefix}/${SLUG_TABLES[locale].guida}/${WITHHOLDING_CODE_GUIDE_SLUGS[locale]}/`, label };
+}
 
 const TAXPAYER_PROFILES = {
   withoutHouseholdDependants: {

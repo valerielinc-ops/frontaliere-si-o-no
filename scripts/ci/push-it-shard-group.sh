@@ -126,6 +126,12 @@ while IFS= read -r section; do
     --tar "$tar_path" --page-manifest "$RUNNER_TEMP/it-publish-plan/locale-sitemap-manifest-it.json" \
     --evidence-manifest "$RUNNER_TEMP/it-publish-plan/expired-archive-evidence-it.json" \
     --out "$RUNNER_TEMP/shard-content-manifests/it/$section.json"
+  if [ -s "$RUNNER_TEMP/job-canon-vacancy-shard-custody/$section-it.json" ]; then
+    if ! node scripts/ci/record-job-canon-vacancy-pack.mjs "$section" it "$tar_path" \
+        "$RUNNER_TEMP/shard-content-manifests/it/$section.json"; then
+      echo "::notice::$section-it exact vacancy pack evidence held"
+    fi
+  fi
   cp "$tar_path" "$RUNNER_TEMP/it-shard-results/"
 done <<< "$group_sections"
 if (( ${#failed_sections[@]} )); then

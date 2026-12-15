@@ -1,6 +1,6 @@
 {
   "crawlerKey": "straumann",
-  "assembledAt": "2026-12-08T21:17:58.512Z",
+  "assembledAt": "2026-12-13T20:31:31.944Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -247,7 +247,7 @@
         "it": "responsabile-di-produzione-straumann-villeret",
         "en": "leading-production-straumann-villeret",
         "de": "produktionsleiter-straumann-villeret",
-        "fr": "production-leader-straumann-ch"
+        "fr": "production-leader-straumann-villeret"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -291,8 +291,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "production-leader-straumann-ch",
-        "production-leader-straumann-villeret"
+        "production-leader-straumann-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -305,7 +304,7 @@
           "production-leader-straumann-ch"
         ],
         "fr": [
-          "production-leader-straumann-villeret"
+          "production-leader-straumann-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T09:17:26.882Z",

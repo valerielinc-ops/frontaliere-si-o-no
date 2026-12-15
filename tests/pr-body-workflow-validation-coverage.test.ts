@@ -93,6 +93,35 @@ function bodyWriteCommands(source: string): Array<{ start: number; command: stri
   });
 }
 
+function bodyFileArgument(command: string): string | null {
+  const match = command.match(/--body-file(?:=\s*|\s+)(?:"([^"]+)"|'([^']+)'|([^\s\\]+))/);
+  return match?.[1] ?? match?.[2] ?? match?.[3] ?? null;
+}
+
+function crossStepBodyGate(payload: Payload, writerCommand: string): boolean {
+  const location = /^\$\.jobs\.([A-Za-z0-9_-]+)\.steps\[(\d+)\]\.run$/.exec(payload.location);
+  const bodyFile = bodyFileArgument(writerCommand);
+  if (!location || !bodyFile) return false;
+
+  const [, jobId, writerIndexText] = location;
+  const writerIndex = Number(writerIndexText);
+  const document = YAML.parse(fs.readFileSync(path.join(ROOT, payload.workflow), 'utf8'));
+  const steps = document?.jobs?.[jobId]?.steps;
+  const writer = steps?.[writerIndex];
+  if (!Array.isArray(steps) || typeof writer?.if !== 'string') return false;
+
+  return steps.slice(0, writerIndex).some((step: { id?: unknown; run?: unknown }) => {
+    if (typeof step?.id !== 'string' || typeof step.run !== 'string') return false;
+    const validatorSource = withoutShellComments(step.run);
+    const gate = validatorSource.indexOf('pr-body-check-gate.mjs');
+    const checkedBodyFile = bodyFileArgument(validatorSource.slice(gate < 0 ? 0 : gate));
+    const ready = validatorSource.search(/echo\s+["']?ready=true["']?\s*>>\s*["']?\$GITHUB_OUTPUT["']?/);
+    const writerRequiresReady = writer.if.includes(`steps.${step.id}.outputs.ready`)
+      && /\boutputs\.ready\s*==\s*["']true["']/.test(writer.if);
+    return gate >= 0 && checkedBodyFile === bodyFile && ready > gate && writerRequiresReady;
+  });
+}
+
 function scriptBodyWriteStart(source: string): number {
   const live = withoutSourceComments(source);
   const nodeCli = live.search(
@@ -174,14 +203,13 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
       const firstWrite = commands[0];
       const live = withoutShellComments(payload.source);
       const gate = live.indexOf('pr-body-check-gate.mjs');
+      const validatedBeforeWrite = gate >= 0
+        ? gate < firstWrite.start
+        : crossStepBodyGate(payload, firstWrite.command);
       expect(
-        gate,
-        `${payload.workflow} ${payload.location} writes a PR body but never invokes the shared gate`,
-      ).toBeGreaterThanOrEqual(0);
-      expect(
-        gate,
-        `${payload.workflow} ${payload.location} invokes the gate after its body write`,
-      ).toBeLessThan(firstWrite.start);
+        validatedBeforeWrite,
+        `${payload.workflow} ${payload.location} must gate this body file before writing the PR`,
+      ).toBe(true);
       expect(
         firstWrite.command,
         `${payload.workflow} ${payload.location} must pass the validated file to gh`,
@@ -384,6 +412,7 @@ describe('every workflow PR body writer crosses the deterministic gate', () => {
         GITHUB_SHA: 'fixture-sha',
         GITHUB_WORKSPACE: ROOT,
         LOOP_CLOCK_CORPUS_URL: bareRepo,
+        CORPUS_TRANSPORT_TEST_FIXTURE: 'true',
         GH_LOG: ghLog,
         PATH: `${fakeBin}${path.delimiter}${process.env.PATH ?? ''}`,
       };

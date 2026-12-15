@@ -1,0 +1,23 @@
+{
+  "companyKey": "aproda-ag",
+  "companyName": "Aproda AG",
+  "companyHost": "my.jobalino.ch",
+  "verifiedEmployerDomain": "aproda.ch",
+  "platform": "jobalino.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://my.jobalino.ch/de/jobpreview/17019?application=1"
+  ],
+  "detailTemplate": "/de/jobpreview/17019",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Spontanbewerbung / 80% - 100%"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-13T21:19:41.610Z",
+  "candidateKey": "aproda"
+}

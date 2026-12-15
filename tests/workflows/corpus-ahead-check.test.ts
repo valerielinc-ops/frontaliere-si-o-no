@@ -128,6 +128,17 @@ describe('il ricevitore gira da solo e parla', () => {
     expect(doc.permissions?.issues, '`issues: write` serve, o la issue non parte').toBe('write');
   });
 
+  it('holds legacy corpus reads before the checker can fetch a manifest', () => {
+    const steps = doc.jobs?.check?.steps ?? [];
+    const hold = steps.findIndex((step: { name?: string }) => step.name === 'Hold legacy corpus reads');
+    const checker = steps.findIndex((step: { name?: string }) => step.name === 'Corpus-ahead check');
+    expect(hold).toBeGreaterThanOrEqual(0);
+    expect(hold).toBeLessThan(checker);
+    expect(steps[hold]?.run).toContain('corpus-account-pause.mjs --consolato-sync');
+    expect(fs.readFileSync(path.join(ROOT, CHECKER), 'utf8'))
+      .toContain('if (CORPUS_ACCOUNT_PAUSED)');
+  });
+
   it('non copia niente: nessun rm -rf, nessun push verso il corpus', () => {
     // Il rimedio scelto e' un OSSERVATORE. Un mirror di `generator/` sarebbe
     // distruttivo in due modi indipendenti: spingerebbe sito → corpus,

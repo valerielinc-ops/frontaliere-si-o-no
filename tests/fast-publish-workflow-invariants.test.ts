@@ -64,6 +64,22 @@ describe('fast-publish workflow invariants', () => {
     );
   });
 
+  it('holds the legacy article destination before secrets or publication effects', () => {
+    const pauseIdx = workflow.indexOf('- name: Hold legacy article shard publisher before side effects');
+    const setupIdx = workflow.indexOf('- name: Setup Node.js');
+    const firebaseIdx = workflow.indexOf('- name: Prepare Firebase credentials');
+    const rcIdx = workflow.indexOf('- name: Load secrets from Remote Config (R2 + indexing)');
+    const assetIdx = workflow.indexOf('- name: Upload CDN assets (images)');
+    expect(setupIdx).toBeGreaterThan(-1);
+    expect(pauseIdx).toBeGreaterThan(setupIdx);
+    expect(pauseIdx).toBeLessThan(firebaseIdx);
+    expect(pauseIdx).toBeLessThan(rcIdx);
+    expect(pauseIdx).toBeLessThan(assetIdx);
+    expect(workflow.slice(pauseIdx, firebaseIdx)).toContain('--legacy-article-shard-writes');
+    expect(workflow).not.toMatch(/SHARD_ARTICOLI(?:FRONTALIERE|SVIZZERA)_(?:IT|EN|DE|FR)_DEPLOY_KEY/);
+    expect(workflow).not.toContain('environment: shard-secrets-overflow');
+  });
+
   it('pings search engines only after live verification, never before', () => {
     const stageIdx = workflow.indexOf('Stage verified URLs for shared Indexing API ledger');
     const notifyIdx = workflow.indexOf('Notify search engines through the shared ledger');

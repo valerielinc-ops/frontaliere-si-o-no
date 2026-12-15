@@ -1,6 +1,6 @@
 {
   "crawlerKey": "gzo-wetzikon",
-  "assembledAt": "2026-12-08T21:42:00.834Z",
+  "assembledAt": "2026-12-13T20:05:47.601Z",
   "runId": "48163329736",
   "jobs": [
     {
@@ -1094,9 +1094,9 @@
     },
     {
       "id": "gzo-wetzikon-b129d7184ce6",
-      "slug": "oberarztin-oberarzt-intensivmedizin-e-o-anasthesie-60-100-gzo-spital-wetzikon",
+      "slug": "medica-capoclinica-medico-capoclinica-in-medicina-intensiva-e-o-anestesia-60-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
-        "it": "oberarztin-oberarzt-intensivmedizin-e-o-anasthesie-60-100-gzo-spital-wetzikon",
+        "it": "medica-capoclinica-medico-capoclinica-in-medicina-intensiva-e-o-anestesia-60-100-gzo-spital-wetzikon-wetzikon",
         "en": "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch",
         "de": "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch",
         "fr": "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch"
@@ -1147,11 +1147,13 @@
       "pensum": "60 - 100%",
       "previousSlugs": [
         "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch",
-        "senior-physician-senior-physician-intensive-care-medicine-and-or-anesthesia-60-100-gzo-spital-wetzikon-wetzikon"
+        "senior-physician-senior-physician-intensive-care-medicine-and-or-anesthesia-60-100-gzo-spital-wetzikon-wetzikon",
+        "oberarztin-oberarzt-intensivmedizin-e-o-anasthesie-60-100-gzo-spital-wetzikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch"
+          "oberarztin-oberarzt-intensivmedizin-und-oder-anasthesie-60-100-gzo-wetzikon-ch",
+          "oberarztin-oberarzt-intensivmedizin-e-o-anasthesie-60-100-gzo-spital-wetzikon"
         ],
         "en": [
           "senior-physician-senior-physician-intensive-care-medicine-and-or-anesthesia-60-100-gzo-spital-wetzikon-wetzikon"
@@ -1357,9 +1359,9 @@
     },
     {
       "id": "gzo-wetzikon-f3b4baf68e56",
-      "slug": "fachfrau-mann-gesundheit-cfc-per-la-medizinische-bettenstation-100-gzo-spital-wetzikon",
+      "slug": "operatore-trice-sociosanitario-a-afc-per-il-reparto-di-degenza-medica-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
-        "it": "fachfrau-mann-gesundheit-cfc-per-la-medizinische-bettenstation-100-gzo-spital-wetzikon",
+        "it": "operatore-trice-sociosanitario-a-afc-per-il-reparto-di-degenza-medica-100-gzo-spital-wetzikon-wetzikon",
         "en": "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch",
         "de": "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch",
         "fr": "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch"
@@ -1410,11 +1412,13 @@
       "pensum": "100%",
       "previousSlugs": [
         "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch",
-        "healthcare-specialist-efz-for-the-medical-inpatient-ward-100-gzo-spital-wetzikon-wetzikon"
+        "healthcare-specialist-efz-for-the-medical-inpatient-ward-100-gzo-spital-wetzikon-wetzikon",
+        "fachfrau-mann-gesundheit-cfc-per-la-medizinische-bettenstation-100-gzo-spital-wetzikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch"
+          "fachfrau-mann-gesundheit-efz-fur-die-medizinische-bettenstation-100-gzo-wetzikon-ch",
+          "fachfrau-mann-gesundheit-cfc-per-la-medizinische-bettenstation-100-gzo-spital-wetzikon"
         ],
         "en": [
           "healthcare-specialist-efz-for-the-medical-inpatient-ward-100-gzo-spital-wetzikon-wetzikon"
@@ -2558,9 +2562,9 @@
     },
     {
       "id": "gzo-wetzikon-8982e2b56743",
-      "slug": "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-e-somnologie-100-gzo-spital-wetzikon",
+      "slug": "medica-assistente-medico-assistente-in-formazione-in-pneumologia-e-somnologia-100-gzo-spital-wetzikon-wetzikon",
       "slugByLocale": {
-        "it": "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-e-somnologie-100-gzo-spital-wetzikon",
+        "it": "medica-assistente-medico-assistente-in-formazione-in-pneumologia-e-somnologia-100-gzo-spital-wetzikon-wetzikon",
         "en": "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon",
         "de": "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon",
         "fr": "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon"
@@ -2609,11 +2613,13 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon"
+        "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon",
+        "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-e-somnologie-100-gzo-spital-wetzikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon"
+          "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-und-somnologie-100-gzo-wetzikon",
+          "assistenzarztin-assistenzarzt-in-weiterbildung-pneumologie-e-somnologie-100-gzo-spital-wetzikon"
         ]
       },
       "firstSeenAt": "2026-11-05T21:45:50.352Z",

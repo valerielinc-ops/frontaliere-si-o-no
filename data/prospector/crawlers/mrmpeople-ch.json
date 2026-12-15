@@ -1,0 +1,27 @@
+{
+  "companyKey": "mrmpeople-ch",
+  "companyName": "mrm People AG",
+  "companyHost": "thejob.website",
+  "verifiedEmployerDomain": "mrmpeople.ch",
+  "platform": "thejob.website",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.thejob.website/"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "U UBS Stellt gerade ein Client Account Manager Singapore",
+    "N Nike Stellt gerade ein Senior, Digital Product Designer, Strategic Initiatives Beaverton",
+    "A Anthropic Stellt gerade ein Staff+ Software Engineer, Multi-Agent Systems London",
+    "M MongoDB Stellt gerade ein Senior Software Engineer, Query Optimization New York",
+    "S Stripe Stellt gerade ein Account Executive, Enterprise (Grower) New York"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-12T21:20:37.321Z",
+  "candidateKey": "mrm-people@kloten"
+}

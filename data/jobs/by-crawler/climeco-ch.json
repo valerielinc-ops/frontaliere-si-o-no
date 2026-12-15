@@ -1,13 +1,13 @@
 {
   "crawlerKey": "climeco-ch",
-  "assembledAt": "2026-12-08T21:29:17.885Z",
+  "assembledAt": "2026-12-13T19:56:02.879Z",
   "runId": "48164359364",
   "jobs": [
     {
       "id": "climeco-ch-ffde4bd2f3d1",
-      "slug": "responsabile-di-progetto-heizung-klima-kalte-climeco-ag-bern",
+      "slug": "responsabile-di-progetto-riscaldamento-climatizzazione-refrigerazione-climeco-ag-bern",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-heizung-klima-kalte-climeco-ag-bern",
+        "it": "responsabile-di-progetto-riscaldamento-climatizzazione-refrigerazione-climeco-ag-bern",
         "en": "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch",
         "de": "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch",
         "fr": "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch"
@@ -55,11 +55,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch"
+        "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch",
+        "responsabile-di-progetto-heizung-klima-kalte-climeco-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch"
+          "projektleiter-in-heizung-klima-kalte-bern-be-climeco-ch-ch",
+          "responsabile-di-progetto-heizung-klima-kalte-climeco-ag-bern"
         ]
       },
       "firstSeenAt": "2026-12-07T21:46:15.950Z",

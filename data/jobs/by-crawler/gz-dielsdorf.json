@@ -1,6 +1,6 @@
 {
   "crawlerKey": "gz-dielsdorf",
-  "assembledAt": "2026-12-08T21:33:08.315Z",
+  "assembledAt": "2026-12-13T20:05:33.812Z",
   "runId": "48164153697",
   "jobs": [
     {
@@ -421,7 +421,7 @@
       "slugByLocale": {
         "it": "responsabile-del-team-it-gesundheitszentrum-dielsdorf-dielsdorf",
         "en": "it-team-lead-gesundheitszentrum-dielsdorf-dielsdorf",
-        "de": "teamleiter-in-it-gz-dielsdorf-dielsdorf",
+        "de": "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf",
         "fr": "responsable-d-equipe-it-gesundheitszentrum-dielsdorf-dielsdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
@@ -468,8 +468,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "teamleiter-in-it-gz-dielsdorf-dielsdorf",
-        "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
+        "teamleiter-in-it-gz-dielsdorf-dielsdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -479,7 +478,7 @@
           "teamleiter-in-it-gz-dielsdorf-dielsdorf"
         ],
         "de": [
-          "teamleiter-in-it-gesundheitszentrum-dielsdorf-dielsdorf"
+          "teamleiter-in-it-gz-dielsdorf-dielsdorf"
         ],
         "fr": [
           "teamleiter-in-it-gz-dielsdorf-dielsdorf"
@@ -1003,12 +1002,12 @@
     },
     {
       "id": "gz-dielsdorf-5143d81b3875",
-      "slug": "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf",
+      "slug": "gestione-del-dipartimento-di-cure-ospedaliere-focus-sulla-demenza-gesundheitszentrum-dielsdorf-dielsdorf",
       "slugByLocale": {
         "de": "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf",
-        "it": "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf",
-        "en": "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf",
-        "fr": "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf"
+        "it": "gestione-del-dipartimento-di-cure-ospedaliere-focus-sulla-demenza-gesundheitszentrum-dielsdorf-dielsdorf",
+        "en": "department-management-inpatient-care-focus-on-dementia-gesundheitszentrum-dielsdorf-dielsdorf",
+        "fr": "prise-en-charge-par-le-departement-des-soins-hospitaliers-accent-sur-la-demence-gesundheitszentrum-dielsdorf-dielsdorf"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
@@ -1070,16 +1069,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:32:57.749Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:32:57.749Z"
+      "firstSeenAt": "2026-12-08T21:32:57.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf"
+        ],
+        "en": [
+          "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf"
+        ],
+        "fr": [
+          "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf"
+        ]
+      },
+      "previousSlugs": [
+        "abteilungsleitung-stationare-pflege-schwerpunkt-demenz-gz-dielsdorf-dielsdorf"
+      ]
     },
     {
       "id": "gz-dielsdorf-fb1929492189",
-      "slug": "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf",
+      "slug": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
       "slugByLocale": {
         "de": "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
-        "it": "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf",
-        "en": "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
-        "fr": "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+        "it": "direzione-di-reparto-con-specializzazione-in-cure-palliative-riabilitazione-cure-acute-e-transitorie-gesundheitszentrum",
+        "en": "head-of-department-with-focus-on-palliative-rehabilitation-acute-and-transitional-care-gesundheitszentrum-dielsdorf",
+        "fr": "chef-de-departement-en-matiere-de-soins-palliatifs-de-readaptation-de-soins-actifs-et-de-soins-de-transition"
       },
       "company": "Gesundheitszentrum Dielsdorf",
       "companyKey": "gz-dielsdorf",
@@ -1127,11 +1140,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
+          "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
+        ],
+        "en": [
+          "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+        ],
+        "fr": [
           "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
         ]
       },
       "previousSlugs": [
-        "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz"
+        "abteilungsleitung-mit-schwerpunkt-palliativ-rehabilitatlion-akut-und-ubergangspflege-gz",
+        "abteilungsleitung-con-schwerpunkt-palliativ-rehabilitatlion-akut-e-ubergangspflege-gesundheitszentrum-dielsdorf"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

@@ -217,7 +217,7 @@ describe('frontaliere article first-render work', () => {
     expect(detailGuard).toBeGreaterThanOrEqual(0);
     expect(overlayFetch).toBeGreaterThan(detailGuard);
     expect(blogArticlesSource.slice(detailGuard, overlayFetch)).toContain("setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });");
-    expect(blogArticlesSource).toMatch(/\}, \[section, locale, registryRetry, selectedArticle\]\);/);
+    expect(blogArticlesSource).toMatch(/\}, \[section, locale, registryRetry, selectedArticle, buildArticleRoute\]\);/);
   });
 
   it('does not invoke automatic One Tap on article detail routes', () => {

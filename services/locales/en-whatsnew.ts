@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31026.title': "Swiss fuel prices",
+  'whatsNew.v31026.fuelPrices.title': "Compare Ticino and Swiss fuel prices",
+  'whatsNew.v31026.fuelPrices.desc': "The Ticino petrol and diesel pages now show the national TCS sample average, the collection date and a link to stations by canton.",
   'whatsNew.v31025.title': "CV and job matches in your profile",
  'whatsNew.v31025.candidateProfile.title': "Your application profile",
  'whatsNew.v31025.candidateProfile.desc': "Save your CV and verified answers in your profile. See relevant jobs and choose whether to receive proposal emails.",

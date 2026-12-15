@@ -1,5 +1,5 @@
 import { canonicalJson, digestDocument } from './canonical-json-digest.mjs';
-import { GROUP_MANIFEST_REASON_CODES } from './crawler-generation-ledger.mjs';
+import { GROUP_MANIFEST_REASON_CODES, isCrawlerCallerRepository } from './crawler-generation-ledger.mjs';
 import { validateCrawlerGenerationReceipt } from './crawler-generation-receipt.mjs';
 import { isCrawlerGenerationToken } from './crawler-generation-token.mjs';
 import {
@@ -101,7 +101,6 @@ const HASH_RE = /^sha256:[a-f0-9]{64}$/;
 const COMMIT_RE = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const OBJECT_RE = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const SLICE_RE = /^data\/jobs\/by-crawler\/[a-z0-9][a-z0-9._-]*\.json$/;
-const REPOSITORY_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const CRAWLER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,127}$/;
 const RECEIPT_OUTCOME_SET = new Set(['noop', 'pushed', 'push_contention', 'failed']);
 const ACCEPTED_RECEIPT_OUTCOMES = new Set(['noop', 'pushed']);
@@ -474,7 +473,7 @@ export function validateGroupTerminalManifest(manifest) {
   if (manifest.schemaVersion !== 1) errors.push('unsupported_schema_version');
   if (!isCrawlerGroupId(manifest.group)) errors.push('invalid_group');
   if (!isCrawlerGenerationToken(manifest.generationToken)) errors.push('invalid_generation_token');
-  if (!REPOSITORY_RE.test(manifest.callerRepository ?? '')) errors.push('invalid_caller_repository');
+  if (!isCrawlerCallerRepository(manifest.callerRepository)) errors.push('invalid_caller_repository');
   if (!validRunId(manifest.callerRunId)) errors.push('invalid_caller_run_id');
   if (!Number.isInteger(manifest.callerRunAttempt) || manifest.callerRunAttempt < 1) errors.push('invalid_caller_run_attempt');
   if (manifest.artifactName !== `crawler-group-${manifest.group}-terminal-${manifest.callerRunId}`) errors.push('invalid_artifact_name');

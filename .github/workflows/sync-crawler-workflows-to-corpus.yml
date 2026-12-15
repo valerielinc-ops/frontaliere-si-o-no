@@ -53,6 +53,7 @@ jobs:
             /scripts/lib/pr-body-sections-check.mjs
             /scripts/ci/sync-crawler-workflows-to-corpus.sh
             /scripts/ci/lib/corpus-account-pause.mjs
+            /scripts/ci/lib/corpus-transport-guard.sh
           sparse-checkout-cone-mode: false
 
       - name: Check corpus account pause

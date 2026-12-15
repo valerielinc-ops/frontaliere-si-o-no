@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2026-12-08T21:19:29.980Z",
+  "assembledAt": "2026-12-13T20:06:33.254Z",
   "runId": "48160849642",
   "jobs": [
     {
@@ -3565,12 +3565,12 @@
     },
     {
       "id": "hib-broye-1195aee5f229",
-      "slug": "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne",
+      "slug": "cucina-100-hopital-intercantonal-de-la-broye-hib-payerne",
       "slugByLocale": {
         "fr": "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne",
-        "it": "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne",
-        "en": "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne",
-        "de": "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne"
+        "it": "cucina-100-hopital-intercantonal-de-la-broye-hib-payerne",
+        "en": "apprentice-100-cook-hopital-intercantonal-de-la-broye-hib-payerne",
+        "de": "lehrling-100-koch-hopital-intercantonal-de-la-broye-hib-payerne"
       },
       "company": "Hôpital Intercantonal de la Broye (HIB)",
       "companyKey": "hib-broye",
@@ -3632,7 +3632,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:18:53.465Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:18:53.465Z"
+      "firstSeenAt": "2026-12-08T21:18:53.465Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-e-cuisinier-ere-a-100-hib-broye-payerne"
+      ]
     },
     {
       "id": "hib-broye-18f96048ba0c",

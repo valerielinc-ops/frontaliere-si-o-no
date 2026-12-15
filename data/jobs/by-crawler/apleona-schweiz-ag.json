@@ -1,6 +1,6 @@
 {
   "crawlerKey": "apleona-schweiz-ag",
-  "assembledAt": "2026-12-08T21:33:55.225Z",
+  "assembledAt": "2026-12-13T19:50:53.568Z",
   "runId": "48163945876",
   "jobs": [
     {
@@ -670,12 +670,12 @@
     },
     {
       "id": "apleona-schweiz-ag-c3c7c99baeee",
-      "slug": "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil",
+      "slug": "personale-di-ricezione-m-f-d-50-apleona-schweiz-ag-allschwil",
       "slugByLocale": {
         "de": "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil",
-        "it": "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil",
-        "en": "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil",
-        "fr": "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil"
+        "it": "personale-di-ricezione-m-f-d-50-apleona-schweiz-ag-allschwil",
+        "en": "reception-staff-m-f-d-50-apleona-schweiz-ag-allschwil",
+        "fr": "personnel-de-reception-h-f-d-50-apleona-schweiz-ag-allschwil"
       },
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
@@ -735,7 +735,21 @@
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:33:12.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil"
+        ],
+        "en": [
+          "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil"
+        ],
+        "fr": [
+          "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil"
+        ]
+      },
+      "previousSlugs": [
+        "empfangsmitarbeiter-m-w-d-50-apleona-schweiz-ag-allschwil"
+      ]
     }
   ]
 }

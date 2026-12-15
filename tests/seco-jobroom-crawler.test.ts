@@ -71,6 +71,19 @@ const feedResponse = (url: string, status: number, body: string, total?: number)
 };
 
 describe('classifyAdvertisement — what may be published', () => {
+  it.each([
+    ['Cuoco', { it: 'Cuoco', de: 'Koch', en: 'Cook', fr: 'Cuisinier' }],
+    ['Infermiere', { it: 'Infermiere', de: 'Pflegefachperson', en: 'Nurse', fr: 'Infirmier' }],
+    ['Aiuto cuoco', { de: 'Aiuto cuoco' }],
+    ['Kaley Cuoco', { de: 'Kaley Cuoco' }],
+  ])('separates the source title %s from the description language on entry', (title, titles) => {
+    const { job } = classify(ad('role', {
+      jobContent: { jobDescriptions: [{ languageIsoCode: 'de', title, description: BODY }] },
+    })).candidate;
+    expect(job).toMatchObject({ title, sourceLang: 'de', descriptionByLocale: { de: BODY } });
+    expect(job.titleByLocale).toEqual(titles);
+  });
+
   it('publishes a public ad with the source fields the job page needs', () => {
     const { job } = classify(ad('a1')).candidate;
     expect(job).toMatchObject({
