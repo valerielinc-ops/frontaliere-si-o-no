@@ -8,6 +8,8 @@ import {
   SHARED_DATA_DIRS,
   shellSiblingRefs,
   npmScriptRefs,
+  brandRelabelParserRefs,
+  crossMemberSliceKeys,
   shellRefs,
   shellMissingRefs,
   SHELL_DELIVERY_RE,
@@ -121,6 +123,54 @@ describe('script di shell: fratelli chiamati per nome', () => {
       'echo data/x.js',
     ].join('\n');
     expect(shellSiblingRefs('scripts/lib/a.sh', text, tree).sort()).toEqual(['scripts/ci/d.mjs', 'scripts/lib/b.sh', 'scripts/lib/c.mjs']);
+  });
+});
+
+describe('membri con le slice di piu\' chiavi', () => {
+  it('trova nelle stringhe dello script le chiavi che sono slice esistenti, escluse le proprie', () => {
+    const tree = new Set(['data/jobs/by-crawler/swatchgroup.json', 'data/jobs/by-crawler/rado.json', 'data/jobs/by-crawler/nivarox-swatch-group.json']);
+    const source = `const KEYS = ['swatchgroup', "rado", \`nivarox-swatch-group\`, 'non-una-slice'];`;
+    expect(crossMemberSliceKeys([source], ['swatchgroup'], tree)).toEqual(['nivarox-swatch-group', 'rado']);
+    expect(crossMemberSliceKeys([], ['x'], tree)).toEqual([]);
+  });
+
+  it('sul repository il gruppo 06 porta i dati delle sei societa\' Swatch Group (C4)', () => {
+    const tracked = trackedFiles();
+    const result = groupClosure({ group: '06', treeList: tracked, root: REPO });
+    const paths = new Set(result.paths);
+    for (const key of ['swiss-timing-swatch-group', 'comadur-swatch-group', 'eta-sa-swatch-group', 'nivarox-swatch-group', 'rado', 'swatch-group-assembly']) {
+      expect(paths.has(`data/jobs/by-crawler/${key}.json`), key).toBe(true);
+    }
+    expect(result.crossMemberKeys).toContain('rado');
+    // un gruppo senza membri multi-chiave non porta altre slice oltre le proprie
+    const plain = groupClosure({ group: '24', treeList: tracked, root: REPO });
+    expect(plain.paths.filter((p: string) => p.startsWith('data/jobs/by-crawler/')).length).toBeLessThan(60);
+  });
+});
+
+describe('letture nascoste dei parser (brand relabel)', () => {
+  it('ricava i parser dalla lista chiusa del modulo, ignora commenti e file inesistenti', () => {
+    const source = `export const BRAND_RELABELLED_CRAWLER_KEYS = Object.freeze([
+      // #7474 — commento con 'finta-chiave'
+      'ipersonal',
+      "med-ipersonal",
+      'senza-parser',
+    ]);`;
+    const tree = new Set(['scripts/lib/ipersonal-job-parser.mjs', 'scripts/lib/med-ipersonal-job-parser.mjs']);
+    expect(brandRelabelParserRefs(source, tree)).toEqual(['scripts/lib/ipersonal-job-parser.mjs', 'scripts/lib/med-ipersonal-job-parser.mjs']);
+    expect(brandRelabelParserRefs('niente', tree)).toEqual([]);
+    expect(brandRelabelParserRefs(undefined as unknown as string, tree)).toEqual([]);
+  });
+
+  it('sul repository ogni gruppo porta i parser delle chiavi rietichettate (C4, gruppo 05)', () => {
+    const tracked = trackedFiles();
+    const source = fs.readFileSync(path.join(REPO, 'scripts/lib/crawler-brand-relabel.mjs'), 'utf8');
+    const refs = brandRelabelParserRefs(source, new Set(tracked));
+    expect(refs).toContain('scripts/lib/med-ipersonal-job-parser.mjs');
+    for (const id of ['05', '24']) {
+      const paths = new Set(groupClosure({ group: id, treeList: tracked, root: REPO }).paths);
+      for (const ref of refs) expect(paths.has(ref), `gruppo ${id}: ${ref}`).toBe(true);
+    }
   });
 });
 
