@@ -1047,8 +1047,13 @@ async function main() {
 
   const { db } = await initFirebase();
 
-  const { docs: deliveryDocs, usedFallback } = await loadDeliveries(db, fetchFloor);
-  const eventDocs = await loadEvents(db, fetchFloor);
+  const [{ docs: deliveryDocs, usedFallback }, eventDocs] = await Promise.all([
+    loadDeliveries(db, fetchFloor),
+    loadEvents(db, fetchFloor),
+  ]);
+  if (!JSON_OUT) {
+    console.log(`   Loaded ${deliveryDocs.length} delivery records and ${eventDocs.length} engagement events.`);
+  }
 
   // #6550: the 90-180d qualification history for the `personal` cohort only —
   // one subcollection query per subscriber that got a personal delivery, not a
