@@ -276,12 +276,23 @@ function nativeQuestionText(value, counter = null) {
       const node = id && document.getElementById(id);
       return node ? rawText(node.innerText || node.textContent) : '';
     };
+    const zohoRow = element.closest('.crc-form-row:not(.crc-form-sec)');
+    const zohoRowLabel = zohoRow && oneQuestionGroup(zohoRow, element)
+      ? zohoRow.querySelector(':scope > label.crm-from-label')
+      : null;
+    const zohoLyteHost = element.closest('lyte-checkbox.lyteCheckboxEmptyLabel');
+    const isZohoEmptyLyteReference = id => {
+      if (!zohoRowLabel || !zohoLyteHost || !rawText(zohoRowLabel.innerText || zohoRowLabel.textContent)) return false;
+      const nodes = [...document.querySelectorAll('[id]')].filter(node => node.id === id);
+      return nodes.length === 1 && zohoLyteHost.contains(nodes[0]) && nodes[0].hasAttribute('lyte-label')
+        && !rawText(nodes[0].innerText || nodes[0].textContent);
+    };
     const referenceAttributes = ['aria-labelledby', 'aria-describedby', 'aria-details'];
     const referenceIds = referenceAttributes.flatMap(attribute => (element.getAttribute(attribute) || '').split(/\s+/).filter(Boolean));
     const unresolvedReference = referenceIds.some(id => !document.getElementById(id));
     const emptyReference = referenceIds.some(id => {
       const node = document.getElementById(id);
-      return Boolean(node) && !rawText(node.innerText || node.textContent);
+      return Boolean(node) && !rawText(node.innerText || node.textContent) && !isZohoEmptyLyteReference(id);
     });
     const ariaLabelText = rawText(element.getAttribute('aria-label') || '');
     const ariaDescriptionText = rawText(element.getAttribute('aria-description') || '');
@@ -291,8 +302,16 @@ function nativeQuestionText(value, counter = null) {
     const ariaDescription = clean(ariaDescriptionText);
     const title = clean(titleText);
     const placeholder = clean(placeholderText);
-    const descriptionTexts = ['aria-describedby', 'aria-details'].flatMap(attribute =>
-      (element.getAttribute(attribute) || '').split(/\s+/).filter(Boolean).map(rawTextOf)).filter(Boolean);
+    const zohoTooltipTexts = zohoRowLabel
+      ? [...zohoRowLabel.querySelectorAll('rec-form-tooltip [aria-label]')]
+        .map(node => rawText(node.getAttribute('aria-label') || ''))
+        .filter(Boolean)
+      : [];
+    const descriptionTexts = [
+      ...['aria-describedby', 'aria-details'].flatMap(attribute =>
+        (element.getAttribute(attribute) || '').split(/\s+/).filter(Boolean).map(rawTextOf)),
+      ...zohoTooltipTexts,
+    ].filter(Boolean);
     const description = descriptionTexts.join(' ');
     const associatedLabels = [...(element.labels || [])].map(node => rawText(node.innerText || node.textContent)).filter(Boolean);
     const references = referenceIds.map(rawTextOf);
@@ -300,13 +319,14 @@ function nativeQuestionText(value, counter = null) {
       primaryLabel,
       ...associatedLabels,
       ...references,
+      ...zohoTooltipTexts,
       ariaLabelText, ariaDescriptionText, titleText, placeholderText,
     ].map(clean).filter(Boolean);
     const labels = [...new Set(allLabels)].slice(0, 12);
     // clean() truncates each string at 300 characters and the stored contract
     // caps labels at 12 entries. Preserve a fail-closed marker if either cap
     // could hide a contradictory control role from the consent guard.
-    const privacyMetadataIncomplete = [primaryLabel, ...associatedLabels, ...references,
+    const privacyMetadataIncomplete = [primaryLabel, ...associatedLabels, ...references, ...zohoTooltipTexts,
       ariaLabelText, ariaDescriptionText, titleText, placeholderText].some(value => String(value || '').length >= 300)
       || description.length > 600 || allLabels.length > 12 || unresolvedReference || emptyReference;
     return {
@@ -321,7 +341,8 @@ function nativeQuestionText(value, counter = null) {
   };
   // Umantis places the shared question and required marker in the caption
   // column, separate from the individual option labels in the control column.
-  const QUESTION_GROUP_SELECTOR = '.form_content_row, fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
+  // Zoho Recruit places them in `.crc-form-row` (`label.crm-from-label` + `.crc-form-field`).
+  const QUESTION_GROUP_SELECTOR = '.form_content_row, .crc-form-row:not(.crc-form-sec), fieldset, [role="group"], [role="radiogroup"], .field, .form-group, .application-question, li';
   const QUESTION_LABEL_SELECTOR = '.form_content_row > .form_content_left_boundary > .form_content_left, legend, .label, .question, h1, h2, h3, h4, [role="heading"], label, [class*="label"], [class*="question"], [class*="title"]';
   const DATE_QUESTION_SELECTOR = '[ui5-date-picker], [data-scope="date-picker"][data-part="root"]';
   const QUESTION_CONTROL_SELECTOR = `input, select, textarea, [role="combobox"], [role="radio"], [role="checkbox"], button[aria-haspopup="listbox"], [role="button"][aria-haspopup="listbox"], ${DATE_QUESTION_SELECTOR}`;
@@ -632,6 +653,7 @@ function nativeQuestionText(value, counter = null) {
   };
   const hasRequiredControlSignal = (element, labelText) =>
     element.required || hasAriaRequired(element) || element.hasAttribute('data-required')
+      || Boolean(element.closest('lyte-checkbox.mandatoryField'))
       || hasRequiredMarker(element, labelText ?? labelFor(element));
   const SITE_SEARCH_TEXT_RE = /\b(?:search|suche|suchen|find(?:en)?|recherche|rechercher|cerca|buscar|busca|query)\b/i;
   const hasSiteSearchIdentity = (element) => [
@@ -2075,9 +2097,14 @@ function nativeQuestionText(value, counter = null) {
     || hasCloudflareChallengeScript
     || hasCloudflareChallengeToken
     || hasCloudflareChallengeRuntime;
-  const IMAGE_CAPTCHA_FIELD_RE = /(?:digita|inserisci|scrivi|riporta|type|enter|saisissez|entrez|geben\s+sie).{0,40}(?:testo|caratteri|codice|text|characters?|code|zeichen).{0,40}(?:immagine|sopra|sotto|image|picture|below|above|bild|ci-(?:dessus|dessous))|\bcaptcha\b/i;
+  const IMAGE_CAPTCHA_FIELD_RE = /(?:digita|inserisci|scrivi|riporta|copia|ricopia|type|enter|write|copy|solve|match|saisissez|entrez|tapez|recopiez|geben\s+sie|tippen\s+sie).{0,50}(?:(?:testo|caratteri|codice|cifre|lettere|parola|text|characters?|code|digits?|letters?|word|zeichen|buchstaben|ziffern|wort|texte|caracteres|chiffres).{0,50}(?:immagine|figura|riquadro|sopra|sotto|mostrat[oa]|image|picture|photo|box|above|below|shown|displayed|bild|grafik|oben|unten|ci-(?:dessus|dessous)|affiche)|(?:immagine|figura|sopra|sotto|below|above|shown|image|picture|bild).{0,35}(?:testo|caratteri|codice|cifre|lettere|text|characters?|code|digits?|letters?|zeichen))|\b(?:type\s+below\s+image\s+text|image\s+verification\s+(?:text|code)|security\s+(?:code|check)\s+image|testo\s+(?:nell['’]|d[ei]ll['’]|sotto\s+l['’])?\s*immagine|codice\s+(?:di\s+sicurezza\s+)?(?:nell['’]|d[ei]ll['’])?\s*immagine|codice\s+di\s+verifica\s+(?:visivo|immagine))\b|\b(?:cap[\s._-]*tcha|re-?captcha|h-?captcha|anti-?bot|human\s+verification|verify\s+(?:that\s+)?(?:you\s+are|you're)\s+human)\b/i;
+  const CAPTCHA_EXPERIENCE_RE = /\b(?:years?\s+(?:of\s+)?experience|anni\s+di\s+esperienza|experience\s+(?:with|in|using|building|implementing)|esperienza\s+(?:con|su|nell)|have\s+you\s+(?:ever\s+)?(?:used|built|implemented|integrated)|hai\s+(?:mai\s+)?(?:usato|implementato|integrato))\b/i;
   const imageCaptcha = fields.some((field) => field.kind === 'text'
-    && IMAGE_CAPTCHA_FIELD_RE.test(`${field.label || ''} ${field.placeholder || ''} ${field.name || ''}`));
+    && (
+      /\bcaptcha\b/i.test(String(field.section || ''))
+      || (!CAPTCHA_EXPERIENCE_RE.test(`${field.label || ''} ${field.placeholder || ''} ${field.ariaLabel || ''}`)
+        && IMAGE_CAPTCHA_FIELD_RE.test(`${field.label || ''} ${field.placeholder || ''} ${field.ariaLabel || ''} ${field.name || ''}`))
+    ));
   const captcha = [...document.querySelectorAll('iframe')].some((frame) => {
     const src = String(frame.getAttribute('src') || '');
     const rect = frame.getBoundingClientRect();

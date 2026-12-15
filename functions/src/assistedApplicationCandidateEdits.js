@@ -5,6 +5,7 @@ import { candidateAnswerFact, candidateFactAnswerForQuestion, candidateFactIdent
 import { hasPortalQuestionEvidence, portalQuestionText, readablePortalQuestionText, unreadablePortalQuestion } from './lib/portalQuestionText.js';
 import { provenOptionalOperationalPortalQuestion } from './lib/portalNativeContract.js';
 import { isPreferredWorkloadQuestion, WORKLOAD_PREFERENCE_KEY } from './lib/workloadQuestion.js';
+import { isCaptchaQuestion } from './lib/captchaQuestion.js';
 /**
  * What the candidate may change on the review page before approving (owner
  * decision 2026-09-30): the cover letter, the e-mail to the employer (only
@@ -929,7 +930,8 @@ export function rememberCandidateQuestionAnswers({ questions, answers = {}, prev
 /** Whether a language ability question still needs an answer after facts from the CV are applied. */
 export function questionNeedsCandidateAnswer(question, profile, draft) {
   return Boolean(question) && !provenOptionalOperationalPortalQuestion(question, draft)
-    && !unreadablePortalQuestion(question) && !languageExplicitlyAbsent(profile, question?.question);
+    && !unreadablePortalQuestion(question) && !isCaptchaQuestion(question)
+    && !languageExplicitlyAbsent(profile, question?.question);
 }
 
 /** A required application consent remains open unless the candidate explicitly agrees. */

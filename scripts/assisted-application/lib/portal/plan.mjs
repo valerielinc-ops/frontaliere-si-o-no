@@ -18,7 +18,7 @@ import { WORK_HISTORY_SECTION_RE } from '../../../../functions/src/lib/workHisto
 import { codexPrompt } from '../../../../functions/src/assistedApplicationAiPrompts.js';
 import { ANSWER_VALIDATION_SCHEMA } from '../../../../functions/src/lib/answerRules.js';
 import { EXTRA_DOCUMENT_SLOTS } from '../../../../functions/src/assistedApplicationExtraDocuments.js';
-import { hasConsentContradiction, isApplicationDataProcessingConsent, isConsentPurpose, isNoticeDialog, isNoticeRequest, isNoticeReview, isOptionalPurpose, isPrivacyReviewAcknowledgment, isRequiredNotice, privacyReviewAcknowledgmentShape, privacySemanticIdentifiers } from '../../../../functions/src/lib/applicationConsent.js';
+import { hasConsentContradiction, isApplicationDataProcessingConsent, isApplicationPrivacyRightsAcknowledgment, isConsentPurpose, isNoticeDialog, isNoticeRequest, isNoticeReview, isOptionalPurpose, isPortalConsentPreferencePrompt, isPrivacyReviewAcknowledgment, isRequiredNotice, privacyReviewAcknowledgmentShape, privacySemanticIdentifiers } from '../../../../functions/src/lib/applicationConsent.js';
 import { documentsHeldAsked, yesOption } from '../../../../functions/src/lib/documentQuestions.js';
 import { civilStatusCode, civilStatusCodes, civilStatusOption, isCivilStatusField } from '../../../../functions/src/lib/personalFacts.js';
 import { isIdentityEmailConfirmation } from '../../../../functions/src/lib/identityEmail.js';
@@ -245,9 +245,17 @@ export function ownConsent(field) {
     && privacyRepresentations.every(value => privacyReviewAcknowledgmentShape(value).exact)
     && privacyRepresentations.some(value => isPrivacyReviewAcknowledgment(value, field, ...privacyRepresentations, ...supplementalPrivacyLabels));
   const privacyReviewShape = privacyRepresentations.some(value => privacyReviewAcknowledgmentShape(value).shape);
+  const privacyRightsAck = privacyRepresentations.length > 0
+    && isApplicationPrivacyRightsAcknowledgment(consentText, field, ...privacyRepresentations, ...supplementalPrivacyLabels);
   const applicationDataProcessingConsent = isApplicationDataProcessingConsent(consentText, field, ...privacyRepresentations, ...supplementalPrivacyLabels);
-  const ownText = OWN_CONSENT.test(label) || legacyApplicationConsent || privacyReviewAck || applicationDataProcessingConsent || isConsentPurpose(label);
-  return field?.kind === 'checkbox' && (Boolean(field.required) || CONSENT_ACCEPTANCE.test(label) || legacyApplicationConsent || privacyReviewAck || applicationDataProcessingConsent) && ownText
+  const portalConsentPreference = isPortalConsentPreferencePrompt(
+    privacyRepresentations.join(' '),
+    field,
+    ...privacyRepresentations,
+    ...supplementalPrivacyLabels,
+  );
+  const ownText = OWN_CONSENT.test(label) || legacyApplicationConsent || privacyReviewAck || privacyRightsAck || applicationDataProcessingConsent || portalConsentPreference || isConsentPurpose(label);
+  return field?.kind === 'checkbox' && (Boolean(field.required) || CONSENT_ACCEPTANCE.test(label) || legacyApplicationConsent || privacyReviewAck || privacyRightsAck || applicationDataProcessingConsent || portalConsentPreference) && ownText
     && !NEGATED_CONSENT.test(consentText) && !isOptionalPurpose(consentText) && !DECLARES_FACT.test(consentText)
     && !languageFactMetadata
     && !(privacyReviewShape && !privacyReviewAck)
