@@ -135,6 +135,11 @@ export function evaluateRobots(robotsText, path, agentToken = 'frontalierebot') 
 
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Same scheme, host and port. */
+export function sameOrigin(a, b) {
+  try { return new URL(a).origin === new URL(b).origin; } catch { return false; }
+}
+
 /**
  * Whether a response URL is still the site that was asked for: same scheme-less
  * host once a leading `www.` is dropped. A redirect to another site was never
@@ -340,6 +345,17 @@ export function createAntiBotFetcher({
         stats.refused += 1;
         log(`⚠️ antibot-fetch[${step}] ${host}: redirected to another site (${new URL(page.url).host}) for ${url.pathname}`);
         return null;
+      }
+      if (page.url && !sameOrigin(rawUrl, page.url)) {
+        // Same host, another scheme or port: that origin has its own robots.txt,
+        // and it must allow the path the redirect landed on.
+        const landed = new URL(page.url);
+        const landedRobots = await readRobots(landed.origin, landed.host.toLowerCase());
+        if (!landedRobots.readable || !evaluateRobots(landedRobots.text, `${landed.pathname}${landed.search}`).allowed) {
+          stats.robotsBlocked += 1;
+          log(`⚠️ antibot-fetch[${step}] ${host}: redirected to ${landed.origin}, whose robots.txt ${landedRobots.readable ? 'disallows' : 'cannot be read for'} ${landed.pathname}`);
+          return null;
+        }
       }
       const challenged = looksLikeAntiBotChallenge(page.body);
       if (page.status >= 200 && page.status < 300 && !challenged && page.body.trim()) return page.body;

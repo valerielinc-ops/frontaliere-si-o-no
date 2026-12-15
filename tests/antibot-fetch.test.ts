@@ -6,6 +6,7 @@ import {
   antiBotStepFor,
   createAntiBotFetcher,
   evaluateRobots,
+  sameOrigin,
   sameSiteAfterRedirect,
 } from '../scripts/lib/antibot-fetch.mjs';
 
@@ -240,6 +241,50 @@ describe('robots.txt policy per origin, redirects and the status of the navigati
     expect(await fetcher.fetchHtml('https://a.test/moved')).toBeNull();
     expect(await fetcher.fetchHtml('https://www.b.test/ok')).toBe(GOOD);
     expect(sameSiteAfterRedirect('https://a.test/x', 'https://sub.a.test/x')).toBe(false);
+  });
+
+  it('applies the robots.txt of the origin a redirect lands on, for the path it lands on', async () => {
+    const pages = {
+      'http://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nAllow: /' }],
+      'http://example.test/private': [{ status: 200, body: GOOD }],
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nDisallow: /private' }],
+      'http://example.test/public': [{ status: 200, body: GOOD }],
+    };
+    const h = harness(pages);
+    const base = h.options.transport;
+    const options = { ...h.options, transport: async (url: string) => {
+      const page = await base(url);
+      if (url === 'http://example.test/private') return { ...page, url: 'https://example.test/private' };
+      if (url === 'http://example.test/public') return { ...page, url: 'https://example.test/public' };
+      return page;
+    } };
+    const fetcher = createAntiBotFetcher(options);
+    expect(await fetcher.fetchHtml('http://example.test/private')).toBeNull();
+    expect(await fetcher.fetchHtml('http://example.test/public')).toBe(GOOD);
+    expect(h.calls.map((c) => c.url)).toEqual([
+      'http://example.test/robots.txt',
+      'http://example.test/private',
+      'https://example.test/robots.txt',
+      'http://example.test/public',
+    ]);
+    expect(fetcher.stats.robotsBlocked).toBe(1);
+    expect(sameOrigin('http://example.test/a', 'https://example.test/a')).toBe(false);
+    expect(sameOrigin('https://example.test/a', 'https://example.test:8443/a')).toBe(false);
+    expect(sameOrigin('https://example.test/a', 'https://example.test/b')).toBe(true);
+  });
+
+  it('refuses when the landing origin has a robots.txt that cannot be read', async () => {
+    const h = harness({
+      'http://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      'http://example.test/x': [{ status: 200, body: GOOD }],
+      'https://example.test/robots.txt': [{ status: 200, body: CHALLENGE }],
+    });
+    const base = h.options.transport;
+    const fetcher = createAntiBotFetcher({ ...h.options, transport: async (url: string) => {
+      const page = await base(url);
+      return url === 'http://example.test/x' ? { ...page, url: 'https://example.test/x' } : page;
+    } });
+    expect(await fetcher.fetchHtml('http://example.test/x')).toBeNull();
   });
 
   function fakeBrowser(script: (page: any) => void) {
