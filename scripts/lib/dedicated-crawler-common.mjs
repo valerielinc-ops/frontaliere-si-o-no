@@ -9560,17 +9560,79 @@ export function isSelfCanonicalPreviousSlug(job, locale, slug) {
 }
 
 /**
+ * Positions of `locale` bucket entries that can leave the bucket without
+ * losing their route, oldest first.
+ *
+ * An entry may leave only when the flat `previousSlugs` array still carries it
+ * and no bucket of any supported locale does: `getPreviousSlugsForLocale` then
+ * serves it from the flat fallback under every locale, so the route it had in
+ * `locale` is still served. It must also not be the master or an active slug of
+ * any locale (it would become a flat-only self bridge) nor self-canonical here.
+ */
+function evictableBucketPositions(job, locale) {
+  const bucket = job.previousSlugsByLocale?.[locale];
+  if (!Array.isArray(bucket) || !Array.isArray(job.previousSlugs)) return [];
+  const flat = new Set(job.previousSlugs);
+  const elsewhere = new Set();
+  for (const other of LOCALES) {
+    if (other === locale) continue;
+    const arr = job.previousSlugsByLocale?.[other];
+    if (Array.isArray(arr)) for (const value of arr) elsewhere.add(value);
+  }
+  const active = new Set();
+  const master = normalizeSpace(job.slug || '');
+  if (master) active.add(master);
+  if (job.slugByLocale && typeof job.slugByLocale === 'object') {
+    for (const value of Object.values(job.slugByLocale)) {
+      if (value) active.add(normalizeSpace(String(value)));
+    }
+  }
+  const positions = [];
+  bucket.forEach((value, index) => {
+    if (!flat.has(value) || elsewhere.has(value)) return;
+    const norm = normalizeSpace(String(value));
+    if (!norm || active.has(norm) || isSelfCanonicalPreviousSlug(job, locale, norm)) return;
+    positions.push(index);
+  });
+  return positions;
+}
+
+/**
  * Give a flat-only previous slug a bucket in every locale where it is not the
- * live route. Returns false, writing nothing, when one of them has no room:
- * a single bucket entry ends the flat fallback for all the other locales.
+ * live route. Returns false, writing nothing, when one of them has no room and
+ * cannot make any: a single bucket entry ends the flat fallback for all the
+ * other locales.
+ *
+ * A full bucket frees its oldest entries that the flat array still serves (see
+ * `evictableBucketPositions`): they stay served from the flat fallback, so no
+ * route is lost and the flat array does not grow. Without such an entry the
+ * bucket is left untouched. The plan is built before anything is written, so
+ * the move is all or nothing.
  */
 function materializeFlatOnlyRoute(job, slug) {
   const targets = LOCALES.filter((locale) => !isSelfCanonicalPreviousSlug(job, locale, slug));
-  const hasRoom = targets.every((locale) => {
+  const evictions = [];
+  for (const locale of targets) {
     const bucket = job.previousSlugsByLocale?.[locale];
-    return !Array.isArray(bucket) || bucket.includes(slug) || bucket.length < DEFAULT_PREV_SLUG_CAP;
-  });
-  if (!hasRoom) return false;
+    if (!Array.isArray(bucket) || bucket.includes(slug) || bucket.length < DEFAULT_PREV_SLUG_CAP) continue;
+    // Leave exactly one free place, also for a bucket that overflowed the cap.
+    const needed = bucket.length - (DEFAULT_PREV_SLUG_CAP - 1);
+    const positions = evictableBucketPositions(job, locale);
+    if (positions.length < needed) return false;
+    evictions.push({ locale, positions: positions.slice(0, needed) });
+  }
+  for (const { locale, positions } of evictions) {
+    const bucket = job.previousSlugsByLocale[locale];
+    const drop = new Set(positions);
+    for (const index of positions) {
+      recordSlugMutation({
+        jobId: job.id, locale, slug: normalizeSpace(String(bucket[index])), action: 'drop',
+        source: 'dedicated-crawler-common.cleanPreviousSlugsPerLocale/materialize-flat',
+        reason: 'full-bucket-entry-kept-by-flat-fallback',
+      });
+    }
+    job.previousSlugsByLocale[locale] = bucket.filter((_, index) => !drop.has(index));
+  }
   for (const locale of targets) {
     addPreviousSlugForLocale(job, locale, slug, DEFAULT_PREV_SLUG_CAP,
       'cleanPreviousSlugsPerLocale/materialize-flat', { syncLegacy: false });
@@ -9590,8 +9652,9 @@ function materializeFlatOnlyRoute(job, slug) {
  * Such a flat-only entry is served under all four locales, while being the
  * active slug makes it a self-redirect only where it IS active. Before it
  * leaves the flat array it is written into the buckets of the other locales.
- * When one of those buckets is full the entry stays flat, untouched: the
- * move is all or nothing and never evicts another route.
+ * When one of those buckets is full, it frees a place only with an entry the
+ * flat fallback keeps serving; with none the entry stays flat, untouched. The
+ * move is all or nothing and never loses a served route.
  */
 export function cleanPreviousSlugsPerLocale(job) {
   // Read before the bucket pass: a flat value that mirrors a bucket is served

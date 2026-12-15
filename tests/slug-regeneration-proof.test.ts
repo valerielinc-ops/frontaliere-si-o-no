@@ -10,6 +10,7 @@ import {
   createSlugRegenerationProof,
   snapshotSlugCorpus,
 } from '../scripts/lib/slug-regeneration-proof.mjs';
+import { cleanPreviousSlugsPerLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 
 describe('slug regeneration post-run proof', () => {
   it('binds before/after snapshots and preserves every old bridge', () => {
@@ -191,6 +192,39 @@ describe('slug regeneration post-run proof', () => {
       }));
 
       expect(snapshotSlugCorpus([slicePath], { root }).selfBridgeCount).toBe(1);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  // #20768: an `it` bucket at the cap kept the cleaner from moving a flat-only
+  // active slug, and the proof then failed with self_bridge_count on every run.
+  it('passes after the cleaner settles a flat-only active slug beside a full it bucket', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'slug-regeneration-proof-full-bucket-'));
+    const slicePath = path.join(root, 'slice.json');
+    const fullIt = Array.from({ length: 20 }, (_, i) => `rotta-storica-it-${i}`);
+    const record: any = {
+      id: 'job-full-bucket',
+      slug: 'canonical-it',
+      slugByLocale: { it: 'canonical-it', en: 'canonical-en', de: 'canonical-de', fr: 'canonical-fr' },
+      previousSlugs: [...fullIt, 'canonical-de', 'canonical-fr'],
+      previousSlugsByLocale: { it: [...fullIt], en: ['rotta-storica-en'] },
+    };
+    try {
+      fs.writeFileSync(slicePath, JSON.stringify({ jobs: [record] }));
+      const before = snapshotSlugCorpus([slicePath], { root });
+      expect(before.selfBridgeCount).toBe(2);
+
+      cleanPreviousSlugsPerLocale(record);
+      fs.writeFileSync(slicePath, JSON.stringify({ jobs: [record] }));
+      const after = snapshotSlugCorpus([slicePath], { root });
+
+      expect(after.selfBridgeCount).toBe(0);
+      expect(assertSlugRegenerationPostRun({
+        before,
+        after,
+        ownership: { moved: 0, emptyLocaleBucketsPruned: 0 },
+      })).toMatchObject({ pass: true, missingBridgeCount: 0, missingActiveRouteCount: 0 });
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

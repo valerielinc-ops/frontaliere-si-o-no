@@ -28,6 +28,8 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { resolveCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
 import {
   assertSlugRegenerationPostRun,
+  compareActiveRouteCoverage,
+  compareSlugBridgeCoverage,
   createSlugRegenerationProof,
   snapshotSlugCorpus,
 } from './lib/slug-regeneration-proof.mjs';
@@ -275,6 +277,100 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 }
 
+// The post-run proof fails on any self bridge in the corpus, but the cleaner
+// only runs on the slices this regeneration changed. A crawler can write a
+// self bridge into a slice nobody else touches; the proof's own predicate
+// (snapshotSlugCorpus, never a copy of it) decides which jobs need the cleaner.
+const SELF_BRIDGE_DIAGNOSTIC_LIMIT = 20;
+
+/** Self bridges the post-run proof counts in `jobs`, using the proof's predicate. */
+export function selfBridgeCountOfJobs(jobs) {
+  return snapshotSlugCorpus(['jobs'], { read: () => ({ jobs }) }).selfBridgeCount;
+}
+
+/**
+ * Run the cleaner on every job of an unchanged slice that has a self bridge.
+ * Jobs without one are not touched. Returns how many jobs actually changed.
+ */
+export function cleanSelfBridgeJobs(jobs) {
+  if (!Array.isArray(jobs) || selfBridgeCountOfJobs(jobs) === 0) return 0;
+  let changed = 0;
+  for (const job of jobs) {
+    if (!job || typeof job !== 'object' || selfBridgeCountOfJobs([job]) === 0) continue;
+    const before = JSON.stringify(job);
+    cleanPreviousSlugsPerLocale(job);
+    if (JSON.stringify(job) !== before) changed++;
+  }
+  return changed;
+}
+
+function bucketLengths(job) {
+  return LOCALES
+    .map((locale) => `${locale}:${Array.isArray(job.previousSlugsByLocale?.[locale]) ? job.previousSlugsByLocale[locale].length : 0}`)
+    .join(',');
+}
+
+/**
+ * Rows describing the self bridges of one job: which slug, in which locale
+ * bucket (or the flat array), with the bucket lengths. Each candidate is
+ * tested with the proof's own snapshot on a copy that holds only that entry.
+ */
+export function selfBridgeRowsOfJob(job) {
+  const rows = [];
+  const base = { slug: job.slug, slugByLocale: job.slugByLocale };
+  const buckets = job.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object'
+    ? job.previousSlugsByLocale : {};
+  const describe = (locale, slug, tipo) => rows.push(
+    `id=${job.id} locale=${locale} slug=${slug} tipo=${tipo} buckets=${bucketLengths(job)} flat=${Array.isArray(job.previousSlugs) ? job.previousSlugs.length : 0}`,
+  );
+  for (const locale of LOCALES) {
+    for (const slug of new Set(Array.isArray(buckets[locale]) ? buckets[locale] : [])) {
+      if (selfBridgeCountOfJobs([{ ...base, previousSlugsByLocale: { [locale]: [slug] } }]) > 0) {
+        describe(locale, slug, 'locale');
+      }
+    }
+  }
+  const withoutFlat = selfBridgeCountOfJobs([{ ...base, previousSlugsByLocale: buckets }]);
+  for (const slug of new Set(Array.isArray(job.previousSlugs) ? job.previousSlugs : [])) {
+    const withFlat = selfBridgeCountOfJobs([{ ...base, previousSlugsByLocale: buckets, previousSlugs: [slug] }]);
+    if (withFlat > withoutFlat) describe('flat', slug, 'flat');
+  }
+  return rows;
+}
+
+/**
+ * Extract printed when the post-run proof fails, so the next issue has more
+ * than a count: up to `limit` lines for self bridges (job id, locale, slug,
+ * kind, bucket lengths), missing bridges and missing active routes. Reads the
+ * slices again, so it runs on the failure path only.
+ */
+export function slugProofFailureDiagnostics({ before, after, slicePaths, limit = SELF_BRIDGE_DIAGNOSTIC_LIMIT, read = readJson }) {
+  const lines = [];
+  if (after.selfBridgeCount > 0) {
+    for (const slicePath of slicePaths) {
+      const payload = read(slicePath);
+      const jobs = Array.isArray(payload?.jobs) ? payload.jobs : [];
+      if (selfBridgeCountOfJobs(jobs) === 0) continue;
+      for (const job of jobs) {
+        if (!job || typeof job !== 'object' || selfBridgeCountOfJobs([job]) === 0) continue;
+        for (const row of selfBridgeRowsOfJob(job)) {
+          lines.push(`self_bridge slice=${path.basename(slicePath)} ${row}`);
+        }
+      }
+      if (lines.length >= limit) break;
+    }
+  }
+  const bridge = compareSlugBridgeCoverage(before, after);
+  for (const ref of bridge.missingBridgeSamples) {
+    lines.push(`missing_bridge locale=${ref.locale ?? 'flat'} slug=${ref.slug} tipo=${ref.kind}`);
+  }
+  const active = compareActiveRouteCoverage(before, after);
+  for (const ref of active.missingActiveRouteSamples) {
+    lines.push(`missing_active_route locale=${ref.locale ?? 'flat'} slug=${ref.slug} tipo=${ref.kind}`);
+  }
+  return lines.slice(0, limit);
+}
+
 export function flatOnlyPreviousSlugs(job) {
   const localeAware = new Set();
   for (const locale of LOCALES) {
@@ -409,6 +505,7 @@ async function main() {
   let totalServedAligned = 0;
   let totalServedLegacyAliasesAttributed = 0;
   let slicesChanged = 0;
+  let slicesSelfBridgeCleaned = 0;
   let totalRelabelled = 0;
   let totalSourceRefreshed = 0;
   const brandLabels = declaredBrandLabels();
@@ -712,6 +809,15 @@ async function main() {
 
       console.log(`  ✅ ${crawlerKey}`);
       writeJson(slicePath, sliceData);
+    } else if (!alignUnservedOnly) {
+      // The proof counts self bridges over every slice, including the ones a
+      // crawler wrote and this run left alone: clean them in the same phase.
+      const cleaned = cleanSelfBridgeJobs(jobs);
+      if (cleaned > 0) {
+        slicesSelfBridgeCleaned++;
+        console.log(`  🧹 ${file.replace('.json', '')}: ${cleaned} job(s) with a self bridge cleaned`);
+        writeJson(slicePath, sliceData);
+      }
     }
   }
 
@@ -730,11 +836,22 @@ async function main() {
     // would be committed are not canonical yet and the phase must fail closed.
     const residualOwnership = decontaminateSliceDirectory(BY_CRAWLER_DIR, { apply: false });
     const afterSnapshot = snapshotSlugCorpus(slicePaths, { root: ROOT });
-    const verification = assertSlugRegenerationPostRun({
-      before: beforeSnapshot,
-      after: afterSnapshot,
-      ownership: residualOwnership,
-    });
+    let verification;
+    try {
+      verification = assertSlugRegenerationPostRun({
+        before: beforeSnapshot,
+        after: afterSnapshot,
+        ownership: residualOwnership,
+      });
+    } catch (error) {
+      try {
+        const lines = slugProofFailureDiagnostics({ before: beforeSnapshot, after: afterSnapshot, slicePaths });
+        for (const line of lines) console.error(`[slug-proof] ${line}`);
+      } catch (diagnosticError) {
+        console.error(`[slug-proof] diagnostics unavailable: ${diagnosticError?.message || diagnosticError}`);
+      }
+      throw error;
+    }
 
     const proofPath = process.env.SLUG_REGENERATION_PROOF_PATH
       || (process.env.RUNNER_TEMP
@@ -757,7 +874,7 @@ async function main() {
 
   console.log(alignUnservedOnly
     ? `\n📊 FU-007 alignment complete: ${totalServedAligned} locale slugs aligned across ${slicesChanged} slices (${totalJobs} total jobs)`
-    : `\n📊 Slug regeneration complete: ${totalFixed} locale slugs fixed across ${slicesChanged} slices (${totalJobs} total jobs)`);
+    : `\n📊 Slug regeneration complete: ${totalFixed} locale slugs fixed across ${slicesChanged} slices (${totalJobs} total jobs)${slicesSelfBridgeCleaned > 0 ? `; self bridges cleaned in ${slicesSelfBridgeCleaned} unchanged slice(s)` : ''}`);
   if (totalRelabelled > 0) {
     console.log(`🏷️  Brand relabel: ${totalRelabelled} record riallineati all'etichetta dichiarata dal parser`);
   }
