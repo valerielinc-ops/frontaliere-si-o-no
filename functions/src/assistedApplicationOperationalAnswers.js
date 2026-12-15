@@ -8,7 +8,7 @@ import { platformDefaultAnswer } from './assistedApplicationPlatformDefaults.js'
 import { isWorkHistoryContext } from './lib/workHistoryContext.js';
 import { cvAnswerFor, isCvAnswerDefault } from './assistedApplicationCvAnswers.js';
 import { decisionAnswerFor, isDecisionAnswerDefault } from './assistedApplicationDecisionAnswers.js';
-import { hasConsentContradiction, isApplicationDataProcessingConsent, isApplicationPrivacyRightsAcknowledgment, isConsentPurpose, isOptionalPurpose, isPrivacyReviewAcknowledgment, minimumDataRetentionOption, privacyReviewAcknowledgmentShape } from './lib/applicationConsent.js';
+import { hasConsentContradiction, isApplicationDataProcessingConsent, isApplicationPrivacyRightsAcknowledgment, isConsentPurpose, isOptionalPurpose, isPortalConsentPreferencePrompt, isPrivacyReviewAcknowledgment, minimumDataRetentionOption, privacyReviewAcknowledgmentShape } from './lib/applicationConsent.js';
 
 // v5 (2026-11-09): the platform defaults of assistedApplicationPlatformDefaults.js.
 // v6 (2026-11-10): business travel, profile visibility inside the employer and the decision engine
@@ -34,7 +34,7 @@ import { hasConsentContradiction, isApplicationDataProcessingConsent, isApplicat
 // notice is no consent. The waits on them are read again.
 // v16 (2026-11-27): the notice acknowledgement shown as a Sì/No control (with or without a «Seleziona» placeholder) is
 // answered like its box; the waits on it are read again.
-export const OPERATIONAL_DEFAULTS_VERSION = 'operational-preferences-v16';
+export const OPERATIONAL_DEFAULTS_VERSION = 'operational-preferences-v17';
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 const hasAnswer = value => typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))
@@ -196,7 +196,8 @@ export function operationalQuestionTopic(question) {
   if (privacyRightsAck) return 'privacy_review_ack';
   const consentText = [...privacyRepresentations, ...supplementalPrivacyLabels, question?.context]
     .filter(value => typeof value === 'string' && value.trim()).join(' ');
-  if (isApplicationDataProcessingConsent(consentText, question, ...privacyRepresentations, ...supplementalPrivacyLabels)) {
+  if (isApplicationDataProcessingConsent(consentText, question, ...privacyRepresentations, ...supplementalPrivacyLabels)
+    || isPortalConsentPreferencePrompt(privacyRepresentations.join(' '), question, ...privacyRepresentations, ...supplementalPrivacyLabels)) {
     return 'application_data_processing_consent';
   }
   const privacyNoticeText = privacyRepresentations.join(' ');
@@ -301,6 +302,7 @@ function ownerPreferenceAnswer(question, { locale, facts = null } = {}) {
     else if (isTextInput(question) && isApplicationPrivacyRightsAcknowledgment(
       [question?.question, question?.label, question?.applicationQuestion].filter(value => typeof value === 'string').join(' '),
       question,
+      ...(Array.isArray(question?.labels) ? question.labels : []),
     )) value = privacyConsentTextAnswer(language);
     else value = { it: 'Sì', en: 'Yes', de: 'Ja', fr: 'Oui' }[language];
   } else if (topic === 'notice_period') {

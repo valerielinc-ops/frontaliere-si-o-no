@@ -20,6 +20,57 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(apt).toContain('xauth');
   });
 
+  describe('CRAWLER_RUNNER_ONLY_MEMBERS: rilancio mirato', () => {
+    const run = (only: string | undefined) => {
+      const entry = read('crawler-entry.sh');
+      const start = entry.indexOf('ONLY_MEMBERS="${CRAWLER_RUNNER_ONLY_MEMBERS:-}"');
+      const end = entry.indexOf('log "membri forzati da CRAWLER_RUNNER_ONLY_MEMBERS: $DUE"');
+      expect(start).toBeGreaterThan(0);
+      expect(end).toBeGreaterThan(start);
+      const block = entry.slice(start, entry.indexOf('\nfi\n', end) + 4);
+      const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'only-'));
+      try {
+        fs.writeFileSync(path.join(dir, 'wave-plan-14.json'), JSON.stringify({ due: ['uno', 'due'], skipped: [{ slug: 'alten', reason: 'backoff' }, { slug: 'tre', reason: 'tier' }] }));
+        const script = `set -euo pipefail\nlog() { echo "LOG $*"; }\ndie() { echo "DIE $*"; exit "${'${2:-1}'}"; }\nGROUP=14\nRUNNER_TEMP=${dir}\nDUE="uno,due"\n${only === undefined ? '' : `export CRAWLER_RUNNER_ONLY_MEMBERS='${only}'\n`}${block}\necho "DUE=$DUE"`;
+        const out = spawnSync('bash', ['-c', script], { encoding: 'utf8', env: { PATH: process.env.PATH ?? '' } });
+        return { status: out.status, out: `${out.stdout}${out.stderr}` };
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    };
+
+    it('senza la variabile (o vuota) i membri dovuti restano quelli del piano', () => {
+      for (const only of [undefined, '', '  ']) {
+        const result = run(only);
+        expect(result.status).toBe(0);
+        expect(result.out).toContain('DUE=uno,due');
+      }
+    });
+
+    it('forza solo i membri indicati, anche se saltati dalla fascia o dal backoff', () => {
+      const result = run('alten');
+      expect(result.status).toBe(0);
+      expect(result.out).toContain('DUE=alten');
+      expect(result.out).toContain('membri forzati da CRAWLER_RUNNER_ONLY_MEMBERS: alten');
+      expect(run('alten, tre,uno').out).toContain('DUE=alten,tre,uno');
+    });
+
+    it('un membro che non e\' del gruppo e\' un errore di configurazione (exit 2), non ignorato', () => {
+      for (const bad of ['altro', 'alten,altro', 'alt']) {
+        const result = run(bad);
+        expect(result.status, bad).toBe(2);
+        expect(result.out, bad).toContain('non e\' un membro del gruppo 14');
+      }
+    });
+
+    it('glob e caratteri fuori da [a-z0-9-] non passano: exit 2 prima del launcher, nessun confronto per pattern', () => {
+      for (const bad of ['alten*', 'alt*', '*', 'alten?', '[a]lten', 'ALTEN', 'alten;ls', 'alten,', ',alten', 'alten,,tre', 'al ten$', '$(id)']) {
+        const result = run(bad);
+        expect(result.status, bad).toBe(2);
+        expect(result.out, bad).toContain('non e\' una lista di slug');
+        expect(result.out, bad).not.toContain('DUE=');
+      }
+    });
+  });
+
   it('il tag dell\'immagine copre Dockerfile (quindi il digest della base) e ogni file copiato nell\'immagine', () => {
     const build = read('build.sh');
     const tagLine = build.split('\n').find((line) => line.startsWith('TAG="$(')) ?? '';

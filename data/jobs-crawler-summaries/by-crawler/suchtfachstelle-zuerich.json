@@ -1,7 +1,7 @@
 {
   "key": "suchtfachstelle-zuerich",
   "label": "Suchtfachstelle Zürich",
-  "generatedAt": "2026-12-15T11:00:35.929Z",
+  "generatedAt": "2026-12-15T15:40:36.428Z",
   "total": 2,
   "discovered": null,
   "parsed": 1,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 167015,
-  "avgDurationMs": 167015,
+  "durationMs": 96550,
+  "avgDurationMs": 96550,
   "durationHistory": [
-    167015
+    96550
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "suchtfachstelle-zuerich-2bdba83adb5a",
       "slug": "specialista-in-psicoterapia-e-consulenza-per-le-dipendenze-80-suchtfachstelle-zurich-zurich",
@@ -30,13 +31,13 @@
       "companyKey": "suchtfachstelle-zuerich",
       "companyDomain": "suchtfachstelle.zuerich",
       "title": "Fachperson für Psychotherapie und Suchtberatung (80 %)",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T10:57:48.190Z",
+      "crawledAt": "2026-12-15T15:39:00.102Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -53,14 +54,14 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
+      "firstSeenAt": "2026-12-15T10:57:48.190Z",
       "salaryMin": 63200,
       "salaryMax": 107600,
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:57:48.190Z",
+      "validThrough": "2027-03-15T15:39:00.102Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T10:57:48.190Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -70,7 +71,6 @@
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -122,5 +122,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
 }

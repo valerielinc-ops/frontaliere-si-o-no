@@ -266,8 +266,11 @@ const plannerLocalizing = async ({ prompt }: any) => {
   return { actions: [], missingRequired: [] };
 };
 
-async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTRATION, url = 'https://career55.sapsf.eu/career', candidate = sfCandidate(), { wireNotice = true, candidateLocale = 'en' } = {}) {
-  const fixture = fakePage([markup], { url });
+async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTRATION, url = 'https://career55.sapsf.eu/career?company=examplep1&career_ns=job_application&career_job_req_id=4723', candidate = sfCandidate(), { wireNotice = true, candidateLocale = 'en' } = {}) {
+  const boundUrl = url.includes('?') ? url : `${url}?company=examplep1&career_ns=job_application&career_job_req_id=4723`;
+  const postingUrl = 'https://jobs.example.test/job/synthetic-role/4723/';
+  const postingRouteProof = { via: 'successfactors', applyUrl: boundUrl, postingUrl };
+  const fixture = fakePage([markup], { url: boundUrl });
   const seen = wireSuccessFactors(fixture);
   const onBeforeSubmitCalls: unknown[] = [];
   if (!wireNotice) {
@@ -281,7 +284,7 @@ async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTR
   const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
   const accounts: string[] = [];
   const result = await submitViaPortal({
-    applyUrl: page.url(), job: { title: 'Synthetic role', company: 'Example SpA' }, language: 'en', candidateLocale,
+    applyUrl: page.url(), postingUrl, postingRouteProof, job: { title: 'Synthetic role', company: 'Example SpA' }, language: 'en', candidateLocale,
     candidate, files: {}, skipPostingCheck: true, maxSteps: 1, codex, launch: async () => browser,
     // Fail closed if this account-page replay ever reaches the final application submit.
     onBeforeSubmit: async (input: unknown) => {

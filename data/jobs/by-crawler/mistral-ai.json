@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mistral-ai",
-  "assembledAt": "2026-12-08T21:55:10.156Z",
-  "runId": "48164768967",
+  "assembledAt": "2026-12-15T14:55:51.711Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "mistral-ai-c24d6a4a84d2",
@@ -34,7 +34,7 @@
       "url": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
       "source": "Mistral AI Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:55:06.046Z",
+      "crawledAt": "2026-12-15T14:55:47.459Z",
       "addressLocality": "Zurich | Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -82,7 +82,7 @@
       "postalCode": "8001",
       "addressRegion": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:55:06.046Z",
+      "validThrough": "2027-01-27T14:55:47.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
       "source": "Mistral AI Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:55:06.044Z",
+      "crawledAt": "2026-12-15T14:55:47.455Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -173,7 +173,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:55:06.044Z",
+      "validThrough": "2027-01-14T14:55:47.455Z",
       "validThroughSource": "last-observed-window"
     }
   ]

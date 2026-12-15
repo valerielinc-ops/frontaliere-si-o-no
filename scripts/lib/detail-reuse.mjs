@@ -180,6 +180,43 @@ export function planDetailFetches({
   return { reuseUrls, fetchReasons, counts };
 }
 
+/** Let the event loop run one macrotask turn (timers, I/O callbacks, GC finalization). */
+export const yieldToEventLoop = () => new Promise((resolve) => setImmediate(resolve));
+
+/**
+ * Run `worker(item)` over `items` with at most `concurrency` in flight, and
+ * give the event loop a macrotask turn after every item.
+ *
+ * Why the turn: once the pages are prefetched, a per-vacancy pass is pure
+ * CPU on data already in memory, so a plain `await worker(item)` loop is one
+ * unbroken microtask run for the whole set. V8 keeps every object a `WeakRef`
+ * dereferenced alive until that run ends and jsdom (the Coop parsers) uses
+ * them, so the heap grew by about 1.9 MB of LIVE memory per vacancy: 4.1 GB at
+ * 1.800 vacancies, 6 GB and a fatal `Reached heap limit` on the 2.138 of the
+ * first full Coop run after the reuse landed (measured 2026-12-15, live heap
+ * after a forced gc; it dropped to 0.6 GB as soon as the loop reached an
+ * item that awaited the network). Before the prefetch each item awaited its
+ * own request, which is what supplied the turn.
+ *
+ * @template T
+ * @param {T[]} items
+ * @param {(item: T, index: number) => Promise<void>} worker
+ * @param {{ concurrency?: number }} [options]
+ */
+export async function runPool(items, worker, { concurrency = 8 } = {}) {
+  let cursor = 0;
+  async function lane() {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      await worker(items[index], index);
+      await yieldToEventLoop();
+    }
+  }
+  const lanes = Math.min(Math.max(1, concurrency), items.length);
+  await Promise.all(Array.from({ length: items.length === 0 ? 0 : lanes }, lane));
+}
+
 /**
  * Read the detail pages of `urls` with bounded concurrency. Each page is tried
  * up to `attempts` times, backing off between tries (the origin answers 503

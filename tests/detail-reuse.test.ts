@@ -15,6 +15,7 @@ import {
   prefetchDetailPages,
   resolveRefreshDays,
   restoreStoredRouteIdentity,
+  runPool,
   stableStringify,
   summarizeStampAge,
 } from '../scripts/lib/detail-reuse.mjs';
@@ -438,5 +439,51 @@ describe('detail reuse contract shared by crawlers', () => {
       .toBe('♻️  Demo detail reuse: 1 reused, 1 to read (new=1; refresh window 14d, code code-1)');
     expect(formatReuseResult('Demo', { reused: 1, read: 1 }, { stamped: 2, olderThanWindow: 0, oldestDays: 1 }, 14))
       .toBe('♻️  Demo detail reuse result: 1 reused, 1 read; stamped records 2, older than the 14d window 0, oldest 1d');
+  });
+});
+
+// Misurato il 2026-12-15 sul post-processing di coop: con le pagine gia' lette
+// il passaggio per annuncio e' solo CPU, quindi `await worker(item)` in un ciclo
+// e' una sola catena di microtask. Il heap vivo cresceva di 1,9 MB per annuncio
+// (4,1 GB a 1.800, 6 GB e `Reached heap limit` a 2.138) e tornava a 0,6 GB
+// appena un elemento aspettava la rete. runPool da' un giro di macrotask dopo
+// ogni elemento: e' questo che questi test fissano.
+describe('runPool', () => {
+  it('elabora ogni elemento una volta, con al massimo `concurrency` in volo', async () => {
+    const seen: number[] = [];
+    let inFlight = 0;
+    let maxInFlight = 0;
+    await runPool(Array.from({ length: 20 }, (_, i) => i), async (item: number) => {
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      seen.push(item);
+      inFlight -= 1;
+    }, { concurrency: 3 });
+    expect(seen.sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, i) => i));
+    expect(maxInFlight).toBe(3);
+  });
+
+  it('un worker che non aspetta mai la rete non tiene il ciclo di eventi in un\'unica catena di microtask', async () => {
+    let timerRanAt = -1;
+    setTimeout(() => { timerRanAt = processed; }, 0);
+    let processed = 0;
+    // Lavoro puramente sincrono, come il post-processing con le pagine in cache.
+    await runPool(Array.from({ length: 200 }, (_, i) => i), async () => { processed += 1; }, { concurrency: 8 });
+    // Il timer e' partito prima della fine: con un ciclo di soli microtask partirebbe dopo 200.
+    expect(timerRanAt).toBeGreaterThanOrEqual(0);
+    expect(timerRanAt).toBeLessThan(200);
+  });
+
+  it('passa l\'indice dell\'elemento e accetta un insieme vuoto', async () => {
+    const indexes: number[] = [];
+    await runPool(['a', 'b', 'c'], async (_item: string, index: number) => { indexes.push(index); }, { concurrency: 1 });
+    expect(indexes).toEqual([0, 1, 2]);
+    await expect(runPool([], async () => { throw new Error('mai'); })).resolves.toBeUndefined();
+  });
+
+  it('propaga l\'errore di un worker', async () => {
+    await expect(runPool([1, 2, 3], async (item: number) => { if (item === 2) throw new Error('boom'); }, { concurrency: 1 }))
+      .rejects.toThrow('boom');
   });
 });

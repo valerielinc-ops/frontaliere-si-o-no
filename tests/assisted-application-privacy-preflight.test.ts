@@ -130,8 +130,13 @@ async function runRegistration(fixture: ReturnType<typeof fakePage>, { account =
   const context: any = { on: () => {}, off: () => {}, pages: () => [page], newPage: async () => page, close: async () => {}, waitForEvent: async () => null, addInitScript: async () => {} };
   page.context = () => context;
   const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
+  const pageUrl = page.url();
+  const isSuccessFactors = /successfactors|sapsf/i.test(pageUrl);
+  const postingUrl = 'https://jobs.example.test/job/synthetische-rolle/4723/';
   const result = await submitViaPortal({
-    applyUrl: page.url(), job: { title: 'Synthetische Rolle', company: 'Beispiel AG' }, language: 'de', candidateLocale: 'de',
+    applyUrl: pageUrl,
+    ...(isSuccessFactors ? { postingUrl, postingRouteProof: { via: 'successfactors', applyUrl: pageUrl, postingUrl } } : {}),
+    job: { title: 'Synthetische Rolle', company: 'Beispiel AG' }, language: 'de', candidateLocale: 'de',
     candidate: { identity: { email: 'candidate@example.test', address: { country: 'CH' } }, profile: {} }, files: {}, skipPostingCheck: true, maxSteps: 1,
     codex: async () => ({ actions: [], missingRequired: [] }), launch: async () => browser,
     accounts: {
@@ -743,7 +748,7 @@ describe('the registration, through the real handleAuth', () => {
   });
 
   it('keeps the password of a retried, unverified account when the notice stays open', async () => {
-    const url = 'https://career5.successfactors.eu/career';
+    const url = 'https://career5.successfactors.eu/career?company=beispielp1&career_ns=job_application&career_job_req_id=4723';
     const signIn = '<form action="/career"><label>E-Mail <input name="user"></label><label>Kennwort <input type="password" name="pass"></label><a id="toCreate" role="button" tabindex="0">Konto anlegen</a></form>';
     const fixture = fakePage([signIn], { url });
     fixture.element('toCreate').addEventListener('click', () => { fixture.window.document.body.innerHTML = ACCOUNT_FORM(NOTICE_LINK, STYLED_CTA); });

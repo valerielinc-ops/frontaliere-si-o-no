@@ -1,21 +1,22 @@
 {
   "key": "grace-la-margna",
   "label": "grace",
-  "generatedAt": "2026-12-05T22:14:48.972Z",
-  "total": 5,
+  "generatedAt": "2026-12-15T15:59:32.696Z",
+  "total": 0,
+  "authoritativeEmptySnapshot": true,
+  "authoritativeSnapshotVerified": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 1374,
-  "avgDurationMs": 1374,
+  "removedCount": 5,
+  "unchangedCount": 0,
+  "durationMs": 52147,
+  "avgDurationMs": 52147,
   "durationHistory": [
-    1374
+    52147
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "title": "Steward (m/w) - be the cleaning royal in the kitchen",
       "slug": "steward-m-f-sii-il-re-delle-pulizie-in-cucina-grace-la-margna-st-moritz-st-moritz",
@@ -242,5 +243,6 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "unchangedJobs": [],
+  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
 }

@@ -1096,4 +1096,56 @@ describe('CAPTCHA provider stops are handed to Valerie', () => {
     expect(result.ignored).toBe('not_approved');
     expect(result.effects).toEqual([]);
   });
+
+  it('routes submit_needs_candidate containing a CAPTCHA question straight to Valerie without emailing the candidate', () => {
+    const now = Date.now();
+    const captchaQuestion = {
+      id: 'portal_type_below_image_text_1tedlg6',
+      question: 'Digita il testo mostrato nell’immagine',
+      applicationQuestion: 'Type below image text',
+      context: 'CAPTCHA',
+      type: 'text',
+      required: true,
+      source: 'portal',
+    };
+    const draft = { ...cleanDraft, round: 1, questions: [captchaQuestion] };
+    const flags = evaluateRedFlags(draft, {}, {}, {}, null, {});
+    expect(flags.candidate).toEqual([]);
+
+    const step = transition(
+      { state: 'submitting', round: 1, heldBy: [], dispatch: { mode: 'submit', round: 1, attempts: 1 } },
+      { type: 'submit_needs_candidate', round: 1, questions: [captchaQuestion] },
+      { draft, answers: {}, nowMs: now },
+    );
+    expect(step.flow).toMatchObject({ state: 'owner_takeover', heldBy: ['portal:captcha'] });
+    expect(step.effects.some((effect: any) => effect.kind === 'candidate_action_needed')).toBe(false);
+    expect(step.effects).toEqual([expect.objectContaining({ type: 'email', kind: 'owner_takeover', reason: 'portal:captcha' })]);
+  });
+
+  it('releases legacy needs_candidate_action CAPTCHA waits into owner_takeover instead of nudging or re-dispatching', () => {
+    const now = Date.now();
+    const captchaQuestion = {
+      id: 'portal_type_below_image_text_1tedlg6',
+      question: 'Digita il testo mostrato nell’immagine',
+      applicationQuestion: 'Type below image text',
+      context: 'CAPTCHA',
+      type: 'text',
+      required: true,
+      source: 'portal',
+    };
+    const draft = { ...cleanDraft, round: 1, questions: [captchaQuestion] };
+    const step = transition(
+      {
+        state: 'needs_candidate_action',
+        round: 1,
+        heldBy: ['question:portal_type_below_image_text_1tedlg6'],
+        heldSince: now - 60_000,
+        dispatch: { mode: 'submit', round: 1, attempts: 3 },
+      },
+      { type: 'tick' },
+      { draft, answers: {}, nowMs: now },
+    );
+    expect(step.flow).toMatchObject({ state: 'owner_takeover', heldBy: ['portal:captcha'] });
+    expect(step.effects).toEqual([expect.objectContaining({ type: 'email', kind: 'owner_takeover', reason: 'portal:captcha' })]);
+  });
 });

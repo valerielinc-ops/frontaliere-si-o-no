@@ -1395,4 +1395,55 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     });
     expect(page.goto).not.toHaveBeenCalled();
   });
+
+  it('never turns a CAPTCHA verification challenge into a candidate question', async () => {
+    const prompt = agentSystemPrompt('it', { navigationEnabled: true });
+    expect(prompt).toMatch(/PARKED:\s*captcha/i);
+    expect(prompt).toMatch(/Privacy Rights and Withdrawal Acknowledged/i);
+
+    const step = guardAgentStep({
+      status: 'NEEDS_CANDIDATE',
+      reason: 'CAPTCHA image text required',
+      advanceRef: '',
+      actions: [],
+      questions: [{
+        question: 'Digita il testo mostrato nell’immagine',
+        applicationQuestion: 'Type below image text',
+        context: 'CAPTCHA',
+        why: 'Il modulo richiede la verifica CAPTCHA',
+        type: 'text',
+        options: [],
+      }],
+    }, null, new Set());
+    expect(step).toMatchObject({
+      status: 'PARKED',
+      reason: 'PARKED: captcha',
+      captcha: true,
+      questions: [],
+    });
+
+    const page: any = {
+      url: () => 'https://delvi.zohorecruit.eu/jobs/Careers/96667000000495753/Warehouse-Operator?source=CareerSite',
+      title: async () => 'Warehouse Operator',
+      content: async () => '<form></form>',
+      ariaSnapshot: async () => '- textbox "Type below image text" [ref=e12]',
+      waitForLoadState: async () => {},
+      waitForTimeout: async () => {},
+      isClosed: () => false,
+      evaluate: async () => false,
+    };
+    const res = await completeWithAgent({
+      page,
+      hint: 'required_fields_unfilled',
+      candidate: null,
+      candidateLocale: 'it',
+      codex: async () => turn('NEEDS_CANDIDATE', [], [{
+        question: 'Digita il testo mostrato nell’immagine',
+        applicationQuestion: 'Type below image text',
+        context: 'CAPTCHA',
+        type: 'text',
+      }]),
+    });
+    expect(res).toMatchObject({ status: 'PARKED', reason: 'PARKED: captcha', captcha: true });
+  });
 });

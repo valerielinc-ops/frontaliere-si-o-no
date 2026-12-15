@@ -724,7 +724,8 @@
       "assistenza-25-35-universitat-bern-bern-eed22be3",
       "hilfsassistenz-25-35-unibe-bern",
       "assistenza-25-35-universitat-bern-bern",
-      "hilfsassistenz-25-35-universitat-bern-bern-51a4dc95"
+      "hilfsassistenz-25-35-universitat-bern-bern-51a4dc95",
+      "hilfsassistenz-25-35-universitat-bern-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3723,16 +3724,14 @@
     "slugByLocale": {
       "it": "tecnico-a-di-laboratorio-universitat-bern-bern",
       "en": "laboratory-technician-universitat-bern-bern",
-      "de": "laborant-laborantin-unibe-bern",
+      "de": "laborant-laborantin-unibe-bern-ea1ddfb7",
       "fr": "laborantin-laborantine-universitat-bern-bern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-11T09:54:56.878Z",
-    "previousSlugs": [
-      "laborant-laborantin-unibe-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "laborant-laborantin-unibe-bern-ea1ddfb7",
         "laborant-laborantin-unibe-bern"
       ],
       "en": [
@@ -3740,6 +3739,9 @@
       ],
       "fr": [
         "laborant-laborantin-unibe-bern"
+      ],
+      "de": [
+        "laborant-laborantin-unibe-bern-ea1ddfb7"
       ]
     },
     "postalCode": "3004",
@@ -3765,15 +3767,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "laborant-laborantin-unibe-bern": "BE"
+        "laborant-laborantin-unibe-bern-ea1ddfb7": "BE"
       },
       "en": {
         "laborant-laborantin-unibe-bern": "BE"
       },
       "fr": {
         "laborant-laborantin-unibe-bern": "BE"
+      },
+      "de": {
+        "laborant-laborantin-unibe-bern-ea1ddfb7": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "laborant-laborantin-unibe-bern"
+    ]
   },
   {
     "slug": "tirocinio-comunicazione-marketing-br-dal-1-marzo-e-dal-1-settembre-2027-br-100-universitat-bern-bern",
@@ -5061,23 +5069,26 @@
     },
     "slugByLocale": {
       "it": "capo-dei-servizi-centrali-universitat-bern-bern",
-      "en": "head-of-central-services-universitat-bern-bern",
-      "de": "leiter-in-zentrale-dienste-universitat-bern-bern",
+      "en": "head-of-central-services-universitat-bern-bern-0886b334",
+      "de": "leiter-in-zentrale-dienste-universitat-bern-bern-860bc1db",
       "fr": "chef-des-services-centraux-universitat-bern-bern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-02T10:05:10.903Z",
     "previousSlugs": [
       "leiter-in-zentrale-dienste-unibe-bern-fa643c9c",
+      "responsabile-zentrale-dienste-universitat-bern-2bfbf484",
       "responsabile-zentrale-dienste-universitat-bern",
       "leiter-in-zentrale-dienste-unibe-bern",
-      "responsabile-zentrale-dienste-universitat-bern-2bfbf484"
+      "head-of-central-services-universitat-bern-bern",
+      "leiter-in-zentrale-dienste-universitat-bern-bern"
     ],
     "previousSlugsByLocale": {
       "de": [
         "leiter-in-zentrale-dienste-unibe-bern-fa643c9c",
         "responsabile-zentrale-dienste-universitat-bern",
-        "leiter-in-zentrale-dienste-unibe-bern"
+        "leiter-in-zentrale-dienste-unibe-bern",
+        "leiter-in-zentrale-dienste-universitat-bern-bern"
       ],
       "it": [
         "leiter-in-zentrale-dienste-unibe-bern-fa643c9c",
@@ -5087,7 +5098,8 @@
       ],
       "en": [
         "responsabile-zentrale-dienste-universitat-bern",
-        "leiter-in-zentrale-dienste-unibe-bern"
+        "leiter-in-zentrale-dienste-unibe-bern",
+        "head-of-central-services-universitat-bern-bern"
       ],
       "fr": [
         "responsabile-zentrale-dienste-universitat-bern",
@@ -5109,10 +5121,12 @@
         "responsabile-zentrale-dienste-universitat-bern-2bfbf484": "BE"
       },
       "en": {
-        "leiter-in-zentrale-dienste-unibe-bern-fa643c9c": "BE"
+        "leiter-in-zentrale-dienste-unibe-bern-fa643c9c": "BE",
+        "head-of-central-services-universitat-bern-bern-0886b334": "BE"
       },
       "de": {
-        "leiter-in-zentrale-dienste-unibe-bern-fa643c9c": "BE"
+        "leiter-in-zentrale-dienste-unibe-bern-fa643c9c": "BE",
+        "leiter-in-zentrale-dienste-universitat-bern-bern-860bc1db": "BE"
       },
       "fr": {
         "leiter-in-zentrale-dienste-unibe-bern-fa643c9c": "BE"
@@ -10816,16 +10830,14 @@
     "slugByLocale": {
       "it": "assistenza-universitat-bern-bern",
       "en": "assistance-universitat-bern-bern",
-      "de": "hilfsassistenz-unibe-bern",
+      "de": "hilfsassistenz-unibe-bern-b8552f55",
       "fr": "concours-universitat-bern-bern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-18T09:41:23.010Z",
-    "previousSlugs": [
-      "hilfsassistenz-unibe-bern"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "hilfsassistenz-unibe-bern-b8552f55",
         "hilfsassistenz-unibe-bern"
       ],
       "en": [
@@ -10833,6 +10845,9 @@
       ],
       "fr": [
         "hilfsassistenz-unibe-bern"
+      ],
+      "de": [
+        "hilfsassistenz-unibe-bern-b8552f55"
       ]
     },
     "postalCode": "3004",
@@ -10845,15 +10860,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "hilfsassistenz-unibe-bern": "BE"
+        "hilfsassistenz-unibe-bern-b8552f55": "BE"
       },
       "en": {
         "hilfsassistenz-unibe-bern": "BE"
       },
       "fr": {
         "hilfsassistenz-unibe-bern": "BE"
+      },
+      "de": {
+        "hilfsassistenz-unibe-bern-b8552f55": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "hilfsassistenz-unibe-bern"
+    ]
   },
   {
     "slug": "due-posizioni-come-assistenti-10-nel-dipartimento-di-sistemi-linguistica-istituto-di-studi-tedeschi-prof-luise-kempf",
@@ -12273,10 +12294,15 @@
         "phd-student-unibe-bern"
       ],
       "de": [
+        "phd-student-unibe-bern-434ee992",
         "phd-student-unibe-bern"
       ],
       "fr": [
+        "phd-student-unibe-bern-434ee992",
         "phd-student-unibe-bern"
+      ],
+      "en": [
+        "phd-student-unibe-bern-434ee992"
       ]
     },
     "postalCode": "3004",
@@ -12292,10 +12318,10 @@
         "phd-student-unibe-bern-434ee992": "BE"
       },
       "de": {
-        "phd-student-unibe-bern": "BE"
+        "phd-student-unibe-bern-434ee992": "BE"
       },
       "fr": {
-        "phd-student-unibe-bern": "BE"
+        "phd-student-unibe-bern-434ee992": "BE"
       },
       "en": {
         "phd-student-unibe-bern-434ee992": "BE"

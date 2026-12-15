@@ -1,7 +1,7 @@
 {
   "crawlerKey": "selecta",
-  "assembledAt": "2026-12-15T09:14:45.874Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-15T15:42:47.764Z",
+  "runId": "179734906556186669",
   "jobs": [
     {
       "id": "selecta-bc9e13dc2315",
@@ -34,7 +34,7 @@
       "url": "https://careers.selecta.ch/Job/4609",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.622Z",
+      "crawledAt": "2026-12-15T15:38:47.577Z",
       "addressLocality": "Wädenswil bis Glarus",
       "addressRegion": "GL",
       "streetAddress": "Wädenswil bis Glarus",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.622Z",
+      "validThrough": "2027-01-14T15:38:47.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.selecta.ch/Job/4558",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.570Z",
+      "crawledAt": "2026-12-15T15:38:47.532Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.570Z",
+      "validThrough": "2027-01-14T15:38:47.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://careers.selecta.ch/Job/4557",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.521Z",
+      "crawledAt": "2026-12-15T15:38:47.484Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.521Z",
+      "validThrough": "2027-01-14T15:38:47.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://careers.selecta.ch/Job/4610",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.471Z",
+      "crawledAt": "2026-12-15T15:38:47.433Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "streetAddress": "Sursee",
@@ -340,7 +340,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.471Z",
+      "validThrough": "2027-01-14T15:38:47.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +374,7 @@
       "url": "https://careers.selecta.ch/Job/4637",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.420Z",
+      "crawledAt": "2026-12-15T15:38:47.385Z",
       "addressLocality": "Oberwallis und Berner Oberland",
       "addressRegion": "VS",
       "streetAddress": "Oberwallis und Berner Oberland",
@@ -429,7 +429,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.420Z",
+      "validThrough": "2027-01-14T15:38:47.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -463,7 +463,7 @@
       "url": "https://careers.selecta.ch/Job/4601",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.367Z",
+      "crawledAt": "2026-12-15T15:38:47.335Z",
       "addressLocality": "Kirchberg BE -",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE -",
@@ -529,16 +529,16 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.367Z",
+      "validThrough": "2027-01-14T15:38:47.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "selecta-2da14a0c9720",
       "slug": "chauffeur-cat-c-ed-e-m-f-d-selecta-kirchberg-be",
       "slugByLocale": {
-        "de": "chauffeur-kat-c-und-e-m-w-d-selecta-kirchberg-be-montag-bis-freitag-von-05-00-uhr-bis-15",
         "it": "chauffeur-cat-c-ed-e-m-f-d-selecta-kirchberg-be",
         "en": "chauffeur-cat-c-and-e-m-f-d-selecta-kirchberg-be-fbad9f",
+        "de": "chauffeur-kat-c-und-e-m-w-d-selecta-kirchberg-be-montag-bis-freitag-von-05-00-uhr-bis-15",
         "fr": "chauffeur-cat-c-et-e-m-f-d-selecta-kirchberg-be-fbad9f"
       },
       "company": "Selecta",
@@ -546,24 +546,24 @@
       "companyDomain": "selecta.com",
       "title": "Chauffeur Kat. C und E (m/w/d)",
       "titleByLocale": {
-        "de": "Chauffeur Kat. C und E (m/w/d)",
         "it": "Autista patenti C ed E (m/f/d)",
         "en": "Driver Cat. C and E (m/f/d)",
+        "de": "Chauffeur Kat. C und E (m/w/d)",
         "fr": "Chauffeur Cat. C et E (h/f/d)"
       },
       "description": "## Chauffeur Kat. C und E (m/w/d) 100%\n\n## Beschreibung\n\nDie Selecta-Gruppe, die ihren Hauptsitz seit 1957 in der Schweiz hat, ist Europas führender Anbieter von Kaffee- und innovativen FoodTech-Lösungen am Arbeitsplatz und im öffentlichen Raum. Jeden Tag versorgen wir mehr als 10 Millionen Menschen in 16 Ländern Europas mit Premium-Kaffee und -Getränken, Snacks und frischen Mahlzeiten.\n\nUnseren Erfolg mit einem Jahresumsatz von 1,4 Milliarden Euro verdanken wir unseren ca. 6.000 hochqualifizierten, engagierten und leidenschaftlichen Selecta-Mitarbeiter:innen, die täglich Millionen von Momenten der Freude für unsere Kunden:innen und deren Konsumenten:innen schaffen.\n\nNachhaltigkeit ist ein integraler Bestandteil unserer Geschäftstätigkeit und konzentriert sich auf die Schlüsselbereiche, in denen wir einen positiven Beitrag leisten können.\n\n## Arbeitsort\n\n- Kirchberg BE - (Montag bis Freitag von 05:00 Uhr bis 15:00 Uhr)\n\n## Arbeitsbeginn\n\n- per sofort oder nach Vereinbarung\n\n## Hauptaufgaben\n\n- Anlieferung und Einlagerung von Einfüllprodukten an zahlreichen Standorten unserer Verpflegungsautomaten direkt bei unseren Kunden im Mittelland\n- Beladen des Lastwagens mit bereitgestellten Produkten\n- Rücknahme von Leergebinden\n- Pflege und Unterhalt des Fahrzeugs\n\n## Ausbildung\n\n- Führerausweis Kat. C/E\n\n## Profil\n\n- Mehrjährige Erfahrung als Chauffeur von Vorteil\n- Guter Orientierungssinn\n- Körperlich belastbar und gewohnt, anzupacken\n- Erfahrung im Umgang mit Kunden\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n\n## Spezielles Bewerben\n\nHaben wir Dein Interesse geweckt? Dann möchten wir Dich gerne kennenlernen. Auf Deine Bewerbung freuen wir uns.\n\nBitte bewirb Dich online auf dem Selecta Karriereportal. Es werden keine Bewerbungen per E-Mail oder Post berücksichtigt.",
       "descriptionByLocale": {
+        "it": "Autista patenti C ed E (m/f/d) 100%\n\nDescrizione\n\nIl gruppo Selecta, con sede principale in Svizzera dal 1957, è il leader europeo nelle soluzioni di caffè e innovative FoodTech sul luogo di lavoro e nello spazio pubblico. Ogni giorno serviamo più di 10 milioni di persone in 16 paesi europei con caffè e bevande di qualità, snack e pasti freschi.\n\nIl nostro successo, con un fatturato annuo di 1,4 miliardi di euro, è dovuto ai nostri circa 6.000 dipendenti Selecta altamente qualificati, impegnati e appassionati, che ogni giorno creano milioni di momenti di gioia per i nostri clienti e per i loro consumatori.\n\nLa sostenibilità è parte integrante della nostra attività e si concentra sui settori chiave in cui possiamo dare un contributo positivo.\n\nLuogo di lavoro\n\n- Kirchberg BE - (dal lunedì al venerdì dalle 05:00 alle 15:00)\n\nInizio del lavoro\n\n- immediato o dopo accordo\n\nAttività principali\n\n- Consegna e stoccaggio dei prodotti da travaso in numerosi punti dei nostri distributori automatici, direttamente presso i nostri clienti nel Mittelland\n- Caricamento del camion con i prodotti messi a disposizione\n- Ritiro dei contenitori vuoti\n- Cura e manutenzione del veicolo\n\nFormazione\n\n- Patente di guida cat. C/E\n\nProfilo\n\n- Pluriennale esperienza come autista è un vantaggio\n- Buono senso dell'orientamento\n- Resistente fisicamente e abituato a impegnarsi direttamente\n- Esperienza nel contatto con i clienti\n- Ottime conoscenze del tedesco parlata e scritta\n\nCandidatura\n\nAbbiamo suscitato il tuo interesse? Allora vorremmo conoscerti. Non vediamo l'ora di ricevere la tua candidatura.\n\nTi preghiamo di candidarti online sul portale carriera di Selecta. Le candidature per e-mail o per posta non verranno prese in considerazione.",
+        "en": "Driver Cat. C and E (m/f/d) 100%\n\nDescription\n\nThe Selecta Group, headquartered in Switzerland since 1957, is Europe's leading provider of coffee and innovative FoodTech solutions in the workplace and in public spaces. Every day we supply more than 10 million people in 16 European countries with premium coffee and beverages, snacks and fresh meals.\n\nOur success, with annual revenue of 1.4 billion euros, is thanks to our approx. 6,000 highly qualified, committed and passionate Selecta employees, who create millions of moments of joy for our customers and their consumers every day.\n\nSustainability is an integral part of our business and focuses on the key areas in which we can make a positive contribution.\n\nWork location\n\n- Kirchberg BE - (Monday to Friday from 5:00 a.m. to 3:00 p.m.)\n\nStart date\n\n- immediately or by agreement\n\nMain tasks\n\n- Delivery and storage of refill products at numerous locations of our vending machines, directly at our customers in the Swiss Mittelland\n- Loading the truck with the products provided\n- Collection of empty containers\n- Care and maintenance of the vehicle\n\nQualification\n\n- Driving licence cat. C/E\n\nProfile\n\n- Several years of experience as a driver are an advantage\n- Good sense of direction\n- Physically resilient and used to getting hands-on\n- Experience in dealing with customers\n- Very good knowledge of German, spoken and written\n\nApplying\n\nHave we sparked your interest? Then we would be glad to get to know you. We look forward to your application.\n\nPlease apply online via the Selecta careers portal. Applications by e-mail or post will not be considered.",
         "de": "Chauffeur Kat. C und E (m/w/d) 100%\n\nBeschreibung\n\nDie Selecta-Gruppe, die ihren Hauptsitz seit 1957 in der Schweiz hat, ist Europas führender Anbieter von Kaffee- und innovativen FoodTech-Lösungen am Arbeitsplatz und im öffentlichen Raum. Jeden Tag versorgen wir mehr als 10 Millionen Menschen in 16 Ländern Europas mit Premium-Kaffee und -Getränken, Snacks und frischen Mahlzeiten.\n\nUnseren Erfolg mit einem Jahresumsatz von 1,4 Milliarden Euro verdanken wir unseren ca. 6.000 hochqualifizierten, engagierten und leidenschaftlichen Selecta-Mitarbeiter:innen, die täglich Millionen von Momenten der Freude für unsere Kunden:innen und deren Konsumenten:innen schaffen.\n\nNachhaltigkeit ist ein integraler Bestandteil unserer Geschäftstätigkeit und konzentriert sich auf die Schlüsselbereiche, in denen wir einen positiven Beitrag leisten können.\n\nArbeitsort\n\n- Kirchberg BE - (Montag bis Freitag von 05:00 Uhr bis 15:00 Uhr)\n\nArbeitsbeginn\n\n- per sofort oder nach Vereinbarung\n\nHauptaufgaben\n\n- Anlieferung und Einlagerung von Einfüllprodukten an zahlreichen Standorten unserer Verpflegungsautomaten direkt bei unseren Kunden im Mittelland\n- Beladen des Lastwagens mit bereitgestellten Produkten\n- Rücknahme von Leergebinden\n- Pflege und Unterhalt des Fahrzeugs\n\nAusbildung\n\n- Führerausweis Kat. C/E\n\nProfil\n\n- Mehrjährige Erfahrung als Chauffeur von Vorteil\n- Guter Orientierungssinn\n- Körperlich belastbar und gewohnt, anzupacken\n- Erfahrung im Umgang mit Kunden\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n\nSpezielles Bewerben\n\nHaben wir Dein Interesse geweckt? Dann möchten wir Dich gerne kennenlernen. Auf Deine Bewerbung freuen wir uns.\n\nBitte bewirb Dich online auf dem Selecta Karriereportal. Es werden keine Bewerbungen per E-Mail oder Post berücksichtigt.",
-        "it": "Autista cat. C ed E (m/f/d) 100%\n\nDescrizione\n\nIl Gruppo Selecta, con sede in Svizzera dal 1957, è il principale fornitore europeo di soluzioni per il caffè e di soluzioni innovative FoodTech sul posto di lavoro e negli spazi pubblici. Ogni giorno forniamo caffè e bevande di alta qualità, snack e pasti freschi a oltre 10 milioni di persone in 16 Paesi europei.\n\nDobbiamo il nostro successo, con un fatturato annuo di 1,4 miliardi di euro, ai nostri circa 6.000 collaboratori Selecta altamente qualificati, impegnati e appassionati, che ogni giorno creano milioni di momenti di gioia per i nostri clienti e i loro consumatori.\n\nLa sostenibilità è parte integrante della nostra attività e si concentra sui settori chiave in cui possiamo dare un contributo positivo.\n\nLuogo di lavoro\n\n- Kirchberg BE - (dal lunedì al venerdì dalle 05:00 alle 15:00)\n\nInizio lavoro\n\n- con effetto immediato o da concordare\n\nPrincipali attività\n\n- Consegna e stoccaggio dei prodotti da inserire in numerosi punti dei nostri distributori automatici direttamente presso i nostri clienti nel Mittelland\n- Carico del camion con i prodotti preparati\n- Ritiro di contenitori vuoti\n- Cura e manutenzione del veicolo\n\nFormazione\n\n- Patente di guida cat. C/E\n\nProfilo\n\n- Esperienza pluriennale come autista costituisce titolo preferenziale\n- Buon senso dell'orientamento\n- Resistente fisicamente e abituato a lavorare sodo\n- Esperienza nel rapporto con i clienti\n- Tedesco ottime conoscenze orali e scritte,\n\nCandidature speciali\n\nAbbiamo suscitato il tuo interesse? Allora ci piacerebbe conoscerti. Attendiamo con piacere la tua candidatura.\n\nTi preghiamo di candidarti online sul portale delle carriere di Selecta. Non saranno prese in considerazione candidature inviate via e-mail o per posta.",
-        "en": "Driver, Cat. C and E (m/f/d) 100%\n\nDescription\n\nThe Selecta Group, which has been headquartered in Switzerland since 1957, is Europe's leading provider of coffee and innovative FoodTech solutions in the workplace and in public spaces. Every day, we provide more than 10 million people in 16 European countries with premium coffee and drinks, snacks and fresh meals.\n\nWe owe our success, with annual sales of €1.4 billion, to our approximately 6,000 highly qualified, committed and passionate Selecta employees, who create millions of moments of joy for our customers and their consumers every day.\n\nSustainability is an integral part of our business and focuses on the key areas where we can make a positive contribution.\n\nPlace of work\n\n- Kirchberg BE – (Monday to Friday from 05:00 to 15:00)\n\nStart of work\n\n- Immediately or upon agreement\n\nKey Responsibilities\n\n- Delivery and storage of products to be filled at numerous locations of our catering machines directly at our customers' premises in the Swiss Plateau\n- Loading the lorry with the products that have been made available\n- <g id=\"1\"> </g><g id=\"2\">Return of empty containers</g>\n- Care and maintenance of the vehicle\n\nEducation\n\n- Driving licence, category C/E\n\nProfile\n\n- Several years of experience as a chauffeur is an advantage\n- Good sense of direction\n- Physically resilient and used to getting stuck in\n- have customer service experience\n- Good knowledge of the german language (fluent in written and spoken)\n\nSpecial applications\n\nHave we piqued your interest? Then we would like to get to know you. We look forward to receiving your application.\n\nPlease apply online on the Selecta Careers Portal. Applications sent by email or post will not be considered.",
-        "fr": "Chauffeur cat. C et E (h/f/d) 100 %\n\nDescription\n\nLe groupe Selecta, dont le siège social est situé en Suisse depuis 1957, est le premier fournisseur européen de solutions café et de solutions FoodTech innovantes sur le lieu de travail et dans les espaces publics. Chaque jour, nous fournissons à plus de 10 millions de personnes dans 16 pays d’Europe du café et des boissons haut de gamme, des en-cas et des repas frais.\n\nNotre succès, avec un chiffre d’affaires annuel de 1,4 milliard d’euros, est dû à nos quelque 6 000 collaborateurs et collaboratrices Selecta hautement qualifiés, dévoués et passionnés, qui créent chaque jour des millions de moments de plaisir pour nos clients et leurs consommateurs.\n\nLa durabilité fait partie intégrante de nos activités et se concentre sur les domaines clés dans lesquels nous pouvons apporter une contribution positive.\n\nLieu de travail\n\n- Kirchberg BE - (du lundi au vendredi de 5 h 00 à 15 h 00)\n\nDébut de l’activité\n\n- Immédiatement ou à convenir\n\nPrincipales tâches\n\n- Livraison et stockage des produits à réapprovisionner sur de nombreux sites de nos distributeurs automatiques de repas, directement chez nos clients du Mittelland\n- Chargement du camion avec les produits mis à disposition\n- Reprise des emballages vides\n- Entretien et maintenance du véhicule\n\nFormation\n\n- Permis de conduire cat. C/E\n\nProfil\n\n- Plusieurs années d’expérience en tant que chauffeur, ce qui constitue un atout\n- Bon sens de l’orientation\n- Résistant physiquement et habitué à se retrousser les manches\n- Expérience dans les relations avec la clientèle\n- Très bonnes"
+        "fr": "Chauffeur Cat. C et E (h/f/d) 100%\n\nDescription\n\nLe groupe Selecta, dont le siège est en Suisse depuis 1957, est le leader européen des solutions de café et FoodTech innovantes en entreprise et dans l'espace public. Chaque jour, nous approvisionnons plus de 10 millions de personnes dans 16 pays d'Europe en café et boissons premium, snacks et repas frais.\n\nNotre succès, avec un chiffre d'affaires annuel de 1,4 milliard d'euros, est dû à nos environ 6 000 collaborateurs Selecta hautement qualifiés, engagés et passionnés, qui créent chaque jour des millions de moments de joie pour nos clients et leurs consommateurs.\n\nLa durabilité fait partie intégrante de notre activité et se concentre sur les domaines clés dans lesquels nous pouvons apporter une contribution positive.\n\nLieu de travail\n\n- Kirchberg BE - (du lundi au vendredi de 5h00 à 15h00)\n\nDébut du poste\n\n- immédiat ou convenu\n\nTâches principales\n\n- Livraison et mise en stock des produits de remplissage dans de nombreux sites de nos distributeurs automatiques, directement chez nos clients dans le Mittelland\n- Chargement du camion avec les produits mis à disposition\n- Récupération des contenants vides\n- Entretien et maintenance du véhicule\n\nFormation\n\n- Permis de conduire cat. C/E\n\nProfil\n\n- Plusieurs années d'expérience comme chauffeur sont un atout\n- Bon sens de l'orientation\n- Solide physiquement et habitué au travail manuel\n- Expérience dans la relation client\n- Très bonnes connaissances en allemand, à l'oral et à l'écrit\n\nCandidature\n\nNous avons éveillé votre intérêt ? Alors nous serions ravis de faire votre connaissance. Nous nous réjouissons de recevoir votre candidature.\n\nMerci de postuler en ligne sur le portail carrière de Selecta. Les candidatures par e-mail ou par courrier ne seront pas prises en compte."
       },
       "location": "Kirchberg BE -",
       "canton": "BE",
       "url": "https://careers.selecta.ch/Job/4600",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.314Z",
+      "crawledAt": "2026-12-15T15:38:47.282Z",
       "addressLocality": "Kirchberg BE -",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE -",
@@ -585,7 +585,6 @@
       "jobReqId": "4600",
       "requirements": [],
       "requirementsByLocale": {
-        "de": [],
         "it": [
           "Patente di guida cat. C/E",
           "Pluriennale esperienza come autista: preferibile",
@@ -618,15 +617,16 @@
         "canton": "BE",
         "location": "Kirchberg BE -"
       },
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "chauffeur-kat-c-und-e-m-w-d-selecta-kirchberg-be-montag-bis-freitag-von-05-00-uhr-bis-15"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "chauffeur-kat-c-und-e-m-w-d-selecta-kirchberg-be-montag-bis-freitag-von-05-00-uhr-bis-15"
         ]
       },
-      "previousSlugs": [
-        "chauffeur-kat-c-und-e-m-w-d-selecta-kirchberg-be-montag-bis-freitag-von-05-00-uhr-bis-15"
-      ],
+      "needsRetranslation": false,
+      "firstSeenAt": "2026-07-04T11:56:55.088Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -641,9 +641,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.314Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-04T11:56:55.088Z"
+      "validThrough": "2027-01-14T15:38:47.282Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "selecta-b92530adfcbe",
@@ -676,7 +675,7 @@
       "url": "https://careers.selecta.ch/Job/4626",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.257Z",
+      "crawledAt": "2026-12-15T15:38:47.194Z",
       "addressLocality": "Tessin",
       "addressRegion": "TI",
       "streetAddress": "Tessin",
@@ -736,14 +735,14 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:49.257Z",
+      "validThrough": "2027-01-14T15:38:47.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "selecta-568065c2fe33",
-      "slug": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
+      "slug": "responsabile-sviluppo-business-b2b-sales-hunter-selecta-zurich",
       "slugByLocale": {
-        "it": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
+        "it": "responsabile-sviluppo-business-b2b-sales-hunter-selecta-zurich",
         "en": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
         "de": "business-development-manager-b2b-sales-hunter-selecta-region-zurich",
         "fr": "directeur-du-developpement-des-affaires-b2b-chasseur-de-ventes-selecta-zurich"
@@ -753,24 +752,24 @@
       "companyDomain": "selecta.com",
       "title": "Business Development Manager (B2B)- Sales Hunter",
       "titleByLocale": {
-        "it": "Business Development Manager (B2B) - Sales Hunter",
+        "it": "Responsabile Sviluppo Business (B2B) - Sales Hunter",
         "en": "Business Development Manager (B2B) – Sales Hunter",
         "de": "Business Development Manager (B2B)- Sales Hunter",
-        "fr": "Responsable du développement commercial (B2B) - Sales Hunter"
+        "fr": "Responsable Développement Commercial (B2B) - Sales Hunter"
       },
       "description": "Business Development Manager (B2B)- Sales Hunter 100% Die Selecta-Gruppe, die ihren Hauptsitz seit 1957 in der Schweiz hat, ist Europas führender Anbieter von Kaffee- und innovativen FoodTech-Lösungen am Arbeitsplatz und im öffentlichen Raum. Jeden Tag versorgen wir mehr als 10 Millionen Menschen in 16 Ländern Europas mit Premium-Kaffee und -Getränken, Snacks und frischen Mahlzeiten. Unseren Erfolg mit einem Jahresumsatz von 1,4 Milliarden Euro verdanken wir unseren ca. 6.000 hochqualifizierten, engagierten und leidenschaftlichen Selecta-Mitarbeiter:innen, die täglich Millionen von Momenten der Freude für unsere Kunden:innen und deren Konsumenten:innen schaffen. Nachhaltigkeit ist ein integraler Bestandteil unserer Geschäftstätigkeit und konzentriert sich auf die Schlüsselbereiche, in denen wir einen positiven Beitrag leisten können. Arbeitsort Region Zürich Arbeitsbeginn Per sofot oder nach Vereinbarung Hauptaufgaben Dein Fokus liegt zu 100 % auf der Gewinnung neuer Geschäftskunden . Du erschliesst eigenständig dein Vertriebsgebiet in der Region Zürich und verantwortest den gesamten Verkaufsprozess – von der Kaltakquise bis zum erfolgreichen Vertragsabschluss. Dabei ...\n• gewinnst du aktiv neue Geschäftskunden durch telefonische und persönliche Kaltakquise\n• identifizierst du attraktive Marktpotenziale und erschliesst systematisch dein Vertriebsgebiet\n• akquirierst du gezielt mittelständische Unternehmen und Grosskunden\n• identifizierst und kontaktierst du relevante Entscheidungsträger bis auf C-Level\n• begeisterst du potenzielle Kunden für unsere innovativen Kaffee-, Vending-, FoodTech- und Mitarbeiterverpflegungslösungen\n• entwickelst du überzeugende und wirtschaftlich attraktive Angebote\n• führst du Preis- und Vertragsverhandlungen eigenständig bis zum erfolgreichen Abschluss\n• baust du kontinuierlich deine Sales Pipeline auf und pflegst konsequent deine Verkaufsaktivitäten im CRM-System\n• arbeitest du ziel- und ergebnisorientiert an der Erreichung deiner Neukunden- und Umsatzziele\n• arbeitest du eng mit unseren internen Fachabteilungen zusammen Ausbildung Profil Das bringst du mit\n• Ein ausgeprägtes Hunter-Gen: Du liebst die Neukundenakquise, gehst aktiv auf Menschen zu und lässt dich von einem Nein nicht entmutigen.\n• Mehrjährige Erfahrung im B2B-Aussendienst mit nachweisbaren Erfolgen in der Neukundengewinnung\n• Erfahrung in der Akquise von Grosskunden und in der Ansprache von Entscheidungsträgern\n• Idealerweise Branchenkenntnisse im Bereich Mitarbeiterverpflegung, Kaffeelösungen, Vending oder vergleichbarer B2B-Dienstleistungen\n• Ausgeprägte Kommunikations-, Verhandlungs- und Abschlussstärke\n• Hohe Eigenmotivation, Ehrgeiz und Freude an messbaren Vertriebserfolgen\n• Unternehmerisches Denken und eine selbstständige, strukturierte Arbeitsweise\n• Sicherer Umgang mit CRM-Systemen und den gängigen MS-Office-Anwendungen\n• Sehr gute Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Führerausweis Kategorie B und Reisebereitschaft innerhalb deines Vertriebsgebiets Spezielles Das erwartet dich\n• Eine echte Hunter-Position mit klarem Fokus auf Neukundengewinnung\n• Ein eigenverantwortliches Vertriebsgebiet mit grossem Wachstumspotenzial\n• Viel Gestaltungsfreiraum und Eigenverantwortung\n• Ein attraktives und innovatives Lösungsportfolio\n• Kurze Entscheidungswege und ein motiviertes Team\n• Moderne Arbeitsmittel und zeitgemässe Anstellungsbedingungen\n• Die Möglichkeit, deinen persönlichen Vertriebserfolg messbar zu machen und das Wachstum von Selecta aktiv mitzugestalten Bewerben Haben wir Dein Interesse geweckt? Dann möchten wir Dich gerne kennenlernen. Auf Deine Bewerbung freuen wir uns. Bitte bewirb Dich online auf dem Selecta Karriereportal. Es werden keine Bewerbungen per E-Mail oder Post berücksichtigt.",
       "descriptionByLocale": {
-        "it": "Business Development Manager (B2B) – Sales Hunter 100%\n\nIl gruppo Selecta, con sede in Svizzera dal 1957, è il principale fornitore europeo di caffè e di innovative soluzioni FoodTech sul posto di lavoro e negli spazi pubblici. Ogni giorno serviamo più di 10 milioni di persone in 16 paesi europei con caffè e bevande di qualità, snack e pasti freschi. Il nostro successo, con un fatturato annuo di 1,4 miliardi di euro, è dovuto ai circa 6.000 dipendenti Selecta altamente qualificati, impegnati e appassionati, che ogni giorno creano milioni di momenti di gioia per i nostri clienti e per i loro consumatori. La sostenibilità è un elemento integrante della nostra attività aziendale e si concentra sui settori chiave in cui possiamo apportare un contributo positivo.\n\nLuogo di lavoro\nRegione Zurigo\n\nInizio del lavoro\nImmediato o da concordare\n\nAttività principali\n\nIl tuo focus è rivolto al 100% all'acquisizione di nuovi clienti business. Sviluppi in autonomia il tuo territorio di vendita nella regione Zurigo e sei responsabile dell'intero processo di vendita – dalla telefonata a freddo alla conclusione positiva del contratto. A questo proposito...\n\n• acquisisci attivamente nuovi clienti business attraverso telefonate e contatti a freddo\n• individui attrattive potenzialità di mercato e sviluppi in modo sistematico il tuo territorio di vendita\n• acquisisci in modo mirato imprese di medie dimensioni e grandi clienti\n• identifichi e contatti i decisori rilevanti fino al livello C-Level\n• entusiasmi i potenziali clienti per le nostre innovative soluzioni di caffè, Vending, FoodTech e ristorazione aziendale\n• sviluppi offerte convincenti e economicamente attraenti\n• conduci in autonomia le negoziazioni sui prezzi e sui contratti fino alla loro conclusione positiva\n• costruisci continuamente la tua Sales Pipeline e curi con costanza le tue attività di vendita nel sistema CRM\n• lavori in modo orientato a obiettivi e risultati per il raggiungimento dei tuoi obiettivi di nuovi clienti e di fatturato\n• collabori strettamente con i nostri reparti specialistici interni\n\nProfilo\nIl profilo che cerchi\n\n• Un spiccato gene da Hunter: ami l'acquisizione di nuovi clienti, vai attivamente dalle persone e non ti lasci scoraggiare da un no.\n• Pluriennale esperienza nella vendita esterna B2B con risultati comprovati nell'acquisizione di nuovi clienti\n• Esperienza nell'acquisizione di grandi clienti e nel contatto con decisori\n• Idealmente conoscenze del settore nella ristorazione aziendale, soluzioni di caffè, Vending o servizi B2B comparabili\n• Spiccate capacità comunicative, di negoziazione e di chiusura delle vendite\n• Alta auto Motivazione, ambizione e piacere per risultati di vendita misurabili\n• Mentalità imprenditoriale e un modo di lavorare autonomo e strutturato\n• Padronanza dei sistemi CRM e delle comuni applicazioni MS-Office\n• Ottime conoscenze del tedesco, conoscenze dell'inglese sono un vantaggio\n• Patente di guida categoria B e disponibilità a trasferte all'interno del tuo territorio di vendita\n\nAspetti speciali\nCiò che ti aspetta\n\n• Una vera posizione da Hunter con un chiaro focus sull'acquisizione di nuovi clienti\n• Un territorio di vendita con responsabilità proprie e un grande potenziale di crescita\n• Ampio spazio di iniziativa e responsabilità personale\n• Un portafoglio di soluzioni attraente e innovativo\n• Brevi percorsi decisionali e un team motivato\n• Strumenti di lavoro moderni e condizioni di impiego aggiornate\n• La possibilità di rendere misurabile il tuo successo personale di vendita e di contribuire attivamente alla crescita di Selecta\n\nCandidatura\n\nAbbiamo suscitato il tuo interesse? Allora ci farebbe molto piacere conoscerti. Non vediamo l'ora di ricevere la tua candidatura. Ti invitiamo a candidarti online sul portale carriera di Selecta. Le candidature per e-mail o per posta non verranno prese in considerazione.",
-        "en": "Business Development Manager (B2B) – Sales Hunter 100%\n\nThe Selecta Group, headquartered in Switzerland since 1957, is Europe's leading provider of coffee and innovative FoodTech solutions in the workplace and in public spaces. Every day, we supply more than 10 million people in 16 European countries with premium coffee and beverages, snacks and fresh meals. Our success, with annual revenue of 1.4 billion euros, is thanks to our approx. 6,000 highly qualified, committed and passionate Selecta employees, who create millions of moments of joy for our customers and their consumers every day. Sustainability is an integral part of our business activities and focuses on the key areas in which we can make a positive contribution.\n\nLocation\nZurich region\n\nStart date\nImmediately or by agreement\n\nMain responsibilities\n\nYour focus is 100% on acquiring new business customers. You independently develop your sales territory in the Zurich region and are responsible for the entire sales process – from cold calling to successfully concluding contracts. In doing so, you:\n\n• actively win new business customers through telephone and in-person cold acquisition\n• identify attractive market potential and systematically develop your sales territory\n• specifically acquire mid-sized companies and key accounts\n• identify and contact relevant decision-makers up to C-level\n• enthuse potential customers for our innovative coffee, vending, FoodTech and employee catering solutions\n• develop convincing and economically attractive offers\n• independently conduct price and contract negotiations through to successful conclusion\n• continuously build up your sales pipeline and consistently maintain your sales activities in the CRM system\n• work in a goal- and results-oriented manner to achieve your new customer and revenue targets\n• work closely with our internal specialist departments\n\nProfile\n\nWhat you bring with you\n\n• A pronounced hunter gene: You love acquiring new customers, actively approach people and are not discouraged by a \"no\".\n• Several years of experience in B2B field sales with proven successes in new customer acquisition\n• Experience in acquiring key accounts and in addressing decision-makers\n• Ideally industry knowledge in the field of employee catering, coffee solutions, vending or comparable B2B services\n• Excellent communication, negotiation and closing skills\n• High self-motivation, ambition and enjoyment of measurable sales successes\n• Entrepreneurial thinking and an independent, structured way of working\n• Confident handling of CRM systems and the common MS Office applications\n• Very good German skills, English skills are a plus\n• Driving licence category B and willingness to travel within your sales territory\n\nWhat's special\n\nWhat awaits you\n\n• A genuine hunter position with a clear focus on new customer acquisition\n• A self-reliant sales territory with great growth potential\n• A great deal of scope to shape things and personal responsibility\n• An attractive and innovative portfolio of solutions\n• Short decision-making paths and a motivated team\n• Modern equipment and up-to-date employment conditions\n• The opportunity to make your personal sales success measurable and to actively help shape Selecta's growth\n\nApplication\n\nHave we sparked your interest? Then we would love to get to know you. We look forward to your application. Please apply online via the Selecta careers portal. Applications sent by email or post will not be considered.",
+        "it": "Business Development Manager (B2B)- Sales Hunter 100%\n\nIl Gruppo Selecta, che ha la sua sede principale in Svizzera dal 1957, è il principale fornitore europeo di soluzioni innovative per il caffè e FoodTech sul posto di lavoro e negli spazi pubblici. Ogni giorno forniamo a più di 10 milioni di persone in 16 paesi europei caffè e bevande premium, snack e pasti freschi. Dobbiamo il nostro successo, con un fatturato annuo di 1,4 miliardi di euro, ai nostri circa 6.000 dipendenti Selecta altamente qualificati, impegnati e appassionati, che ogni giorno creano milioni di momenti di gioia per i nostri clienti e i loro consumatori. La sostenibilità è parte integrante della nostra attività commerciale e si concentra sulle aree chiave in cui possiamo dare un contributo positivo.\n\nSede di lavoro\nRegione Zurigo\n\nInizio attività\nImmediatamente o previo accordo\n\nCompiti principali\n\nIl tuo focus è al 100% sull'acquisizione di nuovi clienti commerciali. Sviluppi in autonomia la tua area di vendita nella regione di Zurigo e sei responsabile dell'intero processo di vendita – dalla prospezione a freddo alla conclusione positiva del contratto. In questo contesto ...\n\n• acquisisci attivamente nuovi clienti commerciali tramite prospezione a freddo telefonica e personale\n• identifichi potenziali di mercato interessanti e sviluppi sistematicamente la tua area di vendita\n• acquisisci in modo mirato aziende di medie dimensioni e grandi clienti\n• identifichi e contatti i decisori rilevanti fino al livello C-Level\n• entusiasmi i potenziali clienti per le nostre innovative soluzioni di caffè, vending, FoodTech e ristorazione per i dipendenti\n• sviluppi offerte convincenti ed economicamente attraenti\n• conduci in autonomia trattative su prezzi e contratti fino alla conclusione positiva\n• costruisci continuamente la tua Sales Pipeline e mantieni con costanza le tue attività di vendita nel sistema CRM\n• lavori orientato agli obiettivi e ai risultati per raggiungere i tuoi obiettivi di nuovi clienti e di fatturato\n• collabori strettamente con i nostri reparti specialistici interni\n\nFormazione\n\nProfilo\nCosa porti con te\n\n• Un marcato istinto da Hunter: ami l'acquisizione di nuovi clienti, ti rivolgi attivamente alle persone e non ti lasci scoraggiare da un no.\n• Esperienza pluriennale nella vendita esterna B2B con successi dimostrabili nell'acquisizione di nuovi clienti\n• Esperienza nell'acquisizione di grandi clienti e nel contatto con i decisori\n• Idealmente conoscenze del settore nel campo della ristorazione per i dipendenti, soluzioni per il caffè, vending o servizi B2B comparabili\n• Spiccate capacità di comunicazione, negoziazione e chiusura\n• Elevata motivazione personale, ambizione e piacere per i successi di vendita misurabili\n• Mentalità imprenditoriale e modo di lavorare autonomo e strutturato\n• Padronanza sicura dei sistemi CRM e delle comuni applicazioni MS-Office\n• Ottima conoscenza del tedesco, conoscenza dell'inglese è un vantaggio\n• Patente di guida categoria B e disponibilità a viaggiare all'interno della tua area di vendita\n\nAspetti particolari\nCosa ti aspetta\n\n• Una vera posizione da Hunter con un chiaro focus sull'acquisizione di nuovi clienti\n• Un'area di vendita autonoma con un grande potenziale di crescita\n• Ampio margine di manovra e responsabilità personale\n• Un portafoglio di soluzioni attraente e innovativo\n• Processi decisionali rapidi e un team motivato\n• Strumenti di lavoro moderni e condizioni di assunzione all'avanguardia\n• La possibilità di rendere misurabile il tuo successo personale di vendita e di contribuire attivamente alla crescita di Selecta\n\nCandidatura\n\nAbbiamo suscitato il tuo interesse? Allora ci piacerebbe conoscerti. Attendiamo con piacere la tua candidatura. Ti preghiamo di candidarti online sul portale carriere di Selecta. Non verranno prese in considerazione candidature via e-mail o posta.",
+        "en": "Business Development Manager (B2B)- Sales Hunter 100%\n\nThe Selecta Group, which has had its headquarters in Switzerland since 1957, is Europe's leading provider of coffee and innovative FoodTech solutions in the workplace and in public spaces. Every day, we supply more than 10 million people in 16 European countries with premium coffee and drinks, snacks and fresh meals. We owe our success with annual revenue of 1.4 billion euros to our approx. 6,000 highly qualified, committed and passionate Selecta employees, who create millions of moments of joy every day for our customers and their consumers. Sustainability is an integral part of our business activities and focuses on the key areas where we can make a positive contribution.\n\nWork location Zurich Region\nStart date Immediately or by arrangement\n\nMain tasks\n\nYour focus is 100% on acquiring new business customers. You independently develop your sales territory in the Zurich Region and are responsible for the entire sales process – from cold acquisition to successful contract conclusion. In doing so...\n\n• you actively acquire new business customers through telephone and personal cold acquisition\n• you identify attractive market potential and systematically develop your sales territory\n• you specifically acquire medium-sized companies and major customers\n• you identify and contact relevant decision-makers up to C-Level\n• you inspire potential customers with our innovative coffee, vending, FoodTech and employee catering solutions\n• you develop convincing and economically attractive offers\n• you conduct price and contract negotiations independently through to successful conclusion\n• you continuously build up your sales pipeline and consistently maintain your sales activities in the CRM system\n• you work in a goal- and results-oriented manner towards achieving your new customer and revenue targets\n• you work closely with our internal specialist departments\n\nEducation\n\nProfile\n\nWhat you bring with you\n\n• A pronounced hunter gene: You love new customer acquisition, actively approach people and do not let yourself be discouraged by a no.\n• Several years of experience in B2B field sales with demonstrable successes in new customer acquisition\n• Experience in acquiring major customers and in approaching decision-makers\n• Ideally industry knowledge in the area of employee catering, coffee solutions, vending or comparable B2B services\n• Pronounced communication, negotiation and closing skills\n• High intrinsic motivation, ambition and enjoyment of measurable sales successes\n• Entrepreneurial thinking and an independent, structured way of working\n• Confident handling of CRM systems and the common MS Office applications\n• Very good German skills, English skills an advantage\n• Driving license category B and willingness to travel within your sales territory\n\nSpecial\n\nWhat you can expect\n\n• A genuine hunter position with a clear focus on new customer acquisition\n• An autonomous sales territory with great growth potential\n• Plenty of creative freedom and personal responsibility\n• An attractive and innovative solutions portfolio\n• Short decision-making processes and a motivated team\n• Modern work equipment and contemporary employment conditions\n• The opportunity to make your personal sales success measurable and to actively help shape the growth of Selecta\n\nApply\n\nHave we sparked your interest? Then we would like to get to know you. We look forward to receiving your application. Please apply online via the Selecta careers portal. Applications by email or post will not be considered.",
         "de": "Business Development Manager (B2B)- Sales Hunter 100% Die Selecta-Gruppe, die ihren Hauptsitz seit 1957 in der Schweiz hat, ist Europas führender Anbieter von Kaffee- und innovativen FoodTech-Lösungen am Arbeitsplatz und im öffentlichen Raum. Jeden Tag versorgen wir mehr als 10 Millionen Menschen in 16 Ländern Europas mit Premium-Kaffee und -Getränken, Snacks und frischen Mahlzeiten. Unseren Erfolg mit einem Jahresumsatz von 1,4 Milliarden Euro verdanken wir unseren ca. 6.000 hochqualifizierten, engagierten und leidenschaftlichen Selecta-Mitarbeiter:innen, die täglich Millionen von Momenten der Freude für unsere Kunden:innen und deren Konsumenten:innen schaffen. Nachhaltigkeit ist ein integraler Bestandteil unserer Geschäftstätigkeit und konzentriert sich auf die Schlüsselbereiche, in denen wir einen positiven Beitrag leisten können. Arbeitsort Region Zürich Arbeitsbeginn Per sofot oder nach Vereinbarung Hauptaufgaben Dein Fokus liegt zu 100 % auf der Gewinnung neuer Geschäftskunden . Du erschliesst eigenständig dein Vertriebsgebiet in der Region Zürich und verantwortest den gesamten Verkaufsprozess – von der Kaltakquise bis zum erfolgreichen Vertragsabschluss. Dabei ...\n• gewinnst du aktiv neue Geschäftskunden durch telefonische und persönliche Kaltakquise\n• identifizierst du attraktive Marktpotenziale und erschliesst systematisch dein Vertriebsgebiet\n• akquirierst du gezielt mittelständische Unternehmen und Grosskunden\n• identifizierst und kontaktierst du relevante Entscheidungsträger bis auf C-Level\n• begeisterst du potenzielle Kunden für unsere innovativen Kaffee-, Vending-, FoodTech- und Mitarbeiterverpflegungslösungen\n• entwickelst du überzeugende und wirtschaftlich attraktive Angebote\n• führst du Preis- und Vertragsverhandlungen eigenständig bis zum erfolgreichen Abschluss\n• baust du kontinuierlich deine Sales Pipeline auf und pflegst konsequent deine Verkaufsaktivitäten im CRM-System\n• arbeitest du ziel- und ergebnisorientiert an der Erreichung deiner Neukunden- und Umsatzziele\n• arbeitest du eng mit unseren internen Fachabteilungen zusammen Ausbildung Profil Das bringst du mit\n• Ein ausgeprägtes Hunter-Gen: Du liebst die Neukundenakquise, gehst aktiv auf Menschen zu und lässt dich von einem Nein nicht entmutigen.\n• Mehrjährige Erfahrung im B2B-Aussendienst mit nachweisbaren Erfolgen in der Neukundengewinnung\n• Erfahrung in der Akquise von Grosskunden und in der Ansprache von Entscheidungsträgern\n• Idealerweise Branchenkenntnisse im Bereich Mitarbeiterverpflegung, Kaffeelösungen, Vending oder vergleichbarer B2B-Dienstleistungen\n• Ausgeprägte Kommunikations-, Verhandlungs- und Abschlussstärke\n• Hohe Eigenmotivation, Ehrgeiz und Freude an messbaren Vertriebserfolgen\n• Unternehmerisches Denken und eine selbstständige, strukturierte Arbeitsweise\n• Sicherer Umgang mit CRM-Systemen und den gängigen MS-Office-Anwendungen\n• Sehr gute Deutschkenntnisse, Englischkenntnisse von Vorteil\n• Führerausweis Kategorie B und Reisebereitschaft innerhalb deines Vertriebsgebiets Spezielles Das erwartet dich\n• Eine echte Hunter-Position mit klarem Fokus auf Neukundengewinnung\n• Ein eigenverantwortliches Vertriebsgebiet mit grossem Wachstumspotenzial\n• Viel Gestaltungsfreiraum und Eigenverantwortung\n• Ein attraktives und innovatives Lösungsportfolio\n• Kurze Entscheidungswege und ein motiviertes Team\n• Moderne Arbeitsmittel und zeitgemässe Anstellungsbedingungen\n• Die Möglichkeit, deinen persönlichen Vertriebserfolg messbar zu machen und das Wachstum von Selecta aktiv mitzugestalten Bewerben Haben wir Dein Interesse geweckt? Dann möchten wir Dich gerne kennenlernen. Auf Deine Bewerbung freuen wir uns. Bitte bewirb Dich online auf dem Selecta Karriereportal. Es werden keine Bewerbungen per E-Mail oder Post berücksichtigt.",
-        "fr": "Business Development Manager (B2B) - Sales Hunter 100%\n\nLe groupe Selecta, dont le siège social est en Suisse depuis 1957, est le leader européen des solutions de café et de FoodTech innovantes sur le lieu de travail et dans l'espace public. Chaque jour, nous approvisionnons plus de 10 millions de personnes dans 16 pays d'Europe en café et boissons premium, en snacks et en repas frais. Notre succès, avec un chiffre d'affaires annuel de 1,4 milliard d'euros, il est dû à nos environ 6 000 collaborateurs Selecta hautement qualifiés, engagés et passionnés, qui créent chaque jour des millions de moments de joie pour nos clients et leurs consommateurs. La durabilité est un élément intégral de notre activité et se concentre sur les domaines clés dans lesquels nous pouvons apporter une contribution positive.\n\nLieu de travail\nRégion de Zurich\n\nDébut\nImmédiatement ou après entente\n\nTâches principales\nTon objectif est fixé à 100 % sur le développement de nouveaux clients professionnels. Tu开发 de manière autonome ton secteur de vente dans la région de Zurich et tu es responsable de l'ensemble du processus de vente – de la prospection à froid jusqu'à la conclusion réussie du contrat. À ce titre ...\n• tu prospectes activement de nouveaux clients professionnels par prospection à froid téléphonique et en personne\n• tu identifies des potentiels de marché attrayants et tu développe systématiquement ton secteur de vente\n• tu prospectes de manière ciblée les entreprises de taille moyenne et les grands comptes\n• tu identifies et tu contactes les décideurs pertinents, jusqu'au niveau C-Level\n• tu séduis les clients potentiels pour nos solutions innovantes en café, Vending, FoodTech et restauration d'entreprise\n• tu élabores des offres convaincantes et économiquement attrayantes\n• tu mènes de manière autonome les négociations de prix et de contrat jusqu'à leur conclusion réussie\n• tu construis continuellement ta Sales Pipeline et tu tiens de manière rigoureuse tes activités de vente dans le système CRM\n• tu travailles de manière orientée vers les objectifs et les résultats à l'atteinte de tes objectifs de nouveaux clients et de chiffre d'affaires\n• tu collabores étroitement avec nos services experts internes\n\nFormation / Profil\nCe que tu apportes\n• Un véritable gène de Hunter : tu adores l'acquisition de nouveaux clients, tu abordes activement les gens et tu ne te laisses pas décourager par un non.\n• Plusieurs années d'expérience dans la vente B2B sur le terrain avec des succès prouvés dans l'acquisition de nouveaux clients\n• De l'expérience dans l'acquisition de grands comptes et dans l'approche de décideurs\n• Idéalement, des connaissances du secteur dans la restauration d'entreprise, les solutions café, le Vending ou des services B2B comparables\n• D'excellentes compétences en communication, en négociation et en conclusion de ventes\n• Une forte motivation personnelle, de l'ambition et le plaisir des succès commerciaux mesurables\n• Un esprit d'entreprise et une manière de travailler autonome et structurée\n• Une bonne maîtrise des systèmes CRM et des applications MS-Office courantes\n• D'excellentes connaissances en allemand, les connaissances en anglais sont un atout\n• Le permis de conduire catégorie B et la disponibilité pour les déplacements au sein de ton secteur de vente\n\nParticularités\nCe qui t'attend\n• Un poste de Hunter authentique avec un focus clair sur l'acquisition de nouveaux clients\n• Un secteur de vente en autonomie avec un grand potentiel de croissance\n• Beaucoup de liberté d'action et de responsabilité personnelle\n• Un portefeuille de solutions attrayant et innovant\n• Des circuits de décision courts et une équipe motivée\n• Des moyens de travail modernes et des conditions d'engagement d'actualité\n• La possibilité de rendre ton succès commercial personnel mesurable et de contribuer activement à la croissance de Selecta\n\nCandidature\nAvons-nous éveillé ton intérêt ? Alors nous serions ravis de faire ta connaissance. Nous nous réjouissons de recevoir ta candidature. Merci de candidater en ligne sur le portail carrière de Selecta. Les candidatures par e-mail ou par courrier postal ne seront pas prises en compte."
+        "fr": "Business Development Manager (B2B) - Sales Hunter 100%\n\nLe groupe Selecta, dont le siège principal se trouve en Suisse depuis 1957, est le principal fournisseur européen de solutions de café et de FoodTech innovantes sur le lieu de travail et dans les espaces publics. Chaque jour, nous approvisionnons plus de 10 millions de personnes dans 16 pays d'Europe en café et boissons premium, snacks et repas frais. Nous devons notre succès, avec un chiffre d'affaires annuel de 1,4 milliard d'euros, à nos quelque 6 000 collaborateurs Selecta hautement qualifiés, engagés et passionnés, qui créent chaque jour des millions de moments de joie pour nos clients et leurs consommateurs. La durabilité est un élément intégral de notre activité commerciale et se concentre sur les domaines clés dans lesquels nous pouvons apporter une contribution positive.\n\nLieu de travail\nRégion de Zurich\n\nDébut d'activité\nDès que possible ou à convenir\n\nTâches principales\n\nTon focus est à 100 % sur l'acquisition de nouveaux clients professionnels. Tu développes de manière autonome ton territoire de vente dans la région de Zurich et tu es responsable de l'ensemble du processus de vente – de la prospection à froid à la conclusion réussie du contrat. Pour ce faire ...\n\n• tu acquiers activement de nouveaux clients professionnels par la prospection à froid téléphonique et personnelle\n• tu identifies des potentiels de marché attractifs et tu développes systématiquement ton territoire de vente\n• tu acquiers de manière ciblée des entreprises de taille moyenne et de grands clients\n• tu identifies et contactes les décideurs pertinents jusqu'au niveau C-Level\n• tu enthousiasmes les clients potentiels pour nos solutions innovantes de café, de Vending, de FoodTech et de restauration pour les employés\n• tu développes des offres convaincantes et économiquement attractives\n• tu mènes de manière autonome les négociations de prix et de contrats jusqu'à la conclusion réussie\n• tu développes continuellement ta Sales Pipeline et tu assures un suivi rigoureux de tes activités commerciales dans le système CRM\n• tu travailles de manière orientée objectifs et résultats pour atteindre tes objectifs de nouveaux clients et de chiffre d'affaires\n• tu travailles en étroite collaboration avec nos services spécialisés internes\n\nFormation\nProfil\nCe que tu apportes\n\n• Un sens prononcé du Hunter : tu aimes l'acquisition de nouveaux clients, tu vas activement vers les gens et tu ne te laisses pas décourager par un refus.\n• Plusieurs années d'expérience dans la vente externe B2B avec des succès avérés dans l'acquisition de nouveaux clients\n• Expérience dans l'acquisition de grands clients et dans l'approche des décideurs\n• Idéalement, connaissances du secteur dans le domaine de la restauration pour les employés, des solutions de café, du Vending ou de services B2B comparables\n• Fortes capacités de communication, de négociation et de conclusion\n• Forte motivation personnelle, ambition et plaisir des succès commerciaux mesurables\n• Esprit entrepreneurial et manière de travailler autonome et structurée\n• Maîtrise sûre des systèmes CRM et des applications MS-Office courantes\n• Très bonnes connaissances de l'allemand, connaissances de l'anglais un avantage\n• Permis de conduire catégorie B et disponibilité à voyager au sein de ton territoire de vente\n\nParticularités\nCe qui t'attend\n\n• Un véritable poste de Hunter avec un focus clair sur l'acquisition de nouveaux clients\n• Un territoire de vente autonome avec un grand potentiel de croissance\n• Beaucoup de liberté d'action et de responsabilité personnelle\n• Un portefeuille de solutions attractif et innovant\n• Des circuits de décision courts et une équipe motivée\n• Des outils de travail modernes et des conditions d'emploi actuelles\n• La possibilité de rendre ton succès commercial personnel mesurable et de contribuer activement à la croissance de Selecta\n\nPostuler\n\nAvons-nous éveillé ton intérêt ? Alors nous aimerions faire ta connaissance. Nous nous réjouissons de recevoir ta candidature. Merci de postuler en ligne sur le portail carrières de Selecta. Aucune candidature par e-mail ou par courrier ne sera prise en considération."
       },
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://careers.selecta.ch/Job/4642",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:49.208Z",
+      "crawledAt": "2026-12-15T15:38:47.133Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -833,6 +832,9 @@
       "previousSlugsByLocale": {
         "fr": [
           "business-development-manager-b2b-sales-hunter-selecta-region-zurich"
+        ],
+        "it": [
+          "business-development-manager-b2b-sales-hunter-selecta-region-zurich"
         ]
       },
       "needsRetranslation": true,
@@ -851,7 +853,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:12:49.208Z",
+      "validThrough": "2027-03-02T15:38:47.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -885,7 +887,7 @@
       "url": "https://careers.selecta.ch/Job/4644",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:48.568Z",
+      "crawledAt": "2026-12-15T15:38:47.083Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -940,7 +942,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:12:48.568Z",
+      "validThrough": "2027-03-07T15:38:47.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -974,7 +976,7 @@
       "url": "https://careers.selecta.ch/Job/4643",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:48.523Z",
+      "crawledAt": "2026-12-15T15:38:47.008Z",
       "addressLocality": "Schlieren, Limmattal",
       "addressRegion": "ZH",
       "streetAddress": "Schlieren, Limmattal",
@@ -1026,7 +1028,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:12:48.523Z",
+      "validThrough": "2027-03-07T15:38:47.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1060,7 +1062,7 @@
       "url": "https://careers.selecta.ch/Job/4633",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:47.777Z",
+      "crawledAt": "2026-12-15T15:38:46.397Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
@@ -1114,7 +1116,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:47.777Z",
+      "validThrough": "2027-01-14T15:38:46.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1150,7 @@
       "url": "https://careers.selecta.ch/Job/4608",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:47.728Z",
+      "crawledAt": "2026-12-15T15:38:46.348Z",
       "addressLocality": "Dübendorf / Volketswil / Pfäffikon",
       "addressRegion": "ZH",
       "streetAddress": "Dübendorf / Volketswil / Pfäffikon",
@@ -1197,7 +1199,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:47.728Z",
+      "validThrough": "2027-01-14T15:38:46.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1233,7 @@
       "url": "https://careers.selecta.ch/Job/4595",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:47.662Z",
+      "crawledAt": "2026-12-15T15:38:46.283Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -1286,7 +1288,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:47.662Z",
+      "validThrough": "2027-01-14T15:38:46.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1322,7 @@
       "url": "https://careers.selecta.ch/Job/4591",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T09:12:47.600Z",
+      "crawledAt": "2026-12-15T15:38:46.200Z",
       "addressLocality": "Zürich / Aargau",
       "addressRegion": "AG",
       "streetAddress": "Zürich / Aargau",
@@ -1374,7 +1376,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:12:47.600Z",
+      "validThrough": "2027-01-14T15:38:46.200Z",
       "validThroughSource": "last-observed-window"
     },
     {

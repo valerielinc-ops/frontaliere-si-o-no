@@ -33,6 +33,7 @@
 
 import { operationalDefaultAnswer, withOperationalQuestionAnswers } from './assistedApplicationOperationalAnswers.js';
 import { portalCodeVersion } from './assistedApplicationPortalRecoveryPolicy.js';
+import { isCaptchaQuestion } from './lib/captchaQuestion.js';
 import { openRequiredDocuments, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 import { sendOutcomeUnconfirmed } from './lib/applicationExistsReconciliation.js';
 import { autoRetryDelaysForFlow, isAutoRetryablePortalHold, isCaptchaHandoffReason, isCaptchaPortalHold, isInfrastructureRetryHold, isRateLimitRetryHold, rateLimitRetryCountValue, RATE_LIMIT_RETRY_AFTER_CAP_MS, portalAutoRetryCountValue, portalExhaustedRecoveryPending, portalFinalReviewAmbiguousRecoveryPending, portalRetryDueAt, PORTAL_AUTO_RETRY_DELAYS_MS as PORTAL_RETRY_DELAYS, PORTAL_FINAL_REVIEW_AMBIGUOUS_RECOVERY_VERSION, SWISS_EGRESS_NETWORK_RECOVERY_VERSION, TRANSPORT_AUTO_RETRY_DELAYS_MS } from './assistedApplicationPortalRetryPolicy.js';
@@ -1115,6 +1116,17 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
           break;
         }
       }
+      const heldCaptchaQuestion = state === 'needs_candidate_action' && (current.heldBy || []).some((held) => {
+        const raw = String(held || '');
+        if (!raw.startsWith('question:')) return false;
+        const qId = raw.slice('question:'.length);
+        const draftQuestion = (Array.isArray(draft?.questions) ? draft.questions : []).find((q) => String(q?.id || '') === qId);
+        return isCaptchaQuestion(draftQuestion || qId.replace(/^portal_/, '').replace(/_[a-z0-9]+$/i, '').replace(/_/g, ' '));
+      });
+      if (heldCaptchaQuestion && candidateHolds(flags).length === 0) {
+        effects = [portalTakeover(next, current, { reason: 'captcha' }, nowMs)];
+        break;
+      }
       // An already approved round resumes when the platform now has every
       // held answer or document (including a portrait recovered from the CV).
       // Never release unknown holds, owner flags or a known closed posting.
@@ -1529,14 +1541,21 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         const id = typeof question === 'string' ? question : question?.id;
         return typeof id === 'string' || typeof id === 'number' ? String(id).trim() : '';
       }).filter(Boolean))];
+      const captchaQuestionIds = reportedQuestionIds.filter((id) => isCaptchaQuestion(questionForEventId(id)));
       const questionIds = reportedQuestionIds.filter((id) => {
         // A matcher prompt is a job-fit proposal, not proof that the portal asked for that field.
         // A native portal descriptor always wins, including when its generated id collides.
-        return !isMatcherExperienceQuestion(questionForEventId(id));
+        // A CAPTCHA challenge is never a candidate-answered question.
+        const question = questionForEventId(id);
+        return !isCaptchaQuestion(question) && !isMatcherExperienceQuestion(question);
       });
       const eventDocuments = Array.isArray(event.documents) ? event.documents : [];
       recordCandidateRequestTelemetry(next, event.candidateRequestTelemetry);
       const attempts = Number(flow?.dispatch?.attempts) || 1;
+      if (captchaQuestionIds.length > 0 && questionIds.length === 0 && eventDocuments.length === 0) {
+        effects = [portalTakeover(next, current, { reason: 'captcha' }, nowMs, attempts)];
+        break;
+      }
       // An unidentifiable question gives the candidate nothing they can act
       // on. Treat it as an unsupported portal stop so the owner can retry
       // after the runner or portal changes, instead of sending a blank request.
@@ -1589,6 +1608,10 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         break;
       }
       const answersAlreadyExist = questionIds.length > 0 && unresolvedQuestions.length === 0;
+      if (captchaQuestionIds.length > 0 && answersAlreadyExist && eventDocuments.length === 0) {
+        effects = [portalTakeover(next, current, { reason: 'captcha' }, nowMs, attempts)];
+        break;
+      }
       // A portal can report a validation step as a candidate question even
       // after the runner filled it from an answer already saved in the flow.
       // Retry once without sending an unnecessary candidate-action notice;
