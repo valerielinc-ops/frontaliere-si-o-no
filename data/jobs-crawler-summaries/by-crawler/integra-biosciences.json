@@ -1,7 +1,7 @@
 {
   "key": "integra-biosciences",
   "label": "INTEGRA Biosciences",
-  "generatedAt": "2026-12-15T12:21:29.153Z",
+  "generatedAt": "2026-12-15T15:59:00.038Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 469668,
-  "avgDurationMs": 469668,
+  "durationMs": 42926,
+  "avgDurationMs": 42926,
   "durationHistory": [
-    469668
+    42926
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "integra-biosciences-f0092d48e96e",
       "slug": "responsabile-tecnico-produzione-di-punte-m-w-d-100-integra-biosciences-zizers",
@@ -35,7 +36,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/354/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:13:45.487Z",
+      "crawledAt": "2026-12-15T15:58:22.741Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -56,15 +57,15 @@
       "pensum": "100%",
       "pensumMin": 100,
       "pensumMax": 100,
-      "needsRetranslation": true,
+      "needsRetranslation": false,
+      "firstSeenAt": "2026-12-15T12:13:45.487Z",
       "salaryMin": 113500,
       "salaryMax": 153000,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T12:13:45.487Z",
+      "validThrough": "2027-03-11T15:58:22.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T12:13:45.487Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -74,7 +75,6 @@
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -89,7 +89,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/351/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T12:13:43.708Z",
+      "crawledAt": "2026-12-15T15:58:21.200Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -116,7 +116,7 @@
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T12:13:43.708Z",
+      "validThrough": "2027-02-28T15:58:21.200Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -138,7 +138,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/350/Description/2?lang=eng",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-15T12:13:41.911Z",
+      "crawledAt": "2026-12-15T15:58:19.353Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -165,7 +165,7 @@
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T12:13:41.911Z",
+      "validThrough": "2027-02-07T15:58:19.353Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -176,5 +176,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
 }

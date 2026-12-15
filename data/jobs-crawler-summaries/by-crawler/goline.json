@@ -1,16 +1,16 @@
 {
   "key": "goline",
   "label": "GOLINE SA",
-  "generatedAt": "2026-12-15T13:58:45.588Z",
+  "generatedAt": "2026-12-15T15:58:00.062Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1277083,
-  "avgDurationMs": 1277083,
+  "durationMs": 901062,
+  "avgDurationMs": 901062,
   "durationHistory": [
-    1277083
+    901062
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,16 +37,15 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-14T13:58:44.524Z",
+      "validThrough": "2027-01-14T15:57:58.066Z",
       "id": "goline-d98f0d9c911f",
       "firstSeenAt": "2026-04-13T21:46:49.616Z",
-      "needsRetranslation": true,
       "salaryMin": 51500,
       "salaryMax": 88000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6855",
-      "crawledAt": "2026-12-15T13:58:44.524Z",
+      "crawledAt": "2026-12-15T15:57:58.066Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -62,6 +61,7 @@
       "streetAddress": "Via Croce Campagna 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -73,5 +73,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rsbj",
-  "assembledAt": "2026-12-15T10:58:15.859Z",
-  "runId": "179731289732883116",
+  "assembledAt": "2026-12-15T15:42:54.346Z",
+  "runId": "179734906544037523",
   "jobs": [
     {
       "id": "rsbj-97f459a61e1e",
@@ -35,7 +35,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_18026/fr/des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-interne-generale-fmh",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:57:19.654Z",
+      "crawledAt": "2026-12-15T15:39:01.247Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -85,7 +85,362 @@
       },
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T10:57:19.654Z",
+      "validThrough": "2027-02-20T15:39:01.247Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rsbj-865f2944046b",
+      "slug": "medico-di-medicina-generale-medico-di-famiglia-indipendente-rata-da-definire-reseau-sante-balcon-du-jura-vaudois-rsbj",
+      "slugByLocale": {
+        "fr": "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix",
+        "it": "medico-di-medicina-generale-medico-di-famiglia-indipendente-rata-da-definire-reseau-sante-balcon-du-jura-vaudois-rsbj",
+        "en": "independent-general-practitioner-family-doctor-workload-to-be-defined-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte",
+        "de": "unabhangige-arztin-arzt-fur-allgemeinmedizin-hausarztin-hausarzt-pensum-nach-vereinbarung-reseau-sante-balcon-du-jura"
+      },
+      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
+      "companyKey": "rsbj",
+      "companyDomain": "rsbj.ch",
+      "title": "Un(e) médecin généraliste / médecin de famille indépendant (taux à d...",
+      "titleByLocale": {
+        "fr": "Un(e) médecin généraliste / médecin de famille indépendant (taux à d...",
+        "it": "Medico di medicina generale / medico di famiglia indipendente (rata da definire)",
+        "en": "Independent General Practitioner / Family Doctor (workload to be defined)",
+        "de": "Unabhängige Ärztin / Arzt für Allgemeinmedizin / Hausärztin / Hausarzt (Pensum nach Vereinbarung)"
+      },
+      "description": "Type de Contrat : CDI\nTaux : 100 %\nDate d'entrée : de suite ou à convenir\n\n## Description\n\nLe Réseau Santé Balcon du Jura (RSBJ), est une association reconnue d'intérêt public qui assure des prestations de soins intégrés par une étroite collaboration entre sa structure hospitalière, un établissement médico-social, des structures d'accompagnement médico-social et deux cabinets médicaux de groupe. Notre mission est centrée sur la réponse aux besoins de la population en matière de Santé.\n\nAfin de compléter l'équipe de médecins installés au sein de son Cabinet médical des Alpes, le RSBJ recherche :\n\n- Un(e) médecin généraliste / médecin de famille i ndépendant (taux à définir)\n- qui travaillera dans un cabinet médical de groupe\n\nCe cabinet intègre actuellement des consultations de psychiatrie, de gynécologie et de médecine de famille.\n\nUne proximité directe avec l'aide et les soins à domicile de Sainte-Croix permet une collaboration efficace avec ceux-ci.\n\nL'activité en cabinet médical peut être diversifiée et complétée par une activité hospitalière.\n\n## Profil recherché\n\nVous…\n\n- Êtes au bénéfice d'un titre de Docteur en médecine, d'une spécialisation FMH en médecine interne générale (ou titre jugé équivalent) et de quelques années d'expérience\n- Possédez de bonnes compétences communicationnelles\n- Avez de l'expérience et de l'intérêt pour le travail en interdisciplinarité\n- Maîtrisez la langue française (orale et écrite), minimum niveau C1\n- Avez de l'entregent et de la flexibilité\n\n## Missions\n\nVotre mission…\n\n- Assurer les consultations médicales et le suivi médical des patients et en garantir le suivi du processus administratif\n- Compléter l'équipe de deux médecins installés, avec le soutien de la direction médicale du RSBJ dans le développement des activités du cabinet médical des Alpes\n- Veiller à la continuité des soins et à la prise en soins interdisciplinaire des patients avec tous les partenaires et la médecine de premier recours\n\n## Ce que nous offrons\n\nN ous offrons…\n\n- L'opportunité pour un médecin indépendant d'intégrer un cabinet médical, dont l'organisation et l'exploitation sont assurées par le RSBJ (infrastructure, personnel administratif, soutien des services partagés du RSBJ, etc.)\n- Une collaboration avec un réseau de spécialistes et des médecins cadres, ainsi qu'un accès rapide au plateau technique de l'hôpital du RSBJ\n- D'excellentes conditions de travail au sein d'une institution favorisant le management participatif et la possibilité de participer activement à différents projets institutionnels\n\nEntrée en fonction : de suite ou à convenir\n\n## Contact\n\nPour tout renseignement, vous pouvez vous adresser à : Dr Oscar Daher, Directeur médical, au 00 41 24 455 11 85 ou par mail oscar.daher@rsbj.ch\n\nVotre candidature avec curriculum vitae et documents usuels sont à adresser à:\n\nM. Jérémy Zonca, Responsable des Ressources Humaines, Rue des Rosiers 29, 1450 Ste Croix, Suisse, ou par courriel : direction.medicale@rsbj.ch , oscar.daher@rsbj.ch et stephanie.bassi@rsbj.ch",
+      "descriptionByLocale": {
+        "fr": "Type de Contrat : CDI\nTaux : 100 %\nDate d'entrée : de suite ou à convenir\n\nDescription\n\nLe Réseau Santé Balcon du Jura (RSBJ), est une association reconnue d'intérêt public qui assure des prestations de soins intégrés par une étroite collaboration entre sa structure hospitalière, un établissement médico-social, des structures d'accompagnement médico-social et deux cabinets médicaux de groupe. Notre mission est centrée sur la réponse aux besoins de la population en matière de Santé.\n\nAfin de compléter l'équipe de médecins installés au sein de son Cabinet médical des Alpes, le RSBJ recherche :\n\n- Un(e) médecin généraliste / médecin de famille i ndépendant (taux à définir)\n- qui travaillera dans un cabinet médical de groupe\n\nCe cabinet intègre actuellement des consultations de psychiatrie, de gynécologie et de médecine de famille.\n\nUne proximité directe avec l'aide et les soins à domicile de Sainte-Croix permet une collaboration efficace avec ceux-ci.\n\nL'activité en cabinet médical peut être diversifiée et complétée par une activité hospitalière.\n\nProfil recherché\n\nVous…\n\n- Êtes au bénéfice d'un titre de Docteur en médecine, d'une spécialisation FMH en médecine interne générale (ou titre jugé équivalent) et de quelques années d'expérience\n- Possédez de bonnes compétences communicationnelles\n- Avez de l'expérience et de l'intérêt pour le travail en interdisciplinarité\n- Maîtrisez la langue française (orale et écrite), minimum niveau C1\n- Avez de l'entregent et de la flexibilité\n\nMissions\n\nVotre mission…\n\n- Assurer les consultations médicales et le suivi médical des patients et en garantir le suivi du processus administratif\n- Compléter l'équipe de deux médecins installés, avec le soutien de la direction médicale du RSBJ dans le développement des activités du cabinet médical des Alpes\n- Veiller à la continuité des soins et à la prise en soins interdisciplinaire des patients avec tous les partenaires et la médecine de premier recours\n\nCe que nous offrons\n\nN ous offrons…\n\n- L'opportunité pour un médecin indépendant d'intégrer un cabinet médical, dont l'organisation et l'exploitation sont assurées par le RSBJ (infrastructure, personnel administratif, soutien des services partagés du RSBJ, etc.)\n- Une collaboration avec un réseau de spécialistes et des médecins cadres, ainsi qu'un accès rapide au plateau technique de l'hôpital du RSBJ\n- D'excellentes conditions de travail au sein d'une institution favorisant le management participatif et la possibilité de participer activement à différents projets institutionnels\n\nEntrée en fonction : de suite ou à convenir\n\nContact\n\nPour tout renseignement, vous pouvez vous adresser à : Dr Oscar Daher, Directeur médical, au 00 41 24 455 11 85 ou par mail oscar.daher@rsbj.ch\n\nVotre candidature avec curriculum vitae et documents usuels sont à adresser à:\n\nM. Jérémy Zonca, Responsable des Ressources Humaines, Rue des Rosiers 29, 1450 Ste Croix, Suisse, ou par courriel : direction.medicale@rsbj.ch , oscar.daher@rsbj.ch et stephanie.bassi@rsbj.ch",
+        "it": "Tipo di contratto\nTasso: 100%\nData di inizio: immediata o da concordare\n\nDescrizione\n\nLa Rete Sanitaria Balcon du Jura (RSBJ) è un'associazione riconosciuta di pubblica utilità che fornisce servizi di assistenza integrata grazie a una stretta collaborazione tra la sua struttura ospedaliera, una struttura socio-sanitaria, strutture di assistenza socio-sanitaria e due studi medici associati. La nostra missione è incentrata sulla risposta ai bisogni della popolazione in materia di salute.\n\nAl fine di completare l'équipe di medici che operano presso il suo Studio medico delle Alpi, l'RSBJ cerca:\n\n- Un/a medico/a di medicina generale / medico/a di famiglia indipendente (tariffa da definire)\n- che lavorerà in uno studio medico associato\n\nQuesto studio attualmente integra visite di psichiatria, ginecologia e medicina di famiglia.\n\nLa vicinanza diretta con l'assistenza e le cure domiciliari di Sainte-Croix consente una collaborazione efficace con questi servizi.\n\nL'attività in ambulatorio medico può essere diversificata e integrata da un'attività ospedaliera.\n\nProfilo ricercato\n\nVous…\n\n- Siete in possesso di un titolo di Dottore in Medicina, di una specializzazione FMH in Medicina Interna Generale (o titolo ritenuto equivalente) e di alcuni anni di esperienza\n- Avere buone capacità comunicative\n- Avere esperienza e interesse per il lavoro interdisciplinare\n- Ottima conoscenza della lingua francese (orale e scritta), livello minimo C1\n- Hai spirito di iniziativa e flessibilità\n\nMissioni\n\nIl nuovo incarico...\n\n- Garantire le visite mediche e il follow-up medico dei pazienti e assicurare il follow-up del processo amministrativo\n- Completare l'équipe di due medici già insediati, con il supporto della direzione medica della RSBJ nello sviluppo delle attività dello studio medico delle Alpi\n- Garantire la continuità dell'assistenza e la presa in carico interdisciplinare dei pazienti con tutti i partner e la medicina di base\n\nCosa​​offriamo\n\nOffriamo…\n\n- L'opportunità per un medico indipendente di entrare a far parte di uno studio medico, la cui organizzazione e gestione sono garantite dalla RSBJ (infrastruttura, personale amministrativo, supporto dei servizi condivisi della RSBJ, ecc.)\n- Una collaborazione con una rete di specialisti e medici dirigenti, nonché un rapido accesso alle strutture tecniche dell'ospedale della RSBJ\n- Ottime condizioni di lavoro all'interno di un'istituzione che promuove la gestione partecipativa e la possibilità di partecipare attivamente a diversi progetti istituzionali\n\nInizio dell'attività: immediato o da concordare\n\nContatto\n\nPer qualsiasi informazione, potete rivolgervi al: Dott. Oscar Daher, Direttore medico, al numero 00 41 24 455 11 85 o via e-mail all'indirizzo oscar.daher@rsbj.ch\n\nLa Sua candidatura, corredata di curriculum vitae e dei documenti abituali, deve essere inviata a:\n\nSig. Jérémy Zonca, Responsabile delle Risorse Umane, Rue des Rosiers 29, 1450 Ste Croix, Svizzera, o via e-mail: direction.medicale@rsbj.ch , oscar.daher@rsbj.ch e stephanie.bassi@rsbj.ch",
+        "en": "Type of Contract: Permanent contract\nRate: 100%\nStart date: immediately or as agreed\n\nDescription\n\nRéseau Santé Balcon du Jura (RSBJ) is an association recognized as being of public benefit that provides integrated care services through close collaboration between its hospital structure, a medical-social institution, medical-social support structures and two group medical practices. Our mission is centred on responding to the population's healthcare needs.\n\nIn order to complement the team of practising physicians within its Cabinet médical des Alpes, RSBJ is looking for:\n\n- An independent general practitioner / family doctor (rate to be defined)\n- who will work in a group medical practice\n\nThis practice currently hosts psychiatry, gynaecology and family medicine consultations.\n\nClose proximity to the Sainte-Croix home care and home nursing services allows for effective collaboration with them.\n\nThe activity in the medical practice can be varied and supplemented by hospital activity.\n\nDesired profile\n\nYou…\n\n- Hold a Doctor of Medicine degree, an FMH specialization in general internal medicine (or a qualification deemed equivalent) and a few years of experience\n- Have good communication skills\n- Have experience in and an interest in interdisciplinary work\n- Master the French language (spoken and written), minimum level C1\n- Have interpersonal skills and flexibility\n\nDuties\n\nYour duties…\n\n- Conduct medical consultations and the medical follow-up of patients and ensure follow-up of the administrative process\n- Complement the team of two practising physicians, with the support of RSBJ's medical management, in developing the activities of the Cabinet médical des Alpes\n- Ensure the continuity of care and interdisciplinary patient care with all partners and primary care medicine\n\nWhat we offer\n\nWe offer…\n\n- The opportunity for an independent physician to join a medical practice whose organization and operation are ensured by RSBJ (infrastructure, administrative staff, support from RSBJ's shared services, etc.)\n- Collaboration with a network of specialists and senior physicians, as well as quick access to the technical facilities of RSBJ's hospital\n- Excellent working conditions within an institution that promotes participative management and the possibility of actively taking part in various institutional projects\n\nStart date: immediately or as agreed\n\nContact\n\nFor any information, you may contact: Dr Oscar Daher, Medical Director, at 00 41 24 455 11 85 or by email oscar.daher@rsbj.ch\n\nYour application with curriculum vitae and usual documents should be addressed to:\n\nMr Jérémy Zonca, Human Resources Manager, Rue des Rosiers 29, 1450 Ste Croix, Switzerland, or by email: direction.medicale@rsbj.ch, oscar.daher@rsbj.ch and stephanie.bassi@rsbj.ch",
+        "de": "Vertragsart:\nÄrztliche.\nEintrittsdatum: sofort oder nach Vereinbarung\n\nBeschreibung\n\nDas Réseau Santé Balcon du Jura (RSBJ) ist ein anerkannter Verein von öffentlichem Interesse, der durch eine enge Zusammenarbeit zwischen seiner Krankenhausstruktur, einer medizinischmodialen Einrichtung, medizinischmodialen Begleitstrukturen und zwei Gruppenarztpraxen integrierte Gesundheitsleistungen erbringt. Unsere Mission konzentriert sich darauf, auf die Gesundheitsbedürfnisse der Bevölkerung einzugehen.\n\nUm das Team von Ärzten in seiner Arztpraxis Cabinet Médical des Alpes zu vervollständigen, sucht das RSBJ:\n\n- Ein(e) unabhängige(r) Hausarzt/Hausärztin (Tarif noch festzulegen)\n- die in einer Gemeinschaftspraxis arbeiten wird\n\nDiese Praxis bietet derzeit Sprechstunden für Psychiatrie, Gynäkologie und Allgemeinmedizin an.\n\nDie unmittelbare Nähe zur Hilfe und Pflege zu Hause von Sainte-Croix ermöglicht eine effiziente Zusammenarbeit mit diesen.\n\nDie Tätigkeit in einer Arztpraxis kann durch eine Tätigkeit im Krankenhaus diversifiziert und ergänzt werden.\n\nAnforderungen???\n\nSie\n\n- Sie verfügen über einen Doktortitel in Medizin, eine FMH-Facharztausbildung in Allgemeiner Innerer Medizin (oder einen als gleichwertig anerkannten Titel) und über einige Jahre Berufserfahrung.\n- Sie verfügen über gute Kommunikationsfähigkeiten\n- Sie verfügen über Erfahrung und Interesse an interdisziplinärer Arbeit\n- Beherrschen der französischen Sprache (mündlich und schriftlich), mindestens Niveau C1\n- Sie haben gute Umgangsformen und sind flexibel\n\nAufträge\n\nIhre Aufgabe\n\n- Durchführung von Arztgesprächen und medizinischer Betreuung der Patienten sowie Gewährleistung der Weiterverfolgung des administrativen Prozesses\n- Ergänzung des Teams von zwei niedergelassenen Ärzten mit Unterstützung der medizinischen Leitung des RSBJ bei der Entwicklung der Aktivitäten der Arztpraxis in den Alpen\n- Sicherstellung der Kontinuität der Versorgung und der interdisziplinären Betreuung von Patienten mit allen Partnern und der hausärztlichen Versorgung\n\nWas wir leisten\n\nWir bieten\n\n- Die Möglichkeit für einen unabhängigen Arzt, sich einer Arztpraxis anzuschließen, deren Organisation und Betrieb vom RSBJ sichergestellt werden (Infrastruktur, Verwaltungspersonal, Unterstützung durch die gemeinsamen Dienste des RSBJ usw.)\n- Zusammenarbeit mit einem Netzwerk von Fachärzten und leitenden Ärzten sowie schneller Zugang zur technischen Ausstattung des RSBJ-Krankenhauses\n- Hervorragende Arbeitsbedingungen in einer Institution, die partizipatives Management fördert, und die Möglichkeit, sich aktiv an verschiedenen institutionellen Projekten zu beteiligen\n\nArbeitsantritt: sofort oder nach Vereinbarung\n\nAnsprechpartnerin\n\nFür weitere Informationen wenden Sie sich bitte an: Dr. Oscar Daher, Ärztlicher Direktor, unter der Telefonnummer 00 41 24 455 11 85 oder per E-Mail an oscar.daher@rsbj.ch\n\nIhre Bewerbung mit Lebenslauf und den üblichen Unterlagen ist zu richten an:\n\nHerrn Jérémy Zonca, Leiter der Personalabteilung, Rue des Rosiers 29, 1450 Ste-Croix, Schweiz, oder per E-Mail: direction.medicale@rsbj.ch, oscar.daher@rsbj.ch und stephanie.bassi@rsbj.ch"
+      },
+      "needsRetranslation": true,
+      "location": "Sainte-Croix",
+      "canton": "VD",
+      "url": "https://www.rsbj.ch/jcms/rsbj_42203/fr/un-e-medecin-generaliste-/-medecin-de-famille-independant-taux-a-definir-au-sein-d-un-cabinet-de-groupe",
+      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T15:39:00.936Z",
+      "addressLocality": "Sainte-Croix",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1450",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_42203/fr/un-e-medecin-generaliste-/-medecin-de-famille-independant-taux-a-definir-au-sein-d-un-cabinet-de-groupe",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [],
+        "it": [
+          "Titolo di Dottore in medicina e specializzazione FMH in medicina interna generale (o titolo equivalente)",
+          "Alcuni anni di esperienza professionale",
+          "Buone competenze comunicative",
+          "Esperienza e interesse per il lavoro interdisciplinare",
+          "Ottima padronanza del francese (orale e scritto), livello minimo C1",
+          "Attitudine relazionale e flessibilità"
+        ],
+        "en": [
+          "Doctor of Medicine degree and FMH specialisation in internal medicine (or equivalent title)",
+          "Several years of professional experience",
+          "Good communication skills",
+          "Experience in and interest for interdisciplinary work",
+          "Fluent French (spoken and written), minimum level C1",
+          "Interpersonal skills and flexibility"
+        ],
+        "de": [
+          "Titel als Doctor medicinae und FMH-Spezialisierung Innere Medizin (oder gleichwertiger Titel)",
+          "Mehrjährige Berufserfahrung",
+          "Gute kommunikative Fähigkeiten",
+          "Erfahrung und Interesse an interdisziplinärer Zusammenarbeit",
+          "Sehr gute Französischkenntnisse (mündlich und schriftlich), mindestens Niveau C1",
+          "Verhandlungsgeschick und Flexibilität"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-medecin-generaliste-medecin-de-famille-independant-taux-a-d-rsbj-sainte-croix"
+      ],
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sainte-Croix",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T15:39:00.936Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T15:39:00.936Z"
+    },
+    {
+      "id": "rsbj-1e0d8034c271",
+      "slug": "infermiera-esperto-nella-prevenzione-delle-infezioni-associate-cosi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte",
+      "slugByLocale": {
+        "it": "infermiera-esperto-nella-prevenzione-delle-infezioni-associate-cosi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte",
+        "en": "nurse-expert-in-the-prevention-of-infections-associated-with-so-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "de": "krankenschwester-experte-in-der-pravention-von-infektionen-mit-so-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "fr": "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
+      },
+      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
+      "companyKey": "rsbj",
+      "companyDomain": "rsbj.ch",
+      "title": "Infirmier-ère expert-e en prévention des infections associées aux so...",
+      "titleByLocale": {
+        "it": "Infermiera esperto nella prevenzione delle infezioni associate così...",
+        "en": "Nurse expert in the prevention of infections associated with so...",
+        "de": "Krankenschwester-Experte in der Prävention von Infektionen mit so...",
+        "fr": "Infirmier-ère expert-e en prévention des infections associées aux so..."
+      },
+      "description": "Type de Contrat : CDI\nTaux : 30 %\nDate d'entrée : 1er juillet 2026 ou à convenir\n\nCette fonction joue un rôle clé dans la sécurité des actients, des collaborateurs et des visiteurs. Par votre expertise, vous contribuez activement à réduire les risques infectieux et à promouvoir une culture institutionnelle forte en matière d’hygiène et de qualité des soins.\nVos missions :\n• Définir, déployer et évaluer les protocoles et procédures en matière de prévention et de contrôle des infections\n• Analyser les données épidémiologiques pour orienter des actions concrètes et mesurables\n• Accompagner les professionnels au quotidien en renforçant leurs compétences et leur vigilance face aux risques infectieux\n• Coordonner les actions des référents en hygiène et prévention des infections\n• Préparer et animer les séances HPCI avec la Direction\n• Influencer durablement les pratiques grâce à des audits ciblés et des recommandations d’amélioration\n• Participer à la gestion des situations à risque (épidémies, alertes infectieuses) et coordonner les actions nécessaires\n• Assurer une veille réglementaire et scientifique en lien avec les recommandations cantonales et fédérales\n• Participer aux commissions sécurité-qualité du RSBJ\n• Garantir le respect des normes d’hygiène dans les projets institutionnels (travaux, équipements, processus spécifiques)\nVotre profil :\n• Diplôme de titre tertiaire : Bachelor en soins infirmier ou titre équivalent\n• Diplôme fédéral d’EPIAS\n• Expérience de plusieurs années en soins aigus\n• Coordination interprofessionnelle\n• Autonomie et sens de l’organisation\n• Habilités au niveau informatique\nEntrée en fonction : 1 er juillet 2026 ou à convenir\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch",
+      "descriptionByLocale": {
+        "it": "Tipo di contratto: CDI\nTariffa: 30 per cento\nData di inizio: 1 luglio 2026 o da concordare\n\nQuesta funzione svolge un ruolo chiave nella sicurezza di attori, collaboratori e visitatori. Attraverso la vostra esperienza, contribuite attivamente alla riduzione dei rischi infettivi e alla promozione di una forte cultura istituzionale dell'igiene e della qualità della cura.\nLe vostre missioni:\n• Definire, distribuire e valutare protocolli e procedure di prevenzione e controllo delle infezioni\n• Analizzare i dati epidemiologici per guidare azioni concrete e misurabili\n• Sostenere i professionisti ogni giorno rafforzando le loro competenze e vigilanza di fronte a rischi infettivi\n• Coordinare le azioni dei punti focali di prevenzione della salute e delle infezioni\n• Preparare e ospitare sessioni HPCI con Gestione\n• Sfruttando le pratiche attraverso audit mirati e raccomandazioni per il miglioramento\n• Partecipare alla gestione delle situazioni di rischio (epidemie, avvisi infettivi) e coordinare le azioni necessarie\n• Assicurare la supervisione normativa e scientifica in relazione alle raccomandazioni cantonali e federali\n• Partecipa alle commissioni di sicurezza e qualità della RSBJ\n• Assicurare il rispetto delle norme igieniche nei progetti istituzionali (lavoro, attrezzature, processi specifici)\nIl tuo profilo:\n• Grado terziario: Bachelor of Nursing o equivalente\n• Diploma federale di EPIAS\n• Diversi anni di esperienza nella cura acuta\n• Coordinamento interprofessionale\n• Autorilievità e senso organizzativo\n• Competenze informatiche\nEntrata in carica: 1 luglio 2026 o da concordare\nFile completo di richiesta da inviare a: job@rsbj.ch",
+        "en": "Type of Contract: CDI\nRate: 30 per cent\nStart date: July 1, 2026 or to be agreed\n\nThis function plays a key role in the safety of actients, collaborators and visitors. Through your expertise, you actively contribute to reducing infectious risks and promoting a strong institutional culture of hygiene and quality of care.\nYour missions:\n• Define, deploy and evaluate infection prevention and control protocols and procedures\n• Analyse epidemiological data to guide concrete and measurable actions\n• Support professionals on a daily basis by strengthening their skills and vigilance in the face of infectious risks\n• Coordinate the actions of the health and infection prevention focal points\n• Prepare and host HPCI sessions with Management\n• Leveraging practices through targeted audits and recommendations for improvement\n• Participate in the management of risk situations (epidemics, infectious alerts) and coordinate necessary actions\n• Ensure regulatory and scientific oversight in relation to cantonal and federal recommendations\n• Participate in the safety and quality commissions of the RSBJ\n• Ensure compliance with hygiene standards in institutional projects (work, equipment, specific processes)\nYour profile:\n• Tertiary degree: Bachelor of Nursing or equivalent\n• Federal Diploma of EPIAS\n• Several years of experience in acute care\n• Interprofessional coordination\n• Self-reliance and organizational sense\n• Computer skills\nEntry into office: 1 July 2026 or to be agreed\nFull application file to be sent to: jobs@rsbj.ch",
+        "de": "Art des Vertrags: CDI\nRate: 30 %\nStartdatum: 1. Juli 2026 oder noch zu vereinbaren\n\nDiese Funktion spielt eine Schlüsselrolle für die Sicherheit von Akteuren, Mitarbeitern und Besuchern. Durch Ihre Expertise tragen Sie aktiv dazu bei, Infektionsrisiken zu reduzieren und eine starke institutionelle Kultur der Hygiene und Pflegequalität zu fördern.\nIhre Missionen:\n• Definition, Bereitstellung und Bewertung von Protokollen und Verfahren zur Infektionsprävention und -kontrolle\n• Analysieren Sie epidemiologische Daten, um konkrete und messbare Maßnahmen zu leiten\n• Unterstützen Sie Fachleute täglich, indem Sie ihre Fähigkeiten und Wachsamkeit angesichts von Infektionsrisiken stärken\n• Koordinierung der Maßnahmen der Schwerpunkte Gesundheit und Infektionsprävention\n• Vorbereiten und Hosten von HPCI-Sitzungen mit dem Management\n• Nutzung von Praktiken durch gezielte Audits und Verbesserungsempfehlungen\n• Beteiligen Sie sich am Management von Risikosituationen (Epidemien, Infektionswarnungen) und koordinieren Sie die erforderlichen Maßnahmen\n• Gewährleistung der regulatorischen und wissenschaftlichen Aufsicht in Bezug auf kantonale und föderale Empfehlungen\n• Teilnahme an den Sicherheits- und Qualitätskommissionen des RSBJ\n• Gewährleistung der Einhaltung von Hygienestandards in institutionellen Projekten (Arbeit, Ausrüstung, spezifische Prozesse)\nIhr Profil:\n• Tertiärer Abschluss: Bachelor of Nursing oder gleichwertig\n• Bundesdiplom von EPIAS\n• Mehrjährige Erfahrung in der Akutversorgung\n• Fachübergreifende Koordinierung\n• Selbstvertrauen und Organisationssinn\n• Computerkenntnisse\nAmtsantritt: 1. Juli 2026 oder noch zu vereinbaren\nVollständige Bewerbungsdatei zu senden an: jobs@rsbj.ch",
+        "fr": "Type de Contrat : CDI\nTaux : 30 %\nDate d'entrée : 1er juillet 2026 ou à convenir\n\nCette fonction joue un rôle clé dans la sécurité des actients, des collaborateurs et des visiteurs. Par votre expertise, vous contribuez activement à réduire les risques infectieux et à promouvoir une culture institutionnelle forte en matière d’hygiène et de qualité des soins.\nVos missions :\n• Définir, déployer et évaluer les protocoles et procédures en matière de prévention et de contrôle des infections\n• Analyser les données épidémiologiques pour orienter des actions concrètes et mesurables\n• Accompagner les professionnels au quotidien en renforçant leurs compétences et leur vigilance face aux risques infectieux\n• Coordonner les actions des référents en hygiène et prévention des infections\n• Préparer et animer les séances HPCI avec la Direction\n• Influencer durablement les pratiques grâce à des audits ciblés et des recommandations d’amélioration\n• Participer à la gestion des situations à risque (épidémies, alertes infectieuses) et coordonner les actions nécessaires\n• Assurer une veille réglementaire et scientifique en lien avec les recommandations cantonales et fédérales\n• Participer aux commissions sécurité-qualité du RSBJ\n• Garantir le respect des normes d’hygiène dans les projets institutionnels (travaux, équipements, processus spécifiques)\nVotre profil :\n• Diplôme de titre tertiaire : Bachelor en soins infirmier ou titre équivalent\n• Diplôme fédéral d’EPIAS\n• Expérience de plusieurs années en soins aigus\n• Coordination interprofessionnelle\n• Autonomie et sens de l’organisation\n• Habilités au niveau informatique\nEntrée en fonction : 1 er juillet 2026 ou à convenir\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch"
+      },
+      "location": "Sainte-Croix",
+      "canton": "VD",
+      "url": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
+      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T15:39:00.623Z",
+      "addressLocality": "Sainte-Croix",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1450",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
+        ],
+        "en": [
+          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
+        ],
+        "de": [
+          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
+        ]
+      },
+      "firstSeenAt": "2026-06-02T14:30:15.489Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sainte-Croix",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-14T15:39:00.623Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rsbj-4672e7b20b51",
+      "slug": "community-health-and-care-assistant-chs-cdd-di-6-mesi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+      "slugByLocale": {
+        "it": "community-health-and-care-assistant-chs-cdd-di-6-mesi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "en": "community-health-and-care-assistant-chs-6-month-cdd-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "de": "assistent-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
+      },
+      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
+      "companyKey": "rsbj",
+      "companyDomain": "rsbj.ch",
+      "title": "Assistant-e en soins et santé communautaire (ASSC) - CDD de 6 mois",
+      "titleByLocale": {
+        "it": "Community Health and Care Assistant (CHS) - CDD di 6 mesi",
+        "en": "Community Health and Care Assistant (CHS) - 6 month CDD",
+        "de": "Assistent-e en soins et santé communautaire (ASSC) - CDD de 6 mois",
+        "fr": "Assistant-e en soins et santé communautaire (ASSC) - CDD de 6 mois"
+      },
+      "description": "Type de Contrat : CDD\nTaux : 80 %\nDate d'entrée : De suite ou à convenir\n\nNous recherchons, pour notre EMS l'arbre de vie, service de gériatrie:\nUn-e assistant-e en soins et santé communautaire (ASSC)\nà 80% - CDD 6 mois\nVos missions :\n• Garantir la prise en charge et l'accompagnement des résidents la journée ainsi que la nuit (2 à 4 nuits par mois)\n• Organiser et assurer les soins en collaboration avec l’équipe pluridisciplinaire\n• Réaliser des soins médico-techniques, aide aux AVQ et accompagnement au quotidien afin de répondre au projet de soins et de vie du résident\n• Collaborer avec les membres de l'équipe pluridisciplinaire\n\nVotre profil :\n• CFC d’ASSC indispensable\n• Expérience en EMS exigée\n• Très bonne gestion des priorités et de l'organisation\n• Esprit d’équipe, sens de la communication, aptitudes à travailler en interdisciplinarité\n• Capacité d'adaptation\n• Aisance avec les outils informatiques\n• Parfaite maîtrise de la langue française\n• Formation FEE un atout\n\nNous offrons :\n• Un travail dans une équipe interdisciplinaire dynamique\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• La possibilité de bénéficier de rabais auprès de plus de 150 enseignes\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV).\n\nEntrée en fonction : De suite ou à convenir\n\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch / www.rsbj.ch",
+      "descriptionByLocale": {
+        "it": "Tipo di contratto: CSD\nTariffa: 80 per cento\nData di entrata: Immediatamente o da concordare\n\nStiamo cercando, per il nostro SME l'albero della vita, il servizio geriatrico:\nAssistente comunitario per la salute e la cura (CHS)\n80% - CSD 6 mesi\nLe vostre missioni:\n• Assicurare la cura e il sostegno dei residenti durante il giorno e la notte (2 a 4 notti al mese)\n• Organizzare e prestare attenzione in collaborazione con il team multidisciplinare\n• Eseguire l'assistenza medica e tecnica, assistere AVQ e il supporto ogni giorno per rispondere al progetto di cura e vita del residente\n• Collabora con membri del team multidisciplinari\n\nIl tuo profilo:\n• CFC essenziali\n• Esperienza EMS richiesta\n• Ottima gestione delle priorità e dell'organizzazione\n• Spirito di squadra, senso della comunicazione, capacità di lavorare in interdisciplinarità\n• Adaptability\n• Accesso agli strumenti IT\n• Comando perfetto della lingua francese\n• EEF formazione di un asset\n\nOffriamo:\n• Lavorare in un team interdisciplinare dinamico\n• Un'atmosfera attraente e condizioni di lavoro all'interno di una struttura a scala umana\n• Parcheggio gratuito e facile accesso\n• La possibilità di ricevere sconti da oltre 150 marchi\n• Prestazioni salariali e sociali secondo l'accordo collettivo sul lavoro nel settore della sanità pubblica (FHV).\n\nEntrata in ufficio: Immediatamente o da concordare\n\nFile completo di richiesta da inviare a: job@rsbj.ch / www.rsbj.ch",
+        "en": "Type of Contract: CSD\nRate: 80 per cent\nDate of entry: Immediately or to be agreed\n\nWe are looking for, for our EMS the tree of life, geriatric service:\nA Community Health and Care Assistant (CHS)\n80% - CSD 6 months\nYour missions:\n• Ensure the care and support of residents during the day and at night (2 to 4 nights per month)\n• Organize and provide care in collaboration with the multidisciplinary team\n• Perform medical and technical care, assist AVQs and support on a daily basis to respond to the resident's care and life project\n• Collaborate with multidisciplinary team members\n\nYour profile:\n• Essential CFCs\n• EMS experience required\n• Very good management of priorities and organization\n• Team spirit, sense of communication, ability to work in interdisciplinarity\n• Adaptability\n• Access with IT tools\n• Perfect command of the French language\n• EEF training an asset\n\nWe offer:\n• Working in a dynamic interdisciplinary team\n• An attractive atmosphere and working conditions within a human scale structure\n• Free parking and easy access\n• The possibility to receive discounts from more than 150 brands\n• A wage and social benefits according to the collective labour agreement in the public health sector (FHV).\n\nEntry into office: Immediately or to be agreed\n\nFull application file to be sent to: jobs@rsbj.ch / www.rsbj.ch",
+        "de": "Art des Vertrags: Zentralverwahrer\nRate: 80 %\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nWir suchen, für unsere EMS den Baum des Lebens, geriatrischen Service:\nEin Community Health and Care Assistant (CHS)\n80% - CSD 6 Monate\nIhre Missionen:\n• Gewährleistung der Betreuung und Unterstützung der Bewohner während des Tages und in der Nacht (2 bis 4 Nächte pro Monat)\n• Organisation und Betreuung in Zusammenarbeit mit dem multidisziplinären Team\n• Führen Sie medizinische und technische Versorgung durch, unterstützen Sie AVQs und unterstützen Sie täglich, um auf das Pflege- und Lebensprojekt des Bewohners zu reagieren\n• Zusammenarbeit mit multidisziplinären Teammitgliedern\n\nIhr Profil:\n• Wesentliche FCKW\n• EMS-Erfahrung erforderlich\n• Sehr gutes Management von Prioritäten und Organisation\n• Teamgeist, Kommunikationssinn, Fähigkeit, in Interdisziplinarität zu arbeiten\n• Anpassungsfähigkeit\n• Zugang mit IT-Tools\n• Perfekte Beherrschung der französischen Sprache\n• EEF-Ausbildung eines Assets\n\nWir bieten:\n• Arbeiten in einem dynamischen interdisziplinären Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• Die Möglichkeit, Rabatte von mehr als 150 Marken zu erhalten\n• Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV).\n\nAmtsantritt: Sofort oder noch zu vereinbaren\n\nVollständige Bewerbungsdatei an: jobs@rsbj.ch / www.rsbj.ch",
+        "fr": "Type de Contrat : CDD\nTaux : 80 %\nDate d'entrée : De suite ou à convenir\n\nNous recherchons, pour notre EMS l'arbre de vie, service de gériatrie:\nUn-e assistant-e en soins et santé communautaire (ASSC)\nà 80% - CDD 6 mois\nVos missions :\n• Garantir la prise en charge et l'accompagnement des résidents la journée ainsi que la nuit (2 à 4 nuits par mois)\n• Organiser et assurer les soins en collaboration avec l’équipe pluridisciplinaire\n• Réaliser des soins médico-techniques, aide aux AVQ et accompagnement au quotidien afin de répondre au projet de soins et de vie du résident\n• Collaborer avec les membres de l'équipe pluridisciplinaire\n\nVotre profil :\n• CFC d’ASSC indispensable\n• Expérience en EMS exigée\n• Très bonne gestion des priorités et de l'organisation\n• Esprit d’équipe, sens de la communication, aptitudes à travailler en interdisciplinarité\n• Capacité d'adaptation\n• Aisance avec les outils informatiques\n• Parfaite maîtrise de la langue française\n• Formation FEE un atout\n\nNous offrons :\n• Un travail dans une équipe interdisciplinaire dynamique\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• La possibilité de bénéficier de rabais auprès de plus de 150 enseignes\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV).\n\nEntrée en fonction : De suite ou à convenir\n\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch / www.rsbj.ch"
+      },
+      "location": "Sainte-Croix",
+      "canton": "VD",
+      "url": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
+      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T15:39:00.312Z",
+      "addressLocality": "Sainte-Croix",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1450",
+      "category": "Sanità / Ospedali",
+      "contract": "temporary",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "junior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
+        ],
+        "en": [
+          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
+        ],
+        "de": [
+          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
+        ]
+      },
+      "firstSeenAt": "2026-10-07T09:41:24.249Z",
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sainte-Croix",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-14T15:39:00.312Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rsbj-d94e51a7d627",
+      "slug": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+      "slugByLocale": {
+        "it": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "en": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "de": "stewardship-manager-eig-m-w-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+        "fr": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+      },
+      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
+      "companyKey": "rsbj",
+      "companyDomain": "rsbj.ch",
+      "title": "Gestionnaire en intendance (GEI) (H/F)",
+      "titleByLocale": {
+        "it": "Stewardship Manager (EIG) (M/F)",
+        "en": "Stewardship Manager (EIG) (M/F)",
+        "de": "Stewardship Manager (EIG) (M/W)",
+        "fr": "Gestionnaire en intendance (GEI) (H/F)"
+      },
+      "description": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch",
+      "descriptionByLocale": {
+        "it": "Tipo di contratto: CSD\nTasso: 60%\nData di entrata: Immediatamente o da concordare\n\nPer il servizio geriatrico dello SME l'albero della vita\n\nLe vostre missioni:\n• Mantenere quotidianamente gli spazi comuni e privati dell'intero servizio, nel rispetto delle direttive igieniche, di sicurezza e istituzionali\n• Assicurare l'applicazione di buone tecniche di lavoro, piani di pulizia e manutenzione per il comfort, la soddisfazione e la sicurezza dei residenti\n• Partecipa alla rigenerazione dei pasti e al servizio di tavola\n• Servizio ristorante e collaborazione con la cucina\n• Partecipazione alla decorazione e al servizio degli eventi\n\nIl tuo profilo:\n• SWC Stewardship Manager (EIG), Essenziale\n• Autonomo, metodologico e organizzato\n• Esperienza professionale in EMS, un asset\n• Facile contatto con gli anziani\n• Aperto alla collaborazione con team multidisciplinari\n\nOffriamo:\n• Lavorare in un team dinamico interdisciplinare\n• Un'atmosfera attraente e condizioni di lavoro all'interno di una struttura a scala umana\n• Parcheggio gratuito e facile accesso\n• Prestazioni salariali e sociali secondo l'accordo collettivo sul lavoro nel settore della sanità pubblica (FHV)\n\nEntrata in ufficio: immediatamente o da concordare\n\nApplicazioni a: job@rsbj.ch / www.rsbj.ch",
+        "en": "Type of Contract: CSD\nRate: 60%\nDate of entry: Immediately or to be agreed\n\nFor the geriatric service of the EMS the tree of life\n\nYour missions:\n• Maintain daily the common and private spaces (chambers) of the entire service, in compliance with hygiene, safety and institutional directives\n• Ensure the application of good work techniques, cleaning and maintenance plans for the comfort, satisfaction and safety of residents\n• Participate in meal regeneration and table service\n• Restaurant service and collaboration with the kitchen\n• Participation in decoration and service at events\n\nYour profile:\n• SWC Stewardship Manager (EIG), Essential\n• Autonomous, methodical and organized\n• Professional experience in EMS, an asset\n• Easy contact with the elderly\n• Open to collaboration with multidisciplinary teams\n\nWe offer:\n• Working in an interdisciplinary dynamic team\n• An attractive atmosphere and working conditions within a human scale structure\n• Free parking and easy access\n• A wage and social benefits according to the collective labour agreement in the public health sector (FHV)\n\nEntry into office: immediately or to be agreed\n\nApplications at: jobs@rsbj.ch / www.rsbj.ch",
+        "de": "Art des Vertrags: Zentralverwahrer\nRate: 60%\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nFür den geriatrischen Dienst des EMS der Baum des Lebens\n\nIhre Missionen:\n• Pflegen Sie täglich die gemeinsamen und privaten Räume (Kammern) des gesamten Dienstes unter Einhaltung der Hygiene-, Sicherheits- und institutionellen Richtlinien\n• Gewährleistung der Anwendung guter Arbeitstechniken, Reinigungs- und Wartungspläne für Komfort, Zufriedenheit und Sicherheit der Bewohner\n• Beteiligen Sie sich an der Mahlzeitenregeneration und dem Tischservice\n• Restaurantservice und Zusammenarbeit mit der Küche\n• Teilnahme an Dekoration und Service bei Veranstaltungen\n\nIhr Profil:\n• SWC Stewardship Manager (EIG), Essential\n• Autonom, methodisch und organisiert\n• Berufserfahrung in EMS, ein Asset\n• Einfacher Kontakt mit älteren Menschen\n• Offen für die Zusammenarbeit mit multidisziplinären Teams\n\nWir bieten:\n• Arbeiten in einem interdisziplinären dynamischen Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• A Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV)\n\nAmtsantritt: sofort oder noch zu vereinbaren\n\nBewerbungen unter: jobs@rsbj.ch / www.rsbj.ch",
+        "fr": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch"
+      },
+      "location": "Sainte-Croix",
+      "canton": "VD",
+      "url": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
+      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T15:39:00.001Z",
+      "addressLocality": "Sainte-Croix",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1450",
+      "category": "Amministrazione",
+      "contract": "temporary",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
+        "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
+          "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
+        ],
+        "en": [
+          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+        ],
+        "de": [
+          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:39:19.454Z",
+      "salaryMin": 83500,
+      "salaryMax": 126500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83500,
+          "maxValue": 126500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sainte-Croix",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T15:39:00.001Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -164,258 +519,9 @@
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T10:57:12.430Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rsbj-1e0d8034c271",
-      "slug": "infermiera-esperto-nella-prevenzione-delle-infezioni-associate-cosi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte",
-      "slugByLocale": {
-        "it": "infermiera-esperto-nella-prevenzione-delle-infezioni-associate-cosi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte",
-        "en": "nurse-expert-in-the-prevention-of-infections-associated-with-so-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "de": "krankenschwester-experte-in-der-pravention-von-infektionen-mit-so-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "fr": "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
-      },
-      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
-      "companyKey": "rsbj",
-      "companyDomain": "rsbj.ch",
-      "title": "Infirmier-ère expert-e en prévention des infections associées aux so...",
-      "titleByLocale": {
-        "it": "Infermiera esperto nella prevenzione delle infezioni associate così...",
-        "en": "Nurse expert in the prevention of infections associated with so...",
-        "de": "Krankenschwester-Experte in der Prävention von Infektionen mit so...",
-        "fr": "Infirmier-ère expert-e en prévention des infections associées aux so..."
-      },
-      "description": "Type de Contrat : CDI\nTaux : 30 %\nDate d'entrée : 1er juillet 2026 ou à convenir\n\nCette fonction joue un rôle clé dans la sécurité des actients, des collaborateurs et des visiteurs. Par votre expertise, vous contribuez activement à réduire les risques infectieux et à promouvoir une culture institutionnelle forte en matière d’hygiène et de qualité des soins.\nVos missions :\n• Définir, déployer et évaluer les protocoles et procédures en matière de prévention et de contrôle des infections\n• Analyser les données épidémiologiques pour orienter des actions concrètes et mesurables\n• Accompagner les professionnels au quotidien en renforçant leurs compétences et leur vigilance face aux risques infectieux\n• Coordonner les actions des référents en hygiène et prévention des infections\n• Préparer et animer les séances HPCI avec la Direction\n• Influencer durablement les pratiques grâce à des audits ciblés et des recommandations d’amélioration\n• Participer à la gestion des situations à risque (épidémies, alertes infectieuses) et coordonner les actions nécessaires\n• Assurer une veille réglementaire et scientifique en lien avec les recommandations cantonales et fédérales\n• Participer aux commissions sécurité-qualité du RSBJ\n• Garantir le respect des normes d’hygiène dans les projets institutionnels (travaux, équipements, processus spécifiques)\nVotre profil :\n• Diplôme de titre tertiaire : Bachelor en soins infirmier ou titre équivalent\n• Diplôme fédéral d’EPIAS\n• Expérience de plusieurs années en soins aigus\n• Coordination interprofessionnelle\n• Autonomie et sens de l’organisation\n• Habilités au niveau informatique\nEntrée en fonction : 1 er juillet 2026 ou à convenir\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch",
-      "descriptionByLocale": {
-        "it": "Tipo di contratto: CDI\nTariffa: 30 per cento\nData di inizio: 1 luglio 2026 o da concordare\n\nQuesta funzione svolge un ruolo chiave nella sicurezza di attori, collaboratori e visitatori. Attraverso la vostra esperienza, contribuite attivamente alla riduzione dei rischi infettivi e alla promozione di una forte cultura istituzionale dell'igiene e della qualità della cura.\nLe vostre missioni:\n• Definire, distribuire e valutare protocolli e procedure di prevenzione e controllo delle infezioni\n• Analizzare i dati epidemiologici per guidare azioni concrete e misurabili\n• Sostenere i professionisti ogni giorno rafforzando le loro competenze e vigilanza di fronte a rischi infettivi\n• Coordinare le azioni dei punti focali di prevenzione della salute e delle infezioni\n• Preparare e ospitare sessioni HPCI con Gestione\n• Sfruttando le pratiche attraverso audit mirati e raccomandazioni per il miglioramento\n• Partecipare alla gestione delle situazioni di rischio (epidemie, avvisi infettivi) e coordinare le azioni necessarie\n• Assicurare la supervisione normativa e scientifica in relazione alle raccomandazioni cantonali e federali\n• Partecipa alle commissioni di sicurezza e qualità della RSBJ\n• Assicurare il rispetto delle norme igieniche nei progetti istituzionali (lavoro, attrezzature, processi specifici)\nIl tuo profilo:\n• Grado terziario: Bachelor of Nursing o equivalente\n• Diploma federale di EPIAS\n• Diversi anni di esperienza nella cura acuta\n• Coordinamento interprofessionale\n• Autorilievità e senso organizzativo\n• Competenze informatiche\nEntrata in carica: 1 luglio 2026 o da concordare\nFile completo di richiesta da inviare a: job@rsbj.ch",
-        "en": "Type of Contract: CDI\nRate: 30 per cent\nStart date: July 1, 2026 or to be agreed\n\nThis function plays a key role in the safety of actients, collaborators and visitors. Through your expertise, you actively contribute to reducing infectious risks and promoting a strong institutional culture of hygiene and quality of care.\nYour missions:\n• Define, deploy and evaluate infection prevention and control protocols and procedures\n• Analyse epidemiological data to guide concrete and measurable actions\n• Support professionals on a daily basis by strengthening their skills and vigilance in the face of infectious risks\n• Coordinate the actions of the health and infection prevention focal points\n• Prepare and host HPCI sessions with Management\n• Leveraging practices through targeted audits and recommendations for improvement\n• Participate in the management of risk situations (epidemics, infectious alerts) and coordinate necessary actions\n• Ensure regulatory and scientific oversight in relation to cantonal and federal recommendations\n• Participate in the safety and quality commissions of the RSBJ\n• Ensure compliance with hygiene standards in institutional projects (work, equipment, specific processes)\nYour profile:\n• Tertiary degree: Bachelor of Nursing or equivalent\n• Federal Diploma of EPIAS\n• Several years of experience in acute care\n• Interprofessional coordination\n• Self-reliance and organizational sense\n• Computer skills\nEntry into office: 1 July 2026 or to be agreed\nFull application file to be sent to: jobs@rsbj.ch",
-        "de": "Art des Vertrags: CDI\nRate: 30 %\nStartdatum: 1. Juli 2026 oder noch zu vereinbaren\n\nDiese Funktion spielt eine Schlüsselrolle für die Sicherheit von Akteuren, Mitarbeitern und Besuchern. Durch Ihre Expertise tragen Sie aktiv dazu bei, Infektionsrisiken zu reduzieren und eine starke institutionelle Kultur der Hygiene und Pflegequalität zu fördern.\nIhre Missionen:\n• Definition, Bereitstellung und Bewertung von Protokollen und Verfahren zur Infektionsprävention und -kontrolle\n• Analysieren Sie epidemiologische Daten, um konkrete und messbare Maßnahmen zu leiten\n• Unterstützen Sie Fachleute täglich, indem Sie ihre Fähigkeiten und Wachsamkeit angesichts von Infektionsrisiken stärken\n• Koordinierung der Maßnahmen der Schwerpunkte Gesundheit und Infektionsprävention\n• Vorbereiten und Hosten von HPCI-Sitzungen mit dem Management\n• Nutzung von Praktiken durch gezielte Audits und Verbesserungsempfehlungen\n• Beteiligen Sie sich am Management von Risikosituationen (Epidemien, Infektionswarnungen) und koordinieren Sie die erforderlichen Maßnahmen\n• Gewährleistung der regulatorischen und wissenschaftlichen Aufsicht in Bezug auf kantonale und föderale Empfehlungen\n• Teilnahme an den Sicherheits- und Qualitätskommissionen des RSBJ\n• Gewährleistung der Einhaltung von Hygienestandards in institutionellen Projekten (Arbeit, Ausrüstung, spezifische Prozesse)\nIhr Profil:\n• Tertiärer Abschluss: Bachelor of Nursing oder gleichwertig\n• Bundesdiplom von EPIAS\n• Mehrjährige Erfahrung in der Akutversorgung\n• Fachübergreifende Koordinierung\n• Selbstvertrauen und Organisationssinn\n• Computerkenntnisse\nAmtsantritt: 1. Juli 2026 oder noch zu vereinbaren\nVollständige Bewerbungsdatei zu senden an: jobs@rsbj.ch",
-        "fr": "Type de Contrat : CDI\nTaux : 30 %\nDate d'entrée : 1er juillet 2026 ou à convenir\n\nCette fonction joue un rôle clé dans la sécurité des actients, des collaborateurs et des visiteurs. Par votre expertise, vous contribuez activement à réduire les risques infectieux et à promouvoir une culture institutionnelle forte en matière d’hygiène et de qualité des soins.\nVos missions :\n• Définir, déployer et évaluer les protocoles et procédures en matière de prévention et de contrôle des infections\n• Analyser les données épidémiologiques pour orienter des actions concrètes et mesurables\n• Accompagner les professionnels au quotidien en renforçant leurs compétences et leur vigilance face aux risques infectieux\n• Coordonner les actions des référents en hygiène et prévention des infections\n• Préparer et animer les séances HPCI avec la Direction\n• Influencer durablement les pratiques grâce à des audits ciblés et des recommandations d’amélioration\n• Participer à la gestion des situations à risque (épidémies, alertes infectieuses) et coordonner les actions nécessaires\n• Assurer une veille réglementaire et scientifique en lien avec les recommandations cantonales et fédérales\n• Participer aux commissions sécurité-qualité du RSBJ\n• Garantir le respect des normes d’hygiène dans les projets institutionnels (travaux, équipements, processus spécifiques)\nVotre profil :\n• Diplôme de titre tertiaire : Bachelor en soins infirmier ou titre équivalent\n• Diplôme fédéral d’EPIAS\n• Expérience de plusieurs années en soins aigus\n• Coordination interprofessionnelle\n• Autonomie et sens de l’organisation\n• Habilités au niveau informatique\nEntrée en fonction : 1 er juillet 2026 ou à convenir\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch"
-      },
-      "location": "Sainte-Croix",
-      "canton": "VD",
-      "url": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
-      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:57:04.788Z",
-      "addressLocality": "Sainte-Croix",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1450",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
-        ],
-        "en": [
-          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
-        ],
-        "de": [
-          "infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-so-rsbj-sainte-croix"
-        ]
-      },
-      "firstSeenAt": "2026-06-02T14:30:15.489Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sainte-Croix",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T10:57:04.788Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rsbj-4672e7b20b51",
-      "slug": "community-health-and-care-assistant-chs-cdd-di-6-mesi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-      "slugByLocale": {
-        "it": "community-health-and-care-assistant-chs-cdd-di-6-mesi-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "en": "community-health-and-care-assistant-chs-6-month-cdd-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "de": "assistent-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "fr": "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
-      },
-      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
-      "companyKey": "rsbj",
-      "companyDomain": "rsbj.ch",
-      "title": "Assistant-e en soins et santé communautaire (ASSC) - CDD de 6 mois",
-      "titleByLocale": {
-        "it": "Community Health and Care Assistant (CHS) - CDD di 6 mesi",
-        "en": "Community Health and Care Assistant (CHS) - 6 month CDD",
-        "de": "Assistent-e en soins et santé communautaire (ASSC) - CDD de 6 mois",
-        "fr": "Assistant-e en soins et santé communautaire (ASSC) - CDD de 6 mois"
-      },
-      "description": "Type de Contrat : CDD\nTaux : 80 %\nDate d'entrée : De suite ou à convenir\n\nNous recherchons, pour notre EMS l'arbre de vie, service de gériatrie:\nUn-e assistant-e en soins et santé communautaire (ASSC)\nà 80% - CDD 6 mois\nVos missions :\n• Garantir la prise en charge et l'accompagnement des résidents la journée ainsi que la nuit (2 à 4 nuits par mois)\n• Organiser et assurer les soins en collaboration avec l’équipe pluridisciplinaire\n• Réaliser des soins médico-techniques, aide aux AVQ et accompagnement au quotidien afin de répondre au projet de soins et de vie du résident\n• Collaborer avec les membres de l'équipe pluridisciplinaire\n\nVotre profil :\n• CFC d’ASSC indispensable\n• Expérience en EMS exigée\n• Très bonne gestion des priorités et de l'organisation\n• Esprit d’équipe, sens de la communication, aptitudes à travailler en interdisciplinarité\n• Capacité d'adaptation\n• Aisance avec les outils informatiques\n• Parfaite maîtrise de la langue française\n• Formation FEE un atout\n\nNous offrons :\n• Un travail dans une équipe interdisciplinaire dynamique\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• La possibilité de bénéficier de rabais auprès de plus de 150 enseignes\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV).\n\nEntrée en fonction : De suite ou à convenir\n\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch / www.rsbj.ch",
-      "descriptionByLocale": {
-        "it": "Tipo di contratto: CSD\nTariffa: 80 per cento\nData di entrata: Immediatamente o da concordare\n\nStiamo cercando, per il nostro SME l'albero della vita, il servizio geriatrico:\nAssistente comunitario per la salute e la cura (CHS)\n80% - CSD 6 mesi\nLe vostre missioni:\n• Assicurare la cura e il sostegno dei residenti durante il giorno e la notte (2 a 4 notti al mese)\n• Organizzare e prestare attenzione in collaborazione con il team multidisciplinare\n• Eseguire l'assistenza medica e tecnica, assistere AVQ e il supporto ogni giorno per rispondere al progetto di cura e vita del residente\n• Collabora con membri del team multidisciplinari\n\nIl tuo profilo:\n• CFC essenziali\n• Esperienza EMS richiesta\n• Ottima gestione delle priorità e dell'organizzazione\n• Spirito di squadra, senso della comunicazione, capacità di lavorare in interdisciplinarità\n• Adaptability\n• Accesso agli strumenti IT\n• Comando perfetto della lingua francese\n• EEF formazione di un asset\n\nOffriamo:\n• Lavorare in un team interdisciplinare dinamico\n• Un'atmosfera attraente e condizioni di lavoro all'interno di una struttura a scala umana\n• Parcheggio gratuito e facile accesso\n• La possibilità di ricevere sconti da oltre 150 marchi\n• Prestazioni salariali e sociali secondo l'accordo collettivo sul lavoro nel settore della sanità pubblica (FHV).\n\nEntrata in ufficio: Immediatamente o da concordare\n\nFile completo di richiesta da inviare a: job@rsbj.ch / www.rsbj.ch",
-        "en": "Type of Contract: CSD\nRate: 80 per cent\nDate of entry: Immediately or to be agreed\n\nWe are looking for, for our EMS the tree of life, geriatric service:\nA Community Health and Care Assistant (CHS)\n80% - CSD 6 months\nYour missions:\n• Ensure the care and support of residents during the day and at night (2 to 4 nights per month)\n• Organize and provide care in collaboration with the multidisciplinary team\n• Perform medical and technical care, assist AVQs and support on a daily basis to respond to the resident's care and life project\n• Collaborate with multidisciplinary team members\n\nYour profile:\n• Essential CFCs\n• EMS experience required\n• Very good management of priorities and organization\n• Team spirit, sense of communication, ability to work in interdisciplinarity\n• Adaptability\n• Access with IT tools\n• Perfect command of the French language\n• EEF training an asset\n\nWe offer:\n• Working in a dynamic interdisciplinary team\n• An attractive atmosphere and working conditions within a human scale structure\n• Free parking and easy access\n• The possibility to receive discounts from more than 150 brands\n• A wage and social benefits according to the collective labour agreement in the public health sector (FHV).\n\nEntry into office: Immediately or to be agreed\n\nFull application file to be sent to: jobs@rsbj.ch / www.rsbj.ch",
-        "de": "Art des Vertrags: Zentralverwahrer\nRate: 80 %\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nWir suchen, für unsere EMS den Baum des Lebens, geriatrischen Service:\nEin Community Health and Care Assistant (CHS)\n80% - CSD 6 Monate\nIhre Missionen:\n• Gewährleistung der Betreuung und Unterstützung der Bewohner während des Tages und in der Nacht (2 bis 4 Nächte pro Monat)\n• Organisation und Betreuung in Zusammenarbeit mit dem multidisziplinären Team\n• Führen Sie medizinische und technische Versorgung durch, unterstützen Sie AVQs und unterstützen Sie täglich, um auf das Pflege- und Lebensprojekt des Bewohners zu reagieren\n• Zusammenarbeit mit multidisziplinären Teammitgliedern\n\nIhr Profil:\n• Wesentliche FCKW\n• EMS-Erfahrung erforderlich\n• Sehr gutes Management von Prioritäten und Organisation\n• Teamgeist, Kommunikationssinn, Fähigkeit, in Interdisziplinarität zu arbeiten\n• Anpassungsfähigkeit\n• Zugang mit IT-Tools\n• Perfekte Beherrschung der französischen Sprache\n• EEF-Ausbildung eines Assets\n\nWir bieten:\n• Arbeiten in einem dynamischen interdisziplinären Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• Die Möglichkeit, Rabatte von mehr als 150 Marken zu erhalten\n• Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV).\n\nAmtsantritt: Sofort oder noch zu vereinbaren\n\nVollständige Bewerbungsdatei an: jobs@rsbj.ch / www.rsbj.ch",
-        "fr": "Type de Contrat : CDD\nTaux : 80 %\nDate d'entrée : De suite ou à convenir\n\nNous recherchons, pour notre EMS l'arbre de vie, service de gériatrie:\nUn-e assistant-e en soins et santé communautaire (ASSC)\nà 80% - CDD 6 mois\nVos missions :\n• Garantir la prise en charge et l'accompagnement des résidents la journée ainsi que la nuit (2 à 4 nuits par mois)\n• Organiser et assurer les soins en collaboration avec l’équipe pluridisciplinaire\n• Réaliser des soins médico-techniques, aide aux AVQ et accompagnement au quotidien afin de répondre au projet de soins et de vie du résident\n• Collaborer avec les membres de l'équipe pluridisciplinaire\n\nVotre profil :\n• CFC d’ASSC indispensable\n• Expérience en EMS exigée\n• Très bonne gestion des priorités et de l'organisation\n• Esprit d’équipe, sens de la communication, aptitudes à travailler en interdisciplinarité\n• Capacité d'adaptation\n• Aisance avec les outils informatiques\n• Parfaite maîtrise de la langue française\n• Formation FEE un atout\n\nNous offrons :\n• Un travail dans une équipe interdisciplinaire dynamique\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• La possibilité de bénéficier de rabais auprès de plus de 150 enseignes\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV).\n\nEntrée en fonction : De suite ou à convenir\n\nDossier de candidature complet à faire parvenir à : jobs@rsbj.ch / www.rsbj.ch"
-      },
-      "location": "Sainte-Croix",
-      "canton": "VD",
-      "url": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
-      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:56:58.059Z",
-      "addressLocality": "Sainte-Croix",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1450",
-      "category": "Sanità / Ospedali",
-      "contract": "temporary",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
-        ],
-        "en": [
-          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
-        ],
-        "de": [
-          "assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois-rsbj-sainte-croix"
-        ]
-      },
-      "firstSeenAt": "2026-10-07T09:41:24.249Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sainte-Croix",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T10:56:58.059Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rsbj-d94e51a7d627",
-      "slug": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-      "slugByLocale": {
-        "it": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "en": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "de": "stewardship-manager-eig-m-w-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
-        "fr": "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
-      },
-      "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
-      "companyKey": "rsbj",
-      "companyDomain": "rsbj.ch",
-      "title": "Gestionnaire en intendance (GEI) (H/F)",
-      "titleByLocale": {
-        "it": "Stewardship Manager (EIG) (M/F)",
-        "en": "Stewardship Manager (EIG) (M/F)",
-        "de": "Stewardship Manager (EIG) (M/W)",
-        "fr": "Gestionnaire en intendance (GEI) (H/F)"
-      },
-      "description": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch",
-      "descriptionByLocale": {
-        "it": "Tipo di contratto: CSD\nTasso: 60%\nData di entrata: Immediatamente o da concordare\n\nPer il servizio geriatrico dello SME l'albero della vita\n\nLe vostre missioni:\n• Mantenere quotidianamente gli spazi comuni e privati dell'intero servizio, nel rispetto delle direttive igieniche, di sicurezza e istituzionali\n• Assicurare l'applicazione di buone tecniche di lavoro, piani di pulizia e manutenzione per il comfort, la soddisfazione e la sicurezza dei residenti\n• Partecipa alla rigenerazione dei pasti e al servizio di tavola\n• Servizio ristorante e collaborazione con la cucina\n• Partecipazione alla decorazione e al servizio degli eventi\n\nIl tuo profilo:\n• SWC Stewardship Manager (EIG), Essenziale\n• Autonomo, metodologico e organizzato\n• Esperienza professionale in EMS, un asset\n• Facile contatto con gli anziani\n• Aperto alla collaborazione con team multidisciplinari\n\nOffriamo:\n• Lavorare in un team dinamico interdisciplinare\n• Un'atmosfera attraente e condizioni di lavoro all'interno di una struttura a scala umana\n• Parcheggio gratuito e facile accesso\n• Prestazioni salariali e sociali secondo l'accordo collettivo sul lavoro nel settore della sanità pubblica (FHV)\n\nEntrata in ufficio: immediatamente o da concordare\n\nApplicazioni a: job@rsbj.ch / www.rsbj.ch",
-        "en": "Type of Contract: CSD\nRate: 60%\nDate of entry: Immediately or to be agreed\n\nFor the geriatric service of the EMS the tree of life\n\nYour missions:\n• Maintain daily the common and private spaces (chambers) of the entire service, in compliance with hygiene, safety and institutional directives\n• Ensure the application of good work techniques, cleaning and maintenance plans for the comfort, satisfaction and safety of residents\n• Participate in meal regeneration and table service\n• Restaurant service and collaboration with the kitchen\n• Participation in decoration and service at events\n\nYour profile:\n• SWC Stewardship Manager (EIG), Essential\n• Autonomous, methodical and organized\n• Professional experience in EMS, an asset\n• Easy contact with the elderly\n• Open to collaboration with multidisciplinary teams\n\nWe offer:\n• Working in an interdisciplinary dynamic team\n• An attractive atmosphere and working conditions within a human scale structure\n• Free parking and easy access\n• A wage and social benefits according to the collective labour agreement in the public health sector (FHV)\n\nEntry into office: immediately or to be agreed\n\nApplications at: jobs@rsbj.ch / www.rsbj.ch",
-        "de": "Art des Vertrags: Zentralverwahrer\nRate: 60%\nDatum der Einreise: Sofort oder noch zu vereinbaren\n\nFür den geriatrischen Dienst des EMS der Baum des Lebens\n\nIhre Missionen:\n• Pflegen Sie täglich die gemeinsamen und privaten Räume (Kammern) des gesamten Dienstes unter Einhaltung der Hygiene-, Sicherheits- und institutionellen Richtlinien\n• Gewährleistung der Anwendung guter Arbeitstechniken, Reinigungs- und Wartungspläne für Komfort, Zufriedenheit und Sicherheit der Bewohner\n• Beteiligen Sie sich an der Mahlzeitenregeneration und dem Tischservice\n• Restaurantservice und Zusammenarbeit mit der Küche\n• Teilnahme an Dekoration und Service bei Veranstaltungen\n\nIhr Profil:\n• SWC Stewardship Manager (EIG), Essential\n• Autonom, methodisch und organisiert\n• Berufserfahrung in EMS, ein Asset\n• Einfacher Kontakt mit älteren Menschen\n• Offen für die Zusammenarbeit mit multidisziplinären Teams\n\nWir bieten:\n• Arbeiten in einem interdisziplinären dynamischen Team\n• Eine attraktive Atmosphäre und Arbeitsbedingungen innerhalb einer Struktur im menschlichen Maßstab\n• Kostenlose Parkplätze und einfacher Zugang\n• A Lohn- und Sozialleistungen nach dem Tarifvertrag im öffentlichen Gesundheitswesen (FHV)\n\nAmtsantritt: sofort oder noch zu vereinbaren\n\nBewerbungen unter: jobs@rsbj.ch / www.rsbj.ch",
-        "fr": "Type de Contrat : CDD\nTaux : 60 %\nDate d'entrée : De suite ou à convenir\n\nPour le service de gériatrie de l'EMS l'arbre de vie\n\nVos missions :\n• Entretenir quotidiennement les espaces communs et privés (chambres) de l’ensemble du service, dans le respect des normes d’hygiène, de sécurité et des directives institutionnelles\n• Veiller à l’application des bonnes techniques de travail, des plans de nettoyage et d’entretien pour le confort, la satisfaction et la sécurité des résidents\n• Participer à la régénération des repas et au service à table\n• Service de restauration et collaboration avec la cuisine\n• Participation à la décoration ainsi qu’au service lors de manifestations\n\nVotre profil :\n• CFC de gestionnaire en intendance (GEI), indispensable\n• Autonome, méthodique et organisé\n• Expérience professionnelle en EMS, un atout\n• Contact aisé avec les personnes âgées\n• Ouvert à collaborer avec des équipes pluridisciplinaires\n\nNous offrons :\n• Un travail dans une équipe dynamique interdisciplinaire\n• Une ambiance et des conditions de travail attrayantes au sein d’une structure à échelle humaine\n• Parking gratuit et simple d’accès\n• Un salaire et des prestations sociales selon la Convention collective de travail dans le secteur sanitaire parapublic vaudois (barèmes FHV)\n\nEntrée en fonction : de suite ou à convenir\n\nDossiers de candidatures à : jobs@rsbj.ch / www.rsbj.ch"
-      },
-      "location": "Sainte-Croix",
-      "canton": "VD",
-      "url": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
-      "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:56:53.367Z",
-      "addressLocality": "Sainte-Croix",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1450",
-      "category": "Amministrazione",
-      "contract": "temporary",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
-        "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix",
-          "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix"
-        ],
-        "en": [
-          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
-        ],
-        "de": [
-          "gestionnaire-en-intendance-gei-h-f-rsbj-sainte-croix"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:39:19.454Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Sainte-Croix",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T10:56:53.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T15:39:01.254Z"
     }
   ]
 }
