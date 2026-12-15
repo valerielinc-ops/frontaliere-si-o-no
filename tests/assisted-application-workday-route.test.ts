@@ -377,4 +377,227 @@ describe('Workday tenant account routes', () => {
     expect(mock.clicks).toContain('del-2');
     expect(done.has(`${url}|experience`)).toBe(false);
   });
+
+  it('recognizes Essential Only and Workday technical-essential cookie banners', async () => {
+    const { COOKIE_REJECT_RE, dismissCookieBanner } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
+    expect(COOKIE_REJECT_RE.test('Essential Only')).toBe(true);
+    expect(COOKIE_REJECT_RE.test('Only essential cookies')).toBe(true);
+    expect(COOKIE_REJECT_RE.test('Essential')).toBe(false);
+    expect(COOKIE_REJECT_RE.test('Necessary')).toBe(false);
+    expect(COOKIE_REJECT_RE.test('Rifiuta')).toBe(true);
+
+    const clicks: string[] = [];
+    let dismissed = false;
+    const bannerText = 'This site uses only technical essential cookies. More information is available in our Cookie Policy';
+    const frame = {
+      url: () => 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR100/apply',
+      evaluate: async (fn: Function) => {
+        if (fn.name === 'extractFieldsInPage') {
+          return {
+            url: 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR100/apply',
+            fields: [],
+            buttons: dismissed
+              ? [{ id: 'manual', text: 'Compila manualmente', frame: 0 }]
+              : [
+                { id: 'reject', text: 'Rifiuta', frame: 0 },
+                { id: 'accept', text: 'Accetta cookie', frame: 0 },
+                { id: 'manual', text: 'Compila manualmente', frame: 0 },
+              ],
+            links: [],
+            dialogs: [],
+            errors: [],
+            captcha: false,
+            passwordVisible: false,
+            text: dismissed ? '' : bannerText,
+          };
+        }
+        if (String(fn).includes('document.body?.innerText')) return dismissed ? '' : bannerText;
+        return !dismissed;
+      },
+      locator: (selector: string) => ({
+        first: () => ({
+          waitFor: async () => {},
+          click: async () => {
+            clicks.push(selector);
+            if (selector.includes('reject')) dismissed = true;
+          },
+        }),
+      }),
+    };
+    const page = {
+      url: () => 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR100/apply',
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForTimeout: async () => {},
+    };
+    const res = await dismissCookieBanner(page as any, {
+      url: page.url(),
+      fields: [],
+      buttons: [
+        { id: 'reject', text: 'Rifiuta', frame: 0 },
+        { id: 'accept', text: 'Accetta cookie', frame: 0 },
+        { id: 'manual', text: 'Compila manualmente', frame: 0 },
+      ],
+      links: [],
+      dialogs: [],
+      text: bannerText,
+    });
+    expect(res.status).toBe('dismissed');
+    expect(clicks).toEqual(['[data-aa-id="reject"]']);
+  });
+
+  it('promotes cross-origin career-site Apply Now -> Workday /apply -> Compila manualmente to applyManually without parking on application_stage_unknown', async () => {
+    const { submitViaPortal } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
+    const careerUrl = 'https://careers.example-brand.test/en/jobs/jr134420/engraver/';
+    const wdApplyUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Engraver_JR134420/apply';
+    const wdManualUrl = `${wdApplyUrl}/applyManually`;
+    const clicks: string[] = [];
+    let currentUrl = careerUrl;
+    let cookieDismissed = false;
+
+    const currentSnapshot = () => {
+      if (currentUrl === careerUrl) {
+        return {
+          url: careerUrl,
+          title: 'Engraver - Example Brand',
+          heading: 'Engraver',
+          text: 'Engraver Craftsmanship Apply Now',
+          fields: [],
+          buttons: [],
+          links: [{ id: 'apply-now', text: 'Apply Now', href: wdApplyUrl, frame: 0 }],
+          dialogs: [],
+          errors: [],
+          captcha: false,
+          passwordVisible: false,
+        };
+      }
+      if (currentUrl === wdApplyUrl) {
+        return {
+          url: wdApplyUrl,
+          title: 'Workday',
+          heading: 'Engraver',
+          text: cookieDismissed
+            ? 'Avvia la tua candidatura Compila manualmente'
+            : 'This site uses only technical essential cookies. Rifiuta Accetta cookie Compila manualmente',
+          fields: [],
+          buttons: [
+            ...(cookieDismissed ? [] : [
+              { id: 'wd-reject', text: 'Rifiuta', frame: 0 },
+              { id: 'wd-accept', text: 'Accetta cookie', frame: 0 },
+            ]),
+            { id: 'wd-manual', text: 'Compila manualmente', frame: 0 },
+            { id: 'wd-last', text: 'Utilizza i dati della mia ultima candidatura', frame: 0 },
+          ],
+          links: [],
+          dialogs: [],
+          errors: [],
+          captcha: false,
+          passwordVisible: false,
+        };
+      }
+      return {
+        url: wdManualUrl,
+        title: 'Workday',
+        heading: 'Crea account',
+        text: 'Crea account Indirizzo e-mail Password',
+        fields: [
+          { id: 'email', kind: 'text', inputType: 'email', label: 'Indirizzo e-mail', required: true, frame: 0, value: '' },
+          { id: 'pwd', kind: 'text', inputType: 'password', label: 'Password', required: true, frame: 0, value: '' },
+        ],
+        buttons: [{ id: 'create-account', text: 'Crea account', frame: 0 }],
+        links: [],
+        dialogs: [],
+        errors: [],
+        captcha: false,
+        passwordVisible: true,
+      };
+    };
+
+    const frame: any = {
+      url: () => currentUrl,
+      evaluate: async (fn: Function) => {
+        const snap = currentSnapshot();
+        if (fn.name === 'extractFieldsInPage') return snap;
+        const src = String(fn);
+        if (src.includes('navigator.userAgent')) return 'Chrome';
+        if (src.includes("querySelectorAll('h1,")) return [snap.heading];
+        if (src.includes('document.body?.innerText')) return snap.text;
+        return currentUrl === wdApplyUrl && !cookieDismissed;
+      },
+      locator: (selector: string) => ({
+        count: async () => 0,
+        first: () => ({
+          waitFor: async () => {},
+          getAttribute: async (name: string) => {
+            if (name === 'href' && selector.includes('apply-now')) return wdApplyUrl;
+            return null;
+          },
+          click: async () => {
+            clicks.push(selector);
+            if (selector.includes('apply-now')) currentUrl = wdApplyUrl;
+            else if (selector.includes('wd-reject')) cookieDismissed = true;
+            else if (selector.includes('wd-manual')) currentUrl = wdManualUrl;
+          },
+        }),
+      }),
+      getByRole: () => ({
+        count: async () => 0,
+        filter: () => ({ first: () => ({ waitFor: async () => { throw new Error('not visible'); } }) }),
+      }),
+    };
+    const page: any = {
+      ...frame,
+      title: async () => currentSnapshot().title,
+      content: async () => `<html><title>${currentSnapshot().title}</title></html>`,
+      frames: () => [frame],
+      mainFrame: () => frame,
+      goto: vi.fn(async (target: string) => {
+        currentUrl = target;
+        return { status: () => 200, headers: () => ({}) };
+      }),
+      waitForLoadState: async () => {},
+      waitForTimeout: async () => {},
+      screenshot: async () => Buffer.from('fixture'),
+      on: () => {},
+      off: () => {},
+    };
+    const context: any = {
+      route: async () => {},
+      waitForEvent: async () => null,
+      newPage: async () => page,
+      close: async () => {},
+      pages: () => [page],
+      on: () => {},
+      off: () => {},
+      addInitScript: async () => {},
+      cookies: async () => [],
+      addCookies: async () => {},
+    };
+    const browser = { newContext: async () => context, close: async () => {}, version: () => '151' };
+
+    const result = await submitViaPortal({
+      applyUrl: careerUrl,
+      postingUrl: careerUrl,
+      channelType: 'employer_site',
+      job: { title: 'Engraver', company: 'Example Brand' },
+      language: 'it',
+      candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'runner@example.test' }, profile: {} },
+      files: {},
+      skipPostingCheck: true,
+      maxSteps: 3,
+      codex: vi.fn(),
+      launch: async () => browser,
+    });
+
+    expect(clicks).toContain('[data-aa-id="apply-now"]');
+    expect(clicks).toContain('[data-aa-id="wd-reject"]');
+    expect(page.goto).toHaveBeenCalledWith(wdManualUrl, expect.any(Object));
+    expect(currentUrl).toBe(wdManualUrl);
+    expect(result.evidence?.entryClicked).toBe(true);
+    expect(result.evidence?.portalContract?.applyUrl).toEqual({
+      origin: 'https://tenant.wd3.myworkdayjobs.com',
+      path: '/it-IT/tenant/job/City/Engraver_JR134420/apply',
+    });
+    expect(result.event?.reason).toBe('account');
+  });
 });

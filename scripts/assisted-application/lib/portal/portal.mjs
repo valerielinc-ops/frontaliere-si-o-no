@@ -2534,7 +2534,7 @@ function samePortalRoute(one, other, base = '') {
 }
 
 const POSTING_ID_FIELDS = [
-  'postingId', 'postingKey', 'jobId', 'jobKey', 'requisitionId', 'requisitionKey', 'careerJobReqId',
+  'postingId', 'postingKey', 'jobId', 'jobKey', 'requisitionId', 'requisitionKey', 'requirementId', 'reqId', 'careerJobReqId',
   'dataPostingId', 'dataJobId', 'dataRequisitionId', 'dataCareerJobReqId',
 ];
 const POSTING_ID_MARKER_RE = /(?:^|[\s([{"'·|,;:/?&#])(?:career[_ -]?job[_ -]?req(?:uisition)?|job|posting|requisition|req)[\s_-]*(?:id|key)\s*(?:[:=#]|is)?\s*([a-z0-9][a-z0-9_-]{0,99})(?=$|[\s)\]}"'·|,;/?&#])/giu;
@@ -3211,11 +3211,11 @@ function hasApplicationEntryControl(snapshot = {}, context = {}) {
  * is evidence only while the browser is on the selected tenant requisition's
  * application route.
  */
-export function hasApplicationSurface(snapshot, { pageUrl = '', postingUrl = '', postingMatch = '' } = {}) {
+export function hasApplicationSurface(snapshot, { pageUrl = '', postingUrl = '', applyUrl = '', postingMatch = '' } = {}) {
   if (isNonApplicationSurface(snapshot)) return false;
   const boundWorkdayApplicationSurface = snapshot?.workdayApplicationSurface === true
     && isWorkdayTenantUrl(pageUrl)
-    && isWorkdayApplicationRouteBound(pageUrl, postingUrl);
+    && isWorkdayApplicationRouteBound(pageUrl, applyUrl || postingUrl);
   return Boolean(boundWorkdayApplicationSurface
     || snapshot?.fields?.length || snapshot?.buttons?.some((button) => !button.chrome)
     || (postingMatch === 'match' && isStadtZurichPostingRoute({ pageUrl, postingUrl })));
@@ -3818,8 +3818,8 @@ function jobRoomApiEntryProven(ctx = {}) {
 // click on the sign-in page behind it. Deloitte's manager says «Decline
 // optional cookies» / «Accept optional cookies»; optional is still the
 // manager's decision, not its preferences control.
-export const COOKIE_REJECT_RE = /^(ablehnen|alle( cookies)? ablehnen|nur (notwendige|erforderliche)( cookies)?|reject( all| optional)?( cookies)?|decline( all| optional)?( cookies)?|only necessary|rifiuta( tutti| tutto)?( i cookie)?|solo necessari|refuser( tout| (?:les|tous les) cookies)?|tout refuser|continuer sans accepter)$/i;
-export const COOKIE_ACCEPT_RE = /^(cookies akzeptieren|alle( cookies)? akzeptieren|akzeptieren|accept( all| optional)?( cookies)?|accetta( tutti)?( i cookie)?|tout accepter|accepter( tout| (?:les|tous les) cookies)?|ok)$/i;
+export const COOKIE_REJECT_RE = /^(ablehnen|alle( cookies)? ablehnen|nur (notwendige|erforderliche|essentielle)( cookies)?|reject( all| optional)?( cookies)?|decline( all| optional)?( cookies)?|(?:only\s+(?:necessary|essential)(?:\s+cookies?)?|(?:necessary|essential)(?:\s+cookies?)?\s+only|(?:strictly\s+)?(?:necessary|essential)\s+cookies?)|rifiuta( tutti| tutto)?( (?:i )?cookie)?|solo (?:i )?(?:cookie )?(?:necessari|essenziali)|refuser( tout| (?:les|tous les) cookies)?|tout refuser|uniquement (?:les cookies )?essentiels|continuer sans accepter)$/i;
+export const COOKIE_ACCEPT_RE = /^(cookies akzeptieren|alle( cookies)? akzeptieren|akzeptieren|accept( all| optional)?( cookies)?|accetta( tutti| tutto)?( (?:i )?cookie)?|tout accepter|accepter( tout| (?:les|tous les) cookies)?|ok)$/i;
 export const COOKIE_CUSTOMIZE_RE = /^(?:customi[sz]e cookies|cookie[- ](?:settings|preferences|options)|manage cookies|modify cookie preferences|cookie[- ]einstellungen(?: (?:ändern|bearbeiten))?|einstellungen (?:für )?cookies?|cookies? (?:anpassen|verwalten)|(?:impostazioni|preferenze) (?:dei )?cookies?|gestisci (?:le )?(?:impostazioni|preferenze) (?:dei )?cookies?|personalizza (?:i )?cookies?|(?:paramètres?|préférences?) (?:des )?cookies?|gérer (?:les )?cookies?|modifier (?:les )?(?:paramètres?|préférences?) (?:des )?cookies?|cookie[- ]?(?:instellingen|voorkeuren)|cookies? beheren)$/i;
 // Yellowshark exposes this bare label without the word "cookie". Keep it out
 // of the general preference vocabulary: it is accepted only after the live
@@ -3855,7 +3855,7 @@ const COOKIE_GENERIC_ACCEPT_LABEL_RE = /^(?:ok|accept|akzeptieren|accetta|accept
 // its generic controls without a cookie-specific landmark. Keep the fallback
 // narrow: a consent sentence must be visible together with a separate close
 // control, so an application privacy dialog cannot borrow a generic "Accept".
-const COOKIE_CONSENT_COPY_RE = /(?:\bcookies?\b.{0,240}\b(?:website|webseite|site\s+web|nutzung|navigation|verwendung|use|using|brows(?:e|ing)|navigat|utilis|utilizz|consent)\b|\b(?:website|webseite|site\s+web|nutzung|navigation|verwendung|use|using|brows(?:e|ing)|navigat|utilis|utilizz|consent)\b.{0,240}\bcookies?\b)/i;
+const COOKIE_CONSENT_COPY_RE = /(?:\bcookies?\b.{0,240}\b(?:website|webseite|site(?:\s+web)?|nutzung|navigation|verwendung|us(?:e|es|ing)|brows(?:e|ing)|navigat|utilis|utilizz|consent|essential|technical)\b|\b(?:website|webseite|site(?:\s+web)?|nutzung|navigation|verwendung|us(?:e|es|ing)|brows(?:e|ing)|navigat|utilis|utilizz|consent|essential|technical)\b.{0,240}\bcookies?\b)/i;
 const COOKIE_DISMISS_RE = /^(?:schlie(?:ß|ss)en|close|dismiss|chiudi|fermer|cerrar|sluiten|fechar)$/i;
 const normalizeCookieText = value => String(value || '').replace(/\s+/g, ' ').trim();
 const cookieControlLabel = (button) => [button?.text, button?.label, button?.ariaLabel, button?.title]
@@ -3887,7 +3887,7 @@ const cookieContextIdentity = (button) => {
   return supportingContext ? `${frame}:supporting:${supportingContext}` : '';
 };
 // Workday offers autofill, "use my last application" or a manual application: manual is the predictable one.
-const MANUAL_APPLY_RE = /^(manuell bewerben|apply manually|candidarsi manualmente|candidati manualmente|candidatura manuale|postuler manuellement)$/i;
+const MANUAL_APPLY_RE = /^(manuell bewerben|apply manually|candidarsi manualmente|candidati manualmente|candidatura manuale|compila(?:re)?(?: la candidatura)? manualmente|postuler manuellement|rellenar manualmente|solicitar manualmente|postular manualmente)$/i;
 
 async function genericCookieControlsShareContainer(page, button, closeControls) {
   const scope = cookieContextIdentity(button);
@@ -4854,7 +4854,7 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       // A test-only observer must not change the portal runner's behavior.
     }
   };
-  for (let hop = 0; hop < 3; hop += 1) {
+  for (let hop = 0; hop < 4; hop += 1) {
     // The chooser proof below is scoped to the control set that existed before
     // this hop's click. Do not let a prior hop's baseline make an unchanged
     // posting surface look like a newly mounted application chooser.
@@ -4976,6 +4976,12 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         verifiedUmantisApplicantPages.set(page, applicantContext);
         snapshot = verifiedUmantisApplicantAddressSnapshot(snapshot, page.url(), applicantContext);
       }
+      return result();
+    }
+    if ((enteredThroughApplicationEntry || isWorkdayApplicationRouteBound(page.url(), stageContext?.applyUrl))
+      && (!stageContext || isApplicationRouteBound(page.url(), stageContext.applyUrl, stageContext.sourceProtocol || null, workdayApplicationEntryProven))
+      && !(await currentApplicationDiversion(snapshot))
+      && (authPageKind(snapshot) !== 'none' || snapshot.passwordVisible === true || Boolean(codeField(snapshot)))) {
       return result();
     }
     // Engel & Völkers can render only its site chrome on the vacancy route.
@@ -5155,6 +5161,24 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
     snapshot = await extractFields(page, NAVIGATION);
+    const landedWorkdayRoute = workdayJobRoute(page.url());
+    if (followedApplicationEntryThisHop && landedWorkdayRoute && isWorkdayTenantUrl(page.url())
+      && !isWorkdayTenantUrl(stageContext?.applyUrl) && !await currentApplicationDiversion(snapshot)) {
+      const postingIds = postingAddressIds(stageContext?.postingUrl);
+      if (!postingIds.size || applicationEntryCarriesPostingId(page.url(), stageContext?.postingUrl)) {
+        resolvedApplicationUrl = page.url();
+        workdayApplicationEntryProven = isWorkdayApplicationRouteBound(page.url(), resolvedApplicationUrl)
+          || workdayApplicationEntryProven;
+        stageContext = {
+          ...(stageContext || {}),
+          applyUrl: resolvedApplicationUrl,
+          postingEntry: true,
+        };
+        if (!workdayEntryControlSignature) {
+          workdayEntryControlSignature = portalControlSignature(manual || apply || linkEntry);
+        }
+      }
+    }
     const postEntryWorkdayMount = await waitForWorkdayApplicationSurface({ pendingEntry: followedApplicationEntryThisHop });
     if (postEntryWorkdayMount.status !== 'ready') {
       return result({ handoff: postEntryWorkdayMount.status === 'route_unbound' ? 'posting_mismatch' : 'application_stage_unknown' });
@@ -5198,6 +5222,7 @@ function verifiedDirectApplicationUrl(stageContext, currentUrl) {
     if (current.protocol !== 'https:' || application.protocol !== 'https:'
       || current.username || current.password || application.username || application.password
       || current.href === application.href
+      || isWorkdayApplicationRouteBound(current.href, application.href)
       || !isVerifiedPostingEntry({
         applyUrl: application.href,
         postingUrl: current.href,
@@ -6709,6 +6734,12 @@ function boundedPostingIdPathSegments(pathname) {
   return path.split('/').filter(Boolean);
 }
 
+const JOB_COLLECTION_SEGMENTS = new Set([
+  'job', 'jobs', 'stelle', 'stellen', 'offene-stellen', 'vacancies', 'vacancy',
+  'positions', 'position', 'career', 'careers', 'offerta', 'offerte', 'emploi', 'emplois',
+]);
+const REQUISITION_SEGMENT_ID_RE = /^(?:\d{4,12}|(?:jr|req|r)[-_]?\d{3,12})$/i;
+
 function postingAddressIds(postingUrl) {
   const ids = new Set();
   try {
@@ -6731,6 +6762,19 @@ function postingAddressIds(postingUrl) {
     if (isUuid) ids.add(last.toLowerCase());
     const tail = isUuid ? null : /(?:^|[-_])(\d{3,12})(?:\.[a-z0-9]{2,5})?$/i.exec(last)?.[1];
     if (tail) ids.add(tail);
+    if (!isUuid && !tail && segments.length >= 2) {
+      const prevSegment = (() => {
+        try {
+          return decodeURIComponent(segments[segments.length - 2] || '');
+        } catch {
+          return segments[segments.length - 2] || '';
+        }
+      })();
+      const collectionSegment = (segments[segments.length - 3] || '').toLowerCase();
+      if (REQUISITION_SEGMENT_ID_RE.test(prevSegment) && (!collectionSegment || JOB_COLLECTION_SEGMENTS.has(collectionSegment))) {
+        ids.add(prevSegment.toLowerCase());
+      }
+    }
   } catch {
     // No address, no id.
   }
@@ -6739,7 +6783,8 @@ function postingAddressIds(postingUrl) {
 
 /**
  * An Apply link on the posting page that carries the posting's own id as a
- * whole segment of its route or a whole parameter value: Bank Cler's
+ * whole segment of its route, a requisition suffix of a slug (e.g. Workday's
+ * `Incisore_JR134420`), or a whole parameter value: Bank Cler's
  * «…/offene-stellen/consulente-…-2779» opens «recruitingapp-2839.umantis.com/
  * Vacancies/2779/Application/CheckLogin/1» (8BhQom09, 2026-11-11). The id is
  * the requisition both addresses name; the ATS host alone is not.
@@ -6755,7 +6800,21 @@ export function applicationEntryCarriesPostingId(href, postingUrl) {
     const rawSegments = boundedPostingIdPathSegments(url.pathname);
     if (!rawSegments) return false;
     const segments = rawSegments.map((segment) => decodeURIComponent(segment));
-    return [...segments, ...url.searchParams.values()].some((value) => ids.has(String(value).toLowerCase()));
+    const matchesSegmentPostingId = (value) => {
+      const normalized = String(value || '').toLowerCase();
+      if (ids.has(normalized)) return true;
+      const underscoreSuffix = /_([a-z0-9_-]{3,100})$/i.exec(normalized)?.[1];
+      if (underscoreSuffix && ids.has(underscoreSuffix)) return true;
+      const numericTail = /[-_](\d{3,12})$/i.exec(normalized)?.[1];
+      return Boolean(numericTail && ids.has(numericTail));
+    };
+    const REQUISITION_QUERY_KEY_RE = /^(?:job|req(?:uisition)?|posting|vacancy|order|career|position|ref(?:erence)?)[_-]?(?:id|req|key|no|num(?:ber)?|slug|code)?$/i;
+    if (segments.some(matchesSegmentPostingId)) return true;
+    return [...url.searchParams.entries()].some(([key, value]) => {
+      const normalized = String(value || '').toLowerCase();
+      if (ids.has(normalized)) return true;
+      return REQUISITION_QUERY_KEY_RE.test(String(key || '')) && matchesSegmentPostingId(normalized);
+    });
   } catch {
     return false;
   }
@@ -13613,7 +13672,7 @@ export async function readPortalRequirements(ctx) {
       }
     };
     const walkthroughAuthHandoff = ['account', 'account_verification'].includes(opened.handoff)
-      || (['workday', 'successfactors'].includes(channelType)
+      || ((['workday', 'successfactors'].includes(channelType) || isWorkdayTenantUrl(page?.url?.() || ctx.applyUrl))
         && ['posting_mismatch', 'application_stage_unknown'].includes(opened.handoff));
     if (opened.handoff) {
       if (canWalkWithAccount && walkthroughAuthHandoff) {
@@ -13656,7 +13715,7 @@ export async function readPortalRequirements(ctx) {
         return await walkPortalForRequirements(ctx, { entryUrl, channelType, postingMatch: contractPostingMatch, preflightSnapshot: contractSnapshot });
       }
       if (!readableApplication) {
-        const authGate = ['workday', 'successfactors'].includes(channelType)
+        const authGate = (['workday', 'successfactors'].includes(channelType) || isWorkdayTenantUrl(page?.url?.() || ctx.applyUrl))
           && (['sign_in', 'create'].includes(authPageKind(snapshot)) || snapshot.passwordVisible === true);
         if (authGate) {
           (ctx.log || (() => {}))('portal pre-read deferred: account gate');
@@ -15194,6 +15253,19 @@ export async function submitViaPortal(ctx) {
         currentSnapshot = await extractFields(page, NAVIGATION).catch(() => currentSnapshot);
         const cookies = await resolveCookieConsent(page, currentSnapshot, { agent: cookieAgent });
         currentSnapshot = cookies.snapshot || currentSnapshot;
+        if (isWorkdayTenantUrl(page.url()) && workdayJobRoute(page.url())
+          && !currentSnapshot?.fields?.length && !currentSnapshot?.workdayApplicationSurface
+          && authPageKind(currentSnapshot) === 'none'
+          && typeof page?.waitForTimeout === 'function') {
+          for (let waited = 0; waited < 8_000
+            && !currentSnapshot?.fields?.length && !currentSnapshot?.workdayApplicationSurface
+            && authPageKind(currentSnapshot) === 'none'
+            && !currentSnapshot?.buttons?.some((button) => !button?.chrome && MANUAL_APPLY_RE.test(String(button?.text || button?.label || '').trim()));
+            waited += 1000) {
+            await page.waitForTimeout(1000);
+            currentSnapshot = await extractFields(page, NAVIGATION).catch(() => currentSnapshot);
+          }
+        }
         if (!currentSnapshot?.fields?.length && authPageKind(currentSnapshot) === 'none') {
           currentSnapshot = await awaitFields(page, currentSnapshot);
           if (!cookies.dismissed) {
@@ -15218,6 +15290,16 @@ export async function submitViaPortal(ctx) {
         const retryAgent = await runAgent(currentSnapshot, retryHint);
         if (!retryAgent) return { result: await handoff('posting_unbound') };
         return await runNavigationRecovery(currentSnapshot, retryHint, retryAgent, { diversionRetry: true });
+      }
+      if (page.url() !== sourceUrl && isWorkdayTenantUrl(page.url()) && workdayJobRoute(page.url())
+        && !isWorkdayTenantUrl(ctx.applyUrl)
+        && (agent?.enteredApplicationEntry || postingVacancyMatched)) {
+        const postingIds = postingAddressIds(postingUrl);
+        if (!postingIds.size || applicationEntryCarriesPostingId(page.url(), postingUrl)) {
+          ctx.applyUrl = page.url();
+          workdayApplicationEntryProven = isWorkdayApplicationRouteBound(page.url(), ctx.applyUrl)
+            || workdayApplicationEntryProven;
+        }
       }
       if (!agent) return { result: await handoff(hint) };
       if (agent.status === 'NEEDS_CANDIDATE') {
@@ -15280,6 +15362,34 @@ export async function submitViaPortal(ctx) {
           && Array.isArray(currentSnapshot?.fields)
           && currentSnapshot.fields.some(isApplicationOwnedPortalField)
           && Boolean(findButton(currentSnapshot?.buttons || [], NEXT_RE) || findButton(currentSnapshot?.buttons || [], SUBMIT_RE));
+        const boundWorkdayChooser = isWorkdayTenantUrl(page.url())
+          && isWorkdayApplicationRouteBound(page.url(), ctx.applyUrl)
+          && (currentSnapshot?.workdayApplicationSurface === true
+            || applicationEntryControls(currentSnapshot, {
+              applyUrl: ctx.applyUrl,
+              postingUrl: ctx.postingUrl || postingUrl,
+              job: portalJob,
+              allowSingleExternalApplicationEntry: postingVacancyMatched,
+            }).length > 0);
+        if (page.url() !== sourceUrl && destinationBound && boundWorkdayChooser) {
+          const reopened = await openApplicationForm(context, page, currentSnapshot, {
+            applyUrl: ctx.applyUrl, postingUrl: ctx.postingUrl || postingUrl, sourceProtocol,
+            postingEntry: enteredFromMatchingPosting, postingRouteProof: ctx.postingRouteProof, job: portalJob,
+            workdayApplicationEntryProven,
+            allowSingleExternalApplicationEntry: postingVacancyMatched,
+            ...documentHostContext,
+            onPortalNavigationDiagnostic: ctx.onPortalNavigationDiagnostic,
+            cookieAgent,
+            onPortalChallenge: targetPage => passAssistedPortalChallenge(targetPage, browser, log),
+          });
+          ({ page, snapshot } = reopened);
+          if (reopened.resolvedApplicationUrl) ctx.applyUrl = reopened.resolvedApplicationUrl;
+          workdayApplicationEntryProven = workdayApplicationEntryProven || reopened.workdayApplicationEntryProven === true;
+          if (!reopened.handoff) {
+            pageEpoch += 1;
+            return { status: 'REACHED_FORM', snapshot, moved: true };
+          }
+        }
         if (page.url() !== sourceUrl && destinationBound && (hasApplicationForm(currentSnapshot) || stepForm || authPageKind(currentSnapshot) !== 'none')) {
           pageEpoch += 1;
           snapshot = currentSnapshot;
@@ -15338,7 +15448,7 @@ export async function submitViaPortal(ctx) {
       }, { designatedUrls: declaredApplyUrlsOf(ctx.job) });
       const currentAccountSurface = authPageKind(snapshot) !== 'none' || snapshot.passwordVisible === true || Boolean(codeField(snapshot));
       const currentApplicationSurface = hasApplicationSurface(snapshot, {
-        pageUrl: page.url(), postingUrl, postingMatch: evidence.postingMatch,
+        pageUrl: page.url(), postingUrl, applyUrl: ctx.applyUrl, postingMatch: evidence.postingMatch,
       });
       // A form mismatch is already a binding verdict. Do not let the generic
       // navigation fallback relabel it as an unknown stage before the pending
@@ -16193,6 +16303,7 @@ export async function submitViaPortal(ctx) {
       if (!hasApplicationSurface(after, {
         pageUrl: page.url(),
         postingUrl,
+        applyUrl: ctx.applyUrl,
         postingMatch: evidence.postingMatch,
       })) {
         if (!autonomousNavigation) return await handoff('posting_mismatch');
