@@ -1,14 +1,15 @@
 /**
- * Coop: read a vacancy's detail page only when the vacancy is new or changed.
+ * Detail reuse: read a vacancy's detail page only when it is new or changed.
  *
- * Prospective's listing (the feed `update-coop-jobs.mjs` already reads to
- * discover every vacancy) carries `last_modification_timestamp` and the whole
- * vacancy row. A record published by a previous run is reusable, without
- * touching its detail page, when ALL of these hold:
+ * Contract shared by every crawler whose listing says when a vacancy last
+ * changed (Prospective `last_modification_timestamp` for Coop and its family,
+ * SmartRecruiters `releasedDate`, Workday `postedOn`, ...). A record published
+ * by a previous run is reusable, without touching its detail page, when ALL of
+ * these hold:
  *
- *   - it carries the revision stamp this run wrote when it last read the page
- *     (`_sourceRevision`), and the listing row still has the same
- *     `last_modification_timestamp` and the same content hash;
+ *   - it carries the revision stamp this module wrote when it last read the
+ *     page (`_sourceRevision`), and the listing still reports the same
+ *     modification time and the same content hash;
  *   - the code that builds the record is unchanged (`codeRevision`), so a
  *     parser fix is never held back by reused records;
  *   - it is complete (title, slug, canton, location, company, a body that
@@ -19,20 +20,24 @@
  *
  * Anything else is read again, which is what every run did before. The stamp
  * is written only after a detail page cleared the source-body gate, so a
- * failed read never produces a stamp and is retried by the next run.
+ * failed read never produces a stamp and is retried by the next run. A crawler
+ * without a revision source simply does not call this module and behaves as
+ * before: a reuse is never granted without proof.
  *
- * The listing body is deliberately NOT turned into the published body: the
+ * `CRAWLER_DETAIL_REUSE=0` turns the reuse off for every crawler that has it;
+ * `resolveRefreshDays` also takes a per-crawler default and env override.
+ *
+ * Coop's listing body is deliberately NOT turned into the published body: the
  * JSON-LD description is rendered by the source from the listing fields plus
  * per-employer headings and a contact block, and the page facts that
  * `composeCoopFamilyDescription` adds exist only in the HTML.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { fetchCoopDetailHtml, parseCoopDetailHtml } from './coop-job-parser.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
-export const COOP_REVISION_FIELD = '_sourceRevision';
-export const COOP_DEFAULT_REFRESH_DAYS = 14;
+export const DETAIL_REVISION_FIELD = '_sourceRevision';
+export const DEFAULT_DETAIL_REFRESH_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function sha1(value) {
@@ -53,16 +58,23 @@ export function stableStringify(value) {
  * hash of everything else the row says (so an edit that did not move the
  * timestamp still changes the revision). Returns `null` for a row without a
  * usable timestamp: nothing can then be proven unchanged.
+ *
+ * @param {object} row the listing row
+ * @param {{ timestampField?: string, modifiedAtOf?: (row: object) => string }} [options]
+ *   `timestampField` names the row field holding the modification time
+ *   (default Prospective's `last_modification_timestamp`); `modifiedAtOf`
+ *   reads it from a nested place and the field is then not stripped.
  */
-export function coopListingRevision(row) {
-  const modifiedAt = String(row?.last_modification_timestamp || '').trim();
+export function listingRevision(row, { timestampField = 'last_modification_timestamp', modifiedAtOf } = {}) {
+  const modifiedAt = String((modifiedAtOf ? modifiedAtOf(row) : row?.[timestampField]) || '').trim();
   if (!modifiedAt || !Number.isFinite(Date.parse(modifiedAt))) return null;
-  const { last_modification_timestamp: _ignored, ...rest } = row;
+  const rest = { ...row };
+  if (!modifiedAtOf) delete rest[timestampField];
   return { modifiedAt, contentHash: sha1(stableStringify(rest)).slice(0, 16) };
 }
 
 /** Hash of the files whose output the stored records embody. */
-export function coopCodeRevision(files) {
+export function detailCodeRevision(files) {
   const hash = crypto.createHash('sha1');
   for (const file of [...files].sort()) {
     hash.update(`${file}\0`);
@@ -82,14 +94,14 @@ function rotationFraction(url) {
 }
 
 /** How long a record may go unread: between half the window and the window. */
-export function coopRotationTtlMs(url, refreshDays) {
+export function rotationTtlMs(url, refreshDays) {
   return refreshDays * DAY_MS * (0.5 + 0.5 * rotationFraction(url));
 }
 
 /**
  * The part of a stored description that is the vacancy text, without the
- * scaffold `update-coop-jobs.mjs` writes around it; injected so this module
- * does not import the runner.
+ * scaffold the crawler writes around it; injected so this module does not
+ * import any runner.
  */
 function storedBodyMeetsFloor(job, storedBody) {
   return meetsSourceBodyFloor(storedBody(job?.description || ''));
@@ -98,21 +110,23 @@ function storedBodyMeetsFloor(job, storedBody) {
 /**
  * Why a stored record cannot stand in for a fresh read, or `''` when it can.
  */
-function reuseBlocker(previous, revision, { codeRevision, nowMs, refreshDays, url, storedBody }) {
-  const stamp = previous?.[COOP_REVISION_FIELD];
+export const DEFAULT_REQUIRED_FIELDS = ['title', 'slug', 'canton', 'location', 'company', 'url'];
+
+function reuseBlocker(previous, revision, { codeRevision, nowMs, refreshDays, url, storedBody, requiredFields }) {
+  const stamp = previous?.[DETAIL_REVISION_FIELD];
   if (!previous) return 'new';
   if (!stamp || typeof stamp !== 'object') return 'unstamped';
   if (stamp.codeRevision !== codeRevision) return 'code';
   if (stamp.modifiedAt !== revision.modifiedAt) return 'modified';
   if (stamp.contentHash !== revision.contentHash) return 'content';
-  for (const field of ['title', 'slug', 'canton', 'location', 'company', 'url']) {
+  for (const field of requiredFields) {
     if (!String(previous[field] || '').trim()) return `incomplete:${field}`;
   }
   if (Number(previous.crawlerMissStreak) > 0) return 'miss-streak';
   if (!storedBodyMeetsFloor(previous, storedBody)) return 'incomplete:body';
   const fetchedAt = Date.parse(String(stamp.fetchedAt || ''));
   if (!Number.isFinite(fetchedAt)) return 'incomplete:fetchedAt';
-  if (nowMs - fetchedAt >= coopRotationTtlMs(url, refreshDays)) return 'rotation';
+  if (nowMs - fetchedAt >= rotationTtlMs(url, refreshDays)) return 'rotation';
   return '';
 }
 
@@ -128,16 +142,18 @@ function reuseBlocker(previous, revision, { codeRevision, nowMs, refreshDays, ur
  * @param {(description: string) => string} input.storedBody
  * @param {number} [input.nowMs]
  * @param {number} [input.refreshDays]         0 turns reuse off
+ * @param {string[]} [input.requiredFields]    fields a stored record must carry to stand in
  * @returns {{ reuseUrls: Set<string>, fetchReasons: Map<string, string>, counts: Record<string, number> }}
  */
-export function planCoopDetailFetches({
+export function planDetailFetches({
   urls,
   revisionByUrl,
   previousJobs,
   codeRevision,
   storedBody,
   nowMs = Date.now(),
-  refreshDays = COOP_DEFAULT_REFRESH_DAYS,
+  refreshDays = DEFAULT_DETAIL_REFRESH_DAYS,
+  requiredFields = DEFAULT_REQUIRED_FIELDS,
 }) {
   const previousByUrl = new Map();
   for (const job of Array.isArray(previousJobs) ? previousJobs : []) {
@@ -152,7 +168,7 @@ export function planCoopDetailFetches({
     let reason;
     if (!(refreshDays > 0)) reason = 'reuse-disabled';
     else if (!revision) reason = 'no-source-revision';
-    else reason = reuseBlocker(previousByUrl.get(url), revision, { codeRevision, nowMs, refreshDays, url, storedBody });
+    else reason = reuseBlocker(previousByUrl.get(url), revision, { codeRevision, nowMs, refreshDays, url, storedBody, requiredFields });
     if (reason) {
       fetchReasons.set(url, reason);
       bump(reason.startsWith('incomplete:') ? 'incomplete' : reason);
@@ -169,17 +185,28 @@ export function planCoopDetailFetches({
  * up to `attempts` times, backing off between tries (the origin answers 503
  * above roughly 12 requests in flight, so `concurrency` stays at or below 12).
  *
+ * @param {string[]} urls
+ * @param {object} options
+ * @param {(url: string, timeoutMs: number, fetchImpl: typeof fetch) => Promise<string|null>} options.fetchHtml
+ *   the crawler's own page read: the HTML, or `null` when the read failed
+ * @param {(html: string) => object|null} options.parseHtml
+ *   the crawler's own page parse: `null` when the page has no usable posting
  * @returns {Promise<Map<string, { html: string, parsed: object|null }>>} pages
- *   by URL; a URL whose every try failed is absent. `parsed` is the JSON-LD and
- *   page facts, or `null` when the last page read had no JobPosting.
+ *   by URL; a URL whose every try failed is absent. `parsed` is what
+ *   `parseHtml` returned for the last page read.
  */
-export async function prefetchCoopDetailPages(urls, {
+export async function prefetchDetailPages(urls, {
+  fetchHtml,
+  parseHtml,
   concurrency = 8,
   timeoutMs = 12000,
   attempts = 4,
   fetchImpl = globalThis.fetch,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
+  if (typeof fetchHtml !== 'function' || typeof parseHtml !== 'function') {
+    throw new TypeError('prefetchDetailPages needs fetchHtml and parseHtml');
+  }
   const pages = new Map();
   const queue = [...urls];
   const workers = Math.min(Math.max(1, Math.min(12, concurrency)), Math.max(1, queue.length));
@@ -190,13 +217,13 @@ export async function prefetchCoopDetailPages(urls, {
       cursor += 1;
       let last = null;
       for (let attempt = 0; attempt < attempts; attempt += 1) {
-        const html = await fetchCoopDetailHtml(url, timeoutMs, fetchImpl);
+        const html = await fetchHtml(url, timeoutMs, fetchImpl);
         if (html !== null) {
-          const parsed = parseCoopDetailHtml(html);
+          const parsed = parseHtml(html);
           last = { html, parsed };
           if (parsed) break;
         }
-        // Back off only when the read itself failed or had no JobPosting,
+        // Back off only when the read itself failed or had no posting,
         // e.g. a 503 under load.
         if (attempt + 1 < attempts) await sleep(400 * (attempt + 1));
       }
@@ -208,7 +235,7 @@ export async function prefetchCoopDetailPages(urls, {
 }
 
 /** Build the stamp a record gets when its detail page has just been read. */
-export function buildCoopRevisionStamp(revision, { codeRevision, fetchedAt }) {
+export function buildRevisionStamp(revision, { codeRevision, fetchedAt }) {
   return {
     modifiedAt: revision.modifiedAt,
     contentHash: revision.contentHash,
@@ -254,7 +281,7 @@ export function summarizeStampAge(jobs, { nowMs, refreshDays }) {
   let olderThanWindow = 0;
   let oldestMs = 0;
   for (const job of jobs || []) {
-    const fetchedAt = Date.parse(job?.[COOP_REVISION_FIELD]?.fetchedAt || '');
+    const fetchedAt = Date.parse(job?.[DETAIL_REVISION_FIELD]?.fetchedAt || '');
     if (!Number.isFinite(fetchedAt)) continue;
     stamped += 1;
     const age = Math.max(0, nowMs - fetchedAt);
@@ -262,4 +289,38 @@ export function summarizeStampAge(jobs, { nowMs, refreshDays }) {
     if (refreshDays > 0 && age >= refreshDays * DAY_MS) olderThanWindow += 1;
   }
   return { stamped, olderThanWindow, oldestDays: Math.round((oldestMs / DAY_MS) * 10) / 10 };
+}
+
+/**
+ * Refresh window of one crawler, in days (0 = reuse off). Precedence: the global
+ * switch `CRAWLER_DETAIL_REUSE=0`, then the crawler's own env variable, then the
+ * crawler's `defaultDays` (its adapter's `detailRefreshDays`), then 14. An
+ * unparsable or negative value falls back to the default instead of turning the
+ * reuse on or off by accident.
+ *
+ * @param {{ env?: Record<string, string|undefined>, envName?: string, defaultDays?: number }} [options]
+ */
+export function resolveRefreshDays({ env = process.env, envName = '', defaultDays = DEFAULT_DETAIL_REFRESH_DAYS } = {}) {
+  if (env.CRAWLER_DETAIL_REUSE === '0') return 0;
+  const fallback = Number.isFinite(defaultDays) && defaultDays >= 0 ? defaultDays : DEFAULT_DETAIL_REFRESH_DAYS;
+  const raw = envName ? env[envName] : undefined;
+  if (raw === undefined || raw === '') return fallback;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
+
+/** The plan line of a run: how many were reused, how many read, and why. */
+export function formatReusePlan(label, plan, { refreshDays, codeRevision }) {
+  const reasons = Object.entries(plan.counts)
+    .filter(([key]) => key !== 'reused')
+    .map(([key, n]) => `${key}=${n}`)
+    .join(', ') || 'none';
+  return `♻️  ${label} detail reuse: ${plan.reuseUrls.size} reused, ${plan.fetchReasons.size} to read `
+    + `(${reasons}; refresh window ${refreshDays}d, code ${codeRevision})`;
+}
+
+/** The result line of a run, with the age invariant (`olderThanWindow` must be 0). */
+export function formatReuseResult(label, { reused, read }, age, refreshDays) {
+  return `♻️  ${label} detail reuse result: ${reused} reused, ${read} read; `
+    + `stamped records ${age.stamped}, older than the ${refreshDays}d window ${age.olderThanWindow}, oldest ${age.oldestDays}d`;
 }

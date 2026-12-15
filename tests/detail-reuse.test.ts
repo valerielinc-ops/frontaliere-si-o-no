@@ -3,18 +3,22 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  COOP_REVISION_FIELD,
-  buildCoopRevisionStamp,
-  coopCodeRevision,
-  coopListingRevision,
-  coopRotationTtlMs,
-  planCoopDetailFetches,
-  prefetchCoopDetailPages,
+  DETAIL_REVISION_FIELD,
+  buildRevisionStamp,
+  detailCodeRevision,
+  listingRevision,
+  rotationTtlMs,
+  planDetailFetches,
+  DEFAULT_DETAIL_REFRESH_DAYS,
+  formatReusePlan,
+  formatReuseResult,
+  prefetchDetailPages,
+  resolveRefreshDays,
   restoreStoredRouteIdentity,
   stableStringify,
   summarizeStampAge,
-} from '../scripts/lib/coop-detail-reuse.mjs';
-import { fetchCoopDetailPage, parseCoopDetailHtml } from '../scripts/lib/coop-job-parser.mjs';
+} from '../scripts/lib/detail-reuse.mjs';
+import { fetchCoopDetailHtml, fetchCoopDetailPage, parseCoopDetailHtml } from '../scripts/lib/coop-job-parser.mjs';
 import { coopStoredBody } from '../scripts/update-coop-jobs.mjs';
 import { fingerprintJob } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { __testables } from '../scripts/lib/shared-jobs-crawler.mjs';
@@ -42,10 +46,10 @@ function stored(id: string, revision: { modifiedAt: string, contentHash: string 
     company: 'Coop',
     url: urlOf(id),
     description: `## Posto\n\n**Coop** — Zurigo, ZH, Svizzera\n\n${longBody}\n\n---\n**Tipo:** Full-time\n**Sede:** Zurigo`,
-    [COOP_REVISION_FIELD]: buildCoopRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }),
+    [DETAIL_REVISION_FIELD]: buildRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }),
     ...over,
     ...(Object.keys(stampOver).length
-      ? { [COOP_REVISION_FIELD]: { ...buildCoopRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }), ...stampOver } }
+      ? { [DETAIL_REVISION_FIELD]: { ...buildRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }), ...stampOver } }
       : {}),
   };
 }
@@ -53,10 +57,10 @@ function stored(id: string, revision: { modifiedAt: string, contentHash: string 
 function plan(ids: string[], previous: unknown[], rows: Record<string, ReturnType<typeof row>>, over: Record<string, unknown> = {}) {
   const revisionByUrl: Record<string, { modifiedAt: string, contentHash: string }> = {};
   for (const id of ids) {
-    const revision = coopListingRevision(rows[id]);
+    const revision = listingRevision(rows[id]);
     if (revision) revisionByUrl[urlOf(id)] = revision;
   }
-  return planCoopDetailFetches({
+  return planDetailFetches({
     urls: ids.map(urlOf),
     revisionByUrl,
     previousJobs: previous,
@@ -68,20 +72,20 @@ function plan(ids: string[], previous: unknown[], rows: Record<string, ReturnTyp
   });
 }
 
-describe('coopListingRevision', () => {
+describe('listingRevision', () => {
   it('ignores key order and the timestamp inside the hash, and changes with any other field', () => {
-    const a = coopListingRevision(row('1'));
-    const b = coopListingRevision({ szas: { sza_tasks: '<ul><li>a</li></ul>' }, last_modification_timestamp: '2026-12-10T08:00:00.123456Z', title: 'Posto 1', id: '1' });
+    const a = listingRevision(row('1'));
+    const b = listingRevision({ szas: { sza_tasks: '<ul><li>a</li></ul>' }, last_modification_timestamp: '2026-12-10T08:00:00.123456Z', title: 'Posto 1', id: '1' });
     expect(a).toEqual(b);
-    expect(coopListingRevision(row('1', { last_modification_timestamp: '2026-12-11T08:00:00Z' }))?.contentHash).toBe(a?.contentHash);
-    expect(coopListingRevision(row('1', { title: 'Altro' }))?.contentHash).not.toBe(a?.contentHash);
-    expect(coopListingRevision(row('1', { szas: { sza_tasks: '<ul><li>b</li></ul>' } }))?.contentHash).not.toBe(a?.contentHash);
+    expect(listingRevision(row('1', { last_modification_timestamp: '2026-12-11T08:00:00Z' }))?.contentHash).toBe(a?.contentHash);
+    expect(listingRevision(row('1', { title: 'Altro' }))?.contentHash).not.toBe(a?.contentHash);
+    expect(listingRevision(row('1', { szas: { sza_tasks: '<ul><li>b</li></ul>' } }))?.contentHash).not.toBe(a?.contentHash);
   });
 
   it('refuses a row without a usable timestamp', () => {
-    expect(coopListingRevision(row('1', { last_modification_timestamp: '' }))).toBeNull();
-    expect(coopListingRevision(row('1', { last_modification_timestamp: 'not a date' }))).toBeNull();
-    expect(coopListingRevision(null)).toBeNull();
+    expect(listingRevision(row('1', { last_modification_timestamp: '' }))).toBeNull();
+    expect(listingRevision(row('1', { last_modification_timestamp: 'not a date' }))).toBeNull();
+    expect(listingRevision(null)).toBeNull();
   });
 
   it('stableStringify is order independent', () => {
@@ -89,10 +93,10 @@ describe('coopListingRevision', () => {
   });
 });
 
-describe('planCoopDetailFetches', () => {
+describe('planDetailFetches', () => {
   const ids = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
   const rows = Object.fromEntries(ids.map((id) => [id, row(id)]));
-  const revisionOf = (id: string) => coopListingRevision(rows[id])!;
+  const revisionOf = (id: string) => listingRevision(rows[id])!;
 
   it('reuses an unchanged, complete, recently read record', () => {
     const result = plan(['1'], [stored('1', revisionOf('1'))], rows);
@@ -102,7 +106,7 @@ describe('planCoopDetailFetches', () => {
 
   it('reads new, unstamped, code-changed, modified and content-changed vacancies', () => {
     const previous = [
-      stored('2', revisionOf('2'), { [COOP_REVISION_FIELD]: undefined }),
+      stored('2', revisionOf('2'), { [DETAIL_REVISION_FIELD]: undefined }),
       stored('3', revisionOf('3'), {}, { codeRevision: 'code-0' }),
       stored('4', revisionOf('4'), {}, { modifiedAt: '2026-12-01T00:00:00Z' }),
       stored('5', revisionOf('5'), {}, { contentHash: 'deadbeef' }),
@@ -135,7 +139,7 @@ describe('planCoopDetailFetches', () => {
 
   it('never reads a vacancy without a source revision as unchanged', () => {
     const revisionByUrl = {};
-    const result = planCoopDetailFetches({
+    const result = planDetailFetches({
       urls: [urlOf('1')], revisionByUrl, previousJobs: [stored('1', revisionOf('1'))],
       codeRevision: 'code-1', storedBody: coopStoredBody, nowMs: NOW, refreshDays: 14,
     });
@@ -150,7 +154,7 @@ describe('planCoopDetailFetches', () => {
   it('rereads every vacancy within the refresh window, staggered across it', () => {
     const many = Array.from({ length: 400 }, (_, i) => `v${i}`);
     const manyRows = Object.fromEntries(many.map((id) => [id, row(id)]));
-    const previousAt = (ageDays: number) => many.map((id) => stored(id, coopListingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
+    const previousAt = (ageDays: number) => many.map((id) => stored(id, listingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
     // Nothing is due before half the window, everything is due at the window.
     expect(plan(many, previousAt(6.9), manyRows).fetchReasons.size).toBe(0);
     expect(plan(many, previousAt(14), manyRows).reuseUrls.size).toBe(0);
@@ -159,24 +163,24 @@ describe('planCoopDetailFetches', () => {
     expect(mid.fetchReasons.size).toBeLessThan(320);
     expect([...mid.fetchReasons.values()].every((reason) => reason === 'rotation')).toBe(true);
     for (const id of many.slice(0, 20)) {
-      const ttl = coopRotationTtlMs(urlOf(id), 14);
+      const ttl = rotationTtlMs(urlOf(id), 14);
       expect(ttl).toBeGreaterThanOrEqual(7 * DAY);
       expect(ttl).toBeLessThanOrEqual(14 * DAY);
     }
   });
 });
 
-describe('coopCodeRevision', () => {
+describe('detailCodeRevision', () => {
   it('changes with a file content and not with the order of the list', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coop-rev-'));
     const a = path.join(dir, 'a.mjs');
     const b = path.join(dir, 'b.mjs');
     fs.writeFileSync(a, 'one');
     fs.writeFileSync(b, 'two');
-    const first = coopCodeRevision([a, b]);
-    expect(coopCodeRevision([b, a])).toBe(first);
+    const first = detailCodeRevision([a, b]);
+    expect(detailCodeRevision([b, a])).toBe(first);
     fs.writeFileSync(a, 'one!');
-    expect(coopCodeRevision([a, b])).not.toBe(first);
+    expect(detailCodeRevision([a, b])).not.toBe(first);
     fs.rmSync(dir, { recursive: true, force: true });
   });
 });
@@ -187,7 +191,9 @@ const pageHtml = (title: string) => `<html><body><script type="application/ld+js
   jobLocation: { address: { addressLocality: 'Zürich', addressRegion: 'Zürich', addressCountry: 'Schweiz' } },
 })}</script><h2>Aufgaben</h2><ul><li>Kassieren</li></ul></body></html>`;
 
-describe('prefetchCoopDetailPages', () => {
+const coopReaders = { fetchHtml: fetchCoopDetailHtml, parseHtml: parseCoopDetailHtml };
+
+describe('prefetchDetailPages', () => {
   it('reads each page once, keeps the html and the parsed page, and bounds the concurrency', async () => {
     let inFlight = 0;
     let peak = 0;
@@ -201,7 +207,7 @@ describe('prefetchCoopDetailPages', () => {
       return new Response(pageHtml(`T ${url}`), { status: 200 });
     });
     const urls = Array.from({ length: 30 }, (_, i) => urlOf(String(i)));
-    const pages = await prefetchCoopDetailPages(urls, { concurrency: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {} });
+    const pages = await prefetchDetailPages(urls, { ...coopReaders, concurrency: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {} });
     expect(pages.size).toBe(30);
     expect(seen.sort()).toEqual([...urls].sort());
     expect(peak).toBeLessThanOrEqual(4);
@@ -216,8 +222,8 @@ describe('prefetchCoopDetailPages', () => {
       if (url.endsWith('/flaky')) return calls[url] < 3 ? new Response('', { status: 503 }) : new Response(pageHtml('ok'), { status: 200 });
       return new Response('', { status: 404 });
     };
-    const pages = await prefetchCoopDetailPages(['https://jobs.coopjobs.ch/flaky', 'https://jobs.coopjobs.ch/gone'], {
-      concurrency: 2, attempts: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {},
+    const pages = await prefetchDetailPages(['https://jobs.coopjobs.ch/flaky', 'https://jobs.coopjobs.ch/gone'], {
+      ...coopReaders, concurrency: 2, attempts: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {},
     });
     expect(pages.has('https://jobs.coopjobs.ch/flaky')).toBe(true);
     expect(calls['https://jobs.coopjobs.ch/flaky']).toBe(3);
@@ -227,9 +233,21 @@ describe('prefetchCoopDetailPages', () => {
 
   it('does nothing for an empty list', async () => {
     const fetchImpl = vi.fn();
-    const pages = await prefetchCoopDetailPages([], { fetchImpl: fetchImpl as unknown as typeof fetch });
+    const pages = await prefetchDetailPages([], { ...coopReaders, fetchImpl: fetchImpl as unknown as typeof fetch });
     expect(pages.size).toBe(0);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('works with any crawler readers and refuses a call without them', async () => {
+    const pages = await prefetchDetailPages(['a', 'b'], {
+      fetchHtml: async (url: string) => (url === 'a' ? '<p>a</p>' : null),
+      parseHtml: (html: string) => ({ length: html.length }),
+      attempts: 2,
+      sleep: async () => {},
+    });
+    expect([...pages.keys()]).toEqual(['a']);
+    expect(pages.get('a')?.parsed).toEqual({ length: 8 });
+    await expect(prefetchDetailPages(['a'], {} as never)).rejects.toThrow(/fetchHtml and parseHtml/);
   });
 
   it('parses exactly what fetchCoopDetailPage parses', async () => {
@@ -324,15 +342,15 @@ describe('stamp age invariant', () => {
     const many = Array.from({ length: 300 }, (_, i) => `a${i}`);
     const manyRows = Object.fromEntries(many.map((id) => [id, row(id)]));
     for (const ageDays of [0.5, 3, 7, 9, 12, 13.9, 14, 20, 60]) {
-      const previous = many.map((id) => stored(id, coopListingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
+      const previous = many.map((id) => stored(id, listingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
       const result = plan(many, previous, manyRows);
       for (const url of result.reuseUrls) {
         const record = previous.find((job) => job.url === url)!;
-        expect(NOW - Date.parse(record[COOP_REVISION_FIELD].fetchedAt)).toBeLessThan(14 * DAY);
+        expect(NOW - Date.parse(record[DETAIL_REVISION_FIELD].fetchedAt)).toBeLessThan(14 * DAY);
       }
       // What the run does next: read the due ones (stamp = now), keep the rest.
       const afterRun = previous.map((job) => (result.fetchReasons.has(job.url)
-        ? { ...job, [COOP_REVISION_FIELD]: { ...job[COOP_REVISION_FIELD], fetchedAt: new Date(NOW).toISOString() } }
+        ? { ...job, [DETAIL_REVISION_FIELD]: { ...job[DETAIL_REVISION_FIELD], fetchedAt: new Date(NOW).toISOString() } }
         : job));
       expect(summarizeStampAge(afterRun, { nowMs: NOW, refreshDays: 14 }).olderThanWindow).toBe(0);
     }
@@ -340,8 +358,8 @@ describe('stamp age invariant', () => {
 
   it('counts only stamped records and the ones past the window', () => {
     const jobs = [
-      { [COOP_REVISION_FIELD]: { fetchedAt: new Date(NOW - 15 * DAY).toISOString() } },
-      { [COOP_REVISION_FIELD]: { fetchedAt: new Date(NOW - 2 * DAY).toISOString() } },
+      { [DETAIL_REVISION_FIELD]: { fetchedAt: new Date(NOW - 15 * DAY).toISOString() } },
+      { [DETAIL_REVISION_FIELD]: { fetchedAt: new Date(NOW - 2 * DAY).toISOString() } },
       { url: 'unstamped' },
     ];
     expect(summarizeStampAge(jobs, { nowMs: NOW, refreshDays: 14 })).toEqual({ stamped: 2, olderThanWindow: 1, oldestDays: 15 });
@@ -371,5 +389,54 @@ describe('restoreStoredRouteIdentity', () => {
     const untouched = { slug: 'keep' };
     restoreStoredRouteIdentity(untouched, undefined);
     expect(untouched).toEqual({ slug: 'keep' });
+  });
+});
+
+describe('detail reuse contract shared by crawlers', () => {
+  it('reads the modification time from any field or place and strips only a top-level field', () => {
+    const flat = listingRevision({ releasedDate: '2026-12-10T08:00:00Z', title: 'A' }, { timestampField: 'releasedDate' });
+    const moved = listingRevision({ releasedDate: '2026-12-11T08:00:00Z', title: 'A' }, { timestampField: 'releasedDate' });
+    expect(flat?.contentHash).toBe(moved?.contentHash);
+    expect(flat?.modifiedAt).toBe('2026-12-10T08:00:00Z');
+    const nested = listingRevision({ meta: { postedOn: '2026-12-10T08:00:00Z' }, title: 'A' }, { modifiedAtOf: (row: any) => row.meta.postedOn });
+    expect(nested?.modifiedAt).toBe('2026-12-10T08:00:00Z');
+    const nestedMoved = listingRevision({ meta: { postedOn: '2026-12-11T08:00:00Z' }, title: 'A' }, { modifiedAtOf: (row: any) => row.meta.postedOn });
+    expect(nestedMoved?.contentHash).not.toBe(nested?.contentHash);
+  });
+
+  it('lets a crawler name the fields a stored record needs', () => {
+    const rows = { '1': row('1') };
+    const revision = listingRevision(rows['1'])!;
+    const record = stored('1', revision, { canton: '' });
+    const base = {
+      urls: [urlOf('1')], revisionByUrl: { [urlOf('1')]: revision }, previousJobs: [record],
+      codeRevision: 'code-1', storedBody: coopStoredBody, nowMs: NOW, refreshDays: 14,
+    };
+    expect(planDetailFetches(base).fetchReasons.get(urlOf('1'))).toBe('incomplete:canton');
+    expect(planDetailFetches({ ...base, requiredFields: ['title', 'url'] }).reuseUrls.has(urlOf('1'))).toBe(true);
+  });
+
+  it('resolves the window: global switch, crawler env, adapter default, then 14', () => {
+    expect(DEFAULT_DETAIL_REFRESH_DAYS).toBe(14);
+    expect(resolveRefreshDays({ env: {} })).toBe(14);
+    expect(resolveRefreshDays({ env: {}, defaultDays: 7 })).toBe(7);
+    expect(resolveRefreshDays({ env: { X_DAYS: '3' }, envName: 'X_DAYS', defaultDays: 7 })).toBe(3);
+    expect(resolveRefreshDays({ env: { X_DAYS: '0' }, envName: 'X_DAYS', defaultDays: 7 })).toBe(0);
+    expect(resolveRefreshDays({ env: { X_DAYS: 'abc' }, envName: 'X_DAYS', defaultDays: 7 })).toBe(7);
+    expect(resolveRefreshDays({ env: { X_DAYS: '-2' }, envName: 'X_DAYS' })).toBe(14);
+    expect(resolveRefreshDays({ env: { CRAWLER_DETAIL_REUSE: '0', X_DAYS: '3' }, envName: 'X_DAYS', defaultDays: 7 })).toBe(0);
+    expect(resolveRefreshDays({ env: { CRAWLER_DETAIL_REUSE: '1' }, defaultDays: 7 })).toBe(7);
+  });
+
+  it('prints the plan and the result with the reasons and the age metric', () => {
+    const rows = { '1': row('1'), '2': row('2') };
+    const plan = planDetailFetches({
+      urls: [urlOf('1'), urlOf('2')], revisionByUrl: { [urlOf('1')]: listingRevision(rows['1'])!, [urlOf('2')]: listingRevision(rows['2'])! },
+      previousJobs: [stored('1', listingRevision(rows['1'])!)], codeRevision: 'code-1', storedBody: coopStoredBody, nowMs: NOW, refreshDays: 14,
+    });
+    expect(formatReusePlan('Demo', plan, { refreshDays: 14, codeRevision: 'code-1' }))
+      .toBe('♻️  Demo detail reuse: 1 reused, 1 to read (new=1; refresh window 14d, code code-1)');
+    expect(formatReuseResult('Demo', { reused: 1, read: 1 }, { stamped: 2, olderThanWindow: 0, oldestDays: 1 }, 14))
+      .toBe('♻️  Demo detail reuse result: 1 reused, 1 read; stamped records 2, older than the 14d window 0, oldest 1d');
   });
 });
