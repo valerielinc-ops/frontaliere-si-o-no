@@ -35,6 +35,10 @@ import {
   LICENSED_PHOTO_LICENSE_URLS,
   LICENSED_PHOTO_PROVIDERS,
   LICENSED_PHOTO_RESTRICTIONS,
+  OPENVERSE_ALLOWED_SOURCES,
+  OPENVERSE_CC0_URL,
+  OPENVERSE_SCOPES,
+  OPENVERSE_SOURCE_PAGE_RE,
   IMAGE_PROVIDERS,
   generatedImagePathForScope,
   scopeAllowsLicensedPhoto,
@@ -94,6 +98,7 @@ export const DEFAULT_PROVIDER_TIMEOUTS = Object.freeze({
   together: 120_000,
   pollinations: 120_000,
   wikimedia: 45_000,
+  openverse: 20_000,
   pexels: 45_000,
   pixabay: 45_000,
 });
@@ -851,6 +856,11 @@ function canonicalPhotoLicense(provider, licenseText, licenseUrl) {
     }
     return null;
   }
+  if (provider === 'openverse') {
+    return lower === 'cc0' && sameOpenverseCc0Url(licenseUrl)
+      ? { name: 'CC0', family: 'cc0', url: OPENVERSE_CC0_URL }
+      : null;
+  }
   if (provider === 'pexels') return { name: 'Pexels License', family: 'pexels', url: LICENSED_PHOTO_LICENSE_URLS.pexels };
   if (provider === 'pixabay') return { name: 'Pixabay Content License', family: 'pixabay', url: LICENSED_PHOTO_LICENSE_URLS.pixabay };
   return null;
@@ -1065,6 +1075,217 @@ async function runWikimediaPhoto(spec, destination, { timeoutMs = 45_000, usedRe
     }
   }
   throw new Error(lastError || 'Wikimedia returned no image with a verified CC0/public-domain/CC BY/CC BY-SA licence');
+}
+
+const OPENVERSE_API_URL = 'https://api.openverse.org/v1/images/';
+const OPENVERSE_USER_AGENT = 'FrontaliereImageEngine/1.0 (https://frontaliereticino.ch/)';
+const OPENVERSE_MAX_QUERIES = 3;
+const OPENVERSE_MAX_VERIFIED_CANDIDATES = 3;
+
+function sameOpenverseCc0Url(value) {
+  try {
+    const parsed = new URL(String(value || ''));
+    return parsed.protocol === 'https:'
+      && parsed.hostname === 'creativecommons.org'
+      && parsed.pathname.replace(/\/+$/u, '') === new URL(OPENVERSE_CC0_URL).pathname.replace(/\/+$/u, '');
+  } catch {
+    return false;
+  }
+}
+
+function openverseImageHostAllowed(value) {
+  try {
+    const parsed = new URL(String(value || ''));
+    return parsed.protocol === 'https:' && parsed.hostname === 'pd.w.org';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Turn one Openverse hit into a candidate, or `null`. Openverse is only a
+ * search layer: every field is re-checked here and the licence is re-verified
+ * at the origin page before bytes are used. The width/height it reports
+ * describe the original upload, not the file behind `url`, so they are used
+ * only as a pre-filter; the recorded dimensions come from the downloaded bytes.
+ */
+export function openversePhotoRecord(item) {
+  if (!item || typeof item !== 'object') return null;
+  if (!OPENVERSE_ALLOWED_SOURCES.includes(String(item.source || ''))
+    || !OPENVERSE_ALLOWED_SOURCES.includes(String(item.provider || ''))) return null;
+  if (item.mature === true) return null;
+  const license = canonicalPhotoLicense(
+    'openverse',
+    String(item.license || '').toLowerCase() === 'cc0' && String(item.license_version || '') === '1.0' ? 'cc0' : '',
+    item.license_url,
+  );
+  if (!license) return null;
+  const author = stripMarkup(item.creator);
+  if (!author) return null;
+  const pageUrl = String(item.foreign_landing_url || '');
+  if (!OPENVERSE_SOURCE_PAGE_RE.test(pageUrl)) return null;
+  const sourceImageUrl = String(item.url || '');
+  if (!openverseImageHostAllowed(sourceImageUrl)) return null;
+  const tags = (Array.isArray(item.tags) ? item.tags : [])
+    .map((tag) => (typeof tag === 'string' ? tag : tag?.name))
+    .filter((tag) => typeof tag === 'string' && tag.trim())
+    .join(' ');
+  const width = positiveDimension(item.width);
+  const height = positiveDimension(item.height);
+  return {
+    type: 'photo',
+    title: stripMarkup(item.title),
+    tags,
+    license: license.name,
+    licenseFamily: license.family,
+    licenseUrl: license.url,
+    author: { name: author },
+    sourcePageUrl: pageUrl,
+    sourceImageUrl,
+    width,
+    height,
+    sourceWidth: width,
+    sourceHeight: height,
+    copyrightNotice: license.name,
+    acquireLicensePage: pageUrl,
+    credit: `${author} · ${license.name} · Openverse`,
+  };
+}
+
+export function extractOpenversePhotos(response) {
+  return (Array.isArray(response?.results) ? response.results : [])
+    .map(openversePhotoRecord)
+    .filter(Boolean);
+}
+
+function jsonLdNodes(html) {
+  const nodes = [];
+  for (const match of String(html || '').matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    const parsed = safeJsonParse(match[1]);
+    const pending = Array.isArray(parsed) ? [...parsed] : [parsed];
+    while (pending.length) {
+      const node = pending.shift();
+      if (!node || typeof node !== 'object') continue;
+      nodes.push(node);
+      if (Array.isArray(node['@graph'])) pending.push(...node['@graph']);
+    }
+  }
+  return nodes;
+}
+
+/**
+ * Re-verify an Openverse hit at the WordPress Photo Directory page itself.
+ * Fail-closed: a non-200, a missing/different canonical, an ImageObject
+ * without the CC0 licence URL or without an author all reject the candidate.
+ * Returns the origin-confirmed author name.
+ */
+export function verifyWordPressPhotoOrigin(html, sourcePageUrl) {
+  const canonical = /<link[^>]+rel=["']canonical["'][^>]*>/i.exec(String(html || ''))?.[0] || '';
+  const canonicalHref = /href=["']([^"']+)["']/i.exec(canonical)?.[1] || '';
+  const normalize = (value) => String(value || '').trim().replace(/\/+$/u, '');
+  if (!canonicalHref || normalize(canonicalHref) !== normalize(sourcePageUrl)) return null;
+  const image = jsonLdNodes(html).find((node) => String(node['@type'] || '') === 'ImageObject'
+    && sameOpenverseCc0Url(node.license));
+  if (!image) return null;
+  const author = stripMarkup(image.creator?.name || image.creditText);
+  return author ? { author } : null;
+}
+
+async function imageDimensionsFromFile(filePath) {
+  const sharp = await loadSharp();
+  const metadata = await sharp(filePath, { failOn: 'none' }).metadata();
+  const swapped = Number(metadata.orientation) >= 5;
+  const width = positiveDimension(swapped ? metadata.height : metadata.width);
+  const height = positiveDimension(swapped ? metadata.width : metadata.height);
+  return width && height ? { width, height } : null;
+}
+
+async function runOpenversePhoto(spec, destination, {
+  timeoutMs = 20_000,
+  usedRecords = [],
+  excludedSourcePageUrls = [],
+  searchCache = new Map(),
+} = {}) {
+  if (!OPENVERSE_SCOPES.includes(String(spec?.scope || '').trim())) {
+    throw new Error('Openverse photos are only allowed for article-hero');
+  }
+  const headers = { 'User-Agent': OPENVERSE_USER_AGENT };
+  const providerDeadline = Date.now() + Math.max(1, Math.floor(timeoutMs));
+  const remainingTimeout = () => Math.max(1, providerDeadline - Date.now());
+  const candidates = [];
+  let lastError = '';
+  for (const search of photoSearchQueries(spec).slice(0, OPENVERSE_MAX_QUERIES)) {
+    if (Date.now() >= providerDeadline) break;
+    if (searchCache.has(search)) {
+      candidates.push(...searchCache.get(search));
+      continue;
+    }
+    const params = new URLSearchParams({
+      q: search,
+      license: 'cc0',
+      source: OPENVERSE_ALLOWED_SOURCES.join(','),
+      mature: 'false',
+      page_size: '20',
+    });
+    try {
+      const response = await fetch(`${OPENVERSE_API_URL}?${params.toString()}`, {
+        headers,
+        signal: AbortSignal.timeout(remainingTimeout()),
+      });
+      if (!response.ok) {
+        lastError = formatProviderHttpError('Openverse', response.status, await response.text());
+        continue;
+      }
+      const found = extractOpenversePhotos(await response.json());
+      searchCache.set(search, found);
+      candidates.push(...found);
+    } catch (error) {
+      lastError = summarizeProviderErrorBody(error?.message || error);
+    }
+  }
+  const ranked = selectDeterministicPhotoCandidates(spec, candidates, { usedRecords, excludedSourcePageUrls })
+    .slice(0, OPENVERSE_MAX_VERIFIED_CANDIDATES);
+  for (const candidate of ranked) {
+    if (Date.now() >= providerDeadline) break;
+    const skip = () => {
+      if (excludedSourcePageUrls instanceof Set) excludedSourcePageUrls.add(recordSourcePageUrl(candidate));
+    };
+    try {
+      const originResponse = await fetch(candidate.sourcePageUrl, {
+        headers,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(remainingTimeout()),
+      });
+      if (!originResponse.ok) throw new Error(`WordPress Photo Directory origin answered HTTP ${originResponse.status}`);
+      const origin = verifyWordPressPhotoOrigin(await originResponse.text(), candidate.sourcePageUrl);
+      if (!origin) throw new Error('WordPress Photo Directory origin does not confirm the CC0 licence');
+      await downloadImageToFile(candidate.sourceImageUrl, destination, {
+        provider: 'Openverse',
+        timeoutMs: remainingTimeout(),
+        headers,
+      });
+      const real = await imageDimensionsFromFile(destination);
+      if (!real) throw new Error('Openverse image has unreadable dimensions');
+      const photo = {
+        ...candidate,
+        author: { name: origin.author },
+        width: real.width,
+        height: real.height,
+        sourceWidth: real.width,
+        sourceHeight: real.height,
+        credit: `${origin.author} · ${candidate.license} · Openverse`,
+      };
+      if (!isSuitablePhotoCandidate(photo)) {
+        throw new Error(`Openverse image is too small or not landscape (${real.width}x${real.height})`);
+      }
+      return { imagePath: destination, model: 'Openverse (WordPress Photo Directory) search', photo };
+    } catch (error) {
+      lastError = summarizeProviderErrorBody(error?.message || error);
+      fs.rmSync(destination, { force: true });
+      skip();
+    }
+  }
+  throw new Error(lastError || 'Openverse returned no CC0 photo verified at the WordPress Photo Directory');
 }
 
 async function runPexelsPhoto(spec, destination, { timeoutMs = 45_000, usedRecords = [], excludedSourcePageUrls = [] } = {}) {
@@ -1351,6 +1572,7 @@ export async function generateImageFromSpec(spec, {
   const failures = [];
   const attemptedProviders = [];
   const rejectedPhotoSources = new Set();
+  const openverseSearchCache = new Map();
   providerLoop: for (let attempt = 0; attempt < attemptLimit; attempt++) {
     assertBeforeDeadline(deadlineAt, 'image generation');
     const selectedProvider = sequence[attempt];
@@ -1365,6 +1587,13 @@ export async function generateImageFromSpec(spec, {
     const recordKind = isPhotoProvider ? LICENSED_PHOTO_KIND : GENERATED_IMAGE_KIND;
     if (recordKind === LICENSED_PHOTO_KIND && !scopeAllowsLicensedPhoto(normalized.scope)) {
       const error = new Error(`licensed photos are not allowed for scope ${normalized.scope}`);
+      error.code = 'PHOTO_SCOPE_FORBIDDEN';
+      failures.push({ provider: selectedProvider, reason: error.message });
+      lastError = error;
+      continue;
+    }
+    if (selectedProvider === 'openverse' && !OPENVERSE_SCOPES.includes(normalized.scope)) {
+      const error = new Error(`openverse photos are not allowed for scope ${normalized.scope}`);
       error.code = 'PHOTO_SCOPE_FORBIDDEN';
       failures.push({ provider: selectedProvider, reason: error.message });
       lastError = error;
@@ -1406,6 +1635,13 @@ export async function generateImageFromSpec(spec, {
           timeoutMs,
           usedRecords,
           excludedSourcePageUrls: rejectedPhotoSources,
+        });
+      } else if (selectedProvider === 'openverse') {
+        providerResult = await runOpenversePhoto(normalized, rawPath, {
+          timeoutMs,
+          usedRecords,
+          excludedSourcePageUrls: rejectedPhotoSources,
+          searchCache: openverseSearchCache,
         });
       } else if (selectedProvider === 'pexels') {
         providerResult = await runPexelsPhoto(normalized, rawPath, {

@@ -55,6 +55,7 @@
 import {
   isLicensedPhotoRecord,
   LICENSED_PHOTO_PROVIDERS,
+  OPENVERSE_SOURCE_PAGE_RE,
   validateGeneratedImageRecord,
   validateGeneratedImageRecordWithRegistry,
 } from './generatedImageRegistry.mjs';
@@ -182,7 +183,7 @@ const MAX_LENGTH = Object.freeze({ authorName: 150, attribution: 200, title: 255
  *   aliases?: string[],
  * }} ImageCreditCommons
  * @typedef {{
- *   provider: 'wikimedia' | 'pexels' | 'pixabay',
+ *   provider: 'wikimedia' | 'openverse' | 'pexels' | 'pixabay',
  *   title: string,
  *   pageUrl: string,
  *   width?: number,
@@ -260,6 +261,7 @@ export const IMAGE_CREDIT_COPY = Object.freeze({
     by: ' di ',
     unknownAuthor: 'autore sconosciuto',
     via: 'tramite Wikimedia Commons',
+    viaOpenverse: 'tramite Openverse',
     viaPexels: 'tramite Pexels',
     viaPixabay: 'tramite Pixabay',
     generatedVia: 'generata con IA tramite frontaliereticino.ch',
@@ -277,6 +279,7 @@ export const IMAGE_CREDIT_COPY = Object.freeze({
     by: ' by ',
     unknownAuthor: 'author unknown',
     via: 'via Wikimedia Commons',
+    viaOpenverse: 'via Openverse',
     viaPexels: 'via Pexels',
     viaPixabay: 'via Pixabay',
     generatedVia: 'generated with AI by frontaliereticino.ch',
@@ -294,6 +297,7 @@ export const IMAGE_CREDIT_COPY = Object.freeze({
     by: ' von ',
     unknownAuthor: 'Urheber unbekannt',
     via: 'via Wikimedia Commons',
+    viaOpenverse: 'via Openverse',
     viaPexels: 'via Pexels',
     viaPixabay: 'via Pixabay',
     generatedVia: 'mit KI von frontaliereticino.ch generiert',
@@ -314,6 +318,7 @@ export const IMAGE_CREDIT_COPY = Object.freeze({
     by: ' par ',
     unknownAuthor: 'auteur inconnu',
     via: 'via Wikimedia Commons',
+    viaOpenverse: 'via Openverse',
     viaPexels: 'via Pexels',
     viaPixabay: 'via Pixabay',
     generatedVia: 'générée avec l’IA par frontaliereticino.ch',
@@ -638,6 +643,8 @@ export function validateImageCreditRecord(record, { legacyVisionRegistry = null,
         errors.push('photo.pageUrl must be an https URL');
       } else if (photo.provider === 'wikimedia' && !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(photo.pageUrl)) {
         errors.push('Wikimedia photo.pageUrl must be a Commons file page');
+      } else if (photo.provider === 'openverse' && !OPENVERSE_SOURCE_PAGE_RE.test(photo.pageUrl)) {
+        errors.push('Openverse photo.pageUrl must be a WordPress Photo Directory page');
       } else if (photo.provider === 'pexels' && !/^https:\/\/www\.pexels\.com\/photo\//i.test(photo.pageUrl)) {
         errors.push('Pexels photo.pageUrl must be a Pexels photo page');
       } else if (photo.provider === 'pixabay' && !/^https:\/\/pixabay\.com\/(?:photos|users)\//i.test(photo.pageUrl)) {
@@ -1041,6 +1048,7 @@ function isLicensedPhotoCredit(record) {
 
 /** @param {ImageCreditRecord} record @param {ImageCreditLocale} locale */
 function photoProviderCopy(record, locale) {
+  if (record?.photo?.provider === 'openverse') return IMAGE_CREDIT_COPY[locale].viaOpenverse;
   if (record?.photo?.provider === 'pexels') return IMAGE_CREDIT_COPY[locale].viaPexels;
   if (record?.photo?.provider === 'pixabay') return IMAGE_CREDIT_COPY[locale].viaPixabay;
   return IMAGE_CREDIT_COPY[locale].via;
@@ -1112,7 +1120,7 @@ export function imageObjectCreditFields(record) {
     creditText: isGeneratedRecord(record)
       ? `${credited} (generated media)`
       : isLicensedPhotoCredit(record)
-        ? `${credited} / ${record.photo.provider === 'pexels' ? 'Pexels' : record.photo.provider === 'pixabay' ? 'Pixabay' : 'Wikimedia Commons'}`
+        ? `${credited} / ${record.photo.provider === 'openverse' ? 'Openverse' : record.photo.provider === 'pexels' ? 'Pexels' : record.photo.provider === 'pixabay' ? 'Pixabay' : 'Wikimedia Commons'}`
         : namesWikimediaCommons(credited) ? credited : `${credited} / Wikimedia Commons`,
     copyrightNotice,
     license: licenceHref(record),

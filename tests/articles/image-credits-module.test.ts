@@ -34,6 +34,7 @@ import {
 import {
   GENERATED_IMAGE_PROMPT_VERSION,
   GENERATED_IMAGE_RESTRICTIONS,
+  validateGeneratedImageRecord,
 } from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object | null ? DeepPartial<T[K]> | null : T[K] };
@@ -1051,5 +1052,108 @@ describe('createImageCreditReader', () => {
     const rec = createImageCreditReader(fs, [CORPUS]).get(`/images/blog/${KEY}.webp`)!;
     expect(Object.isFrozen(rec)).toBe(true);
     expect(Object.isFrozen(rec.author)).toBe(true);
+  });
+});
+
+describe('Openverse covers (WordPress Photo Directory, CC0)', () => {
+  const PAGE_URL = 'https://wordpress.org/photos/photo/0a1b2c3d4e/';
+  const CC0_URL = 'https://creativecommons.org/publicdomain/zero/1.0/';
+  const engineRecord = (overrides: Record<string, unknown> = {}) => ({
+    schema: 1,
+    kind: 'photo',
+    scope: 'article-hero',
+    assetId: 'openverse-article-cover',
+    provider: 'openverse',
+    model: 'Openverse (WordPress Photo Directory) search',
+    executorModel: 'Openverse (WordPress Photo Directory) search',
+    imageUrl: '/images/blog/openverse-article-cover.webp',
+    photoTitle: 'Quiet museum hall',
+    sourcePageUrl: PAGE_URL,
+    sourceImageUrl: 'https://pd.w.org/2025/03/0a1b2c3d4e00000.00000000-2048x1365.jpeg',
+    sourceWidth: 2048,
+    sourceHeight: 1365,
+    license: 'CC0',
+    licenseFamily: 'cc0',
+    licenseUrl: CC0_URL,
+    credit: 'Test Creator · CC0 · Openverse',
+    author: { name: 'Test Creator' },
+    copyrightNotice: 'CC0',
+    acquireLicensePage: PAGE_URL,
+    restrictions: ['licensed-source', 'no-recognizable-foreground-person', 'no-logo-brand-or-trademark'],
+    sha256: 'c'.repeat(64),
+    bytes: 90000,
+    width: 1200,
+    height: 675,
+    format: 'webp',
+    generatedAt: '2026-12-16T10:00:00.000Z',
+    verifiedAt: '2026-12-16T10:01:00.000Z',
+    vision: {
+      ok: true,
+      is_photograph: true,
+      is_topic_relevant: true,
+      contains_logo: false,
+      contains_recognizable_face: false,
+      contains_recognizable_foreground_person: false,
+      contains_text: false,
+      looks_like_specific_real_event: false,
+      notes: 'Fixture verdict.',
+    },
+    ...overrides,
+  });
+  const credit = () => imageCreditRecordFromGeneratedImageRecord(engineRecord()) as unknown as ImageCreditRecord;
+
+  it('accepts a CC0 WordPress record and turns it into a valid credit', () => {
+    expect(validateGeneratedImageRecord(engineRecord()).errors).toEqual([]);
+    const rec = credit();
+    expect(validateImageCreditRecord(rec)).toEqual({ valid: true, errors: [] });
+    expect(rec.photo).toMatchObject({ provider: 'openverse', pageUrl: PAGE_URL });
+    expect(rec.author.url).toBeNull();
+  });
+
+  it.each([
+    ['another licence name', { license: 'CC BY 4.0', licenseFamily: 'cc-by', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', modifications: ['cropped', 'resized', 'converted-to-webp'] }],
+    ['the generic public domain', { license: 'Public domain', licenseFamily: 'pd', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/' }],
+    ['the Commons licence URL', { licenseUrl: 'https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia' }],
+    ['a Commons file page', { sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Museum.jpg' }],
+    ['a look-alike WordPress host', { sourcePageUrl: 'https://wordpress.org.example/photos/photo/0a1b2c3d4e/' }],
+    ['an author URL', { author: { name: 'Test Creator', url: 'https://creator.example/me' } }],
+    ['an event-library scope', { scope: 'event-library', category: 'c', area: 'a', season: 's', variant: 'v', imageUrl: '/images/events/library/openverse-article-cover.webp' }],
+    ['a place scope', { scope: 'place', imageUrl: '/images/places/openverse-article-cover.webp' }],
+  ])('refuses %s', (_label, overrides) => {
+    expect(validateGeneratedImageRecord(engineRecord(overrides)).valid).toBe(false);
+  });
+
+  it('is shown as «via Openverse» in all four locales, never as Wikimedia Commons', () => {
+    expect(IMAGE_CREDIT_COPY.it.viaOpenverse).toBe('tramite Openverse');
+    for (const locale of ['en', 'de', 'fr'] as const) expect(IMAGE_CREDIT_COPY[locale].viaOpenverse).toBe('via Openverse');
+    // CC0 has no visible line (decision 2026-10-05); the same record under an
+    // attribution family must still name Openverse, not the default Commons copy.
+    const attributed = { ...credit(), licence: { ...credit().licence, name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', family: 'cc-by', attributionRequired: true } } as ImageCreditRecord;
+    expect(hasVisibleImageCredit(attributed)).toBe(true);
+    for (const locale of LOCALES) {
+      const text = imageCreditParts(attributed, locale)!.text;
+      expect(text, locale).toContain(IMAGE_CREDIT_COPY[locale].viaOpenverse);
+      expect(text, locale).not.toMatch(/Wikimedia/);
+      expect(text, locale).toContain('Test Creator');
+    }
+  });
+
+  it('keeps CC0 without a visible line while the structured data stays whole', () => {
+    const rec = credit();
+    expect(hasVisibleImageCredit(rec)).toBe(false);
+    const ld = imageObjectCreditFields(rec);
+    expect(ld.creditText).toBe('Test Creator / Openverse');
+    expect(ld.copyrightNotice).toBe('CC0');
+    expect(ld.license).toBe(CC0_URL);
+    expect(ld.acquireLicensePage).toBe(PAGE_URL);
+    expect(ld.isBasedOn).toBe(PAGE_URL);
+    expect(ld.creator.name).toBe('Test Creator');
+    expect(JSON.stringify(ld)).not.toMatch(/Frontaliere Ticino|Wikimedia/);
+  });
+
+  it('rejects a credit whose page is not a WordPress Photo Directory page', () => {
+    const rec = credit();
+    const bad = { ...rec, photo: { ...rec.photo, pageUrl: 'https://commons.wikimedia.org/wiki/File:Museum.jpg' } } as ImageCreditRecord;
+    expect(validateImageCreditRecord(bad).valid).toBe(false);
   });
 });
