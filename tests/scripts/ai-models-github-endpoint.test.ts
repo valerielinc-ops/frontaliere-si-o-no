@@ -74,9 +74,43 @@ describe('GitHub Models successor endpoint', () => {
     ]);
   });
 
-  it('nomina tipo e corpo quando il catalogo risponde 200 non JSON (smoke 35995800618)', async () => {
+  it('riconosce il servizio ritirato (200 text/plain «OK») e spegne i modelli GitHub per la run', async () => {
+    let catalogCalls = 0;
     globalThis.fetch = (async (url: string) => {
-      if (url.endsWith('/catalog/models')) return response('OK\n', 200, 'text/plain');
+      if (url.endsWith('/catalog/models')) {
+        catalogCalls += 1;
+        return response('OK\n', 200, 'text/plain');
+      }
+      throw new Error('la completion non deve partire');
+    }) as typeof globalThis.fetch;
+
+    expect(aiModels.isModelAvailable(AI_MODELS.GPT4O)).toBe(true);
+    await expect(callSingleModel([{ role: 'user', content: 'x' }], {
+      model: AI_MODELS.GPT4O,
+      maxRetriesPerModel: 1,
+      recordScore: false,
+    })).rejects.toMatchObject({
+      message: expect.stringContaining('catalogo GitHub Models ritirato'),
+      nonRetryableReason: 'github_models_retired',
+    });
+    expect(catalogCalls).toBe(1);
+    expect(aiModels.isGitHubModelsRetired()).toBe(true);
+    // Nessun altro modello GitHub e' piu' un membro della catena.
+    expect(aiModels.isModelAvailable(AI_MODELS.GPT4O)).toBe(false);
+    expect(aiModels.isModelAvailable(AI_MODELS.GPT_4_1)).toBe(false);
+    // resetState apre il ciclo della run successiva.
+    resetState();
+    expect(aiModels.isGitHubModelsRetired()).toBe(false);
+    expect(aiModels.isModelAvailable(AI_MODELS.GPT4O)).toBe(true);
+  });
+
+  it('distingue il ritiro da un body troncato, che resta un guasto transitorio con tipo e corpo nel messaggio', async () => {
+    expect(aiModels.isGitHubModelsRetiredResponse(200, 'text/plain; charset=utf-8', 'OK\n')).toBe(true);
+    expect(aiModels.isGitHubModelsRetiredResponse(200, 'application/json', 'OK')).toBe(false);
+    expect(aiModels.isGitHubModelsRetiredResponse(200, 'text/plain', '{')).toBe(false);
+    expect(aiModels.isGitHubModelsRetiredResponse(503, 'text/plain', 'OK')).toBe(false);
+    globalThis.fetch = (async (url: string) => {
+      if (url.endsWith('/catalog/models')) return response('{', 200, 'text/plain');
       throw new Error('la completion non deve partire');
     }) as typeof globalThis.fetch;
 
@@ -85,10 +119,11 @@ describe('GitHub Models successor endpoint', () => {
       maxRetriesPerModel: 1,
       recordScore: false,
     })).rejects.toMatchObject({
-      message: expect.stringContaining('JSON non valido (HTTP 200, content-type text/plain, corpo "OK")'),
+      message: expect.stringContaining('JSON non valido (HTTP 200, content-type text/plain, corpo "{")'),
       githubModelsCatalogFault: true,
       transportFault: true,
     });
+    expect(aiModels.isGitHubModelsRetired()).toBe(false);
   });
 
   it('tratta due liste catalogo popolate come fault del provider', async () => {

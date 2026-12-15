@@ -831,6 +831,29 @@ export function qualifyGitHubModelId(model, catalog) {
 const _githubModelsCatalogPromises = new Map();
 const _githubModelsCatalogFaults = new Map();
 
+// GitHub Models e' stato ritirato il 2026-07-30: catalogo, API di inferenza e
+// playground chiusi, senza un endpoint sostitutivo
+// (https://github.blog/changelog/2026-07-30-github-models-is-now-retired/).
+// Da allora models.github.ai risponde `200 text/plain` con «OK» a qualunque
+// path e a qualunque PAT. Quella risposta non e' un guasto di trasporto da
+// riprovare: e' il servizio che non c'e' piu'. Letta come guasto transitorio
+// (`nonRetryable: false`, score invariato) faceva provare ogni modello GitHub
+// della catena a ogni chiamata: 755 righe «catalogo GitHub Models non
+// disponibile» nel log di seco-jobroom e 285 in quello di skan del 2026-12-14
+// (Cloud Run), 318 fallback in una sola localizzazione. Riconosciuta, spegne i
+// modelli GitHub per il resto del processo (`_githubModelsRetired`): la catena
+// li salta prima di ogni altro controllo, senza una riga in `errors` e senza
+// toccare il punteggio dei modelli. Un body JSON troncato (`{`), un 5xx o un
+// errore di rete restano invece guasti transitori, come prima.
+// Stesso comportamento del gemello del corpus (generator/scripts/lib/ai-models.mjs).
+export function isGitHubModelsRetiredResponse(status, contentType, body) {
+  return Number(status) === 200
+    && /^text\/plain\b/i.test(String(contentType || '').trim())
+    && /^ok$/i.test(String(body ?? '').trim());
+}
+let _githubModelsRetired = false;
+export function isGitHubModelsRetired() { return _githubModelsRetired; }
+
 async function _getGitHubModelsCatalog(apiKey, timeout) {
   const cacheKey = String(apiKey || '');
   const fault = _githubModelsCatalogFaults.get(cacheKey);
@@ -863,6 +886,14 @@ async function _getGitHubModelsCatalog(apiKey, timeout) {
       }
       throw _githubModelsCatalogTransportError('risposta HTTP non riuscita', res.status);
     }
+    if (isGitHubModelsRetiredResponse(res.status, res.headers?.get?.('content-type'), raw)) {
+      _githubModelsRetired = true;
+      console.warn('⚠️  [GitHub] GitHub Models e\' ritirato (models.github.ai risponde «OK» a ogni richiesta): modelli GitHub esclusi per il resto della run');
+      throw _githubModelsError(
+        'catalogo GitHub Models ritirato: models.github.ai risponde «OK» a ogni richiesta (servizio chiuso il 2026-07-30)',
+        'github_models_retired',
+      );
+    }
     let parsed;
     try {
       parsed = JSON.parse(raw);
@@ -887,6 +918,7 @@ async function _getGitHubModelsCatalog(apiKey, timeout) {
   })();
   const tracked = promise.catch((error) => {
     if (error?.nonRetryableReason !== 'github_models_catalog_brownout'
+        && error?.nonRetryableReason !== 'github_models_retired'
         && _githubModelsCatalogPromises.get(cacheKey) === tracked) {
       _githubModelsCatalogPromises.delete(cacheKey);
       _githubModelsCatalogFaults.set(cacheKey, error);
@@ -4417,6 +4449,7 @@ function _shouldSkipExhausted(model) {
 
 /** Check whether a model is still usable this run */
 export function isModelAvailable(modelId) {
+  if (_githubModelsRetired && getProvider(modelId) === PROVIDER.GITHUB) return false;
   if (_shouldSkipExhausted(modelId)) return false;
   // Check that we have the API key for the model's provider
   return !!getApiKeyForProvider(getProvider(modelId));
@@ -4661,6 +4694,7 @@ export function resetState() {
   _claudeCliWaiters.length = 0;
   _githubModelsCatalogPromises.clear();
   _githubModelsCatalogFaults.clear();
+  _githubModelsRetired = false;
 }
 
 /** Remove a specific model from the exhausted set so it can be retried */
@@ -7827,6 +7861,14 @@ export async function callLLM(messages, opts = {}) {
     // last-resort tier stuck in cooldown left zero trace unless the entire
     // chain also failed. Logged once per model+cause (see _logPreflightSkipOnce).
     const provider = getProvider(model);
+    // Un servizio ritirato non e' un membro del roster: lo si salta PRIMA dei
+    // controlli su cooldown e tetto di input, e senza una riga in `errors`,
+    // cosi' non vota nella classificazione transitorio/persistente e non detta
+    // il budget di token (vedi isGitHubModelsRetiredResponse).
+    if (_githubModelsRetired && provider === PROVIDER.GITHUB) {
+      _logPreflightSkipOnce(model, 'availability', 'GitHub Models retired (2026-07-30)');
+      continue;
+    }
     if (isProviderCoolingDown(provider)) {
       const skipPhrase = providerCooldownSkipPhrase(provider);
       _logPreflightSkipOnce(model, 'cooldown', `provider ${provider} ${skipPhrase}`);
