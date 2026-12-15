@@ -1,0 +1,113 @@
+# crawler-vm: l'ondata crawler su una VM spot
+
+Alternativa a basso costo al Cloud Run Job `crawler-wave`: **stessa immagine, stesso
+`crawler-entry.sh`, stessi gruppi 01..25**. Un task Cloud Run diventa un `docker run`; l'orchestratore
+(`run-wave.mjs`) emula solo le variabili che l'entry legge (`CLOUD_RUN_TASK_INDEX`, `CLOUD_RUN_EXECUTION`,
+`CLOUD_RUN_JOB`, `CLOUD_RUN_TASK_COUNT`) e `WAVE_MODE`. Niente nell'immagine o nell'entry cambia.
+Il job `crawler-wave` e lo Scheduler `crawler-wave-daily` restano come riserva.
+
+## Perche' (misurato dal catalogo SKU, europe-west6, CHF)
+Spot E2: core 0,011114/h, RAM 0,001487/GiB·h, e2-standard-4 = 0,0683/h; disco balanced 0,108/GB·mese.
+Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5,5 volte meno.
+
+## Come gira
+1. Cloud Scheduler `crawler-vm-start` (`0 21 * * *` UTC) chiama `compute.instances.start` su `crawler-vm`.
+2. Il metadata `startup-script` (`startup-script.sh`) scarica `boot.sh` dal bucket e lo lancia come unita'
+   systemd `crawler-wave.service`. `boot.sh` scarica da `gs://frontaliere-ticino-crawler/vm/` `config.json`,
+   `run-wave.mjs`, `report-fault.{sh,mjs}`, fa il pull dell'immagine (per digest) e lancia l'orchestratore
+   DENTRO l'immagine, col socket di docker (Engine API, nessun CLI).
+3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestra 20-23 UTC, nessuna ondata negli ultimi 12 h),
+   ripresa di un'ondata incompleta piu' giovane di 8 h (retry), oppure niente. Poi lancia i gruppi con
+   concorrenza K (`groupConcurrency`, default 3), piu' lunghi per primi (durate dell'ultima ondata in
+   `vm/stats.json`), ciascuno `--memory` (default 7g, senza swap), timeout 21000 s, parallelismo dei membri 8
+   (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`) e `JOBS_AI_LOCALIZATION_TIME_BUDGET_MS=300000` come sul job.
+4. Finito l'ultimo gruppo (o a orchestratore uscito per qualunque motivo) `boot.sh` esegue `shutdown -h now`.
+   Un tetto di 14 h (orchestratore) e 15 h (`timeout` in `boot.sh`) spegne comunque la VM.
+
+Il piano dei membri dovuti NON si calcola nell'orchestratore: `crawler-entry.sh` esegue
+`crawler-wave-plan.mjs` dal clone dello SHA dell'ondata, per gruppo, come su Cloud Run; ogni gruppo ha
+almeno un membro dovuto, quindi si lanciano sempre tutti i gruppi configurati.
+
+## Identita' dell'ondata
+`WAVE_ID` = `crawler-wave-<minuti dall'epoca in base 36, 5 caratteri>` (`waveIdFor`): ha il formato di
+un'esecuzione Cloud Run, quindi `wave-state.mjs` produce il token a 18 cifre, iniettivo, che il ledger e il
+delivery gate gia' accettano (un nome piu' lungo darebbe un id oltre le 20 cifre dell'identita' di stazione).
+SHA del sito, id numerico e token li fissa il primo task in `crawler_waves/<WAVE_ID>`, come su Cloud Run.
+Il chiamante resta `cloud-run:frontaliere-ticino/crawler-wave`.
+
+## Spot interrotto e retry
+Stato in `gs://frontaliere-ticino-crawler/vm/waves/<WAVE_ID>.json` (scrittore unico: l'orchestratore) e
+`vm/current.json`. Un gruppo `done` (uscita 0: in commit significa consegna, finalizzatore e ledger riusciti)
+non si rilancia mai nella stessa ondata. Un gruppo `running` trovato al boot e' `interrupted` e si rilancia
+con lo STESSO `WAVE_ID` (stesso SHA, stesso token, la lease `ci_leases/crawler-group-live-NN` e' dello stesso
+proprietario e si rinnova); dopo `maxAttemptsPerGroup` (2) interruzioni e' `failed`. Un gruppo `failed` non si
+rilancia da solo (`retryFailedGroups: false`): le guardie sono fail-closed e un secondo giro non le allenta.
+Lo Scheduler `crawler-vm-retry` (`0 1 * * *`) riaccende la VM; a ondata completa la VM parte, lo vede e si spegne.
+Lo stato e' in GCS e non in `crawler_waves`: quel documento lo crea il primo task con una precondizione
+`exists:false` e non va toccato da un secondo scrittore.
+
+## Segnalazione dei guasti
+Il launcher dentro il container apre gia' le issue per membro e per fase di gruppo (`crawler-wave-report.mjs`).
+L'orchestratore segnala solo cio' che nessun processo vede: container ucciso per memoria (137/OOMKilled), gruppo
+fermato dal timeout, entry uscita con 1-4/125-127/134/137/139/143. Lo fa `report-fault.sh` in un container
+dell'immagine (clone sparse di `/scripts` allo SHA dell'ondata, `GITHUB_PAT` da Remote Config con il token del
+metadata server) riusando `buildGroupReport` e `createGithubIssue`: stesso titolo `Workflow Failure: Crawler
+Group NN (sparse cross-repo execution)`, label `Bug`, priorita' 2, gate 3 in 96 h, dedup. Solo in modo `commit`.
+Il link `Run:` dell'issue punta alla pagina della VM e al log del gruppo in `vm/waves/<WAVE_ID>/logs/NN.log`.
+Residuo: le issue aperte dal launcher dentro il container hanno ancora il link alla console di Cloud Run
+(`executionUrl`): da correggere in `crawler-wave-report.mjs` (filone F2).
+
+## Dimensionamento (misurato il 15-12, shadow, gruppi in parallelo)
+| gruppo | parallelismo membri | durata | picco cgroup | macchina |
+|---|---|---|---|---|
+| 25 | 4 | 70 s | 0,93 GB | e2-standard-4, K=3 |
+| 24 | 4 | 4.504 s (budget del membro) | 1,58 GB | idem |
+| 07 | 8 | 6.150 s | 3,72 GB | e2-highmem-4, K=3, 9g |
+| 03 | 8 | 12.928 s | 3,51 GB | idem |
+| 01 | 8 | 12.897 s | 4,95 GB | idem |
+
+Su Cloud Run gli stessi gruppi hanno picchi molto piu' alti (07: 4,47 GB a 4 membri, 7,82 GB a 8) perche' il filesystem
+del task e' in memoria; sulla VM i dati stanno sul disco. La CPU e' sotto il 10% (media 5 minuti): il vincolo e' la
+memoria, non i core. Prezzi spot E2 a Zurigo: core 0,011114 CHF/h, RAM 0,001487 CHF/GiB·h.
+- e2-standard-4 (16 GB) 0,0683 CHF/h: con picchi fino a 4,95 GB (gruppo 01) e limite 7g entrano 2 gruppi, non 3.
+- **e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 7g (21 GiB). Scelta**: costo per slot 0,031 CHF/h contro 0,034.
+- e2-standard-8 0,1365 CHF/h: i core in piu' non servono.
+Con circa 17 ore-gruppo al giorno a regime (721 membri, fasce 1/2/4 giorni, parallelismo 8) servono 7-8 ore di VM:
+circa 0,65 CHF al giorno, circa 20 CHF al mese piu' circa 5 CHF di disco (stima).
+
+## Prove del 15-12 (misurato)
+- Shadow: gruppi 25, 24 (parallelismo 4) e 07, 03, 01 (parallelismo 8, limite 9g, tre in parallelo): tutti exit 0, 0 lacune
+  dello sparse, 0 errori di modulo. Confronto con `main` (dati consegnati da Cloud Run) con `compare.mjs`: jaccard 1,000 su
+  tutte le slice del 07 tranne `svar-spitalverbund-ar` (0,947, +1 annuncio nuovo), 0,96-0,97 su due slice del 03,
+  0,989 su `coop-ticino` (01); nessun gruppo perde membri sani oltre il 4%.
+- Interruzione spot simulata (`instances stop` a meta' del gruppo 07, poi riavvio con `resumeWaveId`): i gruppi gia' `done`
+  (25, 24) non sono stati rilanciati, il 07 e' ripartito con lo stesso `WAVE_ID` (tentativo 2).
+- Commit del gruppo 25 (ondata `crawler-wave-hu1zn`): commit dati 933de77 e ledger 08863b0 su `main`, `valid:true`, token a 18
+  cifre `179734388629955731-1`, chiamante `cloud-run:frontaliere-ticino/crawler-wave`. Durata 240 s dell'entry. Due tentativi
+  precedenti sono rimasti fermi (CPU a riposo) per oltre 40 e 17 minuti senza output mentre F2 consegnava gruppi su
+  Cloud Run: causa non provata (ipotesi: attesa del lease globale dei commit); il terzo tentativo, a coda libera, e' passato.
+  Per capirlo l'orchestratore salva ora ogni 10 minuti la coda dei log del container in `vm/waves/<WAVE_ID>/logs/NN.live.log`.
+
+## Risorse GCP (create da `provision.sh`)
+- VM `crawler-vm`, europe-west6-a, e2-highmem-4 (4 vCPU, 32 GB), SPOT, `instance-termination-action=STOP`, Container-Optimized OS
+  stabile, disco balanced 50 GB, IP esterno effimero (nessun Cloud NAT), SA `crawler-runner@` (stessi ruoli del
+  job), `block-project-ssh-keys=true`. Il disco persistente tiene immagini docker e `/var/lib/docker/crawler-work`.
+- SA `crawler-vm-starter@` col ruolo custom `projects/frontaliere-ticino/roles/crawlerVmStarter`
+  (SOLO `compute.instances.start`), legato alla policy **dell'istanza** `crawler-vm`. Si e' scelto un ruolo
+  custom e non `roles/compute.instanceAdmin.v1` perche' quest'ultimo darebbe anche stop, delete, setMetadata e
+  setServiceAccount: chi lo avesse potrebbe eseguire codice con i ruoli del SA della VM.
+- Scheduler `crawler-vm-start` (`0 21 * * *`) e `crawler-vm-retry` (`0 1 * * *`), **in pausa**.
+
+## Configurazione e accensione
+`config.json` (digest dell'immagine, `mode` `shadow|commit`, `groupConcurrency`, `memory`, limiti) si pubblica con
+`deploy.sh` (copia in `gs://frontaliere-ticino-crawler/vm/`); la VM lo rilegge a ogni boot. Per accendere:
+1. aggiornare in `config.json` il digest (quello del job `crawler-wave`) e `"mode": "commit"`, poi `deploy.sh`;
+2. `gcloud scheduler jobs resume crawler-vm-start --location europe-west6` e `crawler-vm-retry`;
+3. non riprendere `crawler-wave-daily` nello stesso tempo: due ondate al giorno sono vietate.
+
+## Prove a mano
+L'attributo di istanza `wave-overrides` (JSON) sovrascrive la configurazione e apre un'ondata manuale (non scrive
+`vm/current.json`): `{"forceNew":true,"mode":"shadow","groups":["25","24","07"],"siteCodeCommit":"<sha>"}`.
+`{"resumeWaveId":"crawler-wave-xxxxx"}` riprende un'ondata. `no-shutdown=1` lascia la VM accesa. Poi
+`gcloud compute instances start crawler-vm --zone europe-west6-a`. Log: Cloud Logging (`cos_journal`, `docker`)
+e `gs://.../vm/waves/<WAVE_ID>/logs/NN.log`; le uscite shadow dell'entry in `gs://.../shadow/<WAVE_ID>/NN/`.

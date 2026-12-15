@@ -1,0 +1,15 @@
+{
+  "image": "europe-west6-docker.pkg.dev/frontaliere-ticino/crawler/crawler-runner@sha256:8d7f409ea96fee73e0796ea2ea23aa258464dac196d565dcb3f1b22768664e57",
+  "mode": "shadow",
+  "groupConcurrency": 3,
+  "memory": "7g",
+  "groupTimeoutSeconds": 21000,
+  "maxVmSeconds": 50400,
+  "maxAttemptsPerGroup": 2,
+  "retryFailedGroups": false,
+  "reportIssues": true,
+  "env": {
+    "CRAWLER_RUNNER_MAX_PARALLEL_CAP": "8",
+    "JOBS_AI_LOCALIZATION_TIME_BUDGET_MS": "300000"
+  }
+}
