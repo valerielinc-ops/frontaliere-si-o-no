@@ -55,13 +55,12 @@ export function isP3bChJob(job) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  const company = normalize(job?.company || '');
+  const company = normalizeSpace(normalize(job?.company || ''));
   const rawUrl = String(job?.url || '').trim();
 
   return (
     key === P3B_CH_KEY ||
-    key.startsWith('p3b-ch-') ||
-    company.includes('p3b ag') ||
+    company === P3B_CH_COMPANY_NAME ||
     isTrustedDomain(rawUrl)
   );
 }
