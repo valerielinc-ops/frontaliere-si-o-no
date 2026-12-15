@@ -872,7 +872,8 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T06:31:33.820Z"
+      "firstSeenAt": "2026-12-15T06:31:33.820Z",
+      "needsRetranslation": true
     },
     {
       "title": "Sales Agent Zürich Goethestrasse 60%",
@@ -1093,7 +1094,8 @@
       },
       "previousSlugs": [
         "sales-agent-basel-dreispitz-60-sunrise-basel"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Sales Agent Pfäffikon SZ Seedamm-Center 60-100%",
@@ -1172,7 +1174,8 @@
       "streetAddress": "Pfäffikon SZ",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-23T23:43:38.012Z"
+      "firstSeenAt": "2026-09-23T23:43:38.012Z",
+      "needsRetranslation": true
     },
     {
       "title": "Sales Agent Vevey 80-100%",

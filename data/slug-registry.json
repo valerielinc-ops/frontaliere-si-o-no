@@ -358820,7 +358820,8 @@
     "slugByLocale": {
       "it": "reservation-guest-service-agent-80-w-m-i-burgenstock-hotels-ag-obburgen",
       "de": "reservation-guest-service-agent-100-w-m-i-buergenstock-hotels-obburgen",
-      "fr": "agent-reservation-service-client-100-h-f-i-burgenstock-hotels-ag-obburgen"
+      "fr": "agent-reservation-service-client-100-h-f-i-burgenstock-hotels-ag-obburgen",
+      "en": "reservation-guest-service-agent-80-w-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-07-20",
     "canton": "NW"
@@ -358848,7 +358849,9 @@
     "canonicalSlug": "sommelier-capo-100-w-m-i-burgenstock-hotels-ag-obburgen",
     "slugByLocale": {
       "de": "head-sommelier-100-w-m-i-buergenstock-hotels-obburgen",
-      "fr": "sommelier-chef-100-h-f-i-burgenstock-hotels-ag-obburgen"
+      "fr": "sommelier-chef-100-h-f-i-burgenstock-hotels-ag-obburgen",
+      "it": "sommelier-capo-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "sommelier-capo-100-w-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-07-20",
     "canton": "NW"
@@ -359071,7 +359074,9 @@
     "canonicalSlug": "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
     "slugByLocale": {
       "de": "restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
-      "fr": "directeur-du-restaurant-100-f-m-i-burgenstock-hotels-ag-obburgen"
+      "fr": "directeur-du-restaurant-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "it": "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-07-20",
     "canton": "NW"
@@ -967529,7 +967534,8 @@
     "canonicalSlug": "valet-100-w-m-i-burgenstock-hotels-ag-obburgen",
     "slugByLocale": {
       "de": "valet-100-w-m-i-buergenstock-hotels-obburgen",
-      "fr": "valet-100-m-i-burgenstock-hotels-ag-obburgen"
+      "fr": "valet-100-m-i-burgenstock-hotels-ag-obburgen",
+      "it": "valet-100-f-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-10-30",
     "canton": "NW"
@@ -967549,7 +967555,9 @@
     "canonicalSlug": "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen",
     "slugByLocale": {
       "it": "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen",
-      "de": "spa-wellness-attendant-100-w-m-i-buergenstock-hotels-obburgen"
+      "de": "spa-wellness-attendant-100-w-m-i-buergenstock-hotels-obburgen",
+      "en": "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "fr": "centro-benessere-100-f-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-10-30",
     "canton": "NW"
@@ -967557,7 +967565,9 @@
   "id|recruitingapp-2850.umantis.com|1583": {
     "canonicalSlug": "chef-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen",
     "slugByLocale": {
-      "de": "chef-de-rang-100-w-m-i-buergenstock-hotels-obburgen"
+      "de": "chef-de-rang-100-w-m-i-buergenstock-hotels-obburgen",
+      "it": "chef-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "chef-de-rank-100-f-m-i-burgenstock-hotels-ag-obburgen"
     },
     "createdAt": "2026-10-30",
     "canton": "NW"
@@ -1177297,7 +1177307,8 @@
     "slugByLocale": {
       "de": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
       "it": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich",
-      "fr": "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich"
+      "fr": "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich",
+      "en": "specialist-information-cyber-risk-m-f-d-zurcher-kantonalbank-zurich"
     },
     "createdAt": "2026-12-03",
     "canton": "ZH"
@@ -1192321,7 +1192332,8 @@
     "slugByLocale": {
       "en": "team-lead-hardware-field-service-felfel-zurich",
       "fr": "chef-d-equipe-hardware-field-service-felfel-zurich",
-      "de": "teamleiter-hardware-field-service-felfel-zurich"
+      "de": "teamleiter-hardware-field-service-felfel-zurich",
+      "it": "team-lead-hardware-field-service-felfel-zurich"
     },
     "createdAt": "2026-12-05",
     "canton": "ZH"
@@ -1219523,5 +1219535,1518 @@
     },
     "createdAt": "2026-12-15",
     "canton": "BE"
+  },
+  "id|suva.ch|1465753733": {
+    "canonicalSlug": "specialista-supporto-alla-direzione-e-ai-progetti-50-a-tempo-determinato-fino-al-30-6-2029-suva-bern-bern-3008-schweiz",
+    "slugByLocale": {
+      "de": "spezialist-in-fuhrungs-und-projektunterstutzung-50-befristet-bis-30-6-2029-suva-bern-bern",
+      "it": "specialista-supporto-alla-direzione-e-ai-progetti-50-a-tempo-determinato-fino-al-30-6-2029-suva-bern-bern-3008-schweiz",
+      "en": "specialist-leadership-and-project-support-50-fixed-term-until-30-june-2029-suva-bern-bern-3008-schweiz",
+      "fr": "specialiste-en-appui-a-la-direction-et-aux-projets-50-a-duree-determinee-jusqu-au-30-06-2029-suva-bern-bern-3008-schweiz"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|suva.ch|1462271733": {
+    "canonicalSlug": "impiegato-a-del-centro-assistenza-clienti-80-100-suva-luzern-luzern-6004-schweiz",
+    "slugByLocale": {
+      "it": "impiegato-a-del-centro-assistenza-clienti-80-100-suva-luzern-luzern-6004-schweiz",
+      "de": "sachbearbeiter-in-customer-service-center-80-100-suva-luzern-luzern-6004-schweiz",
+      "fr": "gestionnaire-du-centre-de-service-a-la-clientele-80-100-suva-luzern-luzern-6004-schweiz"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "LU"
+  },
+  "id|suva.ch|1463510933": {
+    "canonicalSlug": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
+    "slugByLocale": {
+      "it": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
+      "de": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|thelivingcircle.ch|69379787": {
+    "canonicalSlug": "guest-experience-agent-80-100-tutti-i-generi-the-living-circle-zurich-e4debc7940",
+    "slugByLocale": {
+      "it": "guest-experience-agent-80-100-tutti-i-generi-the-living-circle-zurich-e4debc7940",
+      "de": "guest-experience-agent-80-100-all-genders-the-living-circle-zurich",
+      "fr": "guest-experience-agent-80-100-tous-les-sexes-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|69351577": {
+    "canonicalSlug": "head-chef-soi-28-by-stefan-heilemann-80-100-all-genders-the-living-circle-zurich",
+    "slugByLocale": {
+      "de": "head-chef-soi-28-by-stefan-heilemann-80-100-all-genders-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|69253262": {
+    "canonicalSlug": "tecnico-100-tutti-i-sessi-the-living-circle-zurich",
+    "slugByLocale": {
+      "it": "tecnico-100-tutti-i-sessi-the-living-circle-zurich",
+      "de": "techniker-100-all-genders-the-living-circle-zurich",
+      "fr": "technicien-100-tous-les-sexes-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|69234727": {
+    "canonicalSlug": "barista-80-100-tutti-i-generi-the-living-circle-thalwil",
+    "slugByLocale": {
+      "it": "barista-80-100-tutti-i-generi-the-living-circle-thalwil",
+      "de": "barkeeper-80-100-all-genders-the-living-circle-thalwil",
+      "fr": "barman-80-100-tous-les-sexes-the-living-circle-thalwil"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|69234027": {
+    "canonicalSlug": "chef-de-entremetrier-80-100-tutti-i-generi-the-living-circle-grindelwald",
+    "slugByLocale": {
+      "it": "chef-de-entremetrier-80-100-tutti-i-generi-the-living-circle-grindelwald",
+      "en": "head-of-operations-80-100-all-genders-the-living-circle-grindelwald",
+      "de": "chef-de-partie-80-100-all-genders-the-living-circle-grindelwald",
+      "fr": "chef-d-entreprise-80-100-tous-genres-the-living-circle-grindelwald"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|thelivingcircle.ch|69220687": {
+    "canonicalSlug": "cluster-group-sales-manager-80-100-tutti-i-generi-the-living-circle-grindelwald",
+    "slugByLocale": {
+      "it": "cluster-group-sales-manager-80-100-tutti-i-generi-the-living-circle-grindelwald",
+      "de": "cluster-group-sales-manager-80-100-all-genders-the-living-circle-grindelwald",
+      "fr": "cluster-group-sales-manager-80-100-tous-les-sexes-the-living-circle-grindelwald"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|thelivingcircle.ch|69146512": {
+    "canonicalSlug": "servizio-personale-colazione-punto-80-chateau-de-raymontpierre-tutti-i-sessi-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "it": "servizio-personale-colazione-punto-80-chateau-de-raymontpierre-tutti-i-sessi-the-living-circle-val-terbi",
+      "en": "service-staff-breakfast-season-point-80-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+      "de": "servicemitarbeiter-fruhstuck-saisonstelle-80-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+      "fr": "personnel-de-service-petit-dejeuner-point-de-saison-80-chateau-de-raymontpierre-tous-les-genres-the-living-circle-val"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|69146147": {
+    "canonicalSlug": "housekeeping-supervisor-saisonstelle-80-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "de": "housekeeping-supervisor-saisonstelle-80-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|69145847": {
+    "canonicalSlug": "sous-chef-chef-de-partie-80-100-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "de": "sous-chef-chef-de-partie-80-100-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|69145802": {
+    "canonicalSlug": "servizio-personale-colazione-punto-20-40-chateau-de-raymontpierre-tutti-i-generi-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "it": "servizio-personale-colazione-punto-20-40-chateau-de-raymontpierre-tutti-i-generi-the-living-circle-val-terbi",
+      "en": "service-staff-breakfast-season-point-20-40-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+      "de": "servicemitarbeiter-fruhstuck-saisonstelle-20-40-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+      "fr": "personnel-de-service-point-de-petit-dejeuner-de-saison-20-40-chateau-de-raymontpierre-tous-les-genres-the-living-circle"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|69145647": {
+    "canonicalSlug": "uomo-camera-seasonal-20-40-chateau-de-raymontpierre-tutti-i-generi-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "it": "uomo-camera-seasonal-20-40-chateau-de-raymontpierre-tutti-i-generi-the-living-circle-val-terbi",
+      "en": "woman-room-man-seasonal-20-40-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi",
+      "de": "frau-zimmermann-saisonal-20-40-chateau-de-raymontpierre-alle-geschlechter-the-living-circle-val-terbi",
+      "fr": "femme-homme-de-chambre-saisonnier-20-40-chateau-de-raymontpierre-all-genders-the-living-circle-val-terbi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|69124302": {
+    "canonicalSlug": "assistant-front-office-manager-80-100-tutti-i-generi-the-living-circle-zurich",
+    "slugByLocale": {
+      "it": "assistant-front-office-manager-80-100-tutti-i-generi-the-living-circle-zurich",
+      "de": "assistant-front-office-manager-80-100-all-genders-the-living-circle-zurich",
+      "fr": "gestionnaire-adjoint-de-la-reception-80-100-tous-les-sexes-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|69105297": {
+    "canonicalSlug": "f-b-manager-80-100-tutti-i-generi-the-living-circle-zurich",
+    "slugByLocale": {
+      "it": "f-b-manager-80-100-tutti-i-generi-the-living-circle-zurich",
+      "de": "f-b-manager-80-100-all-genders-the-living-circle-zurich",
+      "fr": "gestionnaire-f-b-80-100-tous-les-sexes-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|68943311": {
+    "canonicalSlug": "intern-front-office-chateau-de-raymontpierre-100-tutti-i-generi-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "it": "intern-front-office-chateau-de-raymontpierre-100-tutti-i-generi-the-living-circle-val-terbi",
+      "de": "praktikant-front-office-chateau-de-raymontpierre-100-all-genders-the-living-circle-val-terbi",
+      "fr": "front-office-interne-chateau-de-raymontpierre-100-tous-les-sexes-the-living-circle-val-terbi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|68942786": {
+    "canonicalSlug": "cucina-tirocinio-chateau-de-raymontpierre-100-tutti-i-generi-the-living-circle-val-terbi",
+    "slugByLocale": {
+      "it": "cucina-tirocinio-chateau-de-raymontpierre-100-tutti-i-generi-the-living-circle-val-terbi",
+      "en": "internship-kitchen-chateau-de-raymontpierre-100-all-genders-the-living-circle-val-terbi",
+      "de": "praktikant-kuche-chateau-de-raymontpierre-100-all-genders-the-living-circle-val-terbi",
+      "fr": "stage-cuisine-chateau-de-raymontpierre-100-tous-les-genres-the-living-circle-val-terbi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "JU"
+  },
+  "id|thelivingcircle.ch|68840985": {
+    "canonicalSlug": "chef-de-rang-banquet-roomservice-80-100-tutti-i-generi-the-living-circle-zurich",
+    "slugByLocale": {
+      "it": "chef-de-rang-banquet-roomservice-80-100-tutti-i-generi-the-living-circle-zurich",
+      "de": "chef-de-rang-bankett-roomservice-80-100-all-genders-the-living-circle-zurich",
+      "fr": "chef-de-rang-banquet-roomservice-80-100-tous-les-sexes-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|thelivingcircle.ch|68742025": {
+    "canonicalSlug": "chef-de-partie-soi-28-di-stefan-heilemann-80-100-tutti-i-generi-the-living-circle-zurich",
+    "slugByLocale": {
+      "it": "chef-de-partie-soi-28-di-stefan-heilemann-80-100-tutti-i-generi-the-living-circle-zurich",
+      "de": "chef-de-partie-soi-28-by-stefan-heilemann-80-100-all-genders-the-living-circle-zurich",
+      "fr": "chef-de-partie-soi-28-de-stefan-heilemann-80-100-tous-les-genres-the-living-circle-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|recruitingapp-2924.umantis.com|2553": {
+    "canonicalSlug": "responsabile-amministrazione-pazienti-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+    "slugByLocale": {
+      "de": "leiter-in-patientenadministration-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "it": "responsabile-amministrazione-pazienti-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "en": "head-of-patient-administration-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "fr": "responsable-administration-des-patients-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|recruitingapp-2924.umantis.com|2554": {
+    "canonicalSlug": "medico-esperto-medico-esperto-medicina-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "slugByLocale": {
+      "de": "leitende-arztin-leitender-arzt-medizin-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "it": "medico-esperto-medico-esperto-medicina-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "en": "head-physician-internal-medicine-m-f-gesundheitszentrum-fricktal-rheinfelden",
+      "fr": "medecin-chef-de-medecine-f-h-gesundheitszentrum-fricktal-rheinfelden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|recruitingapp-2924.umantis.com|2564": {
+    "canonicalSlug": "specialista-della-manutenzione-degli-edifici-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+    "slugByLocale": {
+      "de": "fachperson-betriebsunterhalt-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "it": "specialista-della-manutenzione-degli-edifici-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "en": "facilities-maintenance-specialist-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "fr": "specialiste-de-la-maintenance-de-batiments-efz-h-f-x-gesundheitszentrum-fricktal-rheinfelden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|damianigroup.com|1380651255": {
+    "canonicalSlug": "digital-media-specialist-baume-et-mercier-damiani-group-ginevra",
+    "slugByLocale": {
+      "en": "digital-media-specialist-baume-et-mercier-damiani-group-ginevra"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GE"
+  },
+  "id|szb-chb.ch|4860": {
+    "canonicalSlug": "impiegato-della-previdenza-sociale-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+    "slugByLocale": {
+      "de": "sachbearbeiter-in-sozialversicherungen-80-100-szb-chb-biel-bienne",
+      "it": "impiegato-della-previdenza-sociale-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "en": "social-security-clerk-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "fr": "commis-a-la-securite-sociale-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|szb-chb.ch|4807": {
+    "canonicalSlug": "specialista-ospedaliero-o-medico-esperto-in-dermatologia-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+    "slugByLocale": {
+      "de": "spitalfacharztin-spitalfacharzt-oder-leitende-arztin-leitender-arzt-dermatologie-60-100",
+      "it": "specialista-ospedaliero-o-medico-esperto-in-dermatologia-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "en": "hospital-specialist-or-senior-physician-in-dermatology-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "fr": "specialiste-hospitalier-ou-medecin-senior-en-dermatologie-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|szb-chb.ch|4818": {
+    "canonicalSlug": "specialista-infermieristico-qualificato-50-neurologia-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+    "slugByLocale": {
+      "de": "diplomierte-r-pflegefachfrau-mann-50-neurologie-szb-chb-biel-bienne",
+      "it": "specialista-infermieristico-qualificato-50-neurologia-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "en": "certified-nursing-specialist-50-neurology-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
+      "fr": "specialiste-infirmier-certifie-50-neurologie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|zkb.ch|156-de_de": {
+    "canonicalSlug": "consulente-di-clientela-privata-affluent-zurcher-kantonalbank-fehraltorf",
+    "slugByLocale": {
+      "de": "kundenberater-in-privatkunden-affluent-zkb-fehraltorf",
+      "it": "consulente-di-clientela-privata-affluent-zurcher-kantonalbank-fehraltorf",
+      "en": "client-advisor-affluent-private-clients-zurcher-kantonalbank-fehraltorf",
+      "fr": "conseiller-clientele-privee-affluent-zurcher-kantonalbank-fehraltorf"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|211-de_de": {
+    "canonicalSlug": "partner-commerciale-eam-m-f-d-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "business-partner-eam-m-w-d-zkb-zurich",
+      "it": "partner-commerciale-eam-m-f-d-zurcher-kantonalbank-zurich",
+      "fr": "partenaire-commercial-eam-h-f-d-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|208-de_de": {
+    "canonicalSlug": "business-partner-assistente-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "business-partner-assistent-in-key-clients-m-w-d-zkb-zurich",
+      "it": "business-partner-assistente-clienti-chiave-m-f-d-zurcher-kantonalbank-zurich",
+      "en": "business-partner-assistant-key-clients-m-f-d-zurcher-kantonalbank-zurich",
+      "fr": "partenaires-commerciaux-assistants-clients-cles-h-f-d-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|172-de_de": {
+    "canonicalSlug": "impiegato-fiscale-a-tempo-determinato-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "sachbearbeiter-in-steuern-befristet-zkb-zurich",
+      "it": "impiegato-fiscale-a-tempo-determinato-zurcher-kantonalbank-zurich",
+      "en": "tax-clerk-fixed-term-zurcher-kantonalbank-zurich",
+      "fr": "greffier-des-impots-a-duree-determinee-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|162-de_de": {
+    "canonicalSlug": "team-leader-nel-desktop-di-supporto-alle-vendite-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "teamleiter-in-support-vertriebsdesktop-zkb-zurich",
+      "it": "team-leader-nel-desktop-di-supporto-alle-vendite-zurcher-kantonalbank-zurich",
+      "en": "team-leader-support-sales-desktop-zurcher-kantonalbank-zurich",
+      "fr": "chef-d-equipe-dans-le-support-des-ventes-sur-ordinateur-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|207-de_de": {
+    "canonicalSlug": "senior-project-manager-finanziamento-dell-analisi-aziendale-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "senior-projektleiter-in-business-analyse-finanzierungen-zkb-zurich",
+      "it": "senior-project-manager-finanziamento-dell-analisi-aziendale-zurcher-kantonalbank-zurich",
+      "en": "senior-project-manager-business-analysis-financing-zurcher-kantonalbank-zurich",
+      "fr": "chef-de-projet-senior-analyse-d-affaires-financement-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|zkb.ch|217-de_de": {
+    "canonicalSlug": "specialista-nel-finanziamento-di-processi-e-progetti-zurcher-kantonalbank-zurich",
+    "slugByLocale": {
+      "de": "spezialist-in-prozesse-und-projekte-finanzierungen-zkb-zurich",
+      "it": "specialista-nel-finanziamento-di-processi-e-progetti-zurcher-kantonalbank-zurich",
+      "en": "specialist-in-processes-and-projects-financing-zurcher-kantonalbank-zurich",
+      "fr": "specialiste-en-financement-des-processus-et-projets-zurcher-kantonalbank-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "url|https://apply.refline.ch/514915/2958/pub/1/index.html": {
+    "canonicalSlug": "apprendistato-di-prova-come-tecnico-di-laboratorio-efz-chimica-kantonale-verwaltung-graubunden-chur",
+    "slugByLocale": {
+      "de": "schnupperlehre-als-laborant-in-efz-chemie-kanton-gr-ch",
+      "it": "apprendistato-di-prova-come-tecnico-di-laboratorio-efz-chimica-kantonale-verwaltung-graubunden-chur",
+      "en": "trial-apprenticeship-as-a-laboratory-technician-efz-chemistry-kantonale-verwaltung-graubunden-chur",
+      "fr": "apprentissage-experimental-en-tant-que-technicien-de-laboratoire-efz-chimie-kantonale-verwaltung-graubunden-chur"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2959/pub/1/index.html": {
+    "canonicalSlug": "assaggio-professionale-come-disegnatore-disegnatrice-efz-ingegneria-civile-kantonale-verwaltung-graubunden-chur",
+    "slugByLocale": {
+      "de": "schnupperlehre-als-zeichner-in-efz-ingenieurbau-kanton-gr-ch",
+      "it": "assaggio-professionale-come-disegnatore-disegnatrice-efz-ingegneria-civile-kantonale-verwaltung-graubunden-chur",
+      "en": "work-experience-placement-as-draughtsman-draughtswoman-efz-civil-engineering-kantonale-verwaltung-graubunden-chur",
+      "fr": "stage-de-decouverte-de-dessinateur-dessinatrice-efz-genie-civil-kantonale-verwaltung-graubunden-chur"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2949/pub/1/index.html": {
+    "canonicalSlug": "addetto-a-alla-manutenzione-stradale-a-disentis-muster-kantonale-verwaltung-graubunden-ilanz",
+    "slugByLocale": {
+      "de": "strassenwart-in-in-disentis-muster-kanton-gr-ch",
+      "it": "addetto-a-alla-manutenzione-stradale-a-disentis-muster-kantonale-verwaltung-graubunden-ilanz",
+      "en": "road-maintenance-worker-in-disentis-muster-kantonale-verwaltung-graubunden-ilanz",
+      "fr": "agent-e-de-voirie-a-disentis-muster-kantonale-verwaltung-graubunden-ilanz"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2953/pub/1/index.html": {
+    "canonicalSlug": "responsabile-dei-servizi-centrali-kantonale-verwaltung-graubunden-landquart",
+    "slugByLocale": {
+      "de": "leiter-in-zentrale-dienste-kanton-gr-ch",
+      "it": "responsabile-dei-servizi-centrali-kantonale-verwaltung-graubunden-landquart",
+      "en": "head-of-central-services-kantonale-verwaltung-graubunden-landquart",
+      "fr": "responsable-des-services-centraux-kantonale-verwaltung-graubunden-landquart"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2955/pub/1/index.html": {
+    "canonicalSlug": "consulente-e-insegnante-in-agricoltura-biologica-kantonale-verwaltung-graubunden-landquart",
+    "slugByLocale": {
+      "de": "berater-in-und-lehrer-in-biolandbau-kanton-gr-ch",
+      "it": "consulente-e-insegnante-in-agricoltura-biologica-kantonale-verwaltung-graubunden-landquart",
+      "en": "advisor-and-teacher-in-organic-farming-kantonale-verwaltung-graubunden-landquart",
+      "fr": "conseiller-et-enseignant-en-agriculture-biologique-kantonale-verwaltung-graubunden-landquart"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2939/pub/6/index.html": {
+    "canonicalSlug": "sostituto-sostituta-della-responsabile-cantonale-della-protezione-dei-dati-kantonale-verwaltung-graubunden-chur",
+    "slugByLocale": {
+      "de": "stellvertreter-in-der-kantonalen-datenschutzbeauftragten-kanton-gr-ch",
+      "it": "sostituto-sostituta-della-responsabile-cantonale-della-protezione-dei-dati-kantonale-verwaltung-graubunden-chur",
+      "en": "deputy-to-the-cantonal-data-protection-officer-kantonale-verwaltung-graubunden-chur",
+      "fr": "substitut-e-de-la-responsable-cantonale-de-la-protection-des-donnees-kantonale-verwaltung-graubunden-chur"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2952/pub/1/index.html": {
+    "canonicalSlug": "specialista-borse-di-studio-kantonale-verwaltung-graubunden-chur",
+    "slugByLocale": {
+      "de": "fachspezialist-in-stipendien-kanton-gr-ch",
+      "it": "specialista-borse-di-studio-kantonale-verwaltung-graubunden-chur",
+      "en": "specialist-scholarships-kantonale-verwaltung-graubunden-chur",
+      "fr": "specialiste-des-bourses-d-etudes-kantonale-verwaltung-graubunden-chur"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2941/pub/1/index.html": {
+    "canonicalSlug": "impiegato-a-vigilanza-forestale-kantonale-verwaltung-graubunden-chur",
+    "slugByLocale": {
+      "de": "sachbearbeiter-in-waldaufsicht-kanton-gr-ch",
+      "it": "impiegato-a-vigilanza-forestale-kantonale-verwaltung-graubunden-chur",
+      "en": "forest-supervision-officer-kantonale-verwaltung-graubunden-chur",
+      "fr": "employe-e-surveillance-forestiere-kantonale-verwaltung-graubunden-chur"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "url|https://apply.refline.ch/514915/2956/pub/1/index.html": {
+    "canonicalSlug": "ausiliario-addetto-vivaio-ingaggio-a-ore-kantonale-verwaltung-graubunden-cazis",
+    "slugByLocale": {
+      "de": "mitarbeiter-in-gartnerei-aushilfe-im-stundenlohn-kanton-gr-ch",
+      "it": "ausiliario-addetto-vivaio-ingaggio-a-ore-kantonale-verwaltung-graubunden-cazis",
+      "en": "horticulture-nursery-assistant-hourly-kantonale-verwaltung-graubunden-cazis",
+      "fr": "aide-horticulteur-aide-jardinier-a-taux-horaire-kantonale-verwaltung-graubunden-cazis"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "GR"
+  },
+  "id|cordenpharma.com|21062": {
+    "canonicalSlug": "hr-generalist-50-60-a-tempo-determinato-cordenpharma-ettingen",
+    "slugByLocale": {
+      "de": "hr-generalist-50-60-befristet-cordenpharma-ettingen",
+      "it": "hr-generalist-50-60-a-tempo-determinato-cordenpharma-ettingen",
+      "en": "hr-generalist-50-60-fixed-term-cordenpharma-ettingen",
+      "fr": "generaliste-rh-50-60-en-cdd-cordenpharma-ettingen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BL"
+  },
+  "id|softgarden.io|69278142": {
+    "canonicalSlug": "apprendista-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-assurances-lausanne",
+    "slugByLocale": {
+      "fr": "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch",
+      "it": "apprendista-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-assurances-lausanne",
+      "en": "apprentice-interactive-media-designer-cfc-m-f-x-in-lausanne-vaudoise-assurances-lausanne",
+      "de": "lehrling-interactive-media-designer-cfc-m-w-x-in-lausanne-vaudoise-assurances-lausanne"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "VD"
+  },
+  "id|softgarden.io|69283247": {
+    "canonicalSlug": "collaboratore-trice-supporto-prestazioni-indennita-giornaliera-di-malattia-m-f-d-80-100-vaudoise-assurances-bern",
+    "slugByLocale": {
+      "de": "mitarbeiter-in-support-leistungen-krankentaggeld-m-w-d-80-100-vaudoise-ch",
+      "it": "collaboratore-trice-supporto-prestazioni-indennita-giornaliera-di-malattia-m-f-d-80-100-vaudoise-assurances-bern",
+      "en": "support-employee-sickness-daily-benefits-m-f-d-80-100-vaudoise-assurances-bern",
+      "fr": "collaborateur-trice-support-prestations-indemnite-journaliere-maladie-h-f-d-80-100-vaudoise-assurances-bern"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "BE"
+  },
+  "id|jobylon.com|403654": {
+    "canonicalSlug": "responsabile-comunicazione-100-localsearch-zurich",
+    "slugByLocale": {
+      "de": "communications-manager-100-localsearch-ch",
+      "it": "responsabile-comunicazione-100-localsearch-zurich",
+      "fr": "responsable-communication-100-localsearch-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "url|https://jobs.globus.ch/verkaufsberaterin-homelifestyle-40-80-wmd-de-j2580.html": {
+    "canonicalSlug": "consulente-di-vendita-home-lifestyle-40-80-f-m-d-globus-zurich-bahnhofstrasse",
+    "slugByLocale": {
+      "de": "verkaufsberater-in-home-lifestyle-40-80-w-m-d-globus-ch",
+      "it": "consulente-di-vendita-home-lifestyle-40-80-f-m-d-globus-zurich-bahnhofstrasse",
+      "en": "sales-consultant-home-lifestyle-40-80-m-f-d-globus-zurich-bahnhofstrasse",
+      "fr": "conseiller-ere-en-vente-home-lifestyle-40-80-f-h-globus-zurich-bahnhofstrasse"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|personio.de|2931539": {
+    "canonicalSlug": "tecnico-di-servizio-per-macchine-da-caffe-junior-felfel-zurich",
+    "slugByLocale": {
+      "de": "servicetechniker-in-kaffeemaschinen-junior-felfel-zurich",
+      "it": "tecnico-di-servizio-per-macchine-da-caffe-junior-felfel-zurich",
+      "en": "coffee-machine-service-technician-junior-felfel-zurich",
+      "fr": "technicien-de-service-pour-machines-a-cafe-junior-felfel-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|recruitingapp-2850.umantis.com|1587": {
+    "canonicalSlug": "responsabile-vendite-conferenze-ed-eventi-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "responsabile-vendite-conferenze-ed-eventi-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "conference-events-sales-manager-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "responsable-des-ventes-de-conferences-et-evenements-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1594": {
+    "canonicalSlug": "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen",
+    "slugByLocale": {
+      "de": "spa-service-agent-w-m-i-100-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1633": {
+    "canonicalSlug": "pool-allrounder-f-m-i-hourly-salari-help-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "pool-allrounder-f-m-i-hourly-salari-help-burgenstock-hotels-ag-obburgen",
+      "en": "pool-allrounder-f-m-i-hourly-wage-help-burgenstock-hotels-ag-obburgen",
+      "de": "pool-allrounder-w-m-i-aushilfe-im-stundenlohn-buergenstock-hotels-obburgen",
+      "fr": "pool-allrounder-f-m-i-aide-salariale-horaire-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1341": {
+    "canonicalSlug": "sky-boutique-sales-assistant-100-w-m-i-buergenstock-hotels-obburgen",
+    "slugByLocale": {
+      "de": "sky-boutique-sales-assistant-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "assistant-commercial-sky-boutique-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1642": {
+    "canonicalSlug": "kids-club-agent-20-40-w-m-i-buergenstock-hotels-obburgen",
+    "slugByLocale": {
+      "de": "kids-club-agent-20-40-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "agent-du-club-pour-enfants-20-40-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1641": {
+    "canonicalSlug": "responsabile-del-bar-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "responsabile-del-bar-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "bar-manager-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "bar-manager-w-m-i-burgenstock-hotels-ag-obburgen",
+      "fr": "gestionnaire-de-barres-w-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1639": {
+    "canonicalSlug": "lingerie-collaboratore-trice-100-w-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "lingerie-collaboratore-trice-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "lingerie-mitarbeiter-100-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1439": {
+    "canonicalSlug": "assistant-night-manager-100-w-m-i-buergenstock-hotels-obburgen",
+    "slugByLocale": {
+      "de": "assistant-night-manager-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "gestionnaire-de-nuit-adjoint-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1589": {
+    "canonicalSlug": "assistente-di-pulizia-100-w-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "assistente-di-pulizia-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "house-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces-surfaces",
+      "de": "housekeeping-attendant-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "employe-de-menage-100-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1643": {
+    "canonicalSlug": "ufficio-anteriore-guest-relation-agent-100-m-f-d-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "ufficio-anteriore-guest-relation-agent-100-m-f-d-burgenstock-hotels-ag-obburgen",
+      "de": "front-office-guest-relation-agent-100-m-w-d-buergenstock-hotels-obburgen",
+      "fr": "agent-e-d-accueil-et-relations-clients-100-h-f-d-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1644": {
+    "canonicalSlug": "assistente-sky-boutique-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "assistente-sky-boutique-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "assistant-manager-sky-boutique-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "directeur-adjoint-sky-boutique-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1645": {
+    "canonicalSlug": "fiorista-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "fiorista-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "floristin-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|hitachienergy.com|jid3-230955": {
+    "canonicalSlug": "internship-in-cfd-simulazioni-per-interruttori-ad-alta-tensione-80-100-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "internship-in-cfd-simulazioni-per-interruttori-ad-alta-tensione-80-100-m-f-d-hitachi-energy-zurich",
+      "en": "internship-in-cfd-simulations-for-high-voltage-circuit-breakers-80-100-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "praktikum-in-cfd-simulationen-fur-hochspannungsschalter-80-100-m-w-d-hitachi-energy-zurich",
+      "fr": "stage-dans-les-simulations-cfd-pour-disjoncteurs-haute-tension-80-100-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-231075": {
+    "canonicalSlug": "factory-quality-assurance-specialista-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "factory-quality-assurance-specialista-f-m-d-hitachi-energy-zurich",
+      "de": "factory-quality-assurance-specialist-f-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "factory-qualite-assurance-specialiste-f-m-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-230581": {
+    "canonicalSlug": "gestione-del-supporto-clienti-e-vendite-m-f-d-hitachi-energy-turgi",
+    "slugByLocale": {
+      "it": "gestione-del-supporto-clienti-e-vendite-m-f-d-hitachi-energy-turgi",
+      "en": "tendering-sales-support-manager-f-m-d-hitachi-energy-turgi-switzerland",
+      "de": "manager-fur-ausschreibungen-und-vertriebsunterstutzung-m-w-d-hitachi-energy-turgi",
+      "fr": "gestionnaire-de-support-d-appel-d-offres-et-de-vente-h-f-d-hitachi-energy-turgi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "TI"
+  },
+  "id|hitachienergy.com|jid3-230608": {
+    "canonicalSlug": "order-management-capo-squadra-f-m-d-hitachi-energy-baden",
+    "slugByLocale": {
+      "it": "order-management-capo-squadra-f-m-d-hitachi-energy-baden",
+      "en": "order-management-team-leader-f-m-d-hitachi-energy-baden-switzerland",
+      "de": "teamleiter-auftragsmanagement-m-w-d-hitachi-energy-baden",
+      "fr": "chef-d-equipe-de-gestion-des-commandes-h-f-d-hitachi-energy-baden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-230703": {
+    "canonicalSlug": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich",
+      "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "projektleiter-primartechnik-m-w-d-hitachi-energy-zurich",
+      "fr": "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-230757": {
+    "canonicalSlug": "gestione-dei-processi-aziendali-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "gestione-dei-processi-aziendali-m-f-d-hitachi-energy-zurich",
+      "en": "business-process-manager-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "geschaftsprozessmanager-m-w-d-hitachi-energy-zurich",
+      "fr": "gestionnaire-de-processus-operationnels-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-230336": {
+    "canonicalSlug": "tirocinio-nello-sviluppo-di-sistemi-elettrici-assistito-dall-ia-m-f-d-hitachi-energy-baden-daettwil-switzerland",
+    "slugByLocale": {
+      "it": "tirocinio-nello-sviluppo-di-sistemi-elettrici-assistito-dall-ia-m-f-d-hitachi-energy-baden-daettwil-switzerland",
+      "en": "internship-in-ai-assisted-power-systems-development-f-m-d-hitachi-energy-baden-daettwil-switzerland",
+      "de": "praktikum-in-der-entwicklung-von-ai-assisted-power-systems-m-w-d-hitachi-energy-baden-daettwil-switzerland",
+      "fr": "stage-dans-le-developpement-de-systemes-d-alimentation-assistee-par-ai-h-f-d-hitachi-energy-baden-daettwil-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-230138": {
+    "canonicalSlug": "leader-del-progetto-tecnico-sic-chip-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "leader-del-progetto-tecnico-sic-chip-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "sic-chip-technical-project-leader-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "sic-chip-technischer-projektleiter-m-w-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "chef-de-projet-technique-sic-chip-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-230228": {
+    "canonicalSlug": "tirocinio-nello-sviluppo-di-moduli-di-potenza-assistito-dall-ia-m-f-d-hitachi-energy-baden-daettwil",
+    "slugByLocale": {
+      "it": "tirocinio-nello-sviluppo-di-moduli-di-potenza-assistito-dall-ia-m-f-d-hitachi-energy-baden-daettwil",
+      "en": "internship-in-ai-assisted-power-module-development-f-m-d-hitachi-energy-baden-daettwil-switzerland",
+      "de": "praktikum-in-ai-assisted-power-module-entwicklung-m-w-d-hitachi-energy-baden-daettwil",
+      "fr": "stage-dans-le-developpement-de-modules-d-alimentation-assistee-par-ai-h-f-d-hitachi-energy-baden-daettwil"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229752": {
+    "canonicalSlug": "studente-lavoratore-a-supporto-delle-risorse-umane-e-dei-servizi-di-sede-con-competenze-ingegneristiche-40-m-f-d-hitachi",
+    "slugByLocale": {
+      "it": "studente-lavoratore-a-supporto-delle-risorse-umane-e-dei-servizi-di-sede-con-competenze-ingegneristiche-40-m-f-d-hitachi",
+      "en": "working-student-supporting-hr-site-services-with-engineering-know-how-40-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "werkstudent-in-zur-unterstutzung-von-hr-standortservices-mit-technischem-know-how-40-m-w-d-hitachi-energy-zurich",
+      "fr": "etudiant-salarie-en-soutien-aux-rh-et-aux-services-du-site-avec-un-savoir-faire-en-ingenierie-40-h-f-d-hitachi-energy"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229851": {
+    "canonicalSlug": "system-engineering-capo-team-f-m-d-hitachi-energy-turgi",
+    "slugByLocale": {
+      "it": "system-engineering-capo-team-f-m-d-hitachi-energy-turgi",
+      "en": "system-engineering-team-lead-f-m-d-hitachi-energy-turgi-switzerland",
+      "de": "system-engineering-teamleiter-f-m-d-hitachi-energy-turgi-switzerland",
+      "fr": "system-engineering-chef-d-equipe-f-m-d-hitachi-energy-turgi-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "TI"
+  },
+  "id|hitachienergy.com|jid3-229612": {
+    "canonicalSlug": "gestione-dei-processi-aziendali-internship-di-miglioramento-continuo-studente-di-lavoro-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "gestione-dei-processi-aziendali-internship-di-miglioramento-continuo-studente-di-lavoro-m-f-d-hitachi-energy-zurich",
+      "en": "business-process-management-continuous-improvement-internship-working-student-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "business-process-management-continuous-improvement-praktikum-werkstudent-m-w-d-hitachi-energy-zurich",
+      "fr": "gestion-des-processus-d-affaires-et-amelioration-continue-stage-etudiant-en-travail-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229644": {
+    "canonicalSlug": "stage-in-project-management-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "stage-in-project-management-m-f-d-hitachi-energy-zurich",
+      "en": "internship-in-project-management-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "praktikum-im-projektmanagement-m-w-d-hitachi-energy-zurich-switzerland",
+      "fr": "stage-en-gestion-de-projet-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229646": {
+    "canonicalSlug": "interno-di-conformita-regolatore-esterno-scm-m-f-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "interno-di-conformita-regolatore-esterno-scm-m-f-d-hitachi-energy-zurich-switzerland",
+      "en": "scm-external-regulatory-compliance-internship-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "scm-external-regulatory-compliance-praktikum-m-w-d-hitachi-energy-zurich",
+      "fr": "scm-conformite-reglementaire-externe-stage-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229649": {
+    "canonicalSlug": "proprietario-del-processo-di-business-strategico-di-fabbrica-hitachi-energy-molinazzo-di-monteggio-switzerland",
+    "slugByLocale": {
+      "it": "proprietario-del-processo-di-business-strategico-di-fabbrica-hitachi-energy-molinazzo-di-monteggio-switzerland",
+      "en": "factory-strategic-business-process-owner-hitachi-energy-molinazzo-di-monteggio-switzerland",
+      "de": "verantwortliche-person-fur-strategische-geschaftsprozesse-im-werk-hitachi-energy-molinazzo-di-monteggio-switzerland",
+      "fr": "proprietaire-de-processus-d-affaires-strategiques-d-usine-hitachi-energy-molinazzo-di-monteggio-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "TI"
+  },
+  "id|hitachienergy.com|jid3-229656": {
+    "canonicalSlug": "supply-chain-excellence-specialista-gcb-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "supply-chain-excellence-specialista-gcb-hitachi-energy-zurich",
+      "en": "supply-chain-excellence-specialist-gcb-hitachi-energy-zurich-switzerland",
+      "de": "lieferkette-excellence-spezialist-gcb-hitachi-energy-zurich-switzerland",
+      "fr": "chaine-d-approvisionnement-excellence-specialiste-gcb-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229189": {
+    "canonicalSlug": "operatore-trice-di-impianto-80-100-m-f-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "operatore-trice-di-impianto-80-100-m-f-d-hitachi-energy-zurich-switzerland",
+      "en": "plant-operator-80-100-m-f-d-hitachi-energy-zurich-switzerland",
+      "de": "anlagenfuhrer-in-80-100-w-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "conducteur-trice-d-installations-80-100-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229299": {
+    "canonicalSlug": "compratore-operativo-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "compratore-operativo-hitachi-energy-zurich-switzerland",
+      "en": "operational-buyer-hitachi-energy-zurich-switzerland",
+      "de": "operativer-kaufer-hitachi-energy-zurich-switzerland",
+      "fr": "acheteur-operationnel-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228762": {
+    "canonicalSlug": "gcb-gestione-delle-offerte-m-f-d-hitachi-energy-zurich-32a4e12f2d",
+    "slugByLocale": {
+      "it": "gcb-gestione-delle-offerte-m-f-d-hitachi-energy-zurich-32a4e12f2d",
+      "en": "gcb-tendering-manager-f-m-d-hitachi-energy-zurich-switzerland-fnfj1u",
+      "fr": "gestionnaire-d-appel-d-offres-gcb-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-229013": {
+    "canonicalSlug": "digital-ai-transformation-lead-m-f-d-semiconduttori-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "digital-ai-transformation-lead-m-f-d-semiconduttori-hitachi-energy-lenzburg",
+      "en": "digital-ai-transformation-lead-f-m-d-semiconductors-hitachi-energy-lenzburg-switzerland",
+      "de": "digital-ai-transformation-lead-m-w-d-halbleiter-hitachi-energy-lenzburg",
+      "fr": "lead-de-transformation-numerique-et-ai-h-f-d-semi-conducteurs-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228723": {
+    "canonicalSlug": "gestione-dei-dati-dell-unita-aziendale-di-integrazione-della-griglia-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "gestione-dei-dati-dell-unita-aziendale-di-integrazione-della-griglia-m-f-d-hitachi-energy-zurich",
+      "en": "grid-integration-business-unit-data-management-manager-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "grid-integration-business-unit-datenmanagement-manager-m-w-d-hitachi-energy-zurich",
+      "fr": "grid-integration-business-unit-gestionnaire-de-gestion-de-donnees-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228861": {
+    "canonicalSlug": "machine-operatore-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "machine-operatore-f-m-d-hitachi-energy-zurich",
+      "de": "machine-operator-f-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "machine-operateur-f-m-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228866": {
+    "canonicalSlug": "montatore-trice-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "montatore-trice-m-f-d-hitachi-energy-zurich",
+      "en": "installer-m-f-d-hitachi-energy-zurich",
+      "de": "monteur-in-w-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "monteur-euse-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228937": {
+    "canonicalSlug": "tender-and-quotation-specialista-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "tender-and-quotation-specialista-f-m-d-hitachi-energy-zurich",
+      "en": "tender-and-quotation-specialist-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "tender-and-quotation-spezialist-f-m-d-hitachi-energy-zurich",
+      "fr": "tender-and-quotation-specialiste-f-m-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228985": {
+    "canonicalSlug": "montaggio-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "montaggio-m-f-d-hitachi-energy-zurich",
+      "en": "assembly-m-f-d-hitachi-energy-zurich",
+      "de": "assembler-f-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "assemblage-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228630": {
+    "canonicalSlug": "capo-squadra-customer-quality-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "capo-squadra-customer-quality-f-m-d-hitachi-energy-zurich",
+      "en": "team-leader-customer-quality-f-m-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228142": {
+    "canonicalSlug": "responsabile-vendite-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "responsabile-vendite-m-f-d-hitachi-energy-zurich",
+      "en": "sales-manager-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "verkaufsleiter-m-w-d-hitachi-energy-zurich",
+      "fr": "directeur-des-ventes-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228278": {
+    "canonicalSlug": "maintenance-operatore-w-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "maintenance-operatore-w-m-d-hitachi-energy-lenzburg",
+      "de": "maintenance-operator-w-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "maintenance-operateur-w-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228286": {
+    "canonicalSlug": "tecnico-a-di-produzione-per-la-fabbricazione-di-semiconduttori-m-f-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "tecnico-a-di-produzione-per-la-fabbricazione-di-semiconduttori-m-f-d-hitachi-energy-lenzburg",
+      "en": "production-technician-in-semiconductor-manufacturing-m-f-d-hitachi-energy-lenzburg",
+      "de": "produktionstechniker-in-halbleiterfertigung-w-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "technicien-technicienne-de-production-dans-la-fabrication-de-semi-conducteurs-h-f-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228384": {
+    "canonicalSlug": "senior-commercial-tendering-specialista-f-m-d-hitachi-energy-baden",
+    "slugByLocale": {
+      "it": "senior-commercial-tendering-specialista-f-m-d-hitachi-energy-baden",
+      "en": "senior-commercial-tendering-specialist-f-m-d-hitachi-energy-baden-switzerland",
+      "de": "senior-commercial-tendering-spezialist-f-m-d-hitachi-energy-baden",
+      "fr": "senior-commercial-tendering-specialiste-f-m-d-hitachi-energy-baden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228456": {
+    "canonicalSlug": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
+    "slugByLocale": {
+      "it": "tornitore-trice-cnc-m-f-d-hitachi-energy-zurich-320cfa9443",
+      "en": "cnc-turner-m-f-d-hitachi-energy-zurich",
+      "de": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland-fnflao",
+      "fr": "tourneur-tourneuse-cnc-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228113": {
+    "canonicalSlug": "territorio-sales-manager-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "territorio-sales-manager-m-f-d-hitachi-energy-zurich",
+      "en": "territory-sales-manager-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "territorialer-verkaufsleiter-m-w-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-228119": {
+    "canonicalSlug": "area-sales-manager-f-m-d-hitachi-energy-wettingen-switzerland",
+    "slugByLocale": {
+      "en": "area-sales-manager-f-m-d-hitachi-energy-wettingen-switzerland",
+      "fr": "gestionnaire-regional-des-ventes-h-f-d-hitachi-energy-wettingen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228156": {
+    "canonicalSlug": "technical-tendering-specialista-substation-automation-f-m-d-hitachi-energy-baden",
+    "slugByLocale": {
+      "it": "technical-tendering-specialista-substation-automation-f-m-d-hitachi-energy-baden",
+      "en": "technical-tendering-specialist-substation-automation-f-m-d-hitachi-energy-baden-switzerland",
+      "de": "technical-tendering-spezialist-substation-automation-f-m-d-hitachi-energy-baden",
+      "fr": "technical-tendering-specialiste-substation-automation-f-m-d-hitachi-energy-baden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228158": {
+    "canonicalSlug": "senior-technical-tendering-specialista-substation-automation-f-m-d-hitachi-energy-baden",
+    "slugByLocale": {
+      "it": "senior-technical-tendering-specialista-substation-automation-f-m-d-hitachi-energy-baden",
+      "en": "senior-technical-tendering-specialist-substation-automation-f-m-d-hitachi-energy-baden-switzerland",
+      "de": "senior-technical-tendering-spezialist-substation-automation-f-m-d-hitachi-energy-baden",
+      "fr": "senior-technical-tendering-specialiste-substation-automation-f-m-d-hitachi-energy-baden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-228297": {
+    "canonicalSlug": "tender-specialista-f-m-d-hitachi-energy-turgi-1047f49cef",
+    "slugByLocale": {
+      "it": "tender-specialista-f-m-d-hitachi-energy-turgi-1047f49cef",
+      "en": "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland-fnfmol",
+      "de": "tender-spezialist-f-m-d-hitachi-energy-turgi",
+      "fr": "tender-specialiste-f-m-d-hitachi-energy-turgi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "TI"
+  },
+  "id|hitachienergy.com|jid3-227470": {
+    "canonicalSlug": "capo-team-sales-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "capo-team-sales-f-m-d-hitachi-energy-zurich",
+      "en": "team-lead-sales-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "teamleiter-sales-f-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "chef-d-equipe-sales-f-m-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-227472": {
+    "canonicalSlug": "ingegnere-failure-analysis-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "ingegnere-failure-analysis-f-m-d-hitachi-energy-lenzburg",
+      "en": "engineer-failure-analysis-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "ingenieur-failure-analysis-f-m-d-hitachi-energy-lenzburg",
+      "fr": "ingenieur-failure-analysis-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227642": {
+    "canonicalSlug": "m-f-d-polimeccanica-hitachi-energy-baden-switzerland",
+    "slugByLocale": {
+      "it": "m-f-d-polimeccanica-hitachi-energy-baden-switzerland",
+      "en": "polymechanic-m-f-d-hitachi-energy-baden-switzerland",
+      "de": "polymechaniker-in-w-m-d-hitachi-energy-baden-switzerland",
+      "fr": "h-f-d-polymecanique-hitachi-energy-baden-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227700": {
+    "canonicalSlug": "gestione-ingegneristica-bimos-backend-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "gestione-ingegneristica-bimos-backend-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "engineering-manager-bimos-backend-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "technischer-leiter-bimos-backend-m-w-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "gestionnaire-d-ingenierie-bimos-backend-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227747": {
+    "canonicalSlug": "tecnico-nel-laboratorio-delle-prestazioni-m-f-d-temporaneamente-per-12-mesi-hitachi-energy-baden-switzerland",
+    "slugByLocale": {
+      "it": "tecnico-nel-laboratorio-delle-prestazioni-m-f-d-temporaneamente-per-12-mesi-hitachi-energy-baden-switzerland",
+      "en": "technician-in-the-performance-laboratory-m-f-d-temporarily-for-12-months-hitachi-energy-baden-switzerland",
+      "de": "monteur-in-im-leistungslabor-w-m-d-befristet-fur-12-monate-hitachi-energy-baden-switzerland",
+      "fr": "technicien-au-laboratoire-de-performance-h-f-d-temporairement-pendant-12-mois-hitachi-energy-baden-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227825": {
+    "canonicalSlug": "impilatore-di-processo-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "impilatore-di-processo-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "de": "process-supporter-implant-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "supporteur-de-processus-implant-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227848": {
+    "canonicalSlug": "supervisore-di-produzione-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "supervisore-di-produzione-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "production-supervisor-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "de": "supervisor-in-produktion-w-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "superviseur-de-production-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227854": {
+    "canonicalSlug": "capo-turno-w-m-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "capo-turno-w-m-d-hitachi-energy-zurich-switzerland",
+      "en": "shift-leader-w-m-d-hitachi-energy-zurich-switzerland",
+      "de": "schichtleiter-in-w-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "chef-d-equipe-w-m-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-227884": {
+    "canonicalSlug": "tecnico-di-manutenzione-e-assistenza-m-f-d-hitachi-energy-wettingen-switzerland",
+    "slugByLocale": {
+      "it": "tecnico-di-manutenzione-e-assistenza-m-f-d-hitachi-energy-wettingen-switzerland",
+      "en": "maintenance-and-servicing-technician-m-f-d-hitachi-energy-wettingen-switzerland",
+      "de": "wartungs-und-instandhaltungstechniker-in-w-m-d-hitachi-energy-wettingen-switzerland",
+      "fr": "technicien-de-maintenance-et-de-maintenance-h-f-d-hitachi-energy-wettingen-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227534": {
+    "canonicalSlug": "servizio-clienti-ingegnere-high-voltage-products-f-m-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "servizio-clienti-ingegnere-high-voltage-products-f-m-d-hitachi-energy-zurich-switzerland",
+      "en": "customer-service-engineer-high-voltage-products-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "kundendienst-ingenieur-high-voltage-products-f-m-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-227544": {
+    "canonicalSlug": "manutenzione-shift-tecnico-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "manutenzione-shift-tecnico-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "shift-maintenance-technician-f-m-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227596": {
+    "canonicalSlug": "tester-di-laboratorio-ad-alta-tensione-m-f-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "tester-di-laboratorio-ad-alta-tensione-m-f-d-hitachi-energy-zurich-switzerland",
+      "en": "high-voltage-laboratory-tester-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "hochspannungslabortester-m-w-d-hitachi-energy-zurich",
+      "fr": "testeur-de-laboratoire-haute-tension-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-227616": {
+    "canonicalSlug": "capo-turno-m-w-d-hitachi-energy-klingnau-switzerland",
+    "slugByLocale": {
+      "it": "capo-turno-m-w-d-hitachi-energy-klingnau-switzerland",
+      "de": "shift-leader-m-w-d-hitachi-energy-klingnau-switzerland",
+      "fr": "maj-leader-h-f-d-hitachi-energy-klingnau-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227051": {
+    "canonicalSlug": "semiconductor-shift-maintenance-ingegnere-implant-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "semiconductor-shift-maintenance-ingegnere-implant-f-m-d-hitachi-energy-lenzburg",
+      "en": "semiconductor-shift-maintenance-engineer-implant-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "semiconductor-shift-maintenance-ingenieur-implant-f-m-d-hitachi-energy-lenzburg",
+      "fr": "semiconductor-shift-maintenance-ingenieur-implant-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227070": {
+    "canonicalSlug": "photolithography-process-ingegnere-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "photolithography-process-ingegnere-f-m-d-hitachi-energy-lenzburg",
+      "en": "photolithography-process-engineer-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "photolithography-process-ingenieur-f-m-d-hitachi-energy-lenzburg",
+      "fr": "photolithography-process-ingenieur-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227111": {
+    "canonicalSlug": "senior-electronics-technician-elettronica-di-potere-testing-m-f-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "senior-electronics-technician-elettronica-di-potere-testing-m-f-d-hitachi-energy-lenzburg",
+      "en": "senior-electronics-technician-power-electronics-testing-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "senior-electronics-techniker-power-electronics-testing-f-m-d-hitachi-energy-lenzburg",
+      "fr": "senior-electronics-technicien-power-electronics-testing-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227133": {
+    "canonicalSlug": "componenti-di-isolamento-del-direttore-di-fabbrica-laminati-m-f-d-hitachi-energy-klingnau-switzerland",
+    "slugByLocale": {
+      "it": "componenti-di-isolamento-del-direttore-di-fabbrica-laminati-m-f-d-hitachi-energy-klingnau-switzerland",
+      "en": "factory-manager-insulation-components-laminates-f-m-d-hitachi-energy-klingnau-switzerland",
+      "de": "fabrikmanager-isolierkomponenten-laminate-m-w-d-hitachi-energy-klingnau-switzerland",
+      "fr": "composants-d-isolation-du-gestionnaire-d-usine-laminates-h-f-d-hitachi-energy-klingnau-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227143": {
+    "canonicalSlug": "factory-digital-ai-specialista-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "factory-digital-ai-specialista-f-m-d-hitachi-energy-lenzburg",
+      "en": "factory-digital-ai-specialist-f-m-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227157": {
+    "canonicalSlug": "mes-factory-integration-ingegnere-bimos-backend-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "mes-factory-integration-ingegnere-bimos-backend-f-m-d-hitachi-energy-lenzburg",
+      "en": "mes-factory-integration-engineer-bimos-backend-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "mes-factory-integration-ingenieur-bimos-backend-f-m-d-hitachi-energy-lenzburg",
+      "fr": "mes-factory-integration-ingenieur-bimos-backend-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227159": {
+    "canonicalSlug": "continuous-improvement-maintenance-specialista-f-m-d-hitachi-energy-klingnau",
+    "slugByLocale": {
+      "it": "continuous-improvement-maintenance-specialista-f-m-d-hitachi-energy-klingnau",
+      "en": "quality-assurance-specialist-m-f-d-hitachi-energy-klingnau-switzerland",
+      "de": "continuous-improvement-maintenance-specialist-f-m-d-hitachi-energy-klingnau-switzerland",
+      "fr": "continuous-improvement-maintenance-specialiste-f-m-d-hitachi-energy-klingnau"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227161": {
+    "canonicalSlug": "facility-technician-utilita-chimica-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "facility-technician-utilita-chimica-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "facility-technician-chemical-utilities-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "facility-techniker-chemical-utilities-f-m-d-hitachi-energy-lenzburg",
+      "fr": "facility-technicien-chemical-utilities-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227198": {
+    "canonicalSlug": "semiconductor-shift-maintenance-ingegnere-or-technician-diffusion-f-m-d-hitachi-energy-lenzburg",
+    "slugByLocale": {
+      "it": "semiconductor-shift-maintenance-ingegnere-or-technician-diffusion-f-m-d-hitachi-energy-lenzburg",
+      "en": "semiconductor-shift-maintenance-engineer-or-technician-diffusion-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "de": "semiconductor-shift-maintenance-ingenieur-or-techniker-diffusion-f-m-d-hitachi-energy-lenzburg",
+      "fr": "semiconductor-shift-maintenance-ingenieur-or-technicien-diffusion-f-m-d-hitachi-energy-lenzburg"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227205": {
+    "canonicalSlug": "regolatore-di-fabbrica-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "regolatore-di-fabbrica-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "factory-controller-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "controleur-d-usine-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-227294": {
+    "canonicalSlug": "litografia-del-supporto-di-processo-m-f-d-hitachi-energy-lenzburg-switzerland",
+    "slugByLocale": {
+      "it": "litografia-del-supporto-di-processo-m-f-d-hitachi-energy-lenzburg-switzerland",
+      "en": "process-supporter-lithography-m-f-d-hitachi-energy-lenzburg",
+      "de": "process-supporter-lithographie-f-m-d-hitachi-energy-lenzburg-switzerland",
+      "fr": "supporteur-de-processus-lithographie-h-f-d-hitachi-energy-lenzburg-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-226922": {
+    "canonicalSlug": "project-manager-ingegneria-secondaria-m-f-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "project-manager-ingegneria-secondaria-m-f-d-hitachi-energy-zurich-switzerland",
+      "en": "project-manager-secondary-engineering-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "projektleiter-secondary-engineering-m-w-d-hitachi-energy-zurich-switzerland",
+      "fr": "gestionnaire-de-projet-genie-secondaire-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-226609": {
+    "canonicalSlug": "hse-manager-gcb-svizzera-m-f-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "hse-manager-gcb-svizzera-m-f-d-hitachi-energy-zurich",
+      "en": "hse-manager-gcb-switzerland-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "hse-manager-gcb-schweiz-m-w-d-hitachi-energy-zurich",
+      "fr": "hse-manager-gcb-suisse-h-f-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-226652": {
+    "canonicalSlug": "electrical-power-system-quality-ingegnere-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "electrical-power-system-quality-ingegnere-f-m-d-hitachi-energy-zurich",
+      "en": "electrical-power-system-quality-engineer-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "electrical-power-system-qualitat-ingenieur-f-m-d-hitachi-energy-zurich-switzerland",
+      "fr": "electrical-power-system-qualite-ingenieur-f-m-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-226707": {
+    "canonicalSlug": "project-manager-gis-ad-alta-tensione-m-f-d-hitachi-energy-zurich-switzerland",
+    "slugByLocale": {
+      "it": "project-manager-gis-ad-alta-tensione-m-f-d-hitachi-energy-zurich-switzerland",
+      "en": "project-manager-gis-high-voltage-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "projektmanager-gis-hochspannung-m-w-d-hitachi-energy-zurich-switzerland",
+      "fr": "gestionnaire-de-projet-sig-haute-tension-h-f-d-hitachi-energy-zurich-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-226746": {
+    "canonicalSlug": "electrical-technician-in-ricerca-high-voltage-lab-w-m-d-hitachi-energy-baden-daettwil",
+    "slugByLocale": {
+      "it": "electrical-technician-in-ricerca-high-voltage-lab-w-m-d-hitachi-energy-baden-daettwil",
+      "en": "electrical-technician-in-research-high-voltage-lab-w-m-d-hitachi-energy-baden-daettwil-switzerland",
+      "de": "electrical-techniker-in-forschung-high-voltage-lab-w-m-d-hitachi-energy-baden-daettwil",
+      "fr": "electrical-technicien-in-recherche-high-voltage-lab-w-m-d-hitachi-energy-baden-daettwil"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-226572": {
+    "canonicalSlug": "project-lead-ingegnere-f-m-d-hitachi-energy-turgi",
+    "slugByLocale": {
+      "it": "project-lead-ingegnere-f-m-d-hitachi-energy-turgi",
+      "en": "project-lead-engineer-f-m-d-hitachi-energy-turgi-switzerland",
+      "de": "project-lead-ingenieur-f-m-d-hitachi-energy-turgi",
+      "fr": "project-lead-ingenieur-f-m-d-hitachi-energy-turgi"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "TI"
+  },
+  "id|hitachienergy.com|jid3-226300": {
+    "canonicalSlug": "senior-system-ingegnere-scada-rtu-for-substation-automation-f-m-d-hitachi-energy-baden",
+    "slugByLocale": {
+      "it": "senior-system-ingegnere-scada-rtu-for-substation-automation-f-m-d-hitachi-energy-baden",
+      "en": "senior-system-engineer-scada-rtu-for-substation-automation-f-m-d-hitachi-energy-baden-switzerland",
+      "de": "senior-system-ingenieur-scada-rtu-for-substation-automation-f-m-d-hitachi-energy-baden",
+      "fr": "senior-system-ingenieur-scada-rtu-for-substation-automation-f-m-d-hitachi-energy-baden"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-226369": {
+    "canonicalSlug": "project-ingegnere-f-m-d-hitachi-energy-klingnau-switzerland",
+    "slugByLocale": {
+      "it": "project-ingegnere-f-m-d-hitachi-energy-klingnau-switzerland",
+      "en": "project-engineer-f-m-d-hitachi-energy-klingnau-switzerland",
+      "de": "project-ingenieur-f-m-d-hitachi-energy-klingnau-switzerland",
+      "fr": "project-ingenieur-f-m-d-hitachi-energy-klingnau"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|hitachienergy.com|jid3-226395": {
+    "canonicalSlug": "allenatore-tecnico-interruttore-isolato-a-gas-m-f-d-hitachi-energy-ruti-switzerland",
+    "slugByLocale": {
+      "it": "allenatore-tecnico-interruttore-isolato-a-gas-m-f-d-hitachi-energy-ruti-switzerland",
+      "en": "technical-trainer-gas-insulated-switchgear-f-m-d-hitachi-energy-ruti-switzerland",
+      "de": "technischer-trainer-gasisolierte-schaltanlagen-m-w-d-hitachi-energy-ruti-switzerland",
+      "fr": "trainer-technique-interrupteur-a-gaz-isole-h-f-d-hitachi-energy-ruti-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-226502": {
+    "canonicalSlug": "junior-secondary-design-ingegnere-f-m-d-hitachi-energy-zurich",
+    "slugByLocale": {
+      "it": "junior-secondary-design-ingegnere-f-m-d-hitachi-energy-zurich",
+      "en": "junior-secondary-design-engineer-f-m-d-hitachi-energy-zurich-switzerland",
+      "de": "junior-secondary-design-ingenieur-f-m-d-hitachi-energy-zurich",
+      "fr": "junior-secondary-design-ingenieur-f-m-d-hitachi-energy-zurich"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "ZH"
+  },
+  "id|hitachienergy.com|jid3-225860": {
+    "canonicalSlug": "scienziato-in-ai-driven-power-electronics-m-f-d-hitachi-energy-baden-daettwil",
+    "slugByLocale": {
+      "it": "scienziato-in-ai-driven-power-electronics-m-f-d-hitachi-energy-baden-daettwil",
+      "en": "scientist-in-ai-driven-power-electronics-f-m-d-hitachi-energy-baden-daettwil-switzerland",
+      "de": "wissenschaftler-in-ai-driven-power-electronics-m-w-d-hitachi-energy-baden-daettwil",
+      "fr": "scientifique-dans-l-electronique-assistee-par-l-ia-h-f-d-hitachi-energy-baden-daettwil-switzerland"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "AG"
+  },
+  "id|recruitingapp-2850.umantis.com|1637": {
+    "canonicalSlug": "commis-di-sala-ristorazione-in-camera-100-donna-uomo-intersessuale-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "commis-di-sala-ristorazione-in-camera-100-donna-uomo-intersessuale-burgenstock-hotels-ag-obburgen",
+      "de": "commis-de-rang-in-room-dining-100-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1636": {
+    "canonicalSlug": "in-room-dining-supervisore-100-w-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "in-room-dining-supervisore-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "in-room-dining-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1626": {
+    "canonicalSlug": "f-b-supervisore-100-w-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "f-b-supervisore-100-w-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1624": {
+    "canonicalSlug": "barista-stagione-2027-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "barista-stagione-2027-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "bartender-season-2027-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "barkeeper-saison-2027-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "saison-2027-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1616": {
+    "canonicalSlug": "stagione-chef-de-rang-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "stagione-chef-de-rang-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "chef-de-rang-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "chef-de-rang-saison-100-w-m-i-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1608": {
+    "canonicalSlug": "commis-de-rang-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "commis-de-rang-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "commis-de-rang-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "de": "commis-de-rang-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "fr": "commission-de-rang-saison-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1605": {
+    "canonicalSlug": "hostess-stagione-2027-100-m-f-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "it": "hostess-stagione-2027-100-m-f-i-burgenstock-hotels-ag-obburgen",
+      "en": "hostess-season-2027-100-m-f-i-burgenstock-hotels-ag-obburgen",
+      "de": "hostess-saison-2027-100-m-w-i-buergenstock-hotels-obburgen",
+      "fr": "saison-d-accueil-2027-100-m-f-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1649": {
+    "canonicalSlug": "junior-sous-chef-banchetti-m-f-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "de": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen",
+      "it": "junior-sous-chef-banchetti-m-f-i-burgenstock-hotels-ag-obburgen",
+      "fr": "banquet-junior-sous-chef-m-f-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1648": {
+    "canonicalSlug": "demi-chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "de": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "it": "demi-chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "demi-chef-de-partie-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "fr": "demi-chef-de-partie-saisonnier-100-f-h-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1647": {
+    "canonicalSlug": "chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "de": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "it": "chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "chef-de-partie-season-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1646": {
+    "canonicalSlug": "commissione-di-cucina-colazione-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+    "slugByLocale": {
+      "de": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "it": "commissione-di-cucina-colazione-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "en": "commis-de-cuisine-breakfast-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "fr": "commis-de-cuisine-petit-dejeuner-saison-100-f-m-i-burgenstock-hotels-ag-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
+  },
+  "id|recruitingapp-2850.umantis.com|1604": {
+    "canonicalSlug": "lobby-lounge-bar-manager-100-m-w-d-buergenstock-hotels-obburgen",
+    "slugByLocale": {
+      "de": "lobby-lounge-bar-manager-100-m-w-d-buergenstock-hotels-obburgen"
+    },
+    "createdAt": "2026-12-15",
+    "canton": "NW"
   }
 }
