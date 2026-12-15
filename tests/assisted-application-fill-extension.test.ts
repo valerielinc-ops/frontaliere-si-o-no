@@ -376,9 +376,14 @@ describe('fill extension: patterns', () => {
     expect(F.SUBMIT_RE.test('Continuer à postuler')).toBe(false);
   });
 
-  it('recognizes a plain Bewerbung einreichen final link', () => {
+  it('recognizes a plain Bewerbung einreichen or Inoltra la candidatura final link', () => {
     const { F, document } = page('<a href="https://example.test/apply/">Bewerbung einreichen</a>');
     expect(F.finalButton(document)?.element.textContent?.trim()).toBe('Bewerbung einreichen');
+    for (const label of ['Inoltra la candidatura', 'Conferma e inoltra']) {
+      const inoltra = page(`<a href="https://example.test/apply/">${label}</a>`);
+      expect(inoltra.F.finalButton(inoltra.document)?.element.textContent?.trim()).toBe(label);
+      expect(inoltra.F.pageState(inoltra.document).kind).toBe('final');
+    }
   });
 
   it('opens a Deloitte cookie preference center before refusing optional cookies', () => {

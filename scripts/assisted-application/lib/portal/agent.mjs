@@ -85,7 +85,7 @@ const APPLICATION_CONTEXT_RE = /\b(?:application|bewerbung|bewerb(?:en)?|candida
 const NON_APPLICATION_CONTEXT_RE = /\b(?:cookie|preference|privacy\s+setting|consent|newsletter|marketing|subscription|job\s*alert|job[- ]?abo|stellenalarm)\b/iu;
 const PREFERENCE_CONFIRMATION_RE = /\b(?:confirm\w*|conferm\w*|best[aä]tig\w*)\b.{0,24}\b(?:selection|auswahl|selezione|s[eé]lection)\b/iu;
 // A button with one of these words may send the application: only the runner presses it.
-export const FINAL_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina|apply|bewerb|candida|postul)/i;
+export const FINAL_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|inoltra|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina|apply|bewerb|candida|postul)/i;
 const FINAL_CONFIRMATION_RE = /\b(?:best[aä]tig\w*|conferm\w*|confirm\w*)\b/iu;
 const PREFERENCE_SURFACE_RE = /\b(?:cookie|consent|privacy|preference|settings?|account|profile|konto|profil|impostazioni|preferenze|confidentialité|paramètres?)\b/iu;
 const isPreferenceConfirmation = (info = {}) => FINAL_CONFIRMATION_RE.test(String(info.name || ''))
@@ -703,7 +703,7 @@ async function describe(locator) {
 }
 
 /** Why the action must not run on this element; final application clicks remain runner-owned. */
-const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
+const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|inoltra|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
 const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position)|to (?:this )?(?:job|role|position)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|à cette (?:offre|annonce)|à ce poste))?|(?:jetzt\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle))?|candidati(?:\s+(?:ora|manualmente|per questa posizione))?|candidarsi(?:\s+(?:ora|manualmente))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|rellenar(?:\s+la\s+solicitud)?\s+manualmente|solicitar\s+manualmente|start(?:\s+(?:the\s+)?application))\W*$/iu;
 
 function isFinalActionName(name, info = {}) {

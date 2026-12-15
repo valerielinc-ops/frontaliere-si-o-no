@@ -103,7 +103,7 @@ export const WAVE1_CHANNELS = new Set([
 const MAX_AUTH_STEPS = AGENT_ROUNDS;
 const ACCOUNT_VERIFY_RE = /^(verify|verifizieren|bestätigen|verifica|conferma|vérifier|confirmer)$/i;
 const FORGOT_PASSWORD_RE = /(?:forgot(?:ten)?\s+(?:your\s+)?password|password\s+forgotten|passwort\s+vergessen|kennwort\s+vergessen|mot de passe\s+oublié|mot de passe\s+oublie|oubli[ée]\s+(?:(?:votre|le|mon)\s+)?mot de passe|password\s+dimenticat[oa]|hai dimenticato la password|password dimenticata)/i;
-const PASSWORD_RESET_REQUEST_RE = /^(?:send(?:\s+(?:a\s+)?(?:reset\s+)?(?:link|instructions)|(?:\s+a)?\s+new\s+password)|reset\s+password|request\s+(?:a\s+)?password\s+reset|continue|submit|passwort\s+zurücksetzen|kennwort\s+zurücksetzen|(?:neues?\s+)?(?:passwort|kennwort)\s+senden|réinitialiser(?: le mot de passe)?|reinitialiser(?: le mot de passe)?|envoyer(?:\s+(?:les\s+instructions|(?:un\s+|le\s+)?lien|(?:un\s+)?nouveau\s+mot\s+de\s+passe))?|continuer|soumettre|valider|invia(?:\s+nuova\s+password)?|continua|reimposta password)$/i;
+const PASSWORD_RESET_REQUEST_RE = /^(?:send(?:\s+(?:a\s+)?(?:reset\s+)?(?:link|instructions)|(?:\s+a)?\s+new\s+password)|reset\s+password|request\s+(?:a\s+)?password\s+reset|continue|submit|passwort\s+zurücksetzen|kennwort\s+zurücksetzen|(?:neues?\s+)?(?:passwort|kennwort)\s+senden|réinitialiser(?: le mot de passe)?|reinitialiser(?: le mot de passe)?|envoyer(?:\s+(?:les\s+instructions|(?:un\s+|le\s+)?lien|(?:un\s+)?nouveau\s+mot\s+de\s+passe))?|continuer|soumettre|valider|invia(?:\s+nuova\s+password)?|inoltra|continua|reimposta password)$/i;
 const PASSWORD_RESET_REQUEST_CONTEXT_RE = /(?:reset|forgot(?:ten)?|request).{0,30}(?:password|passcode)|(?:password|passcode).{0,30}(?:reset|forgot(?:ten)?|request)|(?:passwort|kennwort).{0,30}(?:vergessen|zurück(?:zu)?setz\p{L}*)|(?:vergessen|zurück(?:zu)?setz\p{L}*).{0,30}(?:passwort|kennwort)|neues?\s+(?:passwort|kennwort)|mot de passe.{0,30}(?:oubli|réinitial|reinitial)|(?:oubli|réinitial|reinitial).{0,30}mot de passe|password.{0,30}(?:dimenticat|reimpost)|(?:dimenticat|reimpost).{0,30}password/iu;
 function normalizePasswordResetText(value) {
   return String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/gu, ' ').trim();
@@ -119,7 +119,7 @@ function passwordResetAccessibleName(control) {
     .find(Boolean) || '';
 }
 
-const PASSWORD_RESET_CONFIRM_RE = /(?:reset|change|update|save|submit|continue|confirm|set\s+(?:new\s+)?password|zurücksetzen|zuruecksetzen|speichern|setzen|vergeben|festlegen|absenden|bestätigen|bestaetigen|ändern|aendern|modifier|enregistrer|réinitialiser|reinitialiser|définir|definir|salva|aggiorna|reimposta|imposta|conferma|invia|continua)/i;
+const PASSWORD_RESET_CONFIRM_RE = /(?:reset|change|update|save|submit|continue|confirm|set\s+(?:new\s+)?password|zurücksetzen|zuruecksetzen|speichern|setzen|vergeben|festlegen|absenden|bestätigen|bestaetigen|ändern|aendern|modifier|enregistrer|réinitialiser|reinitialiser|définir|definir|salva|aggiorna|reimposta|imposta|conferma|invia|inoltra|continua)/i;
 // What a portal prints once it has taken a reset request. Avature (Deloitte CH, 2026-11-28) answers every address alike,
 // «If the email address you entered is associated with an account in our records, you will receive an email…», so the
 // page proves the request was taken, never that this address has an account.
@@ -3113,7 +3113,7 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
     && current.pathname === posting.pathname && current.search === posting.search
     && Array.isArray(snapshot.fields) && snapshot.fields.length === 0
     && !(Array.isArray(snapshot.dialogs) && snapshot.dialogs.length)) {
-    const FINAL_LABEL_RE = /(?:absenden|abschicken|abschlie(?:ß|ss)en|senden|submit|send|invia|envoy|soumettre|finali[sz]e|fertig|complete|conclud|termina)/iu;
+    const FINAL_LABEL_RE = /(?:absenden|abschicken|abschlie(?:ß|ss)en|senden|submit|send|invia|inoltra|envoy|soumettre|finali[sz]e|fertig|complete|conclud|termina)/iu;
     const ownEntries = allEntries.filter((control) => !socialApplicationEntry(control));
     // Only the site's own application route qualifies: same origin and a path made of known entry words alone, with an
     // optional locale prefix (`/bewerbung/`, `/de/apply/`). Any other segment (`/apply/job-b/`, `/Vacancies/2780/…`,
@@ -5538,7 +5538,7 @@ const FORM_VOCABULARY = new Set([
   // second employer («Vorname», «Nachname», «E-Mail-Adresse», «Weiter»).
   'vorname', 'nachname', 'email', 'adresse', 'weiter',
   'mein', 'meine', 'meiner', 'meines', 'mon', 'ma', 'mes', 'mio', 'mia', 'miei', 'mie',
-  'absenden', 'abschicken', 'einreichen', 'submit', 'submitted', 'send', 'sent', 'envoyer', 'envoyez', 'soumettre', 'soumettez', 'invia', 'inviare', 'invio',
+  'absenden', 'abschicken', 'einreichen', 'submit', 'submitted', 'send', 'sent', 'envoyer', 'envoyez', 'soumettre', 'soumettez', 'invia', 'inviare', 'invio', 'inoltra', 'inoltrare', 'inoltro',
   'job', 'jobs', 'detail', 'details', 'career', 'careers', 'karriere', 'carriera', 'carriere', 'stelle', 'stellen', 'offerta', 'offre', 'vacancy', 'vacancies',
   'portal', 'portale', 'portail', 'online', 'form', 'formular', 'formulaire', 'modulo', 'login', 'home', 'tracking', 'system',
   'team', 'bereich', 'welcome', 'willkommen', 'benvenuti', 'bienvenue',

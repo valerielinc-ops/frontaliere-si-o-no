@@ -3025,7 +3025,9 @@ async function main() {
     const agentSteps = widget.evidence.steps.filter((step) => step.agent);
     // Second review of #10707: a select picks only the exact option ("1990" is not "1990s").
     const listPage = await (await launchChromium({ headless: true, executablePath })).newPage();
-    await listPage.setContent('<input role="combobox" aria-label="Jahr" aria-controls="years"><div role="listbox" id="years"><div role="option">1990s</div></div>');
+    const listUrl = `${base}/near-option`;
+    await listPage.route(listUrl, route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<input role="combobox" aria-label="Jahr" aria-controls="years"><div role="listbox" id="years"><div role="option">1990s</div></div>' }));
+    await listPage.goto(listUrl);
     const yearRef = /combobox "Jahr" \[ref=(\w+)\]/.exec((await aiSnapshot(listPage)) || '')?.[1];
     const near = await runAction(listPage, { ref: yearRef, action: 'select', value: '1990' });
     check('a select never takes a near option', near.ok === false && near.error === 'option_not_found');

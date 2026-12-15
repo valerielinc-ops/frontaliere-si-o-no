@@ -120,7 +120,7 @@ describe('portal replay read-only fence', () => {
   });
 
   it('blocks final application clicks in trusted page instrumentation and counts them outside the runner', async () => {
-    const dom = new JSDOM('<form><label>E-mail<input name="email"></label><button type="submit">Submit application</button></form><button>Continue</button><button id="guarded-final">Apply for a niche vacancy</button>', { url: 'https://ats.example.test/apply' });
+    const dom = new JSDOM('<form><label>E-mail<input name="email"></label><button type="submit">Submit application</button><button id="italian-final" type="button">Conferma e inoltra</button></form><button>Continue</button><button id="guarded-final">Apply for a niche vacancy</button>', { url: 'https://ats.example.test/apply' });
     let attempts = 0;
     const page = dom.window as any;
     page.__frontalierePortalReplayFinalClickAttempt = () => { attempts += 1; };
@@ -139,14 +139,16 @@ describe('portal replay read-only fence', () => {
     page.document.querySelector('button[type="submit"]').click();
     expect(attempts).toBe(1);
     expect(submitted).toBe(false);
+    page.document.querySelector('#italian-final').click();
+    expect(attempts).toBe(2);
     page.document.querySelector('button:not([type])').click();
-    expect(attempts).toBe(1);
+    expect(attempts).toBe(2);
     const guardedFinal = page.document.querySelector('#guarded-final');
     let guardedHandlerRan = false;
     guardedFinal.addEventListener('click', () => { guardedHandlerRan = true; });
     page.__frontaliereFinalFormGuards = { trustedRunnerContract: { status: 'armed', button: guardedFinal } };
     guardedFinal.click();
-    expect(attempts).toBe(2);
+    expect(attempts).toBe(3);
     expect(guardedHandlerRan).toBe(false);
     dom.window.close();
   });
