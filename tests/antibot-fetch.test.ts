@@ -1,0 +1,171 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  ANTIBOT_DEFAULT_HOST_DELAY_MS,
+  STEALTH_INIT_SCRIPT,
+  antiBotFetchImplForSpec,
+  antiBotStepFor,
+  createAntiBotFetcher,
+  evaluateRobots,
+} from '../scripts/lib/antibot-fetch.mjs';
+
+const GOOD = '<html><head><title>Lavora con noi</title></head><body><h1>Posti vacanti</h1><p>Annuncio pubblico</p></body></html>';
+const CHALLENGE = '<html><title>Just a moment...</title><body>Checking your browser before accessing</body></html>';
+
+function harness(pages: Record<string, Array<{ status: number, body: string }>>) {
+  let t = 1_000;
+  const calls: Array<{ url: string, at: number }> = [];
+  const sleeps: number[] = [];
+  const queues = Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, [...v]]));
+  const transport = async (url: string) => {
+    calls.push({ url, at: t });
+    const queue = queues[url];
+    if (!queue) return { status: 404, body: 'not found' };
+    return queue.length > 1 ? queue.shift()! : queue[0];
+  };
+  return {
+    calls, sleeps,
+    options: {
+      step: 'browser' as const, transport, now: () => t, log: () => {},
+      sleep: async (ms: number) => { sleeps.push(ms); t += ms; },
+    },
+  };
+}
+
+describe('antiBotStepFor', () => {
+  it('only an explicit, known rung opts a member in', () => {
+    expect(antiBotStepFor({ antiBot: { step: 'browser' } })).toBe('browser');
+    expect(antiBotStepFor({ antiBot: { step: 'tls' } })).toBe('tls');
+    expect(antiBotStepFor({ antiBot: { step: 'cloakbrowser' } })).toBe('cloakbrowser');
+    expect(antiBotStepFor({ antiBot: { step: 'proxy' } })).toBeNull();
+    expect(antiBotStepFor({ browserRescue: true })).toBeNull();
+    expect(antiBotStepFor({})).toBeNull();
+    expect(antiBotFetchImplForSpec({})).toBeNull();
+  });
+});
+
+describe('evaluateRobots', () => {
+  const robots = 'User-agent: *\nCrawl-delay: 4\nDisallow: /job-search/\nAllow: /job-search/public/\nDisallow: /*.pdf$\n\nUser-agent: badbot\nDisallow: /';
+  it('applies the longest matching rule, Allow winning ties, and reads the crawl delay', () => {
+    expect(evaluateRobots(robots, '/it/work.html')).toEqual({ allowed: true, crawlDelayMs: 4000 });
+    expect(evaluateRobots(robots, '/job-search/x').allowed).toBe(false);
+    expect(evaluateRobots(robots, '/job-search/public/x').allowed).toBe(true);
+    expect(evaluateRobots(robots, '/a/b.pdf').allowed).toBe(false);
+    expect(evaluateRobots(robots, '/a/b.pdf?x=1').allowed).toBe(true);
+  });
+
+  it('allows everything without a matching group and treats an empty Disallow as allow-all', () => {
+    expect(evaluateRobots('', '/x').allowed).toBe(true);
+    expect(evaluateRobots('User-agent: other\nDisallow: /', '/x').allowed).toBe(true);
+    expect(evaluateRobots('User-agent: *\nDisallow:', '/x').allowed).toBe(true);
+    expect(evaluateRobots('User-agent: *\nDisallow: /', '/x').allowed).toBe(false);
+  });
+
+  it('caps an absurd crawl delay', () => {
+    expect(evaluateRobots('User-agent: *\nCrawl-delay: 9999', '/x').crawlDelayMs).toBe(30_000);
+  });
+});
+
+describe('createAntiBotFetcher', () => {
+  const PAGE = 'https://example.test/it/work.html';
+
+  it('reads robots.txt through the same rung, then the page, and paces the requests', async () => {
+    const h = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nDisallow: /private/' }],
+      [PAGE]: [{ status: 200, body: GOOD }],
+      'https://example.test/it/other.html': [{ status: 200, body: GOOD }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml(PAGE)).toBe(GOOD);
+    expect(await fetcher.fetchHtml('https://example.test/it/other.html')).toBe(GOOD);
+    expect(h.calls.map((c) => c.url)).toEqual(['https://example.test/robots.txt', PAGE, 'https://example.test/it/other.html']);
+    const gaps = h.calls.slice(1).map((c, i) => c.at - h.calls[i].at);
+    expect(gaps.every((gap) => gap >= ANTIBOT_DEFAULT_HOST_DELAY_MS)).toBe(true);
+  });
+
+  it('refuses a page robots.txt disallows, without requesting it', async () => {
+    const h = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *\nDisallow: /private/' }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml('https://example.test/private/x')).toBeNull();
+    expect(fetcher.stats.robotsBlocked).toBe(1);
+    expect(h.calls.map((c) => c.url)).toEqual(['https://example.test/robots.txt']);
+  });
+
+  it('fails closed when robots.txt cannot be read, and treats a 404 as no restrictions', async () => {
+    const blocked = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: CHALLENGE }],
+      [PAGE]: [{ status: 200, body: GOOD }],
+    });
+    expect(await createAntiBotFetcher(blocked.options).fetchHtml(PAGE)).toBeNull();
+    expect(blocked.calls.map((c) => c.url)).toEqual(['https://example.test/robots.txt']);
+
+    const none = harness({ [PAGE]: [{ status: 200, body: GOOD }] });
+    expect(await createAntiBotFetcher(none.options).fetchHtml(PAGE)).toBe(GOOD);
+  });
+
+  it('backs off a growing time after a 429 and gives the page back once it clears', async () => {
+    const h = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      [PAGE]: [{ status: 429, body: 'slow down' }, { status: 429, body: 'slow down' }, { status: 200, body: GOOD }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml(PAGE)).toBe(GOOD);
+    expect(fetcher.stats.backoffs).toBe(2);
+    expect(h.sleeps.filter((ms) => ms >= 5_000)).toEqual([5_000, 15_000]);
+  });
+
+  it('stops after a bounded number of backoffs and never retries a challenge or a 404', async () => {
+    const h = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      [PAGE]: [{ status: 403, body: 'no' }],
+      'https://example.test/gone': [{ status: 404, body: 'gone' }],
+      'https://example.test/chal': [{ status: 200, body: CHALLENGE }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml(PAGE)).toBeNull();
+    expect(h.calls.filter((c) => c.url === PAGE)).toHaveLength(4);
+    expect(await fetcher.fetchHtml('https://example.test/gone')).toBeNull();
+    expect(h.calls.filter((c) => c.url === 'https://example.test/gone')).toHaveLength(1);
+    expect(await fetcher.fetchHtml('https://example.test/chal')).toBeNull();
+    expect(h.calls.filter((c) => c.url === 'https://example.test/chal')).toHaveLength(1);
+    expect(fetcher.stats.challenged).toBe(1);
+  });
+
+  it('honours a longer crawl delay and keeps hosts apart', async () => {
+    const h = harness({
+      'https://a.test/robots.txt': [{ status: 200, body: 'User-agent: *\nCrawl-delay: 10' }],
+      'https://a.test/1': [{ status: 200, body: GOOD }],
+      'https://a.test/2': [{ status: 200, body: GOOD }],
+      'https://b.test/robots.txt': [{ status: 404, body: '' }],
+      'https://b.test/1': [{ status: 200, body: GOOD }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    await fetcher.fetchHtml('https://a.test/1');
+    await fetcher.fetchHtml('https://a.test/2');
+    const a = h.calls.filter((c) => c.url.startsWith('https://a.test/') && !c.url.endsWith('robots.txt'));
+    expect(a[1].at - a[0].at).toBeGreaterThanOrEqual(10_000);
+    await fetcher.fetchHtml('https://b.test/1');
+    expect(h.calls.at(-1)!.url).toBe('https://b.test/1');
+  });
+
+  it('refuses non-http URLs and an unknown rung', async () => {
+    const h = harness({});
+    expect(await createAntiBotFetcher(h.options).fetchHtml('ftp://example.test/x')).toBeNull();
+    expect(() => createAntiBotFetcher({ step: 'proxy' as any })).toThrow(/unknown step/);
+  });
+
+  it('reports the tls rung as unavailable when impit is not installed', async () => {
+    const fetcher = createAntiBotFetcher({ step: 'tls', log: () => {}, sleep: async () => {} });
+    await expect(fetcher.fetchHtml('https://example.test/x')).rejects.toMatchObject({ antiBotUnavailable: 'impit_not_installed' });
+  });
+});
+
+describe('stealth patches', () => {
+  it('cover the signals of a stock headless Chromium', () => {
+    for (const marker of ['webdriver', 'languages', 'plugins', 'window.chrome', 'permissions']) {
+      expect(STEALTH_INIT_SCRIPT).toContain(marker);
+    }
+    expect(() => new Function(STEALTH_INIT_SCRIPT)).not.toThrow();
+  });
+});

@@ -46,6 +46,7 @@ import { CRAWLER_FETCH_FAILURE_OUTCOMES, CRAWLER_FETCH_OUTCOMES } from '../crawl
 import { DETAIL_DROP_ADVISORY_MIN_CANDIDATES } from '../crawler-detail-drop.mjs';
 import { isDetailFailureWithinGrace } from '../detail-failure-reuse-policy.mjs';
 import { fetchHtmlViaJinaWithRetry, looksLikeAntiBotChallenge } from '../jina-proxy.mjs';
+import { antiBotFetchImplForSpec, antiBotStepFor } from '../antibot-fetch.mjs';
 import { isStealthBrowser, launchStealthOrChromium } from '../stealth-browser.mjs';
 import {
   extractUmantisListingEvidence,
@@ -2887,6 +2888,14 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
  * }>>}
  */
 export async function runSpecInProduction(spec, runtime = {}) {
+  // Opt-in anti-bot ladder (antibot-fetch.mjs): a member whose spec names a rung
+  // gets it as the browser transport, ahead of the plain browser rescue.
+  if (antiBotStepFor(spec) && typeof runtime.browserFetchImpl !== 'function') {
+    // The member's own rung replaces the third-party clean-IP proxy: sending the
+    // same blocked request through Jina first only teaches the source's WAF to
+    // distrust the egress before the browser asks.
+    runtime = { ...runtime, browserFetchImpl: antiBotFetchImplForSpec(spec), disableWafProxy: true };
+  }
   if (spec.browserRescue === true && typeof runtime.browserFetchImpl !== 'function') {
     runtime = { ...runtime, browserFetchImpl: fetchHtmlViaBrowser };
   }
