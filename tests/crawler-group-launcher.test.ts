@@ -234,6 +234,17 @@ describe('piano di gruppo derivato dal workflow generato', () => {
     });
   });
 
+  it('nessun passo dei workflow di gruppo scrive SKIP_AI_TRANSLATION con un backslash davanti all\'espressione', () => {
+    // `\${{ ... }}` produce il valore `\0`/`\1`, che non e' mai "1": alten e grace non saltavano mai la traduzione.
+    const root = REPO;
+    const manifest = fs.readFileSync(path.join(root, 'data', 'crawler-manifest.json'), 'utf8');
+    expect(manifest).not.toMatch(/\\\\\$\{\{/);
+    for (const name of fs.readdirSync(path.join(root, '.github', 'workflows')).filter((f) => /^crawler-group-\d+(-logic)?\.yml$/.test(f))) {
+      const text = fs.readFileSync(path.join(root, '.github', 'workflows', name), 'utf8');
+      expect(text, name).not.toMatch(/SKIP_AI_TRANSLATION: \\\$\{\{/);
+    }
+  });
+
   describe('SKIP_AI_TRANSLATION dell\'ambiente del job arriva ai membri', () => {
     it('inputsWithRunnerEnv: solo "1" attiva l\'input, un input esplicito vince, nessuna env = invariato', () => {
       expect(inputsWithRunnerEnv({ SKIP_AI_TRANSLATION: '1' }, {})).toEqual({ skip_ai_translation: '1' });
