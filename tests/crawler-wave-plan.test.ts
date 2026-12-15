@@ -14,6 +14,8 @@ import {
   regenerateTiers,
   tierOf,
   validateTiersDoc,
+  backoffMultiplier,
+  BACKOFF_MAX_INTERVAL_HOURS,
 } from '../scripts/ci/crawler-wave-plan.mjs';
 import { loadGroupPlan } from '../scripts/ci/crawler-group-launcher.mjs';
 
@@ -45,7 +47,8 @@ describe('fasce delle ondate crawler', () => {
   it('il file delle fasce committato copre esattamente il roster', () => {
     const doc = JSON.parse(fs.readFileSync(TIERS_PATH, 'utf8'));
     const keys = allRosterMembers().map(healthKeyOf);
-    expect(keys).toHaveLength(721);
+    // il roster cresce quando si aggiunge un crawler (721 -> 722): non scendere sotto i 721 gia' coperti.
+    expect(keys.length).toBeGreaterThanOrEqual(721);
     expect(new Set(Object.keys(expandTiers(doc)))).toEqual(new Set(keys));
     expect(packTiers(expandTiers(doc))).toEqual(doc.tiers);
     expect(regenerateTiers({ health: { crawlers: {} }, previous: doc, now: NOW }).overrides).toEqual(doc.overrides);
@@ -112,7 +115,7 @@ describe('validazione del file delle fasce', () => {
     expect(errors).toHaveLength(4);
     expect(errors.join('\n')).toMatch(/tiers\.3/u);
     expect(errors.join('\n')).toMatch(/overrides\.d\.tier/u);
-    expect(errors.join('\n')).toMatch(/overrides\.e\.tier/u);
+    expect(errors.join('\n')).toMatch(/overrides\.e: manca/u);
   });
 
   it('planGroup rifiuta il file non valido PRIMA di valutare qualsiasi membro, con tutti gli errori', () => {
@@ -126,5 +129,62 @@ describe('validazione del file delle fasce', () => {
       plan,
     })).toThrow(/nessun piano calcolato.*overrides\./su);
     expect(slug).toBeTruthy();
+  });
+});
+
+describe('backoff dei membri rotti', () => {
+  it('il moltiplicatore cresce con le esecuzioni vuote consecutive e ha un tetto', () => {
+    const broken = (runs: number) => ({ status: 'broken', consecutiveEmptyRuns: runs });
+    expect([0, 4].map((runs) => backoffMultiplier(broken(runs)))).toEqual([1, 1]);
+    expect([5, 9].map((runs) => backoffMultiplier(broken(runs)))).toEqual([2, 2]);
+    expect([10, 14].map((runs) => backoffMultiplier(broken(runs)))).toEqual([4, 4]);
+    expect([15, 49, 500].map((runs) => backoffMultiplier(broken(runs)))).toEqual([8, 8, 8]);
+  });
+
+  it('un membro sano, sconosciuto o in cooldown non va mai in backoff, e l\'override `backoff: false` lo spegne', () => {
+    expect(backoffMultiplier({ status: 'healthy', consecutiveEmptyRuns: 40 })).toBe(1);
+    expect(backoffMultiplier({ status: 'unknown', consecutiveEmptyRuns: 40 })).toBe(1);
+    expect(backoffMultiplier({ status: 'rate-limited-cooldown', consecutiveEmptyRuns: 40 })).toBe(1);
+    expect(backoffMultiplier(undefined)).toBe(1);
+    expect(backoffMultiplier({ status: 'broken', consecutiveEmptyRuns: 40 }, { backoff: false })).toBe(1);
+    expect(backoffMultiplier({ status: 'broken', consecutiveEmptyRuns: 'x' })).toBe(1);
+  });
+
+  describe('nel piano', () => {
+    const plan = loadGroupPlan('02');
+    const keys = plan.members.map(healthKeyOf);
+    const tiersDoc = (overrides = {}) => ({ tiers: Object.fromEntries(keys.map((key) => [key, 1])), overrides });
+    const health = (broken: Record<string, object>, ages: Record<string, number>) => ({
+      crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1, _lastObservedFreshnessAt: hoursAgo(ages[key] ?? 0), ...(broken[key] ?? {}) }])),
+    });
+
+    it('un membro con 10 esecuzioni vuote (x4) non e\' dovuto a 24 h ma lo e\' dopo 96 h, e il motivo e\' backoff', () => {
+      const [a, b] = keys;
+      const blocked = { status: 'broken', consecutiveEmptyRuns: 10 };
+      const early = planGroup({ group: '02', plan, tiersDoc: tiersDoc(), now: NOW, health: health({ [a]: blocked }, { [a]: 30, [b]: 30 }) });
+      expect(early.due).not.toContain(plan.members[0].slug);
+      expect(early.due).toContain(plan.members[1].slug);
+      expect(early.skipped.find((item: { slug: string }) => item.slug === plan.members[0].slug)?.reason).toBe('backoff');
+      const later = planGroup({ group: '02', plan, tiersDoc: tiersDoc(), now: NOW, health: health({ [a]: blocked }, { [a]: 24 * 4 - DUE_SLACK_HOURS, [b]: 30 }) });
+      expect(later.due).toContain(plan.members[0].slug);
+    });
+
+    it('a parita\' di tutto, senza backoff lo stesso membro sarebbe dovuto: l\'override `backoff: false` lo riporta alla fascia', () => {
+      const [a, b] = keys;
+      const blocked = { status: 'broken', consecutiveEmptyRuns: 15 };
+      const base = { group: '02', plan, now: NOW, health: health({ [a]: blocked }, { [a]: 30, [b]: 30 }) };
+      expect(planGroup({ ...base, tiersDoc: tiersDoc() }).due).not.toContain(plan.members[0].slug);
+      expect(planGroup({ ...base, tiersDoc: tiersDoc({ [a]: { backoff: false } }) }).due).toContain(plan.members[0].slug);
+    });
+
+    it('l\'intervallo non supera mai il tetto: con x8 su fascia da 4 giorni resta 16 giorni', () => {
+      expect(BACKOFF_MAX_INTERVAL_HOURS).toBe(384);
+      const [a, b] = keys;
+      const tier4 = { tiers: Object.fromEntries(keys.map((key) => [key, 4])), overrides: {} };
+      const blocked = { status: 'broken', consecutiveEmptyRuns: 30 };
+      const at = (hours: number) => planGroup({ group: '02', plan, tiersDoc: tier4, now: NOW, health: health({ [a]: blocked }, { [a]: hours, [b]: 200 }) });
+      expect(at(384 - DUE_SLACK_HOURS - 1).due).not.toContain(plan.members[0].slug);
+      expect(at(384 - DUE_SLACK_HOURS).due).toContain(plan.members[0].slug);
+    });
   });
 });

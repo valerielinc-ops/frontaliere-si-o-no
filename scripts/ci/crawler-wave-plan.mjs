@@ -17,7 +17,13 @@
  * - il gruppo di quarantena (aggregazione non filtrabile) esegue sempre tutti;
  * - un membro `rate-limited-cooldown` con `nextAttemptAfter` nel futuro non e'
  *   dovuto (il cooldown Workday lo rispetta anche il crawler, qui si risparmia
- *   il lancio).
+ *   il lancio);
+ * - un membro `broken` con molte esecuzioni consecutive senza risultato (blocco
+ *   anti-bot, selettori morti, retry esauriti) va in backoff: l'intervallo della
+ *   sua fascia si moltiplica (x2 da 5 esecuzioni vuote, x4 da 10, x8 da 15, tetto
+ *   16 giorni) invece di consumare tempo di task a ogni ondata. Il tentativo si
+ *   ripete a ogni scadenza, e un successo azzera `consecutiveEmptyRuns` e quindi
+ *   il backoff. Lo stato e' quello di `crawler-health.json`, nessun file nuovo.
  *
  * Uso:
  *   node scripts/ci/crawler-wave-plan.mjs --group 07 [--now ISO] [--json]
@@ -45,6 +51,26 @@ export const TIER_DEFINITIONS = Object.freeze([
 ]);
 export const DUE_SLACK_HOURS = 4;
 const HOUR_MS = 3_600_000;
+
+/** Backoff dei membri rotti: da quante esecuzioni vuote consecutive, ogni quante raddoppia, moltiplicatore massimo, tetto in ore. */
+export const BACKOFF_AFTER_EMPTY_RUNS = 5;
+export const BACKOFF_STEP_EMPTY_RUNS = 5;
+export const BACKOFF_MAX_MULTIPLIER = 8;
+export const BACKOFF_MAX_INTERVAL_HOURS = 16 * 24;
+
+/**
+ * Moltiplicatore dell'intervallo di un membro: 1 se sano o con poche esecuzioni vuote.
+ * `overrides[key].backoff === false` lo spegne per quel membro (per forzare un nuovo tentativo
+ * dopo una correzione del crawler senza aspettare la scadenza).
+ */
+export function backoffMultiplier(entry, override = null) {
+  if (override?.backoff === false) return 1;
+  if (entry?.status !== 'broken') return 1;
+  const runs = Number(entry?.consecutiveEmptyRuns);
+  if (!Number.isFinite(runs) || runs < BACKOFF_AFTER_EMPTY_RUNS) return 1;
+  const steps = 1 + Math.floor((runs - BACKOFF_AFTER_EMPTY_RUNS) / BACKOFF_STEP_EMPTY_RUNS);
+  return Math.min(BACKOFF_MAX_MULTIPLIER, 2 ** steps);
+}
 
 export function intervalHoursForTier(tier) {
   const found = TIER_DEFINITIONS.find((definition) => definition.tier === tier);
@@ -142,7 +168,11 @@ export function validateTiersDoc(tiersDoc) {
   }
   for (const [key, entry] of Object.entries(tiersDoc.overrides ?? {})) {
     const tier = entry?.tier;
-    if (!VALID_TIERS.has(tier)) errors.push(`overrides.${key}.tier: ${JSON.stringify(tier)} non ammesso (${allowed})`);
+    const backoff = entry?.backoff;
+    // un override porta una fascia, lo spegnimento del backoff (`backoff: false`), o entrambi
+    if (tier === undefined && backoff === undefined) errors.push(`overrides.${key}: manca \`tier\` (${allowed}) o \`backoff\``);
+    if (tier !== undefined && !VALID_TIERS.has(tier)) errors.push(`overrides.${key}.tier: ${JSON.stringify(tier)} non ammesso (${allowed})`);
+    if (backoff !== undefined && backoff !== false) errors.push(`overrides.${key}.backoff: ${JSON.stringify(backoff)} non ammesso (solo false)`);
   }
   return errors;
 }
@@ -178,13 +208,14 @@ export function planGroup({ group, health, tiersDoc = null, now = new Date(), pl
     const key = healthKeyOf(member);
     const entry = health?.crawlers?.[key];
     const tier = tierOf(key, tiersDoc, computed);
-    const interval = intervalHoursForTier(tier) * HOUR_MS;
+    const multiplier = backoffMultiplier(entry, tiersDoc?.overrides?.[key]);
+    const interval = Math.min(intervalHoursForTier(tier) * multiplier, BACKOFF_MAX_INTERVAL_HOURS) * HOUR_MS;
     const freshness = freshnessOf(entry);
     const cooldown = cooldownUntil(entry);
     const ageMs = freshness === null ? Infinity : nowMs - freshness;
     const overdue = ageMs - (interval - DUE_SLACK_HOURS * HOUR_MS);
     const coolingDown = cooldown !== null && cooldown > nowMs;
-    return { slug: member.slug, key, tier, ageHours: Number.isFinite(ageMs) ? Math.round(ageMs / HOUR_MS) : null, overdue, coolingDown, due: overdue >= 0 && !coolingDown };
+    return { slug: member.slug, key, tier, multiplier, ageHours: Number.isFinite(ageMs) ? Math.round(ageMs / HOUR_MS) : null, overdue, coolingDown, due: overdue >= 0 && !coolingDown };
   });
   let due = evaluated.filter((item) => item.due).map((item) => item.slug);
   let forced = null;
@@ -198,7 +229,7 @@ export function planGroup({ group, health, tiersDoc = null, now = new Date(), pl
   return {
     group: groupPlan.group,
     due: members.filter((m) => dueSet.has(m.slug)).map((m) => m.slug),
-    skipped: evaluated.filter((item) => !dueSet.has(item.slug)).map((item) => ({ slug: item.slug, tier: item.tier, ageHours: item.ageHours, reason: item.coolingDown ? 'cooldown' : 'not-due' })),
+    skipped: evaluated.filter((item) => !dueSet.has(item.slug)).map((item) => ({ slug: item.slug, tier: item.tier, ageHours: item.ageHours, reason: item.coolingDown ? 'cooldown' : (item.multiplier > 1 ? 'backoff' : 'not-due') })),
     forced,
     quarantine: false,
   };
