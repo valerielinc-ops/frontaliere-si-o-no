@@ -54,7 +54,19 @@ function checkSliceFiles() {
   return errors;
 }
 
-function checkDatasets(cache) {
+function validateCachedEntryMemo(validByKey, entry, key, id, hash) {
+  if (key && validByKey.has(key)) {
+    const cached = validByKey.get(key);
+    if (cached && entry?.id === id && entry?.sourceDescriptionHash === hash) return cached.valid;
+  }
+  const valid = isValidRewriteCacheEntry(entry, { id, sourceHash: hash });
+  if (key && entry?.id === id && entry?.sourceDescriptionHash === hash) {
+    validByKey.set(key, { valid });
+  }
+  return valid;
+}
+
+function checkDatasets(cache, validByKey) {
   const errors = [];
   for (const filePath of DATASET_PATHS) {
     if (!existsSync(filePath)) continue;
@@ -77,8 +89,9 @@ function checkDatasets(cache) {
       }
       if (event.description) {
         const hash = event.sourceDescriptionHash;
-        const entry = cache.entries?.[rewriteCacheKey(event.id, hash)];
-        if (!isValidSourceDescriptionHash(hash) || !isValidRewriteCacheEntry(entry, { id: event.id, sourceHash: hash })) {
+        const key = isValidSourceDescriptionHash(hash) ? rewriteCacheKey(event.id, hash) : '';
+        const entry = key ? cache.entries?.[key] : undefined;
+        if (!key || !validateCachedEntryMemo(validByKey, entry, key, event.id, hash)) {
           errors.push(fail('description-without-valid-rewrite-cache', { file: path.relative(ROOT, filePath), id: event.id }));
         }
       }
@@ -87,7 +100,7 @@ function checkDatasets(cache) {
   return errors;
 }
 
-function checkRewriteCache(cache) {
+function checkRewriteCache(cache, validByKey) {
   const errors = [];
   for (const [key, entry] of Object.entries(cache.entries || {})) {
     if (Object.keys(entry || {}).some((field) => RAW_SOURCE_FIELDS.includes(field))) {
@@ -96,7 +109,7 @@ function checkRewriteCache(cache) {
     if (key !== rewriteCacheKey(entry?.id, entry?.sourceDescriptionHash)) {
       errors.push(fail('rewrite-cache-key-mismatch', { key }));
     }
-    if (!isValidRewriteCacheEntry(entry, { id: entry?.id, sourceHash: entry?.sourceDescriptionHash })) {
+    if (!validateCachedEntryMemo(validByKey, entry, key, entry?.id, entry?.sourceDescriptionHash)) {
       errors.push(fail('invalid-rewrite-cache-entry', { key }));
     }
   }
@@ -131,10 +144,11 @@ function checkRejectionMemory(cache) {
 
 function main() {
   const cache = loadEventDescriptionRewriteCache(CACHE_PATH);
+  const validByKey = new Map();
   const errors = [
     ...checkSliceFiles(),
-    ...checkDatasets(cache),
-    ...checkRewriteCache(cache),
+    ...checkRewriteCache(cache, validByKey),
+    ...checkDatasets(cache, validByKey),
     ...checkRejectionMemory(cache),
   ];
   if (existsSync(TRANSLATION_CACHE_PATH)) {
