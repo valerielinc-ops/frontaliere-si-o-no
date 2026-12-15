@@ -10,6 +10,7 @@
 #                      `crawler-wave-large`, 4 vCPU/16 Gi): il task esce 0 subito, prima di clone,
 #                      lease, crawl, commit e ledger; vuota/assente = nessun cambiamento
 #   CRAWLER_RUNNER_DELEGATE_TO  nome del job che li esegue (solo per il messaggio di log)
+#   CRAWLER_RUNNER_ONLY_MEMBERS slug,slug del gruppo da eseguire comunque (rilancio mirato, ignora fascia e backoff)
 #   CRAWLER_BUCKET     default frontaliere-ticino-crawler
 # Mai `set -x`: l'ambiente contiene secret caricati da Remote Config.
 set -euo pipefail
@@ -213,6 +214,19 @@ trap release_lease EXIT
 mkdir -p "$STATE_DIR"
 node scripts/ci/crawler-wave-plan.mjs --group "$GROUP" --json > "$RUNNER_TEMP/wave-plan-$GROUP.json"
 DUE="$(jq -r '.due | join(",")' "$RUNNER_TEMP/wave-plan-$GROUP.json")"
+# Rilancio mirato: CRAWLER_RUNNER_ONLY_MEMBERS=slug,slug esegue SOLO quei membri del gruppo, anche se la fascia o il
+# backoff dicevano "non dovuto" (dopo una fix a un guasto condiviso, senza rifare il gruppo intero). Un membro che
+# non appartiene al gruppo e' un errore di configurazione (exit 2), mai ignorato in silenzio.
+ONLY_MEMBERS="${CRAWLER_RUNNER_ONLY_MEMBERS:-}"
+ONLY_MEMBERS="${ONLY_MEMBERS// /}"
+if [ -n "$ONLY_MEMBERS" ]; then
+  GROUP_MEMBERS=",$(jq -r '[.due[], (.skipped[] | .slug)] | join(",")' "$RUNNER_TEMP/wave-plan-$GROUP.json"),"
+  for only_member in ${ONLY_MEMBERS//,/ }; do
+    case "$GROUP_MEMBERS" in *",$only_member,"*) ;; *) die "CRAWLER_RUNNER_ONLY_MEMBERS: $only_member non e' un membro del gruppo $GROUP" 2 ;; esac
+  done
+  DUE="$ONLY_MEMBERS"
+  log "membri forzati da CRAWLER_RUNNER_ONLY_MEMBERS: $DUE"
+fi
 log "membri dovuti: $(jq -r '.due | length' "$RUNNER_TEMP/wave-plan-$GROUP.json") su $(jq -r '(.due | length) + (.skipped | length)' "$RUNNER_TEMP/wave-plan-$GROUP.json") (forzato: $(jq -r '.forced // "no"' "$RUNNER_TEMP/wave-plan-$GROUP.json"))"
 
 RUN_START=$(date +%s)
