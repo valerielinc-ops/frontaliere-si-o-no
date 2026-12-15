@@ -78,6 +78,15 @@ jobs:
             exit 1
           fi
 
+      # Hysteresis of the P1 demand gate for upcoming events: the paths Google already
+      # indexed (an impression in this fresh evidence, or listed in the live
+      # sitemap-eventi.xml) are ADDED to data/event-demand-retained.json, never removed
+      # for losing impressions; only idle past entries are pruned. Fail-open: on any
+      # error the file is left untouched and the refresh PR still opens.
+      - name: Accumulate event demand hysteresis set
+        continue-on-error: true
+        run: node scripts/accumulate-event-demand-retained.mjs
+
       - name: Mint App token (primary PR identity, PAT fallback)
         continue-on-error: true
         env:
@@ -93,7 +102,7 @@ jobs:
           # Stage whichever evidence artifacts exist (embeddings.bin missing
           # if OPENAI_API_KEY is unset; meta JSON is always written).
           paths=()
-          for file in data/evidence-index.json data/article-embeddings.bin data/article-embeddings-meta.json; do
+          for file in data/evidence-index.json data/event-demand-retained.json data/article-embeddings.bin data/article-embeddings-meta.json; do
             if [ -f "$file" ]; then paths+=(--path "$file"); fi
           done
           if [ "${#paths[@]}" -eq 0 ]; then
