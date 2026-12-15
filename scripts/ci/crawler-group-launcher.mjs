@@ -34,6 +34,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
+import { reportGroupOutcome } from './crawler-wave-report.mjs';
 export { CLOUD_RUN_CALLER_REPOSITORY };
 export const GROUP_IDS = Object.freeze(Array.from({ length: 25 }, (_, i) => String(i + 1).padStart(2, '0')));
 
@@ -535,6 +536,9 @@ async function main(argv) {
       plan,
       hooks,
     });
+    // Segnalazione del guasto di GRUPPO (gruppo non consegnato, ledger invalido, aggregato condiviso).
+    // Solo in commit; fail-open: un errore di GitHub non cambia l'uscita del task.
+    await reportGroupOutcome({ group: groupArg, result: { ...result, mode }, stateDir: flags['state-dir'], mode });
     console.log(`CRAWLER_WAVE_GROUP_RESULT ${JSON.stringify({ group: result.group ?? groupArg, mode, ok: result.ok, phase: result.phase ?? null, aggregate: result.aggregate ?? null, failGate: result.failGate ?? null })}`);
     return result.ok ? 0 : (result.exitCode || 1);
   }

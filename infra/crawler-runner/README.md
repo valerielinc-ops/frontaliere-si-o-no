@@ -64,3 +64,23 @@ il ledger per token).
 - Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
 
 - Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, massimo 6144) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
+
+## Segnalazione dei guasti (issue GitHub)
+Decisione del proprietario (15-12-2026): i sistemi di issue reporting dei vecchi workflow restano e le issue vanno su
+`valerielinc-ops/frontaliere-si-o-no`. Solo in modo `commit` (in `shadow` `crawler-entry.sh` scarta ogni token: nessuna issue
+e' possibile per costruzione). Token: `GITHUB_PAT` di Remote Config, che `crawler-entry.sh` esporta come `GH_TOKEN` con `GH_REPO`.
+- **Per membro** (`Crawler Failure: Run <slug>`, label `Bug`, priorita' 2, gate 3 in 48 h con ledger): lo step del worker
+  dei workflow, eseguito tale e quale dal launcher, con `scripts/lib/github-issue-creator.mjs` (dedup 🔁, riapertura 30 giorni).
+  Il watchdog dell'aggregato apre la stessa issue per un membro fermato dal watchdog (exit 124/137).
+- **Per gruppo** (`Workflow Failure: Crawler Group NN (sparse cross-repo execution)`, stesso titolo storico, `Bug`, priorita' 2):
+  `scripts/ci/crawler-wave-report.mjs`, chiamato dal launcher dopo `runGroup`. Inneschi: launcher condiviso, lacune dello sparse
+  (exit 6, senza gate), filtro pre-commit, commit di gruppo (42/44/46 contesa, 43, 143, altri), finalizzatore (senza gate),
+  ledger, ledger `valid:false` con motivi diversi da `wait_failed` (senza gate), aggregato con stati mancanti, esiti sistemici
+  o meta' dei membri falliti. Gate 3 in 48 h dove l'innesco puo' essere un blip. `--dry-run` stampa repo, titolo, label e corpo.
+- Il link `Run:` dei corpi (`github.com/cloud-run:.../actions/runs/<id>`, un 404) e' riscritto da `github-issue-creator.mjs`
+  nel link alle esecuzioni del job nella console.
+- **Non coperto da questo codice**: un task ucciso senza che nessun processo giri (OOM del container, `--task-timeout` scaduto)
+  o un `die` di `crawler-entry.sh` prima del clone. Li dovrebbe vedere il gate di consegna giornaliero
+  (`crawler-generation-delivery-gate.yml`: gruppo senza voce di ledger = `token_missing`, poi `unreported-failure-issues`); per
+  un'ondata che non parte affatto (Scheduler in pausa, job che fallisce all'avvio) manca ancora il watchdog della flotta
+  (`scan-crawler-fleet-stall.mjs` viveva solo sul corpus sospeso): residuo dichiarato.
