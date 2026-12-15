@@ -129,7 +129,7 @@ describe('jobs SEO HTML cache fingerprints', () => {
     expect(run('it', 'true')).toBe('');
   });
 
-  it('restores with the previous manifest fingerprint but saves with the current fingerprint', () => {
+  it('restores and saves a paired snapshot using the renderer fingerprint', () => {
     const workflow = YAML.parse(readFileSync(DEPLOY_WORKFLOW, 'utf8')) as any;
     const steps = workflow.jobs['build-locale'].steps as Array<Record<string, any>>;
     const fingerprint = steps.find((step) => step.id === 'jobs-seo-html-fingerprint');
@@ -138,13 +138,17 @@ describe('jobs SEO HTML cache fingerprints', () => {
     const barrierSave = steps.find((step) => step.name === 'Save jobs SEO HTML cache after hreflang barrier failure');
     const observer = steps.find((step) => step.id === 'jobs-seo-cache-hit-observer');
 
-    expect(fingerprint.env.JOBS_SEO_HTML_CACHE_LOCALE).toBe('${{ matrix.locale }}');
-    expect(restore.with.key).toContain("steps.previous-manifest-key.outputs.digest");
-    expect(restore.with.key).toContain('steps.jobs-seo-html-fingerprint.outputs.restore_fingerprint');
-    expect(restore.with).not.toHaveProperty('restore-keys');
-    expect(restore.if).toContain("steps.previous-manifest-key.outputs.digest != ''");
-    expect(save.with.key).toContain('steps.current-manifest-key.outputs.digest');
-    expect(barrierSave.with.key).toContain('steps.current-manifest-key.outputs.digest');
+    expect(fingerprint.run).toContain('scripts/ci/jobs-seo-html-cache-fingerprint.mjs');
+    expect(restore.with.key).toBe(save.with.key);
+    expect(restore.with.key).toContain('github.run_attempt');
+    expect(restore.with['restore-keys']).toContain("env.JOBS_SEO_REUSE_PROBE == '1'");
+    expect(restore.with['restore-keys']).toContain('steps.jobs-seo-html-fingerprint.outputs.fingerprint');
+    expect(restore.with.path.trim().split('\n')).toEqual([
+      '.cache/incremental-html',
+      '.cache/incremental-manifest/${{ matrix.locale }}.jsonl',
+    ]);
+    expect(save.with.path).toBe(restore.with.path);
+    expect(barrierSave.with).toEqual(save.with);
     expect(save.if).toContain("steps.current-manifest-key.outputs.digest != ''");
     expect(barrierSave.if).toContain("steps.current-manifest-key.outputs.digest != ''");
     expect(save.with.key).toContain('steps.jobs-seo-html-fingerprint.outputs.fingerprint');
@@ -153,7 +157,7 @@ describe('jobs SEO HTML cache fingerprints', () => {
     expect(barrierSave.id).toBe('jobs-seo-html-barrier-save');
     expect(observer.if).toBe('always()');
     expect(observer['continue-on-error']).toBe(true);
-    expect(observer.env.JOBS_SEO_CACHE_HIT).toContain('steps.jobs-seo-html-cache.outputs.cache-hit');
+    expect(observer.env.JOBS_SEO_CACHE_RESTORE_OUTCOME).toContain('steps.jobs-seo-html-cache.outcome');
     expect(observer.env.JOBS_SEO_CACHE_MATCHED_KEY).toContain('steps.jobs-seo-html-cache.outputs.cache-matched-key');
     expect(observer.env.JOBS_SEO_BUILD_WALL_SECONDS).toContain('steps.build_step.outputs.wall_seconds');
     expect(observer.run).toContain('jobsSeoCacheHit()');

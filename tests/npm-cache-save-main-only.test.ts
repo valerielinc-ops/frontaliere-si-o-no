@@ -202,7 +202,7 @@ describe('deploy.yml: un manifest incrementale mancante è visibile', () => {
 
   it('distingue «nessuna cache» da «cache ripristinata senza questo locale»', () => {
     expect(stashStep).toContain(
-      'MANIFEST_MATCHED_KEY: ${{ steps.incremental-manifest-cache.outputs.cache-matched-key }}',
+      'MANIFEST_MATCHED_KEY: ${{ steps.jobs-seo-html-cache.outputs.cache-matched-key || steps.incremental-manifest-cache.outputs.cache-matched-key }}',
     );
     expect(stashStep).toContain('::warning title=Incremental manifest incompleto');
   });
