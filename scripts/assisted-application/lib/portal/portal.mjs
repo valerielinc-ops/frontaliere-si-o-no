@@ -3818,7 +3818,7 @@ function jobRoomApiEntryProven(ctx = {}) {
 // click on the sign-in page behind it. Deloitte's manager says «Decline
 // optional cookies» / «Accept optional cookies»; optional is still the
 // manager's decision, not its preferences control.
-export const COOKIE_REJECT_RE = /^(ablehnen|alle( cookies)? ablehnen|nur (notwendige|erforderliche|essentielle)( cookies)?|reject( all| optional)?( cookies)?|decline( all| optional)?( cookies)?|(?:only )?(?:necessary|essential)(?: only)?|rifiuta( tutti| tutto)?( (?:i )?cookie)?|solo (?:i )?(?:cookie )?(?:necessari|essenziali)|refuser( tout| (?:les|tous les) cookies)?|tout refuser|uniquement (?:les cookies )?essentiels|continuer sans accepter)$/i;
+export const COOKIE_REJECT_RE = /^(ablehnen|alle( cookies)? ablehnen|nur (notwendige|erforderliche|essentielle)( cookies)?|reject( all| optional)?( cookies)?|decline( all| optional)?( cookies)?|(?:only\s+(?:necessary|essential)(?:\s+cookies?)?|(?:necessary|essential)(?:\s+cookies?)?\s+only|(?:strictly\s+)?(?:necessary|essential)\s+cookies?)|rifiuta( tutti| tutto)?( (?:i )?cookie)?|solo (?:i )?(?:cookie )?(?:necessari|essenziali)|refuser( tout| (?:les|tous les) cookies)?|tout refuser|uniquement (?:les cookies )?essentiels|continuer sans accepter)$/i;
 export const COOKIE_ACCEPT_RE = /^(cookies akzeptieren|alle( cookies)? akzeptieren|akzeptieren|accept( all| optional)?( cookies)?|accetta( tutti| tutto)?( (?:i )?cookie)?|tout accepter|accepter( tout| (?:les|tous les) cookies)?|ok)$/i;
 export const COOKIE_CUSTOMIZE_RE = /^(?:customi[sz]e cookies|cookie[- ](?:settings|preferences|options)|manage cookies|modify cookie preferences|cookie[- ]einstellungen(?: (?:ändern|bearbeiten))?|einstellungen (?:für )?cookies?|cookies? (?:anpassen|verwalten)|(?:impostazioni|preferenze) (?:dei )?cookies?|gestisci (?:le )?(?:impostazioni|preferenze) (?:dei )?cookies?|personalizza (?:i )?cookies?|(?:paramètres?|préférences?) (?:des )?cookies?|gérer (?:les )?cookies?|modifier (?:les )?(?:paramètres?|préférences?) (?:des )?cookies?|cookie[- ]?(?:instellingen|voorkeuren)|cookies? beheren)$/i;
 // Yellowshark exposes this bare label without the word "cookie". Keep it out
@@ -6800,7 +6800,7 @@ export function applicationEntryCarriesPostingId(href, postingUrl) {
     const rawSegments = boundedPostingIdPathSegments(url.pathname);
     if (!rawSegments) return false;
     const segments = rawSegments.map((segment) => decodeURIComponent(segment));
-    const matchesPostingId = (value) => {
+    const matchesSegmentPostingId = (value) => {
       const normalized = String(value || '').toLowerCase();
       if (ids.has(normalized)) return true;
       const underscoreSuffix = /_([a-z0-9_-]{3,100})$/i.exec(normalized)?.[1];
@@ -6808,7 +6808,13 @@ export function applicationEntryCarriesPostingId(href, postingUrl) {
       const numericTail = /[-_](\d{3,12})$/i.exec(normalized)?.[1];
       return Boolean(numericTail && ids.has(numericTail));
     };
-    return [...segments, ...url.searchParams.values()].some(matchesPostingId);
+    const REQUISITION_QUERY_KEY_RE = /^(?:job|req(?:uisition)?|posting|vacancy|order|career|position|ref(?:erence)?)[_-]?(?:id|req|key|no|num(?:ber)?|slug|code)?$/i;
+    if (segments.some(matchesSegmentPostingId)) return true;
+    return [...url.searchParams.entries()].some(([key, value]) => {
+      const normalized = String(value || '').toLowerCase();
+      if (ids.has(normalized)) return true;
+      return REQUISITION_QUERY_KEY_RE.test(String(key || '')) && matchesSegmentPostingId(normalized);
+    });
   } catch {
     return false;
   }

@@ -1375,6 +1375,8 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
   it('allows navigational manual-apply controls outside forms and enforces entry guard on button-styled links', async () => {
     const button = { button: true, name: '', submits: false, leaves: false, inList: false, editable: false, tag: 'button', inputType: '' };
     expect(refusal({ action: 'click' }, { ...button, name: 'Compila manualmente', inForm: false }, { allowApplicationEntry: true })).toBe('');
+    expect(refusal({ action: 'click' }, { ...button, name: 'Rellenar manualmente', inForm: false }, { allowApplicationEntry: true })).toBe('');
+    expect(refusal({ action: 'click' }, { ...button, name: 'Solicitar manualmente', inForm: false }, { allowApplicationEntry: true })).toBe('');
     expect(refusal({ action: 'click' }, { ...button, name: 'Apply Manually', inForm: false }, { allowApplicationEntry: true })).toBe('');
     expect(refusal({ action: 'click' }, { ...button, name: 'Apply Manually', inForm: true, submits: true }, { allowApplicationEntry: true })).toBe('final_submit_reserved');
 

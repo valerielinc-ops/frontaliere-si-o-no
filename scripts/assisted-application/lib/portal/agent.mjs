@@ -253,7 +253,7 @@ export async function waitForAiSnapshot(page, { wait = false, deadline = Infinit
   if (!page || page.isClosed?.() || isBlankPageUrl(page.url?.())) return null;
   let seen = await aiSnapshot(page).catch(() => null);
   if (seen) return seen;
-  if (typeof page.waitForLoadState === 'function') {
+  if (wait && typeof page.waitForLoadState === 'function') {
     await page.waitForLoadState('domcontentloaded', { timeout: Math.min(3000, Math.max(1, deadline - Date.now())) }).catch(() => {});
     if (page.isClosed?.() || isBlankPageUrl(page.url?.())) return null;
     seen = await aiSnapshot(page).catch(() => null);
@@ -691,7 +691,7 @@ async function describe(locator) {
 
 /** Why the action must not run on this element; final application clicks remain runner-owned. */
 const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
-const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position)|to (?:this )?(?:job|role|position)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|à cette (?:offre|annonce)|à ce poste))?|(?:jetzt\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle))?|candidati(?:\s+(?:ora|manualmente|per questa posizione))?|candidarsi(?:\s+(?:ora|manualmente))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|start(?:\s+(?:the\s+)?application))\W*$/iu;
+const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position)|to (?:this )?(?:job|role|position)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|à cette (?:offre|annonce)|à ce poste))?|(?:jetzt\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle))?|candidati(?:\s+(?:ora|manualmente|per questa posizione))?|candidarsi(?:\s+(?:ora|manualmente))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|rellenar(?:\s+la\s+solicitud)?\s+manualmente|solicitar\s+manualmente|start(?:\s+(?:the\s+)?application))\W*$/iu;
 
 function isFinalActionName(name, info = {}) {
   const text = String(name || '');

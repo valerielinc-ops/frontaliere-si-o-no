@@ -355,6 +355,15 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     const workdayApply = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/MORBIO-INFERIORE/Incisore_JR134420/apply';
     expect(applicationEntryCarriesPostingId(workdayApply, careerPosting)).toBe(true);
     expect(applicationEntryCarriesPostingId(workdayApply.replace('JR134420', 'JR999999'), careerPosting)).toBe(false);
+    // Do not match a tracking query value whose suffix shares the posting's digits.
+    expect(applicationEntryCarriesPostingId(
+      'https://tenant.myworkdayjobs.com/en-US/acme/job/CH/Other_R9999/apply?source=campaign-123456',
+      'https://careers.example/jobs/123456/slug/',
+    )).toBe(false);
+    expect(applicationEntryCarriesPostingId(
+      'https://tenant.myworkdayjobs.com/en-US/acme/apply?jobId=Other_123456',
+      'https://careers.example/jobs/123456/slug/',
+    )).toBe(true);
 
     const entryButton = { text: 'Apply Now', href: workdayApply, frame: 0 };
     expect(applicationEntryControls({

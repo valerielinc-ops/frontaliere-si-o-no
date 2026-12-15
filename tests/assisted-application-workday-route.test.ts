@@ -381,6 +381,9 @@ describe('Workday tenant account routes', () => {
   it('recognizes Essential Only and Workday technical-essential cookie banners', async () => {
     const { COOKIE_REJECT_RE, dismissCookieBanner } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
     expect(COOKIE_REJECT_RE.test('Essential Only')).toBe(true);
+    expect(COOKIE_REJECT_RE.test('Only essential cookies')).toBe(true);
+    expect(COOKIE_REJECT_RE.test('Essential')).toBe(false);
+    expect(COOKIE_REJECT_RE.test('Necessary')).toBe(false);
     expect(COOKIE_REJECT_RE.test('Rifiuta')).toBe(true);
 
     const clicks: string[] = [];
