@@ -107,7 +107,8 @@ export async function selectCandidateApplicationProposal({
     if (index >= bestPosition) continue;
     let result;
     try {
-      result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile, signal });
+      result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile,
+        background: true, signal });
     } catch (error) {
       if (signal?.aborted) {
         aborted = true;
