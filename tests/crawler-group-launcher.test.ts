@@ -134,21 +134,35 @@ describe('piano di gruppo derivato dal workflow generato', () => {
     expect(restrictExpectedCrawlers(env, null)).toBe(env);
   });
 
-  it('il parallelismo del gruppo non supera il tetto del runner, ma i valori piu\' bassi restano', () => {
+  it('il parallelismo del gruppo segue il valore operativo del runner, entro il tetto nel codice', () => {
+    // default: 4. Il gruppo 24 (8) scende a 4, i gruppi con 4 restano a 4, quelli con 3 (15, 16) non si toccano.
     const base = { CRAWLER_GROUP_MAX_PARALLEL: '8' };
     expect(capGroupParallelism(base)).toEqual({ capped: true, from: 8, to: 4 });
     expect(base.CRAWLER_GROUP_MAX_PARALLEL).toBe('4');
+    const four = { CRAWLER_GROUP_MAX_PARALLEL: '4' };
+    expect(capGroupParallelism(four).capped).toBe(false);
     const low = { CRAWLER_GROUP_MAX_PARALLEL: '3' };
     expect(capGroupParallelism(low).capped).toBe(false);
     expect(low.CRAWLER_GROUP_MAX_PARALLEL).toBe('3');
+    // un valore operativo piu' basso abbassa i gruppi da 4 in su, mai quelli bassi di proposito
     const custom = { CRAWLER_GROUP_MAX_PARALLEL: '8', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '2' };
     capGroupParallelism(custom);
     expect(custom.CRAWLER_GROUP_MAX_PARALLEL).toBe('2');
-    // la variabile abbassa il tetto ma non lo alza oltre il limite duro
-    const raised = { CRAWLER_GROUP_MAX_PARALLEL: '8', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '16' };
-    expect(capGroupParallelism(raised)).toEqual({ capped: true, from: 8, to: HARD_RUNNER_MAX_PARALLEL });
-    expect(raised.CRAWLER_GROUP_MAX_PARALLEL).toBe('4');
-    expect(HARD_RUNNER_MAX_PARALLEL).toBe(4);
+    const lowKept = { CRAWLER_GROUP_MAX_PARALLEL: '3', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '8' };
+    expect(capGroupParallelism(lowKept).capped).toBe(false);
+    expect(lowKept.CRAWLER_GROUP_MAX_PARALLEL).toBe('3');
+    // con valore operativo 8 i gruppi da 4 salgono a 8 (misura del gruppo 07)
+    const eight = { CRAWLER_GROUP_MAX_PARALLEL: '4', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '8' };
+    expect(capGroupParallelism(eight)).toEqual({ capped: true, from: 4, to: 8 });
+    expect(eight.CRAWLER_GROUP_MAX_PARALLEL).toBe('8');
+    // il tetto nel codice non si supera con la variabile
+    const raised = { CRAWLER_GROUP_MAX_PARALLEL: '4', CRAWLER_RUNNER_MAX_PARALLEL_CAP: '16' };
+    expect(capGroupParallelism(raised)).toEqual({ capped: true, from: 4, to: HARD_RUNNER_MAX_PARALLEL });
+    expect(raised.CRAWLER_GROUP_MAX_PARALLEL).toBe('8');
+    expect(HARD_RUNNER_MAX_PARALLEL).toBe(8);
+    const nonsense = { CRAWLER_GROUP_MAX_PARALLEL: '4', CRAWLER_RUNNER_MAX_PARALLEL_CAP: 'abc' };
+    capGroupParallelism(nonsense);
+    expect(nonsense.CRAWLER_GROUP_MAX_PARALLEL).toBe('4');
     const bogus = { CRAWLER_GROUP_MAX_PARALLEL: 'x' };
     expect(capGroupParallelism(bogus).capped).toBe(false);
     expect(bogus.CRAWLER_GROUP_MAX_PARALLEL).toBe('x');

@@ -65,23 +65,33 @@ export function loadCommittedGroupWorkflow(group, { repoRoot = REPO_ROOT } = {})
   return fs.readFileSync(workflowPathFor(group, repoRoot), 'utf8');
 }
 
-/** Tetto duro del parallelismo dei membri su 8 GiB: la variabile puo' abbassarlo, mai alzarlo. */
-export const HARD_RUNNER_MAX_PARALLEL = 4;
-export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = HARD_RUNNER_MAX_PARALLEL;
+/**
+ * Parallelismo dei membri di un gruppo su un task Cloud Run. Il valore del workflow (4 sul runner di
+ * GitHub da 4 vCPU, 3 per i gruppi 15 e 16, 8 per il 24) e' una scelta di CI; qui i membri condividono
+ * la memoria del task. `HARD_RUNNER_MAX_PARALLEL` e' il tetto nel codice; il valore operativo e'
+ * `CRAWLER_RUNNER_MAX_PARALLEL_CAP` (env del job, default 4), da alzare solo dove il picco di memoria
+ * misurato resta sotto l'85% del limite.
+ */
+export const HARD_RUNNER_MAX_PARALLEL = 8;
+export const DEFAULT_RUNNER_MAX_PARALLEL_CAP = 4;
+/** Sotto questo valore il workflow chiede un parallelismo basso di proposito (fonti sensibili): non si tocca. */
+export const LOW_PARALLELISM_KEPT = 4;
 
 /**
- * Lowers `CRAWLER_GROUP_MAX_PARALLEL` in `env` to `min(CRAWLER_RUNNER_MAX_PARALLEL_CAP, 4)`
- * (the variable can lower the cap, never raise it above HARD_RUNNER_MAX_PARALLEL) when the workflow asks for more; a lower workflow value (groups 15
- * and 16 use 3) is kept. Mutates `env`; an unset or non-numeric value is untouched
- * so the group's own "Invalid CRAWLER_GROUP_MAX_PARALLEL" check still speaks.
+ * Imposta `CRAWLER_GROUP_MAX_PARALLEL` in `env` a `min(CRAWLER_RUNNER_MAX_PARALLEL_CAP, 8)`:
+ *  - un valore del workflow piu' alto del target viene abbassato (gruppo 24: 8 -> 4 con il default);
+ *  - un valore del workflow pari a 4 o piu' basso del target viene alzato al target (con target 8, 4 -> 8);
+ *  - un valore del workflow sotto 4 (gruppi 15 e 16, 3) resta com'e'.
+ * Muta `env`; un valore assente o non numerico non si tocca, cosi' parla il controllo del gruppo.
  */
 export function capGroupParallelism(env) {
   const rawCap = Number(env.CRAWLER_RUNNER_MAX_PARALLEL_CAP ?? DEFAULT_RUNNER_MAX_PARALLEL_CAP);
-  const cap = Math.min(HARD_RUNNER_MAX_PARALLEL, Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP);
+  const target = Math.min(HARD_RUNNER_MAX_PARALLEL, Number.isInteger(rawCap) && rawCap >= 1 ? rawCap : DEFAULT_RUNNER_MAX_PARALLEL_CAP);
   const current = Number(env.CRAWLER_GROUP_MAX_PARALLEL);
-  if (!Number.isInteger(current) || current <= cap) return { capped: false, from: env.CRAWLER_GROUP_MAX_PARALLEL ?? null, to: env.CRAWLER_GROUP_MAX_PARALLEL ?? null };
-  env.CRAWLER_GROUP_MAX_PARALLEL = String(cap);
-  return { capped: true, from: current, to: cap };
+  const unchanged = { capped: false, from: env.CRAWLER_GROUP_MAX_PARALLEL ?? null, to: env.CRAWLER_GROUP_MAX_PARALLEL ?? null };
+  if (!Number.isInteger(current) || current < LOW_PARALLELISM_KEPT || current === target) return unchanged;
+  env.CRAWLER_GROUP_MAX_PARALLEL = String(target);
+  return { capped: true, from: current, to: target };
 }
 
 /** The same workflows rendered right now by the generator (no file written). */
