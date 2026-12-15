@@ -1,15 +1,15 @@
 {
   "key": "lombard-odier",
   "label": "Lombard Odier",
-  "generatedAt": "2026-12-08T21:27:05.950Z",
+  "generatedAt": "2026-12-15T13:24:14.899Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
-  "lastFetchOutcome": null,
+  "lastFetchOutcome": "exhausted_retry",
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "workday-rate-limit-cooldown",
+  "abortKind": "retryable-http-response",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1",
   "workdayRateLimit": {
     "tenant": "https://lombardodier.wd3.myworkdayjobs.com/wday/cxs/lombardodier/Lombard_Odier_Careers",
     "firstRateLimitedAt": "2026-11-27T21:49:40.791Z",
-    "lastRateLimitedAt": "2026-12-07T21:48:26.224Z",
-    "consecutiveRuns": 7,
-    "nextAttemptAfter": "2026-12-08T21:48:26.224Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-15T13:24:14.905Z",
+    "consecutiveRuns": 8,
+    "nextAttemptAfter": "2026-12-22T13:24:14.905Z",
+    "outcome": "rate-limited"
   }
 }

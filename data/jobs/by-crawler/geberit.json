@@ -1,7 +1,7 @@
 {
   "crawlerKey": "geberit",
-  "assembledAt": "2026-12-08T21:32:57.562Z",
-  "runId": "48164565120",
+  "assembledAt": "2026-12-15T14:46:19.422Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "geberit-178",
@@ -34,7 +34,7 @@
       "url": "https://jobs.geberit.com/job-invite/178/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.632Z",
+      "crawledAt": "2026-12-15T14:24:24.469Z",
       "addressLocality": "Givisiez",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "1762",
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:32:31.632Z",
+      "validThrough": "2027-02-11T14:24:24.469Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:41:23.476Z"
     },
@@ -118,7 +118,7 @@
       "url": "https://jobs.geberit.com/job-invite/1829/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.631Z",
+      "crawledAt": "2026-12-15T14:24:24.468Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -162,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.631Z",
+      "validThrough": "2027-01-14T14:24:24.468Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-15T11:30:58.134Z"
     },
@@ -197,7 +197,7 @@
       "url": "https://jobs.geberit.com/job-invite/1968/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.630Z",
+      "crawledAt": "2026-12-15T14:24:24.467Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.630Z",
+      "validThrough": "2027-01-14T14:24:24.467Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
     },
@@ -279,7 +279,7 @@
       "url": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.630Z",
+      "crawledAt": "2026-12-15T14:24:24.466Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -306,12 +306,12 @@
         "learning-plant-operator-a-start-of-apprenticeship-in-2027-geberit-rapperswil-jona",
         "conducteur-d-installation-apprenant-a-debut-de-l-apprentissage-en-2027-geberit-rapperswil-jona",
         "apprendista-operatore-di-impianti-a-inizio-dell-apprendistato-2027-geberit-rapperswil-jona",
-        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch",
         "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-el3wkl",
         "apprendista-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-4ea5dbf7",
         "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch-034177e1",
         "apprentice-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-8d5c1f36",
-        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f"
+        "apprenti-e-anlagenfuhrer-a-lehrbeginn-2027-geberit-rapperswil-jona-de4be60f",
+        "lernender-anlagenfuhrer-a-lehrbeginn-2027-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -353,7 +353,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.630Z",
+      "validThrough": "2027-01-14T14:24:24.466Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
     },
@@ -388,7 +388,7 @@
       "url": "https://jobs.geberit.com/job-invite/2186/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.629Z",
+      "crawledAt": "2026-12-15T14:24:24.464Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -451,7 +451,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.629Z",
+      "validThrough": "2027-01-14T14:24:24.464Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T13:50:14.076Z"
     },
@@ -486,7 +486,7 @@
       "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.629Z",
+      "crawledAt": "2026-12-15T14:24:24.465Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -535,7 +535,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.629Z",
+      "validThrough": "2027-01-14T14:24:24.465Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.659Z"
     },
@@ -570,7 +570,7 @@
       "url": "https://jobs.geberit.com/job-invite/1987/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.628Z",
+      "crawledAt": "2026-12-15T14:24:24.464Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -614,10 +614,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.628Z",
+      "validThrough": "2027-01-14T14:24:24.464Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-24T00:09:27.456Z",
-      "needsRetranslation": true,
       "retranslationAttempts": 1
     },
     {
@@ -715,7 +714,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:32:31.628Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:21:07.767Z"
+      "firstSeenAt": "2026-09-19T23:21:07.767Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T14:24:24.474Z"
     },
     {
       "id": "geberit-2262",
@@ -748,7 +749,7 @@
       "url": "https://jobs.geberit.com/job-invite/2262/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.627Z",
+      "crawledAt": "2026-12-15T14:24:24.462Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -772,13 +773,13 @@
         "gestione-dell-imballaggio-interno-a-100-geberit-rapperswil-jona-ab056c",
         "intern-packaging-management-a-100-geberit-rapperswil-jona-ab056c",
         "gestion-de-l-emballage-interne-a-100-geberit-rapperswil-jona-ab056c",
-        "praktikant-verpackungsmanagement-a-100-geberit-ch",
         "praktikant-verpackungsmanagement-a-100-geberit-ch-cjaoms",
         "gestione-dell-imballaggio-interno-a-100-geberit-rapperswil-jona-bb4f842752",
         "gestione-dell-imballaggio-interno-a-100-geberit-rapperswil-jona-7788db08",
         "praktikant-verpackungsmanagement-a-100-geberit-ch-b8e130fa",
         "intern-packaging-management-a-100-geberit-rapperswil-jona-68f1dd83",
-        "gestion-de-l-emballage-interne-a-100-geberit-rapperswil-jona-4120a9c2"
+        "gestion-de-l-emballage-interne-a-100-geberit-rapperswil-jona-4120a9c2",
+        "praktikant-verpackungsmanagement-a-100-geberit-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -818,7 +819,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.627Z",
+      "validThrough": "2027-01-14T14:24:24.462Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-01T09:35:17.669Z"
     },
@@ -853,7 +854,7 @@
       "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.626Z",
+      "crawledAt": "2026-12-15T14:24:24.461Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -894,7 +895,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.626Z",
+      "validThrough": "2027-01-14T14:24:24.461Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-06T09:39:54.630Z"
     },
@@ -929,7 +930,7 @@
       "url": "https://jobs.geberit.com/job-invite/2271/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.625Z",
+      "crawledAt": "2026-12-15T14:24:24.460Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -976,7 +977,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T21:32:31.625Z",
+      "validThrough": "2027-01-17T14:24:24.460Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-19T09:47:49.153Z"
     },
@@ -1011,7 +1012,7 @@
       "url": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.620Z",
+      "crawledAt": "2026-12-15T14:24:24.453Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1058,7 +1059,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T21:32:31.620Z",
+      "validThrough": "2027-02-20T14:24:24.453Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:39:48.681Z"
     },
@@ -1142,7 +1143,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T21:32:31.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-23T21:30:48.028Z"
+      "firstSeenAt": "2026-10-23T21:30:48.028Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T14:24:24.474Z"
     },
     {
       "id": "geberit-1560",
@@ -1175,7 +1178,7 @@
       "url": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.619Z",
+      "crawledAt": "2026-12-15T14:24:24.452Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1222,7 +1225,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:32:31.619Z",
+      "validThrough": "2027-01-21T14:24:24.452Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-22T21:40:49.717Z"
     },
@@ -1306,7 +1309,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:32:31.618Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:42:01.840Z"
+      "firstSeenAt": "2026-11-05T21:42:01.840Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T14:24:24.474Z"
     },
     {
       "id": "geberit-2361",
@@ -1388,7 +1393,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-11T21:32:31.617Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-12T21:41:23.431Z"
+      "firstSeenAt": "2026-11-12T21:41:23.431Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T14:24:24.474Z"
     },
     {
       "id": "geberit-2403",
@@ -1421,7 +1428,7 @@
       "url": "https://jobs.geberit.com/job-invite/2403/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.581Z",
+      "crawledAt": "2026-12-15T14:24:24.391Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1468,7 +1475,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:32:31.581Z",
+      "validThrough": "2027-03-04T14:24:24.391Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:30.559Z"
     },
@@ -1503,7 +1510,7 @@
       "url": "https://jobs.geberit.com/job-invite/2093/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.581Z",
+      "crawledAt": "2026-12-15T14:24:24.391Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1551,7 +1558,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.581Z",
+      "validThrough": "2027-01-14T14:24:24.391Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.488Z"
     },
@@ -1586,7 +1593,7 @@
       "url": "https://jobs.geberit.com/job-invite/2407/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.580Z",
+      "crawledAt": "2026-12-15T14:24:24.390Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1633,7 +1640,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.580Z",
+      "validThrough": "2027-01-14T14:24:24.390Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.492Z"
     },
@@ -1641,10 +1648,10 @@
       "id": "geberit-2406",
       "slug": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
       "slugByLocale": {
-        "it": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
-        "en": "head-of-enterprise-architecture-m-w-d-geberit-ch",
         "de": "head-of-enterprise-architecture-m-w-d-geberit-ch",
-        "fr": "responsable-enterprise-architecture-m-w-d-geberit-rapperswil-jona"
+        "it": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
+        "fr": "responsable-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
+        "en": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona"
       },
       "company": "Geberit",
       "companyKey": "geberit",
@@ -1668,7 +1675,7 @@
       "url": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.579Z",
+      "crawledAt": "2026-12-15T14:24:24.388Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "addressRegion": "SG",
@@ -1686,18 +1693,20 @@
       "applyUrl": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:42:41.378Z",
+      "previousSlugs": [
+        "head-of-enterprise-architecture-m-w-d-geberit-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
+          "head-of-enterprise-architecture-m-w-d-geberit-ch"
+        ],
+        "en": [
           "head-of-enterprise-architecture-m-w-d-geberit-ch"
         ],
         "fr": [
           "head-of-enterprise-architecture-m-w-d-geberit-ch"
         ]
       },
-      "previousSlugs": [
-        "head-of-enterprise-architecture-m-w-d-geberit-ch"
-      ],
       "salaryMin": 79000,
       "salaryMax": 120000,
       "salarySource": "estimated",
@@ -1713,8 +1722,9 @@
       },
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:32:31.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-08T14:24:24.388Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-07T21:42:41.378Z"
     },
     {
       "id": "geberit-2201",
@@ -1747,7 +1757,7 @@
       "url": "https://jobs.geberit.com/job-invite/2201/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.579Z",
+      "crawledAt": "2026-12-15T14:24:24.389Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1788,7 +1798,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:32:31.579Z",
+      "validThrough": "2027-01-14T14:24:24.389Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:53:23.828Z"
     },
@@ -1806,24 +1816,24 @@
       "companyDomain": "geberit.com",
       "title": "Manager Product Certification and Standards (a) 80-100%",
       "titleByLocale": {
-        "it": "Manager Certificazione e Standard del Prodotto (a) 80- 100%",
-        "en": "Manager Product Certification and Standards (a) 80- 100%",
+        "it": "Responsabile Certificazione Prodotti e Norme 80-100%",
+        "en": "Manager Product Certification and Standards 80-100%",
         "de": "Manager Product Certification and Standards (a) 80-100%",
-        "fr": "Gestionnaire Certification et normes des produits (a) 80- 100%"
+        "fr": "Responsable Certification Produits et Normes 80-100%"
       },
       "description": "## HAUPTAUFGABEN​\n\nAls globaler Manager Product Certification and Standards begleitest du unsere Produkte im Badezimmer wie Sanitärkeramik und Badmöbel von der Entwicklung bis zur internationalen Markteinführung. Diese äusserst abwechslungsreiche Aufgabe umfasst folgende Hauptthemen:\n\n- Erarbeitung und Überwachung der Zulassungen und Zertifizierungen von Produkten im internationalen Marktumfeld\n- Sicherstellung relevanter Zulassungen in Absprache mit dem Produktmanagement\n- Mitarbeit in nationalen und europäischen Normungsgremien und Mitgestaltung zukünftiger Produktanforderungen\n- Verantwortung für ausgewählte Nachhaltigkeitsthemen und Zertifizierungen, beispielsweise FSC\n- Unterstützung bei der Planung und Durchführung von Audits in Produktionswerken\n- Aufbau und Pflege der Kontakte mit Prüf- und Überwachungsbehörden\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unseren Produkten und internationalen Anforderungen vertraut und schafft die Grundlage, um schrittweise eigene Themen und Verantwortung zu übernehmen.\n\n## PROFIL\n\nDu bringst eine abgeschlossene technische Berufsausbildung mit Weiterbildung auf Stufe HF oder FH oder ein technisches Studium, beispielsweise in Sanitärtechnik, Gebäudetechnik, Konstruktion, Maschinenbau oder Holztechnik mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Technisches Verständnis sowie Interesse an Produkten und deren Anwendung\n- Strukturierte und selbständige Arbeitsweise mit der Bereitschaft, eigene Themen bis zum Abschluss voranzutreiben\n- Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen und internationalen Partnern\n- Sehr gute Deutschkenntnisse (C1) und gute Englischkenntnisse (B2)\n\nVon Vorteil, aber kein Muss:\n\n- Erste Berufserfahrung in einem technischen, industriellen oder handwerklichen Umfeld\n- Erste Berührungspunkte mit Produktentwicklung, Qualität, Normen, Zertifizierungen oder Audits.",
       "descriptionByLocale": {
-        "it": "PRINCIPALI COMPITI\n\nCome responsabile globale della Certificazione e degli Standard dei Prodotti, accompagni i nostri prodotti nel bagno come ceramica sanitaria e mobili da bagno dallo sviluppo al lancio sul mercato internazionale. Questo compito estremamente vario copre i seguenti temi principali:\n\n- Sviluppo e monitoraggio delle certificazioni e certificazioni dei prodotti nel contesto del mercato internazionale\n- Garantire l'approvazione delle pertinenti autorizzazioni in consultazione con la gestione dei prodotti\n- Cooperazione negli organismi nazionali ed europei di normalizzazione e sviluppo dei futuri requisiti in materia di prodotti\n- Responsabilità per temi e certificazioni selezionati in materia di sostenibilità, ad esempio FSC\n- Sostegno alla pianificazione e all'esecuzione di audit negli impianti di produzione\n- Stabilire e mantenere contatti con le autorità di controllo\n\nCi prendiamo del tempo per iniziare: un training strutturato ti farà conoscere i nostri prodotti e le nostre esigenze internazionali e creerà le basi per assumere gradualmente i tuoi argomenti e responsabilità.\n\nPROFILO\n\nPotrai inoltre completare una formazione professionale tecnica con formazione continua a livello di HF o FH o un corso di laurea tecnica, ad esempio in ingegneria sanitaria, edilizia, costruzione, ingegneria meccanica o tecnologia del legno.\n\n- Comprensione tecnica e interesse per i prodotti e la loro applicazione\n- Metodi di lavoro strutturati e indipendenti con la volontà di avanzare i propri argomenti fino alla fine\n- Gioia di lavorare con diversi dipartimenti e partner internazionali\n- Molto buono il tedesco (C1) e buono l'inglese (B2)\n\nVantaggio, ma non c'è bisogno:\n\n- Prima esperienza professionale in un ambiente tecnico, industriale o artigianale\n- Primi punti di contatto con lo sviluppo dei prodotti, la qualità, gli standard, le certificazioni o gli audit.",
-        "en": "MAIN TASKS\n\nAs a global manager of Product Certification and Standards, you accompany our products in the bathroom such as sanitary ceramics and bathroom furniture from development to international market launch. This extremely varied task covers the following main topics:\n\n- Development and monitoring of approvals and certifications of products in the international market environment\n- Ensuring relevant approvals in consultation with product management\n- Cooperation in national and European standardisation bodies and the development of future product requirements\n- Responsibility for selected sustainability topics and certifications, for example FSC\n- Support in planning and carrying out audits in production plants\n- Establish and maintain contacts with inspection and monitoring authorities\n\nWe take time to get started: a structured training will familiarize you with our products and international requirements and create the basis for gradually taking on your own topics and responsibility.\n\nPROFILE\n\nYou will also be able to complete a technical vocational training with further training at the level of HF or FH or a technical degree program, for example in sanitary engineering, building engineering, construction, mechanical engineering or wood technology.\n\n- Technical understanding and interest in products and their application\n- Structured and independent working methods with the willingness to advance own topics until the end\n- Joy of working with different departments and international partners\n- Very good German (C1) and good English (B2)\n\nAdvantage, but no need:\n\n- First professional experience in a technical, industrial or craft environment\n- First points of contact with product development, quality, standards, certifications or audits.",
+        "it": "COMPITI PRINCIPALI​\n\nIn qualità di responsabile globale della certificazione e degli standard di prodotto, accompagnerai i nostri prodotti per il bagno, come ceramiche sanitarie e mobili da bagno, dallo sviluppo al lancio sul mercato internazionale. Questo compito estremamente vario copre i seguenti argomenti principali:\n\n- Sviluppo e monitoraggio delle approvazioni e delle certificazioni dei prodotti nel contesto del mercato internazionale\n- Garantire le approvazioni pertinenti in consultazione con la gestione del prodotto\n- Partecipazione a comitati di standardizzazione nazionali ed europei e contributo alla definizione dei futuri requisiti dei prodotti\n- Responsabilità per temi e certificazioni di sostenibilità selezionati, ad esempio FSC\n- Supporto nella pianificazione e realizzazione di audit negli stabilimenti produttivi\n- Stabilire e mantenere contatti con le autorità di test e monitoraggio\n\nCi prendiamo il tempo necessario per farti iniziare: la formazione strutturata ti familiarizza con i nostri prodotti e i requisiti internazionali e crea le basi per farti assumere gradualmente i tuoi argomenti e le tue responsabilità.\n\nPROFILO\n\nHai completato una formazione professionale tecnica con un perfezionamento di livello HF o FH o una laurea tecnica, ad esempio in tecnologia sanitaria, tecnologia edilizia, edilizia, ingegneria meccanica o tecnologia del legno. Possiedi inoltre le seguenti caratteristiche e abilità:\n\n- Comprensione tecnica e interesse per i prodotti e la loro applicazione\n- Modo di lavorare strutturato e indipendente con la volontà di portare avanti i propri argomenti fino al completamento\n- Divertiti a lavorare con diversi dipartimenti e partner internazionali\n- Ottime conoscenze in tedesco (C1) e buone conoscenze in inglese (B2)\n\nUn vantaggio, ma non obbligatorio:\n\n- Prima esperienza professionale in un ambiente tecnico, industriale o artigianale\n- Primi punti di contatto con lo sviluppo del prodotto, qualità, standard, certificazioni o audit.",
+        "en": "MAIN TASKS​\n\nAs global manager Product Certification and Standards, you will accompany our bathroom products such as sanitary ceramics and bathroom furniture from development to international market launch. This extremely varied task covers the following main topics:\n\n- Development and monitoring of approvals and certifications of products in the international market environment\n- Ensuring relevant approvals in consultation with product management\n- Participation in national and European standardization committees and helping to shape future product requirements\n- Responsibility for selected sustainability topics and certifications, such as FSC\n- Support in planning and carrying out audits in production plants\n- Establishing and maintaining contacts with testing and monitoring authorities\n\nWe take the time to get you started: Structured training familiarizes you with our products and international requirements and creates the basis for you to gradually take on your own topics and responsibilities.\n\nPROFILE\n\nYou have completed technical vocational training with further training at HF ​​or FH level or a technical degree, for example in sanitary technology, building technology, construction, mechanical engineering or wood technology. You also have the following characteristics and skills:\n\n- Technical understanding and interest in products and their application\n- Structured and independent way of working with the willingness to push your own topics forward to completion\n- Enjoy working with different departments and international partners\n- Very good knowledge of German (C1) and good knowledge of English (B2)\n\nAn advantage, but not a must:\n\n- First professional experience in a technical, industrial, or craft environment\n- First points of contact with product development, quality, standards, certifications, or audits.",
         "de": "HAUPTAUFGABEN​\n\nAls globaler Manager Product Certification and Standards begleitest du unsere Produkte im Badezimmer wie Sanitärkeramik und Badmöbel von der Entwicklung bis zur internationalen Markteinführung. Diese äusserst abwechslungsreiche Aufgabe umfasst folgende Hauptthemen:\n\n- Erarbeitung und Überwachung der Zulassungen und Zertifizierungen von Produkten im internationalen Marktumfeld\n- Sicherstellung relevanter Zulassungen in Absprache mit dem Produktmanagement\n- Mitarbeit in nationalen und europäischen Normungsgremien und Mitgestaltung zukünftiger Produktanforderungen\n- Verantwortung für ausgewählte Nachhaltigkeitsthemen und Zertifizierungen, beispielsweise FSC\n- Unterstützung bei der Planung und Durchführung von Audits in Produktionswerken\n- Aufbau und Pflege der Kontakte mit Prüf- und Überwachungsbehörden\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unseren Produkten und internationalen Anforderungen vertraut und schafft die Grundlage, um schrittweise eigene Themen und Verantwortung zu übernehmen.\n\nPROFIL\n\nDu bringst eine abgeschlossene technische Berufsausbildung mit Weiterbildung auf Stufe HF oder FH oder ein technisches Studium, beispielsweise in Sanitärtechnik, Gebäudetechnik, Konstruktion, Maschinenbau oder Holztechnik mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Technisches Verständnis sowie Interesse an Produkten und deren Anwendung\n- Strukturierte und selbständige Arbeitsweise mit der Bereitschaft, eigene Themen bis zum Abschluss voranzutreiben\n- Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen und internationalen Partnern\n- Sehr gute Deutschkenntnisse (C1) und gute Englischkenntnisse (B2)\n\nVon Vorteil, aber kein Muss:\n\n- Erste Berufserfahrung in einem technischen, industriellen oder handwerklichen Umfeld\n- Erste Berührungspunkte mit Produktentwicklung, Qualität, Normen, Zertifizierungen oder Audits.",
-        "fr": "PRINCIPAUX TÂCHES\n\nEn tant que responsable mondial de la certification et des normes des produits, vous accompagnez nos produits dans la salle de bain, tels que la céramique sanitaire et le mobilier de salle de bains, du développement au lancement du marché international.\n\n- Développement et suivi des agréments et certifications des produits dans l'environnement des marchés internationaux\n- Assurer les approbations pertinentes en consultation avec la gestion des produits\n- Coopération au sein des organismes nationaux et européens de normalisation et développement des futures exigences en matière de produits\n- Responsabilité pour certains sujets et certifications de durabilité, par exemple FSC\n- Appui à la planification et à la réalisation des audits dans les usines de production\n- Établir et maintenir des contacts avec les autorités chargées de l'inspection et du contrôle\n\nNous prenons le temps de commencer : une formation structurée vous familiarisera avec nos produits et nos exigences internationales et créera la base pour prendre progressivement vos propres sujets et responsabilités.\n\nPROFIL\n\nVous pourrez également suivre une formation professionnelle technique avec une formation complémentaire au niveau HF ou FH ou un programme de diplôme technique, par exemple en génie sanitaire, en construction, en construction, en génie mécanique ou en technologie du bois.\n\n- Compréhension technique et intérêt pour les produits et leur application\n- Méthodes de travail structurées et indépendantes, avec la volonté de faire avancer ses propres sujets jusqu'à la fin\n- Joy de travailler avec différents départements et partenaires internationaux\n- Très bon allemand (C1) et bon anglais (B2)\n\nAvantage, mais pas besoin:\n\n- Première expérience professionnelle dans un environnement technique, industriel ou artisanal\n- Premiers points de contact avec le développement de produits, la qualité, les normes, les certifications ou les audits."
+        "fr": "TÂCHES PRINCIPALES​\n\nEn tant que responsable mondial Certification et normes de produits, vous accompagnerez nos produits de salle de bains tels que la céramique sanitaire et les meubles de salle de bains, du développement jusqu'au lancement sur le marché international. Cette tâche extrêmement variée couvre les principaux thèmes suivants :\n\n- Développement et suivi des approbations et certifications de produits dans l'environnement du marché international\n- Assurer les approbations pertinentes en consultation avec la direction des produits\n- Participation aux comités de normalisation nationaux et européens et contribution à l'élaboration des futures exigences en matière de produits\n- Responsabilité de certains sujets et certifications de durabilité, par exemple FSC\n- Assistance à la planification et à la réalisation d'audits dans les usines de production\n- Établir et maintenir des contacts avec les autorités de test et de surveillance\n\nNous prenons le temps de vous aider à démarrer : une formation structurée vous familiarise avec nos produits et les exigences internationales et crée la base pour que vous puissiez progressivement assumer vos propres sujets et responsabilités.\n\nPROFIL\n\nVous avez suivi une formation professionnelle technique avec une formation continue de niveau HF ou FH ou un diplôme technique, par exemple en technique sanitaire, technique du bâtiment, construction, construction mécanique ou technique du bois. Vous possédez également les caractéristiques et compétences suivantes :\n\n- Compréhension technique et intérêt pour les produits et leur application\n- Manière structurée et indépendante de travailler avec la volonté de mener à bien vos propres sujets\n- Plaisir de collaborer avec diverses disciplines et partenaires internationaux\n- Très bonnes compétences en allemand (C1) et en anglais (B2)\n\nUn avantage, mais pas indispensable :\n\n- Première expérience professionnelle dans un environnement technique, industriel ou artisanal\n- Premiers points de contact avec le développement produit, la qualité, les normes, les certifications ou les audits."
       },
       "location": "Rapperswil-Jona",
       "canton": "SG",
       "url": "https://jobs.geberit.com/job-invite/2404/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:32:31.576Z",
+      "crawledAt": "2026-12-15T14:24:24.368Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1841,7 +1851,33 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.geberit.com/job-invite/2404/?locale=de_DE",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "Comprensione tecnica e interesse per i prodotti e la loro applicazione",
+          "Modo di lavorare strutturato e autonomo, con disponibilità a portare avanti i propri temi fino al completamento",
+          "Piacere nel collaborare con diversi reparti specialistici e partner internazionali",
+          "Ottima conoscenza del tedesco (C1) e buona conoscenza dell'inglese (B2)",
+          "Un vantaggio: prima esperienza professionale in un ambiente tecnico, industriale o artigianale",
+          "Un vantaggio: primi contatti con sviluppo prodotto, qualità, norme, certificazioni o audit"
+        ],
+        "en": [
+          "Technical understanding and interest in products and their application",
+          "Structured, independent working style and willingness to drive topics to completion",
+          "Enjoyment of collaboration with different departments and international partners",
+          "Very good German (C1) and good English (B2)",
+          "Advantageous: first professional experience in a technical, industrial or craft environment",
+          "Advantageous: first experience with product development, quality, standards, certifications or audits",
+          "You also have the following characteristics and skills:"
+        ],
+        "fr": [
+          "Compréhension technique et intérêt pour les produits et leur application",
+          "Méthode de travail structurée et autonome, avec volonté de mener ses thèmes jusqu'à leur achèvement",
+          "Plaisir à collaborer avec différents services spécialisés et des partenaires internationaux",
+          "Très bonnes connaissances en allemand (C1) et bonnes connaissances en anglais (B2)",
+          "Un atout : première expérience professionnelle dans un environnement technique, industriel ou artisanal",
+          "Un atout : premiers contacts avec le développement produit, la qualité, les normes, les certifications ou les audits"
+        ]
+      },
       "needsRetranslation": true,
       "previousSlugs": [
         "manager-product-certification-and-standards-a-80-100-geberit-ch"
@@ -1871,10 +1907,205 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:32:31.576Z",
+      "validThrough": "2027-03-04T14:24:24.368Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:30.554Z",
       "retranslationAttempts": 1
+    },
+    {
+      "id": "geberit-2416",
+      "slug": "tecnico-di-manutenzione-m-f-geberit-givisiez",
+      "slugByLocale": {
+        "de": "technicien-de-maintenance-h-f-geberit-ch",
+        "it": "tecnico-di-manutenzione-m-f-geberit-givisiez",
+        "en": "maintenance-technician-m-f-geberit-givisiez",
+        "fr": "technicien-de-maintenance-h-f-geberit-ch"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Technicien de maintenance (H/F)",
+      "titleByLocale": {
+        "de": "Technicien de maintenance (H/F)",
+        "it": "Tecnico di manutenzione (M/F)",
+        "en": "Maintenance Technician (M/F)",
+        "fr": "Technicien de maintenance (H/F)"
+      },
+      "description": "## VOTRE MISSION\n\n- Diagnostiquer et dépanner les installations de production\n- Réaliser la maintenance préventive des équipements selon le planning défini\n- Participer à l'amélioration continue et à l'optimisation des lignes\n- Intervenir en mécanique, électricité et automatisation\n- Mettre à jour la documentation technique liée aux équipements et aux interventions\n- Participer à la gestion du stock et aux commandes de pièces détachées\n- Collaborer étroitement avec la production et les services techniques\n\n## VOTRE PROFIL\n\n- CFC d'automaticien, mécanicien-électricien ou formation équivalente\n- Expérience dans la maintenance industrielle automatisée\n- Bonnes connaissances en mécanique, électrotechnique et automatisation\n- Connaissances des PLC, capteurs, actionneurs et systèmes de régulation\n- Capacité à lire et interpréter des schémas électriques et plans mécaniques\n- À l’aise avec les outils informatiques usuels ; la connaissance de SAP et MS Office constitue un avantage\n- Très bonne maîtrise du français, à l’oral comme à l’écrit ; des connaissances en allemand constituent un atout\n- Esprit analytique et goût prononcé pour la recherche de causes et la résolution durable des problèmes techniques ;\n- Méthodique, consciencieux(se) et persévérant(e), avec une bonne capacité à gérer les priorités et à intervenir efficacement dans les situations d'urgence ;\n- Autonome dans votre travail, tout en appréciant la collaboration et les échanges avec les équipes de production et les différents services.\n\n## NOUS VOUS OFFRONS\n\n- Un environnement industriel moderne et automatisé\n- Une activité variée entre dépannage, maintenance et projets d'amélioration\n- 40 heures par semaine\n- Minimum 5 semaines de vacances\n- Des conditions salariales et prestations sociales attractives\n- Une équipe soudée et des circuits décisionnels courts\n- Place de parc gratuite",
+      "descriptionByLocale": {
+        "de": "VOTRE MISSION\n\n- Diagnostiquer et dépanner les installations de production\n- Réaliser la maintenance préventive des équipements selon le planning défini\n- Participer à l'amélioration continue et à l'optimisation des lignes\n- Intervenir en mécanique, électricité et automatisation\n- Mettre à jour la documentation technique liée aux équipements et aux interventions\n- Participer à la gestion du stock et aux commandes de pièces détachées\n- Collaborer étroitement avec la production et les services techniques\n\nVOTRE PROFIL\n\n- CFC d'automaticien, mécanicien-électricien ou formation équivalente\n- Expérience dans la maintenance industrielle automatisée\n- Bonnes connaissances en mécanique, électrotechnique et automatisation\n- Connaissances des PLC, capteurs, actionneurs et systèmes de régulation\n- Capacité à lire et interpréter des schémas électriques et plans mécaniques\n- À l’aise avec les outils informatiques usuels ; la connaissance de SAP et MS Office constitue un avantage\n- Très bonne maîtrise du français, à l’oral comme à l’écrit ; des connaissances en allemand constituent un atout\n- Esprit analytique et goût prononcé pour la recherche de causes et la résolution durable des problèmes techniques ;\n- Méthodique, consciencieux(se) et persévérant(e), avec une bonne capacité à gérer les priorités et à intervenir efficacement dans les situations d'urgence ;\n- Autonome dans votre travail, tout en appréciant la collaboration et les échanges avec les équipes de production et les différents services.\n\nNOUS VOUS OFFRONS\n\n- Un environnement industriel moderne et automatisé\n- Une activité variée entre dépannage, maintenance et projets d'amélioration\n- 40 heures par semaine\n- Minimum 5 semaines de vacances\n- Des conditions salariales et prestations sociales attractives\n- Une équipe soudée et des circuits décisionnels courts\n- Place de parc gratuite",
+        "it": "LA TUA MISSIONE\n\n- Diagnostica e dépanner le installazioni di produzione\n- Realizzare la manutenzione preventiva delle apparecchiature secondo la pianificazione definita\n- Partecipante al miglioramento continuo e all'ottimizzazione delle linee\n- Intervenire nel settore della meccanica, dell'elettricità e dell'automazione\n- Mettre à jour la tecnica di documentazione liée aux équipements et aux interventi\n- Partecipante alla gestione del magazzino e ai comandi dei pezzi staccati\n- Collaboratore étroitement con la produzione e les services technologies\n\nPROFILO DELL'ELETTORE\n\n- CFC d'automaticien, mécanicien-électricien o formazione equivalente\n- Esperienza nella manutenzione dell'automazione industriale\n- Ottime conoscenze in meccanica, elettrotecnica e automazione\n- Conoscenze del PLC, capteurs, actionneurs e systèmes de régulation\n- Capacité à lire e interprete di schemi elettrici e piani meccanici\n- À l’aise con les tools informatici usuali ; Costituisce titolo preferenziale la conoscenza di SAP e MS Office\n- Très bonne maîtrise du français, à l'oral comme à l'écrit; des connaissances en allerand costituent un atout\n- Spirito analitico e pronunciato per la ricerca delle cause e la risoluzione duratura dei problemi tecnici;\n- Méthodique, consciencieux(se) et persévérant(e), con una buona capacità di raggiungere le priorità e di intervenire efficacemente nelle situazioni d'urgenza;\n- Autonomo nel lavoro, a vantaggio della collaborazione e dei cambiamenti con attrezzature produttive e servizi diversi.\n\nNOUS VOUS OFFRONS\n\n- Un ambiente industriale, moderno e automatizzato\n- Una varietà di attività tra dépannage, manutenzione e progetti d'amélioration\n- 40 ore settimanali\n- Minimo 5 settimane di vacanza\n- Le condizioni salariali e le prestazioni di attrattiva sociale\n- Una squadra soudée e tribunali a circuito decisionale\n- Luogo di parcheggio gratuito",
+        "en": "YOUR MISSION\n\n- Diagnostiquer and dépanner les installations de production\n- Réaliser la maintenance preventive des equipments selon le planning défini\n- Participant in the amélioration continues and in the optimization of the lignes\n- Intervenir in mechanics, electricity and automation\n- Mettre à jour la documentation technique liée aux équipements et aux interventions\n- Participant in the management of the stock and the commands of detached pieces\n- Collaborator étroitement with la production and les services techniques\n\nVOTER PROFILE\n\n- CFC d'automaticien, mécanicien-électricien or formation equivalent\n- Experience in industrial automation maintenance\n- Bonnes connaissances in mecanique, électrotechnique and automation\n- Connaissances of the PLC, capteurs, actionneurs and systèmes de régulation\n- Capacité à lire and interpreter of electrical schemes and mechanical plans\n- À l’aise with les tools informatics usuels ; The knowledge of SAP and MS Office constitutes an advantage\n- Très bonne maîtrise du français, à l'oral comme à l'écrit ; des connaissances en allerand constituent un atout\n- Esprit analytical and goût prononcé pour la research de causes et la résolution durable des problems techniques;\n- Méthodique, consciencieux(se) et persévérant(e), with a good capacity to reach les priorities and to intervene effectively in les situations d'urgence ;\n- Autonomous in your work, to the advantage of collaboration and changes with production equipment and different services.\n\nNOUS VOUS OFFRONS\n\n- An industrial, modern and automated environment\n- A variety of activities between dépannage, maintenance and projects d'amélioration\n- 40 hours per week\n- Minimum 5 semaines de vacances\n- Attractive salary conditions and social benefits\n- A soudée team and decision-making circuit courts\n- Place de parc gratuite",
+        "fr": "MISSION VAUTRE\n\n- Diagnostiquer et dépanner les installations de production\n- Réaliser la maintenance préventive des équipements selon le planning défini\n- Participant à la poursuite et à l'optimisation des lignes\n- Intervenir en mécanique, électricité et automatisme\n- Mettre à jour la documentation technique liée aux équipements et aux interventions\n- Participant à la gestion du stock et aux commandes de pièces détachées\n- Collaborateur étroit avec la production et les services techniques\n\nPROFIL DES ÉLECTEURS\n\n- CFC d'automaticien, mécanique-électrique ou formation équivalente\n- Expérience en maintenance d'automatisation industrielle\n- Bonnes connaissances en mécanique, électrotechnique et automatisation\n- Connaissances des PLC, capteurs, actionnées et systèmes de régulation\n- Capacité à lire et interprète de schémas électriques et de plans mécaniques\n- À l'aise avec les outils informatiques usuels ; la connaissance de SAP et MS Office constitution un avantage\n- Très bonne maîtrise du français, à l'oral comme à l'écrit ; des connaissances en aller et constituant un atout\n- Esprit analytique et goût prononcé pour la recherche de causes et la résolution durable des problèmes techniques ;\n- Méthodique, consciencieux(se) et persévérant(e), avec une bonne capacité à atteindre les priorités et à intervenir efficacement dans les situations d'urgence ;\n- Autonome dans votre travail, au bénéfice de la collaboration et des évolutions avec les équipements de production et les différents services.\n\nNOUS VOUS OFFRONS\n\n- Un environnement industriel, moderne et automatisé\n- Une variété d'activités entre dépannage, entretien et projets d'amélioration\n- 40 heures par semaine\n- Minimum 5 semaines de vacances\n- Les conditions de salaire et les prestations d’attractivité sociale\n- Une équipe soudée et des tribunaux de circuit décisionnels\n- Place de parc gratuite"
+      },
+      "location": "Givisiez",
+      "canton": "FR",
+      "url": "https://jobs.geberit.com/job-invite/2416/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T14:24:24.387Z",
+      "addressLocality": "Givisiez",
+      "postalCode": "1762",
+      "streetAddress": "Route Jo Siffert 38",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2416/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "CFC di tecnico dell'automazione, meccanico-elettricista o equivalente",
+          "Esperienza nella manutenzione industriale automatizzata",
+          "Conoscenze di meccanica, elettrotecnica, automazione, PLC, sensori e attuatori",
+          "Capacità di leggere schemi elettrici e disegni meccanici",
+          "Padronanza degli strumenti informatici; SAP e MS Office un vantaggio",
+          "Ottimo francese parlato e scritto; tedesco un plus",
+          "Analitico, metodico, coscienzioso e perseverante",
+          "Autonomo, gestione di priorità ed emergenze, orientato al team"
+        ],
+        "en": [
+          "CFC as automation technician, mechanic-electrician or equivalent",
+          "Experience in automated industrial maintenance",
+          "Knowledge of mechanics, electrotechnics, automation, PLCs, sensors and actuators",
+          "Ability to read electrical diagrams and mechanical plans",
+          "Familiar with IT tools; SAP and MS Office an advantage",
+          "Very good French spoken and written; German an asset",
+          "Analytical, methodical, conscientious and persevering",
+          "Autonomous, manages priorities and emergencies, team-oriented"
+        ],
+        "fr": [
+          "CFC d'automaticien, mécanicien-électricien ou formation équivalente",
+          "Expérience dans la maintenance industrielle automatisée",
+          "Connaissances en mécanique, électrotechnique, automatisation, PLC, capteurs et actionneurs",
+          "Capacité à lire schémas électriques et plans mécaniques",
+          "À l'aise avec les outils informatiques usuels ; SAP et MS Office un avantage",
+          "Très bonne maîtrise du français oral et écrit ; allemand un atout",
+          "Esprit analytique, méthodique, consciencieux(se) et persévérant(e)",
+          "Autonome, gestion des priorités et des urgences, esprit d'équipe"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-maintenance-h-f-geberit-ch"
+        ]
+      },
+      "previousSlugs": [
+        "technicien-de-maintenance-h-f-geberit-ch"
+      ],
+      "salaryMin": 77000,
+      "salaryMax": 116500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 116500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-15T14:24:24.387Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T14:24:24.387Z"
+    },
+    {
+      "id": "geberit-2418",
+      "slug": "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "facharbeiter-produktion-flowfit-a-100-geberit-ch",
+        "it": "produzione-di-lavoratori-qualificati-flowfit-a-100-geberit-rapperswil-jona",
+        "en": "skilled-workers-production-flowfit-a-100-geberit-rapperswil-jona",
+        "fr": "production-de-travailleurs-qualifies-flowfit-a-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Facharbeiter Produktion FlowFit (a) 100%",
+      "titleByLocale": {
+        "de": "Facharbeiter Produktion FlowFit (a) 100%",
+        "it": "Produzione di lavoratori qualificati FlowFit (a) 100%",
+        "en": "Skilled workers production FlowFit (a) 100%",
+        "fr": "Production de travailleurs qualifiés FlowFit (a) 100 %"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nDu arbeitest aktiv im 3-Schichtbetrieb unserer FlowFit Produktion mit und übernimmst gemeinsam mit einem zweiten Facharbeiter die fachliche Führung des Teams. Du unterstützt 4 bis 5 Mitarbeitende im Produktionsalltag und fungierst als Bindeglied zwischen Produktion und Dienstleistern. Bei grösseren Störungen koordinierst du die Massnahmen. Zudem stellst du die Einsatzbereitschaft der Spritzgussmaschinen und Montageanlagen sowie die Einhaltung der Qualitätsstandards sicher. Dies beinhaltet insbesondere:\n\n- Sicherstellung der Einsatzbereitschaft von Maschinen und Anlagen durch umgehende Störungsbehebung\n- Unverzügliche Meldung von Materialfehlern, Verarbeitungsfehlern, Mängeln an Arbeitspapieren, Werkzeugen, Betriebsmitteln und sicherheitstechnischen Mängeln an den Vorgesetzten\n- Bedienung des Betriebsdatenerfassungssystems (BDE) sowie des Qualitätssicherungssystems CQC\n- Durchführung periodischer Instandhaltungsarbeiten gemäss TPM-Checkliste\n- Sicherstellung von Ordnung und Sauberkeit nach 5S im zugeteilten Aufgabenbereich\n- Einbringen von Verbesserungsvorschlägen im Rahmen des kontinuierlichen Verbesserungsprozesses (KVP)\n\n## PROFIL\n\nDu bringst eine technische Anlehre/Berufslehre mit und bist interessiert daran, Mitarbeitende zu führen. Optimalerweise hast du bereits Erfahrung aus einer vergleichbaren Funktion. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Kenntnisse in der Spritzgusstechnik\n- Erfahrung im 3-Schichtbetrieb sowie Flexibilität und Bereitschaft für Sondereinsätze\n- Bereitschaft, Verantwortung für das Team und den laufenden Produktionsprozess zu übernehmen sowie zur gegenseitigen Vertretung innerhalb des Facharbeiter-Teams\n- Hohes Qualitätsbewusstsein und konsequente Einhaltung der Qualitätsstandards\n- Zuverlässigkeit, Pünktlichkeit, Teamfähigkeit, Selbständigkeit, Eigeninitiative, Belastbarkeit und Loyalität\n- Gute PC-/ EDV-Kenntnisse sowie gute Deutschkenntnisse in Wort und Schrift\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+      "descriptionByLocale": {
+        "de": "HAUPTAUFGABEN​\n\nDu arbeitest aktiv im 3-Schichtbetrieb unserer FlowFit Produktion mit und übernimmst gemeinsam mit einem zweiten Facharbeiter die fachliche Führung des Teams. Du unterstützt 4 bis 5 Mitarbeitende im Produktionsalltag und fungierst als Bindeglied zwischen Produktion und Dienstleistern. Bei grösseren Störungen koordinierst du die Massnahmen. Zudem stellst du die Einsatzbereitschaft der Spritzgussmaschinen und Montageanlagen sowie die Einhaltung der Qualitätsstandards sicher. Dies beinhaltet insbesondere:\n\n- Sicherstellung der Einsatzbereitschaft von Maschinen und Anlagen durch umgehende Störungsbehebung\n- Unverzügliche Meldung von Materialfehlern, Verarbeitungsfehlern, Mängeln an Arbeitspapieren, Werkzeugen, Betriebsmitteln und sicherheitstechnischen Mängeln an den Vorgesetzten\n- Bedienung des Betriebsdatenerfassungssystems (BDE) sowie des Qualitätssicherungssystems CQC\n- Durchführung periodischer Instandhaltungsarbeiten gemäss TPM-Checkliste\n- Sicherstellung von Ordnung und Sauberkeit nach 5S im zugeteilten Aufgabenbereich\n- Einbringen von Verbesserungsvorschlägen im Rahmen des kontinuierlichen Verbesserungsprozesses (KVP)\n\nPROFIL\n\nDu bringst eine technische Anlehre/Berufslehre mit und bist interessiert daran, Mitarbeitende zu führen. Optimalerweise hast du bereits Erfahrung aus einer vergleichbaren Funktion. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Kenntnisse in der Spritzgusstechnik\n- Erfahrung im 3-Schichtbetrieb sowie Flexibilität und Bereitschaft für Sondereinsätze\n- Bereitschaft, Verantwortung für das Team und den laufenden Produktionsprozess zu übernehmen sowie zur gegenseitigen Vertretung innerhalb des Facharbeiter-Teams\n- Hohes Qualitätsbewusstsein und konsequente Einhaltung der Qualitätsstandards\n- Zuverlässigkeit, Pünktlichkeit, Teamfähigkeit, Selbständigkeit, Eigeninitiative, Belastbarkeit und Loyalität\n- Gute PC-/ EDV-Kenntnisse sowie gute Deutschkenntnisse in Wort und Schrift\n\nERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+        "it": "COMPITI PRINCIPALI​\n\nLavorerai attivamente nella nostra produzione FlowFit su 3 turni e, insieme ad un secondo operaio specializzato, assumerai la gestione tecnica del team. Supportate da 4 a 5 dipendenti nella produzione quotidiana e fungete da collegamento tra produzione e fornitori di servizi. In caso di gravi interruzioni siete voi a coordinare le misure. Garantirete inoltre la disponibilità operativa delle macchine per lo stampaggio a iniezione e dei sistemi di assemblaggio, nonché il rispetto degli standard di qualità. Ciò include in particolare:\n\n- Garantire la prontezza operativa di macchine e sistemi attraverso la risoluzione immediata dei problemi\n- Segnalazione immediata al superiore di difetti materiali, errori di lavorazione, difetti di documenti di lavoro, strumenti, attrezzature operative e difetti legati alla sicurezza\n- Funzionamento del sistema operativo di acquisizione dati (BDE) così come del sistema di assicurazione della qualità CQC\n- Esecuzione di interventi di manutenzione periodica secondo la checklist TPM\n- Garantire l'ordine e la pulizia secondo le 5S nell'area di responsabilità assegnata\n- Presentazione di suggerimenti di miglioramento nell'ambito del processo di miglioramento continuo (CIP)\n\nPROFILO\n\nHai una formazione tecnico/professionale e sei interessato a gestire i dipendenti. Idealmente, hai già esperienza in un ruolo comparabile. Possiedi inoltre le seguenti caratteristiche e abilità:\n\n- Conoscenza della tecnologia dello stampaggio ad iniezione\n- Esperienza nell'operatività su 3 turni oltre a flessibilità e disponibilità per operazioni speciali\n- Disponibilità ad assumersi la responsabilità del team e del processo di produzione in corso, nonché a rappresentarsi a vicenda all'interno del team di lavoratori qualificati\n- Alta consapevolezza sulla qualità e costante aderenza agli standard di qualità\n- Affidabilità, puntualità, lavoro di squadra, indipendenza, iniziativa, resilienza e lealtà\n- Buone competenze PC/IT così come buone competenze in tedesco, sia orali che scritti\n\nNOTE AGGIUNTIVE\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
+        "en": "MAIN TASKS​\n\nYou will actively work in our FlowFit production in 3 shifts and, together with a second skilled worker, you will take on the technical management of the team. You support 4 to 5 employees in everyday production and act as a link between production and service providers. In the event of major disruptions, you coordinate the measures. You will also ensure the operational readiness of the injection molding machines and assembly systems as well as compliance with quality standards. This includes in particular:\n\n- Ensuring the operational readiness of machines and systems through immediate troubleshooting\n- Immediate reporting of material defects, workmanship defects, defects in working papers, tools, equipment, and safety deficiencies to supervisors\n- Operation of the operational data acquisition system (BDE) as well as the CQC quality assurance system\n- Performing periodic maintenance according to the TPM checklist\n- Ensuring order and cleanliness according to 5S in the assigned area of ​​responsibility\n- Submitting suggestions for improvement as part of the continuous improvement process (CIP)\n\nPROFILE\n\nYou have technical/vocational training and are interested in managing employees. Ideally, you already have experience from a comparable role. You also have the following characteristics and skills:\n\n- Knowledge of injection molding technology\n- Experience in 3-shift operation as well as flexibility and willingness for special operations\n- Willingness to take responsibility for the team and the ongoing production process as well as to represent each other within the team of skilled workers\n- High quality awareness and consistent adherence to quality standards\n- Reliability, punctuality, ability to work in a team, independence, initiative, resilience and loyalty\n- Good PC/IT skills as well as good German skills, both spoken and written\n\nADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
+        "fr": "TÂCHES PRINCIPALES​\n\nVous travaillerez activement dans notre production FlowFit en 3 équipes et, avec un deuxième ouvrier qualifié, vous assumerez la gestion technique de l'équipe. Vous accompagnez 4 à 5 collaborateurs dans la production quotidienne et faites le lien entre la production et les prestataires de services. En cas de perturbations majeures, vous coordonnez les mesures. Vous assurerez également la disponibilité opérationnelle des machines de moulage par injection et des systèmes d'assemblage ainsi que le respect des normes de qualité. Cela comprend notamment :\n\n- Assurer la disponibilité opérationnelle des machines et des systèmes grâce à un dépannage immédiat\n- Signalement immédiat des défauts de matériaux, défauts de fabrication, défauts dans les documents de travail, outils, équipements et défauts de sécurité aux superviseurs\n- Fonctionnement du système d'acquisition de données opérationnelles (BDE) ainsi que du système d'assurance qualité CQC\n- Effectuer les travaux de maintenance périodique selon la liste de contrôle TPM\n- Assurer l'ordre et la propreté selon les 5S dans le domaine de responsabilité assigné\n- Soumettre des suggestions d'amélioration dans le cadre du processus d'amélioration continue (CIP)\n\nPROFIL\n\nVous possédez une formation technique/professionnelle et êtes intéressé à gérer des collaborateurs. Idéalement, vous possédez déjà une expérience dans un rôle comparable. Vous possédez également les caractéristiques et compétences suivantes :\n\n- Connaissance de la technologie du moulage par injection\n- Expérience dans les opérations en 3 équipes ainsi que flexibilité et volonté pour les opérations spéciales\n- Volonté d'assumer la responsabilité de l'équipe et du processus de production en cours ainsi que de se représenter mutuellement au sein de l'équipe de travailleurs qualifiés\n- Sensibilisation élevée à la qualité et respect constant des normes de qualité\n- Fiabilité, ponctualité, esprit d'équipe, indépendance, initiative, résilience et loyauté\n- Bonnes compétences en informatique/informatique ainsi qu'en allemand, autant à l'oral qu'à l'écrit\n\nREMARQUES SUPPLÉMENTAIRES\n\nNous ne considérons que les candidatures directes pour ce poste."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2418/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T14:24:24.373Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2418/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Idealmente, hai già esperienza in un ruolo comparabile."
+        ],
+        "en": [
+          "Ideally, you already have experience from a comparable role.",
+          "You also have the following characteristics and skills:"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "facharbeiter-produktion-flowfit-a-100-geberit-ch"
+        ]
+      },
+      "previousSlugs": [
+        "facharbeiter-produktion-flowfit-a-100-geberit-ch"
+      ],
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-14T14:24:24.373Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-03T23:37:18.096Z"
     }
   ]
 }

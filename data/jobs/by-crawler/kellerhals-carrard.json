@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kellerhals-carrard",
-  "assembledAt": "2026-12-08T21:33:37.023Z",
-  "runId": "48164565120",
+  "assembledAt": "2026-12-15T16:51:55.527Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "kellerhals-carrard-5bf9f9d50697",
@@ -34,7 +34,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2915925",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:33:12.189Z",
+      "crawledAt": "2026-12-15T16:35:17.695Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:33:12.189Z",
+      "validThrough": "2027-03-01T16:35:17.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2907511",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:33:11.651Z",
+      "crawledAt": "2026-12-15T16:35:17.468Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:33:11.651Z",
+      "validThrough": "2027-02-24T16:35:17.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2868809",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:33:11.372Z",
+      "crawledAt": "2026-12-15T16:35:17.361Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -243,7 +243,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:33:11.372Z",
+      "validThrough": "2027-01-28T16:35:17.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2867737",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:33:11.110Z",
+      "crawledAt": "2026-12-15T16:35:17.233Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -297,19 +297,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": false,
-      "firstSeenAt": "2026-10-29T21:54:24.236Z",
-      "previousSlugsByLocale": {
-        "de": [
-          "steuer-compliance-beauftragter-kellerhals-carrard-geneve"
-        ],
-        "it": [
-          "tax-compliance-officer-kellerhals-carrard-geneve"
-        ]
-      },
       "previousSlugs": [
         "steuer-compliance-beauftragter-kellerhals-carrard-geneve",
         "tax-compliance-officer-kellerhals-carrard-geneve"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "tax-compliance-officer-kellerhals-carrard-geneve"
+        ],
+        "de": [
+          "steuer-compliance-beauftragter-kellerhals-carrard-geneve"
+        ]
+      },
+      "firstSeenAt": "2026-10-29T21:54:24.236Z",
       "salaryMin": 107000,
       "salaryMax": 183000,
       "salarySource": "estimated",
@@ -325,7 +325,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:33:11.110Z",
+      "validThrough": "2027-03-07T16:35:17.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -342,24 +342,24 @@
       "companyDomain": "kellerhals-carrard.ch",
       "title": "Wissenschaftliche Mitarbeiterin / Wissenschaftlicher Mitarbeiter (50%)",
       "titleByLocale": {
-        "it": "Assistente di ricerca / Assistente di ricerca (50%)",
-        "en": "Research assistant / Research assistant (50%)",
+        "it": "Wissenschaftliche Mitarbeiterin / Wissenschaftlicher Collaboratore/trice (50%)",
+        "en": "Research Assistant (m/f, 50%)",
         "de": "Wissenschaftliche Mitarbeiterin / Wissenschaftlicher Mitarbeiter (50%)",
-        "fr": "Assistant de recherche / Assistant de recherche (50%)"
+        "fr": "Collaboratrice scientifique / Collaborateur scientifique (50%)"
       },
       "description": "## \n• Ihre Hauptaufgaben\n\nZur Unterstützung unserer wissenschaftlichen Projekte in Basel, insbesondere von Prof. Dr. Pascal Grolimund, suchen wir per Dezember 2026 eine wissenschaftliche Mitarbeiterin / einen wissenschaftlichen Mitarbeiter (50%). Sie verfügen über einen guten juristischen Studienabschluss (MLaw), haben allenfalls schon erste praktische Erfahrungen im Beruf sammeln können, sind interessiert an wissenschaftlicher Tätigkeit und sind belastbar, motiviert sowie teamfähig. Dann erwartet Sie bei uns eine sehr vielseitige Tätigkeit in einem erfolgreichen Team.\nEs besteht die Möglichkeit, daneben eine Dissertation zu verfassen.\n\n## Was wir Ihnen bieten\n\nWir bieten ein dynamisches und abwechslungsreiches Arbeitsumfeld, in welchem wir selbständiges Arbeiten fördern. Viel Wert legen wir auf einen kollegialen Umgang und offerieren attraktive Anstellungsbedingungen.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
       "descriptionByLocale": {
-        "it": "Sostenere i nostri progetti scientifici a Basilea, in particolare Prof. Dr. Pascal Grolimund, stiamo cercando un assistente di ricerca (50%) a partire dal dicembre 2026. Hanno un buon grado legale (MLaw), hanno al massimo già acquisito la prima esperienza pratica nella professione, sono interessati all'attività scientifica e sono resilienti, motivati e capaci di lavoro di squadra. Poi ci si può aspettare un lavoro molto versatile in un team di successo.\nÈ anche possibile scrivere una dissertazione.\n• Offriamo un ambiente di lavoro dinamico e vario in cui promuoviamo il lavoro indipendente. Noi attribuiamo grande importanza ad un approccio collegiale e offriamo interessanti condizioni di lavoro.",
-        "en": "To support our scientific projects in Basel, in particular Prof. Dr. Pascal Grolimund, we are looking for a research assistant (50%) as of December 2026. They have a good legal degree (MLaw), have at most already gained first practical experience in the profession, are interested in scientific activity and are resilient, motivated and capable of teamwork. Then you can expect a very versatile job in a successful team.\nIt is also possible to write a dissertation.\n• We offer a dynamic and varied working environment in which we promote independent work. We attach great importance to a collegial approach and offer attractive employment conditions.",
-        "de": "## \n• Ihre Hauptaufgaben\n\nZur Unterstützung unserer wissenschaftlichen Projekte in Basel, insbesondere von Prof. Dr. Pascal Grolimund, suchen wir per Dezember 2026 eine wissenschaftliche Mitarbeiterin / einen wissenschaftlichen Mitarbeiter (50%). Sie verfügen über einen guten juristischen Studienabschluss (MLaw), haben allenfalls schon erste praktische Erfahrungen im Beruf sammeln können, sind interessiert an wissenschaftlicher Tätigkeit und sind belastbar, motiviert sowie teamfähig. Dann erwartet Sie bei uns eine sehr vielseitige Tätigkeit in einem erfolgreichen Team.\nEs besteht die Möglichkeit, daneben eine Dissertation zu verfassen.\n\n## Was wir Ihnen bieten\n\nWir bieten ein dynamisches und abwechslungsreiches Arbeitsumfeld, in welchem wir selbständiges Arbeiten fördern. Viel Wert legen wir auf einen kollegialen Umgang und offerieren attraktive Anstellungsbedingungen.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
-        "fr": "Soutenir nos projets scientifiques à Bâle, en particulier le Prof. Dr Pascal Grolimund, nous cherchons un assistant de recherche (50 %) en décembre 2026. Ils ont un bon diplôme juridique (MLaw), ont au plus déjà acquis une première expérience pratique dans la profession, sont intéressés par l'activité scientifique et sont résilients, motivés et capables de travailler en équipe. Ensuite, vous pouvez vous attendre à un travail très polyvalent dans une équipe réussie.\nIl est également possible d'écrire une thèse.\n• Nous offrons un environnement de travail dynamique et varié dans lequel nous promouvons le travail indépendant. Nous attachons une grande importance à une approche collégiale et offrons des conditions d'emploi attrayantes."
+        "it": "I Suoi compiti principali\n\nPer sostenere i nostri progetti scientifici a Basilea, in particolare quelli del Prof. Dr. Pascal Grolimund, cerchiamo a partire da dicembre 2026 una collaboratrice scientifica / un collaboratore scientifico (50%). Lei ha una buona laurea in giurisprudenza (MLaw), ha eventualmente già raccolto le prime esperienze pratiche nel mondo del lavoro, è interessato all'attività scientifica ed è resistente, motivato e capace di lavorare in team. Allora le aspettiamo con un'attività molto versatile in un team di successo.\nÈ possibile redigere, in parallelo, anche una tesi di dottorato.\n\nQuello che le offriamo\n\nOffriamo un ambiente di lavoro dinamico e vario, in cui promuoviamo il lavoro autonomo. Attachiamo grande valore a un rapporto collegiale e offriamo condizioni di impiego attractive.\n\nChi siamo\n\nSiamo uno studio legale leader, presente in tutta la Svizzera, con sedi a Basilea, Berna, Ginevra, Losanna/Sion, Lugano e Zurigo e, a livello internazionale, a Shanghai e Tokyo. Assistiamo clienti nazionali e internazionali esigenti – aziende, organizzazioni e persone private – con grandissima competenza in tutte le questioni giuridiche.",
+        "en": "Your main responsibilities\n\nTo support our research projects in Basel, in particular those of Prof. Dr. Pascal Grolimund, we are looking for a research assistant (m/f, 50%) from December 2026. You hold a good law degree (MLaw), may already have gained some first practical professional experience, are interested in academic work and are resilient, motivated and a team player. We then look forward to welcoming you to a very versatile role within a successful team.\nThere is also the opportunity to write a doctoral thesis alongside the role.\n\nWhat we offer you\n\nWe offer a dynamic and varied working environment in which we encourage independent working. We place great value on a collegial atmosphere and offer attractive employment conditions.\n\nAbout us\n\nWe are a leading law firm with a nationwide presence in Switzerland, with offices in Basel, Bern, Geneva, Lausanne/Sion, Lugano and Zurich, as well as internationally in Shanghai and Tokyo. We advise demanding national and international clients – companies, organisations and private individuals – with the utmost competence on all legal matters.",
+        "de": "Ihre Hauptaufgaben\n\nZur Unterstützung unserer wissenschaftlichen Projekte in Basel, insbesondere von Prof. Dr. Pascal Grolimund, suchen wir per Dezember 2026 eine wissenschaftliche Mitarbeiterin / einen wissenschaftlichen Mitarbeiter (50%). Sie verfügen über einen guten juristischen Studienabschluss (MLaw), haben allenfalls schon erste praktische Erfahrungen im Beruf sammeln können, sind interessiert an wissenschaftlicher Tätigkeit und sind belastbar, motiviert sowie teamfähig. Dann erwartet Sie bei uns eine sehr vielseitige Tätigkeit in einem erfolgreichen Team.\nEs besteht die Möglichkeit, daneben eine Dissertation zu verfassen.\n\nWas wir Ihnen bieten\n\nWir bieten ein dynamisches und abwechslungsreiches Arbeitsumfeld, in welchem wir selbständiges Arbeiten fördern. Viel Wert legen wir auf einen kollegialen Umgang und offerieren attraktive Anstellungsbedingungen.\n\nÜber uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
+        "fr": "Vos tâches principales\n\nPour soutenir nos projets scientifiques à Bâle, en particulier ceux du Prof. Dr. Pascal Grolimund, nous recherchons, dès décembre 2026, une collaboratrice scientifique / un collaborateur scientifique (50%). Vous possédez une bonne formation universitaire en droit (MLaw), avez éventuellement déjà acquis de premières expériences pratiques, vous intéressez à l'activité scientifique et vous êtes solide, motivé et capable de travailler en équipe. Nous vous attendons alors avec une activité très variée au sein d'une équipe à succès.\nIl est possible de rédiger, en parallèle, une thèse de doctorat.\n\nCe que nous vous offrons\n\nNous offrons un environnement de travail dynamique et varié, dans lequel nous favorisons le travail autonome. Nous attachons beaucoup de valeur à un esprit collégial et offrons des conditions d'embauche attrayantes.\n\nÀ propos de nous\n\nNous sommes un cabinet d'avocats de premier plan, présent dans toute la Suisse, avec des bureaux à Bâle, Berne, Genève, Lausanne/Sion, Lugano et Zurich ainsi qu'à l'international à Shanghai et Tokyo. Nous conseillons, avec une très grande compétence, des clients nationaux et internationaux exigeants – entreprises, organisations et personnes privées – en toutes matières juridiques."
       },
       "location": "Basel",
       "canton": "BS",
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2807915",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:10.674Z",
+      "crawledAt": "2026-12-15T16:35:17.058Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -377,7 +377,36 @@
       "postingDateSource": "reported",
       "applyUrl": "https://kellerhals-carrard.jobs.personio.com/job/2807915",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "Buona laurea in giurisprudenza (MLaw)",
+          "Eventuali prime esperienze pratiche professionali",
+          "Interesse per l'attività scientifica",
+          "Resistenza, motivazione e attitudine al lavoro di squadra",
+          "Inizio dell'impiego a partire da dicembre 2026",
+          "Un grado di lavoro del 50%",
+          "Possibilità di redigere una tesi di dottorato in parallelo"
+        ],
+        "en": [
+          "Good law degree (MLaw)",
+          "First practical professional experience (optional)",
+          "Interest in academic/research work",
+          "Resilience, motivation and team spirit",
+          "Start date: December 2026",
+          "Level of employment: 50%",
+          "Option to write a doctoral thesis alongside the role"
+        ],
+        "fr": [
+          "Bonne formation universitaire en droit (MLaw)",
+          "Premières expériences pratiques éventuelles",
+          "Intérêt pour l'activité scientifique",
+          "Solidité, motivation et esprit d'équipe",
+          "Début dès décembre 2026",
+          "Un taux d'engagement de 50%",
+          "Possibilité de rédiger une thèse de doctorat en parallèle"
+        ]
+      },
+      "needsRetranslation": true,
       "previousSlugs": [
         "research-assistant-research-assistant-50-kellerhals-carrard-basel",
         "assistant-de-recherche-assistant-de-recherche-50-kellerhals-carrard-basel",
@@ -408,7 +437,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:10.674Z",
+      "validThrough": "2027-01-14T16:35:17.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -442,7 +471,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2626236",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-08T21:33:10.187Z",
+      "crawledAt": "2026-12-15T16:35:16.914Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -477,7 +506,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:10.187Z",
+      "validThrough": "2027-01-14T16:35:16.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -511,7 +540,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2437629",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:33:09.899Z",
+      "crawledAt": "2026-12-15T16:35:16.767Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -576,7 +605,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:09.899Z",
+      "validThrough": "2027-01-14T16:35:16.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +639,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2397991",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:09.598Z",
+      "crawledAt": "2026-12-15T16:35:16.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -653,7 +682,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:09.598Z",
+      "validThrough": "2027-01-14T16:35:16.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -670,24 +699,24 @@
       "companyDomain": "kellerhals-carrard.ch",
       "title": "Initiativbewerbung",
       "titleByLocale": {
-        "it": "Applicazione d'iniziativa",
-        "en": "Own-initiative application",
+        "it": "Candidatura non richiesta",
+        "en": "Unsolicited application",
         "de": "Initiativbewerbung",
-        "fr": "Demande d'initiative"
+        "fr": "Candidature spontanée"
       },
       "description": "## Ihre Hauptaufgaben\n\nGestalten Sie mit uns spannende Mandate und Projekte – von fundierten rechtlichen Abklärungen über die Erstellung massgeschneiderter Verträge bis hin zur effizienten Organisation im Kanzleialltag. Bringen Sie Ihre Expertise ein und übernehmen Sie Verantwortung in einem vielseitigen Umfeld.\n\n## Was Sie mitbringen\n\n• Juristischer Hochschulabschluss mit überdurchschnittlichen Qualifikationen und Anwaltspatent oder passende Qualifikationen und Erfahrungen im administrativen Bereich (z. B. Anwaltsassistenz oder Notariatssachbearbeitung);\n\n• Unternehmerisches Denken und selbständiges Arbeiten;\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise;\n\n• Berufserfahrung ist willkommen, Ihre Einstellung und Ihre Lernbereitschaft sind uns jedoch wichtiger;\n\n• Sehr gute Deutsch- und Englischkenntnisse.\n\n## Was wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei;\n\n• Eine vielseitige und anspruchsvolle Tätigkeit;\n\n• Zentraler Standort in Basel am Aeschenplatz;\n\n• Ein sehr wertschätzendes Team;\n\n• Hohe Selbständigkeit, individuelle Entwicklungsmöglichkeiten und Flexibilität;\n\n• Eine leistungsgerechte Entlohnung;\n\n• Gemeinsame Freizeitaktivitäten, Team Lunches, Retreats und mehr.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
       "descriptionByLocale": {
-        "it": "Creare mandati e progetti entusiasmanti con noi – da chiarimenti legali ben fondati e la preparazione di contratti su misura per un'organizzazione efficiente nella vita quotidiana dello studio legale. Porta la tua esperienza e assume la responsabilità in un ambiente versatile.\n• Grado di diritto con qualifiche superiori alla media e brevetto di avvocato o qualifiche adeguate e l'esperienza nel campo amministrativo (ad esempio, assistente di avvocato o trattamento di diritto notarile);\n• pensiero imprenditoriale e lavoro indipendente;\n• Alta disponibilità operativa, affidabilità e precisione di funzionamento;\n• L'esperienza professionale è gradita, ma il tuo atteggiamento e la tua volontà di imparare sono più importanti per noi;\n• Ottima conoscenza del tedesco e dell'inglese.\n• Lavorare in un innovativo studio legale svizzero;\n• Un'attività versatile e impegnativa;\n• Posizione centrale a Basilea a Aeschenplatz;\n• Una squadra molto apprezzativa;\n• Alto grado di indipendenza, opportunità di sviluppo individuale e flessibilità;\n• remunerazione basata sulle prestazioni;\n• Attività ricreative condivise, pranzi di squadra, ritiri e altro ancora.",
-        "en": "Create exciting mandates and projects with us – from well-founded legal clarifications and the preparation of tailor-made contracts to efficient organization in everyday law firm life. Bring your expertise and take on responsibility in a versatile environment.\n• Law degree with above-average qualifications and attorney’s patent or suitable qualifications and experience in the administrative field (e.g. lawyer’s assistant or notarial law processing);\n• entrepreneurial thinking and independent work;\n• High operational readiness, reliability and precision of operation;\n• Professional experience is welcome, but your attitude and willingness to learn are more important to us;\n• Very good knowledge of German and English.\n• Working in an innovative Swiss law firm;\n• A versatile and demanding activity;\n• Central location in Basel at Aeschenplatz;\n• A very appreciative team;\n• High degree of independence, individual development opportunities and flexibility;\n• performance-based remuneration;\n• Shared leisure activities, team lunches, retreats and more.",
-        "de": "## Ihre Hauptaufgaben\n\nGestalten Sie mit uns spannende Mandate und Projekte – von fundierten rechtlichen Abklärungen über die Erstellung massgeschneiderter Verträge bis hin zur effizienten Organisation im Kanzleialltag. Bringen Sie Ihre Expertise ein und übernehmen Sie Verantwortung in einem vielseitigen Umfeld.\n\n## Was Sie mitbringen\n\n• Juristischer Hochschulabschluss mit überdurchschnittlichen Qualifikationen und Anwaltspatent oder passende Qualifikationen und Erfahrungen im administrativen Bereich (z. B. Anwaltsassistenz oder Notariatssachbearbeitung);\n\n• Unternehmerisches Denken und selbständiges Arbeiten;\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise;\n\n• Berufserfahrung ist willkommen, Ihre Einstellung und Ihre Lernbereitschaft sind uns jedoch wichtiger;\n\n• Sehr gute Deutsch- und Englischkenntnisse.\n\n## Was wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei;\n\n• Eine vielseitige und anspruchsvolle Tätigkeit;\n\n• Zentraler Standort in Basel am Aeschenplatz;\n\n• Ein sehr wertschätzendes Team;\n\n• Hohe Selbständigkeit, individuelle Entwicklungsmöglichkeiten und Flexibilität;\n\n• Eine leistungsgerechte Entlohnung;\n\n• Gemeinsame Freizeitaktivitäten, Team Lunches, Retreats und mehr.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
-        "fr": "Créer des mandats et des projets passionnants avec nous – des clarifications juridiques bien fondées et la préparation de contrats sur mesure à une organisation efficace dans la vie quotidienne des cabinets d'avocats. Apportez votre expertise et prenez vos responsabilités dans un environnement polyvalent.\n• Diplôme de droit avec des qualifications supérieures à la moyenne et un brevet d'avocat ou des qualifications et une expérience appropriées dans le domaine administratif (par exemple avocat adjoint ou traitement notarié du droit);\n• la pensée entrepreneuriale et le travail indépendant;\n• Préparation opérationnelle élevée, fiabilité et précision du fonctionnement;\n• L'expérience professionnelle est la bienvenue, mais votre attitude et votre volonté d'apprendre sont plus importantes pour nous;\n• Très bonne connaissance de l'allemand et de l'anglais.\n• Travailler dans un cabinet d'avocats suisse innovant;\n• une activité polyvalente et exigeante;\n• Situation centrale à Bâle à Aeschenplatz;\n• Une équipe très reconnaissante;\n• Haute indépendance, possibilités de développement individuel et flexibilité;\n• rémunération fondée sur le rendement;\n• Activités de loisirs partagées, déjeuners d'équipe, retraites et plus encore."
+        "it": "I tuoi compiti principali\n\nElaborate con noi mandati e progetti entusiasmanti: da chiarimenti giuridici fondati alla creazione di contratti su misura fino all'organizzazione efficiente nella vita quotidiana in ufficio. Contribuisci con la tua esperienza e assumi responsabilità in un ambiente diversificato.\n\nCosa porti con te\n\n• Laurea in Giurisprudenza con titoli superiori alla media e abilitazione all'albo degli avvocati oppure titoli idonei ed esperienza in ambito amministrativo (es. assistenza legale o tirocinio notarile);\n\n• Pensiero imprenditoriale e lavoro indipendente;\n\n• Elevato livello di impegno, affidabilità e metodi di lavoro precisi;\n\n• L'esperienza lavorativa è benvenuta, ma per noi sono più importanti la tua attitudine e la volontà di apprendere;\n\n• Ottima conoscenza del tedesco e dell'inglese.\n\nCosa ti offriamo\n\n• Lavorare in uno studio legale svizzero innovativo;\n\n• Un lavoro vario ed impegnativo;\n\n• Posizione centrale a Basilea presso Aeschenplatz;\n\n• Una squadra molto riconoscente;\n\n• Elevato livello di indipendenza, opportunità di sviluppo individuale e flessibilità;\n\n• Una remunerazione legata alla performance;\n\n• Attività ricreative condivise, pranzi di gruppo, ritiri e altro ancora.\n\nChi siamo\n\nSiamo uno studio legale leader con una presenza in tutta la Svizzera con uffici a Basilea, Berna, Ginevra, Losanna/Sion, Lugano e Zurigo, nonché a livello internazionale a Shanghai e Tokyo. Forniamo consulenza estremamente competente a esigenti clienti nazionali e internazionali – aziende, organizzazioni e privati ​​– su tutte le questioni legali.",
+        "en": "Your main tasks\n\nDesign exciting mandates and projects with us - from well-founded legal clarifications to the creation of tailor-made contracts to efficient organization in everyday office life. Contribute your expertise and take on responsibility in a diverse environment.\n\nWhat you bring with you\n\n• University degree in law with above-average qualifications and admission to the bar or suitable qualifications and experience in the administrative area (e.g. legal assistance or notary clerkship);\n\n• Entrepreneurial thinking and independent work;\n\n• High level of commitment, reliability and precise working methods;\n\n• Work experience is welcome, but your attitude and willingness to learn are more important to us;\n\n• Very good knowledge of German and English.\n\nWhat we offer you\n\n• Working in an innovative Swiss law firm;\n\n• A varied and demanding job;\n\n• Central location in Basel at Aeschenplatz;\n\n• A very appreciative team;\n\n• High level of independence, individual development opportunities and flexibility;\n\n• A performance-related remuneration;\n\n• Shared leisure activities, team lunches, retreats and more.\n\nAbout Us\n\nWe are a leading law firm with a presence throughout Switzerland with offices in Basel, Bern, Geneva, Lausanne/Sion, Lugano and Zurich as well as internationally in Shanghai and Tokyo. We provide extremely competent advice to demanding national and international customers – companies, organizations and private individuals – on all legal issues.",
+        "de": "Ihre Hauptaufgaben\n\nGestalten Sie mit uns spannende Mandate und Projekte – von fundierten rechtlichen Abklärungen über die Erstellung massgeschneiderter Verträge bis hin zur effizienten Organisation im Kanzleialltag. Bringen Sie Ihre Expertise ein und übernehmen Sie Verantwortung in einem vielseitigen Umfeld.\n\nWas Sie mitbringen\n\n• Juristischer Hochschulabschluss mit überdurchschnittlichen Qualifikationen und Anwaltspatent oder passende Qualifikationen und Erfahrungen im administrativen Bereich (z. B. Anwaltsassistenz oder Notariatssachbearbeitung);\n\n• Unternehmerisches Denken und selbständiges Arbeiten;\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise;\n\n• Berufserfahrung ist willkommen, Ihre Einstellung und Ihre Lernbereitschaft sind uns jedoch wichtiger;\n\n• Sehr gute Deutsch- und Englischkenntnisse.\n\nWas wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei;\n\n• Eine vielseitige und anspruchsvolle Tätigkeit;\n\n• Zentraler Standort in Basel am Aeschenplatz;\n\n• Ein sehr wertschätzendes Team;\n\n• Hohe Selbständigkeit, individuelle Entwicklungsmöglichkeiten und Flexibilität;\n\n• Eine leistungsgerechte Entlohnung;\n\n• Gemeinsame Freizeitaktivitäten, Team Lunches, Retreats und mehr.\n\nÜber uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
+        "fr": "Vos principales tâches\n\nConcevez avec nous des mandats et des projets passionnants - depuis des clarifications juridiques fondées jusqu'à la création de contrats sur mesure jusqu'à une organisation efficace au quotidien au bureau. Apportez votre expertise et assumez des responsabilités dans un environnement diversifié.\n\nCe que vous apportez avec vous\n\n• Diplôme universitaire en droit avec qualification supérieure à la moyenne et admission au barreau ou qualification et expérience appropriées dans le domaine administratif (par exemple assistance juridique ou stage de notaire) ;\n\n• Pensée entrepreneuriale et travail indépendant ;\n\n• Haut niveau d'engagement, fiabilité et méthodes de travail précises ;\n\n• Une expérience professionnelle est la bienvenue, mais votre attitude et votre volonté d'apprendre sont plus importantes pour nous ;\n\n• Très bonne connaissance de l'allemand et de l'anglais.\n\nCe que nous vous proposons\n\n• Travailler dans un cabinet d'avocats suisse innovant;\n\n• Un travail varié et exigeant;\n\n• Emplacement central à Bâle, sur l'Aeschenplatz ;\n\n• Une équipe très reconnaissante;\n\n• Haut niveau d'indépendance, opportunités de développement individuel et flexibilité ;\n\n• Une rémunération liée à la performance ;\n\n• Loisirs partagés, déjeuners d'équipe, retraites et bien plus encore.\n\nÀ propos de nous\n\nNous sommes un cabinet d'avocats de premier plan présent dans toute la Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne/Sion, Lugano et Zurich ainsi qu'à l'international à Shanghai et Tokyo. Nous conseillons de manière extrêmement compétente des clients nationaux et internationaux exigeants – entreprises, organisations et particuliers – sur toutes les questions juridiques."
       },
       "location": "Basel",
       "canton": "BS",
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2331466",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:09.301Z",
+      "crawledAt": "2026-12-15T16:35:16.397Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -730,7 +759,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:09.301Z",
+      "validThrough": "2027-01-14T16:35:16.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -747,24 +776,24 @@
       "companyDomain": "kellerhals-carrard.ch",
       "title": "Wildcard Bewerbung",
       "titleByLocale": {
-        "it": "Applicazione Wildcard",
-        "en": "Wildcard application",
+        "it": "Candidatura Wildcard",
+        "en": "Wildcard Application",
         "de": "Wildcard Bewerbung",
-        "fr": "Application Wildcard"
+        "fr": "Candidature Wildcard"
       },
       "description": "## Ihre Hauptaufgaben\n\n• Je nach Profil Übernahme spannender Aufgaben im juristischen Umfeld oder in der administrativen Unterstützung unserer Anwältinnen und Anwälte\n\n• Mitarbeit an Mandaten und Projekten, von rechtlichen Abklärungen über Vertragsgestaltung bis hin zur organisatorischen Koordination im Kanzleialltag\n\n• Direkter Kontakt mit Klientinnen und Klienten sowie interne Zusammenarbeit in interdisziplinären Teams\n\n• Aktive Mitgestaltung und Weiterentwicklung unserer Kanzleistrukturen und Prozesse\n\n## Was Sie mitbringen\n\n• Abgeschlossene Ausbildung oder Studium im juristischen Bereich (z. B. Master in Rechtswissenschaften, Anwaltspatent) oder fundierte Erfahrung im administrativen/sekretariellen Bereich (z. B. Anwaltsassistenz, Notariats- oder Kanzleierfahrung)\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise\n\n• Freude an Teamarbeit, aber auch an eigenständiger Verantwortung\n\n• Kommunikationsstärke und ein professionelles Auftreten im Umgang mit Klientinnen und Klienten\n\n## Was wir Ihnen bieten\n\n• Die Chance, Ihre Kompetenzen im Rahmen einer individuellen „Wildcard-Position“ einzubringen – massgeschneidert auf Ihre Stärken und Interessen\n\n• Ein modernes, kollegiales und wertschätzendes Arbeitsumfeld mit flachen Hierarchien\n\n• Spannende Einblicke in die Tätigkeit einer Wirtschaftskanzlei und abwechslungsreiche Mandate\n\n• Möglichkeiten zur persönlichen und fachlichen Weiterentwicklung\n\n• Attraktive Anstellungsbedingungen an einem zentralen Standort\n Wir prüfen jegliche eingegangene Bewerbungen und gleichen sie mit möglichen Stellen, die zu Ihrem Profil passen, ab.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
       "descriptionByLocale": {
-        "it": "• A seconda del profilo, assumendo compiti interessanti nell'ambiente giuridico o nel supporto amministrativo dei nostri avvocati\n• Partecipazione a mandati e progetti, da chiarimenti legali e redazione dei contratti al coordinamento organizzativo nella prassi quotidiana\n• Contatto diretto con i clienti e cooperazione interna in team interdisciplinari\n• Partecipazione attiva e ulteriore sviluppo delle nostre strutture e processi legali\n• Formazione completata o studi in campo giuridico (ad es. Master in Law, Lawyer's Patent) o esperienza approfondita nel campo amministrativo/segretario (ad es. assistente di avvocato, notariale o studio legale)\n• Alta disponibilità operativa, affidabilità e funzionamento preciso\n• Gioia del lavoro di squadra, ma anche di responsabilità indipendente\n• Forza di comunicazione e un approccio professionale nel trattare con i clienti\n• L’opportunità di contribuire alle vostre competenze nell’ambito di una “posizione wildcard” individuale – adattata ai vostri punti di forza e interessi\n• Un ambiente di lavoro moderno, collegiale e apprezzativo con gerarchie piatte\n• Intuizioni emozionanti sul lavoro di una società di diritto commerciale e vari mandati\n• Opportunità di sviluppo personale e professionale\n• Condizioni di lavoro interessanti in una posizione centrale Rivediamo qualsiasi applicazione ricevuta e li confrontiamo con possibili posizioni che corrispondono al tuo profilo.",
-        "en": "• Depending on the profile, taking on exciting tasks in the legal environment or in the administrative support of our lawyers\n• Participation in mandates and projects, from legal clarifications and contract drafting to organizational coordination in everyday practice\n• Direct contact with clients and internal cooperation in interdisciplinary teams\n• Active participation and further development of our law firm structures and processes\n• Completed training or studies in the legal field (e.g. Master in Law, Lawyer's Patent) or in-depth experience in the administrative/secretary field (e.g. lawyer assistant, notarial or law firm experience)\n• High operational readiness, reliability and precise operation\n• Joy of teamwork, but also of independent responsibility\n• Communication strength and a professional approach in dealing with clients\n• The opportunity to contribute your skills as part of an individual “wildcard position” – tailored to your strengths and interests\n• A modern, collegial and appreciative working environment with flat hierarchies\n• Exciting insights into the work of a commercial law firm and varied mandates\n• Opportunities for personal and professional development\n• Attractive employment conditions at a central location We review any applications received and compare them with possible positions that match your profile.",
-        "de": "## Ihre Hauptaufgaben\n\n• Je nach Profil Übernahme spannender Aufgaben im juristischen Umfeld oder in der administrativen Unterstützung unserer Anwältinnen und Anwälte\n\n• Mitarbeit an Mandaten und Projekten, von rechtlichen Abklärungen über Vertragsgestaltung bis hin zur organisatorischen Koordination im Kanzleialltag\n\n• Direkter Kontakt mit Klientinnen und Klienten sowie interne Zusammenarbeit in interdisziplinären Teams\n\n• Aktive Mitgestaltung und Weiterentwicklung unserer Kanzleistrukturen und Prozesse\n\n## Was Sie mitbringen\n\n• Abgeschlossene Ausbildung oder Studium im juristischen Bereich (z. B. Master in Rechtswissenschaften, Anwaltspatent) oder fundierte Erfahrung im administrativen/sekretariellen Bereich (z. B. Anwaltsassistenz, Notariats- oder Kanzleierfahrung)\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise\n\n• Freude an Teamarbeit, aber auch an eigenständiger Verantwortung\n\n• Kommunikationsstärke und ein professionelles Auftreten im Umgang mit Klientinnen und Klienten\n\n## Was wir Ihnen bieten\n\n• Die Chance, Ihre Kompetenzen im Rahmen einer individuellen „Wildcard-Position“ einzubringen – massgeschneidert auf Ihre Stärken und Interessen\n\n• Ein modernes, kollegiales und wertschätzendes Arbeitsumfeld mit flachen Hierarchien\n\n• Spannende Einblicke in die Tätigkeit einer Wirtschaftskanzlei und abwechslungsreiche Mandate\n\n• Möglichkeiten zur persönlichen und fachlichen Weiterentwicklung\n\n• Attraktive Anstellungsbedingungen an einem zentralen Standort\nWir prüfen jegliche eingegangene Bewerbungen und gleichen sie mit möglichen Stellen, die zu Ihrem Profil passen, ab.\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
-        "fr": "• Selon le profil, assumer des tâches passionnantes dans l'environnement juridique ou dans le soutien administratif de nos avocats\n• Participation aux mandats et projets, des clarifications juridiques et de la rédaction des contrats à la coordination organisationnelle dans la pratique quotidienne\n• Contacts directs avec les clients et coopération interne dans les équipes interdisciplinaires\n• Participation active et développement de nos structures et processus du cabinet d'avocats\n• Formation ou études dans le domaine juridique (p. ex. maîtrise en droit, brevet d'avocat) ou expérience approfondie dans le domaine administratif/secrétariat (p. ex. expérience d'avocat assistant, de notaire ou de cabinet d'avocat)\n• Haute disponibilité opérationnelle, fiabilité et fonctionnement précis\n• Joy de travail d'équipe, mais aussi de responsabilité indépendante\n• La force de la communication et une approche professionnelle dans le traitement des clients\n• L'occasion de contribuer à vos compétences dans le cadre d'un poste individuel de carte sauvage – adapté à vos forces et intérêts\n• Un environnement de travail moderne, collégial et apprécié avec des hiérarchies plates\n• Aperçu des travaux d'un cabinet d'avocats commerciaux et mandats variés\n• Possibilités de perfectionnement personnel et professionnel\n• Des conditions d'emploi attrayantes dans un lieu central Nous examinons toutes les demandes reçues et les comparons avec des postes qui correspondent à votre profil."
+        "it": "I Suoi compiti principali\n\n• A seconda del profilo, assunzione di attività stimolanti nell'ambito giuridico o nel supporto amministrativo dei nostri avvocati\n\n• Collaborazione a mandati e progetti, dalle verifiche giuridiche alla redazione di contratti fino al coordinamento organizzativo nella vita quotidiana dello studio\n\n• Contatto diretto con i clienti, nonché collaborazione interna in team interdisciplinari\n\n• Contributo attivo e ulteriore sviluppo delle strutture e dei processi del nostro studio\n\nCosa porta con sé\n\n• Formazione o studi completi nel settore giuridico (ad es. master in giurisprudenza, brevetto di avvocato) oppure solida esperienza nel settore amministrativo/segretariale (ad es. assistenza in studio legale, esperienza in studio notarile o di avvocato)\n\n• Grande disponibilità, affidabilità e precisione nel lavoro\n\n• Piacere per il lavoro di squadra, ma anche per la responsabilità autonoma\n\n• Capacità comunicative e comportamento professionale nel rapporto con i clienti\n\nCosa le offriamo\n\n• La possibilità di mettere in gioco le sue competenze nell'ambito di una posizione «Wildcard» individuale – su misura per i suoi punti di forza e i suoi interessi\n\n• Un ambiente di lavoro moderno, collegiale e di riconoscimento, con gerarchie piatte\n\n• Punti di vista interessanti sull'attività di uno studio legale per il settore degli affari e mandati variegati\n\n• Possibilità di sviluppo personale e professionale\n\n• Condizioni di lavoro attractive in una sede centrale\n\nEsaminiamo tutte le candidature ricevute e le confrontiamo con eventuali posizioni che corrispondano al suo profilo.\n\nChi siamo\n\nSiamo uno studio legale leader, presente in tutta la Svizzera, con sedi a Basilea, Berna, Ginevra, Losanna/Sion, Lugano e Zurigo e, a livello internazionale, a Shanghai e Tokyo. Assistiamo clienti nazionali e internazionali esigenti – aziende, organizzazioni e persone private – con grande competenza in tutte le questioni giuridiche.",
+        "en": "Your main tasks\n\n• Depending on your profile, taking on exciting tasks in the legal field or in the administrative support of our lawyers\n\n• Working on mandates and projects, from legal clarifications and contract drafting to organisational coordination in everyday office life\n\n• Direct contact with clients as well as internal collaboration in interdisciplinary teams\n\n• Active contribution to and further development of our firm's structures and processes\n\nWhat you bring\n\n• Completed education or degree in the legal field (e.g. master of law, attorney's patent) or solid experience in the administrative/secretarial field (e.g. law firm assistant, notary or law office experience)\n\n• A high level of commitment, reliability and a precise way of working\n\n• Enjoyment of teamwork, but also of independent responsibility\n\n• Strong communication skills and a professional demeanour in dealings with clients\n\nWhat we offer you\n\n• The chance to deploy your competencies within an individual \"Wildcard position\" – tailored to your strengths and interests\n\n• A modern, collegial and appreciative work environment with flat hierarchies\n\n• Exciting insights into the work of a business law firm and varied mandates\n\n• Opportunities for personal and professional development\n\n• Attractive terms of employment at a central location\n\nWe review every application received and match it with possible positions that fit your profile.\n\nAbout us\n\nWe are a leading law firm with a nationwide presence in Switzerland, with offices in Basel, Bern, Geneva, Lausanne/Sion, Lugano and Zurich, as well as internationally in Shanghai and Tokyo. We advise demanding national and international clients – companies, organisations and private individuals – with the greatest competence on all legal matters.",
+        "de": "Ihre Hauptaufgaben\n\n• Je nach Profil Übernahme spannender Aufgaben im juristischen Umfeld oder in der administrativen Unterstützung unserer Anwältinnen und Anwälte\n\n• Mitarbeit an Mandaten und Projekten, von rechtlichen Abklärungen über Vertragsgestaltung bis hin zur organisatorischen Koordination im Kanzleialltag\n\n• Direkter Kontakt mit Klientinnen und Klienten sowie interne Zusammenarbeit in interdisziplinären Teams\n\n• Aktive Mitgestaltung und Weiterentwicklung unserer Kanzleistrukturen und Prozesse\n\nWas Sie mitbringen\n\n• Abgeschlossene Ausbildung oder Studium im juristischen Bereich (z. B. Master in Rechtswissenschaften, Anwaltspatent) oder fundierte Erfahrung im administrativen/sekretariellen Bereich (z. B. Anwaltsassistenz, Notariats- oder Kanzleierfahrung)\n\n• Hohe Einsatzbereitschaft, Zuverlässigkeit und präzise Arbeitsweise\n\n• Freude an Teamarbeit, aber auch an eigenständiger Verantwortung\n\n• Kommunikationsstärke und ein professionelles Auftreten im Umgang mit Klientinnen und Klienten\n\nWas wir Ihnen bieten\n\n• Die Chance, Ihre Kompetenzen im Rahmen einer individuellen „Wildcard-Position“ einzubringen – massgeschneidert auf Ihre Stärken und Interessen\n\n• Ein modernes, kollegiales und wertschätzendes Arbeitsumfeld mit flachen Hierarchien\n\n• Spannende Einblicke in die Tätigkeit einer Wirtschaftskanzlei und abwechslungsreiche Mandate\n\n• Möglichkeiten zur persönlichen und fachlichen Weiterentwicklung\n\n• Attraktive Anstellungsbedingungen an einem zentralen Standort\nWir prüfen jegliche eingegangene Bewerbungen und gleichen sie mit möglichen Stellen, die zu Ihrem Profil passen, ab.\n\nÜber uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
+        "fr": "Vos tâches principales\n\n• Selon votre profil, prise en charge de tâches passionnantes dans le domaine juridique ou dans le support administratif de nos avocats\n\n• Participation à des mandats et projets, des clarifications juridiques à la rédaction de contrats jusqu'à la coordination organisationnelle au quotidien du cabinet\n\n• Contact direct avec les clients ainsi que collaboration interne au sein d'équipes interdisciplinaires\n\n• Contribution active et développement continu des structures et des processus de notre cabinet\n\nCe que vous apportez\n\n• Formation ou études accomplies dans le domaine juridique (p. ex. master en droit, brevet d'avocat) ou expérience solide dans le domaine administratif/secrétarial (p. ex. assistance en cabinet d'avocats, expérience dans un office notarial ou un cabinet d'avocats)\n\n• Grande disponibilité, fiabilité et méthode de travail précise\n\n• Le plaisir du travail en équipe, mais aussi de la responsabilité autonome\n\n• Sens de la communication et comportement professionnel dans le contact avec les clients\n\nCe que nous vous offrons\n\n• La possibilité de mettre vos compétences à profit dans le cadre d'un poste « Wildcard » individuel – sur mesure selon vos forces et vos intérêts\n\n• Un environnement de travail moderne, confraternel et bienveillant, avec des hiérarchies plates\n\n• Des aperçus passionnants de l'activité d'un cabinet d'avocats d'affaires et des mandats variés\n\n• Des possibilités de développement personnel et professionnel\n\n• Des conditions d'embauche attrayantes sur un site central\n\nNous examinons toutes les candidatures reçues et les mettons en relation avec les postes possibles correspondant à votre profil.\n\nÀ propos de nous\n\nNous sommes un cabinet d'avocats de premier plan, présent dans toute la Suisse, avec des bureaux à Bâle, Berne, Genève, Lausanne/Sion, Lugano et Zurich ainsi qu'à l'international à Shanghai et Tokyo. Nous conseillons avec une très grande compétence des clients nationaux et internationaux exigeants – entreprises, organisations et personnes privées – en toutes questions juridiques."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303862",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:08.832Z",
+      "crawledAt": "2026-12-15T16:35:16.278Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -782,7 +811,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://kellerhals-carrard.jobs.personio.com/job/2303862",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "Grande disponibilità, affidabilità e precisione nel lavoro",
+          "Piacere per il lavoro di squadra, ma anche per la responsabilità autonoma",
+          "Capacità comunicative e comportamento professionale nel rapporto con i clienti"
+        ],
+        "en": [
+          "A high level of commitment, reliability and a precise way of working",
+          "Enjoyment of teamwork, but also of independent responsibility",
+          "Strong communication skills and a professional demeanour in dealings with clients"
+        ],
+        "fr": [
+          "Grande disponibilité, fiabilité et méthode de travail précise",
+          "Le plaisir du travail en équipe, mais aussi de la responsabilité autonome",
+          "Sens de la communication et comportement professionnel dans le contact avec les clients"
+        ]
+      },
       "previousSlugs": [
         "wildcard-bewerbung-kellerhals-carrard-bern"
       ],
@@ -807,7 +852,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:08.832Z",
+      "validThrough": "2027-01-14T16:35:16.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -841,7 +886,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303637",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:08.402Z",
+      "crawledAt": "2026-12-15T16:35:16.084Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -891,7 +936,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:08.402Z",
+      "validThrough": "2027-01-14T16:35:16.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -925,7 +970,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2301974",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:07.913Z",
+      "crawledAt": "2026-12-15T16:35:15.956Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -979,7 +1024,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:07.913Z",
+      "validThrough": "2027-01-14T16:35:15.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -996,24 +1041,24 @@
       "companyDomain": "kellerhals-carrard.ch",
       "title": "Volontariat bei Kellerhals Carrard Basel",
       "titleByLocale": {
-        "it": "Volontario presso Kellerhals Carrard Basel",
-        "en": "Volunteer at Kellerhals Carrard Basel",
+        "it": "Volontariato presso Kellerhals Carrard Basel",
+        "en": "Volunteer Placement at Kellerhals Carrard Basel",
         "de": "Volontariat bei Kellerhals Carrard Basel",
-        "fr": "Volontaire à Kellerhals Carrard Basel"
+        "fr": "Volontariat chez Kellerhals Carrard Basel"
       },
       "description": "## Ihre Hauptaufgaben\n\nKellerhals Carrard Basel bietet jährlich mehreren Praktikantinnen und Praktikanten die Möglichkeit, das Anwaltspraktikum oder Volontariat zu absolvieren.\nWir bieten Ihnen während 9 bis 12 Monaten am Standort Basel einen facettenreichen Einblick in die Anwaltstätigkeit. Sie sind keiner Anwältin und keinem Anwalt fest zugeordnet, womit Sie vielseitige Erfahrungen in unterschiedlichen Rechtsgebieten mit Schwergewicht Wirtschaftsrecht sammeln können.\nIhre tägliche Arbeit soll möglichst rasch derjenigen einer Anwältin bzw. eines Anwalts entsprechen. Neben der Erarbeitung rechtlicher Abklärungen lernen Sie den Umgang mit Klienten. Sie verfassen Rechtsschriften aller Art und auf allen Stufen und treten selbstständig vor Gerichten und Behörden auf. Des Weiteren redigieren und entwerfen Sie Verträge, helfen bei der Gründung und Umstrukturierung von Gesellschaften, wobei Sie in diesem Zusammenhang auch in das Transaktionsgeschäft (M&A) eingeführt werden.\n\nOffene Stellen\nAb Oktober 2027\n\n## Was Sie mitbringen\n\nSie verfügen bei Stellenantritt über einen Masterabschluss, in der Regel mit Prädikat ab „magna cum laude\", sowie vorzugsweise über ein absolviertes Gerichts- oder Verwaltungspraktikum. Zusätzlich überzeugen Sie uns mit einer hohen Einsatz- und Leistungsbereitschaft.\n\n## Was wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei\n\n• Zentraler Standort in Basel am Aeschenplatz\n\n• Ein sehr wertschätzendes Team\n\n• Eine vielseitige und anspruchsvolle Tätigkeit\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
       "descriptionByLocale": {
-        "it": "Kellerhals Carrard Basel offre a diversi tirocinanti l'opportunità di completare il loro tirocinio o tirocinio ogni anno. Vi offriamo una visione multiforme della professione legale presso la sede di Basilea per 9-12 mesi. Non siete permanentemente assegnati a qualsiasi avvocato, che consente di acquisire una vasta gamma di esperienza in diversi settori di diritto con un focus sul diritto commerciale. Il loro lavoro quotidiano dovrebbe corrispondere il più rapidamente possibile a quello di un avvocato. Oltre a preparare chiarimenti legali, imparerai come trattare con i clienti. Essi producono documenti legali di ogni tipo e a tutti i livelli e agiscono in modo indipendente in tribunali e autorità. Inoltre, l'utente modifica e elabora i contratti, aiuta con la creazione e la ristrutturazione di aziende, in questo contesto sarà anche introdotto al business transazionale (M&A). Posti di lavoro Dal maggio 2027 in poi, si avrà un master, di solito con predicato da “magna cum laude”, e preferibilmente un tirocinio giudiziario o amministrativo completato. Inoltre, ci convinci con un alto impegno e prestazioni.\n• Lavorare in un innovativo studio legale svizzero\n• Posizione centrale a Basilea sulla Aeschenplatz\n• Un team molto apprezzato\n• Un'attività diversificata e impegnativa",
-        "en": "Kellerhals Carrard Basel offers several interns the opportunity to complete their internship or traineeship every year. We offer you a multifaceted insight into the legal profession at the Basel location for 9 to 12 months. You are not permanently assigned to any lawyer, which allows you to gain a wide range of experience in different areas of law with a focus on business law. Their daily work should correspond as quickly as possible to that of a lawyer. In addition to preparing legal clarifications, you will learn how to deal with clients. They produce legal documents of all kinds and at all levels and act independently in courts and authorities. Furthermore, you edit and draft contracts, help with the creation and restructuring of companies, in this context you will also be introduced to the transactional business (M&A). Job vacancies From May 2027 onwards, you will have a master’s degree, usually with predicate from “magna cum laude”, and preferably a completed court or administrative internship. In addition, you convince us with a high commitment and performance.\n• Working in an innovative Swiss law firm\n• Central location in Basel on Aeschenplatz\n• A very appreciative team\n• A diverse and demanding activity",
-        "de": "## Ihre Hauptaufgaben\n\nKellerhals Carrard Basel bietet jährlich mehreren Praktikantinnen und Praktikanten die Möglichkeit, das Anwaltspraktikum oder Volontariat zu absolvieren.\nWir bieten Ihnen während 9 bis 12 Monaten am Standort Basel einen facettenreichen Einblick in die Anwaltstätigkeit. Sie sind keiner Anwältin und keinem Anwalt fest zugeordnet, womit Sie vielseitige Erfahrungen in unterschiedlichen Rechtsgebieten mit Schwergewicht Wirtschaftsrecht sammeln können.\nIhre tägliche Arbeit soll möglichst rasch derjenigen einer Anwältin bzw. eines Anwalts entsprechen. Neben der Erarbeitung rechtlicher Abklärungen lernen Sie den Umgang mit Klienten. Sie verfassen Rechtsschriften aller Art und auf allen Stufen und treten selbstständig vor Gerichten und Behörden auf. Des Weiteren redigieren und entwerfen Sie Verträge, helfen bei der Gründung und Umstrukturierung von Gesellschaften, wobei Sie in diesem Zusammenhang auch in das Transaktionsgeschäft (M&A) eingeführt werden.\n\nOffene Stellen\nAb Oktober 2027\n\n## Was Sie mitbringen\n\nSie verfügen bei Stellenantritt über einen Masterabschluss, in der Regel mit Prädikat ab „magna cum laude\", sowie vorzugsweise über ein absolviertes Gerichts- oder Verwaltungspraktikum. Zusätzlich überzeugen Sie uns mit einer hohen Einsatz- und Leistungsbereitschaft.\n\n## Was wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei\n\n• Zentraler Standort in Basel am Aeschenplatz\n\n• Ein sehr wertschätzendes Team\n\n• Eine vielseitige und anspruchsvolle Tätigkeit\n\n## Über uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
-        "fr": "Kellerhals Carrard Basel offre à plusieurs stagiaires la possibilité de terminer leur stage ou stage chaque année. Nous vous proposons un aperçu multiforme de la profession juridique à Bâle pendant 9 à 12 mois. Vous n'êtes pas assigné de façon permanente à un avocat, ce qui vous permet d'acquérir une vaste expérience dans différents domaines du droit en mettant l'accent sur le droit des affaires. Leur travail quotidien devrait correspondre le plus rapidement possible à celui d'un avocat. En plus de préparer des clarifications juridiques, vous apprendrez comment traiter avec les clients. Ils produisent des documents juridiques de toutes sortes et à tous les niveaux et agissent de manière indépendante devant les tribunaux et les autorités. En outre, vous modifiez et rédigez des contrats, aidez à la création et à la restructuration d'entreprises, dans ce contexte vous serez également présenté à l'entreprise transactionnelle (M&A). Emplois vacants A partir de mai 2027, vous aurez un diplôme de maîtrise, généralement avec prédicat à partir de la mention \"Magna cum laude\". En outre, vous nous convainquez avec un engagement et une performance élevés.\n• Travailler dans un cabinet d'avocats suisse innovant\n• Situation centrale à Bâle sur Aeschenplatz\n• Une équipe très reconnaissante\n• Une activité diversifiée et exigeante"
+        "it": "I Suoi compiti principali\n\nKellerhals Carrard Basel offre ogni anno a più praticanti la possibilità di svolgere il tirocinio forense o il volontariato.\nLe offriamo, presso la sede di Basel, per 9-12 mesi uno sguardo articolato sulla professione di avvocato. Non è assegnata o assegnato in modo fisso a una sola avvocatessa o a un solo avvocato, il che Le permette di raccogliere esperienze diversificate in differenti rami del diritto, con particolare attenzione al diritto economico.\nIl Suo lavoro quotidiano deve il più rapidamente possibile corrispondere a quello di un'avvocatessa o di un avvocato. Oltre all'elaborazione di verifiche giuridiche, impara il rapporto con i clienti. Redige atti giuridici di ogni tipo e a tutti i gradi di giurisdizione e rappresenta in autonomia davanti a tribunali e autorità. Inoltre, rivede e redige contratti, assiste nella fondazione e nella riorganizzazione di società, venendo in questo contesto introdotto alle operazioni di transazione (M&A).\n\nPosti vacanti\nDa ottobre 2027\n\nChe cosa porta con sé\n\nAll'inizio dell'incarico è in possesso di una laurea magistrale, di norma con lode almeno «magna cum laude», e preferibilmente ha già completato il tirocinio giudiziario o amministrativo. Inoltre, La convincono un elevato impegno e una grande disponibilità alla prestazione.\n\nChe cosa Le offriamo\n\n• Collaborazione in uno studio legale svizzero innovativo\n\n• Sede centrale a Basel, ad Aeschenplatz\n\n• Una squadra che sa molto valorizzare le persone\n\n• Un'attività versatile e impegnativa\n\nChi siamo\n\nSiamo uno studio legale di primo piano, presente in tutta la Svizzera, con sedi a Basel, Berna, Ginevra, Losanna/Sion, Lugano e Zurigo, nonché a livello internazionale a Shanghai e Tokyo. Assistiamo con estrema competenza i clienti nazionali e internazionali esigenti – aziende, organizzazioni e persone private – in tutte le questioni giuridiche.",
+        "en": "Your main responsibilities\n\nKellerhals Carrard Basel offers several interns each year the opportunity to complete a traineeship or volunteer placement.\nOver a period of 9 to 12 months at our Basel office, we give you a multifaceted insight into the legal profession. You are not permanently assigned to one specific lawyer, which allows you to gain versatile experience in various areas of law, with a focus on business law.\nYour day-to-day work should very quickly correspond to that of a lawyer. In addition to preparing legal analyses, you learn how to deal with clients. You draft legal submissions of all kinds and at all levels of jurisdiction and appear independently before courts and authorities. You also review and draft contracts and assist with the formation and restructuring of companies, being introduced in this context to transactional work (M&A).\n\nVacancies\nFrom October 2027\n\nWhat you bring\n\nAt the start of your position you hold a master's degree, normally with a grade of at least \"magna cum laude\", and preferably have completed a judicial or administrative traineeship. In addition, you convince us with a high level of commitment and a strong willingness to deliver.\n\nWhat we offer\n\n• Working at an innovative Swiss law firm\n\n• Central location in Basel at Aeschenplatz\n\n• A team that greatly values its people\n\n• A versatile and demanding role\n\nAbout us\n\nWe are a leading law firm with a nationwide presence in Switzerland, with offices in Basel, Bern, Geneva, Lausanne/Sion, Lugano and Zurich, as well as internationally in Shanghai and Tokyo. We advise demanding national and international clients – companies, organisations and private individuals – with the utmost competence on all legal matters.",
+        "de": "Ihre Hauptaufgaben\n\nKellerhals Carrard Basel bietet jährlich mehreren Praktikantinnen und Praktikanten die Möglichkeit, das Anwaltspraktikum oder Volontariat zu absolvieren.\nWir bieten Ihnen während 9 bis 12 Monaten am Standort Basel einen facettenreichen Einblick in die Anwaltstätigkeit. Sie sind keiner Anwältin und keinem Anwalt fest zugeordnet, womit Sie vielseitige Erfahrungen in unterschiedlichen Rechtsgebieten mit Schwergewicht Wirtschaftsrecht sammeln können.\nIhre tägliche Arbeit soll möglichst rasch derjenigen einer Anwältin bzw. eines Anwalts entsprechen. Neben der Erarbeitung rechtlicher Abklärungen lernen Sie den Umgang mit Klienten. Sie verfassen Rechtsschriften aller Art und auf allen Stufen und treten selbstständig vor Gerichten und Behörden auf. Des Weiteren redigieren und entwerfen Sie Verträge, helfen bei der Gründung und Umstrukturierung von Gesellschaften, wobei Sie in diesem Zusammenhang auch in das Transaktionsgeschäft (M&A) eingeführt werden.\n\nOffene Stellen\nAb Oktober 2027\n\nWas Sie mitbringen\n\nSie verfügen bei Stellenantritt über einen Masterabschluss, in der Regel mit Prädikat ab „magna cum laude\", sowie vorzugsweise über ein absolviertes Gerichts- oder Verwaltungspraktikum. Zusätzlich überzeugen Sie uns mit einer hohen Einsatz- und Leistungsbereitschaft.\n\nWas wir Ihnen bieten\n\n• Mitarbeit in einer innovativen Schweizer Kanzlei\n\n• Zentraler Standort in Basel am Aeschenplatz\n\n• Ein sehr wertschätzendes Team\n\n• Eine vielseitige und anspruchsvolle Tätigkeit\n\nÜber uns\n\nWir sind eine führende, schweizweit präsente Anwaltskanzlei mit Standorten in Basel, Bern, Genf, Lausanne/Sion, Lugano und Zürich sowie international in Shanghai und Tokyo. Wir beraten anspruchsvolle nationale und internationale Kundinnen und Kunden – Unternehmen, Organisationen und Privatpersonen – äusserst kompetent in sämtlichen Rechtsfragen.",
+        "fr": "Vos principales tâches\n\nKellerhals Carrard Basel offre chaque année à plusieurs stagiaires la possibilité d'accomplir le stage d'avocat ou le volontariat.\nNous vous offrons, sur notre site de Basel, pendant 9 à 12 mois un aperçu diversifié de la profession d'avocat. Vous n'êtes affecté·e de façon fixe à aucune avocate ni à aucun avocat, ce qui vous permet de cumuler des expériences variées dans différents domaines du droit, avec un accent sur le droit des affaires.\nVotre travail quotidien doit le plus rapidement possible correspondre à celui d'une avocate ou d'un avocat. Parallèlement à l'élaboration de clarifications juridiques, vous apprenez à gérer la relation avec les clients. Vous rédigez des écritures de toutes natures et à tous les degrés de juridiction et vous vous produisez en toute indépendance devant les tribunaux et les autorités. En outre, vous révisez et rédigez des contrats, vous aidez à la fondation et à la restructuration de sociétés, tout en étant introduit·e aux opérations de transaction (M&A).\n\nPostes à pourvoir\nÀ partir d'octobre 2027\n\nCe que vous apportez\n\nAu début de votre engagement, vous êtes titulaire d'un master, généralement avec mention au moins « magna cum laude », et vous avez de préférence accompli un stage judiciaire ou administratif. En outre, vous nous convainquez par une grande implication et une forte volonté de performance.\n\nCe que nous vous offrons\n\n• La collaboration au sein d'un cabinet suisse innovant\n\n• Un emplacement central à Basel, sur la place Aeschenplatz\n\n• Une équipe très attentive à la reconnaissance de chacun\n\n• Une activité polyvalente et exigeante\n\nÀ propos de nous\n\nNous sommes un cabinet d'avocats de premier plan, présent dans toute la Suisse, avec des bureaux à Basel, Berne, Genève, Lausanne/Sion, Lugano et Zurich, ainsi qu'à l'international à Shanghai et Tokyo. Nous conseillons avec une très grande compétence des clients nationaux et internationaux exigeants – entreprises, organisations et personnes privées – en toutes matières juridiques."
       },
       "location": "Basel",
       "canton": "BS",
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2293818",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:33:07.422Z",
+      "crawledAt": "2026-12-15T16:35:15.794Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1031,7 +1076,27 @@
       "postingDateSource": "reported",
       "applyUrl": "https://kellerhals-carrard.jobs.personio.com/job/2293818",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "Laurea magistrale al momento dell'inizio dell'incarico",
+          "Di norma lode almeno «magna cum laude»",
+          "Preferibilmente tirocinio giudiziario o amministrativo già completato",
+          "Elevato impegno e grande disponibilità alla prestazione"
+        ],
+        "en": [
+          "Master's degree at the start of the position",
+          "Normally with a grade of at least \"magna cum laude\"",
+          "Preferably a completed judicial or administrative traineeship",
+          "High level of commitment and a strong willingness to deliver"
+        ],
+        "fr": [
+          "Master au début de l'engagement",
+          "De préférence avec mention au moins « magna cum laude »",
+          "Idéalement un stage judiciaire ou administratif déjà accompli",
+          "Grande implication et forte volonté de performance"
+        ]
+      },
+      "needsRetranslation": false,
       "previousSlugs": [
         "volontariat-bei-kellerhals-carrard-basel-kellerhals-carrard-basel"
       ],
@@ -1056,7 +1121,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:33:07.422Z",
+      "validThrough": "2027-01-14T16:35:15.794Z",
       "validThroughSource": "last-observed-window"
     }
   ]
