@@ -85,6 +85,7 @@ import {
   prefetchDetailPages,
   resolveRefreshDays,
   restoreStoredRouteIdentity,
+  runPool,
   summarizeStampAge,
 } from './lib/detail-reuse.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
@@ -1216,16 +1217,8 @@ async function postProcessCoopJobs({
 
   // Bounded-concurrency pool over the Coop jobs. A shared index cursor feeds
   // `concurrency` workers; each pulls the next job until the queue drains.
-  let cursor = 0;
   const startMs = Date.now();
-  async function worker() {
-    while (cursor < coopJobs.length) {
-      const job = coopJobs[cursor];
-      cursor += 1;
-      await processOne(job);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(concurrency, coopJobs.length) }, worker));
+  await runPool(coopJobs, processOne, { concurrency });
   console.log(`  ⏱️  Detail JSON-LD fetch: ${coopJobs.length - reusedCount} of ${coopJobs.length} jobs in ${((Date.now() - startMs) / 1000).toFixed(0)}s (concurrency=${concurrency}; ${reusedCount} reused, ${absentCount} absent from the listing, ${pageCache.size} pages already read this run)`);
 
   // Quarantine: drop Coop jobs for which no real source description could be
