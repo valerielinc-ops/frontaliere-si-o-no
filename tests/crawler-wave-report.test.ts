@@ -212,3 +212,34 @@ describe('link di esecuzione', () => {
     expect(rewriteCloudRunRunUrls('https://github.com/o/r/actions/runs/1')).toBe('https://github.com/o/r/actions/runs/1');
   });
 });
+
+describe('link delle issue quando l\'ondata gira sulla VM spot', () => {
+  const VM_ENV = { ...ENV, CRAWLER_WAVE_RUNTIME: 'vm', CRAWLER_VM_INSTANCE: 'crawler-vm', CRAWLER_VM_ZONE: 'europe-west6-a', CLOUD_RUN_EXECUTION: 'crawler-wave-hu1zn' };
+  const faults = [{ code: 'missing-status', immediate: false, summary: 'x' }];
+
+  it('il corpo del gruppo punta alla pagina della VM e ai log dell\'ondata, non alla console Cloud Run', () => {
+    const report = mod.buildGroupReport({ group: '07', result: { phase: 'aggregato', exitCode: 1 }, faults, env: VM_ENV });
+    expect(report.description).toContain('https://console.cloud.google.com/compute/instancesDetail/zones/europe-west6-a/instances/crawler-vm?project=frontaliere-ticino');
+    expect(report.description).toContain('gs://frontaliere-ticino-crawler/vm/waves/crawler-wave-hu1zn/logs/');
+    expect(report.description).toContain('sulla VM spot');
+    expect(report.description).not.toContain('console.cloud.google.com/run/');
+  });
+
+  it('senza le variabili della VM il link resta quello della console Cloud Run (nessuna regressione)', () => {
+    const report = mod.buildGroupReport({ group: '07', result: { phase: 'aggregato', exitCode: 1 }, faults, env: ENV });
+    expect(report.description).toContain('console.cloud.google.com/run/jobs/executions/details/europe-west6/crawler-wave-abc12/tasks');
+    expect(report.description).toContain('sul Cloud Run Job');
+  });
+
+  it('il link Run: dei membri (rewriteCloudRunRunUrls) segue lo stesso criterio', () => {
+    const text = 'Run: https://github.com/cloud-run:frontaliere-ticino/crawler-wave/actions/runs/179734388629955731';
+    expect(rewriteCloudRunRunUrls(text, VM_ENV)).toContain('instancesDetail/zones/europe-west6-a/instances/crawler-vm');
+    expect(rewriteCloudRunRunUrls(text, VM_ENV)).toContain('crawler-wave-hu1zn');
+    expect(rewriteCloudRunRunUrls(text, {})).toContain('console.cloud.google.com/run/jobs/details/europe-west6/crawler-wave/executions');
+  });
+
+  it('valori strani nelle variabili non finiscono nell\'URL', () => {
+    const loc = mod.buildGroupReport({ group: '07', result: {}, faults, env: { ...VM_ENV, CRAWLER_VM_ZONE: 'x/../y?z', CRAWLER_VM_INSTANCE: 'A b' } });
+    expect(loc.description).toContain('zones/europe-west6-a/instances/crawler-vm');
+  });
+});

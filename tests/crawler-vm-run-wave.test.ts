@@ -177,6 +177,8 @@ describe('contratto con crawler-entry.sh', () => {
       CRAWLER_RUNNER_MAX_PARALLEL_CAP: '4',
     });
     expect(Object.keys(env)).not.toContain('GROUP_OVERRIDE');
+    // le issue aperte dal launcher linkano la VM e i log dell'ondata (github-issue-creator.mjs / crawler-wave-report.mjs)
+    expect(env).toMatchObject({ CRAWLER_WAVE_RUNTIME: 'vm', CRAWLER_VM_INSTANCE: 'crawler-vm', CRAWLER_VM_ZONE: 'europe-west6-a' });
   });
 
   it("non porta nessuna variabile del relay ne' segreti", () => {
