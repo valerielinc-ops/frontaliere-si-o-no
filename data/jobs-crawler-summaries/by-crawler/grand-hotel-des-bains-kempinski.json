@@ -1,16 +1,16 @@
 {
   "key": "grand-hotel-des-bains-kempinski",
   "label": "kempinski",
-  "generatedAt": "2026-12-08T21:16:03.420Z",
-  "total": 5,
+  "generatedAt": "2026-12-15T12:43:55.857Z",
+  "total": 4,
   "newCount": 0,
   "updatedCount": 4,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2875,
-  "avgDurationMs": 2875,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 510661,
+  "avgDurationMs": 510661,
   "durationHistory": [
-    2875
+    510661
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,10 +36,10 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-11T21:15:34.819Z",
+      "validThrough": "2027-02-12T12:35:26.189Z",
       "employmentType": "FULL_TIME",
       "contractType": "permanent",
-      "crawledAt": "2026-12-08T21:15:34.819Z",
+      "crawledAt": "2026-12-15T12:35:26.189Z",
       "id": "grand-hotel-des-bains-kempinski-73401439a444",
       "salaryMin": 92500,
       "salaryMax": 116000,
@@ -79,10 +79,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-07T21:15:34.823Z",
+      "validThrough": "2027-01-14T12:35:26.191Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-08T21:15:34.823Z",
+      "crawledAt": "2026-12-15T12:35:26.191Z",
       "id": "grand-hotel-des-bains-kempinski-f76a49b25e01",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -96,9 +96,9 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://kempinski.pinpointhq.com/en/postings/2734c69b-886f-4aa4-8c2b-fff73fd1cabe",
-      "_qualityScore": 91,
+      "_qualityScore": 86,
       "_qualityBreakdown": {
-        "cleanliness": 25,
+        "cleanliness": 20,
         "richness": 18,
         "translation": 25,
         "completeness": 23
@@ -124,10 +124,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-07T21:15:34.824Z",
+      "validThrough": "2027-01-14T12:35:26.192Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-08T21:15:34.824Z",
+      "crawledAt": "2026-12-15T12:35:26.192Z",
       "id": "grand-hotel-des-bains-kempinski-a9bbd3ecacbf",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -169,10 +169,10 @@
       "source": "kempinski-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "",
-      "validThrough": "2027-01-07T21:15:34.825Z",
+      "validThrough": "2027-01-14T12:35:26.193Z",
       "employmentType": "APPRENTICE",
       "contractType": "apprenticeship",
-      "crawledAt": "2026-12-08T21:15:34.825Z",
+      "crawledAt": "2026-12-15T12:35:26.193Z",
       "id": "grand-hotel-des-bains-kempinski-f5bd3c6e6c87",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -186,7 +186,6 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://kempinski.pinpointhq.com/en/postings/4dab3c96-e2d6-4da0-beb9-fd032f036db3",
-      "needsRetranslation": true,
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -196,8 +195,7 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "title": "Commis de Rang (f/m/d) Crazy Pizza Restaurant",
       "slug": "commissione-di-rang-m-f-d-crazy-pizza-restaurant-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
@@ -243,5 +241,6 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "unchangedJobs": [],
+  "codeCommit": "8926bc7f5d627982610a34223a77c143811d2dcc"
 }

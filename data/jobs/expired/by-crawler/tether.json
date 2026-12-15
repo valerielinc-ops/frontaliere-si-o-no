@@ -1286,17 +1286,25 @@
       "product-engineering-lead-keet-100-remote-worldwide-tether-ch",
       "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-stockholm-sodermanlands-lan",
       "product-engineering-lead-keet-100-remote-worldwide-tether-ch-2",
-      "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-stockholm-sodermanlands-lan"
+      "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-stockholm-sodermanlands-lan",
+      "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-lugano-ticino",
+      "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-lugano-ticino",
+      "product-engineering-lead-keet-100-remote-weltweit-tether-operations-lugano"
     ],
     "previousSlugsByLocale": {
       "it": [
         "product-engineering-lead-keet-100-remote-worldwide-tether-ch",
         "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-stockholm-sodermanlands-lan",
-        "product-engineering-lead-keet-100-remote-worldwide-tether-ch-2"
+        "product-engineering-lead-keet-100-remote-worldwide-tether-ch-2",
+        "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-lugano-ticino"
       ],
       "fr": [
         "product-engineering-lead-keet-100-remote-worldwide-tether-ch",
-        "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-stockholm-sodermanlands-lan"
+        "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-stockholm-sodermanlands-lan",
+        "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-lugano-ticino"
+      ],
+      "de": [
+        "product-engineering-lead-keet-100-remote-weltweit-tether-operations-lugano"
       ]
     },
     "salaryMin": 79500,
@@ -1316,7 +1324,18 @@
         "firstSeenAt": "2026-10-07T21:14:04.437Z",
         "title": "Product Engineering Lead, Keet (100% Remote, Worldwide)"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-lugano-ticino": "TI"
+      },
+      "de": {
+        "product-engineering-lead-keet-100-remote-weltweit-tether-operations-lugano": "TI"
+      },
+      "fr": {
+        "ingenierie-des-produits-plomb-keet-100-a-distance-dans-le-monde-entier-tether-operations-lugano-ticino": "TI"
+      }
+    }
   },
   {
     "slug": "senior-node-js-software-ingegnere-holepunch-100-remote-worldwide-tether-operations-barcelona",
