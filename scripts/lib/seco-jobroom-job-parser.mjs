@@ -57,7 +57,12 @@ import { isHttpsUrl } from './https-url.mjs';
 import { normalizeCompanyName } from './prospector/coverage.mjs';
 import { registrableDomain } from './prospector/registrable.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
-import { fetchSecoAdSnapshot } from './prospector/sources/seco-jobroom.mjs';
+import {
+  SECO_SEARCH_WINDOW,
+  fetchSecoAdSnapshot,
+  probeSecoOnlineSinceCeiling,
+  probeSecoSearchWindow,
+} from './prospector/sources/seco-jobroom.mjs';
 import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-corpus-index.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { hasPublishableTitles } from './translation-publication-hold.mjs';
@@ -85,6 +90,8 @@ export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS']);
 
 const ONLINE_SINCE_DAYS = 30;
 const SNAPSHOT_ATTEMPTS = 2;
+/** Below this many omitted ads, asking for each one costs less than a wider read. */
+const WIDER_EVIDENCE_MIN_OMITTED = 10;
 const LANGUAGES = ['it', 'de', 'fr', 'en'];
 
 /** Why an ad stays out. Every read ad ends in exactly one bucket or is published. */
@@ -510,9 +517,9 @@ function snapshotFailure(snapshot) {
   return error;
 }
 
-async function readCompleteSnapshot(cantons, fetchOptions) {
+async function readCompleteSnapshot(cantons, fetchOptions, { searchWindow = SECO_SEARCH_WINDOW, onlineSince = ONLINE_SINCE_DAYS } = {}) {
   for (let attempt = 1; ; attempt += 1) {
-    const snapshot = await fetchSecoAdSnapshot({ cantons, onlineSince: ONLINE_SINCE_DAYS, ...fetchOptions });
+    const snapshot = await fetchSecoAdSnapshot({ cantons, onlineSince, searchWindow, ...fetchOptions });
     if (snapshot.outcome !== 'complete') throw snapshotFailure(snapshot);
     try {
       verifySnapshot(snapshot);
@@ -528,9 +535,17 @@ async function readCompleteSnapshot(cantons, fetchOptions) {
  * The 30-day search does not cover absences. Only a response for the exact
  * previously published advertisement can confirm a withdrawal.
  */
-async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {} }) {
+async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {}, widerAds = null }) {
   const id = job.url?.startsWith(JOB_ROOM_SEARCH_URL) ? job.url.slice(JOB_ROOM_SEARCH_URL.length) : '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+
+  // An ad that is still online but older than the published window is in the
+  // wider search with its full record: the same record its detail page serves,
+  // so it needs no request of its own. Only an ad the wider search does not
+  // list (withdrawn, or not public any more) is asked for by ID, since an
+  // absence proves nothing.
+  const listed = widerAds?.get(id);
+  if (listed && listed.id === id) return judgeOmittedAdvertisement(listed, { cantons, now });
 
   const { fetchImpl, sleepImpl, lookupImpl } = fetchOptions;
   const detailPath = `${JOB_ROOM_DETAIL_PATH}${id}`;
@@ -550,6 +565,16 @@ async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {} }
     && advertisement.aggregateId === id) return { reason: 'job-room-not-found' };
   if (!response.ok || advertisement.id !== id) return null;
 
+  return judgeOmittedAdvertisement(advertisement, { cantons, now });
+}
+
+/**
+ * The verdict on one omitted ad from the ad's own record, whichever request
+ * delivered it (its detail page or a row of a wider search): withdrawn,
+ * ended, no longer public, or the job it publishes today. `null` when the
+ * record proves nothing.
+ */
+function judgeOmittedAdvertisement(advertisement, { cantons, now }) {
   const { status, publication } = advertisement;
   if (status === 'ARCHIVED' || status === 'CANCELLED') return { reason: `job-room-${status.toLowerCase()}` };
   if (status === 'PUBLISHED_RESTRICTED' || (status === 'PUBLISHED_PUBLIC' && publication?.publicDisplay === false)) {
@@ -569,9 +594,37 @@ async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {} }
   return verdict.candidate ? { job: verdict.candidate.job } : null;
 }
 
+/**
+ * Records of the ads the published window leaves out but the source still
+ * lists, by ID, from ONE wider search instead of one request per ad. The wider
+ * window is the largest `onlineSince` the API accepts, probed at run time. Any
+ * failure leaves the map empty and the caller asks ad by ad, as before.
+ */
+async function readWiderAdvertisements({ cantons, searchWindow, fetchOptions = {} }) {
+  const widerAds = new Map();
+  if (!(searchWindow > SECO_SEARCH_WINDOW)) return widerAds;
+  try {
+    const { onlineSince, outcome } = await probeSecoOnlineSinceCeiling({ cantons, ...fetchOptions });
+    if (outcome === 'inconclusive' || onlineSince <= ONLINE_SINCE_DAYS) return widerAds;
+    const snapshot = await fetchSecoAdSnapshot({ cantons, onlineSince, searchWindow, ...fetchOptions });
+    for (const row of snapshot.rows) {
+      const advertisement = row?.jobAdvertisement;
+      if (advertisement?.id) widerAds.set(String(advertisement.id), advertisement);
+    }
+    console.log(`[${SECO_JOBROOM_KEY}] wider search (${onlineSince} days): ${widerAds.size} ads, outcome ${snapshot.outcome}`);
+  } catch (error) {
+    console.warn(`⚠️ [${SECO_JOBROOM_KEY}] wider search unavailable (${error?.message || error}): omitted ads are asked for one by one.`);
+    widerAds.clear();
+  }
+  return widerAds;
+}
+
 async function reconcileSecoOmissions(jobs, existingJobs, options) {
   const selected = new Set(jobs.map((job) => job.url));
   const omitted = existingJobs.filter((job) => !selected.has(job.url));
+  if (omitted.length >= WIDER_EVIDENCE_MIN_OMITTED && !options.widerAds) {
+    options.widerAds = await readWiderAdvertisements(options);
+  }
   const retiredSourceProof = [];
   const reconciliation = { omitted: omitted.length, recovered: 0, retired: {} };
   // Use the shared host throttle. Stop on the first inconclusive detail so an
@@ -673,19 +726,34 @@ export function cantonsFromEnv(env = process.env) {
 }
 
 /**
- * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object, existingJobs?: object[], recoveryRows?: object[], archiveRows?: object[] }} [opts]
+ * The search window this run reads with: an explicit `opts.searchWindow`, else
+ * the one the API answers for right now (`probeSecoSearchWindow`), else the
+ * legacy 100 rows. `JOBS_SECO_JOBROOM_PROBE_WINDOW=0` or `opts.probeSearchWindow
+ * === false` turns the probe off.
+ */
+async function resolveSearchWindow(cantons, opts) {
+  if (Number.isSafeInteger(opts.searchWindow) && opts.searchWindow >= SECO_SEARCH_WINDOW) return opts.searchWindow;
+  if (opts.probeSearchWindow === false || process.env.JOBS_SECO_JOBROOM_PROBE_WINDOW === '0') return SECO_SEARCH_WINDOW;
+  const probe = await probeSecoSearchWindow({ cantons, onlineSince: ONLINE_SINCE_DAYS, ...opts.fetchOptions });
+  console.log(`[${SECO_JOBROOM_KEY}] search window ${probe.window} (${probe.outcome}, ${probe.probes} one-row probes)`);
+  return probe.window;
+}
+
+/**
+ * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, searchWindow?: number, probeSearchWindow?: boolean, fetchOptions?: object, existingJobs?: object[], recoveryRows?: object[], archiveRows?: object[] }} [opts]
  */
 export async function fetchAllSecoJobroomJobs(opts = {}) {
   const now = opts.now || new Date();
   const cantons = opts.cantons || cantonsFromEnv();
   console.log(`🔍 Fetching job-room ads for ${cantons.join(', ')}`);
-  const snapshot = await readCompleteSnapshot(cantons, opts.fetchOptions);
+  const searchWindow = await resolveSearchWindow(cantons, opts);
+  const snapshot = await readCompleteSnapshot(cantons, opts.fetchOptions, { searchWindow });
   const corpusIndex = opts.corpusIndex
     || buildCorpusIndex(opts.root || ROOT, { excludeKey: SECO_JOBROOM_KEY });
   const { jobs, stats } = selectPublishableJobs(snapshot.rows, { corpusIndex, now });
   console.log(formatRunCounters(stats));
   const existingJobs = opts.existingJobs || [];
-  const source = { cantons, now, fetchOptions: opts.fetchOptions };
+  const source = { cantons, now, fetchOptions: opts.fetchOptions, searchWindow };
   const { reconciliation, retiredSourceProof } = await reconcileSecoOmissions(jobs, existingJobs, source);
   const recovery = opts.recoveryRows?.length ? await recoverPreviouslyRetiredSecoJobs(jobs, existingJobs, opts.recoveryRows, opts.archiveRows || [], source) : null;
   if (recovery) console.log(`[${SECO_JOBROOM_KEY}] retired ID recovery ${JSON.stringify(recovery)}`);

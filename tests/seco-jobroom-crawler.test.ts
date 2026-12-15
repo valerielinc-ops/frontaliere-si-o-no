@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
 import { evaluateAuthoritativeSnapshot } from '../scripts/lib/crawler-template.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
-import { fetchSecoAdSnapshot, fetchSecoEmployers, readSecoSearchPage } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
+import { fetchSecoAdSnapshot, fetchSecoEmployers, probeSecoOnlineSinceCeiling, probeSecoSearchWindow, readSecoSearchPage } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
 import {
   addJobsToCorpusIndex,
   buildCorpusIndex,
@@ -442,7 +442,7 @@ describe('selectPublishableJobs', () => {
  * the ones the crawler uses: canton, onlineSince (ads online for at most k
  * days), permanent, workload band (overlap) and the date sort.
  */
-function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanent?: boolean, wl?: [number, number] }>, window = 100) {
+function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanent?: boolean, wl?: [number, number] }>, window = 100, maxOnlineSince = Infinity) {
   const rows = ads.map((spec) => ({
     spec,
     row: ad(spec.id, {
@@ -459,12 +459,20 @@ function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanen
     }),
   }));
   const log: Array<{ status: number, query: any, page: number, size: number, sort: string }> = [];
+  // Test hook: add an ad to the feed while it is being read.
+  const insert = (spec: { id: string, canton?: string, age: number }) => {
+    rows.push({ spec, row: ad(spec.id, { publication: { startDate: day(-spec.age) } }) } as any);
+  };
   const fetchImpl = async (url: unknown, init: any) => {
     const target = new URL(String(url));
     const page = Number(target.searchParams.get('page'));
     const size = Number(target.searchParams.get('size'));
     const sort = String(target.searchParams.get('sort'));
     const query = JSON.parse(init.body);
+    if (query.onlineSince > maxOnlineSince) {
+      log.push({ status: 400, query, page, size, sort });
+      return feedResponse(String(url), 400, '{"title":"Method argument not valid"}');
+    }
     if ((page + 1) * size > window) {
       log.push({ status: 412, query, page, size, sort });
       return feedResponse(String(url), 412, '{"title":"Invalid Search Parameters"}');
@@ -478,7 +486,7 @@ function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanen
     log.push({ status: 200, query, page, size, sort });
     return feedResponse(String(url), 200, JSON.stringify(matching.slice(page * size, (page + 1) * size).map((m) => m.row)), matching.length);
   };
-  return { fetchImpl, log };
+  return { fetchImpl, log, insert };
 }
 
 describe('fetchAllSecoJobroomJobs', () => {
@@ -486,6 +494,7 @@ describe('fetchAllSecoJobroomJobs', () => {
     now: NOW,
     cantons: ['TI'],
     corpusIndex: emptyCorpusIndex(),
+    probeSearchWindow: false,
     fetchOptions: { pageSize, fetchImpl, lookupImpl, sleepImpl },
   });
 
@@ -812,6 +821,180 @@ describe('fetchAllSecoJobroomJobs', () => {
     });
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((entry) => entry.size === 100 && (entry.page + 1) * entry.size <= 100)).toBe(true);
+  });
+});
+
+describe('search window measured at run time', () => {
+  beforeEach(() => {
+    clearPoliteFetchStateForTests();
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => vi.restoreAllMocks());
+  const io = { lookupImpl, sleepImpl };
+
+  it.each([[100, 100], [400, 250], [10_000, 10_000], [30_000, 20_000]])(
+    'measures a window of %s rows as %s with one-row requests',
+    async (window, measured) => {
+      const feed = jobRoom([{ id: 'p1', age: 1 }], window);
+      const probe = await probeSecoSearchWindow({ cantons: ['TI'], onlineSince: 30, fetchImpl: feed.fetchImpl, ...io });
+      expect(probe.window).toBe(measured);
+      expect(feed.log.every((entry) => entry.size === 1)).toBe(true);
+      expect(feed.log.length).toBeLessThanOrEqual(7);
+      expect(probe.outcome).toBe(measured === 20_000 ? 'ceiling' : 'measured');
+    },
+  );
+
+  it('keeps the legacy window, without throwing, when the probe cannot tell', async () => {
+    for (const fetchImpl of [
+      async (url: unknown) => feedResponse(String(url), 503, 'down'),
+      async (url: unknown) => feedResponse(String(url), 200, 'OK', 1),
+      async () => { throw new Error('offline'); },
+    ]) {
+      clearPoliteFetchStateForTests();
+      const probe = await probeSecoSearchWindow({ cantons: ['TI'], onlineSince: 30, fetchImpl: fetchImpl as any, ...io });
+      expect(probe).toMatchObject({ window: 100, outcome: 'inconclusive' });
+    }
+  });
+
+  it('reads a feed that fits the window in a few large pages, without partitioning it', async () => {
+    const specs = Array.from({ length: 95 }, (_, i) => ({ id: `n${i}`, canton: i % 3 ? 'TI' : 'GR', age: 1 + (i % 25), permanent: i % 2 === 0 }));
+    const feed = jobRoom(specs, 10_000);
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI', 'GR'], onlineSince: 30, pageSize: 100, searchWindow: 10_000, readSize: 40,
+      fetchImpl: feed.fetchImpl, ...io,
+    });
+    expect(snapshot).toMatchObject({ outcome: 'complete', errorCode: null, firstDeclaredTotal: 95, lastDeclaredTotal: 95 });
+    expect(new Set(snapshot.rows.map((row: any) => row.jobAdvertisement.id)).size).toBe(95);
+    // three pages of 40 rows plus the one-row closing total
+    expect(feed.log.map((entry) => [entry.page, entry.size])).toEqual([[0, 40], [1, 40], [2, 40], [0, 1]]);
+    expect(feed.log.every((entry) => entry.status === 200 && entry.query.permanent === null)).toBe(true);
+  });
+
+  it('reads again when an ad inserted before the second page makes a page repeat a row and lose another', async () => {
+    const specs = Array.from({ length: 1000 }, (_, i) => ({ id: `r${String(i).padStart(4, '0')}`, age: 1 + Math.floor(i / 40) }));
+    const feed = jobRoom(specs, 10_000);
+    let rootReads = 0;
+    const moving = async (url: unknown, init: any) => {
+      const answer = await feed.fetchImpl(url, init);
+      const target = new URL(String(url));
+      // right after the first page of the first attempt, a newer ad lands at the head
+      if (target.searchParams.get('page') === '0' && target.searchParams.get('size') === '500' && ++rootReads === 1) {
+        feed.insert({ id: 'late-arrival', age: 0 });
+      }
+      return answer;
+    };
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI'], onlineSince: 30, pageSize: 100, searchWindow: 10_000, readSize: 500,
+      fetchImpl: moving as any, ...io,
+    });
+    expect(snapshot.outcome).toBe('complete');
+    const ids = snapshot.rows.map((row: any) => row.jobAdvertisement.id);
+    expect(new Set(ids).size).toBe(1001);
+    expect(ids).toContain('late-arrival');
+    expect(ids).toContain('r0499');
+    expect(snapshot).toMatchObject({ firstDeclaredTotal: 1001, lastDeclaredTotal: 1001 });
+    expect(rootReads).toBe(2);
+    expect(feed.log.every((entry) => entry.status === 200)).toBe(true);
+  });
+
+  it('falls back to the partition when the feed never holds still during the paged read', async () => {
+    const specs = Array.from({ length: 60 }, (_, i) => ({ id: `s${String(i).padStart(3, '0')}`, age: 1 + (i % 12) }));
+    const feed = jobRoom(specs, 10_000);
+    let n = 0;
+    const restless = async (url: unknown, init: any) => {
+      const answer = await feed.fetchImpl(url, init);
+      const target = new URL(String(url));
+      if (target.searchParams.get('size') === '20' && target.searchParams.get('page') === '0') feed.insert({ id: `ins${n++}`, age: 0 });
+      return answer;
+    };
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI'], onlineSince: 30, pageSize: 100, searchWindow: 10_000, readSize: 20,
+      fetchImpl: restless as any, ...io,
+    });
+    // three paged attempts moved the feed, the partitioned read then ran
+    expect(n).toBeGreaterThanOrEqual(3);
+    expect(['complete', 'partial']).toContain(snapshot.outcome);
+    expect(new Set(snapshot.rows.map((row: any) => row.jobAdvertisement.id)).size).toBe(snapshot.rows.length);
+  });
+
+  it('falls back to the partition when the feed is larger than the measured window', async () => {
+    const specs = Array.from({ length: 60 }, (_, i) => ({ id: `m${i}`, age: 1 + (i % 12) }));
+    const feed = jobRoom(specs, 30);
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI'], onlineSince: 30, pageSize: 30, searchWindow: 30, fetchImpl: feed.fetchImpl, ...io,
+    });
+    expect(snapshot.outcome).toBe('complete');
+    expect(snapshot.rows).toHaveLength(60);
+    expect(feed.log.filter((entry) => entry.status === 412)).toEqual([]);
+    expect(feed.log.every((entry) => entry.page === 0)).toBe(true);
+  });
+
+  it('measures the widest onlineSince the API accepts', async () => {
+    const feed = jobRoom([{ id: 'o1', age: 1 }], 10_000, 60);
+    const probe = await probeSecoOnlineSinceCeiling({ cantons: ['TI'], fetchImpl: feed.fetchImpl, ...io });
+    expect(probe).toMatchObject({ onlineSince: 60, outcome: 'measured' });
+    clearPoliteFetchStateForTests();
+    const refused = await probeSecoOnlineSinceCeiling({ cantons: ['TI'], fetchImpl: jobRoom([], 10_000, 10).fetchImpl, ...io });
+    expect(refused).toMatchObject({ onlineSince: 30, outcome: 'measured' });
+  });
+
+  describe('through the crawler', () => {
+    const storedId = (n: number) => `33116633-4444-5555-6666-${String(n).padStart(12, '0')}`;
+    const storedJob = (id: string) => ({ url: `https://www.job-room.ch/job-search/${id}`, companyKey: 'seco-jobroom', datePosted: day(-45), validThrough: day(10) });
+    const run = async (specs: any[], window: number, maxOnlineSince: number, existingJobs: any[], details: Map<string, [number, unknown]>) => {
+      const feed = jobRoom(specs, window, maxOnlineSince);
+      const lookups: string[] = [];
+      const fetchImpl = async (url: unknown, init: any) => {
+        const target = new URL(String(url));
+        if (target.pathname.endsWith('/_search')) return feed.fetchImpl(url, init);
+        const id = target.pathname.split('/').at(-1)!;
+        lookups.push(id);
+        const response = details.get(id);
+        if (!response) throw new Error(`unexpected advertisement lookup ${id}`);
+        return feedResponse(String(url), response[0], JSON.stringify(response[1]));
+      };
+      const result = await fetchAllSecoJobroomJobs({
+        now: NOW, cantons: ['TI'], corpusIndex: emptyCorpusIndex(), existingJobs,
+        fetchOptions: { fetchImpl, lookupImpl, sleepImpl },
+      });
+      return { result, lookups, feed };
+    };
+
+    it('asks for an omitted ad by ID only when the wider search does not list it', async () => {
+      const older = Array.from({ length: 12 }, (_, i) => ({ id: storedId(100 + i), age: 40 + i }));
+      const gone = storedId(900);
+      const existing = [...older.map((spec) => storedJob(spec.id)), storedJob(gone)];
+      const { result, lookups, feed } = await run(
+        [{ id: 'fresh', age: 1 }, ...older], 10_000, 60, existing,
+        new Map([[gone, [404, { type: 'https://job-room.ch/problem/entity-not-found', status: 404, path: `/api/jobAdvertisements/${gone}`, aggregateId: gone, aggregateName: 'JobAdvertisement' }]]]),
+      );
+      expect(lookups).toEqual([gone]);
+      expect(result.reconciliation).toEqual({ omitted: 13, recovered: 12, retired: { 'job-room-not-found': 1 } });
+      expect(result.jobs).toHaveLength(13);
+      expect(feed.log.some((entry) => entry.query.onlineSince === 60)).toBe(true);
+    });
+
+    it('asks one by one, as before, when the wider search is not available', async () => {
+      const older = Array.from({ length: 12 }, (_, i) => ({ id: storedId(200 + i), age: 40 + i }));
+      const details = new Map(older.map((spec) => [spec.id, [200, ad(spec.id, { publication: { startDate: day(-spec.age) } }).jobAdvertisement] as [number, unknown]]));
+      const { result, lookups } = await run([{ id: 'fresh', age: 1 }, ...older], 100, 30, older.map((spec) => storedJob(spec.id)), details);
+      expect(lookups.sort()).toEqual(older.map((spec) => spec.id).sort());
+      expect(result.reconciliation.recovered).toBe(12);
+    });
+
+    it('reaches the same verdicts from the wider search as from the detail pages', async () => {
+      const specs = Array.from({ length: 12 }, (_, i) => ({ id: storedId(300 + i), age: 40 + i }));
+      const details = new Map(specs.map((spec) => [spec.id, [200, ad(spec.id, { publication: { startDate: day(-spec.age) } }).jobAdvertisement] as [number, unknown]]));
+      const existing = specs.map((spec) => storedJob(spec.id));
+      const wide = await run([{ id: 'fresh', age: 1 }, ...specs], 10_000, 60, existing, details);
+      clearPoliteFetchStateForTests();
+      const oneByOne = await run([{ id: 'fresh', age: 1 }, ...specs], 100, 30, existing, details);
+      expect(wide.lookups).toEqual([]);
+      expect(oneByOne.lookups).toHaveLength(12);
+      expect(wide.result.jobs.map((job: any) => job.id).sort()).toEqual(oneByOne.result.jobs.map((job: any) => job.id).sort());
+      expect(wide.result.jobs).toEqual(oneByOne.result.jobs);
+    });
   });
 });
 

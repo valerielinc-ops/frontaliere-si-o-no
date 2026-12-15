@@ -98,13 +98,25 @@ function transportOptions(opts) {
 }
 
 /**
- * The API refuses any request whose `(page + 1) * size` passes 100 with a 412
- * "Invalid Search Parameters ... narrow your search" (measured 2026-11-28:
- * page=0&size=100 and page=9&size=10 answer 200, page=1&size=100 and
- * page=10&size=10 answer 412). Nothing deeper than the first 100 rows of a query
- * is reachable, so a full read has to narrow the query, never page deeper.
+ * The API refuses any request whose `(page + 1) * size` passes its search window
+ * with a 412 "Invalid Search Parameters ... narrow your search". On 2026-11-28
+ * the window was 100 (page=0&size=100 and page=9&size=10 answered 200,
+ * page=1&size=100 and page=10&size=10 answered 412); on 2026-12-15 it was
+ * 10,000 (page=99&size=100 answered 200, page=100&size=100 412). It has moved
+ * once, so it is never assumed: `probeSecoSearchWindow` measures it at run time
+ * and this constant is only the window known to hold whatever the API does, the
+ * floor a failed or refused probe falls back to.
  */
 export const SECO_SEARCH_WINDOW = 100;
+
+/** Windows the probe tries, smallest first. It stops at the first one refused. */
+const SECO_WINDOW_PROBE_LADDER = Object.freeze([250, 500, 1000, 2500, 5000, 10000, 20000]);
+
+/** Times the paged read of the whole feed is repeated when the feed moved under it. */
+const WIDE_READ_ATTEMPTS = 3;
+
+/** Rows a single request asks for once the window allows more than the legacy 100. */
+export const SECO_WIDE_READ_SIZE = 500;
 
 /**
  * One page of the public search, the single request behind both consumers: the
@@ -116,14 +128,14 @@ export const SECO_SEARCH_WINDOW = 100;
  * short one. A page past the search window is not sent: it can only be refused.
  *
  * @param {number} page
- * @param {{ cantons: string[], onlineSince: number, pageSize: number, sort?: 'date_asc'|'date_desc', permanent?: boolean|null, workloadMin?: number, workloadMax?: number, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any }} opts
+ * @param {{ cantons: string[], onlineSince: number, pageSize: number, sort?: 'date_asc'|'date_desc', permanent?: boolean|null, workloadMin?: number, workloadMax?: number, searchWindow?: number, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any }} opts
  * @returns {Promise<{ ok: true, batch: any[], declaredTotal: number|null } | { ok: false, outcome: 'unavailable'|'malformed', errorCode: string }>}
  */
 export async function readSecoSearchPage(page, {
   cantons, onlineSince, pageSize, sort = 'date_desc', permanent = null, workloadMin = 0, workloadMax = 100,
-  fetchImpl, sleepImpl, lookupImpl,
+  searchWindow = SECO_SEARCH_WINDOW, fetchImpl, sleepImpl, lookupImpl,
 }) {
-  if ((page + 1) * pageSize > SECO_SEARCH_WINDOW) {
+  if ((page + 1) * pageSize > searchWindow) {
     return { ok: false, outcome: 'unavailable', errorCode: 'search_window_exceeded' };
   }
   try {
@@ -162,6 +174,87 @@ export async function readSecoSearchPage(page, {
 }
 
 /**
+ * Measure the search window instead of trusting a constant: the largest window
+ * `W` of a short ladder for which a ONE-row request at the last reachable
+ * position (`page = W - 1`, `size = 1`) is answered, so every probe costs one
+ * row. The ladder stops at the first refusal (412) and the answer is the last
+ * window that held: a lower bound, never a guess above what was seen.
+ *
+ * Any other outcome (transport error, 4xx/5xx other than the 412, an unreadable
+ * body) says nothing about the window, so the probe stops and keeps what it
+ * already proved, or the legacy `SECO_SEARCH_WINDOW` when nothing was proved.
+ * It never throws and never reads more than seven rows.
+ *
+ * @param {{ cantons: string[], onlineSince: number, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any }} opts
+ * @returns {Promise<{ window: number, probes: number, outcome: 'measured'|'ceiling'|'inconclusive' }>}
+ */
+export async function probeSecoSearchWindow({ cantons, onlineSince, fetchImpl, sleepImpl, lookupImpl }) {
+  let window = SECO_SEARCH_WINDOW;
+  let probes = 0;
+  for (const candidate of SECO_WINDOW_PROBE_LADDER) {
+    probes++;
+    let res;
+    try {
+      res = await politeFetch(`${API}?page=${candidate - 1}&size=1&sort=date_desc`, {
+        method: 'POST',
+        accept: 'application/json',
+        ignoreRobots: true,
+        body: JSON.stringify({
+          permanent: null,
+          workloadPercentageMin: 0,
+          workloadPercentageMax: 100,
+          onlineSince,
+          displayRestricted: false,
+          keywords: [],
+          professionCodes: [],
+          cantonCodes: cantons,
+          communalCodes: [],
+          companyName: null,
+        }),
+        fetchImpl,
+        sleepImpl,
+        lookupImpl,
+      });
+    } catch {
+      return { window, probes, outcome: 'inconclusive' };
+    }
+    if (res.status === 412) return { window, probes, outcome: 'measured' };
+    if (!res.ok) return { window, probes, outcome: 'inconclusive' };
+    let batch;
+    try { batch = JSON.parse(res.body); } catch { batch = null; }
+    if (!Array.isArray(batch)) return { window, probes, outcome: 'inconclusive' };
+    window = candidate;
+  }
+  return { window, probes, outcome: 'ceiling' };
+}
+
+/** `onlineSince` values the probe tries for the widest search the API accepts. */
+const SECO_ONLINE_SINCE_LADDER = Object.freeze([45, 60, 90, 120, 180]);
+
+/**
+ * The widest `onlineSince` the API accepts, measured with one-row requests (a
+ * value it refuses answers 400). Nothing is assumed: the ladder stops at the
+ * first refusal and the answer is the last value that held, or `fallback` when
+ * none did. Used to find the ads that are still online but older than the
+ * published window. Never throws.
+ *
+ * @returns {Promise<{ onlineSince: number, probes: number, outcome: 'measured'|'ceiling'|'inconclusive' }>}
+ */
+export async function probeSecoOnlineSinceCeiling({ cantons, fallback = 30, fetchImpl, sleepImpl, lookupImpl }) {
+  let onlineSince = fallback;
+  let probes = 0;
+  for (const candidate of SECO_ONLINE_SINCE_LADDER) {
+    probes++;
+    const result = await readSecoSearchPage(0, {
+      cantons, onlineSince: candidate, pageSize: 1, sort: 'date_asc', fetchImpl, sleepImpl, lookupImpl,
+    });
+    if (result.ok) { onlineSince = candidate; continue; }
+    return { onlineSince, probes, outcome: result.errorCode === 'http_400' ? 'measured' : 'inconclusive' };
+  }
+  return { onlineSince, probes, outcome: 'ceiling' };
+}
+
+/**
  * Further filters the API honours, applied in order to a cell that one day of
  * ads still overflows. `permanent` splits exactly (420 + 102 = 522 on TI,
  * 2026-11-28); the workload bands overlap (an ad spanning 40-60% matches both)
@@ -196,11 +289,17 @@ const SECO_REFINEMENTS = [
  * request budget, makes the snapshot `partial`, and a partial snapshot never
  * reaches the merge.
  *
+ * When the probed window (`opts.searchWindow`) holds the whole root query, none
+ * of that is needed: the root query is read in pages of `SECO_WIDE_READ_SIZE`
+ * rows (`page * size` stays inside the window) and the partition is skipped. A
+ * root query larger than the window falls back to the partition above, exactly
+ * as when the window was 100 rows.
+ *
  * The prospector's head/after cursors below are deliberately not used here:
  * they exist to spread a discovery sweep over several runs, while a publisher
  * must see every live ad in every run or it would retire the ones it skipped.
  *
- * @param {{ cantons?: string[], onlineSince?: number, maxRequests?: number, pageSize?: number, fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any }} [opts]  `pageSize` is the read window (default and ceiling 100)
+ * @param {{ cantons?: string[], onlineSince?: number, maxRequests?: number, pageSize?: number, searchWindow?: number, readSize?: number, sort?: 'date_asc'|'date_desc', fetchImpl?: typeof fetch, sleepImpl?: (ms:number) => Promise<unknown>, lookupImpl?: any }} [opts]  `pageSize` is the read window (default and ceiling 100)
  * @returns {Promise<{ rows: any[], outcome: 'complete'|'partial'|'unavailable'|'malformed', errorCode: string|null, pagesRead: number, firstDeclaredTotal: number|null, lastDeclaredTotal: number|null, skippedRows: number }>}
  */
 export async function fetchSecoAdSnapshot(opts = {}) {
@@ -210,6 +309,14 @@ export async function fetchSecoAdSnapshot(opts = {}) {
   const windowSize = Number.isSafeInteger(opts.pageSize) && opts.pageSize > 0
     ? Math.min(opts.pageSize, SECO_SEARCH_WINDOW)
     : SECO_SEARCH_WINDOW;
+  // Window the source accepts, probed by the caller; never below the legacy one.
+  const searchWindow = Number.isSafeInteger(opts.searchWindow) && opts.searchWindow > SECO_SEARCH_WINDOW
+    ? opts.searchWindow
+    : SECO_SEARCH_WINDOW;
+  const wide = searchWindow > SECO_SEARCH_WINDOW;
+  const readSize = wide
+    ? Math.min(searchWindow, Number.isSafeInteger(opts.readSize) && opts.readSize > 0 ? opts.readSize : SECO_WIDE_READ_SIZE)
+    : windowSize;
   const byId = new Map();
   let pagesRead = 0;
   let firstDeclaredTotal = null;
@@ -221,12 +328,14 @@ export async function fetchSecoAdSnapshot(opts = {}) {
     rows: [...byId.values()], outcome, errorCode, pagesRead, firstDeclaredTotal, lastDeclaredTotal, skippedRows,
   });
 
-  async function read(filter, since, sort, size = windowSize) {
+  async function read(filter, since, sort, size = windowSize, page = 0) {
     if (pagesRead >= maxRequests) {
       failure = failure || { outcome: 'unavailable', errorCode: 'request_budget_exceeded' };
       return null;
     }
-    const result = await readSecoSearchPage(0, { onlineSince: since, pageSize: size, sort, ...filter, ...transportOptions(opts) });
+    const result = await readSecoSearchPage(page, {
+      onlineSince: since, pageSize: size, sort, searchWindow, ...filter, ...transportOptions(opts),
+    });
     if (!result.ok) {
       failure = failure || result;
       return null;
@@ -244,11 +353,56 @@ export async function fetchSecoAdSnapshot(opts = {}) {
   }
 
   // Root query: its declared total is what the whole partition is held to.
-  const root = await read({ cantons }, onlineSince, 'date_desc');
+  const rootSort = opts.sort === 'date_asc' ? 'date_asc' : 'date_desc';
+  const root = await read({ cantons }, onlineSince, rootSort, readSize);
   if (!root) return finish(pagesRead > 0 ? 'partial' : failure.outcome, failure.errorCode);
   firstDeclaredTotal = root.declaredTotal;
   lastDeclaredTotal = root.declaredTotal;
-  if (root.declaredTotal <= windowSize) return finish('complete');
+  if (root.declaredTotal <= readSize) return finish('complete');
+
+  // The window holds the whole root query: read it page by page. The feed is
+  // ordered by date and moves under the read: an ad inserted before a later page
+  // shifts every row after it, so a page can repeat a row and another can lose
+  // one, with the declared total none the wiser (a drift of one is "explained").
+  // So the read is only accepted when the deduplicated IDs ARE the declared
+  // total, counted again at the end, and the total did not move between the first
+  // and the last request; otherwise the pages are read again, a bounded number of
+  // times, and then the feed is read the partitioned way as before. A page read
+  // keeps `(page + 1) * size` inside the window.
+  const rootPages = Math.ceil(root.declaredTotal / readSize);
+  if (wide && rootPages * readSize <= searchWindow) {
+    let current = root;
+    for (let attempt = 1; attempt <= WIDE_READ_ATTEMPTS; attempt++) {
+      if (attempt > 1) {
+        byId.clear();
+        skippedRows = 0;
+        current = await read({ cantons }, onlineSince, rootSort, readSize);
+        if (!current) return finish('partial', failure?.errorCode || 'page_unavailable');
+        firstDeclaredTotal = current.declaredTotal;
+        if (current.declaredTotal <= readSize) return finish('complete');
+        if (Math.ceil(current.declaredTotal / readSize) * readSize > searchWindow) break;
+      }
+      const pages = Math.ceil(current.declaredTotal / readSize);
+      for (let page = 1; page < pages; page++) {
+        if (!await read({ cantons }, onlineSince, rootSort, readSize, page)) {
+          return finish('partial', failure?.errorCode || 'page_unavailable');
+        }
+      }
+      const closing = await read({ cantons }, onlineSince, rootSort, 1);
+      if (!closing) return finish('partial', failure?.errorCode || 'closing_total_unavailable');
+      lastDeclaredTotal = closing.declaredTotal;
+      if (byId.size + skippedRows === closing.declaredTotal && closing.declaredTotal === current.declaredTotal) {
+        return finish('complete');
+      }
+      console.warn(
+        `⚠️ job-room feed moved during the paged read (attempt ${attempt}/${WIDE_READ_ATTEMPTS}): `
+        + `${byId.size + skippedRows} distinct rows, declared ${current.declaredTotal} then ${closing.declaredTotal}`,
+      );
+    }
+    // The feed never held still: partition it, as when the window was 100 rows.
+    byId.clear();
+    skippedRows = 0;
+  }
 
   /**
    * Reads the ads of one cell that went online between day `start` (exclusive)
