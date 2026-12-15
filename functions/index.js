@@ -119,7 +119,7 @@ import { CANDIDATE_PROPOSAL_WORKER_SECONDS, declineCandidateApplicationProposal,
   runCandidateApplicationProposal } from './src/candidateApplicationProposals.js';
 import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
 import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
-import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
+import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, importableApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
 import {
   deleteCandidateProfileCv,
   discardCandidateProfileCvUpload,
@@ -3341,7 +3341,16 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
         applicantEmail: data.applicantEmail || data.customerEmail || '',
         uploadedAt: data.cvUploadedAt || null,
       });
-      if (data.userId) await backfillAuthorizedApplicationCv({ db: getAdminDb(), userId: data.userId });
+      if (data.userId) {
+        const db = getAdminDb();
+        if (data.candidateProposalEmailDefault === true && importableApplicationCv(data, data.userId, event.params.orderId)
+          && await authorizeProfileApplicationImport({ db, userId: data.userId })) {
+          await setCandidateProposalEmail({
+            db, userId: data.userId, enabled: true, locale: data.locale, onlyIfUnset: true,
+          });
+        }
+        await backfillAuthorizedApplicationCv({ db, userId: data.userId });
+      }
       console.log('[enrichAssistedApplicationProfile]', event.params.orderId, result.status);
     } catch (error) {
       console.error('[enrichAssistedApplicationProfile]', event.params.orderId, error instanceof Error ? error.message : String(error));
