@@ -1,7 +1,7 @@
 {
   "key": "grund-ag-ch",
   "label": "Grund AG Fahrzeuge",
-  "generatedAt": "2026-12-08T21:21:20.620Z",
+  "generatedAt": "2026-12-15T07:11:36.166Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -46,10 +46,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4948,
-  "avgDurationMs": 4948,
+  "durationMs": 6361,
+  "avgDurationMs": 6361,
   "durationHistory": [
-    4948
+    6361
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -67,7 +67,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804713-automobil-mechatroniker-in-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "source": "Grund AG Fahrzeuge Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:10.594Z",
+      "crawledAt": "2026-12-15T07:11:32.930Z",
       "addressLocality": "Triengen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:10.594Z",
+      "validThrough": "2027-01-14T07:11:32.930Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -112,7 +112,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804712-automobil-fachmann-frau-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "source": "Grund AG Fahrzeuge Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:10.593Z",
+      "crawledAt": "2026-12-15T07:11:32.928Z",
       "addressLocality": "Triengen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -135,7 +135,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:10.593Z",
+      "validThrough": "2027-01-14T07:11:32.928Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -146,5 +146,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
