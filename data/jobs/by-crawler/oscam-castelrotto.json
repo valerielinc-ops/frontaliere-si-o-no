@@ -1,7 +1,7 @@
 {
   "crawlerKey": "oscam-castelrotto",
-  "assembledAt": "2026-12-08T21:14:11.812Z",
-  "runId": "48160849642",
+  "assembledAt": "2026-12-15T05:36:29.178Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "oscam-castelrotto-concorso-generale-2025-per-medici-assistenti-fb9ba0759bc6",
@@ -34,7 +34,7 @@
       "url": "https://www.oscam.ch/wp-content/uploads/2025/01/Concorso-generale-2025-per-medici-assistenti.pdf",
       "source": "OSCAM Castelrotto Dedicated Parser (WordPress HTML, PDF concorsi)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-08T21:14:05.915Z",
+      "crawledAt": "2026-12-15T05:36:21.656Z",
       "addressLocality": "Castelrotto",
       "addressRegion": "TI",
       "streetAddress": "Nucleo 30",
@@ -94,7 +94,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-11T21:14:05.915Z",
+      "validThrough": "2027-01-14T05:36:21.656Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rss-surselva",
-  "assembledAt": "2026-12-13T20:24:23.012Z",
-  "runId": "48160849642",
+  "assembledAt": "2026-12-15T07:54:38.868Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "rss-surselva-4a75de9a7bb2",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "professionista-sanitario-a-fage-efz-50-80-assistenza-infermieristica-interdisciplinare-a-partire-da-agosto-2027",
         "en": "health-professional-fage-efz-50-80-interdisciplinary-care-as-of-august-2027-regionalspital-surselva-ilanz",
-        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz",
+        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
         "fr": "professionnels-de-la-sante-fage-efz-50-80-soins-interdisciplinaires-en-aout-2027-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/fachperson-gesundheit-fage-efz-intersdisziplinaere-pflege-per-august/lnly4vwrscu83z4jvdrsl5156d5hjjqgaz5mo3hvyjae9z3wu9r2smz2i770nnwe",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:28.840Z",
+      "crawledAt": "2026-12-15T07:54:34.643Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -57,11 +57,10 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
@@ -69,13 +68,14 @@
         "en": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss"
-        ],
         "fr": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:21.735Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -92,7 +92,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:28.840Z",
+      "validThrough": "2027-02-11T07:54:34.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -101,7 +101,7 @@
       "slugByLocale": {
         "it": "professionista-sanitario-a-fage-efz-50-80-assistenza-infermieristica-interdisciplinare-a-partire-da-subito",
         "en": "professional-health-fage-efz-50-80-interdisciplinary-care-immediately-regionalspital-surselva-ilanz",
-        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz",
+        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
         "fr": "sante-professionnelle-fage-efz-50-80-soins-interdisciplinaires-immediatement-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -126,7 +126,7 @@
       "url": "https://link.ostendis.com/publication/fachperson-gesundheit-fage-efz-intersdisziplinaere-pflege-per-sofort/kaoogo2eshpuzdbww6zqqadixul4qzlldtey2hu3w2m8i5ty2sdra2cv7ycrjsdy",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:28.119Z",
+      "crawledAt": "2026-12-15T07:54:34.027Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -149,11 +149,10 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
@@ -161,13 +160,14 @@
         "en": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch"
-        ],
         "fr": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:21.014Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -184,7 +184,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:28.119Z",
+      "validThrough": "2027-02-11T07:54:34.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -193,7 +193,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-dipartimento-interdisciplinare-50-100-a-partire-da-aprile-2027-regionalspital-surselva-ilanz",
         "en": "dipl-nurse-hf-fh-interdisciplinary-department-50-100-as-of-april-2027-regionalspital-surselva-ilanz",
-        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz",
+        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
         "fr": "dipl-infirmiere-hf-fh-departement-interdisciplinaire-50-100-en-avril-2027-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -218,7 +218,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-per-april/q1lrddnv4xt05sc2thybzx4ynba67m5dna8nnumiytlgzz76uxm57rttk2ei4ihk",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:27.398Z",
+      "crawledAt": "2026-12-15T07:54:33.419Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -241,11 +241,10 @@
       "pensum": "50 - 100%",
       "pensumMin": 50,
       "pensumMax": 100,
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
@@ -253,13 +252,14 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva"
-        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:20.290Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -276,7 +276,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:27.398Z",
+      "validThrough": "2027-02-11T07:54:33.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-dipartimento-interdisciplinare-50-100-immediatamente-regionalspital-surselva-ilanz",
         "en": "dipl-nurse-hf-fh-interdisciplinary-department-50-100-immediately-regionalspital-surselva-ilanz",
-        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz",
+        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
         "fr": "dipl-infirmiere-hf-fh-departement-interdisciplinaire-50-a-100-immediatement-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -310,7 +310,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-per-sofort/3veqirfw9sklkey0m4dw1r8ldiwq6cmsvpjglzt4m8zpsttktqvhswj8zc7ewcyk",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:26.678Z",
+      "crawledAt": "2026-12-15T07:54:32.817Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -333,11 +333,10 @@
       "pensum": "50 - 100%",
       "pensumMin": 50,
       "pensumMax": 100,
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
@@ -345,13 +344,14 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch"
-        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:19.568Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -368,7 +368,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:26.678Z",
+      "validThrough": "2027-02-11T07:54:32.817Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-saisonstelle-winter/1pp4k3ioaji4qveyjqk0ivfrsi6q772snoexvauxgwom4txo8l6ay2o1w35kzfl8",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:25.962Z",
+      "crawledAt": "2026-12-15T07:54:32.213Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -471,7 +471,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:25.962Z",
+      "validThrough": "2027-01-14T07:54:32.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -505,7 +505,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-nds-anaesthesie/dpgym8b9bxlicfinjqbjygzd0usjk7dkxxy35ysh03bb7svl9k5crf7kca3mq25e",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:25.238Z",
+      "crawledAt": "2026-12-15T07:54:31.614Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -571,7 +571,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:25.238Z",
+      "validThrough": "2027-01-14T07:54:31.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +605,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-imc-awr/s2k3jjw8ohwa0xannz483hm3ul5318ixidpvqze6z4c4q0fxpjlqmf2sdcx5tuu3",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:24.518Z",
+      "crawledAt": "2026-12-15T07:54:31.006Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -664,7 +664,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:24.518Z",
+      "validThrough": "2027-01-14T07:54:31.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-nds-notfallpflege-oder-pflegefachperson-hf-mit-berufserfahrung/7z0s6e3l21p5x0vrbh5qa3260d8f11ki0ldx02uq0l3oka6pordnbsw0m34y2nai",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:23.800Z",
+      "crawledAt": "2026-12-15T07:54:30.413Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -749,7 +749,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:23.800Z",
+      "validThrough": "2027-01-14T07:54:30.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -758,7 +758,7 @@
       "slugByLocale": {
         "it": "dipl-midwife-hf-fh-80-regionalspital-surselva-ilanz",
         "en": "dipl-midwife-hf-fh-80-regionalspital-surselva-ilanz",
-        "de": "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz",
+        "de": "dipl-hebamme-hf-fh-50-80-rss-surselva-ch",
         "fr": "dipl-sage-femme-hf-fh-80-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -783,7 +783,7 @@
       "url": "https://link.ostendis.com/publication/dipl-hebamme-hf-fh/34mzo2ks0bc4ev5idufw4r4wjs2cf5i33sdfbiwf38wr17jx4adedoq4j83n6f9u",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:23.051Z",
+      "crawledAt": "2026-12-15T07:54:29.805Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -806,17 +806,13 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "dipl-hebamme-hf-fh-80-rss-surselva-ch",
-        "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
-        "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-50-70-rss-surselva-ch",
-        "dipl-hebamme-hf-fh-50-80-rss-surselva-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
+          "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
+          "dipl-hebamme-hf-fh-80-rss-surselva-ch",
+          "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-hebamme-hf-fh-80-rss-surselva-ch",
           "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
@@ -830,17 +826,22 @@
           "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
           "dipl-hebamme-hf-fh-80-rss-surselva-ch"
         ],
-        "de": [
-          "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
-          "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
-          "dipl-hebamme-hf-fh-80-rss-surselva-ch",
-          "dipl-hebamme-hf-fh-50-80-rss-surselva-ch"
-        ],
         "fr": [
           "dipl-hebamme-hf-fh-80-rss-surselva-ch",
           "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-hebamme-hf-fh-80-rss-surselva-ch",
+        "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
+        "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-50-70-rss-surselva-ch",
+        "dipl-hebamme-hf-fh-50-80-rss-surselva-ch",
+        "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-08-24T09:57:48.296Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -857,7 +858,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:23.051Z",
+      "validThrough": "2027-01-14T07:54:29.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +892,7 @@
       "url": "https://link.ostendis.com/publication/dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-hf-im-op/xwf6ayr6toklo7tf3gpbb1sfm4wgzaoc52mx1s2wvtw3rtts2g4wa47ljc32zinc",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:22.332Z",
+      "crawledAt": "2026-12-15T07:54:29.208Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -942,7 +943,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:22.332Z",
+      "validThrough": "2027-01-14T07:54:29.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +977,7 @@
       "url": "https://link.ostendis.com/publication/dipl-experten-expertin-hf-notfallpflege/vfrppklwtsu2zvfvrwyyo4vr68txzlxik0hr17bvv7d0f0nlfaui3vjq7rx0ucfn",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:21.609Z",
+      "crawledAt": "2026-12-15T07:54:28.598Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1030,7 +1031,385 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:21.609Z",
+      "validThrough": "2027-01-14T07:54:28.598Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rss-surselva-53679673aed3",
+      "slug": "gestione-delle-applicazioni-80-100-regionalspital-surselva-ilanz",
+      "slugByLocale": {
+        "it": "gestione-delle-applicazioni-80-100-regionalspital-surselva-ilanz",
+        "en": "application-managers-80-100-regionalspital-surselva-ilanz",
+        "de": "applikationsverantwortliche-n-80-100-rss-surselva-ch",
+        "fr": "gestionnaires-de-demandes-80-100-regionalspital-surselva-ilanz"
+      },
+      "company": "Regionalspital Surselva",
+      "companyKey": "rss-surselva",
+      "companyDomain": "rss.ch",
+      "title": "Applikationsverantwortliche*n 80-100 %",
+      "titleByLocale": {
+        "it": "Gestione delle applicazioni* 80-100%",
+        "en": "Application managers* 80-100%",
+        "de": "Applikationsverantwortliche*n 80-100 %",
+        "fr": "Gestionnaires de demandes* 80-100%"
+      },
+      "description": "Applikationsverantwortliche*n 80-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Verantwortung für den reibungslosen Betrieb und die Wartung unserer Business Applikationen, mit besonderem Fokus auf unser Klinikinformationssystem sowie das ERP-System.\n\n• Betreuung und Weiterentwicklung unserer Business-Applikationen, Auseinandersetzung mit aktuellen Technologien und aktives Einbringen dieser Kenntnisse\n\n• Austausch mit unseren Kliniken und Fachbereichen, um Anforderungen zu identifizieren und im System zu implementieren\n\n• Koordination von Updates und Hotfixes der Business-Applikationen\n\n• Teilprojektleitung bei der Integration von medizintechnischen Geräten und Software\n\n• Sicherstellung der Funktionalität, Leistungsfähigkeit und die Sicherheit der Applikationen\n\n• Unterstützung der Endanwender bei Fragen und Problemen\n\n• Durchführung von Schulungen zur Nutzung der Systeme\n\n• Link\n\nIhr Profil:\n\n• Eine abgeschlossene HF Ausbildung oder Studium im Bereich Informatik\n\n• Mehrjährige Berufserfahrung im Bereich der Applikationsbetreuung, idealerweise im Spitalumfeld (KIS,ERP, Spezialapplikationen)\n\n• Grundkenntnisse von Schnittstellen und Scriptsprachen von Vorteil\n\n• Hohes Mass an Serviceorientierung und Kommunikationsstärke\n\n• Bereitschaft zu Arbeitsleistungen ausserhalb der Bürozeiten (Wartungen, Pikettdienst)\n\n• Strukturierte, selbstständige Arbeitsweise\n\n• Teamfähigkeit und Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Kommunikative, lösungsorientierte Persönlichkeit mit konzeptionellen und analytischen Fähigkeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilt Ihnen gerne:\nReto Derungs, Leiter ICT, r.derungs@spitalilanz.ch oder via Tel.: 081 926 50 30\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an:\npersonalostendis@spitalilanz.ch\noder direkt über online.",
+      "descriptionByLocale": {
+        "it": "Gestione delle applicazioni* 80-100%\nimmediatamente o con accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza nella regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Responsabilità per il buon funzionamento e la manutenzione delle nostre applicazioni aziendali, con particolare attenzione al nostro sistema informativo clinico e al sistema ERP.\n\n• Supporto e ulteriore sviluppo delle nostre applicazioni aziendali, occupandosi delle tecnologie attuali e contribuendo attivamente a questa conoscenza\n\n• Scambiare con le nostre cliniche e aree specializzate per identificare i requisiti e implementarli nel sistema\n\n• Coordinamento degli aggiornamenti e hotfix delle applicazioni aziendali\n\n• Gestione del progetto nell'integrazione di dispositivi medici e software\n\n• Garantire funzionalità, prestazioni e sicurezza delle applicazioni\n\n• Sostenere gli utenti finali con domande e problemi\n\n• Disposizione della formazione sull'uso dei sistemi\n\n• Link\n\nIl tuo profilo:\n\n• Una formazione completa HF o studio in informatica\n\n• Diversi anni di esperienza professionale nel campo del supporto alle applicazioni, idealmente nell'ambiente ospedaliero (KIS, ERP, applicazioni speciali)\n\n• La conoscenza di base delle interfacce e delle lingue di scrittura è vantaggiosa\n\n• Alto grado di orientamento del servizio e forza di comunicazione\n\n• Volontà di fornire lavoro al di fuori delle ore di ufficio (manutenzione, cottura)\n\n• Metodo di lavoro strutturato e indipendente\n\n• Lavoro di squadra e prontezza per la formazione continua\n\n• Personalità comunicativa e orientata alla soluzione con competenze concettuali e analitiche\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro contemporaneo, moderni modelli di tempo di lavoro, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (fornitori interni + esterni) per i dipendenti.\n\n• Lo stipendio è pagato secondo la raccomandazione del BSH Grigioni. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire informazioni:\nReto Derungs, Responsabile ICT, r.derungs@spitalilanz.ch o via tel: 081 926 50 30\n\nFai la tua richiesta scritta\nvia email a:\npersonaleostendis@spitalilanz.ch\nO direttamente tramite online.",
+        "en": "Application managers* 80-100%\nimmediately or by agreement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests in the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) approximately 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Responsibility for the smooth operation and maintenance of our business applications, with a particular focus on our clinic information system and the ERP system.\n\n• Support and further development of our business applications, dealing with current technologies and actively contributing this knowledge\n\n• Exchange with our clinics and specialist areas to identify requirements and implement them in the system\n\n• Coordination of updates and hotfixes of business applications\n\n• Project management in the integration of medical devices and software\n\n• Ensuring the functionality, performance and security of applications\n\n• Supporting end users with questions and problems\n\n• Provision of training on the use of the systems\n\n• Link\n\nYour profile:\n\n• A completed HF education or study in computer science\n\n• Several years of professional experience in the field of application support, ideally in the hospital environment (KIS, ERP, special applications)\n\n• Basic knowledge of interfaces and scripting languages is advantageous\n\n• High degree of service orientation and communication strength\n\n• Willingness to provide work outside office hours (maintenance, cooking)\n\n• Structured, independent working method\n\n• Teamwork and readiness for continuous training\n\n• Communicative, solution-oriented personality with conceptual and analytical skills\n\nWe offer\n\n• An interesting and responsible job as well as contemporary employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is paid according to the recommendation of the BSH Graubünden. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide information:\nReto Derungs, Head of ICT, r.derungs@spitalilanz.ch or via tel: 081 926 50 30\n\nMake your written application Please\nby e-mail to:\npersonalostendis@spitalilanz.ch\nOr directly through online.",
+        "de": "Applikationsverantwortliche*n 80-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Verantwortung für den reibungslosen Betrieb und die Wartung unserer Business Applikationen, mit besonderem Fokus auf unser Klinikinformationssystem sowie das ERP-System.\n\n• Betreuung und Weiterentwicklung unserer Business-Applikationen, Auseinandersetzung mit aktuellen Technologien und aktives Einbringen dieser Kenntnisse\n\n• Austausch mit unseren Kliniken und Fachbereichen, um Anforderungen zu identifizieren und im System zu implementieren\n\n• Koordination von Updates und Hotfixes der Business-Applikationen\n\n• Teilprojektleitung bei der Integration von medizintechnischen Geräten und Software\n\n• Sicherstellung der Funktionalität, Leistungsfähigkeit und die Sicherheit der Applikationen\n\n• Unterstützung der Endanwender bei Fragen und Problemen\n\n• Durchführung von Schulungen zur Nutzung der Systeme\n\n• Link\n\nIhr Profil:\n\n• Eine abgeschlossene HF Ausbildung oder Studium im Bereich Informatik\n\n• Mehrjährige Berufserfahrung im Bereich der Applikationsbetreuung, idealerweise im Spitalumfeld (KIS,ERP, Spezialapplikationen)\n\n• Grundkenntnisse von Schnittstellen und Scriptsprachen von Vorteil\n\n• Hohes Mass an Serviceorientierung und Kommunikationsstärke\n\n• Bereitschaft zu Arbeitsleistungen ausserhalb der Bürozeiten (Wartungen, Pikettdienst)\n\n• Strukturierte, selbstständige Arbeitsweise\n\n• Teamfähigkeit und Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Kommunikative, lösungsorientierte Persönlichkeit mit konzeptionellen und analytischen Fähigkeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilt Ihnen gerne:\nReto Derungs, Leiter ICT, r.derungs@spitalilanz.ch oder via Tel.: 081 926 50 30\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an:\npersonalostendis@spitalilanz.ch\noder direkt über online.",
+        "fr": "Gestionnaires de demandes* 80-100%\nimmédiatement ou par accord\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers dans la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• La responsabilité du bon fonctionnement et de la maintenance de nos applications commerciales, en particulier notre système d'information clinique et le système ERP.\n\n• Soutien et développement ultérieur de nos applications commerciales, traitant des technologies actuelles et apportant activement ces connaissances\n\n• Échange avec nos cliniques et nos domaines spécialisés pour identifier les besoins et les mettre en œuvre dans le système\n\n• Coordination des mises à jour et des correctifs des applications commerciales\n\n• Gestion de projet dans l'intégration des dispositifs et logiciels médicaux\n\n• Assurer la fonctionnalité, la performance et la sécurité des applications\n\n• Aider les utilisateurs finaux avec des questions et des problèmes\n\n• Formation à l ' utilisation des systèmes\n\n• Lien\n\nVotre profil:\n\n• Une formation HF terminée ou une étude en informatique\n\n• Plusieurs années d'expérience professionnelle dans le domaine du soutien aux applications, idéalement dans l'environnement hospitalier (KIS, ERP, applications spéciales)\n\n• La connaissance de base des interfaces et des langages de script est avantageuse\n\n• Niveau élevé d'orientation du service et de force de communication\n\n• Volonté de fournir du travail en dehors des heures de bureau (entretien, cuisine)\n\n• Méthode de travail structurée et indépendante\n\n• Travail d'équipe et préparation à la formation continue\n\n• Personnalité communicative, orientée vers la solution, avec des compétences conceptuelles et analytiques\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi contemporaines, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, divers avantages (internes et externes) pour les salariés.\n\n• Le salaire est payé selon la recommandation de la BSH Graubünden. En outre, l'Oberland Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des informations:\nReto Derungs, Chef des TIC, r.derungs@spitalilanz.ch ou par téléphone : 081 926 50 30\n\nFaites votre demande écrite Veuillez\npar courriel à:\npersonalostendis@spitalilanz.ch\nOu directement via Internet."
+      },
+      "location": "Ilanz",
+      "canton": "GR",
+      "url": "https://link.ostendis.com/publication/applikationsverantwortliche/k15d7gnq3xj0dv4mnvthcp3yqj253riqdafmy6dh2dl1aw75rcktj2wqr6wj37jb",
+      "source": "Regionalspital Surselva Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T07:54:27.993Z",
+      "addressLocality": "Ilanz",
+      "postalCode": "7130",
+      "streetAddress": "Spitalstrasse 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-26",
+      "postedDate": "2026-11-26",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/cvdropper/e3e047a0b6fa4b23ac45b56c83c1f3a8/DE?src=k15d7gnq3xj0dv4mnvthcp3yqj253riqdafmy6dh2dl1aw75rcktj2wqr6wj37jb",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "IT",
+      "pensum": "80 - 100%",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "previousSlugsByLocale": {
+        "de": [
+          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+        ],
+        "it": [
+          "applikationsverantwortliche-n-80-100-rss-surselva-ch",
+          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+        ],
+        "en": [
+          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+        ],
+        "fr": [
+          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+        ]
+      },
+      "previousSlugs": [
+        "applikationsverantwortliche-n-80-100-rss-surselva-ch",
+        "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+      ],
+      "firstSeenAt": "2026-11-26T21:18:02.458Z",
+      "salaryMin": 60000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 60000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-24T07:54:27.993Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rss-surselva-575caa24775a",
+      "slug": "linea-di-travi-80-100-regionalspital-surselva-ilanz",
+      "slugByLocale": {
+        "it": "linea-di-travi-80-100-regionalspital-surselva-ilanz",
+        "en": "midwives-line-80-100-regionalspital-surselva-ilanz",
+        "de": "leitung-hebammen-80-100-rss-surselva-ch",
+        "fr": "ligne-des-sages-femmes-80-100-regionalspital-surselva-ilanz"
+      },
+      "company": "Regionalspital Surselva",
+      "companyKey": "rss-surselva",
+      "companyDomain": "rss.ch",
+      "title": "Leitung Hebammen 80-100 %",
+      "titleByLocale": {
+        "it": "Linea di travi 80-100 %",
+        "en": "Midwives line 80-100 %",
+        "de": "Leitung Hebammen 80-100 %",
+        "fr": "Ligne des sages-femmes 80-100 %"
+      },
+      "description": "Leitung Hebammen 80-100 %\nper 1. Mai 2026 oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Fachliche und personelle Führung des Hebammenteams sowie Förderung einer wertschätzenden, konstruktiven und entwicklungsorientierten Teamkultur\n\n• Sicherstellung einer qualitativ hochwertigen und familienorientierten Betreuung von Frauen, Neugeborenen und Familien während Schwangerschaft, Geburt und Wochenbett\n\n• Verantwortung für die Organisation und Steuerung der Geburtshilfe und Wöchnerinnenabteilung, einschliesslich Personal-, Dienst- und Ressourcenplanung\n\n• Weiterentwicklung der fachlichen Standards, Prozesse und Strukturen sowie Sicherstellung einer evidenzbasierten und zeitgemässen Hebammenpraxis\n\n• Förderung der interprofessionellen Zusammenarbeit mit der Ärzteschaft, der Pflege und weiteren internen und externen Fachbereichen\n\n• Aktive Mitwirkung an der strategischen und betrieblichen Weiterentwicklung des geburtshilflichen Angebots sowie Umsetzung der übergeordneten Zielsetzungen in Zusammenarbeit mit der Leitung Pflege\n\n• Link\n\nIhr Profil:\n\n• Abgeschlossene Ausbildung als diplomierte Hebamme FH/HF sowie mehrjähriger Berufserfahrung und fundierte fachliche Expertise in der Geburtshilfe\n\n• Führungserfahrung von Vorteil, Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n\n• Ausgeprägte organisatorische Fähigkeiten und Verständnis für betriebliche Zusammenhänge, Personal-planung und wirtschaftlichen Ressourceneinsatz\n\n• Hohe Sozial- und Kommunikationskompetenz sowie die Fähigkeit, Mitarbeitende und interprofessionelle Partner zielorientiert einzubinden und auch anspruchsvolle Situationen konstruktiv zu bewältigen\n\n• Selbständige, initiative und verantwortungsbewusste Persönlichkeit mit ausgeprägtem Qualitätsbewusstsein, Entscheidungsfähigkeit und unternehmerischem Denken\n\n• Hohe Veränderungs- und Entwicklungsbereitschaft sowie die Fähigkeit, bestehende StrutkurenStrukturen kritisch zu hinterfragen und gemeinsam mit dem Team nachhaltige Lösungen zu erarbeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilen Ihnen gerne:\n\nRegula Utzinger, Leitung Hebammen\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Leitende Ärztin Gyn. & Geburtshilfe\nTel. +41 926 52 32\n\nCristina Matter, Leiterin Pflege a.i.\nTel. +41 81 926 59 10\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"",
+      "descriptionByLocale": {
+        "it": "Linea di travi 80-100 %\nper 1 maggio 2026 o per accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza della regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Leader professionale e umano del team ostetrico e promozione di una cultura di team apprezzata, costruttiva e orientata allo sviluppo\n\n• Garantire la qualità e la cura familiare delle donne, dei neonati e delle famiglie durante la gravidanza, il parto e il post-parto\n\n• Responsabilità per l'organizzazione e la gestione del reparto ostetricia e vivaio, tra cui personale, servizio e pianificazione delle risorse\n\n• Ulteriore sviluppo di standard professionali, processi e strutture, nonché garantire la pratica di ostetricia basata su prove e contemporanea\n\n• Promuovere la cooperazione interprofessionale con la professione medica, la cura e altre aree specialistiche interne ed esterne\n\n• Partecipazione attiva allo sviluppo strategico e operativo del servizio ostetrico e implementazione degli obiettivi di overarching in collaborazione con la gestione\n\n• Link\n\nIl tuo profilo:\n\n• Formazione completa come ostetricia laureata FH/HF e diversi anni di esperienza professionale e di esperienza tecnica sonora in ostetricia\n\n• Esperienza di leadership di vantaggio, piacere nella leadership, promozione e sviluppo dei dipendenti\n\n• Forte capacità organizzative e comprensione dei contesti operativi, pianificazione del personale e utilizzo delle risorse economiche\n\n• Alti livelli di competenze sociali e di comunicazione, nonché la capacità di coinvolgere i dipendenti e i partner interprofessionali in modo mirato e di gestire costruttivamente situazioni difficili\n\n• Indipendente, iniziativa e personalità responsabile con una forte consapevolezza della qualità, capacità decisionale e pensiero imprenditoriale\n\n• Elevata disponibilità a cambiare e sviluppare, nonché la capacità di mettere in discussione le strutture esistenti e di lavorare insieme al team per sviluppare soluzioni sostenibili\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro aggiornate, modelli di tempo di lavoro moderni, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (fornitori interni + esterni) per i dipendenti.\n\n• Lo stipendio è pagato secondo la raccomandazione del BSH Grigioni. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire informazioni:\n\nRegula Utzinger, Direttore di Midwives\nTel. +41 81 926 52 10\n\nBeryl Scholtes, Chief Physician Gyn. & Ostetricia\nTel. +41 926 52 32\n\nCristina Matter, responsabile della cura a.i.\nTel. +41 81 926 59 10\n\nFai la tua richiesta scritta\nvia email a: personal@spitalilanz.ch\no direttamente tramite \"Applica ora\"",
+        "en": "Midwives line 80-100 %\nper 1 May 2026 or by arrangement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests of the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) about 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Professional and human leadership of the midwife team and promotion of an appreciative, constructive and development-oriented team culture\n\n• Ensuring quality and family-oriented care of women, newborns and families during pregnancy, childbirth and postpartum\n\n• Responsibility for the organisation and management of the obstetrics and nursery department, including personnel, service and resource planning\n\n• Further development of professional standards, processes and structures as well as ensuring evidence-based and contemporary midwifery practice\n\n• Promoting interprofessional cooperation with the medical profession, nursing and other internal and external specialist areas\n\n• Active participation in the strategic and operational development of the obstetric service and implementation of the overarching objectives in cooperation with the management\n\n• Link\n\nYour profile:\n\n• Completed training as a graduate midwife FH/HF as well as several years of professional experience and sound technical expertise in obstetrics\n\n• Leadership experience of advantage, pleasure in leadership, promotion and development of employees\n\n• Strong organisational skills and understanding of operational contexts, personnel planning and economic resource use\n\n• High level of social and communication skills as well as the ability to involve employees and interprofessional partners in a goal-oriented manner and to constructively manage challenging situations\n\n• Independent, initiative and responsible personality with a strong quality awareness, decision-making ability and entrepreneurial thinking\n\n• High willingness to change and develop as well as the ability to critically question existing structure structures and work together with the team to develop sustainable solutions\n\nWe offer\n\n• An interesting and responsible job as well as up-to-date employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is paid according to the recommendation of the BSH Graubünden. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide information:\n\nRegula Utzinger, Director of Midwives\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Chief Physician Gyn. & Obstetrics\nTel. +41 926 52 32\n\nCristina Matter, Head of Care a.i.\nTel. +41 81 926 59 10\n\nMake your written application Please\nby email to: personal@spitalilanz.ch\nor directly via \"Apply now\"",
+        "de": "Leitung Hebammen 80-100 %\nper 1. Mai 2026 oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Fachliche und personelle Führung des Hebammenteams sowie Förderung einer wertschätzenden, konstruktiven und entwicklungsorientierten Teamkultur\n\n• Sicherstellung einer qualitativ hochwertigen und familienorientierten Betreuung von Frauen, Neugeborenen und Familien während Schwangerschaft, Geburt und Wochenbett\n\n• Verantwortung für die Organisation und Steuerung der Geburtshilfe und Wöchnerinnenabteilung, einschliesslich Personal-, Dienst- und Ressourcenplanung\n\n• Weiterentwicklung der fachlichen Standards, Prozesse und Strukturen sowie Sicherstellung einer evidenzbasierten und zeitgemässen Hebammenpraxis\n\n• Förderung der interprofessionellen Zusammenarbeit mit der Ärzteschaft, der Pflege und weiteren internen und externen Fachbereichen\n\n• Aktive Mitwirkung an der strategischen und betrieblichen Weiterentwicklung des geburtshilflichen Angebots sowie Umsetzung der übergeordneten Zielsetzungen in Zusammenarbeit mit der Leitung Pflege\n\n• Link\n\nIhr Profil:\n\n• Abgeschlossene Ausbildung als diplomierte Hebamme FH/HF sowie mehrjähriger Berufserfahrung und fundierte fachliche Expertise in der Geburtshilfe\n\n• Führungserfahrung von Vorteil, Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n\n• Ausgeprägte organisatorische Fähigkeiten und Verständnis für betriebliche Zusammenhänge, Personal-planung und wirtschaftlichen Ressourceneinsatz\n\n• Hohe Sozial- und Kommunikationskompetenz sowie die Fähigkeit, Mitarbeitende und interprofessionelle Partner zielorientiert einzubinden und auch anspruchsvolle Situationen konstruktiv zu bewältigen\n\n• Selbständige, initiative und verantwortungsbewusste Persönlichkeit mit ausgeprägtem Qualitätsbewusstsein, Entscheidungsfähigkeit und unternehmerischem Denken\n\n• Hohe Veränderungs- und Entwicklungsbereitschaft sowie die Fähigkeit, bestehende StrutkurenStrukturen kritisch zu hinterfragen und gemeinsam mit dem Team nachhaltige Lösungen zu erarbeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilen Ihnen gerne:\n\nRegula Utzinger, Leitung Hebammen\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Leitende Ärztin Gyn. & Geburtshilfe\nTel. +41 926 52 32\n\nCristina Matter, Leiterin Pflege a.i.\nTel. +41 81 926 59 10\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"",
+        "fr": "Ligne des sages-femmes 80-100 %\npar 1er mai 2026 ou par arrangement\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers de la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, la médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• Leadership professionnel et humain de l'équipe de sages-femmes et promotion d'une culture d'équipe reconnaissante, constructive et axée sur le développement\n\n• Assurer des soins de qualité et axés sur la famille aux femmes, aux nouveau-nés et aux familles pendant la grossesse, l ' accouchement et après l ' accouchement\n\n• Responsabilité de l'organisation et de la gestion du département d'obstétrique et de crèche, y compris la planification du personnel, des services et des ressources\n\n• Poursuite de l'élaboration de normes, de processus et de structures professionnels et mise en place de pratiques de sages-femmes modernes et fondées sur des données probantes\n\n• Promouvoir la coopération interprofessionnelle avec la profession médicale, les soins infirmiers et d'autres domaines spécialisés internes et externes\n\n• Participation active au développement stratégique et opérationnel du service obstétrique et réalisation des objectifs généraux en coopération avec la direction\n\n• Lien\n\nVotre profil:\n\n• Formation complète en tant que sage-femme diplômée FH/HF ainsi que plusieurs années d'expérience professionnelle et une solide expertise technique en obstétrique\n\n• Expérience de leadership d'avantage, plaisir en leadership, promotion et perfectionnement des employés\n\n• Compétences organisationnelles fortes et compréhension des contextes opérationnels, planification du personnel et utilisation des ressources économiques\n\n• Un niveau élevé de compétences sociales et de communication ainsi que la capacité d'impliquer les employés et les partenaires interprofessionnels de manière ciblée et de gérer de manière constructive les situations difficiles\n\n• Indépendante, initiative et personnalité responsable avec une forte sensibilisation à la qualité, capacité de décision et esprit d'entreprise\n\n• Une grande volonté de changement et de développement ainsi que la capacité de remettre en question de manière critique les structures existantes et de travailler avec l'équipe pour développer des solutions durables\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi à jour, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, diverses prestations (internes et externes) pour les employés.\n\n• Le salaire est payé selon la recommandation de la BSH Graubünden. En outre, l'Oberland de Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des informations:\n\nRegula Utzinger, directrice des sages-femmes\nTél. +41 81 926 52 10\n\nBeryl Scholtes, médecin en chef Gyn. et obstétrique\nTél. +41 926 52 32\n\nCristina Matter, Chef des soins par intérim\nTél. +41 81 926 59 10\n\nFaites votre demande écrite\npar courriel à: personal@spitalilanz.ch\nou directement via \"Appliquer maintenant\""
+      },
+      "location": "Ilanz",
+      "canton": "GR",
+      "url": "https://link.ostendis.com/publication/leitung-hebammen/f9tijwrh6sfczuot8lne5dmihg40z2xjb5eiq1kq3tiyczo145s1okmsgxoj1pwq",
+      "source": "Regionalspital Surselva Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T07:54:27.389Z",
+      "addressLocality": "Ilanz",
+      "postalCode": "7130",
+      "streetAddress": "Spitalstrasse 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12",
+      "postedDate": "2026-11-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/cvdropper/ab3ccb8238914d35aac8a1275d9d94cf/DE?src=f9tijwrh6sfczuot8lne5dmihg40z2xjb5eiq1kq3tiyczo145s1okmsgxoj1pwq",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Hebammen",
+      "pensum": "80 - 100%",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "previousSlugsByLocale": {
+        "de": [
+          "leitung-hebammen-80-100-regionalspital-surselva-ilanz"
+        ],
+        "it": [
+          "leitung-hebammen-80-100-rss-surselva-ch"
+        ],
+        "en": [
+          "leitung-hebammen-80-100-rss-surselva-ch"
+        ],
+        "fr": [
+          "leitung-hebammen-80-100-rss-surselva-ch"
+        ]
+      },
+      "previousSlugs": [
+        "leitung-hebammen-80-100-rss-surselva-ch",
+        "leitung-hebammen-80-100-regionalspital-surselva-ilanz"
+      ],
+      "firstSeenAt": "2026-11-12T21:19:31.816Z",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-10T07:54:27.389Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rss-surselva-5638db1c3436",
+      "slug": "addetta-o-alla-ristorazione-40-100-regionalspital-surselva-ilanz",
+      "slugByLocale": {
+        "it": "addetta-o-alla-ristorazione-40-100-regionalspital-surselva-ilanz",
+        "en": "employee-in-gastronomy-40-100-regionalspital-surselva-ilanz",
+        "de": "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
+        "fr": "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
+      },
+      "company": "Regionalspital Surselva",
+      "companyKey": "rss-surselva",
+      "companyDomain": "rss.ch",
+      "title": "Mitarbeiterin*In Gastronomie 40-100 %",
+      "titleByLocale": {
+        "it": "Addetta/o alla ristorazione 40-100 %",
+        "en": "Employeein gastronomy 40-100%",
+        "de": "Mitarbeiterin*In Gastronomie 40-100 %",
+        "fr": "Employés*En gastronomie 40-100 %"
+      },
+      "description": "Mitarbeiter*In Gastronomie 40-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Gepflegter Frühstücks- und Mittagsservice für Halb- / Privatpatienten\n\n• Bereitstellung des Angebotes- und Verkaufspräsentation\n\n• Mittagsservice am Buffet für Mitarbeitende und Kunden\n\n• Kassenführung\n\n• Verantwortung für Ordnung und Sauberkeit im Arbeitsbereich\n\n• Ansprechpartner für Patienten, Besucher und Mitarbeitende\n\nIhr Profil:\n\n• Sie arbeiten gerne aktiv und beherrschen die Grundsätze der Serviceregeln\n\n• Sie sind eine selbstständige, flexible und belastbare Person mit hoher Dienstleistungsbereitschaft\n\n• Sie treten gerne in Kontakt mit Menschen und fühlen sich in der Gastgeberrolle wohl\n\n• Engagement und natürliche Freundlichkeit gehören genauso zu Ihren Stärken\n\n• Sehr gute Deutschkenntnisse\n\n• Sie sind sich gewohnt an Wochenenden und Feiertagen zu arbeiten\n\n• Freundliches und gepflegtes Erscheinungsbild\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt nach kantonalen Richtlinien für Spitäler und Heime. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\nLaszlo Szabo, Leiter Gastronomie,\nTelefon +41 81 926 50 21\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personalostendis@spitalilanz.ch\noder online bewerben\n\nOnline bewerben\nReguonalspital Surselva AG - Personaldienst - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
+      "descriptionByLocale": {
+        "it": "Dipendenti* In gastronomia 40-100%\nimmediatamente o con accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza nella regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Servizio colazione e pranzo per pazienti semi- / privati\n\n• Fornitura dell'offerta e presentazione delle vendite\n\n• Servizio pranzo al buffet per dipendenti e clienti\n\n• Gestione della cassa\n\n• Responsabilità per ordine e pulizia nella zona di lavoro\n\n• Persona di contatto per pazienti, visitatori e dipendenti\n\nIl tuo profilo:\n\n• Ti piace lavorare attivamente e padroneggiare i principi delle regole di servizio\n\n• Sei una persona indipendente, flessibile e resiliente con un'elevata disponibilità a fornire servizi\n\n• A loro piace mettersi in contatto con le persone e sentirsi a proprio agio nel ruolo ospitante\n\n• Impegno e cordialità naturale sono tanto i vostri punti di forza\n\n• Molto buona conoscenza del tedesco\n\n• Siete abituati a lavorare nei fine settimana e nei giorni festivi\n\n• Aspetto amichevole e ben curato\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro contemporaneo, moderni modelli di tempo di lavoro, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (interni + fornitori esterni) per i dipendenti.\n\n• Lo stipendio si basa sulle linee guida cantonali per ospedali e case. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire ulteriori informazioni:\nLaszlo Szabo, Responsabile Gastronomia,\nTelefono +41 81 926 50 21\n\nFai la tua richiesta scritta\nvia email a: personalostendis@spitalilanz.ch\no applicare online\n\nApplicare online\nReguonalspital Surselva AG - Servizio Personale - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
+        "en": "Employees*In gastronomy 40-100%\nimmediately or by agreement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests in the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) approximately 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Maintained breakfast and lunch service for semi- / private patients\n\n• Provision of the offer and sales presentation\n\n• Lunch service at the buffet for employees and customers\n\n• Cashier management\n\n• Responsibility for order and cleanliness in the work area\n\n• Contact person for patients, visitors and employees\n\nYour profile:\n\n• You like to work actively and master the principles of the service rules\n\n• You are an independent, flexible and resilient person with a high willingness to provide services\n\n• They like to get in touch with people and feel comfortable in the host role\n\n• Commitment and natural friendliness are just as much your strengths\n\n• Very good knowledge of German\n\n• You are used to working on weekends and holidays\n\n• Friendly and well-groomed appearance\n\nWe offer\n\n• An interesting and responsible job as well as contemporary employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is based on cantonal guidelines for hospitals and homes. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide further information:\nLaszlo Szabo, Head of Gastronomy,\nPhone +41 81 926 50 21\n\nMake your written application Please\nby email to: personalostendis@spitalilanz.ch\nor apply online\n\nApply online\nReguonalspital Surselva AG - Personnel Service - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
+        "de": "Mitarbeiter*In Gastronomie 40-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Gepflegter Frühstücks- und Mittagsservice für Halb- / Privatpatienten\n\n• Bereitstellung des Angebotes- und Verkaufspräsentation\n\n• Mittagsservice am Buffet für Mitarbeitende und Kunden\n\n• Kassenführung\n\n• Verantwortung für Ordnung und Sauberkeit im Arbeitsbereich\n\n• Ansprechpartner für Patienten, Besucher und Mitarbeitende\n\nIhr Profil:\n\n• Sie arbeiten gerne aktiv und beherrschen die Grundsätze der Serviceregeln\n\n• Sie sind eine selbstständige, flexible und belastbare Person mit hoher Dienstleistungsbereitschaft\n\n• Sie treten gerne in Kontakt mit Menschen und fühlen sich in der Gastgeberrolle wohl\n\n• Engagement und natürliche Freundlichkeit gehören genauso zu Ihren Stärken\n\n• Sehr gute Deutschkenntnisse\n\n• Sie sind sich gewohnt an Wochenenden und Feiertagen zu arbeiten\n\n• Freundliches und gepflegtes Erscheinungsbild\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt nach kantonalen Richtlinien für Spitäler und Heime. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\nLaszlo Szabo, Leiter Gastronomie,\nTelefon +41 81 926 50 21\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personalostendis@spitalilanz.ch\noder online bewerben\n\nOnline bewerben\nReguonalspital Surselva AG - Personaldienst - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
+        "fr": "Employés*En gastronomie 40-100%\nimmédiatement ou par accord\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers dans la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• Entretien du petit déjeuner et du service de déjeuner pour les patients semi-/privés\n\n• Fourniture de l'offre et présentation des ventes\n\n• Service de déjeuner au buffet pour les employés et les clients\n\n• Gestion de la trésorerie\n\n• Responsabilité de l'ordre et de la propreté dans le domaine de travail\n\n• Personne-ressource pour les patients, les visiteurs et les employés\n\nVotre profil:\n\n• Vous aimez travailler activement et maîtriser les principes des règles de service\n\n• Vous êtes une personne indépendante, flexible et résiliente avec une grande volonté de fournir des services\n\n• Ils aiment entrer en contact avec les gens et se sentent à l'aise dans le rôle d'hôte\n\n• L'engagement et la convivialité naturelle sont autant vos forces\n\n• Très bonne connaissance de l'allemand\n\n• Vous êtes habitué à travailler le week-end et les vacances\n\n• Aspect amical et soigné\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi contemporaines, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, divers avantages (internes et externes) pour les salariés.\n\n• Le salaire est basé sur les directives cantonales pour les hôpitaux et les foyers. En outre, l'Oberland Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir de plus amples renseignements:\nLaszlo Szabo, Chef de la Gastronomie,\nTéléphone +41 81 926 50 21\n\nFaites votre demande écrite Veuillez\npar courriel à: personalostendis@spitalilanz.ch\nou postuler en ligne\n\nAppliquer en ligne\nSurselva AG - Service du personnel - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22"
+      },
+      "location": "Ilanz",
+      "canton": "GR",
+      "url": "https://link.ostendis.com/publication/mitarbeiterin-in-gastronomie/buw23zyjpze6nmfdn00gxbikwsiwsafjn6l6qocml2bga5je0phb4i22a40ml2vt",
+      "source": "Regionalspital Surselva Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T07:54:26.763Z",
+      "addressLocality": "Ilanz",
+      "postalCode": "7130",
+      "streetAddress": "Spitalstrasse 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ristorazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2024-06-25",
+      "postedDate": "2024-06-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/cvdropper/599f8f64e4ba44daa6689d617312038c/DE?src=buw23zyjpze6nmfdn00gxbikwsiwsafjn6l6qocml2bga5je0phb4i22a40ml2vt",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Gastronomie",
+      "pensum": "40 - 100%",
+      "pensumMin": 40,
+      "pensumMax": 100,
+      "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
+        ],
+        "it": [
+          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
+          "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
+          "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
+        ],
+        "en": [
+          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
+        "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
+        "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
+      ],
+      "firstSeenAt": "2026-10-02T09:16:23.684Z",
+      "salaryMin": 62000,
+      "salaryMax": 78000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 78000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-14T07:54:26.763Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rss-surselva-bfb4df327092",
+      "slug": "medico-di-famiglia-50-100-regionalspital-surselva-ilanz",
+      "slugByLocale": {
+        "it": "medico-di-famiglia-50-100-regionalspital-surselva-ilanz",
+        "en": "family-doctor-family-doctor-50-100-regionalspital-surselva-ilanz",
+        "de": "hausarztin-hausarzt-50-100-regionalspital-surselva-ilanz",
+        "fr": "medecin-de-famille-medecin-de-famille-50-100-regionalspital-surselva-ilanz"
+      },
+      "company": "Regionalspital Surselva",
+      "companyKey": "rss-surselva",
+      "companyDomain": "rss.ch",
+      "title": "Hausärztin / Hausarzt 50-100 %",
+      "titleByLocale": {
+        "it": "Medico di famiglia 50-100%",
+        "en": "Family doctor / family doctor 50-100 %",
+        "de": "Hausärztin / Hausarzt 50-100 %",
+        "fr": "Médecin de famille / médecin de famille 50-100 %"
+      },
+      "description": "Hausärztin / Hausarzt 50-100%\nFür die junge, unmittelbar am Regionalspital Surselva angegliederte hausärztliche Gemeinschaftspraxis,\nper sofort oder nach Vereinbarung\n\nIhre Hauptaufgaben\n\n• Selbständige Betreuung der Patientinnen und Patienten\n\n• Beteiligung an den hausärztlichen Notfalldiensten in der Region Ilanz\n\n• Mitverantwortliche Führung und Organisation der kleinen Gruppenpraxis\nals Mitglied der Geschäftsleitung\n\nIhr Profil\n\n• Facharzt/Fachärztin für Allgemeine Innere Medizin FMH, Praktische Ärztin/Praktischer Arzt oder äquivalenter ausländischer Titel (MEBEKO anerkannt)\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Bereitschaft und Freude, sich für den Ausbau und die Weiterentwicklung einer hausärztlichen Gemeinschaftspraxis einzusetzen\n\n• Teamfähigkeit, Kontaktfreudigkeit\n\n• Zusatzqualifikationen sind willkommen\n\nWir bieten\n\n• Zukunftsorientierte hausärztliche Gruppenpraxis im ländlichen Gebiet mit vielseitigem Patientenspektrum\n\n• Mitgestaltung des Angebotes\n\n• Enge interdisziplinäre Kooperation mit Spezialisten am Spital und jederzeitige Verfügbarkeit von spitalinterner Diagnostik und Therapie\n\n• Regelmässige Weiterbildung mit zeitlicher und finanzieller Unterstützung\n\n• Moderne Anstellungsbedingungen und grosszügige Sozialleistungen\n\n• Angenehmes Arbeitsklima in einem der schönsten Berggebiete der Schweiz\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\n\nAndreas Bolch,\nGeschäftsleiter Mediselva AG\na.bolch@mediselva.ch\nTelefon: +41 81 926 59 24\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"\n\nRegionalspital Surselva AG\nPersonaldienst",
+      "descriptionByLocale": {
+        "it": "Dottore di famiglia / medico di famiglia 50-100 %\nPer la giovane pratica medica familiare direttamente affiliata all'Ospedale Regionale di Surselva,\nimmediatamente o per accordo\n\nI loro compiti principali\n\n• Cura indipendente dei pazienti\n\n• Partecipazione ai servizi medici di emergenza nella Regione di Ilanz\n\n• Co-responsabile leadership e organizzazione della piccola pratica di gruppo\ncome membro della direzione\n\nIl tuo profilo\n\n• Specialista per medicina interna generale FMH, medico pratico o equivalente titolo straniero (MEBEKO riconosciuto)\n\n• Molto buona conoscenza del tedesco in parola e scrittura\n\n• Volontà e gioia di lavorare per lo sviluppo e lo sviluppo di una pratica familiare\n\n• Lavoro di squadra, socialità\n\n• Ulteriori qualifiche sono benvenuti\n\nOffriamo\n\n• Pratica familiare orientata al futuro nelle aree rurali con una vasta gamma di pazienti\n\n• Co-creazione dell'offerta\n\n• Chiudere la cooperazione interdisciplinare con specialisti in ospedale e la disponibilità di diagnostica interna e terapia in qualsiasi momento\n\n• Formazione regolare con il tempo e il sostegno finanziario\n\n• Condizioni di lavoro moderne e generose prestazioni sociali\n\n• Piacevole atmosfera di lavoro in una delle zone di montagna più belle della Svizzera\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire ulteriori informazioni:\n\nAndreas Bolch,\nAmministratore Delegato Mediselva AG\na.bolch@mediselva.ch\nTelefono: +41 81 926 59 24\n\nFai la tua richiesta scritta\nvia email a: personal@spitalilanz.ch\no direttamente tramite \"Applica ora\"\n\nRegionalspital Surselva AG\nServizi del personale",
+        "en": "Family doctor / family doctor 50-100 %\nFor the young family medical practice directly affiliated to the Surselva Regional Hospital,\nimmediately or by agreement\n\nTheir main tasks\n\n• Independent care of patients\n\n• Participation in emergency medical services in the Region of Ilanz\n\n• Co-responsible leadership and organization of small group practice\nas a member of the management\n\nYour profile\n\n• Specialist for general internal medicine FMH, Practical doctor or equivalent foreign title (MEBEKO recognized)\n\n• Very good knowledge of German in word and writing\n\n• Willingness and joy to work for the development and development of a family practice\n\n• Teamwork, sociability\n\n• Additional qualifications are welcome\n\nWe offer\n\n• Future-oriented family practice in rural areas with a wide range of patients\n\n• Co-creation of the offer\n\n• Close interdisciplinary cooperation with specialists at the hospital and availability of internal diagnostics and therapy at any time\n\n• Regular training with time and financial support\n\n• Modern employment conditions and generous social benefits\n\n• Pleasant working atmosphere in one of the most beautiful mountain areas in Switzerland\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide further information:\n\nAndreas Bolch,\nManaging Director Mediselva AG\na.bolch@mediselva.ch\nTelephone: +41 81 926 59 24\n\nMake your written application Please\nby email to: personal@spitalilanz.ch\nor directly via \"Apply now\"\n\nRegionalspital Surselva AG\nStaff services",
+        "de": "Hausärztin / Hausarzt 50-100%\nFür die junge, unmittelbar am Regionalspital Surselva angegliederte hausärztliche Gemeinschaftspraxis,\nper sofort oder nach Vereinbarung\n\nIhre Hauptaufgaben\n\n• Selbständige Betreuung der Patientinnen und Patienten\n\n• Beteiligung an den hausärztlichen Notfalldiensten in der Region Ilanz\n\n• Mitverantwortliche Führung und Organisation der kleinen Gruppenpraxis\nals Mitglied der Geschäftsleitung\n\nIhr Profil\n\n• Facharzt/Fachärztin für Allgemeine Innere Medizin FMH, Praktische Ärztin/Praktischer Arzt oder äquivalenter ausländischer Titel (MEBEKO anerkannt)\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Bereitschaft und Freude, sich für den Ausbau und die Weiterentwicklung einer hausärztlichen Gemeinschaftspraxis einzusetzen\n\n• Teamfähigkeit, Kontaktfreudigkeit\n\n• Zusatzqualifikationen sind willkommen\n\nWir bieten\n\n• Zukunftsorientierte hausärztliche Gruppenpraxis im ländlichen Gebiet mit vielseitigem Patientenspektrum\n\n• Mitgestaltung des Angebotes\n\n• Enge interdisziplinäre Kooperation mit Spezialisten am Spital und jederzeitige Verfügbarkeit von spitalinterner Diagnostik und Therapie\n\n• Regelmässige Weiterbildung mit zeitlicher und finanzieller Unterstützung\n\n• Moderne Anstellungsbedingungen und grosszügige Sozialleistungen\n\n• Angenehmes Arbeitsklima in einem der schönsten Berggebiete der Schweiz\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\n\nAndreas Bolch,\nGeschäftsleiter Mediselva AG\na.bolch@mediselva.ch\nTelefon: +41 81 926 59 24\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"\n\nRegionalspital Surselva AG\nPersonaldienst",
+        "fr": "Médecin de famille / médecin de famille 50-100 %\nPour les jeunes médecins de famille affiliés directement à l'hôpital régional Surselva,\nimmédiatement ou par accord\n\nLeurs principales tâches\n\n• Soins indépendants des patients\n\n• Participation aux services médicaux d'urgence dans la région d'Ilanz\n\n• Co-responsable leadership et organisation de la pratique en petits groupes\nen tant que membre de la direction\n\nVotre profil\n\n• Spécialiste en médecine interne générale FMH, médecin pratique ou titre étranger équivalent (MEBEKO reconnu)\n\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\n• Volonté et joie de travailler pour le développement et le développement d'une pratique familiale\n\n• Travail d'équipe, sociabilité\n\n• Des qualifications supplémentaires sont les bienvenues\n\nNous offrons\n\n• Pratique familiale orientée vers l'avenir dans les zones rurales avec un large éventail de patients\n\n• Co-création de l'offre\n\n• Coopération interdisciplinaire étroite avec des spécialistes de l'hôpital et disponibilité de diagnostics et de thérapies internes à tout moment\n\n• Formation régulière avec temps et soutien financier\n\n• Conditions d'emploi modernes et avantages sociaux généreux\n\n• Ambiance de travail agréable dans l'une des plus belles régions de montagne de Suisse\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des renseignements complémentaires:\n\nAndreas Bolch,\nDirecteur général Mediselva AG\na.bolch@mediselva.ch\nTéléphone: +41 81 926 59 24\n\nFaites votre demande écrite\npar courriel à: personal@spitalilanz.ch\nou directement via \"Appliquer maintenant\"\n\nRégionale Surselva AG\nServices du personnel"
+      },
+      "location": "Ilanz",
+      "canton": "GR",
+      "url": "https://link.ostendis.com/publication/hausaerztin-hausarzt/0na83sidjo3kfcjdj75k3827g7efq03w8zpm0mwfg38n3a5rs2unhxe8eezypgum",
+      "source": "Regionalspital Surselva Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T07:54:26.135Z",
+      "addressLocality": "Ilanz",
+      "postalCode": "7130",
+      "streetAddress": "Spitalstrasse 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Medicina",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2024-06-25",
+      "postedDate": "2024-06-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/cvdropper/15a5c84f9030453ebe243a6e3764aef3/DE?src=0na83sidjo3kfcjdj75k3827g7efq03w8zpm0mwfg38n3a5rs2unhxe8eezypgum",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Ärzte",
+      "pensum": "50 - 100%",
+      "pensumMin": 50,
+      "pensumMax": 100,
+      "previousSlugsByLocale": {
+        "de": [
+          "arztsekretar-in-100-rss-surselva-ch",
+          "hausarztin-hausarzt-50-100-rss-surselva-ch"
+        ],
+        "it": [
+          "segretario-medico-100-regionalspital-surselva-ilanz",
+          "medical-secretary-100-regionalspital-surselva-ilanz",
+          "arztsekretar-in-100-rss-surselva-ch",
+          "secretaire-medical-100-regionalspital-surselva-ilanz",
+          "arztsekretar-in-100-regionalspital-surselva-ilanz",
+          "medecin-de-famille-50-100-regionalspital-surselva-ilanz",
+          "hausarztin-hausarzt-50-100-rss-surselva-ch"
+        ],
+        "en": [
+          "medical-secretary-100-regionalspital-surselva-ilanz"
+        ],
+        "fr": [
+          "secretaire-medical-100-regionalspital-surselva-ilanz"
+        ]
+      },
+      "previousSlugs": [
+        "home-medico-50-100-regionalspital-surselva-ilanz",
+        "segretario-medico-100-regionalspital-surselva-ilanz",
+        "medical-secretary-100-regionalspital-surselva-ilanz",
+        "arztsekretar-in-100-rss-surselva-ch",
+        "secretaire-medical-100-regionalspital-surselva-ilanz",
+        "arztsekretar-in-100-regionalspital-surselva-ilanz",
+        "medecin-de-famille-50-100-regionalspital-surselva-ilanz",
+        "hausarztin-hausarzt-50-100-rss-surselva-ch"
+      ],
+      "firstSeenAt": "2026-05-17T10:58:27.795Z",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-14T07:54:26.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1115,7 +1494,9 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:20.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T07:54:34.651Z"
     },
     {
       "id": "rss-surselva-4e17bf8ed045",
@@ -1204,384 +1585,9 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:21:20.177Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rss-surselva-53679673aed3",
-      "slug": "gestione-delle-applicazioni-80-100-regionalspital-surselva-ilanz",
-      "slugByLocale": {
-        "it": "gestione-delle-applicazioni-80-100-regionalspital-surselva-ilanz",
-        "en": "application-managers-80-100-regionalspital-surselva-ilanz",
-        "de": "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz",
-        "fr": "gestionnaires-de-demandes-80-100-regionalspital-surselva-ilanz"
-      },
-      "company": "Regionalspital Surselva",
-      "companyKey": "rss-surselva",
-      "companyDomain": "rss.ch",
-      "title": "Applikationsverantwortliche*n 80-100 %",
-      "titleByLocale": {
-        "it": "Gestione delle applicazioni* 80-100%",
-        "en": "Application managers* 80-100%",
-        "de": "Applikationsverantwortliche*n 80-100 %",
-        "fr": "Gestionnaires de demandes* 80-100%"
-      },
-      "description": "Applikationsverantwortliche*n 80-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Verantwortung für den reibungslosen Betrieb und die Wartung unserer Business Applikationen, mit besonderem Fokus auf unser Klinikinformationssystem sowie das ERP-System.\n\n• Betreuung und Weiterentwicklung unserer Business-Applikationen, Auseinandersetzung mit aktuellen Technologien und aktives Einbringen dieser Kenntnisse\n\n• Austausch mit unseren Kliniken und Fachbereichen, um Anforderungen zu identifizieren und im System zu implementieren\n\n• Koordination von Updates und Hotfixes der Business-Applikationen\n\n• Teilprojektleitung bei der Integration von medizintechnischen Geräten und Software\n\n• Sicherstellung der Funktionalität, Leistungsfähigkeit und die Sicherheit der Applikationen\n\n• Unterstützung der Endanwender bei Fragen und Problemen\n\n• Durchführung von Schulungen zur Nutzung der Systeme\n\n• Link\n\nIhr Profil:\n\n• Eine abgeschlossene HF Ausbildung oder Studium im Bereich Informatik\n\n• Mehrjährige Berufserfahrung im Bereich der Applikationsbetreuung, idealerweise im Spitalumfeld (KIS,ERP, Spezialapplikationen)\n\n• Grundkenntnisse von Schnittstellen und Scriptsprachen von Vorteil\n\n• Hohes Mass an Serviceorientierung und Kommunikationsstärke\n\n• Bereitschaft zu Arbeitsleistungen ausserhalb der Bürozeiten (Wartungen, Pikettdienst)\n\n• Strukturierte, selbstständige Arbeitsweise\n\n• Teamfähigkeit und Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Kommunikative, lösungsorientierte Persönlichkeit mit konzeptionellen und analytischen Fähigkeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilt Ihnen gerne:\nReto Derungs, Leiter ICT, r.derungs@spitalilanz.ch oder via Tel.: 081 926 50 30\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an:\npersonalostendis@spitalilanz.ch\noder direkt über online.",
-      "descriptionByLocale": {
-        "it": "Gestione delle applicazioni* 80-100%\nimmediatamente o con accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza nella regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Responsabilità per il buon funzionamento e la manutenzione delle nostre applicazioni aziendali, con particolare attenzione al nostro sistema informativo clinico e al sistema ERP.\n\n• Supporto e ulteriore sviluppo delle nostre applicazioni aziendali, occupandosi delle tecnologie attuali e contribuendo attivamente a questa conoscenza\n\n• Scambiare con le nostre cliniche e aree specializzate per identificare i requisiti e implementarli nel sistema\n\n• Coordinamento degli aggiornamenti e hotfix delle applicazioni aziendali\n\n• Gestione del progetto nell'integrazione di dispositivi medici e software\n\n• Garantire funzionalità, prestazioni e sicurezza delle applicazioni\n\n• Sostenere gli utenti finali con domande e problemi\n\n• Disposizione della formazione sull'uso dei sistemi\n\n• Link\n\nIl tuo profilo:\n\n• Una formazione completa HF o studio in informatica\n\n• Diversi anni di esperienza professionale nel campo del supporto alle applicazioni, idealmente nell'ambiente ospedaliero (KIS, ERP, applicazioni speciali)\n\n• La conoscenza di base delle interfacce e delle lingue di scrittura è vantaggiosa\n\n• Alto grado di orientamento del servizio e forza di comunicazione\n\n• Volontà di fornire lavoro al di fuori delle ore di ufficio (manutenzione, cottura)\n\n• Metodo di lavoro strutturato e indipendente\n\n• Lavoro di squadra e prontezza per la formazione continua\n\n• Personalità comunicativa e orientata alla soluzione con competenze concettuali e analitiche\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro contemporaneo, moderni modelli di tempo di lavoro, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (fornitori interni + esterni) per i dipendenti.\n\n• Lo stipendio è pagato secondo la raccomandazione del BSH Grigioni. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire informazioni:\nReto Derungs, Responsabile ICT, r.derungs@spitalilanz.ch o via tel: 081 926 50 30\n\nFai la tua richiesta scritta\nvia email a:\npersonaleostendis@spitalilanz.ch\nO direttamente tramite online.",
-        "en": "Application managers* 80-100%\nimmediately or by agreement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests in the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) approximately 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Responsibility for the smooth operation and maintenance of our business applications, with a particular focus on our clinic information system and the ERP system.\n\n• Support and further development of our business applications, dealing with current technologies and actively contributing this knowledge\n\n• Exchange with our clinics and specialist areas to identify requirements and implement them in the system\n\n• Coordination of updates and hotfixes of business applications\n\n• Project management in the integration of medical devices and software\n\n• Ensuring the functionality, performance and security of applications\n\n• Supporting end users with questions and problems\n\n• Provision of training on the use of the systems\n\n• Link\n\nYour profile:\n\n• A completed HF education or study in computer science\n\n• Several years of professional experience in the field of application support, ideally in the hospital environment (KIS, ERP, special applications)\n\n• Basic knowledge of interfaces and scripting languages is advantageous\n\n• High degree of service orientation and communication strength\n\n• Willingness to provide work outside office hours (maintenance, cooking)\n\n• Structured, independent working method\n\n• Teamwork and readiness for continuous training\n\n• Communicative, solution-oriented personality with conceptual and analytical skills\n\nWe offer\n\n• An interesting and responsible job as well as contemporary employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is paid according to the recommendation of the BSH Graubünden. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide information:\nReto Derungs, Head of ICT, r.derungs@spitalilanz.ch or via tel: 081 926 50 30\n\nMake your written application Please\nby e-mail to:\npersonalostendis@spitalilanz.ch\nOr directly through online.",
-        "de": "Applikationsverantwortliche*n 80-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Verantwortung für den reibungslosen Betrieb und die Wartung unserer Business Applikationen, mit besonderem Fokus auf unser Klinikinformationssystem sowie das ERP-System.\n\n• Betreuung und Weiterentwicklung unserer Business-Applikationen, Auseinandersetzung mit aktuellen Technologien und aktives Einbringen dieser Kenntnisse\n\n• Austausch mit unseren Kliniken und Fachbereichen, um Anforderungen zu identifizieren und im System zu implementieren\n\n• Koordination von Updates und Hotfixes der Business-Applikationen\n\n• Teilprojektleitung bei der Integration von medizintechnischen Geräten und Software\n\n• Sicherstellung der Funktionalität, Leistungsfähigkeit und die Sicherheit der Applikationen\n\n• Unterstützung der Endanwender bei Fragen und Problemen\n\n• Durchführung von Schulungen zur Nutzung der Systeme\n\n• Link\n\nIhr Profil:\n\n• Eine abgeschlossene HF Ausbildung oder Studium im Bereich Informatik\n\n• Mehrjährige Berufserfahrung im Bereich der Applikationsbetreuung, idealerweise im Spitalumfeld (KIS,ERP, Spezialapplikationen)\n\n• Grundkenntnisse von Schnittstellen und Scriptsprachen von Vorteil\n\n• Hohes Mass an Serviceorientierung und Kommunikationsstärke\n\n• Bereitschaft zu Arbeitsleistungen ausserhalb der Bürozeiten (Wartungen, Pikettdienst)\n\n• Strukturierte, selbstständige Arbeitsweise\n\n• Teamfähigkeit und Bereitschaft zur kontinuierlichen Weiterbildung\n\n• Kommunikative, lösungsorientierte Persönlichkeit mit konzeptionellen und analytischen Fähigkeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilt Ihnen gerne:\nReto Derungs, Leiter ICT, r.derungs@spitalilanz.ch oder via Tel.: 081 926 50 30\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an:\npersonalostendis@spitalilanz.ch\noder direkt über online.",
-        "fr": "Gestionnaires de demandes* 80-100%\nimmédiatement ou par accord\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers dans la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• La responsabilité du bon fonctionnement et de la maintenance de nos applications commerciales, en particulier notre système d'information clinique et le système ERP.\n\n• Soutien et développement ultérieur de nos applications commerciales, traitant des technologies actuelles et apportant activement ces connaissances\n\n• Échange avec nos cliniques et nos domaines spécialisés pour identifier les besoins et les mettre en œuvre dans le système\n\n• Coordination des mises à jour et des correctifs des applications commerciales\n\n• Gestion de projet dans l'intégration des dispositifs et logiciels médicaux\n\n• Assurer la fonctionnalité, la performance et la sécurité des applications\n\n• Aider les utilisateurs finaux avec des questions et des problèmes\n\n• Formation à l ' utilisation des systèmes\n\n• Lien\n\nVotre profil:\n\n• Une formation HF terminée ou une étude en informatique\n\n• Plusieurs années d'expérience professionnelle dans le domaine du soutien aux applications, idéalement dans l'environnement hospitalier (KIS, ERP, applications spéciales)\n\n• La connaissance de base des interfaces et des langages de script est avantageuse\n\n• Niveau élevé d'orientation du service et de force de communication\n\n• Volonté de fournir du travail en dehors des heures de bureau (entretien, cuisine)\n\n• Méthode de travail structurée et indépendante\n\n• Travail d'équipe et préparation à la formation continue\n\n• Personnalité communicative, orientée vers la solution, avec des compétences conceptuelles et analytiques\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi contemporaines, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, divers avantages (internes et externes) pour les salariés.\n\n• Le salaire est payé selon la recommandation de la BSH Graubünden. En outre, l'Oberland Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des informations:\nReto Derungs, Chef des TIC, r.derungs@spitalilanz.ch ou par téléphone : 081 926 50 30\n\nFaites votre demande écrite Veuillez\npar courriel à:\npersonalostendis@spitalilanz.ch\nOu directement via Internet."
-      },
-      "location": "Ilanz",
-      "canton": "GR",
-      "url": "https://link.ostendis.com/publication/applikationsverantwortliche/k15d7gnq3xj0dv4mnvthcp3yqj253riqdafmy6dh2dl1aw75rcktj2wqr6wj37jb",
-      "source": "Regionalspital Surselva Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:19.462Z",
-      "addressLocality": "Ilanz",
-      "postalCode": "7130",
-      "streetAddress": "Spitalstrasse 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/cvdropper/e3e047a0b6fa4b23ac45b56c83c1f3a8/DE?src=k15d7gnq3xj0dv4mnvthcp3yqj253riqdafmy6dh2dl1aw75rcktj2wqr6wj37jb",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "IT",
-      "pensum": "80 - 100%",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "previousSlugs": [
-        "applikationsverantwortliche-n-80-100-rss-surselva-ch",
-        "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "applikationsverantwortliche-n-80-100-rss-surselva-ch",
-          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
-        ],
-        "en": [
-          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
-        ],
-        "de": [
-          "applikationsverantwortliche-n-80-100-rss-surselva-ch"
-        ],
-        "fr": [
-          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T21:18:02.458Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:21:19.462Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rss-surselva-575caa24775a",
-      "slug": "linea-di-travi-80-100-regionalspital-surselva-ilanz",
-      "slugByLocale": {
-        "it": "linea-di-travi-80-100-regionalspital-surselva-ilanz",
-        "en": "midwives-line-80-100-regionalspital-surselva-ilanz",
-        "de": "leitung-hebammen-80-100-regionalspital-surselva-ilanz",
-        "fr": "ligne-des-sages-femmes-80-100-regionalspital-surselva-ilanz"
-      },
-      "company": "Regionalspital Surselva",
-      "companyKey": "rss-surselva",
-      "companyDomain": "rss.ch",
-      "title": "Leitung Hebammen 80-100 %",
-      "titleByLocale": {
-        "it": "Linea di travi 80-100 %",
-        "en": "Midwives line 80-100 %",
-        "de": "Leitung Hebammen 80-100 %",
-        "fr": "Ligne des sages-femmes 80-100 %"
-      },
-      "description": "Leitung Hebammen 80-100 %\nper 1. Mai 2026 oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Fachliche und personelle Führung des Hebammenteams sowie Förderung einer wertschätzenden, konstruktiven und entwicklungsorientierten Teamkultur\n\n• Sicherstellung einer qualitativ hochwertigen und familienorientierten Betreuung von Frauen, Neugeborenen und Familien während Schwangerschaft, Geburt und Wochenbett\n\n• Verantwortung für die Organisation und Steuerung der Geburtshilfe und Wöchnerinnenabteilung, einschliesslich Personal-, Dienst- und Ressourcenplanung\n\n• Weiterentwicklung der fachlichen Standards, Prozesse und Strukturen sowie Sicherstellung einer evidenzbasierten und zeitgemässen Hebammenpraxis\n\n• Förderung der interprofessionellen Zusammenarbeit mit der Ärzteschaft, der Pflege und weiteren internen und externen Fachbereichen\n\n• Aktive Mitwirkung an der strategischen und betrieblichen Weiterentwicklung des geburtshilflichen Angebots sowie Umsetzung der übergeordneten Zielsetzungen in Zusammenarbeit mit der Leitung Pflege\n\n• Link\n\nIhr Profil:\n\n• Abgeschlossene Ausbildung als diplomierte Hebamme FH/HF sowie mehrjähriger Berufserfahrung und fundierte fachliche Expertise in der Geburtshilfe\n\n• Führungserfahrung von Vorteil, Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n\n• Ausgeprägte organisatorische Fähigkeiten und Verständnis für betriebliche Zusammenhänge, Personal-planung und wirtschaftlichen Ressourceneinsatz\n\n• Hohe Sozial- und Kommunikationskompetenz sowie die Fähigkeit, Mitarbeitende und interprofessionelle Partner zielorientiert einzubinden und auch anspruchsvolle Situationen konstruktiv zu bewältigen\n\n• Selbständige, initiative und verantwortungsbewusste Persönlichkeit mit ausgeprägtem Qualitätsbewusstsein, Entscheidungsfähigkeit und unternehmerischem Denken\n\n• Hohe Veränderungs- und Entwicklungsbereitschaft sowie die Fähigkeit, bestehende StrutkurenStrukturen kritisch zu hinterfragen und gemeinsam mit dem Team nachhaltige Lösungen zu erarbeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilen Ihnen gerne:\n\nRegula Utzinger, Leitung Hebammen\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Leitende Ärztin Gyn. & Geburtshilfe\nTel. +41 926 52 32\n\nCristina Matter, Leiterin Pflege a.i.\nTel. +41 81 926 59 10\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"",
-      "descriptionByLocale": {
-        "it": "Linea di travi 80-100 %\nper 1 maggio 2026 o per accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza della regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Leader professionale e umano del team ostetrico e promozione di una cultura di team apprezzata, costruttiva e orientata allo sviluppo\n\n• Garantire la qualità e la cura familiare delle donne, dei neonati e delle famiglie durante la gravidanza, il parto e il post-parto\n\n• Responsabilità per l'organizzazione e la gestione del reparto ostetricia e vivaio, tra cui personale, servizio e pianificazione delle risorse\n\n• Ulteriore sviluppo di standard professionali, processi e strutture, nonché garantire la pratica di ostetricia basata su prove e contemporanea\n\n• Promuovere la cooperazione interprofessionale con la professione medica, la cura e altre aree specialistiche interne ed esterne\n\n• Partecipazione attiva allo sviluppo strategico e operativo del servizio ostetrico e implementazione degli obiettivi di overarching in collaborazione con la gestione\n\n• Link\n\nIl tuo profilo:\n\n• Formazione completa come ostetricia laureata FH/HF e diversi anni di esperienza professionale e di esperienza tecnica sonora in ostetricia\n\n• Esperienza di leadership di vantaggio, piacere nella leadership, promozione e sviluppo dei dipendenti\n\n• Forte capacità organizzative e comprensione dei contesti operativi, pianificazione del personale e utilizzo delle risorse economiche\n\n• Alti livelli di competenze sociali e di comunicazione, nonché la capacità di coinvolgere i dipendenti e i partner interprofessionali in modo mirato e di gestire costruttivamente situazioni difficili\n\n• Indipendente, iniziativa e personalità responsabile con una forte consapevolezza della qualità, capacità decisionale e pensiero imprenditoriale\n\n• Elevata disponibilità a cambiare e sviluppare, nonché la capacità di mettere in discussione le strutture esistenti e di lavorare insieme al team per sviluppare soluzioni sostenibili\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro aggiornate, modelli di tempo di lavoro moderni, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (fornitori interni + esterni) per i dipendenti.\n\n• Lo stipendio è pagato secondo la raccomandazione del BSH Grigioni. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire informazioni:\n\nRegula Utzinger, Direttore di Midwives\nTel. +41 81 926 52 10\n\nBeryl Scholtes, Chief Physician Gyn. & Ostetricia\nTel. +41 926 52 32\n\nCristina Matter, responsabile della cura a.i.\nTel. +41 81 926 59 10\n\nFai la tua richiesta scritta\nvia email a: personal@spitalilanz.ch\no direttamente tramite \"Applica ora\"",
-        "en": "Midwives line 80-100 %\nper 1 May 2026 or by arrangement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests of the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) about 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Professional and human leadership of the midwife team and promotion of an appreciative, constructive and development-oriented team culture\n\n• Ensuring quality and family-oriented care of women, newborns and families during pregnancy, childbirth and postpartum\n\n• Responsibility for the organisation and management of the obstetrics and nursery department, including personnel, service and resource planning\n\n• Further development of professional standards, processes and structures as well as ensuring evidence-based and contemporary midwifery practice\n\n• Promoting interprofessional cooperation with the medical profession, nursing and other internal and external specialist areas\n\n• Active participation in the strategic and operational development of the obstetric service and implementation of the overarching objectives in cooperation with the management\n\n• Link\n\nYour profile:\n\n• Completed training as a graduate midwife FH/HF as well as several years of professional experience and sound technical expertise in obstetrics\n\n• Leadership experience of advantage, pleasure in leadership, promotion and development of employees\n\n• Strong organisational skills and understanding of operational contexts, personnel planning and economic resource use\n\n• High level of social and communication skills as well as the ability to involve employees and interprofessional partners in a goal-oriented manner and to constructively manage challenging situations\n\n• Independent, initiative and responsible personality with a strong quality awareness, decision-making ability and entrepreneurial thinking\n\n• High willingness to change and develop as well as the ability to critically question existing structure structures and work together with the team to develop sustainable solutions\n\nWe offer\n\n• An interesting and responsible job as well as up-to-date employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is paid according to the recommendation of the BSH Graubünden. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide information:\n\nRegula Utzinger, Director of Midwives\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Chief Physician Gyn. & Obstetrics\nTel. +41 926 52 32\n\nCristina Matter, Head of Care a.i.\nTel. +41 81 926 59 10\n\nMake your written application Please\nby email to: personal@spitalilanz.ch\nor directly via \"Apply now\"",
-        "de": "Leitung Hebammen 80-100 %\nper 1. Mai 2026 oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Fachliche und personelle Führung des Hebammenteams sowie Förderung einer wertschätzenden, konstruktiven und entwicklungsorientierten Teamkultur\n\n• Sicherstellung einer qualitativ hochwertigen und familienorientierten Betreuung von Frauen, Neugeborenen und Familien während Schwangerschaft, Geburt und Wochenbett\n\n• Verantwortung für die Organisation und Steuerung der Geburtshilfe und Wöchnerinnenabteilung, einschliesslich Personal-, Dienst- und Ressourcenplanung\n\n• Weiterentwicklung der fachlichen Standards, Prozesse und Strukturen sowie Sicherstellung einer evidenzbasierten und zeitgemässen Hebammenpraxis\n\n• Förderung der interprofessionellen Zusammenarbeit mit der Ärzteschaft, der Pflege und weiteren internen und externen Fachbereichen\n\n• Aktive Mitwirkung an der strategischen und betrieblichen Weiterentwicklung des geburtshilflichen Angebots sowie Umsetzung der übergeordneten Zielsetzungen in Zusammenarbeit mit der Leitung Pflege\n\n• Link\n\nIhr Profil:\n\n• Abgeschlossene Ausbildung als diplomierte Hebamme FH/HF sowie mehrjähriger Berufserfahrung und fundierte fachliche Expertise in der Geburtshilfe\n\n• Führungserfahrung von Vorteil, Freude an der Führung, Förderung und Entwicklung von Mitarbeitenden\n\n• Ausgeprägte organisatorische Fähigkeiten und Verständnis für betriebliche Zusammenhänge, Personal-planung und wirtschaftlichen Ressourceneinsatz\n\n• Hohe Sozial- und Kommunikationskompetenz sowie die Fähigkeit, Mitarbeitende und interprofessionelle Partner zielorientiert einzubinden und auch anspruchsvolle Situationen konstruktiv zu bewältigen\n\n• Selbständige, initiative und verantwortungsbewusste Persönlichkeit mit ausgeprägtem Qualitätsbewusstsein, Entscheidungsfähigkeit und unternehmerischem Denken\n\n• Hohe Veränderungs- und Entwicklungsbereitschaft sowie die Fähigkeit, bestehende StrutkurenStrukturen kritisch zu hinterfragen und gemeinsam mit dem Team nachhaltige Lösungen zu erarbeiten\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt gemäss Empfehlung des BSH Graubünden. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nAuskunft erteilen Ihnen gerne:\n\nRegula Utzinger, Leitung Hebammen\nTel.+41 81 926 52 10\n\nBeryl Scholtes, Leitende Ärztin Gyn. & Geburtshilfe\nTel. +41 926 52 32\n\nCristina Matter, Leiterin Pflege a.i.\nTel. +41 81 926 59 10\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"",
-        "fr": "Ligne des sages-femmes 80-100 %\npar 1er mai 2026 ou par arrangement\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers de la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, la médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• Leadership professionnel et humain de l'équipe de sages-femmes et promotion d'une culture d'équipe reconnaissante, constructive et axée sur le développement\n\n• Assurer des soins de qualité et axés sur la famille aux femmes, aux nouveau-nés et aux familles pendant la grossesse, l ' accouchement et après l ' accouchement\n\n• Responsabilité de l'organisation et de la gestion du département d'obstétrique et de crèche, y compris la planification du personnel, des services et des ressources\n\n• Poursuite de l'élaboration de normes, de processus et de structures professionnels et mise en place de pratiques de sages-femmes modernes et fondées sur des données probantes\n\n• Promouvoir la coopération interprofessionnelle avec la profession médicale, les soins infirmiers et d'autres domaines spécialisés internes et externes\n\n• Participation active au développement stratégique et opérationnel du service obstétrique et réalisation des objectifs généraux en coopération avec la direction\n\n• Lien\n\nVotre profil:\n\n• Formation complète en tant que sage-femme diplômée FH/HF ainsi que plusieurs années d'expérience professionnelle et une solide expertise technique en obstétrique\n\n• Expérience de leadership d'avantage, plaisir en leadership, promotion et perfectionnement des employés\n\n• Compétences organisationnelles fortes et compréhension des contextes opérationnels, planification du personnel et utilisation des ressources économiques\n\n• Un niveau élevé de compétences sociales et de communication ainsi que la capacité d'impliquer les employés et les partenaires interprofessionnels de manière ciblée et de gérer de manière constructive les situations difficiles\n\n• Indépendante, initiative et personnalité responsable avec une forte sensibilisation à la qualité, capacité de décision et esprit d'entreprise\n\n• Une grande volonté de changement et de développement ainsi que la capacité de remettre en question de manière critique les structures existantes et de travailler avec l'équipe pour développer des solutions durables\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi à jour, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, diverses prestations (internes et externes) pour les employés.\n\n• Le salaire est payé selon la recommandation de la BSH Graubünden. En outre, l'Oberland de Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des informations:\n\nRegula Utzinger, directrice des sages-femmes\nTél. +41 81 926 52 10\n\nBeryl Scholtes, médecin en chef Gyn. et obstétrique\nTél. +41 926 52 32\n\nCristina Matter, Chef des soins par intérim\nTél. +41 81 926 59 10\n\nFaites votre demande écrite\npar courriel à: personal@spitalilanz.ch\nou directement via \"Appliquer maintenant\""
-      },
-      "location": "Ilanz",
-      "canton": "GR",
-      "url": "https://link.ostendis.com/publication/leitung-hebammen/f9tijwrh6sfczuot8lne5dmihg40z2xjb5eiq1kq3tiyczo145s1okmsgxoj1pwq",
-      "source": "Regionalspital Surselva Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:18.744Z",
-      "addressLocality": "Ilanz",
-      "postalCode": "7130",
-      "streetAddress": "Spitalstrasse 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/cvdropper/ab3ccb8238914d35aac8a1275d9d94cf/DE?src=f9tijwrh6sfczuot8lne5dmihg40z2xjb5eiq1kq3tiyczo145s1okmsgxoj1pwq",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Hebammen",
-      "pensum": "80 - 100%",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "previousSlugs": [
-        "leitung-hebammen-80-100-rss-surselva-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "leitung-hebammen-80-100-rss-surselva-ch"
-        ],
-        "en": [
-          "leitung-hebammen-80-100-rss-surselva-ch"
-        ],
-        "de": [
-          "leitung-hebammen-80-100-rss-surselva-ch"
-        ],
-        "fr": [
-          "leitung-hebammen-80-100-rss-surselva-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T21:19:31.816Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:21:18.744Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rss-surselva-5638db1c3436",
-      "slug": "addetta-o-alla-ristorazione-40-100-regionalspital-surselva-ilanz",
-      "slugByLocale": {
-        "it": "addetta-o-alla-ristorazione-40-100-regionalspital-surselva-ilanz",
-        "en": "employee-in-gastronomy-40-100-regionalspital-surselva-ilanz",
-        "de": "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
-        "fr": "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
-      },
-      "company": "Regionalspital Surselva",
-      "companyKey": "rss-surselva",
-      "companyDomain": "rss.ch",
-      "title": "Mitarbeiterin*In Gastronomie 40-100 %",
-      "titleByLocale": {
-        "it": "Addetta/o alla ristorazione 40-100 %",
-        "en": "Employeein gastronomy 40-100%",
-        "de": "Mitarbeiterin*In Gastronomie 40-100 %",
-        "fr": "Employés*En gastronomie 40-100 %"
-      },
-      "description": "Mitarbeiter*In Gastronomie 40-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Gepflegter Frühstücks- und Mittagsservice für Halb- / Privatpatienten\n\n• Bereitstellung des Angebotes- und Verkaufspräsentation\n\n• Mittagsservice am Buffet für Mitarbeitende und Kunden\n\n• Kassenführung\n\n• Verantwortung für Ordnung und Sauberkeit im Arbeitsbereich\n\n• Ansprechpartner für Patienten, Besucher und Mitarbeitende\n\nIhr Profil:\n\n• Sie arbeiten gerne aktiv und beherrschen die Grundsätze der Serviceregeln\n\n• Sie sind eine selbstständige, flexible und belastbare Person mit hoher Dienstleistungsbereitschaft\n\n• Sie treten gerne in Kontakt mit Menschen und fühlen sich in der Gastgeberrolle wohl\n\n• Engagement und natürliche Freundlichkeit gehören genauso zu Ihren Stärken\n\n• Sehr gute Deutschkenntnisse\n\n• Sie sind sich gewohnt an Wochenenden und Feiertagen zu arbeiten\n\n• Freundliches und gepflegtes Erscheinungsbild\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt nach kantonalen Richtlinien für Spitäler und Heime. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\nLaszlo Szabo, Leiter Gastronomie,\nTelefon +41 81 926 50 21\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personalostendis@spitalilanz.ch\noder online bewerben\n\nOnline bewerben\nReguonalspital Surselva AG - Personaldienst - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
-      "descriptionByLocale": {
-        "it": "Dipendenti* In gastronomia 40-100%\nimmediatamente o con accordo\nRegionalspital Surselva AG fornisce l'assistenza di base e di emergenza estesa per circa 22.000 abitanti e stagionalmente circa 20.000 ospiti di vacanza nella regione turistica di Bündner Oberland. I nostri circa 320 dipendenti trattano con infrastrutture moderne (CT, MRI, IMC, ecc.) circa 2.600 pazienti ambulatoriali e 16.000 pazienti ambulatoriali ogni anno nelle cliniche di chirurgia e ortopedia/traumatologia con neurochirurgia e urologia, medicina interna con cardiologia, oncologia, pneumologia gastroenterologica e reumatologia, ginecologia e ostetricia. La Regionalspital Surselva AG è premiata con l’etichetta “Swiss Olympic Medical Base omologata dalla Swiss Olympic”. Attraverso la collaborazione con il Center Hospital di Chur, è possibile offrire una vasta gamma di servizi.\n\nI loro compiti principali:\n\n• Servizio colazione e pranzo per pazienti semi- / privati\n\n• Fornitura dell'offerta e presentazione delle vendite\n\n• Servizio pranzo al buffet per dipendenti e clienti\n\n• Gestione della cassa\n\n• Responsabilità per ordine e pulizia nella zona di lavoro\n\n• Persona di contatto per pazienti, visitatori e dipendenti\n\nIl tuo profilo:\n\n• Ti piace lavorare attivamente e padroneggiare i principi delle regole di servizio\n\n• Sei una persona indipendente, flessibile e resiliente con un'elevata disponibilità a fornire servizi\n\n• A loro piace mettersi in contatto con le persone e sentirsi a proprio agio nel ruolo ospitante\n\n• Impegno e cordialità naturale sono tanto i vostri punti di forza\n\n• Molto buona conoscenza del tedesco\n\n• Siete abituati a lavorare nei fine settimana e nei giorni festivi\n\n• Aspetto amichevole e ben curato\n\nOffriamo\n\n• Un lavoro interessante e responsabile così come le condizioni di lavoro contemporaneo, moderni modelli di tempo di lavoro, cinque settimane di vacanze e una settimana di compensazione, vari vantaggi (interni + fornitori esterni) per i dipendenti.\n\n• Lo stipendio si basa sulle linee guida cantonali per ospedali e case. Inoltre, l'Oberland Bündner come una delle zone di montagna più belle della Svizzera offre ricche opportunità di svago in estate e in inverno.\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire ulteriori informazioni:\nLaszlo Szabo, Responsabile Gastronomia,\nTelefono +41 81 926 50 21\n\nFai la tua richiesta scritta\nvia email a: personalostendis@spitalilanz.ch\no applicare online\n\nApplicare online\nReguonalspital Surselva AG - Servizio Personale - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
-        "en": "Employees*In gastronomy 40-100%\nimmediately or by agreement\nRegionalspital Surselva AG provides the extended basic and emergency care for approximately 22,000 inhabitants and seasonally around 20,000 holiday guests in the tourism region of Bündner Oberland. Our approximately 320 employees treat with modern infrastructure (CT, MRI, IMC, etc.) approximately 2,600 inpatient and 16,000 outpatient patients annually in the clinics of surgery and orthopaedics/traumatology with neurosurgery and urology, internal medicine with cardiology, oncology, gastroenterology pneumology and rheumatology, gynecology and obstetrics, pediatrics and anesthesia. Regionalspital Surselva AG is awarded the “Swiss Olympic Medical Base approved by Swiss Olympic” label. Through the cooperation with the Center Hospital in Chur, an extended range of services can be offered.\n\nTheir main tasks:\n\n• Maintained breakfast and lunch service for semi- / private patients\n\n• Provision of the offer and sales presentation\n\n• Lunch service at the buffet for employees and customers\n\n• Cashier management\n\n• Responsibility for order and cleanliness in the work area\n\n• Contact person for patients, visitors and employees\n\nYour profile:\n\n• You like to work actively and master the principles of the service rules\n\n• You are an independent, flexible and resilient person with a high willingness to provide services\n\n• They like to get in touch with people and feel comfortable in the host role\n\n• Commitment and natural friendliness are just as much your strengths\n\n• Very good knowledge of German\n\n• You are used to working on weekends and holidays\n\n• Friendly and well-groomed appearance\n\nWe offer\n\n• An interesting and responsible job as well as contemporary employment conditions, modern working time models, five weeks of holidays and one week compensation, various benefits (internal + external providers) for employees.\n\n• The salary is based on cantonal guidelines for hospitals and homes. In addition, the Bündner Oberland as one of the most beautiful mountain areas in Switzerland offers rich opportunities for leisure in summer and winter.\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide further information:\nLaszlo Szabo, Head of Gastronomy,\nPhone +41 81 926 50 21\n\nMake your written application Please\nby email to: personalostendis@spitalilanz.ch\nor apply online\n\nApply online\nReguonalspital Surselva AG - Personnel Service - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
-        "de": "Mitarbeiter*In Gastronomie 40-100 %\nper sofort oder nach Vereinbarung\nDie Regionalspital Surselva AG stellt die erweiterte Grund- und Notfallversorgung für ca. 22‘000 Einwohner und saisonal rund 20‘000 Feriengäste der Tourismusregion Bündner Oberland sicher. Unsere rund 320 Mitarbeitenden behandeln mit zeitgemässer Infrastruktur (CT, MRI, IMC, etc.) jährlich rund 2‘600 stationäre und 16‘000 ambulante Patienten in den Kliniken Chirurgie und Orthopädie/Traumatologie mit Neurochirurgie und Urologie, Innere Medizin mit Kardiologie, Onkologie, Gastroenterologie Pneumologie und Rheumatologie, Gynäkologie und Geburtshilfe, Pädiatrie und Anästhesie. Die Regionalspital Surselva AG ist mit dem Label „Swiss Olympic Medical Base approved by Swiss Olympic“ ausgezeichnet. Durch die Kooperation mit dem Zentrumsspital in Chur kann ein erweitertes Leistungsspektrum angeboten werden.\n\nIhre Hauptaufgaben:\n\n• Gepflegter Frühstücks- und Mittagsservice für Halb- / Privatpatienten\n\n• Bereitstellung des Angebotes- und Verkaufspräsentation\n\n• Mittagsservice am Buffet für Mitarbeitende und Kunden\n\n• Kassenführung\n\n• Verantwortung für Ordnung und Sauberkeit im Arbeitsbereich\n\n• Ansprechpartner für Patienten, Besucher und Mitarbeitende\n\nIhr Profil:\n\n• Sie arbeiten gerne aktiv und beherrschen die Grundsätze der Serviceregeln\n\n• Sie sind eine selbstständige, flexible und belastbare Person mit hoher Dienstleistungsbereitschaft\n\n• Sie treten gerne in Kontakt mit Menschen und fühlen sich in der Gastgeberrolle wohl\n\n• Engagement und natürliche Freundlichkeit gehören genauso zu Ihren Stärken\n\n• Sehr gute Deutschkenntnisse\n\n• Sie sind sich gewohnt an Wochenenden und Feiertagen zu arbeiten\n\n• Freundliches und gepflegtes Erscheinungsbild\n\nWir bieten\n\n• Eine interessante und verantwortungsvolle Tätigkeit sowie zeitgemässe Anstellungsbedingungen, moderne Arbeitszeitmodelle, fünf Wochen Ferien und eine Woche Kompensation, diverse Vergünstigungen (intern + externe Anbieter) für Mitarbeitende.\n\n• Die Besoldung erfolgt nach kantonalen Richtlinien für Spitäler und Heime. Darüber hinaus bietet das Bündner Oberland als eines der schönsten Berggebiete der Schweiz im Sommer wie im Winter reichhaltige Möglichkeiten der Freizeitgestaltung.\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\nLaszlo Szabo, Leiter Gastronomie,\nTelefon +41 81 926 50 21\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personalostendis@spitalilanz.ch\noder online bewerben\n\nOnline bewerben\nReguonalspital Surselva AG - Personaldienst - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22",
-        "fr": "Employés*En gastronomie 40-100%\nimmédiatement ou par accord\nRegionalspital Surselva AG fournit des soins de base et d'urgence prolongés pour environ 22 000 habitants et environ 20 000 visiteurs saisonniers dans la région touristique de Bündner Oberland. Nos quelque 320 employés traitent avec une infrastructure moderne (CT, IRM, IMC, etc.) environ 2 600 patients hospitalisés et 16 000 patients externes chaque année dans les cliniques de chirurgie et d'orthopédie/traumatologie avec neurochirurgie et urologie, médecine interne avec cardiologie, oncologie, gastroentérologie pneumologie et rhumatologie, gynécologie et obstétrique, pédiatrie et anesthésie. Regionalspital Surselva AG reçoit la base médicale olympique suisse approuvée par le label Swiss Olympic. Grâce à la coopération avec le Centre hospitalier de Chur, un large éventail de services peut être offert.\n\nLeurs principales tâches:\n\n• Entretien du petit déjeuner et du service de déjeuner pour les patients semi-/privés\n\n• Fourniture de l'offre et présentation des ventes\n\n• Service de déjeuner au buffet pour les employés et les clients\n\n• Gestion de la trésorerie\n\n• Responsabilité de l'ordre et de la propreté dans le domaine de travail\n\n• Personne-ressource pour les patients, les visiteurs et les employés\n\nVotre profil:\n\n• Vous aimez travailler activement et maîtriser les principes des règles de service\n\n• Vous êtes une personne indépendante, flexible et résiliente avec une grande volonté de fournir des services\n\n• Ils aiment entrer en contact avec les gens et se sentent à l'aise dans le rôle d'hôte\n\n• L'engagement et la convivialité naturelle sont autant vos forces\n\n• Très bonne connaissance de l'allemand\n\n• Vous êtes habitué à travailler le week-end et les vacances\n\n• Aspect amical et soigné\n\nNous offrons\n\n• Un emploi intéressant et responsable ainsi que des conditions d'emploi contemporaines, des modèles modernes de temps de travail, cinq semaines de vacances et une semaine de rémunération, divers avantages (internes et externes) pour les salariés.\n\n• Le salaire est basé sur les directives cantonales pour les hôpitaux et les foyers. En outre, l'Oberland Bündner comme l'une des plus belles régions de montagne en Suisse offre de riches possibilités de loisirs en été et en hiver.\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir de plus amples renseignements:\nLaszlo Szabo, Chef de la Gastronomie,\nTéléphone +41 81 926 50 21\n\nFaites votre demande écrite Veuillez\npar courriel à: personalostendis@spitalilanz.ch\nou postuler en ligne\n\nAppliquer en ligne\nSurselva AG - Service du personnel - Spitralstrasse 6- 87130 Ilanz- +41 81 926 59 22"
-      },
-      "location": "Ilanz",
-      "canton": "GR",
-      "url": "https://link.ostendis.com/publication/mitarbeiterin-in-gastronomie/buw23zyjpze6nmfdn00gxbikwsiwsafjn6l6qocml2bga5je0phb4i22a40ml2vt",
-      "source": "Regionalspital Surselva Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:18.029Z",
-      "addressLocality": "Ilanz",
-      "postalCode": "7130",
-      "streetAddress": "Spitalstrasse 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ristorazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-06-25",
-      "postedDate": "2024-06-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/cvdropper/599f8f64e4ba44daa6689d617312038c/DE?src=buw23zyjpze6nmfdn00gxbikwsiwsafjn6l6qocml2bga5je0phb4i22a40ml2vt",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Gastronomie",
-      "pensum": "40 - 100%",
-      "pensumMin": 40,
-      "pensumMax": 100,
-      "previousSlugs": [
-        "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
-        "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
-        "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
-          "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
-          "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
-        ],
-        "en": [
-          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
-        ],
-        "de": [
-          "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-02T09:16:23.684Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:18.029Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rss-surselva-bfb4df327092",
-      "slug": "medico-di-famiglia-50-100-regionalspital-surselva-ilanz",
-      "slugByLocale": {
-        "it": "medico-di-famiglia-50-100-regionalspital-surselva-ilanz",
-        "en": "family-doctor-family-doctor-50-100-regionalspital-surselva-ilanz",
-        "de": "hausarztin-hausarzt-50-100-regionalspital-surselva-ilanz",
-        "fr": "medecin-de-famille-medecin-de-famille-50-100-regionalspital-surselva-ilanz"
-      },
-      "company": "Regionalspital Surselva",
-      "companyKey": "rss-surselva",
-      "companyDomain": "rss.ch",
-      "title": "Hausärztin / Hausarzt 50-100 %",
-      "titleByLocale": {
-        "it": "Medico di famiglia 50-100%",
-        "en": "Family doctor / family doctor 50-100 %",
-        "de": "Hausärztin / Hausarzt 50-100 %",
-        "fr": "Médecin de famille / médecin de famille 50-100 %"
-      },
-      "description": "Hausärztin / Hausarzt 50-100%\nFür die junge, unmittelbar am Regionalspital Surselva angegliederte hausärztliche Gemeinschaftspraxis,\nper sofort oder nach Vereinbarung\n\nIhre Hauptaufgaben\n\n• Selbständige Betreuung der Patientinnen und Patienten\n\n• Beteiligung an den hausärztlichen Notfalldiensten in der Region Ilanz\n\n• Mitverantwortliche Führung und Organisation der kleinen Gruppenpraxis\nals Mitglied der Geschäftsleitung\n\nIhr Profil\n\n• Facharzt/Fachärztin für Allgemeine Innere Medizin FMH, Praktische Ärztin/Praktischer Arzt oder äquivalenter ausländischer Titel (MEBEKO anerkannt)\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Bereitschaft und Freude, sich für den Ausbau und die Weiterentwicklung einer hausärztlichen Gemeinschaftspraxis einzusetzen\n\n• Teamfähigkeit, Kontaktfreudigkeit\n\n• Zusatzqualifikationen sind willkommen\n\nWir bieten\n\n• Zukunftsorientierte hausärztliche Gruppenpraxis im ländlichen Gebiet mit vielseitigem Patientenspektrum\n\n• Mitgestaltung des Angebotes\n\n• Enge interdisziplinäre Kooperation mit Spezialisten am Spital und jederzeitige Verfügbarkeit von spitalinterner Diagnostik und Therapie\n\n• Regelmässige Weiterbildung mit zeitlicher und finanzieller Unterstützung\n\n• Moderne Anstellungsbedingungen und grosszügige Sozialleistungen\n\n• Angenehmes Arbeitsklima in einem der schönsten Berggebiete der Schweiz\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\n\nAndreas Bolch,\nGeschäftsleiter Mediselva AG\na.bolch@mediselva.ch\nTelefon: +41 81 926 59 24\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"\n\nRegionalspital Surselva AG\nPersonaldienst",
-      "descriptionByLocale": {
-        "it": "Dottore di famiglia / medico di famiglia 50-100 %\nPer la giovane pratica medica familiare direttamente affiliata all'Ospedale Regionale di Surselva,\nimmediatamente o per accordo\n\nI loro compiti principali\n\n• Cura indipendente dei pazienti\n\n• Partecipazione ai servizi medici di emergenza nella Regione di Ilanz\n\n• Co-responsabile leadership e organizzazione della piccola pratica di gruppo\ncome membro della direzione\n\nIl tuo profilo\n\n• Specialista per medicina interna generale FMH, medico pratico o equivalente titolo straniero (MEBEKO riconosciuto)\n\n• Molto buona conoscenza del tedesco in parola e scrittura\n\n• Volontà e gioia di lavorare per lo sviluppo e lo sviluppo di una pratica familiare\n\n• Lavoro di squadra, socialità\n\n• Ulteriori qualifiche sono benvenuti\n\nOffriamo\n\n• Pratica familiare orientata al futuro nelle aree rurali con una vasta gamma di pazienti\n\n• Co-creazione dell'offerta\n\n• Chiudere la cooperazione interdisciplinare con specialisti in ospedale e la disponibilità di diagnostica interna e terapia in qualsiasi momento\n\n• Formazione regolare con il tempo e il sostegno finanziario\n\n• Condizioni di lavoro moderne e generose prestazioni sociali\n\n• Piacevole atmosfera di lavoro in una delle zone di montagna più belle della Svizzera\n\n• Prestazioni dei dipendenti\n\nAbbiamo suscitato il vostro interesse? Attendiamo con ansia la vostra applicazione.\n\nSi prega di fornire ulteriori informazioni:\n\nAndreas Bolch,\nAmministratore Delegato Mediselva AG\na.bolch@mediselva.ch\nTelefono: +41 81 926 59 24\n\nFai la tua richiesta scritta\nvia email a: personal@spitalilanz.ch\no direttamente tramite \"Applica ora\"\n\nRegionalspital Surselva AG\nServizi del personale",
-        "en": "Family doctor / family doctor 50-100 %\nFor the young family medical practice directly affiliated to the Surselva Regional Hospital,\nimmediately or by agreement\n\nTheir main tasks\n\n• Independent care of patients\n\n• Participation in emergency medical services in the Region of Ilanz\n\n• Co-responsible leadership and organization of small group practice\nas a member of the management\n\nYour profile\n\n• Specialist for general internal medicine FMH, Practical doctor or equivalent foreign title (MEBEKO recognized)\n\n• Very good knowledge of German in word and writing\n\n• Willingness and joy to work for the development and development of a family practice\n\n• Teamwork, sociability\n\n• Additional qualifications are welcome\n\nWe offer\n\n• Future-oriented family practice in rural areas with a wide range of patients\n\n• Co-creation of the offer\n\n• Close interdisciplinary cooperation with specialists at the hospital and availability of internal diagnostics and therapy at any time\n\n• Regular training with time and financial support\n\n• Modern employment conditions and generous social benefits\n\n• Pleasant working atmosphere in one of the most beautiful mountain areas in Switzerland\n\n• Employee benefits\n\nHave we aroused your interest? We look forward to your application.\n\nPlease provide further information:\n\nAndreas Bolch,\nManaging Director Mediselva AG\na.bolch@mediselva.ch\nTelephone: +41 81 926 59 24\n\nMake your written application Please\nby email to: personal@spitalilanz.ch\nor directly via \"Apply now\"\n\nRegionalspital Surselva AG\nStaff services",
-        "de": "Hausärztin / Hausarzt 50-100%\nFür die junge, unmittelbar am Regionalspital Surselva angegliederte hausärztliche Gemeinschaftspraxis,\nper sofort oder nach Vereinbarung\n\nIhre Hauptaufgaben\n\n• Selbständige Betreuung der Patientinnen und Patienten\n\n• Beteiligung an den hausärztlichen Notfalldiensten in der Region Ilanz\n\n• Mitverantwortliche Führung und Organisation der kleinen Gruppenpraxis\nals Mitglied der Geschäftsleitung\n\nIhr Profil\n\n• Facharzt/Fachärztin für Allgemeine Innere Medizin FMH, Praktische Ärztin/Praktischer Arzt oder äquivalenter ausländischer Titel (MEBEKO anerkannt)\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n\n• Bereitschaft und Freude, sich für den Ausbau und die Weiterentwicklung einer hausärztlichen Gemeinschaftspraxis einzusetzen\n\n• Teamfähigkeit, Kontaktfreudigkeit\n\n• Zusatzqualifikationen sind willkommen\n\nWir bieten\n\n• Zukunftsorientierte hausärztliche Gruppenpraxis im ländlichen Gebiet mit vielseitigem Patientenspektrum\n\n• Mitgestaltung des Angebotes\n\n• Enge interdisziplinäre Kooperation mit Spezialisten am Spital und jederzeitige Verfügbarkeit von spitalinterner Diagnostik und Therapie\n\n• Regelmässige Weiterbildung mit zeitlicher und finanzieller Unterstützung\n\n• Moderne Anstellungsbedingungen und grosszügige Sozialleistungen\n\n• Angenehmes Arbeitsklima in einem der schönsten Berggebiete der Schweiz\n\n• Mitarbeiter Benefits\n\nHaben wir Ihr Interesse geweckt? Wir freuen uns auf Ihre Bewerbung.\n\nNähere Auskünfte erteilt Ihnen gerne:\n\nAndreas Bolch,\nGeschäftsleiter Mediselva AG\na.bolch@mediselva.ch\nTelefon: +41 81 926 59 24\n\nIhre schriftliche Bewerbung richten Sie bitte\nper E-Mail an: personal@spitalilanz.ch\noder direkt über \"Jetzt bewerben\"\n\nRegionalspital Surselva AG\nPersonaldienst",
-        "fr": "Médecin de famille / médecin de famille 50-100 %\nPour les jeunes médecins de famille affiliés directement à l'hôpital régional Surselva,\nimmédiatement ou par accord\n\nLeurs principales tâches\n\n• Soins indépendants des patients\n\n• Participation aux services médicaux d'urgence dans la région d'Ilanz\n\n• Co-responsable leadership et organisation de la pratique en petits groupes\nen tant que membre de la direction\n\nVotre profil\n\n• Spécialiste en médecine interne générale FMH, médecin pratique ou titre étranger équivalent (MEBEKO reconnu)\n\n• Très bonne connaissance de l'allemand en paroles et en écriture\n\n• Volonté et joie de travailler pour le développement et le développement d'une pratique familiale\n\n• Travail d'équipe, sociabilité\n\n• Des qualifications supplémentaires sont les bienvenues\n\nNous offrons\n\n• Pratique familiale orientée vers l'avenir dans les zones rurales avec un large éventail de patients\n\n• Co-création de l'offre\n\n• Coopération interdisciplinaire étroite avec des spécialistes de l'hôpital et disponibilité de diagnostics et de thérapies internes à tout moment\n\n• Formation régulière avec temps et soutien financier\n\n• Conditions d'emploi modernes et avantages sociaux généreux\n\n• Ambiance de travail agréable dans l'une des plus belles régions de montagne de Suisse\n\n• Avantages sociaux\n\nAvons-nous suscité votre intérêt ? Nous attendons avec impatience votre candidature.\n\nVeuillez fournir des renseignements complémentaires:\n\nAndreas Bolch,\nDirecteur général Mediselva AG\na.bolch@mediselva.ch\nTéléphone: +41 81 926 59 24\n\nFaites votre demande écrite\npar courriel à: personal@spitalilanz.ch\nou directement via \"Appliquer maintenant\"\n\nRégionale Surselva AG\nServices du personnel"
-      },
-      "location": "Ilanz",
-      "canton": "GR",
-      "url": "https://link.ostendis.com/publication/hausaerztin-hausarzt/0na83sidjo3kfcjdj75k3827g7efq03w8zpm0mwfg38n3a5rs2unhxe8eezypgum",
-      "source": "Regionalspital Surselva Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:17.287Z",
-      "addressLocality": "Ilanz",
-      "postalCode": "7130",
-      "streetAddress": "Spitalstrasse 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-06-25",
-      "postedDate": "2024-06-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/cvdropper/15a5c84f9030453ebe243a6e3764aef3/DE?src=0na83sidjo3kfcjdj75k3827g7efq03w8zpm0mwfg38n3a5rs2unhxe8eezypgum",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Ärzte",
-      "pensum": "50 - 100%",
-      "pensumMin": 50,
-      "pensumMax": 100,
-      "previousSlugsByLocale": {
-        "de": [
-          "arztsekretar-in-100-rss-surselva-ch",
-          "hausarztin-hausarzt-50-100-rss-surselva-ch"
-        ],
-        "it": [
-          "segretario-medico-100-regionalspital-surselva-ilanz",
-          "medical-secretary-100-regionalspital-surselva-ilanz",
-          "arztsekretar-in-100-rss-surselva-ch",
-          "secretaire-medical-100-regionalspital-surselva-ilanz",
-          "arztsekretar-in-100-regionalspital-surselva-ilanz",
-          "medecin-de-famille-50-100-regionalspital-surselva-ilanz",
-          "hausarztin-hausarzt-50-100-rss-surselva-ch"
-        ],
-        "en": [
-          "medical-secretary-100-regionalspital-surselva-ilanz"
-        ],
-        "fr": [
-          "secretaire-medical-100-regionalspital-surselva-ilanz"
-        ]
-      },
-      "previousSlugs": [
-        "home-medico-50-100-regionalspital-surselva-ilanz",
-        "segretario-medico-100-regionalspital-surselva-ilanz",
-        "medical-secretary-100-regionalspital-surselva-ilanz",
-        "arztsekretar-in-100-rss-surselva-ch",
-        "secretaire-medical-100-regionalspital-surselva-ilanz",
-        "arztsekretar-in-100-regionalspital-surselva-ilanz",
-        "medecin-de-famille-50-100-regionalspital-surselva-ilanz",
-        "hausarztin-hausarzt-50-100-rss-surselva-ch"
-      ],
-      "firstSeenAt": "2026-05-17T10:58:27.795Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:21:17.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T07:54:34.651Z"
     }
   ]
 }

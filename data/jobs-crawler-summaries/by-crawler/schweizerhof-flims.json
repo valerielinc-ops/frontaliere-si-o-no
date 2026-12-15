@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-08T21:16:17.863Z",
+  "generatedAt": "2026-12-15T05:50:33.536Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -20,11 +20,23 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/5642"
+        "url": "https://romantikhotels.hcm4all.de/list/18877"
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/18877"
+        "url": "https://romantikhotels.hcm4all.de/list/1463"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/5699"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/17012"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/5642"
       },
       {
         "status": 200,
@@ -72,19 +84,11 @@
       },
       {
         "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/1463"
-      },
-      {
-        "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/8087"
       },
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/16251"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/17012"
       },
       {
         "status": 200,
@@ -125,10 +129,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/6589"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/20008"
       }
     ],
     "listingTerminalStatus": 200,
@@ -146,16 +146,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 33944,
-  "avgDurationMs": 33944,
+  "durationMs": 76069,
+  "avgDurationMs": 76069,
   "durationHistory": [
-    33944
+    76069
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "schweizerhof-flims-f2f02441a96d",
       "slug": "housekeeping-collaboratore-trice-m-w-d-schweizerhof-flims",
@@ -168,7 +169,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:16:04.390Z",
+      "crawledAt": "2026-12-15T05:49:48.955Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -186,25 +187,23 @@
       "postedDate": "2026-08-20",
       "postingDateSource": "reported",
       "applyUrl": "https://romantikhotels.hcm4all.de/list/18877",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-09-29T21:15:02.870Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:16:04.390Z",
+      "validThrough": "2027-01-14T05:49:48.955Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:15:02.870Z",
-      "_qualityScore": 91,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 19,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

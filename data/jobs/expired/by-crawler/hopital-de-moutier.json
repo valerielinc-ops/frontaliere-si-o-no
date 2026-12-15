@@ -95,6 +95,7 @@
         "capo-della-clinica-hopital-de-moutier-moutier-16b9bdee47",
         "head-of-clinic-hopital-de-moutier-moutier",
         "leiter-der-klinik-hopital-de-moutier-moutier",
+        "capo-della-clinica-hopital-de-moutier-moutier-a6fec639",
         "capo-della-clinica-hopital-de-moutier-moutier",
         "chef-fe-de-clinique-hopital-de-moutier"
       ],
@@ -102,12 +103,14 @@
         "chef-fe-de-clinique-hopital-de-moutier",
         "capo-della-clinica-hopital-de-moutier-moutier",
         "leiter-der-klinik-hopital-de-moutier-moutier",
+        "head-of-clinic-hopital-de-moutier-moutier-2e148b3e",
         "head-of-clinic-hopital-de-moutier-moutier"
       ],
       "de": [
         "chef-fe-de-clinique-hopital-de-moutier",
         "capo-della-clinica-hopital-de-moutier-moutier",
         "head-of-clinic-hopital-de-moutier-moutier",
+        "leiter-der-klinik-hopital-de-moutier-moutier-4cb744c2",
         "leiter-der-klinik-hopital-de-moutier-moutier"
       ],
       "fr": [
@@ -967,16 +970,23 @@
       "it": "assistente-medico-in-anestesia-hopital-de-moutier-moutier",
       "en": "assistant-physician-in-anaesthesia-hopital-de-moutier-moutier",
       "de": "assistenzarzt-in-anasthesie-hopital-de-moutier-moutier",
-      "fr": "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
+      "fr": "medecin-adjoint-e-en-anesthesie-hopital-de-moutier-2abdb88b"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-16T21:18:41.168Z",
-    "previousSlugs": [
-      "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier-2abdb88b",
         "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
+      ],
+      "en": [
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
+      ],
+      "de": [
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
+      ],
+      "fr": [
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier-2abdb88b"
       ]
     },
     "postalCode": "2740",
@@ -990,9 +1000,15 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier": "BE"
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier-2abdb88b": "BE"
+      },
+      "fr": {
+        "medecin-adjoint-e-en-anesthesie-hopital-de-moutier-2abdb88b": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "medecin-adjoint-e-en-anesthesie-hopital-de-moutier"
+    ]
   },
   {
     "slug": "capo-dell-unita-di-fatturazione-ambulatoria-70-al-100-swiss-medical-network-moutier",
