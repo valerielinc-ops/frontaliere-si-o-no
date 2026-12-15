@@ -43,8 +43,14 @@ export const RETIRED_KEY = 'skan';
 export const CANONICAL_KEY = 'skan-com';
 const SKAN_HOST = 'jobs.skan.com';
 
-function jobsOf(payload) {
-  return Array.isArray(payload) ? payload : (Array.isArray(payload?.jobs) ? payload.jobs : []);
+/**
+ * Strict: a payload that is neither an array nor `{ jobs: [...] }` is refused, never read
+ * as an empty slice, because `--apply` deletes the retired slice after the merge.
+ */
+export function jobsOf(payload, label = 'slice') {
+  if (Array.isArray(payload)) return payload;
+  if (payload && typeof payload === 'object' && Array.isArray(payload.jobs)) return payload.jobs;
+  throw new Error(`${label}: unexpected shape (expected an array or { jobs: [] }); refusing to write or delete anything`);
 }
 
 function withJobs(payload, jobs) {
@@ -92,18 +98,18 @@ export function migrateRetiredSkanJobs(canonicalJobs, retiredJobs) {
   return { ...result, routesBefore: before.size, routesAfter: after.size };
 }
 
-function main() {
-  const apply = process.argv.includes('--apply');
-  const canonicalFile = path.join(ROOT, 'data/jobs/by-crawler', `${CANONICAL_KEY}.json`);
-  const retiredFile = path.join(ROOT, 'data/jobs/by-crawler', `${RETIRED_KEY}.json`);
-  const retiredSummary = path.join(ROOT, 'data/jobs-crawler-summaries/by-crawler', `${RETIRED_KEY}.json`);
+export function runMigration({ root = ROOT, apply = false } = {}) {
+  const canonicalFile = path.join(root, 'data/jobs/by-crawler', `${CANONICAL_KEY}.json`);
+  const retiredFile = path.join(root, 'data/jobs/by-crawler', `${RETIRED_KEY}.json`);
+  const retiredSummary = path.join(root, 'data/jobs-crawler-summaries/by-crawler', `${RETIRED_KEY}.json`);
   if (!fs.existsSync(canonicalFile)) {
     throw new Error(`${CANONICAL_KEY} slice absent; refusing to delete retired jobs`);
   }
   const canonical = JSON.parse(fs.readFileSync(canonicalFile, 'utf8'));
   const retired = fs.existsSync(retiredFile) ? JSON.parse(fs.readFileSync(retiredFile, 'utf8')) : null;
-  const canonicalJobs = jobsOf(canonical);
-  const retiredJobs = jobsOf(retired);
+  // Both shapes are validated before any write or deletion.
+  const canonicalJobs = jobsOf(canonical, CANONICAL_KEY);
+  const retiredJobs = retired === null ? [] : jobsOf(retired, RETIRED_KEY);
   const result = migrateRetiredSkanJobs(canonicalJobs, retiredJobs);
   console.log(JSON.stringify({
     canonicalBefore: canonicalJobs.length,
@@ -125,6 +131,10 @@ function main() {
   fs.rmSync(retiredFile);
   if (fs.existsSync(retiredSummary)) fs.rmSync(retiredSummary);
   console.log('applied');
+}
+
+function main() {
+  runMigration({ apply: process.argv.includes('--apply') });
 }
 
 if (process.argv[1] && (() => {
