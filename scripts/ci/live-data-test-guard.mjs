@@ -70,6 +70,8 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/cwv-monitor-history.json',
   'data/demand-vocabulary.json',
   'data/dist-size-history.jsonl',
+  // Accumulated daily by build-evidence-and-tune.yml next to the evidence index.
+  'data/event-demand-retained.json',
   'data/events-description-rewrites.json',
   'data/events-geocode-cache.json',
   'data/events-image-manifest.json',
