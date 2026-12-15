@@ -65,7 +65,7 @@ il ledger per token).
   picco di memoria misurato resta sotto l'85% del limite.
 - Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
 
-- Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, massimo 6144) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
+- Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, tetto = 75% del limite di memoria del container: 6144 su 8 Gi, 12288 su 16 Gi; 6144 se il limite non e' leggibile) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.
 
 ## Segnalazione dei guasti (issue GitHub)
 Decisione del proprietario (15-12-2026): i sistemi di issue reporting dei vecchi workflow restano e le issue vanno su
@@ -86,3 +86,14 @@ e' possibile per costruzione). Token: `GITHUB_PAT` di Remote Config, che `crawle
   (`crawler-generation-delivery-gate.yml`: gruppo senza voce di ledger = `token_missing`, poi `unreported-failure-issues`); per
   un'ondata che non parte affatto (Scheduler in pausa, job che fallisce all'avvio) manca ancora il watchdog della flotta
   (`scan-crawler-fleet-stall.mjs` viveva solo sul corpus sospeso): residuo dichiarato.
+
+## Gruppi delegati a un altro job (`crawler-wave-large`)
+Il post-processing di `coop` (gruppo 01, ~2100 job in memoria) ha superato gli 8 GiB (OOM, picco cgroup 8,07 GB il 15-12-2026), quindi
+il gruppo 01 gira su un job gemello `crawler-wave-large` (4 vCPU / 16 GiB, un solo task) lanciato con `GROUP_OVERRIDE=01`.
+- Sul job `crawler-wave` si imposta `CRAWLER_RUNNER_SKIP_GROUPS=01` (lista `NN,NN`; vuota/assente = nessun cambiamento): il task di
+  quel gruppo scrive `RUNNER_GROUP_DELEGATED ...` ed esce 0 **prima** di wave-state, clone, lease e launcher, quindi non produce
+  report di fallimento ne' righe di ledger. Una lista malformata e' `exit 2`. Il job gemello NON la imposta.
+- Il gate di consegna legge `scripts/ci/crawler-group-delegation.json`: il gruppo delegato esce dai gruppi attesi del token
+  dell'ondata (non e' ne' `not_persisted` ne' un gruppo inatteso) ed e' giudicato dalla sua riga di ledger piu' recente sotto
+  QUALSIASI token (quella del job gemello); un guasto li' resta un guasto di consegna. Marker: `delegated=01:crawler-wave-large:<stato>`.
+- Le due meta' (env sul job e file nel repo) vanno cambiate insieme: il test del repo verifica solo il file.

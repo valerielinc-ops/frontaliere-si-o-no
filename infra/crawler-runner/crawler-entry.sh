@@ -6,6 +6,10 @@
 #   WAVE_MODE          shadow (default) | commit
 #   GROUP_OVERRIDE     NN, per girare un gruppo con --tasks 1
 #   SITE_CODE_COMMIT   SHA del sito da usare (altrimenti origin/main, fissato dal primo task)
+#   CRAWLER_RUNNER_SKIP_GROUPS  lista NN,NN di gruppi delegati a un altro job (es. 01 su
+#                      `crawler-wave-large`, 4 vCPU/16 Gi): il task esce 0 subito, prima di clone,
+#                      lease, crawl, commit e ledger; vuota/assente = nessun cambiamento
+#   CRAWLER_RUNNER_DELEGATE_TO  nome del job che li esegue (solo per il messaggio di log)
 #   CRAWLER_BUCKET     default frontaliere-ticino-crawler
 # Mai `set -x`: l'ambiente contiene secret caricati da Remote Config.
 set -euo pipefail
@@ -20,6 +24,23 @@ GROUP="${GROUP_OVERRIDE:-$(printf '%02d' $((TASK_INDEX + 1)))}"
 MODE="${WAVE_MODE:-shadow}"
 [[ "$MODE" == shadow || "$MODE" == commit ]] || die "WAVE_MODE non valido: $MODE" 2
 export WAVE_MODE="$MODE"
+# Gruppi delegati ad altro job: uscita pulita PRIMA di ogni effetto (ne' wave-state, ne' clone, ne' lease,
+# ne' launcher: quindi nessun report di fallimento e nessuna riga di ledger, il gruppo non e' ne' fallito
+# ne' mancante). Una lista malformata e' un errore di configurazione, non un ignorato silenzioso.
+SKIP_LIST="${CRAWLER_RUNNER_SKIP_GROUPS:-}"
+SKIP_LIST="${SKIP_LIST// /}"
+if [[ -n "$SKIP_LIST" ]]; then
+  IFS=',' read -r -a SKIP_ITEMS <<< "$SKIP_LIST"
+  GROUP_DELEGATED=0
+  for skip_item in "${SKIP_ITEMS[@]}"; do
+    [[ "$skip_item" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]] || die "CRAWLER_RUNNER_SKIP_GROUPS non valido: $SKIP_LIST" 2
+    [[ "$skip_item" == "$GROUP" ]] && GROUP_DELEGATED=1
+  done
+  if [[ "$GROUP_DELEGATED" == 1 ]]; then
+    log "RUNNER_GROUP_DELEGATED gruppo=$GROUP delegato a ${CRAWLER_RUNNER_DELEGATE_TO:-crawler-wave-large} (CRAWLER_RUNNER_SKIP_GROUPS=$SKIP_LIST): niente clone ne' crawl, commit o ledger in questo task"
+    exit 0
+  fi
+fi
 export CLOUD_RUN_EXECUTION="${CLOUD_RUN_EXECUTION:-local-$(date +%s)}"
 WAVE_ID="$CLOUD_RUN_EXECUTION"
 BUCKET="${CRAWLER_BUCKET:-frontaliere-ticino-crawler}"
@@ -119,7 +140,18 @@ mkdir -p "$FS_TRACE_DIR"
 # serve a git, a Chromium e agli altri membri.
 NODE_HEAP_MB="${CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB:-4096}"
 case "$NODE_HEAP_MB" in ''|*[!0-9]*) die "CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB non numerico: $NODE_HEAP_MB" 2 ;; esac
-[ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144
+# Tetto: 75% del limite di memoria del container (8 Gi -> 6144 come prima; 16 Gi del job `crawler-wave-large` -> 12288),
+# 6144 se il limite non e' leggibile o non e' plausibile: lascia sempre un quarto a buffer, stack e processi figli.
+HEAP_CEIL_MB=6144
+CG_LIMIT=""
+for cg_file in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory/memory.limit_in_bytes; do
+  if [ -r "$cg_file" ]; then CG_LIMIT="$(cat "$cg_file" 2>/dev/null || true)"; break; fi
+done
+case "$CG_LIMIT" in
+  ''|*[!0-9]*) ;;
+  *) CG_CEIL_MB=$(( CG_LIMIT / 1048576 * 3 / 4 )); if [ "$CG_CEIL_MB" -ge 2048 ] && [ "$CG_CEIL_MB" -le 24576 ]; then HEAP_CEIL_MB=$CG_CEIL_MB; fi ;;
+esac
+[ "$NODE_HEAP_MB" -le "$HEAP_CEIL_MB" ] || NODE_HEAP_MB=$HEAP_CEIL_MB
 export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${NODE_HEAP_MB} --import=/opt/crawler-runner/fs-trace.mjs"
 # Diagnosi dei tempi (opt-in): ogni riga dei crawler porta i secondi dall'avvio del suo processo.
 if [ "${CRAWLER_RUNNER_LOG_TS:-0}" = 1 ]; then export NODE_OPTIONS="$NODE_OPTIONS --import=/opt/crawler-runner/console-ts.mjs"; fi
