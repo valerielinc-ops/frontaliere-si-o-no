@@ -206,7 +206,7 @@ describe('workflow wiring', () => {
     expect(accumulate).toBeGreaterThan(build);
     expect(openPr).toBeGreaterThan(accumulate);
     expect(workflow.slice(workflow.lastIndexOf('- name:', accumulate), accumulate)).toContain('continue-on-error: true');
-    expect(workflow).toContain('data/evidence-index.json data/event-demand-retained.json');
+    expect(workflow).toMatch(/for file in [^\n]*event-demand-retained\.json/u);
   });
 });
 
