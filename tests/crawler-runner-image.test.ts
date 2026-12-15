@@ -13,6 +13,13 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(from).toMatch(/^node:22-bookworm-slim@sha256:[0-9a-f]{64}$/u);
   });
 
+  it('xvfb-run funziona nell\'immagine: xvfb e xauth sono installati esplicitamente (alten e grace girano con xvfb-run -a)', () => {
+    const dockerfile = read('Dockerfile');
+    const apt = /apt-get install -y --no-install-recommends ([^\\\n]+)/u.exec(dockerfile)?.[1].split(/\s+/u) ?? [];
+    expect(apt).toContain('xvfb');
+    expect(apt).toContain('xauth');
+  });
+
   it('il tag dell\'immagine copre Dockerfile (quindi il digest della base) e ogni file copiato nell\'immagine', () => {
     const build = read('build.sh');
     const tagLine = build.split('\n').find((line) => line.startsWith('TAG="$(')) ?? '';
