@@ -84,7 +84,10 @@ describe('piano di gruppo derivato dal workflow generato', () => {
       expect(lines).toHaveLength(plan.members.length);
       expect(lines[0]).toMatch(/^launch_member \S+ \S+ \d+ \S/);
     }
-    expect(total).toBe(721);
+    // il roster cresce quando si aggiunge un crawler (721 -> 722 il 2026-12-15): il conto deve coincidere con quello del
+    // generatore, non con un numero scritto a mano, e non puo' scendere sotto i 721 gia' coperti.
+    expect(total).toBe(results.reduce((count, result) => count + result.members.length, 0));
+    expect(total).toBeGreaterThanOrEqual(721);
   }, 120_000);
 
   it('il launcher condiviso e\' quello del workflow, senza copie', () => {
