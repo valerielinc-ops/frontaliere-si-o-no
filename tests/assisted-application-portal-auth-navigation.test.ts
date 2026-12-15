@@ -1169,4 +1169,76 @@ describe('assisted portal account navigation', () => {
     expect(accounts.completeRecovery).toHaveBeenCalledTimes(1);
     expect(result).toMatchObject({ snapshot: { url: applyUrl, passwordVisible: false }, reopen: true, accountRecovered: true });
   });
+
+  it('blocks the create click when a password locator lookup rejects on pre-submit verification', async () => {
+    const wdUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR134420/apply/applyManually';
+    let createClicks = 0;
+    const values = new Map<string, string>();
+    const unavailableRole: any = {
+      filter: () => unavailableRole,
+      first: () => unavailableRole,
+      waitFor: vi.fn(async () => { throw new Error('not-visible'); }),
+    };
+    const buildSnapshot = () => ({
+      url: wdUrl,
+      fields: [
+        { id: 'email', kind: 'text', inputType: 'email', label: 'Indirizzo e-mail*', required: true, frame: 0, value: values.get('email') || '' },
+        { id: 'pwd', kind: 'text', inputType: 'password', label: 'Password*', required: true, frame: 0, value: '' },
+        { id: 'pwd2', kind: 'text', inputType: 'password', label: 'Verifica nuova password*', required: true, frame: 0, value: '' },
+      ],
+      buttons: [{ id: 'create-btn', text: 'Crea account', disabled: false, frame: 0 }],
+      links: [],
+      dialogs: [],
+      errors: [],
+      passwordVisible: true,
+      text: 'Crea account',
+    });
+    const frame = {
+      url: () => wdUrl,
+      evaluate: vi.fn(async (_fn: unknown, args?: unknown) => (args ? buildSnapshot() : null)),
+      getByRole: vi.fn(() => unavailableRole),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        const loc: any = {
+          first: () => loc,
+          click: vi.fn(async () => { if (id === 'create-btn') createClicks += 1; }),
+          fill: vi.fn(async (value: string) => { values.set(id, value); }),
+          inputValue: vi.fn(async () => values.get(id) || ''),
+          evaluate: vi.fn(async (read: (element: { value: string }, expected?: string) => boolean, expected?: string) => {
+            if (id === 'pwd') throw new Error('locator.evaluate: Element is not attached to the DOM');
+            return read({ value: values.get(id) || '' }, expected);
+          }),
+          count: vi.fn(async () => 0),
+        };
+        return loc;
+      }),
+    };
+    const page = {
+      url: () => wdUrl,
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+      getByRole: vi.fn(() => unavailableRole),
+    };
+    const save = vi.fn(async () => {});
+    const discard = vi.fn(async () => {});
+    const result = await handleAuth({
+      page: page as any,
+      snapshot: buildSnapshot() as any,
+      ctx: {
+        candidateLocale: 'it',
+        candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'alex.rossi.ab23@candidature.frontaliereticino.ch' } },
+        accounts: { load: vi.fn(async () => null), save, mark: vi.fn(async () => {}), discard },
+        codex: vi.fn(async () => ({
+          actions: [{ fieldId: 'email', action: 'fill', value: 'alex.rossi.ab23@candidature.frontaliereticino.ch' }],
+          missingRequired: [],
+        })),
+      } as any,
+    });
+
+    expect(createClicks).toBe(0);
+    expect(save).not.toHaveBeenCalled();
+    expect(result).toEqual({ handoff: 'portal_needs_candidate', authStop: 'registration_answer_unconfirmed' });
+  });
 });

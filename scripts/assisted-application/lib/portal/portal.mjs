@@ -12562,10 +12562,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     const livePasswordValuesMissing = async (snapshotToCheck) => {
       const pwFields = (snapshotToCheck?.fields || []).filter((field) => field.inputType === 'password');
       for (const field of pwFields) {
-        const present = await locatorFor(page, field)
-          .evaluate((element) => Boolean(element?.value), null, { timeout: 2000 })
-          .catch(() => null);
-        if (present === false) return true;
+        if (!await passwordControlMatches(page, field, password)) return true;
       }
       return false;
     };
