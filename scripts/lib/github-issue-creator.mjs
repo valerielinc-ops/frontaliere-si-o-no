@@ -218,6 +218,24 @@ export function rewriteCloudRunRunUrls(text) {
   );
 }
 
+// Finestra del gate per i reporter dei crawler. Su Cloud Run le fasce sono giornaliere, di 2 o di 4 giorni
+// (`crawler-wave-tiers.json`): una finestra fissa di 48 h non contiene tre occorrenze di un membro a fascia 2 o 4 e,
+// con un'ondata al giorno, sta sul bordo anche per la fascia 1. Il launcher calcola 3 x intervallo della fascia
+// (minimo 96 h) e lo passa in CRAWLER_FAILURE_GATE_WINDOWS come JSON `{ "<slug>": ore, "*": ore }`; questo modulo
+// resta standalone (nessun import) e senza la variabile il default condiviso (48 h) non cambia.
+export function crawlerGateWindowFromEnv(title, env = process.env) {
+  const match = /^Crawler Failure: Run (.+)$/u.exec(String(title ?? ''));
+  const raw = env.CRAWLER_FAILURE_GATE_WINDOWS;
+  if (!match || !raw) return null;
+  try {
+    const map = JSON.parse(raw);
+    const hours = Number(map?.[match[1].trim()] ?? map?.['*']);
+    return Number.isFinite(hours) && hours > 0 ? hours : null;
+  } catch {
+    return null;
+  }
+}
+
 export function isFailureReportingDisabled() {
   return process.env.ENABLE_FAILURE_REPORT === 'false';
 }
@@ -1509,7 +1527,7 @@ export async function createGithubIssue({
   // a single transient blip never opens a priority:high issue. 0 = disabled.
   // CLI: --consecutive-gate N --gate-window-hours H.
   consecutiveGate = 0,
-  gateWindowHours = DEFAULT_CRAWLER_GATE_WINDOW_HOURS,
+  gateWindowHours = null,
   // Optional structured facts — see `formatSignalsBlock` above. Opt-in: omit
   // for the unchanged free-form `description` behaviour every existing caller
   // already has.
@@ -1541,6 +1559,9 @@ export async function createGithubIssue({
   // stays for logging/gate messages only.
   const titlePrefix = title.slice(0, DEDUP_TITLE_PREFIX_LEN);
   const dedupTitle = normalizedDedupKey || title;
+  const effectiveGateWindowHours = gateWindowHours != null && Number.isFinite(Number(gateWindowHours)) && Number(gateWindowHours) > 0
+    ? Number(gateWindowHours)
+    : (crawlerGateWindowFromEnv(title) ?? DEFAULT_CRAWLER_GATE_WINDOW_HOURS);
 
   // null/undefined → the default window; an explicit number (0 included) wins.
   // Written as a null-check and NOT as `reopenWithinHours || DEFAULT`, because
@@ -1598,8 +1619,8 @@ export async function createGithubIssue({
     const ledgerNumber = existing ? null : findOrCreateTransientLedger();
     if (!existing && ledgerNumber === undefined) return lookupFailedResult(title, 'transient-ledger');
     const priorEvents = existing
-      ? countRecentFailureEvents(existing.number, gateWindowHours)
-      : countLedgerEvents(ledgerNumber, titlePrefix, gateWindowHours);
+      ? countRecentFailureEvents(existing.number, effectiveGateWindowHours)
+      : countLedgerEvents(ledgerNumber, titlePrefix, effectiveGateWindowHours);
     const thisEventOrdinal = priorEvents + 1;
 
     if (thisEventOrdinal < gateThreshold) {
@@ -1607,7 +1628,7 @@ export async function createGithubIssue({
       gatedBelowThreshold = true;
       console.log(
         `[github-issue-creator] Gate: failure ${thisEventOrdinal}/${gateThreshold} for `
-        + `"${titlePrefix}" within ${gateWindowHours}h → low-priority breadcrumb (no escalation).`,
+        + `"${titlePrefix}" within ${effectiveGateWindowHours}h → low-priority breadcrumb (no escalation).`,
       );
 
       // No issue for this crawler yet → record in the ledger and stop. This is
@@ -2147,7 +2168,7 @@ if (isDirectRun) {
     // it never supplied.
     buildSha: get('--build-sha') || null,
     consecutiveGate: Number.isFinite(consecutiveGate) ? consecutiveGate : 0,
-    gateWindowHours: Number(get('--gate-window-hours') || DEFAULT_CRAWLER_GATE_WINDOW_HOURS),
+    gateWindowHours: get('--gate-window-hours') ? Number(get('--gate-window-hours')) : null,
     signals,
   }).then((result) => {
     if (requirePersisted && result?.persisted !== true) {

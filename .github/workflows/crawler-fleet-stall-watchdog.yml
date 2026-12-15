@@ -1,0 +1,119 @@
+name: Crawler fleet stall watchdog
+
+# Apre una issue quando la flotta crawler NON consegna dati e la richiude solo su consegna sostenuta (vedi
+# `sustainedDelivery` in scripts/ci/scan-crawler-fleet-stall.mjs, dove stanno il razionale e la misura che ha scelto
+# la soglia: copertura minima di meta' della flotta in 36 h, non «zero consegne»).
+#
+# Portato sul SITO il 2026-12-15: viveva solo sul corpus sospeso, che leggeva la storia dei commit del sito. I gruppi
+# girano ora sul Cloud Run Job `crawler-wave` (una ondata al giorno, 21:00 UTC) e scrivono lo stesso commit
+# `Auto-update crawler group NN jobs`: l'oracolo e' ancora il commit, quindi questo rilevatore vede anche cio' che nessun
+# processo puo' segnalare (OOM del container, task-timeout, `die` prima del clone, Scheduler fermo o job che non parte).
+#
+# SPENTO DI DEFAULT: gira solo con la variabile di repository CRAWLER_FLEET_WATCHDOG_ENABLED='true' (si accende
+# quando lo Scheduler dei crawler e' attivo: senza ondate live il silenzio e' atteso e darebbe un falso allarme). Il
+# dispatch manuale funziona sempre (`dry_run` stampa il verdetto senza aprire niente).
+#
+# Zero Claude: tutto deterministico.
+
+on:
+  schedule:
+    # Ogni due ore al minuto 26: sfasato dai cron del sito (:15/:17/:20/:23/:47) e dai :09/:39 dello scanner dei fallimenti.
+    - cron: '26 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Stampa il verdetto senza aprire niente'
+        required: false
+        type: boolean
+        default: false
+      stall_hours:
+        description: 'Ore senza consegne per hard-stop quando la copertura e gia sotto soglia (default 6)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: crawler-fleet-stall-watchdog
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: ${{ vars.CRAWLER_FLEET_WATCHDOG_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/data/jobs/
+            !/data/url-first-seen/
+            !/data/seo-404-compat/
+            !/data/translation-cache/
+            !/packages/articles/content/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/docs/
+            !/public/data/
+            !/data/related-search-candidates.json
+            !/data/cf-hot-404s.json
+            !/data/jobs-ai-cache.json
+            !/data/dist-size-history.jsonl
+            !/data/jobs-stats-history.json
+            !/data/url-first-seen.json
+            !/data/jobs-snapshots-history/
+            !/data/slug-registry.json
+            !/data/evidence-index.json
+            !/data/health-premiums/
+            !/data/jobs-crawler-summaries/
+          sparse-checkout-cone-mode: false
+        timeout-minutes: 7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Nessun `npm ci`: lo scanner e github-issue-creator usano solo builtin.
+
+      # Il PAT (non il GITHUB_TOKEN) apre la issue: una issue aperta dal GITHUB_TOKEN non emette `issues: opened` e
+      # nascerebbe fuori dal triage. Stessa via di crawler-health-monitor: Firebase SA -> Remote Config -> GITHUB_PAT.
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_JSON assente: si usa il GITHUB_TOKEN (la issue non entrera' nel triage event-driven)."
+            exit 0
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+          echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
+
+      - name: Load GITHUB_PAT from Remote Config
+        continue-on-error: true
+        run: node scripts/load-rc-env.mjs
+
+      - name: Scan crawler fleet delivery
+        env:
+          GH_TOKEN: ${{ env.GITHUB_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_REPO: ${{ github.repository }}
+          SITE_REPO: ${{ github.repository }}
+          STALL_HOURS_INPUT: ${{ github.event.inputs.stall_hours }}
+          DRY_RUN_INPUT: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ -n "${STALL_HOURS_INPUT:-}" ]; then ARGS+=(--stall-hours "$STALL_HOURS_INPUT"); fi
+          if [ "${DRY_RUN_INPUT:-}" = "true" ]; then ARGS+=(--dry-run); fi
+          node scripts/ci/scan-crawler-fleet-stall.mjs ${ARGS[@]+"${ARGS[@]}"}
+
+      - name: Cleanup Firebase credentials
+        if: always()
+        run: rm -f /tmp/firebase-sa.json

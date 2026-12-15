@@ -141,6 +141,11 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'provider di nuovo accettato → chiude il titolo per-provider che lo stesso script apre',
   },
+  'scripts/ci/scan-crawler-fleet-stall.mjs': {
+    // 0 chiamate dirette: l'unico uso passa dal default iniettabile `deps.resolve || resolveGithubIssue`.
+    calls: 0,
+    why: 'watchdog fleet-stall: apre e chiude un solo titolo stabile STALL_ISSUE_TITLE con exactTitle sulla consegna sostenuta',
+  },
 };
 
 const ROOT = path.resolve(__dirname, '..');

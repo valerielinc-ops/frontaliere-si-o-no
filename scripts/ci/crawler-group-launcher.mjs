@@ -35,6 +35,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
 import { reportGroupOutcome } from './crawler-wave-report.mjs';
+import { crawlerGateWindows } from './crawler-gate-window.mjs';
 export { CLOUD_RUN_CALLER_REPOSITORY };
 export const GROUP_IDS = Object.freeze(Array.from({ length: 25 }, (_, i) => String(i + 1).padStart(2, '0')));
 
@@ -406,6 +407,8 @@ export async function runGroup({
     ...Object.fromEntries(Object.entries(resolved.jobEnv).map(([key, value]) => [key, interpolate(String(value), context)])),
   };
   for (const key of Object.keys(baseEnv)) if (key.startsWith(RELAY_ENV_PREFIX)) delete baseEnv[key];
+  // Finestra del gate di ricorrenza dei reporter per membro: 3 x intervallo della fascia, minimo 96 h (github-issue-creator.mjs la legge).
+  baseEnv.CRAWLER_FAILURE_GATE_WINDOWS = JSON.stringify(crawlerGateWindows(resolved.members));
   // Memory guard of the Cloud Run runner: the workflow value is a CI choice
   // (group 24 uses 8 on a 4-core hosted runner), here every worker shares 8 GiB.
   const parallelCap = capGroupParallelism(baseEnv);

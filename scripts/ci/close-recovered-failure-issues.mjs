@@ -2125,6 +2125,160 @@ export function corpusEvidenceUnavailableForIssue(
   }).corpusEvidenceUnavailable === true;
 }
 
+// ── Prove di recupero dai DATI DEL SITO (crawler su Cloud Run) ─────────────────────────────
+// I crawler girano sul Cloud Run Job `crawler-wave`: le run Actions del corpus (sospeso) non esistono piu'.
+// Il recupero di una issue crawler si prova allora su cio' che l'ondata scrive nel SITO:
+//   - gruppo (`Workflow Failure: Crawler Group NN ...`): l'ULTIMA voce del ledger delle generazioni
+//     (`data/crawler-generation-ledger.jsonl`) del gruppo, firmata dal Cloud Run Job, dopo l'ultimo guasto, con
+//     `valid: true` o con il solo motivo `wait_failed` (una minoranza di membri e' fallita, tutti gli altri hanno
+//     consegnato: non e' un guasto di consegna, come per `check-crawler-generation-delivery.mjs`);
+//   - membro (`Crawler Failure: Run <slug>`): lo stato per crawler di `data/crawler-health.json`
+//     (`lastSuccessfulRunAt` dopo l'ultimo guasto e `status` healthy) E la voce di ledger del suo gruppo sana come sopra.
+// Nel dubbio la issue resta aperta (stessa polarita' prudente del percorso a run).
+export const CLOUD_RUN_CALLER_REPOSITORY = 'cloud-run:frontaliere-ticino/crawler-wave';
+export const SITE_LEDGER_PATH = 'data/crawler-generation-ledger.jsonl';
+export const SITE_HEALTH_PATH = 'data/crawler-health.json';
+export const SITE_ACCEPTED_LEDGER_REASONS = Object.freeze(['wait_failed']);
+export const CRAWLER_GROUP_FAILURE_RE = /^Crawler Group (\d{1,2}) \(/;
+// Pin del proprietario: nessuna chiusura automatica (stessa idea di FIXER_EXEMPT_LABELS).
+const SITE_EVIDENCE_NO_CLOSE_LABELS = Object.freeze(['keep-open', 'agent:no-age-out', 'pinned', 'do-not-close']);
+
+/**
+ * Legge il ledger JSONL. Le righe illeggibili NON si scartano in silenzio: si CONTANO in `unreadable`.
+ * Una riga corrotta o troncata (scrittura concorrente) potrebbe essere proprio la voce piu' recente: scartarla
+ * farebbe sembrare «ultima» una consegna valida piu' vecchia e chiuderebbe una issue dopo l'ultimo fallimento.
+ * Chi decide un recupero deve trattare `unreadable > 0` come fail-closed (vedi `siteRecoveryVerdict`).
+ * @returns {{entries: object[], unreadable: number}}
+ */
+export function parseLedgerJsonl(text) {
+  const entries = [];
+  let unreadable = 0;
+  for (const line of String(text ?? '').split('\n')) {
+    if (!line.trim()) continue;
+    try {
+      const value = JSON.parse(line);
+      if (value && typeof value === 'object' && !Array.isArray(value)) entries.push(value);
+      else unreadable += 1;
+    } catch {
+      unreadable += 1;
+    }
+  }
+  return { entries, unreadable };
+}
+
+/** Il gruppo e' sano nella sua ultima voce di ledger Cloud Run dopo `sinceMs`? */
+export function groupRecoveryFromLedger(entries, group, sinceMs) {
+  const id = String(group).padStart(2, '0');
+  const mine = (Array.isArray(entries) ? entries : [])
+    .filter((e) => String(e?.group) === id && e?.callerRepository === CLOUD_RUN_CALLER_REPOSITORY && Number.isFinite(Date.parse(e?.checkedAt)))
+    .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt));
+  const latest = mine[0];
+  if (!latest) return { recovered: false, reason: 'no-cloud-run-ledger-entry' };
+  const at = Date.parse(latest.checkedAt);
+  if (!(at > sinceMs)) return { recovered: false, reason: 'no-ledger-entry-after-failure', entry: latest };
+  const reasons = Array.isArray(latest.reasons) ? latest.reasons : [];
+  const blocking = reasons.filter((r) => !SITE_ACCEPTED_LEDGER_REASONS.includes(r));
+  if (latest.valid === true || (latest.valid === false && blocking.length === 0)) return { recovered: true, reason: 'ledger-delivered', entry: latest };
+  return { recovered: false, reason: `ledger-invalid:${blocking.join(',')}`, entry: latest };
+}
+
+/** Il membro e' sano in crawler-health.json dopo `sinceMs`? */
+export function memberRecoveryFromHealth(healthDoc, key, sinceMs) {
+  const entry = healthDoc?.crawlers?.[key];
+  if (!entry) return { recovered: false, reason: 'crawler-not-in-health' };
+  const at = Date.parse(entry.lastSuccessfulRunAt ?? '');
+  if (!Number.isFinite(at)) return { recovered: false, reason: 'no-successful-run-recorded', entry };
+  if (!(at > sinceMs)) return { recovered: false, reason: 'last-success-predates-failure', entry };
+  if (entry.status !== 'healthy') return { recovered: false, reason: `status-${entry.status ?? 'unknown'}`, entry };
+  return { recovered: true, reason: 'health-success', entry };
+}
+
+/** Chiave del membro in crawler-health.json (basename della slice) e gruppo, dal workflow generato. */
+export function crawlerMemberLocation(slug, workflowsDir = WORKFLOWS_DIR) {
+  const found = findCrawlerGroupWorkflow(slug, workflowsDir);
+  if (!found) return null;
+  const group = /^crawler-group-(\d+)\.yml$/.exec(found.filename)?.[1];
+  const text = fs.readFileSync(path.join(workflowsDir, found.filename), 'utf8');
+  const at = text.search(new RegExp(`^\\s*id:\\s*crawler-launch-${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm'));
+  const sliceMatch = at < 0 ? null : /JOBS_SLICE_FILE:\s*(\S+)/.exec(text.slice(at, at + 4000));
+  const key = sliceMatch ? path.basename(sliceMatch[1], '.json') : slug;
+  return { group: String(Number(group)).padStart(2, '0'), key };
+}
+
+/** Quale prova serve a questa issue crawler, o null se non e' una issue crawler. */
+export function crawlerSiteEvidenceTarget(issue, workflowsDir = WORKFLOWS_DIR) {
+  const workflow = String(issue?.workflow ?? '').trim();
+  const step = CRAWLER_STEP_RE.exec(workflow);
+  if (String(issue?.title ?? '').startsWith('Crawler Failure:') && step) {
+    const where = crawlerMemberLocation(step[1], workflowsDir);
+    return where ? { kind: 'member', slug: step[1], ...where } : { kind: 'unresolvable', slug: step[1] };
+  }
+  const grp = CRAWLER_GROUP_FAILURE_RE.exec(canonicalWorkflowNameForHistory(workflow));
+  if (grp) return { kind: 'group', group: String(Number(grp[1])).padStart(2, '0') };
+  return null;
+}
+
+/** Istante dell'ultimo guasto noto: apertura o ultima ricorrenza 🔁. */
+export function lastFailureAtMs(issue, comments) {
+  let at = Date.parse(issue?.createdAt ?? '');
+  for (const c of Array.isArray(comments) ? comments : []) {
+    if (typeof c?.body === 'string' && c.body.includes('🔁')) {
+      const t = Date.parse(c.createdAt ?? c.created_at ?? '');
+      if (Number.isFinite(t) && (!Number.isFinite(at) || t > at)) at = t;
+    }
+  }
+  return at;
+}
+
+/**
+ * Verdetto di recupero dai dati del sito. Pura: ledger e health arrivano gia' letti.
+ * @returns {{action:'close'|'keep', reason:string, evidence?:string}}
+ */
+export function siteRecoveryVerdict({ issue, target, ledger = null, ledgerEntries = null, health, sinceMs }) {
+  if (!target || target.kind === 'unresolvable') return { action: 'keep', reason: 'target-not-resolvable' };
+  if (!Number.isFinite(sinceMs)) return { action: 'keep', reason: 'failure-time-unknown' };
+  const labels = (issue?.labels ?? []).map((l) => String(l?.name ?? l));
+  if (labels.some((l) => SITE_EVIDENCE_NO_CLOSE_LABELS.includes(l))) return { action: 'keep', reason: 'pinned' };
+  // `ledger` = esito di parseLedgerJsonl (entries + righe illeggibili); `ledgerEntries` resta per chi ha un array gia' integro.
+  const entries = ledger ? ledger.entries : ledgerEntries;
+  if (!Array.isArray(entries)) return { action: 'keep', reason: 'ledger-unreadable' };
+  if (Number(ledger?.unreadable) > 0) return { action: 'keep', reason: 'ledger-has-unreadable-lines' };
+  const groupProof = groupRecoveryFromLedger(entries, target.group, sinceMs);
+  const evidenceOf = (proof) => (proof.entry
+    ? `ledger gruppo ${target.group}: token ${proof.entry.generationToken}, ${proof.entry.checkedAt}, valid=${proof.entry.valid}${proof.entry.reasons?.length ? `, motivi ${proof.entry.reasons.join(',')}` : ''}`
+    : 'nessuna voce di ledger Cloud Run');
+  if (target.kind === 'group') {
+    return groupProof.recovered
+      ? { action: 'close', reason: groupProof.reason, evidence: evidenceOf(groupProof) }
+      : { action: 'keep', reason: groupProof.reason };
+  }
+  if (!health || typeof health !== 'object') return { action: 'keep', reason: 'health-unreadable' };
+  const memberProof = memberRecoveryFromHealth(health, target.key, sinceMs);
+  if (!memberProof.recovered) return { action: 'keep', reason: memberProof.reason };
+  if (!groupProof.recovered) return { action: 'keep', reason: `group-${groupProof.reason}` };
+  return {
+    action: 'close',
+    reason: 'member-health-and-group-ledger',
+    evidence: `crawler-health ${target.key}: lastSuccessfulRunAt ${memberProof.entry.lastSuccessfulRunAt}, status ${memberProof.entry.status}; ${evidenceOf(groupProof)}`,
+  };
+}
+
+function readSiteFile(repoPath) {
+  const out = gh(['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO || '{owner}/{repo}'}/contents/${repoPath}?ref=main`], { allowFailure: true });
+  return out === null || out === '' ? null : out;
+}
+let siteDataMemo = null;
+/** Ledger e health di `main`, letti una volta per passata. `null` per un file illeggibile. */
+function readSiteEvidenceData() {
+  if (siteDataMemo) return siteDataMemo;
+  const ledger = readSiteFile(SITE_LEDGER_PATH);
+  const healthRaw = readSiteFile(SITE_HEALTH_PATH);
+  let health = null;
+  try { health = healthRaw ? JSON.parse(healthRaw) : null; } catch { health = null; }
+  siteDataMemo = { ledger: ledger === null ? null : parseLedgerJsonl(ledger), health };
+  return siteDataMemo;
+}
+
 // Messaggi che lo step `Aggregate crawler outcomes` generato da
 // scripts/generate-crawler-group-workflows.mjs (buildCrawlerAggregateShellBody) emette
 // per ogni membro NON riuscito. Il prefisso `<slug>: ` e' lo stesso slug dello step
@@ -2708,12 +2862,46 @@ function main() {
 
   for (const it of issues) {
     if (corpusEvidenceUnavailableForIssue(it)) {
-      console.log(`  #${it.number} "${it.workflow}" — corpus repository temporarily unavailable; corpus calls are paused — keep open`);
+      // Il corpus e' sospeso e i crawler girano su Cloud Run: la prova di recupero viene dai dati del SITO.
+      const target = crawlerSiteEvidenceTarget(it);
+      const data = target ? readSiteEvidenceData() : { ledger: null, health: null };
+      const comments = target ? fetchIssueComments(it.number) : null;
+      const sv = siteRecoveryVerdict({
+        issue: it, target, ledger: data.ledger, health: data.health, sinceMs: lastFailureAtMs(it, comments),
+      });
+      if (sv.action === 'close') {
+        if (DRY_RUN) {
+          console.log(`  #${it.number} WOULD CLOSE — recovered on site data (${sv.reason}): ${sv.evidence}`);
+        } else if (isFailureReportingDisabled()) {
+          console.log(`  #${it.number} ENABLE_FAILURE_REPORT=false — skip close (site evidence)`);
+          kept++;
+          continue;
+        } else {
+          const result = resolveGithubIssueByNumber(it.number, {
+            expectedTitle: it.title,
+            workflow: it.workflow,
+            runUrl: 'https://console.cloud.google.com/run/jobs/details/europe-west6/crawler-wave/executions?project=frontaliere-ticino',
+            preface: `✅ Recupero provato sui dati del sito (i crawler girano su Cloud Run, non su Actions): ${sv.evidence}.`,
+          });
+          if (result === null || result.persisted !== true) {
+            console.log(`  #${it.number} NOT CLOSED (site evidence ${sv.reason}) — keep open, retry next pass`);
+            kept++;
+            continue;
+          }
+          console.log(`  #${it.number} CLOSED — recovered on site data (${sv.reason})`);
+        }
+        verdicts.push({ number: it.number, title: it.title, action: 'close', reason: 'site-evidence', detail: `${sv.reason}: ${sv.evidence}`, runId: null, runRepo: null });
+        closed++;
+        continue;
+      }
+      console.log(`  #${it.number} "${it.workflow}" — corpus paused, site evidence: ${sv.reason} — keep open`);
       verdicts.push({
         number: it.number,
         title: it.title,
         action: 'keep',
         reason: 'corpus-account-paused',
+        // Il consumatore (needs-human-sweep) lascia intatta una `keep` con questo motivo: il dettaglio della prova resta a parte.
+        detail: target ? `site-evidence:${sv.reason}` : null,
         runId: null,
         runRepo: null,
       });

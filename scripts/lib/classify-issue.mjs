@@ -68,6 +68,10 @@ import {
  *                       l'esclusione dalla promozione esisteva solo nel pool del
  *                       PARKED-RETRY di `followup-drainer.mjs`, cioè per chi era
  *                       già stato parcheggiato — non alla porta d'ingresso.
+ *   `corpus-runner`     allarme del runner del corpus su Cloud Run (`runner/lib/issue-report.mjs`):
+ *                       il corpus non ha piu' un repository GitHub su cui il fixer possa aprire PR, quindi la
+ *                       issue resta aperta come allarme per l'orchestratore e non va ne' a `agent:fix` ne'
+ *                       in coda (e il drainer non la chiude per age-out).
  *   `operations-audit-review` review-only L11: l'audit tecnico ha evidenza
  *                       insufficiente per una coda bounded e attende la
  *                       prossima verifica, non un run del fixer.
@@ -79,7 +83,8 @@ import {
  * proprietario del 2026-07-05 («Rimuovi tutte le guardie»), e riesumarle qui
  * sarebbe reintrodurre di soppiatto una guardrail di categoria.
  */
-export const FIXER_EXEMPT_LABELS = ['keep-open', 'agent:no-age-out', 'operations-audit-review'];
+export const CORPUS_RUNNER_LABEL = 'corpus-runner';
+export const FIXER_EXEMPT_LABELS = ['keep-open', 'agent:no-age-out', 'operations-audit-review', CORPUS_RUNNER_LABEL];
 export const AUTOMATION_DEFERRED_LABEL = 'automation-deferred';
 
 /**
@@ -178,6 +183,7 @@ export function classifyIssue(title = '', labels = [], body = '', options = {}) 
     autofix,
     route,
     fuPrio,
+    corpusRunnerAlarm: has(CORPUS_RUNNER_LABEL),
     policyVersion: risk.policyVersion,
     automationBlocked,
     riskBlocked,
