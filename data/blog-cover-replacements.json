@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-16",
   "generatedLimit": 150,
   "items": {
     "article-como-manifestazioni-24-ottobre": {
@@ -11,7 +11,7 @@
       "recordFile": "packages/articles/content/image-credits/blog/article-como-manifestazioni-24-ottobre.json",
       "proofLevel": 5,
       "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 2365490373641,
+      "priority": 2081490373641,
       "references": [
         {
           "section": "frontaliere",
@@ -26,29 +26,6 @@
       "provider": "openai-codex",
       "generatedAt": "2026-10-19T03:33:59.885Z"
     },
-    "article-nobel-economia-fehr-2026": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-nobel-economia-fehr-2026.webp",
-      "toCover": "/images/blog/article-nobel-economia-fehr-2026.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-nobel-economia-fehr-2026.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 2019518469940,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "nobel-economia-fehr-2026",
-          "category": "novita",
-          "date": "2026-10-09T03:22:15.837Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-nobel-economia-fehr-2026",
-      "provider": "openai-codex",
-      "generatedAt": "2026-10-09T13:05:39.234Z"
-    },
     "article-quota-regionale-salute-2027": {
       "mode": "generated",
       "status": "generated",
@@ -57,7 +34,7 @@
       "recordFile": "packages/articles/content/image-credits/blog/article-quota-regionale-salute-2027.json",
       "proofLevel": 5,
       "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1919541316836,
+      "priority": 1923012348364,
       "references": [
         {
           "section": "frontaliere",
@@ -71,6 +48,29 @@
       "generatedAssetId": "article-quota-regionale-salute-2027",
       "provider": "openai-codex",
       "generatedAt": "2026-11-02T22:45:05.432Z"
+    },
+    "article-nobel-economia-fehr-2026": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-nobel-economia-fehr-2026.webp",
+      "toCover": "/images/blog/article-nobel-economia-fehr-2026.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-nobel-economia-fehr-2026.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1908518469940,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "nobel-economia-fehr-2026",
+          "category": "novita",
+          "date": "2026-10-09T03:22:15.837Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-nobel-economia-fehr-2026",
+      "provider": "openai-codex",
+      "generatedAt": "2026-10-09T13:05:39.234Z"
     },
     "article-appenzello-disoccupazione-novembre": {
       "mode": "generated",
@@ -140,6 +140,29 @@
       "generatedAssetId": "article-argovia-uso-gomma-polizia",
       "provider": "openai-codex",
       "generatedAt": "2026-12-06T00:41:25.539Z"
+    },
+    "article-assenze-scuola-cadenazzo": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-assenze-scuola-cadenazzo.webp",
+      "toCover": "/images/blog/article-assenze-scuola-cadenazzo.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-assenze-scuola-cadenazzo.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ti",
+          "id": "assenze-scuola-cadenazzo",
+          "category": "pratico",
+          "date": "2026-12-08T10:47:52.607Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-assenze-scuola-cadenazzo",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T21:13:02.422Z"
     },
     "article-assistente-ia-turgovia-appalto": {
       "mode": "generated",
@@ -279,6 +302,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T07:56:31.333Z"
     },
+    "article-civilla-portale-casa-gratis": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-civilla-portale-casa-gratis.webp",
+      "toCover": "/images/blog/article-civilla-portale-casa-gratis.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-civilla-portale-casa-gratis.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "civilla-portale-casa-gratis",
+          "category": "pratico",
+          "date": "2026-12-08T19:17:36.137Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-civilla-portale-casa-gratis",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T19:17:23.600Z"
+    },
     "article-corte-sole-chiasso-inchiesta": {
       "mode": "generated",
       "status": "generated",
@@ -347,6 +393,98 @@
       "generatedAssetId": "article-disoccupati-soletta-novembre",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T22:23:50.808Z"
+    },
+    "article-djes-proposte-infanzia-respinte": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-djes-proposte-infanzia-respinte.webp",
+      "toCover": "/images/blog/article-djes-proposte-infanzia-respinte.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-djes-proposte-infanzia-respinte.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-vd",
+          "id": "djes-proposte-infanzia-respinte",
+          "category": "novita",
+          "date": "2026-12-08T17:37:06.007Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-djes-proposte-infanzia-respinte",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T17:36:56.453Z"
+    },
+    "article-documento-perdita-furto-obvaldo": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-documento-perdita-furto-obvaldo.webp",
+      "toCover": "/images/blog/article-documento-perdita-furto-obvaldo.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-documento-perdita-furto-obvaldo.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ow",
+          "id": "documento-perdita-furto-obvaldo",
+          "category": "pratico",
+          "date": "2026-12-08T21:50:50.493Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-documento-perdita-furto-obvaldo",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T21:50:37.644Z"
+    },
+    "article-eventi-vaud-economie-locali": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-eventi-vaud-economie-locali.webp",
+      "toCover": "/images/blog/article-eventi-vaud-economie-locali.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-eventi-vaud-economie-locali.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-vd",
+          "id": "eventi-vaud-economie-locali",
+          "category": "novita",
+          "date": "2026-12-08T23:37:12.409Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-eventi-vaud-economie-locali",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T23:37:03.362Z"
+    },
+    "article-flawil-incendio-azienda-2026": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-flawil-incendio-azienda-2026.webp",
+      "toCover": "/images/blog/article-flawil-incendio-azienda-2026.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-flawil-incendio-azienda-2026.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-sg",
+          "id": "flawil-incendio-azienda-2026",
+          "category": "novita",
+          "date": "2026-12-08T09:34:44.429Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-flawil-incendio-azienda-2026",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T09:34:26.941Z"
     },
     "article-foreste-friburghesi-sicurezza-rischi": {
       "mode": "generated",
@@ -486,6 +624,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-06T22:38:48.959Z"
     },
+    "article-haute-sorne-voto-preventivo": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-haute-sorne-voto-preventivo.webp",
+      "toCover": "/images/blog/article-haute-sorne-voto-preventivo.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-haute-sorne-voto-preventivo.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ju",
+          "id": "haute-sorne-voto-preventivo",
+          "category": "novita",
+          "date": "2026-12-07T21:21:10.210Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-haute-sorne-voto-preventivo",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T09:15:25.277Z"
+    },
     "article-hess-ortopedia-ospedali-fmi": {
       "mode": "generated",
       "status": "generated",
@@ -578,6 +739,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T23:35:39.733Z"
     },
+    "article-identita-biometrica-obvaldo": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-identita-biometrica-obvaldo.webp",
+      "toCover": "/images/blog/article-identita-biometrica-obvaldo.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-identita-biometrica-obvaldo.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ow",
+          "id": "identita-biometrica-obvaldo",
+          "category": "pratico",
+          "date": "2026-12-08T15:06:37.916Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-identita-biometrica-obvaldo",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T15:06:26.625Z"
+    },
     "article-imprese-vallese-avvio-2024": {
       "mode": "generated",
       "status": "generated",
@@ -624,6 +808,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-06T01:10:00.607Z"
     },
+    "article-laderach-300-sedi-crescita": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-laderach-300-sedi-crescita.webp",
+      "toCover": "/images/blog/article-laderach-300-sedi-crescita.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-laderach-300-sedi-crescita.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "laderach-300-sedi-crescita",
+          "category": "novita",
+          "date": "2026-12-08T07:21:06.668Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-laderach-300-sedi-crescita",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T07:20:56.515Z"
+    },
     "article-lelanderon-acqua-9-dicembre": {
       "mode": "generated",
       "status": "generated",
@@ -669,6 +876,29 @@
       "generatedAssetId": "article-lucerna-sede-rinnovo-uffici",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T20:41:19.717Z"
+    },
+    "article-madesimo-grigioni-regole": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-madesimo-grigioni-regole.webp",
+      "toCover": "/images/blog/article-madesimo-grigioni-regole.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-madesimo-grigioni-regole.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "madesimo-grigioni-regole",
+          "category": "pratico",
+          "date": "2026-12-08T07:15:02.532Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-madesimo-grigioni-regole",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T07:14:44.504Z"
     },
     "article-nidvaldo-attivita-costi": {
       "mode": "generated",
@@ -808,6 +1038,52 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T03:02:33.579Z"
     },
+    "article-parco-naturale-sciaffusa-2028": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-parco-naturale-sciaffusa-2028.webp",
+      "toCover": "/images/blog/article-parco-naturale-sciaffusa-2028.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-parco-naturale-sciaffusa-2028.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-sh",
+          "id": "parco-naturale-sciaffusa-2028",
+          "category": "novita",
+          "date": "2026-12-08T22:26:18.213Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-parco-naturale-sciaffusa-2028",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T22:26:09.038Z"
+    },
+    "article-pbl-salari-trattative": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-pbl-salari-trattative.webp",
+      "toCover": "/images/blog/article-pbl-salari-trattative.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-pbl-salari-trattative.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-basilea",
+          "id": "pbl-salari-trattative",
+          "category": "novita",
+          "date": "2026-12-08T11:08:53.068Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-pbl-salari-trattative",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T11:08:42.215Z"
+    },
     "article-permesso-dimora-b-nidvaldo-informazioni-base": {
       "mode": "generated",
       "status": "generated",
@@ -830,6 +1106,52 @@
       "generatedAssetId": "article-permesso-dimora-b-nidvaldo-informazioni-base",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T03:25:45.994Z"
+    },
+    "article-poggiridenti-grigioni-regole": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-poggiridenti-grigioni-regole.webp",
+      "toCover": "/images/blog/article-poggiridenti-grigioni-regole.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-poggiridenti-grigioni-regole.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "poggiridenti-grigioni-regole",
+          "category": "pratico",
+          "date": "2026-12-08T19:16:58.526Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "generatedAssetId": "article-poggiridenti-grigioni-regole",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T19:16:44.050Z"
+    },
+    "article-police-etrangers-permessi-giura": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-police-etrangers-permessi-giura.webp",
+      "toCover": "/images/blog/article-police-etrangers-permessi-giura.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-police-etrangers-permessi-giura.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ju",
+          "id": "police-etrangers-permessi-giura",
+          "category": "pratico",
+          "date": "2026-12-08T21:00:59.429Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-police-etrangers-permessi-giura",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T21:00:48.238Z"
     },
     "article-riedberg-tunnel-a9-2027": {
       "mode": "generated",
@@ -877,6 +1199,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T03:28:01.955Z"
     },
+    "article-riscaldamento-rinnovabile-schaffhausen": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-riscaldamento-rinnovabile-schaffhausen.webp",
+      "toCover": "/images/blog/article-riscaldamento-rinnovabile-schaffhausen.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-riscaldamento-rinnovabile-schaffhausen.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-sh",
+          "id": "riscaldamento-rinnovabile-schaffhausen",
+          "category": "pratico",
+          "date": "2026-12-08T16:24:35.971Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-riscaldamento-rinnovabile-schaffhausen",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T16:24:26.086Z"
+    },
     "article-salario-minimo-argovia-cantone": {
       "mode": "generated",
       "status": "generated",
@@ -899,6 +1244,29 @@
       "generatedAssetId": "article-salario-minimo-argovia-cantone",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T21:59:11.375Z"
+    },
+    "article-san-gallo-cercatori-novembre-rav": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-san-gallo-cercatori-novembre-rav.webp",
+      "toCover": "/images/blog/article-san-gallo-cercatori-novembre-rav.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-san-gallo-cercatori-novembre-rav.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-sg",
+          "id": "san-gallo-cercatori-novembre-rav",
+          "category": "novita",
+          "date": "2026-12-07T22:01:33.929Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-san-gallo-cercatori-novembre-rav",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T10:25:00.356Z"
     },
     "article-schwyz-vendite-elettricita-2025": {
       "mode": "generated",
@@ -923,6 +1291,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T10:21:58.013Z"
     },
+    "article-soletta-dibattito-budget-2027": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-soletta-dibattito-budget-2027.webp",
+      "toCover": "/images/blog/article-soletta-dibattito-budget-2027.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-soletta-dibattito-budget-2027.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-so",
+          "id": "soletta-dibattito-budget-2027",
+          "category": "novita",
+          "date": "2026-12-08T16:06:51.695Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-soletta-dibattito-budget-2027",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T16:06:39.791Z"
+    },
     "article-spital-thun-accuse-chirurgo": {
       "mode": "generated",
       "status": "generated",
@@ -946,6 +1337,52 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-08T00:37:25.491Z"
     },
+    "article-statuto-s-ticino-occupazione-quadri": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-statuto-s-ticino-occupazione-quadri.webp",
+      "toCover": "/images/blog/article-statuto-s-ticino-occupazione-quadri.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-statuto-s-ticino-occupazione-quadri.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-ti",
+          "id": "statuto-s-ticino-occupazione-quadri",
+          "category": "pratico",
+          "date": "2026-12-08T16:46:52.116Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-statuto-s-ticino-occupazione-quadri",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T16:46:40.708Z"
+    },
+    "article-stipendi-friburgo-indexazione": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-stipendi-friburgo-indexazione.webp",
+      "toCover": "/images/blog/article-stipendi-friburgo-indexazione.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-stipendi-friburgo-indexazione.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-fr",
+          "id": "stipendi-friburgo-indexazione",
+          "category": "novita",
+          "date": "2026-12-08T07:40:11.437Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-stipendi-friburgo-indexazione",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T07:39:46.992Z"
+    },
     "article-strisce-vibranti-chur-ringstrasse": {
       "mode": "generated",
       "status": "generated",
@@ -968,6 +1405,29 @@
       "generatedAssetId": "article-strisce-vibranti-chur-ringstrasse",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T01:48:50.921Z"
+    },
+    "article-taglio-organico-giustizia-zurigo": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-taglio-organico-giustizia-zurigo.webp",
+      "toCover": "/images/blog/article-taglio-organico-giustizia-zurigo.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-taglio-organico-giustizia-zurigo.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-zh",
+          "id": "taglio-organico-giustizia-zurigo",
+          "category": "novita",
+          "date": "2026-12-08T05:32:24.369Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-taglio-organico-giustizia-zurigo",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T10:26:04.367Z"
     },
     "article-test-alimenti-scadenza-ticino": {
       "mode": "generated",
@@ -1014,6 +1474,29 @@
       "generatedAssetId": "article-thielle-pfas-lucci-siluri",
       "provider": "openai-codex",
       "generatedAt": "2026-12-06T03:16:04.000Z"
+    },
+    "article-thun-aumenti-salari-personale": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-thun-aumenti-salari-personale.webp",
+      "toCover": "/images/blog/article-thun-aumenti-salari-personale.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-thun-aumenti-salari-personale.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-be",
+          "id": "thun-aumenti-salari-personale",
+          "category": "novita",
+          "date": "2026-12-09T00:20:03.252Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-thun-aumenti-salari-personale",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-09T00:19:42.733Z"
     },
     "article-ticino-deduzioni-figli-gennaio": {
       "mode": "generated",
@@ -1176,6 +1659,29 @@
       "provider": "openai-codex",
       "generatedAt": "2026-12-06T18:01:18.579Z"
     },
+    "article-zug-13-ahv-prima-rata": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-zug-13-ahv-prima-rata.webp",
+      "toCover": "/images/blog/article-zug-13-ahv-prima-rata.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-zug-13-ahv-prima-rata.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-zg",
+          "id": "zug-13-ahv-prima-rata",
+          "category": "pensione",
+          "date": "2026-12-08T06:07:12.426Z",
+          "updatedAt": null,
+          "authorSlug": "laura-bianchi"
+        }
+      ],
+      "generatedAssetId": "article-zug-13-ahv-prima-rata",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T06:07:02.875Z"
+    },
     "article-zugo-prestazioni-aliquota-2026": {
       "mode": "generated",
       "status": "generated",
@@ -1198,6 +1704,29 @@
       "generatedAssetId": "article-zugo-prestazioni-aliquota-2026",
       "provider": "openai-codex",
       "generatedAt": "2026-12-07T18:07:31.056Z"
+    },
+    "article-zurigo-case-acquisto-78m": {
+      "mode": "generated",
+      "status": "generated",
+      "fromCover": "/images/blog/article-zurigo-case-acquisto-78m.webp",
+      "toCover": "/images/blog/article-zurigo-case-acquisto-78m.webp",
+      "recordFile": "packages/articles/content/image-credits/blog/article-zurigo-case-acquisto-78m.json",
+      "proofLevel": 5,
+      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
+      "priority": 1797,
+      "references": [
+        {
+          "section": "canton-zh",
+          "id": "zurigo-case-acquisto-78m",
+          "category": "novita",
+          "date": "2026-12-08T10:41:08.229Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "generatedAssetId": "article-zurigo-case-acquisto-78m",
+      "provider": "openai-codex",
+      "generatedAt": "2026-12-08T10:40:58.307Z"
     },
     "article-alloggi-chaux-de-fonds-2027": {
       "mode": "generated",
@@ -2923,583 +3452,75 @@
       "generatedAssetId": "article-uri-rincaro-statali-2027",
       "provider": "openai-codex",
       "generatedAt": "2026-12-05T10:46:29.373Z"
-    },
-    "article-uri-targhe-collaudo-auto": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-uri-targhe-collaudo-auto.webp",
-      "toCover": "/images/blog/article-uri-targhe-collaudo-auto.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-uri-targhe-collaudo-auto.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "uri-targhe-collaudo-auto",
-          "category": "pratico",
-          "date": "2026-11-27T06:40:45.639Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-uri-targhe-collaudo-auto",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-05T11:06:21.132Z"
-    },
-    "article-vcs-riconoscimento-nidvaldo": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-vcs-riconoscimento-nidvaldo.webp",
-      "toCover": "/images/blog/article-vcs-riconoscimento-nidvaldo.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-vcs-riconoscimento-nidvaldo.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "canton-nw",
-          "id": "vcs-riconoscimento-nidvaldo",
-          "category": "novita",
-          "date": "2026-11-28T20:24:18.155Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-vcs-riconoscimento-nidvaldo",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-28T20:24:02.416Z"
-    },
-    "article-vigilanza-stato-civile": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-vigilanza-stato-civile.webp",
-      "toCover": "/images/blog/article-vigilanza-stato-civile.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-vigilanza-stato-civile.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "canton-appenzello",
-          "id": "vigilanza-stato-civile",
-          "category": "novita",
-          "date": "2026-12-04T13:02:38.336Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-vigilanza-stato-civile",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-04T13:02:27.593Z"
-    },
-    "article-voto-federale-iniziative-referendum": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-voto-federale-iniziative-referendum.webp",
-      "toCover": "/images/blog/article-voto-federale-iniziative-referendum.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-voto-federale-iniziative-referendum.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "voto-federale-iniziative-referendum",
-          "category": "pratico",
-          "date": "2026-11-28T01:17:55.737Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-voto-federale-iniziative-referendum",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-05T13:10:15.212Z"
-    },
-    "article-voto-federale-soglie-svitto": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-voto-federale-soglie-svitto.webp",
-      "toCover": "/images/blog/article-voto-federale-soglie-svitto.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-voto-federale-soglie-svitto.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "voto-federale-soglie-svitto",
-          "category": "pratico",
-          "date": "2026-11-27T23:01:26.159Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-voto-federale-soglie-svitto",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-27T23:01:17.170Z"
-    },
-    "article-voto-polizia-appenzello": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-voto-polizia-appenzello.webp",
-      "toCover": "/images/blog/article-voto-polizia-appenzello.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-voto-polizia-appenzello.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1796,
-      "references": [
-        {
-          "section": "canton-appenzello",
-          "id": "voto-polizia-appenzello",
-          "category": "novita",
-          "date": "2026-12-05T12:54:42.154Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-voto-polizia-appenzello",
-      "provider": "openai-codex",
-      "generatedAt": "2026-12-05T12:54:30.586Z"
-    },
-    "article-a2-rodi-lavori-finiti": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-a2-rodi-lavori-finiti.webp",
-      "toCover": "/images/blog/article-a2-rodi-lavori-finiti.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-a2-rodi-lavori-finiti.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "a2-rodi-lavori-finiti",
-          "category": "novita",
-          "date": "2026-11-20T14:32:05.948Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-a2-rodi-lavori-finiti",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-20T14:31:52.158Z"
-    },
-    "article-blocco-roccia-meiental": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-blocco-roccia-meiental.webp",
-      "toCover": "/images/blog/article-blocco-roccia-meiental.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-blocco-roccia-meiental.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-ur",
-          "id": "blocco-roccia-meiental",
-          "category": "pratico",
-          "date": "2026-11-20T16:58:49.042Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-blocco-roccia-meiental",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-20T16:58:36.697Z"
-    },
-    "article-bollettino-frontaliere-2026-11-15": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-bollettino-frontaliere-2026-11-15.webp",
-      "toCover": "/images/blog/article-bollettino-frontaliere-2026-11-15.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-bollettino-frontaliere-2026-11-15.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "bollettino-frontaliere-2026-11-15",
-          "category": "novita",
-          "date": "2026-11-15T12:38:22.386Z",
-          "updatedAt": null,
-          "authorSlug": "marco-ferrari"
-        }
-      ],
-      "generatedAssetId": "article-bollettino-frontaliere-2026-11-15",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-15T12:38:08.735Z"
-    },
-    "article-bollettino-frontaliere-2026-11-19": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-bollettino-frontaliere-2026-11-19.webp",
-      "toCover": "/images/blog/article-bollettino-frontaliere-2026-11-19.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-bollettino-frontaliere-2026-11-19.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "bollettino-frontaliere-2026-11-19",
-          "category": "novita",
-          "date": "2026-11-19T14:21:01.228Z",
-          "updatedAt": null,
-          "authorSlug": "laura-bianchi"
-        }
-      ],
-      "generatedAssetId": "article-bollettino-frontaliere-2026-11-19",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-19T14:20:48.833Z"
-    },
-    "article-bollettino-frontaliere-2026-11-20": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-bollettino-frontaliere-2026-11-20.webp",
-      "toCover": "/images/blog/article-bollettino-frontaliere-2026-11-20.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-bollettino-frontaliere-2026-11-20.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "bollettino-frontaliere-2026-11-20",
-          "category": "novita",
-          "date": "2026-11-20T13:58:11.410Z",
-          "updatedAt": null,
-          "authorSlug": "samuele-valente"
-        }
-      ],
-      "generatedAssetId": "article-bollettino-frontaliere-2026-11-20",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-20T13:57:46.032Z"
-    },
-    "article-cantonsrat-respinge-puk-soh": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-cantonsrat-respinge-puk-soh.webp",
-      "toCover": "/images/blog/article-cantonsrat-respinge-puk-soh.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-cantonsrat-respinge-puk-soh.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-so",
-          "id": "cantonsrat-respinge-puk-soh",
-          "category": "novita",
-          "date": "2026-11-13T12:05:22.358Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-cantonsrat-respinge-puk-soh",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T12:05:05.941Z"
-    },
-    "article-commissioni-divise-preventivo": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-commissioni-divise-preventivo.webp",
-      "toCover": "/images/blog/article-commissioni-divise-preventivo.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-commissioni-divise-preventivo.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "commissioni-divise-preventivo",
-          "category": "novita",
-          "date": "2026-11-21T05:20:05.848Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-commissioni-divise-preventivo",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-21T05:19:48.010Z"
-    },
-    "article-decisioni-grand-conseil-10-novembre": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-decisioni-grand-conseil-10-novembre.webp",
-      "toCover": "/images/blog/article-decisioni-grand-conseil-10-novembre.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-decisioni-grand-conseil-10-novembre.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-vd",
-          "id": "decisioni-grand-conseil-10-novembre",
-          "category": "novita",
-          "date": "2026-11-13T05:02:37.860Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-decisioni-grand-conseil-10-novembre",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T05:02:05.128Z"
-    },
-    "article-festival-ai-lugano-aree": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-festival-ai-lugano-aree.webp",
-      "toCover": "/images/blog/article-festival-ai-lugano-aree.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-festival-ai-lugano-aree.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "festival-ai-lugano-aree",
-          "category": "novita",
-          "date": "2026-11-21T08:36:27.600Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-festival-ai-lugano-aree",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-21T12:12:07.288Z"
-    },
-    "article-fiscalita-svizzera-tre-livelli": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-fiscalita-svizzera-tre-livelli.webp",
-      "toCover": "/images/blog/article-fiscalita-svizzera-tre-livelli.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-fiscalita-svizzera-tre-livelli.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "svizzera",
-          "id": "fiscalita-svizzera-tre-livelli",
-          "category": "fiscale",
-          "date": "2026-11-13T01:58:45.077Z",
-          "updatedAt": null,
-          "authorSlug": "marco-ferrari"
-        }
-      ],
-      "generatedAssetId": "article-fiscalita-svizzera-tre-livelli",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T01:58:33.005Z"
-    },
-    "article-frontalieri-disoccupati-costi-aggiuntivi": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-frontalieri-disoccupati-costi-aggiuntivi.webp",
-      "toCover": "/images/blog/article-frontalieri-disoccupati-costi-aggiuntivi.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-frontalieri-disoccupati-costi-aggiuntivi.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "frontaliere",
-          "id": "frontalieri-disoccupati-costi-aggiuntivi",
-          "category": "novita",
-          "date": "2026-11-13T11:43:28.521Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-frontalieri-disoccupati-costi-aggiuntivi",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T11:43:09.190Z"
-    },
-    "article-gov-svitto-respinge-autorizzazione": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-gov-svitto-respinge-autorizzazione.webp",
-      "toCover": "/images/blog/article-gov-svitto-respinge-autorizzazione.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-gov-svitto-respinge-autorizzazione.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-sz",
-          "id": "gov-svitto-respinge-autorizzazione",
-          "category": "novita",
-          "date": "2026-11-21T16:32:04.766Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-gov-svitto-respinge-autorizzazione",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-21T16:31:53.016Z"
-    },
-    "article-gruyere-studio-mobilita-profondo": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-gruyere-studio-mobilita-profondo.webp",
-      "toCover": "/images/blog/article-gruyere-studio-mobilita-profondo.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-gruyere-studio-mobilita-profondo.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-fr",
-          "id": "gruyere-studio-mobilita-profondo",
-          "category": "novita",
-          "date": "2026-11-20T10:27:53.106Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-gruyere-studio-mobilita-profondo",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-21T12:10:33.659Z"
-    },
-    "article-herisau-chiude-confezione-tende": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-herisau-chiude-confezione-tende.webp",
-      "toCover": "/images/blog/article-herisau-chiude-confezione-tende.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-herisau-chiude-confezione-tende.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-appenzello",
-          "id": "herisau-chiude-confezione-tende",
-          "category": "novita",
-          "date": "2026-11-20T19:03:28.168Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-herisau-chiude-confezione-tende",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-20T19:03:15.467Z"
-    },
-    "article-hospitale-jura-bwk-esercitazione": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-hospitale-jura-bwk-esercitazione.webp",
-      "toCover": "/images/blog/article-hospitale-jura-bwk-esercitazione.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-hospitale-jura-bwk-esercitazione.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-ju",
-          "id": "hospitale-jura-bwk-esercitazione",
-          "category": "pratico",
-          "date": "2026-11-21T06:26:15.732Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-hospitale-jura-bwk-esercitazione",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-21T06:25:50.150Z"
-    },
-    "article-imc-oberengadin-weekend": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-imc-oberengadin-weekend.webp",
-      "toCover": "/images/blog/article-imc-oberengadin-weekend.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-imc-oberengadin-weekend.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-gr",
-          "id": "imc-oberengadin-weekend",
-          "category": "novita",
-          "date": "2026-11-13T12:59:39.920Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-imc-oberengadin-weekend",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T12:59:25.378Z"
-    },
-    "article-incidenti-a1-goldach-san-gallo": {
-      "mode": "generated",
-      "status": "generated",
-      "fromCover": "/images/blog/article-incidenti-a1-goldach-san-gallo.webp",
-      "toCover": "/images/blog/article-incidenti-a1-goldach-san-gallo.webp",
-      "recordFile": "packages/articles/content/image-credits/blog/article-incidenti-a1-goldach-san-gallo.json",
-      "proofLevel": 5,
-      "reason": "Copertina del percorso redazionale senza licenza dimostrabile; sostituzione con illustrazione generata article-hero.",
-      "priority": 1795,
-      "references": [
-        {
-          "section": "canton-sg",
-          "id": "incidenti-a1-goldach-san-gallo",
-          "category": "pratico",
-          "date": "2026-11-13T11:54:52.366Z",
-          "updatedAt": null,
-          "authorSlug": "redazione"
-        }
-      ],
-      "generatedAssetId": "article-incidenti-a1-goldach-san-gallo",
-      "provider": "openai-codex",
-      "generatedAt": "2026-11-13T11:54:37.180Z"
     }
   },
   "rewrittenArticles": 0,
   "generatedKeys": [
     "article-como-manifestazioni-24-ottobre",
-    "article-nobel-economia-fehr-2026",
     "article-quota-regionale-salute-2027",
+    "article-nobel-economia-fehr-2026",
     "article-appenzello-disoccupazione-novembre",
     "article-argovia-servizi-premi-2027",
     "article-argovia-uso-gomma-polizia",
+    "article-assenze-scuola-cadenazzo",
     "article-assistente-ia-turgovia-appalto",
     "article-basilea-voto-dati-cantone",
     "article-bls-bonus-ex-ceo",
     "article-bulle-budget-deficit",
     "article-bus-linee-baar-cham",
     "article-cambio-orario-trasporti-grigioni",
+    "article-civilla-portale-casa-gratis",
     "article-corte-sole-chiasso-inchiesta",
     "article-cruscotto-energia-friburgo-comuni",
     "article-disoccupati-soletta-novembre",
+    "article-djes-proposte-infanzia-respinte",
+    "article-documento-perdita-furto-obvaldo",
+    "article-eventi-vaud-economie-locali",
+    "article-flawil-incendio-azienda-2026",
     "article-foreste-friburghesi-sicurezza-rischi",
     "article-friburgo-tasso-disoccupazione-novembre",
     "article-glarona-fattorie-calo",
     "article-glarona-fondi-aumenti-salari",
     "article-gruyere-solare-prezzi-mercato",
     "article-hacker-attacco-cliniche-ticino",
+    "article-haute-sorne-voto-preventivo",
     "article-hess-ortopedia-ospedali-fmi",
     "article-horw-divieto-dispositivi-scuola",
     "article-hotel-lucerna-notti-estive",
     "article-hotel-vaud-calo-estivo",
+    "article-identita-biometrica-obvaldo",
     "article-imprese-vallese-avvio-2024",
     "article-iniziativa-amministrazione-appenzello",
+    "article-laderach-300-sedi-crescita",
     "article-lelanderon-acqua-9-dicembre",
     "article-lucerna-sede-rinnovo-uffici",
+    "article-madesimo-grigioni-regole",
     "article-nidvaldo-attivita-costi",
     "article-obbligo-imp-urino-fuente",
     "article-orari-treni-bus-svitto-2026",
     "article-orario-chur-west-bus",
     "article-orario-vbsh-linee-2026",
     "article-ospedale-jura-thermoreseau-partenariato",
+    "article-parco-naturale-sciaffusa-2028",
+    "article-pbl-salari-trattative",
     "article-permesso-dimora-b-nidvaldo-informazioni-base",
+    "article-poggiridenti-grigioni-regole",
+    "article-police-etrangers-permessi-giura",
     "article-riedberg-tunnel-a9-2027",
     "article-riedberg-tunnel-apertura-2027",
+    "article-riscaldamento-rinnovabile-schaffhausen",
     "article-salario-minimo-argovia-cantone",
+    "article-san-gallo-cercatori-novembre-rav",
     "article-schwyz-vendite-elettricita-2025",
+    "article-soletta-dibattito-budget-2027",
     "article-spital-thun-accuse-chirurgo",
+    "article-statuto-s-ticino-occupazione-quadri",
+    "article-stipendi-friburgo-indexazione",
     "article-strisce-vibranti-chur-ringstrasse",
+    "article-taglio-organico-giustizia-zurigo",
     "article-test-alimenti-scadenza-ticino",
     "article-thielle-pfas-lucci-siluri",
+    "article-thun-aumenti-salari-personale",
     "article-ticino-deduzioni-figli-gennaio",
     "article-traffico-ticino-venerdi-sera",
     "article-turgovia-voto-soglie-federali",
@@ -3507,7 +3528,9 @@
     "article-voto-cantonale-soletta-guida",
     "article-voto-diretto-svizzera-guida",
     "article-voto-glarona-democrazia-diretta",
+    "article-zug-13-ahv-prima-rata",
     "article-zugo-prestazioni-aliquota-2026",
+    "article-zurigo-case-acquisto-78m",
     "article-alloggi-chaux-de-fonds-2027",
     "article-appenzello-esterno-risparmio-verifica",
     "article-assistenza-sociale-svitto-criterio-bisogno",
@@ -3582,29 +3605,6 @@
     "article-turgovia-insediamento-imprese",
     "article-tutela-maternita-contributi-svizzeri",
     "article-uri-portale-servizi-digitali",
-    "article-uri-rincaro-statali-2027",
-    "article-uri-targhe-collaudo-auto",
-    "article-vcs-riconoscimento-nidvaldo",
-    "article-vigilanza-stato-civile",
-    "article-voto-federale-iniziative-referendum",
-    "article-voto-federale-soglie-svitto",
-    "article-voto-polizia-appenzello",
-    "article-a2-rodi-lavori-finiti",
-    "article-blocco-roccia-meiental",
-    "article-bollettino-frontaliere-2026-11-15",
-    "article-bollettino-frontaliere-2026-11-19",
-    "article-bollettino-frontaliere-2026-11-20",
-    "article-cantonsrat-respinge-puk-soh",
-    "article-commissioni-divise-preventivo",
-    "article-decisioni-grand-conseil-10-novembre",
-    "article-festival-ai-lugano-aree",
-    "article-fiscalita-svizzera-tre-livelli",
-    "article-frontalieri-disoccupati-costi-aggiuntivi",
-    "article-gov-svitto-respinge-autorizzazione",
-    "article-gruyere-studio-mobilita-profondo",
-    "article-herisau-chiude-confezione-tende",
-    "article-hospitale-jura-bwk-esercitazione",
-    "article-imc-oberengadin-weekend",
-    "article-incidenti-a1-goldach-san-gallo"
+    "article-uri-rincaro-statali-2027"
   ]
 }
