@@ -7,6 +7,7 @@ import { buildPath } from '@/services/router';
 import { declineCandidateProposal } from '@/services/candidateJobProfile';
 import { createAssistedApplicationCheckout } from '@/services/assistedApplicationCheckout';
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
+import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 
 const SumUpPaymentWidget = lazy(() => import('@/components/community/SumUpPaymentWidget'));
 
@@ -23,6 +24,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
   const successUrl = () => new URL(buildPath({ activeTab: 'job-board' }, locale), window.location.origin);
 
   const checkout = async () => {
+    preloadSumUpPaymentWidget();
     setBusy(true);
     setFailed(false);
     Analytics.trackEvent('candidate_proposal_checkout_started');
