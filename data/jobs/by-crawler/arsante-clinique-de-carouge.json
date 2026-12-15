@@ -1,7 +1,7 @@
 {
   "crawlerKey": "arsante-clinique-de-carouge",
-  "assembledAt": "2026-12-08T21:19:01.416Z",
-  "runId": "48161487688",
+  "assembledAt": "2026-12-15T12:52:59.525Z",
+  "runId": "179733805813114086",
   "jobs": [
     {
       "id": "arsante-clinique-de-carouge-32da6f6e8dee",
@@ -34,7 +34,7 @@
       "url": "https://arsante.ch/emploi/medecin-assistant-en-pediatrie-4",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:49.749Z",
+      "crawledAt": "2026-12-15T12:51:38.878Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:49.749Z",
+      "validThrough": "2027-01-14T12:51:38.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://arsante.ch/emploi/medecin-expert-18",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:49.138Z",
+      "crawledAt": "2026-12-15T12:51:38.360Z",
       "addressLocality": "Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -159,7 +159,7 @@
       },
       "streetAddress": "Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:49.138Z",
+      "validThrough": "2027-01-14T12:51:38.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -177,23 +177,24 @@
       "title": "Apprenti·e assistant·e médical·e",
       "titleByLocale": {
         "it": "Apprendista assistente medico",
-        "en": "Medical Assistant Apprentice",
-        "de": "Medizinische/r Assistent/in Lehrling",
+        "en": "Apprentice Medical Assistant",
+        "de": "Lernende Medical Assistant",
         "fr": "Apprenti·e assistant·e médical·e"
       },
-      "description": "Arsanté vous propose un cursus de formation complet et axé sur des valeurs telles que l'interdisciplinarité, la qualité et l'innovation. En tant qu'assistant·e médical·e, votre domaine d'activité se situe au sein de cabinets médicaux. Vous êtes responsable de la prise en charge des patients, tout en assumant simultanément des tâches administratives. Votre rôle comprend la réalisation d'examens de laboratoire et radiographiques, ainsi que la réalisation des actes médico-techniques Conditions pour postuler en tant qu’apprenti·e : Pour postuler à un poste d'apprentissage ou faire une demande de stage votre dossier doit impérativement contenir les pièces suivantes :\n• CV avec photo\n• Lettre de motivation\n• 3 derniers bulletins scolaires (si moins de dix ans)\n• Rapports de stages\n• Certificats de travail\n• Test EVA (pour les apprentissages) Tout dossier ne contenant pas les pièces demandées ne sera pas retenu. Nous vous remercions également de bien vouloir nous faire parvenir le tout par mail et en format pdf.",
+      "description": "## Description\n\nArsanté vous propose un cursus de formation complet et axé sur des valeurs telles que l'interdisciplinarité, la qualité et l'innovation.\n\nEn tant qu'assistant·e médical·e, votre domaine d'activité se situe au sein de cabinets médicaux. Vous êtes responsable de la prise en charge des patients, tout en assumant simultanément des tâches administratives. Votre rôle comprend la réalisation d'examens de laboratoire et radiographiques, ainsi que la réalisation des actes médico-techniques\n\n## Conditions pour postuler en tant qu'apprenti·e\n\nPour postuler à un poste d'apprentissage ou faire une demande de stage votre dossier doit impérativement contenir les pièces suivantes :\n\n- CV avec photo\n- Lettre de motivation\n- 3 derniers bulletins scolaires (si moins de dix ans)\n- Rapports de stages\n- Certificats de travail\n- Test EVA (pour les apprentissages)\n\nTout dossier ne contenant pas les pièces demandées ne sera pas retenu.\n\nNous vous remercions également de bien vouloir nous faire parvenir le tout par mail et en format pdf.",
       "descriptionByLocale": {
-        "it": "Descrizione Arsanté offre un percorso di formazione completo e incentrato sui valori dell'interdisciplinarità, della qualità e dell'innovazione. Come assistente medico, il tuo campo di attività si svolge all'interno di studi medici. Sei responsabile dell'assistenza ai pazienti e contemporaneamente assumi compiti amministrativi. Il tuo ruolo include la realizzazione di esami di laboratorio e radiografici, nonché la realizzazione di atti medico-tecnici.\n• Requisiti per candidarsi come apprendista Per candidarsi a un posto di apprendistato o richiedere uno stage, il tuo dossier deve contenere obbligatoriamente i seguenti documenti: - CV con foto - Lettera di motivazione - Ultimi 3 bollettini scolastici (se inferiore a dieci anni) - Rapporti di stage - Certificati di lavoro - Test EVA (per gli apprendistati) Si prega di inviare il tutto via mail in formato pdf.",
-        "en": "Descrizione Arsanté offers a percorso di formazione completo e incentrato sui valori dell'interdisciplinarità, della qualità e dell'innovazione. Come assistente medico, il tuo campo di attività si svolge all'interno di studi medici. Sei responsabile dell'assistenza ai pazienti e contemporaneamente assumi compiti amministrativi. Il tuo ruolo include la realizzazione di esami di laboratorio e radiografici, nonché la realizzazione di atti medico-tecnici.\n• Requisiti per candidarsi come apprenticeista Per candidarsi a un posto di apprenistato o richiedere uno stage, il tuo dossier deve contenere obbligatoriamente i seguenti documenti: - CV con foto - Lettera di motivazione - Ultimi 3 bulletin scolastici (se inferiore a dieci anni) - Rapporti di stage - Certificati di lavoro - Test EVA (per gli apprenistati) Si prega di inviare il tutto via mail in pdf format.",
-        "de": "Descrizione Arsanté bietet einen percorso di formazione completo e incentrato sui valori dell 'interdisciplinarità, della qualità e dell'innovazione. Come assistente medico, il tuo campo di attività si svolge all 'interno di studi medici. Sei responsabile dell'assistenza ai pazienti e contemporaneamente assumi compiti amministrativi. Il tuo ruolo include la realizzazione di esami di laboratorio e radiografici, nonché la realizzazione di atti medico-tecnici.\n• Requisiti per candidarsi come apprenista Per candidarsi a un posto di apprenistato o richiedere uno stage, il tuo dossier deve contenere obbligatoriamente i seguenti documenti: - CV con foto - Lettera di motivazione - Ultimi 3 bulletin scolastici (se inferiore a dieci anni) - Rapporti di stage - Certificati di lavoro - Test EVA (per gli apprenistati) Si prega di inviare il tutto via mail in formato pdf.",
-        "fr": "Arsanté vous propose un cursus de formation complet et axé sur des valeurs telles que l'interdisciplinarité, la qualité et l'innovation. En tant qu'assistant·e médical·e, votre domaine d'activité se situe au sein de cabinets médicaux. Vous êtes responsable de la prise en charge des patients, tout en assumant simultanément des tâches administratives. Votre rôle comprend la réalisation d'examens de laboratoire et radiographiques, ainsi que la réalisation des actes médico-techniques Conditions pour postuler en tant qu’apprenti·e : Pour postuler à un poste d'apprentissage ou faire une demande de stage votre dossier doit impérativement contenir les pièces suivantes :\n• CV avec photo\n• Lettre de motivation\n• 3 derniers bulletins scolaires (si moins de dix ans)\n• Rapports de stages\n• Certificats de travail\n• Test EVA (pour les apprentissages) Tout dossier ne contenant pas les pièces demandées ne sera pas retenu. Nous vous remercions également de bien vouloir nous faire parvenir le tout par mail et en format pdf."
+        "it": "Descrizione\n\nArsanté vi propone un percorso di formazione completo e incentrato su valori quali l'interdisciplinarità, la qualità e l'innovazione.\n\nIn qualità di assistente medico, il vostro campo di attività si situa all'interno di studi medici. Siete responsabili della presa in carico dei pazienti, assumendo al contempo anche compiti amministrativi. Il vostro ruolo comprende l'esecuzione di esami di laboratorio e radiografici, nonché l'esecuzione di atti medico-tecnici.\n\nCondizioni per candidarsi come apprendista\n\nPer candidarsi a una posizione di apprendistato o per presentare una richiesta di stage, il vostro dossier deve assolutamente contenere i seguenti documenti:\n\n- CV con foto\n- Lettera di motivazione\n- Ultimi 3 bollettini scolastici (se inferiore ai dieci anni)\n- Rapporti di stage\n- Certificati di lavoro\n- Test EVA (per gli apprendistati)\n\nOgni dossier che non contiene i documenti richiesti non sarà preso in considerazione.\n\nVi ringraziamo inoltre di volerci inviare il tutto per e-mail e in formato PDF.",
+        "en": "Description\n\nArsanté offers you a comprehensive training programme focused on values such as interdisciplinarity, quality and innovation.\n\nAs a medical assistant, your field of work is within medical practices. You are responsible for the care of patients, while simultaneously taking on administrative tasks. Your role includes performing laboratory and radiographic examinations, as well as carrying out medical-technical procedures.\n\nConditions for applying as an apprentice\n\nTo apply for an apprenticeship position or to request an internship, your application must include the following documents:\n\n- CV with photo\n- Cover letter\n- Last 3 school report cards (if less than ten years)\n- Internship reports\n- Employment certificates\n- EVA test (for apprenticeships)\n\nAny application that does not contain the requested documents will not be considered.\n\nWe would also ask you to send us everything by e-mail and in PDF format.",
+        "de": "Beschreibung\n\nArsanté bietet Ihnen eine umfassende Ausbildung, die auf Werte wie Interdisziplinarität, Qualität und Innovation ausgerichtet ist.\n\nAls Medical Assistant liegt Ihr Tätigkeitsbereich in Arztpraxen. Sie sind für die Betreuung der Patientinnen und Patienten verantwortlich und übernehmen gleichzeitig administrative Aufgaben. Zu Ihrer Rolle gehört die Durchführung von Labor- und radiologischen Untersuchungen sowie die Ausführung medizinisch-technischer Handlungen.\n\nBedingungen für die Bewerbung als Lernende/r\n\nFür eine Bewerbung um eine Lehrstelle oder für ein Praktikum muss Ihre Bewerbung unbedingt die folgenden Unterlagen enthalten:\n\n- Lebenslauf mit Foto\n- Motivationsschreiben\n- Die letzten 3 Schulzeugnisse (sofern weniger als zehn Jahre)\n- Praktikumsberichte\n- Arbeitszeugnisse\n- EVA-Test (für Lehrverhältnisse)\n\nBewerbungen, die die verlangten Unterlagen nicht enthalten, werden nicht berücksichtigt.\n\nBitte senden Sie uns zudem alles per E-Mail und im PDF-Format.",
+        "fr": "Description\n\nArsanté vous propose un cursus de formation complet et axé sur des valeurs telles que l'interdisciplinarité, la qualité et l'innovation.\n\nEn tant qu'assistant·e médical·e, votre domaine d'activité se situe au sein de cabinets médicaux. Vous êtes responsable de la prise en charge des patients, tout en assumant simultanément des tâches administratives. Votre rôle comprend la réalisation d'examens de laboratoire et radiographiques, ainsi que la réalisation des actes médico-techniques\n\nConditions pour postuler en tant qu'apprenti·e\n\nPour postuler à un poste d'apprentissage ou faire une demande de stage votre dossier doit impérativement contenir les pièces suivantes :\n\n- CV avec photo\n- Lettre de motivation\n- 3 derniers bulletins scolaires (si moins de dix ans)\n- Rapports de stages\n- Certificats de travail\n- Test EVA (pour les apprentissages)\n\nTout dossier ne contenant pas les pièces demandées ne sera pas retenu.\n\nNous vous remercions également de bien vouloir nous faire parvenir le tout par mail et en format pdf."
       },
+      "needsRetranslation": true,
       "location": "Carouge",
       "canton": "GE",
       "url": "https://arsante.ch/emploi/apprenti-e-assistant-e-medical-e-20",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:48.522Z",
+      "crawledAt": "2026-12-15T12:51:37.889Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -218,7 +219,9 @@
           "Ultimi 3 bulletin scolastici (se inferiore a dieci anni)",
           "Rapporti di stage",
           "Certificati di lavoro",
-          "Test EVA (per gli apprendistati)"
+          "Test EVA (per gli apprendistati)",
+          "Ultimi 3 bollettini scolastici (se inferiore ai dieci anni)",
+          "Invio completo del dossier per e-mail, in formato PDF"
         ],
         "en": [
           "CV with photo",
@@ -226,7 +229,18 @@
           "Last 3 school report cards (if less than ten years ago)",
           "Internship reports",
           "Work certificates",
-          "EVA test (for apprenticeships)"
+          "EVA test (for apprenticeships)",
+          "Last 3 school report cards (if less than ten years)",
+          "Employment certificates"
+        ],
+        "de": [
+          "Lebenslauf mit Foto",
+          "Motivationsschreiben",
+          "Die letzten 3 Schulzeugnisse (sofern weniger als zehn Jahre)",
+          "Praktikumsberichte",
+          "Arbeitszeugnisse",
+          "EVA-Test (für Lehrverhältnisse)",
+          "Vollständige Bewerbung per E-Mail im PDF-Format"
         ]
       },
       "previousSlugs": [
@@ -286,7 +300,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:48.522Z",
+      "validThrough": "2027-01-14T12:51:37.889Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -304,15 +318,15 @@
       "title": "Médecin interniste généraliste FMH",
       "titleByLocale": {
         "it": "Medico internista generalista FMH",
-        "en": "General Internal Medicine Physician FMH",
-        "de": "Facharzt für Innere Medizin FMH",
+        "en": "Internal Medicine General Practitioner FMH",
+        "de": "Innere-Mediziner/Allgemeinmediziner FMH",
         "fr": "Médecin interniste généraliste FMH"
       },
       "description": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex. En tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant. Votre environnement de travail : Si vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité. Flexibilité et Autonomie professionnelle : Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles. Requis : Droit de pratique et autorisation de facturer à la charge de l’AOS Intéressé·e ? Envoyez-nous votre candidature !",
       "descriptionByLocale": {
-        "it": "Descrizione Per arricchire la nostra offerta medica e servire meglio la popolazione locale, siamo alla ricerca di un Medico Internista Generale titolare FMH, pronto a partecipare al nostro team dinamico a Cité Générations - Maison de Santé a Onex. Come professionista indipendente, avrai l'opportunità di seguire i tuoi pazienti all'interno del reparto di medicina interna mentre partecipi alle attività del pronto soccorso. Questo vi permetterà di diversificare le vostre competenze in un ambiente stimolante. Ambiente di lavoro Il tuo ambiente di lavoro: Se stai pensando di trasferirti in uno studio privato, ti offriamo uno spazio multidisciplinare ideale. Mettiamo a vostra disposizione tutti gli strumenti necessari per garantire una pratica medica di alta qualità. - Flessibilità e Autonomia professionale: scegli il tuo tasso di attività in base alle tue aspirazioni professionali e personali. Richiesto - Diritto di pratica e autorizzazione a fatturare a carico dell'AOS Contatto Interessato? Inviaci la tua candidatura!",
-        "en": "Descrizione To enrich our medical offer and better serve the local population, we are looking for an FMH General Practitioner Internist, ready to get involved in our dynamic team at Cité Générations - Maison de Santé in Onex. As an independentprofessional, you will have the opportunity to follow your patients within the internal medicine department while participating in the activities of the emergency department. This will allow you to diversify your skills in a stimulating environment. Work environment Your work environment: If you plan to move to a private practice, we offer you an ideal multidisciplinary space. We put at your disposal all the necessary tools to guarantee a high quality medical practice. - Flexibility and Professional Autonomy: Choose your activity rate according to your professional and personal aspirations. Required - Right to practice and authorization to invoice at the expense of the Contatto AOS Interested? Send us your application!",
-        "de": "Descrizione Um unser medizinisches Angebot zu bereichern und der lokalen Bevölkerung besser zu dienen, suchen wir eine/n Internisten/in Allgemeinmediziner/in FMH, der/die bereit ist, sich in unserem dynamischen Team bei Cité Generations - Maison de Santé in Onex zu engagieren. Als Freiberufler/in haben Sie die Möglichkeit, Ihre Patient/innen in der Abteilung Innere Medizin zu betreuen und gleichzeitig an den Aktivitäten der Notfallstation teilzunehmen. So können Sie Ihre Fähigkeiten in einem herausfordernden Umfeld diversifizieren. Arbeitsumfeld Ihr Arbeitsumfeld: Wenn Sie vorhaben, sich in einer Privatpraxis niederzulassen, bieten wir Ihnen einen idealen multidisziplinären Raum. Wir stellen Ihnen alle notwendigen Werkzeuge zur Verfügung, um eine qualitativ hochwertige medizinische Praxis zu gewährleisten. - Flexibilität und berufliche Autonomie: Wählen Sie Ihren Beschäftigungsgrad nach Ihren beruflichen und persönlichen Wünschen. Erforderlich - Übungsrecht und Abrechnungsberechtigung zu Lasten OKP Contatto Interessiert? Senden Sie uns Ihre Bewerbung!",
+        "it": "Per arricchire la nostra offerta medica e servire meglio la popolazione locale, siamo alla ricerca di un·a Medico Internista Generalista titolare di una FMH, pronto/a a impegnarsi all'interno del nostro team dinamico presso Cité générations - Maison de Santé a Onex. In qualità di professionista indipendente, avrà l'opportunità di seguire i suoi pazienti all'interno del servizio di medicina interna, partecipando al contempo alle attività del servizio di urgenze. Ciò le permetterà di diversificare le sue competenze in un ambiente stimolante.\n\nIl suo ambiente di lavoro: se sta valutando l'ipotesi di installarsi con studio privato, le offriamo uno spazio interdisciplinare ideale. Mettiamo a sua disposizione tutti gli strumenti necessari per garantire una pratica medica di alta qualità.\n\nFlessibilità e autonomia professionale: scelga il suo grado di attività in base alle sue aspirazioni professionali e personali.\n\nRequisito: diritto di esercizio e autorizzazione a fatturare a carico dell'AOS.\n\nLe interessa? Invii la sua candidatura!",
+        "en": "To enrich our medical services and better serve the local population, we are looking for an Internal Medicine General Practitioner holding an FMH title, ready to get involved within our dynamic team at Cité générations - Maison de Santé in Onex. As an independent professional, you will have the opportunity to follow your patients within the internal medicine department while also taking part in the activities of the emergency department. This will allow you to diversify your skills in a stimulating environment.\n\nYour work environment: If you are considering setting up a private practice, we offer you an ideal multidisciplinary space. We provide you with all the necessary tools to guarantee a high-quality medical practice.\n\nFlexibility and professional autonomy: Choose your work rate according to your professional and personal aspirations.\n\nRequired: Right of practice and authorisation to bill, charged to AOS.\n\nInterested? Send us your application!",
+        "de": "Um unser medizinisches Angebot zu erweitern und die lokale Bevölkerung besser zu versorgen, suchen wir eine*n Médecin Interniste Généraliste (Facharzt/Fachärztin für Innere Medizin und Allgemeinmedizin) mit FMH-Titel, bereit, sich in unserem dynamischen Team im Cité générations - Maison de Santé in Onex zu engagieren. Als selbstständiger Fachperson haben Sie die Möglichkeit, Ihre Patientinnen und Patienten in der Inneren Medizin zu betreuen und gleichzeitig an den Aktivitäten der Notfallaufnahme teilzunehmen. So können Sie Ihre Kompetenzen in einem anregenden Umfeld diversifizieren.\n\nIhr Arbeitsumfeld: Wenn Sie darüber nachdenken, sich mit einer eigenen Privatpraxis niederzulassen, bieten wir Ihnen einen idealen interdisziplinären Raum. Wir stellen Ihnen alle nötigen Werkzeuge zur Verfügung, um eine medizinische Praxis von hoher Qualität zu gewährleisten.\n\nFlexibilität und berufliche Autonomie: Wählen Sie Ihren Pensumsgrad gemäss Ihren beruflichen und persönlichen Wünschen.\n\nVoraussetzung: Niederlassungsrecht und Abrechnungsbewilligung zulasten der AOS.\n\nInteressiert? Senden Sie uns Ihre Bewerbung!",
         "fr": "Pour enrichir notre offre médicale et mieux servir la population locale, nous sommes à la recherche d’un·e Médecin Interniste Généraliste titulaire FMH, prêt·e à s’impliquer au sein de notre équipe dynamique à Cité générations - Maison de Santé à Onex. En tant que professionnel·le indépendant·e, vous aurez l'opportunité de suivre vos patient·es au sein du service de médecine interne tout en participant aux activités du service d’urgences. Cela vous permettra de diversifier vos compétences dans un environnement stimulant. Votre environnement de travail : Si vous envisagez de vous installer en cabinet privé, nous vous offrons un espace pluridisciplinaire idéal. Nous mettons à votre disposition tous les outils nécessaires pour garantir une pratique médicale de haute qualité. Flexibilité et Autonomie professionnelle : Choisissez votre taux d'activité selon vos aspirations professionnelles et personnelles. Requis : Droit de pratique et autorisation de facturer à la charge de l’AOS Intéressé·e ? Envoyez-nous votre candidature !"
       },
       "needsRetranslation": false,
@@ -321,7 +335,7 @@
       "url": "https://arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:47.906Z",
+      "crawledAt": "2026-12-15T12:51:37.442Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -342,16 +356,33 @@
       "requirementsByLocale": {
         "it": [
           "Diritto di pratica",
-          "Autorizzazione a fatturare a carico dell’AOS"
+          "Autorizzazione a fatturare a carico dell’AOS",
+          "Titolo FMH di medico internista/generalista",
+          "Diritto di esercizio e autorizzazione a fatturare a carico dell'AOS",
+          "Status di professionista indipendente",
+          "Seguire i pazienti nel servizio di medicina interna",
+          "Partecipare alle attività del servizio di urgenze",
+          "Possibilità di studio privato in uno spazio interdisciplinare (Cité générations - Maison de Santé, Onex)"
         ],
         "en": [
           "Right to practice",
           "Authorization to bill under the AOS",
-          "This will allow you to diversify your skills in a stimulating environment."
+          "This will allow you to diversify your skills in a stimulating environment.",
+          "FMH title as internal medicine/general practitioner",
+          "Right of practice and authorisation to bill charged to AOS",
+          "Independent professional status",
+          "Follow patients within the internal medicine department",
+          "Take part in the activities of the emergency department"
         ],
         "de": [
           "Berufsausübungsrecht",
-          "Genehmigung zur Abrechnung über die AOS"
+          "Genehmigung zur Abrechnung über die AOS",
+          "FMH-Titel als Facharzt/Fachärztin für Innere Medizin bzw. Allgemeinmedizin",
+          "Niederlassungsrecht und Abrechnungsbewilligung zulasten der AOS",
+          "Status als selbstständige Fachperson",
+          "Betreuung von Patientinnen und Patienten in der Inneren Medizin",
+          "Mitarbeit an den Aktivitäten der Notfallaufnahme",
+          "Möglichkeit einer Privatpraxis in einem interdisziplinären Raum (Cité générations - Maison de Santé, Onex)"
         ]
       },
       "previousSlugs": [
@@ -378,7 +409,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:47.906Z",
+      "validThrough": "2027-01-14T12:51:37.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,16 +427,16 @@
       "title": "Médecin spécialiste FMH",
       "titleByLocale": {
         "it": "Medico specialista FMH",
-        "en": "FMH Specialist Doctor",
-        "de": "FMH Facharzt",
+        "en": "Specialist Physician (FMH)",
+        "de": "Fachärztin/Facharzt FMH",
         "fr": "Médecin spécialiste FMH"
       },
-      "description": "Dans le cadre de l’agrandissement du Centre Médical Arsanté Crissier , nous recherchons des médecins spécialistes FMH pour compléter notre équipe pluridisciplinaire. Ce projet d’extension s’inscrit dans notre volonté de renforcer l’offre de soins dans la région et de développer des prises en charge coordonnées, notamment pour les patients souffrant de pathologies chroniques. Situé au cœur de Square Santé , pôle médical du quartier Oassis à Crissier qui regroupe également la Clinique La Source et la Clinique de La Lignière, notre centre réunit des professionnels de santé dans un environnement moderne et intégré, avec radiologie, laboratoire, salles de soins et services de réadaptation. Cette implantation favorise une prise en charge coordonnée, notamment pour les patients souffrant de pathologies chroniques.\n• Plus d’information sur le projet Square Santé : https://square-sante.ch\n• Plus d’informations sur le Centre Médical Arsanté Crissier : www.cmcrissier.ch Nous offrons :\n• Un espace médical facile d’accès pour les patients avec un plateau technique complet sur place\n• La possibilité d’exercer en cabinet privé ou comme salarié·e\n• Un taux d’activité adaptable à votre projet professionnel\n• Des conditions de travail optimales au sein d’une équipe pluridisciplinaire favorisant les échanges et la collaboration Requis : Titre FMH et autorisation de facturer à la charge de l’AOS Nous serions ravi·es d’échanger avec vous sur ce projet.",
+      "description": "## Description\n\nDans le cadre de l’agrandissement du Centre Médical Arsanté Crissier , nous recherchons des médecins spécialistes FMH pour compléter notre équipe pluridisciplinaire. Ce projet d’extension s’inscrit dans notre volonté de renforcer l’offre de soins dans la région et de développer des prises en charge coordonnées, notamment pour les patients souffrant de pathologies chroniques. Situé au cœur de Square Santé , pôle médical du quartier Oassis à Crissier qui regroupe également la Clinique La Source et la Clinique de La Lignière, notre centre réunit des professionnels de santé dans un environnement moderne et intégré, avec radiologie, laboratoire, salles de soins et services de réadaptation. Cette implantation favorise une prise en charge coordonnée, notamment pour les patients souffrant de pathologies chroniques.\n\n- Plus d’information sur le projet Square Santé : https://square-sante.ch\n- Plus d’informations sur le Centre Médical Arsanté Crissier : www.cmcrissier.ch\n\n## Ce que nous offrons\n\n- Un espace médical facile d’accès pour les patients avec un plateau technique complet sur place\n- La possibilité d’exercer en cabinet privé ou comme salarié·e\n- Un taux d’activité adaptable à votre projet professionnel\n- Des conditions de travail optimales au sein d’une équipe pluridisciplinaire favorisant les échanges et la collaboration\n\n## Profil recherché\n\n- Titre FMH et autorisation de facturer à la charge de l’AOS\n\n## Contact\n\nNous serions ravi·es d’échanger avec vous sur ce projet.",
       "descriptionByLocale": {
-        "it": "Nell'ambito dell'espansione del Centre Médical Arsanté Crissier , stiamo cercando specialisti FMH per completare il nostro team multidisciplinare. Questo progetto di estensione fa parte del nostro desiderio di rafforzare la cura nella regione e di sviluppare cure coordinate, in particolare per i pazienti con condizioni croniche. Situato nel cuore di Piazza Santé, il centro medico del quartiere Oassis di Crissier, che comprende anche il Clinique La Source e il Clinique de La Lignière, il nostro centro riunisce professionisti sanitari in un ambiente moderno e integrato, con radiologia, laboratorio, sale di trattamento e servizi di riabilitazione. Questa struttura promuove la cura coordinata, soprattutto per i pazienti con condizioni croniche.\n• Maggiori informazioni sul progetto Square Santé: https://square-sante.ch\n• Maggiori informazioni sul Centre Médical Arsanté Crissier: www.cmcrissier.ch Offriamo:\n• Un'area medica di facile accesso per i pazienti con un vassoio tecnico completo in loco\n• La possibilità di praticare nella pratica privata o come dipendente\n• Un tasso di attività adattabile al vostro progetto professionale\n• Condizioni di lavoro ottimali all'interno di un team multidisciplinare che promuove scambi e collaborazione Richiesto: titolo FMH e autorizzazione per caricare l'AOS Saremo lieti di discutere questo progetto con voi.",
-        "en": "As part of the expansion of the Centre Médical Arsanté Crissier , we are looking for FMH specialists to complete our multidisciplinary team. This extension project is part of our desire to strengthen the provision of care in the region and to develop coordinated care, particularly for patients with chronic conditions. Located in the heart of Square Santé , the medical center of the Oassis district in Crissier which also includes the Clinique La Source and the Clinique de La Lignière, our centre brings together health professionals in a modern and integrated environment, with radiology, laboratory, treatment rooms and rehabilitation services. This facility promotes coordinated care, especially for patients with chronic conditions.\n• More information on the Square Santé project: https://square-sante.ch\n• More information about the Centre Médical Arsanté Crissier : www.cmcrissier.ch We offer:\n• An easy access medical area for patients with a complete technical tray on site\n• The possibility to practice in private practice or as an employee\n• An activity rate adaptable to your professional project\n• Optimal working conditions within a multidisciplinary team promoting exchanges and collaboration Required: FMH title and authorization to charge the AOS We would be delighted to discuss this project with you.",
-        "de": "Descrizione Im Rahmen der Erweiterung des Centre Médical Arsanté Crissier suchen wir FMH-Fachärzte zur Ergänzung unseres multidisziplinären Teams. Dieses Erweiterungsprojekt ist Teil unseres Bestrebens, das Versorgungsangebot in der Region zu stärken und eine koordinierte Versorgung, insbesondere für chronisch kranke Patienten, zu entwickeln. Im Herzen von Square Santé , dem medizinischen Zentrum des Viertels Oassis in Crissier, in dem auch die Clinique La Source und die Clinique de La Lignière untergebracht sind, vereint unser Zentrum medizinische Fachkräfte in einer modernen und integrierten Umgebung mit Radiologie, Labor, Behandlungsräumen und Rehabilitationsdiensten. Diese Implantation fördert eine koordinierte Versorgung, insbesondere bei chronisch kranken Patienten. Weitere Informationen zum Projekt Square Santé: https://square-sante.ch Weitere Informationen zum medizinischen Zentrum Arsanté Crissier: www.cmcrissier.ch\n• Cosa offriamo - Ein leicht zugänglicher medizinischer Raum für Patienten mit einer kompletten technischen Plattform vor Ort - Die Möglichkeit, in einer Privatpraxis oder als Angestellter zu arbeiten - Ein Beschäftigungsgrad, der an Ihr berufliches Projekt angepasst werden kann - Optimale Arbeitsbedingungen in einem multidisziplinären Team, das den Austausch und die Zusammenarbeit fördert\n• Requisiti - FMH-Titel und Berechtigung zur Rechnungsstellung zu Lasten der OKP Contatto Wir würden uns freuen",
-        "fr": "Dans le cadre de l’agrandissement du Centre Médical Arsanté Crissier , nous recherchons des médecins spécialistes FMH pour compléter notre équipe pluridisciplinaire. Ce projet d’extension s’inscrit dans notre volonté de renforcer l’offre de soins dans la région et de développer des prises en charge coordonnées, notamment pour les patients souffrant de pathologies chroniques. Situé au cœur de Square Santé , pôle médical du quartier Oassis à Crissier qui regroupe également la Clinique La Source et la Clinique de La Lignière, notre centre réunit des professionnels de santé dans un environnement moderne et intégré, avec radiologie, laboratoire, salles de soins et services de réadaptation. Cette implantation favorise une prise en charge coordonnée, notamment pour les patients souffrant de pathologies chroniques.\n• Plus d’information sur le projet Square Santé : https://square-sante.ch\n• Plus d’informations sur le Centre Médical Arsanté Crissier : www.cmcrissier.ch Nous offrons :\n• Un espace médical facile d’accès pour les patients avec un plateau technique complet sur place\n• La possibilité d’exercer en cabinet privé ou comme salarié·e\n• Un taux d’activité adaptable à votre projet professionnel\n• Des conditions de travail optimales au sein d’une équipe pluridisciplinaire favorisant les échanges et la collaboration Requis : Titre FMH et autorisation de facturer à la charge de l’AOS Nous serions ravi·es d’échanger avec vous sur ce projet."
+        "it": "Descrizione\n\nNel quadro dell'ampliamento del Centre Médical Arsanté Crissier, siamo alla ricerca di medici specialisti con attestato FMH per completare il nostro équipe multidisciplinare. Questo progetto di espansione si inserisce nella nostra volontà di rafforzare l'offerta di cure nel territorio e di sviluppare percorsi di presa in carico coordinati, in particolare per i pazienti affetti da patologie croniche. Situato al cuore di Square Santé, polo medico del quartiere Oassis a Crissier che raggruppa anche la Clinique La Source e la Clinique de La Lignière, il nostro centro riunisce professionisti della salute in un ambiente moderno e integrato, con radiologia, laboratorio, sale cure e servizi di riabilitazione. Questa collocazione favorisce una presa in carico coordinata, in particolare per i pazienti affetti da patologie croniche.\n\n- Maggiori informazioni sul progetto Square Santé: https://square-sante.ch\n- Maggiori informazioni sul Centre Médical Arsanté Crissier: www.cmcrissier.ch\n\nCosa offriamo\n\n- Uno spazio medico facilmente accessibile ai pazienti, con un'area tecnica completa in loco\n- La possibilità di esercitare come studio privato o come dipendente\n- Un grado di attività adattabile al vostro progetto professionale\n- Condizioni di lavoro ottimali all'interno di un'équipe multidisciplinare che favorisce lo scambio e la collaborazione\n\nProfilo ricercato\n\n- Attestato FMH e autorizzazione a fatturare a carico dell'AOS\n\nContatto\n\nSaremmo lieti di confrontarci con voi su questo progetto.",
+        "en": "Description\n\nAs part of the expansion of the Arsanté Crissier Medical Centre, we are looking for specialist physicians holding the FMH title to complete our multidisciplinary team. This extension project forms part of our determination to strengthen the range of care in the region and to develop coordinated care pathways, in particular for patients suffering from chronic conditions. Located at the heart of Square Santé, the medical hub of the Oassis district in Crissier, which also houses the Clinique La Source and the Clinique de La Lignière, our centre brings together healthcare professionals in a modern, integrated environment, with radiology, laboratory, treatment rooms and rehabilitation services. This location promotes coordinated care, in particular for patients suffering from chronic conditions.\n\n- More information about the Square Santé project: https://square-sante.ch\n- More information about the Arsanté Crissier Medical Centre: www.cmcrissier.ch\n\nWhat we offer\n\n- A medical facility that is easy for patients to access, with complete technical equipment on site\n- The option to practise in private practice or as an employee\n- A level of activity adaptable to your professional plans\n- Optimal working conditions within a multidisciplinary team that encourages exchange and collaboration\n\nDesired profile\n\n- FMH title and authorisation to bill under mandatory health insurance (AOS)\n\nContact\n\nWe would be delighted to discuss this project with you.",
+        "de": "Beschreibung\n\nIm Rahmen der Erweiterung des Centre Médical Arsanté Crissier suchen wir Fachärztinnen und Fachärzte mit FMH-Titel, um unser interdisziplinäres Team zu ergänzen. Dieses Erweiterungsprojekt fügt sich in unseren Willen ein, das Versorgungsangebot in der Region zu stärken und koordinierte Behandlungen zu entwickeln, insbesondere für Patientinnen und Patienten mit chronischen Erkrankungen. Unser Zentrum liegt im Herzen von Square Santé, dem medizinischen Pol im Quartier Oassis in Crissier, das auch die Clinique La Source und die Clinique de La Lignière umfasst; es vereint Gesundheitsfachleute in einer modernen, integrierten Umgebung mit Radiologie, Labor, Behandlungsräumen und Rehadienstleistungen. Dieser Standort begünstigt eine koordinierte Versorgung, insbesondere für Patientinnen und Patienten mit chronischen Erkrankungen.\n\n- Mehr Informationen zum Projekt Square Santé: https://square-sante.ch\n- Mehr Informationen zum Centre Médical Arsanté Crissier: www.cmcrissier.ch\n\nWas wir bieten\n\n- Ein für Patientinnen und Patienten leicht zugänglicher medizinischer Bereich mit vollständiger technischer Ausstattung vor Ort\n- Möglichkeit, in eigener Privatpraxis oder als Angestellte/r zu arbeiten\n- Ein an Ihr Berufsprojekt anpassbares Pensum\n- Optimale Arbeitsbedingungen in einem interdisziplinären Team, das Austausch und Zusammenarbeit fördert\n\nGesuchtes Profil\n\n- FMH-Titel und Abrechnungsbewilligung zulasten der AOS (Grundversicherung)\n\nKontakt\n\nGerne würden wir mich mit Ihnen über dieses Projekt austauschen.",
+        "fr": "Description\n\nDans le cadre de l’agrandissement du Centre Médical Arsanté Crissier , nous recherchons des médecins spécialistes FMH pour compléter notre équipe pluridisciplinaire. Ce projet d’extension s’inscrit dans notre volonté de renforcer l’offre de soins dans la région et de développer des prises en charge coordonnées, notamment pour les patients souffrant de pathologies chroniques. Situé au cœur de Square Santé , pôle médical du quartier Oassis à Crissier qui regroupe également la Clinique La Source et la Clinique de La Lignière, notre centre réunit des professionnels de santé dans un environnement moderne et intégré, avec radiologie, laboratoire, salles de soins et services de réadaptation. Cette implantation favorise une prise en charge coordonnée, notamment pour les patients souffrant de pathologies chroniques.\n\n- Plus d’information sur le projet Square Santé : https://square-sante.ch\n- Plus d’informations sur le Centre Médical Arsanté Crissier : www.cmcrissier.ch\n\nCe que nous offrons\n\n- Un espace médical facile d’accès pour les patients avec un plateau technique complet sur place\n- La possibilité d’exercer en cabinet privé ou comme salarié·e\n- Un taux d’activité adaptable à votre projet professionnel\n- Des conditions de travail optimales au sein d’une équipe pluridisciplinaire favorisant les échanges et la collaboration\n\nProfil recherché\n\n- Titre FMH et autorisation de facturer à la charge de l’AOS\n\nContact\n\nNous serions ravi·es d’échanger avec vous sur ce projet."
       },
       "needsRetranslation": false,
       "location": "Carouge",
@@ -413,7 +444,7 @@
       "url": "https://arsante.ch/emploi/medecin-specialiste-fmh-72",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:47.268Z",
+      "crawledAt": "2026-12-15T12:51:36.986Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -434,15 +465,20 @@
       "requirementsByLocale": {
         "it": [
           "Titolo FMH",
-          "Autorizzazione a fatturare a carico dell'AOS"
+          "Autorizzazione a fatturare a carico dell'AOS",
+          "Attestato di specialisto FMH"
         ],
         "en": [
           "FMH title",
-          "Authorization to bill to the AOS"
+          "Authorization to bill to the AOS",
+          "FMH specialist title",
+          "Authorisation to bill under mandatory health insurance (AOS)"
         ],
         "de": [
           "FMH-Titel",
-          "Genehmigung zur Abrechnung an die AOS"
+          "Genehmigung zur Abrechnung an die AOS",
+          "FMH-Titel (eidgenössisches Facharztdiplom)",
+          "Abrechnungsbewilligung zulasten der AOS"
         ]
       },
       "previousSlugs": [
@@ -497,7 +533,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:47.268Z",
+      "validThrough": "2027-01-14T12:51:36.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -514,17 +550,17 @@
       "companyDomain": "arsante.ch",
       "title": "Médecin interniste généraliste",
       "titleByLocale": {
-        "it": "Medico Internista Generale",
-        "en": "General Internal Medicine Physician",
-        "de": "Facharzt für Innere Medizin",
+        "it": "Medico internista in medicina interna generale",
+        "en": "Internist / General Practitioner",
+        "de": "Facharzt/Fachärztin Innere Medizin Allgemeinmedizin",
         "fr": "Médecin interniste généraliste"
       },
-      "description": "Rejoignez une équipe médicale engagée et bienveillante au sein du Groupe Médical d’Onex , acteur reconnu de la médecine de premier recours à Genève depuis plus de 30 ans. Nous proposons une opportunité d’installation à temps partiel pour un·e médecin généraliste indépendant·e , avec accès à un environnement clinique structuré et une patientèle existante. Ce que nous offrons :\n• Cabinet partagé avec un·e collègue, dans un espace de médecine générale et spécialisée.\n• Liberté de pratique avec un contrat d’indépendant·e et un accompagnement à l’installation.\n• Reprise de patientèle assurée , suite à plusieurs départs à la retraite.\n• Frais de fonctionnement mutualisés réduits , accès au dossier médical informatisé Mediway et à la plateforme SoKle.\n• Accès direct à un laboratoire, centre d’imagerie sur le site.\n• Possibilité d’activité complémentaire aux urgences adultes (facultatif, à moins de 100 mètres).\n• Cercles de qualité Delta et dynamique de réseau favorisant les échanges cliniques et le développement professionnel. Profil recherché :\n• Titre de médecin spécialiste FMH en médecine interne générale ou équivalent reconnu.\n• Volonté de pratiquer dans un esprit de collaboration, d’autonomie et de qualité .\n• Intérêt pour un temps partiel modulable (ex. 2 à 3 jours/semaine), avec ou sans activité aux urgences. Un cadre professionnel et humain stimulant :\n• Une communauté médicale soudée , centrée sur les besoins des patients et les valeurs de solidarité.\n• Un environnement urbain agréable , facilement accessible en transports publics ou en voiture.\n• Ouvert également aux jeunes diplômé·e·s FMH ou en fin de formation post-graduée.",
+      "description": "## Description\n\nRejoignez une équipe médicale engagée et bienveillante au sein du Groupe Médical d'Onex , acteur reconnu de la médecine de premier recours à Genève depuis plus de 30 ans. Nous proposons une opportunité d'installation à temps partiel pour un·e médecin généraliste indépendant·e , avec accès à un environnement clinique structuré et une patientèle existante.\n\n## Ce que nous offrons\n\n- Cabinet partagé avec un·e collègue, dans un espace de médecine générale et spécialisée.\n- Liberté de pratique avec un contrat d'indépendant·e et un accompagnement à l'installation.\n- Reprise de patientèle assurée , suite à plusieurs départs à la retraite.\n- Frais de fonctionnement mutualisés réduits , accès au dossier médical informatisé Mediway et à la plateforme SoKle.\n- Accès direct à un laboratoire, centre d'imagerie sur le site.\n- Possibilité d'activité complémentaire aux urgences adultes (facultatif, à moins de 100 mètres).\n- Cercles de qualité Delta et dynamique de réseau favorisant les échanges cliniques et le développement professionnel.\n\n## Profil recherché\n\n- Titre de médecin spécialiste FMH en médecine interne générale ou équivalent reconnu.\n- Volonté de pratiquer dans un esprit de collaboration, d'autonomie et de qualité .\n- Intérêt pour un temps partiel modulable (ex. 2 à 3 jours/semaine), avec ou sans activité aux urgences.\n\n## Un cadre professionnel et humain stimulant\n\n- Une communauté médicale soudée , centrée sur les besoins des patients et les valeurs de solidarité.\n- Un environnement urbain agréable , facilement accessible en transports publics ou en voiture.\n- Ouvert également aux jeunes diplômé·e·s FMH ou en fin de formation post-graduée.",
       "descriptionByLocale": {
-        "it": "Unisciti a un team medico impegnato e premuroso Unisciti a un team medico impegnato e premuroso all'interno del Gruppo Medico d-Onex , un giocatore medico primario riconosciuto a Ginevra per oltre 30 anni.\n• Offriamo un'opportunità di installazione part-time per un professionista generale indipendente, con accesso a un ambiente clinico strutturato e un paziente esistente.\n• Cosa offriamo - Gabinetto condiviso con un collega, in una zona medica generale e specializzata. - Libertà di pratica con contratto indipendente e supporto di installazione. - Ripresa del paziente assicurato, a seguito di diversi pensionati. - Riduzione dei costi operativi reciproci, accesso al file medico computerizzato Mediway e alla piattaforma SoKle. - Accesso diretto a un laboratorio, centro di imaging in loco. - Possibilità di attività supplementare nelle emergenze adulte (opzionale, entro 100 metri). - Cerchi di qualità Delta e rete dinamica che promuovono scambi clinici e sviluppo professionale.\n• Profilo ricercato - Nome di specialista medico FMH in medicina interna generale o equivalente riconosciuto. - Volontà alla pratica in uno spirito di collaborazione, autonomia e qualità. - Interessi nel lavoro a tempo parziale flessibile (ad esempio 2-3 giorni/settimana), con o senza attività di emergenza. - Aperto anche ai giovani laureati FMH o alla fine della formazione post-laurea. Un ambiente professionale e umano stimolante - Una comunità medica saldata, incentrata sui bisogni dei pazienti e sui valori di solidarietà. - Un ambiente urbano piacevole, facilmente raggiungibile con i mezzi pubblici o in auto.",
-        "en": "Join a committed and caring medical team Join a committed and caring medical team within the Medical Group d-Onex , a recognized primary medical player in Geneva for over 30 years.\n• We offer a part-time installation opportunity for an independent general practitioner, with access to a structured clinical environment and an existing patient. What We Offer - Cabinet shared with a colleague, in a general and specialized medical area. - Freedom of practice with an independent contract and installation support. - Resumption of insured patientele, following several retirements. - Reduced mutualised operating costs, access to the Mediway computerized medical file and the SoKle platform. - Direct access to a laboratory, imaging center on site. - Possibility of additional activity in adult emergencies (optional, within 100 metres). - Delta quality circles and dynamic network promoting clinical exchanges and professional development.\n• Profile sought - Name of medical specialist FMH in general internal medicine or recognized equivalent. - Willingness to practice in a spirit of collaboration, autonomy and quality. - Interest in flexible part-time work (e.g. 2-3 days/week), with or without emergency activity. - Open also to young FMH graduates or at the end of post-graduate training. A stimulating professional and humane environment - A welded medical community, centred on patient needs and solidarity values. - A pleasant urban environment, easily accessible by public transport or by car.",
-        "de": "Begleiten Sie ein engagiertes und pflegendes medizinisches Team innerhalb der Medical Group d-Onex, einem anerkannten medizinischen Hauptakteur in Genf, seit über 30 Jahren.\n• Wir bieten eine Teilzeit-Installationsmöglichkeit für einen unabhängigen Allgemeinpraktizierenden mit Zugang zu einer strukturierten klinischen Umgebung und einem bestehenden Patienten.\n• Was wir bieten - Cabinet teilte mit einem Kollegen, in einem allgemeinen und spezialisierten medizinischen Bereich. - Praxisfreiheit mit unabhängiger Vertrags- und Installationsunterstützung. - Wiederaufnahme der versicherten Patienten nach mehreren Pensionierungen. - Reduzierte gegenseitige Betriebskosten, Zugriff auf die Mediway computergestützte medizinische Datei und die SoKle-Plattform. - Direkter Zugang zu einem Labor, Bildzentrum vor Ort. - Möglichkeit einer zusätzlichen Aktivität in Notfällen für Erwachsene (optional, nur 100 Meter). - Delta-Qualitätskreise und dynamisches Netzwerk zur Förderung des klinischen Austauschs und der beruflichen Entwicklung. Profil gesucht - Name des medizinischen Spezialisten FMH in der allgemeinen internen Medizin oder anerkanntes Äquivalent. - Bereitschaft, in einem Geist der Zusammenarbeit, Autonomie und Qualität zu üben. - Interesse an flexibler Teilzeitarbeit (z.B. 2-3 Tage/Woche), mit oder ohne Notfalltätigkeit. - Öffne auch junge FMH-Absolventen oder am Ende der postgradualen Ausbildung. Eine anregende professionelle und humane Umgebung - eine geschweißte medizinische Gemeinschaft, die sich auf die Bedürfnisse der Patienten und Solidaritätswerte konzentriert. - Eine angenehme städtische Umgebung, leicht zugänglich mit öffentlichen Verkehrsmitteln oder mit dem Auto.",
-        "fr": "Rejoignez une équipe médicale engagée et bienveillante au sein du Groupe Médical d’Onex , acteur reconnu de la médecine de premier recours à Genève depuis plus de 30 ans. Nous proposons une opportunité d’installation à temps partiel pour un·e médecin généraliste indépendant·e , avec accès à un environnement clinique structuré et une patientèle existante. Ce que nous offrons :\n• Cabinet partagé avec un·e collègue, dans un espace de médecine générale et spécialisée.\n• Liberté de pratique avec un contrat d’indépendant·e et un accompagnement à l’installation.\n• Reprise de patientèle assurée , suite à plusieurs départs à la retraite.\n• Frais de fonctionnement mutualisés réduits , accès au dossier médical informatisé Mediway et à la plateforme SoKle.\n• Accès direct à un laboratoire, centre d’imagerie sur le site.\n• Possibilité d’activité complémentaire aux urgences adultes (facultatif, à moins de 100 mètres).\n• Cercles de qualité Delta et dynamique de réseau favorisant les échanges cliniques et le développement professionnel. Profil recherché :\n• Titre de médecin spécialiste FMH en médecine interne générale ou équivalent reconnu.\n• Volonté de pratiquer dans un esprit de collaboration, d’autonomie et de qualité .\n• Intérêt pour un temps partiel modulable (ex. 2 à 3 jours/semaine), avec ou sans activité aux urgences. Un cadre professionnel et humain stimulant :\n• Une communauté médicale soudée , centrée sur les besoins des patients et les valeurs de solidarité.\n• Un environnement urbain agréable , facilement accessible en transports publics ou en voiture.\n• Ouvert également aux jeunes diplômé·e·s FMH ou en fin de formation post-graduée."
+        "it": "Descrizione\n\nUnisciti a una squadra medica impegnata e attenta all'interno del Groupe Médical d'Onex, attore riconosciuto della medicina di primo accesso a Ginevra da più di 30 anni. Offriamo un'opportunità di installazione a tempo parziale per un medico di famiglia indipendente, con accesso a un ambiente clinico strutturato e a una clientela esistente.\n\nCosa offriamo\n\n- Studio condiviso con una collega, in uno spazio di medicina generale e specializzata.\n- Libertà di pratica con un contratto di indipendente e un accompagnamento nell'installazione.\n- Presa in carico della clientela assicurata, a seguito di più partenze in pensione.\n- Costi di funzionamento mutualizzati ridotti, accesso alla cartella medica informatizzata Mediway e alla piattaforma SoKle.\n- Accesso diretto a un laboratorio e a un centro di imaging in loco.\n- Possibilità di attività complementare al pronto soccorso adulti (facoltativa, a meno di 100 metri).\n- Cerchi di qualità Delta e dinamica di rete che favoriscono gli scambi clinici e lo sviluppo professionale.\n\nProfilo ricercato\n\n- Titolo di medico specialista FMH in medicina interna generale o equivalente riconosciuto.\n- Volontà di esercitare la professione in uno spirito di collaborazione, autonomia e qualità.\n- Interesse per un tempo parziale modulabile (es. 2-3 giorni/settimana), con o senza attività al pronto soccorso.\n\nUn contesto professionale e umano stimolante\n\n- Una comunità medica coesa, centrata sui bisogni dei pazienti e sui valori di solidarietà.\n- Un ambiente urbano gradevole, facilmente raggiungibile con i mezzi pubblici o in auto.\n- Aperto anche ai giovani diplomati FMH o a fine formazione post-graduate.",
+        "en": "Description\n\nJoin a committed and supportive medical team within Groupe Médical d'Onex, a recognised provider of first-contact medicine in Geneva for more than 30 years. We offer a part-time practice establishment opportunity for an independent general practitioner, with access to a structured clinical environment and an existing patient base.\n\nWhat we offer\n\n- Shared practice with a colleague, in a general and specialised medicine space.\n- Professional freedom with an independent contractor agreement and support with setting up your practice.\n- Guaranteed transfer of patients, following several retirements.\n- Reduced shared operating costs, access to the Mediway digital medical record and to the SoKle platform.\n- Direct access to a laboratory and an imaging centre on site.\n- Possibility of complementary activity in the adult emergency department (optional, less than 100 metres away).\n- Delta quality circles and a network dynamic that promotes clinical exchange and professional development.\n\nDesired profile\n\n- FMH specialist doctor title in general internal medicine or recognised equivalent.\n- Willingness to practise in a spirit of collaboration, autonomy and quality.\n- Interest in a flexible part-time arrangement (e.g. 2 to 3 days/week), with or without emergency department activity.\n\nA stimulating professional and human environment\n\n- A close-knit medical community, focused on patients' needs and on values of solidarity.\n- A pleasant urban environment, easily accessible by public transport or by car.\n- Also open to recent FMH graduates or those at the end of postgraduate training.",
+        "de": "Beschreibung\n\nSchliessen Sie sich einem engagierten und umsichtigen medizinischen Team im Groupe Médical d'Onex an, einem seit über 30 Jahren anerkannten Anbieter der Erstversorgung in Genf. Wir bieten eine Niederlassungsmöglichkeit in Teilzeit für eine selbstständige Ärztin oder einen selbstständigen Arzt für Allgemeinmedizin, mit Zugang zu einer strukturierten klinischen Umgebung und einer bestehenden Patientenschaft.\n\nWas wir bieten\n\n- Gemeinsame Praxis mit einer Kollegin, in einem Raum für Allgemein- und Fachmedizin.\n- Freie Praxisausübung mit Vertrag als Selbstständiger/Selbstständige und Begleitung bei der Niederlassung.\n- Übernahme der Patientenschaft garantiert, infolge mehrerer Pensionierungen.\n- Reduzierte, gemeinsam getragene Betriebskosten, Zugang zum elektronischen Patientendossier Mediway und zur Plattform SoKle.\n- Direkter Zugang zu einem Labor und einem Bildgebungszentrum im Haus.\n- Möglichkeit einer ergänzenden Tätigkeit in der Notaufnahme für Erwachsene (optional, weniger als 100 Meter entfernt).\n- Delta-Qualitätskreise und Netzwerkdynamik, die den klinischen Austausch und die berufliche Weiterbildung fördern.\n\nGesuchtes Profil\n\n- FMH-Arzttitel in Innerer Medizin Allgemeinmedizin oder anerkannter Equivalent.\n- Bereitschaft, in einem Geist von Zusammenarbeit, Eigenverantwortung und Qualität zu arbeiten.\n- Interesse an einem modulierbaren Teilzeitpensum (z. B. 2 bis 3 Tage/Woche), mit oder ohne Tätigkeit in der Notaufnahme.\n\nEin stimulierendes berufliches und menschliches Umfeld\n\n- Eine geschlossene medizinische Gemeinschaft, zentriert auf den Bedürfnissen der Patienten und auf die Werte der Solidarität.\n- Ein angenehmes urbanes Umfeld, leicht mit öffentlichen Verkehrsmitteln oder dem Auto erreichbar.\n- Ebenfalls offen für junge FMH-Absolventinnen und Absolventen oder für Personen am Ende der postgraduierten Ausbildung.",
+        "fr": "Description\n\nRejoignez une équipe médicale engagée et bienveillante au sein du Groupe Médical d'Onex , acteur reconnu de la médecine de premier recours à Genève depuis plus de 30 ans. Nous proposons une opportunité d'installation à temps partiel pour un·e médecin généraliste indépendant·e , avec accès à un environnement clinique structuré et une patientèle existante.\n\nCe que nous offrons\n\n- Cabinet partagé avec un·e collègue, dans un espace de médecine générale et spécialisée.\n- Liberté de pratique avec un contrat d'indépendant·e et un accompagnement à l'installation.\n- Reprise de patientèle assurée , suite à plusieurs départs à la retraite.\n- Frais de fonctionnement mutualisés réduits , accès au dossier médical informatisé Mediway et à la plateforme SoKle.\n- Accès direct à un laboratoire, centre d'imagerie sur le site.\n- Possibilité d'activité complémentaire aux urgences adultes (facultatif, à moins de 100 mètres).\n- Cercles de qualité Delta et dynamique de réseau favorisant les échanges cliniques et le développement professionnel.\n\nProfil recherché\n\n- Titre de médecin spécialiste FMH en médecine interne générale ou équivalent reconnu.\n- Volonté de pratiquer dans un esprit de collaboration, d'autonomie et de qualité .\n- Intérêt pour un temps partiel modulable (ex. 2 à 3 jours/semaine), avec ou sans activité aux urgences.\n\nUn cadre professionnel et humain stimulant\n\n- Une communauté médicale soudée , centrée sur les besoins des patients et les valeurs de solidarité.\n- Un environnement urbain agréable , facilement accessible en transports publics ou en voiture.\n- Ouvert également aux jeunes diplômé·e·s FMH ou en fin de formation post-graduée."
       },
       "needsRetranslation": false,
       "location": "Onex",
@@ -532,7 +568,7 @@
       "url": "https://arsante.ch/emploi/medecin-interniste-generaliste-73",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:46.635Z",
+      "crawledAt": "2026-12-15T12:51:36.542Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -552,7 +588,29 @@
       "requirements": [],
       "requirementsByLocale": {
         "it": [
-          "Aperto anche ai giovani laureati FMH o alla fine della formazione post-laurea."
+          "Aperto anche ai giovani laureati FMH o alla fine della formazione post-laurea.",
+          "Titolo di medico specialista FMH in medicina interna generale o equivalente riconosciuto",
+          "Volontà di lavorare in uno spirito di collaborazione, autonomia e qualità",
+          "Interesse per un tempo parziale modulabile (es. 2-3 giorni/settimana)",
+          "Con o senza attività al pronto soccorso adulti (facoltativa)",
+          "Disponibilità a condividere lo studio con una collega",
+          "Statuto di indipendente con contratto e accompagnamento all'installazione"
+        ],
+        "en": [
+          "FMH specialist title in general internal medicine or recognised equivalent",
+          "Willingness to work in a spirit of collaboration, autonomy and quality",
+          "Interest in a flexible part-time arrangement (e.g. 2-3 days/week)",
+          "With or without adult emergency department activity (optional)",
+          "Willingness to share a practice with a colleague",
+          "Independent contractor status with contract and support for setting up"
+        ],
+        "de": [
+          "FMH-Arzttitel in Innerer Medizin Allgemeinmedizin oder anerkannter Equivalent",
+          "Bereitschaft zur Zusammenarbeit, Eigenverantwortung und Qualität",
+          "Interesse an modulierbarem Teilzeitpensum (z. B. 2-3 Tage/Woche)",
+          "Mit oder ohne Tätigkeit in der Notaufnahme für Erwachsene (optional)",
+          "Bereitschaft, die Praxis mit einer Kollegin zu teilen",
+          "Selbstständiger Status mit Vertrag und Begleitung bei der Niederlassung"
         ]
       },
       "previousSlugs": [
@@ -596,7 +654,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:46.635Z",
+      "validThrough": "2027-01-14T12:51:36.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,15 +673,15 @@
       "titleByLocale": {
         "it": "Specialista in Medicina Interna Generale",
         "en": "Specialist in General Internal Medicine",
-        "de": "Facharzt für Allgemeine Innere Medizin",
+        "de": "Spezialist/in Allgemeine Innere Medizin",
         "fr": "Spécialiste en Médecine Interne Générale"
       },
-      "description": "Vous êtes médecin généraliste, jeune diplômé·e ou en voie de finaliser votre formation ? Vous souhaitez exercer dans un cadre structuré, collectif et engagé, sans renoncer à votre liberté clinique ni à votre parcours académique ? Rejoignez l’un des centres médicaux Arsanté , implantés dans les quartiers genevois, au service d’une médecine de proximité . Ce que nous offrons :\n• Un poste salarié à temps partiel , avec une rémunération alignée sur la grille salariale des chefs de clinique des HUG , dans un cadre de travail stable, stimulant et coopératif.\n• La possibilité de poursuivre une activité universitaire et hospitalière , en parallèle du travail en cabinet (enseignement, recherche, consultations spécialisées, etc.).\n• Un environnement interprofessionnel valorisant les échanges cliniques et la coordination des soins.\n• Un accompagnement dans votre prise de poste, sans charge de gestion, sans pression à l’acte, dans un modèle où le temps consacré aux patient·e·s compte réellement . Un environnement structuré et innovant :\n• Centres médicaux de groupe intégrés au sein du réseau Arsanté, en lien avec des projets de santé en réseau.\n• Dossier médical informatisé commun (Mediway / SoKle), facilitant le suivi et la continuité des soins.\n• Accès à des services partagés : laboratoire, imagerie, équipe infirmière (IPS), psychologues, médecins spécialistes et paramédicaux.\n• Participation aux cercles de qualité et à des démarches de réflexion éthique, clinique et populationnelle. Profil recherché :\n• Titre FMH en médecine interne générale ou équivalent reconnu (ou en cours d’obtention).\n• Intérêt pour une pratique territoriale en lien avec les habitants et les acteurs du quartier .\n• Envie de contribuer à une médecine centrée sur les parcours de vie, au sein d’une équipe engagée .",
+      "description": "Vous êtes médecin généraliste, jeune diplômé·e ou en voie de finaliser votre formation ? Vous souhaitez exercer dans un cadre structuré, collectif et engagé, sans renoncer à votre liberté clinique ni à votre parcours académique ? Rejoignez l’un des centres médicaux Arsanté, implantés dans les quartiers genevois, au service d’une médecine de proximité.\n\n## Ce que nous offrons\n\n- Un poste salarié à temps partiel, avec une rémunération alignée sur la grille salariale des chefs de clinique des HUG, dans un cadre de travail stable, stimulant et coopératif.\n- La possibilité de poursuivre une activité universitaire et hospitalière, en parallèle du travail en cabinet (enseignement, recherche, consultations spécialisées, etc.).\n- Un environnement interprofessionnel valorisant les échanges cliniques et la coordination des soins.\n- Un accompagnement dans votre prise de poste, sans charge de gestion, sans pression à l’acte, dans un modèle où le temps consacré aux patient·e·s compte réellement.\n\n## Un environnement structuré et innovant\n\n- Centres médicaux de groupe intégrés au sein du réseau Arsanté, en lien avec des projets de santé en réseau.\n- Dossier médical informatisé commun (Mediway / SoKle), facilitant le suivi et la continuité des soins.\n- Accès à des services partagés : laboratoire, imagerie, équipe infirmière (IPS), psychologues, médecins spécialistes et paramédicaux.\n- Participation aux cercles de qualité et à des démarches de réflexion éthique, clinique et populationnelle.\n\n## Profil recherché\n\n- Titre FMH en médecine interne générale ou équivalent reconnu (ou en cours d’obtention).\n- Intérêt pour une pratique territoriale en lien avec les habitants et les acteurs du quartier.\n- Envie de contribuer à une médecine centrée sur les parcours de vie, au sein d’une équipe engagée.",
       "descriptionByLocale": {
-        "it": "Descrizione Sei un medico di base, neolaureato o in fase di finalizzazione della tua formazione? Vuoi esercitare in un ambiente strutturato, collettivo e impegnato, senza rinunciare alla tua libertà clinica o alla tua carriera accademica? Unisciti a uno dei centri medici Arsanté, situati nei distretti di Ginevra, al servizio della medicina locale.\n• Cosa offriamo - Una posizione retribuita part-time, con retribuzione allineata alla scala retributiva dei responsabili clinici HUG, in un ambiente di lavoro stabile, stimolante e cooperativo. - La possibilità di proseguire un'attività universitaria e ospedaliera, parallelamente al lavoro d'ufficio (didattica, ricerca, consulenze specialistiche, ecc.). - Un ambiente interprofessionale che promuove gli scambi clinici e il coordinamento delle cure. - Supporto nell'assunzione del proprio incarico, senza oneri gestionali, senza pressioni ad agire, in un modello dove conta davvero il tempo dedicato ai pazienti. - Un ambiente strutturato e innovativo: centri medici del Gruppo integrati nella rete Arsanté, collegati a progetti sanitari di rete. - Cartella clinica informatizzata comune (Mediway/SoKle), che facilita il monitoraggio e la continuità delle cure. - Accesso ai servizi condivisi: laboratorio, imaging, squadra infermieristica (IPS), psicologi, medici specialisti e paramedici. - Partecipazione a circoli di qualità e processi di riflessione etica, clinica e di popolazione.\n• Profilo ricercato - Titolo FMH in medicina interna generale o equivalente riconosciuto (o in corso di ottenimento). - Interesse per una pratica territoriale in connessione con gli abitanti e gli stakeholder del quartiere. - Vuoi contribuire alla medicina centrata sui corsi di vita, all'interno di un team impegnato. Contatto (nessuna informazione fornita)",
-        "en": "Description Are you a general practitioner, recent graduate or in the process of finalizing your training? Do you want to practice in a structured, collective and committed environment, without giving up your clinical freedom or your academic career? Join one of the Arsanté medical centers, located in the Geneva neighborhoods, serving local medicine.\n• Cosa offriamo - A part-time salaried position, with remuneration aligned with the salary scale for HUG clinical heads, in a stable, stimulating and cooperative work environment. - The possibility of continuing a university and hospital activity, in parallel with work in an office (teaching, research, specialized consultations, etc.). - An interprofessional environment promoting clinical exchanges and coordination of care. - Support in taking up your position, without management burden, without pressure to act, in a model where the time devoted to patients really counts. - A structured and innovative environment: Group medical centers integrated within the Arsanté network, linked to network health projects. - Common computerized medical file (Mediway / SoKle), facilitating monitoring and continuity of care. - Access to shared services: laboratory, imaging, nursing team (IPS), psychologists, specialist doctors and paramedics. - Participation in quality circles and ethical, clinical and population reflection processes. Ricercato profile - FMH title in general internal medicine or recognized equivalent (or in the process of being obtained). - Interest in a territorial practice in connection with the inhabitants and stakeholders of the neighborhood. - Want to contribute to medicine centered on life courses, within a committed team. Contact (no information provided)",
-        "de": "Sind Sie Allgemeinmediziner, junger Absolvent oder gerade dabei, Ihre Ausbildung abzuschließen? Möchten Sie in einem strukturierten, kollektiven und engagierten Umfeld üben, ohne Ihre klinische Freiheit oder Ihren akademischen Hintergrund aufzugeben? Schließen Sie sich einem der Arsanté-Medizinzentren an, das sich in den Vierteln von Genf befindet und im Dienste einer lokalen Medizin steht. Was wir anbieten:\n• Eine teilzeitbeschäftigte Position, mit einer auf das Gehaltsraster der HUG-Klinikleiter abgestimmten Bezahlung in einem stabilen, anregenden und kooperativen Arbeitsumfeld.\n• Die Möglichkeit, eine akademische und Krankenhaustätigkeit parallel zur Arbeit im Unternehmen fortzusetzen (Lehre, Forschung, Fachberatung usw.).\n• Ein interprofessionelles Umfeld, das den klinischen Austausch und die Koordination der Pflege schätzt.\n• Eine Begleitung in Ihrem Job, ohne Managementlast, ohne Handlungsdruck, in einem Modell, in dem die Zeit für Patienten wirklich zählt. Ein strukturiertes und innovatives Umfeld:\n• Integrierte medizinische Gruppenzentren innerhalb des Arhealth-Netzwerks, verbunden mit vernetzten Gesundheitsprojekten.\n• Gemeinsame computergestützte medizinische Datei (Mediway / SoKle), Erleichterung der Nachsorge und Kontinuität der Versorgung.\n• Zugang zu gemeinsam genutzten Diensten: Labor, Bildgebung, Pflegeteam (IPS), Psychologen, medizinische Fachkräfte und Sanitäter.\n• Beteiligung an Qualitätszirkeln und an der ethischen, klinischen und bevölkerungsbezogenen Reflexion. Gesuchtes Profil:\n• FMH Titel in der allgemeinen inneren Medizin oder anerkannt gleichwertig (oder erhalten).\n• Interesse an einer territorialen Praxis im Zusammenhang mit den Bewohnern und Akteuren der Nachbarschaft.\n• Möchten Sie zu einer Lebenswegmedizin beitragen, in einem engagierten Team.",
-        "fr": "Vous êtes médecin généraliste, jeune diplômé·e ou en voie de finaliser votre formation ? Vous souhaitez exercer dans un cadre structuré, collectif et engagé, sans renoncer à votre liberté clinique ni à votre parcours académique ? Rejoignez l’un des centres médicaux Arsanté , implantés dans les quartiers genevois, au service d’une médecine de proximité . Ce que nous offrons :\n• Un poste salarié à temps partiel , avec une rémunération alignée sur la grille salariale des chefs de clinique des HUG , dans un cadre de travail stable, stimulant et coopératif.\n• La possibilité de poursuivre une activité universitaire et hospitalière , en parallèle du travail en cabinet (enseignement, recherche, consultations spécialisées, etc.).\n• Un environnement interprofessionnel valorisant les échanges cliniques et la coordination des soins.\n• Un accompagnement dans votre prise de poste, sans charge de gestion, sans pression à l’acte, dans un modèle où le temps consacré aux patient·e·s compte réellement . Un environnement structuré et innovant :\n• Centres médicaux de groupe intégrés au sein du réseau Arsanté, en lien avec des projets de santé en réseau.\n• Dossier médical informatisé commun (Mediway / SoKle), facilitant le suivi et la continuité des soins.\n• Accès à des services partagés : laboratoire, imagerie, équipe infirmière (IPS), psychologues, médecins spécialistes et paramédicaux.\n• Participation aux cercles de qualité et à des démarches de réflexion éthique, clinique et populationnelle. Profil recherché :\n• Titre FMH en médecine interne générale ou équivalent reconnu (ou en cours d’obtention).\n• Intérêt pour une pratique territoriale en lien avec les habitants et les acteurs du quartier .\n• Envie de contribuer à une médecine centrée sur les parcours de vie, au sein d’une équipe engagée ."
+        "it": "Siete medico/a di medicina generale, neo/diplomat/o o in via di completamento della formazione? Desiderate esercitare in un contesto strutturato, collettivo e impegnato, senza rinunciare alla vostra libertà clinica né al vostro percorso accademico? Entrate a far parte di uno dei centri medici Arsanté, situati nei quartieri genevesi, al servizio di una medicina di prossimità.\n\nCiò che offriamo\n\n- Un posto di dipendente a tempo parziale, con una retribuzione allineata alla griglia salariale dei capi clinica (chefs de clinique) degli HUG, in un contesto di lavoro stabile, stimolante e collaborativo.\n- La possibilità di proseguire un'attività universitaria e ospedaliera, in parallelo al lavoro in studio (insegnamento, ricerca, consulenze specialistiche, ecc.).\n- Un ambiente interprofessionale che valorizza gli scambi clinici e la coordinazione delle cure.\n- Un accompagnamento nella presa del posto, senza carico di gestione e senza pressione all'atto, in un modello in cui il tempo dedicato alle pazienti e ai pazienti conta realmente.\n\nUn ambiente strutturato e innovativo\n\n- Centri medici di gruppo integrati all'interno della rete Arsanté, in collegamento con progetti di salute in rete.\n- Cartella medica informatizzata comune (Mediway / SoKle), che facilita il monitoraggio e la continuità delle cure.\n- Accesso a servizi condivisi: laboratorio, imaging, équipe infermieristica (IPS), psicologi, medici specialisti e professioni paramediche.\n- Partecipazione ai cerchi di qualità e a percorsi di riflessione etica, clinica e di popolazione.\n\nProfilo ricercato\n\n- Titolo FMH in medicina interna generale o equivalente riconosciuto (o in fase di ottenimento).\n- Interesse per una pratica territoriale in collegamento con gli abitanti e gli attori del quartiere.\n- Voglia di contribuire a una medicina centrata sui percorsi di vita, all'interno di un'équipe impegnata.",
+        "en": "Are you a general practitioner, a recent graduate or about to complete your training? Would you like to practise in a structured, team-based and committed setting, without giving up your clinical freedom or your academic career? Join one of the Arsanté medical centres, located in the neighbourhoods of Geneva, dedicated to community-based medicine.\n\nWhat we offer\n\n- A part-time employed position, with remuneration aligned with the salary scale of the chefs de clinique (senior physicians) of HUG, in a stable, stimulating and cooperative work environment.\n- The possibility to continue an academic and hospital activity alongside your practice work (teaching, research, specialist consultations, etc.).\n- An interprofessional environment that values clinical exchange and the coordination of care.\n- Support as you take up the post, with no management workload and no pressure for volume, in a model where the time devoted to patients genuinely counts.\n\nA structured and innovative environment\n\n- Group medical centres integrated within the Arsanté network, in connection with networked health projects.\n- Shared computerised medical record (Mediway / SoKle), facilitating follow-up and continuity of care.\n- Access to shared services: laboratory, imaging, nursing team (IPS), psychologists, specialist physicians and paramedical professionals.\n- Participation in quality circles and in processes of ethical, clinical and population-based reflection.\n\nDesired profile\n\n- FMH title in general internal medicine or equivalent recognised qualification (or in the process of obtaining it).\n- Interest in territorial practice, in connection with residents and local stakeholders.\n- A desire to contribute to a medicine centred on life courses, within a committed team.",
+        "de": "Sind Sie Arzt/Ärztin für Allgemeine Innere Medizin, jung im Beruf oder im Begriff, Ihre Ausbildung abzuschliessen? Möchten Sie in einem strukturierten, kollektiven und engagierten Rahmen pracieren, ohne auf Ihre klinische Freiheit oder Ihre akademische Laufbahn zu verzichten? Werden Sie Teil eines der Arsanté-Medizinzentren, die in den Genfer Quartieren angesiedelt sind und eine Nahversorgungsmedizin praktizieren.\n\nWas wir bieten\n\n- Eine Teilzeit-Anstellung mit einer Entlöhnung gemäss der Lohnskala der Chefärztinnen und Chefärzte (chefs de clinique) der HUG, in einem stabilen, anregenden und kooperativen Arbeitsumfeld.\n- Die Möglichkeit, neben der Arbeit in der Praxis eine universitäre und spitalärztliche Tätigkeit fortzusetzen (Lehre, Forschung, Fachkonsultationen usw.).\n- Ein interprofessionelles Umfeld, das den klinischen Austausch und die Koordination der Behandlungen wertschätzt.\n- Eine Begleitung bei Ihrer Anstellung, ohne Verwaltungslast und ohne Handlungsdruck, in einem Modell, in dem die Zeit für die Patientinnen und Patienten wirklich zählt.\n\nEin strukturiertes und innovatives Umfeld\n\n- Medizinzentren einer Gruppe, integriert in das Netz Arsanté, in Verbindung mit vernetzten Gesundheitsprojekten.\n- Gemeinsame computergestützte Patientenakte (Mediway / SoKle), die Verlaufskontrolle und Kontinuität der Behandlung erleichtert.\n- Zugang zu gemeinsamen Diensten: Labor, Bildgebung, Pflegeteam (IPS), Psychologinnen und Psychologen, Fachärztinnen und Fachärzte sowie Paramedizinberufe.\n- Teilnahme an Qualitätskreisen und an Prozessen der ethischen, klinischen und populationellen Reflexion.\n\nGesuchtes Profil\n\n- FMH-Titel in Allgemeiner Innerer Medizin oder anerkannter Equivalent (oder in Erarbeitung).\n- Interesse an einer Praxis im Quartier, in Verbindung mit den Bewohnerinnen und Bewohnern sowie den Akteuren des Quartiers.\n- Lust, in einem engagierten Team an einer Medizin mitzuarbeiten, die auf Lebenswege ausgerichtet ist.",
+        "fr": "Vous êtes médecin généraliste, jeune diplômé·e ou en voie de finaliser votre formation ? Vous souhaitez exercer dans un cadre structuré, collectif et engagé, sans renoncer à votre liberté clinique ni à votre parcours académique ? Rejoignez l’un des centres médicaux Arsanté, implantés dans les quartiers genevois, au service d’une médecine de proximité.\n\nCe que nous offrons\n\n- Un poste salarié à temps partiel, avec une rémunération alignée sur la grille salariale des chefs de clinique des HUG, dans un cadre de travail stable, stimulant et coopératif.\n- La possibilité de poursuivre une activité universitaire et hospitalière, en parallèle du travail en cabinet (enseignement, recherche, consultations spécialisées, etc.).\n- Un environnement interprofessionnel valorisant les échanges cliniques et la coordination des soins.\n- Un accompagnement dans votre prise de poste, sans charge de gestion, sans pression à l’acte, dans un modèle où le temps consacré aux patient·e·s compte réellement.\n\nUn environnement structuré et innovant\n\n- Centres médicaux de groupe intégrés au sein du réseau Arsanté, en lien avec des projets de santé en réseau.\n- Dossier médical informatisé commun (Mediway / SoKle), facilitant le suivi et la continuité des soins.\n- Accès à des services partagés : laboratoire, imagerie, équipe infirmière (IPS), psychologues, médecins spécialistes et paramédicaux.\n- Participation aux cercles de qualité et à des démarches de réflexion éthique, clinique et populationnelle.\n\nProfil recherché\n\n- Titre FMH en médecine interne générale ou équivalent reconnu (ou en cours d’obtention).\n- Intérêt pour une pratique territoriale en lien avec les habitants et les acteurs du quartier.\n- Envie de contribuer à une médecine centrée sur les parcours de vie, au sein d’une équipe engagée."
       },
       "needsRetranslation": false,
       "location": "Carouge",
@@ -631,7 +689,7 @@
       "url": "https://arsante.ch/emploi/specialiste-en-medecine-interne-generale-74",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:45.984Z",
+      "crawledAt": "2026-12-15T12:51:36.107Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -651,7 +709,26 @@
       "requirements": [],
       "requirementsByLocale": {
         "it": [
-          "Descrizione Sei un medico di base, neolaureato o in fase di finalizzazione della tua formazione?"
+          "Descrizione Sei un medico di base, neolaureato o in fase di finalizzazione della tua formazione?",
+          "Titolo FMH in medicina interna generale o equivalente riconosciuto (o in corso di ottenimento)",
+          "Interesse per una pratica territoriale in collegamento con gli abitanti e gli attori del quartiere",
+          "Voglia di contribuire a una medicina centrata sui percorsi di vita, in un'équipe impegnata",
+          "Formazione da medico/a generale, conclusa o in fase finale",
+          "Disponibilità a un posto a tempo parziale in un contesto strutturato e collaborativo"
+        ],
+        "en": [
+          "FMH title in general internal medicine or equivalent recognised qualification (or in progress)",
+          "Interest in territorial practice, in connection with residents and local stakeholders",
+          "A desire to contribute to a medicine centred on life courses, within a committed team",
+          "General practitioner training, completed or nearing completion",
+          "Availability for a part-time position in a structured, cooperative setting"
+        ],
+        "de": [
+          "FMH-Titel in Allgemeiner Innerer Medizin oder anerkannter Equivalent (oder in Erarbeitung)",
+          "Interesse an einer Praxis im Quartier, in Verbindung mit Bewohnerinnen und Bewohnern sowie lokalen Akteuren",
+          "Lust, in einem engagierten Team an einer Medizin mitzuarbeiten, die auf Lebenswege ausgerichtet ist",
+          "Abgeschlossene oder kurz vor dem Abschluss stehende Ausbildung als Arzt/Ärztin für Allgemeine Innere Medizin",
+          "Verfügbarkeit für eine Teilzeit-Anstellung in einem strukturierten, kooperativen Umfeld"
         ]
       },
       "previousSlugs": [
@@ -689,7 +766,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:45.984Z",
+      "validThrough": "2027-01-14T12:51:36.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -706,24 +783,25 @@
       "companyDomain": "arsante.ch",
       "title": "Médecin ( Mebeko / FMH) - Unité de soins intermédiaires (UATm)",
       "titleByLocale": {
-        "it": "Medico (Mebeko / FMH) - Unità di cure intermedie (UATm)",
-        "en": "Physician (Mebeko / FMH) - Intermediate Care Unit (UATm)",
-        "de": "Arzt (Mebeko / FMH) - Intermediäre Pflegeeinheit (UATm)",
+        "it": "Medico (Mebeko / FMH) – Unità di cure intermedie (UATm)",
+        "en": "Doctor (Mebeko / FMH) – Intermediate Care Unit (UATm)",
+        "de": "Arzt (Mebeko / FMH) – Unit zur intermediären Versorgung (UATm)",
         "fr": "Médecin ( Mebeko / FMH) - Unité de soins intermédiaires (UATm)"
       },
-      "description": "Poste à temps partiel (60–80%) – Sans gardes. Nous recherchons un médecin diplômé (MEBEKO ou FMH, niveau médecin assistant avancé ou chef de clinique) pour rejoindre l’unité de soins médicalisés d’une institution de santé reconnue pour son offre de formation continue et son engagement dans l’innovation organisationnelle. Vos missions\n• Assurer la consultation d’entrée et le suivi médical quotidien des patientes et patients du service (présence 60–80% répartie sur 5 jours).\n• Rédiger les rapports et lettres de sortie , en collaboration étroite avec l’équipe soignante.\n• Être un acteur clé de la coordination médicale , en lien avec les spécialistes de la maison de santé et le plateau technique.\n• Participer à un service hospitalier convivial , orienté vers la qualité des parcours et la pertinence des soins.\n• Travailler dans un contexte interprofessionnel novateur , avec une grande liberté d’initiative clinique et organisationnelle.\n• Ajuster les trajectoires des patientes et patients, souvent complexes, pour garantir une prise en charge adaptée et progressive.\n• Contribuer activement au développement institutionnel , notamment à l’évolution du concept d’UATM comme alternative crédible aux hospitalisations lourdes. Conditions du poste\n• Taux d’activité : 60–80% , présence régulière sur cinq jours.\n• Aucune astreinte , grâce à la présence permanente d’un service d’urgences interne.\n• Intégration dans une équipe accueillante, expérimentée et habituée à la collaboration.\n• Environnement reconnu pour la formation continue , l’accompagnement et la qualité clinique. Profil recherché\n• Diplôme reconnu en Suisse (MEBEKO).\n• Idéalement titre FMH en médecine interne générale ou expérience équivalente.\n• Expérience clinique confirmée (médecin assistant avancé ou chef de clinique).\n• Intérêt marqué pour la coordination, les parcours de soins et la médecine de transition.\n• Sens du travail en équipe, autonomie, adaptabilité, et goût pour l’innovation organisationnelle.",
+      "description": "## Description\n\nPoste à temps partiel (60–80%) – Sans gardes.\n\nNous recherchons un médecin diplômé (MEBEKO ou FMH, niveau médecin assistant avancé ou chef de clinique) pour rejoindre l’unité de soins médicalisés d’une institution de santé reconnue pour son offre de formation continue et son engagement dans l’innovation organisationnelle.\n\n## Missions\n\n- Assurer la consultation d’entrée et le suivi médical quotidien des patientes et patients du service (présence 60–80% répartie sur 5 jours).\n- Rédiger les rapports et lettres de sortie , en collaboration étroite avec l’équipe soignante.\n- Être un acteur clé de la coordination médicale , en lien avec les spécialistes de la maison de santé et le plateau technique.\n- Participer à un service hospitalier convivial , orienté vers la qualité des parcours et la pertinence des soins.\n- Travailler dans un contexte interprofessionnel novateur , avec une grande liberté d’initiative clinique et organisationnelle.\n- Ajuster les trajectoires des patientes et patients, souvent complexes, pour garantir une prise en charge adaptée et progressive.\n- Contribuer activement au développement institutionnel , notamment à l’évolution du concept d’UATM comme alternative crédible aux hospitalisations lourdes.\n\n## Conditions du poste\n\n- Taux d’activité : 60–80% , présence régulière sur cinq jours.\n- Aucune astreinte , grâce à la présence permanente d’un service d’urgences interne.\n- Intégration dans une équipe accueillante, expérimentée et habituée à la collaboration.\n- Environnement reconnu pour la formation continue , l’accompagnement et la qualité clinique.\n\n## Profil recherché\n\n- Diplôme reconnu en Suisse (MEBEKO).\n- Idéalement titre FMH en médecine interne générale ou expérience équivalente.\n- Expérience clinique confirmée (médecin assistant avancé ou chef de clinique).\n- Intérêt marqué pour la coordination, les parcours de soins et la médecine de transition.\n- Sens du travail en équipe, autonomie, adaptabilité, et goût pour l’innovation organisationnelle.",
       "descriptionByLocale": {
-        "it": "Posizione Posizione part-time (60–80%) - Senza guardie. Descrizione\n• Cerchiamo un medico qualificato (MEBEKO o FMH, assistente medico avanzato o livello di capo clinico) da inserire nell'unità di assistenza medica di un istituto sanitario riconosciuto per la sua offerta di formazione continua e il suo impegno per l'innovazione organizzativa. Mansioni - Garantire la consulenza all'ingresso e il monitoraggio medico quotidiano dei pazienti nel reparto (60-80% di presenza distribuita su 5 giorni). - Redigere referti e lettere di dimissione, in stretta collaborazione con l'équipe sanitaria. - Essere un attore chiave nel coordinamento medico, in collegamento con gli specialisti del centro sanitario e la piattaforma tecnica. - Partecipare ad un servizio ospedaliero amichevole, orientato alla qualità dei percorsi e alla pertinenza delle cure. - Operare in un contesto interprofessionale innovativo, con grande libertà di iniziativa clinica e organizzativa. - Adattare i percorsi dei pazienti, spesso complessi, per garantire cure adeguate e progressive. - Contribuire attivamente allo sviluppo istituzionale, in particolare all'evoluzione del concetto di UATM come alternativa credibile ai ricoveri pesanti. Richiesto - Diploma riconosciuto in Svizzera (MEBEKO). - Idealmente qualifica FMH in medicina interna generale o esperienza equivalente. - Esperienza clinica confermata (assistente medico avanzato o manager clinico). - Spiccato interesse per il coordinamento, i percorsi assistenziali e la medicina di transizione. - Senso del lavoro di squadra, autonomia, adattabilità e gusto per l'innovazione organizzativa. Condizioni successive - Tasso di attività: 60–80%, frequenza regolare nell'arco di cinque giorni. - Nessuna reperibilità, grazie alla presenza fissa di un servizio di pronto intervento interno. - Integrazione in un team accogliente, esperto e abituato alla collaborazione. - Ambiente riconosciuto per la formazione continua, il supporto e la qualità clinica. Contatto Nessuna informazione di contatto fornita.",
-        "en": "Part-time post (60-80%) – Without guards. We are looking for a graduate doctor (MEBEKO or FMH, advanced assistant doctor or head of clinic) to join the medical care unit of a health institution recognized for its offer of continuing education and its commitment to organizational innovation. Your missions\n• Provide access and daily medical follow-up to patients in the service (present 60-80% spread over 5 days).\n• Write reports and exit letters , in close collaboration with the healthcare team.\n• Be a key player in medical coordination, in connection with the specialists of the health home and the technical plateau.\n• Participate in a friendly hospital service, oriented towards the quality of the journeys and the relevance of the care.\n• Work in an innovative interprofessional context, with great freedom of clinical and organizational initiative.\n• Adjust the trajectories of patients, often complex, to ensure appropriate and progressive management.\n• Actively contribute to institutional development, including the evolution of the UATM concept as a credible alternative to heavy hospitalizations. Post conditions\n• Activity rate: 60-80%, regular presence over five days.\n• No penalty, thanks to the permanent presence of an internal emergency service.\n• Integration into a team that is welcoming, experienced and accustomed to collaboration.\n• Environment known for continuing training, support and clinical quality. Profile sought\n• Recognized diploma in Switzerland (MEBEKO).\n• Ideally FMH title in general internal medicine or equivalent experience.\n• Confirmed clinical experience (advanced assistant physician or head of clinic).\n• Interest in coordination, care pathways and transitional medicine.\n• A sense of teamwork, autonomy, adaptability, and a taste for organizational innovation.",
-        "de": "Teilzeitpost (60-80%) - Ohne Wachen. Wir suchen einen Diplom-Arzt (MEBEKO oder FMH, fortgeschrittener Assistenzarzt oder Klinikleiter) für die medizinische Versorgung einer Gesundheitseinrichtung, die für ihr Weiterbildungsangebot und ihr Engagement für organisatorische Innovation anerkannt ist. Ihre Missionen\n• Bereitstellung von Zugang und täglicher medizinischer Nachsorge für Patienten im Dienst (derzeit 60-80% verteilt auf 5 Tage).\n• Schreiben Sie Berichte und Exit Letters, in enger Zusammenarbeit mit dem Gesundheitsteam.\n• Seien Sie ein wichtiger Akteur in der medizinischen Koordination, in Verbindung mit den Spezialisten des Gesundheitsheims und des technischen Plateaus.\n• Nehmen Sie an einem freundlichen Krankenhausservice teil, der sich an der Qualität der Reisen und der Relevanz der Pflege orientiert.\n• Arbeiten Sie in einem innovativen interprofessionellen Kontext mit großer Freiheit der klinischen und organisatorischen Initiative.\n• Passen Sie die Trajektorien von Patienten an, die oft komplex sind, um ein angemessenes und fortschrittliches Management zu gewährleisten.\n• Aktiv zur institutionellen Entwicklung beitragen, einschließlich der Weiterentwicklung des UATM-Konzepts als glaubwürdige Alternative zu schweren Krankenhausaufenthalten. Postbedingungen\n• Aktivitätsrate: 60-80%, regelmäßige Anwesenheit über fünf Tage.\n• Keine Strafe, dank der ständigen Anwesenheit eines internen Notdienstes.\n• Integration in ein Team, das einladend, erfahren und an die Zusammenarbeit gewöhnt ist.\n• Umwelt bekannt für Weiterbildung, Unterstützung und klinische Qualität. Profil gesucht\n• Anerkanntes Diplom in der Schweiz (MEBEKO).\n• Idealerweise FMH Titel in der allgemeinen inneren Medizin oder gleichwertige Erfahrung.\n• Bestätigte klinische Erfahrung (fortgeschrittener Assistenzarzt oder Klinikleiter).\n• Interesse an Koordination, Pflegewegen und Übergangsmedizin.\n• Ein Gefühl von Teamwork, Autonomie, Anpassungsfähigkeit und ein Geschmack für organisatorische Innovation.",
-        "fr": "Poste à temps partiel (60–80%) – Sans gardes. Nous recherchons un médecin diplômé (MEBEKO ou FMH, niveau médecin assistant avancé ou chef de clinique) pour rejoindre l’unité de soins médicalisés d’une institution de santé reconnue pour son offre de formation continue et son engagement dans l’innovation organisationnelle. Vos missions\n• Assurer la consultation d’entrée et le suivi médical quotidien des patientes et patients du service (présence 60–80% répartie sur 5 jours).\n• Rédiger les rapports et lettres de sortie , en collaboration étroite avec l’équipe soignante.\n• Être un acteur clé de la coordination médicale , en lien avec les spécialistes de la maison de santé et le plateau technique.\n• Participer à un service hospitalier convivial , orienté vers la qualité des parcours et la pertinence des soins.\n• Travailler dans un contexte interprofessionnel novateur , avec une grande liberté d’initiative clinique et organisationnelle.\n• Ajuster les trajectoires des patientes et patients, souvent complexes, pour garantir une prise en charge adaptée et progressive.\n• Contribuer activement au développement institutionnel , notamment à l’évolution du concept d’UATM comme alternative crédible aux hospitalisations lourdes. Conditions du poste\n• Taux d’activité : 60–80% , présence régulière sur cinq jours.\n• Aucune astreinte , grâce à la présence permanente d’un service d’urgences interne.\n• Intégration dans une équipe accueillante, expérimentée et habituée à la collaboration.\n• Environnement reconnu pour la formation continue , l’accompagnement et la qualité clinique. Profil recherché\n• Diplôme reconnu en Suisse (MEBEKO).\n• Idéalement titre FMH en médecine interne générale ou expérience équivalente.\n• Expérience clinique confirmée (médecin assistant avancé ou chef de clinique).\n• Intérêt marqué pour la coordination, les parcours de soins et la médecine de transition.\n• Sens du travail en équipe, autonomie, adaptabilité, et goût pour l’innovation organisationnelle."
+        "it": "Descrizione\n\nPosto a tempo parziale (60–80%) – Senza reperibilità.\n\nCerchiamo un medico diplomato (MEBEKO o FMH, livello medico assistente avanzato o capo clinica) per unirsi all'unità di cure medicalizzate di un'istituzione sanitaria riconosciuta per la sua offerta di formazione continua e il suo impegno nell'innovazione organizzativa.\n\nMansioni\n\n- Garantire la consulenza d'ingresso e il monitoraggio medico quotidiano delle pazienti e dei pazienti del servizio (presenza 60–80% distribuita su 5 giorni).\n- Redigere i rapporti e le lettere di dimissione, in stretta collaborazione con l'équipe curante.\n- Essere un attore chiave della coordinazione medica, in collegamento con gli specialisti della casa di salute e con il plateau tecnico.\n- Partecipare a un servizio ospedaliero cordiale, orientato alla qualità dei percorsi e alla pertinenza delle cure.\n- Lavorare in un contesto interprofessionale innovativo, con una grande libertà di iniziativa clinica e organizzativa.\n- Adattare i percorsi delle pazienti e dei pazienti, spesso complessi, per garantire una presa in carico adeguata e progressiva.\n- Contribuire attivamente allo sviluppo istituzionale, in particolare all'evoluzione del concetto di UATM come alternativa credibile ai ricoveri prolungati.\n\nCondizioni del posto\n\n- Grado di attività: 60–80%, presenza regolare su cinque giorni.\n- Nessuna reperibilità, grazie alla presenza permanente di un servizio di emergenza interno.\n- Integrazione in un'équipe accogliente, esperta e abituata alla collaborazione.\n- Ambiente riconosciuto per la formazione continua, l'accompagnamento e la qualità clinica.\n\nProfilo ricercato\n\n- Diploma riconosciuto in Svizzera (MEBEKO).\n- Idealmente titolo FMH in medicina interna generale o esperienza equivalente.\n- Esperienza clinica confermata (medico assistente avanzato o capo clinica).\n- Marcato interesse per la coordinazione, i percorsi di cura e la medicina di transizione.\n- Senso del lavoro di squadra, autonomia, adattabilità e gusto per l'innovazione organizzativa.",
+        "en": "Description\n\nPart-time position (60–80%) – No on-call duties.\n\nWe are looking for a qualified doctor (MEBEKO or FMH, at the level of advanced assistant physician or chief of clinic) to join the medicalised care unit of a healthcare institution recognised for its continuing education offering and its commitment to organisational innovation.\n\nResponsibilities\n\n- Carry out admission consultations and the daily medical follow-up of the ward's patients (60–80% presence spread over 5 days).\n- Write reports and discharge letters in close collaboration with the care team.\n- Be a key actor in medical coordination, working with the specialists of the health centre and the technical departments.\n- Take part in a friendly hospital service, focused on the quality of care pathways and the relevance of care.\n- Work in an innovative interprofessional context, with great freedom of clinical and organisational initiative.\n- Adjust the often complex trajectories of patients to ensure appropriate and progressive care.\n- Actively contribute to institutional development, in particular to the evolution of the UATM concept as a credible alternative to heavy hospitalisations.\n\nEmployment conditions\n\n- Work rate: 60–80%, regular presence over five days.\n- No on-call duty, thanks to the permanent presence of an internal emergency service.\n- Integration into a welcoming, experienced team accustomed to collaboration.\n- Environment recognised for continuing education, support and clinical quality.\n\nDesired profile\n\n- Degree recognised in Switzerland (MEBEKO).\n- Ideally FMH title in general internal medicine or equivalent experience.\n- Confirmed clinical experience (advanced assistant physician or chief of clinic).\n- Marked interest in coordination, care pathways and transitional medicine.\n- Team spirit, autonomy, adaptability and a taste for organisational innovation.",
+        "de": "Beschreibung\n\nTeilzeitstelle (60–80%) – Ohne Bereitschaftsdienste.\n\nWir suchen einen Arzt mit Diplom (MEBEKO oder FMH, auf Stufe fortgeschrittener Assistenzarzt oder Leitender Arzt) für die Unit zur medizinisch betreuten Versorgung einer Gesundheitseinrichtung, die für ihr Angebot an Weiterbildungen und ihr Engagement für organisatorische Innovation anerkannt ist.\n\nAufgaben\n\n- Durchführung der Aufnahmekonsultation und der täglichen medizinischen Betreuung der Patientinnen und Patienten der Station (Präsenz 60–80%, verteilt auf 5 Tage).\n- Verfassen von Berichten und Entlassungsbriefen in enger Zusammenarbeit mit dem Behandlungsteam.\n- Eine Schlüsselrolle bei der medizinischen Koordination übernehmen, in Verbindung mit den Spezialistinnen und Spezialisten des Gesundheitszentrums und den technischen Einheiten.\n- An einem freundlichen Spitaldienst mitwirken, der auf die Qualität der Patientenpfade und die Sinnfälligkeit der Behandlungen ausgerichtet ist.\n- In einem innovativen interprofessionellen Kontext arbeiten, mit grosser Freiheit für klinische und organisatorische Initiativen.\n- Die oft komplexen Verläufe der Patientinnen und Patienten anpassen, um eine angemessene und schrittweise Versorgung zu gewährleisten.\n- Aktuell zur institutionellen Entwicklung beitragen, insbesondere zur Weiterentwicklung des UATM-Konzepts als glaubwürdige Alternative zu umfangreichen Hospitalisationen.\n\nBedingungen\n\n- Pensum: 60–80%, regelmässige Präsenz an fünf Tagen.\n- Keine Bereitschaft, dank der permanenten Präsenz eines internen Notfalldienstes.\n- Integration in ein aufnahmebereites, erfahrenes Team, das an Zusammenarbeit gewohnt ist.\n- Umgebung, die für Weiterbildung, Begleitung und klinische Qualität anerkannt ist.\n\nGesuchtes Profil\n\n- In der Schweiz anerkanntes Diplom (MEBEKO).\n- Idealerweise FMH-Titel in Innerer Medizin oder vergleichbare Erfahrung.\n- Bestätigte klinische Erfahrung (fortgeschrittener Assistenzarzt oder Leitender Arzt).\n- Ausgeprägtes Interesse an Koordination, Behandlungspfaden und Transitmedizin.\n- Teamgeist, Selbstständigkeit, Anpassungsfähigkeit und Freude an organisatorischer Innovation.",
+        "fr": "Description\n\nPoste à temps partiel (60–80%) – Sans gardes.\n\nNous recherchons un médecin diplômé (MEBEKO ou FMH, niveau médecin assistant avancé ou chef de clinique) pour rejoindre l’unité de soins médicalisés d’une institution de santé reconnue pour son offre de formation continue et son engagement dans l’innovation organisationnelle.\n\nMissions\n\n- Assurer la consultation d’entrée et le suivi médical quotidien des patientes et patients du service (présence 60–80% répartie sur 5 jours).\n- Rédiger les rapports et lettres de sortie , en collaboration étroite avec l’équipe soignante.\n- Être un acteur clé de la coordination médicale , en lien avec les spécialistes de la maison de santé et le plateau technique.\n- Participer à un service hospitalier convivial , orienté vers la qualité des parcours et la pertinence des soins.\n- Travailler dans un contexte interprofessionnel novateur , avec une grande liberté d’initiative clinique et organisationnelle.\n- Ajuster les trajectoires des patientes et patients, souvent complexes, pour garantir une prise en charge adaptée et progressive.\n- Contribuer activement au développement institutionnel , notamment à l’évolution du concept d’UATM comme alternative crédible aux hospitalisations lourdes.\n\nConditions du poste\n\n- Taux d’activité : 60–80% , présence régulière sur cinq jours.\n- Aucune astreinte , grâce à la présence permanente d’un service d’urgences interne.\n- Intégration dans une équipe accueillante, expérimentée et habituée à la collaboration.\n- Environnement reconnu pour la formation continue , l’accompagnement et la qualité clinique.\n\nProfil recherché\n\n- Diplôme reconnu en Suisse (MEBEKO).\n- Idéalement titre FMH en médecine interne générale ou expérience équivalente.\n- Expérience clinique confirmée (médecin assistant avancé ou chef de clinique).\n- Intérêt marqué pour la coordination, les parcours de soins et la médecine de transition.\n- Sens du travail en équipe, autonomie, adaptabilité, et goût pour l’innovation organisationnelle."
       },
+      "needsRetranslation": true,
       "location": "Onex",
       "canton": "GE",
       "url": "https://arsante.ch/emploi/medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-83",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:45.286Z",
+      "crawledAt": "2026-12-15T12:51:35.654Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -749,7 +827,8 @@
           "Interesse marcato per la coordinazione, i percorsi di cura e la medicina di transizione.",
           "Sensibilità al lavoro di squadra, autonomia, adattabilità e interesse per l'innovazione organizzativa.",
           "Idealmente qualifica FMH in medicina interna generale o esperienza equivalente.",
-          "Esperienza clinica confermata (assistente medico avanzato o manager clinico)."
+          "Esperienza clinica confermata (assistente medico avanzato o manager clinico).",
+          "Diploma riconosciuto in Svizzera (MEBEKO)"
         ],
         "en": [
           "Recognized diploma in Switzerland (MEBEKO).",
@@ -760,6 +839,14 @@
           "Ideally FMH qualification in general internal medicine or equivalent experience.",
           "Confirmed clinical experience (advanced assistant physician or clinical manager).",
           "Sense of teamwork, autonomy, adaptability, and taste for organizational innovation."
+        ],
+        "de": [
+          "In der Schweiz anerkanntes Diplom (MEBEKO)",
+          "Idealerweise FMH-Titel in Innerer Medizin oder vergleichbare Erfahrung",
+          "Nachgewiesene klinische Erfahrung (fortgeschrittener Assistenzarzt oder Leitender Arzt)",
+          "Ausgeprägtes Interesse an Koordination, Behandlungspfaden und Transitmedizin",
+          "Teamgeist, Selbstständigkeit und Anpassungsfähigkeit",
+          "Freude an organisatorischer Innovation"
         ]
       },
       "previousSlugs": [
@@ -786,7 +873,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:45.286Z",
+      "validThrough": "2027-01-14T12:51:35.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -821,7 +908,7 @@
       "url": "https://arsante.ch/emploi/medecin-specialiste-fmh-en-gynecologie-et-obstetrique-90",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:44.623Z",
+      "crawledAt": "2026-12-15T12:51:35.185Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -864,7 +951,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:44.623Z",
+      "validThrough": "2027-01-14T12:51:35.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +986,7 @@
       "url": "https://arsante.ch/emploi/experts-medicaux-93",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:43.993Z",
+      "crawledAt": "2026-12-15T12:51:34.732Z",
       "addressLocality": "Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -959,7 +1046,7 @@
       },
       "streetAddress": "Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:43.993Z",
+      "validThrough": "2027-01-14T12:51:34.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -993,7 +1080,7 @@
       "url": "https://arsante.ch/emploi/psychologue-psychotherapeute-fsp-94",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:43.371Z",
+      "crawledAt": "2026-12-15T12:51:34.277Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1055,7 +1142,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:43.371Z",
+      "validThrough": "2027-01-14T12:51:34.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1090,7 +1177,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-pediatrique-95",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:42.697Z",
+      "crawledAt": "2026-12-15T12:51:33.802Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1147,7 +1234,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:42.697Z",
+      "validThrough": "2027-01-14T12:51:33.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1181,7 +1268,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-98",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:42.067Z",
+      "crawledAt": "2026-12-15T12:51:33.303Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1224,7 +1311,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:42.067Z",
+      "validThrough": "2027-01-14T12:51:33.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1258,7 +1345,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-102",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:41.445Z",
+      "crawledAt": "2026-12-15T12:51:32.752Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1310,7 +1397,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:41.445Z",
+      "validThrough": "2027-01-14T12:51:32.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1345,7 +1432,7 @@
       "url": "https://arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:40.791Z",
+      "crawledAt": "2026-12-15T12:51:32.314Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1394,7 +1481,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:40.791Z",
+      "validThrough": "2027-01-14T12:51:32.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1428,7 +1515,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-105",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:40.142Z",
+      "crawledAt": "2026-12-15T12:51:31.870Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1479,7 +1566,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-19T21:18:40.142Z",
+      "validThrough": "2027-01-19T12:51:31.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1513,7 +1600,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-a-70-106",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:39.477Z",
+      "crawledAt": "2026-12-15T12:51:31.432Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1564,7 +1651,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:18:39.477Z",
+      "validThrough": "2027-01-25T12:51:31.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1598,7 +1685,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-60-107",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:38.832Z",
+      "crawledAt": "2026-12-15T12:51:30.979Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1644,7 +1731,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:18:38.832Z",
+      "validThrough": "2027-01-31T12:51:30.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1678,7 +1765,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medicale-a-50-108",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:38.168Z",
+      "crawledAt": "2026-12-15T12:51:30.530Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1727,7 +1814,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:18:38.168Z",
+      "validThrough": "2027-01-31T12:51:30.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1761,7 +1848,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:37.535Z",
+      "crawledAt": "2026-12-15T12:51:30.090Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1807,7 +1894,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:18:37.535Z",
+      "validThrough": "2027-01-31T12:51:30.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1841,7 +1928,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-medical-e-a-80-110",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:36.888Z",
+      "crawledAt": "2026-12-15T12:51:29.649Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1887,7 +1974,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:18:36.888Z",
+      "validThrough": "2027-01-31T12:51:29.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1921,7 +2008,7 @@
       "url": "https://arsante.ch/emploi/assistant-e-en-pharmacie-111",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:36.227Z",
+      "crawledAt": "2026-12-15T12:51:29.205Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1967,7 +2054,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:18:36.227Z",
+      "validThrough": "2027-01-31T12:51:29.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2001,7 +2088,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-en-hematologie-112",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:35.598Z",
+      "crawledAt": "2026-12-15T12:51:28.762Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2050,7 +2137,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:18:35.598Z",
+      "validThrough": "2027-02-01T12:51:28.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2085,7 +2172,7 @@
       "url": "https://arsante.ch/emploi/infirmier-ere-pour-le-service-de-cardiologie-80-113",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:34.945Z",
+      "crawledAt": "2026-12-15T12:51:28.316Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2134,7 +2221,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:18:34.945Z",
+      "validThrough": "2027-02-21T12:51:28.316Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2169,7 +2256,7 @@
       "url": "https://arsante.ch/emploi/specialiste-en-medecine-interne-generale-fmh-114",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:34.270Z",
+      "crawledAt": "2026-12-15T12:51:27.836Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2218,7 +2305,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:34.270Z",
+      "validThrough": "2027-02-23T12:51:27.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2253,7 +2340,7 @@
       "url": "https://arsante.ch/emploi/installation-en-cabinet-a-thonex-115",
       "source": "Arsanté (Clinique de Carouge) Dedicated Parser (Custom HTML — schema.org/JobPosting)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:18:33.573Z",
+      "crawledAt": "2026-12-15T12:51:27.344Z",
       "addressLocality": "Carouge",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2299,7 +2386,7 @@
       },
       "streetAddress": "Carouge",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:33.573Z",
+      "validThrough": "2027-02-23T12:51:27.344Z",
       "validThroughSource": "last-observed-window"
     }
   ]

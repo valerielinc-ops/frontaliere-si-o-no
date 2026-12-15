@@ -118,7 +118,7 @@ function passwordResetAccessibleName(control) {
     .find(Boolean) || '';
 }
 
-const PASSWORD_RESET_CONFIRM_RE = /(?:reset|change|update|save|submit|continue|confirm|set\s+(?:new\s+)?password|zurücksetzen|zuruecksetzen|speichern|setzen|vergeben|festlegen|absenden|bestätigen|bestaetigen|ändern|aendern|modifier|enregistrer|réinitialiser|reinitialiser|définir|definir|salva|aggiorna|reimposta|imposta)/i;
+const PASSWORD_RESET_CONFIRM_RE = /(?:reset|change|update|save|submit|continue|confirm|set\s+(?:new\s+)?password|zurücksetzen|zuruecksetzen|speichern|setzen|vergeben|festlegen|absenden|bestätigen|bestaetigen|ändern|aendern|modifier|enregistrer|réinitialiser|reinitialiser|définir|definir|salva|aggiorna|reimposta|imposta|conferma|invia|continua)/i;
 // What a portal prints once it has taken a reset request. Avature (Deloitte CH, 2026-11-28) answers every address alike,
 // «If the email address you entered is associated with an account in our records, you will receive an email…», so the
 // page proves the request was taken, never that this address has an account.
@@ -11420,8 +11420,14 @@ export async function openVerifiedPasswordResetNavigation(page, snapshot) {
       && Boolean(loginFields({ fields: live.formIdentityFields || [] }).email)
       && live.formHasPassword === true;
     const pageLogin = Array.isArray(snapshot?.fields) ? loginFields(snapshot) : { email: null, password: null };
+    const scopedAuthMatch = Boolean(pageLogin.email && pageLogin.password)
+      && [pageLogin.email, pageLogin.password].some((field) =>
+        (candidate.applicationScopeId && field.applicationScopeId
+          && String(candidate.applicationScopeId) === String(field.applicationScopeId))
+        || (candidate.sectionGroupId && field.sectionGroupId
+          && String(candidate.sectionGroupId) === String(field.sectionGroupId)));
     const pageLevelLogin = Boolean(pageLogin.email && pageLogin.password
-      && !pageLogin.email.formId && !pageLogin.password.formId);
+      && ((!pageLogin.email.formId && !pageLogin.password.formId) || scopedAuthMatch));
     const liveButton = live.tagName === 'BUTTON' || live.role === 'button';
     const workdayPageReset = !candidate.formId
       && !live.formId
@@ -11547,8 +11553,9 @@ function resetPasswordFields(snapshot) {
   const fields = (snapshot?.fields || []).filter((field) => field.inputType === 'password');
   if (fields.length !== 2 || !fields[0].formId || fields.some((field) => String(field.formId) !== String(fields[0].formId))) return null;
   const labels = fields.map((field) => `${field.label || ''} ${field.name || ''} ${field.autocomplete || ''}`);
-  const confirmation = labels.findIndex((label) => /(?:confirm|repeat|re-?enter|again|best[äa]tig\w*|wiederhol\w*|erneut|confirmer|ripeti)/i.test(label));
-  const newPassword = labels.findIndex((label) => /(?:new|neue|nouveau|nuova|password|passwort|kennwort|mot de passe)/i.test(label));
+  const confirmation = labels.findIndex((label) => /(?:confirm|repeat|re-?enter|again|verif(?:y|ica(?:re)?|ication|ier|izieren)|best[äa]tig\w*|wiederhol\w*|erneut|confirmer|ripeti)/i.test(label));
+  const newPassword = labels.findIndex((label, index) => index !== confirmation
+    && /(?:new|neue|nouveau|nuova|password|passwort|kennwort|mot de passe)/i.test(label));
   if (confirmation < 0 || newPassword < 0 || confirmation === newPassword) return null;
   return { password: fields[newPassword], confirmation: fields[confirmation], formId: String(fields[0].formId) };
 }
@@ -11648,7 +11655,7 @@ export async function recoverAccountPassword({ page, snapshot, ctx, host, accoun
       return { ...signedIn, accountRecovered: true };
     }
     const resetContext = /[?&](?:password_?)?reset_?token=/i.test(pageUrl.search || '')
-      || /(?:reset|change|update|set).{0,30}(?:password|passwort|kennwort)|(?:password|passwort|kennwort).{0,30}(?:reset|change|update|set|setzen|vergeben|festlegen)|neues?\s+(?:passwort|kennwort)|mot de passe.{0,30}(?:réinitial|reinitial|chang|d[ée]finir)|password.{0,30}(?:reimpost|cambi|impost)/i
+      || /(?:reset|change|update|set).{0,30}(?:password|passwort|kennwort)|(?:password|passwort|kennwort).{0,30}(?:reset|change|update|set|setzen|vergeben|festlegen)|neues?\s+(?:passwort|kennwort)|mot de passe.{0,30}(?:réinitial|reinitial|chang|d[ée]finir)|password.{0,30}(?:reimpost|cambi|impost)|(?:reimpost|cambi|impost|modific|aggiorn)\w*\s+(?:la\s+)?password|nuova\s+password/i
         .test(`${pageUrl.pathname} ${pageUrl.search || ''} ${resetView.title || ''} ${resetView.heading || ''} ${resetView.text || ''}`);
     if (pageUrl.protocol !== 'https:' || pageUrl.hostname !== host || !resetContext || !resetFields) {
       return recoveryHandoff(PASSWORD_RESET_REFUSED_RE.test(resetView.errors?.join(' ') || resetView.text || '')

@@ -598,7 +598,7 @@ export async function prepareConciergeEligibility({ db, serviceRef, service, pro
  * incomplete evidence.
  */
 export async function preflightExistingCvEligibility({ db, userId, job, generate = null, readPosting = fetchJobPosting,
-  usePrivateCv = false, verifiedProfile = null, signal = null }) {
+  usePrivateCv = false, verifiedProfile = null, background = false, signal = null }) {
   signal?.throwIfAborted();
   if (!db || !userId) return { status: 'unverified', reason: 'profile_unavailable' };
   const snapshot = await db.collection('user_cv_profiles').doc(String(userId)).get();
@@ -619,7 +619,7 @@ export async function preflightExistingCvEligibility({ db, userId, job, generate
     profile,
     answers,
     locale: record.locale || 'it',
-    generate: generate || ((system, user, schema) => generateJson(system, user, schema, { signal })),
+    generate: generate || ((system, user, schema) => generateJson(system, user, schema, { background, signal })),
     readPosting: signal ? (order, options) => readPosting(order, { ...options, signal }) : readPosting,
   });
   return {

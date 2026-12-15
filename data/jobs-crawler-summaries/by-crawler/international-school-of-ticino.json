@@ -1,25 +1,42 @@
 {
   "key": "international-school-of-ticino",
   "label": "International School of Ticino",
-  "generatedAt": "2026-12-08T21:31:40.758Z",
+  "generatedAt": "2026-12-15T14:57:54.006Z",
   "total": 0,
-  "discovered": 473,
-  "parsed": 1,
+  "discovered": 515,
+  "parsed": 0,
   "lastFetchOutcome": "selector_miss",
-  "fetchReceipt": null,
-  "sourceBodyFailureCount": 0,
-  "sourceBodyFailures": [],
-  "abortKind": null,
+  "authoritativeEmptySnapshot": false,
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 0,
+  "durationMs": 83519,
+  "avgDurationMs": 83519,
+  "durationHistory": [
+    83519
+  ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
+  "removedJobs": [
+    {
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "company": "International School of Ticino",
+      "companyKey": "international-school-of-ticino",
+      "country": "CH",
+      "source": "ist-inspirededu-crawler",
+      "_qualityScore": 27,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 0,
+        "translation": 0,
+        "completeness": 2
+      }
+    }
+  ],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

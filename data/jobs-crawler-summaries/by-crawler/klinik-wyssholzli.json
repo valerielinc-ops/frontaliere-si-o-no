@@ -1,26 +1,24 @@
 {
   "key": "klinik-wyssholzli",
   "label": "Klinik Wysshölzli",
-  "generatedAt": "2026-12-08T21:30:04.814Z",
-  "total": 4,
+  "generatedAt": "2026-12-15T14:25:15.463Z",
+  "total": 5,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 3202,
-  "avgDurationMs": 3202,
+  "durationMs": 55214,
+  "avgDurationMs": 55214,
   "durationHistory": [
-    3202
+    55214
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [
+  "newJobs": [
     {
-      "title": "Psychologin Psychotherapeutin Ambulant 2026–60% 100",
-      "slug": "psicologina-psicoterapeutica-ambulante-2026-60-100-klinik-wyssholzli-herzogenbuchsee",
-      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Psychologin_Psychotherapeutin_ambulant_2026_60-100.pdf",
+      "title": "Bewegungstherapeutin 01.01.2027 Stundenweise",
+      "slug": "bewegungstherapeutin-01-01-2027-stundenweise-klinik-wyssholzli",
+      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Inserat-Bewegungstherapeutin_01.01.2027_stundenweise.pdf",
       "applyUrl": "https://www.wysshoelzli.ch/jobs-karriere",
       "company": "Klinik Wysshölzli",
       "companyKey": "klinik-wyssholzli",
@@ -41,23 +39,21 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-05T21:43:08.183Z",
+      "validThrough": "2027-03-15T14:25:15.015Z",
       "_meta": {
-        "sourceFilename": "Psychologin_Psychotherapeutin_ambulant_2026_60-100.pdf"
+        "sourceFilename": "Inserat-Bewegungstherapeutin_01.01.2027_stundenweise.pdf"
       },
-      "id": "klinik-wyssholzli-f225c2a9307c",
-      "firstSeenAt": "2026-05-20T05:18:02.474Z",
-      "salaryMin": 51000,
-      "salaryMax": 71400,
+      "id": "klinik-wyssholzli-38719bba38b6",
+      "salaryMin": 85000,
+      "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-06T21:43:08.183Z",
+      "crawledAt": "2026-12-15T14:25:15.015Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-07T21:45:04.083Z",
+      "firstSeenAt": "2026-12-15T14:25:15.015Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -67,6 +63,8 @@
       }
     }
   ],
+  "updatedJobs": [],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Psychiater In Ambulatorium Bern 2026 Ab 10",
@@ -92,7 +90,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-07T21:29:55.669Z",
+      "validThrough": "2027-01-14T14:25:15.015Z",
       "_meta": {
         "sourceFilename": "Inserat-Psychiater_in-Ambulatorium-Bern_2026_ab-10.pdf"
       },
@@ -102,7 +100,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-08T21:29:55.669Z",
+      "crawledAt": "2026-12-15T14:25:15.015Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -139,7 +137,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-04T21:29:55.669Z",
+      "validThrough": "2027-02-04T14:25:15.015Z",
       "_meta": {
         "sourceFilename": "Pflegefachfrau-HF_ca.-80-_02_2027.pdf"
       },
@@ -149,7 +147,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-08T21:29:55.669Z",
+      "crawledAt": "2026-12-15T14:25:15.015Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -186,7 +184,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-28T21:29:55.669Z",
+      "validThrough": "2027-01-28T14:25:15.015Z",
       "_meta": {
         "sourceFilename": "Praktikantin-Pflege.pdf"
       },
@@ -196,7 +194,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-08T21:29:55.669Z",
+      "crawledAt": "2026-12-15T14:25:15.015Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -248,6 +246,8 @@
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T14:24:20.822Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -257,5 +257,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

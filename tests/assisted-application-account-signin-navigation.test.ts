@@ -277,6 +277,21 @@ describe('verified sign-in navigation from an existing-account registration page
       links: [],
     } as any)).resolves.toBe(true);
     expect(frenchFormForgot.locator.click).toHaveBeenCalledOnce();
+
+    const scopedWorkdayForgot = pageWithLink({
+      label: 'Password dimenticata', currentUrl, tagName: 'BUTTON', dataAutomationId: 'forgotPasswordLink',
+      formId: '', formIdentityFields: [], formHasPassword: false,
+    });
+    await expect(openVerifiedPasswordResetNavigation(scopedWorkdayForgot.page as any, {
+      dialogs: [],
+      fields: [
+        { id: 'email', inputType: 'text', kind: 'text', label: 'Indirizzo e-mail*', frame: 0, formId: 'f2', applicationScopeId: 'scope-1' },
+        { id: 'password', inputType: 'password', label: 'Password*', frame: 0, formId: 'f2', applicationScopeId: 'scope-1' },
+      ],
+      buttons: [{ id: 'auth-link', frame: 0, text: 'Password dimenticata', formId: '', dataAutomationId: 'forgotPasswordLink', applicationScopeId: 'scope-1' }],
+      links: [],
+    } as any)).resolves.toBe(true);
+    expect(scopedWorkdayForgot.locator.click).toHaveBeenCalledOnce();
   });
 
   it('rejects an insecure HTTP destination even when it uses the same host', async () => {

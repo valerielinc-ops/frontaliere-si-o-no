@@ -8,9 +8,11 @@ import { createCrawlerGenerationLedgerEntry, validateCrawlerGenerationLedgerEntr
 import {
   classifyCrawlerDelivery,
   evaluateCrawlerGenerationDelivery,
+  formatCrawlerDeliveryMarker,
+  formatCrawlerDeliveryMarkdown,
   selectSettledGenerationToken,
 } from '../scripts/lib/crawler-generation-delivery.mjs';
-import { crawlerDeliveryGateExitCode, parseArgs, runCrawlerGenerationDeliveryCheck } from '../scripts/check-crawler-generation-delivery.mjs';
+import { crawlerDeliveryGateExitCode, parseArgs, readDelegatedGroups, runCrawlerGenerationDeliveryCheck } from '../scripts/check-crawler-generation-delivery.mjs';
 
 const HASH = `sha256:${'a'.repeat(64)}`;
 const COMMIT = 'b'.repeat(40);
@@ -432,5 +434,89 @@ describe('crawler-generation-delivery-gate workflow', () => {
     const sparse = String(steps[0].with && (steps[0].with as Record<string, unknown>)['sparse-checkout']);
     expect(sparse).not.toMatch(/!\/data\/crawler-generation-ledger/);
     expect(sparse).not.toMatch(/!\/scripts\//);
+  });
+});
+
+describe('gruppi delegati a un altro job (CRAWLER_RUNNER_SKIP_GROUPS)', () => {
+  const at = '2026-12-15T10:00:00.000Z';
+  const later = '2026-12-15T14:00:00.000Z';
+  const delegatedGroups = { '01': { job: 'crawler-wave-large' } };
+  const wave = (group: string) => entry({ group, token: '500-1', reasons: [], at });
+
+  it('il gruppo escluso non e\' ne\' fallito ne\' mancante nel token dell\'ondata: esce dal conteggio atteso', () => {
+    const entries = [wave('02'), wave('03'), wave('04'), entry({ group: '01', token: '900-1', reasons: [], at: later, runId: '777' })];
+    const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups });
+    expect(report.expectedGroups).toBe(3);
+    expect(report.counts.not_persisted).toBe(0);
+    expect(report.groups['01']).toBeUndefined();
+    expect(report.delegated['01']).toMatchObject({ job: 'crawler-wave-large', state: 'published', callerRunId: '777', generationToken: '900-1' });
+    expect(report.unexpectedGroups).toEqual([]);
+    expect(report.deliveryFaults).toBe(0);
+    expect(report.delivered).toBe(true);
+    expect(formatCrawlerDeliveryMarker(report)).toContain('published=3/3');
+    expect(formatCrawlerDeliveryMarker(report)).toContain('delegated=01:crawler-wave-large:published');
+    expect(formatCrawlerDeliveryMarkdown(report)).toContain('| 01 | crawler-wave-large | published |');
+  });
+
+  it('senza delega lo stesso ledger e\' un not_persisted per il gruppo 01: il comportamento di prima non cambia', () => {
+    const entries = [wave('02'), wave('03'), wave('04')];
+    const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS });
+    expect(report.counts.not_persisted).toBe(1);
+    expect(report.deliveryFaults).toBe(1);
+    expect(report.delegated).toEqual({});
+  });
+
+  it('un gruppo delegato che ha fallito o che non ha mai girato resta un guasto di consegna, non sparisce', () => {
+    const base = [wave('02'), wave('03'), wave('04')];
+    const failed = evaluateCrawlerGenerationDelivery({
+      entries: [...base, entry({ group: '01', token: '900-1', reasons: CRAWLER_FAILED, at: later })],
+      generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups,
+    });
+    expect(failed.delegated['01'].state).toBe('crawler_failed');
+    expect(failed.deliveryFaults).toBe(1);
+    expect(failed.delivered).toBe(false);
+    const never = evaluateCrawlerGenerationDelivery({ entries: base, generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups });
+    expect(never.delegated['01']).toMatchObject({ state: 'not_persisted', checkedAt: null });
+    expect(never.deliveryFaults).toBe(1);
+  });
+
+  it('vale la riga piu\' recente del gruppo delegato, e un published_partial non e\' un guasto ma impedisce delivered', () => {
+    const entries = [
+      wave('02'), wave('03'), wave('04'),
+      entry({ group: '01', token: '800-1', reasons: CRAWLER_FAILED, at }),
+      entry({ group: '01', token: '900-1', reasons: ['wait_failed'], at: later }),
+    ];
+    const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups });
+    expect(report.delegated['01'].state).toBe('published_partial');
+    expect(report.deliveryFaults).toBe(0);
+    expect(report.delivered).toBe(false);
+  });
+
+  it('la riga di un gruppo delegato dentro il token dell\'ondata (prima della delega) non e\' un gruppo inatteso', () => {
+    const entries = [wave('01'), wave('02'), wave('03'), wave('04')];
+    const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups });
+    expect(report.unexpectedGroups).toEqual([]);
+    expect(report.expectedGroups).toBe(3);
+    expect(report.delegated['01'].state).toBe('published');
+  });
+
+  it('il file di delega del repo e\' ben formato, nomina un gruppo del roster e il job gemello', () => {
+    const delegated = readDelegatedGroups(path.resolve('scripts/ci/crawler-group-delegation.json'));
+    expect(Object.keys(delegated)).toEqual(['01']);
+    expect(delegated['01'].job).toBe('crawler-wave-large');
+    const roster = JSON.parse(fs.readFileSync(path.resolve('scripts/ci/crawler-generation-roster.json'), 'utf8'));
+    expect(Object.keys(roster.groups)).toContain('01');
+    expect(readDelegatedGroups(path.join(os.tmpdir(), 'no-such-delegation.json'))).toEqual({});
+  });
+
+  it('un file di delega malformato e\' un errore di input, non una delega ignorata', () => {
+    const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'deleg-'));
+    try {
+      for (const body of ['{', '{"delegated":[]}', '{"delegated":{"99":{"job":"x"}}}', '{"delegated":{"01":{}}}']) {
+        const file = path.join(dir, 'd.json');
+        fs.writeFileSync(file, body);
+        expect(() => readDelegatedGroups(file), body).toThrow();
+      }
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
 });

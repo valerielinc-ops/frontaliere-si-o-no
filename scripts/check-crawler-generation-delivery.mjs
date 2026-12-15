@@ -21,12 +21,13 @@ import { realpathSync } from 'node:fs';
  *
  * Usage:
  *   node scripts/check-crawler-generation-delivery.mjs [--token <token>]
- *     [--ledger <path>] [--roster <path>] [--settle-minutes <n>] [--now <iso>] [--json]
+ *     [--ledger <path>] [--roster <path>] [--delegation <path>] (default: crawler-group-delegation.json next to the roster) [--settle-minutes <n>] [--now <iso>] [--json]
  *
  * Exit: 0 no delivery fault (delivered, or incomplete with a warning), 1 a
  * delivery fault or no settled generation, 2 invalid input.
  */
 import fs from 'node:fs';
+import path from 'node:path';
 
 import { validateCrawlerGenerationLedgerEntry } from './lib/crawler-generation-ledger.mjs';
 import { deriveCrawlerGroupIdsFromGroups } from './lib/crawler-generation-group-ids.mjs';
@@ -41,11 +42,12 @@ import {
 
 const DEFAULT_LEDGER = 'data/crawler-generation-ledger.jsonl';
 const DEFAULT_ROSTER = 'scripts/ci/crawler-generation-roster.json';
+const DELEGATION_FILE = 'crawler-group-delegation.json';
 
 class InputError extends Error {}
 
 export function parseArgs(argv) {
-  const options = { token: null, ledger: DEFAULT_LEDGER, roster: DEFAULT_ROSTER, settleMs: DEFAULT_DELIVERY_SETTLE_MS, now: null, json: false };
+  const options = { token: null, ledger: DEFAULT_LEDGER, roster: DEFAULT_ROSTER, delegation: null, settleMs: DEFAULT_DELIVERY_SETTLE_MS, now: null, json: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = () => {
@@ -57,6 +59,7 @@ export function parseArgs(argv) {
     if (arg === '--token') options.token = value();
     else if (arg === '--ledger') options.ledger = value();
     else if (arg === '--roster') options.roster = value();
+    else if (arg === '--delegation') options.delegation = value();
     else if (arg === '--settle-minutes') {
       const minutes = Number(value());
       if (!Number.isFinite(minutes) || minutes < 0) throw new InputError('--settle-minutes must be a non-negative number');
@@ -68,6 +71,26 @@ export function parseArgs(argv) {
     else throw new InputError(`Unknown argument: ${arg}`);
   }
   return options;
+}
+
+/** Groups that run on another job (`{ "01": { "job": "crawler-wave-large" } }`); a missing file means none, a malformed one is an input error. */
+export function readDelegatedGroups(delegationPath) {
+  let raw;
+  try {
+    raw = fs.readFileSync(delegationPath, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') return {};
+    throw error;
+  }
+  let doc;
+  try { doc = JSON.parse(raw); } catch { throw new InputError(`Delegation file ${delegationPath} is not JSON`); }
+  const delegated = doc?.delegated ?? {};
+  if (!delegated || typeof delegated !== 'object' || Array.isArray(delegated)) throw new InputError('Delegation file: "delegated" must be an object');
+  for (const [group, detail] of Object.entries(delegated)) {
+    if (!/^(0[1-9]|1[0-9]|2[0-5])$/u.test(group)) throw new InputError(`Delegation file: invalid group ${JSON.stringify(group)}`);
+    if (typeof detail?.job !== 'string' || detail.job.length === 0) throw new InputError(`Delegation file: group ${group} needs a "job"`);
+  }
+  return delegated;
 }
 
 export function readLedgerEntries(ledgerPath) {
@@ -122,7 +145,8 @@ export function runCrawlerGenerationDeliveryCheck(options, io = {}) {
   } else {
     tokenlessSince = generationFirstWriteAt(entries, token);
   }
-  const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: token, expectedGroupIds, tokenlessSince });
+  const delegatedGroups = readDelegatedGroups(options.delegation ?? path.join(path.dirname(options.roster), DELEGATION_FILE));
+  const report = evaluateCrawlerGenerationDelivery({ entries, generationToken: token, expectedGroupIds, tokenlessSince, delegatedGroups });
   const result = { ...report, skippedTokens: skipped };
 
   if (options.json) stdout(`${JSON.stringify(result, null, 2)}\n`);

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vtmpersonal-ch",
-  "assembledAt": "2026-12-13T20:36:54.521Z",
-  "runId": "48161487688",
+  "assembledAt": "2026-12-15T13:48:47.080Z",
+  "runId": "179733805813114086",
   "jobs": [
     {
       "id": "vtmpersonal-ch-6bf6f0be5d86",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "giuntista-di-fibre-ottiche-lwl-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "fiber-optic-splicer-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "glasfaser-spleisser-in-lwl-100-vtm-dienstleistung-ag-rothrist",
+        "de": "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "episseur-episseuse-en-fibre-optique-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -34,7 +34,7 @@
       "url": "https://vtmpersonal.ch/jobs/glasfaser-spleisser-in-lwl-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.787Z",
+      "crawledAt": "2026-12-15T13:48:42.472Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -54,23 +54,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/glasfaser-spleisser-in-lwl-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "glasfaser-spleisser-in-lwl-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "glasfaser-spleisser-in-lwl-100-4852-rothrist-vtmpersonal-ch-ch",
+        "glasfaser-spleisser-in-lwl-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.376Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.787Z",
+      "validThrough": "2027-01-14T13:48:42.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "infermiera-infermiera-dialisi-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "nurse-nurse-dialysis-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "pflegefachmann-pflegefachfrau-dialyse-100-vtm-dienstleistung-ag-rothrist",
+        "de": "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "infirmiere-infirmiere-dialyse-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -120,7 +121,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.786Z",
+      "crawledAt": "2026-12-15T13:48:42.471Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -140,23 +141,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "pflegefachmann-pflegefachfrau-dialyse-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "pflegefachmann-pflegefachfrau-dialyse-100-4852-rothrist-vtmpersonal-ch-ch",
+        "pflegefachmann-pflegefachfrau-dialyse-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.375Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -172,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.786Z",
+      "validThrough": "2027-01-14T13:48:42.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -181,7 +183,7 @@
       "slugByLocale": {
         "it": "infermiera-professionale-80-100-vtm-dienstleistung-ag-rothrist",
         "en": "nurse-professional-80-100-vtm-dienstleistung-ag-rothrist",
-        "de": "pflegefachmann-pflegefachfrau-80-100-vtm-dienstleistung-ag-rothrist",
+        "de": "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "infirmiere-professionnelle-80-100-vtm-dienstleistung-ag-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -206,7 +208,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-80-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.786Z",
+      "crawledAt": "2026-12-15T13:48:42.471Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -226,23 +228,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-dialyse-80-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "pflegefachmann-pflegefachfrau-80-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "pflegefachmann-pflegefachfrau-80-100-4852-rothrist-vtmpersonal-ch-ch",
+        "pflegefachmann-pflegefachfrau-80-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.376Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -258,7 +261,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.786Z",
+      "validThrough": "2027-01-14T13:48:42.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -267,7 +270,7 @@
       "slugByLocale": {
         "it": "infermiere-infermiera-in-chirurgia-e-ortopedia-80-100-vtm-dienstleistung-ag-rothrist",
         "en": "nursing-specialist-surgery-and-orthopaedics-80-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-vtm-dienstleistung-ag-rothrist",
+        "de": "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch",
         "fr": "specialiste-des-soins-infirmiers-chirurgie-et-orthopedie-80-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -292,7 +295,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-chirurgie-und-orthopaedie-80-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.785Z",
+      "crawledAt": "2026-12-15T13:48:42.470Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -312,11 +315,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/pflegefachmann-pflegefachfrau-chirurgie-und-orthopaedie-80-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch",
-        "pflegefachmann-pflegefachfrau-chirurgie-e-orthopala-80-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch",
           "pflegefachmann-pflegefachfrau-chirurgie-e-orthopala-80-100-vtm-dienstleistung-ag-rothrist"
@@ -324,13 +326,15 @@
         "en": [
           "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch"
         ],
-        "de": [
-          "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch"
-        ],
         "fr": [
           "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch"
         ]
       },
+      "previousSlugs": [
+        "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-4852-rothrist-vtmpersonal-ch",
+        "pflegefachmann-pflegefachfrau-chirurgie-e-orthopala-80-100-vtm-dienstleistung-ag-rothrist",
+        "pflegefachmann-pflegefachfrau-chirurgie-und-orthopadie-80-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.374Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -346,95 +350,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.785Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "vtmpersonal-ch-87e4f4b3461b",
-      "slug": "specialista-di-radiologia-60-100-vtm-dienstleistung-ag-rothrist",
-      "slugByLocale": {
-        "it": "specialista-di-radiologia-60-100-vtm-dienstleistung-ag-rothrist",
-        "en": "radiology-specialist-60-100-vtm-dienstleistung-ag-rothrist",
-        "de": "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist",
-        "fr": "specialiste-en-radiologie-60-100-vtm-dienstleistung-ag-rothrist"
-      },
-      "company": "VTM Dienstleistung AG",
-      "companyKey": "vtmpersonal-ch",
-      "companyDomain": "vtmpersonal.ch",
-      "title": "Radiologiefachmann/Radiologiefachfrau 60-100%",
-      "titleByLocale": {
-        "it": "Specialista di radiologia 60-100 %",
-        "en": "Radiology specialist 60-100 %",
-        "de": "Radiologiefachmann/Radiologiefachfrau 60-100%",
-        "fr": "Spécialiste en radiologie 60-100 %"
-      },
-      "description": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unsere Kunden im Kanton Aargau und Solothurn suchen wir eine/n Radiologiefachmann/Radiologiefachfrau 60-100%.\nAufgaben:\n- Selbstständige Durchführung aller radiologischen Untersuchungen\n- Schwerpunkt in der Schnittbilddiagnostik\n- Mithilfe bei der Ausbildung von Studierenden Radiologiefachpersonen\n- Rotation in allen Modalitäten der Bildgebung\n- Inkl. Spät-, Nacht- und Wochenenddienste\nProfil:\n- Abgeschlossene Ausbildung als Dipl. Radiologiefachmann oder Radiologiefachfrau (vorhandene SRK-Anerkennung bei ausländischem Diplom)\n- Aktuelle Erfahrung in der Schnittbilddiagnostik (CT und MRT)\n- Motiviert, sozialkompetent, kommunikativ\n- Unkompliziert und flexibel\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: Medizin\nVertragsart: Temporär\nRegion: Aargau Solothurn\nPensum: 60-100%\nJob-ID: 2587\nEintritt: Per sofort",
-      "descriptionByLocale": {
-        "it": "VTM AG è un ufficio di servizi del personale con sede a Rothrist.\nPer i nostri clienti nel Canton Aargau e Solothurn stiamo cercando uno specialista di radiologia 60-100%.\nCompiti:\n- Conduzione indipendente di tutti gli esami radiologici\n- Focus nella diagnostica delle immagini sezionali\n- Assistenza nella formazione degli studenti professionisti della radiologia\n- Rotazione in tutte le modalità di imaging\n- Compresi servizi di fine settimana, notte e fine settimana\nProfilo:\n- Allenamento completato come Dipl. Specialista di radiologia (conoscimento SRC esistente con diploma straniero)\n- Esperienza attuale nella diagnostica delle immagini sezionali (CT e MRI)\n- Motivato, socialmente competente, comunicativo\n- Semplice e flessibile\nAbbiamo suscitato il vostro interesse? Allora invia subito il tuo dossier completo.\nPer ulteriori informazioni siamo lieti di chiamarvi: 062 798 10 00.\nNon vediamo l'ora di vederti! E' la tua strada per il lavoro da sogno!\nIndustria: Medicina\nTipo di contratto: Temporaneo\nRegione: Aargau Solothurn\nPensum: 60-100 %\nID lavoro: 2587\nIngresso: Immediatamente",
-        "en": "VTM AG is a personnel services office based in Rothrist.\nFor our customers in the Canton of Aargau and Solothurn we are looking for a radiology specialist 60-100%.\nTasks:\n- Independent conduct of all radiological examinations\n- Focus in sectional image diagnostics\n- Assistance in the training of students radiology professionals\n- Rotation in all imaging modalities\n- Including late, night and weekend services\nProfile:\n- Completed training as a Dipl. Radiology specialist (existing SRC recognition with foreign diploma)\n- Current experience in sectional image diagnostics (CT and MRI)\n- Motivated, socially competent, communicative\n- Simple and flexible\nHave we aroused your interest? Then send us your complete application dossier right away.\nFor further information we are happy to call you: 062 798 10 00.\nWe look forward to seeing you! It is your way to the dream job!\nIndustry: Medicine\nContract type: Temporary\nRegion: Aargau Solothurn\nPensum: 60-100 %\nJob ID: 2587\nEntrance: Immediately",
-        "de": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unsere Kunden im Kanton Aargau und Solothurn suchen wir eine/n Radiologiefachmann/Radiologiefachfrau 60-100%.\nAufgaben:\n- Selbstständige Durchführung aller radiologischen Untersuchungen\n- Schwerpunkt in der Schnittbilddiagnostik\n- Mithilfe bei der Ausbildung von Studierenden Radiologiefachpersonen\n- Rotation in allen Modalitäten der Bildgebung\n- Inkl. Spät-, Nacht- und Wochenenddienste\nProfil:\n- Abgeschlossene Ausbildung als Dipl. Radiologiefachmann oder Radiologiefachfrau (vorhandene SRK-Anerkennung bei ausländischem Diplom)\n- Aktuelle Erfahrung in der Schnittbilddiagnostik (CT und MRT)\n- Motiviert, sozialkompetent, kommunikativ\n- Unkompliziert und flexibel\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: Medizin\nVertragsart: Temporär\nRegion: Aargau Solothurn\nPensum: 60-100%\nJob-ID: 2587\nEintritt: Per sofort",
-        "fr": "VTM AG est un bureau de services au personnel basé à Rothrist.\nPour nos clients du canton d'Argovie et de Soleure, nous recherchons un spécialiste en radiologie 60-100%.\nTâches :\n- Conduite indépendante de tous les examens radiologiques\n- Focus dans les diagnostics d'images sectionnelles\n- Assistance à la formation des étudiants professionnels de radiologie\n- Rotation dans toutes les modalités d'imagerie\n- Y compris les services de fin de semaine, de nuit et de fin de semaine\nProfil :\n- La formation terminée en tant que dipl. Spécialiste en radiologie (reconnaissance du SRC avec diplôme étranger)\n- Expérience actuelle en diagnostic d'image sectionnelle (TC et IRM)\n- Motivé, socialement compétent, communicatif\n- Simple et flexible\nAvons-nous suscité votre intérêt ? Envoyez-nous immédiatement votre dossier de candidature complet.\nPour plus d'informations, nous sommes heureux de vous appeler au 062 798 10 00.\nNous avons hâte de vous voir ! C'est votre chemin vers le travail de rêve!\nIndustrie: Médecine\nType de contrat : temporaire\nRégion: Argovie Soleure\nPensum: 60-100 %\nNuméro d'emploi: 2587\nEntrée : immédiatement"
-      },
-      "location": "4852 Rothrist",
-      "canton": "AG",
-      "url": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100",
-      "source": "VTM Dienstleistung AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.782Z",
-      "addressLocality": "Rothrist",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4852",
-      "streetAddress": "Rothrist",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-04-18T14:05:40+02:00",
-      "postedDate": "2024-04-18T14:05:40+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch",
-        "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch",
-          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
-        ],
-        "en": [
-          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
-        ],
-        "de": [
-          "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
-        "fr": [
-          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
-        ]
-      },
-      "firstSeenAt": "2026-11-28T09:19:23.373Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.782Z",
+      "validThrough": "2027-01-14T13:48:42.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -443,7 +359,7 @@
       "slugByLocale": {
         "it": "addetto-a-ai-servizi-domestici-60-100-vtm-dienstleistung-ag-rothrist",
         "en": "housekeeping-employee-60-100-vtm-dienstleistung-ag-rothrist",
-        "de": "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist",
+        "de": "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "employe-e-en-intendance-60-100-vtm-dienstleistung-ag-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -468,7 +384,7 @@
       "url": "https://vtmpersonal.ch/jobs/mitarbeiter-mitarbeiterin-hauswirtschaft-60-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.781Z",
+      "crawledAt": "2026-12-15T13:48:42.469Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -488,12 +404,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/mitarbeiter-mitarbeiterin-hauswirtschaft-60-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-4852-rothrist-vtmpersonal-ch-ch",
-        "collaboratore-trice-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist",
-        "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-4852-rothrist-vtmpersonal-ch-ch",
           "collaboratore-trice-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
@@ -501,13 +415,15 @@
         "en": [
           "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-4852-rothrist-vtmpersonal-ch-ch",
+        "collaboratore-trice-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist",
+        "mitarbeiter-mitarbeiterin-hauswirtschaft-60-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.372Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -523,7 +439,95 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.781Z",
+      "validThrough": "2027-01-14T13:48:42.469Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "vtmpersonal-ch-87e4f4b3461b",
+      "slug": "specialista-di-radiologia-60-100-vtm-dienstleistung-ag-rothrist",
+      "slugByLocale": {
+        "it": "specialista-di-radiologia-60-100-vtm-dienstleistung-ag-rothrist",
+        "en": "radiology-specialist-60-100-vtm-dienstleistung-ag-rothrist",
+        "de": "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch",
+        "fr": "specialiste-en-radiologie-60-100-vtm-dienstleistung-ag-rothrist"
+      },
+      "company": "VTM Dienstleistung AG",
+      "companyKey": "vtmpersonal-ch",
+      "companyDomain": "vtmpersonal.ch",
+      "title": "Radiologiefachmann/Radiologiefachfrau 60-100%",
+      "titleByLocale": {
+        "it": "Specialista di radiologia 60-100 %",
+        "en": "Radiology specialist 60-100 %",
+        "de": "Radiologiefachmann/Radiologiefachfrau 60-100%",
+        "fr": "Spécialiste en radiologie 60-100 %"
+      },
+      "description": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unsere Kunden im Kanton Aargau und Solothurn suchen wir eine/n Radiologiefachmann/Radiologiefachfrau 60-100%.\nAufgaben:\n- Selbstständige Durchführung aller radiologischen Untersuchungen\n- Schwerpunkt in der Schnittbilddiagnostik\n- Mithilfe bei der Ausbildung von Studierenden Radiologiefachpersonen\n- Rotation in allen Modalitäten der Bildgebung\n- Inkl. Spät-, Nacht- und Wochenenddienste\nProfil:\n- Abgeschlossene Ausbildung als Dipl. Radiologiefachmann oder Radiologiefachfrau (vorhandene SRK-Anerkennung bei ausländischem Diplom)\n- Aktuelle Erfahrung in der Schnittbilddiagnostik (CT und MRT)\n- Motiviert, sozialkompetent, kommunikativ\n- Unkompliziert und flexibel\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: Medizin\nVertragsart: Temporär\nRegion: Aargau Solothurn\nPensum: 60-100%\nJob-ID: 2587\nEintritt: Per sofort",
+      "descriptionByLocale": {
+        "it": "VTM AG è un ufficio di servizi del personale con sede a Rothrist.\nPer i nostri clienti nel Canton Aargau e Solothurn stiamo cercando uno specialista di radiologia 60-100%.\nCompiti:\n- Conduzione indipendente di tutti gli esami radiologici\n- Focus nella diagnostica delle immagini sezionali\n- Assistenza nella formazione degli studenti professionisti della radiologia\n- Rotazione in tutte le modalità di imaging\n- Compresi servizi di fine settimana, notte e fine settimana\nProfilo:\n- Allenamento completato come Dipl. Specialista di radiologia (conoscimento SRC esistente con diploma straniero)\n- Esperienza attuale nella diagnostica delle immagini sezionali (CT e MRI)\n- Motivato, socialmente competente, comunicativo\n- Semplice e flessibile\nAbbiamo suscitato il vostro interesse? Allora invia subito il tuo dossier completo.\nPer ulteriori informazioni siamo lieti di chiamarvi: 062 798 10 00.\nNon vediamo l'ora di vederti! E' la tua strada per il lavoro da sogno!\nIndustria: Medicina\nTipo di contratto: Temporaneo\nRegione: Aargau Solothurn\nPensum: 60-100 %\nID lavoro: 2587\nIngresso: Immediatamente",
+        "en": "VTM AG is a personnel services office based in Rothrist.\nFor our customers in the Canton of Aargau and Solothurn we are looking for a radiology specialist 60-100%.\nTasks:\n- Independent conduct of all radiological examinations\n- Focus in sectional image diagnostics\n- Assistance in the training of students radiology professionals\n- Rotation in all imaging modalities\n- Including late, night and weekend services\nProfile:\n- Completed training as a Dipl. Radiology specialist (existing SRC recognition with foreign diploma)\n- Current experience in sectional image diagnostics (CT and MRI)\n- Motivated, socially competent, communicative\n- Simple and flexible\nHave we aroused your interest? Then send us your complete application dossier right away.\nFor further information we are happy to call you: 062 798 10 00.\nWe look forward to seeing you! It is your way to the dream job!\nIndustry: Medicine\nContract type: Temporary\nRegion: Aargau Solothurn\nPensum: 60-100 %\nJob ID: 2587\nEntrance: Immediately",
+        "de": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unsere Kunden im Kanton Aargau und Solothurn suchen wir eine/n Radiologiefachmann/Radiologiefachfrau 60-100%.\nAufgaben:\n- Selbstständige Durchführung aller radiologischen Untersuchungen\n- Schwerpunkt in der Schnittbilddiagnostik\n- Mithilfe bei der Ausbildung von Studierenden Radiologiefachpersonen\n- Rotation in allen Modalitäten der Bildgebung\n- Inkl. Spät-, Nacht- und Wochenenddienste\nProfil:\n- Abgeschlossene Ausbildung als Dipl. Radiologiefachmann oder Radiologiefachfrau (vorhandene SRK-Anerkennung bei ausländischem Diplom)\n- Aktuelle Erfahrung in der Schnittbilddiagnostik (CT und MRT)\n- Motiviert, sozialkompetent, kommunikativ\n- Unkompliziert und flexibel\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: Medizin\nVertragsart: Temporär\nRegion: Aargau Solothurn\nPensum: 60-100%\nJob-ID: 2587\nEintritt: Per sofort",
+        "fr": "VTM AG est un bureau de services au personnel basé à Rothrist.\nPour nos clients du canton d'Argovie et de Soleure, nous recherchons un spécialiste en radiologie 60-100%.\nTâches :\n- Conduite indépendante de tous les examens radiologiques\n- Focus dans les diagnostics d'images sectionnelles\n- Assistance à la formation des étudiants professionnels de radiologie\n- Rotation dans toutes les modalités d'imagerie\n- Y compris les services de fin de semaine, de nuit et de fin de semaine\nProfil :\n- La formation terminée en tant que dipl. Spécialiste en radiologie (reconnaissance du SRC avec diplôme étranger)\n- Expérience actuelle en diagnostic d'image sectionnelle (TC et IRM)\n- Motivé, socialement compétent, communicatif\n- Simple et flexible\nAvons-nous suscité votre intérêt ? Envoyez-nous immédiatement votre dossier de candidature complet.\nPour plus d'informations, nous sommes heureux de vous appeler au 062 798 10 00.\nNous avons hâte de vous voir ! C'est votre chemin vers le travail de rêve!\nIndustrie: Médecine\nType de contrat : temporaire\nRégion: Argovie Soleure\nPensum: 60-100 %\nNuméro d'emploi: 2587\nEntrée : immédiatement"
+      },
+      "location": "4852 Rothrist",
+      "canton": "AG",
+      "url": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100",
+      "source": "VTM Dienstleistung AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:48:42.469Z",
+      "addressLocality": "Rothrist",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4852",
+      "streetAddress": "Rothrist",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2024-04-18T14:05:40+02:00",
+      "postedDate": "2024-04-18T14:05:40+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://vtmpersonal.ch/jobs/radiologiefachmann-radiologiefachfrau-60-100",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "it": [
+          "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch",
+          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "en": [
+          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "fr": [
+          "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
+        ]
+      },
+      "previousSlugs": [
+        "radiologiefachmann-radiologiefachfrau-60-100-4852-rothrist-vtmpersonal-ch-ch",
+        "radiologiefachmann-radiologiefachfrau-60-100-vtm-dienstleistung-ag-rothrist"
+      ],
+      "firstSeenAt": "2026-11-28T09:19:23.373Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-14T13:48:42.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +536,7 @@
       "slugByLocale": {
         "it": "isoleur-100-m-f-montaggio-isolamento-termico-vtm-dienstleistung-ag-4852-rothrist",
         "en": "isoleur-100-m-f-assembly-ventilation-insulation-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist",
+        "de": "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "isoleur-100-h-f-isolation-par-ventilation-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -557,7 +561,7 @@
       "url": "https://vtmpersonal.ch/jobs/isoleur-100-m-w-montage-lueftungsdaemmungen",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.780Z",
+      "crawledAt": "2026-12-15T13:48:42.468Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -577,11 +581,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/isoleur-100-m-w-montage-lueftungsdaemmungen",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch",
-        "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch",
           "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
@@ -589,13 +592,14 @@
         "en": [
           "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch",
+        "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.371Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -611,7 +615,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.780Z",
+      "validThrough": "2027-01-14T13:48:42.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +624,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "cleaning-staff-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist",
+        "de": "reinigungsmitarbeiter-innen-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "employe-e-s-de-nettoyage-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -645,7 +649,7 @@
       "url": "https://vtmpersonal.ch/jobs/reinigungsmitarbeiter-innen-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.780Z",
+      "crawledAt": "2026-12-15T13:48:42.468Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -665,11 +669,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/reinigungsmitarbeiter-innen-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "reinigungsmitarbeiter-innen-100-4852-rothrist-vtmpersonal-ch-ch",
-        "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "reinigungsmitarbeiter-innen-100-4852-rothrist-vtmpersonal-ch-ch",
           "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
@@ -677,13 +680,14 @@
         "en": [
           "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "reinigungsmitarbeiter-innen-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-innen-100-4852-rothrist-vtmpersonal-ch-ch",
+        "reinigungsmitarbeiter-innen-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.371Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -699,7 +703,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.780Z",
+      "validThrough": "2027-01-14T13:48:42.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +712,7 @@
       "slugByLocale": {
         "it": "responsabile-logistiker-100-vtm-dienstleistung-ag-rothrist",
         "en": "logistics-manager-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist",
+        "de": "leiter-in-logistiker-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "responsable-logistique-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -733,7 +737,7 @@
       "url": "https://vtmpersonal.ch/jobs/leiter-in-logistiker-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.779Z",
+      "crawledAt": "2026-12-15T13:48:42.467Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -753,24 +757,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/leiter-in-logistiker-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "leiter-in-logistiker-100-4852-rothrist-vtmpersonal-ch-ch",
-        "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "leiter-in-logistiker-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "leiter-in-logistiker-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "leiter-in-logistiker-100-4852-rothrist-vtmpersonal-ch-ch",
+        "leiter-in-logistiker-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.370Z",
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -786,7 +790,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.779Z",
+      "validThrough": "2027-01-14T13:48:42.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -795,7 +799,7 @@
       "slugByLocale": {
         "it": "teamleiter-in-magazzino-100-vtm-dienstleistung-ag-rothrist",
         "en": "warehouse-team-leader-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "teamleiter-in-lager-100-vtm-dienstleistung-ag-rothrist",
+        "de": "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "chef-fe-d-equipe-d-entrepot-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -820,7 +824,7 @@
       "url": "https://vtmpersonal.ch/jobs/teamleiter-in-lager-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.778Z",
+      "crawledAt": "2026-12-15T13:48:42.466Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -840,23 +844,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/teamleiter-in-lager-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "teamleiter-in-lager-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "teamleiter-in-lager-100-4852-rothrist-vtmpersonal-ch-ch",
+        "teamleiter-in-lager-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.369Z",
       "salaryMin": 85500,
       "salaryMax": 129500,
@@ -872,7 +877,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.778Z",
+      "validThrough": "2027-01-14T13:48:42.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +886,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-di-sicurezza-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "security-service-employee-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist",
+        "de": "sicherheitsdienst-mitarbeiter-in-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "employe-e-du-service-de-securite-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -906,7 +911,7 @@
       "url": "https://vtmpersonal.ch/jobs/sicherheitsdienst-mitarbeiter-in-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.777Z",
+      "crawledAt": "2026-12-15T13:48:42.465Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -926,12 +931,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/sicherheitsdienst-mitarbeiter-in-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sicherheitsdienst-mitarbeiter-in-100-4852-rothrist-vtmpersonal-ch-ch",
-        "sicherheitsdienst-collaboratore-trice-100-vtm-dienstleistung-ag-rothrist",
-        "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "sicherheitsdienst-mitarbeiter-in-100-4852-rothrist-vtmpersonal-ch-ch",
           "sicherheitsdienst-collaboratore-trice-100-vtm-dienstleistung-ag-rothrist"
@@ -939,13 +942,15 @@
         "en": [
           "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "sicherheitsdienst-mitarbeiter-in-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "sicherheitsdienst-mitarbeiter-in-100-4852-rothrist-vtmpersonal-ch-ch",
+        "sicherheitsdienst-collaboratore-trice-100-vtm-dienstleistung-ag-rothrist",
+        "sicherheitsdienst-mitarbeiter-in-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.369Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -961,7 +966,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.777Z",
+      "validThrough": "2027-01-14T13:48:42.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -970,7 +975,7 @@
       "slugByLocale": {
         "it": "lattoniere-isolatore-afc-100-m-f-montaggio-industria-vtm-dienstleistung-ag-4852-rothrist",
         "en": "efz-100-m-f-assembly-industry-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist",
+        "de": "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "efz-100-h-f-assemblage-industrie-vtm-dienstleistung-ag-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -995,7 +1000,7 @@
       "url": "https://vtmpersonal.ch/jobs/isolierspengler-efz-100-m-w-montage-industrie",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.775Z",
+      "crawledAt": "2026-12-15T13:48:42.464Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1015,11 +1020,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/isolierspengler-efz-100-m-w-montage-industrie",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch",
-        "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch",
           "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
@@ -1027,13 +1031,14 @@
         "en": [
           "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch",
+        "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.368Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1049,95 +1054,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.775Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "vtmpersonal-ch-67b7e60cbbcf",
-      "slug": "impiegato-a-back-office-100-vtm-dienstleistung-ag-4852-rothrist",
-      "slugByLocale": {
-        "it": "impiegato-a-back-office-100-vtm-dienstleistung-ag-4852-rothrist",
-        "en": "back-office-administrator-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist",
-        "fr": "employe-e-administratif-ve-back-office-100-vtm-dienstleistung-ag-4852-rothrist"
-      },
-      "company": "VTM Dienstleistung AG",
-      "companyKey": "vtmpersonal-ch",
-      "companyDomain": "vtmpersonal.ch",
-      "title": "Sachbearbeiter/In Backoffice 100%",
-      "titleByLocale": {
-        "it": "Impiegato/a back office 100%",
-        "en": "Back Office Administrator 100%",
-        "de": "Sachbearbeiter/In Backoffice 100%",
-        "fr": "Employé/e administratif/ve back-office 100%"
-      },
-      "description": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unseren Kunden suchen wir im Kanton Basel eine/n Sachbearbeiter/In 100%.\nAufgaben:\n- Beraten, Betreuen und Unterstützen unserer Vertriebspartner und Behörden betreffend Produkten, Anträgen, Prämien etc.\n- Selbständiges und kontinuierliches Prüfen und Abwickeln der Versicherungsanträge.\n- Bearbeiten der Korrespondenz zu Ablehnungen und Vorbehalten sowie Übernehmen des fristgerechten Versands von Bestätigungen.\n- Mitwirken und Verantwortung übernehmen bei der Durchführung, Sicherstellung und Optimierung von Abläufen und Prozessen.\nProfil:\n- Sie haben Ihre kaufmännische Grundausbildung erfolgreich abgeschlossen. Erste Berufserfahrung im Versicherungswesen ist von grossem Vorteil.\n- Sie überzeugen mit Ihrer kundenorientierten Arbeitsweise und strahlen mit Ihrer Kommunikationsstärke sowohl gegenüber internen als auch externen Ansprechpersonen Kompetenz und Engagement aus.\n- Sie zeichnen sich durch Ihre zuverlässige Arbeitsweise, hohe Belastbarkeit sowie Ihre ausgeprägte Teamfähigkeit aus.\n- Sie verfügen über gute MS-Office Anwenderkenntnisse.\n- Ihr Deutsch ist mündlich und schriftlich einwandfrei, weitere Fremdsprachenkenntnisse sind von Vorteil.\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: KV & Administration\nVertragsart: Temporär Festanstellung\nRegion: Basel\nPensum: 100%\nJob-ID: 6687\nEintritt: Per sofort",
-      "descriptionByLocale": {
-        "it": "VTM AG è un ufficio di servizi del personale con sede a Rothrist.\nPer il nostro cliente, stiamo cercando un impiegato al 100% nel Cantone di Basilea.\nCompiti:\n- Consulenza, supervisione e supporto ai nostri partner e autorità di vendita per quanto riguarda prodotti, applicazioni, premi, ecc.\n- Esame indipendente e continuo e trattamento delle domande di assicurazione.\n- Elaborazione di corrispondenza su rifiuti e prenotazioni, nonché l'invio tempestivo di conferme.\n- Partecipazione e responsabilità nell'implementazione, garanzia e ottimizzazione dei processi e dei processi.\nProfilo:\n- Hai completato con successo la tua formazione commerciale di base. La prima esperienza professionale in assicurazione è di grande vantaggio.\n- Convinci con il tuo modo di lavorare e irradiare orientato al cliente con la tua forza di comunicazione sia competenza e impegno dei contatti interni che esterni.\n- Sono caratterizzati dal loro metodo di lavoro affidabile, dall'elevata capacità di carico e dalla loro spiccata capacità di lavoro di squadra.\n- Hai una buona conoscenza degli utenti di MS-Office.\n- Il vostro tedesco è perfetto per via orale e per iscritto, ulteriore conoscenza delle lingue straniere è un vantaggio.\nAbbiamo suscitato il vostro interesse? Allora invia subito il tuo dossier completo.\nPer ulteriori informazioni siamo lieti di chiamarvi: 062 798 10 00.\nNon vediamo l'ora di vederti! E' la tua strada per il lavoro da sogno!\nIndustria: KV & Amministrazione\nTipo di contratto: Occupazione permanente temporanea\nRegione: Basilea\nPensum: 100%\nID lavoro: 6687\nIngresso: Immediatamente",
-        "en": "VTM AG is a personnel services office based in Rothrist.\nFor our customer, we are looking for a 100% clerk in the Canton of Basel.\nTasks:\n- Advising, supervising and supporting our sales partners and authorities regarding products, applications, awards etc.\n- Independent and continuous examination and processing of insurance applications.\n- Processing of correspondence on rejections and reservations as well as accepting the timely sending of confirmations.\n- Participation and responsibility in the implementation, assurance and optimization of processes and processes.\nProfile:\n- You have successfully completed your basic commercial training. First professional experience in insurance is of great advantage.\n- You convince with your customer-oriented way of working and radiate with your communication strength both internal and external contact persons competence and commitment.\n- They are characterized by their reliable working method, high load capacity and their pronounced teamwork ability.\n- You have good MS-Office user knowledge.\n- Your German is perfect orally and in writing, further knowledge of foreign languages is an advantage.\nHave we aroused your interest? Then send us your complete application dossier right away.\nFor further information we are happy to call you: 062 798 10 00.\nWe look forward to seeing you! It is your way to the dream job!\nIndustry: KV & Administration\nContract type: Temporary permanent employment\nRegion: Basel\nPensum: 100%\nJob ID: 6687\nEntrance: Immediately",
-        "de": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unseren Kunden suchen wir im Kanton Basel eine/n Sachbearbeiter/In 100%.\nAufgaben:\n- Beraten, Betreuen und Unterstützen unserer Vertriebspartner und Behörden betreffend Produkten, Anträgen, Prämien etc.\n- Selbständiges und kontinuierliches Prüfen und Abwickeln der Versicherungsanträge.\n- Bearbeiten der Korrespondenz zu Ablehnungen und Vorbehalten sowie Übernehmen des fristgerechten Versands von Bestätigungen.\n- Mitwirken und Verantwortung übernehmen bei der Durchführung, Sicherstellung und Optimierung von Abläufen und Prozessen.\nProfil:\n- Sie haben Ihre kaufmännische Grundausbildung erfolgreich abgeschlossen. Erste Berufserfahrung im Versicherungswesen ist von grossem Vorteil.\n- Sie überzeugen mit Ihrer kundenorientierten Arbeitsweise und strahlen mit Ihrer Kommunikationsstärke sowohl gegenüber internen als auch externen Ansprechpersonen Kompetenz und Engagement aus.\n- Sie zeichnen sich durch Ihre zuverlässige Arbeitsweise, hohe Belastbarkeit sowie Ihre ausgeprägte Teamfähigkeit aus.\n- Sie verfügen über gute MS-Office Anwenderkenntnisse.\n- Ihr Deutsch ist mündlich und schriftlich einwandfrei, weitere Fremdsprachenkenntnisse sind von Vorteil.\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: KV & Administration\nVertragsart: Temporär Festanstellung\nRegion: Basel\nPensum: 100%\nJob-ID: 6687\nEintritt: Per sofort",
-        "fr": "VTM AG est un bureau de services au personnel basé à Rothrist.\nPour notre client, nous recherchons un commis à 100% dans le canton de Bâle.\nTâches :\n- Conseiller, superviser et soutenir nos partenaires commerciaux et nos autorités en ce qui concerne les produits, applications, prix, etc.\n- Examen et traitement indépendants et continus des demandes d'assurance.\n- Traitement de la correspondance sur les refus et les réserves et acceptation de l'envoi en temps voulu des confirmations.\n- Participation et responsabilité dans la mise en œuvre, l'assurance et l'optimisation des processus.\nProfil :\n- Vous avez réussi votre formation commerciale de base. La première expérience professionnelle en assurance est d'un grand avantage.\n- Vous convainquez avec votre façon de travailler orientée client et rayonnez avec votre force de communication à la fois interne et externe personnes de contact compétence et engagement.\n- Ils se caractérisent par leur méthode de travail fiable, leur capacité de charge élevée et leur capacité de travail en équipe.\n- Vous avez une bonne connaissance utilisateur MS-Office.\n- Votre allemand est parfait oralement et par écrit, une connaissance plus approfondie des langues étrangères est un avantage.\nAvons-nous suscité votre intérêt ? Envoyez-nous immédiatement votre dossier de candidature complet.\nPour plus d'informations, nous sommes heureux de vous appeler au 062 798 10 00.\nNous avons hâte de vous voir ! C'est votre chemin vers le travail de rêve!\nIndustrie: KV & Administration\nType de contrat: Emploi permanent temporaire\nRégion: Bâle\nPensum: 100%\nNuméro d'emploi: 6687\nEntrée : immédiatement"
-      },
-      "location": "4852 Rothrist",
-      "canton": "AG",
-      "url": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100",
-      "source": "VTM Dienstleistung AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.772Z",
-      "addressLocality": "Rothrist",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4852",
-      "streetAddress": "Rothrist",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2024-06-06T16:14:17+02:00",
-      "postedDate": "2024-06-06T16:14:17+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch",
-        "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch",
-          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
-        ],
-        "en": [
-          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
-        ],
-        "de": [
-          "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
-        ]
-      },
-      "firstSeenAt": "2026-11-28T09:19:23.364Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.772Z",
+      "validThrough": "2027-01-14T13:48:42.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1146,7 +1063,7 @@
       "slugByLocale": {
         "it": "montaggio-isoleur-tecnologia-domestica-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
         "en": "isoleur-assembly-house-technology-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist",
+        "de": "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "montage-isoleur-technologie-maison-100-h-f-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1171,7 +1088,7 @@
       "url": "https://vtmpersonal.ch/jobs/isoleur-montage-haustechnik-100-m-w",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.772Z",
+      "crawledAt": "2026-12-15T13:48:42.463Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1191,23 +1108,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/isoleur-montage-haustechnik-100-m-w",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
+        "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.367Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1223,7 +1141,95 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.772Z",
+      "validThrough": "2027-01-14T13:48:42.463Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "vtmpersonal-ch-67b7e60cbbcf",
+      "slug": "impiegato-a-back-office-100-vtm-dienstleistung-ag-4852-rothrist",
+      "slugByLocale": {
+        "it": "impiegato-a-back-office-100-vtm-dienstleistung-ag-4852-rothrist",
+        "en": "back-office-administrator-100-vtm-dienstleistung-ag-4852-rothrist",
+        "de": "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch",
+        "fr": "employe-e-administratif-ve-back-office-100-vtm-dienstleistung-ag-4852-rothrist"
+      },
+      "company": "VTM Dienstleistung AG",
+      "companyKey": "vtmpersonal-ch",
+      "companyDomain": "vtmpersonal.ch",
+      "title": "Sachbearbeiter/In Backoffice 100%",
+      "titleByLocale": {
+        "it": "Impiegato/a back office 100%",
+        "en": "Back Office Administrator 100%",
+        "de": "Sachbearbeiter/In Backoffice 100%",
+        "fr": "Employé/e administratif/ve back-office 100%"
+      },
+      "description": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unseren Kunden suchen wir im Kanton Basel eine/n Sachbearbeiter/In 100%.\nAufgaben:\n- Beraten, Betreuen und Unterstützen unserer Vertriebspartner und Behörden betreffend Produkten, Anträgen, Prämien etc.\n- Selbständiges und kontinuierliches Prüfen und Abwickeln der Versicherungsanträge.\n- Bearbeiten der Korrespondenz zu Ablehnungen und Vorbehalten sowie Übernehmen des fristgerechten Versands von Bestätigungen.\n- Mitwirken und Verantwortung übernehmen bei der Durchführung, Sicherstellung und Optimierung von Abläufen und Prozessen.\nProfil:\n- Sie haben Ihre kaufmännische Grundausbildung erfolgreich abgeschlossen. Erste Berufserfahrung im Versicherungswesen ist von grossem Vorteil.\n- Sie überzeugen mit Ihrer kundenorientierten Arbeitsweise und strahlen mit Ihrer Kommunikationsstärke sowohl gegenüber internen als auch externen Ansprechpersonen Kompetenz und Engagement aus.\n- Sie zeichnen sich durch Ihre zuverlässige Arbeitsweise, hohe Belastbarkeit sowie Ihre ausgeprägte Teamfähigkeit aus.\n- Sie verfügen über gute MS-Office Anwenderkenntnisse.\n- Ihr Deutsch ist mündlich und schriftlich einwandfrei, weitere Fremdsprachenkenntnisse sind von Vorteil.\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: KV & Administration\nVertragsart: Temporär Festanstellung\nRegion: Basel\nPensum: 100%\nJob-ID: 6687\nEintritt: Per sofort",
+      "descriptionByLocale": {
+        "it": "VTM AG è un ufficio di servizi del personale con sede a Rothrist.\nPer il nostro cliente, stiamo cercando un impiegato al 100% nel Cantone di Basilea.\nCompiti:\n- Consulenza, supervisione e supporto ai nostri partner e autorità di vendita per quanto riguarda prodotti, applicazioni, premi, ecc.\n- Esame indipendente e continuo e trattamento delle domande di assicurazione.\n- Elaborazione di corrispondenza su rifiuti e prenotazioni, nonché l'invio tempestivo di conferme.\n- Partecipazione e responsabilità nell'implementazione, garanzia e ottimizzazione dei processi e dei processi.\nProfilo:\n- Hai completato con successo la tua formazione commerciale di base. La prima esperienza professionale in assicurazione è di grande vantaggio.\n- Convinci con il tuo modo di lavorare e irradiare orientato al cliente con la tua forza di comunicazione sia competenza e impegno dei contatti interni che esterni.\n- Sono caratterizzati dal loro metodo di lavoro affidabile, dall'elevata capacità di carico e dalla loro spiccata capacità di lavoro di squadra.\n- Hai una buona conoscenza degli utenti di MS-Office.\n- Il vostro tedesco è perfetto per via orale e per iscritto, ulteriore conoscenza delle lingue straniere è un vantaggio.\nAbbiamo suscitato il vostro interesse? Allora invia subito il tuo dossier completo.\nPer ulteriori informazioni siamo lieti di chiamarvi: 062 798 10 00.\nNon vediamo l'ora di vederti! E' la tua strada per il lavoro da sogno!\nIndustria: KV & Amministrazione\nTipo di contratto: Occupazione permanente temporanea\nRegione: Basilea\nPensum: 100%\nID lavoro: 6687\nIngresso: Immediatamente",
+        "en": "VTM AG is a personnel services office based in Rothrist.\nFor our customer, we are looking for a 100% clerk in the Canton of Basel.\nTasks:\n- Advising, supervising and supporting our sales partners and authorities regarding products, applications, awards etc.\n- Independent and continuous examination and processing of insurance applications.\n- Processing of correspondence on rejections and reservations as well as accepting the timely sending of confirmations.\n- Participation and responsibility in the implementation, assurance and optimization of processes and processes.\nProfile:\n- You have successfully completed your basic commercial training. First professional experience in insurance is of great advantage.\n- You convince with your customer-oriented way of working and radiate with your communication strength both internal and external contact persons competence and commitment.\n- They are characterized by their reliable working method, high load capacity and their pronounced teamwork ability.\n- You have good MS-Office user knowledge.\n- Your German is perfect orally and in writing, further knowledge of foreign languages is an advantage.\nHave we aroused your interest? Then send us your complete application dossier right away.\nFor further information we are happy to call you: 062 798 10 00.\nWe look forward to seeing you! It is your way to the dream job!\nIndustry: KV & Administration\nContract type: Temporary permanent employment\nRegion: Basel\nPensum: 100%\nJob ID: 6687\nEntrance: Immediately",
+        "de": "Die VTM AG ist ein Personaldienstleistungsbüro mit Sitz in Rothrist.\nFür unseren Kunden suchen wir im Kanton Basel eine/n Sachbearbeiter/In 100%.\nAufgaben:\n- Beraten, Betreuen und Unterstützen unserer Vertriebspartner und Behörden betreffend Produkten, Anträgen, Prämien etc.\n- Selbständiges und kontinuierliches Prüfen und Abwickeln der Versicherungsanträge.\n- Bearbeiten der Korrespondenz zu Ablehnungen und Vorbehalten sowie Übernehmen des fristgerechten Versands von Bestätigungen.\n- Mitwirken und Verantwortung übernehmen bei der Durchführung, Sicherstellung und Optimierung von Abläufen und Prozessen.\nProfil:\n- Sie haben Ihre kaufmännische Grundausbildung erfolgreich abgeschlossen. Erste Berufserfahrung im Versicherungswesen ist von grossem Vorteil.\n- Sie überzeugen mit Ihrer kundenorientierten Arbeitsweise und strahlen mit Ihrer Kommunikationsstärke sowohl gegenüber internen als auch externen Ansprechpersonen Kompetenz und Engagement aus.\n- Sie zeichnen sich durch Ihre zuverlässige Arbeitsweise, hohe Belastbarkeit sowie Ihre ausgeprägte Teamfähigkeit aus.\n- Sie verfügen über gute MS-Office Anwenderkenntnisse.\n- Ihr Deutsch ist mündlich und schriftlich einwandfrei, weitere Fremdsprachenkenntnisse sind von Vorteil.\nHaben wir Ihr Interesse geweckt? Dann senden Sie uns gleich Ihr vollständiges Bewerbungsdossier zu.\nFür weitere Auskünfte sind wir gerne telefonisch für Sie da: 062 798 10 00.\nWir freuen uns auf Sie! Es ist Ihr Weg zum Traumjob!\nBranche: KV & Administration\nVertragsart: Temporär Festanstellung\nRegion: Basel\nPensum: 100%\nJob-ID: 6687\nEintritt: Per sofort",
+        "fr": "VTM AG est un bureau de services au personnel basé à Rothrist.\nPour notre client, nous recherchons un commis à 100% dans le canton de Bâle.\nTâches :\n- Conseiller, superviser et soutenir nos partenaires commerciaux et nos autorités en ce qui concerne les produits, applications, prix, etc.\n- Examen et traitement indépendants et continus des demandes d'assurance.\n- Traitement de la correspondance sur les refus et les réserves et acceptation de l'envoi en temps voulu des confirmations.\n- Participation et responsabilité dans la mise en œuvre, l'assurance et l'optimisation des processus.\nProfil :\n- Vous avez réussi votre formation commerciale de base. La première expérience professionnelle en assurance est d'un grand avantage.\n- Vous convainquez avec votre façon de travailler orientée client et rayonnez avec votre force de communication à la fois interne et externe personnes de contact compétence et engagement.\n- Ils se caractérisent par leur méthode de travail fiable, leur capacité de charge élevée et leur capacité de travail en équipe.\n- Vous avez une bonne connaissance utilisateur MS-Office.\n- Votre allemand est parfait oralement et par écrit, une connaissance plus approfondie des langues étrangères est un avantage.\nAvons-nous suscité votre intérêt ? Envoyez-nous immédiatement votre dossier de candidature complet.\nPour plus d'informations, nous sommes heureux de vous appeler au 062 798 10 00.\nNous avons hâte de vous voir ! C'est votre chemin vers le travail de rêve!\nIndustrie: KV & Administration\nType de contrat: Emploi permanent temporaire\nRégion: Bâle\nPensum: 100%\nNuméro d'emploi: 6687\nEntrée : immédiatement"
+      },
+      "location": "4852 Rothrist",
+      "canton": "AG",
+      "url": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100",
+      "source": "VTM Dienstleistung AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:48:42.462Z",
+      "addressLocality": "Rothrist",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4852",
+      "streetAddress": "Rothrist",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2024-06-06T16:14:17+02:00",
+      "postedDate": "2024-06-06T16:14:17+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://vtmpersonal.ch/jobs/sachbearbeiter-in-backoffice-ch-100",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "it": [
+          "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch",
+          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "en": [
+          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
+        ],
+        "fr": [
+          "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-backoffice-100-4852-rothrist-vtmpersonal-ch-ch",
+        "sachbearbeiter-in-backoffice-100-vtm-dienstleistung-ag-rothrist"
+      ],
+      "firstSeenAt": "2026-11-28T09:19:23.364Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-14T13:48:42.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1232,7 +1238,7 @@
       "slugByLocale": {
         "it": "consulente-assicurativo-a-100-vtm-dienstleistung-ag-rothrist",
         "en": "insurance-advisor-100-vtm-dienstleistung-ag-rothrist",
-        "de": "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist",
+        "de": "versicherungsberater-in-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "conseiller-ere-en-assurances-100-vtm-dienstleistung-ag-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1257,7 +1263,7 @@
       "url": "https://vtmpersonal.ch/jobs/versicherungs-vorsorgeberater-in-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.770Z",
+      "crawledAt": "2026-12-15T13:48:42.461Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1277,11 +1283,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/versicherungs-vorsorgeberater-in-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "versicherungsberater-in-100-4852-rothrist-vtmpersonal-ch-ch",
-        "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "versicherungsberater-in-100-4852-rothrist-vtmpersonal-ch-ch",
           "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
@@ -1289,13 +1294,14 @@
         "en": [
           "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "versicherungsberater-in-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "versicherungsberater-in-100-4852-rothrist-vtmpersonal-ch-ch",
+        "versicherungsberater-in-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.363Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1311,7 +1317,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.770Z",
+      "validThrough": "2027-01-14T13:48:42.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1320,7 +1326,7 @@
       "slugByLocale": {
         "it": "professionisti-70-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
         "en": "care-professionals-70-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist",
+        "de": "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "professionnels-de-soins-70-100-h-f-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1345,7 +1351,7 @@
       "url": "https://vtmpersonal.ch/jobs/pflegefachpersonen-70-100-m-w",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.768Z",
+      "crawledAt": "2026-12-15T13:48:42.459Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1365,11 +1371,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/pflegefachpersonen-70-100-m-w",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
-        "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
           "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
@@ -1377,13 +1382,14 @@
         "en": [
           "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
+        "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.360Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1399,7 +1405,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.768Z",
+      "validThrough": "2027-01-14T13:48:42.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1408,7 +1414,7 @@
       "slugByLocale": {
         "it": "esperto-esperto-nds-80-100-cura-intensiva-vtm-dienstleistung-ag-4852-rothrist",
         "en": "expert-expert-nds-80-100-intensive-care-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "expertin-experte-nds-80-100-intensivpflege-vtm-dienstleistung-ag-rothrist",
+        "de": "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "expert-expert-nds-80-100-soins-intensifs-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1433,7 +1439,7 @@
       "url": "https://vtmpersonal.ch/jobs/expertin-experte-nds-80-100-intensivpflege",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.766Z",
+      "crawledAt": "2026-12-15T13:48:42.458Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1453,23 +1459,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/expertin-experte-nds-80-100-intensivpflege",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "expertin-experte-nds-80-100-intensivpflege-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "expertin-experte-nds-80-100-8211-intensivpflege-4852-rothrist-vtmpersonal-ch-ch",
+        "expertin-experte-nds-80-100-intensivpflege-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.359Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1485,7 +1492,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.766Z",
+      "validThrough": "2027-01-14T13:48:42.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1494,7 +1501,7 @@
       "slugByLocale": {
         "it": "disegnatore-trice-edile-efz-100-indirizzo-architettura-vtm-dienstleistung-ag-4852-rothrist",
         "en": "building-drafter-efz-100-specialization-in-architecture-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist",
+        "de": "hochbauzeichner-in-efz-100-fachrichtung-architektur-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "dessinateur-trice-en-batiment-cfc-100-orientation-architecture-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1519,7 +1526,7 @@
       "url": "https://vtmpersonal.ch/jobs/hochbauzeichner-in-efz-100-fachrichtung-architektur",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.765Z",
+      "crawledAt": "2026-12-15T13:48:42.457Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1539,12 +1546,10 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/hochbauzeichner-in-efz-100-fachrichtung-architektur",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hochbauzeichner-in-efz-100-fachrichtung-architektur-4852-rothrist-vtmpersonal-ch-ch",
-        "hochbauzeichner-in-cfc-100-specializzazione-architektur-vtm-dienstleistung-ag-rothrist",
-        "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "hochbauzeichner-in-efz-100-fachrichtung-architektur-4852-rothrist-vtmpersonal-ch-ch",
           "hochbauzeichner-in-cfc-100-specializzazione-architektur-vtm-dienstleistung-ag-rothrist"
@@ -1552,13 +1557,15 @@
         "en": [
           "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist"
         ],
-        "de": [
-          "hochbauzeichner-in-efz-100-fachrichtung-architektur-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist"
         ]
       },
+      "previousSlugs": [
+        "hochbauzeichner-in-efz-100-fachrichtung-architektur-4852-rothrist-vtmpersonal-ch-ch",
+        "hochbauzeichner-in-cfc-100-specializzazione-architektur-vtm-dienstleistung-ag-rothrist",
+        "hochbauzeichner-in-efz-100-fachrichtung-architektur-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.358Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1574,7 +1581,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.765Z",
+      "validThrough": "2027-01-14T13:48:42.457Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1583,7 +1590,7 @@
       "slugByLocale": {
         "it": "agente-di-fieldsale-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "fieldsale-agent-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist",
+        "de": "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "agent-de-vente-sur-le-terrain-h-f-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1608,7 +1615,7 @@
       "url": "https://vtmpersonal.ch/jobs/fieldsales-agent-m-w-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.764Z",
+      "crawledAt": "2026-12-15T13:48:42.456Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1628,23 +1635,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/fieldsales-agent-m-w-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
+        "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.356Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1660,7 +1668,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.764Z",
+      "validThrough": "2027-01-14T13:48:42.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1669,7 +1677,7 @@
       "slugByLocale": {
         "it": "plaster-dry-builder-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "plaster-dry-builder-m-f-100-vtm-dienstleistung-ag-rothrist",
-        "de": "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist",
+        "de": "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
         "fr": "constructeur-de-plaques-dry-h-f-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1694,7 +1702,7 @@
       "url": "https://vtmpersonal.ch/jobs/gipser-trockenbauer-m-w-100",
       "source": "VTM Dienstleistung AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:23:55.760Z",
+      "crawledAt": "2026-12-15T13:48:42.453Z",
       "addressLocality": "Rothrist",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1714,23 +1722,24 @@
       "applyUrl": "https://vtmpersonal.ch/jobs/gipser-trockenbauer-m-w-100",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist"
+        ],
         "it": [
           "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "en": [
           "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
-        "de": [
-          "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
-        ],
         "fr": [
           "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
+        "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist"
+      ],
       "firstSeenAt": "2026-11-28T09:19:23.353Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -1746,7 +1755,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:23:55.760Z",
+      "validThrough": "2027-01-14T13:48:42.453Z",
       "validThroughSource": "last-observed-window"
     }
   ]

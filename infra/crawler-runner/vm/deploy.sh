@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pubblica i file della VM in gs://<bucket>/vm/ (la VM li scarica a ogni boot). Cambiare il digest
+# dell'immagine, la concorrenza o il modo (shadow|commit) = modificare config.json e rilanciare questo.
+#   CLOUDSDK_CONFIG=... infra/crawler-runner/vm/deploy.sh
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUCKET="${CRAWLER_BUCKET:-frontaliere-ticino-crawler}"
+for f in boot.sh config.json run-wave.mjs report-fault.sh report-fault.mjs; do
+  gcloud storage cp --quiet "$HERE/$f" "gs://$BUCKET/vm/$f"
+done
+echo "pubblicato in gs://$BUCKET/vm/ ($(grep -o '"mode"[^,]*' "$HERE/config.json"))"

@@ -32,6 +32,15 @@
  * - `token_missing`: the run carried no generation token.
  * - `not_persisted`: no ledger record for the group in this generation (the
  *   group never finalized, or its ledger commit was lost).
+ *
+ * Delegated groups (`scripts/ci/crawler-group-delegation.json`): a group whose
+ * wave task is excluded (`CRAWLER_RUNNER_SKIP_GROUPS`) and which runs on another
+ * Cloud Run Job (group 01 / `coop` on `crawler-wave-large`, 4 vCPU / 16 GiB) has
+ * no record under the wave's token by construction. It is neither failed nor
+ * missing there: it leaves `expectedGroups` and is judged by its newest ledger
+ * record under ANY token (the delegate run's own), reported under `delegated`.
+ * A delegated group whose newest record is a delivery fault, or that has none,
+ * still counts as a delivery fault.
  */
 
 export const CRAWLER_DELIVERY_STATES = Object.freeze([
@@ -146,8 +155,9 @@ export function selectSettledGenerationToken(entries, { now, settleMs = DEFAULT_
  * the judged generation) counts against its group as `token_missing` unless
  * a newer token-bound record supersedes it.
  */
-export function evaluateCrawlerGenerationDelivery({ entries, generationToken, expectedGroupIds, tokenlessSince = null }) {
-  const expected = [...expectedGroupIds].sort(compareCodePoint);
+export function evaluateCrawlerGenerationDelivery({ entries, generationToken, expectedGroupIds, tokenlessSince = null, delegatedGroups = {} }) {
+  const delegatedIds = new Set(Object.keys(delegatedGroups ?? {}));
+  const expected = [...expectedGroupIds].filter((group) => !delegatedIds.has(group)).sort(compareCodePoint);
   const latestByGroup = new Map();
   const keepNewest = (map, entry) => {
     const previous = map.get(entry.group);
@@ -179,17 +189,38 @@ export function evaluateCrawlerGenerationDelivery({ entries, generationToken, ex
       checkedAt: entry?.checkedAt ?? null,
     };
   }
-  const unexpectedGroups = [...latestByGroup.keys()].filter((group) => !expected.includes(group)).sort(compareCodePoint);
+  // Delegated groups: newest record under any token (the delegate run has its own generation token).
+  const delegated = {};
+  for (const group of [...delegatedIds].filter((id) => expectedGroupIds.includes(id)).sort(compareCodePoint)) {
+    let newest = null;
+    for (const candidate of entries) {
+      if (candidate?.group === group && (newest === null || entryTime(candidate) >= entryTime(newest))) newest = candidate;
+    }
+    const state = newest === null ? 'not_persisted' : classifyCrawlerDelivery(newest);
+    delegated[group] = {
+      job: delegatedGroups[group]?.job ?? delegatedGroups[group] ?? null,
+      state,
+      reasons: newest ? [...newest.reasons] : [],
+      callerRunId: newest?.callerRunId ?? null,
+      checkedAt: newest?.checkedAt ?? null,
+      generationToken: newest?.generationToken ?? null,
+    };
+  }
+  const delegatedFaults = Object.values(delegated).filter((detail) => CRAWLER_DELIVERY_FAULT_STATES.includes(detail.state)).length;
+  const delegatedAllPublished = Object.values(delegated).every((detail) => detail.state === 'published');
+  const unexpectedGroups = [...latestByGroup.keys()].filter((group) => !expected.includes(group) && !delegatedIds.has(group)).sort(compareCodePoint);
   return {
     generationToken,
     expectedGroups: expected.length,
     counts,
     unexpectedGroups,
+    delegated,
     // Additive: `delivered` keeps its meaning (N/N published). A gate may pass
     // on `deliveryFaults === 0` while the generation is still incomplete.
     deliveryFaults: CRAWLER_DELIVERY_FAULT_STATES.reduce((total, state) => total + counts[state], 0)
-      + unexpectedGroups.length,
-    delivered: expected.length > 0 && counts.published === expected.length && unexpectedGroups.length === 0,
+      + unexpectedGroups.length + delegatedFaults,
+    delivered: expected.length > 0 && counts.published === expected.length && unexpectedGroups.length === 0
+      && delegatedAllPublished,
     groups,
   };
 }
@@ -203,7 +234,10 @@ export function formatCrawlerDeliveryMarker(report) {
     + `verdict=${report.delivered ? 'delivered' : 'undelivered'} `
     // Appended, never inserted: readers match the leading fields positionally.
     + `published_partial=${counts.published_partial} delivery_faults=${report.deliveryFaults} `
-    + `delivered=${report.delivered}`;
+    + `delivered=${report.delivered}`
+    + (Object.keys(report.delegated ?? {}).length > 0
+      ? ` delegated=${Object.entries(report.delegated).map(([group, detail]) => `${group}:${detail.job ?? 'unknown'}:${detail.state}`).join(',')}`
+      : '');
 }
 
 export function formatCrawlerDeliveryMarkdown(report) {
@@ -226,6 +260,16 @@ export function formatCrawlerDeliveryMarkdown(report) {
     if (detail.state === 'published') continue;
     const cell = (value) => String(value).replace(/[|\r\n]/g, ' ');
     lines.push(`| ${group} | ${detail.state} | ${cell(detail.reasons.join(', ') || '—')} | ${cell(detail.callerRunId ?? '—')} |`);
+  }
+  const delegatedIds = Object.keys(report.delegated ?? {}).sort(compareCodePoint);
+  if (delegatedIds.length > 0) {
+    lines.push('', 'Delegated groups (run on another job, judged by their own newest ledger record):', '',
+      '| Group | Job | State | Reasons | Checked at |', '| --- | --- | --- | --- | --- |');
+    const cell = (value) => String(value).replace(/[|\r\n]/g, ' ');
+    for (const group of delegatedIds) {
+      const detail = report.delegated[group];
+      lines.push(`| ${group} | ${cell(detail.job ?? '—')} | ${detail.state} | ${cell(detail.reasons.join(', ') || '—')} | ${cell(detail.checkedAt ?? '—')} |`);
+    }
   }
   if (report.unexpectedGroups.length > 0) lines.push('', `Unexpected groups in ledger: ${report.unexpectedGroups.join(', ')}`);
   return `${lines.join('\n')}\n`;

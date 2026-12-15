@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-13T20:07:45.976Z",
-  "runId": "48161487688",
+  "assembledAt": "2026-12-15T12:51:22.575Z",
+  "runId": "179733805813114086",
   "jobs": [
     {
       "id": "hpjob-ch-9a627e2a75d8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "logistiker-cfc-hp-job-gmbh-trubbach",
         "en": "efz-logistics-hp-job-gmbh-trubbach-st-gallen",
-        "de": "logistiker-efz-hp-job-gmbh-trubbach",
+        "de": "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
         "fr": "efz-logistique-hp-job-gmbh-trubbach-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -34,7 +34,7 @@
       "url": "https://hpjob.ch/jobs/logistiker-efz-truebbach-07533",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:28.685Z",
+      "crawledAt": "2026-12-15T12:44:57.088Z",
       "addressLocality": "Trübbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -54,24 +54,24 @@
       "applyUrl": "https://hpjob.ch/jobs/logistiker-efz-truebbach-07533",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
-        "logistiker-efz-hp-job-gmbh-trubbach"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "logistiker-efz-hp-job-gmbh-trubbach"
+        ],
         "it": [
           "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
         ],
         "en": [
           "logistiker-efz-hp-job-gmbh-trubbach"
         ],
-        "de": [
-          "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
-        ],
         "fr": [
           "logistiker-efz-hp-job-gmbh-trubbach"
         ]
       },
+      "previousSlugs": [
+        "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
+        "logistiker-efz-hp-job-gmbh-trubbach"
+      ],
       "firstSeenAt": "2026-12-04T21:20:47.388Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:24:28.685Z",
+      "validThrough": "2027-03-04T12:44:57.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -96,7 +96,7 @@
       "slugByLocale": {
         "it": "produzione-cnc-polimeccanica-in-funzionamento-a-3-turni-hp-job-gmbh-heiden-appenzell-ausserrhoden",
         "en": "polymechanic-cnc-production-in-3-shift-operation-hp-job-gmbh-heiden-appenzell-ausserrhoden",
-        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden",
+        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
         "fr": "production-de-cnc-polymecanique-en-3-equipes-hp-job-gmbh-heiden-appenzell-ausserrhoden"
       },
       "company": "HP Job GmbH",
@@ -121,7 +121,7 @@
       "url": "https://hpjob.ch/jobs/polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-8da27",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:28.684Z",
+      "crawledAt": "2026-12-15T12:44:57.087Z",
       "addressLocality": "Heiden",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -141,23 +141,24 @@
       "applyUrl": "https://hpjob.ch/jobs/polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-8da27",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
+        ],
         "it": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ],
         "en": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ],
-        "de": [
-          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
-        ],
         "fr": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ]
       },
+      "previousSlugs": [
+        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
+        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
+      ],
       "firstSeenAt": "2026-12-04T21:20:47.387Z",
       "salaryMin": 65000,
       "salaryMax": 98500,
@@ -173,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:24:28.684Z",
+      "validThrough": "2027-03-04T12:44:57.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -182,7 +183,7 @@
       "slugByLocale": {
         "it": "pianificatore-della-produzione-con-potenziale-per-diventare-responsabile-pps-hp-job-gmbh-trubbach",
         "en": "production-planner-with-potential-to-head-pps-hp-job-gmbh-trubbach",
-        "de": "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
+        "de": "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
         "fr": "planificateur-de-production-avec-potentiel-de-tete-de-pps-hp-job-gmbh-trubbach"
       },
       "company": "HP Job GmbH",
@@ -207,7 +208,7 @@
       "url": "https://hpjob.ch/jobs/produktionsplaner-mit-potenzial-zum-leiter-pps-truebbach-5d23a",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:28.683Z",
+      "crawledAt": "2026-12-15T12:44:57.085Z",
       "addressLocality": "Trübbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -227,12 +228,10 @@
       "applyUrl": "https://hpjob.ch/jobs/produktionsplaner-mit-potenzial-zum-leiter-pps-truebbach-5d23a",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
-        "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
-        "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
+        ],
         "it": [
           "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
           "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
@@ -240,13 +239,15 @@
         "en": [
           "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
         ],
-        "de": [
-          "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch"
-        ],
         "fr": [
           "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
         ]
       },
+      "previousSlugs": [
+        "produktionsplaner-mit-potenzial-zum-leiter-pps-trubbach-st-gallen-hpjob-ch-ch",
+        "produktionsplaner-con-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach",
+        "produktionsplaner-mit-potenzial-zum-leiter-pps-hp-job-gmbh-trubbach"
+      ],
       "firstSeenAt": "2026-12-07T21:16:12.323Z",
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -262,8 +263,109 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:24:28.683Z",
+      "validThrough": "2027-03-07T12:44:57.085Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hpjob-ch-5a65c8ddd55a",
+      "slug": "contabile-a-tempo-determinato-hp-job-gmbh-kriessern",
+      "slugByLocale": {
+        "de": "buchhalter-in-befristet-kriessern-st-gallen-hpjob-ch-ch",
+        "it": "contabile-a-tempo-determinato-hp-job-gmbh-kriessern",
+        "en": "accountant-fixed-term-hp-job-gmbh-kriessern",
+        "fr": "comptable-a-duree-determinee-hp-job-gmbh-kriessern"
+      },
+      "company": "HP Job GmbH",
+      "companyKey": "hpjob-ch",
+      "companyDomain": "hpjob.ch",
+      "title": "Buchhalter/in – befristet",
+      "titleByLocale": {
+        "de": "Buchhalter/in – befristet",
+        "it": "Contabile – a tempo determinato",
+        "en": "Accountant – fixed-term",
+        "fr": "Comptable – à durée déterminée"
+      },
+      "description": "## Tätigkeiten\n\n- Führen der laufenden Finanzbuchhaltung\n- Mitarbeit bei den Jahresabschlussarbeiten\n- Abstimmen und Kontrollieren der Konten\n- Bearbeiten der Debitoren- und Kreditorenbuchhaltung\n- Verbuchen von Geschäftsvorfällen mit Abacus\n- Unterstützung bei allgemeinen Buchhaltungsarbeiten\n\n## Voraussetzungen\n\n- Kaufmännische Ausbildung\n- Berufserfahrung in der Finanzbuchhaltung\n- Erfahrung mit Jahresabschlussarbeiten\n- Gute Abacus-Kenntnisse\n- Selbstständige, exakte und zuverlässige Arbeitsweise\n\n## Darum lohnt es sich.\n\n- Abwechslungsreiche Tätigkeit im Finanz- und Rechnungswesen\n- Teilzeitpensum von 40–60%\n- Befristete Anstellung\n\nInteressiert? Dann freut sich Pascal auf deine Bewerbung.\n\nBereit für den nächsten Schritt?\n\nWir freuen uns\nauf dich.\n\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\n\nJetzt bewerben",
+      "descriptionByLocale": {
+        "de": "Tätigkeiten\n\n- Führen der laufenden Finanzbuchhaltung\n- Mitarbeit bei den Jahresabschlussarbeiten\n- Abstimmen und Kontrollieren der Konten\n- Bearbeiten der Debitoren- und Kreditorenbuchhaltung\n- Verbuchen von Geschäftsvorfällen mit Abacus\n- Unterstützung bei allgemeinen Buchhaltungsarbeiten\n\nVoraussetzungen\n\n- Kaufmännische Ausbildung\n- Berufserfahrung in der Finanzbuchhaltung\n- Erfahrung mit Jahresabschlussarbeiten\n- Gute Abacus-Kenntnisse\n- Selbstständige, exakte und zuverlässige Arbeitsweise\n\nDarum lohnt es sich.\n\n- Abwechslungsreiche Tätigkeit im Finanz- und Rechnungswesen\n- Teilzeitpensum von 40–60%\n- Befristete Anstellung\n\nInteressiert? Dann freut sich Pascal auf deine Bewerbung.\n\nBereit für den nächsten Schritt?\n\nWir freuen uns\nauf dich.\n\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\n\nJetzt bewerben",
+        "it": "Attività\n\n- Mantenere la contabilità finanziaria continua\n- Partecipazione ai bilanci annuali\n- Riconciliazione e controllo dei conti\n- Elaborazione della contabilità clienti e della contabilità fornitori\n- Registrazione di transazioni commerciali con Abacus\n- Supporto nel lavoro di contabilità generale\n\nRequisiti\n\n- Educazione commerciale\n- Esperienza professionale nella contabilità finanziaria\n- Esperienza con i bilanci annuali\n- Buona conoscenza dell'Abaco\n- Metodo di lavoro indipendente, preciso e affidabile\n\nEcco perché ne vale la pena.\n\n- Lavoro vario nel campo della finanza e della contabilità\n- Carico di lavoro part-time del 40–60%\n- Lavoro temporaneo\n\nInteressato? Allora Pascal attende con ansia la tua candidatura.\n\nPronti per il prossimo passo?\n\nSiamo felici\nsu di te.\n\nI tuoi punti di forza contano. Non è necessaria una lettera di motivazione.\n\nCandidati ora",
+        "en": "Activities\n\n- Maintaining ongoing financial accounting\n- Participation in the annual financial statements\n- Reconciling and controlling accounts\n- Processing accounts receivable and accounts payable\n- Posting business transactions with Abacus\n- Support with general accounting work\n\nRequirements\n\n- Commercial education\n- Professional experience in financial accounting\n- Experience with annual financial statements\n- Good knowledge of Abacus\n- Independent, precise and reliable way of working\n\nThat's why it's worth it.\n\n- Varied work in finance and accounting\n- Part-time workload of 40–60%\n- Temporary employment\n\nInterested? Then Pascal looks forward to your application.\n\nReady for the next step?\n\nWe are happy\non you.\n\nYour strengths count. A letter of motivation is not necessary.\n\nApply now",
+        "fr": "Activités\n\n- Maintenir une comptabilité financière continue\n- Participation aux états financiers annuels\n- Conciliation et contrôle des comptes\n- Modification des comptes clients et des comptes fournisseurs\n- Publier des transactions commerciales avec Abacus\n- Accompagnement dans les travaux de comptabilité générale\n\nExigences\n\n- Formation commerciale\n- Expérience professionnelle en comptabilité financière\n- Expérience avec les états financiers annuels\n- Bonne connaissance d'Abacus\n- Méthode de travail indépendante, précise et fiable\n\nC'est pourquoi ça vaut le coup.\n\n- Travail varié en finance et comptabilité\n- Charge de travail à temps partiel de 40 à 60 %\n- Emploi temporaire\n\nIntéressé? Alors Pascal attend votre candidature avec impatience.\n\nPrêt pour la prochaine étape ?\n\nNous sommes heureux\nsur toi.\n\nVos atouts comptent. Une lettre de motivation n'est pas nécessaire.\n\nPostulez maintenant"
+      },
+      "location": "Kriessern, St. Gallen",
+      "canton": "SG",
+      "url": "https://hpjob.ch/jobs/buchhalter-in-befristet-kriessern-6513b",
+      "source": "HP Job GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:44:57.082Z",
+      "addressLocality": "Kriessern",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9451",
+      "streetAddress": "Kriessern",
+      "category": "Amministrazione",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://hpjob.ch/jobs/buchhalter-in-befristet-kriessern-6513b",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Formazione commerciale",
+          "Esperienza professionale nella contabilità finanziaria",
+          "Esperienza nei lavori di chiusura annuale",
+          "Buone conoscenze di Abacus",
+          "Modo di lavoro autonomo, preciso e affidabile"
+        ],
+        "en": [
+          "Commercial training",
+          "Professional experience in financial accounting",
+          "Experience with year-end closing work",
+          "Good knowledge of Abacus",
+          "Independent, precise and reliable way of working"
+        ],
+        "fr": [
+          "Formation commerciale",
+          "Expérience professionnelle en comptabilité financière",
+          "Expérience dans les travaux de clôture annuelle",
+          "Bonnes connaissances d'Abacus",
+          "Méthode de travail autonome, rigoureuse et fiable"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "buchhalter-in-befristet-kriessern-st-gallen-hpjob-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "buchhalter-in-befristet-kriessern-st-gallen-hpjob-ch-ch"
+      ],
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-10T12:44:57.082Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T12:44:57.082Z"
     },
     {
       "id": "hpjob-ch-f6b91e5cfae3",
@@ -351,7 +453,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-07T21:24:28.681Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T12:44:57.094Z"
     }
   ]
 }
