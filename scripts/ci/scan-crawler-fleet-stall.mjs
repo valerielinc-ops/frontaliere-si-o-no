@@ -90,7 +90,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { commentOnGithubIssue, createGithubIssue, resolveGithubIssue } from '../lib/github-issue-creator.mjs';
 import { parsePositiveNum } from '../lib/parse-positive-num.mjs';
 
@@ -799,7 +800,7 @@ async function main() {
   return 0;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('scan-crawler-fleet-stall.mjs')) {
+if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   main().then(
     (c) => process.exit(c),
     (e) => {
