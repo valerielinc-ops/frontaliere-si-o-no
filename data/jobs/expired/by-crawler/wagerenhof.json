@@ -135,8 +135,8 @@
     "sourceIdentity": "url:https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2025-455&chash=deaa3ec6e87178f1cd677878f5bb4bfb",
     "firstSeenAt": "2026-11-24T09:23:23.781Z",
     "previousSlugs": [
-      "fachfrau-fachmann-betreuung-fabe-50-100-wagerenhof-uster",
-      "fachfrau-fachmann-betreuung-fabe-50-100-wagerenhof-uster-7dfbaa9b"
+      "fachfrau-fachmann-betreuung-fabe-50-100-wagerenhof-uster-7dfbaa9b",
+      "fachfrau-fachmann-betreuung-fabe-50-100-wagerenhof-uster"
     ]
   },
   {
@@ -685,11 +685,13 @@
     "sector": "Sociale / Educazione",
     "expiredAt": "2026-11-10T09:40:07.988Z",
     "previousSlugs": [
-      "lernende-fachperson-gesundheit-wagerenhof-uster"
+      "lernende-fachperson-gesundheit-wagerenhof-uster",
+      "professionista-della-salute-in-formazione-stiftung-wagerenhof-uster"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "lernende-fachperson-gesundheit-wagerenhof-uster"
+        "lernende-fachperson-gesundheit-wagerenhof-uster",
+        "professionista-della-salute-in-formazione-stiftung-wagerenhof-uster"
       ],
       "en": [
         "lernende-fachperson-gesundheit-wagerenhof-uster"
@@ -705,7 +707,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-545&chash=ddc6a12ed98a5820256f03d135d63013",
-    "firstSeenAt": "2026-10-29T21:28:24.783Z"
+    "firstSeenAt": "2026-10-29T21:28:24.783Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "professionista-della-salute-in-formazione-stiftung-wagerenhof-uster": "ZH"
+      }
+    }
   },
   {
     "slug": "apprendista-floristin-apprendista-florist-stiftung-wagerenhof-uster",

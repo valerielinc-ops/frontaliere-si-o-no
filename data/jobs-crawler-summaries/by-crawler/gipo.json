@@ -1,7 +1,7 @@
 {
   "key": "gipo",
   "label": "GIPO GISLER POWER AG",
-  "generatedAt": "2026-12-08T21:42:42.722Z",
+  "generatedAt": "2026-12-15T11:51:07.053Z",
   "total": 1,
   "discovered": 15,
   "parsed": 1,
@@ -95,18 +95,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 21029,
-  "avgDurationMs": 21029,
+  "unchangedCount": 0,
+  "durationMs": 1247126,
+  "avgDurationMs": 1247126,
   "durationHistory": [
-    21029
+    1247126
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "gipo-d61ceb9f0a2f",
       "slug": "project-manager-electric-gipo-gisler-power-ag-seedorf-d61ceb9f",
@@ -120,7 +118,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:42:29.684Z",
+      "crawledAt": "2026-12-15T11:30:37.747Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -139,20 +137,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "firstSeenAt": "2026-10-15T21:23:40.684Z",
+      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:42:29.684Z",
+      "validThrough": "2027-01-14T11:30:37.747Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 18,
+        "richness": 22,
         "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
