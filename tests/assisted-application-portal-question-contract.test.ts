@@ -32,6 +32,28 @@ const yellowsharkSurface = {
   })),
 };
 
+const richemontEmploymentQuestion = 'Have you ever been employed by Richemont or any of our Maisons (A. Lange & Söhne, Alaïa, Buccellati, Cartier, Chloé, Delvaux, Dunhill)?*';
+const richemontWorkdaySurface = {
+  buttons: ['Rifiuta', 'Accetta cookie', '[dato del candidato]', 'Scopri di più sul nostro Gruppo', 'Home page candidato', 'Avvisi di offerte di lavoro', 'Torna a offerta di lavoro', 'Salva e continua'],
+  fields: [
+    ['source', 'Come ci hai conosciuto?*', 'text', true],
+    ['first-name', 'Nome*', 'text', true],
+    ['last-name', 'Cognome*', 'text', true],
+    ['preferred-name', 'Ho un nome preferito', 'checkbox', false],
+    ['address-1', 'Riga indirizzo 1', 'text', false],
+    ['address-2', 'Riga indirizzo 2', 'text', false],
+    ['city', 'Città', 'text', false],
+    ['postal-code', 'Codice postale', 'text', false],
+    ['phone-prefix', 'Prefisso internazionale*', 'text', true],
+    ['phone', 'N. telefono*', 'text', true],
+    ['phone-extension', 'Interno', 'text', false],
+    ['richemont-employment', richemontEmploymentQuestion, 'radio', true],
+    ['country', 'Paese*', 'listbox', true],
+    ['state', 'Stato', 'listbox', false],
+    ['phone-device', 'Tipo dispositivo telefonico*', 'listbox', true],
+  ].map(([id, label, kind, required]) => ({ id, label, kind, required })),
+};
+
 describe('portal candidate question contract', () => {
   it('keeps the Yellowshark standard form candidate-readable during a localization outage', async () => {
     expect(yellowsharkSurface.buttons).toEqual(['JETZT BEWERBEN', 'Italien +39', 'WEITER', 'Manage consent']);
@@ -506,5 +528,73 @@ describe('portal candidate question contract', () => {
       { candidate: 'Switzerland', application: 'Svizzera' },
     ]);
     expect(localized[3].options).toEqual(['Mobile', 'Landline']);
+  });
+
+  it('localizes the Richemont Workday manual-application page during a provider outage without guessing its employment answer', async () => {
+    expect(richemontWorkdaySurface.buttons).toEqual([
+      'Rifiuta', 'Accetta cookie', '[dato del candidato]', 'Scopri di più sul nostro Gruppo',
+      'Home page candidato', 'Avvisi di offerte di lavoro', 'Torna a offerta di lavoro', 'Salva e continua',
+    ]);
+    expect(richemontWorkdaySurface.fields.map(({ label, kind, required }) => [label, kind, required])).toEqual([
+      ['Come ci hai conosciuto?*', 'text', true], ['Nome*', 'text', true], ['Cognome*', 'text', true],
+      ['Ho un nome preferito', 'checkbox', false], ['Riga indirizzo 1', 'text', false], ['Riga indirizzo 2', 'text', false],
+      ['Città', 'text', false], ['Codice postale', 'text', false], ['Prefisso internazionale*', 'text', true],
+      ['N. telefono*', 'text', true], ['Interno', 'text', false], [richemontEmploymentQuestion, 'radio', true],
+      ['Paese*', 'listbox', true], ['Stato', 'listbox', false], ['Tipo dispositivo telefonico*', 'listbox', true],
+    ]);
+
+    const questions = richemontWorkdaySurface.fields.filter((field) => field.required).map((field) => ({
+      id: field.id,
+      type: field.kind === 'radio' || field.kind === 'listbox' ? 'choice' : 'text',
+      required: true,
+      question: field.label,
+      applicationQuestion: field.label,
+      options: [],
+      applicationOptions: [],
+      why: '',
+    }));
+    let providerCalled = false;
+    const request = await portalRequirementsForCandidate({ questions, documents: [] }, {
+      candidateLocale: 'it',
+      applicationLocale: 'it',
+      codex: async () => { providerCalled = true; throw new Error('provider unavailable'); },
+    });
+
+    expect(providerCalled).toBe(false);
+    expect(request.questions.every((question) => question.localizationStatus !== 'fallback')).toBe(true);
+    expect(request.questions.find((question) => question.id === 'richemont-employment')).toMatchObject({
+      question: 'Hai mai lavorato per Richemont o per una delle nostre Maison (A. Lange & Söhne, Alaïa, Buccellati, Cartier, Chloé, Delvaux, Dunhill)?',
+      applicationQuestion: richemontEmploymentQuestion,
+      applicationQuestionLocale: 'en',
+      localizationStatus: 'translated',
+    });
+    expect(request.questions.find((question) => question.id === 'richemont-employment')).not.toHaveProperty('answer');
+    expect(request.questions.find((question) => question.id === 'richemont-employment')).not.toHaveProperty('value');
+  });
+
+  it('keeps clipped and generic Richemont employment labels fail-closed when the provider is unavailable', async () => {
+    const incompleteOrUnknown = [
+      richemontEmploymentQuestion.slice(0, 120),
+      'Have you ever been employed by Richemont or any of our teams (A. Lange & Söhne, Alaïa, Buccellati, Cartier, Chloé, Delvaux, Dunhill)?',
+    ];
+    for (const [index, applicationQuestion] of incompleteOrUnknown.entries()) {
+      await expect(portalRequirementsForCandidate({
+        questions: [{
+          id: `unrecognized-employment-${index}`,
+          type: 'choice',
+          required: true,
+          question: applicationQuestion,
+          applicationQuestion,
+          options: [],
+          applicationOptions: [],
+          why: '',
+        }],
+        documents: [],
+      }, {
+        candidateLocale: 'it',
+        applicationLocale: 'it',
+        codex: async () => { throw new Error('provider unavailable'); },
+      })).rejects.toMatchObject({ code: 'portal_question_localization_unavailable' });
+    }
   });
 });

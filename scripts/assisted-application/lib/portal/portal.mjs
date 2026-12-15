@@ -8649,6 +8649,65 @@ function deterministicGermanLocalization(item, language) {
   };
 }
 
+function deterministicRichemontEmploymentLocalization(item, language) {
+  const sourceQuestion = nativePortalQuestion(item);
+  const match = /^Have you ever been employed by Richemont or any of our Maisons\s*\(([^()\r\n]+)\)\s*\??\*?$/iu.exec(sourceQuestion);
+  if (!match || !language) return null;
+
+  // The employer name and ordered Maison roster prove which organization this
+  // question belongs to. A generic or clipped employment prompt stays on the
+  // normal localization path.
+  const normalizedMaisons = normalizedQuestionText(match[1]);
+  const maisonPrefix = 'a lange sohne alaia buccellati cartier chloe ';
+  if (!normalizedMaisons.startsWith(maisonPrefix) || normalizedMaisons.length <= maisonPrefix.length) return null;
+
+  const fallback = LOCALIZATION_FALLBACKS[language];
+  const candidateBases = {
+    it: 'Hai mai lavorato per Richemont o per una delle nostre Maison',
+    de: 'Waren Sie schon einmal bei Richemont oder einer unserer Maisons beschäftigt',
+    fr: 'Avez-vous déjà travaillé chez Richemont ou dans l’une de nos Maisons',
+    en: 'Have you ever been employed by Richemont or any of our Maisons',
+  };
+  const base = candidateBases[language];
+  if (!fallback || !base) return null;
+
+  const applicationOptions = (Array.isArray(item.applicationOptions) && item.applicationOptions.length
+    ? item.applicationOptions
+    : item.options || []).map((option) => String(option || '').trim()).filter(Boolean);
+  const candidateOptions = applicationOptions.map((option) => {
+    const normalized = normalizedQuestionText(option);
+    if (OPTION_FALLBACK_MARKERS.yes.includes(normalized)) return fallback.yes;
+    if (OPTION_FALLBACK_MARKERS.no.includes(normalized)) return fallback.no;
+    if (OPTION_FALLBACK_MARKERS.placeholder.includes(normalized)) return fallback.placeholder;
+    return null;
+  });
+  if (candidateOptions.some((option) => !option)
+    || new Set(candidateOptions.map(normalizedQuestionText)).size !== candidateOptions.length) return null;
+  const optionMap = applicationOptions.length
+    ? portalOptionMap({
+      options: candidateOptions,
+      applicationOptions,
+      optionMap: applicationOptions.map((application, index) => ({ candidate: candidateOptions[index], application })),
+    })
+    : [];
+  if (applicationOptions.length && optionMap.length !== applicationOptions.length) return null;
+
+  const candidatePrompt = readablePortalQuestionText(item?.candidatePrompt);
+  const question = language === 'en'
+    ? sourceQuestion.replace(/\*+\s*$/u, '')
+    : `${base} (${match[1]})${language === 'fr' ? ' ?' : '?'}`;
+  return {
+    ...item,
+    question: candidatePrompt || question,
+    applicationQuestion: sourceQuestion,
+    applicationQuestionLocale: 'en',
+    why: String(item.why || '').trim() || fallback.why,
+    ...(applicationOptions.length ? { applicationOptions, options: optionMap.map((pair) => pair.candidate), optionMap } : {}),
+    ...(item.validation ? { validation: { ...item.validation, message: String(item.validation.message || '').trim() || fallback.validation } } : {}),
+    localizationStatus: language === 'en' ? 'same_language' : 'translated',
+  };
+}
+
 function nativePortalQuestion(item) {
   return readablePortalQuestionText(item?.applicationQuestion)
     || readablePortalQuestionText(item?.portalQuestion)
@@ -8834,7 +8893,8 @@ export async function localizePortalQuestions(questions, { candidateLocale, appl
   const candidateLanguage = localeCode(candidateLocale);
   const applicationLanguageHint = localeCode(applicationLocale);
   if (!items.length || !candidateLanguage) return items;
-  const deterministic = items.map((item) => deterministicGermanLocalization(item, candidateLanguage)
+  const deterministic = items.map((item) => deterministicRichemontEmploymentLocalization(item, candidateLanguage)
+    || deterministicGermanLocalization(item, candidateLanguage)
     || deterministicItalianSameLanguage(item, candidateLanguage));
   const unresolved = items.filter((_item, index) => !deterministic[index]);
   if (!unresolved.length) return deterministic;
