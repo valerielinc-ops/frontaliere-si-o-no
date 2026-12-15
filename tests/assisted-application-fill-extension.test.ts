@@ -2099,3 +2099,43 @@ describe('fill extension: native fact metadata vetoes a privacy label', () => {
     expect((document.getElementById('privacyAck') as HTMLInputElement).checked).toBe(false);
   });
 });
+
+describe('fill extension: Italian Workday Prefisso internazionale and ITU phone splitting', () => {
+  it('maps Prefisso internazionale and formats split phone numbers with extended ITU codes and trunk rules', () => {
+    const { document, F } = page(`<form>
+      <label for="prefix">Prefisso internazionale *</label>
+      <input id="prefix" type="text" required>
+      <label for="phone">N. telefono *</label>
+      <input id="phone" type="tel" data-value="+34" required>
+    </form>`);
+    const fields = F.collect(document);
+    const prefixEntry = fields.find((item: any) => item.element.id === 'prefix');
+    const phoneEntry = fields.find((item: any) => item.element.id === 'phone');
+    const spanishKit = { ...kit, identity: { ...kit.identity, phone: '+34617865489', phoneCountry: '' } };
+    expect(F.answerFor(prefixEntry, spanishKit)).toMatchObject({ family: 'phoneCountry', value: 'Spagna' });
+    const phoneAnswer = F.answerFor(phoneEntry, spanishKit);
+    expect(phoneAnswer).toMatchObject({ family: 'phone', value: '+34 617865489' });
+    expect(F.phoneFor(phoneEntry.element, phoneAnswer.value)).toBe('617865489');
+
+    const polishKit = { ...kit, identity: { ...kit.identity, phone: '+48 501 234 567', phoneCountry: '' } };
+    expect(F.answerFor(prefixEntry, polishKit)).toMatchObject({ family: 'phoneCountry', value: 'Polonia' });
+    const swissNationalKit = { ...kit, identity: { ...kit.identity, phone: '079 123 45 67', phoneCountry: '' } };
+    const swissPhoneEl = document.createElement('input');
+    swissPhoneEl.type = 'tel';
+    swissPhoneEl.id = 'ch-phone';
+    const group = document.createElement('div');
+    group.className = 'field';
+    group.innerHTML = '<label for="ch-phone">Telefono</label><button type="button" aria-haspopup="listbox">+41</button>';
+    group.appendChild(swissPhoneEl);
+    document.querySelector('form')?.appendChild(group);
+    const chEntry = F.collect(document).find((item: any) => item.element.id === 'ch-phone');
+    const chAnswer = F.answerFor(chEntry, swissNationalKit);
+    expect(chAnswer).toMatchObject({ family: 'phone', value: '079 123 45 67' });
+    expect(F.phoneFor(chEntry.element, chAnswer.value)).toBe('79 123 45 67');
+
+    const uaeEl = document.createElement('input');
+    uaeEl.type = 'tel';
+    uaeEl.setAttribute('data-value', '+971');
+    expect(F.phoneFor(uaeEl, '+971 0501234567')).toBe('501234567');
+  });
+});
