@@ -2256,6 +2256,24 @@ function _logPreflightSkipOnce(model, cause, message) {
 const _consecutive429 = new Map();
 const MAX_CONSECUTIVE_429 = 2;
 
+// Interruttore per-run sui guasti che non sono ne' 429 ne' timeout (quelli
+// hanno gia' il loro: MAX_CONSECUTIVE_429 e l'esaurimento al primo timeout).
+// Misurato 2026-12-15 sui log della flotta crawler (557 membri): un modello con
+// HTTP 400/5xx permanente veniva richiamato a ogni elemento (nemotron-3.5-bolt
+// 3.343 volte, scaledown/toolcall 1.678), perche' nulla lo marcava esaurito.
+//  - modello: N guasti consecutivi (senza un successo in mezzo) -> esaurito per il run;
+//  - provider: M modelli DIVERSI dello stesso provider falliti di fila, senza che
+//    nessuno del provider abbia risposto -> provider in cooldown per il resto del
+//    run, cosi' un elemento non attraversa piu' tutti i modelli di un provider
+//    morto (NVIDIA: cinque timeout in fila per ogni membro).
+// 0/assente = default; AI_FAILURE_BREAKER_DISABLE=1 li spegne entrambi.
+const MODEL_FAILURE_BREAKER_THRESHOLD = _envInt('AI_MODEL_FAILURE_BREAKER', 3);
+const PROVIDER_FAILURE_BREAKER_MODELS = _envInt('AI_PROVIDER_FAILURE_BREAKER_MODELS', 3);
+/** @type {Map<string, number>} model -> guasti consecutivi */
+const _consecutiveModelFailures = new Map();
+/** @type {Map<string, Set<string>>} provider -> modelli falliti senza un successo del provider */
+const _providerFailedModels = new Map();
+
 // Resolver flaps are transient until the same provider has failed three
 // consecutive connection attempts. Keeping this separate from the 429 map
 // prevents a quota event from masquerading as DNS evidence.
@@ -2898,7 +2916,8 @@ export const MIN_DISCOVERY_CONTEXT_TOKENS = MAX_PREFLIGHT_REQUEST_TOKENS + DEFAU
 // broad-"nemotron"-match slip-through as the reward/parse case above; these three
 // got retried on every one of ~30 cascade passes in the run, costing real wall-clock
 // for a call type that can never succeed.
-const NON_CHAT_MODEL_RE = /whisper|tts|text-to-speech|\bspeech\b|\baudio\b|embed|moderation|guard|\bocr\b|playai|rerank|reranking|\breward\b|\bparse\b|content-safety|stable-diffusion|sdxl|\bflux\b|nemoretriever/i;
+const TOOL_CALL_ONLY_MODEL_RE = /\btool-?call-only\b|(?:^|[/-])tool-?call(?:$|[-:])/i;
+const NON_CHAT_MODEL_RE = new RegExp(`whisper|tts|text-to-speech|\\bspeech\\b|\\baudio\\b|embed|moderation|guard|\\bocr\\b|playai|rerank|reranking|\\breward\\b|\\bparse\\b|content-safety|stable-diffusion|sdxl|\\bflux\\b|nemoretriever|${TOOL_CALL_ONLY_MODEL_RE.source}`, 'i');
 
 // NVIDIA's /v1/models lists its ENTIRE historical NIM catalog with no
 // free/served flag, and the bulk of it (legacy + vision + code-only families:
@@ -2930,7 +2949,9 @@ const NVIDIA_SPECIALISED_RE = /vision|\bcode\b|codegemma|codellama|starcoder/i;
 // non-nemotron meta/llama-3.1-70b-instruct) keep flowing. If NVIDIA later serves
 // these to the account, drop the relevant alternation (one-liner) — same
 // maintenance pattern as the allowlist above.
-const NVIDIA_DEAD_RE = /nemotron-4-340b|nemotron-nano-3-30b|llama-3\.1-nemotron-(?:ultra-253b|70b|51b)/i;
+// `nemotron-3.5-bolt`: NVIDIA risponde 400 «DEGRADED function cannot be invoked» a ogni
+// chiamata (3.343 volte su 557 membri della flotta crawler, 2026-12-15, zero successi).
+const NVIDIA_DEAD_RE = /nemotron-4-340b|nemotron-nano-3-30b|llama-3\.1-nemotron-(?:ultra-253b|70b|51b)|nemotron-3\.5-bolt/i;
 
 // Exported for unit testing provider `pick`/alias matching (issue #892).
 // Le voci di Cerebras, Mistral, SambaNova, Together e Fireworks restano (e
@@ -2947,6 +2968,9 @@ export const DISCOVERY_PROVIDERS = Object.freeze([
     pick(m) {
       const id = m?.id;
       if (!id || !id.endsWith(':free')) return null;
+      // Modelli che restituiscono solo tool call (`scaledown/toolcall:free`): rifiutano
+      // response_format con HTTP 400 a ogni richiesta (1.678 volte su 557 membri).
+      if (TOOL_CALL_ONLY_MODEL_RE.test(id)) return null;
       // Skip tiny models — not useful for translation/article generation
       if ((m.context_length || 0) < MIN_DISCOVERY_CONTEXT_TOKENS) return null;
       return id;
@@ -4422,6 +4446,7 @@ function _exhaustSkipCause(model) {
     // valerielinc-ops#5903.
     case 'stale':        return 'model no longer offered by provider';
     case 'content':      return 'repeated unusable content';
+    case 'breaker':      return `consecutive-failure circuit-breaker${detail ? ` (${detail})` : ''}`;
     case 'nonretryable': return `non-retryable provider error${detail ? ` (${detail})` : ''}`;
     default:             return reason;
   }
@@ -4659,6 +4684,8 @@ export function resetState() {
   _pendingCounterDeltas.clear();
   _runOutcomes.clear();
   _consecutive429.clear();
+  _consecutiveModelFailures.clear();
+  _providerFailedModels.clear();
   _resolverFlapCounts.clear();
   _callLatency.clear();
   _clampedTimeouts.clear();
@@ -4695,6 +4722,59 @@ export function resetState() {
   _githubModelsCatalogPromises.clear();
   _githubModelsCatalogFaults.clear();
   _githubModelsRetired = false;
+}
+
+// Un guasto "di salute" e' un esito che dice qualcosa sul modello o sul provider,
+// non sulla singola richiesta: timeout, 5xx, 4xx strutturali, rete. Restano fuori
+// i tetti di dimensione (413 / context length / max_tokens: dipendono dal prompt),
+// i 429 (hanno MAX_CONSECUTIVE_429 e il cooldown di provider) e i guasti di
+// contenuto (recordModelContentFailure).
+const REQUEST_SHAPED_FAILURE_RE = /HTTP 413|tokens_limit_reached|context.?length|maximum context|too many tokens|max.?tokens|input cap/i;
+
+function _breakerCauseWord(msg) {
+  const text = String(msg || '');
+  if (/timeout|timed out|aborted/i.test(text)) return 'timeout';
+  const status = text.match(/HTTP (\d{3})/)?.[1];
+  if (status) return status.startsWith('4') ? `non-retryable HTTP ${status}` : `HTTP ${status}`;
+  return 'error';
+}
+
+/**
+ * Registra un guasto di salute e, se supera la soglia, esaurisce il modello e/o
+ * mette in cooldown il provider per il resto del run. Esenti i provider ultima
+ * spiaggia (local/OmniRoute/claude-cli), Codex (ha il suo circuito) e GitHub
+ * Models (rotazione dei PAT). Ritorna cosa e' scattato.
+ * @returns {{model: boolean, provider: string|null}}
+ */
+function _registerHealthFailure(model, provider, msg, { recordScore = true } = {}) {
+  const none = { model: false, provider: null };
+  if (process.env.AI_FAILURE_BREAKER_DISABLE === '1') return none;
+  if (!model || _isLastResortProvider(model)) return none;
+  if (provider === PROVIDER.CODEX_CLI || provider === PROVIDER.CLAUDE_CLI || provider === PROVIDER.GITHUB) return none;
+  if (REQUEST_SHAPED_FAILURE_RE.test(String(msg || ''))) return none;
+
+  const cause = _breakerCauseWord(msg);
+  const result = { model: false, provider: null };
+
+  const count = (_consecutiveModelFailures.get(model) || 0) + 1;
+  _consecutiveModelFailures.set(model, count);
+  if (count >= MODEL_FAILURE_BREAKER_THRESHOLD && !_exhaustedModels.has(model)) {
+    markModelExhausted(model, 'breaker', `${count} consecutive failures, last: ${cause}`, { recordScore });
+    result.model = true;
+  }
+
+  const failed = _providerFailedModels.get(provider) || new Set();
+  failed.add(model);
+  _providerFailedModels.set(provider, failed);
+  if (failed.size >= PROVIDER_FAILURE_BREAKER_MODELS && !isProviderCoolingDown(provider)) {
+    result.provider = cooldownProvider(
+      provider,
+      `${failed.size} models failed consecutively, last: ${cause}`,
+      `circuit-breaker (${failed.size} models failed consecutively, last: ${cause})`,
+      COOLDOWN_SEVERITY.persistent,
+    );
+  }
+  return result;
 }
 
 /** Remove a specific model from the exhausted set so it can be retried */
@@ -5045,6 +5125,19 @@ export function classifyNonRetryableError(status, bodyText = '', providerName = 
   // cascade pass for the rest of the run. See run 28611052353.
   if (b.includes('conversation roles must alternate')) {
     return { nonRetryable: true, markExhausted: true };
+  }
+  // La funzione ospitata del modello e' ferma lato provider (NVIDIA NIM:
+  // «Function id '...': DEGRADED function cannot be invoked»): vale per ogni
+  // richiesta finche' il provider non la ripristina, quindi si salta per il run.
+  // Misurato 2026-12-15: 3.343 HTTP 400 di questo tipo, tutti ritentati.
+  if (b.includes('degraded function cannot be invoked')) {
+    return { nonRetryable: true, markExhausted: true, reason: 'provider_function_degraded' };
+  }
+  // Modello che restituisce solo tool call (OpenRouter scaledown/toolcall): non
+  // produce testo, rifiuta response_format per costruzione. Non e' una
+  // stranezza della singola richiesta (1.678 HTTP 400 nella stessa misura).
+  if (b.includes('only returns tool calls')) {
+    return { nonRetryable: true, markExhausted: true, reason: 'tool_call_only_model' };
   }
   // Provider-side deprecation/removal — retrying the same model is always useless
   if (
@@ -7987,6 +8080,8 @@ export async function callLLM(messages, opts = {}) {
         _consecutive429.delete(model); // FRO-325: reset 429 counter on success
         _resolverFlapCounts.delete(_flapKeyFor(model, provider, null));
         _clampedTimeouts.delete(model); // an answer clears the adaptive-ceiling doubt
+        _consecutiveModelFailures.delete(model);
+        _providerFailedModels.delete(provider);
         _recordLastResortOutcome(model, 'served');
         if (provider === PROVIDER.CLAUDE_CLI) _claudeCliConsecutiveTimeouts = 0;
         if (provider === PROVIDER.OMNIROUTE) _omniRouteConsecutiveFailures = 0;
@@ -8128,6 +8223,15 @@ export async function callLLM(messages, opts = {}) {
         markModelExhausted(model, 'timeout', '', { recordScore: o.recordScore });
         _stats.exhausted++;
         markedExhausted = true;
+      }
+      // Interruttore per-run sui guasti consecutivi (vedi MODEL_FAILURE_BREAKER_THRESHOLD).
+      if (!contentFailure && !is429Failure && !spared && !e.githubModelsCatalogFault) {
+        const tripped = _registerHealthFailure(model, provider, msg, { recordScore: o.recordScore });
+        if (tripped.model && !markedExhausted) {
+          _stats.exhausted++;
+          markedExhausted = true;
+        }
+        if (tripped.provider === 'created') _stats.providerCooldowns++;
       }
       // A connection-establishment verdict is stronger than the generic
       // timeout/error wording. Exhaust this model for the run and cool the
