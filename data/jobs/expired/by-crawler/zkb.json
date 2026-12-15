@@ -1,7 +1,7 @@
 [
   {
     "id": "zkb-43cce9ad7337",
-    "slug": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
+    "slug": "devops-solution-ingegnere-zurcher-kantonalbank-zurich-579bf02c",
     "title": "DevOps Solution Engineer (m/w/d)",
     "titleByLocale": {
       "it": "DevOps Solution Ingegnere (m/w/d)",
@@ -21,30 +21,29 @@
       "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nDans notre informatique, plus de 1000 collègues au cœur de Zurich développent la technologie de demain. Avec vous, nous voulons célébrer les succès et vivre nos valeurs : agir courageusement, apporter des idées, livrer en vue de l'ensemble et vivre votre enthousiasme. Vous pensez dans les architectures, aimez le code propre et voulez utiliser les technologies d'IA spécifiquement pour un meilleur développement logiciel – dans un environnement d'entreprise hautement réglementé. Ensuite, vous avez raison avec nous: Vous façonnez notre plateforme de développement soutenue par l'IA de la vision à la mise en œuvre productive.\n\nVos tâches\n\n- Travailler à la conception et la construction d'une plate-forme d'IA robuste et sécurisée pour le développement de logiciels sur les piles de technologie ZKB (par exemple Java, Kotlin, Spring Boot, TypeScript)\n\n- Concevoir et mettre en œuvre des services basés sur l'intelligence artificielle (p. ex. fonctions d'intelligence artificielle, flux de travail des agents, assistants de code) et s'intégrer aux systèmes et processus de développement existants\n\n- Élaboration de plans d'architecture viables et de variantes pour le développement de logiciels d'agents soutenus par l'IA dans un environnement hautement réglementé\n\n- Développer et valider des composants logiciels dans la pile Java/Spring et Kotlin ainsi que dans l'environnement TypeScript pour les frontends et les outils de développement\n\n- Poursuite du développement et de l'automatisation des pipelines CI/CD (p. ex. GitLab, Azure DevOps) y compris les workflows DevOps soutenus par l'IA, comme l'ingénierie du contexte et les barrières de qualité\n\n- Définir et mettre en œuvre des garde-corps spécifiques pour la sécurité, la conformité et la gouvernance dans les processus de développement soutenus par l'IA\n\n- Préparation de solutions complexes pour les différentes parties prenantes avec une perspective générale claire et une base claire pour la prise de décisions\n\n- Collaborer étroitement avec les propriétaires de produits, les ingénieurs d'entreprise, les architectes et la sécurité pour ancrer les solutions pilotées par l'IA dans l'environnement d'entreprise\n\nVotre profil\n\n- Diplômé en informatique ou dans un domaine d'expertise comparable\n\n- Au moins 7 ans d'expérience professionnelle pertinente au niveau supérieur dans les grandes entreprises dans les rôles d'architecte de domaine ou de solution:in et développeur de logiciel:in (hands-on)\n\n- Expérience très profonde dans le développement de logiciels avec des technologies modernes, idéalement avec un accent sur Java, Spring Boot, Kotlin et TypeScript\n\n- Expérience démontrée dans le suivi et la co-création à long terme de projets en tant qu'architecte de domaine ou de solution:\n\n- Bonne connaissance des services Azure Cloud et Azure AI (p. ex., App Services, Kubernetes, Stockage, Identité)\n\n- Expérience pratique dans la conception et le développement d'agents pour le développement de logiciels dans une configuration d'entreprise ainsi que idéalement avec des workflows d'agents (par exemple GitHub Copilot, Microsoft Agent Foundry, GitLab Duo ou des solutions similaires)\n\n- Vous convainquez avec la capacité de formuler une vision technique, d'expliquer les décisions et de gagner les gens à des solutions; Orientation de l'équipe, ouverture et force de communication complètent votre profil\n\n- Une très bonne connaissance de l'allemand et une bonne connaissance de l'anglais sont pour vous une évidence, identité."
     },
     "slugByLocale": {
-      "it": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
-      "en": "devops-solution-ingegnere-zurcher-kantonalbank-zurich",
-      "de": "devops-solution-engineer-zkb-zurich",
-      "fr": "devops-solution-ingenieur-zurcher-kantonalbank-zurich"
+      "it": "devops-solution-ingegnere-zurcher-kantonalbank-zurich-579bf02c",
+      "en": "devops-solution-ingegnere-zurcher-kantonalbank-zurich-579bf02c",
+      "de": "devops-solution-engineer-zkb-zurich-c473417e",
+      "fr": "devops-solution-ingenieur-zurcher-kantonalbank-zurich-642d05d7"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-12-15T07:12:39.842Z",
-    "previousSlugs": [
-      "devops-solution-engineer-zkb-zurich",
-      "devops-solution-engineer-m-w-d-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "devops-solution-engineer-zkb-zurich",
-        "devops-solution-engineer-m-w-d-zkb-zurich"
+        "devops-solution-engineer-zkb-zurich-c473417e",
+        "devops-solution-engineer-m-w-d-zkb-zurich-d816a753"
       ],
       "en": [
-        "devops-solution-engineer-zkb-zurich"
-      ],
-      "de": [
+        "devops-solution-engineer-zkb-zurich-c473417e",
         "devops-solution-engineer-m-w-d-zkb-zurich"
       ],
+      "de": [
+        "devops-solution-engineer-m-w-d-zkb-zurich-d816a753",
+        "devops-solution-engineer-zkb-zurich-c473417e"
+      ],
       "fr": [
-        "devops-solution-engineer-zkb-zurich"
+        "devops-solution-engineer-zkb-zurich-c473417e",
+        "devops-solution-engineer-m-w-d-zkb-zurich"
       ]
     },
     "postalCode": "8001",
@@ -54,11 +53,34 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.zkb.ch/job/devops-solution-engineer-%28mwd%29/123-de_de",
-    "firstSeenAt": "2026-12-03T21:17:54.948Z"
+    "firstSeenAt": "2026-12-03T21:17:54.948Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "devops-solution-ingegnere-zurcher-kantonalbank-zurich-579bf02c": "ZH",
+        "devops-solution-engineer-zkb-zurich-c473417e": "ZH",
+        "devops-solution-engineer-m-w-d-zkb-zurich-d816a753": "ZH"
+      },
+      "en": {
+        "devops-solution-ingegnere-zurcher-kantonalbank-zurich-579bf02c": "ZH",
+        "devops-solution-engineer-zkb-zurich-c473417e": "ZH"
+      },
+      "de": {
+        "devops-solution-engineer-zkb-zurich-c473417e": "ZH",
+        "devops-solution-engineer-m-w-d-zkb-zurich-d816a753": "ZH"
+      },
+      "fr": {
+        "devops-solution-ingenieur-zurcher-kantonalbank-zurich-642d05d7": "ZH",
+        "devops-solution-engineer-zkb-zurich-c473417e": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "devops-solution-engineer-m-w-d-zkb-zurich-d816a753",
+      "devops-solution-engineer-m-w-d-zkb-zurich"
+    ]
   },
   {
     "id": "zkb-4e11ab47ee03",
-    "slug": "ingegnere-devops-senior-integrazione-delle-applicazioni-m-f-d-zurcher-kantonalbank-zurich",
+    "slug": "ingegnere-devops-senior-integrazione-delle-applicazioni-m-f-d-zurcher-kantonalbank-zurich-8e7f9602",
     "title": "Senior DevOps Engineer Application Integration (w/m/d)",
     "titleByLocale": {
       "it": "Senior DevOps Engineer – Integrazione applicativa (m/f/d)",
@@ -78,30 +100,37 @@
       "fr": "La banque proche\n\nLa Zürcher Kantonalbank est la deuxième plus grande banque universelle et la plus grande banque cantonale de Suisse. Fortement ancrés dans la région économique de Zurich, nous incarnons depuis plus de 150 ans la stabilité, la confiance et l’action durable. Nous assumons nos responsabilités envers nos clientes et clients, nos collaboratrices et collaborateurs ainsi que la société, et créons ainsi une véritable valeur ajoutée pour la région.\n\nAu sein de l’informatique de la Zürcher Kantonalbank, vous développez avec quelque 1'000 collègues les technologies de demain, en plein cœur de Zurich. Dans le domaine de l’Application Integration, vous veillez à ce que les applications de la ZKB communiquent sans heurts entre elles. Avec notre plateforme d’event streaming, nous mettons en place le nouveau backbone de communication asynchrone de toute la banque. Pour cela, nous recherchons une personne engagée disposant de solides connaissances en développement logiciel avec Spring Boot ainsi qu’en Kubernetes. Dans l’idéal, vous avez de l’expérience avec Kafka et l’univers de l’event streaming, vous pensez de manière analytique, agissez de façon proactive et aimez voir au-delà des sentiers battus.\n\nVos tâches\n\n- Développer la plateforme d’event streaming basée sur Confluent Kafka\n\n- Développer et maintenir des solutions d’intégration avec Spring Boot\n\n- Intégration et conseil des équipes DevOps dans le domaine de l’event streaming\n\n- Assurer l’exploitation stable de la plateforme Kafka centrale selon la philosophie DevOps\n\n- Participer à l’ensemble du cycle de vie, de l’idée à l’exploitation en passant par la spécification, l’élaboration des user stories, l’implémentation et les tests, selon le principe « Vous le construisez, vous l’exploitez »\n\nVotre profil\n\n- Formation achevée dans le domaine de l’informatique (niveau HES) ou qualification équivalente\n\n- Plusieurs années d’expérience professionnelle dans le développement d’applications modernes (web)\n\n- Bonnes connaissances de Spring Boot ainsi que de l’exploitation de solutions sur Kubernetes\n\n- Connaissances dans le domaine du streaming d’événements, idéalement avec Apache Kafka ou Confluent Kafka\n\n- Une expérience des technologies cloud, de préférence avec Azure, est un atout\n\n- Vous vous démarquez par votre capacité à assimiler rapidement, votre grande volonté d’apprendre et votre souci de la qualité\n\n- Vous faites valoir votre aptitude au travail en équipe, votre sens des responsabilités et votre approche orientée vers les solutions\n\n- Très bonne maîtrise de l’allemand et bonne maîtrise de l’anglais, à l’oral comme à l’écrit"
     },
     "slugByLocale": {
-      "it": "ingegnere-devops-senior-integrazione-delle-applicazioni-m-f-d-zurcher-kantonalbank-zurich",
-      "en": "senior-devops-engineer-application-integration-m-f-d-zurcher-kantonalbank-zurich",
-      "de": "senior-devops-engineer-application-integration-w-m-d-zkb-zurich",
-      "fr": "ingenieur-devops-senior-integration-applicative-f-h-d-zurcher-kantonalbank-zurich"
+      "it": "ingegnere-devops-senior-integrazione-delle-applicazioni-m-f-d-zurcher-kantonalbank-zurich-8e7f9602",
+      "en": "senior-devops-engineer-application-integration-m-f-d-zurcher-kantonalbank-zurich-ea14b2c3",
+      "de": "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b",
+      "fr": "ingenieur-devops-senior-integration-applicative-f-h-d-zurcher-kantonalbank-zurich-64dd4c49"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-12-15T07:12:39.842Z",
-    "previousSlugs": [
-      "senior-devops-engineer-application-integration-w-m-d-zkb-zurich",
-      "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich",
-      "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich",
-      "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich",
-        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich"
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b",
+        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich-e38458b2",
+        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich"
       ],
       "en": [
-        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich"
+        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich-86cb94a8",
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich",
+        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich"
       ],
       "fr": [
-        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich",
-        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich"
+        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich-e4b0073b",
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b",
+        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich"
+      ],
+      "de": [
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b",
+        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich"
       ]
     },
     "postalCode": "8001",
@@ -111,11 +140,39 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.zkb.ch/job/senior-devops-engineer-application-integration-%28wmd%29/78-de_de",
-    "firstSeenAt": "2026-10-08T09:17:29.183Z"
+    "firstSeenAt": "2026-10-08T09:17:29.183Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "ingegnere-devops-senior-integrazione-delle-applicazioni-m-f-d-zurcher-kantonalbank-zurich-8e7f9602": "ZH",
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b": "ZH",
+        "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich-e38458b2": "ZH"
+      },
+      "en": {
+        "senior-devops-engineer-application-integration-m-f-d-zurcher-kantonalbank-zurich-ea14b2c3": "ZH",
+        "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich-86cb94a8": "ZH"
+      },
+      "de": {
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b": "ZH"
+      },
+      "fr": {
+        "ingenieur-devops-senior-integration-applicative-f-h-d-zurcher-kantonalbank-zurich-64dd4c49": "ZH",
+        "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich-e4b0073b": "ZH",
+        "senior-devops-engineer-application-integration-w-m-d-zkb-zurich-8c39e00b": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich-e38458b2",
+      "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+      "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+      "senior-devops-engineer-application-integration-w-m-d-zurcher-kantonalbank-zurich-86cb94a8",
+      "senior-devops-engineer-application-integration-w-m-d-zkb-zurich",
+      "senior-devops-ingegnere-application-integration-w-m-d-zurcher-kantonalbank-zurich",
+      "senior-devops-ingenieur-application-integration-w-m-d-zurcher-kantonalbank-zurich-e4b0073b"
+    ]
   },
   {
     "id": "zkb-389840d738db",
-    "slug": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich",
+    "slug": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich-00e7de68",
     "title": "Software Engineer im Asset Management (w/m/d)",
     "titleByLocale": {
       "it": "Ingegnere software nella gestione patrimoniale (m/f/d)",
@@ -135,25 +192,25 @@
       "fr": "La banque proche\n\nZürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Fortement ancrés dans la région économique de Zurich, nous incarnons depuis plus de 150 ans la stabilité, la confiance et l’action durable. Nous assumons nos responsabilités envers notre clientèle, notre personnel et la société, et créons ainsi une réelle valeur ajoutée pour la région.\n\nLa gestion d’actifs de Zürcher Kantonalbank est le deuxième prestataire de Suisse, avec plus de CHF 364 milliards d’actifs sous gestion (au 31 août 2026) et plus de 280 spécialistes en placements. Nous proposons l’ensemble des services de gestion de fortune institutionnelle aux prestataires de services financiers, aux entreprises, aux fondations et aux institutions de prévoyance. Notre expertise en matière de durabilité et de prévoyance est notamment reconnue à l’échelle internationale. En tant que membre d’une équipe de 25 personnes, vous êtes responsable de la mise en œuvre technique de notre plateforme propriétaire de gestion de portefeuille. Avec vos collègues, vous assumez la responsabilité du développement et de la maintenance opérationnelle des services de la plateforme centrale et veillez à son fonctionnement efficace et stable. Vous apportez également votre soutien à la gestion des incidents et mettez en œuvre les demandes de changement conformément aux processus.\n\nVos tâches\n\n- Développer et maintenir des solutions logicielles de grande qualité dans le domaine de la gestion d’actifs.\n\n- Utiliser efficacement Git pour le contrôle des versions et le développement collaboratif.\n\n- Collaborer avec une équipe de développeurs afin d’améliorer l’efficacité et les fonctionnalités du système.\n\n- Comprendre et mettre en œuvre les exigences réglementaires et les normes de l’industrie financière dans des solutions logicielles.\n\n- Contribuer à la conception et à la mise en œuvre de la plateforme de gestion de portefeuille dans la gestion d’actifs.\n\nVotre profil\n\n- Diplôme universitaire achevé (université / haute école spécialisée) en finance quantitative, informatique, physique, statistique, mathématiques ou domaine similaire\n\n- Une expérience en développement logiciel dans le domaine des services financiers, du risque et de la conformité est un atout\n\n- Connaissances en Python, C# et bonne compréhension des bases de données relationnelles et des requêtes (SQL)\n\n- Maîtrise de DevOps et des technologies d’exploitation - Python, Kafka, ETL, JSON, XML, GIT, AzureDevOps\n\n- Connaissances adéquates de Linux, connaissances en scripts shell\n\n- La connaissance des produits financiers et des risques non financiers dans la gestion de fortune est un plus\n\n- Une première expérience avec la gestion des risques ou l’optimisation de portefeuille est un atout\n\n- Sens de l’organisation, esprit curieux et bon œil pour les détails\n\n- Solides compétences en communication"
     },
     "slugByLocale": {
-      "it": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich",
-      "en": "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich",
-      "de": "software-engineer-im-asset-management-w-m-d-zkb-zurich",
-      "fr": "ingenieur-logiciel-en-gestion-d-actifs-h-f-d-zurcher-kantonalbank-zurich"
+      "it": "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich-00e7de68",
+      "en": "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich-7f599ca7",
+      "de": "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102",
+      "fr": "ingenieur-logiciel-en-gestion-d-actifs-h-f-d-zurcher-kantonalbank-zurich-b5909008"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-12-15T07:12:39.842Z",
-    "previousSlugs": [
-      "software-engineer-im-asset-management-w-m-d-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102"
       ],
       "en": [
-        "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102"
       ],
       "fr": [
-        "software-engineer-im-asset-management-w-m-d-zkb-zurich"
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102"
+      ],
+      "de": [
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102"
       ]
     },
     "postalCode": "8001",
@@ -163,11 +220,28 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.zkb.ch/job/software-engineer-im-asset-management-%28wmd%29/89-de_de",
-    "firstSeenAt": "2026-11-28T21:32:35.243Z"
+    "firstSeenAt": "2026-11-28T21:32:35.243Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "ingegnere-software-nell-asset-management-m-f-d-zurcher-kantonalbank-zurich-00e7de68": "ZH",
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102": "ZH"
+      },
+      "en": {
+        "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich-7f599ca7": "ZH",
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102": "ZH"
+      },
+      "de": {
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102": "ZH"
+      },
+      "fr": {
+        "ingenieur-logiciel-en-gestion-d-actifs-h-f-d-zurcher-kantonalbank-zurich-b5909008": "ZH",
+        "software-engineer-im-asset-management-w-m-d-zkb-zurich-e096e102": "ZH"
+      }
+    }
   },
   {
     "id": "zkb-a7eb8e87cd6b",
-    "slug": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich",
+    "slug": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich-51075ca9",
     "title": "Privileged Access Management (PAM) Security Engineer (w/m/d)",
     "titleByLocale": {
       "it": "Privileged Access Management (PAM) Security Ingegnere (w/m/d)",
@@ -187,30 +261,29 @@
       "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous avons défendu la stabilité, la confiance et l'action durable depuis plus de 150 ans. Nous assumons la responsabilité de nos clients, de nos employés et de notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nLa gestion de l'identité et de l'accès de la Zürcher Kantonalbank assure un traitement sûr et efficace des identités et de leurs autorisations. Un élément central est la gestion des accès privilégiés, qui garantit des accès privilégiés particulièrement dignes de protection.\n\nEn tant qu'ingénieur PAM DevOps (h/f/d), vous façonnez activement l'avenir de la gestion de l'identité et des accès à l'échelle de l'entreprise. Dans un environnement dynamique et technologique à haute automatisation, vous continuerez à exploiter et développer la gestion d'accès privilégiée à Zürcher Kantonalbank avec l'équipe DevOps.\n\nVos tâches\n\n- Fonctionnement et développement de notre environnement BeyondTrust (Password Safe, BeyondInsight) pour garantir un accès privilégié dans un paysage informatique hybride (applications sur site, Azure, SaaS)\n\n- Assurer un fonctionnement stable, sécurisé et conforme à la réglementation de la plate-forme PAM, y compris la surveillance, l'optimisation et la maintenance des systèmes et interfaces connectés (y compris PIAM Jump Hosts/VDIs on Nutanix)\n\n- Intégration de nouveaux systèmes et applications dans l'environnement BeyondTrust, y compris la configuration, l'intégration, la modélisation des rôles et la mise en œuvre des voies d'accès\n\n- Mise en œuvre de la surveillance, du dépannage et de la gestion des incidents dans le cadre de la gestion des accès privilégiés\n\n- Automatisation des tâches et des processus récurrents autour de la plate-forme PAM (par exemple fourniture, configuration, rapport)\n\n- Collaboration étroite avec les équipes IAM, Entra ID, Active Directory (LDAP), VDI/Nutanix et réseau pour assurer une gestion d'accès privilégiée de bout en bout\n\n- Appui aux audits internes et externes, y compris la préparation de preuves techniques et de documents\n\nVotre profil\n\n- Diplôme d'informatique (FH, Uni, ETH) ou diplôme équivalent\n\n- Expérience dans l'exploitation ou l'ingénierie d'une solution PAM, p.ex. BeyondTrust, CyberArk ou Delinea\n\n- Connaissance d'au moins un langage de programmation moderne (par exemple Java, C#, Python) et script PowerShell.\n\n- Connaissance approfondie de Active Directory et de l'environnement Windows Server\n\n- L'expérience avec BeyondTrust, Microsoft Azure et Entra ID, ainsi que CI/CD et Infrastructure comme Code sont bénéfiques.\n\n- Méthode de travail structurée, fiable et axée sur la solution ainsi que de solides compétences en matière de réflexion analytique\n\n- Très bonnes compétences en communication et plaisir de travailler dans des équipes interdisciplinaires\n\n- Très bonnes compétences linguistiques en allemand et anglais"
     },
     "slugByLocale": {
-      "it": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich",
-      "en": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich",
-      "de": "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich",
-      "fr": "privileged-access-management-pam-ingenieur-devops-w-m-d-zurcher-kantonalbank-zurich"
+      "it": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich-51075ca9",
+      "en": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich-51075ca9",
+      "de": "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c",
+      "fr": "privileged-access-management-pam-ingenieur-devops-w-m-d-zurcher-kantonalbank-zurich-5ceedb27"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-12-15T07:12:39.842Z",
-    "previousSlugs": [
-      "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich",
-      "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "de": [
-        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich-73416a4c",
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c"
       ],
       "it": [
-        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich",
-        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c",
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich-73416a4c"
       ],
       "en": [
-        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich"
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c",
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
       ],
       "fr": [
-        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich"
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c",
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
       ]
     },
     "postalCode": "8001",
@@ -220,11 +293,34 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.zkb.ch/job/privileged-access-management-%28pam%29-security-engineer-%28wmd%29/85-de_de",
-    "firstSeenAt": "2026-12-07T21:19:54.869Z"
+    "firstSeenAt": "2026-12-07T21:19:54.869Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich-51075ca9": "ZH",
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c": "ZH",
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich-73416a4c": "ZH"
+      },
+      "en": {
+        "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich-51075ca9": "ZH",
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c": "ZH"
+      },
+      "de": {
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c": "ZH",
+        "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich-73416a4c": "ZH"
+      },
+      "fr": {
+        "privileged-access-management-pam-ingenieur-devops-w-m-d-zurcher-kantonalbank-zurich-5ceedb27": "ZH",
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich-4408862c": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich-73416a4c",
+      "privileged-access-management-pam-security-engineer-w-m-d-zkb-zurich"
+    ]
   },
   {
     "id": "zkb-7d87d654d060",
-    "slug": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich",
+    "slug": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich-0482ab95",
     "title": "Spezialist:in Information & Cyber Risk (w/m/d)",
     "titleByLocale": {
       "it": "Specialista in rischi informatici e cyber (m/f/d)",
@@ -244,22 +340,25 @@
       "fr": "La Banque proche\n\nLa Zürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Avec des racines régionales fortes dans la zone économique de Zurich, nous sommes synonymes de stabilité, de confiance et d'action durable depuis plus de 150 ans. Nous prenons en charge nos clients, nos employés et notre société et créons ainsi une réelle valeur ajoutée pour la région.\n\nNous renforçons la gestion des risques de la Zürcher Kantonalbank et élargissons encore notre contrôle indépendant des risques. Avec le CISO et une équipe interdisciplinaire de spécialistes, vous veillez au développement de la sécurité de l'information. Dans votre rôle, vous jouez un rôle central dans la poursuite de l'expansion de ce secteur et apportez une contribution importante à la sécurité de notre banque et de nos clients.\n\nVos tâches\n\n- Soutenir le CISO dans les domaines stratégique, tactique et opérationnel\n\n- Veiller à ce que les risques cybernétiques liés à la sécurité de l'information soient gérés de manière prospective, efficace et efficiente et à ce que les spécifications, les processus et les contrôles soient continuellement élaborés\n\n- Maintenir un échange proactif avec les parties prenantes aux premier et deuxième lignes et relever des défis constructifs pour accroître l'efficacité de la gestion des risques\n\n- Assurer l'expansion continue du paysage de contrôle par la 1ère Ligne responsable\n\n- Test indépendant de la conception et de l'efficacité opérationnelle des contrôles mis en place par la 1ère Ligne\n\n- Définir des paramètres pertinents pour surveiller la sécurité de l'information et les risques cybernétiques\n\nVotre profil\n\n- Études supérieures en informatique (FH/UNI/ETH) ou diplôme équivalent\n\n- Plusieurs années d'expérience pratique dans les domaines de la cybersécurité, de l'information et des technologies de l'information ainsi que des normes de base (par exemple ISO, NIST)\n\n- L'expérience d'une seconde fonction de défense dans la gestion des risques opérationnels est avantageuse, en particulier pour OpRisk (FINMA-RS 2023/01)\n\n- Très bonne compréhension des exigences pour une gestion efficace de la sécurité de l'information et des risques cybernétiques dans une banque\n\n- L'expertise bancaire est un plus\n\n- Profitez d'un échange interactif et proactif avec différentes parties prenantes\n\n- Vous notez avec des compétences conceptuelles et analytiques ainsi qu'une initiative et une méthode de travail indépendante\n\n- Très bonne connaissance de l'allemand et de l'anglais dans les mots et l'écriture ainsi que de solides compétences en communication"
     },
     "slugByLocale": {
-      "it": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich",
-      "en": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
-      "de": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich",
-      "fr": "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich"
+      "it": "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich-0482ab95",
+      "en": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93",
+      "de": "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93",
+      "fr": "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich-61da362c"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-12-15T07:12:39.842Z",
-    "previousSlugs": [
-      "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93"
       ],
       "fr": [
-        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich"
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93"
+      ],
+      "en": [
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93"
+      ],
+      "de": [
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93"
       ]
     },
     "postalCode": "8001",
@@ -269,7 +368,23 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.zkb.ch/job/spezialistin-information-%26-cyber-risk-%28wmd%29/47-de_de",
-    "firstSeenAt": "2026-12-03T09:24:32.097Z"
+    "firstSeenAt": "2026-12-03T09:24:32.097Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "specialista-in-rischi-informatici-e-cyber-m-f-d-zurcher-kantonalbank-zurich-0482ab95": "ZH",
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93": "ZH"
+      },
+      "en": {
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93": "ZH"
+      },
+      "de": {
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93": "ZH"
+      },
+      "fr": {
+        "specialiste-en-information-et-risque-cyber-h-f-d-zurcher-kantonalbank-zurich-61da362c": "ZH",
+        "spezialist-in-information-cyber-risk-w-m-d-zkb-zurich-b32b6d93": "ZH"
+      }
+    }
   },
   {
     "id": "zkb-b3b3f24b8858",
@@ -1731,8 +1846,9 @@
       "junior-business-engineer-im-asset-management-w-m-d-zurcher-kantonalbank-zurich",
       "junior-business-engineer-im-asset-management-w-m-d-zkb-zurich",
       "junior-business-ingenieur-im-asset-management-w-m-d-zurcher-kantonalbank-zurich",
+      "software-engineer-im-asset-management-m-w-d-zkb-zurich-a31d8aac",
       "software-engineer-im-asset-management-m-w-d-zkb-zurich",
-      "software-engineer-im-asset-management-m-w-d-zkb-zurich-a31d8aac"
+      "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -8324,20 +8440,28 @@
     "previousSlugsByLocale": {
       "it": [
         "spezialist-in-payment-investigation-zkb-zurich-fab27034",
+        "payment-investigation-specialist-zurcher-kantonalbank-zurich",
+        "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich",
         "spezialist-in-payment-investigation-zkb-zurich"
       ],
       "en": [
         "spezialist-in-payment-investigation-zkb-zurich-fab27034",
+        "payment-investigation-specialist-zurcher-kantonalbank-zurich-a58dcc7d",
+        "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich",
         "spezialist-in-payment-investigation-zkb-zurich",
         "payment-investigation-specialist-zurcher-kantonalbank-zurich"
       ],
       "fr": [
         "spezialist-in-payment-investigation-zkb-zurich-fab27034",
+        "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich-a6a2e49b",
+        "payment-investigation-specialist-zurcher-kantonalbank-zurich",
         "spezialist-in-payment-investigation-zkb-zurich",
         "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich"
       ],
       "de": [
-        "spezialist-in-payment-investigation-zkb-zurich-fab27034"
+        "spezialist-in-payment-investigation-zkb-zurich-fab27034",
+        "payment-investigation-specialist-zurcher-kantonalbank-zurich",
+        "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich"
       ]
     },
     "postalCode": "8001",
@@ -11660,9 +11784,9 @@
       }
     },
     "previousSlugs": [
+      "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba",
       "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon",
-      "kundenberater-in-privatkunden-affluent-zkb-dietikon",
-      "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-dietikon-17edafba"
+      "kundenberater-in-privatkunden-affluent-zkb-dietikon"
     ]
   },
   {
@@ -12611,9 +12735,9 @@
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-altstetten",
       "consulente-clienti-in-clienti-privati-affluente-zurcher-kantonalbank-altstetten-5cc32dc8",
       "kundenberater-in-privatkunden-affluent-zkb-winterthur-82c1befa",
+      "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-c46580d9",
       "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur",
-      "kundenberater-in-privatkunden-affluent-zkb-winterthur",
-      "kundenberater-in-privatkunden-affluent-zurcher-kantonalbank-winterthur-c46580d9"
+      "kundenberater-in-privatkunden-affluent-zkb-winterthur"
     ],
     "previousSlugsByLocale": {
       "de": [
