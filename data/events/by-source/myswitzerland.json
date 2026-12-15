@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-13T20:38:51.654Z",
+  "assembledAt": "2026-12-14T23:38:15.517Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -6518,14 +6518,13 @@
         "de": "Schenk mir eine Geschichte - Portugiesisch",
         "fr": "Schenk mir eine Geschichte - Portugiesisch"
       },
-      "startDate": "2026-01-21",
-      "endDate": "2026-12-16",
-      "startTime": "15:30",
+      "startDate": "2026-12-16",
+      "endDate": "2027-12-15",
       "category": "Event",
       "venue": "Baden",
       "comune": "Baden",
       "canton": "AG",
-      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schenk-mir-eine-geschichte-portugiesisch-1/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/schenk-mir-eine-geschichte-portugiesisch-1/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -6533,7 +6532,22 @@
         "lng": 8.3081843
       },
       "recurring": true,
-      "sourceDescriptionHash": "30885b05466a95a9ea426fc763eeaf3083222de0c12f414c6eb04fd30e65d2b5"
+      "performer": [
+        {
+          "name": "Singen"
+        },
+        {
+          "name": "Lesen"
+        }
+      ],
+      "sourceDescriptionHash": "30885b05466a95a9ea426fc763eeaf3083222de0c12f414c6eb04fd30e65d2b5",
+      "previousRoutes": [
+        {
+          "canton": "AG",
+          "comune": "Baden",
+          "slug": "schenk-mir-eine-geschichte-portugiesisch-2026-01-21"
+        }
+      ]
     },
     {
       "id": "myswitzerland:a96ebe2a411b4360a80701d5ceb9323b",
@@ -87083,14 +87097,13 @@
         "de": "z'Maränd - Mittagstisch für alle",
         "fr": "z'Maränd - Mittagstisch für alle"
       },
-      "startDate": "2026-06-19",
-      "endDate": "2026-12-18",
-      "startTime": "12:15",
-      "category": "Food",
-      "venue": "Evang.-ref. Kirchgemeindehaus",
+      "startDate": "2026-12-18",
+      "endDate": "2027-03-12",
+      "category": "Event",
+      "venue": "Arosa",
       "comune": "Arosa",
       "canton": "GR",
-      "url": "https://www.myswitzerland.com/en-ch/experiences/events/zmaraend-mittagstisch-fuer-alle/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/zmaraend-mittagstisch-fuer-alle/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
@@ -87098,7 +87111,14 @@
         "lng": 9.6754353
       },
       "recurring": true,
-      "sourceDescriptionHash": "db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25"
+      "sourceDescriptionHash": "db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25",
+      "previousRoutes": [
+        {
+          "canton": "GR",
+          "comune": "Arosa",
+          "slug": "zmarand-mittagstisch-fur-alle-2026-06-19"
+        }
+      ]
     },
     {
       "id": "myswitzerland:aa65fe52947d49b3ba25b374607a57d8",
@@ -211359,36 +211379,18 @@
       },
       "startDate": "2027-06-11",
       "endDate": "2027-06-12",
-      "startTime": "20:00",
-      "category": "Theater",
-      "venue": "Théâtre du Passage",
+      "category": "Event",
+      "venue": "Neuchâtel",
       "comune": "Neuchâtel",
       "canton": "NE",
       "url": "https://www.myswitzerland.com/it-ch/experiences/events/mummenschanz-adieu-3/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "price": {
-        "availability": "http://schema.org/InStock",
-        "url": "https://www.ticketcorner.ch/artist/mummenschanz/?affiliate=GUI&utm_source=GUI&utm_medium=dp&utm_campaign=guidle",
-        "amount": 69.7,
-        "currency": "CHF",
-        "isFree": false
-      },
-      "address": {
-        "street": "Passage Maximilien-de-Meuron 4",
-        "postalCode": "2001",
-        "locality": "Neuchâtel"
-      },
       "geo": {
         "lat": 46.9927472,
         "lng": 6.9319926
       },
       "recurring": true,
-      "organizer": {
-        "@type": "Organization",
-        "name": "Ticketcorner",
-        "url": "https://www.myswitzerland.com/it-ch/experiences/events/mummenschanz-adieu-3/"
-      },
       "performer": {
         "name": "Mummenschanz"
       },
@@ -288315,6 +288317,507 @@
         "name": "Interventionen"
       },
       "sourceDescriptionHash": "5f5c150186457497a0867d13f6ea9b0c0bfb9b01e397f39c3e8f52b39cdf4465"
+    },
+    {
+      "id": "myswitzerland:ae10ffc00bae4ef9be49c8123afdcfb6",
+      "title": "Ghost Dog: The Way of the Samurai",
+      "titleByLocale": {
+        "it": "Ghost Dog: The Way of the Samurai",
+        "en": "Ghost Dog: The Way of the Samurai",
+        "de": "Ghost Dog: The Way of the Samurai",
+        "fr": "Ghost Dog: The Way of the Samurai"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-02-26",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ghost-dog-the-way-of-the-samurai/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "7a76e7fe7bf7059cea3f80958a95eacde4fd48a6e0bdeb1d4d6ab814e53a9c47"
+    },
+    {
+      "id": "myswitzerland:ad88477aa0c744febbacbacf064bd06b",
+      "title": "Sarah Hakenberg – Ich war's nicht",
+      "titleByLocale": {
+        "it": "Sarah Hakenberg – Ich war's nicht",
+        "en": "Sarah Hakenberg – Ich war's nicht",
+        "de": "Sarah Hakenberg – Ich war's nicht",
+        "fr": "Sarah Hakenberg – Ich war's nicht"
+      },
+      "startDate": "2027-10-01",
+      "endDate": "2027-10-01",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sarah-hakenberg-ich-wars-nicht/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3517119,
+        "lng": 8.5613559
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "868cedd623cba9a8a84dd3f4735a9ba53613fc5512fd135b29d0f055df5b1397"
+    },
+    {
+      "id": "myswitzerland:ad8496c4e354402e8d310be92dfbc013",
+      "title": "Jam session natalizia & Panettonata con Sofar Sounds Ticino",
+      "titleByLocale": {
+        "it": "Jam session natalizia & Panettonata con Sofar Sounds Ticino",
+        "en": "Christmas Jam Session & Panettone with Sofar Sounds Ticino",
+        "de": "Weihnachts-Jam-Session & Panettone mit Sofar Sounds Ticino",
+        "fr": "Jam session de Noël & Panettone avec Sofar Sounds Ticino"
+      },
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18",
+      "category": "Event",
+      "venue": "Locarno",
+      "comune": "Locarno",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/jam-session-natalizia-panettonata-con-sofar-sounds-ticino/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "price": {
+        "amount": 7,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "myswitzerland",
+        "priceField": "index-content"
+      },
+      "geo": {
+        "lat": 46.1669507,
+        "lng": 8.7984937
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Sofar Sounds Ticino"
+      },
+      "italianFrontierComuni": [
+        "Tronzano Lago Maggiore",
+        "Maccagno con Pino e Veddasca",
+        "Curiglia con Monteviasco",
+        "Cannobio",
+        "Agra"
+      ],
+      "sourceDescriptionHash": "eb9967845029a180f45d227c2dec5c298b9ddb7e2ce17357d5007a6a682f66cd"
+    },
+    {
+      "id": "myswitzerland:ad498670e55848f1a535f907795e323c",
+      "title": "Au hasard, Balthazar",
+      "titleByLocale": {
+        "it": "Au hasard, Balthazar",
+        "en": "Au hasard, Balthazar",
+        "de": "Au hasard, Balthazar",
+        "fr": "Au hasard, Balthazar"
+      },
+      "startDate": "2027-01-08",
+      "endDate": "2027-02-11",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/au-hasard-balthazar/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "d4c5c3ab70b2b6f227407c2a40cf596286a92112e5a3a3e397341e7a21a5a118"
+    },
+    {
+      "id": "myswitzerland:ad10603b005b4e0ba451672811b853cf",
+      "title": "Comics zeichnen mit dem iPad",
+      "titleByLocale": {
+        "it": "Comics zeichnen mit dem iPad",
+        "en": "Comics zeichnen mit dem iPad",
+        "de": "Comics zeichnen mit dem iPad",
+        "fr": "Comics zeichnen mit dem iPad"
+      },
+      "startDate": "2027-02-24",
+      "endDate": "2027-05-12",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/comics-zeichnen-mit-dem-ipad/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4707982,
+        "lng": 8.3044193
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "741269028dbdd0e566a14189710e3cbf9c124d637b12823bc61ae35493da759e"
+    },
+    {
+      "id": "myswitzerland:ac2a4c3c02174400b0f8e2abd785456b",
+      "title": "Too Big to Fade / Mojo Professors / Cowboy Killer",
+      "titleByLocale": {
+        "it": "Too Big to Fade / Mojo Professors / Cowboy Killer",
+        "en": "Too Big to Fade / Mojo Professors / Cowboy Killer",
+        "de": "Too Big to Fade / Mojo Professors / Cowboy Killer",
+        "fr": "Too Big to Fade / Mojo Professors / Cowboy Killer"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "startTime": "20:30",
+      "category": "Event",
+      "venue": "Dornach",
+      "comune": "Dornach",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/too-big-to-fade-mojo-professors-cowboy-killer/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.479819,
+        "lng": 7.6080167
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9ad3db859c4976bb44742f5fd23682f9f325e11990389fdfb75131077a0696fd"
+    },
+    {
+      "id": "myswitzerland:ac16426618b640f3955ef97758c288c9",
+      "title": "Familienführung",
+      "titleByLocale": {
+        "it": "Familienführung",
+        "en": "Familienführung",
+        "de": "Familienführung",
+        "fr": "Familienführung"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Lucerne",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/familienfuehrung-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.04967,
+        "lng": 8.307346
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Farbflächen"
+        },
+        {
+          "name": "Zickzacklinien"
+        },
+        {
+          "name": "Linien"
+        },
+        {
+          "name": "Farben"
+        }
+      ],
+      "sourceDescriptionHash": "b3ce737142975a8c8008923aab064d8a63c4e63715410b8388042ffa7db55464"
+    },
+    {
+      "id": "myswitzerland:abf4ea8e937a420ab39ddf9a8a2c7e35",
+      "title": "La chambre",
+      "titleByLocale": {
+        "it": "La chambre",
+        "en": "La chambre",
+        "de": "La chambre",
+        "fr": "La chambre"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-28",
+      "category": "Event",
+      "venue": "La Chaux-de-Fonds",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/la-chambre/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1105802,
+        "lng": 6.8344991
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "06f3dca55878e044e7a13ba6ca5ee56c41a240005ef5fb0282e1fc7e01d7dc05"
+    },
+    {
+      "id": "myswitzerland:abe3e807554e411ea7376b38adc3f92b",
+      "title": "Fauré Requiem",
+      "titleByLocale": {
+        "it": "Fauré Requiem",
+        "en": "Fauré Requiem",
+        "de": "Fauré Requiem",
+        "fr": "Fauré Requiem"
+      },
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "category": "Event",
+      "venue": "Spiez",
+      "comune": "Spiez",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/faure-requiem/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.6910223,
+        "lng": 7.6776556
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0d65ad136af594340f3a71b15ff3715d9bfda955fc4fa2021e1f3d7a974f02d5"
+    },
+    {
+      "id": "myswitzerland:aaf8e8808bdb4bdeac88330e31278205",
+      "title": "Ausstellung | Revisit Migration",
+      "titleByLocale": {
+        "it": "Ausstellung | Revisit Migration",
+        "en": "Ausstellung | Revisit Migration",
+        "de": "Ausstellung | Revisit Migration",
+        "fr": "Ausstellung | Revisit Migration"
+      },
+      "startDate": "2027-04-23",
+      "endDate": "2027-10-03",
+      "category": "Event",
+      "venue": "Vaduz",
+      "canton": "",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ausstellung-revisit-migration/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1394943,
+        "lng": 9.522103
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Positionen"
+        },
+        {
+          "name": "Techniken"
+        },
+        {
+          "name": "Arbeiten"
+        }
+      ],
+      "sourceDescriptionHash": "a71300a25a90adf0e9c785360640336d51688898cbedcf7b4f9a983a5febb08f"
+    },
+    {
+      "id": "myswitzerland:aac57433a6f849f4a2ffcd98d4b10030",
+      "title": "Eo",
+      "titleByLocale": {
+        "it": "Eo",
+        "en": "Eo",
+        "de": "Eo",
+        "fr": "Eo"
+      },
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-30",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/eo/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cf7ab42f714aa957edc44b60065e222024067c0a40960a07d491b0091cc43041"
+    },
+    {
+      "id": "myswitzerland:aa6f11a39a6c4c3ebbdeb9e73523ecde",
+      "title": "Menznauer Weihnachtsmarkt",
+      "titleByLocale": {
+        "it": "Menznauer Weihnachtsmarkt",
+        "en": "Menznauer Weihnachtsmarkt",
+        "de": "Menznauer Weihnachtsmarkt",
+        "fr": "Menznauer Weihnachtsmarkt"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Menznau",
+      "comune": "Menznau",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/menznauer-weihnachtsmarkt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0827147,
+        "lng": 8.0397056
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Musik"
+        },
+        {
+          "name": "Gesang"
+        },
+        {
+          "name": "Geschichten"
+        }
+      ],
+      "sourceDescriptionHash": "ec112802d60046c50055fbce6a90fb1a4617b7628e54242c376b1a0ab929ba89"
+    },
+    {
+      "id": "myswitzerland:aa026c32bab942b98886c8f85321d493",
+      "title": "Little Memories",
+      "titleByLocale": {
+        "it": "Little Memories",
+        "en": "Little Memories",
+        "de": "Little Memories",
+        "fr": "Little Memories"
+      },
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "category": "Event",
+      "venue": "Pfäffikon ZH",
+      "comune": "Pfäffikon",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/little-memories/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "price": {
+        "amount": 149,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "myswitzerland",
+        "priceField": "index-content"
+      },
+      "geo": {
+        "lat": 47.3593977,
+        "lng": 8.759327
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Verwandte"
+        },
+        {
+          "name": "Freunde"
+        }
+      ],
+      "sourceDescriptionHash": "cc93f8c235ee81db1aa35a6b16aff57586e4a2fdbf06b51ce3810d68bdc75bf3"
+    },
+    {
+      "id": "myswitzerland:a9712111c9e24c6b809fc54dd5c7808a",
+      "title": "Architektur des Glücks",
+      "titleByLocale": {
+        "it": "Architektur des Glücks",
+        "en": "Architektur des Glücks",
+        "de": "Architektur des Glücks",
+        "fr": "Architektur des Glücks"
+      },
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "category": "Event",
+      "venue": "Mürren",
+      "comune": "Lauterbrunnen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/architektur-des-gluecks/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5594791,
+        "lng": 7.8933945
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "faf0a8a0ad31f3387307368b61e9fed5d3cacda6b9b970803b74a784782e922a"
+    },
+    {
+      "id": "myswitzerland:a960aa3c912746af966abb7fee577286",
+      "title": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+      "titleByLocale": {
+        "it": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "en": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "de": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam",
+        "fr": "Workshop «Green Beauty – Naturkosmetik selbst gemacht» in Versam"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-11-28",
+      "category": "Event",
+      "venue": "Versam",
+      "comune": "Safiental",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/workshop-green-beauty-naturkosmetik-selbst-gemacht-in-versam/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7955582,
+        "lng": 9.3333547
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "28b7c82cf31f661ffa6b2a8fd4c339679b8558a6f25090b1ee191e8f1590b933"
+    },
+    {
+      "id": "myswitzerland:a9514b03f4754a69a51ae8d418c2f2ce",
+      "title": "Guillaume Dénervaud, Cadence",
+      "titleByLocale": {
+        "it": "Guillaume Dénervaud, Cadence",
+        "en": "Guillaume Dénervaud, Cadence",
+        "de": "Guillaume Dénervaud, Cadence",
+        "fr": "Guillaume Dénervaud, Cadence"
+      },
+      "startDate": "2026-12-05",
+      "endDate": "2027-02-02",
+      "category": "Event",
+      "venue": "Fribourg",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/guillaume-denervaud-cadence-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8032158,
+        "lng": 7.1594163
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Weg"
+        },
+        {
+          "name": "Praktiken"
+        }
+      ],
+      "sourceDescriptionHash": "6353ba5c07e1d2ce70f8651d4f646b95ee0f0af27441a555b4fdfcac15b14bf7"
+    },
+    {
+      "id": "myswitzerland:a92bbedfee854a0cb130bb5d0c3e2503",
+      "title": "Festung & Fondue",
+      "titleByLocale": {
+        "it": "Festung & Fondue",
+        "en": "Festung & Fondue",
+        "de": "Festung & Fondue",
+        "fr": "Festung & Fondue"
+      },
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "category": "Event",
+      "venue": "Trin",
+      "comune": "Trin",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/festung-fondue-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.88297,
+        "lng": 9.324968
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3840976a8dd2a8ff661b53b2e73b357b049aa029a442656c1a940a812833e90b"
     }
   ]
 }
