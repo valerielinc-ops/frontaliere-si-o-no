@@ -245,7 +245,7 @@ export function capturePortalReplayFinalClicksInPage() {
   const view = document?.defaultView || globalThis.window;
   if (!document || !view || view.__frontalierePortalReplayFinalClickCapture) return;
   Object.defineProperty(view, '__frontalierePortalReplayFinalClickCapture', { value: true });
-  const finalLabel = /(?:submit(?: application)?|^send$|send (?:my )?application|apply now|^apply(?:\s+for\s+(?:this|the)\s+(?:job|position|role))?$|confirm and (?:apply|send|submit)|absenden|abschicken|bewerbung (?:absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|invia(?: la)? candidatura|candidati ora|^candidati$|^applica$|envoyer(?: ma)? candidature|^envoyer$|postuler|soumettre)/i;
+  const finalLabel = /(?:submit(?: application)?|^send$|send (?:my )?application|apply now|^apply(?:\s+for\s+(?:this|the)\s+(?:job|position|role))?$|confirm and (?:apply|send|submit)|absenden|abschicken|bewerbung (?:absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|invia(?: la)? candidatura|inoltra(?: la)? candidatura|^inoltra(?:re)?$|candidati ora|^candidati$|^applica$|envoyer(?: ma)? candidature|^envoyer$|postuler|soumettre)/i;
   const notFinalLabel = /^(?:next|continue|proceed|sign in|log in|login|register|create account|verify|accept|reject|save preferences|cookie preferences)$/i;
   const pending = new WeakSet();
   const compact = (value) => String(value || '').replace(/\s+/g, ' ').trim().slice(0, 240);
