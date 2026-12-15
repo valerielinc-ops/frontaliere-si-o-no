@@ -203,6 +203,21 @@ const CLOSING_REFERENCE_WINDOW_MS = 5 * 60 * 1000;
 // gets a fresh issue with a fresh discussion.
 const DEFAULT_REOPEN_WITHIN_HOURS = 30 * 24; // 720h
 
+// Il Cloud Run Job `crawler-wave` firma i suoi gruppi con il «repository»
+// `cloud-run:<progetto>/<job>` (CLOUD_RUN_CALLER_REPOSITORY) e un id numerico
+// d'ondata come run id: i corpi dei reporter dei workflow compongono con quelli
+// `https://github.com/<repo>/actions/runs/<id>`, che per Cloud Run e' un 404.
+// Lo riscriviamo nel link alle esecuzioni del job nella console, mantenendo l'id.
+const CLOUD_RUN_FAKE_RUN_URL_RE = /https:\/\/github\.com\/cloud-run:([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/actions\/runs\/(\d+)/g;
+
+export function rewriteCloudRunRunUrls(text) {
+  if (typeof text !== 'string' || !text.includes('github.com/cloud-run:')) return text;
+  return text.replace(
+    CLOUD_RUN_FAKE_RUN_URL_RE,
+    (_m, project, job, wave) => `https://console.cloud.google.com/run/jobs/details/europe-west6/${job}/executions?project=${project} (Cloud Run Job \`${job}\`, ondata ${wave})`,
+  );
+}
+
 export function isFailureReportingDisabled() {
   return process.env.ENABLE_FAILURE_REPORT === 'false';
 }
@@ -1603,7 +1618,7 @@ export async function createGithubIssue({
       if (!existing && ledgerNumber) {
         const recorded = recordLedgerEvent(
           ledgerNumber, titlePrefix, thisEventOrdinal, gateThreshold,
-          [workflow ? `**Workflow:** ${workflow}` : '', description || '_no details provided_']
+          [workflow ? `**Workflow:** ${workflow}` : '', rewriteCloudRunRunUrls(description) || '_no details provided_']
             .filter(Boolean).join('\n\n'),
         );
         if (recorded) {
@@ -1650,7 +1665,7 @@ export async function createGithubIssue({
   const signalsBlock = formatSignalsBlock(signals);
   if (signalsBlock) bodyLines.push(signalsBlock);
   if (bodyLines.length > 0) bodyLines.push('');
-  bodyLines.push(description || '_no details provided_');
+  bodyLines.push(rewriteCloudRunRunUrls(description) || '_no details provided_');
   let body = bodyLines.join('\n');
   if (body.length > MAX_BODY_LEN) body = body.slice(0, MAX_BODY_LEN - 30) + '\n\n...(truncated)';
 
