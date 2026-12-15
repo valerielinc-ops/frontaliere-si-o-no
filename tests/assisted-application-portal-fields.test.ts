@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import { LIST_PROMPT_RE, extractFields, extractFieldsInPage, registerPortalChannelType, unresolvedTurnstileFrame } from '../scripts/assisted-application/lib/portal/fields.mjs';
 import { findButton } from '../scripts/assisted-application/lib/portal/fill.mjs';
-import { candidateAnswerForField, guardPlan, planUserText, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { applicationEntryControls, umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsFromMissingRequired, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { candidateAnswerForField, guardPlan, ownConsent, planUserText, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import { applicationEntryControls, umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsForCandidate, portalRequirementsFromMissingRequired, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { operationalDefaultAnswer, operationalQuestionTopic } from '../functions/src/assistedApplicationOperationalAnswers.js';
 import { mergeLivePortalQuestions } from '../scripts/assisted-application/lib/portal/merge-live-requirements.mjs';
 
@@ -2767,5 +2767,81 @@ describe('Turnstile in closed shadow roots', () => {
     const snapshot = await extractFields({ frames: () => [main, child], url: main.url } as any);
     expect(snapshot.captcha).toBe(true);
     expect(child.frameElement).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guards', () => {
+  it('extracts Zoho crc-form-row consent labels and tooltips without false incomplete metadata', () => {
+    const html = `
+      <form>
+        <div class="crc-form-row crc-form-sec" role="region" aria-label="Basic Info">
+          <h2 class="cw-section-title">Basic Info</h2>
+          <div class="crc-form-row crc-rec-form_96667000000554043">
+            <label class="crm-from-label"><span class="crc-label-text"><span>Privacy Consent Current Application</span> <span class="crc-form-mandatory" aria-hidden="true">*</span> <rec-form-tooltip><i role="button" aria-label="I consent to Delvitech SA processing my personal data only as necessary to assess my suitability for the position I am applying for (art. 328b CO, art. 6 FADP)."></i></rec-form-tooltip></span></label>
+            <div class="crc-form-field"><crux-boolean-component><lyte-checkbox class="lyteCheckboxEmptyLabel mandatoryField" random-id="lyte-checkbox-label-1"><label><input aria-labelledby="lyte-checkbox-label-1" name="rec-form_96667000000554043" type="checkbox"><span id="lyte-checkbox-label-1" lyte-label="">   </span></label></lyte-checkbox></crux-boolean-component></div>
+          </div>
+          <div class="crc-form-row crc-rec-form_96667000000554041">
+            <label class="crm-from-label"><span class="crc-label-text"><span>Privacy Consent Talent Pool 12 Months</span> <rec-form-tooltip><i role="button" aria-label="Optional. I consent to Delvitech SA keeping my CV and cover letter for 12 months from this application, only to consider me for future positions matching my profile. Refusing has no effect on my current application. After 12 months my data will be deleted or anonymized unless I renew my consent."></i></rec-form-tooltip></span></label>
+            <div class="crc-form-field"><crux-boolean-component><lyte-checkbox class="lyteCheckboxEmptyLabel" random-id="lyte-checkbox-label-3"><label><input aria-labelledby="lyte-checkbox-label-3" name="rec-form_96667000000554041" type="checkbox"><span id="lyte-checkbox-label-3" lyte-label="">   </span></label></lyte-checkbox></crux-boolean-component></div>
+          </div>
+          <div class="crc-form-row crc-rec-form_96667000000554045">
+            <label class="crm-from-label"><span class="crc-label-text"><span>Privacy Rights and Withdrawal Acknowledged</span> <span class="crc-form-mandatory" aria-hidden="true">*</span> <rec-form-tooltip><i role="button" aria-label="I have read the Privacy Notice. I know I can request access, correction or deletion of my data and withdraw my consent at any time by writing to hr@delvi.tech."></i></rec-form-tooltip></span></label>
+            <div class="crc-form-field"><crux-boolean-component><lyte-checkbox class="lyteCheckboxEmptyLabel mandatoryField" random-id="lyte-checkbox-label-2"><label><input aria-labelledby="lyte-checkbox-label-2" name="rec-form_96667000000554045" type="checkbox"><span id="lyte-checkbox-label-2" lyte-label="">   </span></label></lyte-checkbox></crux-boolean-component></div>
+          </div>
+        </div>
+      </form>`;
+    const snapshot = extract(html);
+    const currentApp = snapshot.fields.find((f: any) => f.name === 'rec-form_96667000000554043');
+    const talentPool = snapshot.fields.find((f: any) => f.name === 'rec-form_96667000000554041');
+    const rightsAck = snapshot.fields.find((f: any) => f.name === 'rec-form_96667000000554045');
+    expect(currentApp).toMatchObject({
+      label: 'Privacy Consent Current Application *',
+      required: true,
+    });
+    expect(currentApp.privacyMetadataIncomplete).toBeUndefined();
+    expect(rightsAck).toMatchObject({
+      label: 'Privacy Rights and Withdrawal Acknowledged *',
+      required: true,
+      description: 'I have read the Privacy Notice. I know I can request access, correction or deletion of my data and withdraw my consent at any time by writing to hr@delvi.tech.',
+    });
+    expect(rightsAck.privacyMetadataIncomplete).toBeUndefined();
+    expect(ownConsent(currentApp)).toBe(true);
+    expect(ownConsent(rightsAck)).toBe(true);
+    expect(ownConsent(talentPool)).toBe(false);
+  });
+
+  it('flags Zoho image CAPTCHA inputs as captcha and never routes them to candidate questions', async () => {
+    const html = `
+      <form>
+        <div class="crc-form-row crc-form-sec" role="region" aria-label="CAPTCHA">
+          <h2 class="cw-section-title">CAPTCHA</h2>
+          <div class="crc-form-row crc-rec-form_444333222111">
+            <label class="crm-from-label"><span class="crc-label-text"><span>CAPTCHA</span> <span class="crc-form-mandatory">*</span></span></label>
+            <div class="crc-form-field">
+              <rec-captcha-component id="rec-form_444333222111" data-zcqa="rec_$Captcha">
+                <input type="text" placeholder="Type below image text">
+                <img src="/recruit/GenerateCAPTCHA?cipher=abc" alt="CAPTCHA">
+              </rec-captcha-component>
+            </div>
+          </div>
+        </div>
+      </form>`;
+    const snapshot = extract(html);
+    expect(snapshot.captcha).toBe(true);
+    expect(extract('<form><input type="text" placeholder="Type below image text"></form>').captcha).toBe(true);
+    expect(extract('<form><label for="cap_exp">Have you implemented reCAPTCHA before?</label><input id="cap_exp" type="text"></form>').captcha).toBe(false);
+
+    const req = portalRequirementsFromMissingRequired(snapshot.fields, [{
+      fieldId: snapshot.fields[0].id,
+      question: 'Digita il testo mostrato nell’immagine',
+      applicationQuestion: 'Type below image text',
+      context: 'CAPTCHA',
+      type: 'text',
+      required: true,
+    }]);
+    expect(req.captchaDetected).toBe(true);
+    expect(req.questions).toEqual([]);
+    expect(req.unreadableFields).toBeUndefined();
+    await expect(portalRequirementsForCandidate(req)).resolves.toEqual({ handoff: 'captcha' });
   });
 });

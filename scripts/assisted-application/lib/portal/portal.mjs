@@ -4,6 +4,7 @@ import { isRateLimitStatus, parseRetryAfterMs } from '../../../../functions/src/
 import { hasAddressContextOwnership } from '../../../../functions/src/lib/addressContextContract.js';
 import { isPhotoRequirement } from '../../../../functions/src/lib/assistedApplicationDocumentKind.js';
 import { PORTAL_QUESTION_PLACEHOLDERS, readablePortalQuestionText, portalQuestionText } from '../../../../functions/src/lib/portalQuestionText.js';
+import { isCaptchaQuestion } from '../../../../functions/src/lib/captchaQuestion.js';
 import '../../extension/apply-control.js';
 /**
  * Portal runner (fase 3b: portals without an account; fase 3c: accounts).
@@ -8940,8 +8941,11 @@ export function portalQuestionReductionHandoff() {
 
 export async function portalRequirementsForCandidate(requirements, localization = {}) {
   if (requirements?.unreadableFields?.length) throw new Error('portal_question_unreadable');
-  const questions = requirements?.questions || [];
+  const rawQuestions = requirements?.questions || [];
+  const captchaBlocked = Boolean(requirements?.captchaDetected) || rawQuestions.some((question) => isCaptchaQuestion(question));
+  const questions = rawQuestions.filter((question) => !isCaptchaQuestion(question));
   const documents = requirements?.documents || [];
+  if (captchaBlocked && !questions.length && !documents.length) return { handoff: 'captcha' };
   if (!questions.length && !documents.length) return requirements?.reduction?.kind === 'empty' ? portalQuestionReductionHandoff() : null;
   const localized = await localizePortalQuestions(questions, localization);
   if (localized.some((question) => question.localizationStatus === 'fallback')) {
@@ -13373,8 +13377,13 @@ export function portalRequirementsFromMissingRequired(fields, missingRequired, {
   const readable = [];
   const unreadableFields = [];
   let reducedRequirement = false;
+  let captchaDetected = false;
   for (const item of orderedRequirements) {
     const field = fieldFor(item);
+    if (isCaptchaQuestion(field) || isCaptchaQuestion(item)) {
+      captchaDetected = true;
+      continue;
+    }
     if (hasAmbiguousAlias(item)) {
       unreadableFields.push(item.fieldId || 'unknown');
       continue;
@@ -13488,10 +13497,16 @@ export function portalRequirementsFromMissingRequired(fields, missingRequired, {
     }
     if (!documents.some((candidate) => candidate.id === document.id)) documents.push(document);
   }
-  const questions = questionsFrom(readable, candidateRequirements.stableQuestionIds);
+  const questions = questionsFrom(readable, candidateRequirements.stableQuestionIds)
+    .filter((question) => {
+      if (!isCaptchaQuestion(question)) return true;
+      captchaDetected = true;
+      return false;
+    });
   return {
     questions,
     documents,
+    ...(captchaDetected ? { captchaDetected: true } : {}),
     ...(unreadableFields.length ? { unreadableFields } : {}),
     ...(reducedRequirement && !questions.length && !documents.length ? { reduction: { kind: 'empty' } } : {}),
   };
@@ -15289,11 +15304,18 @@ export async function submitViaPortal(ctx) {
       return request ? { result: request } : null;
     };
     const askCandidate = async (questions, current = snapshot, { decide = false } = {}) => {
+      const rawQuestions = Array.isArray(questions) ? questions : [];
+      const blockedInputCaptcha = rawQuestions.some((item) => isCaptchaQuestion(item));
+      const nonCaptchaQuestions = rawQuestions.filter((item) => !isCaptchaQuestion(item));
       const questionSnapshot = await snapshotWithPortalOptions(current);
-      const requirements = portalRequirementsFromMissingRequired(questionSnapshot.fields, questions, {
+      if (questionSnapshot?.captcha) return await handoff('captcha');
+      const requirements = portalRequirementsFromMissingRequired(questionSnapshot.fields, nonCaptchaQuestions, {
         candidate: ctx.candidate,
         candidateLocale: ctx.candidateLocale,
       });
+      if ((blockedInputCaptcha || requirements.captchaDetected) && !(requirements.questions || []).length) {
+        return await handoff('captcha');
+      }
       if (requirements.unreadableFields?.length) return await handoff('question_label_unreadable');
       // What can be answered is answered before anything is translated for the candidate (owner mandate
       // 2026-11-10; Damiani rg82P9MP stopped on question_localization_unavailable with the decision engine never
@@ -15364,8 +15386,12 @@ export async function submitViaPortal(ctx) {
         reservedButtons: AUTH_AGENT_RESERVED_BUTTONS,
       });
       if (!agent) return { status: 'unavailable' };
+      const liveAfterAuthAgent = await extractFields(page, NAVIGATION).catch(() => current);
+      if (agent.captcha || (agent.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveAfterAuthAgent?.captcha) {
+        return { status: 'captcha', request: await handoff('captcha') };
+      }
       if (agent.status === 'NEEDS_CANDIDATE') {
-        const request = await askCandidate(agent.questions, current);
+        const request = await askCandidate(agent.questions, liveAfterAuthAgent);
         return request ? { status: agent.status, request } : { status: agent.status };
       }
       const acted = (agent.evidence?.rounds || []).some((round) => (round.actions || []).some((action) => action.ok));
@@ -15443,6 +15469,9 @@ export async function submitViaPortal(ctx) {
         }
       }
       if (!agent) return { result: await handoff(hint) };
+      if (agent.captcha || (agent.status === 'PARKED' && isCaptchaQuestion(agent.reason))) {
+        return { result: await handoff('captcha') };
+      }
       if (agent.status === 'NEEDS_CANDIDATE') {
         if (hint === 'posting_unbound') return { result: await handoff('posting_unbound') };
         const request = await askCandidate(agent.questions, currentSnapshot);
@@ -16458,12 +16487,16 @@ export async function submitViaPortal(ctx) {
       if (((!submit && !next) && !finalByAgent) || agentHint === 'unclear_fields' || agentHint === 'posting_mismatch' || agentHint === 'application_stage_unknown') {
         const agentUrl = page.url();
         const agent = await runAgent(after, agentHint);
+        const liveAfterAgent = await extractFields(page, NAVIGATION).catch(() => after);
+        if (agent?.captcha || (agent?.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveAfterAgent?.captcha) {
+          return await handoff('captcha');
+        }
         if (agent?.status === 'NEEDS_CANDIDATE') {
-          const request = await askCandidate(agent.questions, after);
+          const request = await askCandidate(agent.questions, liveAfterAgent);
           if (request) return request;
         }
         if (agent?.status === 'ACCOUNT_STEP') {
-          const recovery = await runNavigationRecovery(after, agentHint || 'application_stage_unknown', agent);
+          const recovery = await runNavigationRecovery(liveAfterAgent, agentHint || 'application_stage_unknown', agent);
           if (recovery.result) return recovery.result;
           snapshot = recovery.snapshot;
           step -= 1;
@@ -16477,7 +16510,7 @@ export async function submitViaPortal(ctx) {
         // not answer them; without the agent, the planner's questions as before.
         if (unclearQuestions.length && agent?.status !== 'REACHED_FORM' && agent?.status !== 'READY_TO_SUBMIT') {
           if (!agent || agent.status === 'PARKED') {
-            const request = await askCandidate(unclearQuestions, after);
+            const request = await askCandidate(unclearQuestions, liveAfterAgent);
             if (request) return request;
           } else return await handoff('portal_needs_candidate');
         }
@@ -16597,8 +16630,12 @@ export async function submitViaPortal(ctx) {
         stuckOnPage = pageSignature(page, snapshot) === before ? stuckOnPage + 1 : 0;
         if (stuckOnPage >= 2) {
           const agent = await runAgent(snapshot, 'refused');
+          const liveSnapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
+          if (agent?.captcha || (agent?.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveSnapshot?.captcha) {
+            return await handoff('captcha');
+          }
           if (agent?.status === 'NEEDS_CANDIDATE') {
-            const request = await askCandidate(agent.questions, snapshot);
+            const request = await askCandidate(agent.questions, liveSnapshot);
             if (request) return request;
           }
           if (agent?.status === 'ACCOUNT_STEP') {
@@ -16753,9 +16790,13 @@ export async function submitViaPortal(ctx) {
         const onlyTriedAutocompletes = emptyBeforeRepair.length > 0
           && emptyBeforeRepair.every((field) => offeredSuggestions.has(suggestionKey(field)));
         const repair = onlyTriedAutocompletes ? { status: 'AUTOCOMPLETE_UNMATCHED' } : await runAgent(after, 'required_fields_unfilled');
+        const liveAfterRepair = await extractFields(page, NAVIGATION).catch(() => after);
+        if (repair?.captcha || (repair?.status === 'PARKED' && isCaptchaQuestion(repair.reason)) || liveAfterRepair?.captcha) {
+          return await handoff('captcha');
+        }
         if (repair?.status === 'READY_TO_SUBMIT') agentSubmitRefForPage = repair.submitRef;
         if (repair?.status === 'NEEDS_CANDIDATE') {
-          const request = await askCandidate(repair.questions, after);
+          const request = await askCandidate(repair.questions, liveAfterRepair);
           if (request) return request;
         }
         if (repair?.status === 'ACCOUNT_STEP') {

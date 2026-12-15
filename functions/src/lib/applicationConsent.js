@@ -58,8 +58,15 @@ const NOTICE_REQUEST = new RegExp([
 export const isNoticeRequest = value => NOTICE_REQUEST.test(plain(value));
 // Self-contained so the extension serializes this exact guard, without a second vocabulary.
 export function isOptionalPurpose(...values) {
-  const text = values.join(' ').replace(/\p{Cf}/gu, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const rawText = values.join(' ').replace(/\p{Cf}/gu, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/['’`]/g, ' ').replace(/\s+/g, ' ').trim();
+  // Deletion/retention disclaimers ("we delete your data within 3 months,
+  // unless you agree that we keep it for future positions") explain the current
+  // application's erasure rule rather than requesting optional future storage.
+  const text = rawText.replace(
+    /(\b(?:delet\w*|eras\w*|elimin\w*|cancell\w*|supprim\w*|losch\w*|loesch\w*)\b[^.!?;:\r\n]{0,80}),?\s*\b(?:unless|except(?:\s+if)?|a\s+meno\s+che(?:\s+non)?|salvo\s+che(?:\s+non)?|sofern\s+(?:sie\s+)?nicht|es\s+sei\s+denn|a\s+moins\s+que(?:\s+vous\s+n)?)\b[^.!?;:\r\n]{0,120}\b(?:future\s+(?:openings|opportunities|positions|vacancies)|altre\s+(?:posizioni|offerte)|weitere\s+stellen|andere\s+stellen|autres\s+(?:postes|offres))\b[^.!?;:\r\n]{0,40}/g,
+    '$1',
+  );
   return /newsletter|marketing|\bwerbung\b|pubblicit|promozion|promotion|offerte|angebote|job.?alert|job.?abo|talent.?pool|future (?:openings|opportunities|positions|vacancies)|other (?:companies|vacancies|positions)|weitere stellen|andere stellen|altre (?:posizioni|offerte|societa)|autres (?:postes|offres|societes)|third part|dritte|\bterzi\b|\btiers\b|whatsapp|cookie|(?:shar(?:e|ed|ing)|disclos(?:e|ed|ing|ure)|transfer(?:red|ring)?)(?: [^.!?;:\r\n]{0,60})? (?:with|to) (?:(?:a|our|selected|trusted|commercial|third party|other) )*partners?\b|(?:weitergabe|weitergeben|teilen|ubermittlung|ubermitteln)(?: [^.!?;:\r\n]{0,60})? (?:an|mit) (?:(?:die|den|unsere|unseren|ausgewahlte|ausgewahlten) )*partner(?:firmen|unternehmen|n)?\b|(?:condivisione|condividere|condivido|condividi|condividiamo|trasmissione|trasmettere)(?: [^.!?;:\r\n]{0,60})? (?:con|ai|a) (?:(?:i|le|nostri|nostre|selezionati|selezionate) )*partner\b|(?:partage|partager|transmission|transmettre)(?: [^.!?;:\r\n]{0,60})? (?:avec|aux|a) (?:(?:nos|les|des|leurs) )*partenaires?\b/.test(text);
 }
 
@@ -104,7 +111,56 @@ export function isApplicationPrivacyRightsAcknowledgment(value, ...semanticMetad
     /\b(?:ich weiss|ich weiß|ich kann)\b[^.!?]{0,180}\b(?:zugang|berichtigung|losch\w*|widerruf\w*)\b/,
     /\b(?:je sais|je peux|peux demander)\b[^.!?]{0,180}\b(?:acces|rectif\w*|suppression|revoqu\w*|retir\w*)\b/,
   ].some(pattern => pattern.test(text));
-  return readNotice && rights;
+  const captionPrivacyRights = [
+    /\b(?:privacy|data\s+protection|personal\s+data)\s+rights?\b[^.!?]{0,60}\b(?:withdrawal|withdraw|revocation|revoke)\b[^.!?]{0,60}\b(?:acknowledg\w*|confirm\w*)\b/,
+    /\b(?:diritti\s+(?:sulla\s+|alla\s+|di\s+)?(?:privacy|protezione\s+dei\s+dati|riservatezza))\b[^.!?]{0,60}\b(?:revoca|ritiro)\b[^.!?]{0,60}\b(?:riconosciut\w*|conferm\w*|presa\s+visione)\b/,
+    /\b(?:datenschutzrechte|rechte\s+auf\s+datenschutz)\b[^.!?]{0,60}\b(?:widerruf\w*|rucknahme)\b[^.!?]{0,60}\b(?:anerkannt|bestatigt|zur\s+kenntnis)\b/,
+    /\b(?:droits\s+(?:a\s+la\s+|relatifs\s+a\s+la\s+)?(?:confidentialite|protection\s+des\s+donnees))\b[^.!?]{0,60}\b(?:retrait|revocation)\b[^.!?]{0,60}\b(?:reconnus?|confirmes?)\b/,
+  ].some(pattern => pattern.test(text));
+  return (readNotice && rights) || captionPrivacyRights;
+}
+
+/**
+ * Portal GDPR consent prompt (e.g. Zoho Recruit's "Consent Preference"
+ * checkbox `$Consent_Preference_Submit` labelled "Please provide your Consent*").
+ * Requires explicit application consent-section / identifier evidence and still
+ * passes through `hasConsentContradiction` so marketing or fact fields fail closed.
+ */
+export function isPortalConsentPreferencePrompt(value, ...semanticMetadata) {
+  const text = plain(value);
+  if (!text || hasConsentContradiction(text, ...semanticMetadata)
+    || NEGATED.test(text) || FACTS.test(text) || OTHER_TERMS.test(text)
+    || ACCURACY.test(text) || isOptionalPurpose(text)) {
+    return false;
+  }
+  const asksConsent = [
+    /\b(?:please\s+)?(?:provide|give|confirm|grant|express|indicate)\b[^.!?]{0,30}\b(?:your\s+)?consent\b/,
+    /^\s*(?:your\s+)?consent\s*\*?\s*$/,
+    /\b(?:per\s+favore\s+)?(?:esprimi|fornisci|conferma|presta|dai|indica)\b[^.!?]{0,30}\b(?:il\s+tuo\s+)?consenso\b/,
+    /\b(?:bitte\s+)?(?:erteilen|geben|bestatigen)\s+sie\s+(?:ihre\s+)?einwilligung\b/,
+    /\b(?:veuillez\s+)?(?:fournir|donner|confirmer|exprimer)\b[^.!?]{0,30}\b(?:votre\s+)?consentement\b/,
+  ].some(pattern => pattern.test(text));
+  if (!asksConsent) return false;
+  const contexts = [];
+  const identifiers = privacySemanticIdentifiers(...semanticMetadata);
+  for (const source of semanticMetadata) {
+    if (!source || typeof source !== 'object' || Array.isArray(source)) continue;
+    for (const key of ['context', 'section', 'description', 'ariaLabel', 'title']) {
+      if (typeof source[key] === 'string' && source[key].trim()) contexts.push(source[key]);
+    }
+    if (Array.isArray(source.labels)) {
+      for (const item of source.labels) if (typeof item === 'string' && item.trim()) contexts.push(item);
+    }
+  }
+  const hasConsentPreferenceId = identifiers.some(id => /\$?consent[_-]?preference[_-]?submit\b/i.test(id));
+  const hasConsentPreferenceSection = contexts.some(item =>
+    /^(?:consent\s+preference|preferenz[ae]\s+(?:di|del)\s+consenso|einwilligungspraferenz|preference\s+de\s+consentement)(?:\s*·.*)?$/i.test(plain(item)),
+  );
+  const contextPlain = plain(contexts.join(' '));
+  const hasApplicationProcessingCopy = /\b(?:process\w*|tratt\w*|verarbeit\w*|trait\w*)\b/.test(contextPlain)
+    && /\b(?:personal data|personal information|dati personali|personenbezogen\w* daten|donnees personnelles)\b/.test(contextPlain)
+    && /\b(?:application|candidatur\w*|bewerbung|selection\s+process|recruiting)\b/.test(contextPlain);
+  return hasConsentPreferenceId || hasConsentPreferenceSection || hasApplicationProcessingCopy;
 }
 
 /**

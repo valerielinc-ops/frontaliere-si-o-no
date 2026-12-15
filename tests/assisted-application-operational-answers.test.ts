@@ -959,4 +959,64 @@ describe('operational wait recovery after deployment', () => {
     store.docs.set(flowPath, { ...store.read(flowPath), heldBy: ['question:unknown_fact'] });
     expect(await reconcileOperationalAnswers(context)).toMatchObject({ eligible: 0, queued: 0 });
   });
+
+  it('auto-accepts bare Privacy Rights and Withdrawal Acknowledged and Zoho Consent Preference prompts', () => {
+    const bareRights = {
+      id: 'portal_privacy_rights_and_withdrawal_acknowledged_16m331w',
+      question: 'Diritti sulla privacy e revoca riconosciuti',
+      applicationQuestion: 'Privacy Rights and Withdrawal Acknowledged',
+      context: 'Basic Info',
+      type: 'text',
+      required: true,
+      source: 'portal',
+    };
+    expect(operationalQuestionTopic(bareRights)).toBe('privacy_review_ack');
+    expect(operationalDefaultAnswer(bareRights, { locale: 'it' })).toMatchObject({
+      value: 'Acconsento',
+      topic: 'privacy_review_ack',
+      source: 'policy_default',
+    });
+
+    const consentPrefPrompt = {
+      id: 'portal_please_provide_your_consent_1a3ko7q',
+      question: 'Esprimi il tuo consenso*',
+      applicationQuestion: 'Please provide your Consent*',
+      context: 'Consent Preference',
+      type: 'yes_no',
+      required: true,
+      source: 'portal',
+    };
+    expect(operationalQuestionTopic(consentPrefPrompt)).toBe('application_data_processing_consent');
+    expect(operationalDefaultAnswer(consentPrefPrompt, { locale: 'it' })).toMatchObject({
+      value: 'Sì',
+      topic: 'application_data_processing_consent',
+      source: 'policy_default',
+    });
+
+    const gdprCheckbox = {
+      id: 'zoho_gdpr_consent',
+      kind: 'checkbox',
+      type: 'checkbox',
+      domId: '$Consent_Preference_Submit',
+      label: 'Please provide your Consent*',
+      context: 'Consent Preference',
+      description: 'Delvitech SA processes the personal data you submit to assess your application. If your application is unsuccessful, we delete your data within 3 months, unless you agree that we keep it for future positions.',
+      required: true,
+    };
+    expect(operationalQuestionTopic(gdprCheckbox)).toBe('application_data_processing_consent');
+    expect(operationalDefaultAnswer(gdprCheckbox, { locale: 'it' })).toMatchObject({
+      value: 'true',
+      topic: 'application_data_processing_consent',
+    });
+    expect(ownConsent(gdprCheckbox)).toBe(true);
+
+    // Optional marketing or talent-pool boxes must remain excluded even with deletion wording.
+    expect(operationalQuestionTopic({
+      question: 'Please provide your Consent*',
+      applicationQuestion: 'Please provide your Consent*',
+      context: 'Marketing Consent Preference',
+      type: 'yes_no',
+      required: true,
+    })).toBeNull();
+  });
 });
