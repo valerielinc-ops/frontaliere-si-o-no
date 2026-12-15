@@ -163,10 +163,15 @@ export function createAntiBotFetcher({
 
   const rung = transport || (step === 'tls' ? tlsTransport : browserTransport);
 
+  // The slot is reserved synchronously, before any await: two requests to one
+  // host that arrive together read different slots, one `hostDelayMs` (or the
+  // host's Crawl-delay) apart, instead of both reading the same free slot and
+  // starting together.
   async function pace(host, extraDelayMs = 0) {
-    const wait = (nextSlotAt.get(host) ?? 0) - now();
-    if (wait > 0) await sleep(wait);
-    nextSlotAt.set(host, now() + Math.max(hostDelayMs, extraDelayMs));
+    const at = now();
+    const slot = Math.max(at, nextSlotAt.get(host) ?? 0);
+    nextSlotAt.set(host, slot + Math.max(hostDelayMs, extraDelayMs));
+    if (slot > at) await sleep(slot - at);
   }
 
   async function browserTransport(url) {
@@ -246,8 +251,14 @@ export function createAntiBotFetcher({
     return { status: response.status, body: await response.text() };
   }
 
-  async function readRobots(origin, host) {
-    if (robotsByHost.has(host)) return robotsByHost.get(host);
+  // The promise is cached, not the verdict: concurrent first requests to a host
+  // share ONE robots.txt read.
+  function readRobots(origin, host) {
+    if (!robotsByHost.has(host)) robotsByHost.set(host, loadRobots(origin, host));
+    return robotsByHost.get(host);
+  }
+
+  async function loadRobots(origin, host) {
     await pace(host);
     let verdict;
     try {
@@ -259,7 +270,6 @@ export function createAntiBotFetcher({
       if (error?.antiBotUnavailable) throw error;
       verdict = { text: '', readable: false, reason: `robots.txt ${error?.message || error}` };
     }
-    robotsByHost.set(host, verdict);
     return verdict;
   }
 

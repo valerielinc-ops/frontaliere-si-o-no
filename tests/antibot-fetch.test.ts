@@ -165,6 +165,32 @@ describe('createAntiBotFetcher', () => {
     expect(h.calls.at(-1)!.url).toBe('https://b.test/1');
   });
 
+  it('keeps simultaneous requests to one host a full delay apart, and hosts independent of each other', async () => {
+    const delay = 60;
+    const stamps: Array<{ url: string, at: number }> = [];
+    const transport = async (url: string) => {
+      stamps.push({ url, at: Date.now() });
+      return url.endsWith('/robots.txt') ? { status: 404, body: '' } : { status: 200, body: GOOD };
+    };
+    const fetcher = createAntiBotFetcher({ step: 'browser', hostDelayMs: delay, transport, log: () => {} });
+    const started = Date.now();
+    const results = await Promise.all([
+      fetcher.fetchHtml('https://slow.test/1'),
+      fetcher.fetchHtml('https://slow.test/2'),
+      fetcher.fetchHtml('https://slow.test/3'),
+      fetcher.fetchHtml('https://other.test/1'),
+    ]);
+    expect(results.every((body) => body === GOOD)).toBe(true);
+    const slow = stamps.filter((s) => s.url.startsWith('https://slow.test/')).sort((a, b) => a.at - b.at);
+    // one robots.txt read shared by the three, then the three pages
+    expect(slow.map((s) => s.url.replace('https://slow.test', '')).filter((u) => u === '/robots.txt')).toHaveLength(1);
+    expect(slow).toHaveLength(4);
+    for (let i = 1; i < slow.length; i += 1) expect(slow[i].at - slow[i - 1].at).toBeGreaterThanOrEqual(delay - 8);
+    // the other host does not queue behind the first one
+    const other = stamps.filter((s) => s.url.startsWith('https://other.test/'));
+    expect(other[0].at - started).toBeLessThan(delay * 2);
+  });
+
   it('refuses non-http URLs and an unknown rung', async () => {
     const h = harness({});
     expect(await createAntiBotFetcher(h.options).fetchHtml('ftp://example.test/x')).toBeNull();
