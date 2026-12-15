@@ -20,6 +20,14 @@ die() { log "ERRORE: $*"; exit "${2:-1}"; }
 
 START_EPOCH=$(date +%s)
 TASK_INDEX="${CLOUD_RUN_TASK_INDEX:-0}"
+# GROUP_OVERRIDE e CRAWLER_RUNNER_ONLY_MEMBERS sono per un lancio con `--tasks 1`: con piu' task ognuno rieseguirebbe lo
+# stesso gruppo (il lease di gruppo e' per esecuzione, non per task) e pubblicherebbe commit e ledger duplicati.
+TASK_COUNT="${CLOUD_RUN_TASK_COUNT:-1}"
+[[ "$TASK_COUNT" =~ ^[0-9]+$ ]] || die "CLOUD_RUN_TASK_COUNT non numerico: $TASK_COUNT" 2
+if [ "$TASK_COUNT" -gt 1 ]; then
+  [ -z "${GROUP_OVERRIDE:-}" ] || die "GROUP_OVERRIDE=$GROUP_OVERRIDE con $TASK_COUNT task: lancia con --tasks 1 (ogni task rifarebbe lo stesso gruppo)" 2
+  [ -z "${CRAWLER_RUNNER_ONLY_MEMBERS:-}" ] || die "CRAWLER_RUNNER_ONLY_MEMBERS con $TASK_COUNT task: lancia con --tasks 1 (ogni task rifarebbe gli stessi membri)" 2
+fi
 GROUP="${GROUP_OVERRIDE:-$(printf '%02d' $((TASK_INDEX + 1)))}"
 [[ "$GROUP" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]] || die "gruppo non valido: $GROUP" 2
 MODE="${WAVE_MODE:-shadow}"

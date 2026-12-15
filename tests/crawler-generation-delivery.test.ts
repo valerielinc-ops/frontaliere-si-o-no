@@ -500,10 +500,18 @@ describe('gruppi delegati a un altro job (CRAWLER_RUNNER_SKIP_GROUPS)', () => {
     expect(report.delegated['01'].state).toBe('published');
   });
 
-  it('il file di delega del repo e\' ben formato, nomina un gruppo del roster e il job gemello', () => {
-    const delegated = readDelegatedGroups(path.resolve('scripts/ci/crawler-group-delegation.json'));
-    expect(Object.keys(delegated)).toEqual(['01']);
-    expect(delegated['01'].job).toBe('crawler-wave-large');
+  it('il file di delega del repo e\' ben formato e VUOTO (gruppo 01 di nuovo nell\'ondata): stesso esito di prima della delega', () => {
+    const file = path.resolve('scripts/ci/crawler-group-delegation.json');
+    expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual({ schemaVersion: 1, delegated: {} });
+    const delegated = readDelegatedGroups(file);
+    expect(delegated).toEqual({});
+    const entries = [wave('02'), wave('03'), wave('04')];
+    const withFile = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS, delegatedGroups: delegated });
+    const without = evaluateCrawlerGenerationDelivery({ entries, generationToken: '500-1', expectedGroupIds: GROUPS });
+    expect(withFile).toEqual(without);
+    expect(withFile.counts.not_persisted).toBe(1);
+    expect(withFile.delegated).toEqual({});
+    expect(formatCrawlerDeliveryMarker(withFile)).not.toContain('delegated=');
     const roster = JSON.parse(fs.readFileSync(path.resolve('scripts/ci/crawler-generation-roster.json'), 'utf8'));
     expect(Object.keys(roster.groups)).toContain('01');
     expect(readDelegatedGroups(path.join(os.tmpdir(), 'no-such-delegation.json'))).toEqual({});
