@@ -1,9 +1,4 @@
 {
   "schemaVersion": 1,
-  "delegated": {
-    "01": {
-      "job": "crawler-wave-large",
-      "reason": "coop (gruppo 01): il post-processing dei suoi ~2100 job supera 8 GiB; gira su 4 vCPU / 16 GiB. L'ondata principale lo esclude con CRAWLER_RUNNER_SKIP_GROUPS=01."
-    }
-  }
+  "delegated": {}
 }

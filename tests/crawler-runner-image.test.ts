@@ -119,6 +119,54 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(run.stderr).toMatch(/^\[\+\d+\.\ds\] due 3\n$/u);
   });
 
+  describe('guardia: GROUP_OVERRIDE e CRAWLER_RUNNER_ONLY_MEMBERS solo con un task', () => {
+    const run = (env: Record<string, string>) => {
+      const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'entry-guard-'));
+      const result = spawnSync('bash', [path.join(INFRA, 'crawler-entry.sh')], {
+        encoding: 'utf8',
+        env: { PATH: process.env.PATH ?? '', HOME: work, WORK_DIR: work, CLOUD_RUN_EXECUTION: 'crawler-wave-test1', ...env },
+        timeout: 20_000,
+      });
+      const touched = fs.readdirSync(work);
+      fs.rmSync(work, { recursive: true, force: true });
+      return { status: result.status, out: `${result.stdout}${result.stderr}`, touched };
+    };
+
+    it('GROUP_OVERRIDE con piu\' di un task: exit 2 con il rimedio, prima di ogni effetto', () => {
+      for (const count of ['2', '25']) {
+        const result = run({ GROUP_OVERRIDE: '14', CLOUD_RUN_TASK_COUNT: count, CLOUD_RUN_TASK_INDEX: '3' });
+        expect(result.status, count).toBe(2);
+        expect(result.out, count).toContain('--tasks 1');
+        expect(result.touched, count).toEqual([]);
+      }
+    });
+
+    it('CRAWLER_RUNNER_ONLY_MEMBERS con piu\' di un task: exit 2, anche senza GROUP_OVERRIDE', () => {
+      const result = run({ CRAWLER_RUNNER_ONLY_MEMBERS: 'alten', CLOUD_RUN_TASK_COUNT: '25', CLOUD_RUN_TASK_INDEX: '13' });
+      expect(result.status).toBe(2);
+      expect(result.out).toContain('CRAWLER_RUNNER_ONLY_MEMBERS');
+      expect(result.touched).toEqual([]);
+    });
+
+    it('un conteggio non numerico e\' un errore di configurazione (exit 2)', () => {
+      expect(run({ CLOUD_RUN_TASK_COUNT: 'x', GROUP_OVERRIDE: '14' }).status).toBe(2);
+    });
+
+    it('con un solo task (o senza conteggio) la guardia non scatta: si arriva alla delega del gruppo', () => {
+      for (const env of [{ CLOUD_RUN_TASK_COUNT: '1' }, {}]) {
+        const result = run({ ...env, GROUP_OVERRIDE: '01', CRAWLER_RUNNER_SKIP_GROUPS: '01' });
+        expect(result.status).toBe(0);
+        expect(result.out).toContain('RUNNER_GROUP_DELEGATED gruppo=01');
+      }
+    });
+
+    it('un\'ondata normale (25 task, nessun override) non e\' toccata dalla guardia', () => {
+      const result = run({ CLOUD_RUN_TASK_COUNT: '25', CLOUD_RUN_TASK_INDEX: '0', CRAWLER_RUNNER_SKIP_GROUPS: '01' });
+      expect(result.status).toBe(0);
+      expect(result.out).toContain('RUNNER_GROUP_DELEGATED gruppo=01');
+    });
+  });
+
   describe('CRAWLER_RUNNER_SKIP_GROUPS: gruppi delegati a un altro job', () => {
     const run = (env: Record<string, string>) => {
       const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'entry-skip-'));

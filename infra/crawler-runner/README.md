@@ -96,4 +96,5 @@ il gruppo 01 gira su un job gemello `crawler-wave-large` (4 vCPU / 16 GiB, un so
 - Il gate di consegna legge `scripts/ci/crawler-group-delegation.json`: il gruppo delegato esce dai gruppi attesi del token
   dell'ondata (non e' ne' `not_persisted` ne' un gruppo inatteso) ed e' giudicato dalla sua riga di ledger piu' recente sotto
   QUALSIASI token (quella del job gemello); un guasto li' resta un guasto di consegna. Marker: `delegated=01:crawler-wave-large:<stato>`.
-- Le due meta' (env sul job e file nel repo) vanno cambiate insieme: il test del repo verifica solo il file.
+- Le due meta' (env sul job e file nel repo) vanno cambiate insieme: il test del repo verifica solo il file. Dal 15-12 il file e' vuoto (`"delegated": {}`): il gruppo 01 gira nell'ondata su `crawler-wave` (8 GiB, picco misurato 4,84-5,22 GB) e `crawler-wave-large` resta riserva.
+- Guardia: `GROUP_OVERRIDE` o `CRAWLER_RUNNER_ONLY_MEMBERS` con `CLOUD_RUN_TASK_COUNT>1` e' `exit 2`: il lancio mirato vuole `gcloud run jobs execute ... --tasks 1`.
