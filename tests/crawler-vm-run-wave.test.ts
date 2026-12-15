@@ -301,6 +301,9 @@ describe('ondata manuale completa e lease occupata', () => {
 
   it("exit 3 con lease occupata e` rinviato (deferred): niente issue, niente failed, l'ondata resta incompleta", () => {
     expect(classifyExit({ exitCode: 3, logText: busyLog })).toMatchObject({ status: 'deferred', code: 'lease-busy', report: false });
+    for (const code of [1, 2, 4]) {
+      expect(classifyExit({ exitCode: 3, logText: `ERRORE: gruppo 25 gia' protetto da una lease viva (exit ${code})` })).toMatchObject({ status: 'deferred', code: 'lease-busy', report: false });
+    }
     // exit 3 per altra causa (p.es. GITHUB_PAT assente) resta un guasto da segnalare
     expect(classifyExit({ exitCode: 3, logText: 'ERRORE: GITHUB_PAT assente da Remote Config' })).toMatchObject({ status: 'failed', report: true });
     const state = newWaveState({ waveId: 'crawler-wave-aaaaa', config: buildConfig({ image: IMAGE }, { groups: ['23', '25'] }), now: at('2026-12-15T21:00:00Z') });

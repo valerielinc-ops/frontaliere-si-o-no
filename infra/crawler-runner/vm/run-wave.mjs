@@ -35,8 +35,8 @@ const COMMIT_RE = /^[0-9a-f]{40}$/u;
 const IMAGE_RE = /^[a-z0-9.-]+\/[A-Za-z0-9._/-]+@sha256:[0-9a-f]{64}$/u;
 const MEMORY_RE = /^[1-9][0-9]*(m|g)$/iu;
 export const TERMINAL = Object.freeze(['done', 'failed']);
-/** Lease di gruppo tenuta da un altro proprietario (p.es. un'esecuzione Cloud Run): l'entry esce 3 prima di crawlare. */
-export const LEASE_BUSY_RE = /protetto da una lease viva \(exit 3\)/u;
+/** Lease di gruppo tenuta da un altro proprietario (p.es. un'esecuzione Cloud Run): l'entry esce 3 prima di crawlare (nel messaggio `$?` dell'acquire varia: 3 occupata, 4 stato sconosciuto, 2 uso errato). */
+export const LEASE_BUSY_RE = /gia' protetto da una lease viva/u;
 
 export const DEFAULT_CONFIG = Object.freeze({
   image: '',
