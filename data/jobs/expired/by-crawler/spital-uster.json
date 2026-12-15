@@ -1541,7 +1541,7 @@
     "slugByLocale": {
       "it": "formazione-professionale-donna-radiologia-hf-part-time-spital-uster-uster",
       "en": "training-professional-woman-radiology-hf-part-time-spital-uster-uster",
-      "de": "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch",
+      "de": "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch-f034608b",
       "fr": "formation-professionnelle-femme-radiologie-hf-a-temps-partiel-spital-uster-uster"
     },
     "sector": "Sanità / Ospedali",
@@ -1553,6 +1553,16 @@
     "previousSlugsByLocale": {
       "it": [
         "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster",
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch-f034608b",
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch"
+      ],
+      "en": [
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch"
+      ],
+      "de": [
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch-f034608b"
+      ],
+      "fr": [
         "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch"
       ]
     },
@@ -1568,7 +1578,10 @@
     "previousSlugCantonByLocale": {
       "it": {
         "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster": "ZH",
-        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch": "ZH"
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch-f034608b": "ZH"
+      },
+      "de": {
+        "ausbildung-fachmann-frau-radiologie-hf-teilzeit-spital-uster-ch-f034608b": "ZH"
       }
     }
   },

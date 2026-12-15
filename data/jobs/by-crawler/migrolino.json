@@ -1,7 +1,7 @@
 {
   "crawlerKey": "migrolino",
-  "assembledAt": "2026-12-08T21:25:38.696Z",
-  "runId": "48161487688",
+  "assembledAt": "2026-12-15T12:49:17.974Z",
+  "runId": "179733805813114086",
   "jobs": [
     {
       "id": "migrolino-83d4d7baac2e",
@@ -34,7 +34,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/bau-projektleiterin/11578065-cb60-4d2c-bee4-04ec9d18a694",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:52.047Z",
+      "crawledAt": "2026-12-15T12:36:17.138Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "streetAddress": "Wynenfeldstrasse 3",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:24:52.047Z",
+      "validThrough": "2027-01-14T12:36:17.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/car-wash-beraterin/a4eeaf0a-20d8-459e-832b-e6556ab06d23",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:51.559Z",
+      "crawledAt": "2026-12-15T12:36:16.793Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "streetAddress": "Zeughausstrasse 38",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T21:24:51.559Z",
+      "validThrough": "2027-01-20T12:36:16.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/6e548c62-316e-47b7-a580-146004398a39",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:51.165Z",
+      "crawledAt": "2026-12-15T12:36:16.462Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofplatz 8",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:24:51.165Z",
+      "validThrough": "2027-01-27T12:36:16.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/ec38d973-d110-4da4-aa25-343ce8ce78d9",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:50.279Z",
+      "crawledAt": "2026-12-15T12:36:15.790Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Winkelriedstrasse 10",
@@ -326,7 +326,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "personnel-de-vente-migrolino-bern-6b2379",
           "personale-di-vendita-migrolino-bern-6b2379",
           "personale-di-vendita-migrolino-bern",
           "sales-staff-migrolino-bern",
@@ -345,7 +344,8 @@
           "sales-staff-migrolino-bern-89f77e",
           "personnel-de-vente-migrolino-bern-89f77e",
           "verkaufsmitarbeiter-in-migrolino-bern-2",
-          "sales-staff-migrolino-bern-6b2379"
+          "sales-staff-migrolino-bern-6b2379",
+          "personnel-de-vente-migrolino-bern-6b2379"
         ],
         "en": [
           "verkaufsmitarbeiter-in-migrolino-bern",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:24:50.279Z",
+      "validThrough": "2027-02-03T12:36:15.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -405,7 +405,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/e89dc9e5-31d5-408a-84ea-b7f6c5c520f1",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:49.786Z",
+      "crawledAt": "2026-12-15T12:36:15.450Z",
       "addressLocality": "Wilderswil",
       "addressRegion": "BE",
       "streetAddress": "Gsteigstrasse 6",
@@ -495,7 +495,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-in-migrolino-wilderswil-2-835927af",
           "verkaufsmitarbeiter-in-migrolino-wilderswil-2-e901f2ba",
           "verkaufsmitarbeiter-in-migrolino-wilderswil-2-14d36901",
           "verkaufsmitarbeiter-in-migrolino-wilderswil-2-452ee38b",
@@ -514,7 +513,8 @@
           "verkaufsmitarbeiter-in-migrolino-wilderswil",
           "verkaufsmitarbeiter-in-migrolino-wilderswil-2-e7927432",
           "verkaufsmitarbeiter-in-migrolino-wilderswil-2-8a1d141a",
-          "verkaufsmitarbeiter-in-migrolino-wilderswil-2-56bd2178"
+          "verkaufsmitarbeiter-in-migrolino-wilderswil-2-56bd2178",
+          "verkaufsmitarbeiter-in-migrolino-wilderswil-2-835927af"
         ],
         "en": [
           "verkaufsmitarbeiter-in-migrolino-wilderswil",
@@ -549,20 +549,117 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:24:49.786Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "impiegato-commerciale-migrolino-wilderswil": "BE",
-          "verkaufsmitarbeiter-in-migrolino-wilderswil": "BE"
-        },
-        "en": {
-          "sales-employee-migrolino-wilderswil": "BE"
-        },
-        "fr": {
-          "employe-commercial-migrolino-wilderswil": "BE"
+      "validThrough": "2027-02-07T12:36:15.450Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "migrolino-0fb7b8e8c905",
+      "slug": "impiegato-commerciale-migrolino-wilderswil",
+      "slugByLocale": {
+        "de": "verkaufsmitarbeiter-in-migrolino-wilderswil",
+        "it": "impiegato-commerciale-migrolino-wilderswil",
+        "en": "sales-employee-migrolino-wilderswil",
+        "fr": "employe-commercial-migrolino-wilderswil"
+      },
+      "company": "migrolino",
+      "companyKey": "migrolino",
+      "companyDomain": "migrolino.ch",
+      "title": "Verkaufsmitarbeiter*in",
+      "titleByLocale": {
+        "de": "Verkaufsmitarbeiter*in",
+        "it": "Addetto/a alle vendite",
+        "en": "Sales Assistant",
+        "fr": "Employé(e) de vente"
+      },
+      "description": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue.\n\n**Luogo di lavoro:** migrolino Shop, Gsteigstrasse 6, 3812 Wilderswil\n\n## Wichtige Hinweise\n\nDein Kontakt: Beat Aebischer, beat.aebischer@migrolino.com, Tel.Nr.: +41 79 219 13 81\n\n## Mansioni\n\n- Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.)\n- Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen\n- Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung\n- Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche\n- Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle\n\n## Requisiti\n\n- Einige Jahre: im Verkauf im Detailhandel\n- Abgeschlossene Berufslehre (EFZ): Detailhandel\n- Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln\n- Gepflegtes Erscheinungsbild und gute Umgangsformen\n- Belastbarkeit und hohes Verantwortungsbewusstsein\n- Flexible, lösungsorientierte und gewissenhafte Arbeitsweise\n- Gute EDV-Kenntnisse\n- Deutsch (sehr gute Kenntnisse)\n\n## Contatto\n\n**Bewerbung & Kontakt**\n\nAnnina Thut\nAssistentin HR\n\n**Grado di occupazione:** 40-60%",
+      "descriptionByLocale": {
+        "de": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue.\n\nLuogo di lavoro: migrolino Shop, Gsteigstrasse 6, 3812 Wilderswil\n\nWichtige Hinweise\n\nDein Kontakt: Beat Aebischer, beat.aebischer@migrolino.com, Tel.Nr.: +41 79 219 13 81\n\nMansioni\n\n- Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.)\n- Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen\n- Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung\n- Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche\n- Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle\n\nRequisiti\n\n- Einige Jahre: im Verkauf im Detailhandel\n- Abgeschlossene Berufslehre (EFZ): Detailhandel\n- Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln\n- Gepflegtes Erscheinungsbild und gute Umgangsformen\n- Belastbarkeit und hohes Verantwortungsbewusstsein\n- Flexible, lösungsorientierte und gewissenhafte Arbeitsweise\n- Gute EDV-Kenntnisse\n- Deutsch (sehr gute Kenntnisse)\n\nContatto\n\nBewerbung & Kontakt\n\nAnnina Thut\nAssistentin HR\n\nGrado di occupazione: 40-60%",
+        "it": "Dimostra il tuo impegno e la tua passione in un negozio migrolino e conquista ogni giorno i nostri clienti.\n\nLuogo di lavoro: negozio migrolino, Gsteigstrasse 6, 3812 Wilderswil\n\nIndicazioni importanti\n\nIl tuo referente: Beat Aebischer, beat.aebischer@migrolino.com, Tel.: +41 79 219 13 81\n\nMansioni\n\n- Incasso degli acquisti nel negozio e vendita di articoli dalla zona cassa (tra cui prodotti da forno, sigarette, biglietti della lotteria, tessere per il lavaggio, ecc.)\n- Consulenza e vendita su tutta l'offerta, in particolare vendita di offerte aggiuntive e impegno nelle campagne di fidelizzazione e in altre iniziative\n- Responsabilità per una gestione e una rendicontazione di cassa impeccabili\n- Monitoraggio delle vendite del negozio e di eventuali altri settori\n- Controllo delle bolle di consegna, delle procedure di ordinazione, della gestione e della presentazione della merce, compreso il controllo dei prezzi\n\nVoraussetzungen\n\n- Alcuni anni: nella vendita al dettaglio\n- Apprendistato professionale completato (AFC): commercio al dettaglio\n- Mentalità e comportamento orientati al cliente e alle vendite, nonché economici\n- Aspetto curato e buone maniere\n- Capacità di sopportare lo stress e forte senso di responsabilità\n- Metodo di lavoro flessibile, orientato alle soluzioni e coscienzioso\n- Buone competenze informatiche\n- Tedesco (ottima conoscenza)\n\nContatto\n\nApplicazione e contatto\n\nAnnina Thut\nAssistente delle risorse umane\n\nTasso di occupazione: 40-60%",
+        "en": "Demonstrate your commitment and passion in a migrolino shop and delight our customers anew every day.\n\nPlace of work: migrolino Shop, Gsteigstrasse 6, 3812 Wilderswil\n\nImportant Notes\n\nYour contact: Beat Aebischer, beat.aebischer@migrolino.com, Tel.: +41 79 219 13 81\n\nMansioni\n\n- Collection of payments for shop purchases and sale of items from the checkout area (including baked goods, cigarettes, lottery tickets, laundry cards, etc.)\n- Advice and sales across the entire range, in particular sales of additional offers as well as engagement in loyalty campaigns and other promotions\n- Responsibility for flawless cash management and cash accounting\n- Monitoring of shop sales and any other areas\n- Checking delivery notes, order processing, stock maintenance and displays, including price checks\n\nFor example:\n\n- A few years: in retail sales\n- Completed apprenticeship (Swiss Federal Certificate of Proficiency (EFZ)): Retail\n- Customer- and sales-oriented as well as business-minded thinking and action\n- Well-groomed appearance and good manners\n- Resilience and a high sense of responsibility\n- Flexible, solution-oriented and conscientious way of working\n- Good computer skills\n- German (very good knowledge)\n\nContact\n\nApplication & Contact\n\nAnnina Thut\nHR assistant\n\nOccupancy rate: 40-60%",
+        "fr": "Fais preuve d’engagement et de passion dans un magasin migrolino et enchante nos clientes et nos clients chaque jour à nouveau.\n\nLieu de travail : magasin migrolino, Gsteigstrasse 6, 3812 Wilderswil\n\nNotes importantes\n\nVotre contact : Beat Aebischer, beat.aebischer@migrolino.com, n° de tél. : +41 79 219 13 81\n\nManoir\n\n- Encaissement des achats en boutique ainsi que vente d’offres dans la zone des caisses (notamment produits de boulangerie, cigarettes, billets de loterie, cartes de lavage, etc.)\n- Conseil et vente sur l’ensemble de l’offre, notamment vente d’offres complémentaires ainsi que participation aux campagnes de fidélisation et autres actions\n- Responsabilité d’une gestion et d’un décompte de caisse impeccables\n- Supervision des ventes de la boutique ainsi que de tous les autres domaines éventuels\n- Contrôle des bons de livraison, des commandes, de la gestion des marchandises et de leur présentation, y compris le contrôle des prix\n\nExigences\n\n- Quelques années : dans la vente au détail\n- Apprentissage professionnel achevé (CFC) : commerce de détail\n- Réflexion et action orientées vers le client et la vente, ainsi que d’un point de vue économique\n- Apparence soignée et bonnes manières\n- Résilience et sens élevé des responsabilités\n- Méthode de travail flexible, axée sur les solutions et consciencieuse\n- Bonnes compétences informatiques\n- Allemand (très bonne connaissance)\n\nContact\n\nCandidature et contact\n\nAnnina Thout\nAssistante RH\n\nTaux d'occupation : 40-60%"
+      },
+      "location": "Wilderswil",
+      "canton": "BE",
+      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/47f3820c-4a25-4a47-9df9-426fcfa84985",
+      "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:36:15.115Z",
+      "addressLocality": "Wilderswil",
+      "addressRegion": "BE",
+      "streetAddress": "Gsteigstrasse 6",
+      "postalCode": "3812",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "sector": "Retail / Convenience Store",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-09T11:39:28+01:00",
+      "postedDate": "2026-11-09T11:39:28+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/47f3820c-4a25-4a47-9df9-426fcfa84985",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Alcuni anni di esperienza nella vendita al dettaglio",
+          "Formazione professionale conclusa (CFC/EFZ): commercio e vendita al dettaglio",
+          "Modo di pensare e di agire orientato alla clientela, alle vendite e alla redditività",
+          "Aspetto curato e buone maniere",
+          "Resistenza allo stress e forte senso di responsabilità",
+          "Modo di lavoro flessibile, orientato alla soluzione e scrupoloso",
+          "Buone conoscenze informatiche",
+          "Tedesco (conoscenze molto buone)"
+        ],
+        "en": [
+          "A few years' experience in retail sales",
+          "Completed vocational training (EFZ): retail",
+          "Customer- and sales-oriented as well as commercially sound thinking and acting",
+          "Neat appearance and good manners",
+          "Resilience and a high sense of responsibility",
+          "Flexible, solution-oriented and conscientious way of working",
+          "Good IT skills",
+          "German (very good knowledge)"
+        ],
+        "fr": [
+          "Quelques années d'expérience dans la vente de détail",
+          "Formation professionnelle achevée (CFC/EFZ): vente de détail",
+          "Façon de penser et d'agir orientée client, orientée vente et économique",
+          "Allure soignée et bonnes manières",
+          "Résistance au stress et grand sens des responsabilités",
+          "Façon de travail flexible, orientée vers les solutions et consciencieuse",
+          "Bonnes connaissances en informatique",
+          "Allemand (très bonnes connaissances)"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-wilderswil"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-migrolino-wilderswil"
+      ],
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
         }
-      }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-07T12:36:15.115Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-20T21:31:54.597Z"
     },
     {
       "id": "migrolino-e8a0d910df31",
@@ -595,7 +692,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-tankstelle-car-wash-zug/04da6b9a-8071-4a4b-a4ff-44a4b9ace7a3",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:48.984Z",
+      "crawledAt": "2026-12-15T12:36:14.763Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Chollerstrasse 1",
@@ -645,7 +742,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-09T21:24:48.984Z",
+      "validThrough": "2027-01-14T12:36:14.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -679,7 +776,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/10a5f2c2-6423-4092-b2b7-495935795aa5",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:48.475Z",
+      "crawledAt": "2026-12-15T12:36:14.426Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "streetAddress": "Bernstrasse 39",
@@ -735,7 +832,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:24:48.475Z",
+      "validThrough": "2027-02-15T12:36:14.426Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -769,7 +866,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/159ae9f4-2af8-4099-96b6-21ea410ac1ab",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:48.065Z",
+      "crawledAt": "2026-12-15T12:36:14.068Z",
       "addressLocality": "Bottmingen",
       "addressRegion": "BL",
       "streetAddress": "Schlossgasse 10",
@@ -831,89 +928,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:24:48.065Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "migrolino-64454de4792d",
-      "slug": "hr-business-partner-e-responsabile-del-team-amministrazione-hr-migrolino-suhr",
-      "slugByLocale": {
-        "it": "hr-business-partner-e-responsabile-del-team-amministrazione-hr-migrolino-suhr",
-        "en": "hr-business-partner-team-leader-hr-administration-migrolino-suhr",
-        "de": "hr-business-partner-teamleitung-hr-administration-migrolino-suhr",
-        "fr": "partenaire-rh-et-responsable-de-l-equipe-administration-rh-migrolino-suhr"
-      },
-      "company": "migrolino",
-      "companyKey": "migrolino",
-      "companyDomain": "migrolino.ch",
-      "title": "HR Business Partner & Teamleitung HR Administration",
-      "titleByLocale": {
-        "it": "HR Business Partner e responsabile del team amministrazione HR",
-        "en": "HR Business Partner & Team Leader HR Administration",
-        "de": "HR Business Partner & Teamleitung HR Administration",
-        "fr": "Partenaire RH et responsable de l’équipe Administration RH"
-      },
-      "description": "In dieser Funktion als HR Business Partner & TL HR Administration verantwortest du ein breites Spektrum operativer und strategischer HR-Themen. Dabei liegt der Fokus auf der professionellen Beratung und Unterstützung von Führungskräften und Mitarbeitenden, der Sicherstellung effizienter HR-Prozesse sowie der aktiven Mitgestaltung einer modernen und dienstleistungsorientierten HR-Arbeit. **Luogo di lavoro:** migrolino AG, Hauptsitz, Wynenfeldstrasse 3, 5034 Suhr ## Wichtige Hinweise Wir freuen uns über jede Bewerbung, können aber nur Online-Bewerbungen berücksichtigen. Bewerbungen per Post werden aus Datenschutzgründen entsorgt und nicht retourniert. ## Mansioni - Fachliche & disziplinarische Führung der HR-Assistentinnen (2 MA) - Betreuung, Beratung & Coaching der Führungskräfte und Mitarbeitenden - Begleitung und Unterstützung in disziplinarischen Massnahmen, inkl. Gesprächsführung - Selbständige Rekrutierung von Fach- und Führungskräften über die zugeteilten Bereiche - Verantwortlich für die monatlichen Abschlüsse des Zeit- und Absenzmanagement - Fahrzeug- und Schadenmanagement: Koordination mit Flottenmanagement-Firma - Betreuung und Weiterverfolgung bei Langzeitabwesenheiten, inkl. regelmässigem Update mit Versichern, Vorgesetzten und Mitarbeitenden - Key-User und erste Ansprechperson bei Fragen zu IT- & Prozessthemen im HR - Mitwirkung bei HR-Projekten ## \n• Requisiti - 2-4 Jahre: als HR-Generalist*in - Eidg. Fachausweis: als HR-Fachfrau/-mann - Sehr gute SF / SAP HR Anwenderkenntnisse - Gute Kenntnisse des Schweizer Arbeitsrecht- & Sozialversicherungssystems - Erste Führungserfahrung - Selbstständige, strukturierte und systematische Arbeitsweise - Aufgeschlossene und vernetzt denkende Persönlichkeit - Hohe IT-Affinität und Prozessverständnis - Ausgeprägte Sozial- und Beratungskompetenz - Diskretion und Vertrauenswürdigkeit - Hohe Dienstleistungs- und Kundenorientierung - Deutsch (verhandlungssicher) - Französisch (von Vorteil) ## \n• Cosa offriamo - Moderne Infrastruktur: Funktionale Bürowelt, moderne IT-Infrastruktur - Berufliche Vorsorge: Wir sind bei der Migros Pensionskasse versichert: Der An-Anteil kann zwischen 6.5 % -10.5% gewählt werden, Ag-Anteil 17% - Sozialleistungen: Bei Krankheit/Unfall beträgt die Lohnfortzahlung 90 Tage 100%, anschliesend 80%. Bei Unfall sind wir privat versichert - Mitarbeiterangebote: Lunchcheck 80.-/Monat, Gratis Parkplatz, Gratis Kaffee. - Freizeit- und Kulturangebote: 5% Rabatt auf Ferienträume bei migros-ferien.ch und interhome.ch, sowie diverse weitere Vergünstigungen - Du-Kultur: Unsere Werte werden durch die gelebte Du-Kultur unterstützt ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner 058 577 41 90 **Rekrutierungsprozess** - Vorselektion der Bewerbungen: Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen - Persönliches Video- oder Telefongespräch: Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche - Fachgespräch mit Case-Präsentation: Es werden spezifische Fachkenntnisse anhand eines Cases oder anderen Assessment-Instrumenten geprüft. Nach der Bearbeitung wird das Resultat der Führungsperson präsentiert und anschliessend gemeinsam diskutiert. Üblicherweise ist auch das Team bei der Präsentation vertreten. In der Regel werden die Gespräche durch die vorgesetzte Person geführt, ohne Vertreter*in aus dem HR. Dauer bis Rückmeldung: Bis zu drei Wochen - Angebot & Vertragsausstellung (Digital): Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und zur digitalen Signatur per E-Mail versendet. Dauer bis Rückmeldung: Bis zu einer Woche **Grado di occupazione:** 60-80%",
-      "descriptionByLocale": {
-        "it": "In questo ruolo di HR Business Partner & TL HR Administration, sei responsabile di una vasta gamma di temi operativi e strategici delle risorse umane. L'attenzione è rivolta alla consulenza e al supporto professionale per manager e dipendenti, garantendo processi HR efficienti e modellando attivamente il lavoro HR moderno e orientato al servizio. **Luogo di lavoro:** migrolino AG, quartier generale, Wynenfeldstrasse 3, 5034 Suhr ## Informazioni importanti Siamo felici di ogni applicazione, ma può solo considerare applicazioni online. Le applicazioni per posta sono smaltite per motivi di protezione dei dati e non restituite. ## Mansioni - Gestione professionale e disciplinare degli assistenti delle risorse umane (2 MA) - Supporto, consulenza e coaching dei dirigenti e dei dipendenti - Sostegno e supporto in misure disciplinari, incl. gestione delle interviste - Assunzione autonoma di specialisti e manager nelle aree assegnate - Responsabile per il completamento mensile della gestione del tempo e delle assenze - Gestione dei veicoli e dei crediti: Coordinamento con la società di gestione della flotta - Supporto e follow-up in caso di assenze a lungo termine, incl. aggiornamento regolare con assicuratori, supervisori e dipendenti - utente chiave e prima persona di contatto per domande sugli argomenti IT & processo in HR - Partecipazione ai progetti HR ##\n• Requisiti - 2-4 anni: come generalista HR - Eidg. ID professionale: come specialista HR - Conoscenza dell'utente SF / SAP HR - Buona conoscenza del diritto del lavoro svizzero e del sistema di assicurazione sociale - Prima esperienza di gestione - Metodo di lavoro autonomo, strutturato e sistematico - Personalità di pensiero aperta e in rete - Alta affinità IT e comprensione del processo - Forte competenza sociale e di consulenza - Discrezione e affidabilità - Alto servizio e orientamento del cliente - Tedesco (negoziazione-safe) - Francese (vantaggio)\n• Cosa offriamo - Modern Infrastructure: Inviting e funzionale mondo degli uffici, moderna infrastruttura IT. - Previdenza occupazionale: Siamo assicurati con il Fondo pensione Migros: quota 8,5%, quota 17%. - Prestazioni sociali: In caso di malattia e incidente, lo stipendio continua ad essere al 100% per due anni, in caso di incidente siamo assicurati privatamente. - I dipendenti offrono: Lunchcheck 80.-/mese, parcheggio gratuito, caffè gratuito. - Offerte per il tempo libero e culturale: 5% di sconto sui sogni di vacanza a migros-ferien.ch e interhome.ch. - Du cultura: I nostri valori sono sostenuti dalla cultura Du vissuta. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner 058 577 41 90 ** Processo di reclutamento** - Preselezione delle applicazioni: Rivediamo continuamente le applicazioni ricevute, creiamo una pre-selezione e le rilasciamo al gestore per la visualizzazione. La decisione di anticipare o revocare il processo di reclutamento sarà comunicata telefonicamente o via email. Durata fino al feedback: Fino a tre settimane - Video personale o conversazione telefonica: Per un gran numero di candidati, conduciamo facoltativamente una conversazione telefonica personale o video. Questo ci dà l'opportunità di conoscere più candidati in breve tempo per invitare persone adatte al prossimo round. Durata del feedback: Fino a una settimana - Discussione esperto con presentazione dei casi: La competenza specifica viene esaminata sulla base di un caso o di altri strumenti di valutazione. Dopo l'elaborazione, il risultato del leader viene presentato e poi discusso insieme. Di solito, il team è anche rappresentato alla presentazione. Di regola, le conversazioni sono condotte dal superiore, senza un rappresentante delle risorse umane. Durata fino al feedback: fino a tre settimane - Offerta & Mostra Contratto (Digitale): Dopo la nostra offerta di lavoro orale, i punti di contratto più importanti sono verificati di nuovo. Dopo accordo, il contratto viene commissionato e inviato per firma digitale via e-mail. Durata del feedback: Fino a una settimana **Grado di occupazione:** 60-80%",
-        "en": "In this role as HR Business Partner & TL HR Administration, you are responsible for a wide range of operational and strategic HR topics. The focus is on professional advice and support for managers and employees, ensuring efficient HR processes and actively shaping modern and service-oriented HR work. **Luogo di lavoro:** migrolino AG, headquarters, Wynenfeldstrasse 3, 5034 Suhr ## Important information We are happy about every application, but can only consider online applications. Applications by post are disposed of for data protection reasons and not returned. ## Mansioni - Professional & disciplinary management of the HR assistants (2 MA) - Support, advice & coaching of the managers and employees - Support and support in disciplinary measures, incl. interview management - Self-employed recruitment of specialists and managers over the assigned areas - Responsible for the monthly completion of time and absence management - Vehicle and claims management: Coordination with fleet management company - Support and follow-up in case of long-term absences, incl. regular update with insurers, supervisors and employees - Key user and first contact person for questions on IT & process topics in HR - Participation in HR projects ##\n• Requisiti - 2-4 years: as HR generalist - Eidg. Professional ID: as an HR specialist - Very good SF / SAP HR user knowledge - Good knowledge of the Swiss labour law & social insurance system - First management experience - Self-employed, structured and systematic working method - Open-minded and networked thinking personality - High IT affinity and process understanding - Strong social and consulting competence - Discretion and trustworthiness - High service and customer orientation - German (negotiation-safe) - French (advantageous) ##\n• Cosa offriamo - Modern Infrastructure: Inviting and functional office world, modern IT infrastructure. - Occupational pension provision: We are insured with Migros Pension Fund: share 8.5%, share 17%. - Social benefits: In case of illness and accident, the salary continues to be 100% for two years, in case of accident we are privately insured. - Employee offers: Lunchcheck 80.-/month, free parking, free coffee. - Leisure and cultural offers: 5% discount on holiday dreams at migros-ferien.ch and interhome.ch. - Du culture: Our values are supported by the lived Du culture. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner 058 577 41 90 **Recruitment process** - Pre-selection of applications: We continuously review applications received, create a pre-selection and release them to the manager for viewing. The decision to advance or withdraw from the recruitment process will be communicated by telephone or email. Duration until feedback: Up to three weeks - Personal video or telephone conversation: For a large number of applicants, we optionally conduct a personal telephone or video conversation. This gives us the opportunity to get to know more candidates within a short time in order to invite suitable people for the next round. Duration to feedback: Up to one week - Expert discussion with case presentation: Specific expertise is examined on the basis of a case or other assessment instruments. After processing, the result of the leader is presented and then discussed together. Usually, the team is also represented at the presentation. As a rule, the conversations are conducted by the superior, without a representative from the HR. Duration until feedback: Up to three weeks - Offer & Contract Exhibition (Digital): After our oral job offer, the most important contract points are verified again. After agreement, the contract is commissioned and sent for digital signature by e-mail. Duration to feedback: Up to one week **Grado di occupazione:** 60-80%",
-        "de": "In dieser Funktion als HR Business Partner & TL HR Administration verantwortest du ein breites Spektrum operativer und strategischer HR-Themen. Dabei liegt der Fokus auf der professionellen Beratung und Unterstützung von Führungskräften und Mitarbeitenden, der Sicherstellung effizienter HR-Prozesse sowie der aktiven Mitgestaltung einer modernen und dienstleistungsorientierten HR-Arbeit. **Luogo di lavoro:** migrolino AG, Hauptsitz, Wynenfeldstrasse 3, 5034 Suhr ## Wichtige Hinweise Wir freuen uns über jede Bewerbung, können aber nur Online-Bewerbungen berücksichtigen. Bewerbungen per Post werden aus Datenschutzgründen entsorgt und nicht retourniert. ## Mansioni - Fachliche & disziplinarische Führung der HR-Assistentinnen (2 MA) - Betreuung, Beratung & Coaching der Führungskräfte und Mitarbeitenden - Begleitung und Unterstützung in disziplinarischen Massnahmen, inkl. Gesprächsführung - Selbständige Rekrutierung von Fach- und Führungskräften über die zugeteilten Bereiche - Verantwortlich für die monatlichen Abschlüsse des Zeit- und Absenzmanagement - Fahrzeug- und Schadenmanagement: Koordination mit Flottenmanagement-Firma - Betreuung und Weiterverfolgung bei Langzeitabwesenheiten, inkl. regelmässigem Update mit Versichern, Vorgesetzten und Mitarbeitenden - Key-User und erste Ansprechperson bei Fragen zu IT- & Prozessthemen im HR - Mitwirkung bei HR-Projekten ## \n• Requisiti - 2-4 Jahre: als HR-Generalist*in - Eidg. Fachausweis: als HR-Fachfrau/-mann - Sehr gute SF / SAP HR Anwenderkenntnisse - Gute Kenntnisse des Schweizer Arbeitsrecht- & Sozialversicherungssystems - Erste Führungserfahrung - Selbstständige, strukturierte und systematische Arbeitsweise - Aufgeschlossene und vernetzt denkende Persönlichkeit - Hohe IT-Affinität und Prozessverständnis - Ausgeprägte Sozial- und Beratungskompetenz - Diskretion und Vertrauenswürdigkeit - Hohe Dienstleistungs- und Kundenorientierung - Deutsch (verhandlungssicher) - Französisch (von Vorteil) ## \n• Cosa offriamo - Moderne Infrastruktur: Funktionale Bürowelt, moderne IT-Infrastruktur - Berufliche Vorsorge: Wir sind bei der Migros Pensionskasse versichert: Der An-Anteil kann zwischen 6.5 % -10.5% gewählt werden, Ag-Anteil 17% - Sozialleistungen: Bei Krankheit/Unfall beträgt die Lohnfortzahlung 90 Tage 100%, anschliesend 80%. Bei Unfall sind wir privat versichert - Mitarbeiterangebote: Lunchcheck 80.-/Monat, Gratis Parkplatz, Gratis Kaffee. - Freizeit- und Kulturangebote: 5% Rabatt auf Ferienträume bei migros-ferien.ch und interhome.ch, sowie diverse weitere Vergünstigungen - Du-Kultur: Unsere Werte werden durch die gelebte Du-Kultur unterstützt ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner 058 577 41 90 **Rekrutierungsprozess** - Vorselektion der Bewerbungen: Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen - Persönliches Video- oder Telefongespräch: Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche - Fachgespräch mit Case-Präsentation: Es werden spezifische Fachkenntnisse anhand eines Cases oder anderen Assessment-Instrumenten geprüft. Nach der Bearbeitung wird das Resultat der Führungsperson präsentiert und anschliessend gemeinsam diskutiert. Üblicherweise ist auch das Team bei der Präsentation vertreten. In der Regel werden die Gespräche durch die vorgesetzte Person geführt, ohne Vertreter*in aus dem HR. Dauer bis Rückmeldung: Bis zu drei Wochen - Angebot & Vertragsausstellung (Digital): Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und zur digitalen Signatur per E-Mail versendet. Dauer bis Rückmeldung: Bis zu einer Woche **Grado di occupazione:** 60-80%",
-        "fr": "Dans ce rôle en tant que partenaire d'affaires en RH et administration des RH de TL, vous êtes responsable d'un large éventail de sujets opérationnels et stratégiques en RH. L'accent est mis sur les conseils et le soutien professionnels des gestionnaires et des employés, en assurant l'efficacité des processus de RH et en façonnant activement le travail des RH moderne et axé sur le service. **Luogo di lavoro:** migrolino AG, siège social, Wynenfeldstrasse 3, 5034 Suhr ## Informations importantes Nous sommes satisfaits de chaque application, mais ne pouvons considérer que les applications en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées. ## Mansioni - Gestion professionnelle et disciplinaire des adjoints aux RH (2 MA) - Soutien, conseils et encadrement des gestionnaires et des employés - Soutien et soutien aux mesures disciplinaires, y compris : gestion des entrevues - Recrutement de spécialistes et de gestionnaires indépendants dans les domaines assignés - Responsable de la gestion mensuelle du temps et de l'absence - Gestion des véhicules et des réclamations : Coordination avec l'entreprise de gestion du parc automobile - Soutien et suivi en cas d'absences de longue durée, y compris : Mise à jour régulière avec les assureurs, les superviseurs et les employés - Principaux utilisateurs et première personne-ressource pour les questions sur les TI et les processus en RH - Participation aux projets de RH ##\n• Requisiti - 2-4 ans: comme généraliste des RH - Eidg. ID professionnel: en tant que spécialiste des RH - Très bonne connaissance de l'utilisateur SF / SAP HR - Bonne connaissance du droit du travail et du système d'assurance sociale suisse - Première expérience de gestion - Travail indépendant, méthode de travail structurée et systématique - Personnalité de pensée ouverte et en réseau - Haute affinité informatique et compréhension des processus - Forte compétence en matière de conseil et de conseil - Discrétion et fiabilité - Haute orientation du service et de la clientèle - Allemand (négociation-sécurité) - Français (avantageux) ##\n• Cosa offriamo - Modern Infrastructure: Invitation et monde de bureau fonctionnel, infrastructure informatique moderne. - Pension professionnelle: Nous sommes assurés avec la Caisse Migros: part 8,5%, part 17%. - Prestations sociales: En cas de maladie et d'accident, le salaire reste de 100 % pendant deux ans, en cas d'accident, nous sommes assurés en privé. - Offres des employés: Chèque déjeuner 80.-/mois, parking gratuit, café gratuit. - Loisirs et offres culturelles: 5% de réduction sur les rêves de vacances à migros-ferien.ch et interhome.ch. - Du culture: Nos valeurs sont soutenues par la culture Du vécue. ## Contatto **Demande et contact** Tanja Bechtiger HR Business Partner 058 577 41 90 **Processus de recrutement** - Sélection préalable des demandes : Nous examinons en permanence les demandes reçues, créons une présélection et les publions au gestionnaire pour consultation. La décision d'avancer ou de se retirer du processus de recrutement sera communiquée par téléphone ou par courriel. Durée jusqu'à la rétroaction : Jusqu'à trois semaines - Vidéo personnelle ou conversation téléphonique : Pour un grand nombre de candidats, nous effectuons facultativement une conversation téléphonique personnelle ou vidéo. Cela nous donne l'occasion d'apprendre à connaître plus de candidats en peu de temps afin d'inviter des personnes appropriées pour le prochain tour. Durée de la rétroaction: Jusqu'à une semaine - Discussion d'experts avec présentation de cas: L'expertise spécifique est examinée sur la base d'un cas ou d'autres instruments d'évaluation. Après traitement, le résultat du leader est présenté puis discuté ensemble. Habituellement, l'équipe est également représentée à la présentation. En règle générale, les conversations sont menées par le supérieur, sans un représentant des RH. Durée jusqu'à retour d'information : Jusqu'à trois semaines - Offre & Exposition de contrat (numérique) : Après notre offre d'emploi oral, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé à la signature numérique par courrier électronique. Durée de la rétroaction: Jusqu'à une semaine **Grado di occupation:** 60-80%"
-      },
-      "location": "Suhr",
-      "canton": "AG",
-      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/hr-business-partner-teamleitung-hr-administration/c82f0ba2-c430-4a7a-9c76-7c78da530da3",
-      "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:47.658Z",
-      "addressLocality": "Suhr",
-      "addressRegion": "AG",
-      "streetAddress": "Wynenfeldstrasse 3",
-      "postalCode": "5034",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "sector": "Retail / Convenience Store",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26T09:02:37+01:00",
-      "postedDate": "2026-11-26T09:02:37+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/hr-business-partner-teamleitung-hr-administration/c82f0ba2-c430-4a7a-9c76-7c78da530da3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
-        ],
-        "en": [
-          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
-        ],
-        "fr": [
-          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T21:16:10.746Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:24:47.658Z",
+      "validThrough": "2027-02-18T12:36:14.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -947,7 +962,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/29c7d1be-d0c3-4d34-8cc1-b82150d32079",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:47.170Z",
+      "crawledAt": "2026-12-15T12:36:13.712Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "streetAddress": "Rotzlochstrasse 1",
@@ -1004,20 +1019,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:24:47.170Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "addetto-a-alle-vendite-migrolino-stans-ef996d": "NW",
-          "verkaufsmitarbeiter-in-migrolino-stans": "NW"
-        },
-        "en": {
-          "sales-associate-migrolino-stans-ef996d": "NW"
-        },
-        "fr": {
-          "collaborateur-rice-de-vente-migrolino-stans-ef996d": "NW"
-        }
-      }
+      "validThrough": "2027-02-24T12:36:13.712Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "migrolino-d194a0ebe388",
@@ -1038,11 +1041,11 @@
         "de": "Selbständige*r Franchisepartner*in für migrolino Shop in Lugano",
         "fr": "Partenaire franchisé indépendant pour la boutique migrolino à Lugano"
       },
-      "description": "Du übernimmst als selbständige*r Franchisepartner*in die Verantwortung für den neuen attraktiven migrolino Shop am Bahnhof Lugano. Dabei führst Du einen vielseitigen Convenience-Standort mit attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Lugano, Piazzale della Stazione, 6900 Lugano ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Frau Schneider (Managerin MF) unter +41 79 722 31 63 ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shopgeschäfts - Zielorientierte Führung und Förderung Deines Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du die vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel, in der Gastronomie oder im Tourismus - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, offenes und flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF150'000.- - Deutsch (gute Kenntnisse) - Italienisch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 0-100%",
+      "description": "Du übernimmst als selbständige*r Franchisepartner*in die Verantwortung für den neuen attraktiven migrolino Shop am Bahnhof Lugano. Dabei führst Du einen vielseitigen Convenience-Standort mit attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Lugano, Piazzale della Stazione, 6900 Lugano ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Frau Schneider (Managerin MF) unter +41 79 722 31 63 ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shopgeschäfts - Zielorientierte Führung und Förderung Deines Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du die vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel, in der Gastronomie oder im Tourismus - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, offenes und flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 150'000.- - Deutsch (gute Kenntnisse) - Italienisch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100%",
       "descriptionByLocale": {
         "it": "In qualità di partner indipendente di franchising, si assume la responsabilità del nuovo attraente negozio migrolino presso la stazione ferroviaria di Lugano. Si esegue una posizione comoda versatile con un potenziale di guadagno attraente. **Luogo di lavoro:** migrolino AG, migrolino Lugano, Piazzale della Stazione, 6900 Lugano ## Informazioni importanti Durante le ore di ufficio è possibile raggiungere la Sig.ra Schneider (Manager MF) con +41 79 722 31 63 ## Mansioni - Stabilimento della nostra azienda e funzionamento del nostro negozio con il proprio capitale - Responsabilità per la gestione operativa del sito - Responsabilità per il successo Hai gli obiettivi di bilancio concordati ##\n• Requisiti\n- Diversi anni: Esperienza nel commercio al dettaglio del cibo, della gastronomia o del turismo\n- Completo di apprendistato professionale (EFZ): Completato la formazione di base o addizionale nel commercio al dettaglio, gastronomia, industria di viaggi o di stazioni di servizio con successiva carriera di successo\n- Esperienza nella vendita al dettaglio (settore della convenienza)\n- Molti anni di esperienza nella gestione dei dipendenti e del know-how aziendale\n- Alto senso di responsabilità per il corso di business, dipendenti e assistenza clienti\n- La volontà superiore alla media di eseguire come venditore e leader\n- Il pensiero e la recitazione, aperti e flessibili\n- Prontezza per l'istruzione e la formazione continua (prontezza e capacità di imparare)\n- Mezzi finanziari per finanziare le merci e la gestione del funzionamento di CHF 150'000. -\n- Tedesco (buona conoscenza)\n- Italiano (negoziabile) ##\n• Cosa di friamo\n- Sistema di franchising di successo: i nostri franchisees ricevono il diritto di adottare il marchio migrolino e il concetto di migrolino di successo.\n- Servizio e servizi: Vi alleviamo di molti\n• Compiti. Ti concentri sui tuoi clienti, sulla tua area di vendita e sulla gestione dei dipendenti di successo.\n- Gestione di più sedi: abilitamo anche franchisee particolarmente di successo per gestire più posizioni (multiple operations).\n- Partenariato affidabile: Il nostro team dedicato ed esperto presso la sede di Suhr accompagna e consiglia i franchisees dal primo giorno.\n- Riduzione del rischio: Il sistema di franchising migrolino offre un rischio ridotto per la vostra indipendenza: Inizia con un modello di business di successo. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 0-100 %",
         "en": "As an independent franchise partner, you assume responsibility for the new attractive migrolino shop at Lugano Train Station. You run a versatile convenience location with attractive earnings potential. ## Mansioni - Establishment of our own company and operation of our shop with our own capital - Responsibility for the operational management of the site - Responsibility for the successful operation and further development of the shop business - Target-oriented management and promotion of your team, including independent recruitment - Ensuring the implementation of the migrolino concept and compliance with standards - Responsibility for attracting new customers as well as business results, turnover and costs - Control and improvements of the process organization - in cooperation with migrolino AG - Responsibility for compliance and enforcement of health protection, occupational safety and hygiene regulations - Achieve or exceed due to the good cooperation with the headquarters You have the agreed budget goals ##\n• Requisiti - Several years: Experience in the retail trade with food, in the catering or tourism - Completed vocational apprenticeship (EFZ): Completed basic or additional training in the retail trade, the catering, the travel industry or the petrol station business with subsequent successful career - Experience in the retail sector (ideally convenience segment) - Many years of experience in the management of employees and business know-how - High sense of responsibility with regard to the course of business, employees and customer support - Above-average willingness to perform as a sales and management personality - Team-oriented, open and flexible thinking and acting - Readiness for continuous further education and training (willingness and ability to learn) - Financial means for financing the goods and the management of the operation of CHF150'000.- - German (good knowledge) - Italian (safe to negotiate) ##\n• Cosa offriamo - Successful franchising system: our franchisees receive the right to adopt the migrolino brand and the successful migrolino concept. - Experienced services and services: we relieve you of many\n• Tasks. You focus on your customers, your sales area and successful employee management. - Management of several locations: We also enable particularly successful franchisees to manage several locations (multiple operations). Reliable partnership: Our dedicated and experienced team at the headquarters in Suhr accompanies and advises the franchisees from day one. - Reduced risk: The migrolino franchising system offers you a reduced risk for your independence: you start with a successful business model. ## Contatto ## Application & Contact Tanja Bechtiger HR Business Partner - LinkedIn - xing",
-        "de": "Du übernimmst als selbständige*r Franchisepartner*in die Verantwortung für den neuen attraktiven migrolino Shop am Bahnhof Lugano. Dabei führst Du einen vielseitigen Convenience-Standort mit attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Lugano, Piazzale della Stazione, 6900 Lugano ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Frau Schneider (Managerin MF) unter +41 79 722 31 63 ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shopgeschäfts - Zielorientierte Führung und Förderung Deines Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du die vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel, in der Gastronomie oder im Tourismus - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, offenes und flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF150'000.- - Deutsch (gute Kenntnisse) - Italienisch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 0-100%",
+        "de": "Du übernimmst als selbständige*r Franchisepartner*in die Verantwortung für den neuen attraktiven migrolino Shop am Bahnhof Lugano. Dabei führst Du einen vielseitigen Convenience-Standort mit attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Lugano, Piazzale della Stazione, 6900 Lugano ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Frau Schneider (Managerin MF) unter +41 79 722 31 63 ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shopgeschäfts - Zielorientierte Führung und Förderung Deines Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du die vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel, in der Gastronomie oder im Tourismus - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, offenes und flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 150'000.- - Deutsch (gute Kenntnisse) - Italienisch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100%",
         "fr": "En tant que partenaire de franchise indépendant, vous assumez la responsabilité de la nouvelle boutique de migrants attrayante à la gare de Lugano. Vous dirigez un emplacement polyvalent avec un potentiel de gains attrayant. ## Mansioni - Création de notre propre entreprise et exploitation de notre boutique avec notre propre capital - Responsabilité de la gestion opérationnelle du site - Responsabilité de l'exploitation réussie et du développement ultérieur de l'entreprise - Gestion ciblée et promotion de votre équipe, y compris le recrutement indépendant - Assurer la mise en œuvre du concept migrolino et le respect des normes - Responsabilité d'attirer de nouveaux clients ainsi que les résultats commerciaux, le chiffre d'affaires et les coûts - Contrôle et améliorations de l'organisation du processus - en coopération avec migrolino AG - Responsabilité de la conformité et de l'application des règlements de protection de la santé, de sécurité et d'hygiène du travail - Atteindre ou dépasser en raison de la bonne coopération avec le siège Vous avez les objectifs budgétaires convenus ##\n• Requisiti - Plusieurs années: Expérience dans le commerce de détail avec l'alimentation, dans la restauration ou le tourisme - Apprentissage professionnel complété (EFZ): Achevé une formation de base ou complémentaire dans le commerce de détail, la restauration, l'industrie du voyage ou l'activité de la station essence avec une carrière réussie ultérieure - Expérience dans le secteur du commerce de détail (segment idéal de commodité) - De nombreuses années d'expérience dans la gestion des salariés et du savoir-faire des entreprises - Hautes responsabilités en ce qui concerne le déroulement des affaires, les employés et le soutien à la clientèle - Volonté supérieure à la moyenne d'agir en tant que personnalité de vente et de gestion - Réflexion et action orientées vers l'équipe, ouvertes et flexibles - Prêt à poursuivre l'éducation et la formation continues (volonté et aptitude à apprendre) - Moyens financiers pour le financement des biens et la gestion du fonctionnement de CHF 150'000.- - Allemand (bonne connaissance) - Italien (sûr à négocier) ##\n• Cosa offriamo - Franchise réussie : nos franchisés ont le droit d'adopter la marque migrolino et le concept migrolino réussi. - Services et services expérimentés : nous vous assurons de beaucoup\n• Des tâches. Vous vous concentrez sur vos clients, votre secteur de vente et la gestion réussie des employés. - Gestion de plusieurs emplacements : Nous permettons également aux franchisés particulièrement performants de gérer plusieurs emplacements (opérations multiples). Partenariat fiable : Notre équipe dévouée et expérimentée au siège de Suhr accompagne et conseille les franchisés dès le premier jour. - Risque réduit : Le système de franchise de migration vous offre un risque réduit pour votre indépendance : vous commencez par un modèle commercial réussi. ## Contatto ## Demande et contact Tanja Bechtiger Partenaire d'affaires RH - LinkedIn - xing"
       },
       "location": "Lugano",
@@ -1050,7 +1053,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-lugano/7d058826-a381-4151-8b65-e19c6e67e0fb",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:46.775Z",
+      "crawledAt": "2026-12-15T12:36:13.399Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddress": "Piazzale della Stazione",
@@ -1098,7 +1101,115 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:24:46.775Z",
+      "validThrough": "2027-01-14T12:36:13.399Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "migrolino-11cf9283044b",
+      "slug": "addetto-a-alle-vendite-migrolino-stans-ef996d",
+      "slugByLocale": {
+        "de": "verkaufsmitarbeiter-in-migrolino-stans",
+        "it": "addetto-a-alle-vendite-migrolino-stans-ef996d",
+        "en": "sales-associate-migrolino-stans-ef996d",
+        "fr": "collaborateur-rice-de-vente-migrolino-stans-ef996d"
+      },
+      "company": "migrolino",
+      "companyKey": "migrolino",
+      "companyDomain": "migrolino.ch",
+      "title": "Verkaufsmitarbeiter*in",
+      "titleByLocale": {
+        "de": "Verkaufsmitarbeiter*in",
+        "it": "Addetto/a alle vendite",
+        "en": "Sales Assistant",
+        "fr": "Vendeur / Vendeuse"
+      },
+      "description": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. **Luogo di lavoro:** migrolino Shop, Rotzlochstrasse 1, 6370 Stans ## Wichtige Hinweise Dein Kontakt: Manuela Burch, migrol.stans@migrolino.com, Tel.Nr.: +41 41 612 20 25 ## Mansioni - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ## \n• Requisiti - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Auch als Quereinsteiger*in bist du herzlich willkommen - Keine Aus-/Weiterbildung gefordert - Schweizerdeutsch (sehr gute Kenntnisse) - Deutsch (sehr gute Kenntnisse) ## Contatto **Bewerbung & Kontakt** Janine Fischer Assistentin HR **Grado di occupazione:** 40-50%",
+      "descriptionByLocale": {
+        "de": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. Luogo di lavoro: migrolino Shop, Rotzlochstrasse 1, 6370 Stans ## Wichtige Hinweise Dein Kontakt: Manuela Burch, migrol.stans@migrolino.com, Tel.Nr.: +41 41 612 20 25 ## Mansioni - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ## \n• Requisiti - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Auch als Quereinsteiger*in bist du herzlich willkommen - Keine Aus-/Weiterbildung gefordert - Schweizerdeutsch (sehr gute Kenntnisse) - Deutsch (sehr gute Kenntnisse) ## Contatto Bewerbung & Kontakt Janine Fischer Assistentin HR Grado di occupazione: 40-50%",
+        "it": "Dimostra il tuo impegno e la tua passione in un negozio migrolino e conquista ogni giorno i nostri clienti. Luogo di lavoro: migrolino Shop, Rotzlochstrasse 1, 6370 Stans ## Informazioni importanti Il tuo contatto: Manuela Burch, migrol.stans@migrolino.com, Tel.: +41 41 612 20 25 ## Mansioni - Incasso degli acquisti effettuati nel negozio e vendita degli articoli disponibili nell'area cassa (tra cui prodotti da forno, sigarette, biglietti della lotteria, tessere per il lavaggio, ecc.) - Consulenza e vendita dell'intera gamma di prodotti, in particolare vendita di offerte aggiuntive e impegno nelle campagne fedeltà e in altre promozioni - Responsabilità per una gestione e una rendicontazione della cassa impeccabili - Monitoraggio delle vendite del negozio e di eventuali altri reparti - Controllo delle bolle di consegna, delle attività di ordinazione, della cura e della presentazione dei prodotti, compreso controllo dei prezzi ## \n• Requisiti - Approccio e comportamento orientati al cliente e alle vendite, nonché di tipo economico - Aspetto curato e buone maniere - Buone conoscenze informatiche - Capacità di sopportare lo stress e senso di responsabilità elevato - Metodo di lavoro flessibile, orientato alla soluzione e scrupoloso - Sei il/la benvenuto/a anche come persona in riconversione professionale - Non è richiesta alcuna formazione/perfezionamento professionale - Svizzero tedesco (ottima conoscenza) - Tedesco (ottima conoscenza) ## Contatto Candidatura e contatto Janine Fischer Assistente HR Grado di occupazione: 40-50%",
+        "en": "Demonstrate your commitment and passion in a migrolino shop and delight our customers anew every day. Place of work: migrolino shop, Rotzlochstrasse 1, 6370 Stans ## Important information Your contact: Manuela Burch, migrol.stans@migrolino.com, Tel.: +41 41 612 20 25 ## Duties - Taking payment for shop purchases and selling items from the checkout area (including baked goods, cigarettes, lottery tickets, laundry cards, etc.) - Providing advice and making sales across the entire product range, in particular selling additional products and getting involved in loyalty campaigns and other promotions - Responsibility for flawless cash management and cash reconciliation - Monitoring sales in the shop and any other areas - Checking delivery notes, handling orders, maintaining and presenting goods, including Price checks ## \n• Requirements - Customer- and sales-oriented as well as commercially minded thinking and actions - Well-groomed appearance and good manners - Good IT skills - Resilience and a high sense of responsibility - Flexible, solution-oriented and conscientious way of working - You are also very welcome as a career changer - No education/training required - Swiss German (very good command) - German (very good command) ## Contact Application & Contact Janine Fischer HR Assistant Working hours: 40–50%",
+        "fr": "Fais preuve d’engagement et de passion dans un magasin migrolino et enchante nos clientes et nos clients chaque jour. Lieu de travail : magasin migrolino, Rotzlochstrasse 1, 6370 Stans ## Remarques importantes Ton contact : Manuela Burch, migrol.stans@migrolino.com, n° de tél. : +41 41 612 20 25 ## Missions - Encaissement des achats effectués dans le magasin ainsi que vente des produits proposés dans la zone des caisses (notamment produits de boulangerie, cigarettes, billets de loterie, cartes de lavage, etc.) - Conseil et vente sur l’ensemble de l’offre, notamment vente d’offres complémentaires ainsi que participation aux campagnes de fidélité et à d’autres actions - Responsabilité d’une gestion et d’un décompte de caisse irréprochables - Suivi des ventes du magasin ainsi que d’éventuels autres rayons - Contrôle des bons de livraison, des commandes, de l’entretien et de la présentation des marchandises, y compris du contrôle des prix ## \n• Requisiti - Réflexion et action orientées vers la clientèle et la vente, ainsi que de manière économique - Apparence soignée et bonnes manières - Bonnes connaissances en informatique - Résistance au stress et grand sens des responsabilités - Méthode de travail flexible, orientée vers les solutions et consciencieuse - Tu es également le/la bienvenu(e) en tant que candidat(e) en reconversion professionnelle - Aucune formation initiale ou continue requise - Suisse allemand (très bonnes connaissances) - Allemand (très bonnes connaissances) ## Contatto Candidature et contact Janine Fischer Assistante RH Grado di occupazione : 40-50 %"
+      },
+      "location": "Stans",
+      "canton": "NW",
+      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/3812e44b-77ed-4d05-bc4d-93283bc468d6",
+      "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:36:12.985Z",
+      "addressLocality": "Stans",
+      "addressRegion": "NW",
+      "streetAddress": "Rotzlochstrasse 1",
+      "postalCode": "6370",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "sector": "Retail / Convenience Store",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30T10:48:16+01:00",
+      "postedDate": "2026-11-30T10:48:16+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/3812e44b-77ed-4d05-bc4d-93283bc468d6",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Pensare e agire orientati al cliente, alle vendite e in senso economico",
+          "Aspetto curato e buone maniere",
+          "Buone conoscenze informatiche",
+          "Resistenza allo stress e alto senso di responsabilità",
+          "Modo di lavoro flessibile, orientato alla soluzione e coscienzioso",
+          "Anche persone provenienti da altri settori sono benvenute/o",
+          "Nessuna formazione iniziale o continua richiesta",
+          "Svizzero-tedesco e tedesco: conoscenze molto buone"
+        ],
+        "en": [
+          "Customer-, sales- and commercially oriented thinking and acting",
+          "Well-groomed appearance and good manners",
+          "Good IT skills",
+          "Resilience and a high sense of responsibility",
+          "Flexible, solution-oriented and conscientious way of working",
+          "Career changers are equally welcome",
+          "No initial or further training required",
+          "Swiss German and German: very good knowledge"
+        ],
+        "fr": [
+          "Pensée et action orientées client, vente et économique",
+          "Apparence soignée et bonnes manières",
+          "Bonnes connaissances en informatique",
+          "Résistance au stress et grand sens des responsabilités",
+          "Méthode de travail flexible, orientée solutions et consciencieuse",
+          "Les personnes en reconversion sont également les bienvenues",
+          "Aucune formation initiale ou continue exigée",
+          "Suisse-allemand et allemand : très bonnes connaissances"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-stans"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-migrolino-stans"
+      ],
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-28T12:36:12.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1106,33 +1217,33 @@
       "slug": "selbstandige-r-franchisepartner-in-per-migrolino-shop-im-prattigau-migrolino-schiers",
       "slugByLocale": {
         "it": "selbstandige-r-franchisepartner-in-per-migrolino-shop-im-prattigau-migrolino-schiers",
-        "en": "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers",
+        "en": "independent-franchise-partner-for-migrolino-shop-in-prattigau-migrolino-schiers",
         "de": "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers",
-        "fr": "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers"
+        "fr": "partenaire-franchise-independant-du-magasin-migrolino-a-prattigau-migrolino-schiers"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
       "companyDomain": "migrolino.ch",
       "title": "Selbständige*r Franchisepartner*in für migrolino Shop im Prättigau",
       "titleByLocale": {
-        "it": "Selbständige*r Franchisepartner*in per migrolino Shop im Prättigau",
-        "en": "Selbständige*r Franchisepartner*in für migrolino Shop im Prättigau",
+        "it": "Partner in franchising indipendente per il negozio migrolino di Prettigovia",
+        "en": "Independent franchise partner for migrolino shop in Prättigau",
         "de": "Selbständige*r Franchisepartner*in für migrolino Shop im Prättigau",
-        "fr": "Selbständige*r Franchisepartner*in für migrolino Shop im Prättigau"
+        "fr": "Partenaire franchisé indépendant du magasin Migrolino à Prättigau"
       },
-      "description": "In der Region Prättigau übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop. Du führst einen vielseitigen Convenience-Standort mit einem etablierten Kundenstamm und attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Herr Wittenwiler (RVL) unter +41 78 710 40 24. ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-Geschäfts - Zielorientierte Führung und Förderung Ihres Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortlich für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortlich für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du Deine vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, Offenes und Flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 200'000 - Deutsch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100%",
+      "description": "In der Region Prättigau übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop. Du führst einen vielseitigen Convenience-Standort mit einem etablierten Kundenstamm und attraktiven Ertragspotenzialen.\n\n**Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers\n\n## Wichtige Hinweise\n\nWährend den Bürozeiten erreichen Sie Herr Wittenwiler (RVL) unter +41 78 710 40 24.\n\n## Mansioni\n\n- Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital\n- Verantwortung für die operative Geschäftsführung des Standortes\n- Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-Geschäfts\n- Zielorientierte Führung und Förderung Ihres Teams, inkl. eigenständiger Rekrutierung\n- Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards\n- Verantwortlich für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten\n- Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG\n- Verantwortlich für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften\n- Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du Deine vereinbarten Budgetziele\n\n## Requisiti\n\n- Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie\n- Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn\n- Erfahrung im Retail (idealerweise Convenience-Segment)\n- Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung\n- Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how\n- Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit\n- Teamorientiertes, Offenes und Flexibles Denken und Handeln\n- Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit)\n- Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 200'000\n- Deutsch (verhandlungssicher)\n\n## Cosa offriamo\n\n- Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen.\n- Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung.\n- Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe).\n- Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an.\n- Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell.\n\n## Contatto\n\n**Bewerbung & Kontakt**\n\nTanja Bechtiger\nHR Business Partner\n\n**Grado di occupazione:** 100%",
       "descriptionByLocale": {
-        "it": "Nella regione di Prättigau, come partner indipendente di franchising, si assume la responsabilità di un attraente negozio di migrolino. Si esegue una posizione comoda versatile con una base clienti consolidata e un potenziale di guadagno attraente. **Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers ## Informazioni importanti Durante le ore di ufficio è possibile raggiungere Mr Wittenwiler (RVL) il +41 78 710 40 24. ## Mansioni - Stabilimento della nostra azienda e funzionamento del nostro negozio con il nostro proprio capitale - Responsabilità per la gestione operativa del sito - Responsabilità per il funzionamento riuscito e l'ulteriore sviluppo del negozio business - Gestione orientata al target e promozione del vostro team, tra cui reclutamento indipendente - Garantire l'attuazione del concetto di migrolino e la conformità con gli standard - Responsabilità per attirare nuovi clienti, nonché i miglioramenti del processo di business, il fatturato e i costi\n• Requisiti\n- Diversi anni: Esperienza nel commercio al dettaglio del cibo e della gastronomia\n- Completo di apprendistato professionale (EFZ): Completato la formazione di base o addizionale nel commercio al dettaglio, gastronomia, industria di viaggi o di stazioni di servizio con successiva carriera di successo\n- Esperienza nella vendita al dettaglio (settore della convenienza)\n- Alto senso di responsabilità per il corso di business, dipendenti e assistenza clienti\n- Molti anni di esperienza nella gestione dei dipendenti e del know-how aziendale\n- La volontà superiore alla media di eseguire come venditore e leader\n- Il pensiero e la recitazione, aperti e flessibili\n- Prontezza per l'istruzione e la formazione continua (prontezza e capacità di imparare)\n- Risorse finanziarie per finanziare le merci e la gestione del funzionamento di CHF 200.000\n- in tedesco (negotiation-safe) ##\n• Cosa di friamo\n- Sistema di franchising di successo: i nostri franchisees ricevono il diritto di adottare il marchio migrolino e il concetto di migrolino di successo.\n- Servizio e servizi: Vi alleviamo di molti\n• Compiti. Ti concentri sui tuoi clienti, sulla tua area di vendita e sulla gestione dei dipendenti di successo.\n- Gestione di più sedi: abilitamo anche franchisee particolarmente di successo per gestire più posizioni (multiple operations).\n- Partenariato affidabile: Il nostro team dedicato ed esperto presso la sede di Suhr accompagna e consiglia i franchisees dal primo giorno.\n- Riduzione del rischio: Il sistema di franchising migrolino offre un rischio ridotto per la vostra indipendenza: Inizia con un modello di business di successo. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100 %",
-        "en": "In the Prättigau region, as an independent franchise partner, you take on the responsibility for an attractive migrolino shop. You run a versatile convenience location with an established customer base and attractive earnings potential. **Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers ## Important information During office hours you can reach Mr Wittenwiler (RVL) on +41 78 710 40 24. ## Mansioni - Establishment of our own company and operation of our shop with our own capital - Responsibility for the operational management of the site - Responsibility for the successful operation and further development of the shop business - Target-oriented management and promotion of your team, including independent recruitment - Ensuring the implementation of the migrolino concept and compliance with standards - Responsibility for attracting new customers as well as business results, turnover and costs - Control and improvements of the process organization - in cooperation with migrolino AG - Responsibility for compliance and enforcement of health protection, occupational safety and hygiene regulations - Through the good cooperation with the headquarters you achieve or exceed your agreed budget goals ##\n• Requirements\n- Several years: Experience in the retail trade in food and in the gastronomy\n- Completed vocational apprenticeship (EFZ): Completed basic or additional training in the retail trade, gastronomy, travel industry or petrol station business with subsequent successful career\n- Experience in retail (ideally convenience segment)\n- High sense of responsibility regarding the course of business, employees and customer support\n- Many years of experience in managing employees and business know-how\n- Above-average willingness to perform as a salesperson and leader\n- Team-oriented, open and flexible thinking and acting\n- Readiness for continuing education and training (readiness and ability to learn)\n- Financial resources to finance the goods and management of the operation of CHF 200,000\n- in German (negotiation-safe) ##\n• Cosa of friamo\n- Successful franchising system: Our franchisees receive the right to adopt the migrolino brand and the successful migrolino concept.\n- Service and services: We relieve you of many\n• Tasks. You focus on your customers, your sales area and successful employee management.\n- Managing multiple locations: We also enable particularly successful franchisees to manage multiple locations (multiple operations).\n- Reliable partnership: Our dedicated and experienced team at the headquarters in Suhr accompanies and advises the franchisees from day one.\n- Reduced risk: The migrolino franchising system offers you a reduced risk for your independence: You start with a successful business model. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100 %",
-        "de": "In der Region Prättigau übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop. Du führst einen vielseitigen Convenience-Standort mit einem etablierten Kundenstamm und attraktiven Ertragspotenzialen. **Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers ## Wichtige Hinweise Während den Bürozeiten erreichen Sie Herr Wittenwiler (RVL) unter +41 78 710 40 24. ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-Geschäfts - Zielorientierte Führung und Förderung Ihres Teams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards - Verantwortlich für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG - Verantwortlich für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du Deine vereinbarten Budgetziele ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, Offenes und Flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 200'000 - Deutsch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100%",
-        "fr": "Dans la région de Prättigau, en tant que partenaire de franchise indépendant, vous assumez la responsabilité d'une boutique de migrants attrayante. Vous exploitez un emplacement polyvalent avec une base de clients établie et un potentiel de gains attrayant. **Luogo di lavoro:** migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers ## Informations importantes Pendant les heures de bureau, vous pouvez rejoindre M. Wittenwiler (RVL) au +41 78 710 40 24. ## Mansioni - Création de notre propre entreprise et exploitation de notre boutique avec notre propre capital - Responsabilité de la gestion opérationnelle du site - Responsabilité de l'exploitation réussie et du développement ultérieur de l'entreprise de magasin - Gestion ciblée et promotion de votre équipe, y compris le recrutement indépendant - Assurer la mise en œuvre du concept migrolino et le respect des normes - Responsabilité d'attirer de nouveaux clients ainsi que les résultats commerciaux, le chiffre d'affaires et les coûts - Contrôle et améliorations de l'organisation du processus - en coopération avec migrolino AG - Responsabilité de la conformité et de l'application des règlements en matière de protection de la santé, de sécurité et d'hygiène au travail - Grâce à la bonne coopération avec le siège social, vous atteignez ou dépassez vos objectifs budgétaires convenus ##\n• Exigences\n- Plusieurs années : Expérience dans le commerce de détail de l'alimentation et de la gastronomie\n- Apprentissage professionnel terminé (EFZ): Formation de base ou complémentaire complète dans le commerce de détail, la gastronomie, l'industrie du voyage ou la station-service avec une carrière ultérieure réussie\n- Expérience dans le commerce de détail (segment idéal de commodité)\n- Un haut sens des responsabilités concernant le déroulement des affaires, les employés et le soutien à la clientèle\n- De nombreuses années d'expérience dans la gestion des salariés et le savoir-faire des entreprises\n- Volonté supérieure à la moyenne de se produire en tant que vendeur et leader\n- Réflexion et action orientées vers l'équipe, ouvertes et flexibles\n- Préparation à l'éducation et à la formation continues (préparation et aptitude à apprendre)\n- Ressources financières pour financer les biens et la gestion de l'opération de CHF 200 000\n- en allemand (négociation-sécurité) ##\n• Cosa de friamo\n- Franchise réussie : Nos franchisés ont le droit d'adopter la marque migrolino et le concept migrolino réussi.\n- Service et services: Nous vous assurons de beaucoup\n• Des tâches. Vous vous concentrez sur vos clients, votre secteur de vente et la gestion réussie des employés.\n- Gestion de plusieurs emplacements : Nous permettons également aux franchisés particulièrement performants de gérer plusieurs emplacements (opérations multiples).\n- Partenariat fiable : Notre équipe dévouée et expérimentée au siège de Suhr accompagne et conseille les franchisés dès le premier jour.\n- Risque réduit : Le système de franchise migrolino vous offre un risque réduit pour votre indépendance : Vous commencez par un modèle d'affaires réussi. ## Contatto **Application & Contact** Tanja Bechdiger HR Business Partner **Grado di occupationazione:** 100 %"
+        "it": "Nella regione del Prettigovia, in qualità di partner franchising indipendente, sarai responsabile di un attraente negozio migrolino. Gestisci un minimarket diversificato con una base di clienti consolidata e un potenziale di guadagno interessante.\n\nLuogo di lavoro: migrolino AG, negozio migrolino Regione Prettigovia, ., 7220 Schiers\n\nNote importanti\n\nDurante gli orari d'ufficio potete contattare il signor Wittenwiler (RVL) al numero +41 78 710 40 24.\n\nMansioni\n\n- Fondare la nostra azienda e gestire il nostro negozio con il nostro capitale\n- Responsabile della gestione operativa della location\n- Responsabile del funzionamento di successo e dell'ulteriore sviluppo dell'attività del negozio\n- Leadership orientata agli obiettivi e promozione del tuo team, compreso il reclutamento indipendente\n- Garantire l'attuazione del concetto migrolino e il rispetto degli standard\n- Responsabile dell'acquisizione di nuovi clienti, nonché dei risultati aziendali, delle vendite e dei costi\n- Controllo e miglioramento dell'organizzazione dei processi – in collaborazione con migrolino AG\n- Responsabile del rispetto e dell'applicazione delle norme in materia di tutela della salute, sicurezza e igiene del lavoro\n- Attraverso una buona collaborazione con la sede centrale, raggiungerai o supererai gli obiettivi di budget concordati\n\nOggetti di scena\n\n- Diversi anni: Esperienza nel commercio al dettaglio di prodotti alimentari e nel settore della ristorazione\n- Apprendistato professionale completato (EFZ): formazione di base o integrativa completata nel commercio al dettaglio, nella gastronomia, nel settore dei viaggi o nel settore delle stazioni di servizio con successiva carriera professionale di successo\n- Esperienza nella vendita al dettaglio (idealmente nel segmento convenienza)\n- Elevato senso di responsabilità in relazione alle operazioni aziendali, ai dipendenti e al servizio al cliente\n- Esperienza pluriennale nella gestione dei dipendenti e del know-how aziendale\n- Disponibilità superiore alla media a esibirsi come personalità di vendita e di leadership\n- Pensiero e azione orientati al team, aperti e flessibili\n- Disponibilità a proseguire l'istruzione e la formazione continua (disponibilità e capacità di apprendere)\n- Risorse finanziarie per finanziare i beni e gestire l'attività di CHF 200.000\n- Tedesco (fluente per gli affari)\n\nCosa offriamo\n\n- Sistema di franchising di successo: i nostri affiliati hanno il diritto di rilevare il marchio migrolino e il concetto di successo migrolino.\n- Servizi consolidati: vi solleviamo da molti compiti. Ti concentrerai sui tuoi clienti, sulla tua area di vendita e sulla gestione di successo dei dipendenti.\n- Gestione di più sedi: consentiamo agli affiliati di particolare successo anche di gestire più sedi (operazioni multiple).\n- Partnership affidabile: il nostro team impegnato ed esperto presso la sede centrale di Suhr supporta e consiglia gli affiliati fin dal primo giorno.\n- Rischio ridotto: il sistema franchising migrolino vi offre un rischio ridotto per la vostra indipendenza: iniziate con un modello di business di successo.\n\nContatto\n\nApplicazione e contatto\n\nTanja Bechtiger\nPartner commerciale delle risorse umane\n\nTasso di occupazione: 100%",
+        "en": "In the Prättigau region, as an independent franchise partner, you will take responsibility for an attractive migrolino shop. You run a diverse convenience store with an established customer base and attractive earnings potential.\n\nLuogo di lavoro: migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers\n\nImportant instructions\n\nDuring office hours you can reach Mr Wittenwiler (RVL) on +41 78 710 40 24.\n\nMansioni\n\n- Founding our own company and running our shop with our own capital\n- Responsible for the operational management of the location\n- Responsible for the successful operation and further development of the shop business\n- Goal-oriented leadership and promotion of your team, including independent recruitment\n- Ensuring the implementation of the migrolino concept and compliance with standards\n- Responsible for acquiring new customers as well as business results, sales and costs\n- Control and improvements to the process organization – in collaboration with migrolino AG\n- Responsible for compliance and enforcement of health protection, occupational safety and hygiene regulations\n- Through good cooperation with headquarters, you will achieve or exceed your agreed budget goals\n\nProps\n\n- Several years: Experience in the food retail trade and in the catering industry\n- Completed vocational apprenticeship (EFZ): Completed basic or additional training in retail, gastronomy, the travel industry or the petrol station business with a subsequent successful professional career\n- Experience in retail (ideally convenience segment)\n- High sense of responsibility in relation to business operations, employees and customer service\n- Many years of experience in managing employees and business know-how\n- Above-average willingness to perform as a sales and leadership personality\n- Team-oriented, open and flexible thinking and acting\n- Willingness for ongoing further education and training (willingness and ability to learn)\n- Financial resources to finance the goods and run the business of CHF 200,000\n- German (business fluent)\n\nCosa offriamo\n\n- Successful franchising system: Our franchisees receive the right to take over the migrolino brand and the successful migrolino concept.\n- Well-established services: We relieve you of many tasks. You concentrate on your customers, your sales area and successful employee management.\n- Management of several locations: We also enable particularly successful franchisees to manage several locations (multiple operations).\n- Reliable partnership: Our committed and experienced team at the headquarters in Suhr supports and advises franchisees from day one.\n- Reduced risk: The migrolino franchising system offers you a reduced risk for your independence: you get started with a successful business model.\n\nContatto\n\nApplication & Contact\n\nTanja Bechtiger\nHR Business Partner\n\nOccupancy rate: 100%",
+        "de": "In der Region Prättigau übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop. Du führst einen vielseitigen Convenience-Standort mit einem etablierten Kundenstamm und attraktiven Ertragspotenzialen.\n\nLuogo di lavoro: migrolino AG, migrolino Shop Region Prättigau, ., 7220 Schiers\n\nWichtige Hinweise\n\nWährend den Bürozeiten erreichen Sie Herr Wittenwiler (RVL) unter +41 78 710 40 24.\n\nMansioni\n\n- Gründung einer eigenen Firma und Betreibung unseres Shops mit dem eigenen Kapital\n- Verantwortung für die operative Geschäftsführung des Standortes\n- Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-Geschäfts\n- Zielorientierte Führung und Förderung Ihres Teams, inkl. eigenständiger Rekrutierung\n- Sicherstellung der Umsetzung des migrolino Konzeptes und Einhaltung der Standards\n- Verantwortlich für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten\n- Kontrolle sowie Verbesserungen der Ablauforganisation – in Zusammenarbeit mit der migrolino AG\n- Verantwortlich für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften\n- Durch die gute Zusammenarbeit mit dem Hauptsitz erreichst oder übertriffst Du Deine vereinbarten Budgetziele\n\nRequisiti\n\n- Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie\n- Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn\n- Erfahrung im Retail (idealerweise Convenience-Segment)\n- Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung\n- Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how\n- Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit\n- Teamorientiertes, Offenes und Flexibles Denken und Handeln\n- Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit)\n- Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 200'000\n- Deutsch (verhandlungssicher)\n\nCosa offriamo\n\n- Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen.\n- Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung.\n- Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe).\n- Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an.\n- Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell.\n\nContatto\n\nBewerbung & Kontakt\n\nTanja Bechtiger\nHR Business Partner\n\nGrado di occupazione: 100%",
+        "fr": "Dans la région du Prättigau, en tant que partenaire franchisé indépendant, vous prenez la responsabilité d'un magasin migrolino attrayant. Vous dirigez un magasin de proximité diversifié avec une clientèle établie et un potentiel de revenus attractif.\n\nLieu de travail : migrolino AG, migrolino Shop Région Prättigau, ., 7220 Schiers\n\nInstructions importantes\n\nPendant les heures de bureau, vous pouvez joindre M. Wittenwiler (RVL) au +41 78 710 40 24.\n\nManoir\n\n- Créer notre propre entreprise et gérer notre boutique avec notre propre capital\n- Responsable de la gestion opérationnelle du site\n- Responsable du bon fonctionnement et du développement ultérieur de l'activité du magasin\n- Leadership axé sur les objectifs et soutien à votre équipe, y compris un recrutement indépendant\n- Assurer la mise en œuvre du concept migrolino et le respect des normes\n- Responsable de l'acquisition de nouveaux clients ainsi que des résultats commerciaux, des ventes et des coûts\n- Contrôle et améliorations de l'organisation des processus – en collaboration avec migrolino AG\n- Responsable du respect et de l'application des réglementations en matière de protection de la santé, de sécurité et d'hygiène au travail\n- Grâce à une bonne coopération avec le siège, vous atteindrez ou dépasserez vos objectifs budgétaires convenus\n\nAccessoires\n\n- Plusieurs années : Expérience dans le commerce de détail alimentaire et dans la restauration collective\n- Formation professionnelle achevée (EFZ) : formation de base ou complémentaire en commerce de détail, gastronomie, industrie du voyage ou station-service, suivie d'une carrière réussie\n- Expérience dans le commerce de détail (idéalement segment de proximité)\n- Sens élevé des responsabilités par rapport aux opérations commerciales, aux employés et au service à la clientèle\n- De nombreuses années d'expérience dans la gestion des employés et un savoir-faire commercial\n- Volonté supérieure à la moyenne de performer en tant que personnalité de vente et de leadership\n- Esprit d'équipe, réflexion et action ouvertes et flexibles\n- Volonté de poursuivre des études et une formation continue (volonté et capacité d'apprendre)\n- Ressources financières pour financer les marchandises et gérer l'entreprise de CHF 200'000\n- Allemand (courant des affaires)\n\nCosa offriamo\n\n- Système de franchise réussi : nos franchisés reçoivent le droit de reprendre la marque migrolino et le concept migrolino à succès.\n- Des services bien établis : Nous vous déchargeons de nombreuses tâches. Vous vous concentrez sur vos clients, votre espace de vente et une gestion réussie des collaborateurs.\n- Gestion de plusieurs sites : Nous permettons également aux franchisés particulièrement performants de gérer plusieurs sites (opérations multiples).\n- Partenariat fiable : notre équipe engagée et expérimentée au siège de Suhr soutient et conseille les franchisés dès le premier jour.\n- Risque réduit : Le système de franchise migrolino vous offre un risque réduit pour votre indépendance : vous démarrez avec un modèle commercial réussi.\n\nContact\n\nCandidature et contact\n\nTanja Bechtiger\nPartenaire d'affaires RH\n\nTaux d'occupation : 100%"
       },
       "location": "Schiers",
       "canton": "GR",
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-im-prattigau/a4ade00c-33ca-45da-a8b3-b0cc68ef5a3d",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:45.860Z",
+      "crawledAt": "2026-12-15T12:36:12.661Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": ".",
@@ -1150,12 +1261,48 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-im-prattigau/a4ade00c-33ca-45da-a8b3-b0cc68ef5a3d",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "Pluriennale esperienza nel dettaglio alimentare e nella ristorazione",
+          "Esperienza nel retail, idealmente nel segmento convenience",
+          "Elevato senso di responsabilità per l'andamento degli affari, i collaboratori e la clientela",
+          "Pluriennale esperienza nella direzione di collaboratori e know-how economico-aziendale",
+          "Spiccata voglia di performare come personalità di vendita e di direzione",
+          "Pensiero e agire aperti, flessibili e orientati al team, con disponibilità alla formazione continua",
+          "Mezzi finanziari propri di CHF 200'000 per la merce e la gestione; tedesco a livello di negoziazione"
+        ],
+        "en": [
+          "Several years' experience in food retail and in the gastronomy/food service sector",
+          "Completed vocational training (EFZ) in retail, gastronomy, travel or the service station business",
+          "Retail experience, ideally in the convenience segment",
+          "High sense of responsibility for business operations, employees and customer care",
+          "Many years' experience in leading employees and business/economic know-how",
+          "Above-average drive to perform as a sales and leadership personality",
+          "Open, flexible, team-oriented thinking and acting; willingness to keep learning",
+          "Financial means of CHF 200,000 for goods and operations; German at negotiation level"
+        ],
+        "fr": [
+          "Plusieurs années d'expérience dans le détail alimentaire et la restauration",
+          "Formation professionnelle achevée (EFZ) dans le détail, la restauration, le tourisme ou les stations-service",
+          "Expérience dans le retail, idéalement dans le segment convenience",
+          "Grand sens des responsabilités pour l'activité, les collaborateurs et la relation clients",
+          "Longue expérience dans la direction de collaborateurs et savoir-faire en économie d'entreprise",
+          "Volonté de performance au-dessus de la moyenne en tant que personnalité de vente et de direction",
+          "Pensée et action ouvertes, flexibles et orientées vers l'équipe; disponibilité pour la formation continue",
+          "Moyens financiers propres de CHF 200'000 pour la marchandise et l'exploitation; allemand niveau négociation"
+        ]
+      },
       "previousSlugs": [
         "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers"
+        ],
+        "en": [
+          "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers"
+        ],
+        "fr": [
           "selbstandige-r-franchisepartner-in-fur-migrolino-shop-im-prattigau-migrolino-schiers"
         ]
       },
@@ -1175,7 +1322,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:24:45.860Z",
+      "validThrough": "2027-02-01T12:36:12.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1209,7 +1356,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/8b50eb29-0514-45d4-9ef7-8a8c5f1f66dd",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:45.370Z",
+      "crawledAt": "2026-12-15T12:36:12.302Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "Industriestrasse 20a",
@@ -1251,7 +1398,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:24:45.370Z",
+      "validThrough": "2027-03-03T12:36:12.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1432,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/it-governance-compliance-manager/fd93ab5d-b131-4182-a486-4a08778ab00c",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:44.914Z",
+      "crawledAt": "2026-12-15T12:36:11.937Z",
       "addressLocality": "Suhr",
       "addressRegion": "AG",
       "streetAddress": "Wynenfeldstrasse 3",
@@ -1298,13 +1445,15 @@
       "sector": "Retail / Convenience Store",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-07T21:32:57+01:00",
-      "postedDate": "2026-12-07T21:32:57+01:00",
+      "datePosted": "2026-12-07T12:34:19+01:00",
+      "postedDate": "2026-12-07T12:34:19+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/it-governance-compliance-manager/fd93ab5d-b131-4182-a486-4a08778ab00c",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:14:28.197Z",
+      "previousSlugs": [
+        "it-governance-compliance-manager-migrolino-suhr"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "it-governance-compliance-manager-migrolino-suhr"
@@ -1313,9 +1462,7 @@
           "it-governance-compliance-manager-migrolino-suhr"
         ]
       },
-      "previousSlugs": [
-        "it-governance-compliance-manager-migrolino-suhr"
-      ],
+      "firstSeenAt": "2026-12-07T21:14:28.197Z",
       "salaryMin": 99500,
       "salaryMax": 169500,
       "salarySource": "estimated",
@@ -1330,7 +1477,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:24:44.914Z",
+      "validThrough": "2027-01-21T12:36:11.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1364,7 +1511,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/0e567ca6-dd32-4635-8071-2cf0fef7e8c3",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:44.426Z",
+      "crawledAt": "2026-12-15T12:36:11.580Z",
       "addressLocality": "Oberburg",
       "addressRegion": "BE",
       "streetAddress": "Emmentalstrasse 166",
@@ -1377,13 +1524,15 @@
       "sector": "Retail / Convenience Store",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-07T14:28:29+01:00",
-      "postedDate": "2026-12-07T14:28:29+01:00",
+      "datePosted": "2026-12-07T10:21:15+01:00",
+      "postedDate": "2026-12-07T10:21:15+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/0e567ca6-dd32-4635-8071-2cf0fef7e8c3",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:14:27.578Z",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-migrolino-oberburg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-migrolino-oberburg"
@@ -1395,9 +1544,7 @@
           "verkaufsmitarbeiter-in-migrolino-oberburg"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-migrolino-oberburg"
-      ],
+      "firstSeenAt": "2026-12-07T21:14:27.578Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1412,7 +1559,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:24:44.426Z",
+      "validThrough": "2027-03-07T12:36:11.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1446,7 +1593,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/727cd5fa-8daa-45c5-8f38-ec3d156fe48b",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:43.927Z",
+      "crawledAt": "2026-12-15T12:36:11.234Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "streetAddress": "Kirchbergstrasse 235",
@@ -1459,13 +1606,15 @@
       "sector": "Retail / Convenience Store",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-07T14:27:59+01:00",
-      "postedDate": "2026-12-07T14:27:59+01:00",
+      "datePosted": "2026-12-07T12:57:18+01:00",
+      "postedDate": "2026-12-07T12:57:18+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/727cd5fa-8daa-45c5-8f38-ec3d156fe48b",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:14:26.925Z",
+      "previousSlugs": [
+        "verkaufsmitarbeiter-in-migrolino-burgdorf"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-migrolino-burgdorf"
@@ -1477,9 +1626,7 @@
           "verkaufsmitarbeiter-in-migrolino-burgdorf"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-migrolino-burgdorf"
-      ],
+      "firstSeenAt": "2026-12-07T21:14:26.925Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1494,7 +1641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:24:43.927Z",
+      "validThrough": "2027-03-07T12:36:11.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1675,7 @@
       "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/car-wash-beraterin/7fa04478-df82-49b9-8db1-87d8e7770380",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:24:43.425Z",
+      "crawledAt": "2026-12-15T12:36:10.893Z",
       "addressLocality": "Gretzenbach",
       "addressRegion": "SO",
       "streetAddress": "Oltnerstrasse 28",
@@ -1541,13 +1688,15 @@
       "sector": "Retail / Convenience Store",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-07T20:25:30+01:00",
-      "postedDate": "2026-12-07T20:25:30+01:00",
+      "datePosted": "2026-12-07T12:40:52+01:00",
+      "postedDate": "2026-12-07T12:40:52+01:00",
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/car-wash-beraterin/7fa04478-df82-49b9-8db1-87d8e7770380",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:14:26.307Z",
+      "previousSlugs": [
+        "car-wash-berater-in-migrolino-gretzenbach"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "car-wash-berater-in-migrolino-gretzenbach"
@@ -1559,8 +1708,180 @@
           "car-wash-berater-in-migrolino-gretzenbach"
         ]
       },
+      "firstSeenAt": "2026-12-07T21:14:26.307Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-07T12:36:10.893Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "migrolino-9dddf36a6da2",
+      "slug": "partner-in-franchising-indipendente-per-negozio-distributore-di-benzina-e-autolavaggio-migrolino-nella-regione-di-zurigo",
+      "slugByLocale": {
+        "de": "selbstandige-r-franchisepartner-in-fur-migrolino-shop-tankstelle-car-wash-in-der-region",
+        "it": "partner-in-franchising-indipendente-per-negozio-distributore-di-benzina-e-autolavaggio-migrolino-nella-regione-di-zurigo",
+        "en": "self-employed-franchise-partner-for-migrolino-shop-gas-station-car-wash-in-the-zurich-region-migrolino-zurich",
+        "fr": "partenaire-franchise-independant-du-magasin-migrolino-station-service-et-lave-auto-dans-la-region-de-zurich-migrolino"
+      },
+      "company": "migrolino",
+      "companyKey": "migrolino",
+      "companyDomain": "migrolino.ch",
+      "title": "Selbständige*r Franchisepartner*in für migrolino Shop, Tankstelle & Car Wash in der Region Zürich",
+      "titleByLocale": {
+        "de": "Selbständige*r Franchisepartner*in für migrolino Shop, Tankstelle & Car Wash in der Region Zürich",
+        "it": "Partner in franchising indipendente per negozio, distributore di benzina e autolavaggio migrolino nella regione di Zurigo",
+        "en": "Self-employed franchise partner for migrolino shop, gas station & car wash in the Zurich region",
+        "fr": "Partenaire franchisé indépendant du magasin Migrolino, station-service et lave-auto dans la région de Zurich"
+      },
+      "description": "In der Region Zürich übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop mit Tankstelle und Car-Wash-Anlage. Du trägst dazu bei, dass sich unsere Kundinnen und Kunden rund um Laden, Tanken, Shop und Car Wash gut aufgehoben fühlen. **Luogo di lavoro:** migrolino AG, migrolino Shop, Tankstelle & Car Wash, ., 8000 Zürich ## Wichtige Hinweise Während den Büroöffnungszeiten erreichst du Hans-Peter Trachsler (RVL) unter 079 945 33 96. ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit Tankstelle & Car Wash mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-, Tankstellen- und Car-Wash-Geschäfts. - Sicherstellung der Verfügbarkeit, Sauberkeit und Kundenorientierung im Bereich M-Charge - Erkennung und Meldung von Störungen, sowie Unterstützung bei betrieblichen Anliegen rund um die Ladeinfrastruktur - Zielorientierte Führung und Förderung DeinesTeams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes sowie der Einhaltung der Migrol/migrolino Standards über den gesamten Standort hinweg – Shop, Tankstelle, & Car Wash. - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Tankstelle, Shop & Car Wash: Sicherstellung der Standards, Kontrolle des Car-Wash-Betriebs, Verbesserung der Ablauforganisation und konsequente Umsetzung der betrieblichen Prozesse in Zusammenarbeit mit der migrolino AG und Migrol AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch eine enge und lösungsorientierte Zusammenarbeit bei allen relevanten Bereichen erreichst oder übertriffst Du die vereinbarten Budget- und Ergebnisziele. ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie, sowie in der Tankstellenführung und technische Affinität zu Car Wash - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- und/oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Tankstellenerfahrung - Praktische Erfahrung im Car-Wash-Geschäft, insbesondere in den Bereichen Betrieb, Vermarktung und Verkauf - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, Offenes und Flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 225'000 - Deutsch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner **Grado di occupazione:** 100%",
+      "descriptionByLocale": {
+        "de": "In der Region Zürich übernimmst du als selbständige*r Franchisepartner*in die Verantwortung für einen attraktiven migrolino Shop mit Tankstelle und Car-Wash-Anlage. Du trägst dazu bei, dass sich unsere Kundinnen und Kunden rund um Laden, Tanken, Shop und Car Wash gut aufgehoben fühlen. Luogo di lavoro: migrolino AG, migrolino Shop, Tankstelle & Car Wash, ., 8000 Zürich ## Wichtige Hinweise Während den Büroöffnungszeiten erreichst du Hans-Peter Trachsler (RVL) unter 079 945 33 96. ## Mansioni - Gründung einer eigenen Firma und Betreibung unseres Shops mit Tankstelle & Car Wash mit dem eigenen Kapital - Verantwortung für die operative Geschäftsführung des Standortes - Verantwortung für den erfolgreichen Betrieb und die Weiterentwicklung des Shop-, Tankstellen- und Car-Wash-Geschäfts. - Sicherstellung der Verfügbarkeit, Sauberkeit und Kundenorientierung im Bereich M-Charge - Erkennung und Meldung von Störungen, sowie Unterstützung bei betrieblichen Anliegen rund um die Ladeinfrastruktur - Zielorientierte Führung und Förderung DeinesTeams, inkl. eigenständiger Rekrutierung - Sicherstellung der Umsetzung des migrolino Konzeptes sowie der Einhaltung der Migrol/migrolino Standards über den gesamten Standort hinweg – Shop, Tankstelle, & Car Wash. - Verantwortung für die Gewinnung von neuen Kunden sowie der betriebswirtschaftlichen Ergebnisse, Umsätze und Kosten - Tankstelle, Shop & Car Wash: Sicherstellung der Standards, Kontrolle des Car-Wash-Betriebs, Verbesserung der Ablauforganisation und konsequente Umsetzung der betrieblichen Prozesse in Zusammenarbeit mit der migrolino AG und Migrol AG - Verantwortung für die Einhaltung und Durchsetzung des Gesundheitsschutzes, der Arbeitssicherheit und der Hygienevorschriften - Durch eine enge und lösungsorientierte Zusammenarbeit bei allen relevanten Bereichen erreichst oder übertriffst Du die vereinbarten Budget- und Ergebnisziele. ## \n• Requisiti - Mehrere Jahre: Erfahrung im Detailhandel mit Lebensmittel und in der Gastronomie, sowie in der Tankstellenführung und technische Affinität zu Car Wash - Abgeschlossene Berufslehre (EFZ): Abgeschlossene Grund- und/oder Zusatzausbildung im Detailhandel, der Gastronomie, der Reisebranche oder dem Tankstellengeschäft mit anschliessender erfolgreicher Berufslaufbahn - Erfahrung im Retail (idealerweise Convenience-Segment) - Tankstellenerfahrung - Praktische Erfahrung im Car-Wash-Geschäft, insbesondere in den Bereichen Betrieb, Vermarktung und Verkauf - Hohes Verantwortungsgefühl in Bezug auf den Geschäftsgang, Mitarbeitern und Kundenbetreuung - Langjährige Erfahrung in der Führung von Mitarbeitenden und betriebswirtschaftliches Know-how - Überdurchschnittliche Leistungsbereitschaft als Verkaufs- und Führungspersönlichkeit - Teamorientiertes, Offenes und Flexibles Denken und Handeln - Bereitschaft zur ständigen Weiterbildung und Schulung (Lernbereitschaft und -fähigkeit) - Finanzielle Mittel zur Finanzierung der Waren und der Führung des Betriebs von CHF 225'000 - Deutsch (verhandlungssicher) ## \n• Cosa offriamo - Erfolgreiches Franchising-System: Unsere Franchisenehmer erhalten das Recht, die Marke migrolino und das erfolgreiche migrolino Konzept zu übernehmen. - Eingespielte Service- und Dienstleistungen: Wir entlasten Sie von vielen \n• Aufgaben. Sie konzentrieren sich auf Ihre Kunden, Ihre Verkaufsfläche und die erfolgreiche Mitarbeiterführung. - Führung mehrerer Standorte: Besonders erfolgreichen Franchisenehmern ermöglichen wir auch die Führung mehrerer Standorte (Mehrfachbetriebe). - Verlässliche Partnerschaft: Unser engagiertes und erfahrenes Team am Hauptsitz in Suhr begleitet und berät die Franchisenehmer vom ersten Tag an. - Vermindertes Risiko: Das Franchisingsystem von migrolino bietet Ihnen ein vermindertes Risiko für Ihre Selbständigkeit: Sie starten durch mit einem erfolgreichen Businessmodell. ## Contatto Bewerbung & Kontakt Tanja Bechtiger HR Business Partner Grado di occupazione: 100%",
+        "it": "Nella regione di Zurigo ti assumi la responsabilità di un attraente negozio migrolino con distributore di benzina e impianto di autolavaggio. Contribuisci a far sentire i nostri clienti ben curati in tutto il negozio, il rifornimento di carburante, il negozio e il lavaggio auto. Luogo di lavoro: migrolino AG, migrolino Shop, distributore di benzina e Autolavaggio, ., 8000 Zurigo # # note importanti durante gli orari di apertura dell'ufficio è possibile raggiungere Hans-Peter Trachsler (RVL) al numero 079 945 33 96. ## Mansioni - creazione di una propria azienda e gestione del nostro negozio con distributore di benzina e Autolavaggio con il proprio capitale - responsabilità per la gestione operativa del sito - responsabilità per il buon funzionamento e lo sviluppo - Garantire la disponibilità, la pulizia e L'orientamento al cliente Nell'area M-Charge-rilevamento e segnalazione di guasti, nonché supporto per le preoccupazioni aziendali relative All'infrastruttura di ricarica-guida orientata agli obiettivi e promozione dei tuoi team, incl. Reclutamento autonomo-garantire L'attuazione del concetto migrolino e il rispetto degli standard Migrol/migrolino in tutta la sede-negozio, stazione di servizio e Autolavaggio. - Responsabilità per L'acquisizione di nuovi clienti, nonché per i risultati aziendali , i fatturati e i costi-stazione di Servizio, Shop & Autolavaggio: Garanzia degli standard, Controllo Dell'azienda di autolavaggio, miglioramento dell'organizzazione dei processi e attuazione coerente dei processi aziendali in collaborazione con migrolino SA e Migrol SA - responsabilità per il rispetto e L'applicazione della protezione della salute, della sicurezza sul lavoro e delle norme igieniche - attraverso una stretta collaborazione orientata alle soluzioni in tutti i settori rilevanti, raggiungerai o supererai gli obiettivi di Budget e di risultato concordati. ## \n• Requisiti - diversi anni: esperienza nel commercio al dettaglio di prodotti alimentari e nel settore della ristorazione, nonché nella gestione delle stazioni di servizio e affinità tecnica per il lavaggio auto - apprendistato professionale completato (AFC): formazione di base e/o complementare completata nel commercio al dettaglio, nella ristorazione, nel settore dei viaggi o nel settore delle stazioni di servizio con successiva carriera professionale di successo - esperienza sul corso degli affari, collaboratori e assistenza clienti - molti anni di esperienza nella gestione dei collaboratori e competenza in materia di Economia Aziendale-superiore alla media disponibilità a fornire prestazioni come persona di vendita e di gestione - pensiero e azione orientati al team, aperti e flessibili - disponibilità a continuare la formazione e la formazione (disponibilità e capacità di apprendimento)-mezzi finanziari per finanziare le merci e la gestione Dell'azienda di CHF 225'000-Italiano (A Prova di trattativa) # # cosa offriamo - sistema di franchising di successo: i nostri franchisee hanno il diritto di promuovere il marchio.migrolino e il concetto Migrolino di successo. - Servizi e servizi ben collaudati: ti solleviamo da molti compiti. Si concentrano sui loro clienti, sul loro spazio di vendita e sulla gestione dei dipendenti di successo. - Gestione di più sedi: per i franchisee di particolare successo, consentiamo anche la gestione di più sedi (Operazioni multiple). - Partnership affidabile: il nostro team dedicato ed esperto presso la Sede centrale di Suhr accompagna e consiglia i franchisee fin dal primo giorno. - Rischio ridotto: il sistema di franchising di migrolino vi offre un rischio ridotto per la vostra indipendenza: iniziate con un modello di business di successo. ## Contatto Applicazione & contatto Tania BECHTIGER HR Business Partner Grado di occupazione: 100%",
+        "en": "As an independent franchise partner in the Zurich region, you will be responsible for an attractive migrolino shop with a petrol station and car wash system. You contribute to making our customers feel in good hands around charging, refueling, shop and car wash. Luogo di lavoro: migrolino AG, migrolino Shop, Gas Station & Car Wash, ., 8000 Zurich ## Important information During office opening hours, you can reach Hans-Peter Trachsler (RVL) on 079 945 33 96. ## Mansioni - Founding our own company and operating our shop with gas station & Car Wash with our own capital - Responsibility for the operational management of the location - Responsibility for the successful operation and further development of the shop, gas station and car wash business. - Ensuring the availability, cleanliness and customer orientation in the field of M-Charge - Detection and reporting of faults, as well as support for operational concerns around the charging infrastructure - Goal-oriented leadership and promotion of your team, incl. independent recruitment - Ensuring the implementation of the migrolino concept and compliance with the Migrolo/migrolino standards throughout the entire site – Shop, gas station, & Car Wash. - Responsibility for the acquisition of new customers as well as the business results, sales and costs - Petrol station, Shop & Car Wash: ensuring the standards, controlling the car wash operation, improving the process organization and consistent implementation of operational processes in cooperation with migrolino AG and Migrol AG - Responsibility for compliance and enforcement of health protection, occupational safety and hygiene regulations - Through close and solution-oriented cooperation in all relevant areas, you will achieve or exceed the agreed budget and results goals . ## \n• Requisiti - Several years: Experience in the retail trade with food and in the catering industry, as well as in gas station management and technical affinity to car Wash - Completed apprenticeship (EFZ): Completed basic and/or additional training in the retail trade, the catering industry, the travel industry or the gas station business with subsequent successful professional career - Experience in retail (ideally convenience segment) - Gas station experience - Practical experience in the car wash business, especially in the areas of operation, marketing and sales - A high sense of responsibility with regard to the course of business, employees and customer service - Many years of experience in the management of employees and business know-how - Above-average willingness to perform as a sales and management personality - Team-oriented, open and flexible thinking and acting - Willingness for continuous further education and training (willingness and ability to learn) - Financial means to finance the goods and the management of the company of CHF 225,000 - English (fluent in negotiation) ## \n• Cosa offriamo - Successful franchising system: Our franchisees receive the right to take over the migrolino brand and the successful migrolino concept. - Well-rehearsed service and services: We relieve you of many tasks. You focus on your customers, your sales area and successful employee management. - Management of several locations: We also enable particularly successful franchisees to manage several locations (multiple companies). - Reliable partnership: Our dedicated and experienced team at the headquarters in Suhr accompanies and advises the franchisees from the first day. - Reduced risk: The migrolino franchising system offers you a reduced risk for your independence: You start with a successful business model. ## Contatto Application & Contact Tanja Bechtiger HR Business Partner Grado di occupazione: 100%",
+        "fr": "Dans la région de Zurich, en tant que partenaire franchisé indépendant, vous assumez la responsabilité d'un magasin migrolino attrayant avec station-service et installation de lavage de voiture. Vous contribuez à ce que nos clientes et clients se sentent bien pris en charge dans les domaines de la recharge, du ravitaillement en carburant, de la boutique et du lavage de voiture. Luogo di lavoro: migrolino AG, migrolino Shop, Station-Service & Car Wash, ., 8000 Zurich ## remarques importantes pendant les heures D'ouverture du bureau, vous pouvez joindre Hans-Peter Trachsler (RVL) au 079 945 33 96. ## Mansioni - création de sa propre entreprise et exploitation de notre boutique avec station - service & car Wash avec son propre capital - responsabilité de la gestion opérationnelle du site-responsabilité de l'exploitation réussie et du développement de L'entreprise Shop, - Assurer la disponibilité, la propreté et L'orientation client dans le domaine M-Charge-détecter et signaler les dysfonctionnements, ainsi que soutenir les préoccupations opérationnelles liées à L'infrastructure de charge - diriger et promouvoir vos équipes axées sur les objectifs, incl. recrutement autonome-assurer la mise en œuvre du concept migrolino ainsi que le respect des normes Migrol/migrolino sur l'ensemble du site – Shop, Station-Service, & Car Wash. - Responsabilité d'attirer de nouveaux clients ainsi que des résultats économiques, du chiffre d'affaires et des coûts - Station-Service, Shop & Car Wash: assurer les normes, contrôler L'exploitation du CAR Wash, améliorer l'organisation du flux et mettre en œuvre de manière cohérente les processus opérationnels en collaboration avec migrolino SA et Migrol sa-responsabilité du respect et de l'application de la protection de la santé, de la sécurité au travail et des règles D'hygiène - grâce à une collaboration étroite et axée sur les solutions dans tous les domaines pertinents, tu atteindras ou dépasseras les objectifs budgétaires et de résultats convenus. ## \n• Requisiti - plusieurs années: expérience dans le commerce de détail des denrées alimentaires et de la restauration, ainsi que dans la gestion des stations - service et affinité technique avec le car Wash - apprentissage professionnel terminé (CFC): formation de base et/ou complémentaire dans le commerce de détail, la Gastronomie, la branche du voyage ou le commerce des stations - service avec une carrière professionnelle réussie sur la marche des affaires, les employés et le service à la clientèle-de nombreuses années d'expérience dans la gestion des employés et un savoir - faire en gestion d'entreprise - une volonté de performance supérieure à la moyenne en tant que personne de vente et de direction-une pensée et une action axées sur l'équipe, ouvertes et flexibles-une volonté de le droit de reprendre la marque migrolino et le concept réussi de migrolino. - Service et services bien rodés: nous vous soulageons de nombreuses tâches. Ils se concentrent sur leurs clients, leur espace de vente au détail et la gestion réussie des employés. - Gestion de plusieurs sites: nous permettons également aux franchisés particulièrement prospères de gérer plusieurs sites (entreprises multiples). - Partenariat fiable: notre équipe dévouée et expérimentée au siège de Suhr accompagne et conseille les franchisés dès le premier jour. - Risque réduit: le système de franchisage de migrolino vous offre un risque réduit pour votre travail indépendant: vous commencez par un modèle d'affaires réussi. ## Contatto candidature & contact Tanja Bechtiger HR Business Partner Grado di occupazione: 100%"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-tankstelle-car-wash-der-region-zurich/50a54ad1-d732-4e4d-9998-4515f71f5c56",
+      "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:36:10.328Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "streetAddress": ".",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "contract",
+      "employmentType": "FULL_TIME",
+      "sector": "Retail / Convenience Store",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10T13:06:41+01:00",
+      "postedDate": "2026-12-10T13:06:41+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/selbstandiger-franchisepartnerin-fur-migrolino-shop-tankstelle-car-wash-der-region-zurich/50a54ad1-d732-4e4d-9998-4515f71f5c56",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "## Requisiti - diversi anni:"
+        ],
+        "en": [
+          "## Requisiti - Several years:"
+        ],
+        "fr": [
+          "## Requisiti - plusieurs années:"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "selbstandige-r-franchisepartner-in-fur-migrolino-shop-tankstelle-car-wash-in-der-region"
+        ]
+      },
       "previousSlugs": [
-        "car-wash-berater-in-migrolino-gretzenbach"
+        "selbstandige-r-franchisepartner-in-fur-migrolino-shop-tankstelle-car-wash-in-der-region"
+      ],
+      "salaryMin": 113000,
+      "salaryMax": 198500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 113000,
+          "maxValue": 198500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-08T12:36:10.328Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T12:36:10.328Z"
+    },
+    {
+      "id": "migrolino-becdd8debc3a",
+      "slug": "impiegato-delle-vendite-migrolino-ipsach",
+      "slugByLocale": {
+        "de": "verkaufsmitarbeiter-in-migrolino-ipsach",
+        "it": "impiegato-delle-vendite-migrolino-ipsach",
+        "en": "verkaufsmitarbeiter-in-migrolino-ipsach",
+        "fr": "verkaufsmitarbeiter-in-migrolino-ipsach"
+      },
+      "company": "migrolino",
+      "companyKey": "migrolino",
+      "companyDomain": "migrolino.ch",
+      "title": "Verkaufsmitarbeiter*in",
+      "titleByLocale": {
+        "de": "Verkaufsmitarbeiter*in",
+        "it": "Impiegato delle vendite",
+        "en": "Sales employee",
+        "fr": "Employé de vente"
+      },
+      "description": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. **Luogo di lavoro:** migrolino Shop, Hauptstrasse 87, 2563 Ipsach ## Wichtige Hinweise Dein Kontakt: Davide Romanelli, davide.romanelli@migrolino.com, Tel.Nr.: +41 32 544 23 81 ## Mansioni - Produktion und Präsentation der Backwaren (backen, veredeln, verkaufsbereit) - Keine klassische Verkaufsvakanz, Stelle für Produktion der Backwaren früh morgens (05:00 - ca. 07:00). - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ## \n• Requisiti - Einige Jahre: im Verkauf im Detailhandel - Abgeschlossene Berufslehre (EFZ): Detailhandel - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Wohnhaft in Ipsach oder unmittelbarer Umgebung - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Deutsch (sehr gute Kenntnisse) ## Contatto **Bewerbung & Kontakt** Janine Fischer Assistentin HR **Grado di occupazione:** 20-30%",
+      "descriptionByLocale": {
+        "de": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. Luogo di lavoro: migrolino Shop, Hauptstrasse 87, 2563 Ipsach ## Wichtige Hinweise Dein Kontakt: Davide Romanelli, davide.romanelli@migrolino.com, Tel.Nr.: +41 32 544 23 81 ## Mansioni - Produktion und Präsentation der Backwaren (backen, veredeln, verkaufsbereit) - Keine klassische Verkaufsvakanz, Stelle für Produktion der Backwaren früh morgens (05:00 - ca. 07:00). - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ## \n• Requisiti - Einige Jahre: im Verkauf im Detailhandel - Abgeschlossene Berufslehre (EFZ): Detailhandel - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Wohnhaft in Ipsach oder unmittelbarer Umgebung - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Deutsch (sehr gute Kenntnisse) ## Contatto Bewerbung & Kontakt Janine Fischer Assistentin HR Grado di occupazione: 20-30%",
+        "it": "Dimostra il tuo impegno e la tua passione in un negozio migrolino e ispira ogni giorno i nostri clienti. Luogo di lavoro: migrolino Shop, Hauptstrasse 87, 2563 Ipsach ## Informazioni importanti Il vostro contatto: Davide Romanelli, davide.romanelli@migrolino.com, tel. No.: +41 32 544 23 81 ## Mansioni - Produzione e presentazione dei prodotti da forno (cottura, finitura, pronti per la vendita) - Nessun classico posto di vendita vacante, posizione per la produzione dei prodotti da forno al mattino presto (05:00 - ca. 07:00). - Raccolta degli acquisti del negozio e della vendita delle offerte alla cassa (compresi prodotti da forno, sigarette, biglietti della lotteria, carte per il bucato, ecc.) - Consulenza e vendita dell'intero assortimento, in particolare vendita di offerte aggiuntive, nonché partecipazione a campagne fedeltà e altre campagne - Responsabilità di una perfetta gestione della cassa e contabilità di cassa - Monitoraggio delle vendite nel negozio e in altri settori - Controllo delle bolle di consegna, ordini, cura dei prodotti e presentazioni compreso il controllo dei prezzi ## \n• Requisiti - Diversi anni: nella vendita nel commercio al dettaglio - Formazione professionale completata (EFZ): commercio al dettaglio - Orientamento al cliente e alle vendite, nonché pensiero e azione economici - Aspetto curato e buone maniere - Vive a Ipsach o nelle immediate vicinanze - Buone conoscenze informatiche - Resilienza e alto senso di responsabilità - Modo di lavorare flessibile, orientato alla soluzione e coscienzioso - Tedesco (ottima conoscenza) ## Contatto Application & Contact Janine Fischer Assistant HR Grado di occupazione: 20-30%",
+        "en": "Demonstrate your commitment and passion in a migrolino shop and inspire our customers every day. Luogo di lavoro: migrolino Shop, Hauptstrasse 87, 2563 Ipsach ## Important information Your contact: Davide Romanelli, davide.romanelli@migrolino.com, Tel. No.: +41 32 544 23 81 ## Mansioni - Production and presentation of the baked goods (baking, finishing, ready for sale) - No classic sales vacancy, position for production of the baked goods early in the morning (05:00 - approx. 07:00). - Collection of shop purchases and sales of offers from the checkout area (including baked goods, cigarettes, raffle tickets, washing cards, etc.) - Advice and sales across the entire range, in particular sales of additional offers as well as involvement in loyalty campaigns and other campaigns - Responsibility for perfect cash management and cash accounting - Monitoring sales in the shop and any other areas - Control of delivery notes, ordering, product care and presentations including price control ## \n• Requisiti - Several years: in sales in the retail trade - Completed vocational training (EFZ): retail trade - Customer- and sales-oriented as well as economic thinking and acting - Well-groomed appearance and good manners - Lives in Ipsach or the immediate surroundings - Good computer skills - Resilience and high sense of responsibility - Flexible, solution-oriented and conscientious way of working - German (very good knowledge) ## Contatto Application & Contact Janine Fischer Assistant HR Grado di occupancy: 20-30%",
+        "fr": "Démontrez votre engagement et votre passion dans une boutique migrolino et inspirez nos clients chaque jour. Lieu de travail : migrolino Shop, Hauptstrasse 87, 2563 Ipsach ## Informations importantes Votre contact : Davide Romanelli, davide.romanelli@migrolino.com, Tél. N° : +41 32 544 23 81 ## Mansioni - Production et présentation des produits de boulangerie (boulangerie, finition, prêt à la vente) - Pas de poste vacant de commercial classique, poste pour la production des produits de boulangerie tôt le matin (05h00 - environ 07h00). - Collecte des achats en magasin et ventes d'offres depuis la zone de caisse (y compris pâtisseries, cigarettes, tickets de tombola, cartes de lavage, etc.) - Conseils et ventes sur l'ensemble de la gamme, en particulier ventes d'offres complémentaires ainsi que participation à des actions de fidélisation et autres actions - Responsabilité d'une parfaite gestion de la trésorerie et de la comptabilité de caisse - Suivi des ventes en magasin et dans tout autre domaine - Contrôle des bons de livraison, des commandes, de l'entretien des produits et des présentations y compris le contrôle des prix ## \n• Requisiti - Plusieurs années : dans les ventes dans le commerce de détail - Formation professionnelle terminée (EFZ) : commerce de détail - Orienté client et vente ainsi que pensée et action économiques - Apparence soignée et bonnes manières - Vit à Ipsach ou dans les environs immédiats - Bonnes connaissances en informatique - Résilience et sens élevé des responsabilités - Méthode de travail flexible, orientée vers les solutions et consciencieuse - Allemand (très bonne connaissance) ## Contact Application & Contact Janine Fischer Assistante HR Grado di occupation: 20-30%"
+      },
+      "location": "Ipsach",
+      "canton": "BE",
+      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/00fb2e43-c8e3-44eb-afb4-965962c0fdcb",
+      "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:36:09.895Z",
+      "addressLocality": "Ipsach",
+      "addressRegion": "BE",
+      "streetAddress": "Hauptstrasse 87",
+      "postalCode": "2563",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "admin",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "sector": "Retail / Convenience Store",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10T13:00:42+01:00",
+      "postedDate": "2026-12-10T13:00:42+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/00fb2e43-c8e3-44eb-afb4-965962c0fdcb",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "sales-employee-migrolino-ipsach"
+        ],
+        "fr": [
+          "employe-de-vente-migrolino-ipsach"
+        ],
+        "it": [
+          "verkaufsmitarbeiter-in-migrolino-ipsach"
+        ]
+      },
+      "previousSlugs": [
+        "sales-employee-migrolino-ipsach",
+        "employe-de-vente-migrolino-ipsach",
+        "verkaufsmitarbeiter-in-migrolino-ipsach"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -1576,45 +1897,46 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:24:43.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-10T12:36:09.895Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-18T23:10:51.136Z"
     },
     {
-      "id": "migrolino-77dac9efc4b8",
-      "slug": "addetto-a-alle-vendite-migrolino-wilderswil-t9g9uz",
+      "id": "migrolino-64454de4792d",
+      "slug": "hr-business-partner-e-responsabile-del-team-amministrazione-hr-migrolino-suhr",
       "slugByLocale": {
-        "it": "addetto-a-alle-vendite-migrolino-wilderswil-t9g9uz",
-        "en": "sales-assistant-migrolino-wilderswil-t9g9uz",
-        "de": "verkaufsmitarbeiter-in-migrolino-wilderswil",
-        "fr": "employe-e-de-vente-migrolino-wilderswil-t9g9uz"
+        "it": "hr-business-partner-e-responsabile-del-team-amministrazione-hr-migrolino-suhr",
+        "en": "hr-business-partner-team-leader-hr-administration-migrolino-suhr",
+        "de": "hr-business-partner-teamleitung-hr-administration-migrolino-suhr",
+        "fr": "partenaire-rh-et-responsable-de-l-equipe-administration-rh-migrolino-suhr"
       },
       "company": "migrolino",
       "companyKey": "migrolino",
       "companyDomain": "migrolino.ch",
-      "title": "Verkaufsmitarbeiter*in",
+      "title": "HR Business Partner & Teamleitung HR Administration",
       "titleByLocale": {
-        "it": "Addetto/a alle vendite",
-        "en": "Sales assistant",
-        "de": "Verkaufsmitarbeiter*in",
-        "fr": "Collaborateur·rice de vente"
+        "it": "HR Business Partner e responsabile del team amministrazione HR",
+        "en": "HR Business Partner & Team Leader HR Administration",
+        "de": "HR Business Partner & Teamleitung HR Administration",
+        "fr": "Partenaire RH et responsable de l’équipe Administration RH"
       },
-      "description": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. **Luogo di lavoro:** migrolino Shop, Bahnhofstrasse 8, 2555 Brügg ## Wichtige Hinweise Dein Kontakt: Theo Krasniqi, migrolino.bruegg@migrolino.com. Tel.Nr.: +41 76 818 09 96 ## Mansioni - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ##\n• Requisiti - Einige Jahre: im Verkauf im Detailhandel - Abgeschlossene Berufslehre (EFZ): Detailhandel - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Einsatzbereitschaft unter der Woche sowie auch am Wochenende - Deutsch (sehr gute Kenntnisse) ## Contatto **Bewerbung & Kontakt** Janine Fischer Assistentin HR **Grado di occupazione:** 40-60%",
+      "description": "In dieser Funktion als HR Business Partner & TL HR Administration verantwortest du ein breites Spektrum operativer und strategischer HR-Themen. Dabei liegt der Fokus auf der professionellen Beratung und Unterstützung von Führungskräften und Mitarbeitenden, der Sicherstellung effizienter HR-Prozesse sowie der aktiven Mitgestaltung einer modernen und dienstleistungsorientierten HR-Arbeit. **Luogo di lavoro:** migrolino AG, Hauptsitz, Wynenfeldstrasse 3, 5034 Suhr ## Wichtige Hinweise Wir freuen uns über jede Bewerbung, können aber nur Online-Bewerbungen berücksichtigen. Bewerbungen per Post werden aus Datenschutzgründen entsorgt und nicht retourniert. ## Mansioni - Fachliche & disziplinarische Führung der HR-Assistentinnen (2 MA) - Betreuung, Beratung & Coaching der Führungskräfte und Mitarbeitenden - Begleitung und Unterstützung in disziplinarischen Massnahmen, inkl. Gesprächsführung - Selbständige Rekrutierung von Fach- und Führungskräften über die zugeteilten Bereiche - Verantwortlich für die monatlichen Abschlüsse des Zeit- und Absenzmanagement - Fahrzeug- und Schadenmanagement: Koordination mit Flottenmanagement-Firma - Betreuung und Weiterverfolgung bei Langzeitabwesenheiten, inkl. regelmässigem Update mit Versichern, Vorgesetzten und Mitarbeitenden - Key-User und erste Ansprechperson bei Fragen zu IT- & Prozessthemen im HR - Mitwirkung bei HR-Projekten ##\n• Requisiti - 2-4 Jahre: als HR-Generalist*in - Eidg. Fachausweis: als HR-Fachfrau/-mann - Sehr gute SF / SAP HR Anwenderkenntnisse - Gute Kenntnisse des Schweizer Arbeitsrecht- & Sozialversicherungssystems - Erste Führungserfahrung - Selbstständige, strukturierte und systematische Arbeitsweise - Aufgeschlossene und vernetzt denkende Persönlichkeit - Hohe IT-Affinität und Prozessverständnis - Ausgeprägte Sozial- und Beratungskompetenz - Diskretion und Vertrauenswürdigkeit - Hohe Dienstleistungs- und Kundenorientierung - Deutsch (verhandlungssicher) - Französisch (von Vorteil) ##\n• Cosa offriamo - Moderne Infrastruktur: Funktionale Bürowelt, moderne IT-Infrastruktur - Berufliche Vorsorge: Wir sind bei der Migros Pensionskasse versichert: Der An-Anteil kann zwischen 6.5 % -10.5% gewählt werden, Ag-Anteil 17% - Sozialleistungen: Bei Krankheit/Unfall beträgt die Lohnfortzahlung 90 Tage 100%, anschliesend 80%. Bei Unfall sind wir privat versichert - Mitarbeiterangebote: Lunchcheck 80.-/Monat, Gratis Parkplatz, Gratis Kaffee. - Freizeit- und Kulturangebote: 5% Rabatt auf Ferienträume bei migros-ferien.ch und interhome.ch, sowie diverse weitere Vergünstigungen - Du-Kultur: Unsere Werte werden durch die gelebte Du-Kultur unterstützt ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner 058 577 41 90 **Rekrutierungsprozess** - Vorselektion der Bewerbungen: Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen - Persönliches Video- oder Telefongespräch: Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche - Fachgespräch mit Case-Präsentation: Es werden spezifische Fachkenntnisse anhand eines Cases oder anderen Assessment-Instrumenten geprüft. Nach der Bearbeitung wird das Resultat der Führungsperson präsentiert und anschliessend gemeinsam diskutiert. Üblicherweise ist auch das Team bei der Präsentation vertreten. In der Regel werden die Gespräche durch die vorgesetzte Person geführt, ohne Vertreter*in aus dem HR. Dauer bis Rückmeldung: Bis zu drei Wochen - Angebot & Vertragsausstellung (Digital): Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und zur digitalen Signatur per E-Mail versendet. Dauer bis Rückmeldung: Bis zu einer Woche **Grado di occupazione:** 60-80%",
       "descriptionByLocale": {
-        "it": "Dimostra il tuo impegno e la tua passione in un negozio migrolino e ispira ogni giorno i nostri clienti. **Luogo di lavoro:** migrolino Shop, Bahnhofstrasse 8, 2555 Brügg ## Informazioni importanti Il tuo contatto: Theo Krasniqi, migrolino.bruegg@migrolino.com. tel. N.: +41 76 818 09 96 ## Mansioni - Raccolta degli acquisti del negozio e vendita delle offerte della cassa (compresi prodotti da forno, sigarette, biglietti della lotteria, carte per il bucato, ecc.) - Consulenza e vendita dell'intero assortimento, in particolare vendita di offerte aggiuntive, nonché partecipazione a campagne fedeltà e altre promozioni - Responsabilità della corretta gestione della liquidità e della contabilità di cassa - Monitoraggio delle vendite del negozio e di eventuali altre aree - Controllo delle bolle di consegna, degli ordini, della merce manutenzione e presentazioni compreso il controllo dei prezzi ##\n• Requisiti - Diversi anni: nelle vendite nel commercio al dettaglio - Formazione professionale completa (EFZ): Commercio al dettaglio - Orientamento al cliente e alle vendite, nonché pensiero e azione economici - Aspetto curato e buone maniere - Buone competenze informatiche - Resilienza ed elevato senso di responsabilità - Modo di lavorare flessibile, orientato alle soluzioni e coscienzioso - Disponibilità a lavorare durante la settimana e nei fine settimana - Tedesco (ottima conoscenza) ## Contatto **Application & Contact** Janine Fischer Assistente HR **Grado di occupazione:** 40-60%",
-        "en": "Demonstrate your commitment and passion in a migrolino shop and inspire our customers every day. **Luogo di lavoro:** migrolino Shop, Bahnhofstrasse 8, 2555 Brügg ## Important information Your contact: Theo Krasniqi, migrolino.bruegg@migrolino.com. Tel. No.: +41 76 818 09 96 ## Mansioni - Collection of shop purchases as well as sales of offers from the checkout area (including baked goods, cigarettes, raffle tickets, washing cards, etc.) - Advice and sales across the entire range, in particular sales of additional offers as well as involvement in loyalty campaigns and other promotions - Responsibility for proper cash management and cash accounting - Monitoring the sales of the shop and any other areas - Control of delivery notes, ordering, product maintenance and presentations including price control ##\n• Requisiti - Several years: in sales in the retail trade - Completed vocational training (EFZ): Retail trade - Customer- and sales-oriented as well as economic thinking and acting - Well-groomed appearance and good manners - Good computer skills - Resilience and high sense of responsibility - Flexible, solution-oriented and conscientious way of working - Willingness to work during the week and at weekends - German (very good knowledge) ## Contatto **Application & Contact** Janine Fischer Assistant HR **Grado di occupazione:** 40-60%",
-        "de": "Stelle dein Engagement und Herzblut in einem migrolino-Shop unter Beweis und begeistere unsere Kundinnen und Kunden täglich aufs Neue. **Luogo di lavoro:** migrolino Shop, Bahnhofstrasse 8, 2555 Brügg ## Wichtige Hinweise Dein Kontakt: Theo Krasniqi, migrolino.bruegg@migrolino.com. Tel.Nr.: +41 76 818 09 96 ## Mansioni - Inkasso der Shopeinkäufe sowie Verkauf von Angeboten aus dem Kassenbereich (u.a. Backwaren, Zigaretten, Lose, Waschkarten, etc.) - Beratung und Verkauf über das gesamte Angebot, insbesondere Verkauf von Zusatzangeboten sowie Engagement bei den Treue-Kampagnen und andere Aktionen - Verantwortung für eine einwandfreie Kassenführung und Kassenabrechnung - Überwachung des Verkaufs von Shop sowie allfälliger weiterer Bereiche - Kontrolle von Lieferscheinen, Bestellwesen, Warenpflege und –präsentationen inkl. Preiskontrolle ##\n• Requisiti - Einige Jahre: im Verkauf im Detailhandel - Abgeschlossene Berufslehre (EFZ): Detailhandel - Kunden- und verkaufsorientiertes sowie wirtschaftliches Denken und Handeln - Gepflegtes Erscheinungsbild und gute Umgangsformen - Gute EDV-Kenntnisse - Belastbarkeit und hohes Verantwortungsbewusstsein - Flexible, lösungsorientierte und gewissenhafte Arbeitsweise - Einsatzbereitschaft unter der Woche sowie auch am Wochenende - Deutsch (sehr gute Kenntnisse) ## Contatto **Bewerbung & Kontakt** Janine Fischer Assistentin HR **Grado di occupazione:** 40-60%",
-        "fr": "Démontrez votre engagement et votre passion dans une boutique migrolino et inspirez nos clients chaque jour. **Luogo di lavoro:** migrolino Shop, Bahnhofstrasse 8, 2555 Brügg ## Informations importantes Votre contact : Theo Krasniqi, migrolino.bruegg@migrolino.com. Tél. N° : +41 76 818 09 96 ## Mansioni - Enlèvement des achats en magasin ainsi que vente des offres de la zone de caisse (y compris pâtisseries, cigarettes, tickets de tombola, cartes de lavage, etc.) - Conseil et vente sur l'ensemble de la gamme, notamment vente d'offres complémentaires ainsi que participation aux campagnes de fidélité et autres promotions - Responsabilité de la bonne gestion de la trésorerie et de la comptabilité de caisse - Suivi des ventes du magasin et de tout autre domaine - Contrôle des bons de livraison, commande, maintenance des produits et présentations y compris le contrôle des prix ##\n• Requisiti - Plusieurs années : dans la vente dans le commerce de détail - Formation professionnelle complète (EFZ) : Commerce de détail - Orienté vers le client et la vente ainsi qu'une pensée et une action économiques - Apparence soignée et bonnes manières - Bonnes connaissances en informatique - Résilience et sens élevé des responsabilités - Méthode de travail flexible, orientée vers les solutions et consciencieuse - Volonté de travailler pendant la semaine et le week-end - Allemand (très bonne connaissance) ## Contatto **Application & Contact** Janine Fischer Assistante RH **Grado di occupation:** 40-60%"
+        "it": "In questo ruolo di HR Business Partner & TL HR Administration, sei responsabile di una vasta gamma di temi operativi e strategici delle risorse umane. L'attenzione è rivolta alla consulenza e al supporto professionale per manager e dipendenti, garantendo processi HR efficienti e modellando attivamente il lavoro HR moderno e orientato al servizio. **Luogo di lavoro:** migrolino AG, quartier generale, Wynenfeldstrasse 3, 5034 Suhr ## Informazioni importanti Siamo felici di ogni applicazione, ma può solo considerare applicazioni online. Le applicazioni per posta sono smaltite per motivi di protezione dei dati e non restituite. ## Mansioni - Gestione professionale e disciplinare degli assistenti delle risorse umane (2 MA) - Supporto, consulenza e coaching dei dirigenti e dei dipendenti - Sostegno e supporto in misure disciplinari, incl. gestione delle interviste - Assunzione autonoma di specialisti e manager nelle aree assegnate - Responsabile per il completamento mensile della gestione del tempo e delle assenze - Gestione dei veicoli e dei crediti: Coordinamento con la società di gestione della flotta - Supporto e follow-up in caso di assenze a lungo termine, incl. aggiornamento regolare con assicuratori, supervisori e dipendenti - utente chiave e prima persona di contatto per domande sugli argomenti IT & processo in HR - Partecipazione ai progetti HR ##\n• Requisiti - 2-4 anni: come generalista HR - Eidg. ID professionale: come specialista HR - Conoscenza dell'utente SF / SAP HR - Buona conoscenza del diritto del lavoro svizzero e del sistema di assicurazione sociale - Prima esperienza di gestione - Metodo di lavoro autonomo, strutturato e sistematico - Personalità di pensiero aperta e in rete - Alta affinità IT e comprensione del processo - Forte competenza sociale e di consulenza - Discrezione e affidabilità - Alto servizio e orientamento del cliente - Tedesco (negoziazione-safe) - Francese (vantaggio)\n• Cosa offriamo - Modern Infrastructure: Inviting e funzionale mondo degli uffici, moderna infrastruttura IT. - Previdenza occupazionale: Siamo assicurati con il Fondo pensione Migros: quota 8,5%, quota 17%. - Prestazioni sociali: In caso di malattia e incidente, lo stipendio continua ad essere al 100% per due anni, in caso di incidente siamo assicurati privatamente. - I dipendenti offrono: Lunchcheck 80.-/mese, parcheggio gratuito, caffè gratuito. - Offerte per il tempo libero e culturale: 5% di sconto sui sogni di vacanza a migros-ferien.ch e interhome.ch. - Du cultura: I nostri valori sono sostenuti dalla cultura Du vissuta. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner 058 577 41 90 ** Processo di reclutamento** - Preselezione delle applicazioni: Rivediamo continuamente le applicazioni ricevute, creiamo una pre-selezione e le rilasciamo al gestore per la visualizzazione. La decisione di anticipare o revocare il processo di reclutamento sarà comunicata telefonicamente o via email. Durata fino al feedback: Fino a tre settimane - Video personale o conversazione telefonica: Per un gran numero di candidati, conduciamo facoltativamente una conversazione telefonica personale o video. Questo ci dà l'opportunità di conoscere più candidati in breve tempo per invitare persone adatte al prossimo round. Durata del feedback: Fino a una settimana - Discussione esperto con presentazione dei casi: La competenza specifica viene esaminata sulla base di un caso o di altri strumenti di valutazione. Dopo l'elaborazione, il risultato del leader viene presentato e poi discusso insieme. Di solito, il team è anche rappresentato alla presentazione. Di regola, le conversazioni sono condotte dal superiore, senza un rappresentante delle risorse umane. Durata fino al feedback: fino a tre settimane - Offerta & Mostra Contratto (Digitale): Dopo la nostra offerta di lavoro orale, i punti di contratto più importanti sono verificati di nuovo. Dopo accordo, il contratto viene commissionato e inviato per firma digitale via e-mail. Durata del feedback: Fino a una settimana **Grado di occupazione:** 60-80%",
+        "en": "In this role as HR Business Partner & TL HR Administration, you are responsible for a wide range of operational and strategic HR topics. The focus is on professional advice and support for managers and employees, ensuring efficient HR processes and actively shaping modern and service-oriented HR work. **Luogo di lavoro:** migrolino AG, headquarters, Wynenfeldstrasse 3, 5034 Suhr ## Important information We are happy about every application, but can only consider online applications. Applications by post are disposed of for data protection reasons and not returned. ## Mansioni - Professional & disciplinary management of the HR assistants (2 MA) - Support, advice & coaching of the managers and employees - Support and support in disciplinary measures, incl. interview management - Self-employed recruitment of specialists and managers over the assigned areas - Responsible for the monthly completion of time and absence management - Vehicle and claims management: Coordination with fleet management company - Support and follow-up in case of long-term absences, incl. regular update with insurers, supervisors and employees - Key user and first contact person for questions on IT & process topics in HR - Participation in HR projects ##\n• Requisiti - 2-4 years: as HR generalist - Eidg. Professional ID: as an HR specialist - Very good SF / SAP HR user knowledge - Good knowledge of the Swiss labour law & social insurance system - First management experience - Self-employed, structured and systematic working method - Open-minded and networked thinking personality - High IT affinity and process understanding - Strong social and consulting competence - Discretion and trustworthiness - High service and customer orientation - German (negotiation-safe) - French (advantageous) ##\n• Cosa offriamo - Modern Infrastructure: Inviting and functional office world, modern IT infrastructure. - Occupational pension provision: We are insured with Migros Pension Fund: share 8.5%, share 17%. - Social benefits: In case of illness and accident, the salary continues to be 100% for two years, in case of accident we are privately insured. - Employee offers: Lunchcheck 80.-/month, free parking, free coffee. - Leisure and cultural offers: 5% discount on holiday dreams at migros-ferien.ch and interhome.ch. - Du culture: Our values are supported by the lived Du culture. ## Contatto **Application & Contact** Tanja Bechtiger HR Business Partner 058 577 41 90 **Recruitment process** - Pre-selection of applications: We continuously review applications received, create a pre-selection and release them to the manager for viewing. The decision to advance or withdraw from the recruitment process will be communicated by telephone or email. Duration until feedback: Up to three weeks - Personal video or telephone conversation: For a large number of applicants, we optionally conduct a personal telephone or video conversation. This gives us the opportunity to get to know more candidates within a short time in order to invite suitable people for the next round. Duration to feedback: Up to one week - Expert discussion with case presentation: Specific expertise is examined on the basis of a case or other assessment instruments. After processing, the result of the leader is presented and then discussed together. Usually, the team is also represented at the presentation. As a rule, the conversations are conducted by the superior, without a representative from the HR. Duration until feedback: Up to three weeks - Offer & Contract Exhibition (Digital): After our oral job offer, the most important contract points are verified again. After agreement, the contract is commissioned and sent for digital signature by e-mail. Duration to feedback: Up to one week **Grado di occupazione:** 60-80%",
+        "de": "In dieser Funktion als HR Business Partner & TL HR Administration verantwortest du ein breites Spektrum operativer und strategischer HR-Themen. Dabei liegt der Fokus auf der professionellen Beratung und Unterstützung von Führungskräften und Mitarbeitenden, der Sicherstellung effizienter HR-Prozesse sowie der aktiven Mitgestaltung einer modernen und dienstleistungsorientierten HR-Arbeit. **Luogo di lavoro:** migrolino AG, Hauptsitz, Wynenfeldstrasse 3, 5034 Suhr ## Wichtige Hinweise Wir freuen uns über jede Bewerbung, können aber nur Online-Bewerbungen berücksichtigen. Bewerbungen per Post werden aus Datenschutzgründen entsorgt und nicht retourniert. ## Mansioni - Fachliche & disziplinarische Führung der HR-Assistentinnen (2 MA) - Betreuung, Beratung & Coaching der Führungskräfte und Mitarbeitenden - Begleitung und Unterstützung in disziplinarischen Massnahmen, inkl. Gesprächsführung - Selbständige Rekrutierung von Fach- und Führungskräften über die zugeteilten Bereiche - Verantwortlich für die monatlichen Abschlüsse des Zeit- und Absenzmanagement - Fahrzeug- und Schadenmanagement: Koordination mit Flottenmanagement-Firma - Betreuung und Weiterverfolgung bei Langzeitabwesenheiten, inkl. regelmässigem Update mit Versichern, Vorgesetzten und Mitarbeitenden - Key-User und erste Ansprechperson bei Fragen zu IT- & Prozessthemen im HR - Mitwirkung bei HR-Projekten ##\n• Requisiti - 2-4 Jahre: als HR-Generalist*in - Eidg. Fachausweis: als HR-Fachfrau/-mann - Sehr gute SF / SAP HR Anwenderkenntnisse - Gute Kenntnisse des Schweizer Arbeitsrecht- & Sozialversicherungssystems - Erste Führungserfahrung - Selbstständige, strukturierte und systematische Arbeitsweise - Aufgeschlossene und vernetzt denkende Persönlichkeit - Hohe IT-Affinität und Prozessverständnis - Ausgeprägte Sozial- und Beratungskompetenz - Diskretion und Vertrauenswürdigkeit - Hohe Dienstleistungs- und Kundenorientierung - Deutsch (verhandlungssicher) - Französisch (von Vorteil) ##\n• Cosa offriamo - Moderne Infrastruktur: Funktionale Bürowelt, moderne IT-Infrastruktur - Berufliche Vorsorge: Wir sind bei der Migros Pensionskasse versichert: Der An-Anteil kann zwischen 6.5 % -10.5% gewählt werden, Ag-Anteil 17% - Sozialleistungen: Bei Krankheit/Unfall beträgt die Lohnfortzahlung 90 Tage 100%, anschliesend 80%. Bei Unfall sind wir privat versichert - Mitarbeiterangebote: Lunchcheck 80.-/Monat, Gratis Parkplatz, Gratis Kaffee. - Freizeit- und Kulturangebote: 5% Rabatt auf Ferienträume bei migros-ferien.ch und interhome.ch, sowie diverse weitere Vergünstigungen - Du-Kultur: Unsere Werte werden durch die gelebte Du-Kultur unterstützt ## Contatto **Bewerbung & Kontakt** Tanja Bechtiger HR Business Partner 058 577 41 90 **Rekrutierungsprozess** - Vorselektion der Bewerbungen: Eingegangene Bewerbungen prüfen wir laufend, erstellen eine Vorselektion und geben diese der Führungsperson zur Ansicht frei. Der Entscheid über das Weiterkommen oder Ausscheiden aus dem Rekrutierungsprozess wird per Telefon oder E-Mail kommuniziert. Dauer bis Rückmeldung: Bis zu drei Wochen - Persönliches Video- oder Telefongespräch: Bei einer grossen Anzahl an Bewerber*innen führen wir optional ein persönliches Telefon- oder Videogespräch durch. Das gibt uns die Möglichkeit, mehr Kandidatinnen und Kandidaten innert kurzer Zeit besser kennen zu lernen, um passende Personen für die nächste Runde einzuladen. Dauer bis Rückmeldung: Bis zu einer Woche - Fachgespräch mit Case-Präsentation: Es werden spezifische Fachkenntnisse anhand eines Cases oder anderen Assessment-Instrumenten geprüft. Nach der Bearbeitung wird das Resultat der Führungsperson präsentiert und anschliessend gemeinsam diskutiert. Üblicherweise ist auch das Team bei der Präsentation vertreten. In der Regel werden die Gespräche durch die vorgesetzte Person geführt, ohne Vertreter*in aus dem HR. Dauer bis Rückmeldung: Bis zu drei Wochen - Angebot & Vertragsausstellung (Digital): Nach unserem mündlichen Stellenangebot werden die wichtigsten Vertragspunkte nochmals verifiziert. Nach Übereinkunft wird die Vertragserstellung in Auftrag gegeben und zur digitalen Signatur per E-Mail versendet. Dauer bis Rückmeldung: Bis zu einer Woche **Grado di occupazione:** 60-80%",
+        "fr": "Dans ce rôle en tant que partenaire d'affaires en RH et administration des RH de TL, vous êtes responsable d'un large éventail de sujets opérationnels et stratégiques en RH. L'accent est mis sur les conseils et le soutien professionnels des gestionnaires et des employés, en assurant l'efficacité des processus de RH et en façonnant activement le travail des RH moderne et axé sur le service. **Luogo di lavoro:** migrolino AG, siège social, Wynenfeldstrasse 3, 5034 Suhr ## Informations importantes Nous sommes satisfaits de chaque application, mais ne pouvons considérer que les applications en ligne. Les demandes par la poste sont éliminées pour des raisons de protection des données et ne sont pas retournées. ## Mansioni - Gestion professionnelle et disciplinaire des adjoints aux RH (2 MA) - Soutien, conseils et encadrement des gestionnaires et des employés - Soutien et soutien aux mesures disciplinaires, y compris : gestion des entrevues - Recrutement de spécialistes et de gestionnaires indépendants dans les domaines assignés - Responsable de la gestion mensuelle du temps et de l'absence - Gestion des véhicules et des réclamations : Coordination avec l'entreprise de gestion du parc automobile - Soutien et suivi en cas d'absences de longue durée, y compris : Mise à jour régulière avec les assureurs, les superviseurs et les employés - Principaux utilisateurs et première personne-ressource pour les questions sur les TI et les processus en RH - Participation aux projets de RH ##\n• Requisiti - 2-4 ans: comme généraliste des RH - Eidg. ID professionnel: en tant que spécialiste des RH - Très bonne connaissance de l'utilisateur SF / SAP HR - Bonne connaissance du droit du travail et du système d'assurance sociale suisse - Première expérience de gestion - Travail indépendant, méthode de travail structurée et systématique - Personnalité de pensée ouverte et en réseau - Haute affinité informatique et compréhension des processus - Forte compétence en matière de conseil et de conseil - Discrétion et fiabilité - Haute orientation du service et de la clientèle - Allemand (négociation-sécurité) - Français (avantageux) ##\n• Cosa offriamo - Modern Infrastructure: Invitation et monde de bureau fonctionnel, infrastructure informatique moderne. - Pension professionnelle: Nous sommes assurés avec la Caisse Migros: part 8,5%, part 17%. - Prestations sociales: En cas de maladie et d'accident, le salaire reste de 100 % pendant deux ans, en cas d'accident, nous sommes assurés en privé. - Offres des employés: Chèque déjeuner 80.-/mois, parking gratuit, café gratuit. - Loisirs et offres culturelles: 5% de réduction sur les rêves de vacances à migros-ferien.ch et interhome.ch. - Du culture: Nos valeurs sont soutenues par la culture Du vécue. ## Contatto **Demande et contact** Tanja Bechtiger HR Business Partner 058 577 41 90 **Processus de recrutement** - Sélection préalable des demandes : Nous examinons en permanence les demandes reçues, créons une présélection et les publions au gestionnaire pour consultation. La décision d'avancer ou de se retirer du processus de recrutement sera communiquée par téléphone ou par courriel. Durée jusqu'à la rétroaction : Jusqu'à trois semaines - Vidéo personnelle ou conversation téléphonique : Pour un grand nombre de candidats, nous effectuons facultativement une conversation téléphonique personnelle ou vidéo. Cela nous donne l'occasion d'apprendre à connaître plus de candidats en peu de temps afin d'inviter des personnes appropriées pour le prochain tour. Durée de la rétroaction: Jusqu'à une semaine - Discussion d'experts avec présentation de cas: L'expertise spécifique est examinée sur la base d'un cas ou d'autres instruments d'évaluation. Après traitement, le résultat du leader est présenté puis discuté ensemble. Habituellement, l'équipe est également représentée à la présentation. En règle générale, les conversations sont menées par le supérieur, sans un représentant des RH. Durée jusqu'à retour d'information : Jusqu'à trois semaines - Offre & Exposition de contrat (numérique) : Après notre offre d'emploi oral, les points de contrat les plus importants sont vérifiés à nouveau. Après accord, le contrat est commandé et envoyé à la signature numérique par courrier électronique. Durée de la rétroaction: Jusqu'à une semaine **Grado di occupation:** 60-80%"
       },
-      "location": "Brügg",
+      "location": "Suhr",
       "canton": "AG",
-      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/0d97542a-6458-4e32-bf80-653e5e365c13",
+      "url": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/hr-business-partner-teamleitung-hr-administration/c82f0ba2-c430-4a7a-9c76-7c78da530da3",
       "source": "migrolino Dedicated Parser (Migros Group jobs.migros.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:14:36.643Z",
-      "addressLocality": "Brügg",
+      "crawledAt": "2026-12-08T21:24:47.658Z",
+      "addressLocality": "Suhr",
       "addressRegion": "AG",
-      "streetAddress": "Bahnhofstrasse 8",
-      "postalCode": "5200",
+      "streetAddress": "Wynenfeldstrasse 3",
+      "postalCode": "5034",
       "addressCountry": "CH",
       "country": "CH",
       "category": "admin",
@@ -1623,42 +1945,45 @@
       "sector": "Retail / Convenience Store",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-13T00:34:41+02:00",
-      "postedDate": "2026-10-13T00:34:41+02:00",
+      "datePosted": "2026-11-26T09:02:37+01:00",
+      "postedDate": "2026-11-26T09:02:37+01:00",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/verkaufsmitarbeiterin/0d97542a-6458-4e32-bf80-653e5e365c13",
+      "applyUrl": "https://jobs.migros.ch/de/unsere-unternehmen/job/migrolino/hr-business-partner-teamleitung-hr-administration/c82f0ba2-c430-4a7a-9c76-7c78da530da3",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "verkaufsmitarbeiter-in-migrolino-brugg"
-        ],
         "it": [
-          "verkaufsmitarbeiter-in-migrolino-brugg"
+          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
+        ],
+        "en": [
+          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
+        ],
+        "fr": [
+          "hr-business-partner-teamleitung-hr-administration-migrolino-suhr"
         ]
       },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-in-migrolino-brugg"
-      ],
-      "firstSeenAt": "2026-08-13T10:23:52.270Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "firstSeenAt": "2026-11-26T21:16:10.746Z",
+      "salaryMin": 85500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 85500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-11T21:14:36.643Z",
+      "validThrough": "2027-02-24T21:24:47.658Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-08T21:24:52.256Z"
+      "crawlerMissAt": "2026-12-15T12:36:17.350Z"
     }
   ]
 }

@@ -499,16 +499,23 @@
     "slugByLocale": {
       "it": "personale-commerciale-migrolino-ipsach",
       "en": "sales-staff-migrolino-ipsach",
-      "de": "verkaufsmitarbeiter-in-migrolino-ipsach",
+      "de": "verkaufsmitarbeiter-in-migrolino-ipsach-0c694ebb",
       "fr": "personnel-de-vente-migrolino-ipsach"
     },
     "sector": "Retail / Convenience Store",
     "expiredAt": "2026-11-14T09:20:57.434Z",
-    "previousSlugs": [
-      "verkaufsmitarbeiter-in-migrolino-ipsach"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "verkaufsmitarbeiter-in-migrolino-ipsach-0c694ebb",
+        "verkaufsmitarbeiter-in-migrolino-ipsach"
+      ],
+      "en": [
+        "verkaufsmitarbeiter-in-migrolino-ipsach"
+      ],
+      "de": [
+        "verkaufsmitarbeiter-in-migrolino-ipsach-0c694ebb"
+      ],
+      "fr": [
         "verkaufsmitarbeiter-in-migrolino-ipsach"
       ]
     },
@@ -523,9 +530,15 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkaufsmitarbeiter-in-migrolino-ipsach": "BE"
+        "verkaufsmitarbeiter-in-migrolino-ipsach-0c694ebb": "BE"
+      },
+      "de": {
+        "verkaufsmitarbeiter-in-migrolino-ipsach-0c694ebb": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "verkaufsmitarbeiter-in-migrolino-ipsach"
+    ]
   },
   {
     "slug": "selbstandige-r-franchisepartner-in-per-migrolino-shop-in-frauenfeld-tg-migrolino-frauenfeld",
