@@ -776,7 +776,7 @@ const NON_RESIDENCE_ADDRESS_RE = /\b(?:birth|born|nascit\w*|geburt\w*|naissance|
 const EMPLOYMENT_CONTEXT_RE = /\b(?:employer|company|azienda|arbeitgeber|entreprise|soci[ée]t[ée]|(?:work|employment|professional|career|job)\s+(?:history|experience)|work(?:place|\s+(?:location|country|city|town|address|postal(?:\s+code)?))|job\s+(?:location|city|town|address|postal(?:\s+code)?)|office|headquarters|sede|datore\s+di\s+lavoro)\b/i;
 const PREFERRED_WORKLOAD_RE = /\b(?:workload|work(?:ing)? percentage|employment percentage|employment level|pensum|carico di lavoro|percentuale di lavoro|grado di occupazione|tasso di occupazione|taux d['’]activit[ée]|pourcentage de travail)\b/i;
 const CURRENT_WORKLOAD_RE = /\b(?:current|currently|present|actual|attuale|attualmente|derzeit|zurzeit|actuel(?:le)?|gegenw(?:ä|ae)rtig)\b/i;
-const REFERRAL_SOURCE_QUESTION_RE = /\b(?:how (?:did|do) you (?:hear|learn|find out)|where did you (?:hear|find out)|how did you find (?:the )?(?:job|position|role)|come (?:hai|ha|avete) (?:saputo|scoperto|trovato)|come (?:sei|è) venut[oa] a conoscenza|come (?:hai|ha) conosciuto|wie haben (?:sie|du) (?:von|über|ueber)|wie bist du auf|comment (?:avez-vous|as-tu) (?:entendu|découvert)|source (?:of|for) (?:your )?(?:application|candidature)|referral source)\b/i;
+const REFERRAL_SOURCE_QUESTION_RE = /\b(?:how (?:did|do) you (?:hear|learn|find out)|where did you (?:hear|find out)|how did you find (?:the )?(?:job|position|role)|come (?:hai|ha|avete) (?:saputo|scoperto|trovato)|come (?:sei|è) venut[oa] a conoscenza|come (?:hai|ha) conosciuto|como voc(?:ê|e) conheceu|wie haben (?:sie|du) (?:von|über|ueber)|wie sind sie auf|wie bist du auf|comment (?:avez-vous|as-tu) (?:entendu|découvert|connu)|source (?:of|for) (?:your )?(?:application|candidature)|referral source)\b/i;
 const REFERRAL_SOURCE_DETAIL_RE = /^\s*(?:please specify|specify|indicate|enter|provide|describe)\s+(?:the\s+)?source\s*[?:]?\s*$/i;
 const START_DATE_QUESTION_RE = /\b(?:earliest (?:possible )?(?:start(?:ing)? date|date (?:you can|to) start)|when can you start|available to start|start(?:ing)? date|date of starting|date you can start|begin(?:ning)? of employment|entry date|date d['’]entr[ée]e|date de prise de fonction|data di inizio|data di assunzione|eintrittsdatum|fr(?:ü|ueh)estm(?:ö|oe)glicher start)\b/i;
 const CONTEXTUAL_START_DATE_LABEL_RE = /^\s*(?:start(?:ing)? date|date of starting|entry date|date d['’]entr[ée]e|data di inizio)(?:\s*(?::\s*)?\(?\s*(?:[dtgj]{1,4}[./-]m{1,4}[./-][ayj]{2,4}|[ayj]{4}[./-]m{1,2}[./-][dtgj]{1,2})\s*\)?)?\s*[?:]?\s*$/i;
@@ -809,7 +809,7 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   String.raw`\bmobil(?:nummer|telefon)\b`,
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
 ].join('|'), 'iu');
-const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:country|nazione|paese|pays|land)\s+(?:phone\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)\b/i;
+const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   const label = String(value || '');
@@ -823,7 +823,9 @@ function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   // selector. A named phone scope (or the label itself) must establish prefix intent.
   const phoneScope = hasOwner ? hasTelephonePurpose([...owner.owners, owner.section]) : PHONE_CODE_FIELD_RE.test(ownedContext);
   const phoneLabel = PHONE_CODE_FIELD_RE.test(label);
-  const explicitPhoneCountry = (PHONE_COUNTRY_CODE_LABEL_RE.test(label) && (phoneLabel || phoneScope))
+  const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|indicatif\s+(?:t[ée]l[ée]phonique|international)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i.test(label);
+  const explicitPhoneCountry = explicitPrefixLabel
+    || (PHONE_COUNTRY_CODE_LABEL_RE.test(label) && (phoneLabel || phoneScope))
     || (COUNTRY_RE.test(label) && phoneLabel);
   if (explicitPhoneCountry) return !RESIDENCE_CONTEXT_RE.test(label) && !RESIDENCE_CONTEXT_RE.test(fieldContext);
   return residenceFieldRole(label) === 'country' && COUNTRY_RE.test(label)
@@ -1833,7 +1835,7 @@ function isInferredProfileLanguageAnswer(candidate, field, answer) {
     && comparableAnswer(inferred.value) === comparableAnswer(answer));
 }
 
-const PHONE_DIAL_CODE_SEARCH_RE = /(?:country\s+(?:phone|calling)\s+code|phone\s+country\s+code|phone\s+prefix|calling\s+code|landesvorwahl|telefonvorwahl|vorwahl|prefisso\s+(?:telefonico|telefono)|indicatif\s+telephonique|code\s+(?:pays|country)\s+(?:telephone|phone))/i;
+const PHONE_DIAL_CODE_SEARCH_RE = /(?:country(?:\/region)?\s+(?:phone|calling|dial(?:ing)?)\s+code|phone\s+country\s+code|phone\s+prefix|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefonvorwahl|vorwahl|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|code\s+(?:pays|country)\s+(?:telephone|phone))/i;
 
 function isPhoneDialCodeSearchField(field) {
   const label = String(field?.label || '')

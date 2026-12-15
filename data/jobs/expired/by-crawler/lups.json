@@ -612,8 +612,7 @@
       "fr": [
         "assistenzarzt-m-w-d-80-100-lups-luzern-76a3cbdd",
         "assistenzarzt-m-w-d-80-100-lups-luzern"
-      ],
-      "de": []
+      ]
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -977,7 +976,7 @@
     },
     "slugByLocale": {
       "it": "oberarzt-o-spitalfacharzt-80-100-m-w-d-luzerner-psychiatrie-lups-luzern",
-      "en": "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern",
+      "en": "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern-9248ab66",
       "de": "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
       "fr": "medecin-principal-ou-specialiste-hospitalier-80-100-h-f-d-luzerner-psychiatrie-lups-luzern"
     },
@@ -988,7 +987,8 @@
       "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4",
       "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
       "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
-      "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern"
+      "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
+      "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1000,19 +1000,21 @@
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern"
       ],
       "en": [
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
-        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern"
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern"
       ],
       "fr": [
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8",
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern",
-        "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern"
+        "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern"
       ],
       "de": [
         "oberarzt-o-spitalfacharzt-60-100-m-w-d-luzerner-psychiatrie-lups-luzern",
-        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4",
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8"
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4"
       ]
     },
     "postalCode": "6003",
@@ -1031,11 +1033,12 @@
         "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU"
       },
       "en": {
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern": "LU"
+        "senior-physician-or-hospital-specialist-80-100-m-f-d-luzerner-psychiatrie-lups-luzern-9248ab66": "LU",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU"
       },
       "fr": {
-        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern": "LU",
-        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern": "LU"
+        "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern": "LU",
+        "oberarzt-oder-spitalfacharzt-80-100-m-w-d-lups-luzern-ec67ddb8": "LU"
       },
       "de": {
         "oberarzt-oder-spitalfacharzt-60-100-m-w-d-lups-luzern-b36668d4": "LU",
@@ -2562,7 +2565,6 @@
         "employee-60-100-m-f-d-luzerner-psychiatrie-lups-st-urban-cfd1ff90",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
-        "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban-caa8914d",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ],
       "de": [
@@ -2663,7 +2665,6 @@
         "employe-60-100-h-f-d-luzerner-psychiatrie-lups-st-urban-87425fc3",
         "pflegefachperson-m-w-d-80-100-lups-st-urban-2e478aa4",
         "care-professional-m-f-d-80-100-luzerner-psychiatrie-lups-st-urban",
-        "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban-91fcf1ec",
         "professionnel-de-soins-h-f-d-80-100-luzerner-psychiatrie-lups-st-urban"
       ]
     },
@@ -3902,7 +3903,6 @@
     "expiredAt": "2026-10-28T21:22:07.303Z",
     "previousSlugs": [
       "psicologo-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
-      "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
       "psychologue-60-100-m-f-j-luzerner-psychiatrie-lups-sursee",
       "psicologo-60-100-m-f-d-luzerner-psychiatrie-lups-sursee-c6cfce",
       "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee-c6cfce",
@@ -3920,14 +3920,17 @@
       "psychologe-oder-neuropsychologe-60-m-w-d-lups-sursee",
       "psychologue-ou-neuropsychologue-60-m-f-j-luzerner-psychiatrie-lups-sursee",
       "psychologin-60-m-w-d-lups-sursee",
+      "psychologin-60-100-m-w-d-lups-sursee-56133d9c",
+      "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
       "psychologin-60-100-m-w-d-lups-sursee",
-      "psychologin-60-100-m-w-d-lups-sursee-56133d9c"
+      "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee-2616dd88"
     ],
     "previousSlugsByLocale": {
       "de": [
         "psychologin-60-100-m-w-d-lups-sursee-56133d9c",
         "psychologe-oder-neuropsychologe-60-m-w-d-lups-sursee",
         "psychologin-60-m-w-d-lups-sursee",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
         "psychologin-60-100-m-w-d-lups-sursee"
       ],
       "it": [
@@ -3950,16 +3953,19 @@
         "psychologue-ou-neuropsychologue-60-m-f-j-luzerner-psychiatrie-lups-sursee",
         "psicologo-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
         "psychologin-60-m-w-d-lups-sursee",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
         "psychologin-60-100-m-w-d-lups-sursee"
       ],
       "en": [
-        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee-2616dd88",
         "psychologist-or-neuropsychologist-60-m-f-d-luzerner-psychiatrie-lups-sursee",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
         "psychologin-60-100-m-w-d-lups-sursee"
       ],
       "fr": [
         "psychologue-60-100-m-f-j-luzerner-psychiatrie-lups-sursee",
         "psychologue-ou-neuropsychologue-60-m-f-j-luzerner-psychiatrie-lups-sursee",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee",
         "psychologin-60-100-m-w-d-lups-sursee"
       ]
     },
@@ -3994,8 +4000,9 @@
         "psychologin-60-100-m-w-d-lups-sursee-56133d9c": "LU"
       },
       "en": {
-        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee": "LU",
-        "psychologist-or-neuropsychologist-60-m-f-d-luzerner-psychiatrie-lups-sursee": "LU"
+        "psychologist-or-neuropsychologist-60-m-f-d-luzerner-psychiatrie-lups-sursee": "LU",
+        "psychologist-60-100-m-f-d-luzerner-psychiatrie-lups-sursee-2616dd88": "LU",
+        "psychologin-60-100-m-w-d-lups-sursee-56133d9c": "LU"
       },
       "de": {
         "psychologe-oder-neuropsychologe-60-m-w-d-lups-sursee": "LU",
@@ -4004,7 +4011,8 @@
       },
       "fr": {
         "psychologue-60-100-m-f-j-luzerner-psychiatrie-lups-sursee": "LU",
-        "psychologue-ou-neuropsychologue-60-m-f-j-luzerner-psychiatrie-lups-sursee": "LU"
+        "psychologue-ou-neuropsychologue-60-m-f-j-luzerner-psychiatrie-lups-sursee": "LU",
+        "psychologin-60-100-m-w-d-lups-sursee-56133d9c": "LU"
       }
     }
   },

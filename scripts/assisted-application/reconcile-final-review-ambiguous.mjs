@@ -50,7 +50,7 @@ const OCR_FINAL_CONTROL_LABELS = new Set([
   'confirm and send', 'confirm and submit', 'absenden', 'abschicken', 'senden', 'bewerben', 'jetzt bewerben',
   'bestätigen und bewerben', 'bestätigen und absenden', 'bestätigen und senden', 'invia candidatura',
   'invia la candidatura', 'invia', 'inviare', 'candidati ora', 'candidati', 'applica',
-  'conferma e applica', 'conferma e invia', 'envoyer candidature', 'envoyer ma candidature',
+  'conferma e applica', 'conferma e invia', 'conferma e inoltra', 'inoltra candidatura', 'inoltra la candidatura', 'inoltra', 'inoltrare', 'envoyer candidature', 'envoyer ma candidature',
   'envoyer', 'postuler', 'soumettre', 'confirmer et postuler', 'confirmer et envoyer',
 ]);
 

@@ -22,8 +22,8 @@
   'use strict';
 
   const NEXT_RE = /^(next|continue|weiter|avanti|continua|prosegui|suivant|continuer|nächst(?:e(?:r|s|n)?(?:\s+schritt)?)|save and continue|speichern und weiter|salva e continua|enregistrer et continuer|sauvegarder et continuer|guardar y continuar|proceed)\b/i;
-  const SUBMIT_RE = /(submit|send application|apply now|^apply$|^confirm and (apply|send|submit)\W*$|absenden|^senden$|^abschicken$|bewerbung (absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|^bestätigen und (bewerben|absenden|senden)\W*$|invia( la)? candidatura|^invia(?:re)?$|candidati ora|^candidati$|^applica$|^conferma e (applica|invia|candidati)\W*$|envoyer( ma)? candidature|^envoyer$|(?<!continuer\s+[àa]\s+)\bpostuler\b|soumettre|^confirmer et (postuler|envoyer)\W*$)/i;
-  const PLAIN_FINAL_RE = /(submit application|send application|bewerbung (absenden|senden|abschicken|einreichen)|invia( la)? candidatura|^inviare$|envoyer( ma)? candidature)/i;
+  const SUBMIT_RE = /(submit|send application|apply now|^apply$|^confirm and (apply|send|submit)\W*$|absenden|^senden$|^abschicken$|bewerbung (absenden|senden|abschicken|einreichen)|jetzt bewerben|^bewerben$|^bestätigen und (bewerben|absenden|senden)\W*$|invia( la)? candidatura|^invia(?:re)?$|inoltra( la)? candidatura|^inoltra(?:re)?$|candidati ora|^candidati$|^applica$|^conferma e (applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature|^envoyer$|(?<!continuer\s+[àa]\s+)\bpostuler\b|soumettre|^confirmer et (postuler|envoyer)\W*$)/i;
+  const PLAIN_FINAL_RE = /(submit application|send application|bewerbung (absenden|senden|abschicken|einreichen)|invia( la)? candidatura|^inviare$|inoltra( la)? candidatura|^inoltra(?:re)?$|^conferma e (?:applica|invia|inoltra|candidati)\W*$|envoyer( ma)? candidature)/i;
   // Cippà labels the human's final action «Invia CV». Keep this recognition in
   // the owner extension: the shared runner regex also authorizes its click.
   const OWNER_EXTENSION_FINAL_RE = /^invia (?:il )?cv$/i;
@@ -112,7 +112,7 @@
   const NOT_PERSON_RE = /\b(azienda|company|firma|unternehmen|entreprise|utente|user|benutzer|referenz|reference|riferimento)/;
   const ADDRESS_FAMILIES = new Set(['postalCode', 'city', 'street', 'country']);
   const COUNTRY_WORD_RE = /\b(paese|country|land|pays|nazione)\b/;
-  const PHONE_COUNTRY_CODE_RE = /\b(?:country|paese|nazione|pays|land)\s*(?:phone\s*)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)\b/;
+  const PHONE_COUNTRY_CODE_RE = /\b(?:(?:country(?:\/region)?|paese|nazione|pays|land)\s*(?:phone\s*|calling\s*)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefonvorwahl)\b/;
   const RESIDENCE_CONTEXT_RE = /\b(?:residen(?:ce|tial)|domicil|address|adresse|indirizz|abitaz|home\s+(?:address|country|city)|wohn(?:sitz|adresse|ort))\b/;
   const CANDIDATE_ADDRESS_CONTEXT_RE = /\b(candidate|applicant|personal|home|residen(?:ce|tial)|current address|your address|your details|private address|contact details|contact information|(?:dati|informazioni) personali|dati anagrafici|indirizzo personale|indirizzo di residenza|recapiti personali|personliche (?:angaben|daten|informationen)|private adresse|wohnadresse|adresse personnelle|(?:informations|coordonnees) personnelles|adresse du candidat)\b/;
   const NON_CANDIDATE_ADDRESS_CONTEXT_RE = /\b(employer|company|organization|work history|employment|professional experience|reference|school|university|emergency contact|billing|shipping|delivery|recipient|supplier|customer|client|datore di lavoro|esperienza professionale|fatturazione|spedizione|fornitore|cliente|riferimento|scuola|universita|arbeitgeber|unternehmen|berufserfahrung|rechnungsadresse|lieferadresse|notfallkontakt|referenz|schule|arbeitgeberadresse|adresse de facturation|adresse de livraison|employeur|experience professionnelle|reference|ecole|universite|contact d urgence)\b/;
@@ -134,20 +134,81 @@
       .replace(/[^a-z0-9@+]+/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
+  // Full ITU calling-code and domestic trunk-prefix table aligned 1:1 with functions/src/lib/phoneNormalization.js
+  // (derived from libphonenumber via strelov1/freehire, MIT license).
+  const CORE_COUNTRY_NAMES = {
+    IT: ['italia', 'italy', 'italie', 'italien'],
+    CH: ['svizzera', 'switzerland', 'suisse', 'schweiz'],
+    DE: ['germania', 'germany', 'allemagne', 'deutschland'],
+    FR: ['francia', 'france', 'frankreich'],
+    AT: ['austria', 'osterreich', 'autriche'],
+    BE: ['belgio', 'belgium', 'belgien', 'belgique'],
+    ES: ['spagna', 'spain', 'spanien', 'espagne'],
+    GB: ['regno unito', 'united kingdom', 'vereinigtes konigreich', 'royaume uni'],
+    NL: ['paesi bassi', 'netherlands', 'niederlande', 'pays bas'],
+    PT: ['portogallo', 'portugal'],
+  };
+  const REGION_DISPLAY_NAMES = ['it', 'de', 'fr', 'en'].map((locale) => (
+    typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function'
+      ? new Intl.DisplayNames([locale], { type: 'region' })
+      : null
+  ));
   const PHONE_COUNTRIES = [
-    { code: 'IT', dial: '39', names: ['italia', 'italy', 'italie', 'italien'] },
-    { code: 'CH', dial: '41', names: ['svizzera', 'switzerland', 'suisse', 'schweiz'] },
-    { code: 'DE', dial: '49', names: ['germania', 'germany', 'allemagne', 'deutschland'] },
-    { code: 'FR', dial: '33', names: ['francia', 'france', 'frankreich'] },
-    { code: 'AT', dial: '43', names: ['austria', 'osterreich', 'autriche'] },
-    { code: 'BE', dial: '32', names: ['belgio', 'belgium', 'belgien', 'belgique'] },
-    { code: 'ES', dial: '34', names: ['spagna', 'spain', 'spanien', 'espagne'] },
-    { code: 'GB', dial: '44', names: ['regno unito', 'united kingdom', 'vereinigtes konigreich', 'royaume uni'] },
-    { code: 'NL', dial: '31', names: ['paesi bassi', 'netherlands', 'niederlande', 'pays bas'] },
-    { code: 'PT', dial: '351', names: ['portogallo', 'portugal'] },
-  ];
-  const phoneCountryByDial = (digits) => [...PHONE_COUNTRIES]
-    .sort((left, right) => right.dial.length - left.dial.length)
+    ['IT', '39', '', [9, 10]], ['CH', '41', '0', [9]], ['DE', '49', '0', [10, 11]],
+    ['FR', '33', '0', [9]], ['AT', '43', '0', [7, 8, 9, 10, 11, 12, 13]],
+    ['BE', '32', '0', [9]], ['ES', '34', '', [9]], ['GB', '44', '0', [10]],
+    ['NL', '31', '0', [9, 11]], ['PT', '351', '', [9]],
+    ['US', '1', '', [10]], ['CA', '1', '', [10]], ['DO', '1', '', [10]], ['PR', '1', '', [10]],
+    ['RU', '7', '', [10]], ['KZ', '7', '', [10]],
+    ['AD', '376', '', [6, 9]], ['AE', '971', '0', [9]], ['AL', '355', '0', [9]], ['AM', '374', '0', [8]],
+    ['AO', '244', '', [9]], ['AR', '54', '0', [10, 11]], ['AU', '61', '0', [9]], ['AZ', '994', '0', [9]],
+    ['BA', '387', '0', [8, 9]], ['BD', '880', '0', [10]], ['BG', '359', '0', [8, 9]], ['BH', '973', '', [8]],
+    ['BN', '673', '', [7]], ['BO', '591', '0', [8]], ['BR', '55', '0', [10, 11]], ['BY', '375', '', [9]],
+    ['CI', '225', '', [10]], ['CL', '56', '', [9]], ['CM', '237', '', [9]], ['CN', '86', '0', [11]],
+    ['CO', '57', '0', [10]], ['CR', '506', '', [8]], ['CY', '357', '', [8]], ['CZ', '420', '', [9]],
+    ['DK', '45', '', [8]], ['DZ', '213', '0', [9]], ['EC', '593', '0', [9]], ['EE', '372', '', [7, 8]],
+    ['EG', '20', '0', [10]], ['ET', '251', '0', [9]], ['FI', '358', '0', [6, 7, 8, 9, 10]], ['GE', '995', '0', [9]],
+    ['GH', '233', '0', [9]], ['GR', '30', '', [10]], ['GT', '502', '', [8]], ['HK', '852', '', [8]],
+    ['HN', '504', '', [8]], ['HR', '385', '0', [8, 9]], ['HU', '36', '', [9]], ['ID', '62', '0', [9, 10, 11, 12]],
+    ['IE', '353', '0', [9]], ['IL', '972', '0', [9]], ['IN', '91', '0', [10]], ['IQ', '964', '0', [10]],
+    ['IR', '98', '0', [10]], ['IS', '354', '', [7, 9]], ['JO', '962', '0', [9]], ['JP', '81', '0', [10]],
+    ['KE', '254', '0', [9]], ['KG', '996', '0', [9]], ['KH', '855', '0', [8, 9]], ['KR', '82', '0', [9, 10]],
+    ['KW', '965', '', [8]], ['LA', '856', '0', [9, 10]], ['LB', '961', '0', [7, 8]], ['LI', '423', '0', [7, 9]],
+    ['LK', '94', '0', [9]], ['LT', '370', '0', [8]], ['LU', '352', '', [9]], ['LV', '371', '', [8]],
+    ['LY', '218', '0', [9]], ['MA', '212', '0', [9]], ['MC', '377', '0', [8, 9]], ['MD', '373', '0', [8]],
+    ['ME', '382', '0', [8]], ['MK', '389', '0', [8]], ['MM', '95', '0', [7, 8, 9, 10]], ['MN', '976', '0', [8]],
+    ['MO', '853', '', [8]], ['MT', '356', '', [8]], ['MU', '230', '', [8]], ['MX', '52', '', [10]],
+    ['MY', '60', '0', [9, 10]], ['MZ', '258', '', [9]], ['NG', '234', '0', [10]], ['NI', '505', '', [8]],
+    ['NO', '47', '', [8]], ['NP', '977', '0', [10]], ['NZ', '64', '0', [8, 9, 10]], ['OM', '968', '', [8]],
+    ['PA', '507', '', [7, 8]], ['PE', '51', '0', [9]], ['PH', '63', '0', [10]], ['PK', '92', '0', [10]],
+    ['PL', '48', '', [9]], ['PS', '970', '0', [9]], ['PY', '595', '0', [9]], ['QA', '974', '', [8]],
+    ['RO', '40', '0', [9]], ['RS', '381', '0', [8, 9, 10]], ['RW', '250', '0', [9]], ['SA', '966', '0', [9]],
+    ['SE', '46', '0', [9]], ['SG', '65', '', [8]], ['SI', '386', '0', [8]], ['SK', '421', '0', [9]],
+    ['SM', '378', '', [8]], ['SN', '221', '', [9]], ['SV', '503', '', [8]], ['TH', '66', '0', [9]],
+    ['TJ', '992', '', [9]], ['TM', '993', '0', [8]], ['TN', '216', '', [8]], ['TR', '90', '0', [10]],
+    ['TW', '886', '0', [9]], ['TZ', '255', '0', [9]], ['UA', '380', '0', [9]], ['UG', '256', '0', [9]],
+    ['UY', '598', '0', [8]], ['UZ', '998', '', [9]], ['VE', '58', '0', [10]], ['VN', '84', '0', [9]],
+    ['XK', '383', '0', [8]], ['YE', '967', '0', [9]], ['ZA', '27', '0', [5, 6, 7, 8, 9]],
+    ['ZM', '260', '0', [9]], ['ZW', '263', '0', [9]],
+  ].map(([code, dial, trunk, national]) => {
+    const coreNames = CORE_COUNTRY_NAMES[code] || [];
+    const names = [...coreNames];
+    if (!names.length) {
+      for (const display of REGION_DISPLAY_NAMES) {
+        if (!display) continue;
+        try {
+          const label = display.of(code);
+          if (label && label !== code) names.push(normalize(label).replace(/@/g, ''));
+        } catch {
+          // Ignore unsupported region code in host browser ICU data.
+        }
+      }
+    }
+    return { code, dial, trunk, national, core: coreNames.length > 0, names: [...new Set(names.filter(Boolean))] };
+  });
+  const PHONE_COUNTRIES_BY_DIAL_DESC = [...PHONE_COUNTRIES].sort((left, right) => right.dial.length - left.dial.length);
+  const PHONE_COUNTRY_CODES = new Set(PHONE_COUNTRIES.map((country) => country.code));
+  const phoneCountryByDial = (digits) => PHONE_COUNTRIES_BY_DIAL_DESC
     .find((country) => String(digits || '').startsWith(country.dial)) || null;
   const normalizedPhone = (value) => {
     const raw = String(value || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
@@ -171,18 +232,37 @@
     const text = normalize(raw).replace(/@/g, '');
     if (!text) return '';
     for (const country of PHONE_COUNTRIES) {
+      if (!country.core) continue;
       if ([country.code.toLowerCase(), country.dial, ...country.names]
         .some((name) => text === name || text.includes(` ${name}`) || text.includes(`${name} `))) return country.code;
       if (new RegExp(`(?:^|[ (\\[{: /\\-–—])\\+?${country.dial}(?=$|[ )\\]}: /\\-–—])`).test(raw)) return country.code;
+    }
+    const isoToken = raw.match(/(?:^|\(|\[)\s*([A-Z]{2})\s*(?:\)|\]|$)/)?.[1];
+    if (isoToken && PHONE_COUNTRY_CODES.has(isoToken)) return isoToken;
+    for (const country of PHONE_COUNTRIES) {
+      if (country.core) continue;
+      if (country.names.some((name) => name.length > 2 && (text === name || text.includes(` ${name}`) || text.includes(`${name} `)))) {
+        return country.code;
+      }
+    }
+    for (const country of PHONE_COUNTRIES_BY_DIAL_DESC) {
+      if (country.core) continue;
+      if (new RegExp(`(?:^|[ (\\[{: /\\-–—])\\+\\s*${country.dial}(?=$|[ )\\]}: /\\-–—])`).test(raw)) return country.code;
     }
     return '';
   };
   const phoneNationalPartOf = (value, prefix = '') => {
     const normalized = normalizedPhone(value);
-    if (!normalized.startsWith('+')) return normalized.replace(/\D/g, '');
-    const dial = String(prefix || '').replace(/\D/g, '') || phoneDialCodeOf(normalized);
-    const digits = normalized.slice(1).replace(/\D/g, '');
-    return dial && digits.startsWith(dial) ? digits.slice(dial.length) : digits;
+    const dial = String(prefix || '').replace(/\D/g, '') || (normalized.startsWith('+') ? phoneDialCodeOf(normalized) : '');
+    const country = phoneCountryByDial(dial || (normalized.startsWith('+') ? normalized.slice(1) : ''));
+    let digits = normalized.startsWith('+')
+      ? normalized.slice(1).replace(/\D/g, '')
+      : normalized.replace(/\D/g, '');
+    if (normalized.startsWith('+') && dial && digits.startsWith(dial)) digits = digits.slice(dial.length);
+    if (country?.trunk && digits.startsWith(country.trunk) && country.national.includes(digits.length - country.trunk.length)) {
+      digits = digits.slice(country.trunk.length);
+    }
+    return digits;
   };
   const formatNationalPhone = (value, code = '') => {
     const digits = String(value || '').replace(/\D/g, '');
@@ -211,7 +291,16 @@
       NL: { it: 'Paesi Bassi', de: 'Niederlande', fr: 'Pays-Bas', en: 'Netherlands' },
       PT: { it: 'Portogallo', de: 'Portugal', fr: 'Portugal', en: 'Portugal' },
     }[code];
-    return labels?.[String(locale || '').slice(0, 2).toLowerCase()] || labels?.it || '';
+    if (labels) return labels[String(locale || '').slice(0, 2).toLowerCase()] || labels.it || '';
+    if (!code) return '';
+    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+      try {
+        return new Intl.DisplayNames([String(locale || 'it').slice(0, 2) || 'it'], { type: 'region' }).of(code) || code;
+      } catch {
+        return code;
+      }
+    }
+    return code;
   };
 
   /** Visible text with a space between blocks (textContent glues «b» to «Posso lavorare…»). */
@@ -1176,7 +1265,8 @@
     const labels = entry.labels || [entry.label];
     const primary = entry.label || labels.find(Boolean) || '';
     const labelText = normalize(primary);
-    if (!COUNTRY_WORD_RE.test(labelText) || RESIDENCE_CONTEXT_RE.test(labelText)) return false;
+    const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|indicatif\s+(?:telephonique|international)|land(?:es)?vorwahl|telefonvorwahl)\b/.test(labelText);
+    if ((!COUNTRY_WORD_RE.test(labelText) && !explicitPrefixLabel) || RESIDENCE_CONTEXT_RE.test(labelText)) return false;
     if (Object.hasOwn(entry, 'addressContext') && !validAddressContext(entry.addressContext)) return false;
     const ownerText = normalize(Object.hasOwn(entry, 'addressContext')
       ? [entry.addressContext.section, ...entry.addressContext.owners].join(' ') : entry.section || '');
@@ -1184,7 +1274,8 @@
     const phoneLabel = /\b(?:phone|telephone|telefon|telefono|mobile|natel)\b/.test(labelText);
     const phoneScope = hasTelephonePurpose(Object.hasOwn(entry, 'addressContext')
       ? [...entry.addressContext.owners, entry.addressContext.section] : entry.purposeScopes || []);
-    const explicit = (PHONE_COUNTRY_CODE_RE.test(labelText) && (phoneLabel || phoneScope))
+    const explicit = explicitPrefixLabel
+      || (PHONE_COUNTRY_CODE_RE.test(labelText) && (phoneLabel || phoneScope))
       || (COUNTRY_WORD_RE.test(labelText) && phoneLabel);
     return explicit || (residenceFieldRole(primary) === 'country' && phoneScope);
   }
@@ -1663,9 +1754,9 @@
       || textOf(element.closest('fieldset, [role="group"], .field, .form-group')?.querySelector('[aria-haspopup="dialog"], [aria-haspopup="listbox"]'))
       || textOf(element.parentElement?.parentElement?.querySelector('[aria-haspopup="dialog"], [aria-haspopup="listbox"]'));
     const prefix = String(prefixText || '').match(/\+\d{1,4}/)?.[0] || '';
+    const dial = prefix.replace(/\D/g, '');
     const normalized = normalizedPhone(phone);
-    if (prefix && normalized.startsWith('+') && normalized.replace(/\D/g, '').startsWith(prefix.replace(/\D/g, ''))) {
-      const dial = prefix.replace(/\D/g, '');
+    if (dial && (!normalized.startsWith('+') || normalized.replace(/\D/g, '').startsWith(dial))) {
       const country = phoneCountryByDial(dial);
       const national = formatNationalPhone(phoneNationalPartOf(normalized, dial), country?.code);
       const max = Number(element.getAttribute('maxlength')) || 0;

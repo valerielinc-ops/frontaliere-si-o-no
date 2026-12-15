@@ -25,6 +25,7 @@ vi.mock('../scripts/assisted-application/lib/portal/fill.mjs', async importOrigi
 }));
 
 import { dismissCookieBanner, handleAuth, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const host = 'swarovski.wd3.myworkdayjobs.com';
 const url = `https://${host}/fr-FR/swarovski/job/Mendrisio-Outlet/Seasonal-Sales-Consultant_R-12345-1/apply/applyManually`;
@@ -742,11 +743,11 @@ describe('bounded Workday password-reset request surface', () => {
       heading: 'Reimposta password',
       text: 'Nuova password Verifica nuova password Reimposta password',
       fields: [
-        { id: 'new-pw', kind: 'text', inputType: 'password', label: 'Nuova password*', formId: 'set-form', required: true, frame: 0, value: '' },
+        { id: 'new-pw', kind: 'text', inputType: 'password', label: 'Password*', formId: 'set-form', required: true, frame: 0, value: '' },
         { id: 'verify-pw', kind: 'text', inputType: 'password', label: 'Verifica nuova password*', formId: 'set-form', required: true, frame: 0, value: '' },
       ],
       buttons: [
-        { id: 'set-submit', frame: 0, formId: 'set-form', text: 'Reimposta password', disabled: false },
+        { id: 'set-submit', frame: 0, formId: 'set-form', text: 'Inoltra', disabled: false },
       ],
       links: [], dialogs: [], errors: [], captcha: false, passwordVisible: true,
     });
@@ -835,5 +836,7 @@ describe('bounded Workday password-reset request surface', () => {
     expect(accounts.beginRecovery).toHaveBeenCalledTimes(1);
     expect(accounts.completeRecovery).toHaveBeenCalledWith(itHost);
     expect(accounts.abortRecovery).not.toHaveBeenCalled();
+    expect(SUBMIT_RE.test('Inoltra')).toBe(true);
+    expect(SUBMIT_RE.test('Inoltra la candidatura')).toBe(true);
   }, 20_000);
 });

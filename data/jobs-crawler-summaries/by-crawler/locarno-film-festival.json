@@ -1,7 +1,7 @@
 {
   "key": "locarno-film-festival",
   "label": "Locarno Film Festival",
-  "generatedAt": "2026-12-15T15:13:48.720Z",
+  "generatedAt": "2026-12-15T21:18:34.439Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
@@ -43,63 +43,16 @@
   "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 13164,
-  "avgDurationMs": 13164,
+  "durationMs": 16225,
+  "avgDurationMs": 16225,
   "durationHistory": [
-    13164
+    16225
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "locarno-film-festival-60e37bf7da16",
-      "slug": "atelier-du-futur-project-manager-locarno-locarno-film-festival-ch",
-      "company": "Locarno Film Festival",
-      "companyKey": "locarno-film-festival",
-      "companyDomain": "locarnofestival.ch",
-      "title": "Atelier du Futur Project Manager",
-      "location": "Locarno",
-      "canton": "TI",
-      "url": "https://www.locarnofestival.ch/it/dam/jcr:7f0ffc2a-4fcb-4c1d-ae58-af1f09b3acc0/lff80%20%20-%20%20adf%20project%20manager.pdf",
-      "source": "Locarno Film Festival Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-11-22T21:35:01.441Z",
-      "addressLocality": "Locarno",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6600",
-      "streetAddress": "Locarno",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://form.locarnofestival.ch/forms/5dc3eb78-901b-4a95-b29a-9f2413612d6e",
-      "firstSeenAt": "2026-11-10T21:52:04.047Z",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:35:01.441Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://www.locarnofestival.ch/it/dam/jcr:7f0ffc2a-4fcb-4c1d-ae58-af1f09b3acc0/lff80%20%20-%20%20adf%20project%20manager.pdf",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "a8290457ca86e4557c2ee29b91c0323348153cce"
+  "codeCommit": "f206a13971345c99364e5ce48bd4e046d2478571"
 }
