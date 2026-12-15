@@ -423,8 +423,8 @@
       "secretaire-a-spital-emmental-burgdorf",
       "praktikant-in-a-spital-emmental-burgdorf",
       "praktikant-in-a-spital-emmental-burgdorf-a7508f23",
-      "stagiaire-en-a-spital-emmental-burgdorf-langnau",
-      "stagiaire-en-a-spital-emmental-burgdorf-langnau-d86ca978"
+      "stagiaire-en-a-spital-emmental-burgdorf-langnau-d86ca978",
+      "stagiaire-en-a-spital-emmental-burgdorf-langnau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1647,11 +1647,11 @@
       "dipl-nurse-a-spital-emmental-langnau-544ddc9b",
       "dipl-pflegefachperson-a-spital-emmental-langnau-e3e4a632",
       "infirmiere-a-spital-emmental-langnau-928f7d83",
-      "dipl-pflegefachperson-a-spital-emmental-langnau-2",
       "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81",
       "infermiera-a-spital-emmental-langnau-ed6b3f88",
       "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c",
       "dipl-nurse-a-spital-emmental-langnau-473632a2",
+      "dipl-pflegefachperson-a-spital-emmental-langnau-2",
       "infermiera-a-spital-emmental-langnau",
       "dipl-nurse-a-spital-emmental-langnau"
     ],
@@ -3356,7 +3356,7 @@
     "slugByLocale": {
       "it": "assistente-di-studio-medico-a-spital-emmental-langnau",
       "en": "medical-practice-assistant-a-spital-emmental-langnau",
-      "de": "medizinische-n-praxisassistent-in-a-spital-emmental-langnau",
+      "de": "medizinische-n-praxisassistent-in-a-spital-emmental-langnau-a0426b52",
       "fr": "assistant-e-medical-e-de-cabinet-a-spital-emmental-langnau"
     },
     "sector": "Sanità / Ospedali",
@@ -3367,6 +3367,7 @@
     ],
     "previousSlugsByLocale": {
       "it": [
+        "medizinische-n-praxisassistent-in-a-spital-emmental-langnau-a0426b52",
         "medizinische-n-praxisassistent-in-a-spital-emmental-langnau"
       ],
       "en": [
@@ -3375,6 +3376,9 @@
       "fr": [
         "assistant-e-medical-e-a-spital-emmental-langnau",
         "medizinische-n-praxisassistent-in-a-spital-emmental-langnau"
+      ],
+      "de": [
+        "medizinische-n-praxisassistent-in-a-spital-emmental-langnau-a0426b52"
       ]
     },
     "postalCode": "3550",
@@ -3405,7 +3409,7 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "medizinische-n-praxisassistent-in-a-spital-emmental-langnau": "BE"
+        "medizinische-n-praxisassistent-in-a-spital-emmental-langnau-a0426b52": "BE"
       },
       "en": {
         "medizinische-n-praxisassistent-in-a-spital-emmental-langnau": "BE"
@@ -3413,6 +3417,9 @@
       "fr": {
         "assistant-e-medical-e-a-spital-emmental-langnau": "BE",
         "medizinische-n-praxisassistent-in-a-spital-emmental-langnau": "BE"
+      },
+      "de": {
+        "medizinische-n-praxisassistent-in-a-spital-emmental-langnau-a0426b52": "BE"
       }
     }
   },

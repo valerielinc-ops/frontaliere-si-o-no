@@ -1,7 +1,7 @@
 {
   "key": "therapiezentrum-meggen",
   "label": "Therapiezentrum Meggen",
-  "generatedAt": "2026-12-08T21:18:24.403Z",
+  "generatedAt": "2026-12-15T06:28:40.829Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5280,
-  "avgDurationMs": 5280,
+  "unchangedCount": 0,
+  "durationMs": 39727,
+  "avgDurationMs": 39727,
   "durationHistory": [
-    5280
+    39727
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "therapiezentrum-meggen-psychotherapie-stellenausschreibung-erfahren-mit-z-7c520020f93c",
       "slug": "psicoterapista-80-100-con-compiti-aggiuntivi-therapiezentrum-meggen-meggen",
@@ -40,7 +38,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:18:00.375Z",
+      "crawledAt": "2026-12-15T06:28:01.284Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -62,16 +60,18 @@
       "salarySource": "estimated",
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:18:00.375Z",
+      "validThrough": "2027-01-14T06:28:01.284Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 91,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 18,
+        "richness": 24,
         "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
