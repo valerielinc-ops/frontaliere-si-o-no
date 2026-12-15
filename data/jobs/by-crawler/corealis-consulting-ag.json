@@ -1,7 +1,7 @@
 {
   "crawlerKey": "corealis-consulting-ag",
-  "assembledAt": "2026-12-08T21:34:50.667Z",
-  "runId": "48164153697",
+  "assembledAt": "2026-12-15T11:05:43.461Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "corealis-consulting-ag-fcce7bf6016d",
@@ -34,7 +34,7 @@
       "url": "https://corealis.jobs.personio.com/job/2729541?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:15.404Z",
+      "crawledAt": "2026-12-15T11:05:38.957Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,8 +54,9 @@
       "applyUrl": "https://corealis.jobs.personio.com/job/2729541?language=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-07T21:45:32.804Z",
+      "previousSlugs": [
+        "werkstudent-ai-engineering-m-w-d-zurich-zurich-corealis-consulting-ag-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "werkstudent-ai-engineering-m-w-d-zurich-zurich-corealis-consulting-ag-ch"
@@ -67,9 +68,8 @@
           "werkstudent-ai-engineering-m-w-d-zurich-zurich-corealis-consulting-ag-ch"
         ]
       },
-      "previousSlugs": [
-        "werkstudent-ai-engineering-m-w-d-zurich-zurich-corealis-consulting-ag-ch"
-      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-07T21:45:32.804Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:34:15.404Z",
+      "validThrough": "2027-01-14T11:05:38.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://corealis.jobs.personio.com/job/2532504?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:15.403Z",
+      "crawledAt": "2026-12-15T11:05:38.955Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -138,7 +138,9 @@
       "applyUrl": "https://corealis.jobs.personio.com/job/2532504?language=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:45:32.803Z",
+      "previousSlugs": [
+        "intern-associate-consultant-transformation-industrie-healthcare-m-w-d-zurich-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "intern-associate-consultant-transformation-industrie-healthcare-m-w-d-zurich-zurich"
@@ -150,9 +152,7 @@
           "intern-associate-consultant-transformation-industrie-healthcare-m-w-d-zurich-zurich"
         ]
       },
-      "previousSlugs": [
-        "intern-associate-consultant-transformation-industrie-healthcare-m-w-d-zurich-zurich"
-      ],
+      "firstSeenAt": "2026-12-07T21:45:32.803Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:34:15.403Z",
+      "validThrough": "2027-01-14T11:05:38.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://corealis.jobs.personio.com/job/2771234?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:15.400Z",
+      "crawledAt": "2026-12-15T11:05:38.953Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -221,7 +221,9 @@
       "applyUrl": "https://corealis.jobs.personio.com/job/2771234?language=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:45:32.802Z",
+      "previousSlugs": [
+        "industrie-senior-consultant-senior-manager-organisations-erp-transformation-m-w-d-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "industrie-senior-consultant-senior-manager-organisations-erp-transformation-m-w-d-zurich"
@@ -233,9 +235,7 @@
           "industrie-senior-consultant-senior-manager-organisations-erp-transformation-m-w-d-zurich"
         ]
       },
-      "previousSlugs": [
-        "industrie-senior-consultant-senior-manager-organisations-erp-transformation-m-w-d-zurich"
-      ],
+      "firstSeenAt": "2026-12-07T21:45:32.802Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -250,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:34:15.400Z",
+      "validThrough": "2027-01-14T11:05:38.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://corealis.jobs.personio.com/job/2618501?language=de",
       "source": "Corealis Consulting AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:15.397Z",
+      "crawledAt": "2026-12-15T11:05:38.951Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -304,7 +304,9 @@
       "applyUrl": "https://corealis.jobs.personio.com/job/2618501?language=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:45:32.800Z",
+      "previousSlugs": [
+        "healthcare-senior-consultant-senior-manager-spitalbetrieb-prozessoptimierung-m-w-d-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "healthcare-senior-consultant-senior-manager-spitalbetrieb-prozessoptimierung-m-w-d-zurich"
@@ -316,9 +318,7 @@
           "healthcare-senior-consultant-senior-manager-spitalbetrieb-prozessoptimierung-m-w-d-zurich"
         ]
       },
-      "previousSlugs": [
-        "healthcare-senior-consultant-senior-manager-spitalbetrieb-prozessoptimierung-m-w-d-zurich"
-      ],
+      "firstSeenAt": "2026-12-07T21:45:32.800Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -333,7 +333,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:34:15.397Z",
+      "validThrough": "2027-01-14T11:05:38.951Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "rsbj",
   "label": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
-  "generatedAt": "2026-12-08T21:32:54.337Z",
+  "generatedAt": "2026-12-15T10:58:16.264Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,16 +17,16 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 7607,
-  "avgDurationMs": 7607,
+  "durationMs": 101853,
+  "avgDurationMs": 101853,
   "durationHistory": [
-    7607
+    101853
   ],
   "newJobs": [],
   "updatedJobs": [
     {
       "id": "rsbj-d94e51a7d627",
-      "slug": "gestionnaire-en-intendance-gei-m-w-d-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
+      "slug": "stewardship-manager-eig-m-f-reseau-sante-balcon-du-jura-vaudois-rsbj-sainte-croix",
       "company": "Réseau Santé Balcon du Jura Vaudois (RSBJ)",
       "companyKey": "rsbj",
       "companyDomain": "rsbj.ch",
@@ -36,7 +36,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_61046/fr/gestionnaire-en-intendance-gei-h/f",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:32:34.695Z",
+      "crawledAt": "2026-12-15T10:56:53.367Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -59,7 +59,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:32:34.695Z",
+      "validThrough": "2027-01-22T10:56:53.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_18026/fr/des-medecins-porteurs-du-titre-federal-postgradue-de-medecine-interne-generale-fmh",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:32:38.260Z",
+      "crawledAt": "2026-12-15T10:57:19.654Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:32:38.260Z",
+      "validThrough": "2027-02-20T10:57:19.654Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_42203/fr/un-e-medecin-generaliste-/-medecin-de-famille-independant-ou-dependant-taux-a-definir",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:32:37.448Z",
+      "crawledAt": "2026-12-15T10:57:12.430Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:32:37.448Z",
+      "validThrough": "2027-01-14T10:57:12.430Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_54318/fr/infirmier-ere-expert-e-en-prevention-des-infections-associees-aux-soins-epias",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:32:36.556Z",
+      "crawledAt": "2026-12-15T10:57:04.788Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:32:36.556Z",
+      "validThrough": "2027-01-14T10:57:04.788Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -221,7 +221,7 @@
       "url": "https://www.rsbj.ch/jcms/rsbj_58819/fr/assistant-e-en-soins-et-sante-communautaire-assc-cdd-de-6-mois",
       "source": "RSBJ Dedicated Parser (Jalios JCMS vignettes)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:32:35.680Z",
+      "crawledAt": "2026-12-15T10:56:58.059Z",
       "addressLocality": "Sainte-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -244,7 +244,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sainte-Croix",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:32:35.680Z",
+      "validThrough": "2027-01-14T10:56:58.059Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -255,5 +255,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

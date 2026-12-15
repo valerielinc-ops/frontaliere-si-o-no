@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-13T20:31:42.069Z",
-  "runId": "47703258548",
+  "assembledAt": "2026-12-15T11:05:47.955Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "sulzer-c1a75473bb11",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "supporto-ict-sulzer-winterthur",
         "en": "ict-support-specialist-sulzer-winterthur",
-        "de": "ict-supporter-sulzer-winterthur",
+        "de": "ict-supporter-sulzer-ch",
         "fr": "soutien-aux-tic-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -35,7 +35,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/ICT-Supporter_JR105348",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:31:51.734Z",
+      "crawledAt": "2026-12-15T10:56:39.142Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "jobReqId": "JR105348",
       "previousSlugsByLocale": {
         "de": [
-          "ict-supporter-sulzer-ch"
+          "ict-supporter-sulzer-winterthur"
         ],
         "it": [
           "ict-supporter-sulzer-ch"
@@ -69,7 +69,8 @@
         ]
       },
       "previousSlugs": [
-        "ict-supporter-sulzer-ch"
+        "ict-supporter-sulzer-ch",
+        "ict-supporter-sulzer-winterthur"
       ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 73500,
@@ -88,7 +89,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:31:51.734Z",
+      "validThrough": "2027-01-24T10:56:39.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +123,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Portfolio-Strategy---Transformation-Lead_JR105742",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:31:50.849Z",
+      "crawledAt": "2026-12-15T10:56:37.971Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +173,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:31:50.849Z",
+      "validThrough": "2027-02-15T10:56:37.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +208,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Senior-Legal-Counsel_JR103928",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:31:49.905Z",
+      "crawledAt": "2026-12-15T10:56:37.270Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -255,7 +256,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:31:49.905Z",
+      "validThrough": "2027-02-16T10:56:37.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +290,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:31:49.140Z",
+      "crawledAt": "2026-12-15T10:56:36.606Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -339,7 +340,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:31:49.140Z",
+      "validThrough": "2027-02-22T10:56:36.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +375,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Machine-Diagnostics-Engineer_JR103447-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:31:48.325Z",
+      "crawledAt": "2026-12-15T10:56:35.879Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -418,8 +419,119 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:31:48.325Z",
+      "validThrough": "2027-01-21T10:56:35.879Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sulzer-734c4a4f7f1f",
+      "slug": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
+      "slugByLocale": {
+        "en": "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch",
+        "it": "ingegnere-di-sviluppo-integrita-meccanica-simulazione-strutturale-sulzer-winterthur",
+        "de": "entwicklungsingenieur-mechanische-integritat-struktursimulation-sulzer-winterthur",
+        "fr": "ingenieur-de-developpement-integrite-mecanique-simulation-structurelle-sulzer-winterthur"
+      },
+      "company": "Sulzer",
+      "companyKey": "sulzer",
+      "companyDomain": "sulzer.com",
+      "title": "Development Engineer Mechanical Integrity – Structural Simulation",
+      "titleByLocale": {
+        "en": "Development Engineer Mechanical Integrity – Structural Simulation",
+        "it": "Ingegnere di Sviluppo – Integrità Meccanica, Simulazione Strutturale",
+        "de": "Entwicklungsingenieur Mechanische Integrität – Struktursimulation",
+        "fr": "Ingénieur de développement – Intégrité mécanique, simulation structurelle"
+      },
+      "description": "## About the role\n\nSulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\n## Responsibilities\n\nIn this role you will be responsible for:\n\n- Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n- Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n- Support cross-functional and global projects in Product Development and Order-Related Engineering.\n- Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n- Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n- Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n- Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n- Provide analytical troubleshooting support for Mechanical Integrity issues.\n- Participation in the development of AI-supported workflows and their implementation into software applications.\n\n## Requirements\n\nTo succeed in this role, you will need:\n\n- Bachelor's or Master's degree in mechanical engineering.\n- At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n- Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n- Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n- Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n- Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n- Passion for numerical analysis.\n- Analytical mindset with a strong focus on quality.\n- Team-oriented personality with the ability to work independently.\n- High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n- An understanding of applied AI technologies would be advantageous.\n- Fluent written and spoken English; German is an advantage..\n\n## What we offer\n\n- An innovative, vibrant and agile culture\n- Excellent social benefits (holidays, pension fund etc.)\n- Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n- Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+      "descriptionByLocale": {
+        "en": "About the role\n\nSulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nThe Development Engineer Mechanical Integrity – Structural Simulation performs numerical analyses to assess and improve the mechanical integrity and dynamic behaviour of Sulzer products. The role translates real-world engineering systems into appropriate conceptual, analytical an numerical models and performs static, dynamic and rotordynamic analyses, as well as thermal analyses where applicable. The position supports Core Technology, Product Development and Order-Related Engineering projects and contributes to the development, verification and maintenance of calculation methods, engineering tools and technical guidelines. The role also provides technical support, knowledge transfer and coaching to Mechanical Integrity teams globally.\n\nJoin our Technology Center within the Flow Division in Winterthur to help us take Mechanical Integrity (MI) to the next level.\n\nResponsibilities\n\nIn this role you will be responsible for:\n\n- Execution of static, dynamic, rotordynamic, and—where applicable—thermal analyses of our state-of-the-art product portfolio using ANSYS and Siemens Simcenter.\n- Contribute to Core Technology projects, with a focus on advanced analysis methods, simulation technologies, and internal tool development; depending on experience, lead technical work packages.\n- Support cross-functional and global projects in Product Development and Order-Related Engineering.\n- Develop, verify, validate, document and maintain mechanical calculation tools and automated workflows.\n- Develop, maintain, and continuously improve technical guidelines, engineering standards, and best practices based on applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM.\n- Drive the global harmonization and standardization of Mechanical Integrity methods, tools, and engineering processes across Sulzer.\n- Provide technical expertise, training, knowledge transfer, and coaching to engineering teams across Sulzer locations worldwide.\n- Provide analytical troubleshooting support for Mechanical Integrity issues.\n- Participation in the development of AI-supported workflows and their implementation into software applications.\n\nRequirements\n\nTo succeed in this role, you will need:\n\n- Bachelor's or Master's degree in mechanical engineering.\n- At least five years of professional experience in numerical mechanical analysis of complex structures, preferably involving rotating equipment.\n- Sound knowledge of structural mechanics and finite element analysis is required; experience in rotordynamic analysis is an advantage.\n- Experience with finite element and structural simulation software, preferably ANSYS and Siemens Simcenter 3D.\n- Basic knowledge of applicable codes, standards and norms, including ASME, EN, API, AISC, and FKM, is an advantage.\n- Familiarity with Siemens NX and Teamcenter, and programming experience in Python, APDL or NX Open, is desirable.\n- Passion for numerical analysis.\n- Analytical mindset with a strong focus on quality.\n- Team-oriented personality with the ability to work independently.\n- High integrity and the ability to collaborate effectively across diverse backgrounds and cultures.\n- An understanding of applied AI technologies would be advantageous.\n- Fluent written and spoken English; German is an advantage..\n\nWhat we offer\n\n- An innovative, vibrant and agile culture\n- Excellent social benefits (holidays, pension fund etc.)\n- Access to a wide range of discounts on Everyday Shopping, Entertainment and Lifestyle\n- Central workplace, only 5 minutes from Winterthur train station\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+        "it": "About the role:\n\nSulzer è una società di ingegneria leader nel settore con una lunga tradizione di innovazione di cui va fiera. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano di creare una società prospera e più sostenibile.\n\nL'Ingegnere di sviluppo per l'integrità meccanica – Simulazione strutturale esegue analisi numeriche per valutare e migliorare l'integrità meccanica e il comportamento dinamico dei prodotti Sulzer. La figura professionale si occupa di tradurre i sistemi di ingegneria del mondo reale in modelli concettuali, analitici e numerici appropriati ed esegue analisi statiche, dinamiche e rotodinamiche, nonché analisi termiche, ove applicabile. La posizione supporta i progetti di Core Technology, Product Development e Order-Related Engineering e contribuisce allo sviluppo, alla verifica e al mantenimento di metodi di calcolo, strumenti di ingegneria e linee guida tecniche. Il ruolo prevede inoltre l'erogazione di supporto tecnico, trasferimento di conoscenze e formazione ai team di integrità meccanica a livello globale.\n\nUnisciti al nostro Centro Tecnologico all'interno della divisione Flow di Winterthur per aiutarci a portare l'integrità meccanica (MI) a un livello superiore.\n\nResponsabilità\n\nIn questo ruolo sarai responsabile di:\n\n- Esecuzione di analisi statiche, dinamiche, rotodinamiche e, ove applicabile, termiche del nostro portafoglio di prodotti all'avanguardia utilizzando ANSYS e Siemens Simcenter.\n- Contribuire ai progetti di tecnologia di base, con particolare attenzione ai metodi di analisi avanzati, alle tecnologie di simulazione e allo sviluppo di strumenti interni; a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico.\n- Supportare progetti interfunzionali e globali nello sviluppo del prodotto e nell'ingegneria relativa agli ordini.\n- Sviluppare, verificare, convalidare, documentare e mantenere gli strumenti di calcolo meccanico e i flussi di lavoro automatizzati.\n- Sviluppare, mantenere e migliorare continuamente le linee guida tecniche, gli standard ingegneristici e le migliori pratiche sulla base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM.\n- Promuovere l'armonizzazione e la standardizzazione a livello globale dei metodi, degli strumenti e dei processi di ingegneria relativi all'integrità meccanica in tutta Sulzer.\n- Fornire competenze tecniche, formazione, trasferimento di conoscenze e coaching ai team di ingegneria nelle sedi Sulzer di tutto il mondo.\n- Fornire supporto analitico per la risoluzione dei problemi relativi all'integrità meccanica.\n- Partecipazione allo sviluppo di flussi di lavoro supportati dall'IA e alla loro implementazione in applicazioni software.\n\nRequisiti\n\nPer avere successo in questo ruolo, avrai bisogno di:\n\n- Laurea triennale o magistrale in ingegneria meccanica.\n- Almeno cinque anni di esperienza professionale nell'analisi meccanica numerica di strutture complesse, preferibilmente riguardanti apparecchiature rotanti.\n- Sono richieste buone conoscenze di meccanica strutturale e di analisi agli elementi finiti; l'esperienza nell'analisi rotodinamica costituisce un vantaggio.\n- Esperienza con software di simulazione strutturale e ad elementi finiti, preferibilmente ANSYS e Siemens Simcenter 3D.\n- La conoscenza di base dei codici, degli standard e delle norme applicabili, tra cui ASME, EN, API, AISC e FKM, costituisce un vantaggio.\n- È auspicabile avere familiarità con Siemens NX e Teamcenter e possedere esperienza di programmazione in Python, APDL o NX Open.\n- Passione per l'analisi numerica.\n- Mentalità analitica con una forte attenzione alla qualità.\n- Personalità orientata al lavoro di squadra con capacità di lavorare in autonomia.\n- Elevata integrità e capacità di collaborare efficacemente con persone di provenienza e cultura diverse.\n- Una certa familiarità con le tecnologie di IA applicata costituirebbe un vantaggio.\n- Ottima conoscenza scritta e orale dell'inglese; la conoscenza del tedesco costituisce un vantaggio.\n\nCosa offriamo\n\n- Una cultura innovativa, dinamica e agile\n- Ottimi benefit sociali (ferie, fondo pensione, ecc.)\n- Accesso a una vasta gamma di sconti su acquisti quotidiani, intrattenimento e lifestyle\n- Postazione di lavoro centrale, a soli 5 minuti dalla stazione ferroviaria di Winterthur\n\nSulzer è un datore di lavoro che offre pari opportunità. Crediamo nella forza di lavoro diversificata e ci impegniamo a offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sud Africa, Regno Unito e Stati Uniti.",
+        "de": "Ihre Aufgaben:\n\nSulzer ist ein führendes Maschinenbauunternehmen mit einer stolzen Tradition der Innovation. Werden Sie Teil unseres globalen Teams, um Ihr Fachwissen zu erweitern und innovative Lösungen zu entwickeln, die eine wohlhabende und nachhaltigere Gesellschaft ermöglichen.\n\nDer Entwicklungsingenieur für Mechanische Integrität – Struktursimulation führt numerische Analysen durch, um die mechanische Integrität und das dynamische Verhalten von Sulzer-Produkten zu bewerten und zu verbessern. Die Aufgabe besteht darin, reale technische Systeme in geeignete konzeptionelle, analytische und numerische Modelle zu überführen und statische, dynamische und rotordynamische Analysen sowie gegebenenfalls thermische Analysen durchzuführen. Die Position unterstützt Projekte in den Bereichen Kerntechnologie, Produktentwicklung und auftragsbezogene Entwicklung und trägt zur Entwicklung, Überprüfung und Pflege von Berechnungsmethoden, Entwicklungstools und technischen Richtlinien bei. Die Position umfasst außerdem die Bereitstellung von technischem Support, Wissenstransfer und Coaching für Teams im Bereich Mechanische Integrität weltweit.\n\nWerden Sie Teil unseres Technologiezentrums innerhalb der Flow Division in Winterthur und helfen Sie uns, die mechanische Integrität (MI) auf die nächste Stufe zu heben.\n\nVerantwortlichkeiten\n\nIn dieser Position sind Sie verantwortlich für:\n\n- Durchführung statischer, dynamischer, rotordynamischer und – soweit zutreffend – thermischer Analysen unseres hochmodernen Produktportfolios mit ANSYS und Siemens Simcenter.\n- Beitrag zu Kerntechnologieprojekten mit Schwerpunkt auf fortgeschrittenen Analysemethoden, Simulationstechnologien und der Entwicklung interner Tools; je nach Erfahrung Leitung von technischen Arbeitspaketen.\n- Unterstützung funktionsübergreifender und globaler Projekte in den Bereichen Produktentwicklung und auftragsbezogenes Engineering.\n- Entwicklung, Überprüfung, Validierung, Dokumentation und Wartung von mechanischen Berechnungstools und automatisierten Arbeitsabläufen.\n- Entwicklung, Pflege und kontinuierliche Verbesserung von technischen Richtlinien, technischen Standards und Best Practices auf der Grundlage der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM.\n- Förderung der globalen Harmonisierung und Standardisierung von Methoden, Tools und technischen Prozessen im Bereich der mechanischen Integrität im gesamten Unternehmen Sulzer.\n- Bereitstellung von technischem Fachwissen, Schulungen, Wissenstransfer und Coaching für Entwicklungsteams an allen Sulzer-Standorten weltweit.\n- Bereitstellung von analytischer Unterstützung bei der Fehlerbehebung bei Problemen mit der mechanischen Integrität.\n- Mitarbeit bei der Entwicklung von KI-gestützten Workflows und deren Implementierung in Softwareanwendungen.\n\nAnforderungen\n\nUm in dieser Position erfolgreich zu sein, benötigen Sie:\n\n- Bachelor- oder Masterabschluss in Maschinenbau.\n- Mindestens fünf Jahre Berufserfahrung in der numerischen mechanischen Analyse komplexer Strukturen, vorzugsweise im Zusammenhang mit rotierenden Anlagen.\n- Gute Kenntnisse in der Strukturmechanik und der Finite-Elemente-Analyse sind erforderlich; Erfahrung in der Rotordynamikanalyse ist von Vorteil.\n- Erfahrung mit Finite-Elemente- und Struktursimulationssoftware, vorzugsweise ANSYS und Siemens Simcenter 3D.\n- Grundkenntnisse der geltenden Vorschriften, Standards und Normen, einschließlich ASME, EN, API, AISC und FKM, sind von Vorteil.\n- Kenntnisse in Siemens NX und Teamcenter sowie Programmiererfahrung in Python, APDL oder NX Open sind wünschenswert.\n- Leidenschaft für numerische Analysen.\n- Analytische Denkweise mit starkem Fokus auf Qualität.\n- Teamorientierte Persönlichkeit mit der Fähigkeit, selbstständig zu arbeiten.\n- Hohe Integrität und die Fähigkeit, effektiv mit Menschen unterschiedlicher Herkunft und Kultur zusammenzuarbeiten.\n- Kenntnisse in angewandten KI-Technologien wären von Vorteil.\n- Fließende Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil.\n\nWas wir anbieten\n\n- Eine innovative, lebendige und agile Kultur\n- Ausgezeichnete Sozialleistungen (Urlaub, Pensionskasse usw.)\n- Zugang zu einer breiten Palette von Rabatten auf Einkäufe des täglichen Bedarfs, Unterhaltung und Lifestyle\n- Zentraler Arbeitsplatz, nur 5 Minuten vom Bahnhof Winterthur entfernt\n\nSulzer ist ein Arbeitgeber mit Chancengleichheit. Wir glauben an die Stärke einer vielfältigen Belegschaft und setzen uns dafür ein, ein inklusives Arbeitsumfeld zu bieten.\n\nWir sind stolz darauf, in Brasilien, Kanada, China, Finnland, Deutschland, Irland, Mexiko, der Schweiz, Südafrika, dem Vereinigten Königreich und den USA als Top-Arbeitgeber 2026 ausgezeichnet zu werden.",
+        "fr": "googgle\n\nSulzer est une entreprise d’ingénierie de premier plan, fière de son héritage en matière d’innovation. Rejoignez notre équipe internationale pour développer votre expertise et concevoir des solutions innovantes qui contribuent à une société prospère et plus durable.\n\nL'ingénieur développement Intégrité mécanique – Simulation structurelle effectue des analyses numériques pour évaluer et améliorer l'intégrité mécanique et le comportement dynamique des produits Sulzer. Le titulaire du poste traduit les systèmes d’ingénierie du monde réel en modèles conceptuels, analytiques et numériques appropriés et effectue des analyses statiques, dynamiques et rotordynamiques, ainsi que des analyses thermiques, le cas échéant. Le poste soutient les projets de technologie de base, de développement de produits et d’ingénierie liés aux commandes et contribue au développement, à la vérification et à la maintenance des méthodes de calcul, des outils d’ingénierie et des directives techniques. Le poste consiste également à fournir un support technique, à transférer des connaissances et à encadrer les équipes d’intégrité mécanique dans le monde entier.\n\nRejoignez notre Centre technologique au sein de la division Flow à Winterthour pour nous aider à faire passer l’intégrité mécanique (IM) au niveau supérieur.\n\nResponsabilités\n\nIn this role, you will be responsible for:\n\n- Réalisation d’analyses statiques, dynamiques, rotordynamiques et, le cas échéant, thermiques de notre portefeuille de produits de pointe à l’aide d’ANSYS et de Siemens Simcenter.\n- Contribuer aux projets de technologie de base, en mettant l’accent sur les méthodes d’analyse avancées, les technologies de simulation et le développement d’outils internes ; en fonction de l’expérience, diriger des lots de travaux techniques.\n- Soutenir les projets transversaux et internationaux dans le domaine du développement de produits et de l'ingénierie liée aux commandes.\n- Développer, vérifier, valider, documenter et maintenir les outils de calcul mécanique et les flux de travail automatisés.\n- Élaborer, maintenir et améliorer en permanence les directives techniques, les normes d’ingénierie et les meilleures pratiques en fonction des codes, des standards et des normes applicables, notamment ASME, EN, API, AISC et FKM.\n- Favoriser l’harmonisation et la standardisation à l’échelle mondiale des méthodes, des outils et des processus d’ingénierie relatifs à l’intégrité mécanique au sein de Sulzer.\n- Fournir une expertise technique, une formation, un transfert de connaissances et un encadrement aux équipes d’ingénierie sur les sites Sulzer du monde entier.\n- Fournir une assistance analytique au dépannage pour les problèmes d’intégrité mécanique.\n- Participation au développement de flux de travail assistés par l’IA et à leur mise en œuvre dans des applications logicielles.\n\nPrérequis techniques\n\nPour réussir à ce poste, vous aurez besoin :\n\n- Licence ou master en génie mécanique.\n- Au moins cinq ans d’expérience professionnelle dans l’analyse mécanique numérique de structures complexes, de préférence impliquant des équipements rotatifs.\n- De solides connaissances en mécanique des structures et en analyse par éléments finis sont requises ; une expérience en analyse rotordynamique constitue un atout.\n- Expérience des logiciels d’éléments finis et de simulation structurelle, de préférence ANSYS et Siemens Simcenter 3D.\n- Une connaissance de base des codes, des standards et des normes applicables, notamment ASME, EN, API, AISC et FKM, constitue un atout.\n- Une connaissance de Siemens NX et de Teamcenter, ainsi qu’une expérience de la programmation en Python, APDL ou NX Open, sont souhaitables.\n- Passion pour l'analyse numérique.\n- Esprit d’analyse avec une forte orientation vers la qualité.\n- Personnalité axée sur le travail en équipe avec la capacité de travailler de manière autonome.\n- Grande intégrité et capacité à collaborer efficacement avec des personnes d’horizons et de cultures différents.\n- Une connaissance des technologies d’IA appliquées serait un atout.\n- Anglais courant à l’écrit et à l’oral ; l’allemand est un atout.\n\nCe que nous proposons\n\n- Une culture innovante, dynamique et agile\n- Excellents avantages sociaux (congés, caisse de retraite, etc.)\n- Accès à un large éventail de réductions sur les achats quotidiens, les loisirs et le style de vie\n- Lieu de travail central, à seulement 5 minutes de la gare de Winterthour\n\nSulzer est un employeur qui offre l'égalité des chances. Nous croyons en la force d'une main-d'œuvre diversifiée et nous engageons à offrir un environnement de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
+      },
+      "needsRetranslation": true,
+      "location": "Winterthur",
+      "canton": "ZH",
+      "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
+      "source": "Sulzer Dedicated Parser (Workday)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-15T10:56:35.178Z",
+      "addressLocality": "Winterthur",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Development-Engineer-Mechanical-Integrity---Structural-Simulation_JR105988",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": [],
+        "it": [
+          "Laurea triennale o magistrale in ingegneria meccanica",
+          "Conoscenza approfondita di meccanica strutturale e analisi agli elementi finiti; esperienza rotodinamica un vantaggio",
+          "Esperienza con ANSYS e Siemens Simcenter 3D",
+          "Conoscenza di ASME, EN, API, AISC e FKM un vantaggio",
+          "Familiarità con Siemens NX, Teamcenter e programmazione Python, APDL o NX Open auspicabile",
+          "Mentalità analitica, attenzione alla qualità, lavoro di squadra e autonomia",
+          "Inglese fluente; tedesco un vantaggio; conoscenza IA applicata vantaggiosa",
+          "a seconda dell'esperienza, guidare i pacchetti di lavoro tecnico."
+        ],
+        "de": [
+          "Bachelor- oder Masterabschluss in Maschinenbau",
+          "Mindestens 5 Jahre Erfahrung in numerischer mechanischer Analyse komplexer Strukturen, vorzugsweise rotierende Anlagen",
+          "Fundierte Kenntnisse in Strukturmechanik und Finite-Elemente-Analyse; Rotordynamik von Vorteil",
+          "Erfahrung mit ANSYS und Siemens Simcenter 3D",
+          "Kenntnisse zu ASME, EN, API, AISC und FKM von Vorteil",
+          "Vertrautheit mit Siemens NX, Teamcenter und Programmierung in Python, APDL oder NX Open wünschenswert",
+          "Analytische Denkweise, Qualitätsfokus, Teamfähigkeit und selbstständiges Arbeiten",
+          "Fliessendes Englisch; Deutsch von Vorteil; Verständnis für angewandte KI von Vorteil"
+        ],
+        "fr": [
+          "Diplôme de Bachelor ou de Master en ingénierie mécanique",
+          "Au moins 5 ans d'expérience en analyse mécanique numérique de structures complexes, de préférence équipements rotatifs",
+          "Connaissance approfondie en mécanique des structures et analyse par éléments finis ; rotordynamique un atout",
+          "Expérience avec ANSYS et Siemens Simcenter 3D",
+          "Connaissance de ASME, EN, API, AISC et FKM un atout",
+          "Familiarité avec Siemens NX, Teamcenter et programmation Python, APDL ou NX Open souhaitée",
+          "Esprit analytique, qualité, travail d'équipe et autonomie",
+          "Anglais courant ; allemand un atout ; compréhension de l'IA appliquée avantageuse"
+        ]
+      },
+      "jobReqId": "JR105988",
+      "previousSlugsByLocale": {
+        "it": [
+          "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
+        ]
+      },
+      "previousSlugs": [
+        "development-engineer-mechanical-integrity-structural-simulation-sulzer-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8400",
+      "streetAddress": "Winterthur",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-11T10:56:35.178Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T10:56:35.178Z"
     },
     {
       "id": "sulzer-d4bcfedf32ea",
@@ -435,17 +547,17 @@
       "companyDomain": "sulzer.com",
       "title": "Accounting Manager",
       "titleByLocale": {
-        "it": "Gestione account",
+        "it": "Responsabile Contabilità",
         "en": "Accounting Manager",
         "de": "Accounting Manager",
-        "fr": "Directeur comptable"
+        "fr": "Responsable Comptabilité"
       },
       "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nVerstärke unser Headquarter-Team in Winterthur als Accounting Manager und übernimm Verantwortung für zentrale Accounting-Aktivitäten der Sulzer AG.\n\nIn dieser Rolle stellst du eine zuverlässige Finanzberichterstattung sicher, unterstützt bei Planung und Controlling und arbeitest eng mit den Teams aus Finance, Accounting, Tax und Treasury zusammen.\nWas du bei uns bewegst:\n\n• Du übernimmst Verantwortung für die Finanz- und Betriebsbuchhaltung.\n\n• Du erstellst Monats-, Halbjahres- und Jahresabschlüsse nach IFRS und Schweizer Rechnungslegungsvorschriften.\n\n• Du verantwortest die Kostenstellen- und Profitcenter-Rechnung.\n\n• Du erstellst Budgets, Forecasts und monatliche Finanzreports.\n\n• Du analysierst Finanzabschlüsse und stimmst Bilanzkonten ab.\n\n• Du koordinierst die Liquiditätsplanung sowie Intercompany-Abstimmungen und Netting.\n\n• Du bist Ansprechperson für Fragen rund um Debitoren, Kreditoren und Nebenbücher.\n\n• Du bringst dich aktiv in die Weiterentwicklung unserer Accounting-Prozesse und Kontrollen ein.\n\nWas du mitbringst:\n\n• Kaufmännische Ausbildung mit Weiterbildung im Finanz- und Rechnungswesen (eidg. Fachausweis) oder eine vergleichbare Qualifikation.\n\n• 2–3 Jahre relevante Berufserfahrung im Finanz- und Rechnungswesen.\n\n• Gute Kenntnisse der Schweizer Rechnungslegungsvorschriften und IFRS.\n\n• Sehr gute Excel-Kenntnisse und Erfahrung mit SAP FI/CO.\n\n• Fliessende Deutschkenntnisse (C2) und gute Englischkenntnisse (B2).\n\n• Eine selbstständige, zuverlässige und sorgfältige Arbeitsweise.\n\n• Kommunikationsstärke, Teamgeist und eine ausgeprägte Kundenorientierung.\n\n• Kenntnisse von TMS IT2 sind von Vorteil.\n\nWhat we offer you\n\n• 25 Ferientage (exkl. Feiertage) plus zusätzliche Dienstalters-Ferientage\n\n• Attraktive Pensionskassenlösung\n\n• Employee Assistance Program und Gesundheitsangebote\n\n• Parkmöglichkeiten vor Ort oder Beitrag an den öffentlichen Verkehr\n\n• Zugang zu zahlreichen Mitarbeiterrabatten\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
       "descriptionByLocale": {
-        "it": "Sulzer è una società di ingegneria leader con un patrimonio orgoglioso di innovazione. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano una società prospera e più sostenibile.\n\nInformazioni sul ruolo\n\nPartecipa al nostro team di headquarter di Winterthur come Accounting Manager e si assume la responsabilità delle attività di contabilità chiave di Sulzer AG.\n\nIn questo ruolo, si assicurerà un reporting finanziario accurato, la pianificazione del supporto e le attività di controllo, e collaborare a stretto contatto con le parti interessate attraverso Finanza, Contabilità, Tassa e Tesoro.\n\nCosa farai:\n\n• Gestione delle attività di contabilità finanziaria e operativa.\n\n• Preparare il bilancio finanziario mensile, semestrale e annuale secondo i requisiti IFRS e Swiss.\n\n• Gestire il centro di costo e la contabilità del centro di profitto.\n\n• Preparare bilanci, previsioni e rendicontazione finanziaria mensile.\n\n• Analizzare i bilanci e riconciliare i conti patrimoniali.\n\n• Coordinare la pianificazione della liquidità, la corrispondenza intercompany e il netting.\n\n• Agire come un contatto per i conti concepibili, account pagabili e argomenti correlati al sottofondo.\n\n• Contribuisci al miglioramento dei processi contabili e dei controlli.\n\nQuello che dovete avere successo:\n\n• Istruzione commerciale con ulteriore qualifica in Finanza e Contabilità (ad esempio Fachausweis) o equivalente.\n\n• 2-3 anni di esperienza professionale nella finanza e nella contabilità.\n\n• Buona conoscenza dei requisiti contabili svizzeri e IFRS.\n\n• Competenze di Excel avanzate e conoscenze lavorative di SAP FI/CO.\n\n• Tedesco fluente (C2) e buon inglese (B2).\n\n• Stile di lavoro indipendente, affidabile e orientato al dettaglio.\n\n• Comunicazione forte, lavoro di squadra e orientamento del cliente.\n\n• La conoscenza di TMS IT2 è un vantaggio.\n\nCosa ti offriamo\n\n• 25 giorni festivi (esclusi i giorni festivi) + giorni di servizio\n\n• regime pensionistico contributivo\n\n• Programma di assistenza dei dipendenti/assistenza sanitaria\n\n• Parcheggio in loco/indennità di trasporto pubblico\n\n• Accesso a una vasta gamma di sconti\n\nSulzer è un datore di lavoro pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo ad offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sudafrica, Regno Unito e Stati Uniti.",
-        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nJoin our Headquarter team in Winterthur as an Accounting Manager and take responsibility for key accounting activities of Sulzer AG.\n\nIn this role, you will ensure accurate financial reporting, support planning and controlling activities, and collaborate closely with stakeholders across Finance, Accounting, Tax and Treasury.\n\nWhat you will do:\n\n• Manage financial and operational accounting activities.\n\n• Prepare monthly, half-year and annual financial statements in accordance with IFRS and Swiss requirements.\n\n• Manage cost centre and profit centre accounting.\n\n• Prepare budgets, forecasts and monthly financial reporting.\n\n• Analyse financial statements and reconcile balance sheet accounts.\n\n• Coordinate liquidity planning, intercompany matching and netting.\n\n• Act as a contact for accounts receivable, accounts payable and subledger-related topics.\n\n• Contribute to improving accounting processes and controls.\n\nWhat you need to succeed:\n\n• Commercial education with further qualification in Finance and Accounting (eidg. Fachausweis) or equivalent.\n\n• 2–3 years of professional experience in finance and accounting.\n\n• Good knowledge of Swiss accounting requirements and IFRS.\n\n• Advanced Excel skills and working knowledge of SAP FI/CO.\n\n• Fluent German (C2) and good English (B2).\n\n• Independent, reliable and detail-oriented working style.\n\n• Strong communication, teamwork and customer orientation.\n\n• Knowledge of TMS IT2 is an advantage.\n\nWhat we offer you\n\n• 25 days holidays (exclusive of bank holidays) + service days\n\n• Defined contribution pension scheme\n\n• Employee Assistance Program/health care\n\n• On-site car parking/public transport allowance\n\n• Access to a wide range of discounts\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
+        "it": "Sulzer è una società di ingegneria leader con una tradizione di innovazione di cui andare fieri. Unisciti al nostro team globale per accrescere le tue competenze e sviluppare soluzioni innovative che consentano di creare una società prospera e più sostenibile.\n\nInformazioni sul ruolo\n\nRafforza il nostro team della sede centrale di Winterthur come Accounting Manager e assumiti la responsabilità delle attività contabili centrali di Sulzer AG.\n\nIn questo ruolo, garantisci una rendicontazione finanziaria affidabile, fornisci supporto nella pianificazione e nel controlling e collabori strettamente con i team di Finance, Accounting, Tax e Treasury.\nCosa puoi fare con noi:\n\n• Ti assumi la responsabilità della contabilità finanziaria e operativa.\n\n• Redigi i bilanci mensili, semestrali e annuali in conformità con gli IFRS e le norme contabili svizzere.\n\n• Sei responsabile della contabilità dei centri di costo e dei centri di profitto.\n\n• Preparerai budget, previsioni e report finanziari mensili.\n\n• Analizzerai i bilanci e riconcilierai i conti di bilancio.\n\n• Coordini la pianificazione della liquidità, nonché le riconciliazioni interaziendali e il netting.\n\n• Sei il referente per le domande relative a debitori, creditori e libri ausiliari.\n\n• Contribuisci attivamente all'ulteriore sviluppo dei nostri processi e controlli contabili.\n\nCosa porti con te:\n\n• Formazione commerciale con specializzazione in finanza e contabilità (attestato professionale federale) o una qualifica equivalente.\n\n• 2–3 anni di esperienza professionale pertinente nel settore finanziario e contabile.\n\n• Buona conoscenza delle norme svizzere in materia di contabilità e degli IFRS.\n\n• Ottima conoscenza di Excel ed esperienza con SAP FI/CO.\n\n• Ottima conoscenza del tedesco (C2) e buona conoscenza dell'inglese (B2).\n\n• Metodo di lavoro autonomo, affidabile e scrupoloso.\n\n• Ottime capacità comunicative, spirito di squadra e spiccata orientamento al cliente.\n\n• La conoscenza di TMS IT2 costituisce un titolo preferenziale.\n\nVi offriamo:\n\n• 25 giorni di ferie (escluse le festività) più giorni di ferie aggiuntivi in base all'anzianità di servizio\n\n• Soluzione di cassa pensioni interessante\n\n• Programma di assistenza ai dipendenti e offerte per la salute\n\n• Possibilità di parcheggio in loco o contributo per i trasporti pubblici\n\n• Accesso a numerosi sconti per i dipendenti\n\nSulzer è un datore di lavoro che garantisce pari opportunità. Crediamo nella forza di una forza lavoro diversificata e ci impegniamo a offrire un ambiente di lavoro inclusivo.\n\nSiamo orgogliosi di essere stati riconosciuti come Top Employer 2026 in Brasile, Canada, Cina, Finlandia, Germania, Irlanda, Messico, Svizzera, Sudafrica, Regno Unito e Stati Uniti.",
+        "en": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nJoin our headquarters team in Winterthur as Accounting Manager and take responsibility for central accounting activities at Sulzer AG.\n\nIn this role, you will ensure reliable financial reporting, support planning and controlling and work closely with the finance, accounting, tax and treasury teams.\nWhat you do with us:\n\n• You take responsibility for financial and operational accounting.\n\n• You prepare monthly, semi-annual and annual financial statements in accordance with IFRS and Swiss accounting regulations.\n\n• You are responsible for cost center and profit center accounting.\n\n• You create budgets, forecasts and monthly financial reports.\n\n• You analyze financial statements and reconcile balance sheet accounts.\n\n• You coordinate liquidity planning as well as intercompany coordination and netting.\n\n• You are the contact person for questions about debtors, creditors and subsidiary ledgers.\n\n• You are actively involved in the further development of our accounting processes and controls.\n\nWhat you bring:\n\n• Commercial training with further training in finance and accounting (federal certificate) or a comparable qualification.\n\n• 2-3 years of relevant professional experience in finance and accounting.\n\n• Good knowledge of Swiss accounting regulations and IFRS.\n\n• Very good Excel knowledge and experience with SAP FI/CO.\n\n• Fluent knowledge of German (C2) and good knowledge of English (B2).\n\n• An independent, reliable and careful way of working.\n\n• Strong communication skills, team spirit and a strong customer orientation.\n\n• Knowledge of TMS IT2 is an advantage.\n\nWhat we offer you\n\n• 25 vacation days (excluding public holidays) plus additional seniority vacation days\n\n• Attractive pension fund solution\n\n• Employee Assistance Program and health services\n\n• On-site parking or contribution to public transport\n\n• Access to numerous employee discounts\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
         "de": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nVerstärke unser Headquarter-Team in Winterthur als Accounting Manager und übernimm Verantwortung für zentrale Accounting-Aktivitäten der Sulzer AG.\n\nIn dieser Rolle stellst du eine zuverlässige Finanzberichterstattung sicher, unterstützt bei Planung und Controlling und arbeitest eng mit den Teams aus Finance, Accounting, Tax und Treasury zusammen.\nWas du bei uns bewegst:\n\n• Du übernimmst Verantwortung für die Finanz- und Betriebsbuchhaltung.\n\n• Du erstellst Monats-, Halbjahres- und Jahresabschlüsse nach IFRS und Schweizer Rechnungslegungsvorschriften.\n\n• Du verantwortest die Kostenstellen- und Profitcenter-Rechnung.\n\n• Du erstellst Budgets, Forecasts und monatliche Finanzreports.\n\n• Du analysierst Finanzabschlüsse und stimmst Bilanzkonten ab.\n\n• Du koordinierst die Liquiditätsplanung sowie Intercompany-Abstimmungen und Netting.\n\n• Du bist Ansprechperson für Fragen rund um Debitoren, Kreditoren und Nebenbücher.\n\n• Du bringst dich aktiv in die Weiterentwicklung unserer Accounting-Prozesse und Kontrollen ein.\n\nWas du mitbringst:\n\n• Kaufmännische Ausbildung mit Weiterbildung im Finanz- und Rechnungswesen (eidg. Fachausweis) oder eine vergleichbare Qualifikation.\n\n• 2–3 Jahre relevante Berufserfahrung im Finanz- und Rechnungswesen.\n\n• Gute Kenntnisse der Schweizer Rechnungslegungsvorschriften und IFRS.\n\n• Sehr gute Excel-Kenntnisse und Erfahrung mit SAP FI/CO.\n\n• Fliessende Deutschkenntnisse (C2) und gute Englischkenntnisse (B2).\n\n• Eine selbstständige, zuverlässige und sorgfältige Arbeitsweise.\n\n• Kommunikationsstärke, Teamgeist und eine ausgeprägte Kundenorientierung.\n\n• Kenntnisse von TMS IT2 sind von Vorteil.\n\nWhat we offer you\n\n• 25 Ferientage (exkl. Feiertage) plus zusätzliche Dienstalters-Ferientage\n\n• Attraktive Pensionskassenlösung\n\n• Employee Assistance Program und Gesundheitsangebote\n\n• Parkmöglichkeiten vor Ort oder Beitrag an den öffentlichen Verkehr\n\n• Zugang zu zahlreichen Mitarbeiterrabatten\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
-        "fr": "Sulzer est une entreprise d'ingénierie de premier plan avec un fier héritage d'innovation. Rejoignez notre équipe mondiale pour développer votre expertise et développer des solutions innovantes qui permettent une société prospère et plus durable.\n\nSur le rôle\n\nRejoignez notre équipe du siège social à Winterthur en tant que directeur comptable et prenez la responsabilité des principales activités comptables de Sulzer AG.\n\nDans ce rôle, vous assurerez l'exactitude des rapports financiers, appuierez la planification et le contrôle des activités, et collaborerez étroitement avec les intervenants des Finances, de la Comptabilité, de l'impôt et de la Trésorerie.\n\nCe que vous ferez :\n\n• Gérer les activités comptables financières et opérationnelles.\n\n• Préparer les états financiers mensuels, semestriels et annuels conformément aux IFRS et aux exigences suisses.\n\n• Gérer la comptabilité des centres de coûts et des centres de profits.\n\n• Préparer les budgets, les prévisions et les rapports financiers mensuels.\n\n• Analyser les états financiers et rapprocher les comptes de bilan.\n\n• Coordonner la planification de la liquidité, l'appariement et la compensation interentreprises.\n\n• Agir comme personne-ressource pour les comptes débiteurs, les comptes créditeurs et les sujets liés au registre secondaire.\n\n• Contribuer à l'amélioration des processus et des contrôles comptables.\n\nCe que vous devez réussir:\n\n• Formation commerciale avec qualification complémentaire en finance et comptabilité (eidg. Fachausweis) ou équivalent.\n\n• 2 à 3 ans d'expérience professionnelle en finance et en comptabilité.\n\n• Bonne connaissance des exigences comptables suisses et des IFRS.\n\n• Compétences Excel avancées et connaissances de travail de SAP FI/CO.\n\n• Allemand (C2) et bon anglais (B2).\n\n• Style de travail indépendant, fiable et axé sur les détails.\n\n• Communication forte, travail d'équipe et orientation client.\n\n• La connaissance de TMS IT2 est un avantage.\n\nCe que nous vous offrons\n\n• 25 jours fériés (excluant les jours fériés) + jours de service\n\n• Régime de pension à cotisations déterminées\n\n• Programme d'aide aux employés/soins de santé\n\n• Parking sur place/indemnité de transport public\n\n• Accès à une large gamme de réductions\n\nSulzer est un employeur à chances égales. Nous croyons en la force d'une main-d'oeuvre diversifiée et sommes déterminés à offrir un milieu de travail inclusif.\n\nNous sommes fiers d'être reconnus comme l'un des meilleurs employeurs 2026 au Brésil, au Canada, en Chine, en Finlande, en Allemagne, en Irlande, au Mexique, en Suisse, en Afrique du Sud, au Royaume-Uni et aux États-Unis."
+        "fr": "Sulzer est une entreprise d’ingénierie de premier plan, fière de son héritage en matière d’innovation. Rejoignez notre équipe internationale pour développer votre expertise et concevoir des solutions innovantes qui contribuent à une société prospère et plus durable.\n\nÀ propos du poste\n\nRejoins notre équipe du siège à Winterthour en tant que responsable comptable et prends en charge les activités comptables centrales de Sulzer AG.\n\nDans ce rôle, tu assures une information financière fiable, apportes ton soutien à la planification et au contrôle de gestion et travailles en étroite collaboration avec les équipes Finance, Comptabilité, Fiscalité et Trésorerie.\nCe que tu accomplis chez nous :\n\n• Tu assumes la responsabilité de la comptabilité financière et d’exploitation.\n\n• Tu établis les comptes mensuels, semestriels et annuels conformément aux normes IFRS et aux règles comptables suisses.\n\n• Tu es responsable de la comptabilité des centres de coûts et des centres de profit.\n\n• Tu établis des budgets, des prévisions et des rapports financiers mensuels.\n\n• Tu analyses les états financiers et rapproches les comptes du bilan.\n\n• Tu coordonnes la planification de la liquidité ainsi que les rapprochements intersociétés et le netting.\n\n• Tu es l’interlocuteur·rice pour les questions relatives aux débiteurs, aux créanciers et aux livres auxiliaires.\n\n• Tu participes activement au développement de nos processus comptables et de nos contrôles.\n\nCe que tu apportes :\n\n• Formation commerciale avec formation complémentaire en finance et comptabilité (brevet fédéral brevet fédéral) ou une qualification équivalente.\n\n• 2 à 3 ans d’expérience professionnelle pertinente dans le domaine de la finance et de la comptabilité.\n\n• Bonne connaissance des normes comptables suisses et des normes IFRS.\n\n• Très bonnes connaissances d’Excel et expérience de SAP FI/CO.\n\n• Parfaite maîtrise de l’allemand (C2) et bonne maîtrise de l’anglais (B2).\n\n• Une méthode de travail autonome, fiable et rigoureuse.\n\n• Excellentes qualités de communication, esprit d’équipe et forte orientation client.\n\n• Des connaissances de TMS IT2 sont un atout.\n\nCe que nous proposons :\n\n• 25 jours de congés (hors jours fériés) plus des jours de congés supplémentaires liés à l’ancienneté\n\n• Solution de caisse de pension attrayante\n\n• Programme d’aide aux employés et offres de santé\n\n• Possibilités de stationnement sur place ou contribution aux transports en commun\n\n• Accès à de nombreuses réductions pour les employés\n\nSulzer est un employeur qui pratique l’égalité des chances. Nous croyons en la force d’un personnel diversifié et nous nous engageons à offrir un environnement de travail inclusif.\n\nNous sommes fiers d'être reconnus comme un employeur numéro un 2026 au Brésil, Canada, Chine, Finlande, Allemagne, Irlande, Mexique, Suisse, Afrique du Sud, Royaume-Uni et États-Unis."
       },
       "needsRetranslation": true,
       "location": "Winterthur",
@@ -470,7 +582,38 @@
       "postingDateSource": "reported",
       "applyUrl": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Accounting-Manager_JR104998",
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "it": [
+          "2–3 anni di esperienza professionale rilevante in finanza e contabilità",
+          "Buone conoscenze delle norme svizzere di rendicontazione finanziaria e degli IFRS",
+          "Ottime conoscenze di Excel ed esperienza con SAP FI/CO",
+          "Conoscenza fluente del tedesco (C2) e buone conoscenze di inglese (B2)",
+          "Un modo di lavorare autonomo, affidabile e preciso",
+          "Capacità comunicative, spirito di squadra e spiccato orientamento al cliente",
+          "La conoscenza di TMS IT2 è un vantaggio",
+          "2–3 anni di esperienza professionale pertinente nel settore finanziario e contabile."
+        ],
+        "en": [
+          "Commercial training with further education in finance and accounting (federal diploma) or a comparable qualification",
+          "2–3 years of relevant professional experience in finance and accounting",
+          "Good knowledge of Swiss accounting standards and IFRS",
+          "Very good Excel skills and experience with SAP FI/CO",
+          "Fluent German (C2) and good English skills (B2)",
+          "An independent, reliable and meticulous way of working",
+          "Strong communication skills, team spirit and a pronounced customer orientation",
+          "Knowledge of TMS IT2 is a plus"
+        ],
+        "fr": [
+          "2 à 3 ans d'expérience professionnelle pertinente en finance et comptabilité",
+          "Bonnes connaissances des normes suisses de comptabilité et des IFRS",
+          "Excellentes connaissances en Excel et expérience de SAP FI/CO",
+          "Allemand courant (C2) et bonnes connaissances en anglais (B2)",
+          "Une méthode de travail autonome, fiable et soignée",
+          "Sens de la communication, esprit d'équipe et forte orientation client",
+          "La connaissance de TMS IT2 est un atout",
+          "Très bonnes connaissances d’Excel et expérience de SAP FI/CO."
+        ]
+      },
       "jobReqId": "JR104998",
       "previousSlugsByLocale": {
         "de": [
@@ -509,7 +652,9 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:31:47.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T10:56:39.146Z"
     }
   ]
 }

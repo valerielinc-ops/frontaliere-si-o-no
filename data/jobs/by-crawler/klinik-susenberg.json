@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-susenberg",
-  "assembledAt": "2026-12-08T21:35:50.273Z",
-  "runId": "48164153697",
+  "assembledAt": "2026-12-15T13:01:42.421Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "klinik-susenberg-25f93c0bc1d5",
@@ -34,7 +34,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/17-AGuS_EBA-70-100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:44.887Z",
+      "crawledAt": "2026-12-15T12:54:56.508Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:35:44.887Z",
+      "validThrough": "2027-03-03T12:54:56.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/12-dipl._Pflegefahprson_HF_FH_40_100-2026-12-02.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:44.642Z",
+      "crawledAt": "2026-12-15T12:54:56.397Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:35:44.642Z",
+      "validThrough": "2027-03-03T12:54:56.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-Berufsbildner-in_HF_FH-40-60-2026-08-28.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:44.480Z",
+      "crawledAt": "2026-12-15T12:54:56.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:35:44.480Z",
+      "validThrough": "2027-01-14T12:54:56.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/13-dipl._Pflegefachperson_HF_FH_mit_Zusatzfunktion_BB_80-100_2026-08-05.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:44.326Z",
+      "crawledAt": "2026-12-15T12:54:56.232Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -326,7 +326,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:35:44.326Z",
+      "validThrough": "2027-01-14T12:54:56.232Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +360,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/16-FAGE-BB-80-100-per_sofort_2026-07-02-.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:44.025Z",
+      "crawledAt": "2026-12-15T12:54:56.137Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -406,8 +406,119 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:35:44.025Z",
+      "validThrough": "2027-01-14T12:54:56.137Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "klinik-susenberg-52330af58274",
+      "slug": "impiegato-a-accettazione-20-30-klinik-susenberg-zurich",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich",
+        "it": "impiegato-a-accettazione-20-30-klinik-susenberg-zurich",
+        "en": "receptionist-20-30-klinik-susenberg-zurich",
+        "fr": "employe-e-d-accueil-20-30-klinik-susenberg-zurich"
+      },
+      "company": "Klinik Susenberg",
+      "companyKey": "klinik-susenberg",
+      "companyDomain": "susenbergklinik.ch",
+      "title": "Mitarbeiter/-in Empfang, 20% - 30%",
+      "titleByLocale": {
+        "de": "Mitarbeiter/-in Empfang, 20% - 30%",
+        "it": "Impiegato/a accettazione, 20% - 30%",
+        "en": "Receptionist, 20% - 30%",
+        "fr": "Employé/e d'accueil, 20 % - 30 %"
+      },
+      "description": "## Mitarbeiter/-in Empfang 20% - 30% (Std.-Lohn)\n\nPersönlich. Engagiert.\n\nWochenend- und Feiertagsdienste | Zürich\n\n## Kontakt\n\nHast du Fragen? Claudia steht dir gerne zur Verfügung.\n\n- Claudia Lüthi\n- Personalfachfrau\n- bewerbung@susenbergklinik.ch\n- 044 268 38 10\n\n## Deine Verantwortung:\n\n- Menschen im Mittelpunkt: Als erste Anlaufstelle bedienst du unsere Telefonzentrale und erteilst am Empfang unseren Patientinnen und Patienten sowie Besuchern gerne Auskunft.\n- Unterstützung mit Herz & Kompetenz: Du bearbeitest Ein- und Austritte und erledigst allgemeine administrative Arbeiten.\n- Die Klinik Susenberg ist eine Spezialklinik für Akutgeriatrie, geriatrische sowie spezialisierte internistisch-onkologische Rehabilitation und Palliative Care am Zürichberg.\n- Damit unsere Patientinnen und Patienten im Mittelpunkt stehen können, braucht es im Hintergrund eine Organisation, die funktioniert.\n\n## Das bringst du mit:\n\n- Fundament: Du hast eine kaufmännische Ausbildung EFZ oder äquivalent absolviert und hast idealerweise bereits Erfahrung im Gesundheitswesen gesammelt.\n- Arbeitsweise: Du engagierst dich für eine teamorientierte Zusammenarbeit und begegnest neuen Herausforderungen offen und positiv.\n- Skills: Du verfügst über gute IT-Kenntnisse, sehr gute Deutschkenntnisse in Wort und Schrift, empathische Persönlichkeit, ausgeprägte Dienstleistungs- orientierung.\n\n## Wir bieten:\n\n- Ein Arbeitsplatz mit sichtbarer Wirkung.\n- Ein wertschätzendes, lebhaftes Umfeld, kurze Entscheidungswege und ein engagiertes Team.\n- Attraktive Benefits: Gesundheitsförderung, Personalverpflegung und gute ÖV-Anbindung.",
+      "descriptionByLocale": {
+        "de": "Mitarbeiter/-in Empfang 20% - 30% (Std.-Lohn)\n\nPersönlich. Engagiert.\n\nWochenend- und Feiertagsdienste | Zürich\n\nKontakt\n\nHast du Fragen? Claudia steht dir gerne zur Verfügung.\n\n- Claudia Lüthi\n- Personalfachfrau\n- bewerbung@susenbergklinik.ch\n- 044 268 38 10\n\nDeine Verantwortung:\n\n- Menschen im Mittelpunkt: Als erste Anlaufstelle bedienst du unsere Telefonzentrale und erteilst am Empfang unseren Patientinnen und Patienten sowie Besuchern gerne Auskunft.\n- Unterstützung mit Herz & Kompetenz: Du bearbeitest Ein- und Austritte und erledigst allgemeine administrative Arbeiten.\n- Die Klinik Susenberg ist eine Spezialklinik für Akutgeriatrie, geriatrische sowie spezialisierte internistisch-onkologische Rehabilitation und Palliative Care am Zürichberg.\n- Damit unsere Patientinnen und Patienten im Mittelpunkt stehen können, braucht es im Hintergrund eine Organisation, die funktioniert.\n\nDas bringst du mit:\n\n- Fundament: Du hast eine kaufmännische Ausbildung EFZ oder äquivalent absolviert und hast idealerweise bereits Erfahrung im Gesundheitswesen gesammelt.\n- Arbeitsweise: Du engagierst dich für eine teamorientierte Zusammenarbeit und begegnest neuen Herausforderungen offen und positiv.\n- Skills: Du verfügst über gute IT-Kenntnisse, sehr gute Deutschkenntnisse in Wort und Schrift, empathische Persönlichkeit, ausgeprägte Dienstleistungs- orientierung.\n\nWir bieten:\n\n- Ein Arbeitsplatz mit sichtbarer Wirkung.\n- Ein wertschätzendes, lebhaftes Umfeld, kurze Entscheidungswege und ein engagiertes Team.\n- Attraktive Benefits: Gesundheitsförderung, Personalverpflegung und gute ÖV-Anbindung.",
+        "it": "Impiegato della reception 20% - 30% (salario orario)\n\nPersonale. Impegnato.\n\nServizi week-end e festivi | Zurigo\n\ncontatto\n\nHai qualche domanda? Claudia è a tua disposizione.\n\n- Claudia Luthi\n- Specialista delle risorse umane\n- bewerbung@susenbergklinik.ch\n- 044 268 38 10\n\nLa tua responsabilità:\n\n- Le persone al centro: come primo punto di contatto gestirai il nostro centralino e sarai felice di fornire informazioni ai nostri pazienti e visitatori alla reception.\n- Supporto con cuore e competenza: elaborate entrate e uscite e svolgete lavori amministrativi generali.\n- La Clinica Susenberg è una clinica specializzata in geriatria acuta, geriatria e medicina interna specializzata, riabilitazione oncologica e cure palliative a Zurigo.\n- Affinché i nostri pazienti siano al centro dell’attenzione, abbiamo bisogno di un’organizzazione che lavori in background.\n\nQuesto è quello che porti con te:\n\n- Fondazione: hai completato la formazione commerciale EFZ o equivalente e idealmente hai già acquisito esperienza nel settore sanitario.\n- Metodo di lavoro: Ti impegni nella collaborazione orientata al team e affronti le nuove sfide in modo aperto e positivo.\n- Competenze: Hai buone competenze IT, ottime competenze in tedesco sia orato che scritto, una personalità empatica e un forte orientamento al servizio.\n\nOffriamo:\n\n- Un luogo di lavoro con un impatto visibile.\n- Un ambiente riconoscente e vivace, processi decisionali brevi e un team impegnato.\n- Vantaggi interessanti: promozione della salute, ristorazione per il personale e buoni collegamenti con i trasporti pubblici.",
+        "en": "Reception employee 20% - 30% (hourly wage)\n\nPersonal. Committed.\n\nWeekend and holiday services | Zurich\n\ncontact\n\nDo you have any questions? Claudia is at your disposal.\n\n- Claudia Lüthi\n- HR specialist\n- bewerbung@susenbergklinik.ch\n- 044 268 38 10\n\nYour responsibility:\n\n- People are the focus: As the first point of contact, you will operate our switchboard and will be happy to provide information to our patients and visitors at reception.\n- Support with heart and competence: You process entries and exits and carry out general administrative work.\n- The Susenberg Clinic is a specialist clinic for acute geriatrics, geriatric and specialized internal medicine-oncological rehabilitation and palliative care in Zürichberg.\n- In order for our patients to be the focus, we need an organization that works in the background.\n\nThis is what you bring with you:\n\n- Foundation: You have completed commercial training EFZ or equivalent and ideally have already gained experience in the healthcare sector.\n- Working method: You commit to team-oriented collaboration and approach new challenges openly and positively.\n- Skills: You have good IT skills, excellent German skills both spoken and written, an empathetic personality, and a strong service orientation.\n\nWe offer:\n\n- A workplace with visible impact.\n- An appreciative, lively environment, short decision-making processes and a committed team.\n- Attractive benefits: health promotion, staff catering and good public transport connections.",
+        "fr": "Employé de réception 20% - 30% (salaire horaire)\n\nPersonnel. Engagé.\n\nPrestations week-end et jours fériés | Zurich\n\ncontact\n\nAvez-vous des questions ? Claudia est à votre disposition.\n\n- Claudia Luthi\n- Spécialiste RH\n- bewerbung@susenbergklinik.ch\n- 044 268 38 10\n\nVotre responsabilité :\n\n- L'humain est au centre de nos préoccupations : En tant que premier interlocuteur, vous exploitez notre standard téléphonique et vous serez heureux de fournir des informations à nos patients et visiteurs à la réception.\n- Accompagnement avec cœur et compétence : Vous traitez les entrées et sorties et effectuez les tâches administratives générales.\n- La Clinique Susenberg est une clinique spécialisée en gériatrie aiguë, gériatrie et médecine interne spécialisée-réadaptation oncologique et soins palliatifs à Zürichberg.\n- Pour que nos patients soient au centre de nos préoccupations, nous avons besoin d’une organisation qui travaille en arrière-plan.\n\nVoici ce que vous apportez avec vous :\n\n- Fondation : Vous avez suivi une formation commerciale EFZ ou équivalente et idéalement avez déjà acquis une expérience dans le secteur de la santé.\n- Méthode de travail : Vous vous engagez à une collaboration axée sur l'équipe et abordez les nouveaux défis de manière ouverte et positive.\n- Compétences : Vous avez de bonnes compétences en informatique, d'excellentes compétences en allemand à l'oral comme à l'écrit, une personnalité empathique et une forte orientation vers le service.\n\nNous proposons :\n\n- Un lieu de travail avec un impact visible.\n- Un environnement valorisant et vivant, des processus de décision courts et une équipe engagée.\n- Des prestations attractives : promotion de la santé, restauration du personnel et bonne desserte en transports en commun."
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/04-Mitarbeiterin-Empfang-WoE_20-30_2026-12-09.pdf",
+      "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T12:54:55.975Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Schreberweg 9",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.susenbergklinik.ch/jobs/offene-stellen",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Formazione commerciale con attestato federale di capacità (AFC) o equivalente",
+          "Idealmente già esperienza nel settore sanitario",
+          "Impegno per la collaborazione orientata al team",
+          "Approccio aperto e positivo verso nuove sfide",
+          "Buone conoscenze informatiche",
+          "Ottime conoscenze di tedesco, parlata e scritta",
+          "Personalità empatica",
+          "Spiccato orientamento al servizio"
+        ],
+        "en": [
+          "Commercial vocational qualification (EFZ) or equivalent",
+          "Ideally prior experience in healthcare",
+          "Commitment to team-oriented collaboration",
+          "Open and positive approach to new challenges",
+          "Good IT skills",
+          "Very good German, spoken and written",
+          "Empathetic personality",
+          "Pronounced service orientation"
+        ],
+        "fr": [
+          "Formation commerciale avec CFC ou équivalent",
+          "Idéalement de l'expérience dans le domaine de la santé",
+          "Engagement pour une collaboration orientée vers l'équipe",
+          "Ouverture et positivité face aux nouveaux défis",
+          "Bonnes connaissances informatiques",
+          "Excellent allemand, oral et écrit",
+          "Personnalité empathique",
+          "Marqué sens du service"
+        ]
+      },
+      "department": "Verwaltung & Services",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-empfang-20-30-klinik-susenberg-zurich"
+      ],
+      "salaryMin": 27500,
+      "salaryMax": 38400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 27500,
+          "maxValue": 38400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-15T12:54:55.975Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T12:54:55.975Z"
     },
     {
       "id": "klinik-susenberg-31c384727e78",
@@ -441,7 +552,7 @@
       "url": "https://www.susenbergklinik.ch/fileadmin/user_upload/Stellen/03-Mitarbeiterin-VerwaltungServices_80-100-2026-11-18.pdf",
       "source": "Klinik Susenberg Dedicated Parser (TYPO3 PDF listing)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:35:43.798Z",
+      "crawledAt": "2026-12-15T12:54:55.827Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -487,7 +598,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:35:43.798Z",
+      "validThrough": "2027-02-03T12:54:55.827Z",
       "validThroughSource": "last-observed-window"
     }
   ]

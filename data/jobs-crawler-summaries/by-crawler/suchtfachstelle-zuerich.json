@@ -1,28 +1,75 @@
 {
   "key": "suchtfachstelle-zuerich",
   "label": "Suchtfachstelle Zürich",
-  "generatedAt": "2026-12-08T21:32:54.555Z",
-  "total": 1,
+  "generatedAt": "2026-12-15T11:00:35.929Z",
+  "total": 2,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
+  "written": 2,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4603,
-  "avgDurationMs": 4603,
+  "durationMs": 167015,
+  "avgDurationMs": 167015,
   "durationHistory": [
-    4603
+    167015
   ],
-  "newJobs": [],
+  "newJobs": [
+    {
+      "id": "suchtfachstelle-zuerich-2bdba83adb5a",
+      "slug": "specialista-in-psicoterapia-e-consulenza-per-le-dipendenze-80-suchtfachstelle-zurich-zurich",
+      "company": "Suchtfachstelle Zürich",
+      "companyKey": "suchtfachstelle-zuerich",
+      "companyDomain": "suchtfachstelle.zuerich",
+      "title": "Fachperson für Psychotherapie und Suchtberatung (80 %)",
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
+      "source": "Suchtfachstelle Zürich Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T10:57:48.190Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Suchtberatung / Sozialwesen",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
+      "salaryMin": 63200,
+      "salaryMax": 107600,
+      "salarySource": "estimated",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T10:57:48.190Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T10:57:48.190Z",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
@@ -64,6 +111,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:32:35.634Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T10:57:48.197Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -73,5 +122,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
