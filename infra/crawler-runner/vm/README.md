@@ -19,8 +19,8 @@ Cloud Run Jobs a 2 vCPU / 8Gi: 0,187/h. A parita' di risorse la VM costa circa 5
 3. `run-wave.mjs` decide (`decideWave`): nuova ondata (finestra 20-23 UTC, nessuna ondata negli ultimi 12 h),
    ripresa di un'ondata incompleta piu' giovane di 8 h (retry), oppure niente. Poi lancia i gruppi con
    concorrenza K (`groupConcurrency`, default 3), piu' lunghi per primi (durate dell'ultima ondata in
-   `vm/stats.json`), ciascuno `--memory` (default 7g, senza swap), timeout 21000 s, parallelismo dei membri 8
-   (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`) e `JOBS_AI_LOCALIZATION_TIME_BUDGET_MS=300000` come sul job.
+   `vm/stats.json`), ciascuno `--memory` (9g da `config.json`, senza swap), timeout 21000 s, parallelismo dei membri 6
+   (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, come il job Cloud Run; con 8 membri e 7g il gruppo 23 del 15-12 e' andato in OOM) e `JOBS_AI_LOCALIZATION_TIME_BUDGET_MS=300000` come sul job.
 4. Finito l'ultimo gruppo (o a orchestratore uscito per qualunque motivo) `boot.sh` esegue `shutdown -h now`.
    Un tetto di 14 h (orchestratore) e 15 h (`timeout` in `boot.sh`) spegne comunque la VM.
 
@@ -69,8 +69,8 @@ Residuo: le issue aperte dal launcher dentro il container hanno ancora il link a
 Su Cloud Run gli stessi gruppi hanno picchi molto piu' alti (07: 4,47 GB a 4 membri, 7,82 GB a 8) perche' il filesystem
 del task e' in memoria; sulla VM i dati stanno sul disco. La CPU e' sotto il 10% (media 5 minuti): il vincolo e' la
 memoria, non i core. Prezzi spot E2 a Zurigo: core 0,011114 CHF/h, RAM 0,001487 CHF/GiB·h.
-- e2-standard-4 (16 GB) 0,0683 CHF/h: con picchi fino a 4,95 GB (gruppo 01) e limite 7g entrano 2 gruppi, non 3.
-- **e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 7g (21 GiB). Scelta**: costo per slot 0,031 CHF/h contro 0,034.
+- e2-standard-4 (16 GB) 0,0683 CHF/h: con picchi fino a 4,95 GB (gruppo 01) e limite 9g entra 1 gruppo (2 x 9g = 18 GB > 16 GB).
+- **e2-highmem-4 (32 GB) 0,0920 CHF/h: 3 gruppi da 9g (27 GiB) + 2 GB dell'orchestratore entro i 32 GB; il limite era 7g finche' il gruppo 23 del 15-12 (picco cgroup 7,52 GB) non ha fatto uccidere 6 membri. Scelta**: costo per slot 0,031 CHF/h contro 0,034.
 - e2-standard-8 0,1365 CHF/h: i core in piu' non servono.
 Con circa 17 ore-gruppo al giorno a regime (721 membri, fasce 1/2/4 giorni, parallelismo 8) servono 7-8 ore di VM:
 circa 0,65 CHF al giorno, circa 20 CHF al mese piu' circa 5 CHF di disco (stima).
