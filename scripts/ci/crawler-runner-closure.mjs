@@ -319,6 +319,38 @@ export function npmScriptRefs(text, packageJsonText, treeSet) {
   return [...found].sort();
 }
 
+/**
+ * Letture nascoste dei parser: `crawler-brand-relabel.mjs` legge il SORGENTE di `scripts/lib/<chiave>-job-parser.mjs`
+ * per ogni chiave di `BRAND_RELABELLED_CRAWLER_KEYS` (path costruito, non un import): senza, un gruppo che
+ * importa quel modulo vede il file mancante (C4, gruppo 05: `med-ipersonal-job-parser.mjs`). Dalla lista
+ * del file si ricavano i parser da portare nel checkout.
+ */
+export function brandRelabelParserRefs(relabelSource, treeSet) {
+  const block = /BRAND_RELABELLED_CRAWLER_KEYS\s*=\s*Object\.freeze\(\[([\s\S]*?)\]\)/u.exec(relabelSource ?? '');
+  if (!block) return [];
+  const keys = [...block[1].replace(/\/\/[^\n]*/gu, '').matchAll(/['"]([\w.-]+)['"]/gu)].map((match) => match[1]);
+  return keys.map((key) => `scripts/lib/${key}-job-parser.mjs`).filter((file) => treeSet.has(file));
+}
+
+/**
+ * Un membro puo' leggere e scrivere le slice di PIU' chiavi: `update-swatchgroup-jobs.mjs` tratta sei societa'
+ * (`comadur-swatch-group`, `eta-sa-swatch-group`, `nivarox-swatch-group`, `rado`, ...) di cui il gruppo vede una
+ * sola chiave (C4, gruppo 06: 6 lacune di dati). Si cercano, negli script `scripts/update-<chiave>-jobs.mjs`
+ * raggiunti dalla chiusura (e SOLO li': i moduli condivisi citano centinaia di chiavi), le stringhe che sono
+ * il nome di una slice esistente, e se ne portano i dati per chiave.
+ */
+export function crossMemberSliceKeys(scriptSources, ownKeys, treeSet) {
+  const own = new Set(ownKeys);
+  const extra = new Set();
+  for (const source of scriptSources) {
+    for (const match of String(source).matchAll(/['"`]([a-z0-9][a-z0-9.-]{2,})['"`]/gu)) {
+      const key = match[1];
+      if (!own.has(key) && treeSet.has(`data/jobs/by-crawler/${key}.json`)) extra.add(key);
+    }
+  }
+  return [...extra].sort();
+}
+
 export function groupClosure({ group, treeList, root = '.' }) {
   const treeSet = new Set(treeList);
   const id = String(group).padStart(2, '0');
@@ -339,6 +371,8 @@ export function groupClosure({ group, treeList, root = '.' }) {
     try { packageJsonText = fs.readFileSync(path.join(root, 'package.json'), 'utf8'); } catch { /* il giro 0 porta package.json */ }
     roots.push(...npmScriptRefs(workflowText, packageJsonText, treeSet));
   }
+  const relabelSource = readFile('scripts/lib/crawler-brand-relabel.mjs');
+  if (typeof relabelSource === 'string') roots.push(...brandRelabelParserRefs(relabelSource, treeSet));
   if (workflowText) {
     SCRIPT_LITERAL_RE.lastIndex = 0;
     let match;
@@ -350,7 +384,10 @@ export function groupClosure({ group, treeList, root = '.' }) {
   const closure = computeClosure({ roots, treeSet, readFile });
   const dataFiles = new Set(SHARED_DATA_PATHS.filter((entry) => treeSet.has(entry)));
   for (const dir of SHARED_DATA_DIRS) for (const file of treeList) if (file.startsWith(dir)) dataFiles.add(file);
-  for (const file of memberDataPaths(keys, treeSet, treeList)) dataFiles.add(file);
+  const memberScripts = closure.files.filter((file) => /^scripts\/update-[^/]+-jobs\.mjs$/u.test(file));
+  const memberSources = memberScripts.map((file) => readFile(file)).filter((text) => typeof text === 'string');
+  const crossKeys = crossMemberSliceKeys(memberSources, keys, treeSet);
+  for (const file of memberDataPaths([...keys, ...crossKeys], treeSet, treeList)) dataFiles.add(file);
   const codeFromData = [...dataFiles].filter((file) => !file.startsWith('data/'));
   // Il piano a fasce classifica TUTTI i membri dei 25 gruppi (crawler-wave-plan.mjs, allRosterMembers):
   // servono i 25 workflow generati (testo, nessun import), ma non gli script degli altri gruppi.
@@ -364,6 +401,7 @@ export function groupClosure({ group, treeList, root = '.' }) {
     group: id,
     members: keys.length,
     memberKeys: keys,
+    crossMemberKeys: crossKeys,
     paths,
     reachable: closure.files,
     sparse: paths.map(escapeSparsePath),
