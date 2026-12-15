@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
 const INFRA = path.resolve(__dirname, '../infra/crawler-runner');
@@ -43,5 +44,16 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(entry).toContain('[ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144');
     // il gap check e i suoi strumenti girano senza NODE_OPTIONS (nessun --import ne' tetto ereditati)
     expect(entry).toContain('env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs');
+  });
+
+  it('console-ts.mjs: opt-in, nell\'immagine e nel tag, prefissa le righe con i secondi dall\'avvio', () => {
+    const entry = read('crawler-entry.sh');
+    expect(entry).toContain('CRAWLER_RUNNER_LOG_TS:-0');
+    expect(read('Dockerfile')).toContain('console-ts.mjs');
+    expect(read('build.sh').match(/console-ts\.mjs/gu)?.length).toBe(2);
+    const run = spawnSync(process.execPath, ['--import', path.join(INFRA, 'console-ts.mjs'), '-e', 'console.log("uno"); console.error("due", 3); console.log({ a: 1 })'], { encoding: 'utf8' });
+    expect(run.status).toBe(0);
+    expect(run.stdout).toMatch(/^\[\+\d+\.\ds\] uno\n\[\+\d+\.\ds\] \{ a: 1 \}\n$/u);
+    expect(run.stderr).toMatch(/^\[\+\d+\.\ds\] due 3\n$/u);
   });
 });
