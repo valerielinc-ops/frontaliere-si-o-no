@@ -816,6 +816,14 @@ function loadCompanyAdapters() {
       && seedDetailUrls.length > 0
       && authoritativeLifecycleDomains.length > 0
       && seedDetailUrls.every((url) => authoritativeLifecycleDomainSet.has(normalizeHost(hostOf(url))));
+    // Detail pages of an authoritative snapshot that the caller already knows
+    // are unchanged: they stay in the snapshot (lifecycle) and are not read.
+    // Only URLs of the snapshot itself qualify, so a skip can never hide a URL
+    // from the lifecycle.
+    const seedDetailUrlSet = new Set(seedDetailUrls);
+    const skipDetailFetchUrls = authoritativeDetailSnapshot && Array.isArray(parsed.skipDetailFetchUrls)
+      ? parsed.skipDetailFetchUrls.map((u) => normalizeSpace(String(u || ''))).filter((u) => u && seedDetailUrlSet.has(u))
+      : [];
     const authoritativeLegacyCompanyAliases = Array.isArray(parsed.authoritativeLegacyCompanyAliases)
       ? parsed.authoritativeLegacyCompanyAliases.map((alias) => normalizeCompanyKey(String(alias || ''))).filter(Boolean)
       : [];
@@ -844,6 +852,7 @@ function loadCompanyAdapters() {
       crawlerModes,
       seedUrls,
       seedDetailUrls: seedDetailUrls.length > 0 ? seedDetailUrls : undefined,
+      skipDetailFetchUrls: skipDetailFetchUrls.length > 0 ? skipDetailFetchUrls : undefined,
       seedMetaByUrl: Object.keys(seedMetaByUrl).length > 0 ? seedMetaByUrl : undefined,
       authoritativeDetailSnapshot,
       authoritativeLifecycleDomains: authoritativeDetailSnapshot ? authoritativeLifecycleDomains : undefined,
@@ -5185,7 +5194,10 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
     ? options.resolveJobCompanyKey
     : (job) => resolveCompanyKey(String(job?.companyKey || job?.company || ''));
   const activeResults = (results || [])
-    .filter((r) => (r?.processedCandidates || 0) > 0 || (r?.scrapedJobPages || 0) > 0 || (r?.discardedCount || 0) > 0);
+    // A run that read no page because every vacancy of its authoritative
+    // snapshot was declared unchanged still observed the source: its snapshot
+    // must keep retiring the vacancies that left it.
+    .filter((r) => (r?.processedCandidates || 0) > 0 || (r?.scrapedJobPages || 0) > 0 || (r?.discardedCount || 0) > 0 || (r?.reusedDetailUrls || 0) > 0);
   const activeDomains = new Set();
   // Domains whose run could not observe the whole source (failed request,
   // block, timeout, feed outage): a job missing from such a run says nothing
@@ -5838,7 +5850,13 @@ async function processCompany(
 
   // 2) Fallback on job detail pages when JSON-LD is absent
   if (enabledModes.has('html') && jobLinks.size > 0) {
-    const allLinks = [...jobLinks];
+    // Snapshot URLs the adapter declares unchanged are not read this run.
+    const detailSkipKeys = new Set((adapter?.skipDetailFetchUrls || []).map(seedDetailUrlKey));
+    const allLinks = [...jobLinks].filter((u) => detailSkipKeys.size === 0 || !detailSkipKeys.has(seedDetailUrlKey(u)));
+    if (detailSkipKeys.size > 0) {
+      console.log(`  ⏩ ${jobLinks.size - allLinks.length} detail pages declared unchanged by the adapter: not read`);
+    }
+    result.reusedDetailUrls = jobLinks.size - allLinks.length;
     // seedDetailUrls bypass skip-optimization: they must always be considered
     // so that _targetScope metadata is present for the merge exclusion bypass.
     // A dedicated runner may provide a just-verified page cache here. This is

@@ -72,6 +72,17 @@ import {
   applyCoopJsonLdToJob,
   resolveCoopCantonCode,
 } from './lib/coop-job-parser.mjs';
+import {
+  COOP_DEFAULT_REFRESH_DAYS,
+  COOP_REVISION_FIELD,
+  buildCoopRevisionStamp,
+  coopCodeRevision,
+  coopListingRevision,
+  planCoopDetailFetches,
+  prefetchCoopDetailPages,
+  restoreStoredRouteIdentity,
+  summarizeStampAge,
+} from './lib/coop-detail-reuse.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
 import { holdSourceLang } from './lib/job-locale-utils.mjs';
 import { assertJsonListShape } from './lib/assert-json-list-shape.mjs';
@@ -87,6 +98,15 @@ const ROOT = path.resolve(__dirname, '..');
 const ADAPTERS_DIR = path.resolve(ROOT, 'data', 'jobs-crawler-adapters', 'adapters');
 const COOP_KEY = 'coop-ticino';
 const COOP_LIFECYCLE_DOMAINS = ['jobs.coopjobs.ch'];
+// Whatever builds a stored record: a change to one of these files makes every
+// stored record stale for the detail-reuse plan (coop-detail-reuse.mjs).
+const COOP_CODE_REVISION_FILES = [
+  'scripts/update-coop-jobs.mjs',
+  'scripts/lib/coop-job-parser.mjs',
+  'scripts/lib/coop-detail-reuse.mjs',
+  'scripts/lib/shared-jobs-crawler.mjs',
+  'scripts/lib/dedicated-crawler-common.mjs',
+].map((file) => path.resolve(ROOT, file));
 // Per-crawler-scoped scratch path — matches what runDedicatedBaseCrawler
 // defaults to internally for a single-key run, so this script's own
 // pre/post-crawl reads see the shared engine's actual output instead of the
@@ -414,6 +434,9 @@ export async function fetchCoopJobDetailUrls(options = {}) {
   const allUrls = new Set();
   const allFingerprints = new Set();
   const seedMetaByUrl = {};
+  // Listing revision of each discovered URL (timestamp + row hash): what a
+  // later step compares against the stamp stored on the previous record.
+  const revisionByUrl = {};
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
 
@@ -516,6 +539,7 @@ export async function fetchCoopJobDetailUrls(options = {}) {
         allUrls.clear();
         allFingerprints.clear();
         for (const key of Object.keys(seedMetaByUrl)) delete seedMetaByUrl[key];
+        for (const key of Object.keys(revisionByUrl)) delete revisionByUrl[key];
         apiTotals.clear();
         apiTotal = null;
         fetched = 0;
@@ -594,6 +618,8 @@ export async function fetchCoopJobDetailUrls(options = {}) {
       allUrls.add(directLink);
       allFingerprints.add(fingerprint);
       seedMetaByUrl[directLink] = meta;
+      const revision = coopListingRevision(job);
+      if (revision) revisionByUrl[directLink] = revision;
       cantonCounts[meta.canton] = (cantonCounts[meta.canton] || 0) + 1;
     }
 
@@ -670,6 +696,7 @@ export async function fetchCoopJobDetailUrls(options = {}) {
   return {
     urls: [...allUrls],
     seedMetaByUrl,
+    revisionByUrl,
     apiTotal,
     fetched,
     scannedRows: progress.scannedRows,
@@ -698,11 +725,15 @@ export function buildCoopAdapterConfig(
   seedDetailUrls,
   seedMetaByUrl = {},
   updatedAt = new Date().toISOString(),
+  skipDetailFetchUrls = [],
 ) {
   const adapter = {
     ...(baseAdapter || {}),
     seedDetailUrls,
     seedMetaByUrl,
+    // Part of the authoritative snapshot above, but already known-good: the
+    // shared crawler leaves their detail pages unread this run.
+    skipDetailFetchUrls,
     authoritativeDetailSnapshot: true,
     authoritativeLifecycleDomains: COOP_LIFECYCLE_DOMAINS,
     authoritativeLegacyCompanyAliases: [...COOP_DIVISION_COMPANY_NAMES],
@@ -712,12 +743,15 @@ export function buildCoopAdapterConfig(
   return adapter;
 }
 
-export function assertCoopAdapterParity(adapter, seedDetailUrls, seedMetaByUrl = {}) {
+export function assertCoopAdapterParity(adapter, seedDetailUrls, seedMetaByUrl = {}, skipDetailFetchUrls = []) {
   if (JSON.stringify(adapter?.seedDetailUrls) !== JSON.stringify(seedDetailUrls)) {
     throw new Error('Coop adapter parity failed: seedDetailUrls differ from the authoritative feed.');
   }
   if (!isDeepStrictEqual(adapter?.seedMetaByUrl, seedMetaByUrl)) {
     throw new Error('Coop adapter parity failed: seedMetaByUrl differs from the authoritative feed.');
+  }
+  if (JSON.stringify(adapter?.skipDetailFetchUrls || []) !== JSON.stringify(skipDetailFetchUrls)) {
+    throw new Error('Coop adapter parity failed: skipDetailFetchUrls differ from the reuse plan.');
   }
   if (adapter?.authoritativeDetailSnapshot !== true
       || JSON.stringify(adapter?.authoritativeLifecycleDomains) !== JSON.stringify(COOP_LIFECYCLE_DOMAINS)
@@ -787,6 +821,7 @@ export function ensureAdapterSeedUrls(
   seedUrls,
   seedMetaByUrl = {},
   adapterPath = path.join(ADAPTERS_DIR, `${COOP_KEY}.json`),
+  skipDetailFetchUrls = [],
 ) {
   let adapter;
 
@@ -800,13 +835,15 @@ export function ensureAdapterSeedUrls(
       priority: 10,
       crawlerModes: ['generic_ats', 'html', 'jsonld'],
       notes: 'Prospective.ch JobBooster platform — detail URLs from JSON API covering Offerte di lavoro + Posti di apprendistato + Tirocini di prova. Each page has JSON-LD JobPosting.',
-    }, seedUrls, seedMetaByUrl);
+    }, seedUrls, seedMetaByUrl, undefined, skipDetailFetchUrls);
     fs.mkdirSync(path.dirname(adapterPath), { recursive: true });
   } else {
     adapter = buildCoopAdapterConfig(
       JSON.parse(fs.readFileSync(adapterPath, 'utf-8')),
       seedUrls,
       seedMetaByUrl,
+      undefined,
+      skipDetailFetchUrls,
     );
     adapter.companyHost = 'coopjobs.ch';
     if (!adapter.crawlerModes?.includes('generic_ats')) {
@@ -818,8 +855,8 @@ export function ensureAdapterSeedUrls(
   }
   writeJsonAtomic(adapterPath, adapter);
   const persisted = JSON.parse(fs.readFileSync(adapterPath, 'utf-8'));
-  assertCoopAdapterParity(persisted, seedUrls, seedMetaByUrl);
-  console.log(`📝 Adapter ${COOP_KEY} updated with ${seedUrls.length} detail seed URLs (feed parity verified).`);
+  assertCoopAdapterParity(persisted, seedUrls, seedMetaByUrl, skipDetailFetchUrls);
+  console.log(`📝 Adapter ${COOP_KEY} updated with ${seedUrls.length} detail seed URLs (${skipDetailFetchUrls.length} reused without a detail read; feed parity verified).`);
   return persisted;
 }
 
@@ -827,10 +864,13 @@ export function ensureAdapterSeedUrls(
 // Base crawler invocation
 // ──────────────────────────────────────────────────────────────
 
-function runBaseCrawler() {
+function runBaseCrawler(detailPageCache) {
   assertCoopSingleCompanyKeyScope();
   return runDedicatedBaseCrawler({
     root: ROOT,
+    // Detail pages already read this run (new/changed vacancies): the shared
+    // crawler parses them instead of requesting them again.
+    detailPageCache,
     companyKeys: COOP_KEY,
     localizeOnlyCompanyKeys: COOP_KEY,
     forceLocalizeKeys: COOP_KEY,
@@ -894,8 +934,32 @@ export function coopDetailNeedsQuarantine(job, jsonLd, page = null) {
   return !meetsSourceBodyFloor(coopStoredBody(job?.description));
 }
 
-async function postProcessCoopJobs() {
+/**
+ * @param {object} [options]
+ * @param {Map<string, {html: string, parsed: object|null}>} [options.pageCache]
+ *   detail pages already read this run; a job found here is repaired from them
+ *   instead of being requested again.
+ * @param {Set<string>} [options.reuseUrls] vacancies whose stored record stands
+ *   in for a fresh read: their detail page is neither requested nor repaired.
+ * @param {Set<string>|null} [options.listedUrls] URLs of this run's authoritative listing;
+ *   a stored record whose URL is not in it left the source (it is only kept by the
+ *   miss grace), so its page is not requested again: it answers 404/410 and the
+ *   outcome is the one of a failed read (kept while its stored body meets the floor).
+ * @param {Record<string, {modifiedAt: string, contentHash: string}>} [options.revisionByUrl]
+ * @param {string} [options.codeRevision]
+ * @param {string} [options.nowIso]
+ */
+async function postProcessCoopJobs({
+  pageCache = new Map(),
+  reuseUrls = new Set(),
+  listedUrls = null,
+  revisionByUrl = {},
+  codeRevision = '',
+  nowIso = new Date().toISOString(),
+  previousJobs = [],
+} = {}) {
   if (!fs.existsSync(DATA_JOBS)) return;
+  const previousByUrl = new Map(previousJobs.map((job) => [job.url, job]));
 
   const allJobs = readJsonFile(DATA_JOBS);
   const coopJobs = allJobs.filter(isCoopJob);
@@ -905,6 +969,9 @@ async function postProcessCoopJobs() {
 
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000;
   let repaired = 0;
+  let reusedCount = 0;
+  let absentCount = 0;
+  let stamped = 0;
 
   // Detail-page fetch resilience + throughput at national scale.
   //
@@ -1103,12 +1170,42 @@ async function postProcessCoopJobs() {
 
   // Fetch + repair one job. Quarantines jobs that resolve no real description.
   async function processOne(job) {
-    const detail = await fetchCoopDetailResilient(job.url);
+    if (reuseUrls.has(job.url)) {
+      // The stored record was built from this vacancy's detail page at the
+      // revision the listing still reports (see coop-detail-reuse.mjs): it
+      // already is the repaired record. It was seen live in this run's listing.
+      if (meetsSourceBodyFloor(coopStoredBody(job.description))) sourceBackedUrls.add(job.url);
+      job.crawledAt = nowIso;
+      // The record was not rebuilt, so the merge that ran before this pass had
+      // no fresh job to hold its published routes against the locale hardener:
+      // put back the route identity the previous run published.
+      restoreStoredRouteIdentity(job, previousByUrl.get(job.url));
+      reusedCount += 1;
+      return;
+    }
+    const cachedDetail = pageCache.get(job.url)?.parsed || null;
+    if (!cachedDetail && listedUrls && !listedUrls.has(job.url)) {
+      // Not in this run's listing and not read: the same verdict a failed read gives.
+      if (coopDetailNeedsQuarantine(job, null, null)) quarantineUrls.add(job.url);
+      absentCount += 1;
+      return;
+    }
+    // A page read earlier in this run is parsed as is; a read that failed is
+    // requested again, as before.
+    const detail = cachedDetail || await fetchCoopDetailResilient(job.url);
     const jsonLd = detail?.jsonLd || null;
     if (coopDetailNeedsQuarantine(job, jsonLd, detail?.page || null)) quarantineUrls.add(job.url);
     if (!jsonLd) return;
     if (meetsSourceBodyFloor(coopDetailSourceBody(jsonLd, detail?.page || null))) {
       sourceBackedUrls.add(job.url);
+      // Stamp only a record whose detail page just cleared the body gate: a
+      // failed read leaves the old stamp, which no longer matches, and the
+      // next run reads the page again.
+      const revision = revisionByUrl[job.url];
+      if (revision) {
+        job[COOP_REVISION_FIELD] = buildCoopRevisionStamp(revision, { codeRevision, fetchedAt: nowIso });
+        stamped += 1;
+      }
     }
     if (repairJobFromJsonLd(job, jsonLd, detail.page)) repaired += 1;
   }
@@ -1125,7 +1222,7 @@ async function postProcessCoopJobs() {
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, coopJobs.length) }, worker));
-  console.log(`  ⏱️  Detail JSON-LD fetch: ${coopJobs.length} jobs in ${((Date.now() - startMs) / 1000).toFixed(0)}s (concurrency=${concurrency})`);
+  console.log(`  ⏱️  Detail JSON-LD fetch: ${coopJobs.length - reusedCount} of ${coopJobs.length} jobs in ${((Date.now() - startMs) / 1000).toFixed(0)}s (concurrency=${concurrency}; ${reusedCount} reused, ${absentCount} absent from the listing, ${pageCache.size} pages already read this run)`);
 
   // Quarantine: drop Coop jobs for which no real source description could be
   // fetched (after retries) and whose own description is too thin — publishing a
@@ -1171,7 +1268,7 @@ async function postProcessCoopJobs() {
     );
   }
 
-  if (repaired > 0 || dropped > 0 || reconciled > 0 || collapsed.length > 0) {
+  if (repaired > 0 || dropped > 0 || reconciled > 0 || collapsed.length > 0 || stamped > 0 || reusedCount > 0) {
     writeJsonAtomic(DATA_JOBS, allJobs);
     writeJsonAtomic(PUBLIC_JOBS, allJobs);
     console.log(`  ✅ Repaired ${repaired}/${coopJobs.length} Coop jobs`
@@ -1266,21 +1363,83 @@ async function main() {
     return;
   }
 
-  // Step 2: Update the adapter with the discovered URLs as explicit detail seeds
-  ensureAdapterSeedUrls(detailUrls, discovery.seedMetaByUrl);
+  // Snapshot company jobs before crawl for diff summary. The same read is the
+  // previous run's slice that the detail-reuse plan below compares against.
+  const previousCoopJobs = readExistingCrawlerJobs(COOP_KEY, DATA_JOBS).filter(isCoopJob);
+  const _beforeSnapshot = snapshotJobSlugs(previousCoopJobs);
 
-  // Snapshot company jobs before crawl for diff summary
-    const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COOP_KEY, DATA_JOBS).filter(isCoopJob))
+  // Step 2: Decide which detail pages must be read. A vacancy whose listing
+  // revision, record and code are unchanged keeps its stored record; only new,
+  // changed, incomplete or due-for-rotation vacancies are requested.
+  const refreshDaysEnv = process.env.JOBS_COOP_DETAIL_REFRESH_DAYS;
+  // CRAWLER_DETAIL_REUSE=0 turns the reuse off for every crawler that has it.
+  const refreshDays = process.env.CRAWLER_DETAIL_REUSE === '0'
+    ? 0
+    : refreshDaysEnv === undefined || refreshDaysEnv === ''
+      ? COOP_DEFAULT_REFRESH_DAYS
+      : Number(refreshDaysEnv);
+  const codeRevision = coopCodeRevision(COOP_CODE_REVISION_FILES);
+  const nowIso = new Date().toISOString();
+  const plan = planCoopDetailFetches({
+    urls: detailUrls,
+    revisionByUrl: discovery.revisionByUrl,
+    previousJobs: previousCoopJobs,
+    codeRevision,
+    storedBody: coopStoredBody,
+    nowMs: Date.parse(nowIso),
+    refreshDays: Number.isFinite(refreshDays) ? refreshDays : COOP_DEFAULT_REFRESH_DAYS,
+  });
+  console.log(
+    `♻️  Coop detail reuse: ${plan.reuseUrls.size} reused, ${plan.fetchReasons.size} to read `
+    + `(${Object.entries(plan.counts).filter(([key]) => key !== 'reused').map(([key, n]) => `${key}=${n}`).join(', ') || 'none'}; `
+    + `refresh window ${refreshDays}d, code ${codeRevision})`,
+  );
 
-  // Step 3: Run the base crawler which fetches each SSR detail page
+  // Step 2b: Update the adapter with the discovered URLs as explicit detail
+  // seeds; the reused ones stay in the authoritative snapshot but are not read.
+  ensureAdapterSeedUrls(detailUrls, discovery.seedMetaByUrl, undefined, [...plan.reuseUrls]);
+
+  // Step 2c: Read the pages that must be read once, with bounded concurrency.
+  // The shared crawler and the post-process below both parse these pages, so
+  // each vacancy is requested at most once (it used to be twice).
+  const pageCache = await prefetchCoopDetailPages([...plan.fetchReasons.keys()], {
+    concurrency: Math.min(12, Math.max(1, Number(process.env.JOBS_COOP_DETAIL_CONCURRENCY) || 8)),
+    timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000,
+  });
+  console.log(`📥 Coop detail pages read: ${pageCache.size}/${plan.fetchReasons.size}`);
+
+  // Step 3: Run the base crawler which parses each SSR detail page
   // and parses the JSON-LD JobPosting structured data
-  await runBaseCrawler();
+  await runBaseCrawler(pageCache);
+  // The shared crawler has parsed every page: keep the parsed JSON-LD and page
+  // facts for the post-process, drop the raw HTML (about 60 KB a page, which on
+  // a run that reads every vacancy is hundreds of MB held through the heaviest
+  // phase of the run).
+  for (const entry of pageCache.values()) entry.html = '';
 
   // Step 3b: Post-process — validate titles and descriptions against JSON-LD
-  await postProcessCoopJobs();
+  await postProcessCoopJobs({
+    pageCache,
+    reuseUrls: plan.reuseUrls,
+    listedUrls: new Set(detailUrls),
+    revisionByUrl: discovery.revisionByUrl,
+    codeRevision,
+    nowIso,
+    previousJobs: previousCoopJobs,
+  });
 
   // Step 4: Log stats and validate
   const stats = logCoopJobStats(_beforeSnapshot);
+  {
+    const age = summarizeStampAge(stats.coopJobs || [], {
+      nowMs: Date.parse(nowIso),
+      refreshDays: Number.isFinite(refreshDays) ? refreshDays : COOP_DEFAULT_REFRESH_DAYS,
+    });
+    console.log(
+      `♻️  Coop detail reuse result: ${plan.reuseUrls.size} reused, ${pageCache.size} read; `
+      + `stamped records ${age.stamped}, older than the ${refreshDays}d window ${age.olderThanWindow}, oldest ${age.oldestDays}d`,
+    );
+  }
   const crawlDiff = stats.crawlDiff;
   if (stats.total === 0) {
     summaryCounts.abortKind = 'no-jobs-parsed';
