@@ -349,4 +349,36 @@ describe('ECAM general notice (CVRDEqJ3): a posting published as a PDF', () => {
     expect(formPostingMatch(formText.replace('RAPPORTO DI LAVORO CON L\'ECAM', 'RAPPORTO DI LAVORO CON ECAM Altrove'), job, options)).toBe('mismatch');
     expect(formPostingMatch(`Candidatura — Casa Anziani Altrove\n${formText}`, job, options)).toBe('mismatch');
   });
+
+  it('binds an employer career posting requisition segment (/jobs/jr134420/...) to a Workday slug entry and its Italian manual chooser', () => {
+    const careerPosting = 'https://careers.example.test/en/jobs/jr134420/incisore/';
+    const workdayApply = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/MORBIO-INFERIORE/Incisore_JR134420/apply';
+    expect(applicationEntryCarriesPostingId(workdayApply, careerPosting)).toBe(true);
+    expect(applicationEntryCarriesPostingId(workdayApply.replace('JR134420', 'JR999999'), careerPosting)).toBe(false);
+
+    const entryButton = { text: 'Apply Now', href: workdayApply, frame: 0 };
+    expect(applicationEntryControls({
+      url: careerPosting,
+      fields: [],
+      buttons: [entryButton],
+      links: [],
+    }, {
+      applyUrl: careerPosting,
+      postingUrl: careerPosting,
+      job: { company: 'Maison Example', title: 'Engraver' },
+      allowSingleExternalApplicationEntry: true,
+    })).toEqual([entryButton]);
+
+    const manualButton = { text: 'Compila manualmente', frame: 0 };
+    expect(applicationEntryControls({
+      url: workdayApply,
+      fields: [],
+      buttons: [manualButton, { text: 'Utilizza i dati della mia ultima candidatura', frame: 0 }],
+      links: [],
+    }, {
+      applyUrl: workdayApply,
+      postingUrl: workdayApply,
+      allowSingleExternalApplicationEntry: true,
+    })).toEqual([manualButton]);
+  });
 });

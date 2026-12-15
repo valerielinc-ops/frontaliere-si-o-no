@@ -1329,4 +1329,68 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     expect(result).toEqual({ ok: true, files: 1 });
     expect(uploadedFiles).toEqual(['/tmp/CV.pdf']);
   });
+
+  it('waits boundedly after goto navigation when a destination SPA mounts refs asynchronously', async () => {
+    let currentUrl = 'https://careers.example.test/en/jobs/jr100/role/';
+    let postNavSnapshotReads = 0;
+    const page: any = {
+      url: () => currentUrl,
+      title: async () => 'Role — Workday',
+      content: async () => '<main></main>',
+      ariaSnapshot: async () => {
+        if (currentUrl.includes('/jobs/jr100/')) {
+          return '- link "Apply Now" [ref=e1]:\n  - /url: https://tenant.wd3.myworkdayjobs.com/it-IT/site/job/City/Role_JR100/apply';
+        }
+        postNavSnapshotReads += 1;
+        return postNavSnapshotReads < 3
+          ? '- generic: Loading'
+          : '- button "Compila manualmente" [ref=e2]';
+      },
+      waitForLoadState: async () => {},
+      waitForTimeout: async () => {},
+      isClosed: () => false,
+      evaluate: async () => false,
+      goto: async (url: string) => { currentUrl = url; },
+    };
+    let round = 0;
+    const result = await completeWithAgent({
+      page, hint: 'application_stage_unknown', candidate: null, candidateLocale: 'it', allowApplicationEntry: true,
+      codex: async () => {
+        round += 1;
+        if (round === 1) {
+          return turn('ACT', [act({
+            ref: '',
+            action: 'goto',
+            value: 'https://tenant.wd3.myworkdayjobs.com/it-IT/site/job/City/Role_JR100/apply',
+            source: 'widget',
+          })]);
+        }
+        return turn('REACHED_FORM');
+      },
+    });
+    expect(result).toMatchObject({ status: 'REACHED_FORM', calls: 2 });
+    expect(postNavSnapshotReads).toBe(3);
+  });
+
+  it('allows navigational manual-apply controls outside forms and enforces entry guard on button-styled links', async () => {
+    const button = { button: true, name: '', submits: false, leaves: false, inList: false, editable: false, tag: 'button', inputType: '' };
+    expect(refusal({ action: 'click' }, { ...button, name: 'Compila manualmente', inForm: false }, { allowApplicationEntry: true })).toBe('');
+    expect(refusal({ action: 'click' }, { ...button, name: 'Apply Manually', inForm: false }, { allowApplicationEntry: true })).toBe('');
+    expect(refusal({ action: 'click' }, { ...button, name: 'Apply Manually', inForm: true, submits: true }, { allowApplicationEntry: true })).toBe('final_submit_reserved');
+
+    const snapshot = '- button "Apply Now" [ref=e61]:\n  - /url: https://tenant.wd3.myworkdayjobs.com/it-IT/site/job/City/Role_JR100/apply';
+    const page: any = {
+      url: () => 'https://careers.example.test/en/jobs/jr100/role/',
+      goto: vi.fn(async () => {}),
+    };
+    await expect(runAction(page, act({
+      ref: '',
+      action: 'goto',
+      value: 'https://tenant.wd3.myworkdayjobs.com/it-IT/site/job/City/Role_JR100/apply',
+    }), {}, { snapshot, allowApplicationEntry: false })).resolves.toMatchObject({
+      ok: false,
+      error: 'application_entry_unavailable',
+    });
+    expect(page.goto).not.toHaveBeenCalled();
+  });
 });

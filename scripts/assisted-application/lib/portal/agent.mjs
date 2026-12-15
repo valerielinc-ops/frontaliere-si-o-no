@@ -244,6 +244,34 @@ export async function aiSnapshot(page) {
   return /\[ref=/.test(text || '') ? compactSnapshot(text) : null;
 }
 
+/**
+ * Wait boundedly for a non-blank page (e.g. a Workday/React SPA after `goto`)
+ * to mount at least one actionable `[ref=]` element before declaring the
+ * snapshot unavailable.
+ */
+export async function waitForAiSnapshot(page, { wait = false, deadline = Infinity, maxAttempts = wait ? 15 : 3, intervalMs = 800 } = {}) {
+  if (!page || page.isClosed?.() || isBlankPageUrl(page.url?.())) return null;
+  let seen = await aiSnapshot(page).catch(() => null);
+  if (seen) return seen;
+  if (typeof page.waitForLoadState === 'function') {
+    await page.waitForLoadState('domcontentloaded', { timeout: Math.min(3000, Math.max(1, deadline - Date.now())) }).catch(() => {});
+    if (page.isClosed?.() || isBlankPageUrl(page.url?.())) return null;
+    seen = await aiSnapshot(page).catch(() => null);
+    if (seen) return seen;
+  }
+  for (let attempt = 1; attempt < maxAttempts; attempt += 1) {
+    if (page.isClosed?.() || isBlankPageUrl(page.url?.()) || Date.now() >= deadline) break;
+    if (typeof page.waitForTimeout === 'function') {
+      const waitMs = Math.min(intervalMs, Math.max(1, deadline - Date.now()));
+      await page.waitForTimeout(waitMs).catch(() => {});
+    }
+    if (page.isClosed?.() || isBlankPageUrl(page.url?.())) return null;
+    seen = await aiSnapshot(page).catch(() => null);
+    if (seen) return seen;
+  }
+  return null;
+}
+
 async function settledApplicationEntryUrl(page) {
   if (!page || page.isClosed?.()) return '';
   if (isBlankPageUrl(page.url()) && typeof page.waitForURL === 'function') {
@@ -663,7 +691,7 @@ async function describe(locator) {
 
 /** Why the action must not run on this element; final application clicks remain runner-owned. */
 const FINAL_SEND_VERB_RE = /(submit|send|senden|absenden|abschicken|abschlie(ß|ss)en|invia|envoy|soumettre|finish|finali[sz]e|fertig|complete|conclud|termina)/i;
-const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|for this job|for this role|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|à cette (?:offre|annonce)|à ce poste))?|(?:jetzt\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|für diese stelle|auf diese stelle))?|candidati(?:\s+(?:ora|per questa posizione))?|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|a esta oferta))?|start(?:\s+(?:the\s+)?application))\W*$/iu;
+const NAVIGATIONAL_APPLICATION_RE = /^(?:apply(?:\s+(?:now|manually|online|here|for this (?:job|role|position)|to (?:this )?(?:job|role|position)|on (?:company|employer) (?:site|website)|with (?:an )?account))?|postuler(?:\s+(?:maintenant|manuellement|en ligne|à cette (?:offre|annonce)|à ce poste))?|(?:jetzt\s+)?bewerben(?:\s+(?:sie sich(?: jetzt)?|manuell|für diese stelle|auf diese stelle))?|candidati(?:\s+(?:ora|manualmente|per questa posizione))?|candidarsi(?:\s+(?:ora|manualmente))?|compila(?:re)?(?:\s+la\s+candidatura)?\s+manualmente|applica(?:\s+(?:ora|per questa offerta))?|postul(?:ar|er)(?:\s+(?:ahora|manualmente|a esta oferta))?|start(?:\s+(?:the\s+)?application))\W*$/iu;
 
 function isFinalActionName(name, info = {}) {
   const text = String(name || '');
@@ -875,7 +903,7 @@ function snapshotLinkEntries(snapshot = '') {
   const lines = String(snapshot).split('\n');
   const entries = [];
   for (let index = 0; index < lines.length; index += 1) {
-    const header = lines[index].match(/^(\s*)-\s+link\s+(.+?)\s+\[ref=[^\]]+\]:?\s*$/u);
+    const header = lines[index].match(/^(\s*)-\s+(?:link|button)\s+(.+?)\s+\[ref=[^\]]+\]:?\s*$/u);
     if (!header) continue;
     const indent = header[1].length;
     let href = '';
@@ -1194,6 +1222,7 @@ export async function completeWithAgent({
     await lockPage(activePage);
   };
   const boundedRounds = Math.max(1, Math.min(AGENT_ROUNDS, Number(maxRounds) || AGENT_ROUNDS));
+  let justNavigated = false;
   for (let round = 1; round <= boundedRounds; round += 1) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) return await finish({ status: 'PARKED', reason: 'PARKED: runtime_budget' });
@@ -1204,12 +1233,8 @@ export async function completeWithAgent({
       evidence.rounds.push({ round, status: 'ACCOUNT_STEP', reason, actions: [], elapsedMs: 0, promptChars: 0 });
       return await finish({ status: 'ACCOUNT_STEP', reason });
     }
-    let seen;
-    try {
-      seen = await aiSnapshot(activePage);
-    } catch {
-      seen = null;
-    }
+    const seen = await waitForAiSnapshot(activePage, { wait: justNavigated || round === 1, deadline });
+    justNavigated = false;
     if (!seen) return await finish({ status: 'PARKED', reason: 'PARKED: snapshot_unavailable' });
     const signature = createHash('sha256').update(`${safeAgentUrl(activePage.url())}\n${seen}`).digest('hex');
     const repeats = (signatures.get(signature) || 0) + 1;
@@ -1310,6 +1335,7 @@ export async function completeWithAgent({
       results.push({ ref: action.ref, action: action.action, question: action.question, ok: result.ok, ...(result.error ? { error: result.error } : {}) });
       if (result.ok && action.question && action.source !== 'widget') answers.push({ question: action.question, answer: action.answer || action.value, source: action.source });
       const pageChanged = activePage !== pageBefore || activePage.url() !== urlBefore || result.navigation || Boolean(result.clickedHref);
+      if (pageChanged) justNavigated = true;
       if (!result.ok || pageChanged) break;
     }
     history.push({ round, results });
