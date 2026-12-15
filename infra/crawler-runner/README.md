@@ -62,3 +62,5 @@ il ledger per token).
   (`CRAWLER_RUNNER_MAX_PARALLEL_CAP`, default 4: il gruppo 24 passa da 8 a 4, i gruppi 15 e 16
   restano a 3) servono a restare entro 8Gi.
 - Scheduler `crawler-wave-daily` (`0 21 * * *` UTC, `jobs:run` con OAuth del service account): nasce in pausa.
+
+- Heap di V8: `CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB` (default 4096, massimo 6144) entra in `NODE_OPTIONS` come `--max-old-space-size`; senza, in un container da 8 Gi Node parte con ~2 GB e `coop` (gruppo 01) muore con «JavaScript heap out of memory». Il runner di GitHub (16 GB) ha 4 GB di default.

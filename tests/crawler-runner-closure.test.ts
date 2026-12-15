@@ -216,6 +216,8 @@ describe('chiusura di import del runner: sul repository', () => {
     expect(result.paths.some((p: string) => p.startsWith('data/all-known-job-slugs/'))).toBe(false);
     expect(result.paths.some((p: string) => p.startsWith('data/jobs/by-crawler/') && !result.memberKeys.some((k: string) => p === `data/jobs/by-crawler/${k}.json`))).toBe(false);
     expect(paths.has('data/slug-registry.json')).toBe(true);
+    // slug-preservation-guard.mjs legge i due snapshot GSC con path.join: senza, disattiva la potatura in silenzio (C3)
+    for (const gsc of ['data/gsc-job-urls.json', 'data/gsc-orphan-job-slugs.json']) expect(paths.has(gsc), gsc).toBe(true);
     // la shell non ha una traccia: tutti i .sh di scripts/ ci sono, e ogni file che uno script
     // raggiungibile chiama (`node "$dir/x.mjs"`, `node scripts/...`, `source`, `bash`) e' nella chiusura
     for (const shell of tracked.filter((file: string) => SHELL_DELIVERY_RE.test(file))) expect(paths.has(shell), shell).toBe(true);

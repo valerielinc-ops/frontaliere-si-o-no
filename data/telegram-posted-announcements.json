@@ -103,6 +103,27 @@
       "copyAngleIntent": "both",
       "copyHook": "Mobilità oltreconfine: quale passaggio vuoi verificare?",
       "copyCta": "Approfondisci il tema della mobilità."
+    },
+    {
+      "id": "border-ranking:2026-12-08",
+      "ts": "2026-12-15T03:08:26.428Z",
+      "weekStart": "2026-12-08",
+      "weekEnd": "2026-12-14",
+      "socialReservationType": "border-digest",
+      "socialReservationId": "2026-12-08",
+      "telegramDeliveryId": "a745620a-791f-4fff-8842-87083ae890de",
+      "telegramMessageId": 173,
+      "copyMode": "codex",
+      "copySlot": "border",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "298ef028ddca9154",
+      "copyTemplateId": "tg-border-practical",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Un aggiornamento sulla mobilità: individua la tratta citata.",
+      "copyCta": "Consulta la fonte dell’aggiornamento."
     }
   ]
 }
