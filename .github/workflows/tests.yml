@@ -1714,15 +1714,7 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
           filter: tree:0
-          # Skip binary blog hero images (~885 MB / 11,883 files) from working-tree
-          # checkout: no tests read raw `.webp` files in `public/images/blog/` on
-          # disk, and `verify-blog-cover-ledger.mjs` reads missing covers via
-          # batched `git cat-file --batch`. Everything else (`data/`, `public/`,
-          # `packages/articles/content/`, source, tests) is checked out in full.
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/public/images/blog/
+          # checkout profile: intentionally full
 
       # The PR workflow checks out refs/pull/<n>/merge, not pull_request.head.sha.
       # Publish that checked-out tree as a check-run annotation so the later
@@ -1839,354 +1831,6 @@ jobs:
       # l'albero scandito è il risultato MERGIATO invece dell'head crudo.
       # `!cancelled()` così girano anche dopo un `setFailed` del body-contract
       # (sono cancelli indipendenti).
-      # Sibling-class surfacer (zero-agent, ADVISORY — never fails). Il finding
-      # reviewer più ricorrente dopo il body-contract è il 🔴 "stesso antipattern
-      # nel file gemello" (sibling-class-fix). check-sibling-patterns.mjs calcola
-      # i candidati in modo deterministico; lo step posta una sticky comment così
-      # (a) l'autore la vede PRIMA della review, (b) il reviewer non rifà la grep.
-      - name: Surface sibling candidates
-        id: sib
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
-          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
-        run: |
-          set -euo pipefail
-          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
-          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
-          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
-          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
-          # that ref was never created either. `--base "origin/$BASE_REF"`
-          # below therefore never resolved, and resolve-merge-base.mjs's
-          # blocking-skip (issue #5195) fired on every run instead of the
-          # sibling analysis actually running.
-          sibling_base="origin/$BASE_REF"
-          if [ "${RECOVERY_IS:-false}" = "true" ]; then
-            # The recovery branch restores the complete tree from this healthy
-            # parent while origin/main is still the deliberately truncated
-            # ledger tip. Re-fetching the truncated base here needlessly
-            # downloads the damaged history and can leave the advisory step
-            # waiting for minutes before the scanner starts.
-            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
-            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
-            sibling_base=origin/recovery-main-base
-          else
-            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
-              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
-          fi
-          node scripts/ci/check-sibling-patterns.mjs --base "$sibling_base" --json > sibling-report.json
-          node -e "
-            const r = JSON.parse(require('fs').readFileSync('sibling-report.json','utf8'));
-            console.log('candidates=' + r.candidates.length);
-          " >> "$GITHUB_OUTPUT"
-      - name: Post sibling-check comment (advisory)
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        # ADVISORY: posta un commento sticky, non decide nulla. Senza le due
-        # righe qui sotto una 500 TRANSITORIA dell'API GitHub sulla
-        # `listComments` faceva fallire lo step e con lui l'INTERO job
-        # `contract` — cioe' il gate di merge — su una PR il cui body era
-        # gia' conforme. Misurato il 2026-08-12: #5663 e #5667 rosse nello
-        # stesso minuto con `HttpError: fetch failed / status: 500` su
-        # GET /issues/<n>/comments. Costo reale: un giro di review in piu',
-        # che qui vuole una vitest da ~18 minuti, ed e' una delle vie per cui
-        # una PR sana finisce etichettata `stale-review`.
-        #
-        # `retries` copre il caso transitorio: github-script NON esenta i 5xx
-        # (retry-exempt-status-codes = 400/401/403/404/422), quindi una 500
-        # viene ritentata. `continue-on-error` e' la rete sotto: nemmeno un
-        # guasto persistente dell'API deve poter arrossare un gate di merge
-        # per un commento consultivo.
-        continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          retries: 3
-          script: |
-            const STICKY = '<!-- sibling-check -->';
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('sibling-report.json', 'utf8'));
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner, repo, issue_number, per_page: 100,
-            });
-            const prior = comments.find(c => (c.body || '').includes(STICKY));
-
-            // Issue #5195: `skipped` = l'analisi NON è girata (merge-base non
-            // calcolabile). Cadeva nel ramo `!candidates.length` e postava
-            // «✅ Sibling-check OK», cioè un all-clear affermativo per uno sweep
-            // mai eseguito — il reviewer smetteva di cercare proprio quando
-            // nessuno aveva guardato. Ramo esplicito e sticky sempre creato.
-            if (report.skipped) {
-              const body = `${STICKY}\n🚫 **Sibling-check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
-                `(base \`${report.base}\`). Nessun file gemello è stato verificato: **non è un via libera**. ` +
-                `Il sweep AGENTS.md #6 va fatto a mano su questa PR, oppure rilancia il job con una base risolvibile.`;
-              if (prior) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-              } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number, body });
-              }
-              core.warning(`sibling-check skipped: ${report.reason || 'unresolvable-merge-base'} — nessun sibling verificato.`);
-              return;
-            }
-
-            if (!report.candidates.length) {
-              // All-clear: aggiorna lo sticky se esisteva (diff cambiato), mai crearne uno nuovo.
-              if (prior) {
-                await github.rest.issues.updateComment({
-                  owner, repo, comment_id: prior.id,
-                  body: `${STICKY}\n✅ **Sibling-check OK** — nessun file gemello non toccato condivide i costrutti modificati da questo diff.`,
-                });
-              }
-              core.info('No sibling candidates.');
-              return;
-            }
-
-            const TOP = 10;
-            // I candidati arrivano gia' ordinati forte-prima (check-sibling-patterns,
-            // 2026-09-05), quindi questi TOP 10 sono i piu' agganciati e non i primi
-            // in ordine alfabetico. `[debole]` = un solo identificatore nudo condiviso:
-            // resta da guardare, ma e' il secchio dove sta quasi tutto il rumore.
-            const rows = report.candidates.slice(0, TOP).map(c =>
-              `- ${c.strength ? '**[' + c.strength + ']** ' : ''}\`${c.file}\` — costrutti condivisi: ${c.tokens.slice(0, 5).map(t => '\`' + t + '\`').join(', ')}`
-            ).join('\n');
-            const more = report.candidates.length > TOP
-              ? `\n…e altri ${report.candidates.length - TOP} candidati (run locale: \`node scripts/ci/check-sibling-patterns.mjs\`).`
-              : '';
-            const body = [
-              STICKY,
-              `⚠️ **Sibling-check** (advisory, euristico — AGENTS.md #6 / bucket \`sibling-class-fix\`): ` +
-              `${report.candidates.length} file NON toccati da questa PR condividono costrutti che il diff modifica. ` +
-              `Per ciascuno: stesso antipattern? → fix nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
-              rows + more,
-              `_Candidati ≠ verdetto: il token-match surfaca, non conferma. Ricalcolato a ogni push._`,
-            ].join('\n\n');
-
-            if (prior) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            }
-
-      # Below-floor-bridge surfacer (zero-agent, ADVISORY — never fails; issue
-      # #3659, escalated bucket reviewer-finding/canonical-sitemap). The ONE
-      # sub-pattern of that bucket with a proven, prose-didn't-prevent-it
-      # recurrence (#3594's own reviewer found 5 more untouched sibling loops
-      # in the same file after the fix pattern was introduced): a canton-scoped
-      # SSG generation loop that `continue`s past a job-count floor/threshold
-      # without emitting the documented noindex bridge (AGENTS.md § Static SEO
-      # Pages). check-below-floor-bridge.mjs surfaces candidates deterministically
-      # (scans the FULL current content of touched build-plugins/*.ts files, not
-      # just the diff hunk — the recurrence was caught in untouched siblings of a
-      # touched file) plus a self-map drift check (new bridge call added without
-      # touching searchConsoleCompat.ts).
-      - name: Surface below-floor-bridge candidates
-        id: bfb
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
-          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
-        run: |
-          set -euo pipefail
-          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
-          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
-          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
-          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
-          # that ref was never created either. `--base "origin/$BASE_REF"`
-          # below therefore never resolved, and resolve-merge-base.mjs's
-          # blocking-skip (issue #5195) fired on every run instead of the
-          # sibling analysis actually running.
-          below_floor_base="origin/$BASE_REF"
-          if [ "${RECOVERY_IS:-false}" = "true" ]; then
-            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
-            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
-            below_floor_base=origin/recovery-main-base
-          else
-            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
-              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
-          fi
-          node scripts/ci/check-below-floor-bridge.mjs --base "$below_floor_base" --json > below-floor-bridge-report.json
-          node -e "
-            const r = JSON.parse(require('fs').readFileSync('below-floor-bridge-report.json','utf8'));
-            console.log('gapFiles=' + r.gapsByFile.length);
-          " >> "$GITHUB_OUTPUT"
-      - name: Post below-floor-bridge comment (advisory)
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        # Stessa classe dello step sibling-check qui sopra, stessa fix: e'
-        # advisory, quindi non deve poter far cadere il gate `contract`.
-        # Tenerne uno solo protetto lascerebbe la meta' del difetto in piedi.
-        continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          retries: 3
-          script: |
-            const STICKY = '<!-- below-floor-bridge-check -->';
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('below-floor-bridge-report.json', 'utf8'));
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner, repo, issue_number, per_page: 100,
-            });
-            const prior = comments.find(c => (c.body || '').includes(STICKY));
-
-            const hasGaps = report.gapsByFile && report.gapsByFile.length > 0;
-            const selfMap = report.selfMap;
-
-            // Issue #5195, stesso difetto del sibling-check qui sopra.
-            if (report.skipped) {
-              const body = `${STICKY}\n🚫 **Below-floor-bridge check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
-                `(base \`${report.base}\`). Nessun loop è stato analizzato: **non è un via libera**.`;
-              if (prior) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-              } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number, body });
-              }
-              core.warning(`below-floor-bridge skipped: ${report.reason || 'unresolvable-merge-base'}.`);
-              return;
-            }
-
-            if (!hasGaps && !selfMap) {
-              if (prior) {
-                await github.rest.issues.updateComment({
-                  owner, repo, comment_id: prior.id,
-                  body: `${STICKY}\n✅ **Below-floor-bridge check OK** — nessun loop canton-scoped con floor/soglia + \`continue\` senza bridge, nessun nuovo bridge senza tocco a \`searchConsoleCompat.ts\`.`,
-                });
-              }
-              core.info('No below-floor-bridge candidates.');
-              return;
-            }
-
-            const gapRows = (report.gapsByFile || []).map(f =>
-              `- \`${f.file}\`\n${f.gaps.map(g => `  - L${g.line}: \`${g.guard}\``).join('\n')}`
-            ).join('\n');
-            const selfMapRow = selfMap ? `\n\n⚠️ ${selfMap.message}` : '';
-            const body = [
-              STICKY,
-              `⚠️ **Below-floor-bridge check** (advisory, euristico — AGENTS.md § Static SEO Pages / issue #3659): ` +
-              (hasGaps ? `${report.gapsByFile.length} file con possibile below-floor-bridge omission.` : ''),
-              gapRows + selfMapRow,
-              `Il guard salta la pagina senza emettere un bridge noindex? → estendi renderBelowFloorBridge/emit*BelowFloorBridge ` +
-              `+ il self-map in \`searchConsoleCompat.ts\` nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
-              `_Candidato ≠ verdetto: regex-match, non AST. Ricalcolato a ogni push._`,
-            ].join('\n\n');
-
-            if (prior) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            }
-
-      # These source gates are independent and have no outputs consumed by
-      # later steps. Run them concurrently inside one documented `run` step;
-      # `continue-on-error` lets the remaining diagnostics run, while the
-      # collector near the end makes any failure blocking.
-      - name: Run source guards in parallel
-        id: source-guards
-        continue-on-error: true
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
-        env:
-          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
-        run: |
-          set +e
-          state_dir="${RUNNER_TEMP}/tests-source-guards"
-          mkdir -p "$state_dir"
-          pids=()
-          labels=()
-          start_gate() {
-            local label="$1"
-            shift
-            "$@" > "$state_dir/$label.log" 2>&1 &
-            pids+=("$!")
-            labels+=("$label")
-          }
-          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
-            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
-          fi
-          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
-            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
-          fi
-          if [ "$RUN_ADSENSE" = "true" ]; then
-            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
-          fi
-          if [ "$RUN_LOOKBEHIND" = "true" ]; then
-            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
-          fi
-          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
-            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
-          fi
-          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
-          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
-          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
-          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
-          # selector only ran the old name-based guard when a PR happened to touch
-          # one of the readers it listed. Also covered by
-          # tests/check-large-dataset-reads.test.ts.
-          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
-          failures=0
-          for i in "${!pids[@]}"; do
-            status=0
-            wait "${pids[$i]}" || status=$?
-            echo "[${labels[$i]}] exit=$status"
-            cat "$state_dir/${labels[$i]}.log"
-            if [ "$status" -ne 0 ]; then
-              failures=1
-            fi
-          done
-          exit "$failures"
-
-      # Blocking gate (escalation #1954, bucket reviewer-finding/cls-layout 6×/14d):
-      # forbid hard-coded AdSense <ins> in build-plugins. Only adSlotHtml() may emit
-      # the raw ad markup; its min-height/format come from the registry
-      # services/adsenseSlots.ts so the reserved space matches the real ad unit →
-      # zero CLS (the #1910 280-vs-400px regression). Zero-Claude, exits 1 on
-      # violation. Also covered by tests/check-cls-ad-slots.test.ts in the vitest gate.
-      # Gli ultimi due gate sono script node indipendenti fra loro e da tutto il
-      # resto: non producono output consumati da altri step, leggono solo il
-      # working tree e il loro unico effetto è far fallire il job. Girano quindi
-      # in `background:` sovrapposti ai due "Post ... comment" sopra, che sono
-      # I/O verso l'API GitHub. Un gate rosso fa comunque fallire il job (stesso
-      # comportamento verificato live su post-deploy-validate-live, probe run
-      # 28352247167); il `wait-all` sotto li rijoina prima della fine del job.
-      # Blocking gate (#1996 → #1999): forbid regex lookbehind ((?<=/(?<!) in
-      # client-bundled source. Older Safari/WebKit throws "invalid group specifier
-      # name" at parse time → crashed job-detail render for Google Jobs traffic (lost
-      # ad impressions). build-plugins/ + scripts/ are build-time (Node) → exempt.
-      # Comment-aware; zero-Claude. Also covered by tests/check-client-lookbehind.test.ts.
-      # Blocking gate (#7300 → #7344): forbid `Number(process.env.X || N)`. The
-      # fallback INSIDE Number() only applies when the variable is unset, so a
-      # non-numeric value yields NaN — which never throws and quietly removes
-      # caps, concurrency limits and deadlines. `Number(process.env.X) || N` is
-      # fine (NaN is falsy there). Correct form: intFromEnv() from
-      # scripts/lib/int-from-env.mjs. Comment-aware; zero-Claude. Also covered
-      # by tests/int-from-env.test.ts.
-      # NB: niente `if:` qui, ed è una constatazione, non una dimenticanza. Un
-      # primo tentativo gli aveva messo la stessa condizione dei due
-      # `background:` qui sopra (rijoinare solo ciò che si è forkato, dato che
-      # nel job fuso questo step gira anche su push mentre prima il job
-      # `contract` era `pull_request`-only). GitHub ha rifiutato l'intero file:
-      # run 32936857718, `failure` con ZERO job, cioè la firma del workflow
-      # invalido. Uno step `wait-all` accetta `name` e `wait-all`, non `if`.
-      # Il join a vuoto su push è comunque innocuo: senza step in background da
-      # attendere non c'è niente da aspettare.
-      #
-      # Quella lezione ora ha un guard, invece di vivere solo in questo
-      # commento: `tests/workflow-background-wait-schema.test.ts` rifiuta
-      # qualunque chiave diversa da `name`/`wait-all` su uno step di join, su
-      # TUTTI i workflow (51 join e 1.223 `background:` su 245 file, misurato
-      # 2026-08-26). Serviva un guard proprio perché nessuno degli attrezzi che
-      # si usano per validare un workflow in locale conosce queste due chiavi:
-      # actionlint, un `YAML.parse` e lo schema JSON di Actions tacciono tutti
-      # su un file che GitHub rifiuterà, e il rifiuto non arriva come errore di
-      # sintassi ma come una run `failure` con ZERO job — cioè, su questo file,
-      # il gate di merge che semplicemente non esiste per quel commit.
       - name: Start independent source gates
         id: independent-gates
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
@@ -3091,11 +2735,255 @@ jobs:
           if [ "$gates_drained" = "true" ]; then
             : > "$pipeline_dir/typecheck.started"
             run_phase typecheck env NODE_OPTIONS=--max-old-space-size=10240 bash scripts/ci/sample-mem-during.sh -- npm run typecheck:gate
+          else
+            echo "::error::independent gates failed to drain cleanly; skipping detached typecheck" > "$pipeline_dir/typecheck.log"
+            write_status typecheck 1
           fi
           EOF
           chmod +x "$pipeline_dir/run.sh"
           nohup setsid --wait bash "$pipeline_dir/run.sh" > "$pipeline_dir/launcher.log" 2>&1 < /dev/null &
           printf '%s\n' "$!" > "$pipeline_dir/launcher.pid"
+
+      # Sibling-class surfacer (zero-agent, ADVISORY — never fails). Il finding
+      # reviewer più ricorrente dopo il body-contract è il 🔴 "stesso antipattern
+      # nel file gemello" (sibling-class-fix). check-sibling-patterns.mjs calcola
+      # i candidati in modo deterministico; lo step posta una sticky comment così
+      # (a) l'autore la vede PRIMA della review, (b) il reviewer non rifà la grep.
+      - name: Surface sibling candidates
+        id: sib
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
+          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
+          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
+          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
+          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
+          # that ref was never created either. `--base "origin/$BASE_REF"`
+          # below therefore never resolved, and resolve-merge-base.mjs's
+          # blocking-skip (issue #5195) fired on every run instead of the
+          # sibling analysis actually running.
+          sibling_base="origin/$BASE_REF"
+          if [ "${RECOVERY_IS:-false}" = "true" ]; then
+            # The recovery branch restores the complete tree from this healthy
+            # parent while origin/main is still the deliberately truncated
+            # ledger tip. Re-fetching the truncated base here needlessly
+            # downloads the damaged history and can leave the advisory step
+            # waiting for minutes before the scanner starts.
+            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
+            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
+            sibling_base=origin/recovery-main-base
+          else
+            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
+              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
+          fi
+          node scripts/ci/check-sibling-patterns.mjs --base "$sibling_base" --json > sibling-report.json
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('sibling-report.json','utf8'));
+            console.log('candidates=' + r.candidates.length);
+          " >> "$GITHUB_OUTPUT"
+      - name: Post sibling-check comment (advisory)
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        # ADVISORY: posta un commento sticky, non decide nulla. Senza le due
+        # righe qui sotto una 500 TRANSITORIA dell'API GitHub sulla
+        # `listComments` faceva fallire lo step e con lui l'INTERO job
+        # `contract` — cioe' il gate di merge — su una PR il cui body era
+        # gia' conforme. Misurato il 2026-08-12: #5663 e #5667 rosse nello
+        # stesso minuto con `HttpError: fetch failed / status: 500` su
+        # GET /issues/<n>/comments. Costo reale: un giro di review in piu',
+        # che qui vuole una vitest da ~18 minuti, ed e' una delle vie per cui
+        # una PR sana finisce etichettata `stale-review`.
+        #
+        # `retries` copre il caso transitorio: github-script NON esenta i 5xx
+        # (retry-exempt-status-codes = 400/401/403/404/422), quindi una 500
+        # viene ritentata. `continue-on-error` e' la rete sotto: nemmeno un
+        # guasto persistente dell'API deve poter arrossare un gate di merge
+        # per un commento consultivo.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const STICKY = '<!-- sibling-check -->';
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('sibling-report.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const prior = comments.find(c => (c.body || '').includes(STICKY));
+
+            // Issue #5195: `skipped` = l'analisi NON è girata (merge-base non
+            // calcolabile). Cadeva nel ramo `!candidates.length` e postava
+            // «✅ Sibling-check OK», cioè un all-clear affermativo per uno sweep
+            // mai eseguito — il reviewer smetteva di cercare proprio quando
+            // nessuno aveva guardato. Ramo esplicito e sticky sempre creato.
+            if (report.skipped) {
+              const body = `${STICKY}\n🚫 **Sibling-check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
+                `(base \`${report.base}\`). Nessun file gemello è stato verificato: **non è un via libera**. ` +
+                `Il sweep AGENTS.md #6 va fatto a mano su questa PR, oppure rilancia il job con una base risolvibile.`;
+              if (prior) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              }
+              core.warning(`sibling-check skipped: ${report.reason || 'unresolvable-merge-base'} — nessun sibling verificato.`);
+              return;
+            }
+
+            if (!report.candidates.length) {
+              // All-clear: aggiorna lo sticky se esisteva (diff cambiato), mai crearne uno nuovo.
+              if (prior) {
+                await github.rest.issues.updateComment({
+                  owner, repo, comment_id: prior.id,
+                  body: `${STICKY}\n✅ **Sibling-check OK** — nessun file gemello non toccato condivide i costrutti modificati da questo diff.`,
+                });
+              }
+              core.info('No sibling candidates.');
+              return;
+            }
+
+            const TOP = 10;
+            // I candidati arrivano gia' ordinati forte-prima (check-sibling-patterns,
+            // 2026-09-05), quindi questi TOP 10 sono i piu' agganciati e non i primi
+            // in ordine alfabetico. `[debole]` = un solo identificatore nudo condiviso:
+            // resta da guardare, ma e' il secchio dove sta quasi tutto il rumore.
+            const rows = report.candidates.slice(0, TOP).map(c =>
+              `- ${c.strength ? '**[' + c.strength + ']** ' : ''}\`${c.file}\` — costrutti condivisi: ${c.tokens.slice(0, 5).map(t => '\`' + t + '\`').join(', ')}`
+            ).join('\n');
+            const more = report.candidates.length > TOP
+              ? `\n…e altri ${report.candidates.length - TOP} candidati (run locale: \`node scripts/ci/check-sibling-patterns.mjs\`).`
+              : '';
+            const body = [
+              STICKY,
+              `⚠️ **Sibling-check** (advisory, euristico — AGENTS.md #6 / bucket \`sibling-class-fix\`): ` +
+              `${report.candidates.length} file NON toccati da questa PR condividono costrutti che il diff modifica. ` +
+              `Per ciascuno: stesso antipattern? → fix nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
+              rows + more,
+              `_Candidati ≠ verdetto: il token-match surfaca, non conferma. Ricalcolato a ogni push._`,
+            ].join('\n\n');
+
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      # Below-floor-bridge surfacer (zero-agent, ADVISORY — never fails; issue
+      # #3659, escalated bucket reviewer-finding/canonical-sitemap). The ONE
+      # sub-pattern of that bucket with a proven, prose-didn't-prevent-it
+      # recurrence (#3594's own reviewer found 5 more untouched sibling loops
+      # in the same file after the fix pattern was introduced): a canton-scoped
+      # SSG generation loop that `continue`s past a job-count floor/threshold
+      # without emitting the documented noindex bridge (AGENTS.md § Static SEO
+      # Pages). check-below-floor-bridge.mjs surfaces candidates deterministically
+      # (scans the FULL current content of touched build-plugins/*.ts files, not
+      # just the diff hunk — the recurrence was caught in untouched siblings of a
+      # touched file) plus a self-map drift check (new bridge call added without
+      # touching searchConsoleCompat.ts).
+      - name: Surface below-floor-bridge candidates
+        id: bfb
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
+          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
+          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
+          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
+          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
+          # that ref was never created either. `--base "origin/$BASE_REF"`
+          # below therefore never resolved, and resolve-merge-base.mjs's
+          # blocking-skip (issue #5195) fired on every run instead of the
+          # sibling analysis actually running.
+          below_floor_base="origin/$BASE_REF"
+          if [ "${RECOVERY_IS:-false}" = "true" ]; then
+            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
+            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
+            below_floor_base=origin/recovery-main-base
+          else
+            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
+              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
+          fi
+          node scripts/ci/check-below-floor-bridge.mjs --base "$below_floor_base" --json > below-floor-bridge-report.json
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('below-floor-bridge-report.json','utf8'));
+            console.log('gapFiles=' + r.gapsByFile.length);
+          " >> "$GITHUB_OUTPUT"
+      - name: Post below-floor-bridge comment (advisory)
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        # Stessa classe dello step sibling-check qui sopra, stessa fix: e'
+        # advisory, quindi non deve poter far cadere il gate `contract`.
+        # Tenerne uno solo protetto lascerebbe la meta' del difetto in piedi.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const STICKY = '<!-- below-floor-bridge-check -->';
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('below-floor-bridge-report.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const prior = comments.find(c => (c.body || '').includes(STICKY));
+
+            const hasGaps = report.gapsByFile && report.gapsByFile.length > 0;
+            const selfMap = report.selfMap;
+
+            // Issue #5195, stesso difetto del sibling-check qui sopra.
+            if (report.skipped) {
+              const body = `${STICKY}\n🚫 **Below-floor-bridge check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
+                `(base \`${report.base}\`). Nessun loop è stato analizzato: **non è un via libera**.`;
+              if (prior) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              }
+              core.warning(`below-floor-bridge skipped: ${report.reason || 'unresolvable-merge-base'}.`);
+              return;
+            }
+
+            if (!hasGaps && !selfMap) {
+              if (prior) {
+                await github.rest.issues.updateComment({
+                  owner, repo, comment_id: prior.id,
+                  body: `${STICKY}\n✅ **Below-floor-bridge check OK** — nessun loop canton-scoped con floor/soglia + \`continue\` senza bridge, nessun nuovo bridge senza tocco a \`searchConsoleCompat.ts\`.`,
+                });
+              }
+              core.info('No below-floor-bridge candidates.');
+              return;
+            }
+
+            const gapRows = (report.gapsByFile || []).map(f =>
+              `- \`${f.file}\`\n${f.gaps.map(g => `  - L${g.line}: \`${g.guard}\``).join('\n')}`
+            ).join('\n');
+            const selfMapRow = selfMap ? `\n\n⚠️ ${selfMap.message}` : '';
+            const body = [
+              STICKY,
+              `⚠️ **Below-floor-bridge check** (advisory, euristico — AGENTS.md § Static SEO Pages / issue #3659): ` +
+              (hasGaps ? `${report.gapsByFile.length} file con possibile below-floor-bridge omission.` : ''),
+              gapRows + selfMapRow,
+              `Il guard salta la pagina senza emettere un bridge noindex? → estendi renderBelowFloorBridge/emit*BelowFloorBridge ` +
+              `+ il self-map in \`searchConsoleCompat.ts\` nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
+              `_Candidato ≠ verdetto: regex-match, non AST. Ricalcolato a ogni push._`,
+            ].join('\n\n');
+
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
 
       - name: Stop superseded-head watcher
         if: ${{ always() && steps.body_contract.outcome != 'failure' && steps.head_watch.outcome == 'success' }}
@@ -4128,6 +4016,113 @@ jobs:
           fi
           echo "Review step completed without an unrecovered transient API error."
 
+      # These source gates are independent and have no outputs consumed by
+      # later steps. Run them concurrently inside one documented `run` step;
+      # `continue-on-error` lets the remaining diagnostics run, while the
+      # collector near the end makes any failure blocking.
+      - name: Run source guards in parallel
+        id: source-guards
+        continue-on-error: true
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.body_contract.outcome != 'failure' }}
+        env:
+          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
+        run: |
+          set +e
+          state_dir="${RUNNER_TEMP}/tests-source-guards"
+          mkdir -p "$state_dir"
+          pids=()
+          labels=()
+          start_gate() {
+            local label="$1"
+            shift
+            "$@" > "$state_dir/$label.log" 2>&1 &
+            pids+=("$!")
+            labels+=("$label")
+          }
+          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
+            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
+          fi
+          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
+            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
+          fi
+          if [ "$RUN_ADSENSE" = "true" ]; then
+            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
+          fi
+          if [ "$RUN_LOOKBEHIND" = "true" ]; then
+            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
+          fi
+          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
+            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
+          fi
+          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
+          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
+          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
+          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
+          # selector only ran the old name-based guard when a PR happened to touch
+          # one of the readers it listed. Also covered by
+          # tests/check-large-dataset-reads.test.ts.
+          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
+          failures=0
+          for i in "${!pids[@]}"; do
+            status=0
+            wait "${pids[$i]}" || status=$?
+            echo "[${labels[$i]}] exit=$status"
+            cat "$state_dir/${labels[$i]}.log"
+            if [ "$status" -ne 0 ]; then
+              failures=1
+            fi
+          done
+          exit "$failures"
+
+      # Blocking gate (escalation #1954, bucket reviewer-finding/cls-layout 6×/14d):
+      # forbid hard-coded AdSense <ins> in build-plugins. Only adSlotHtml() may emit
+      # the raw ad markup; its min-height/format come from the registry
+      # services/adsenseSlots.ts so the reserved space matches the real ad unit →
+      # zero CLS (the #1910 280-vs-400px regression). Zero-Claude, exits 1 on
+      # violation. Also covered by tests/check-cls-ad-slots.test.ts in the vitest gate.
+      # Gli ultimi due gate sono script node indipendenti fra loro e da tutto il
+      # resto: non producono output consumati da altri step, leggono solo il
+      # working tree e il loro unico effetto è far fallire il job. Girano quindi
+      # in `background:` sovrapposti ai due "Post ... comment" sopra, che sono
+      # I/O verso l'API GitHub. Un gate rosso fa comunque fallire il job (stesso
+      # comportamento verificato live su post-deploy-validate-live, probe run
+      # 28352247167); il `wait-all` sotto li rijoina prima della fine del job.
+      # Blocking gate (#1996 → #1999): forbid regex lookbehind ((?<=/(?<!) in
+      # client-bundled source. Older Safari/WebKit throws "invalid group specifier
+      # name" at parse time → crashed job-detail render for Google Jobs traffic (lost
+      # ad impressions). build-plugins/ + scripts/ are build-time (Node) → exempt.
+      # Comment-aware; zero-Claude. Also covered by tests/check-client-lookbehind.test.ts.
+      # Blocking gate (#7300 → #7344): forbid `Number(process.env.X || N)`. The
+      # fallback INSIDE Number() only applies when the variable is unset, so a
+      # non-numeric value yields NaN — which never throws and quietly removes
+      # caps, concurrency limits and deadlines. `Number(process.env.X) || N` is
+      # fine (NaN is falsy there). Correct form: intFromEnv() from
+      # scripts/lib/int-from-env.mjs. Comment-aware; zero-Claude. Also covered
+      # by tests/int-from-env.test.ts.
+      # NB: niente `if:` qui, ed è una constatazione, non una dimenticanza. Un
+      # primo tentativo gli aveva messo la stessa condizione dei due
+      # `background:` qui sopra (rijoinare solo ciò che si è forkato, dato che
+      # nel job fuso questo step gira anche su push mentre prima il job
+      # `contract` era `pull_request`-only). GitHub ha rifiutato l'intero file:
+      # run 32936857718, `failure` con ZERO job, cioè la firma del workflow
+      # invalido. Uno step `wait-all` accetta `name` e `wait-all`, non `if`.
+      # Il join a vuoto su push è comunque innocuo: senza step in background da
+      # attendere non c'è niente da aspettare.
+      #
+      # Quella lezione ora ha un guard, invece di vivere solo in questo
+      # commento: `tests/workflow-background-wait-schema.test.ts` rifiuta
+      # qualunque chiave diversa da `name`/`wait-all` su uno step di join, su
+      # TUTTI i workflow (51 join e 1.223 `background:` su 245 file, misurato
+      # 2026-08-26). Serviva un guard proprio perché nessuno degli attrezzi che
+      # si usano per validare un workflow in locale conosce queste due chiavi:
+      # actionlint, un `YAML.parse` e lo schema JSON di Actions tacciono tutti
+      # su un file che GitHub rifiuterà, e il rifiuto non arriva come errore di
+      # sintassi ma come una run `failure` con ZERO job — cioè, su questo file,
+      # il gate di merge che semplicemente non esiste per quel commit.
       # npm lifecycle hooks and the PR checkout run with the same runner
       # permissions as this job.  Re-materialize the complete trusted import
       # cone after those PR-controlled phases, into a fresh run-specific path,
@@ -4576,7 +4571,7 @@ jobs:
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.collect-independent-gates.outputs.tsc_safe_to_start == 'true' && steps.body_contract.outcome != 'failure' }}
         run: |
           set -euo pipefail
-          if [ -s "${RUNNER_TEMP}/tests-pipeline/typecheck.started" ]; then
+          if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ] || [ -s "${RUNNER_TEMP}/tests-pipeline/typecheck.started" ]; then
             echo "[tsc] collecting detached typecheck run (started after Vitest + independent gates drained)"
             bash scripts/ci/wait-pipeline-phase.sh typecheck 900
             exit $?

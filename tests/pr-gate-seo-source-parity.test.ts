@@ -70,9 +70,9 @@ describe('F1.1 — tests.yml (the required check) runs gate:seo-source on every 
       (step) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
 
-    expect(prCheckout?.with?.['sparse-checkout-cone-mode']).toBe(false);
-    expect(prCheckout?.with?.['sparse-checkout']).toBe('/*\n!/public/images/blog/\n');
+    expect(prCheckout?.with?.['sparse-checkout']).toBeUndefined();
     expect(deployCheckout?.with?.['sparse-checkout']).toBeUndefined();
+    expect(read('.github/workflows/tests.yml')).toContain('# checkout profile: intentionally full');
     expect(read('.github/workflows/deploy.yml')).toContain('# checkout profile: intentionally full');
   });
 

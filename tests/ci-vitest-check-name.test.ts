@@ -161,8 +161,8 @@ describe('tests.yml dataset assembly predicate (#B4)', () => {
       (step: any) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
     expect(checkout, 'il job vitest ha perso il passo di checkout').toBeTruthy();
-    expect(checkout.with['sparse-checkout-cone-mode']).toBe(false);
-    expect(checkout.with['sparse-checkout']).toBe('/' + '*\n!/public/images/blog/\n');
+    expect(checkout.with['sparse-checkout-cone-mode']).toBeUndefined();
+    expect(checkout.with['sparse-checkout']).toBeUndefined();
     expect(checkout.with['fetch-depth']).toBe(0);
     expect(checkout.with.filter).toBe('tree:0');
   });
@@ -506,8 +506,8 @@ describe('job fuso: un check-run pesante, quattro cancelli, un lock', () => {
     const checkout = (YAML.parse(TESTS_YML, { logLevel: 'silent' }) as any).jobs.vitest.steps.find(
       (step: any) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
-    expect(checkout?.with?.['sparse-checkout-cone-mode']).toBe(false);
-    expect(checkout?.with?.['sparse-checkout']).toBe('/' + '*\n!/public/images/blog/\n');
+    expect(checkout?.with?.['sparse-checkout-cone-mode']).toBeUndefined();
+    expect(checkout?.with?.['sparse-checkout']).toBeUndefined();
     expect(TESTS_YML).toContain('changed-paths-status.txt');
     expect(TESTS_YML).toContain('partial > changed-paths-status.txt');
     expect(TESTS_YML).toContain('frontaliere-articles');
