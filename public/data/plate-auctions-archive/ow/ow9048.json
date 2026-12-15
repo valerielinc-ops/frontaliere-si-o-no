@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ow-1331",
+      "sourceKey": "OW",
+      "sourceRecordId": "1331",
+      "canton": "Obvaldo",
+      "platePrefix": "OW",
+      "plateNumber": "9048",
+      "normalizedPlate": "OW9048",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 300,
+      "startingPriceChf": 300,
+      "bidCount": 0,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-14T20:00:00.000Z",
+      "closedAt": "2026-12-14T20:00:00.000Z",
+      "officialAuctionUrl": "https://ecariowprod.ilz.info/ecari-auction/ui/app/init?locale=de_CH",
+      "officialDetailUrl": "https://ecariowprod.ilz.info/ecari-auction/ui/app/details/app?id=1331&locale=de_CH",
+      "sourceFetchedAt": "2026-12-14T07:53:24.551Z",
+      "lastVerifiedAt": "2026-12-14T07:53:24.551Z",
+      "firstSeenAt": "2026-12-03T07:17:50.412Z",
+      "lastSeenAt": "2026-12-14T07:53:24.551Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "e9b3e732a5d1"
+    }
+  ]
+}

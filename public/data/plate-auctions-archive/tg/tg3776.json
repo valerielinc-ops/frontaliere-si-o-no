@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "tg-109610",
+      "id": "tg-109908",
       "sourceKey": "TG",
-      "sourceRecordId": "109610",
+      "sourceRecordId": "109908",
       "canton": "Turgovia",
       "platePrefix": "TG",
       "plateNumber": "3776",
@@ -14,16 +14,16 @@
       "auctionStatus": "closed",
       "currentBidChf": 500,
       "bidCount": 0,
-      "endsAt": "2026-09-30T17:00:00.000Z",
-      "closedAt": "2026-09-30T17:00:00.000Z",
+      "endsAt": "2026-12-16T18:00:00.000Z",
+      "closedAt": "2026-12-11T09:18:31.297Z",
       "officialAuctionUrl": "https://auktion.tg.ch/de/",
-      "officialDetailUrl": "https://www.auktion.tg.ch/de/auction/109610",
-      "sourceFetchedAt": "2026-09-29T23:47:05.706Z",
-      "lastVerifiedAt": "2026-09-29T23:47:05.706Z",
-      "firstSeenAt": "2026-09-19T11:04:58.654Z",
-      "lastSeenAt": "2026-09-29T23:47:05.706Z",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109908",
+      "sourceFetchedAt": "2026-12-11T09:18:31.297Z",
+      "lastVerifiedAt": "2026-12-11T09:18:31.297Z",
+      "firstSeenAt": "2026-12-03T07:18:22.940Z",
+      "lastSeenAt": "2026-12-11T09:18:31.297Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "956f7ab7b69b"
+      "rawSnapshotHash": "323b089cf109"
     }
   ]
 }
