@@ -1,7 +1,7 @@
 {
   "key": "clinica-hildebrand",
   "label": "Clinica Hildebrand Centro di riabilitazione",
-  "generatedAt": "2026-12-08T21:23:01.922Z",
+  "generatedAt": "2026-12-15T12:43:11.271Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3216,
-  "avgDurationMs": 3216,
+  "unchangedCount": 0,
+  "durationMs": 106884,
+  "avgDurationMs": 106884,
   "durationHistory": [
-    3216
+    106884
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "clinica-hildebrand-annuncio-medico-assistente-25-914e78c42aec",
       "slug": "medico-assistente-25-clinica-hildebrand-brissago",
@@ -33,13 +31,14 @@
       "companyKey": "clinica-hildebrand",
       "companyDomain": "clinica-hildebrand.ch",
       "title": "Medico Assistente 25",
+      "needsRetranslation": true,
       "location": "Brissago",
       "canton": "TI",
       "url": "https://www.clinica-hildebrand.ch/uploads/1/4/1/4/141459406/annuncio_medico_assistente_25.pdf",
       "applyUrl": "https://www.clinica-hildebrand.ch/collaborazione.html",
       "source": "Clinica Hildebrand Dedicated Parser (HTML + PDF annunci)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-08T21:22:49.577Z",
+      "crawledAt": "2026-12-15T12:42:26.493Z",
       "addressLocality": "Brissago",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -47,7 +46,7 @@
       "postalCode": "6614",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
-      "employmentType": "FULL_TIME",
+      "employmentType": "OTHER",
       "experienceLevel": "junior",
       "sector": "Sanità / Riabilitazione",
       "currency": "CHF",
@@ -61,16 +60,18 @@
       "salarySource": "estimated",
       "streetAddress": "Brissago",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:22:49.577Z",
+      "validThrough": "2027-01-14T12:42:26.493Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
-        "richness": 20,
+        "richness": 24,
         "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

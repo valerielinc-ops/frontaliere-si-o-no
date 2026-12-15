@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-generale-ste-anne",
-  "assembledAt": "2026-12-08T21:27:33.501Z",
-  "runId": "48162712698",
+  "assembledAt": "2026-12-15T11:29:51.294Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "clinique-generale-ste-anne-df3c930a9a50",
@@ -35,7 +35,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165033686-infirmier-ere-",
       "source": "Clinique Générale Ste-Anne Dedicated Parser (SMN clinic=CDF)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:26.475Z",
+      "crawledAt": "2026-12-15T11:26:07.499Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -82,8 +82,112 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:27:26.475Z",
+      "validThrough": "2027-03-04T11:26:07.499Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "clinique-generale-ste-anne-c9572af6d7e6",
+      "slug": "assistente-in-cure-e-sanita-communale-clinique-generale-ste-anne-fribourg",
+      "slugByLocale": {
+        "fr": "assistant-e-en-soins-et-sante-communautaire-clinique-generale-ste-anne",
+        "it": "assistente-in-cure-e-sanita-communale-clinique-generale-ste-anne-fribourg",
+        "en": "community-care-and-health-assistant-clinique-generale-ste-anne-fribourg",
+        "de": "assistent-in-pflege-und-gesundheitsversorgung-clinique-generale-ste-anne-fribourg"
+      },
+      "company": "Clinique Générale Ste-Anne",
+      "companyKey": "clinique-generale-ste-anne",
+      "companyDomain": "swissmedical.net",
+      "title": "Assistant(e) en soins et santé communautaire",
+      "titleByLocale": {
+        "fr": "Assistant(e) en soins et santé communautaire",
+        "it": "Assistente in cure e sanità communale",
+        "en": "Community Care and Health Assistant",
+        "de": "Assistent/in Pflege und Gesundheitsversorgung"
+      },
+      "description": "## Missions\n\n- Offrir aux patients des prestations de qualité, de sécurité et de confort, par une prise en charge adéquate et attentive, dans tous les domaines\n- Participer à la prise en charge des patients en travaillant en binôme avec l’infirmière\n- Assurer une communication efficace et personnalisée avec les patients\n- Effectuer diverses tâches logistiques et administratives\n- Maintenir et développer vos compétences\n- Participer à l’amélioration permanente des processus dans lesquels vous êtes impliqués\n\n## Profil recherché\n\n- Être au bénéfice d’un CFC d’Assistant-e en soins et santé communautaire\n- Aptitude à s'intégrer dans un groupe et esprit d'équipe\n- Savoir prioriser et organiser ses activités\n- Conscience professionnelle, motivation, flexibilité, dynamisme\n- Avoir une expérience dans les soins aigus est un atout\n- Bonnes connaissances d’allemand est un atout\n\n## Ce que nous offrons\n\n- Une activité dans un domaine passionnant, au sein d’une clinique dynamique stimulante et en pleine expansion\n- Un cadre de travail agréable\n- Un salaire et des conditions sociales motivantes\n\n## Description\n\nLa Clinique Générale est l'une des plus importantes cliniques privées du canton de Fribourg. Les spécialités médicales de la clinique sont axées sur l'orthopédie, la neurochirurgie, ORL. La Clinique Générale compte également un centre d'excellence en gynécologie et propose d'autres spécialités comme la chirurgie générale. Ses 4 salle d'opération ultra-modernes et ses chambres privées et demi-privées lui confèrent une position de premier plan dans le canton de Fribourg. En 2005, la clinique a rejoint Swiss Medical Network, un des groupes de cliniques privées les plus importants de Suisse.",
+      "descriptionByLocale": {
+        "fr": "Missions\n\n- Offrir aux patients des prestations de qualité, de sécurité et de confort, par une prise en charge adéquate et attentive, dans tous les domaines\n- Participer à la prise en charge des patients en travaillant en binôme avec l’infirmière\n- Assurer une communication efficace et personnalisée avec les patients\n- Effectuer diverses tâches logistiques et administratives\n- Maintenir et développer vos compétences\n- Participer à l’amélioration permanente des processus dans lesquels vous êtes impliqués\n\nProfil recherché\n\n- Être au bénéfice d’un CFC d’Assistant-e en soins et santé communautaire\n- Aptitude à s'intégrer dans un groupe et esprit d'équipe\n- Savoir prioriser et organiser ses activités\n- Conscience professionnelle, motivation, flexibilité, dynamisme\n- Avoir une expérience dans les soins aigus est un atout\n- Bonnes connaissances d’allemand est un atout\n\nCe que nous offrons\n\n- Une activité dans un domaine passionnant, au sein d’une clinique dynamique stimulante et en pleine expansion\n- Un cadre de travail agréable\n- Un salaire et des conditions sociales motivantes\n\nDescription\n\nLa Clinique Générale est l'une des plus importantes cliniques privées du canton de Fribourg. Les spécialités médicales de la clinique sont axées sur l'orthopédie, la neurochirurgie, ORL. La Clinique Générale compte également un centre d'excellence en gynécologie et propose d'autres spécialités comme la chirurgie générale. Ses 4 salle d'opération ultra-modernes et ses chambres privées et demi-privées lui confèrent une position de premier plan dans le canton de Fribourg. En 2005, la clinique a rejoint Swiss Medical Network, un des groupes de cliniques privées les plus importants de Suisse.",
+        "it": "Missioni\n\n- Offrire ai pazienti servizi di qualità, sicurezza e comfort attraverso un'assistenza adeguata e attenta in tutti gli ambiti\n- Partecipa all'assistenza ai pazienti lavorando in tandem con l'infermiera\n- Garantire una comunicazione efficace e personalizzata con i pazienti\n- Svolgere vari compiti logistici e amministrativi\n- Mantieni e sviluppa le tue competenze\n- Partecipa al miglioramento continuo dei processi a cui partecipi\n\nProfilo ricercato\n\n- Essere idonei a ottenere un CFC in Assistenza Comunitaria e Assistenza Sanitaria\n- Capacità di integrarsi nello spirito di gruppo e di squadra\n- Sappi come dare priorità e organizzare le tue attività\n- Consapevolezza professionale, motivazione, flessibilità, dinamismo\n- Avere esperienza in terapia intensiva è una risorsa\n- Costituisce titolo preferenziale la buona conoscenza della lingua tedesca\n\nCosa offriamo\n\n- Un'attività in un campo entusiasmante, all'interno di una clinica dinamica, stimolante e in espansione\n- Un ambiente di lavoro piacevole\n- Stipendio e condizioni sociali motivanti\n\nDescrizione\n\nLa Clinica Generale è una delle più grandi cliniche private del cantone di Friburgo. Le specialità mediche della clinica si concentrano su ortopedia, neurochirurgia e otorinolaringoiatrica. La Clinica Generale dispone inoltre di un centro di eccellenza in ginecologia e offre altre specialità come la chirurgia generale. Le sue 4 sale operatorie ultramoderne e le sale private e semi-private le conferiscono una posizione di primo piano nel cantone di Friburgo. Nel 2005, la clinica è entrata a far parte della Swiss Medical Network, uno dei più grandi gruppi di cliniche private in Svizzera.",
+        "en": "Missions\n\n- Offer patients quality, safety and comfort services, through adequate and attentive care, in all areas\n- Participate in patient care by working in pairs with the nurse\n- Ensure effective and personalized communication with patients\n- Perform various logistical and administrative tasks\n- Maintain and develop your skills\n- Participate in the permanent improvement of the processes in which you are involved\n\nProfile sought\n\n- Be eligible for a CFC Community Care and Health Assistant\n- Ability to integrate into a group and team spirit\n- Know how to prioritize and organize your activities\n- Professional awareness, motivation, flexibility, dynamism\n- Having experience in acute care is an asset\n- Good knowledge of German is an asset\n\nWhat we offer\n\n- An activity in an exciting field, within a dynamic, stimulating and expanding clinic\n- A pleasant working environment\n- A motivating salary and social conditions\n\nDescription\n\nThe General Clinic is one of the largest private clinics in the canton of Fribourg. The clinic's medical specialties are focused on orthopedics, neurosurgery, ENT. The General Clinic also has a center of excellence in gynecology and offers other specialties such as general surgery. Its 4 ultra-modern operating rooms and its private and semi-private rooms give it a leading position in the canton of Fribourg. In 2005, the clinic joined Swiss Medical Network, one of the largest groups of private clinics in Switzerland.",
+        "de": "Missionen\n\n- Bieten Sie Patienten qualitativ hochwertige, sicherheitsrelevante und komfortable Leistungen durch angemessene und aufmerksame Betreuung in allen Bereichen\n- An der Patientenversorgung teilzunehmen, indem Sie in Zusammenarbeit mit der Krankenschwester arbeiten\n- Sicherstellen Sie eine effektive und personalisierte Kommunikation mit den Patienten\n- Verschiedene logistische und administrative Aufgaben ausführen\n- Pflege und entwickle deine Fähigkeiten\n- Nehmen Sie an der kontinuierlichen Verbesserung der Prozesse teil, an denen Sie beteiligt sind\n\nProfil gesucht\n\n- Anspruch auf eine CFC im Bereich Community Care and Health Assistant\n- Fähigkeit, sich in eine Gruppe und Teamgeist einzufügen\n- Wisse, wie Sie Ihre Aktivitäten priorisieren und organisieren\n- Berufliches Bewusstsein, Motivation, Flexibilität, Dynamik\n- Erfahrungen in der Akutversorgung sind von Vorteil\n- Gute Deutschkenntnisse sind von Vorteil\n\nWas wir bieten\n\n- Eine Tätigkeit in einem spannenden Bereich, innerhalb einer dynamischen, anregenden und expandierenden Klinik\n- Ein angenehmes Arbeitsumfeld\n- Ein motivierendes Gehalt und soziale Bedingungen\n\nBeschreibung\n\nDie Allgemeinklinik ist eine der größten Privatkliniken im Kanton Freiburg. Die medizinischen Fachgebiete der Klinik konzentrieren sich auf Orthopädie, Neurochirurgie und HNO. Die Allgemeinklinik verfügt außerdem über ein Exzellenzzentrum in der Gynäkologie und bietet weitere Fachrichtungen wie die Allgemeinchirurgie an. Ihre 4 ultramodernen Operationssäle sowie die privaten und halbprivaten Räume verschaffen ihr eine führende Position im Kanton Freiburg. 2005 trat die Klinik dem Schweizer Medizinischen Netzwerk bei, einer der größten privaten Klinikgruppen der Schweiz."
+      },
+      "needsRetranslation": true,
+      "location": "Fribourg",
+      "canton": "FR",
+      "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166993485-assistant-e-en-soins-et-sante-communautaire",
+      "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166993485-assistant-e-en-soins-et-sante-communautaire",
+      "source": "Clinique Générale Ste-Anne Dedicated Parser (SMN clinic=CDF)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T11:26:07.498Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1700",
+      "streetAddress": "Rue Hans-Geiler 6, 1700 Fribourg",
+      "category": "Sanità / Ospedali",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14T16:26:04.843Z",
+      "postedDate": "2026-12-14T16:26:04.843Z",
+      "postingDateSource": "reported",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [],
+        "it": [
+          "CFC di Assistente in cure e sanità communale",
+          "Capacità di integrarsi in un gruppo e spirito di squadra",
+          "Saper dare priorità e organizzare le proprie attività",
+          "Consapevolezza professionale, motivazione, flessibilità, dinamismo",
+          "Esperienza nelle cure acute è un vantaggio",
+          "Buone conoscenze di tedesco sono un vantaggio"
+        ],
+        "en": [
+          "CFC as a Community Care and Health Assistant",
+          "Ability to integrate into a group and a team spirit",
+          "Ability to prioritise and organise your activities",
+          "Professional awareness, motivation, flexibility, dynamism",
+          "Experience in acute care is an asset",
+          "Good knowledge of German is an asset",
+          "The General Clinic also has a center of excellence in gynecology and offers other specialties such as general surgery."
+        ],
+        "de": [
+          "CFC als Assistent/in Pflege und Gesundheitsversorgung",
+          "Fähigkeit, sich in eine Gruppe zu integrieren, und Teamgeist",
+          "Die eigenen Aktivitäten priorisieren und organisieren können",
+          "Berufsbewusstsein, Motivation, Flexibilität, Dynamik",
+          "Erfahrung in der Akutpflege ist von Vorteil",
+          "Gute Deutschkenntnisse sind von Vorteil"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-clinique-generale-ste-anne"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-en-soins-et-sante-communautaire-clinique-generale-ste-anne"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-15T11:26:07.498Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T11:26:07.498Z"
     }
   ]
 }
