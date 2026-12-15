@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31028.title': "Nettolohn-Rechner",
+  'whatsNew.v31028.salaryEntry.title': "Nettolohn berechnen",
+  'whatsNew.v31028.salaryEntry.desc': "Öffnen Sie den Rechner auf der Startseite und geben Sie Ihren Jahresbruttolohn ein. Die Berechnungsbeispiele sind auch ohne JavaScript verfügbar.",
   'whatsNew.v31026.title': "Treibstoffpreise in der Schweiz",
   'whatsNew.v31026.fuelPrices.title': "Tessiner und Schweizer Treibstoffpreise vergleichen",
   'whatsNew.v31026.fuelPrices.desc': "Die Tessiner Benzin- und Dieselseiten zeigen den Durchschnitt der nationalen TCS-Stichprobe, das Erhebungsdatum und einen Link zu Tankstellen nach Kanton.",

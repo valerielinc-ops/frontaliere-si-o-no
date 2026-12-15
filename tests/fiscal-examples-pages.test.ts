@@ -18,11 +18,20 @@ import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
 import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExamplesTable';
-import { injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
+import { calculatorLocaleForPath, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];
+
+it.each([
+ ['it', '/calcola-stipendio/'], ['en', '/en/calculate-salary/'],
+ ['de', '/de/gehalt-berechnen/'], ['fr', '/fr/calculer-salaire/'],
+])('attiva il contenuto del simulatore per la canonica %s', (locale, path) => {
+ expect(calculatorLocaleForPath(path)).toBe(locale);
+ expect(calculatorLocaleForPath(path.slice(0, -1))).toBe(locale);
+ expect(calculatorLocaleForPath(path + 'scenari/')).toBeNull();
+});
 
 /** Colonna «2026 con LPP coordinata» (EUR) della sezione 3 della scheda F12, nell'ordine della tabella. */
 const REPORT_NET_EUR = [34261, 43432, 53434, 63690, 54399, 59265, 60502, 46925];

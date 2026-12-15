@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31028.title': "Calculateur de salaire net",
+  'whatsNew.v31028.salaryEntry.title': "Simulation du salaire net",
+  'whatsNew.v31028.salaryEntry.desc': "Ouvrez le simulateur depuis l’accueil et saisissez votre salaire annuel brut. Les exemples de calcul sont également disponibles sans JavaScript.",
   'whatsNew.v31026.title': "Prix des carburants en Suisse",
   'whatsNew.v31026.fuelPrices.title': "Comparer les prix au Tessin et en Suisse",
   'whatsNew.v31026.fuelPrices.desc': "Les pages tessinoises sur l’essence et le diesel affichent la moyenne de l’échantillon national du TCS, la date du relevé et un lien vers les stations par canton.",
