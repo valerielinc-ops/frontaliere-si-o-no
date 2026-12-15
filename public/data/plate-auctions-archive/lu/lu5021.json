@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "lu-motorcycle-catalogue-5021",
+      "sourceKey": "LU",
+      "sourceRecordId": "motorcycle-catalogue-5021",
+      "canton": "Lucerna",
+      "platePrefix": "LU",
+      "plateNumber": "5021",
+      "normalizedPlate": "LU5021",
+      "listingType": "fixed-price",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "startingPriceChf": 150,
+      "closedAt": "2026-12-14T07:53:20.972Z",
+      "officialAuctionUrl": "https://strassenverkehrsamt.lu.ch/strassenverkehr/fahrzeug/kontrollschilderboerse_wunschkontrollschild",
+      "officialDetailUrl": "https://strassenverkehrsamt.lu.ch/downloads/strassenverkehrsamt/kontrollschilder/wunschschilder.pdf",
+      "sourceFetchedAt": "2026-12-14T07:53:20.972Z",
+      "lastVerifiedAt": "2026-12-14T07:53:20.972Z",
+      "firstSeenAt": "2026-11-24T09:55:06.589Z",
+      "lastSeenAt": "2026-12-14T07:53:20.972Z",
+      "sourceCategory": "fixed-price-catalogue",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "4b12fb026e7c"
+    }
+  ]
+}

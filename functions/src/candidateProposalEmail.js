@@ -74,7 +74,7 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
   };
 }
 
-export async function setCandidateProposalEmail({ db, userId, enabled, locale, getUser = uid => getAuth().getUser(uid) }) {
+export async function setCandidateProposalEmail({ db, userId, enabled, locale, onlyIfUnset = false, getUser = uid => getAuth().getUser(uid) }) {
   const email = enabled ? emailFor(await getUser(userId)) : '';
   if (enabled && !email) return { enabled: false };
   const ref = db.collection('user_cv_profiles').doc(userId);
@@ -82,6 +82,9 @@ export async function setCandidateProposalEmail({ db, userId, enabled, locale, g
     const snapshot = await tx.get(ref);
     const profile = snapshot.data();
     if (profile?.userId !== userId || !hasProfileImportAuthorization(profile)) return { enabled: false };
+    if (onlyIfUnset && typeof profile.proposalEmail?.enabled === 'boolean') {
+      return { enabled: profile.proposalEmail.enabled };
+    }
     tx.update(ref, {
       proposalEmail: {
         enabled, locale: Object.hasOwn(copy, locale) ? locale : 'it',

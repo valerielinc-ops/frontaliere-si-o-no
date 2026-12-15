@@ -7,7 +7,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "it": {
     "title": "Termini di Servizio",
     "description": "Termini e condizioni di utilizzo di Frontaliere Ticino.",
-    "updated": "Ultimo aggiornamento: 18 novembre 2026",
+    "updated": "Ultimo aggiornamento: 15 dicembre 2026",
     "introHtml": "<p>Utilizzando la piattaforma <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), accetti i seguenti termini e condizioni di utilizzo.</p>",
     "sections": [
       {
@@ -113,6 +113,9 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p> <strong>6.8 Ricerca automatizzata.</strong> Il servizio da 39,99 € è un incarico una tantum senza rinnovo automatico: resta disponibile per 30 giorni dall&apos;accredito e comprende al massimo 10 posizioni accettate. Il sistema può usare il CV per cercare e ordinare le offerte pubblicate, ma ogni proposta resta soggetta alla tua scelta; il caricamento o l&apos;analisi del CV non costituiscono una promessa di candidatura o di assunzione. Per ogni posizione che accetti, il mandato comprende la preparazione e l&apos;invio elettronico a tuo nome oppure, se il bando richiede una candidatura cartacea, la messa a disposizione nella pagina protetta dei materiali e delle indicazioni per spedirli, con la busta a tuo carico; la creazione di un account se necessaria e l&apos;accettazione delle sole condizioni e informative privacy necessarie all&apos;invio elettronico. Non comprende mai consensi facoltativi né la spedizione della busta per tuo conto. Il servizio da 2,99 € resta limitato all&apos;annuncio indicato. </p>"
+          },
+          {
+            "html": "<p><strong>6.9 Utilizzo dei dati e dei materiali forniti.</strong> I dati, i file e gli allegati che fornisci tramite la piattaforma o invii ai nostri recapiti possono essere usati per erogare e gestire i servizi richiesti, rispondere alle tue comunicazioni e, quando previsto dall’informativa privacy per il relativo servizio, personalizzare contenuti, suggerimenti, avvisi e altre comunicazioni pertinenti, anche via email. Per le candidature assistite, questo può includere l’uso delle informazioni professionali del CV per selezionare offerte compatibili. Le proposte sono attive di default per le nuove candidature quando questa funzione è disponibile ed è indicata prima della conferma, salvo tua opposizione. Per le candidature confermate in precedenza resta disattivata salvo tua scelta di attivarla. Puoi disattivare la funzione dalle preferenze e interrompere le email anche dal link di disiscrizione. Sta a te decidere se candidarti a ogni nuova offerta.</p>"
           }
         ]
       },
@@ -137,7 +140,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "en": {
     "title": "Terms of Service",
     "description": "Terms and conditions for using Frontaliere Ticino.",
-    "updated": "Last updated: 18 November 2026",
+    "updated": "Last updated: 15 December 2026",
     "introHtml": "<p>By using the <strong>Frontaliere Ticino</strong> platform (frontaliereticino.ch), you accept the following terms and conditions of use.</p>",
     "sections": [
       {
@@ -243,6 +246,9 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p><strong>6.8 Automated search service.</strong> The €39.99 service is a one-off engagement with no automatic renewal: it remains available for 30 days after payment and includes up to 10 positions you accept. The system may use your CV to search and rank published listings, but every proposal remains subject to your choice; uploading or analysing the CV is not a promise of an application or employment. For every position you accept, the mandate covers preparing and submitting the application electronically in your name or, for a paper application, making the materials and mailing instructions available for you to send; creating an account if necessary; and accepting only the terms and privacy notices necessary for electronic submission. It never covers optional consents or mailing a paper envelope on your behalf. The €2.99 service remains limited to the listing identified.</p>"
+          },
+          {
+            "html": "<p><strong>6.9 Use of data and materials you provide.</strong> We may use data, files and attachments you provide through the platform or send to our contact addresses to deliver and manage requested services, respond to your messages and, where described in the privacy notice for the relevant service, personalise content, suggestions, alerts and other relevant communications, including by email. For assisted applications, this may include using professional information from your CV to select relevant openings. Job suggestions are on by default for new applications when the feature is available and disclosed before confirmation, unless you opt out. It remains off for previously confirmed applications unless you choose to enable it. You can turn off the feature in your preferences or stop the emails using the unsubscribe link. You decide whether to apply for any new opening.</p>"
           }
         ]
       },
@@ -267,7 +273,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "de": {
     "title": "Nutzungsbedingungen",
     "description": "Bedingungen für die Nutzung von Frontaliere Ticino.",
-    "updated": "Letzte Aktualisierung: 18. November 2026",
+    "updated": "Letzte Aktualisierung: 15. Dezember 2026",
     "introHtml": "<p>Mit der Nutzung der Plattform <strong>Frontaliere Ticino</strong> (frontaliereticino.ch) akzeptieren Sie die folgenden Nutzungsbedingungen.</p>",
     "sections": [
       {
@@ -373,6 +379,9 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p><strong>6.8 Automatisierte Jobsuche.</strong> Der Dienst für 39,99 € ist ein einmaliger Auftrag ohne automatische Verlängerung: Er bleibt ab Zahlung 30 Tage verfügbar und umfasst bis zu 10 Stellen, die du annimmst. Das System darf deinen Lebenslauf verwenden, um veröffentlichte Stellen zu suchen und zu ordnen; jeder Vorschlag bleibt jedoch deiner Entscheidung überlassen. Das Hochladen oder die Analyse des Lebenslaufs verspricht weder eine Bewerbung noch eine Anstellung. Für jede angenommene Stelle umfasst der Auftrag die Vorbereitung und elektronische Übermittlung der Bewerbung in deinem Namen oder, wenn die Ausschreibung eine Papierbewerbung verlangt, die Bereitstellung der Unterlagen und Versandhinweise auf der geschützten Seite; den Umschlag versendest du selbst. Er umfasst auch die Erstellung eines erforderlichen Kontos und die Annahme nur der für die elektronische Übermittlung notwendigen Bedingungen und Datenschutzhinweise. Freiwillige Einwilligungen und der Versand eines Papierumschlags durch uns sind nie umfasst. Der Dienst für 2,99 € bleibt auf die angegebene Stelle beschränkt.</p>"
+          },
+          {
+            "html": "<p><strong>6.9 Nutzung bereitgestellter Daten und Unterlagen.</strong> Wir können Daten, Dateien und Anhänge, die du über die Plattform bereitstellst oder an unsere Kontaktadressen sendest, nutzen, um angeforderte Dienste zu erbringen und zu verwalten, auf deine Nachrichten zu antworten und, soweit dies im Datenschutzhinweis zum jeweiligen Dienst beschrieben ist, Inhalte, Empfehlungen, Hinweise und andere relevante Mitteilungen zu personalisieren, auch per E-Mail. Bei assistierten Bewerbungen kann dies die Nutzung beruflicher Angaben aus deinem Lebenslauf umfassen, um passende Stellen auszuwählen. Bei neuen Bewerbungen sind Stellenvorschläge standardmässig aktiv, wenn die Funktion verfügbar ist und vor der Bestätigung erläutert wird, sofern du nicht widersprichst. Bei früher bestätigten Bewerbungen bleibt sie ausgeschaltet, bis du sie selbst aktivierst. Du kannst die Funktion in deinen Einstellungen ausschalten und die E-Mails auch über den Abmeldelink abbestellen. Du entscheidest, ob du dich auf eine weitere Stelle bewirbst.</p>"
           }
         ]
       },
@@ -397,7 +406,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "fr": {
     "title": "Conditions d’utilisation",
     "description": "Conditions d’utilisation de Frontaliere Ticino.",
-    "updated": "Dernière mise à jour : 18 novembre 2026",
+    "updated": "Dernière mise à jour : 15 décembre 2026",
     "introHtml": "<p>En utilisant la plateforme <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), vous acceptez les conditions d’utilisation suivantes.</p>",
     "sections": [
       {
@@ -503,6 +512,9 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p><strong>6.8 Recherche automatisée.</strong> Le service de 39,99 € est une prestation unique sans renouvellement automatique : il reste disponible pendant 30 jours après le paiement et comprend jusqu’à 10 postes que vous acceptez. Le système peut utiliser votre CV pour rechercher et classer les offres publiées, mais chaque proposition reste soumise à votre choix ; le téléversement ou l’analyse du CV ne promet ni candidature ni embauche. Pour chaque poste accepté, le mandat couvre la préparation et l’envoi électronique de la candidature en votre nom ou, si l’offre exige une candidature papier, la mise à disposition des documents et instructions d’envoi sur la page sécurisée ; vous envoyez vous-même l’enveloppe. Il couvre aussi la création d’un compte si nécessaire et l’acceptation des seules conditions et notices de confidentialité nécessaires à l’envoi électronique. Il ne comprend jamais les consentements facultatifs ni l’envoi de l’enveloppe par nos soins. Le service de 2,99 € reste limité à l’offre indiquée.</p>"
+          },
+          {
+            "html": "<p><strong>6.9 Utilisation des données et documents fournis.</strong> Nous pouvons utiliser les données, fichiers et pièces jointes que vous fournissez sur la plateforme ou envoyez à nos adresses de contact pour fournir et gérer les services demandés, répondre à vos messages et, lorsque la notice de confidentialité du service concerné le prévoit, personnaliser les contenus, suggestions, alertes et autres communications pertinentes, y compris par email. Pour les candidatures assistées, nous pouvons notamment utiliser les informations professionnelles de votre CV pour sélectionner des offres adaptées. Les suggestions sont activées par défaut pour les nouvelles candidatures lorsque la fonctionnalité est disponible et annoncée avant la confirmation, sauf opposition de votre part. Elle reste désactivée pour les candidatures confirmées auparavant, sauf si vous choisissez de l’activer. Vous pouvez désactiver la fonctionnalité dans vos préférences ou arrêter les emails via le lien de désinscription. Vous décidez de postuler ou non à chaque nouvelle offre.</p>"
           }
         ]
       },
@@ -526,8 +538,25 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   }
 };
 
-export function getTermsLegalDocument(locale: LegalLocale): LegalDocument {
+export const TERMS_DATA_USE_CONFIG_KEY = 'LEGAL_TERMS_DATA_USE_COPY';
+
+function readTermsDataUseCopy(value: string | null, locale: LegalLocale): string | null {
+  if (!value) return null;
+  try {
+    const copy: unknown = JSON.parse(value);
+    if (!copy || typeof copy !== 'object' || !Object.hasOwn(copy, locale)) return null;
+    const text = (copy as Record<string, unknown>)[locale];
+    return typeof text === 'string' && text.trim() ? text.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+const htmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+
+export function getTermsLegalDocument(locale: LegalLocale, remoteCopy: string | null = null): LegalDocument {
   const document = DOCUMENTS[locale];
+  const dataUseCopy = readTermsDataUseCopy(remoteCopy, locale);
   const substitutions: Record<string, string> = { ...legalLinks(locale), email: PUBLIC_CONTACT_EMAIL };
   const resolve = (html: string) => html.replace(/\{\{(\w+)\}\}/g, (_match, key: string) => {
     const value = substitutions[key];
@@ -539,7 +568,16 @@ export function getTermsLegalDocument(locale: LegalLocale): LegalDocument {
     introHtml: resolve(document.introHtml),
     sections: document.sections.map(section => ({
       ...section,
-      blocks: section.blocks.map(block => 'html' in block ? { html: resolve(block.html) } : block),
+      blocks: section.blocks.map(block => {
+        if (!('html' in block)) return block;
+        const html = resolve(block.html);
+        if (dataUseCopy && section.id === 'candidatura-assistita' && html.startsWith('<p><strong>6.9 ')) {
+          const headingEnd = html.indexOf('</strong>') + '</strong>'.length;
+          const text = dataUseCopy.replace(/[&<>]/g, character => htmlEntities[character]);
+          return { html: html.slice(0, headingEnd) + ' ' + text + '</p>' };
+        }
+        return { html };
+      }),
     })),
   };
 }

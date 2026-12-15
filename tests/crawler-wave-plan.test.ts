@@ -44,12 +44,20 @@ describe('fasce delle ondate crawler', () => {
     expect(tierOf('nuovo', null, {})).toBe(4);
   });
 
-  it('il file delle fasce committato copre esattamente il roster', () => {
+  it('il file delle fasce non ha voci stantie; un membro del roster assente dal file riceve la fascia di default', () => {
     const doc = JSON.parse(fs.readFileSync(TIERS_PATH, 'utf8'));
     const keys = allRosterMembers().map(healthKeyOf);
-    // il roster cresce quando si aggiunge un crawler (721 -> 722): non scendere sotto i 721 gia' coperti.
+    // il roster cresce quando il ciclo automatico aggiunge un crawler: un membro nuovo, non ancora nel file, NON
+    // deve far diventare rosso main (il piano gli da' la fascia calcolata o, senza annunci osservati, quella da 4 giorni).
+    // Quello che il file non puo' avere sono voci di membri che nel roster non ci sono piu'.
     expect(keys.length).toBeGreaterThanOrEqual(721);
-    expect(new Set(Object.keys(expandTiers(doc)))).toEqual(new Set(keys));
+    const inFile = Object.keys(expandTiers(doc));
+    const stale = inFile.filter((key) => !keys.includes(key));
+    expect(stale, `voci stantie nel file delle fasce: ${stale.join(', ')}`).toEqual([]);
+    const missing = keys.filter((key) => !inFile.includes(key));
+    for (const key of missing) expect(tierOf(key, doc, {}), `fascia di default di ${key}`).toBe(4);
+    // la fascia calcolata (rango per annunci osservati) vince sul default quando c'e'
+    expect(tierOf('membro-nuovo', doc, { 'membro-nuovo': 1 })).toBe(1);
     expect(packTiers(expandTiers(doc))).toEqual(doc.tiers);
     expect(regenerateTiers({ health: { crawlers: {} }, previous: doc, now: NOW }).overrides).toEqual(doc.overrides);
   });
@@ -94,6 +102,18 @@ describe('membri dovuti di un gruppo', () => {
     const result = planGroup({ group: '25', plan: quarantine, health: { crawlers: {} }, now: NOW });
     expect(result.quarantine).toBe(true);
     expect(result.due).toEqual(quarantine.members.map((m: { slug: string }) => m.slug));
+  });
+
+  it('un membro assente dal file delle fasce e\' pianificato con la fascia di default, senza errori', () => {
+    const emptyDoc = { tiers: {}, overrides: {} };
+    const fresh = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedFreshnessAt: hoursAgo(10) }])) };
+    // senza voci nel file la fascia viene dal rango per annunci osservati (qui nessuno: ordine per chiave) e, per una
+    // chiave fuori dal rango, dal default da 4 giorni: nessun errore e solo fasce valide. Con 10 ore di freschezza non
+    // e' dovuto nessun membro (la fascia piu' corta e' 24 h meno 4 di margine): il gruppo ne forza uno.
+    const result = planGroup({ group: '02', plan, health: fresh, tiersDoc: emptyDoc, now: NOW });
+    expect(result.due).toHaveLength(1);
+    expect(result.skipped.length).toBe(plan.members.length - 1);
+    expect(result.skipped.every((item: { tier: number }) => [1, 2, 4].includes(item.tier))).toBe(true);
   });
 
   it('i path usati non sono assoluti', () => {

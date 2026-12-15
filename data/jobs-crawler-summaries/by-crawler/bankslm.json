@@ -1,10 +1,10 @@
 {
   "key": "bankslm",
   "label": "Bank SLM AG",
-  "generatedAt": "2026-12-08T21:29:34.716Z",
+  "generatedAt": "2026-12-15T09:49:31.692Z",
   "total": 3,
-  "discovered": 3,
-  "parsed": 3,
+  "discovered": 2,
+  "parsed": 2,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "bankslm",
@@ -12,7 +12,7 @@
       "https://karriere.bankslm.ch/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 3,
     "httpStatuses": [
       {
         "status": 200,
@@ -21,10 +21,6 @@
       {
         "status": 200,
         "url": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100"
-      },
-      {
-        "status": 200,
-        "url": "https://karriere.bankslm.ch/jobs/8690206-finanzplanungsspezialist-in-vorsorgekunden-60-80"
       },
       {
         "status": 200,
@@ -40,25 +36,23 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 3,
+  "detailCandidates": 2,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 7108,
-  "avgDurationMs": 7108,
+  "unchangedCount": 1,
+  "durationMs": 6505,
+  "avgDurationMs": 6505,
   "durationHistory": [
-    7108
+    6505
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "bankslm-2f173056316e",
       "slug": "consulente-clienti-privato-basato-sul-60-bank-slm-ag-munsingen",
@@ -71,7 +65,7 @@
       "url": "https://karriere.bankslm.ch/jobs/7019430-privatkundenberater-in-basis-60",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:29:12.240Z",
+      "crawledAt": "2026-12-15T09:49:28.707Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -94,7 +88,7 @@
       "salaryMax": 62400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:29:12.240Z",
+      "validThrough": "2027-01-14T09:49:28.707Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -104,6 +98,55 @@
         "completeness": 25
       }
     },
+    {
+      "id": "bankslm-542e41d14776",
+      "slug": "impiegato-a-per-l-infrastruttura-80-100-bank-slm-ag-munsingen",
+      "company": "Bank SLM AG",
+      "companyKey": "bankslm",
+      "companyDomain": "karriere.bankslm.ch",
+      "title": "Sachbearbeiter: in Infrastruktur 80-100%",
+      "location": "Münsingen",
+      "canton": "BE",
+      "url": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
+      "source": "Bank SLM AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T09:49:28.705Z",
+      "addressLocality": "Münsingen",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3110",
+      "streetAddress": "Dorfpl. 5",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-04T13:51:33+01:00",
+      "postedDate": "2026-12-04T13:51:33+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
+      "firstSeenAt": "2026-12-04T21:27:35.002Z",
+      "needsRetranslation": true,
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-05T09:49:28.705Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "bankslm-0b9d9916dc57",
       "slug": "specialista-di-pianificazione-finanziaria-nei-clienti-pensioni-60-80-bank-slm-ag-munsingen",
@@ -141,51 +184,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:29:12.237Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "bankslm-542e41d14776",
-      "slug": "impiegato-a-per-l-infrastruttura-80-100-bank-slm-ag-munsingen",
-      "company": "Bank SLM AG",
-      "companyKey": "bankslm",
-      "companyDomain": "karriere.bankslm.ch",
-      "title": "Sachbearbeiter: in Infrastruktur 80-100%",
-      "location": "Münsingen",
-      "canton": "BE",
-      "url": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
-      "source": "Bank SLM AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:29:12.234Z",
-      "addressLocality": "Münsingen",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3110",
-      "streetAddress": "Dorfpl. 5",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04T13:51:33+01:00",
-      "postedDate": "2026-12-04T13:51:33+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
-      "firstSeenAt": "2026-12-04T21:27:35.002Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:29:12.234Z",
-      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-15T09:49:28.712Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -195,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
