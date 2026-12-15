@@ -52,6 +52,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  ASSISTED_APPLICATION_COPY_VARIANT: 'handled_for_you',
  // Proposal B is the promoted layout. Pricing tests default to the no-discount arm.
  ASSISTED_APPLICATION_LAYOUT_VARIANT: 'proposal_b',
+ // The server uses the same safe default when its provider switch is absent.
+ ASSISTED_APPLICATION_PAYMENT_PROVIDER: 'stripe',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',
  // Candidate answer AI check: disabled locally and until the Remote Config
  // rollout is explicitly activated. The server applies the same fail-closed

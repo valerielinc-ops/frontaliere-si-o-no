@@ -383,7 +383,7 @@ export default function AssistedApplicationUpload({
   const handleResumePayment = useCallback(async (source: 'automatic' | 'manual' = 'manual') => {
     if (paymentResumeInFlight.current) return;
     if (order?.paymentProvider === 'sumup' || order?.sumupCheckoutId) {
-      preloadSumUpPaymentWidget();
+      preloadSumUpPaymentWidget('sumup');
     }
     paymentResumeInFlight.current = true;
     const expectedAuthUid = authUser?.uid || null;
