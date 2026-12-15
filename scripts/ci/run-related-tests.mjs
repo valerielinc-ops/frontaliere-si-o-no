@@ -961,12 +961,24 @@ function signature(file) {
 
 function resolveImport(from, specifier, fileSet) {
   if (!specifier.startsWith('.') && !specifier.startsWith('@/')) return null;
-  const base = specifier.startsWith('@/')
-    ? path.resolve('.', specifier.slice(2))
-    : path.resolve(path.dirname(from), specifier);
-  for (const candidate of [base, ...extensions.map((ext) => `${base}${ext}`), ...extensions.map((ext) => path.join(base, `index${ext}`))]) {
-    const relative = normalize(path.relative('.', candidate));
-    if (fileSet.has(relative)) return relative;
+  let base;
+  if (specifier.startsWith('@/')) {
+    base = path.posix.normalize(specifier.slice(2));
+  } else {
+    const dir = path.posix.dirname(from);
+    base = path.posix.normalize(dir === '.' ? specifier : `${dir}/${specifier}`);
+  }
+  if (base === '..' || base.startsWith('../')) return null;
+  base = normalize(base).replace(/\/+$/, '');
+  if (fileSet.has(base)) return base;
+  for (let i = 1; i < extensions.length; i += 1) {
+    const withExt = `${base}${extensions[i]}`;
+    if (fileSet.has(withExt)) return withExt;
+  }
+  const indexPrefix = base === '' || base === '.' ? '' : `${base}/`;
+  for (let i = 1; i < extensions.length; i += 1) {
+    const withIndex = `${indexPrefix}index${extensions[i]}`;
+    if (fileSet.has(withIndex)) return withIndex;
   }
   return null;
 }
@@ -1005,7 +1017,25 @@ function writeAssembleDecision(selectedTests) {
   }
 }
 
-function importsOf(file, fileSet, assets, assetSet) {
+function buildAssetsByDirectory(assets) {
+  const byDir = new Map();
+  for (const asset of assets) {
+    let idx = asset.indexOf('/');
+    while (idx !== -1) {
+      const dir = asset.slice(0, idx);
+      let list = byDir.get(dir);
+      if (!list) {
+        list = [];
+        byDir.set(dir, list);
+      }
+      list.push(asset);
+      idx = asset.indexOf('/', idx + 1);
+    }
+  }
+  return byDir;
+}
+
+function importsOf(file, fileSet, assets, assetSet, assetsByDir) {
   let source;
   try {
     source = readFileSync(file, 'utf8');
@@ -1033,18 +1063,21 @@ function importsOf(file, fileSet, assets, assetSet) {
   // is a file reader, while `readdirSync(WORKFLOWS_DIR)` is a directory reader.
   // The distinction prevents a path variable in an otherwise unrelated test
   // from expanding one workflow edit into the whole repository.
-  const directoryLiterals = scannedAssetDirectories(code, file);
-  for (const match of code.matchAll(importRe)) {
-    const dep = resolveImport(file, match[2], fileSet);
-    if (!dep) continue;
-    deps.add(dep);
-    const raw = match[0];
-    const fromIndex = raw.lastIndexOf(' from ');
-    if (fromIndex < 0 || /\b(?:import|require)\s*\(/u.test(raw)) {
-      addImportBindings(imports, dep, [{ imported: '*', local: '*' }]);
-    } else {
-      const keyword = raw.startsWith('export') ? 'export' : 'import';
-      addImportBindings(imports, dep, importedBindings(raw.slice(keyword.length, fromIndex)));
+  const hasDirScanner = code.includes('readdir') || code.includes('glob');
+  const directoryLiterals = hasDirScanner ? scannedAssetDirectories(code, file) : new Set();
+  if (code.includes('import') || code.includes('export') || code.includes('require')) {
+    for (const match of code.matchAll(importRe)) {
+      const dep = resolveImport(file, match[2], fileSet);
+      if (!dep) continue;
+      deps.add(dep);
+      const raw = match[0];
+      const fromIndex = raw.lastIndexOf(' from ');
+      if (fromIndex < 0 || /\b(?:import|require)\s*\(/u.test(raw)) {
+        addImportBindings(imports, dep, [{ imported: '*', local: '*' }]);
+      } else {
+        const keyword = raw.startsWith('export') ? 'export' : 'import';
+        addImportBindings(imports, dep, importedBindings(raw.slice(keyword.length, fromIndex)));
+      }
     }
   }
   // Il letterale vale come dipendenza quando nomina un asset o la directory
@@ -1054,14 +1087,21 @@ function importsOf(file, fileSet, assets, assetSet) {
   // letterale come `` `.github/…/crawler-group-${g}.yml` `` non produce arco, e
   // non serve: quei file non cambiano mai senza `contract.json`, che ne porta
   // gli sha256 ed e' nominato per esteso.
-  const literals = [
-    ...code.matchAll(assetLiteralRe),
-    ...code.matchAll(assistedApplicationExtensionLiteralRe),
-  ].map((m) => m[0]);
-  for (const [sequence] of code.matchAll(segmentedAssetRe)) {
-    const segments = [...sequence.matchAll(segmentLiteralRe)].map((m) => m[1]);
-    const literal = segments.join('/');
-    if (segments.length >= 2) literals.push(literal);
+  const literals = [];
+  if (code.includes('.github/') || code.includes('tests/') || code.includes('data/') || hasDirScanner) {
+    for (const m of code.matchAll(assetLiteralRe)) literals.push(m[0]);
+  }
+  if (code.includes('scripts/assisted-application/extension')) {
+    for (const m of code.matchAll(assistedApplicationExtensionLiteralRe)) literals.push(m[0]);
+  }
+  if (code.includes('.github') || code.includes('data') || code.includes('scripts') || code.includes("'") || code.includes('"')) {
+    if (code.includes(',')) {
+      for (const [sequence] of code.matchAll(segmentedAssetRe)) {
+        const segments = [...sequence.matchAll(segmentLiteralRe)].map((m) => m[1]);
+        const literal = segments.join('/');
+        if (segments.length >= 2) literals.push(literal);
+      }
+    }
   }
   for (const rawLiteral of literals) {
     // La barra finale va tolta: un riferimento costruito per template —
@@ -1075,11 +1115,10 @@ function importsOf(file, fileSet, assets, assetSet) {
       addImportBindings(imports, literal, [{ imported: '*', local: '*' }]);
     }
     if (directoryLiteral) {
-      for (const asset of assets) {
-        if (asset.startsWith(`${literal}/`)) {
-          deps.add(asset);
-          addImportBindings(imports, asset, [{ imported: '*', local: '*' }]);
-        }
+      const dirAssets = assetsByDir ? (assetsByDir.get(literal) || []) : assets.filter((a) => a.startsWith(`${literal}/`));
+      for (const asset of dirAssets) {
+        deps.add(asset);
+        addImportBindings(imports, asset, [{ imported: '*', local: '*' }]);
       }
     }
   }
@@ -1090,7 +1129,7 @@ function importsOf(file, fileSet, assets, assetSet) {
   // trascinerebbe nel grafo inverso tutti i loro importatori — misurato su
   // main al 2026-10-02: 344 file di test per una modifica a `AGENTS.md`
   // contro i ~20 che lo leggono davvero.
-  if (testTreeRe.test(file)) {
+  if (testTreeRe.test(file) && code.includes('.md')) {
     for (const [literal] of code.matchAll(rootDocLiteralRe)) {
       if (assetSet.has(literal)) {
         deps.add(literal);
@@ -1206,6 +1245,7 @@ function loadGraph(files, assets) {
     && !sourceTopologyChanged;
   const fileSet = new Set([...files, ...assets]);
   const assetSet = new Set(assets);
+  const assetsByDir = buildAssetsByDirectory(assets);
   // Keep old entries for deleted files: a deleted module can still be a
   // changed root, and its cached reverse edges identify the tests that used
   // to import it. Stale entries are harmless because only existing tests are
@@ -1234,7 +1274,7 @@ function loadGraph(files, assets) {
       graph[file] = old;
       reusedEntries += 1;
     } else {
-      graph[file] = { signature: sig, ...importsOf(file, fileSet, assets, assetSet) };
+      graph[file] = { signature: sig, ...importsOf(file, fileSet, assets, assetSet, assetsByDir) };
       rebuiltEntries += 1;
     }
   }

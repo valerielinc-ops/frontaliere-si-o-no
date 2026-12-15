@@ -1133,7 +1133,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/trusted-policy-downloader.sh" <<'POLICY_DOWNLOADER'
-          download_trusted_policy() {
+          _download_trusted_policy_sync() {
             local path="$1"
             local destination="$2"
             local mode="${3:-required}"
@@ -1222,6 +1222,52 @@ jobs:
             done
           }
 
+          download_trusted_policy() {
+            local path="$1"
+            local destination="$2"
+            local mode="${3:-required}"
+            if [[ -z "${POLICY_DOWNLOAD_QUEUE_DIR:-}" ]]; then
+              _download_trusted_policy_sync "$path" "$destination" "$mode"
+              return $?
+            fi
+            mkdir -p "$POLICY_DOWNLOAD_QUEUE_DIR"
+            touch "$POLICY_DOWNLOAD_QUEUE_DIR/destinations" "$POLICY_DOWNLOAD_QUEUE_DIR/pids"
+            if grep -Fqx -- "$destination" "$POLICY_DOWNLOAD_QUEUE_DIR/destinations"; then
+              return 0
+            fi
+            printf '%s\n' "$destination" >> "$POLICY_DOWNLOAD_QUEUE_DIR/destinations"
+            local idx
+            idx=$(wc -l < "$POLICY_DOWNLOAD_QUEUE_DIR/destinations" | tr -d '[:space:]')
+            while [[ "$(jobs -rp | wc -l | tr -d '[:space:]')" -ge 8 ]]; do
+              sleep 0.05
+            done
+            (
+              set +e
+              _download_trusted_policy_sync "$path" "$destination" "$mode" > "$POLICY_DOWNLOAD_QUEUE_DIR/${idx}.log" 2>&1
+              printf '%s\n' "$?" > "$POLICY_DOWNLOAD_QUEUE_DIR/${idx}.status"
+            ) &
+            printf '%s\n' "$!" >> "$POLICY_DOWNLOAD_QUEUE_DIR/pids"
+          }
+
+          flush_trusted_policy_downloads() {
+            local pid st_file st failed=0
+            if [[ -f "${POLICY_DOWNLOAD_QUEUE_DIR:-}/pids" ]]; then
+              while IFS= read -r pid; do
+                [[ -n "$pid" ]] || continue
+                wait "$pid" || failed=1
+              done < "$POLICY_DOWNLOAD_QUEUE_DIR/pids"
+            fi
+            if [[ -d "${POLICY_DOWNLOAD_QUEUE_DIR:-}" ]]; then
+              for st_file in "$POLICY_DOWNLOAD_QUEUE_DIR"/*.log; do
+                [[ -f "$st_file" ]] || continue
+                cat "$st_file"
+                st=$(cat "${st_file%.log}.status" 2>/dev/null || echo 1)
+                [[ "$st" = "0" ]] || failed=1
+              done
+            fi
+            return "$failed"
+          }
+
           download_main() {
             download_trusted_policy "$1" "$2" required
           }
@@ -1259,6 +1305,7 @@ jobs:
           source "$RUNNER_TEMP/trusted-policy-downloader.sh"
           policy_root="${RUNNER_TEMP}/review-policy"
           mkdir -p "$policy_root/scripts/ci/lib" "$policy_root/scripts/lib" "$policy_root/functions/src"
+          POLICY_DOWNLOAD_QUEUE_DIR="$(mktemp -d "${RUNNER_TEMP}/policy-dl.XXXXXX")"
           download_main scripts/ci/review-gate.mjs "$policy_root/scripts/ci/review-gate.mjs"
           download_main scripts/ci/lib/review-carry-forward.mjs "$policy_root/scripts/ci/lib/review-carry-forward.mjs"
           download_main scripts/ci/pr-contribution-fingerprint.mjs "$policy_root/scripts/ci/pr-contribution-fingerprint.mjs"
@@ -1275,7 +1322,6 @@ jobs:
           download_main scripts/lib/inline-comment-marker.mjs "$policy_root/scripts/lib/inline-comment-marker.mjs"
           download_main scripts/ci/claude-rate-limit.mjs "$policy_root/scripts/ci/claude-rate-limit.mjs"
           download_main scripts/ci/claude-rate-limit-contract.mjs "$policy_root/scripts/ci/claude-rate-limit-contract.mjs"
-          download_main scripts/lib/codex-fallback-contract.mjs "$policy_root/scripts/lib/codex-fallback-contract.mjs"
           download_main scripts/ci/lib/constants.mjs "$policy_root/scripts/ci/lib/constants.mjs"
           download_main scripts/ci/lib/fetchPrFiles.mjs "$policy_root/scripts/ci/lib/fetchPrFiles.mjs"
           download_main scripts/ci/lib/vitestCheck.mjs "$policy_root/scripts/ci/lib/vitestCheck.mjs"
@@ -1303,6 +1349,9 @@ jobs:
             scripts/ci/followup-resolution-match.mjs; do
             download_optional "$optional_path" "$policy_root/$optional_path"
           done
+          flush_trusted_policy_downloads
+          rm -rf "$POLICY_DOWNLOAD_QUEUE_DIR"
+          unset POLICY_DOWNLOAD_QUEUE_DIR
           # Un import irrisolvibile nella copia trusted spegnerebbe il gate in
           # silenzio a runtime: qui fallisce subito e dice quale modulo manca.
           # Il grafo si cammina STATICAMENTE, senza `import()`: questi moduli
@@ -1831,6 +1880,82 @@ jobs:
       # l'albero scandito è il risultato MERGIATO invece dell'head crudo.
       # `!cancelled()` così girano anche dopo un `setFailed` del body-contract
       # (sono cancelli indipendenti).
+      # These source gates are independent and have no outputs consumed by
+      # later steps. Launch them detached via setsid right alongside independent
+      # gates so they overlap Codex/Vitest and drain before TSC.
+      - name: Run source guards in parallel
+        id: source-guards
+        continue-on-error: true
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
+        env:
+          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
+        run: |
+          set -euo pipefail
+          state_dir="${RUNNER_TEMP}/tests-source-guards"
+          rm -rf "$state_dir"
+          mkdir -p "$state_dir"
+          if ! command -v setsid >/dev/null 2>&1; then
+            echo "::error::setsid is required to isolate and reap detached source guards"
+            exit 1
+          fi
+          : > "$state_dir/expected-labels"
+          start_gate() {
+            local label="$1"
+            shift
+            local script="$state_dir/$label.sh"
+            local cmd_q
+            printf -v cmd_q '%q ' "$@"
+            printf '%s\n' "$label" >> "$state_dir/expected-labels"
+            cat > "$script" <<EOF
+          set +e
+          gate_pgid="\$(ps -o pgid= -p "\$\$" | tr -d '[:space:]')"
+          if ! printf '%s\\n' "\$gate_pgid" | grep -Eq '^[0-9]+$'; then
+            echo "::error::$label could not publish its detached process group"
+            status_tmp="$state_dir/$label.status.tmp.\$\$"
+            printf '%s\\n' 70 > "\$status_tmp"
+            mv "\$status_tmp" "$state_dir/$label.status"
+            exit 70
+          fi
+          printf '%s\\n' "\$gate_pgid" > "$state_dir/$label.pgid"
+          $cmd_q
+          status=\$?
+          status_tmp="$state_dir/$label.status.tmp.\$\$"
+          printf '%s\\n' "\$status" > "\$status_tmp"
+          mv "\$status_tmp" "$state_dir/$label.status"
+          exit "\$status"
+          EOF
+            chmod +x "$script"
+            nohup setsid --wait bash "$script" > "$state_dir/$label.log" 2>&1 < /dev/null &
+            printf '%s\n' "$!" > "$state_dir/$label.pid"
+          }
+          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
+            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
+          fi
+          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
+            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
+          fi
+          if [ "$RUN_ADSENSE" = "true" ]; then
+            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
+          fi
+          if [ "$RUN_LOOKBEHIND" = "true" ]; then
+            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
+          fi
+          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
+            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
+          fi
+          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
+          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
+          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
+          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
+          # selector only ran the old name-based guard when a PR happened to touch
+          # one of the readers it listed. Also covered by
+          # tests/check-large-dataset-reads.test.ts.
+          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
+
       - name: Start independent source gates
         id: independent-gates
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
@@ -2706,32 +2831,33 @@ jobs:
             write_status vitest_related 1
           fi
 
-          run_phase seo_source env BUILD_LOCALE='' VITEST_SKIP_LIVE_DATA='true' VITEST_CACHE_DIR=node_modules/.vite-related VITEST_MAX_WORKERS=3 npm run gate:seo-source
+          run_phase seo_source env BUILD_LOCALE='' VITEST_SKIP_LIVE_DATA='true' VITEST_CACHE_DIR=node_modules/.vite-related VITEST_MAX_WORKERS=4 npm run gate:seo-source
 
-          # Wait until all detached independent source gates have published status and exited
-          # cleanly so TSC never contends with independent gates or Vitest.
+          # Wait until all detached independent source gates and source guards have
+          # published status and exited cleanly so TSC never contends with them or Vitest.
           gates_drained=true
-          if [ -s "$gates_dir/expected-labels" ]; then
+          for drain_dir in "$gates_dir" "${RUNNER_TEMP}/tests-source-guards"; do
+            [ -s "$drain_dir/expected-labels" ] || continue
             wait_start=$(date +%s)
             while IFS= read -r label; do
               [ -n "$label" ] || continue
-              while [ ! -s "$gates_dir/$label.status" ]; do
+              while [ ! -s "$drain_dir/$label.status" ]; do
                 if [ $(( $(date +%s) - wait_start )) -ge 300 ]; then
                   gates_drained=false
-                  break 2
+                  break 3
                 fi
                 sleep 1
               done
-              gate_pid=$(cat "$gates_dir/$label.pid" 2>/dev/null || true)
-              gate_pgid=$(cat "$gates_dir/$label.pgid" 2>/dev/null || true)
+              gate_pid=$(cat "$drain_dir/$label.pid" 2>/dev/null || true)
+              gate_pgid=$(cat "$drain_dir/$label.pgid" 2>/dev/null || true)
               if [ -n "$gate_pid" ] && printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
                 node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$pipeline_pgid" wait </dev/null >/dev/null 2>&1 || {
                   gates_drained=false
-                  break
+                  break 2
                 }
               fi
-            done < "$gates_dir/expected-labels"
-          fi
+            done < "$drain_dir/expected-labels"
+          done
           if [ "$gates_drained" = "true" ]; then
             : > "$pipeline_dir/typecheck.started"
             run_phase typecheck env NODE_OPTIONS=--max-old-space-size=10240 bash scripts/ci/sample-mem-during.sh -- npm run typecheck:gate
@@ -3799,8 +3925,7 @@ jobs:
             scripts/ci/claude-codex-fallback.mjs \
             scripts/lib/codex-fallback-contract.mjs \
             scripts/ci/claude-rate-limit.mjs \
-            scripts/ci/claude-rate-limit-contract.mjs \
-            scripts/lib/codex-fallback-contract.mjs; do
+            scripts/ci/claude-rate-limit-contract.mjs; do
             download_main "${trusted_path}" "$policy_root/$trusted_path"
           done
           node --check "$policy_root/scripts/ci/claude-codex-fallback.mjs"
@@ -4015,68 +4140,6 @@ jobs:
             exit 1
           fi
           echo "Review step completed without an unrecovered transient API error."
-
-      # These source gates are independent and have no outputs consumed by
-      # later steps. Run them concurrently inside one documented `run` step;
-      # `continue-on-error` lets the remaining diagnostics run, while the
-      # collector near the end makes any failure blocking.
-      - name: Run source guards in parallel
-        id: source-guards
-        continue-on-error: true
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.body_contract.outcome != 'failure' }}
-        env:
-          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
-        run: |
-          set +e
-          state_dir="${RUNNER_TEMP}/tests-source-guards"
-          mkdir -p "$state_dir"
-          pids=()
-          labels=()
-          start_gate() {
-            local label="$1"
-            shift
-            "$@" > "$state_dir/$label.log" 2>&1 &
-            pids+=("$!")
-            labels+=("$label")
-          }
-          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
-            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
-          fi
-          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
-            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
-          fi
-          if [ "$RUN_ADSENSE" = "true" ]; then
-            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
-          fi
-          if [ "$RUN_LOOKBEHIND" = "true" ]; then
-            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
-          fi
-          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
-            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
-          fi
-          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
-          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
-          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
-          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
-          # selector only ran the old name-based guard when a PR happened to touch
-          # one of the readers it listed. Also covered by
-          # tests/check-large-dataset-reads.test.ts.
-          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
-          failures=0
-          for i in "${!pids[@]}"; do
-            status=0
-            wait "${pids[$i]}" || status=$?
-            echo "[${labels[$i]}] exit=$status"
-            cat "$state_dir/${labels[$i]}.log"
-            if [ "$status" -ne 0 ]; then
-              failures=1
-            fi
-          done
-          exit "$failures"
 
       # Blocking gate (escalation #1954, bucket reviewer-finding/cls-layout 6×/14d):
       # forbid hard-coded AdSense <ins> in build-plugins. Only adSlotHtml() may emit
@@ -4429,7 +4492,7 @@ jobs:
           BUILD_LOCALE: ''
           VITEST_SKIP_LIVE_DATA: 'true'
           VITEST_CACHE_DIR: node_modules/.vite-related
-          VITEST_MAX_WORKERS: 3
+          VITEST_MAX_WORKERS: 4
         run: |
           set -euo pipefail
           if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ]; then
@@ -4446,114 +4509,122 @@ jobs:
           INDEPENDENT_GATES_OUTCOME: ${{ steps.independent-gates.outcome }}
         run: |
           set +e
-          state_dir="${RUNNER_TEMP}/tests-independent-gates"
           failures=0
           tsc_safe_to_start=true
           if [ "$SOURCE_GUARDS_OUTCOME" = "failure" ]; then
             echo "source guards failed"
             failures=1
+            tsc_safe_to_start=false
           fi
-          if [ "$INDEPENDENT_GATES_OUTCOME" != "skipped" ]; then
-            expected_file="$state_dir/expected-labels"
+          collect_gate_dir() {
+            local state_dir="$1"
+            local kind="$2"
+            local expected_file="$state_dir/expected-labels"
             if [ ! -s "$expected_file" ]; then
-              echo "::error::independent gate expected roster is missing or empty"
+              echo "::error::$kind expected roster is missing or empty"
               failures=1
               tsc_safe_to_start=false
-            else
-              while IFS= read -r -u 9 label; do
-                [ -n "$label" ] || {
-                  echo "::error::independent gate expected roster contains an empty label"
+              return
+            fi
+            while IFS= read -r -u 9 label; do
+              [ -n "$label" ] || {
+                echo "::error::$kind expected roster contains an empty label"
+                failures=1
+                tsc_safe_to_start=false
+                continue
+              }
+              local status_file="$state_dir/$label.status"
+              local pid_file="$state_dir/$label.pid"
+              local pgid_file="$state_dir/$label.pgid"
+              local gate_pid=""
+              local gate_timed_out=false
+              if [ ! -s "$pid_file" ]; then
+                echo "::error::$label did not publish a PID"
+                failures=1
+                tsc_safe_to_start=false
+              else
+                gate_pid="$(cat "$pid_file" 2>/dev/null || true)"
+                if ! printf '%s\n' "$gate_pid" | grep -Eq '^[0-9]+$'; then
+                  echo "::error::$label published an invalid launcher PID: $gate_pid"
+                  echo "[$label] launcher log:"
+                  cat "$state_dir/$label.log" 2>/dev/null || true
                   failures=1
                   tsc_safe_to_start=false
-                  continue
-                }
-                status_file="$state_dir/$label.status"
-                pid_file="$state_dir/$label.pid"
-                pgid_file="$state_dir/$label.pgid"
-                gate_pid=""
-                gate_timed_out=false
-                if [ ! -s "$pid_file" ]; then
-                  echo "::error::$label did not publish a PID"
-                  failures=1
-                  tsc_safe_to_start=false
-                else
-                  gate_pid="$(cat "$pid_file" 2>/dev/null || true)"
-                  if ! printf '%s\n' "$gate_pid" | grep -Eq '^[0-9]+$'; then
-                    echo "::error::$label published an invalid launcher PID: $gate_pid"
+                  gate_pid=""
+                fi
+              fi
+              local gate_waited=0
+              local gate_wait_limit=300
+              local launcher_gone_reported=0
+              if [ -n "$gate_pid" ]; then
+                while [ ! -s "$status_file" ]; do
+                  if [ "$gate_waited" -ge "$gate_wait_limit" ]; then
+                    echo "::error::$label did not publish a status within ${gate_wait_limit}s"
                     echo "[$label] launcher log:"
                     cat "$state_dir/$label.log" 2>/dev/null || true
                     failures=1
-                    tsc_safe_to_start=false
-                    gate_pid=""
+                    gate_timed_out=true
+                    break
                   fi
-                fi
-                gate_waited=0
-                gate_wait_limit=300
-                launcher_gone_reported=0
-                if [ -n "$gate_pid" ]; then
-                  while [ ! -s "$status_file" ]; do
-                    if [ "$gate_waited" -ge "$gate_wait_limit" ]; then
-                      echo "::error::$label did not publish a status within ${gate_wait_limit}s"
-                      echo "[$label] launcher log:"
-                      cat "$state_dir/$label.log" 2>/dev/null || true
-                      failures=1
-                      gate_timed_out=true
-                      break
-                    fi
-                    # The launcher PID is advisory: setsid can hand the actual
-                    # wrapper to a child while that child still writes status.
-                    # Wait on the atomic status file, but keep the wait bounded.
-                    if ! kill -0 "$gate_pid" 2>/dev/null && [ "$launcher_gone_reported" -eq 0 ]; then
-                      echo "::warning::$label launcher PID ended; waiting for the wrapper status file up to ${gate_wait_limit}s"
-                      launcher_gone_reported=1
-                    fi
-                    sleep 1
-                    gate_waited=$((gate_waited + 1))
-                  done
-                fi
-                if [ -s "$status_file" ]; then
-                  status="$(cat "$status_file" 2>/dev/null || true)"
-                  echo "[$label] exit=$status"
-                  cat "$state_dir/$label.log" 2>/dev/null || true
-                  case "$status" in
-                    ''|*[!0-9]*)
-                      echo "::error::$label published an invalid exit status: $status"
+                  if ! kill -0 "$gate_pid" 2>/dev/null && [ "$launcher_gone_reported" -eq 0 ]; then
+                    echo "::warning::$label launcher PID ended; waiting for the wrapper status file up to ${gate_wait_limit}s"
+                    launcher_gone_reported=1
+                  fi
+                  sleep 1
+                  gate_waited=$((gate_waited + 1))
+                done
+              fi
+              if [ -s "$status_file" ]; then
+                local status
+                status="$(cat "$status_file" 2>/dev/null || true)"
+                echo "[$label] exit=$status"
+                cat "$state_dir/$label.log" 2>/dev/null || true
+                case "$status" in
+                  ''|*[!0-9]*)
+                    echo "::error::$label published an invalid exit status: $status"
+                    failures=1
+                    ;;
+                  0) ;;
+                  *) failures=1 ;;
+                esac
+              fi
+              if [ -n "$gate_pid" ]; then
+                local gate_pgid
+                gate_pgid="$(cat "$pgid_file" 2>/dev/null || true)"
+                if ! printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
+                  echo "::error::$label did not publish a valid isolated process group ID"
+                  failures=1
+                  tsc_safe_to_start=false
+                else
+                  local collector_pgid cleanup_mode cleanup_status
+                  collector_pgid="$(ps -o pgid= -p "$$" 2>/dev/null | tr -d '[:space:]')"
+                  cleanup_mode="wait"
+                  if [ "$gate_timed_out" = "true" ]; then
+                    cleanup_mode="terminate-now"
+                  fi
+                  node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$collector_pgid" "$cleanup_mode" </dev/null
+                  cleanup_status=$?
+                  case "$cleanup_status" in
+                    0) ;;
+                    2)
+                      echo "::error::$label outlived its status; terminated its detached process group"
                       failures=1
                       ;;
-                    0) ;;
-                    *) failures=1 ;;
+                    *)
+                      echo "::error::$label process group could not be confirmed stopped; TSC will not start"
+                      failures=1
+                      tsc_safe_to_start=false
+                      ;;
                   esac
                 fi
-                if [ -n "$gate_pid" ]; then
-                  gate_pgid="$(cat "$pgid_file" 2>/dev/null || true)"
-                  if ! printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
-                    echo "::error::$label did not publish a valid isolated process group ID"
-                    failures=1
-                    tsc_safe_to_start=false
-                  else
-                    collector_pgid="$(ps -o pgid= -p "$$" 2>/dev/null | tr -d '[:space:]')"
-                    cleanup_mode="wait"
-                    if [ "$gate_timed_out" = "true" ]; then
-                      cleanup_mode="terminate-now"
-                    fi
-                    node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$collector_pgid" "$cleanup_mode" </dev/null
-                    cleanup_status=$?
-                    case "$cleanup_status" in
-                      0) ;;
-                      2)
-                        echo "::error::$label outlived its status; terminated its detached process group"
-                        failures=1
-                        ;;
-                      *)
-                        echo "::error::$label process group could not be confirmed stopped; TSC will not start"
-                        failures=1
-                        tsc_safe_to_start=false
-                        ;;
-                    esac
-                  fi
-                fi
-              done 9< "$expected_file"
-            fi
+              fi
+            done 9< "$expected_file"
+          }
+          if [ "$SOURCE_GUARDS_OUTCOME" != "skipped" ] && [ -d "${RUNNER_TEMP}/tests-source-guards" ]; then
+            collect_gate_dir "${RUNNER_TEMP}/tests-source-guards" "source guard"
+          fi
+          if [ "$INDEPENDENT_GATES_OUTCOME" != "skipped" ]; then
+            collect_gate_dir "${RUNNER_TEMP}/tests-independent-gates" "independent gate"
           else
             echo "independent gate step skipped; no detached gates were expected"
           fi
@@ -4686,6 +4757,7 @@ jobs:
           policy_root="${RUNNER_TEMP}/review-policy-publish-${GITHUB_RUN_ID}"
           rm -rf "$policy_root"
           mkdir -p "$policy_root"
+          POLICY_DOWNLOAD_QUEUE_DIR="$(mktemp -d "${RUNNER_TEMP}/policy-dl.XXXXXX")"
           for trusted_path in \
             scripts/ci/prefetch-review-diff.mjs \
             scripts/ci/review-test-policy.mjs \
@@ -4701,6 +4773,9 @@ jobs:
             functions/src/githubApiHeaders.js; do
             download_main "${trusted_path}" "$policy_root/$trusted_path"
           done
+          flush_trusted_policy_downloads
+          rm -rf "$POLICY_DOWNLOAD_QUEUE_DIR"
+          unset POLICY_DOWNLOAD_QUEUE_DIR
           for trusted_file in \
             "$policy_root/scripts/ci/review-test-policy.mjs" \
             "$policy_root/scripts/ci/lib/fetchPrFiles.mjs" \
@@ -4772,6 +4847,7 @@ jobs:
           policy_root="${RUNNER_TEMP}/review-policy-final-${GITHUB_RUN_ID}"
           rm -rf "$policy_root"
           mkdir -p "$policy_root"
+          POLICY_DOWNLOAD_QUEUE_DIR="$(mktemp -d "${RUNNER_TEMP}/policy-dl.XXXXXX")"
           for trusted_path in \
             scripts/ci/review-gate.mjs \
             scripts/ci/lib/review-carry-forward.mjs \
@@ -4786,7 +4862,6 @@ jobs:
             scripts/lib/inline-comment-marker.mjs \
             scripts/ci/claude-rate-limit.mjs \
             scripts/ci/claude-rate-limit-contract.mjs \
-            scripts/lib/codex-fallback-contract.mjs \
             scripts/ci/lib/constants.mjs \
             scripts/ci/lib/fetchPrFiles.mjs \
             scripts/ci/lib/vitestCheck.mjs \
@@ -4816,6 +4891,9 @@ jobs:
             scripts/ci/followup-resolution-match.mjs; do
             download_optional "$optional_path" "$policy_root/$optional_path"
           done
+          flush_trusted_policy_downloads
+          rm -rf "$POLICY_DOWNLOAD_QUEUE_DIR"
+          unset POLICY_DOWNLOAD_QUEUE_DIR
           # Un import irrisolvibile nella copia trusted spegnerebbe il gate in
           # silenzio a runtime: qui fallisce subito e dice quale modulo manca.
           # Il grafo si cammina STATICAMENTE, senza `import()`: questi moduli
