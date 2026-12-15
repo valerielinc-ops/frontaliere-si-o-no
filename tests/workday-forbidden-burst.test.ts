@@ -40,6 +40,22 @@ describe('classifyWorkdayForbidden', () => {
     expect(classifyWorkdayForbidden({ status: 403, body: '{"error":"Too many requests, slow down"}' })).toBe('burst');
   });
 
+  it('lets an explicit throttle wording prevail over the generic word blocked', () => {
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Request blocked: too many requests' })).toBe('burst');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'blocked, rate limit exceeded' })).toBe('burst');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Request blocked: slow down' })).toBe('burst');
+  });
+
+  it('keeps an explicit denial or a challenge as the access answer even next to throttle words', () => {
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Access denied' })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Forbidden' })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Request blocked' })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Access denied: too many requests' })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'Just a moment... too many requests' })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, body: 'too many requests', headers: new Headers({ 'cf-mitigated': 'challenge' }) })).toBe('denied');
+    expect(classifyWorkdayForbidden({ status: 403, retryAfter: '3', body: 'Request blocked' })).toBe('denied');
+  });
+
   it.each([
     ['a bare 403', { status: 403 }],
     ['a 403 with an unrelated empty JSON body', { status: 403, body: '{}' }],

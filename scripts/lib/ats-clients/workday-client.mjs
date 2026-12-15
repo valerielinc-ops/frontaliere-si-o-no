@@ -392,7 +392,11 @@ export function buildWorkdayApiBase(tenantHost, sitePath) {
  * always been. [inferito: Workday's own burst-403 shape is not documented; the
  * first release logs the verdict so the rule can be tightened from real runs.]
  */
-const WORKDAY_DENIAL_BODY_RE = /access denied|not authori[sz]ed|permission|forbidden by|blocked|captcha|just a moment|attention required|challenge|cf-ray|reference #|sign.?in|log.?in required/i;
+// Explicit denials and challenges. The generic word `blocked` is NOT here: it
+// also appears in throttle texts ("Request blocked: too many requests"), so it
+// only counts when nothing says the request was throttled.
+const WORKDAY_DENIAL_BODY_RE = /access denied|not authori[sz]ed|permission|forbidden by|captcha|just a moment|attention required|challenge|cf-ray|reference #|sign.?in|log.?in required/i;
+const WORKDAY_GENERIC_BLOCK_BODY_RE = /blocked/i;
 const WORKDAY_THROTTLE_BODY_RE = /too many requests|rate.?limit|throttl|slow down|try again (?:later|in)/i;
 
 /**
@@ -402,14 +406,16 @@ const WORKDAY_THROTTLE_BODY_RE = /too many requests|rate.?limit|throttl|slow dow
 export function classifyWorkdayForbidden({ status, retryAfter = null, body = '', headers = null }) {
   if (Number(status) !== 403) return 'denied';
   const text = String(body || '').slice(0, 4096);
-  if (WORKDAY_DENIAL_BODY_RE.test(text)) return 'denied';
-  // A Cloudflare mitigation header is a challenge, whatever the body says.
-  if (headers?.get?.('cf-mitigated')) return 'denied';
+  // A specific denial or challenge, or a Cloudflare mitigation header, is the
+  // access-control answer whatever else the response says.
+  if (WORKDAY_DENIAL_BODY_RE.test(text) || headers?.get?.('cf-mitigated')) return 'denied';
+  // Words that say "too many requests" prevail over the generic `blocked`.
+  if (WORKDAY_THROTTLE_BODY_RE.test(text)) return 'burst';
+  if (WORKDAY_GENERIC_BLOCK_BODY_RE.test(text)) return 'denied';
   if (parseRetryAfterMs(retryAfter, { capMs: MAX_RETRY_AFTER_MS }) !== null) return 'burst';
   for (const name of ['ratelimit-remaining', 'x-ratelimit-remaining']) {
     if (String(headers?.get?.(name) ?? '').trim() === '0') return 'burst';
   }
-  if (WORKDAY_THROTTLE_BODY_RE.test(text)) return 'burst';
   return 'denied';
 }
 
