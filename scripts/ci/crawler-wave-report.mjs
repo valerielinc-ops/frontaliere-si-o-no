@@ -49,6 +49,8 @@ import { createGithubIssue } from '../lib/github-issue-creator.mjs';
 export const SITE_ISSUE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 export const GROUP_FAILURE_PREFIX = 'Workflow Failure: ';
 export const GROUP_GATE_THRESHOLD = 3;
+/** Un'ondata al giorno: tre occorrenze stanno in 96 h, non nelle 48 h di default del creatore. */
+export const GROUP_GATE_WINDOW_HOURS = 96;
 export const GROUP_PRIORITY = 2;
 export const GROUP_LABELS = Object.freeze(['Bug']);
 /** Il finalizzatore accetta questo motivo da solo: una minoranza di membri e' fallita, tutti gli altri hanno consegnato. */
@@ -222,6 +224,7 @@ export function buildGroupReport({ group, result, faults, terminal = null, gaps 
     workflow: groupWorkflowName(nn),
     // -1 = nessun gate (vedi consecutiveGate in github-issue-creator.mjs): una lacuna o un ledger invalido sono difetti di codice.
     consecutiveGate: immediate ? -1 : GROUP_GATE_THRESHOLD,
+    gateWindowHours: GROUP_GATE_WINDOW_HOURS,
   };
 }
 

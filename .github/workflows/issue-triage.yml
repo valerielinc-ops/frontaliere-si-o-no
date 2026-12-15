@@ -231,6 +231,19 @@ jobs:
           # --- Label anti-loop sempre (GITHUB_TOKEN: non deve triggerare nulla) ---
           gh issue edit "$ISSUE_NUMBER" --repo "$REPO" --add-label "agent:triaged" || true
 
+          # Allarme del runner del corpus su Cloud Run (label `corpus-runner`, aperta da runner/lib/issue-report.mjs):
+          # il corpus non ha piu' un repo GitHub su cui aprire PR, quindi niente agent:fix ne' coda. Resta aperta
+          # come allarme con un commento che la rimanda all'orchestratore. Una sola volta (agent:triaged blocca i rientri).
+          corpus_alarm=$(node -e "process.stdout.write(String(JSON.parse(process.argv[1]).corpusRunnerAlarm===true))" "$decision")
+          if [ "$corpus_alarm" = "true" ]; then
+            echo "corpus-runner: allarme del runner corpus → nessun routing, commento all'orchestratore."
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "$(printf '%s\n\n%s' \
+              '<!-- CORPUS_RUNNER_ALARM -->' \
+              "🚨 **Allarme del runner del corpus (Cloud Run).** Questa issue NON è instradata a \`agent:fix\` né in coda: il corpus non ha più un repository GitHub su cui il fixer possa aprire una PR (il codice vive nel bundle git su GCS). Resta aperta come allarme: la gestisce l'orchestratore del recupero corpus, che la chiude quando il passo torna verde (chiusura su successo del runner) o a mano.")" \
+              || echo "::warning::commento corpus-runner non postato."
+            exit 0
+          fi
+
           # F1/F7: un dominio ad alto rischio è un deny tecnico, non una nuova
           # domanda al proprietario. Rimuoviamo le label stale e applichiamo
           # `automation-deferred` con GITHUB_TOKEN: nessun PAT/App e nessun
