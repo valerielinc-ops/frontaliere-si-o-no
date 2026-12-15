@@ -4,27 +4,27 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273",
-  "sourceCommitVerified": true,
+  "sourceCommit": "8aa2337a5fd8f6bec45dbd5994a0ff99616bb34f",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273"
+    "sourceCommit": "8aa2337a5fd8f6bec45dbd5994a0ff99616bb34f"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 722,
+  "crawlerCount": 721,
   "crawlerRosterCardinality": {
-    "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273",
+    "sourceCommit": "8aa2337a5fd8f6bec45dbd5994a0ff99616bb34f",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 722
+    "crawlerCount": 721
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:fde640b843481f2958f7b83e053ce382d7b34ac0a4bdf610062453e4f0417e30",
+    "rosterDigest": "sha256:fa39ede1943e116208704a4d7cc6a4c47e679115f5ef32cba501c9c86c9de346",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -567,7 +567,6 @@
     "scripts/update-sintio-ch-jobs.mjs",
     "scripts/update-six-group-jobs.mjs",
     "scripts/update-skan-com-jobs.mjs",
-    "scripts/update-skan-jobs.mjs",
     "scripts/update-smg-swiss-marketplace-group-jobs.mjs",
     "scripts/update-sobi-jobs.mjs",
     "scripts/update-sodexo-jobs.mjs",
@@ -1657,8 +1656,8 @@
     {
       "file": "crawler-group-24.yml",
       "sourceLogic": "crawler-group-24-logic.yml",
-      "sourceSha256": "5e35e08dbb86d04779d2ec427e8bb5492c4d69e1edbce0e812df095ac85d9a14",
-      "artifactSha256": "78282435f000979c0f0c557fb7921b6d13f62dde30a1cb029e7dd479a4c2c6e3",
+      "sourceSha256": "27cdd6505b1d67fb6c3ef925c0decbd01c9fc8c63dc0125a9efedd58f3e54500",
+      "artifactSha256": "903fc8a1eda3d62e43844127311257a732e7c203ba3a7a4b5c54b9aea62039b3",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "seco-jobroom",
@@ -1682,7 +1681,6 @@
         "cdg-beratungen",
         "creditx-ch",
         "favresa-ch",
-        "skan",
         "unidistance-ch",
         "a2nails-ch",
         "assura-ch",
