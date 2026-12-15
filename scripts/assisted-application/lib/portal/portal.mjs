@@ -11027,18 +11027,29 @@ export async function fillProfileSections(page, snapshot, { candidate, candidate
  * @param {'create'|'sign_in'} before the page the click was made on
  * @param {string[]} [shown] the messages on the page right before the click
  */
+/** Stable semantic key so an ATS redraw or route swap with unchanged validity does not look like a new validation error. */
+const authFieldValidityKey = (field) => {
+  const caption = String(field?.label || field?.name || field?.autocomplete || field?.domId || field?.controlId || field?.id || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+  return `${caption}|${String(field?.inputType || field?.kind || '').toLowerCase()}`;
+};
+
 const authFieldValidity = (fields) => JSON.stringify((fields || [])
-  .map((field) => [String(field.id), Boolean(field.invalid)])
+  .map((field) => [authFieldValidityKey(field), Boolean(field.invalid)])
   .sort(([left], [right]) => left.localeCompare(right)));
 
-async function awaitAuthOutcome(page, before, shown = [], shownFields = []) {
+async function awaitAuthOutcome(page, before, shown = [], shownFields = [], shownUrl = '') {
   await settle(page);
   // A page that is reloading cannot be read yet. Read without opening its listboxes while waiting (the form
   // behind a sign-in has several, and each reading would open and close them all); in full once it is there.
   const read = () => extractFields(page, NAVIGATION).catch(() => null);
   const told = JSON.stringify(shown || []);
   const toldFieldValidity = authFieldValidity(shownFields);
+  const sameAuthUrl = !shownUrl ? true : (after) => !after?.url || after.url === shownUrl;
   const unanswered = (after) => !after || (authPageKind(after) === before
+    && (sameAuthUrl === true || sameAuthUrl(after))
     && JSON.stringify(after.errors || []) === told
     && authFieldValidity(after.fields) === toldFieldValidity);
   const started = Date.now();
@@ -12546,6 +12557,59 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
         registrationSnapshot.fields.find((field) => field.id === action.fieldId), action,
       )),
     };
+    // Guard against a late Workday redraw (configuration/authproviders) wiping
+    // typed values or replacing control ids between applyActions and clickFirst.
+    const livePasswordValuesMissing = async (snapshotToCheck) => {
+      const pwFields = (snapshotToCheck?.fields || []).filter((field) => field.inputType === 'password');
+      if (!pwFields.length) return true;
+      for (const field of pwFields) {
+        if (!await passwordControlMatches(page, field, password)) return true;
+      }
+      return false;
+    };
+    const nonUploadFailed = [...plannedActions, ...passwordActions].some((action) => action.action !== 'upload'
+      && applied.some((result) => result?.fieldId === action.fieldId && result.ok === false));
+    if (nonUploadFailed || registrationPlan.actions.length || await livePasswordValuesMissing(registrationSnapshot)) {
+      const freshRaw = await extractFields(page, NAVIGATION).catch(() => null);
+      if (page.url() !== privacyUrl) {
+        return await technicalStop('privacy_question_surface_moved');
+      }
+      const freshSnapshot = freshRaw ? accountRegistrationSnapshot(freshRaw) : registrationSnapshot;
+      const stalePlanTarget = (registrationPlan?.actions || []).some((action) =>
+        ['fill', 'select', 'check', 'uncheck'].includes(action.action)
+        && !freshSnapshot.fields.some((field) => field.id === action.fieldId));
+      const freshPlan = freshRaw && (stalePlanTarget
+        || registrationSurfaceSignature(freshSnapshot) !== registrationSurfaceSignature(registrationSnapshot))
+        ? await planRegistrationWithSecurityQuestions(freshSnapshot)
+        : registrationPlan;
+      if (freshPlan !== registrationPlan) {
+        const freshHandoff = await missingRegistrationHandoff(freshSnapshot, freshPlan);
+        if (freshHandoff) return freshHandoff;
+      }
+      const missingNonPassword = (freshPlan?.actions || []).filter((action) =>
+        ['fill', 'select', 'check', 'uncheck'].includes(action.action)
+        && !registrationActionSatisfied(freshSnapshot.fields.find((field) => field.id === action.fieldId), action));
+      const missingPasswords = (freshSnapshot.fields || []).filter((field) => field.inputType === 'password')
+        .map((field) => ({ fieldId: field.id, action: 'fill', value: password }));
+      const retryBatch = [...missingNonPassword, ...missingPasswords];
+      if (retryBatch.length) {
+        const retried = await applyActions(page, freshSnapshot.fields, retryBatch, ctx.files);
+        if (retryBatch.some((action) => retried.some((result) => result?.fieldId === action.fieldId && result.ok === false))) {
+          return await technicalStop('registration_answer_unconfirmed');
+        }
+        await page.waitForTimeout(AUTH_TYPED_WAIT_MS);
+        const confirmedRaw = await extractFields(page, NAVIGATION).catch(() => null);
+        if (page.url() !== privacyUrl) {
+          return await technicalStop('privacy_question_surface_moved');
+        }
+        registrationSnapshot = confirmedRaw ? accountRegistrationSnapshot(confirmedRaw) : freshSnapshot;
+      } else {
+        registrationSnapshot = freshSnapshot;
+      }
+      if (await livePasswordValuesMissing(registrationSnapshot)) {
+        return await technicalStop('registration_answer_unconfirmed');
+      }
+    }
     await saveCredentialBeforeCreate();
     diagnostics?.beforeClick('account');
     if (!await clickFirst(page, registrationSnapshot, [CREATE_ACCOUNT_RE, SUBMIT_RE, NEXT_RE])) {
@@ -12554,7 +12618,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
       if (!retryingUnverifiedAccount && credentialSaved) await ctx.accounts.discard(host, 'no_create_button');
       return noted(accountHandoff('account', 'no_create_button', 'registration'));
     }
-    const after = await awaitAuthOutcome(page, 'create', registrationSnapshot.errors, registrationSnapshot.fields);
+    const after = await awaitAuthOutcome(page, 'create', registrationSnapshot.errors, registrationSnapshot.fields, registrationSnapshot.url || privacyUrl);
     diagnostics?.afterClick();
     if (hasExistingAccountPrompt(after)) {
       if (retryingUnverifiedAccount && account) {
@@ -12588,6 +12652,27 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     }
     if (JSON.stringify(after.errors || []) === JSON.stringify(filled.errors || [])
       && authFieldValidity(after.fields) === authFieldValidity(filled.fields)) {
+      if (recreated && after.url && filled.url && after.url !== filled.url
+        && !usesOtpAccountCreation(host)
+        && !recoveryAttempts.has(host)
+        && aliasLocalPart(candidate?.identity?.email || '')
+        && typeof ctx.accounts.recordExistingUnknownPassword === 'function'
+        && typeof ctx.accounts.beginRecovery === 'function'
+        && typeof ctx.accounts.waitForPasswordReset === 'function') {
+        await ctx.accounts.recordExistingUnknownPassword(host);
+        const recoveryAccount = await ctx.accounts.load(host);
+        return noted(await recoverAccountPassword({
+          page,
+          snapshot: after,
+          ctx,
+          host,
+          account: recoveryAccount,
+          diagnostics,
+          typedSecrets,
+          registrationRestarts,
+          recoveryAttempts,
+        }));
+      }
       // Still the form, and no word from the portal: it did not answer in time. The registration may have
       // gone through, so the password stays; the next run signs in with it, and creates the account again
       // only if that sign-in fails.
@@ -12610,7 +12695,8 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     }
 
     const retryableFields = accountRegistrationSnapshot(after).fields
-      .filter((field) => field.invalid || (field.required && !holdsValue(field)));
+      .filter((field) => field.invalid || (field.required && !holdsValue(field))
+        || (field.kind === 'checkbox' && ownConsent(field) && !field.checked));
     const retryableIds = new Set(retryableFields.map((field) => field.id));
     const repairActions = repairPlan.actions.filter((action) => retryableIds.has(action.fieldId)
       && !['skip', 'uncheck'].includes(action.action));
