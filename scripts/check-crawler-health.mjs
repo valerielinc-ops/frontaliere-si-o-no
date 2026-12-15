@@ -120,6 +120,7 @@ import { buildScheda } from './lib/monitor-scheda.mjs';
 import {
   CRAWLER_FETCH_FAILURE_OUTCOMES,
   WORKDAY_COOLDOWN_ABORT_KIND,
+  WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND,
   isFetchBoundaryAbortKind,
   normalizeAbortKind,
   normalizeFetchOutcome,
@@ -128,7 +129,10 @@ import { detailDropFromSummary, detailDropAdvisoryReason } from './lib/crawler-d
 import {
   WORKDAY_COOLDOWN_OUTCOME,
   WORKDAY_RATE_LIMITED_OUTCOME,
+  WORKDAY_RETRYABLE_HTTP_COOLDOWN_OUTCOME,
+  WORKDAY_RETRYABLE_HTTP_OUTCOME,
   normalizeWorkdayCooldownRecord,
+  normalizeWorkdayRetryableHttpCooldownRecord,
 } from './lib/workday-rate-limit-cooldown.mjs';
 import { flapFromSummary, flapAdvisoryReason } from './lib/crawler-flap.mjs';
 import {
@@ -457,6 +461,7 @@ async function inspectCrawler(slug) {
     earlyExit,
     exitCode,
     workdayRateLimit: normalizeWorkdayCooldownRecord(summary?.workdayRateLimit),
+    workdayRetryableHttpCooldown: normalizeWorkdayRetryableHttpCooldownRecord(summary?.workdayRetryableHttpCooldown),
     codeCommit: observedCodeCommit(summary),
   };
 }
@@ -581,6 +586,7 @@ function corpusObservationFromPayloads(slug, data, summary) {
     earlyExit,
     exitCode,
     workdayRateLimit: normalizeWorkdayCooldownRecord(summary?.workdayRateLimit),
+    workdayRetryableHttpCooldown: normalizeWorkdayRetryableHttpCooldownRecord(summary?.workdayRetryableHttpCooldown),
     codeCommit: observedCodeCommit(summary),
   };
 }
@@ -1000,22 +1006,37 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   const abortedRun = observation.earlyExit === true && lastObservedJobs === 0;
   const cleanRateLimitAbort = abortedRun && !summaryMissing && observation.exitCode === 0;
   const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
+  const retryableHttpRecord = normalizeWorkdayRetryableHttpCooldownRecord(
+    observation.workdayRetryableHttpCooldown,
+    nowMs,
+  );
   // A crash before the first request can carry forward a previous cooldown
   // record. Require the current run's deliberate exit. Older uninstrumented
   // Bracco/Capri summary guards recorded a skipped request as an HTTP retry
   // and omitted lastFetchOutcome; the run-scoped cooldown outcome still proves
   // no Workday request was sent. A real 429 writes `rate-limited`, so it does
   // not satisfy this predicate.
-  const skippedByCooldown = cleanRateLimitAbort &&
+  const skippedByRateLimitCooldown = cleanRateLimitAbort &&
     rateLimit?.outcome === WORKDAY_COOLDOWN_OUTCOME &&
     ((observation.abortKind === WORKDAY_COOLDOWN_ABORT_KIND && reportedFetchOutcome === null) ||
       (observation.abortKind === 'retryable-http-response' &&
         (reportedFetchOutcome === null || reportedFetchOutcome === 'exhausted_retry')));
+  const skippedByRetryableHttpCooldown = cleanRateLimitAbort &&
+    retryableHttpRecord?.outcome === WORKDAY_RETRYABLE_HTTP_COOLDOWN_OUTCOME &&
+    ((observation.abortKind === WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND && reportedFetchOutcome === null) ||
+      (observation.abortKind === 'retryable-http-response' &&
+        (reportedFetchOutcome === null || reportedFetchOutcome === 'exhausted_retry')));
+  const skippedByCooldown = skippedByRateLimitCooldown || skippedByRetryableHttpCooldown;
   const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
   const abortKind = summaryMissing
     ? SUMMARY_MISSING_ABORT_KIND
-    : skippedByCooldown
+    : skippedByRateLimitCooldown
       ? WORKDAY_COOLDOWN_ABORT_KIND
+      : skippedByRetryableHttpCooldown
+        // Keep the shared-family issue key stable while the retryable response
+        // is cooling down; otherwise the monitor closes that issue and opens
+        // a second one for the same unresolved tenant outage.
+        ? 'retryable-http-response'
       : normalizeAbortKind(observation.abortKind, fetchOutcome);
   // The standard pipeline soft-exits on a transport failure after preserving
   // the previous live slice. Keep that run in the ordinary empty streak so a
@@ -1155,13 +1176,23 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   // that is a tenant that does not come back and falls into the broken path.
   const rateLimitSeriesAgeMs = rateLimit ? nowMs - Date.parse(rateLimit.firstRateLimitedAt) : 0;
   const rateLimitedCooldown =
-    (skippedByCooldown ||
+    (skippedByRateLimitCooldown ||
       (cleanRateLimitAbort &&
         rateLimit?.outcome === WORKDAY_RATE_LIMITED_OUTCOME &&
         abortKind === 'retryable-http-response')) &&
     rateLimitSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
 
-  const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown
+  const retryableHttpSeriesAgeMs = retryableHttpRecord
+    ? nowMs - Date.parse(retryableHttpRecord.firstFailedAt)
+    : 0;
+  const retryableHttpCooldown =
+    (skippedByRetryableHttpCooldown ||
+      (cleanRateLimitAbort &&
+        retryableHttpRecord?.outcome === WORKDAY_RETRYABLE_HTTP_OUTCOME &&
+        abortKind === 'retryable-http-response')) &&
+    retryableHttpSeriesAgeMs <= TRANSPORT_ABORT_STALE_FLOOR_MS;
+
+  const consecutiveEmptyRuns = isRepeatObservation || skippedByCooldown || rateLimitedCooldown || retryableHttpCooldown
     ? (previous.consecutiveEmptyRuns ?? 0)
     : lastObservedJobs > 0 || emptyOk
       ? 0
@@ -1246,12 +1277,18 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   if (freshnessAgeDays > STALE_AFTER_DAYS) {
     status = 'stale';
     reason = `crawler not run in ${Math.round(freshnessAgeDays)} days (freshnessAt=${freshnessAt ?? 'unknown'}, source=${freshnessSource})`;
-  } else if (rateLimitedCooldown || skippedByCooldown) {
+  } else if (rateLimitedCooldown || skippedByRateLimitCooldown) {
     status = rateLimitedCooldown ? 'rate-limited-cooldown' : 'broken';
     const dueNote = Date.parse(rateLimit.nextAttemptAfter) <= nowMs ? ' (retry due on the next run)' : '';
-    const latestRun = skippedByCooldown ? 'last run skipped the request' : 'last run was rate limited';
+    const latestRun = skippedByRateLimitCooldown ? 'last run skipped the request' : 'last run was rate limited';
     const ageNote = rateLimitedCooldown ? '' : ' — the rate-limit series exceeded the recovery window';
     reason = `tenant ${rateLimit.tenant} answered HTTP 429 on ${rateLimit.consecutiveRuns} consecutive attempts since ${rateLimit.firstRateLimitedAt}; ${latestRun}, next attempt after ${rateLimit.nextAttemptAfter}${dueNote} (abortKind=${abortKind ?? 'retryable-http-response'})${ageNote}; the previous slice is still live`;
+  } else if (retryableHttpCooldown || skippedByRetryableHttpCooldown) {
+    status = retryableHttpCooldown ? 'retryable-http-cooldown' : 'broken';
+    const dueNote = Date.parse(retryableHttpRecord.nextAttemptAfter) <= nowMs ? ' (retry due on the next run)' : '';
+    const latestRun = skippedByRetryableHttpCooldown ? 'last run skipped the request' : `last run ended in HTTP ${retryableHttpRecord.statusCode}`;
+    const ageNote = retryableHttpCooldown ? '' : ' — the retryable HTTP series exceeded the recovery window';
+    reason = `tenant ${retryableHttpRecord.tenant} returned retryable HTTP ${retryableHttpRecord.statusCode} on ${retryableHttpRecord.consecutiveRuns} consecutive run(s) since ${retryableHttpRecord.firstFailedAt}; ${latestRun}, next attempt after ${retryableHttpRecord.nextAttemptAfter}${dueNote} (abortKind=${abortKind ?? WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND})${ageNote}; the previous slice is still live`;
   } else if (fetchFailed) {
     // FIRST observation, no streak. The empty-streak gate needs three runs
     // because `total: 0` on its own is ambiguous — anti-bot block, dead
@@ -1377,6 +1414,7 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
       _lastObservedFetchOutcome: fetchOutcome,
       _lastObservedAbortKind: abortKind,
       _lastObservedRateLimit: rateLimit,
+      _lastObservedWorkdayRetryableHttpCooldown: retryableHttpRecord,
       // Non entra in OBSERVATION_DIAGNOSTIC_FIELDS di proposito: il commit
       // descrive l'osservazione vincente, e ereditarlo da quella scartata
       // attribuirebbe a una run il codice di un'altra.
@@ -1484,7 +1522,8 @@ async function main() {
     const { state, status, reason } = evaluation;
     nextCrawlers[slug] = state;
 
-    if (status === 'stale' || status === 'broken' || status === 'rate-limited-cooldown' || state.advisory) {
+    if (status === 'stale' || status === 'broken' || status === 'rate-limited-cooldown'
+      || status === 'retryable-http-cooldown' || state.advisory) {
       // `state.advisory` fires while `status` is still 'healthy' (the
       // EMPTY_OK_CRAWLERS design is intentionally not overridden) — surface
       // it as its own issue status so it doesn't read as stale/broken.
@@ -1498,6 +1537,9 @@ async function main() {
         codeCommit: state._lastObservedCodeCommit ?? null,
         abortKind: state._lastObservedAbortKind ?? null,
         ...(status === 'rate-limited-cooldown' ? { rateLimit: state._lastObservedRateLimit } : {}),
+        ...(status === 'retryable-http-cooldown'
+          ? { retryableHttpCooldown: state._lastObservedWorkdayRetryableHttpCooldown }
+          : {}),
       };
       // La scheda viaggia nel file, non nel workflow: la condizione di chiusura
       // di questa issue vive nel codice del closer (lo step "Close recovered
@@ -1681,7 +1723,7 @@ export function aggregateMarker(family, abortKind) {
 /**
  * Separa le issue per crawler da quelle a causa condivisa.
  *
- * Una issue entra in un gruppo se e' `stale`/`broken` (non `advisory`), la sua
+ * Una issue entra in un gruppo se e' `stale`/`broken`/cooldown (non `advisory`), la sua
  * Reason dichiara `abortKind=<kind>` (uguale a quello dello stato) e il
  * crawler ha una famiglia ATS univoca. Il gruppo vale da 2 membri; sotto resta
  * singola. `summary-missing` e' un guasto del gruppo di workflow, non della
@@ -1724,17 +1766,24 @@ export function buildAggregateIssue({ family, abortKind, repairPoint, members })
   const sorted = [...members].sort((a, b) => a.slug.localeCompare(b.slug));
   const status = sorted.some((m) => m.status === 'broken')
     ? 'broken'
-    : sorted.every((m) => m.status === 'rate-limited-cooldown') ? 'rate-limited-cooldown' : 'stale';
-  const cooling = sorted.filter((m) => m.rateLimit);
+    : sorted.every((m) => m.status === 'rate-limited-cooldown') ? 'rate-limited-cooldown'
+      : sorted.every((m) => m.status === 'retryable-http-cooldown') ? 'retryable-http-cooldown' : 'stale';
+  const cooling = sorted.flatMap((member) => {
+    if (member.rateLimit) return [{ slug: member.slug, record: member.rateLimit, type: 'rate-limit' }];
+    if (member.retryableHttpCooldown) return [{ slug: member.slug, record: member.retryableHttpCooldown, type: 'retryable-http' }];
+    return [];
+  });
   const nextAttempts = cooling.length === 0
     ? []
     : [
       '',
       '## Prossimi tentativi (cooldown tra le run)',
       '',
-      ...cooling.map((m) => `- \`${m.slug}\` — tenant \`${m.rateLimit.tenant}\`: prossimo tentativo dopo ${m.rateLimit.nextAttemptAfter} (${m.rateLimit.consecutiveRuns} run consecutive in 429, dal ${m.rateLimit.firstRateLimitedAt})`),
+      ...cooling.map(({ slug, record, type }) => type === 'rate-limit'
+        ? `- \`${slug}\` — tenant \`${record.tenant}\`: prossimo tentativo dopo ${record.nextAttemptAfter} (${record.consecutiveRuns} run consecutive in HTTP 429, dal ${record.firstRateLimitedAt})`
+        : `- \`${slug}\` — tenant \`${record.tenant}\`: prossimo tentativo dopo ${record.nextAttemptAfter} (${record.consecutiveRuns} run consecutive in HTTP ${record.statusCode}, dal ${record.firstFailedAt})`),
       '',
-      'Un tenant in cooldown non viene contattato prima della scadenza (6 h, 12 h, 24 h, tetto 24 h); il cooldown si azzera al primo successo e la issue resta aperta finche\' i tenant non tornano sani.',
+      'Un tenant in cooldown non viene contattato prima della scadenza; il cooldown si azzera al primo successo e la issue resta aperta finche\' i tenant non tornano sani.',
     ];
   const list = sorted.map((m) => `- \`${m.slug}\` (${m.status}) — ${m.reason}`).join('\n');
   const body = [

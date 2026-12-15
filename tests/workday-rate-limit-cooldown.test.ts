@@ -16,16 +16,25 @@ import {
   resetWorkdayImplicitRateLimitStateForTests,
   WorkdayRateLimitCooldownError,
   WorkdayRateLimitError,
+  WorkdayRetryableHttpCooldownError,
+  shouldPropagateWorkdayFetchError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import {
   WORKDAY_COOLDOWN_CAP_MS,
   WORKDAY_RETRY_AFTER_CAP_MS,
   hydrateWorkdayCooldown,
+  hydrateWorkdayRetryableHttpCooldown,
+  isWorkdayRetryableHttpStatus,
   nextWorkdayCooldownRecord,
+  nextWorkdayRetryableHttpCooldownRecord,
+  normalizeWorkdayRetryableHttpCooldownRecord,
   resetWorkdayCooldownRegistryForTests,
   workdayCooldownDelayMs,
   workdayCooldownSummaryField,
+  workdayRetryableHttpCooldownSummaryField,
+  workdayRetryableHttpCooldownDelayMs,
 } from '../scripts/lib/workday-rate-limit-cooldown.mjs';
+import { workdayCooldownAbortKind } from '../scripts/lib/crawler-fetch-outcome.mjs';
 import {
   buildAggregateIssue,
   nextCrawlerState,
@@ -41,12 +50,19 @@ const TENANT = API_BASE;
 const T0 = Date.parse('2026-11-28T00:00:00.000Z');
 
 type Record = ReturnType<typeof workdayCooldownSummaryField>;
+type RetryableHttpRecord = ReturnType<typeof workdayRetryableHttpCooldownSummaryField>;
 
 /** One crawler process: hydrate the previous summary field, make one request. */
-async function runOnce(previous: Record, nowMs: number, fetchImpl: () => Promise<Response>) {
+async function runOnce(
+  previous: Record,
+  nowMs: number,
+  fetchImpl: () => Promise<Response>,
+  previousRetryableHttp: RetryableHttpRecord = null,
+) {
   resetWorkdayCooldownRegistryForTests();
   resetWorkdayImplicitRateLimitStateForTests();
   hydrateWorkdayCooldown(previous, nowMs);
+  hydrateWorkdayRetryableHttpCooldown(previousRetryableHttp, nowMs);
   const attemptsAt: number[] = [];
   const fetchMock = vi.fn(() => {
     attemptsAt.push(nowMs);
@@ -81,6 +97,7 @@ async function runOnce(previous: Record, nowMs: number, fetchImpl: () => Promise
     cooldownSleeps: cooldownSleep.mock.calls.flat(),
     requests: fetchMock.mock.calls.length + relayFallback.mock.calls.length,
     field: workdayCooldownSummaryField(nowMs),
+    retryableHttpField: workdayRetryableHttpCooldownSummaryField(nowMs),
   };
 }
 
@@ -121,6 +138,75 @@ describe('Workday cross-run cooldown (#20279)', () => {
       nextAttemptAfter: new Date(T0 + 6 * HOUR).toISOString(),
       outcome: 'rate-limited',
     });
+  });
+
+  it('uses a bounded HTTP-status-aware cooldown after retryable non-429 responses exhaust retries', async () => {
+    expect([1, 2, 3, 4, 9].map((n) => workdayRetryableHttpCooldownDelayMs(n) / HOUR))
+      .toEqual([1, 2, 4, 8, 24]);
+    expect(workdayRetryableHttpCooldownDelayMs(1, 3 * HOUR)).toBe(3 * HOUR);
+
+    const retryable503 = async () => new Response('upstream unavailable', {
+      status: 503,
+      headers: { 'Retry-After': '300' },
+    });
+    const first = await runOnce(null, T0, retryable503);
+
+    expect(first.error).toMatchObject({ status: 503, statusCode: 503, retryExhausted: true });
+    expect(first.error).not.toBeInstanceOf(WorkdayRateLimitError);
+    expect(first.field).toBeNull();
+    expect(first.retryableHttpField).toMatchObject({
+      tenant: TENANT,
+      firstFailedAt: new Date(T0).toISOString(),
+      lastFailedAt: new Date(T0).toISOString(),
+      consecutiveRuns: 1,
+      statusCode: 503,
+      outcome: 'retryable-http-response',
+      nextAttemptAfter: new Date(T0 + HOUR).toISOString(),
+    });
+
+    const second = await runOnce(null, T0 + 30 * 60 * 1000, retryable503, first.retryableHttpField);
+    expect(second.requests).toBe(0);
+    expect(second.error).toBeInstanceOf(WorkdayRetryableHttpCooldownError);
+    expect(second.error).toMatchObject({ code: 'workday-retryable-http-cooldown', status: null, statusCode: null });
+    expect(shouldPropagateWorkdayFetchError(second.error)).toBe(true);
+    expect(workdayCooldownAbortKind(second.error)).toBe('workday-retryable-http-cooldown');
+    expect(second.retryableHttpField).toMatchObject({ outcome: 'retryable-http-cooldown', statusCode: 503 });
+
+    const due = Date.parse(first.retryableHttpField!.nextAttemptAfter);
+    const recovered = await runOnce(null, due + 1000, ok, first.retryableHttpField);
+    expect(recovered.error).toBeNull();
+    expect(recovered.requests).toBe(1);
+    expect(recovered.retryableHttpField).toBeNull();
+
+    const malformedSuccess = async () => new Response('<html>challenge</html>', { status: 200 });
+    const challenge = await runOnce(null, T0, malformedSuccess);
+    expect(challenge.error).toMatchObject({ status: 200, statusCode: 200, retryable: true, retryExhausted: true });
+    expect(challenge.retryableHttpField).toMatchObject({ statusCode: 200, outcome: 'retryable-http-response' });
+  });
+
+  it('validates persisted retryable-response records against their HTTP domain and tenant', () => {
+    const record = nextWorkdayRetryableHttpCooldownRecord(null, {
+      tenant: TENANT,
+      nowMs: T0,
+      statusCode: 503,
+    });
+    expect(record.statusCode).toBe(503);
+    expect(isWorkdayRetryableHttpStatus(200)).toBe(true);
+    expect(isWorkdayRetryableHttpStatus(503)).toBe(true);
+    expect(isWorkdayRetryableHttpStatus(429)).toBe(false);
+    expect(isWorkdayRetryableHttpStatus(302)).toBe(false);
+    expect(nextWorkdayRetryableHttpCooldownRecord(record, {
+      tenant: TENANT,
+      nowMs: T0 + HOUR,
+      statusCode: 502,
+    })).toMatchObject({ consecutiveRuns: 2, statusCode: 502 });
+    expect(normalizeWorkdayRetryableHttpCooldownRecord({ ...record, statusCode: 429 }, T0)).toBeNull();
+    expect(normalizeWorkdayRetryableHttpCooldownRecord({ ...record, statusCode: 404 }, T0)).toBeNull();
+    expect(nextWorkdayRetryableHttpCooldownRecord(record, {
+      tenant: `${TENANT}/different-tenant`,
+      nowMs: T0 + HOUR,
+      statusCode: 503,
+    })).toMatchObject({ consecutiveRuns: 1, statusCode: 503 });
   });
 
   it('the next run before expiry sends no request at all and reports rate-limited-cooldown', async () => {
@@ -428,5 +514,69 @@ describe('crawler-health with a Workday cooldown (#20279)', () => {
     expect(issue.body).toContain('## Prossimi tentativi');
     expect(issue.body).toContain('`alcon` — tenant `https://alcon.wd3.myworkdayjobs.com/wday/cxs/alcon/c`: prossimo tentativo dopo 2026-11-28T18:00:00.000Z');
     expect(issue.body).toContain('2026-11-29T00:00:00.000Z');
+  });
+
+  it('reports a retryable HTTP response cooldown without treating it as a 429', () => {
+    const responseRecord = (overrides = {}) => ({
+      tenant: TENANT,
+      firstFailedAt: new Date(NOW - HOUR).toISOString(),
+      lastFailedAt: new Date(NOW - 30 * 60 * 1000).toISOString(),
+      consecutiveRuns: 2,
+      statusCode: 503,
+      nextAttemptAfter: new Date(NOW + 30 * 60 * 1000).toISOString(),
+      outcome: 'retryable-http-response',
+      ...overrides,
+    });
+    const responseObservation = (workdayRetryableHttpCooldown: unknown, overrides = {}) => ({
+      ...observation(null),
+      abortKind: 'retryable-http-response',
+      lastFetchOutcome: 'exhausted_retry',
+      workdayRetryableHttpCooldown,
+      ...overrides,
+    });
+
+    const current = nextCrawlerState(
+      previous,
+      responseObservation(responseRecord()),
+      new Date(NOW).toISOString(),
+      NOW,
+    );
+    expect(current.status).toBe('retryable-http-cooldown');
+    expect(current.reason).toContain('retryable HTTP 503');
+    expect(current.state.consecutiveEmptyRuns).toBe(2);
+    expect(current.state._lastObservedFetchOutcome).toBe('exhausted_retry');
+
+    const skipped = nextCrawlerState(
+      previous,
+      responseObservation(responseRecord({ outcome: 'retryable-http-cooldown' }), {
+        abortKind: 'workday-retryable-http-cooldown',
+        lastFetchOutcome: null,
+      }),
+      new Date(NOW).toISOString(),
+      NOW,
+    );
+    expect(skipped.status).toBe('retryable-http-cooldown');
+    expect(skipped.reason).toContain('last run skipped the request');
+    expect(skipped.state._lastObservedAbortKind).toBe('retryable-http-response');
+    expect(skipped.state.consecutiveEmptyRuns).toBe(2);
+
+    const member = (slug: string) => ({
+      slug,
+      status: 'retryable-http-cooldown',
+      reason: 'next attempt after 2026-11-29T00:00:00.000Z',
+      abortKind: 'workday-retryable-http-cooldown',
+      retryableHttpCooldown: responseRecord({
+        tenant: `https://${slug}.wd3.myworkdayjobs.com/wday/cxs/${slug}/c`,
+      }),
+    });
+    const issue = buildAggregateIssue({
+      family: 'workday',
+      abortKind: 'workday-retryable-http-cooldown',
+      repairPoint: 'scripts/lib/ats-clients/workday-client.mjs',
+      members: [member('ferring'), member('alcon')] as never,
+    });
+    expect(issue.status).toBe('retryable-http-cooldown');
+    expect(issue.body).toContain('HTTP 503');
+    expect(issue.body).toContain('## Prossimi tentativi');
   });
 });

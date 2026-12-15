@@ -84,6 +84,23 @@ describe('membri dovuti di un gruppo', () => {
     expect(result.skipped.find((item: { slug: string }) => item.slug === plan.members[0].slug)?.reason).toBe('cooldown');
   });
 
+  it('un membro in cooldown da risposta HTTP ritentabile non e\' dovuto prima della scadenza', () => {
+    const [a] = keys;
+    const result = planGroup({
+      group: '02', plan, tiersDoc, now: NOW,
+      health: health({ [a]: 100 }, {
+        [a]: {
+          status: 'retryable-http-cooldown',
+          _lastObservedWorkdayRetryableHttpCooldown: {
+            nextAttemptAfter: new Date(NOW.getTime() + 3_600_000).toISOString(),
+          },
+        },
+      }),
+    });
+    expect(result.due).not.toContain(plan.members[0].slug);
+    expect(result.skipped.find((item: { slug: string }) => item.slug === plan.members[0].slug)?.reason).toBe('cooldown');
+  });
+
   it('senza freschezza nota e\' dovuto; il gruppo di quarantena esegue tutto', () => {
     const noFreshness = { crawlers: Object.fromEntries(keys.map((key) => [key, { _lastObservedJobs: 1 }])) };
     expect(planGroup({ group: '02', plan, health: noFreshness, tiersDoc, now: NOW }).due).toHaveLength(plan.members.length);

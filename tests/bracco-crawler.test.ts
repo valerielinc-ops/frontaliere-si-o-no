@@ -16,6 +16,7 @@ import {
   resetWorkdayImplicitRateLimitStateForTests,
   WorkdayRateLimitCooldownError,
   WorkdayRateLimitError,
+  WorkdayRetryableHttpCooldownError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { keepStoredSourceBodies } from '../scripts/lib/stored-source-body.mjs';
 
@@ -38,6 +39,12 @@ describe('Bracco custom-main fetch abort taxonomy', () => {
     });
 
     expect(classifyBraccoFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+    expect(classifyBraccoFetchAbortKind(new WorkdayRetryableHttpCooldownError(`${tenant}/jobs`, {
+      tenant,
+      statusCode: 503,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    }))).toBe('workday-retryable-http-cooldown');
   });
 
   it('treats the tenant rate-limit circuit as a retryable HTTP response', () => {

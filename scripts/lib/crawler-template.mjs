@@ -150,8 +150,7 @@ import {
 } from '../jobs-url-helper.mjs';
 import {
   CRAWLER_ABORT_KINDS,
-  WORKDAY_COOLDOWN_ABORT_KIND,
-  isWorkdayCooldownError,
+  workdayCooldownAbortKind,
   CRAWLER_FETCH_OUTCOMES,
   fetchOutcomeAllowsStampedEmpty,
   isSuccessfulFilteredEmptyOutcome,
@@ -598,8 +597,9 @@ export function warnIfListingAtCap({ label, count, cap, total }) {
 }
 
 export function exitCrawlerOnError(err, label = 'crawler') {
-  if (isWorkdayCooldownError(err)) {
-    markCrawlerSummaryAbortKind(WORKDAY_COOLDOWN_ABORT_KIND);
+  const workdayCooldownKind = workdayCooldownAbortKind(err);
+  if (workdayCooldownKind) {
+    markCrawlerSummaryAbortKind(workdayCooldownKind);
     console.log(`\n⚠️ ${label}: ${err.message}. Keeping existing jobs.`);
     process.exit(0);
   }
@@ -1082,9 +1082,10 @@ export async function runStandardCrawlerPipeline(config) {
     const fetchResult = await fetchJobs({ existingJobs: companyExisting });
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
-    if (isWorkdayCooldownError(err)) {
+    const workdayCooldownKind = workdayCooldownAbortKind(err);
+    if (workdayCooldownKind) {
       console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
-      return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
+      return finishWithoutPublish({ kind: workdayCooldownKind });
     }
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     // Connection-level fetch failure = the runner's datacenter egress could not

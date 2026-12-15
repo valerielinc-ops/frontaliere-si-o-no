@@ -11,6 +11,7 @@ import {
 import {
   resetWorkdayImplicitRateLimitStateForTests,
   WorkdayRateLimitCooldownError,
+  WorkdayRetryableHttpCooldownError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { isCantonOnlyLabel } from '../scripts/lib/target-swiss-locations.mjs';
 
@@ -35,6 +36,12 @@ describe('FNZ fetch boundary diagnostics', () => {
     });
 
     expect(classifyFnzFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+    expect(classifyFnzFetchAbortKind(new WorkdayRetryableHttpCooldownError(`${tenant}/jobs`, {
+      tenant,
+      statusCode: 503,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    }))).toBe('workday-retryable-http-cooldown');
   });
 
   it('does not turn a listing transport failure into an empty result', async () => {

@@ -32,6 +32,7 @@ import {
   resetWorkdayImplicitRateLimitStateForTests,
   WorkdayRateLimitCooldownError,
   WorkdayRateLimitError,
+  WorkdayRetryableHttpCooldownError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 
 afterEach(() => {
@@ -399,6 +400,12 @@ describe('Capri Workday brand sites', () => {
     });
 
     expect(classifyCapriFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+    expect(classifyCapriFetchAbortKind(new WorkdayRetryableHttpCooldownError(`${tenant}/jobs`, {
+      tenant,
+      statusCode: 503,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    }))).toBe('workday-retryable-http-cooldown');
   });
 
   it('classifies transient custom-main failures as soft exits', () => {

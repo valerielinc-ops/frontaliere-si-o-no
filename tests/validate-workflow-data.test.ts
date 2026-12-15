@@ -172,6 +172,12 @@ describe('validate-workflow-data', () => {
     expect(await validateWorkflowData(kind, fixtures()[kind], { now: NOW })).toEqual([]);
   });
 
+  it('accepts the Workday retryable HTTP cooldown status', async () => {
+    const value: any = structuredClone(fixtures()['crawler-health']);
+    value.crawlers['example-crawler'].status = 'retryable-http-cooldown';
+    expect(await validateWorkflowData('crawler-health', value, { now: NOW })).toEqual([]);
+  });
+
   it.each([
     ['crawler-generation-ledger', (value: any) => delete value[0].digest],
     ['crawler-health', (value: any) => delete value.crawlers['example-crawler']._lastObservedAt],

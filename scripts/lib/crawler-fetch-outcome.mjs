@@ -73,13 +73,21 @@ export const CRAWLER_TRANSPORT_FAILURE_OUTCOMES = new Set([
 ]);
 
 export const WORKDAY_COOLDOWN_ABORT_KIND = 'workday-rate-limit-cooldown';
+export const WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND = 'workday-retryable-http-cooldown';
 
 /** Read the typed pre-request exit across all Workday crawler boundaries.
  * @param {unknown} error
  */
+export function workdayCooldownAbortKind(error) {
+  if (error === null || typeof error !== 'object' || !('code' in error)) return null;
+  return error.code === WORKDAY_COOLDOWN_ABORT_KIND
+    || error.code === WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND
+    ? error.code
+    : null;
+}
+
 export function isWorkdayCooldownError(error) {
-  return error !== null && typeof error === 'object'
-    && 'code' in error && error.code === WORKDAY_COOLDOWN_ABORT_KIND;
+  return workdayCooldownAbortKind(error) !== null;
 }
 
 /**
@@ -92,6 +100,7 @@ export function isWorkdayCooldownError(error) {
 export const CRAWLER_ABORT_KINDS = new Set([
   // A persisted tenant cooldown deferred the request before any HTTP attempt.
   WORKDAY_COOLDOWN_ABORT_KIND,
+  WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND,
   // The parser returned nothing and offered no proof of an empty source.
   'no-jobs-parsed',
   'connection-level-fetch',
@@ -192,7 +201,7 @@ export function normalizeFetchOutcome(value) {
  *
  * @param {unknown} value
  * @param {unknown} [fetchOutcome]
- * @returns {'no-jobs-parsed'|'connection-level-fetch'|'retryable-http-response'|'workday-rate-limit-cooldown'|'crash'|'missing-detail-url'|'thin-source-all'|'source-extraction-failed'|null}
+ * @returns {'no-jobs-parsed'|'connection-level-fetch'|'retryable-http-response'|'workday-rate-limit-cooldown'|'workday-retryable-http-cooldown'|'crash'|'missing-detail-url'|'thin-source-all'|'source-extraction-failed'|null}
  */
 export function normalizeAbortKind(value, fetchOutcome = null) {
   const normalized = typeof value === 'string' && CRAWLER_ABORT_KINDS.has(value)

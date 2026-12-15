@@ -127,7 +127,12 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { readExpiredSliceRows, rebalanceOversizeExpiredSlices } from './lib/expired-slice-store.mjs';
 import { createExpiredDescriptionSpill, withoutDescriptions } from './lib/expired-description-spill.mjs';
 import { startHeapPhase } from './lib/heap-phase-monitor.mjs';
-import { hydrateWorkdayCooldown, workdayCooldownSummaryField } from './lib/workday-rate-limit-cooldown.mjs';
+import {
+  hydrateWorkdayCooldown,
+  hydrateWorkdayRetryableHttpCooldown,
+  workdayCooldownSummaryField,
+  workdayRetryableHttpCooldownSummaryField,
+} from './lib/workday-rate-limit-cooldown.mjs';
 import { alignSummaryWithPublishedSlice, publishedSliceFor, recordPublishedSlice } from './lib/crawler-summary-partition.mjs';
 import { decontaminateEntries, decontaminateJobs, readFleetForSingleOwner } from './decontaminate-prev-slugs.mjs';
 import { extractNarrativeJobTitle } from './lib/job-title-normalization.mjs';
@@ -325,8 +330,10 @@ export function markCrawlerSummaryAbortKind(kind) {
 function hydrateWorkdayCooldownFromSummary(key) {
   try {
     const text = fs.readFileSync(path.join(SUMMARIES_SLICES_DIR, `${key}.json`), 'utf8');
-    if (!text.includes('"workdayRateLimit"')) return;
-    hydrateWorkdayCooldown(JSON.parse(text).workdayRateLimit);
+    if (!text.includes('"workdayRateLimit"') && !text.includes('"workdayRetryableHttpCooldown"')) return;
+    const summary = JSON.parse(text);
+    hydrateWorkdayCooldown(summary.workdayRateLimit);
+    hydrateWorkdayRetryableHttpCooldown(summary.workdayRetryableHttpCooldown);
   } catch { /* no previous summary: contact the tenant as usual */ }
 }
 
@@ -3888,11 +3895,14 @@ export function writeSummaryCrawlerSlice(summaryEntry, options = {}) {
     }
   }
   const stripped = stampCodeCommit(entryForSlice);
-  // Cross-run Workday cooldown (#20279): absent unless the run closed (or was
-  // skipped) in 429, so the first successful run clears it by omission.
+  // Cross-run Workday response cooldowns: each field is absent unless its
+  // response class closed (or skipped) this run; a successful request clears it.
   const workdayRateLimit = workdayCooldownSummaryField();
   if (workdayRateLimit) stripped.workdayRateLimit = workdayRateLimit;
   else delete stripped.workdayRateLimit;
+  const workdayRetryableHttpCooldown = workdayRetryableHttpCooldownSummaryField();
+  if (workdayRetryableHttpCooldown) stripped.workdayRetryableHttpCooldown = workdayRetryableHttpCooldown;
+  else delete stripped.workdayRetryableHttpCooldown;
   for (const listKey of ['newJobs', 'updatedJobs', 'removedJobs', 'unchangedJobs']) {
     if (Array.isArray(stripped[listKey])) {
       stripped[listKey] = stripped[listKey].map(stripJob);

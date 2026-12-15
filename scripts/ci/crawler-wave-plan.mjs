@@ -15,9 +15,9 @@
  * - un gruppo ha sempre almeno un membro dovuto, altrimenti non scrive la sua
  *   riga di ledger e il delivery gate lo legge come `not_persisted`;
  * - il gruppo di quarantena (aggregazione non filtrabile) esegue sempre tutti;
- * - un membro `rate-limited-cooldown` con `nextAttemptAfter` nel futuro non e'
- *   dovuto (il cooldown Workday lo rispetta anche il crawler, qui si risparmia
- *   il lancio).
+ * - un membro Workday in `rate-limited-cooldown` o
+ *   `retryable-http-cooldown` con `nextAttemptAfter` nel futuro non e' dovuto
+ *   (il cooldown lo rispetta anche il crawler, qui si risparmia il lancio).
  *
  * Uso:
  *   node scripts/ci/crawler-wave-plan.mjs --group 07 [--now ISO] [--json]
@@ -91,8 +91,12 @@ function freshnessOf(entry) {
 }
 
 function cooldownUntil(entry) {
-  if (entry?.status !== 'rate-limited-cooldown') return null;
-  const time = Date.parse(entry?._lastObservedRateLimit?.nextAttemptAfter ?? '');
+  const record = entry?.status === 'rate-limited-cooldown'
+    ? entry?._lastObservedRateLimit
+    : entry?.status === 'retryable-http-cooldown'
+      ? entry?._lastObservedWorkdayRetryableHttpCooldown
+      : null;
+  const time = Date.parse(record?.nextAttemptAfter ?? '');
   return Number.isNaN(time) ? null : time;
 }
 

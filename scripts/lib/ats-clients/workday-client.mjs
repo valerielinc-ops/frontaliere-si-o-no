@@ -48,14 +48,23 @@ import { KNOWN_CANTON_CODES } from '../job-location-display.mjs';
 import { truncateSlugAtWordBoundary } from '../slug-truncate.mjs';
 import { withSingleFlightLockAsync } from '../single-flight-lock.mjs';
 import { fetchSourceViaRelay } from '../source-relay-fetch.mjs';
-import { WORKDAY_COOLDOWN_ABORT_KIND } from '../crawler-fetch-outcome.mjs';
+import {
+  WORKDAY_COOLDOWN_ABORT_KIND,
+  WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND,
+  isWorkdayCooldownError,
+} from '../crawler-fetch-outcome.mjs';
 import {
   WORKDAY_RETRY_AFTER_CAP_MS,
   checkWorkdayCooldown,
+  checkWorkdayRetryableHttpCooldown,
   noteWorkdayCooldownSkipped,
+  noteWorkdayRetryableHttpCooldownSkipped,
   workdayCooldownDeadlineMs,
+  workdayRetryableHttpCooldownDeadlineMs,
   noteWorkdayRateLimited,
+  noteWorkdayRetryableHttpResponse,
   noteWorkdayRequestSucceeded,
+  isWorkdayRetryableHttpStatus,
 } from '../workday-rate-limit-cooldown.mjs';
 
 /* ── Errors ────────────────────────────────────────────────────────────── */
@@ -151,6 +160,28 @@ export class WorkdayRateLimitCooldownError extends WorkdayRateLimitError {
   }
 }
 
+/** A tenant is cooling down after a retryable non-429 HTTP response. */
+export class WorkdayRetryableHttpCooldownError extends WorkdayApiError {
+  /**
+   * @param {string} url
+   * @param {{ tenant: string, statusCode: number, consecutiveRuns: number, nextAttemptAfter: string }} cooldown
+   */
+  constructor(url, cooldown) {
+    super(
+      `Workday tenant ${cooldown.tenant} is in retryable HTTP cooldown after HTTP ${cooldown.statusCode} `
+      + `on ${cooldown.consecutiveRuns} consecutive run(s), until ${cooldown.nextAttemptAfter}; no request sent for ${url}`,
+      null,
+      url,
+    );
+    this.name = 'WorkdayRetryableHttpCooldownError';
+    this.code = WORKDAY_RETRYABLE_HTTP_COOLDOWN_ABORT_KIND;
+    this.status = null;
+    this.statusCode = null;
+    this.retryable = false;
+    this.cooldown = cooldown;
+  }
+}
+
 /**
  * Preserve the shared listing policy across the dedicated Workday callers.
  * Rate limits always propagate; `throwOnError` makes all request failures
@@ -158,6 +189,7 @@ export class WorkdayRateLimitCooldownError extends WorkdayRateLimitError {
  */
 export function shouldPropagateWorkdayFetchError(error, throwOnError = false) {
   return error instanceof WorkdayRateLimitError
+    || isWorkdayCooldownError(error)
     || throwOnError;
 }
 
@@ -455,6 +487,7 @@ async function fetchJsonWithRetry(url, options = {}) {
                 url,
               );
               err.retryable = true;
+              err.retryAfter = res.headers?.get?.('retry-after') ?? null;
               throw err;
             }
           } finally {
@@ -1034,6 +1067,19 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
         }
       }
 
+      let retryableHttpCooldown = checkWorkdayRetryableHttpCooldown(tenant, cooldownNow());
+      if (retryableHttpCooldown) {
+        const waitMs = workdayRetryableHttpCooldownDeadlineMs(retryableHttpCooldown) - cooldownNow();
+        if (waitMs <= cooldownWaitBudgetMs) {
+          await cooldownSleep(waitMs);
+          retryableHttpCooldown = checkWorkdayRetryableHttpCooldown(tenant, cooldownNow());
+        }
+        if (retryableHttpCooldown) {
+          noteWorkdayRetryableHttpCooldownSkipped(tenant);
+          throw new WorkdayRetryableHttpCooldownError(url, retryableHttpCooldown);
+        }
+      }
+
       // The relay already answered while the direct circuit is open: do not
       // send more direct requests that are known to be 429.
       if (relayFallback && !ledger.halted
@@ -1075,6 +1121,18 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
           return rescueThroughRelay(err);
         }
         if (observeRateLimit(err)) return rescueThroughRelay(rateLimitError(url, err));
+        const responseStatus = Number(err?.statusCode ?? err?.status);
+        if (
+          err instanceof WorkdayApiError
+          && isRetryBudgetExhaustedError(err)
+          && err.retryable === true
+          && isWorkdayRetryableHttpStatus(responseStatus)
+        ) {
+          noteWorkdayRetryableHttpResponse(tenant, {
+            statusCode: responseStatus,
+            retryAfter: err?.retryAfter ?? err?.response?.headers?.get?.('retry-after') ?? null,
+          });
+        }
         rateLimitState.consecutiveRateLimits = 0;
         throw err;
       }
