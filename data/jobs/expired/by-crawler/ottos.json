@@ -1473,27 +1473,28 @@
     "slugByLocale": {
       "it": "addetto-a-alle-vendite-ausiliario-a-food-non-food-otto-s-ag-brunnen",
       "en": "temporary-sales-assistant-food-non-food-otto-s-ag-brunnen",
-      "de": "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
+      "de": "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447",
       "fr": "auxiliaire-de-vente-food-non-food-otto-s-ag-brunnen"
     },
     "sector": "Commercio al Dettaglio",
     "expiredAt": "2026-11-18T21:39:35.601Z",
     "previousSlugs": [
-      "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
       "aiuto-venditore-cibo-non-cibo-otto-s-ag-brunnen",
       "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026",
       "assistente-assistente-vendite-food-non-food-otto-s-ag-brunnen",
       "help-seller-food-non-food-otto-s-ag-brunnen",
       "help-seller-in-food-non-food-otto-s-ag-brunnen",
       "aide-vendeur-alimentation-non-alimentation-otto-s-ag-brunnen",
-      "vendeur-d-aide-dans-la-nourriture-non-alimentaire-otto-s-ag-brunnen"
+      "vendeur-d-aide-dans-la-nourriture-non-alimentaire-otto-s-ag-brunnen",
+      "aushilfe-verkaufer-in-food-non-food-ottos-brunnen"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447",
         "aiuto-venditore-cibo-non-cibo-otto-s-ag-brunnen",
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026",
-        "assistente-assistente-vendite-food-non-food-otto-s-ag-brunnen"
+        "assistente-assistente-vendite-food-non-food-otto-s-ag-brunnen",
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen"
       ],
       "en": [
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen",
@@ -1508,7 +1509,8 @@
         "vendeur-d-aide-dans-la-nourriture-non-alimentaire-otto-s-ag-brunnen"
       ],
       "de": [
-        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026"
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026",
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447"
       ]
     },
     "postalCode": "6210",
@@ -1533,10 +1535,10 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen": "LU",
         "aiuto-venditore-cibo-non-cibo-otto-s-ag-brunnen": "LU",
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026": "LU",
-        "assistente-assistente-vendite-food-non-food-otto-s-ag-brunnen": "LU"
+        "assistente-assistente-vendite-food-non-food-otto-s-ag-brunnen": "LU",
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447": "LU"
       },
       "en": {
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen": "LU",
@@ -1545,7 +1547,8 @@
         "help-seller-in-food-non-food-otto-s-ag-brunnen": "LU"
       },
       "de": {
-        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026": "LU"
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-d2cfa026": "LU",
+        "aushilfe-verkaufer-in-food-non-food-ottos-brunnen-0ddac447": "LU"
       },
       "fr": {
         "aushilfe-verkaufer-in-food-non-food-ottos-brunnen": "LU",
@@ -4582,22 +4585,22 @@
       "it": "rivenditore-tessile-sport-ausiliario-m-f-otto-s-ag-echandens",
       "en": "auxiliary-textile-sport-seller-m-f-otto-s-ag-echandens",
       "de": "hilfstextil-sportverkaufer-m-w-otto-s-ag-echandens",
-      "fr": "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens"
+      "fr": "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16"
     },
     "sector": "Commercio al Dettaglio",
     "expiredAt": "2026-11-10T13:21:45.278Z",
     "previousSlugs": [
-      "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens",
       "vendeur-auxiliaire-textile-sport-m-w-d-otto-s-ag-echandens",
       "venditore-ausiliario-sportivo-m-f-otto-s-ag-delemont",
       "sports-auxiliary-seller-m-f-otto-s-ag-delemont",
       "sporthilfsverkaufer-m-w-otto-s-ag-delemont",
       "vendeur-auxiliaire-sport-h-f-ottos-delemont",
-      "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont"
+      "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont",
+      "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens",
+        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16",
         "vendeur-auxiliaire-textile-sport-m-w-d-otto-s-ag-echandens",
         "auxiliary-textile-sport-seller-m-f-otto-s-ag-echandens",
         "hilfstextil-sportverkaufer-m-w-otto-s-ag-echandens",
@@ -4605,7 +4608,8 @@
         "sports-auxiliary-seller-m-f-otto-s-ag-delemont",
         "sporthilfsverkaufer-m-w-otto-s-ag-delemont",
         "vendeur-auxiliaire-sport-h-f-ottos-delemont",
-        "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont"
+        "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont",
+        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens"
       ],
       "en": [
         "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens",
@@ -4616,7 +4620,8 @@
         "sporthilfsverkaufer-m-w-otto-s-ag-delemont"
       ],
       "fr": [
-        "vendeur-auxiliaire-sport-h-f-ottos-delemont"
+        "vendeur-auxiliaire-sport-h-f-ottos-delemont",
+        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16"
       ]
     },
     "postalCode": "1026",
@@ -4642,7 +4647,6 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens": "VD",
         "vendeur-auxiliaire-textile-sport-m-w-d-otto-s-ag-echandens": "VD",
         "auxiliary-textile-sport-seller-m-f-otto-s-ag-echandens": "VD",
         "hilfstextil-sportverkaufer-m-w-otto-s-ag-echandens": "VD",
@@ -4650,7 +4654,8 @@
         "sports-auxiliary-seller-m-f-otto-s-ag-delemont": "VD",
         "sporthilfsverkaufer-m-w-otto-s-ag-delemont": "VD",
         "vendeur-auxiliaire-sport-h-f-ottos-delemont": "VD",
-        "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont": "VD"
+        "vendeur-auxiliaire-sport-m-w-d-otto-s-ag-delemont": "VD",
+        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16": "VD"
       },
       "en": {
         "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens": "VD",
@@ -4661,7 +4666,8 @@
         "sporthilfsverkaufer-m-w-otto-s-ag-delemont": "VD"
       },
       "fr": {
-        "vendeur-auxiliaire-sport-h-f-ottos-delemont": "VD"
+        "vendeur-auxiliaire-sport-h-f-ottos-delemont": "VD",
+        "vendeur-auxiliaire-textile-sport-h-f-ottos-echandens-51e88a16": "VD"
       }
     }
   },

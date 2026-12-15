@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hrc",
-  "assembledAt": "2026-12-13T20:07:48.916Z",
-  "runId": "48164359364",
+  "assembledAt": "2026-12-15T15:06:56.605Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "hrc-bbe1caa48e4e",
@@ -35,7 +35,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/medecin-adjoint-hf-en-urologie-a-80-100-679",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.418Z",
+      "crawledAt": "2026-12-15T14:47:02.663Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:27:41.418Z",
+      "validThrough": "2027-02-10T14:47:02.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -96,7 +96,7 @@
         "it": "ergoterapista-m-f-all-80-hopital-riviera-chablais-hrc-rennaz",
         "en": "ergotherapist-m-f-at-80-hopital-riviera-chablais-hrc-rennaz",
         "de": "ergotherapeut-m-w-bei-80-hopital-riviera-chablais-hrc-rennaz",
-        "fr": "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+        "fr": "ergotherapeute-h-f-a-80-hrc-rennaz"
       },
       "company": "Hôpital Riviera-Chablais (HRC)",
       "companyKey": "hrc",
@@ -121,7 +121,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/ergotherapeute-hf-a-80-683",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.415Z",
+      "crawledAt": "2026-12-15T14:47:02.659Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -140,10 +140,10 @@
       "applyUrl": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/ergotherapeute-hf-a-80-683",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "ergotherapeute-h-f-a-80-hrc-rennaz"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+        ],
         "it": [
           "ergotherapeute-h-f-a-80-hrc-rennaz"
         ],
@@ -152,11 +152,12 @@
         ],
         "de": [
           "ergotherapeute-h-f-a-80-hrc-rennaz"
-        ],
-        "fr": [
-          "ergotherapeute-h-f-a-80-hrc-rennaz"
         ]
       },
+      "previousSlugs": [
+        "ergotherapeute-h-f-a-80-hrc-rennaz",
+        "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+      ],
       "firstSeenAt": "2026-11-16T21:30:41.783Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -173,7 +174,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:27:41.415Z",
+      "validThrough": "2027-02-15T14:47:02.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +209,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-referent-hf-en-oncologie-dans-le-service-de-medecine-interne-a-60-100-681",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.413Z",
+      "crawledAt": "2026-12-15T14:47:02.656Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -257,7 +258,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:27:41.413Z",
+      "validThrough": "2027-02-15T14:47:02.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +293,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/responsable-dequipe-administrative-secretaire-medical-hf-80-100-687",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.410Z",
+      "crawledAt": "2026-12-15T14:47:02.653Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -341,7 +342,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:27:41.410Z",
+      "validThrough": "2027-03-03T14:47:02.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +377,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/specialiste-de-facturation-hf-a-80-100-689",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.407Z",
+      "crawledAt": "2026-12-15T14:47:02.650Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -427,7 +428,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:27:41.407Z",
+      "validThrough": "2027-01-14T14:47:02.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +463,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/apprenti-cuisinier-hf-cfc-691",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:27:41.388Z",
+      "crawledAt": "2026-12-15T14:47:02.647Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -511,8 +512,298 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:27:41.388Z",
+      "validThrough": "2027-03-05T14:47:02.647Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hrc-7b8ef11e3053",
+      "slug": "infermiere-a-in-cure-intermedie-al-50-100-hopital-riviera-chablais-hrc-rennaz",
+      "slugByLocale": {
+        "fr": "infirmier-h-f-en-soins-intermediaires-a-50-100-hrc-rennaz",
+        "it": "infermiere-a-in-cure-intermedie-al-50-100-hopital-riviera-chablais-hrc-rennaz",
+        "en": "nurse-m-f-in-intermediate-care-at-50-100-hopital-riviera-chablais-hrc-rennaz",
+        "de": "pflegefachperson-m-w-in-der-intermediate-care-50-100-hopital-riviera-chablais-hrc-rennaz"
+      },
+      "company": "Hôpital Riviera-Chablais (HRC)",
+      "companyKey": "hrc",
+      "companyDomain": "hopitalrivierachablais.ch",
+      "title": "Infirmier H/F en soins intermédiaires à 50%-100%",
+      "titleByLocale": {
+        "fr": "Infirmier H/F en soins intermédiaires à 50%-100%",
+        "it": "Infermiere/a in cure intermedie al 50%-100%",
+        "en": "Nurse (m/f) in Intermediate Care at 50%-100%",
+        "de": "Pflegefachperson (m/w) in der Intermediate Care 50%-100%"
+      },
+      "description": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe de l’unité des soins intermédiaires sur le site de Rennaz, nous recherchons un·e :\n\nInfirmier H/F en soins intermédiaires à 50%-100%\n\nLes missions principales de ce poste sont\n\n• Participer à la prise en charge des patients de soins intermédiaires de médecine et de chirurgie\n\n• Contribuer à une approche interdisciplinaire\n\nNous demandons\n\n• Une spécialisation en soins intermédiaires, soins intensifs, soins d'urgences ou anesthésie\n\n• Un intérêt prononcé pour les soins intermédiaires et une bonne dynamique d’apprentissage\n\n• D’excellentes capacités d’adaptation, d’anticipation et de prise d’initiatives, ainsi qu’une bonne gestion du stress\n\n• Une personne motivée, rigoureuse, dynamique et ayant le sens des responsabilités\n\nNous offrons\n\nL'HRC offre de belles opportunités d'emploi et d'évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l'HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne et externe.\n\nTous nos avantages ==> Cliquez ici\n\nDes renseignements peuvent être pris auprès de Mme Natalie Schai, infirmière-cheffe de service des soins critiques, tél. 058/773 18 45 ou par email natalie.schai@hopitalrivierachablais.ch\n\nAfin que votre candidature soit traitée dans les meilleurs délais nous vous serions reconnaissants de fournir : CV, lettre de motivation, diplômes, attestations/certificats de travail\n\nDélai de postulation : 3 janvier 2027\nEntrée en fonction: à convenir",
+      "descriptionByLocale": {
+        "fr": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe de l’unité des soins intermédiaires sur le site de Rennaz, nous recherchons un·e :\n\nInfirmier H/F en soins intermédiaires à 50%-100%\n\nLes missions principales de ce poste sont\n\n• Participer à la prise en charge des patients de soins intermédiaires de médecine et de chirurgie\n\n• Contribuer à une approche interdisciplinaire\n\nNous demandons\n\n• Une spécialisation en soins intermédiaires, soins intensifs, soins d'urgences ou anesthésie\n\n• Un intérêt prononcé pour les soins intermédiaires et une bonne dynamique d’apprentissage\n\n• D’excellentes capacités d’adaptation, d’anticipation et de prise d’initiatives, ainsi qu’une bonne gestion du stress\n\n• Une personne motivée, rigoureuse, dynamique et ayant le sens des responsabilités\n\nNous offrons\n\nL'HRC offre de belles opportunités d'emploi et d'évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l'HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne et externe.\n\nTous nos avantages ==> Cliquez ici\n\nDes renseignements peuvent être pris auprès de Mme Natalie Schai, infirmière-cheffe de service des soins critiques, tél. 058/773 18 45 ou par email natalie.schai@hopitalrivierachablais.ch\n\nAfin que votre candidature soit traitée dans les meilleurs délais nous vous serions reconnaissants de fournir : CV, lettre de motivation, diplômes, attestations/certificats de travail\n\nDélai de postulation : 3 janvier 2027\nEntrée en fonction: à convenir",
+        "it": "E se la tua prossima sfida professionale fosse con noi?\n\nTra lago e montagne, l'Ospedale Riviera-Chablais riunisce quasi 2.500 professionisti con professioni e provenienze diverse, che lavorano insieme per la salute della nostra popolazione.\n\nUn'istituzione che unisce la diversità delle specialità di un grande ospedale con la vicinanza e lo spirito di squadra di una struttura a misura d'uomo. Unirsi all'HRC significa evolversi in un ambiente multidisciplinare, condividere le proprie competenze e prendere parte a progetti concreti che contribuiscono al progresso delle pratiche e della qualità delle cure.\n\nIn HRC, la cura si sposa con i nostri tre valori: autenticità, esemplarità e innovazione. Valori che danno senso al nostro impegno comune: prendersi cura con il cuore.\n\nPer completare il nostro team nell'unità di terapia intermedia del sito di Rennaz, stiamo cercando:\n\nInfermiere M/F in assistenza intermedia 50%-100%\n\nLe missioni principali di questa posizione sono\n\n• Partecipare all'assistenza dei pazienti che ricevono cure mediche e chirurgiche intermedie\n\n• Contribuire a un approccio interdisciplinare\n\nChiediamo\n\n• Una specializzazione in cure intermedie, terapia intensiva, cure d'emergenza o anestesia\n\n• Un forte interesse per le cure intermedie e una buona dinamica di apprendimento\n\n• Eccellenti capacità di adattamento, anticipazione e iniziativa, nonché buona gestione dello stress\n\n• Una persona motivata, rigorosa, dinamica, con senso di responsabilità\n\nOffriamo\n\nHRC offre grandi opportunità di impiego e di sviluppo professionale in tutti i suoi settori di attività: medico, infermieristico, medico-tecnico, alberghiero, amministrativo, tecnico, logistico. Nel desiderio di miglioramento continuo, lo sviluppo delle competenze è al centro delle preoccupazioni di HRC. L'istituzione offre ai propri dipendenti l'accesso alla formazione sia interna che esterna.\n\nTutti i nostri vantaggi ==> Clicca qui\n\nInformazioni possono essere ottenute dalla Sig.ra Natalie Schai, capo infermiera del reparto di terapia intensiva, tel. 058/773 18 45 o via e-mail natalie.schai@hopitalrivierachablais.ch\n\nAffinché la tua candidatura possa essere elaborata il più rapidamente possibile, ti saremmo grati se potessi fornire: CV, lettera di presentazione, diplomi, certificati di lavoro/certificati\n\nScadenza per le domande: 3 gennaio 2027\nIngresso in carica: da concordare",
+        "en": "What if your next professional challenge was with us?\n\nBetween lake and mountains, Riviera-Chablais Hospital brings together nearly 2,500 professionals with varied professions and backgrounds, who work together for the health of our population.\n\nAn institution that combines the diversity of specialties of a large hospital with the proximity and team spirit of a human-sized structure. Joining the HRC means evolving in a multidisciplinary environment, sharing your skills and taking part in concrete projects that contribute to advancing practices and the quality of care.\n\nAt HRC, taking care is combined with our three values: authenticity, exemplarity and innovation. Values ​​that give meaning to our common commitment: caring with the heart.\n\nTo complete our team in the intermediate care unit on the Rennaz site, we are looking for a:\n\nNurse M/F in intermediate care at 50%-100%\n\nThe main missions of this position are\n\n• Participate in the care of patients receiving intermediate medical and surgical care\n\n• Contributing to an interdisciplinary approach\n\nWe request\n\n• A specialization in intermediate care, intensive care, emergency care or anesthesia\n\n• A strong interest in intermediate care and a good learning dynamic\n\n• Excellent abilities to adapt, anticipate and take initiative, as well as good stress management\n\n• A motivated, rigorous, dynamic person with a sense of responsibility\n\nWe offer\n\nHRC offers great employment and professional development opportunities in all of its fields of activity: medical, nursing, medical-technical, hotel, administrative, technical, logistics. In a desire for continuous improvement, skills development is at the heart of HRC's concerns. The institution offers its employees access to training both internally and externally.\n\nAll our advantages ==> Click here\n\nInformation can be obtained from Ms. Natalie Schai, head nurse of the critical care department, tel. 058/773 18 45 or by email natalie.schai@hopitalrivierachablais.ch\n\nIn order for your application to be processed as quickly as possible, we would be grateful if you could provide: CV, cover letter, diplomas, work certificates/certificates\n\nApplication deadline: January 3, 2027\nEntry into office: to be agreed",
+        "de": "Was wäre, wenn Ihre nächste berufliche Herausforderung bei uns wäre?\n\nZwischen See und Bergen vereint das Krankenhaus Riviera-Chablais fast 2.500 Fachkräfte mit unterschiedlichen Berufen und Hintergründen, die sich gemeinsam für die Gesundheit unserer Bevölkerung einsetzen.\n\nEine Einrichtung, die die Fachvielfalt eines Großkrankenhauses mit der Nähe und dem Teamgeist einer überschaubaren Struktur vereint. Der Beitritt zum HRC bedeutet, sich in einem multidisziplinären Umfeld weiterzuentwickeln, Ihre Fähigkeiten zu teilen und an konkreten Projekten teilzunehmen, die zur Weiterentwicklung von Praktiken und der Qualität der Pflege beitragen.\n\nBei HRC ist Sorgfalt mit unseren drei Werten verbunden: Authentizität, Vorbildlichkeit und Innovation. Werte, die unserem gemeinsamen Engagement Sinn verleihen: Fürsorge mit Herz.\n\nZur Ergänzung unseres Teams auf der Intermediate Care Station am Standort Rennaz suchen wir:\n\nKrankenschwester M/W zu 50 % bis zu 100 % intermediärer Versorgung\n\nDie Hauptaufgaben dieser Position sind\n\n• An der Versorgung von Patienten teilzunehmen, die intermediäre medizinische und chirurgische Versorgung erhalten\n\n• Beitrag zu einem interdisziplinären Ansatz\n\nWir bitten\n\n• Eine Spezialisierung auf Intermediate Care, Intensivpflege, Notfallversorgung oder Anästhesie\n\n• Ein starkes Interesse an intermediärer Pflege und eine gute Lerndynamik\n\n• Hervorragende Anpassungsfähigkeit, Antizipations- und Initiativefähigkeit sowie gutes Stressmanagement\n\n• Eine motivierte, rigorose, dynamische Person mit Verantwortungsbewusstsein\n\nWir bieten\n\nHRC bietet in allen Tätigkeitsfeldern hervorragende Beschäftigungs- und Weiterentwicklungsmöglichkeiten: Medizin, Pflege, Medizintechnik, Hotellerie, Verwaltung, Technik, Logistik. Im Streben nach kontinuierlicher Verbesserung steht die Kompetenzentwicklung im Mittelpunkt der Anliegen von HRC. Die Einrichtung bietet ihren Mitarbeitern Zugang zu internen und externen Schulungen.\n\nAlle unsere Vorteile ==> Klicken Sie hier\n\nAuskünfte erteilt Frau Natalie Schai, Oberschwester der Intensivstation, Tel. 058/773 18 45 oder per E-Mail natalie.schai@hopitalrivierachablais.ch\n\nDamit Ihre Bewerbung schnellstmöglich bearbeitet werden kann, wären wir Ihnen dankbar, wenn Sie folgende Unterlagen beifügen: Lebenslauf, Anschreiben, Diplome, Arbeitszeugnisse/Zeugnisse\n\nBewerbungsschluss: 3. Januar 2027\nAmtsantritt: nach Absprache"
+      },
+      "needsRetranslation": true,
+      "location": "Rennaz",
+      "canton": "VD",
+      "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-hf-en-soins-intermediaires-a-50-100-695",
+      "source": "HRC Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T14:47:02.643Z",
+      "addressLocality": "Rennaz",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1847",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-hf-en-soins-intermediaires-a-50-100-695",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [],
+        "it": [
+          "Specializzazione in cure intermedie, cure intensive, cure d'urgenza o anestesia",
+          "Marcato interesse per le cure intermedie e buona dinamica di apprendimento",
+          "Eccellenti capacità di adattamento, anticipazione e iniziativa, nonché buona gestione dello stress",
+          "Persona motivata, rigorosa, dinamica e con senso di responsabilità"
+        ],
+        "en": [
+          "Specialization in intermediate care, intensive care, emergency care or anesthesia",
+          "Strong interest in intermediate care and good learning dynamic",
+          "Excellent capacities for adaptation, anticipation and initiative, as well as good stress management",
+          "Motivated, rigorous, dynamic person with a sense of responsibility",
+          "Excellent abilities to adapt, anticipate and take initiative, as well as good stress management",
+          "In a desire for continuous improvement, skills development is at the heart of HRC's concerns."
+        ],
+        "de": [
+          "Spezialisierung in Intermediate Care, Intensivpflege, Notfallpflege oder Anästhesie",
+          "Ausgeprägtes Interesse an Intermediate Care und gute Lerndynamik",
+          "Ausgezeichnete Fähigkeiten zur Anpassung, Antizipation und Eigeninitiative sowie gutes Stressmanagement",
+          "Motivierte, rigorose, dynamische Person mit Verantwortungsbewusstsein"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-h-f-en-soins-intermediaires-a-50-100-hrc-rennaz"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-h-f-en-soins-intermediaires-a-50-100-hrc-rennaz"
+      ],
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Rennaz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T14:47:02.643Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T14:47:02.643Z"
+    },
+    {
+      "id": "hrc-25ce2ea8a5fc",
+      "slug": "infermiere-a-all-80-100-hopital-riviera-chablais-hrc-rennaz",
+      "slugByLocale": {
+        "fr": "infirmier-h-f-a-80-100-hrc-rennaz",
+        "it": "infermiere-a-all-80-100-hopital-riviera-chablais-hrc-rennaz",
+        "en": "infirmier-h-f-a-80-100-hrc-rennaz",
+        "de": "infirmier-h-f-a-80-100-hrc-rennaz"
+      },
+      "company": "Hôpital Riviera-Chablais (HRC)",
+      "companyKey": "hrc",
+      "companyDomain": "hopitalrivierachablais.ch",
+      "title": "Infirmier H/F à 80%-100%",
+      "titleByLocale": {
+        "fr": "Infirmier H/F à 80%-100%",
+        "it": "Infermiere/a all'80%-100%",
+        "en": "Nurse (M/F) 80%-100%",
+        "de": "Pflegefachperson (m/w) 80%-100%"
+      },
+      "description": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe de l’unité des soins intermédiaires sur le site de Rennaz, nous recherchons un·e :\n\nInfirmier H/F à 80%-100%\n\nLes missions principales de ce poste sont\n\n• Participer à la prise en charge des patients de soins intermédiaires de médecine et de chirurgie\n\n• Contribuer à une approche interdisciplinaire\n\nNous demandons\n\n• Un diplôme d’infirmier·ère avec une expérience d’une année dans un service de soins aigus et la volonté de se spécialiser dans le domaine des soins intermédiaires\n\n• Un intérêt prononcé pour les soins intermédiaires et une bonne dynamique d’apprentissage\n\n• D’excellentes capacités d’adaptation, d’anticipation et de prise d’initiatives, ainsi qu’une bonne gestion du stress\n\n• Une personne motivée, rigoureuse, dynamique et ayant le sens des responsabilités\n\nNous offrons\n\nL'HRC offre de belles opportunités d'emploi et d'évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l'HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne et externe.\n\nTous nos avantages ==> Cliquez ici\n\nDes renseignements peuvent être pris auprès de Mme Natalie Schai, infirmière-cheffe de service des soins critiques, tél. 058/773 18 45 ou par email natalie.schai@hopitalrivierachablais.ch\n\nAfin que votre candidature soit traitée dans les meilleurs délais nous vous serions reconnaissants de fournir : CV, lettre de motivation, diplômes, attestations/certificats de travail\n\nDélai de postulation : 3 janvier 2027\nEntrée en fonction: à convenir",
+      "descriptionByLocale": {
+        "fr": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe de l’unité des soins intermédiaires sur le site de Rennaz, nous recherchons un·e :\n\nInfirmier H/F à 80%-100%\n\nLes missions principales de ce poste sont\n\n• Participer à la prise en charge des patients de soins intermédiaires de médecine et de chirurgie\n\n• Contribuer à une approche interdisciplinaire\n\nNous demandons\n\n• Un diplôme d’infirmier·ère avec une expérience d’une année dans un service de soins aigus et la volonté de se spécialiser dans le domaine des soins intermédiaires\n\n• Un intérêt prononcé pour les soins intermédiaires et une bonne dynamique d’apprentissage\n\n• D’excellentes capacités d’adaptation, d’anticipation et de prise d’initiatives, ainsi qu’une bonne gestion du stress\n\n• Une personne motivée, rigoureuse, dynamique et ayant le sens des responsabilités\n\nNous offrons\n\nL'HRC offre de belles opportunités d'emploi et d'évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l'HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne et externe.\n\nTous nos avantages ==> Cliquez ici\n\nDes renseignements peuvent être pris auprès de Mme Natalie Schai, infirmière-cheffe de service des soins critiques, tél. 058/773 18 45 ou par email natalie.schai@hopitalrivierachablais.ch\n\nAfin que votre candidature soit traitée dans les meilleurs délais nous vous serions reconnaissants de fournir : CV, lettre de motivation, diplômes, attestations/certificats de travail\n\nDélai de postulation : 3 janvier 2027\nEntrée en fonction: à convenir",
+        "it": "E se la tua prossima sfida professionale fosse scritta con noi?\n\nTra lago e montagne, l'Ospedale Riviera-Chablais riunisce quasi 2.500 professionisti di professioni e background diversi, che lavorano insieme per la salute della nostra popolazione.\n\nUn'istituzione che combina la diversità delle specialità di un grande ospedale con la vicinanza e lo spirito di squadra di una struttura su scala umana. Entrare a far parte di HRC significa lavorare in un ambiente multidisciplinare, condividere competenze e partecipare a progetti concreti che aiutano a migliorare le pratiche e la qualità dell'assistenza.\n\nAlla HRC, la cura si combina con i nostri tre valori: autenticità, comportamento esemplare e innovazione. Valori che danno pieno significato al nostro impegno condiviso: prendersi cura col cuore.\n\nPer completare il nostro team di unità di assistenza intermedia presso il sito Rennaz, stiamo cercando un:\n\nInfermiera M/F all'80%-100%\n\nLe missioni principali di questa posizione sono\n\n• Partecipare all'assistenza dei pazienti che ricevono cure mediche e chirurgiche intermedie\n\n• Contribuire a un approccio interdisciplinare\n\nChiediamo\n\n• Una laurea in infermieristica con un anno di esperienza in un reparto di cure acute e la disponibilità a specializzarsi in cure intermedie\n\n• Un forte interesse per l'assistenza intermedia e una buona dinamica di apprendimento\n\n• Eccellente adattabilità, anticipazione e iniziativa, oltre a una buona gestione dello stress\n\n• Una persona motivata, rigorosa, dinamica con un senso di responsabilità\n\nOffriamo\n\nHRC offre grandi opportunità di lavoro e sviluppo professionale in tutti i suoi ambiti di attività: medico, assistenza, medico-tecnico, ospitalità, amministrativo, tecnico, logistico. Con un impegno per il miglioramento continuo, lo sviluppo delle competenze è al centro delle preoccupazioni di HRC. L'istituzione offre ai propri dipendenti accesso sia a formazione interna che esterna.\n\nTutti i nostri benefici ==> Clicca qui\n\nInformazioni possono essere ottenute presso la signora Natalie Schai, capo infermiera del reparto di terapia intensiva, tel. 058/773 18 45 o via email natalie.schai@hopitalrivierachablais.ch\n\nPer garantire che la tua domanda venga elaborata il più rapidamente possibile, ti saremmo grati se potessi fornire: CV, lettera di presentazione, diplomi, certificati/certificati di lavoro\n\nScadenza per le domande: 3 gennaio 2027\nIngresso in carica: da concordare",
+        "en": "What if your next professional challenge was written with us?\n\nBetween lake and mountains, Riviera-Chablais Hospital brings together nearly 2,500 professionals with varied professions and backgrounds, who work together for the health of our population.\n\nAn institution that combines the diversity of specialties of a major hospital with the closeness and team spirit of a human-scale facility. Joining HRC means working in a multidisciplinary environment, sharing skills, and taking part in concrete projects that help advance practices and the quality of care.\n\nAt HRC, caring is combined with our three values: authenticity, exemplary conduct, and innovation. Values that give full meaning to our shared commitment: caring with the heart.\n\nTo complement our intermediate care unit team at the Rennaz site, we are looking for a:\n\nNurse M/F at 80%-100%\n\nThe main missions of this position are\n\n• Participate in the care of patients receiving intermediate medical and surgical care\n\n• Contributing to an interdisciplinary approach\n\nWe request\n\n• A nursing degree with one year of experience in an acute care department and the willingness to specialize in intermediate care\n\n• A strong interest in intermediate care and a good learning dynamic\n\n• Excellent adaptability, anticipation, and initiative, as well as good stress management\n\n• A motivated, rigorous, dynamic person with a sense of responsibility\n\nWe offer\n\nHRC offers great opportunities for employment and professional development across all its fields of activity: medical, caregiving, medical-technical, hospitality, administrative, technical, logistics. With a commitment to continuous improvement, skills development is at the heart of HRC's concerns. The institution offers its employees access to both internal and external training.\n\nAll our benefits ==> Click here\n\nInformation can be obtained from Ms. Natalie Schai, head nurse of the critical care department, tel. 058/773 18 45 or by email natalie.schai@hopitalrivierachablais.ch\n\nTo ensure your application is processed as quickly as possible, we would be grateful if you could provide: CV, cover letter, diplomas, work certificates/certificates\n\nApplication deadline: January 3, 2027\nEntry into office: to be agreed",
+        "de": "Was wäre, wenn deine nächste professionelle Challenge mit uns geschrieben würde?\n\nZwischen See und Bergen bringt das Riviera-Chablais Hospital fast 2.500 Fachkräfte mit unterschiedlichen Berufen und Hintergründen zusammen, die gemeinsam für die Gesundheit unserer Bevölkerung arbeiten.\n\nEine Einrichtung, die die Vielfalt der Fachgebiete eines großen Krankenhauses mit der Nähe und dem Teamgeist einer menschlichen Einrichtung verbindet. Der Beitritt zum HRC bedeutet, in einem multidisziplinären Umfeld zu arbeiten, Fähigkeiten auszutauschen und an konkreten Projekten teilzunehmen, die dazu beitragen, Praktiken und Versorgungsqualität voranzubringen.\n\nBei HRC wird Fürsorge mit unseren drei Werten verbunden: Authentizität, vorbildliches Verhalten und Innovation. Werte, die unserem gemeinsamen Engagement volle Bedeutung verleihen: Fürsorge mit dem Herzen.\n\nUm unser Team der Zwischenabteilung am Standort Rennaz zu ergänzen, suchen wir eines:\n\nKrankenschwester M/W bei 80%–100%\n\nDie Hauptaufgaben dieser Position sind\n\n• An der Versorgung von Patienten teilzunehmen, die intermediäre medizinische und chirurgische Versorgung erhalten\n\n• Beitrag zu einem interdisziplinären Ansatz\n\nWir bitten\n\n• Ein Pflegeabschluss mit einem Jahr Erfahrung in einer Akutversorgung und der Bereitschaft, sich auf Mittlermedizin zu spezialisieren\n\n• Ein starkes Interesse an der mittleren Versorgung und eine gute Lerndynamik\n\n• Ausgezeichnete Anpassungsfähigkeit, Antizipation und Initiative sowie gutes Stressmanagement\n\n• Eine motivierte, rigoros, dynamische Person mit einem Gefühl für Verantwortung\n\nWir bieten\n\nHRC bietet großartige Möglichkeiten für Beschäftigung und berufliche Weiterbildung in all seinen Tätigkeitsbereichen: medizinisch, pflege, medizinisch-technisch, Gastgewerbe, Verwaltungs-, technisch, Logistik. Mit dem Bekenntnis zu kontinuierlicher Verbesserung steht die Kompetenzentwicklung im Mittelpunkt der Anliegen von HRC. Die Institution bietet ihren Mitarbeitern Zugang zu internen und externen Schulungen.\n\nAlle unsere Vorteile ==> Hier klicken\n\nInformationen sind bei Frau Natalie Schai, leitender Krankenschwester der Intensivabteilung, unter Telefonnummer 058/773 18 45 oder per E-Mail natalie.schai@hopitalrivierachablais.ch\n\nUm sicherzustellen, dass Ihre Bewerbung so schnell wie möglich bearbeitet wird, wären wir Ihnen dankbar, wenn Sie Folgendes vorlegen könnten: Lebenslauf, Anschreiben, Diplome, Arbeitszertifikate/Zertifikate\n\nBewerbungsfrist: 3. Januar 2027\nAmtsantritt: nach Absprache"
+      },
+      "needsRetranslation": true,
+      "location": "Rennaz",
+      "canton": "VD",
+      "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-hf-a-80-100-693",
+      "source": "HRC Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T14:47:02.639Z",
+      "addressLocality": "Rennaz",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1847",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-hf-a-80-100-693",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [],
+        "it": [
+          "Pronunciato interesse per le cure intermedie e buona dinamica di apprendimento",
+          "Eccellenti capacità di adattamento, anticipazione e iniziativa, nonché buona gestione dello stress",
+          "Persona motivata, rigorosa, dinamica e con senso di responsabilità"
+        ],
+        "en": [
+          "Nursing degree with one year of experience in an acute care unit and willingness to specialize in intermediate care",
+          "Strong interest in intermediate care and good learning dynamics",
+          "Excellent adaptability, anticipation and initiative skills, and good stress management",
+          "Motivated, rigorous, dynamic person with a sense of responsibility",
+          "Excellent adaptability, anticipation, and initiative, as well as good stress management",
+          "With a commitment to continuous improvement, skills development is at the heart of HRC's concerns."
+        ],
+        "de": [
+          "Ausgeprägtes Interesse an Intermediate Care und gute Lernbereitschaft",
+          "Ausgezeichnete Anpassungs-, Antizipations- und Initiativefähigkeiten sowie gute Stressbewältigung",
+          "Motivierte, sorgfältige, dynamische Person mit Verantwortungsbewusstsein"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-h-f-a-80-100-hrc-rennaz"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-h-f-a-80-100-hrc-rennaz"
+      ],
+      "salaryMin": 86500,
+      "salaryMax": 120500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 86500,
+          "maxValue": 120500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Rennaz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-14T14:47:02.639Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-08T09:40:55.753Z"
+    },
+    {
+      "id": "hrc-e91ff2b809c5",
+      "slug": "responsabile-della-clinica-m-f-al-pronto-soccorso-100-hopital-riviera-chablais-hrc-rennaz",
+      "slugByLocale": {
+        "fr": "chef-de-clinique-h-f-au-service-des-urgences-a-100-hrc-rennaz",
+        "it": "responsabile-della-clinica-m-f-al-pronto-soccorso-100-hopital-riviera-chablais-hrc-rennaz",
+        "en": "clinic-chief-m-f-to-the-emergency-department-100-hopital-riviera-chablais-hrc-rennaz",
+        "de": "klinikleiter-m-w-100-zur-notaufnahme-hopital-riviera-chablais-hrc-rennaz"
+      },
+      "company": "Hôpital Riviera-Chablais (HRC)",
+      "companyKey": "hrc",
+      "companyDomain": "hopitalrivierachablais.ch",
+      "title": "Chef de clinique H/F au Service des urgences à 100%",
+      "titleByLocale": {
+        "fr": "Chef de clinique H/F au Service des urgences à 100%",
+        "it": "Responsabile della clinica M/F al Pronto Soccorso 100%",
+        "en": "Clinic chief M/F to the Emergency Department 100%",
+        "de": "Klinikleiter M/W 100% zur Notaufnahme"
+      },
+      "description": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe du Service des urgences, nous recherchons un :\n\nChef de clinique H/F à 100%\n\nLes missions principales de ce poste sont\n\n• Assurer la prise en charge médicale des patient·e·s au sein du service des urgences, de l’évaluation clinique initiale à la définition et à la mise en œuvre du projet thérapeutique.\n\n• Réaliser les investigations diagnostiques et instaurer les traitements adaptés aux différentes situations cliniques, y compris les urgences vitales.\n\n• Assurer la supervision, l’encadrement et la formation des médecins assistant·e·s dans leur pratique clinique quotidienne.\n\n• Collaborer étroitement avec les équipes soignantes et les différentes spécialités médicales et chirurgicales afin de garantir la qualité, la sécurité et la continuité des prises en charge.\n\n• Contribuer au bon fonctionnement du service des urgences, à la fluidité des parcours patients et à l’amélioration continue des pratiques cliniques.\n\n• Participer aux activités de formation continue et de développement du service.\n\nNous demandons\n\n• Diplôme fédéral de médecin ou titre étranger reconnu par la MEBEKO.\n\n• Titulaire d’un titre de spécialiste en médecine interne générale ou d’une qualification équivalente pertinente pour la médecine d’urgence, ou en voie de l’obtenir.\n\n• Expérience confirmée dans la prise en charge des urgences médico-chirurgicales, idéalement acquise au sein d’un établissement hospitalier suisse.\n\n• Expérience ou aptitude à la supervision et à l’encadrement de médecins assistant·e·s.\n\n• Excellentes compétences cliniques, capacité d’analyse et de prise de décision dans des situations complexes ou critiques.\n\n• Sens des responsabilités, autonomie, rigueur et capacité à travailler dans un environnement exigeant et dynamique.\n\n• Excellentes compétences relationnelles et aptitude à travailler en équipe pluridisciplinaire.\n\nNous offrons\n\nL’HRC offre de belles opportunités d'emploi et d’évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l’HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne qu'à l'externe.\n\nTous nos avantages ==> Cliquez ici\nDes renseignements peuvent être pris auprès de la Dre Magali-Noëlle Pfeil, médecin cheffe du service des urgences à : magalinoelle.pfeil@hopitalrivierachablais.ch\n\nPour soumettre votre candidature, veuillez cliquer sur le bouton \"Postuler\".\n\nSeules les candidatures déposées en ligne seront prises en compte.\n\nDélai de postulation : 31 décembre 2026\n\n#onrecrute",
+      "descriptionByLocale": {
+        "fr": "Et si votre prochain défi professionnel s’écrivait avec nous ?\n\nEntre lac et montagnes, l’Hôpital Riviera-Chablais réunit près de 2’500 professionnel·le·s aux métiers et aux parcours variés, qui travaillent ensemble pour la santé de notre population.\n\nUne institution qui conjugue la diversité des spécialités d’un grand hôpital avec la proximité et l’esprit d’équipe d’une structure à taille humaine. Rejoindre l’HRC, c’est évoluer dans un environnement pluridisciplinaire, partager ses compétences et prendre part à des projets concrets qui contribuent à faire progresser les pratiques et la qualité des soins.\n\nA l'HRC, prendre soin se conjugue avec nos trois valeurs : l’authenticité, l’exemplarité et l’innovation. Des valeurs qui donnent tout son sens à notre engagement commun : soigner avec le cœur.\n\nAfin de compléter notre équipe du Service des urgences, nous recherchons un :\n\nChef de clinique H/F à 100%\n\nLes missions principales de ce poste sont\n\n• Assurer la prise en charge médicale des patient·e·s au sein du service des urgences, de l’évaluation clinique initiale à la définition et à la mise en œuvre du projet thérapeutique.\n\n• Réaliser les investigations diagnostiques et instaurer les traitements adaptés aux différentes situations cliniques, y compris les urgences vitales.\n\n• Assurer la supervision, l’encadrement et la formation des médecins assistant·e·s dans leur pratique clinique quotidienne.\n\n• Collaborer étroitement avec les équipes soignantes et les différentes spécialités médicales et chirurgicales afin de garantir la qualité, la sécurité et la continuité des prises en charge.\n\n• Contribuer au bon fonctionnement du service des urgences, à la fluidité des parcours patients et à l’amélioration continue des pratiques cliniques.\n\n• Participer aux activités de formation continue et de développement du service.\n\nNous demandons\n\n• Diplôme fédéral de médecin ou titre étranger reconnu par la MEBEKO.\n\n• Titulaire d’un titre de spécialiste en médecine interne générale ou d’une qualification équivalente pertinente pour la médecine d’urgence, ou en voie de l’obtenir.\n\n• Expérience confirmée dans la prise en charge des urgences médico-chirurgicales, idéalement acquise au sein d’un établissement hospitalier suisse.\n\n• Expérience ou aptitude à la supervision et à l’encadrement de médecins assistant·e·s.\n\n• Excellentes compétences cliniques, capacité d’analyse et de prise de décision dans des situations complexes ou critiques.\n\n• Sens des responsabilités, autonomie, rigueur et capacité à travailler dans un environnement exigeant et dynamique.\n\n• Excellentes compétences relationnelles et aptitude à travailler en équipe pluridisciplinaire.\n\nNous offrons\n\nL’HRC offre de belles opportunités d'emploi et d’évolution professionnelle dans l'ensemble de ses domaines d'activité : médical, soignant, médico-technique, hôtelier, administratif, technique, logistique. Dans une volonté d'amélioration continue, le développement des compétences est au cœur des préoccupations de l’HRC. L'institution offre à ses collaboratrices et collaborateurs l'accès à des formations tant à l'interne qu'à l'externe.\n\nTous nos avantages ==> Cliquez ici\nDes renseignements peuvent être pris auprès de la Dre Magali-Noëlle Pfeil, médecin cheffe du service des urgences à : magalinoelle.pfeil@hopitalrivierachablais.ch\n\nPour soumettre votre candidature, veuillez cliquer sur le bouton \"Postuler\".\n\nSeules les candidatures déposées en ligne seront prises en compte.\n\nDélai de postulation : 31 décembre 2026\n\n#onrecrute",
+        "it": "E se la tua prossima sfida professionale fosse scritta con noi?\n\nTra lago e montagne, l'Ospedale Riviera-Chablais riunisce quasi 2.500 professionisti di professioni e background diversi, che lavorano insieme per la salute della nostra popolazione.\n\nUn'istituzione che combina la diversità delle specialità di un grande ospedale con la vicinanza e lo spirito di squadra di una struttura su scala umana. Entrare a far parte di HRC significa lavorare in un ambiente multidisciplinare, condividere competenze e partecipare a progetti concreti che aiutano a migliorare le pratiche e la qualità dell'assistenza.\n\nAlla HRC, la cura si combina con i nostri tre valori: autenticità, comportamento esemplare e innovazione. Valori che danno pieno significato al nostro impegno condiviso: prendersi cura col cuore.\n\nPer integrare il nostro team del Pronto Soccorso, stiamo cercando un:\n\nCapo della clinica M/F al 100%\n\nLe missioni principali di questa posizione sono\n\n• Garantire l'assistenza medica dei pazienti all'interno del pronto soccorso, dalla valutazione clinica iniziale alla definizione e implementazione del progetto terapeutico.\n\n• Condurre indagini diagnostiche e implementare trattamenti adattati a diverse situazioni cliniche, comprese emergenze potenzialmente letali.\n\n• Garantire supervisione, supervisione e formazione dei medici assistenti nella loro pratica clinica quotidiana.\n\n• Lavorare a stretto contatto con i team di cura e con varie specialità mediche e chirurgiche per garantire qualità, sicurezza e continuità delle cure.\n\n• Contribuire al buon funzionamento del pronto soccorso, al percorsi dei pazienti fluidi e al miglioramento continuo delle pratiche cliniche.\n\n• Partecipare ad attività di formazione continua e sviluppo dei servizi.\n\nChiediamo\n\n• Laurea federale in medicina o titolo straniero riconosciuto da MEBEKO.\n\n• Titolare di un titolo specialistico in medicina interna generale o di una qualifica equivalente pertinente alla medicina d'emergenza, o in fase di ottenimento della stessa.\n\n• Esperienza comprovata nella gestione di emergenze medico-chirurgiche, idealmente acquisita all'interno di una struttura ospedaliera svizzera.\n\n• Esperienza o attitudine nel supervisionare e supervisionare assistenti medici.\n\n• Eccellenti capacità cliniche, capacità analitiche e decisionali in situazioni complesse o critiche.\n\n• Senso di responsabilità, autonomia, rigore e capacità di lavorare in un ambiente impegnativo e dinamico.\n\n• Eccellenti capacità interpersonali e capacità di lavorare in un team multidisciplinare.\n\nOffriamo\n\nHRC offre ottime opportunità di avanzamento lavorativo e di carriera in tutti i suoi ambiti di attività: medico, cura, medico-tecnico, ospitalità, amministrativo, tecnico, logistico. Con un impegno per il miglioramento continuo, lo sviluppo delle competenze è al centro delle preoccupazioni di HRC. L'istituzione offre ai propri dipendenti accesso alla formazione sia interna che esterna.\n\nTutti i nostri benefici ==> Clicca qui\nLe informazioni possono essere ottenute dalla dottoressa Magali-Noëlle Pfeil, medico capo del pronto soccorso a: magalinoelle.pfeil@hopitalrivierachablais.ch\n\nPer inviare la tua domanda, clicca sul pulsante \"Applica\".\n\nSolo le domande presentate online saranno considerate.\n\nScadenza per le domande: 31 dicembre 2026\n\n#werecruiting",
+        "en": "What if your next professional challenge was written with us?\n\nBetween lake and mountains, Riviera-Chablais Hospital brings together nearly 2,500 professionals with varied professions and backgrounds, who work together for the health of our population.\n\nAn institution that combines the diversity of specialties of a major hospital with the closeness and team spirit of a human-scale facility. Joining HRC means working in a multidisciplinary environment, sharing skills, and taking part in concrete projects that help advance practices and the quality of care.\n\nAt HRC, caring is combined with our three values: authenticity, exemplary conduct, and innovation. Values that give full meaning to our shared commitment: caring with the heart.\n\nTo complement our Emergency Department team, we are looking for a:\n\nClinic chief M/F to 100%\n\nThe main missions of this position are\n\n• Ensure medical care of patients within the emergency department, from initial clinical assessment to the definition and implementation of the therapeutic project.\n\n• Conduct diagnostic investigations and implement treatments adapted to different clinical situations, including life-threatening emergencies.\n\n• Ensure supervision, supervision, and training of attending physicians in their daily clinical practice.\n\n• Work closely with care teams and various medical and surgical specialties to ensure quality, safety, and continuity of care.\n\n• Contribute to the smooth functioning of the emergency department, smooth patient pathways, and continuous improvement of clinical practices.\n\n• Participate in continuing education and service development activities.\n\nWe request\n\n• Federal medical degree or foreign title recognized by MEBEKO.\n\n• Holder of a specialist title in general internal medicine or an equivalent qualification relevant to emergency medicine, or in the process of obtaining it.\n\n• Proven experience in managing medical-surgical emergencies, ideally acquired within a Swiss hospital facility.\n\n• Experience or aptitude in supervising and supervising physician assistants.\n\n• Excellent clinical skills, analytical and decision-making ability in complex or critical situations.\n\n• Sense of responsibility, autonomy, rigor, and the ability to work in a demanding and dynamic environment.\n\n• Excellent interpersonal skills and ability to work in a multidisciplinary team.\n\nWe offer\n\nHRC offers great job and career advancement opportunities across all its fields of activity: medical, caring, medical-technical, hospitality, administrative, technical, logistics. With a commitment to continuous improvement, skills development is at the heart of HRC's concerns. The institution offers its employees access to training both internally and externally.\n\nAll our benefits ==> Click here\nInformation can be obtained from Dr. Magali-Noëlle Pfeil, chief physician of the emergency department at: magalinoelle.pfeil@hopitalrivierachablais.ch\n\nTo submit your application, please click the \"Apply\" button.\n\nOnly applications submitted online will be considered.\n\nApplication deadline: December 31, 2026\n\n#wererecruiting",
+        "de": "Was wäre, wenn deine nächste professionelle Challenge mit uns geschrieben würde?\n\nZwischen See und Bergen bringt das Riviera-Chablais Hospital fast 2.500 Fachkräfte mit unterschiedlichen Berufen und Hintergründen zusammen, die gemeinsam für die Gesundheit unserer Bevölkerung arbeiten.\n\nEine Einrichtung, die die Vielfalt der Fachgebiete eines großen Krankenhauses mit der Nähe und dem Teamgeist einer menschlichen Einrichtung verbindet. Der Beitritt zum HRC bedeutet, in einem multidisziplinären Umfeld zu arbeiten, Fähigkeiten auszutauschen und an konkreten Projekten teilzunehmen, die dazu beitragen, Praktiken und Versorgungsqualität voranzubringen.\n\nBei HRC wird Fürsorge mit unseren drei Werten verbunden: Authentizität, vorbildliches Verhalten und Innovation. Werte, die unserem gemeinsamen Engagement volle Bedeutung verleihen: Fürsorge mit dem Herzen.\n\nUm unser Team in der Notaufnahme zu ergänzen, suchen wir ein:\n\nKlinikchef M/W zu 100 %\n\nDie Hauptaufgaben dieser Position sind\n\n• Stellen Sie die medizinische Versorgung der Patienten innerhalb der Notaufnahme sicher, von der ersten klinischen Untersuchung bis zur Definition und Umsetzung des therapeutischen Projekts.\n\n• Diagnostische Untersuchungen durchführen und Behandlungen umsetzen, die an verschiedene klinische Situationen angepasst sind, einschließlich lebensbedrohlicher Notfälle.\n\n• Stellen Sie die Überwachung, Überwachung und Schulung der behandelnden Ärzte in deren täglicher klinischer Praxis sicher.\n\n• Arbeiten Sie eng mit Versorgungsteams sowie verschiedenen medizinischen und chirurgischen Fachrichtungen zusammen, um Qualität, Sicherheit und Kontinuität der Versorgung sicherzustellen.\n\n• Tragen Sie zum reibungslosen Funktionieren der Notaufnahme, reibungslosen Patientenverläufen und einer kontinuierlichen Verbesserung der klinischen Praxis bei.\n\n• An Weiterbildungs- und Dienstleistungsentwicklungsaktivitäten teilnehmen.\n\nWir bitten\n\n• Bundesmedizinischer Abschluss oder ausländischer Titel, anerkannt von MEBEKO.\n\n• Inhaber eines Facharzttitels in Allgemeinen Inneren Medizin oder einer für Notfallmedizin relevanten Qualifikation oder im Erwerbsprozess.\n\n• Nachweisliche Erfahrung im Management von medizinisch-chirurgischen Notfällen, idealerweise erworben in einer Schweizer Krankenhauseinrichtung.\n\n• Erfahrung oder Eignung in der Betreuung und Betreuung von Arztassistenten.\n\n• Ausgezeichnete klinische Fähigkeiten, analytische und Entscheidungsfindungsfähigkeit in komplexen oder kritischen Situationen.\n\n• Verantwortungsbewusstsein, Autonomie, Strenge und die Fähigkeit, in einer anspruchsvollen und dynamischen Umgebung zu arbeiten.\n\n• Ausgezeichnete zwischenmenschliche Fähigkeiten und die Fähigkeit, in einem multidisziplinären Team zu arbeiten.\n\nWir bieten\n\nHRC bietet großartige Möglichkeiten zur Beschäftigung und Karriereentwicklung in allen Tätigkeitsbereichen: medizinisch, fürsorglich, medizinisch-technisch, Gastgewerbe, administrativ, technisch, logistik. Mit dem Engagement für kontinuierliche Verbesserung steht die Kompetenzentwicklung im Mittelpunkt der Anliegen von HRC. Die Institution bietet ihren Mitarbeitern Zugang zu Schulungen sowohl intern als auch extern.\n\nAlle unsere Vorteile ==> Hier klicken\nInformationen sind bei Dr. Magali-Noëlle Pfeil, Chefarzt der Notaufnahme, erhältlich unter: magalinoelle.pfeil@hopitalrivierachablais.ch\n\nUm Ihre Bewerbung einzureichen, klicken Sie bitte auf die Schaltfläche \"Bewerben\".\n\nEs werden ausschließlich online eingereichte Bewerbungen berücksichtigt.\n\nBewerbungsschluss: 31. Dezember 2026\n\n#werecruiting"
+      },
+      "needsRetranslation": true,
+      "location": "Rennaz",
+      "canton": "VD",
+      "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/chef-de-clinique-hf-au-service-des-urgences-a-100-699",
+      "source": "HRC Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-15T14:47:02.611Z",
+      "addressLocality": "Rennaz",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1847",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/chef-de-clinique-hf-au-service-des-urgences-a-100-699",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [],
+        "it": [
+          "Laurea federale in medicina o titolo straniero riconosciuto da MEBEKO.",
+          "Esperienza o attitudine nel supervisionare e supervisionare assistenti medici."
+        ],
+        "en": [
+          "Federal medical degree or foreign title recognized by MEBEKO.",
+          "Proven experience in managing medical-surgical emergencies, ideally acquired within a Swiss hospital facility.",
+          "Experience or aptitude in supervising and supervising physician assistants.",
+          "Excellent clinical skills, analytical and decision-making ability in complex or critical situations.",
+          "Excellent interpersonal skills and ability to work in a multidisciplinary team.",
+          "With a commitment to continuous improvement, skills development is at the heart of HRC's concerns."
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-clinique-h-f-au-service-des-urgences-a-100-hrc-rennaz"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-clinique-h-f-au-service-des-urgences-a-100-hrc-rennaz"
+      ],
+      "salaryMin": 116500,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 116500,
+          "maxValue": 162500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Rennaz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T14:47:02.611Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T14:47:02.611Z"
     }
   ]
 }

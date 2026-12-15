@@ -849,15 +849,13 @@
       "it": "infermiera-m-f-a-80-100-hopital-riviera-chablais-hrc-rennaz",
       "en": "nurse-m-f-at-80-100-hopital-riviera-chablais-hrc-rennaz",
       "de": "krankenschwester-m-w-bei-80-100-hopital-riviera-chablais-hrc-rennaz",
-      "fr": "infirmier-h-f-a-80-100-hrc-rennaz"
+      "fr": "infirmier-h-f-a-80-100-hrc-rennaz-3c30cd35"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-20T21:43:50.000Z",
-    "previousSlugs": [
-      "infirmier-h-f-a-80-100-hrc-rennaz"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "infirmier-h-f-a-80-100-hrc-rennaz-3c30cd35",
         "infirmier-h-f-a-80-100-hrc-rennaz"
       ],
       "en": [
@@ -865,6 +863,9 @@
       ],
       "de": [
         "infirmier-h-f-a-80-100-hrc-rennaz"
+      ],
+      "fr": [
+        "infirmier-h-f-a-80-100-hrc-rennaz-3c30cd35"
       ]
     },
     "postalCode": "1847",
@@ -877,15 +878,21 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "infirmier-h-f-a-80-100-hrc-rennaz": "VD"
+        "infirmier-h-f-a-80-100-hrc-rennaz-3c30cd35": "VD"
       },
       "en": {
         "infirmier-h-f-a-80-100-hrc-rennaz": "VD"
       },
       "de": {
         "infirmier-h-f-a-80-100-hrc-rennaz": "VD"
+      },
+      "fr": {
+        "infirmier-h-f-a-80-100-hrc-rennaz-3c30cd35": "VD"
       }
-    }
+    },
+    "previousSlugs": [
+      "infirmier-h-f-a-80-100-hrc-rennaz"
+    ]
   },
   {
     "slug": "assistente-farmacia-m-f-100-hopital-riviera-chablais-hrc-rennaz",
