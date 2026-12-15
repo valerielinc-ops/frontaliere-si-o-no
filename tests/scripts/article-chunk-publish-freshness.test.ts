@@ -65,6 +65,10 @@ const REPLAY_CODE_THAT_WRITES_NOTHING: Record<string, string> = {
   // replay reads the Worker route table but neither runs this renderer nor
   // publishes its dataset, so these bytes do not change article replay output.
   'scripts/lib/expired-job-edge-dataset.mjs': 'expired-job Worker renderer, unrelated to article replay outputs',
+  // The Worker imports the retired-job 410 table for job landings. Article
+  // replay reads the Worker route table without deploying retired job routes,
+  // so this module cannot change article replay outputs.
+  'scripts/lib/retired-job-postings.mjs': 'retired-job Worker routes, unrelated to article replay outputs',
   // The Worker imports the weekly-employer 301 redirect table for legacy job
   // landing redirects; article replay does not deploy the Worker or read it.
   'build-plugins/shared/weeklyEmployersRoutes.mjs': 'weekly-employer Worker redirects, unrelated to article replay outputs',
