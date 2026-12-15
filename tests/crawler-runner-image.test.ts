@@ -35,4 +35,13 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(gc).toBeLessThan(entry.indexOf('git fetch --depth 50 --quiet origin "$WAVE_SITE_COMMIT"'));
     expect(gc).toBeLessThan(entry.indexOf('crawler-group-launcher.mjs run'));
   });
+
+  it('lo heap di V8 ha un tetto esplicito e limitato (parita\' con il runner di GitHub)', () => {
+    const entry = read('crawler-entry.sh');
+    expect(entry).toContain('CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB:-4096');
+    expect(entry).toMatch(/--max-old-space-size=\$\{NODE_HEAP_MB\} --import=\/opt\/crawler-runner\/fs-trace\.mjs/u);
+    expect(entry).toContain('[ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144');
+    // il gap check e i suoi strumenti girano senza NODE_OPTIONS (nessun --import ne' tetto ereditati)
+    expect(entry).toContain('env -u NODE_OPTIONS node /opt/crawler-runner/runner-gaps.mjs');
+  });
 });

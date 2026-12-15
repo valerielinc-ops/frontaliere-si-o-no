@@ -113,7 +113,14 @@ log "MISURE-CHECKOUT gruppo=$GROUP durata_clone_s=${CLONE_SECONDS} giri_chiusura
 # che a fine task si confronta con l'albero dello SHA (runner-gaps.mjs).
 export FS_TRACE_ROOT="$WORK/site" FS_TRACE_DIR="$RUNNER_TEMP/fs-trace"
 mkdir -p "$FS_TRACE_DIR"
-export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import=/opt/crawler-runner/fs-trace.mjs"
+# Tetto dello heap di V8 come sul runner di GitHub (16 GB -> 4 GB di default): in un container da 8 Gi Node
+# parte con ~2 GB e un membro grande (coop, gruppo 01) muore con «JavaScript heap out of memory» dopo
+# 138 minuti (C3, 2026-12-15, exit 134). Valore limitato a 6144 MB: il limite del task e' 8 Gi e il resto
+# serve a git, a Chromium e agli altri membri.
+NODE_HEAP_MB="${CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB:-4096}"
+case "$NODE_HEAP_MB" in ''|*[!0-9]*) die "CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB non numerico: $NODE_HEAP_MB" 2 ;; esac
+[ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${NODE_HEAP_MB} --import=/opt/crawler-runner/fs-trace.mjs"
 
 # 3. Credenziali: Remote Config con il token del metadata server (nessuna chiave).
 export REMOTE_CONFIG_PROJECT_ID="$GOOGLE_CLOUD_PROJECT"
