@@ -86,6 +86,19 @@ jobs:
         # bare node cannot resolve (ERR_MODULE_NOT_FOUND on services/i18n).
         run: npx --no-install tsx scripts/monitor-seo-ctr-by-template.mjs
 
+      - name: Measure organic recovery cohorts
+        if: success() && env.GOOGLE_APPLICATION_CREDENTIALS != ''
+        run: npx --no-install tsx scripts/seo-recovery-scorecard.mjs --out "$RUNNER_TEMP/gsc-recovery-scorecard.json"
+
+      - name: Archive Search Console recovery measurements
+        if: success() && env.GOOGLE_APPLICATION_CREDENTIALS != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: gsc-recovery-scorecard
+          path: ${{ runner.temp }}/gsc-recovery-scorecard.json
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Cleanup credentials
         if: always()
         run: rm -f /tmp/firebase-sa.json
