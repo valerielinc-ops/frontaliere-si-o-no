@@ -94,6 +94,7 @@ jobs:
             build-plugins/shared/fuelRouteSlugs.mjs
             build-plugins/shared/cdnAssetOffloadRx.mjs
             build-plugins/shared/cdnOffloadTargets.mjs
+            build-plugins/shared/weeklyEmployersRoutes.mjs
           sparse-checkout-cone-mode: false
 
       - name: Prepare deploy-ref skew guard

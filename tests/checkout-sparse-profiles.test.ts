@@ -716,6 +716,28 @@ describe('allow-list sparse: il codice caricato deve essere materializzato', () 
     expect(uncoveredAllowListCode(lines, WATCHDOG_ENTRIES, { cone: false })).toEqual([]);
   }, TIMEOUT);
 
+  it('il publisher fast gate include la chiusura statica dello script bridge sitemap', () => {
+    const workflow = YAML.parse(
+      fs.readFileSync(path.join(WF_DIR, 'post-deploy-validate-dist.yml'), 'utf8'),
+      { logLevel: 'silent' },
+    );
+    const job = workflow?.jobs?.['fast-gate'];
+    const checkout = job?.steps?.find(
+      (step: any) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
+    );
+    const sparse = String(checkout?.with?.['sparse-checkout'] ?? '')
+      .split('\n')
+      .map((entry: string) => entry.trim())
+      .filter(Boolean);
+    const evidenceStep = job?.steps?.find(
+      (step: any) => step?.name === 'Build non-IT sitemap family bridge evidence',
+    );
+    const entries = checkoutEntryPoints(String(evidenceStep?.run ?? ''), {});
+
+    expect(entries).toEqual(['scripts/ci/build-sitemap-family-bridge-evidence.mjs']);
+    expect(uncoveredAllowListCode(sparse, entries, { cone: false })).toEqual([]);
+  }, TIMEOUT);
+
   it('riconosce un file aperto per nome dalla radice, non una stringa qualsiasi', () => {
     // `PROJECT_ROOT` e non `ROOT`: lo scanner dei dati vivi legge `join(ROOT`
     // in un test come una lettura dal checkout, anche dentro una stringa, e
