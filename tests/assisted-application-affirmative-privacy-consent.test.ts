@@ -32,6 +32,22 @@ describe('mandate-covered privacy acknowledgement is never put to the candidate'
     expect(asked(field)).toEqual([]);
   });
 
+  it('deterministically checks Workday Italian privacy consent even when required is false', () => {
+    const field = {
+      id: 'f19',
+      kind: 'checkbox',
+      inputType: 'checkbox',
+      label: "Acconsento all'Informativa sulla privacy dei talenti fornita.",
+      required: false,
+      checked: false,
+      section: 'Crea account',
+    };
+    expect(ownConsent(field)).toBe(true);
+    const plan = guardPlan({ actions: [], missingRequired: [] }, [field], candidate);
+    expect(plan.actions).toEqual([expect.objectContaining({ fieldId: 'f19', action: 'check', source: 'consent' })]);
+    expect(plan.missingRequired).toEqual([]);
+  });
+
   it('answers the consent «per la candidatura» also when the caption names the personal data', () => {
     const caption = 'Dichiaro di aver letto l’informativa sulla privacy e acconsento al trattamento dei miei dati personali ai fini della candidatura.';
     expect(operationalDefaultAnswer({ id: 'p', type: 'yes_no', question: caption, applicationQuestion: caption, options: ['Sì', 'No'] })?.value).toBe('Sì');

@@ -785,4 +785,388 @@ describe('assisted portal account navigation', () => {
     expect(discard).not.toHaveBeenCalled();
     expect(result).toMatchObject({ snapshot: { url: wdUrl, passwordVisible: false }, reopen: true });
   });
+
+  it('re-applies create-account fields and checks consent when Workday redraws the form before clicking Crea account', async () => {
+    const wdUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR134420/apply/applyManually';
+    let redrawn = false;
+    let created = false;
+    const values = new Map<string, string>();
+    const checked = new Map<string, boolean>();
+    const unavailableRole: any = {
+      filter: () => unavailableRole,
+      first: () => unavailableRole,
+      waitFor: vi.fn(async () => { throw new Error('not-visible'); }),
+    };
+    const buildSnapshot = () => {
+      if (created) {
+        return {
+          url: wdUrl,
+          fields: [
+            { id: 'source', kind: 'text', label: 'Come ci hai conosciuto?*', required: true, frame: 0, value: '' },
+            { id: 'first', kind: 'text', label: 'Nome*', required: true, frame: 0, value: '' },
+          ],
+          buttons: [{ id: 'next-btn', text: 'Salva e continua', disabled: false, frame: 0 }],
+          links: [],
+          dialogs: [],
+          errors: [],
+          passwordVisible: false,
+          text: 'Le mie informazioni Salva e continua',
+        };
+      }
+      const prefix = redrawn ? 'r-' : '';
+      return {
+        url: wdUrl,
+        fields: [
+          { id: `${prefix}email`, kind: 'text', inputType: 'text', autocomplete: 'email', label: 'Indirizzo e-mail*', required: true, frame: 0, value: values.get(`${prefix}email`) || '' },
+          { id: `${prefix}pwd`, kind: 'text', inputType: 'password', label: 'Password*', required: true, frame: 0, value: values.get(`${prefix}pwd`) || '' },
+          { id: `${prefix}pwd2`, kind: 'text', inputType: 'password', label: 'Verifica nuova password*', required: true, frame: 0, value: values.get(`${prefix}pwd2`) || '' },
+          { id: `${prefix}privacy`, kind: 'checkbox', inputType: 'checkbox', label: "Acconsento all'Informativa sulla privacy dei talenti fornita.", required: false, checked: checked.get(`${prefix}privacy`) === true, frame: 0 },
+        ],
+        buttons: [{ id: `${prefix}create-btn`, text: 'Crea account', disabled: false, frame: 0 }],
+        links: [],
+        dialogs: [],
+        errors: [],
+        passwordVisible: true,
+        text: 'Crea account',
+      };
+    };
+    const frame = {
+      url: () => wdUrl,
+      evaluate: vi.fn(async (_fn: unknown, args?: unknown) => (args ? buildSnapshot() : null)),
+      getByRole: vi.fn(() => unavailableRole),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        const liveInDom = () => created || (redrawn ? id.startsWith('r-') : !id.startsWith('r-'));
+        const loc: any = {
+          first: () => loc,
+          click: vi.fn(async () => {
+            if (id === 'r-create-btn' && values.get('r-email') && values.get('r-pwd') && values.get('r-pwd2') && checked.get('r-privacy')) {
+              created = true;
+            }
+          }),
+          fill: vi.fn(async (value: string) => {
+            if (!liveInDom()) throw new Error('detached');
+            values.set(id, value);
+          }),
+          setChecked: vi.fn(async (val: boolean) => {
+            if (!liveInDom()) throw new Error('detached');
+            checked.set(id, Boolean(val));
+            if (id === 'privacy') redrawn = true;
+          }),
+          isChecked: vi.fn(async () => checked.get(id) === true),
+          inputValue: vi.fn(async () => values.get(id) || ''),
+          allInnerTexts: vi.fn(async () => []),
+          evaluate: vi.fn(async (read: (element: { value: string }, expected?: string) => boolean, expected?: string) =>
+            read({ value: liveInDom() ? (values.get(id) || '') : '' }, expected)),
+          count: vi.fn(async () => (liveInDom() ? 1 : 0)),
+        };
+        return loc;
+      }),
+    };
+    const page = {
+      url: () => wdUrl,
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+      getByRole: vi.fn(() => unavailableRole),
+    };
+    const save = vi.fn(async () => {});
+    const mark = vi.fn(async () => {});
+    const discard = vi.fn(async () => {});
+    const result = await handleAuth({
+      page: page as any,
+      snapshot: buildSnapshot() as any,
+      ctx: {
+        candidateLocale: 'it',
+        candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'alex.rossi.ab23@candidature.frontaliereticino.ch' } },
+        accounts: { load: vi.fn(async () => null), save, mark, discard },
+        codex: vi.fn(async () => ({ actions: [], missingRequired: [] })),
+      } as any,
+    });
+
+    expect(created).toBe(true);
+    expect(checked.get('r-privacy')).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(mark).toHaveBeenCalledWith('tenant.wd3.myworkdayjobs.com', { status: 'created' });
+    expect(discard).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ snapshot: { url: wdUrl, passwordVisible: false }, reopen: true });
+  });
+
+  it('treats an errorless Workday redirect to /login with regenerated ids as unanswered instead of create_refused', async () => {
+    const applyUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR134420/apply/applyManually';
+    const loginUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/login';
+    let redirected = false;
+    const values = new Map<string, string>();
+    const checked = new Map<string, boolean>();
+    const unavailableRole: any = {
+      filter: () => unavailableRole,
+      first: () => unavailableRole,
+      waitFor: vi.fn(async () => { throw new Error('not-visible'); }),
+    };
+    const buildSnapshot = () => {
+      const prefix = redirected ? 'login-' : '';
+      return {
+        url: redirected ? loginUrl : applyUrl,
+        fields: [
+          { id: `${prefix}email`, kind: 'text', inputType: 'text', autocomplete: 'email', label: 'Indirizzo e-mail*', required: true, frame: 0, value: values.get(`${prefix}email`) || '' },
+          { id: `${prefix}pwd`, kind: 'text', inputType: 'password', label: 'Password*', required: true, frame: 0, value: values.get(`${prefix}pwd`) || '' },
+          { id: `${prefix}pwd2`, kind: 'text', inputType: 'password', label: 'Verifica nuova password*', required: true, frame: 0, value: values.get(`${prefix}pwd2`) || '' },
+          { id: `${prefix}privacy`, kind: 'checkbox', inputType: 'checkbox', label: "Acconsento all'Informativa sulla privacy dei talenti fornita.", required: false, checked: checked.get(`${prefix}privacy`) === true, frame: 0 },
+        ],
+        buttons: [
+          { id: `${prefix}create-btn`, text: 'Crea account', disabled: false, frame: 0 },
+          { id: `${prefix}signin-link`, text: 'Accedi', disabled: false, frame: 0 },
+          { id: `${prefix}forgot-link`, text: 'Password dimenticata', disabled: false, frame: 0 },
+        ],
+        links: [],
+        dialogs: [],
+        errors: [],
+        passwordVisible: true,
+        text: 'Crea account',
+      };
+    };
+    const frame = {
+      url: () => (redirected ? loginUrl : applyUrl),
+      evaluate: vi.fn(async (_fn: unknown, args?: unknown) => (args ? buildSnapshot() : null)),
+      getByRole: vi.fn(() => unavailableRole),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        const loc: any = {
+          first: () => loc,
+          click: vi.fn(async () => { if (id === 'create-btn') redirected = true; }),
+          fill: vi.fn(async (value: string) => { values.set(id, value); }),
+          setChecked: vi.fn(async (val: boolean) => { checked.set(id, Boolean(val)); }),
+          isChecked: vi.fn(async () => checked.get(id) === true),
+          inputValue: vi.fn(async () => values.get(id) || ''),
+          allInnerTexts: vi.fn(async () => []),
+          evaluate: vi.fn(async (read: (element: { value: string }, expected?: string) => boolean, expected?: string) =>
+            read({ value: values.get(id) || '' }, expected)),
+          count: vi.fn(async () => 1),
+        };
+        return loc;
+      }),
+    };
+    const page = {
+      url: () => (redirected ? loginUrl : applyUrl),
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+      getByRole: vi.fn(() => unavailableRole),
+    };
+    const save = vi.fn(async () => {});
+    const mark = vi.fn(async () => {});
+    const discard = vi.fn(async () => {});
+    const codex = vi.fn(async () => ({ actions: [], missingRequired: [] }));
+    const result = await handleAuth({
+      page: page as any,
+      snapshot: buildSnapshot() as any,
+      ctx: {
+        candidateLocale: 'it',
+        candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'alex.rossi.ab23@candidature.frontaliereticino.ch' } },
+        accounts: { load: vi.fn(async () => null), save, mark, discard },
+        codex,
+      } as any,
+    });
+
+    expect(result).toMatchObject({
+      handoff: 'account_create_unanswered',
+      accountFailure: { code: 'create_unanswered', stage: 'registration' },
+    });
+    expect(redirected).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(mark).toHaveBeenCalledWith('tenant.wd3.myworkdayjobs.com', { status: 'unanswered' });
+    expect(discard).not.toHaveBeenCalled();
+  });
+
+  it('recovers password when a recreated registration still redirects silently to /login on an order alias', async () => {
+    const applyUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR134420/apply/applyManually';
+    const loginUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/login';
+    const resetUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/reset?password_reset_token=synth';
+    let mode: 'apply_create' | 'login_create' | 'sign_in' | 'reset_request' | 'reset_form' | 'signed_in' = 'apply_create';
+    const values = new Map<string, string>();
+    const checked = new Map<string, boolean>();
+    const unavailableRole: any = {
+      filter: () => unavailableRole,
+      first: () => unavailableRole,
+      waitFor: vi.fn(async () => { throw new Error('not-visible'); }),
+    };
+    const currentUrl = () => {
+      if (mode === 'apply_create') return applyUrl;
+      if (mode === 'reset_form') return resetUrl;
+      if (mode === 'signed_in') return applyUrl;
+      return loginUrl;
+    };
+    const buildSnapshot = () => {
+      if (mode === 'signed_in') {
+        return {
+          url: applyUrl,
+          fields: [{ id: 'source', kind: 'text', label: 'Come ci hai conosciuto?*', required: true, frame: 0, value: '' }],
+          buttons: [{ id: 'next-btn', text: 'Salva e continua', disabled: false, frame: 0 }],
+          links: [],
+          dialogs: [],
+          errors: [],
+          passwordVisible: false,
+          text: 'Le mie informazioni Salva e continua',
+        };
+      }
+      if (mode === 'sign_in') {
+        return {
+          url: loginUrl,
+          fields: [
+            { id: 'si-email', kind: 'text', inputType: 'text', autocomplete: 'email', label: 'Indirizzo e-mail*', required: true, frame: 0, value: values.get('si-email') || '' },
+            { id: 'si-pwd', kind: 'text', inputType: 'password', label: 'Password*', required: true, frame: 0, value: values.get('si-pwd') || '' },
+          ],
+          buttons: [
+            { id: 'si-submit', text: 'Accedi', disabled: false, frame: 0 },
+            { id: 'forgot-btn', text: 'Password dimenticata', dataAutomationId: 'forgotPasswordLink', disabled: false, frame: 0 },
+          ],
+          links: [],
+          dialogs: [],
+          errors: [],
+          passwordVisible: true,
+          text: 'Accedi Password dimenticata',
+        };
+      }
+      if (mode === 'reset_request') {
+        return {
+          url: loginUrl,
+          fields: [{ id: 'rr-email', kind: 'text', inputType: 'text', autocomplete: 'email', label: 'Indirizzo e-mail*', required: true, formId: 'rr-form', frame: 0, value: values.get('rr-email') || '' }],
+          buttons: [{ id: 'rr-submit', text: 'Invia', disabled: false, formId: 'rr-form', frame: 0 }],
+          links: [],
+          dialogs: [],
+          errors: [],
+          passwordVisible: false,
+          text: 'Password dimenticata',
+        };
+      }
+      if (mode === 'reset_form') {
+        return {
+          url: resetUrl,
+          fields: [
+            { id: 'new-pwd', kind: 'text', inputType: 'password', label: 'Nuova password*', required: true, formId: 'rf-form', frame: 0, value: values.get('new-pwd') || '' },
+            { id: 'conf-pwd', kind: 'text', inputType: 'password', label: 'Ripeti password*', required: true, formId: 'rf-form', frame: 0, value: values.get('conf-pwd') || '' },
+          ],
+          buttons: [{ id: 'rf-submit', text: 'Reimposta password', disabled: false, formId: 'rf-form', frame: 0 }],
+          links: [],
+          dialogs: [],
+          errors: [],
+          passwordVisible: true,
+          text: 'Reimposta password',
+        };
+      }
+      const prefix = mode === 'login_create' ? 'lc-' : '';
+      return {
+        url: currentUrl(),
+        fields: [
+          { id: `${prefix}email`, kind: 'text', inputType: 'text', autocomplete: 'email', label: 'Indirizzo e-mail*', required: true, formId: 'cr-form', frame: 0, value: values.get(`${prefix}email`) || '' },
+          { id: `${prefix}pwd`, kind: 'text', inputType: 'password', label: 'Password*', required: true, formId: 'cr-form', frame: 0, value: values.get(`${prefix}pwd`) || '' },
+          { id: `${prefix}pwd2`, kind: 'text', inputType: 'password', label: 'Verifica nuova password*', required: true, formId: 'cr-form', frame: 0, value: values.get(`${prefix}pwd2`) || '' },
+          { id: `${prefix}privacy`, kind: 'checkbox', inputType: 'checkbox', label: "Acconsento all'Informativa sulla privacy dei talenti fornita.", required: false, formId: 'cr-form', checked: checked.get(`${prefix}privacy`) === true, frame: 0 },
+        ],
+        buttons: [
+          { id: `${prefix}create-btn`, text: 'Crea account', disabled: false, formId: 'cr-form', frame: 0 },
+          { id: `${prefix}signin-link`, text: 'Accedi', dataAutomationId: 'signInLink', disabled: false, frame: 0 },
+          { id: `${prefix}forgot-link`, text: 'Password dimenticata', dataAutomationId: 'forgotPasswordLink', disabled: false, frame: 0 },
+        ],
+        links: [],
+        dialogs: [],
+        errors: [],
+        passwordVisible: true,
+        text: 'Crea account',
+      };
+    };
+    const buttonElement = (id: string) => ({
+      tagName: 'BUTTON',
+      form: null,
+      disabled: false,
+      innerText: id.includes('forgot') ? 'Password dimenticata' : 'Accedi',
+      textContent: id.includes('forgot') ? 'Password dimenticata' : 'Accedi',
+      ownerDocument: { getElementById: () => null },
+      closest: () => null,
+      getAttribute: (name: string) => {
+        if (name === 'data-automation-id') return id.includes('forgot') ? 'forgotPasswordLink' : 'signInLink';
+        return null;
+      },
+      value: values.get(id) || '',
+    });
+    const frame = {
+      url: () => currentUrl(),
+      evaluate: vi.fn(async (_fn: unknown, args?: unknown) => (args ? buildSnapshot() : null)),
+      getByRole: vi.fn(() => unavailableRole),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        const loc: any = {
+          first: () => loc,
+          isVisible: vi.fn(async () => true),
+          click: vi.fn(async () => {
+            if (id === 'create-btn') mode = 'login_create';
+            else if (id === 'lc-signin-link') mode = 'sign_in';
+            else if (id === 'forgot-btn') mode = 'reset_request';
+            else if (id === 'rr-submit') { /* email reset requested */ }
+            else if (id === 'rf-submit') mode = 'sign_in';
+            else if (id === 'si-submit') mode = 'signed_in';
+          }),
+          fill: vi.fn(async (value: string) => { values.set(id, value); }),
+          setChecked: vi.fn(async (val: boolean) => { checked.set(id, Boolean(val)); }),
+          isChecked: vi.fn(async () => checked.get(id) === true),
+          inputValue: vi.fn(async () => values.get(id) || ''),
+          allInnerTexts: vi.fn(async () => []),
+          evaluate: vi.fn(async (read: (element: any, expected?: string) => unknown, expected?: string) =>
+            read(buttonElement(id), expected)),
+          count: vi.fn(async () => 1),
+        };
+        return loc;
+      }),
+    };
+    const page = {
+      url: () => currentUrl(),
+      goto: vi.fn(async (target: string) => {
+        if (target === resetUrl) mode = 'reset_form';
+      }),
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+      getByRole: vi.fn(() => unavailableRole),
+    };
+    let stored: any = null;
+    const accounts = {
+      load: vi.fn(async () => stored),
+      save: vi.fn(async (_host: string, payload: any) => { stored = { ...payload, status: 'pending' }; }),
+      mark: vi.fn(async (_host: string, patch: any) => { stored = { ...(stored || {}), ...patch }; }),
+      discard: vi.fn(async () => { stored = null; }),
+      recordExistingUnknownPassword: vi.fn(async () => {
+        stored = { email: null, password: null, status: 'exists_unknown_password', verifiedAt: null };
+      }),
+      beginRecovery: vi.fn(async (_host: string, { email, password }: any) => {
+        stored = { ...(stored || {}), email, password, status: 'recovering', recoveryRequestedAt: Date.now() };
+        return { status: 'started', requestedAt: stored.recoveryRequestedAt };
+      }),
+      waitForPasswordReset: vi.fn(async () => ({ messageId: 'm1', url: resetUrl })),
+      claimPasswordReset: vi.fn(async () => ({ status: 'claimed' })),
+      settlePasswordReset: vi.fn(async () => {}),
+      completeRecovery: vi.fn(async () => {
+        stored = { ...(stored || {}), status: 'created', recoveryApplicationCheckRequired: true };
+        return true;
+      }),
+    };
+    const result = await handleAuth({
+      page: page as any,
+      snapshot: buildSnapshot() as any,
+      recreated: true,
+      ctx: {
+        candidateLocale: 'it',
+        candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'alex.rossi.ab23@candidature.frontaliereticino.ch' } },
+        accounts,
+        codex: vi.fn(async () => ({ actions: [], missingRequired: [] })),
+      } as any,
+    });
+
+    expect(accounts.recordExistingUnknownPassword).toHaveBeenCalledWith('tenant.wd3.myworkdayjobs.com');
+    expect(accounts.beginRecovery).toHaveBeenCalledTimes(1);
+    expect(accounts.completeRecovery).toHaveBeenCalledTimes(1);
+    expect(result).toMatchObject({ snapshot: { url: applyUrl, passwordVisible: false }, reopen: true, accountRecovered: true });
+  });
 });
