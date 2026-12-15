@@ -297,3 +297,63 @@ describe('durabilita` dello stato (i fallimenti del PUT si propagano)', () => {
     expect(readLocalDone(stateDir, 'crawler-wave-bbbbb').size).toBe(0);
   });
 });
+
+describe('ondata manuale completa e lease occupata', () => {
+  const busyLog = "[crawler-entry] ERRORE: gruppo 23 gia' protetto da una lease viva (exit 3)\n";
+
+  it("exit 3 con lease occupata e` rinviato (deferred): niente issue, niente failed, l'ondata resta incompleta", () => {
+    expect(classifyExit({ exitCode: 3, logText: busyLog })).toMatchObject({ status: 'deferred', code: 'lease-busy', report: false });
+    for (const code of [1, 2, 4]) {
+      expect(classifyExit({ exitCode: 3, logText: `ERRORE: gruppo 25 gia' protetto da una lease viva (exit ${code})` })).toMatchObject({ status: 'deferred', code: 'lease-busy', report: false });
+    }
+    // exit 3 per altra causa (p.es. GITHUB_PAT assente) resta un guasto da segnalare
+    expect(classifyExit({ exitCode: 3, logText: 'ERRORE: GITHUB_PAT assente da Remote Config' })).toMatchObject({ status: 'failed', report: true });
+    const state = newWaveState({ waveId: 'crawler-wave-aaaaa', config: buildConfig({ image: IMAGE }, { groups: ['23', '25'] }), now: at('2026-12-15T21:00:00Z') });
+    state.groups['25'].status = 'done';
+    state.groups['23'].status = 'deferred';
+    expect(isComplete(state)).toBe(false);
+    expect(pendingGroups(state)).toEqual(['23']);
+  });
+
+  const run = async (overrides: Record<string, unknown>, exitCode = 0, logs = 'fine') => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-vm-test-'));
+    const objects = new Map<string, any>();
+    const gcs = {
+      getJson: async (object: string) => (objects.has(object) ? JSON.parse(objects.get(object)) : null),
+      put: async (object: string, body: any) => { objects.set(object, typeof body === 'string' ? body : JSON.stringify(body)); },
+    };
+    const docker = {
+      remove: async () => {}, create: async () => ({ Id: 'c' }), start: async () => {}, stop: async () => {},
+      wait: async () => ({ StatusCode: exitCode }), inspect: async () => ({ State: { OOMKilled: false } }), logs: async () => logs,
+    };
+    const code = await main({
+      env: { STATE_DIR: stateDir, HOST_STATE: stateDir, WORK_ROOT: path.join(stateDir, 'work'), HOST_WORK: path.join(stateDir, 'work') },
+      deps: { gcs, docker, fileConfig: { image: IMAGE, mode: 'commit' }, overridesText: JSON.stringify(overrides), sleep: async () => {}, backoffMs: 0, noSignals: true, now: at('2026-12-16T09:00:00Z') },
+    });
+    const wave = [...objects.entries()].filter(([k]) => /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(k)).map(([, v]) => JSON.parse(v))[0];
+    return { code, objects, wave };
+  };
+
+  it('{"forceNew":true} senza groups lancia tutti i 25 gruppi, col modo del file, e NON registra current.json', async () => {
+    const { code, objects, wave } = await run({ forceNew: true });
+    expect(code).toBe(0);
+    expect(Object.keys(wave.groups).sort()).toEqual(GROUP_IDS);
+    expect(wave).toMatchObject({ mode: 'commit', manual: true, complete: true });
+    expect(objects.has('vm/current.json')).toBe(false);
+  });
+
+  it("registerCurrent:true rende visibile l'ondata manuale a decideWave (current.json)", async () => {
+    const { objects, wave } = await run({ forceNew: true, registerCurrent: true });
+    expect(JSON.parse(objects.get('vm/current.json'))).toEqual({ waveId: wave.waveId, createdAt: wave.createdAt });
+    // 12 h dopo l'avvio manuale lo start delle 21:00 non apre una seconda ondata
+    const decision = decideWave({ now: at('2026-12-16T20:30:00Z'), current: { waveId: wave.waveId }, currentState: wave, config });
+    expect(decision.action).toBe('idle');
+  });
+
+  it("un gruppo con lease occupata non fa fallire ne' segnalare: ondata incompleta, gruppo deferred, stats intatte", async () => {
+    const { wave, objects } = await run({ forceNew: true, groups: ['23'] }, 3, "ERRORE: gruppo 23 gia' protetto da una lease viva (exit 3)");
+    expect(wave.groups['23']).toMatchObject({ status: 'deferred', code: 'lease-busy' });
+    expect(wave.complete).toBe(false);
+    expect(JSON.parse(objects.get('vm/stats.json') ?? '{}')['23']).toBeUndefined();
+  });
+});

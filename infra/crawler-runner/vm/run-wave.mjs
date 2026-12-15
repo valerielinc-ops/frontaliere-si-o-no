@@ -35,6 +35,8 @@ const COMMIT_RE = /^[0-9a-f]{40}$/u;
 const IMAGE_RE = /^[a-z0-9.-]+\/[A-Za-z0-9._/-]+@sha256:[0-9a-f]{64}$/u;
 const MEMORY_RE = /^[1-9][0-9]*(m|g)$/iu;
 export const TERMINAL = Object.freeze(['done', 'failed']);
+/** Lease di gruppo tenuta da un altro proprietario (p.es. un'esecuzione Cloud Run): l'entry esce 3 prima di crawlare (nel messaggio `$?` dell'acquire varia: 3 occupata, 4 stato sconosciuto, 2 uso errato). */
+export const LEASE_BUSY_RE = /gia' protetto da una lease viva/u;
 
 export const DEFAULT_CONFIG = Object.freeze({
   image: '',
@@ -228,7 +230,7 @@ export function readLocalDone(stateDir, waveId) {
 /** Gruppi ancora da lanciare, i piu' lunghi per primi (LPT) usando la durata dell'ultima ondata. */
 export function pendingGroups(state, { stats = {}, retryFailed = false } = {}) {
   const wanted = Object.entries(state.groups)
-    .filter(([, group]) => group.status === 'pending' || group.status === 'interrupted' || (retryFailed && group.status === 'failed' && group.attempts < 2))
+    .filter(([, group]) => group.status === 'pending' || group.status === 'interrupted' || group.status === 'deferred' || (retryFailed && group.status === 'failed' && group.attempts < 2))
     .map(([id]) => id);
   return wanted.sort((a, b) => (stats[b]?.seconds ?? 0) - (stats[a]?.seconds ?? 0) || a.localeCompare(b));
 }
@@ -236,9 +238,14 @@ export function pendingGroups(state, { stats = {}, retryFailed = false } = {}) {
 /** Uscite per cui l'issue di gruppo NON la apre gia' il launcher dentro il container. */
 export const ORCHESTRATOR_REPORTED_EXITS = Object.freeze([1, 2, 3, 4, 125, 126, 127, 134, 137, 139, 143]);
 
-export function classifyExit({ exitCode, oomKilled = false, timedOut = false }) {
+export function classifyExit({ exitCode, oomKilled = false, timedOut = false, logText = '' }) {
   if (timedOut) return { status: 'failed', code: 'vm-timeout', report: true, summary: `task fermato dopo il timeout del gruppo (exit ${exitCode})` };
   if (oomKilled || exitCode === 137) return { status: 'failed', code: 'vm-oom', report: true, summary: `container ucciso per memoria (exit ${exitCode}, OOMKilled=${oomKilled}): nessun processo ha potuto segnalare il guasto` };
+  // Lease occupata: nessun crawl e nessun guasto. Il gruppo resta non terminale (`deferred`): l'ondata risulta incompleta e
+  // lo riprende il retry (`resumeWaveId` per un'ondata manuale), non e' un `failed` ne' una issue.
+  if (exitCode === 3 && LEASE_BUSY_RE.test(logText)) {
+    return { status: 'deferred', code: 'lease-busy', report: false, summary: 'lease del gruppo tenuta da un altro proprietario: rinviato al retry' };
+  }
   if (exitCode === 0) return { status: 'done', code: 'ok', report: false, summary: 'ok' };
   if (ORCHESTRATOR_REPORTED_EXITS.includes(exitCode)) {
     return { status: 'failed', code: 'vm-task-exit', report: true, summary: `l'entry e' uscita con ${exitCode} prima o fuori dal launcher (clone, lease, chiusura o crash di processo)` };
@@ -526,7 +533,9 @@ export async function main({ env = process.env, deps = {} } = {}) {
   } else {
     waveId = waveIdFor(now);
     state = newWaveState({ waveId, config, now, manual: decision.manual === true || manual });
-    if (!state.manual) await gcs.put('vm/current.json', { waveId, createdAt: state.createdAt });
+    // Un'ondata manuale non scrive `vm/current.json` (non deve spostare la pianificazione) salvo `registerCurrent: true`:
+    // cosi' decideWave la vede (nessuna ondata nelle 12 h successive, ripresa del retry se resta incompleta).
+    if (!state.manual || overrides.registerCurrent === true) await gcs.put('vm/current.json', { waveId, createdAt: state.createdAt });
   }
   // In ripresa vale la configurazione dell'ondata: modo e immagine non cambiano a meta'.
   const effective = { ...config, mode: state.mode, image: state.image || config.image, siteCodeCommit: state.siteCodeCommit || config.siteCodeCommit };
@@ -601,7 +610,7 @@ export async function main({ env = process.env, deps = {} } = {}) {
         entry.report = await reportFault({ group, waveId, config: effective, docker, hostState, result, classification, siteCommit })
           .catch((error) => ({ reported: false, reason: `errore: ${error.message}` }));
       }
-      if (classification.status === 'done' || result.seconds > 0) stats[group] = { seconds: result.seconds, at: entry.endedAt };
+      if (classification.status === 'done' || (result.seconds > 0 && classification.status !== 'deferred')) stats[group] = { seconds: result.seconds, at: entry.endedAt };
       log('gruppo-fine', { group, status: entry.status, exit: result.exitCode, seconds: result.seconds, ...measures });
       await flush();
     }
