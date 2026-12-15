@@ -112,6 +112,9 @@ export const SECO_SEARCH_WINDOW = 100;
 /** Windows the probe tries, smallest first. It stops at the first one refused. */
 const SECO_WINDOW_PROBE_LADDER = Object.freeze([250, 500, 1000, 2500, 5000, 10000, 20000]);
 
+/** Times the paged read of the whole feed is repeated when the feed moved under it. */
+const WIDE_READ_ATTEMPTS = 3;
+
 /** Rows a single request asks for once the window allows more than the legacy 100. */
 export const SECO_WIDE_READ_SIZE = 500;
 
@@ -357,21 +360,48 @@ export async function fetchSecoAdSnapshot(opts = {}) {
   lastDeclaredTotal = root.declaredTotal;
   if (root.declaredTotal <= readSize) return finish('complete');
 
-  // The window holds the whole root query: read it page by page, no partition.
-  // Every page keeps `(page + 1) * size` inside the window; when the last page
-  // would not, the partition below reads the feed the old way.
+  // The window holds the whole root query: read it page by page. The feed is
+  // ordered by date and moves under the read: an ad inserted before a later page
+  // shifts every row after it, so a page can repeat a row and another can lose
+  // one, with the declared total none the wiser (a drift of one is "explained").
+  // So the read is only accepted when the deduplicated IDs ARE the declared
+  // total, counted again at the end, and the total did not move between the first
+  // and the last request; otherwise the pages are read again, a bounded number of
+  // times, and then the feed is read the partitioned way as before. A page read
+  // keeps `(page + 1) * size` inside the window.
   const rootPages = Math.ceil(root.declaredTotal / readSize);
   if (wide && rootPages * readSize <= searchWindow) {
-    for (let page = 1; page < rootPages; page++) {
-      if (!await read({ cantons }, onlineSince, rootSort, readSize, page)) {
-        return finish('partial', failure?.errorCode || 'page_unavailable');
+    let current = root;
+    for (let attempt = 1; attempt <= WIDE_READ_ATTEMPTS; attempt++) {
+      if (attempt > 1) {
+        byId.clear();
+        skippedRows = 0;
+        current = await read({ cantons }, onlineSince, rootSort, readSize);
+        if (!current) return finish('partial', failure?.errorCode || 'page_unavailable');
+        firstDeclaredTotal = current.declaredTotal;
+        if (current.declaredTotal <= readSize) return finish('complete');
+        if (Math.ceil(current.declaredTotal / readSize) * readSize > searchWindow) break;
       }
+      const pages = Math.ceil(current.declaredTotal / readSize);
+      for (let page = 1; page < pages; page++) {
+        if (!await read({ cantons }, onlineSince, rootSort, readSize, page)) {
+          return finish('partial', failure?.errorCode || 'page_unavailable');
+        }
+      }
+      const closing = await read({ cantons }, onlineSince, rootSort, 1);
+      if (!closing) return finish('partial', failure?.errorCode || 'closing_total_unavailable');
+      lastDeclaredTotal = closing.declaredTotal;
+      if (byId.size + skippedRows === closing.declaredTotal && closing.declaredTotal === current.declaredTotal) {
+        return finish('complete');
+      }
+      console.warn(
+        `⚠️ job-room feed moved during the paged read (attempt ${attempt}/${WIDE_READ_ATTEMPTS}): `
+        + `${byId.size + skippedRows} distinct rows, declared ${current.declaredTotal} then ${closing.declaredTotal}`,
+      );
     }
-    // The root total again: the gap the read itself moved is not a short read.
-    const closing = await read({ cantons }, onlineSince, rootSort, 1);
-    if (!closing) return finish('partial', failure?.errorCode || 'closing_total_unavailable');
-    lastDeclaredTotal = closing.declaredTotal;
-    return finish('complete');
+    // The feed never held still: partition it, as when the window was 100 rows.
+    byId.clear();
+    skippedRows = 0;
   }
 
   /**

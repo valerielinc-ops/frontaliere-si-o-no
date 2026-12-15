@@ -459,6 +459,10 @@ function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanen
     }),
   }));
   const log: Array<{ status: number, query: any, page: number, size: number, sort: string }> = [];
+  // Test hook: add an ad to the feed while it is being read.
+  const insert = (spec: { id: string, canton?: string, age: number }) => {
+    rows.push({ spec, row: ad(spec.id, { publication: { startDate: day(-spec.age) } }) } as any);
+  };
   const fetchImpl = async (url: unknown, init: any) => {
     const target = new URL(String(url));
     const page = Number(target.searchParams.get('page'));
@@ -482,7 +486,7 @@ function jobRoom(ads: Array<{ id: string, canton?: string, age: number, permanen
     log.push({ status: 200, query, page, size, sort });
     return feedResponse(String(url), 200, JSON.stringify(matching.slice(page * size, (page + 1) * size).map((m) => m.row)), matching.length);
   };
-  return { fetchImpl, log };
+  return { fetchImpl, log, insert };
 }
 
 describe('fetchAllSecoJobroomJobs', () => {
@@ -865,6 +869,53 @@ describe('search window measured at run time', () => {
     // three pages of 40 rows plus the one-row closing total
     expect(feed.log.map((entry) => [entry.page, entry.size])).toEqual([[0, 40], [1, 40], [2, 40], [0, 1]]);
     expect(feed.log.every((entry) => entry.status === 200 && entry.query.permanent === null)).toBe(true);
+  });
+
+  it('reads again when an ad inserted before the second page makes a page repeat a row and lose another', async () => {
+    const specs = Array.from({ length: 1000 }, (_, i) => ({ id: `r${String(i).padStart(4, '0')}`, age: 1 + Math.floor(i / 40) }));
+    const feed = jobRoom(specs, 10_000);
+    let rootReads = 0;
+    const moving = async (url: unknown, init: any) => {
+      const answer = await feed.fetchImpl(url, init);
+      const target = new URL(String(url));
+      // right after the first page of the first attempt, a newer ad lands at the head
+      if (target.searchParams.get('page') === '0' && target.searchParams.get('size') === '500' && ++rootReads === 1) {
+        feed.insert({ id: 'late-arrival', age: 0 });
+      }
+      return answer;
+    };
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI'], onlineSince: 30, pageSize: 100, searchWindow: 10_000, readSize: 500,
+      fetchImpl: moving as any, ...io,
+    });
+    expect(snapshot.outcome).toBe('complete');
+    const ids = snapshot.rows.map((row: any) => row.jobAdvertisement.id);
+    expect(new Set(ids).size).toBe(1001);
+    expect(ids).toContain('late-arrival');
+    expect(ids).toContain('r0499');
+    expect(snapshot).toMatchObject({ firstDeclaredTotal: 1001, lastDeclaredTotal: 1001 });
+    expect(rootReads).toBe(2);
+    expect(feed.log.every((entry) => entry.status === 200)).toBe(true);
+  });
+
+  it('falls back to the partition when the feed never holds still during the paged read', async () => {
+    const specs = Array.from({ length: 60 }, (_, i) => ({ id: `s${String(i).padStart(3, '0')}`, age: 1 + (i % 12) }));
+    const feed = jobRoom(specs, 10_000);
+    let n = 0;
+    const restless = async (url: unknown, init: any) => {
+      const answer = await feed.fetchImpl(url, init);
+      const target = new URL(String(url));
+      if (target.searchParams.get('size') === '20' && target.searchParams.get('page') === '0') feed.insert({ id: `ins${n++}`, age: 0 });
+      return answer;
+    };
+    const snapshot = await fetchSecoAdSnapshot({
+      cantons: ['TI'], onlineSince: 30, pageSize: 100, searchWindow: 10_000, readSize: 20,
+      fetchImpl: restless as any, ...io,
+    });
+    // three paged attempts moved the feed, the partitioned read then ran
+    expect(n).toBeGreaterThanOrEqual(3);
+    expect(['complete', 'partial']).toContain(snapshot.outcome);
+    expect(new Set(snapshot.rows.map((row: any) => row.jobAdvertisement.id)).size).toBe(snapshot.rows.length);
   });
 
   it('falls back to the partition when the feed is larger than the measured window', async () => {
