@@ -138,6 +138,7 @@ const trimField = (field, repeatedNames = new Set()) => ({
   ...(field.autocomplete ? { autocomplete: field.autocomplete } : {}),
   ...(Object.hasOwn(field, 'addressContext') ? { addressContext: addressContextContract(field) } : {}),
   required: effectiveRequired(field),
+  ...(field.kind === 'checkbox' ? { checked: Boolean(field.checked) } : {}),
   ...(field.value ? { currentValue: field.value } : {}),
   ...(field.maxLength ? { maxLength: field.maxLength } : {}),
   // Whole lists: a country list has ~250 entries and Italien is past the 100th.
@@ -2430,6 +2431,11 @@ export function guardPlan(plan, fields, candidate = null) {
       }
       action = { ...action, action: stated ? 'check' : 'uncheck', value: known.value,
       source: known.source === 'policy_default' && ownedConsent && !purePrivacyReviewAcknowledgment ? 'consent' : known.source, evidence: '' };
+    }
+    // An application's own consent (covered by the candidate's mandate) must never
+    // be unticked or left conflicted with a trailing consent check on replans.
+    if (['uncheck', 'skip'].includes(action.action) && ownedConsent && !hasExplicitOperationalAnswer(candidate, field)) {
+      continue;
     }
     if (['fill', 'select'].includes(action.action)) {
       if (isFileField(field)) {

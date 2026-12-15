@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { operationalDefaultAnswer, operationalQuestionTopic } from '../functions/src/assistedApplicationOperationalAnswers.js';
-import { candidateAnswerForField, guardPlan, ownConsent } from '../scripts/assisted-application/lib/portal/plan.mjs';
+import { candidateAnswerForField, guardPlan, ownConsent, planUserText } from '../scripts/assisted-application/lib/portal/plan.mjs';
 import { portalRequirementsFromMissingRequired } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 // Synthetic. A notice acknowledgement plus the consent to process the data FOR THIS APPLICATION is covered by the
@@ -46,6 +46,26 @@ describe('mandate-covered privacy acknowledgement is never put to the candidate'
     const plan = guardPlan({ actions: [], missingRequired: [] }, [field], candidate);
     expect(plan.actions).toEqual([expect.objectContaining({ fieldId: 'f19', action: 'check', source: 'consent' })]);
     expect(plan.missingRequired).toEqual([]);
+
+    for (const staleAction of ['uncheck', 'skip']) {
+      const uncheckedPlan = guardPlan(
+        { actions: [{ fieldId: 'f19', action: staleAction, value: '', document: 'none', source: 'rule', evidence: '' }], missingRequired: [] },
+        [field],
+        candidate,
+      );
+      expect(uncheckedPlan.actions).toEqual([expect.objectContaining({ fieldId: 'f19', action: 'check', source: 'consent' })]);
+
+      const settledPlan = guardPlan(
+        { actions: [{ fieldId: 'f19', action: staleAction, value: '', document: 'none', source: 'rule', evidence: '' }], missingRequired: [] },
+        [{ ...field, checked: true }],
+        candidate,
+      );
+      expect(settledPlan.actions).toEqual([]);
+    }
+
+    const plannerPayload = JSON.parse(planUserText({ snapshot: { url: 'https://portal.example/apply', fields: [field, { ...field, id: 'f20', checked: true }] }, candidate }));
+    expect(plannerPayload.form.fields.find((item: any) => item.id === 'f19')).toMatchObject({ checked: false });
+    expect(plannerPayload.form.fields.find((item: any) => item.id === 'f20')).toMatchObject({ checked: true });
   });
 
   it('answers the consent «per la candidatura» also when the caption names the personal data', () => {
