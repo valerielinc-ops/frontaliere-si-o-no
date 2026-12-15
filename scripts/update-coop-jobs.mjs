@@ -62,7 +62,9 @@ import {
 import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, hasCorrectLocaleCoverage, normalizeSpace, mergeLocaleTextMap, fingerprintJob } from './lib/dedicated-crawler-common.mjs';
 import { runQualityGuards } from './lib/crawler-quality-guards.mjs';
 import {
+  fetchCoopDetailHtml,
   fetchCoopDetailPage,
+  parseCoopDetailHtml,
   collapseRepublishedCoopVacancies,
   createRepublishedCollapseForSliceWrite,
   composeCoopFamilyDescription,
@@ -73,16 +75,18 @@ import {
   resolveCoopCantonCode,
 } from './lib/coop-job-parser.mjs';
 import {
-  COOP_DEFAULT_REFRESH_DAYS,
-  COOP_REVISION_FIELD,
-  buildCoopRevisionStamp,
-  coopCodeRevision,
-  coopListingRevision,
-  planCoopDetailFetches,
-  prefetchCoopDetailPages,
+  DETAIL_REVISION_FIELD,
+  buildRevisionStamp,
+  detailCodeRevision,
+  listingRevision,
+  formatReusePlan,
+  formatReuseResult,
+  planDetailFetches,
+  prefetchDetailPages,
+  resolveRefreshDays,
   restoreStoredRouteIdentity,
   summarizeStampAge,
-} from './lib/coop-detail-reuse.mjs';
+} from './lib/detail-reuse.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
 import { holdSourceLang } from './lib/job-locale-utils.mjs';
 import { assertJsonListShape } from './lib/assert-json-list-shape.mjs';
@@ -99,11 +103,11 @@ const ADAPTERS_DIR = path.resolve(ROOT, 'data', 'jobs-crawler-adapters', 'adapte
 const COOP_KEY = 'coop-ticino';
 const COOP_LIFECYCLE_DOMAINS = ['jobs.coopjobs.ch'];
 // Whatever builds a stored record: a change to one of these files makes every
-// stored record stale for the detail-reuse plan (coop-detail-reuse.mjs).
+// stored record stale for the detail-reuse plan (detail-reuse.mjs).
 const COOP_CODE_REVISION_FILES = [
   'scripts/update-coop-jobs.mjs',
   'scripts/lib/coop-job-parser.mjs',
-  'scripts/lib/coop-detail-reuse.mjs',
+  'scripts/lib/detail-reuse.mjs',
   'scripts/lib/shared-jobs-crawler.mjs',
   'scripts/lib/dedicated-crawler-common.mjs',
 ].map((file) => path.resolve(ROOT, file));
@@ -618,7 +622,7 @@ export async function fetchCoopJobDetailUrls(options = {}) {
       allUrls.add(directLink);
       allFingerprints.add(fingerprint);
       seedMetaByUrl[directLink] = meta;
-      const revision = coopListingRevision(job);
+      const revision = listingRevision(job);
       if (revision) revisionByUrl[directLink] = revision;
       cantonCounts[meta.canton] = (cantonCounts[meta.canton] || 0) + 1;
     }
@@ -1172,7 +1176,7 @@ async function postProcessCoopJobs({
   async function processOne(job) {
     if (reuseUrls.has(job.url)) {
       // The stored record was built from this vacancy's detail page at the
-      // revision the listing still reports (see coop-detail-reuse.mjs): it
+      // revision the listing still reports (see detail-reuse.mjs): it
       // already is the repaired record. It was seen live in this run's listing.
       if (meetsSourceBodyFloor(coopStoredBody(job.description))) sourceBackedUrls.add(job.url);
       job.crawledAt = nowIso;
@@ -1203,7 +1207,7 @@ async function postProcessCoopJobs({
       // next run reads the page again.
       const revision = revisionByUrl[job.url];
       if (revision) {
-        job[COOP_REVISION_FIELD] = buildCoopRevisionStamp(revision, { codeRevision, fetchedAt: nowIso });
+        job[DETAIL_REVISION_FIELD] = buildRevisionStamp(revision, { codeRevision, fetchedAt: nowIso });
         stamped += 1;
       }
     }
@@ -1371,29 +1375,19 @@ async function main() {
   // Step 2: Decide which detail pages must be read. A vacancy whose listing
   // revision, record and code are unchanged keeps its stored record; only new,
   // changed, incomplete or due-for-rotation vacancies are requested.
-  const refreshDaysEnv = process.env.JOBS_COOP_DETAIL_REFRESH_DAYS;
-  // CRAWLER_DETAIL_REUSE=0 turns the reuse off for every crawler that has it.
-  const refreshDays = process.env.CRAWLER_DETAIL_REUSE === '0'
-    ? 0
-    : refreshDaysEnv === undefined || refreshDaysEnv === ''
-      ? COOP_DEFAULT_REFRESH_DAYS
-      : Number(refreshDaysEnv);
-  const codeRevision = coopCodeRevision(COOP_CODE_REVISION_FILES);
+  const refreshDays = resolveRefreshDays({ envName: 'JOBS_COOP_DETAIL_REFRESH_DAYS' });
+  const codeRevision = detailCodeRevision(COOP_CODE_REVISION_FILES);
   const nowIso = new Date().toISOString();
-  const plan = planCoopDetailFetches({
+  const plan = planDetailFetches({
     urls: detailUrls,
     revisionByUrl: discovery.revisionByUrl,
     previousJobs: previousCoopJobs,
     codeRevision,
     storedBody: coopStoredBody,
     nowMs: Date.parse(nowIso),
-    refreshDays: Number.isFinite(refreshDays) ? refreshDays : COOP_DEFAULT_REFRESH_DAYS,
+    refreshDays,
   });
-  console.log(
-    `♻️  Coop detail reuse: ${plan.reuseUrls.size} reused, ${plan.fetchReasons.size} to read `
-    + `(${Object.entries(plan.counts).filter(([key]) => key !== 'reused').map(([key, n]) => `${key}=${n}`).join(', ') || 'none'}; `
-    + `refresh window ${refreshDays}d, code ${codeRevision})`,
-  );
+  console.log(formatReusePlan('Coop', plan, { refreshDays, codeRevision }));
 
   // Step 2b: Update the adapter with the discovered URLs as explicit detail
   // seeds; the reused ones stay in the authoritative snapshot but are not read.
@@ -1402,7 +1396,9 @@ async function main() {
   // Step 2c: Read the pages that must be read once, with bounded concurrency.
   // The shared crawler and the post-process below both parse these pages, so
   // each vacancy is requested at most once (it used to be twice).
-  const pageCache = await prefetchCoopDetailPages([...plan.fetchReasons.keys()], {
+  const pageCache = await prefetchDetailPages([...plan.fetchReasons.keys()], {
+    fetchHtml: fetchCoopDetailHtml,
+    parseHtml: parseCoopDetailHtml,
     concurrency: Math.min(12, Math.max(1, Number(process.env.JOBS_COOP_DETAIL_CONCURRENCY) || 8)),
     timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000,
   });
@@ -1433,12 +1429,9 @@ async function main() {
   {
     const age = summarizeStampAge(stats.coopJobs || [], {
       nowMs: Date.parse(nowIso),
-      refreshDays: Number.isFinite(refreshDays) ? refreshDays : COOP_DEFAULT_REFRESH_DAYS,
+      refreshDays,
     });
-    console.log(
-      `♻️  Coop detail reuse result: ${plan.reuseUrls.size} reused, ${pageCache.size} read; `
-      + `stamped records ${age.stamped}, older than the ${refreshDays}d window ${age.olderThanWindow}, oldest ${age.oldestDays}d`,
-    );
+    console.log(formatReuseResult('Coop', { reused: plan.reuseUrls.size, read: pageCache.size }, age, refreshDays));
   }
   const crawlDiff = stats.crawlDiff;
   if (stats.total === 0) {
