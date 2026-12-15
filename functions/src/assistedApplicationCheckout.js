@@ -276,6 +276,7 @@ function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttemp
     ...order,
     expectedAmountCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
     paymentStatus: 'pending',
+    candidateProposalEmailDefault: true,
     submissionStatus: 'awaiting_payment',
     customerEmail: presentation.customerEmail || null,
     applicantName: null,
