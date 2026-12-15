@@ -822,7 +822,7 @@
     },
     "slugByLocale": {
       "it": "centro-di-prova-tecnico-di-sistema-m-f-d-rheinmetall-air-defence-ag-studen",
-      "en": "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen",
+      "en": "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen-d4db5545",
       "de": "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648",
       "fr": "centre-d-essai-du-technicien-du-systeme-m-f-d-rheinmetall-air-defence-ag-studen"
     },
@@ -834,9 +834,12 @@
         "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
       ],
       "en": [
-        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648",
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen",
+        "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen"
       ],
       "fr": [
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648",
         "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
       ]
     },
@@ -855,10 +858,18 @@
       },
       "de": {
         "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648": "SZ"
+      },
+      "en": {
+        "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen-d4db5545": "SZ",
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648": "SZ"
+      },
+      "fr": {
+        "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen-44e75648": "SZ"
       }
     },
     "previousSlugs": [
-      "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen"
+      "systemtechniker-erprobungszentrum-m-w-d-rheinmetall-air-defence-ag-studen",
+      "system-technician-test-centre-m-f-d-rheinmetall-air-defence-ag-studen"
     ]
   },
   {
