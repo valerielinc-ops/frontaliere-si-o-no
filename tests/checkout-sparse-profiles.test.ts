@@ -733,9 +733,13 @@ describe('allow-list sparse: il codice caricato deve essere materializzato', () 
       (step: any) => step?.name === 'Build non-IT sitemap family bridge evidence',
     );
     const entries = checkoutEntryPoints(String(evidenceStep?.run ?? ''), {});
+    const sparseText = sparse.join('\n');
+    const closure = transitiveClosure(entries, { staticOnly: true }).map(({ rel }) => rel);
+    const missing = closure.filter((rel) => !sparseIncludesPath(sparseText, rel));
 
     expect(entries).toEqual(['scripts/ci/build-sitemap-family-bridge-evidence.mjs']);
-    expect(uncoveredAllowListCode(sparse, entries, { cone: false })).toEqual([]);
+    expect(closure).toContain('build-plugins/shared/weeklyEmployersRoutes.mjs');
+    expect(missing).toEqual([]);
   }, TIMEOUT);
 
   it('riconosce un file aperto per nome dalla radice, non una stringa qualsiasi', () => {
