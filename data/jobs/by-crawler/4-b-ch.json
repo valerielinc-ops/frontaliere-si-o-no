@@ -1,7 +1,7 @@
 {
   "crawlerKey": "4-b-ch",
-  "assembledAt": "2026-12-08T22:00:06.186Z",
-  "runId": "48164768967",
+  "assembledAt": "2026-12-15T15:39:53.282Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "4-b-ch-888158835ed4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "source": "4B AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:59:37.154Z",
+      "crawledAt": "2026-12-15T15:39:49.756Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -54,7 +54,9 @@
       "applyUrl": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-07T21:38:38.272Z",
+      "previousSlugs": [
+        "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch"
@@ -66,9 +68,7 @@
           "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-07T21:38:38.272Z",
       "salaryMin": 27800,
       "salaryMax": 42400,
       "salarySource": "estimated",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:59:37.154Z",
+      "validThrough": "2027-02-11T15:39:49.756Z",
       "validThroughSource": "last-observed-window"
     }
   ]
