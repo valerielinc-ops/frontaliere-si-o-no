@@ -18,9 +18,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # git/jq/curl/python3/ca-certificates/util-linux (flock) come richiesto dal
 # launcher; `time` e procps per le misure di durata e memoria; gh serve a
-# github-issue-creator.mjs e a git-commit-data.sh (stesso eseguibile dei runner).
+# github-issue-creator.mjs e a git-commit-data.sh (stesso eseguibile dei runner);
+# xvfb + xauth per `xvfb-run -a npm run jobs:update:alten|grace` (i membri con browser non headless):
+# senza xauth `xvfb-run` esce con «xauth command not found» (C4 del 15-12-2026: alten, grace).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git jq curl python3 ca-certificates util-linux time procps gnupg \
+ && apt-get install -y --no-install-recommends git jq curl python3 ca-certificates util-linux time procps gnupg xvfb xauth \
  && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /usr/share/keyrings/githubcli-archive-keyring.gpg \
  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list \
  && apt-get update && apt-get install -y --no-install-recommends gh \

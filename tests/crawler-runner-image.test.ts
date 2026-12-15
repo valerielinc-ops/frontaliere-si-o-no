@@ -56,4 +56,11 @@ describe('immagine del runner: tag e base riproducibili', () => {
     expect(run.stdout).toMatch(/^\[\+\d+\.\ds\] uno\n\[\+\d+\.\ds\] \{ a: 1 \}\n$/u);
     expect(run.stderr).toMatch(/^\[\+\d+\.\ds\] due 3\n$/u);
   });
+
+  it('xvfb-run funziona nell\'immagine: xvfb e xauth sono installati esplicitamente (alten e grace girano con xvfb-run -a)', () => {
+    const dockerfile = read('Dockerfile');
+    const apt = /apt-get install -y --no-install-recommends ([^\\\n]+)/u.exec(dockerfile)?.[1].split(/\s+/u) ?? [];
+    expect(apt).toContain('xvfb');
+    expect(apt).toContain('xauth');
+  });
 });
