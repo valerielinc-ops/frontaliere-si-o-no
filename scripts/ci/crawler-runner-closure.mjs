@@ -282,6 +282,40 @@ export function escapeSparsePath(rel) {
   return `/${rel.replace(/([\\*?[\]])/gu, '\\$1').replace(/^([#!])/u, '\\$1')}`;
 }
 
+/**
+ * `npm run <nome>` nei passi di un workflow o in uno script npm: il comando vero sta in package.json
+ * (`jobs:update:coop` -> `node scripts/update-coop-jobs.mjs`) e la chiusura per import non lo vede.
+ * Senza questo il membro parte con ERR_MODULE_NOT_FOUND (C3 del 2026-12-14, gruppo 01: 17 gruppi su 25
+ * lanciano i membri con `npm run`). Segue anche gli script che chiamano altri script npm.
+ * Restituisce i path `scripts/...` citati dai comandi degli script npm raggiunti dal testo.
+ */
+export function npmScriptRefs(text, packageJsonText, treeSet) {
+  let scripts = {};
+  try { scripts = JSON.parse(packageJsonText)?.scripts ?? {}; } catch { return []; }
+  const found = new Set();
+  const seenNames = new Set();
+  const queue = [];
+  const enqueue = (source) => {
+    for (const match of source.matchAll(/\bnpm\s+(?:run|run-script)\s+(?:-[-\w]+\s+)*([\w:.@/-]+)/gu)) queue.push(match[1]);
+  };
+  enqueue(text);
+  while (queue.length > 0) {
+    const name = queue.pop();
+    if (seenNames.has(name)) continue;
+    seenNames.add(name);
+    const command = scripts[name];
+    if (typeof command !== 'string') continue;
+    const literal = new RegExp(SCRIPT_LITERAL_RE.source, 'gu');
+    let match;
+    while ((match = literal.exec(command))) {
+      const target = resolveInTree('package.json', match[1], treeSet);
+      if (target && !target.startsWith('data/')) found.add(target);
+    }
+    enqueue(command);
+  }
+  return [...found].sort();
+}
+
 export function groupClosure({ group, treeList, root = '.' }) {
   const treeSet = new Set(treeList);
   const id = String(group).padStart(2, '0');
@@ -297,6 +331,11 @@ export function groupClosure({ group, treeList, root = '.' }) {
   };
   const keys = workflowText ? groupMemberKeys(workflowText) : [];
   const roots = [...FIXED_CODE_ROOTS, workflowRel];
+  if (workflowText) {
+    let packageJsonText = '';
+    try { packageJsonText = fs.readFileSync(path.join(root, 'package.json'), 'utf8'); } catch { /* il giro 0 porta package.json */ }
+    roots.push(...npmScriptRefs(workflowText, packageJsonText, treeSet));
+  }
   if (workflowText) {
     SCRIPT_LITERAL_RE.lastIndex = 0;
     let match;
