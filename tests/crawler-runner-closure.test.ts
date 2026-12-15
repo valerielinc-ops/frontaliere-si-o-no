@@ -7,6 +7,7 @@ import {
   FIXED_CODE_ROOTS,
   SHARED_DATA_DIRS,
   shellSiblingRefs,
+  npmScriptRefs,
   shellRefs,
   shellMissingRefs,
   SHELL_DELIVERY_RE,
@@ -120,6 +121,48 @@ describe('script di shell: fratelli chiamati per nome', () => {
       'echo data/x.js',
     ].join('\n');
     expect(shellSiblingRefs('scripts/lib/a.sh', text, tree).sort()).toEqual(['scripts/ci/d.mjs', 'scripts/lib/b.sh', 'scripts/lib/c.mjs']);
+  });
+});
+
+describe('script npm: i membri partono con `npm run`', () => {
+  const tree = new Set(['scripts/update-coop-jobs.mjs', 'scripts/update-b-jobs.mjs', 'scripts/lib/helper.mjs', 'data/x.json']);
+  const pkg = JSON.stringify({ scripts: {
+    'jobs:update:coop': 'node scripts/update-coop-jobs.mjs',
+    'jobs:update:b': 'npm run jobs:update:b:inner && echo ok',
+    'jobs:update:b:inner': 'node --max-old-space-size=4096 scripts/update-b-jobs.mjs --x scripts/lib/helper.mjs',
+    'loop': 'npm run loop',
+    'dati': 'node scripts/missing.mjs data/x.json',
+  } });
+
+  it('risolve il comando in package.json, anche annidato, e ignora script inesistenti, cicli e dati', () => {
+    const wf = [
+      'run: npm run jobs:update:coop',
+      '  npm run -s jobs:update:b',
+      '  npm run nome-che-non-esiste',
+      '  npm run loop',
+      '  npm run dati',
+    ].join('\n');
+    expect(npmScriptRefs(wf, pkg, tree)).toEqual(['scripts/lib/helper.mjs', 'scripts/update-b-jobs.mjs', 'scripts/update-coop-jobs.mjs']);
+    expect(npmScriptRefs('niente', pkg, tree)).toEqual([]);
+    expect(npmScriptRefs('npm run jobs:update:coop', '{ non json', tree)).toEqual([]);
+  });
+
+  it('sul repository, per tutti e 25 i gruppi, ogni script chiamato con `npm run` e\' nella chiusura', () => {
+    const tracked = trackedFiles();
+    const trackedSet = new Set(tracked);
+    const packageJson = fs.readFileSync(path.join(REPO, 'package.json'), 'utf8');
+    let checked = 0;
+    for (let n = 1; n <= 25; n += 1) {
+      const id = String(n).padStart(2, '0');
+      const workflow = fs.readFileSync(path.join(REPO, `.github/workflows/crawler-group-${id}.yml`), 'utf8');
+      const refs = npmScriptRefs(workflow, packageJson, trackedSet);
+      const paths = new Set(groupClosure({ group: id, treeList: tracked, root: REPO }).paths);
+      for (const ref of refs) expect(paths.has(ref), `gruppo ${id}: ${ref}`).toBe(true);
+      checked += refs.length;
+    }
+    expect(checked).toBeGreaterThan(100);
+    // il caso di C3: coop (gruppo 01) parte con `npm run jobs:update:coop`
+    expect(groupClosure({ group: '01', treeList: tracked, root: REPO }).paths).toContain('scripts/update-coop-jobs.mjs');
   });
 });
 
