@@ -114,12 +114,15 @@ export function evaluateRobots(robotsText, path, agentToken = 'frontalierebot') 
     else if (field === 'crawl-delay') current.delay = Math.max(0, Number(value) || 0);
   }
   const token = String(agentToken).toLowerCase();
-  const group = groups.find((entry) => entry.agents.some((agent) => agent !== '*' && token.includes(agent)))
-    || groups.find((entry) => entry.agents.includes('*'));
-  if (!group) return { allowed: true, crawlDelayMs: 0 };
-  const crawlDelayMs = Math.min(ROBOTS_MAX_CRAWL_DELAY_MS, group.delay * 1000);
+  // RFC 9309: every group that names our product token applies, and their rules
+  // are merged (a second group for the same crawler adds to the first, it does
+  // not hide behind it); the `*` groups apply only when no group names us.
+  const named = groups.filter((entry) => entry.agents.some((agent) => agent !== '*' && token.includes(agent)));
+  const matching = named.length ? named : groups.filter((entry) => entry.agents.includes('*'));
+  if (!matching.length) return { allowed: true, crawlDelayMs: 0 };
+  const crawlDelayMs = Math.min(ROBOTS_MAX_CRAWL_DELAY_MS, Math.max(...matching.map((entry) => entry.delay)) * 1000);
   let best = null;
-  for (const rule of group.rules) {
+  for (const rule of matching.flatMap((entry) => entry.rules)) {
     if (!rule.pattern) continue; // "Disallow:" with no value allows everything
     const source = rule.pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
     const regex = new RegExp(`^${source.endsWith('\\$') ? source.slice(0, -2) + '$' : source}`);
@@ -289,7 +292,7 @@ export function createAntiBotFetcher({
       if (challenged) stats.challenged += 1;
       else stats.refused += 1;
       // Only a throttle is worth another try; a settled challenge or a 404 is not.
-      const throttled = page.status === 429 || page.status === 403 || page.status === 503;
+      const throttled = !challenged && (page.status === 429 || page.status === 403 || page.status === 503);
       if (!throttled || attempt >= BACKOFF_MS.length) {
         log(`⚠️ antibot-fetch[${step}] ${host}: HTTP ${page.status}${challenged ? ' (challenge not cleared)' : ''} for ${url.pathname} [${page.body.length} bytes: ${page.body.replace(/\s+/g, ' ').slice(0, 120)}]`);
         return null;

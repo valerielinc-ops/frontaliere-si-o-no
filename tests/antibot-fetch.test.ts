@@ -60,6 +60,15 @@ describe('evaluateRobots', () => {
     expect(evaluateRobots('User-agent: *\nDisallow: /', '/x').allowed).toBe(false);
   });
 
+  it('merges every group that names our crawler and lets the more specific rule win', () => {
+    const text = 'User-agent: frontalierebot\nAllow: /public\n\nUser-agent: frontalierebot\nDisallow: /secret\n\nUser-agent: *\nDisallow: /';
+    expect(evaluateRobots(text, '/secret').allowed).toBe(false);
+    expect(evaluateRobots(text, '/public').allowed).toBe(true);
+    expect(evaluateRobots(text, '/other').allowed).toBe(true);
+    expect(evaluateRobots('User-agent: *\nDisallow: /a\n\nUser-agent: *\nDisallow: /b', '/b').allowed).toBe(false);
+    expect(evaluateRobots('User-agent: frontalierebot\nCrawl-delay: 2\n\nUser-agent: frontalierebot\nCrawl-delay: 6', '/x').crawlDelayMs).toBe(6000);
+  });
+
   it('caps an absurd crawl delay', () => {
     expect(evaluateRobots('User-agent: *\nCrawl-delay: 9999', '/x').crawlDelayMs).toBe(30_000);
   });
@@ -129,6 +138,13 @@ describe('createAntiBotFetcher', () => {
     expect(h.calls.filter((c) => c.url === 'https://example.test/gone')).toHaveLength(1);
     expect(await fetcher.fetchHtml('https://example.test/chal')).toBeNull();
     expect(h.calls.filter((c) => c.url === 'https://example.test/chal')).toHaveLength(1);
+    // a 403 that is a challenge page is not a throttle: no second try either
+    const forbidden = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      'https://example.test/403chal': [{ status: 403, body: CHALLENGE }],
+    });
+    expect(await createAntiBotFetcher(forbidden.options).fetchHtml('https://example.test/403chal')).toBeNull();
+    expect(forbidden.calls.filter((c) => c.url === 'https://example.test/403chal')).toHaveLength(1);
     expect(fetcher.stats.challenged).toBe(1);
   });
 
