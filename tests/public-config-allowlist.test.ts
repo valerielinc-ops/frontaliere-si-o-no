@@ -48,4 +48,8 @@ describe('public config allowlist', () => {
   it('has no duplicate keys', () => {
     expect(new Set(PUBLIC_CONFIG_KEYS).size).toBe(PUBLIC_CONFIG_KEYS.length);
   });
+
+  it('exposes the nonsecret assisted-application payment provider hint', () => {
+    expect(PUBLIC_CONFIG_KEYS).toContain('ASSISTED_APPLICATION_PAYMENT_PROVIDER');
+  });
 });

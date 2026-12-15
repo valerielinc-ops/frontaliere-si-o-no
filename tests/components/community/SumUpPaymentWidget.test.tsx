@@ -26,7 +26,10 @@ vi.mock('@/services/firebase', () => firebaseMocks);
 
 import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
 
-const mount = vi.fn((_options: { onResponse: (type: string, body: unknown) => void }) => ({ unmount: vi.fn() }));
+const mount = vi.fn((_options: {
+  onResponse: (type: string, body: unknown) => void;
+  onLoad?: () => void;
+}) => ({ unmount: vi.fn() }));
 
 const renderWidget = (overrides: Partial<ComponentProps<typeof SumUpPaymentWidget>> = {}) => {
   const props: ComponentProps<typeof SumUpPaymentWidget> = {
@@ -65,12 +68,15 @@ describe('SumUpPaymentWidget', () => {
 
     await act(async () => {});
 
-    expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'false');
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'true');
     expect(mount).toHaveBeenCalledWith(expect.objectContaining({
       checkoutId: 'checkout-1',
       amount: '2.99',
       currency: 'EUR',
     }));
+
+    act(() => mount.mock.calls[0][0].onLoad?.());
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'false');
   });
 
   it('supports a different checkout amount and title for the concierge service', async () => {

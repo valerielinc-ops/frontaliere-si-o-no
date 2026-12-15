@@ -36,6 +36,7 @@ import { cdnImageUrl } from '@/services/cdnImageBase';
 import { resolveJobApplicationUrl } from '@/services/jobApplicationDestination';
 import { CompanyDossierCard } from '@/components/community/CompanyDossierCard';
 import { JobPreApplyChecklist, type ATSApplicationFormSnapshot } from '@/components/community/JobPreApplyChecklist';
+import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import type { CantonJobsData, CityJobsData, SwissBubbleMapCopy } from '@/components/community/SwissBubbleMap';
 import { JobDetailLinkedInPeopleButton } from '@/components/community/JobDetailPresentation';
 import { openJobAlertForm, requestJobAlertOpen } from '@/services/jobAlertOpenSignal';
@@ -8410,6 +8411,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // paid choice the rewarded offer shows before the Offerwall (`trigger`).
  const startAssistedCheckout = async (job: JobListing, extra: Record<string, unknown> = {}) => {
   if (assistedCheckoutBusy) return;
+  preloadSumUpPaymentWidget();
   setAssistedCheckoutBusy(true);
   setAssistedCheckoutError(null);
   trackAssistedApplicationEvent(

@@ -232,7 +232,7 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(
-      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy\) return;/,
+      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy\) return;\s*preloadSumUpPaymentWidget\(\);\s*setAssistedCheckoutBusy\(true\);/,
     );
     expect(jobBoardSource).toContain(
       "experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',",

@@ -13,6 +13,8 @@ import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_PRICE_EUR_CENTS } from './applicationConciergeConstants.js';
 
+// Nonsecret routing hint: also allowlisted so the client can preload only the
+// active provider's payment widget after an explicit paid intent.
 export const ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY = 'ASSISTED_APPLICATION_PAYMENT_PROVIDER';
 export const SUMUP_API_KEY_RC_KEY = 'SUMUP_API_KEY';
 export const SUMUP_MERCHANT_CODE_RC_KEY = 'SUMUP_MERCHANT_CODE';

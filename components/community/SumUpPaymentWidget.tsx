@@ -3,11 +3,7 @@ import { createPortal } from 'react-dom';
 import { AlertCircle, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
 import { useTranslation, type Locale } from '@/services/i18n';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/services/assistedApplicationExperiment';
-
-const SUMUP_SDK_SRC = 'https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js';
-const SUMUP_GOOGLE_PAY_MERCHANT_ID_RC_KEY = 'SUMUP_GOOGLE_PAY_MERCHANT_ID';
-const SUMUP_GOOGLE_PAY_MERCHANT_NAME = 'Frontaliere Ticino';
-const SUMUP_GOOGLE_PAY_CONFIG_TIMEOUT_MS = 1500;
+import { loadSumUpPaymentWidgetResources } from '@/services/sumUpPaymentWidgetResources';
 const SUMUP_LOCALE: Record<Locale, string> = {
   it: 'it-CH',
   en: 'en-GB',
@@ -42,60 +38,6 @@ interface SumUpCardApi {
 declare global {
   interface Window {
     SumUpCard?: SumUpCardApi;
-  }
-}
-
-let sdkPromise: Promise<void> | null = null;
-
-function loadSumUpSdk(): Promise<void> {
-  if (typeof window !== 'undefined' && window.SumUpCard) return Promise.resolve();
-  if (sdkPromise) return sdkPromise;
-
-  sdkPromise = new Promise<void>((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${SUMUP_SDK_SRC}"]`);
-    if (existing) {
-      if (window.SumUpCard) {
-        resolve();
-        return;
-      }
-      existing.addEventListener('load', () => resolve(), { once: true });
-      existing.addEventListener('error', () => reject(new Error('sumup_sdk_load_failed')), { once: true });
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = SUMUP_SDK_SRC;
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error('sumup_sdk_load_failed'));
-    document.head.appendChild(script);
-  }).catch((error) => {
-    sdkPromise = null;
-    throw error;
-  });
-
-  return sdkPromise;
-}
-
-async function loadSumUpGooglePayOptions(): Promise<SumUpMountOptions['googlePay']> {
-  try {
-    const merchantId = await Promise.race([
-      import('@/services/firebase').then(({ getConfigValue }) =>
-        getConfigValue(SUMUP_GOOGLE_PAY_MERCHANT_ID_RC_KEY),
-      ),
-      new Promise<string>((resolve) => {
-        window.setTimeout(() => resolve(''), SUMUP_GOOGLE_PAY_CONFIG_TIMEOUT_MS);
-      }),
-    ]);
-    const normalizedMerchantId = merchantId.trim();
-    if (!normalizedMerchantId) return undefined;
-    return {
-      merchantId: normalizedMerchantId,
-      merchantName: SUMUP_GOOGLE_PAY_MERCHANT_NAME,
-    };
-  } catch {
-    // A missing/unavailable RC value must never disable the regular card form.
-    return undefined;
   }
 }
 
@@ -168,8 +110,8 @@ export default function SumUpPaymentWidget({
     let card: SumUpCardInstance | null = null;
     setSdkLoading(true);
 
-    void Promise.all([loadSumUpSdk(), loadSumUpGooglePayOptions()])
-      .then(([, googlePay]) => {
+    void loadSumUpPaymentWidgetResources()
+      .then(({ googlePay }) => {
         if (cancelled) return;
         const sumUpCard = window.SumUpCard;
         if (!sumUpCard) throw new Error('sumup_sdk_unavailable');
@@ -189,7 +131,6 @@ export default function SumUpPaymentWidget({
             if (!cancelled) setSdkLoading(false);
           },
         });
-        if (!cancelled) setSdkLoading(false);
       })
       .catch((error: unknown) => {
         if (!cancelled) {

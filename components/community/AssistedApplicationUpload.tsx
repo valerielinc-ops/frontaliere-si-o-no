@@ -7,6 +7,7 @@ import { AssistedApplicationEmployerResponse } from '@/components/community/Assi
 import { parseEmployerResponse, parseEmployerResponseTimeline } from '@/services/assistedApplicationEmployerResponse';
 import { buildPath } from '@/services/router';
 import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
+import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { hasAssistedApplicationConsent } from '@/functions/src/assistedApplicationConstants.js';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
@@ -381,6 +382,9 @@ export default function AssistedApplicationUpload({
 
   const handleResumePayment = useCallback(async (source: 'automatic' | 'manual' = 'manual') => {
     if (paymentResumeInFlight.current) return;
+    if (order?.paymentProvider === 'sumup' || order?.sumupCheckoutId) {
+      preloadSumUpPaymentWidget('sumup');
+    }
     paymentResumeInFlight.current = true;
     const expectedAuthUid = authUser?.uid || null;
     const path = window.location.pathname;

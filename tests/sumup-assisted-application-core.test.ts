@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { PUBLIC_CONFIG_KEYS } from '../functions/src/publicConfigKeys.js';
 
 const remoteConfig = vi.hoisted(() => vi.fn(async (key: string) => {
   const values: Record<string, string> = {
@@ -25,6 +26,7 @@ const {
   createSumUpApplicationConciergeCheckout,
   createSumUpPaymentTestCheckout,
   getAssistedApplicationPaymentProvider,
+  ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY,
   latestSumUpTransaction,
   refundSumUpTransaction,
   retrieveSumUpCheckout,
@@ -48,6 +50,10 @@ beforeEach(() => {
   fetchMock.mockReset();
 });
 describe('SumUp assisted-application payment client', () => {
+  it('exposes the same nonsecret provider switch used by the checkout endpoint', () => {
+    expect(PUBLIC_CONFIG_KEYS).toContain(ASSISTED_APPLICATION_PAYMENT_PROVIDER_RC_KEY);
+  });
+
   it('selects the newest transaction by timestamp, not array position', () => {
     expect(latestSumUpTransaction({
       transactions: [
