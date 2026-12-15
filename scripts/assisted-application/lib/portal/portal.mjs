@@ -12561,6 +12561,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     // typed values or replacing control ids between applyActions and clickFirst.
     const livePasswordValuesMissing = async (snapshotToCheck) => {
       const pwFields = (snapshotToCheck?.fields || []).filter((field) => field.inputType === 'password');
+      if (!pwFields.length) return true;
       for (const field of pwFields) {
         if (!await passwordControlMatches(page, field, password)) return true;
       }
@@ -12602,11 +12603,11 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
           return await technicalStop('privacy_question_surface_moved');
         }
         registrationSnapshot = confirmedRaw ? accountRegistrationSnapshot(confirmedRaw) : freshSnapshot;
-        if (await livePasswordValuesMissing(registrationSnapshot)) {
-          return await technicalStop('registration_answer_unconfirmed');
-        }
       } else {
         registrationSnapshot = freshSnapshot;
+      }
+      if (await livePasswordValuesMissing(registrationSnapshot)) {
+        return await technicalStop('registration_answer_unconfirmed');
       }
     }
     await saveCredentialBeforeCreate();
