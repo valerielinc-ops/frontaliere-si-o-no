@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kliniken-valens",
-  "assembledAt": "2026-12-08T21:27:31.137Z",
+  "assembledAt": "2026-12-13T20:12:56.807Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -8938,12 +8938,12 @@
     },
     {
       "id": "kliniken-valens-97b42d8e1fc8",
-      "slug": "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen",
+      "slug": "fisioterapista-m-f-a-40-60-kliniken-valens-st-gallen",
       "slugByLocale": {
         "de": "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen",
-        "it": "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen",
-        "en": "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen",
-        "fr": "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen"
+        "it": "fisioterapista-m-f-a-40-60-kliniken-valens-st-gallen",
+        "en": "physiotherapist-m-f-a-40-60-kliniken-valens-st-gallen",
+        "fr": "physiotherapeute-h-f-a-40-60-kliniken-valens-st-gallen"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9005,7 +9005,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:27:25.123Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:27:25.123Z"
+      "firstSeenAt": "2026-12-08T21:27:25.123Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen"
+        ],
+        "en": [
+          "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen"
+        ],
+        "fr": [
+          "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeut-in-m-w-a-40-60-kliniken-valens-st-gallen"
+      ]
     },
     {
       "id": "kliniken-valens-7a4a5db16c1a",

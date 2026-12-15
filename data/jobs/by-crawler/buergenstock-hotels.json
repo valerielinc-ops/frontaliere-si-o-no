@@ -1,6 +1,6 @@
 {
   "crawlerKey": "buergenstock-hotels",
-  "assembledAt": "2026-12-08T21:30:45.675Z",
+  "assembledAt": "2026-12-13T19:54:41.610Z",
   "runId": "48164359364",
   "jobs": [
     {
@@ -2202,7 +2202,7 @@
       "slugByLocale": {
         "it": "responsabile-del-bar-f-m-i-burgenstock-hotels-ag-obburgen",
         "en": "bar-manager-f-m-i-burgenstock-hotels-ag-obburgen",
-        "de": "bar-manager-w-m-i-buergenstock-hotels-obburgen",
+        "de": "bar-manager-w-m-i-burgenstock-hotels-ag-obburgen",
         "fr": "gestionnaire-de-barres-w-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -2248,8 +2248,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "bar-manager-w-m-i-buergenstock-hotels-obburgen",
-        "bar-manager-w-m-i-burgenstock-hotels-ag-obburgen"
+        "bar-manager-w-m-i-buergenstock-hotels-obburgen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2259,7 +2258,7 @@
           "bar-manager-w-m-i-buergenstock-hotels-obburgen"
         ],
         "de": [
-          "bar-manager-w-m-i-burgenstock-hotels-ag-obburgen"
+          "bar-manager-w-m-i-buergenstock-hotels-obburgen"
         ],
         "fr": [
           "bar-manager-w-m-i-buergenstock-hotels-obburgen"
@@ -3006,12 +3005,16 @@
         ],
         "it": [
           "floristin-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "de": [
+          "floristin-w-m-i-burgenstock-hotels-ag-obburgen"
         ]
       },
       "previousSlugs": [
         "florist-f-m-i-burgenstock-hotels-ag-obburgen",
         "fleuriste-f-m-i-burgenstock-hotels-ag-obburgen",
-        "floristin-w-m-i-buergenstock-hotels-obburgen"
+        "floristin-w-m-i-buergenstock-hotels-obburgen",
+        "floristin-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -3355,11 +3358,15 @@
         ],
         "it": [
           "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "de": [
+          "f-b-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
         ]
       },
       "previousSlugs": [
         "f-b-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
+        "f-b-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
+        "f-b-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -3965,12 +3972,12 @@
     },
     {
       "id": "buergenstock-hotels-b2edb723e6c6",
-      "slug": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen",
+      "slug": "junior-sous-chef-banchetti-m-f-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen",
-        "it": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen",
+        "it": "junior-sous-chef-banchetti-m-f-i-burgenstock-hotels-ag-obburgen",
         "en": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen",
-        "fr": "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen"
+        "fr": "banquet-junior-sous-chef-m-f-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4044,16 +4051,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:29:49.331Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:49.331Z"
+      "firstSeenAt": "2026-12-08T21:29:49.331Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen"
+        ]
+      },
+      "previousSlugs": [
+        "junior-sous-chef-banqueting-m-w-i-buergenstock-hotels-obburgen"
+      ]
     },
     {
       "id": "buergenstock-hotels-82f551fa6297",
-      "slug": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "demi-chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "en": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "it": "demi-chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "en": "demi-chef-de-partie-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "fr": "demi-chef-de-partie-saisonnier-100-f-h-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4126,15 +4144,29 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:29:48.882Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:48.882Z"
+      "firstSeenAt": "2026-12-08T21:29:48.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "en": [
+          "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      },
+      "previousSlugs": [
+        "demi-chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+      ]
     },
     {
       "id": "buergenstock-hotels-c51f0e95f8ed",
-      "slug": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "en": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen",
+        "it": "chef-de-partie-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "en": "chef-de-partie-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
         "fr": "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -4208,16 +4240,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:29:48.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:48.266Z"
+      "firstSeenAt": "2026-12-08T21:29:48.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "en": [
+          "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      },
+      "previousSlugs": [
+        "chef-de-partie-saison-100-w-m-i-buergenstock-hotels-obburgen"
+      ]
     },
     {
       "id": "buergenstock-hotels-ad2a19e9a5cd",
-      "slug": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen",
+      "slug": "commissione-di-cucina-colazione-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
         "de": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "it": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "en": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "it": "commissione-di-cucina-colazione-stagione-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "en": "commis-de-cuisine-breakfast-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "fr": "commis-de-cuisine-petit-dejeuner-saison-100-f-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -4290,7 +4333,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:29:47.809Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:29:47.809Z"
+      "firstSeenAt": "2026-12-08T21:29:47.809Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "en": [
+          "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ],
+        "fr": [
+          "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        ]
+      },
+      "previousSlugs": [
+        "commis-de-cuisine-fruhstuck-saison-100-w-m-i-buergenstock-hotels-obburgen"
+      ]
     },
     {
       "id": "buergenstock-hotels-d5cdbb1a7d1f",

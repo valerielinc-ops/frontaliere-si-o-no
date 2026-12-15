@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ikea",
-  "assembledAt": "2026-12-08T21:17:12.711Z",
+  "assembledAt": "2026-12-13T20:08:50.042Z",
   "runId": "48160638464",
   "jobs": [
     {
@@ -885,12 +885,12 @@
     },
     {
       "id": "ikea-2727d184b934",
-      "slug": "fulfilment-operations-coordinator-ikea-ch",
+      "slug": "fulfilment-operations-coordinatore-ikea-vernier",
       "slugByLocale": {
         "fr": "fulfilment-operations-coordinator-ikea-ch",
-        "it": "fulfilment-operations-coordinator-ikea-ch",
-        "en": "fulfilment-operations-coordinator-ikea-ch",
-        "de": "fulfilment-operations-coordinator-ikea-ch"
+        "it": "fulfilment-operations-coordinatore-ikea-vernier",
+        "en": "fulfillment-operations-coordinator-ikea-vernier",
+        "de": "fulfilment-operations-koordinator-ikea-vernier"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -963,7 +963,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-08T21:17:00.413Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:17:00.413Z"
+      "firstSeenAt": "2026-12-08T21:17:00.413Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ],
+        "en": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ],
+        "de": [
+          "fulfilment-operations-coordinator-ikea-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fulfilment-operations-coordinator-ikea-ch"
+      ]
     },
     {
       "id": "ikea-64aaf9247e78",
@@ -3181,8 +3195,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch",
         "it": "collaboratore-trice-zweite-chance-markt-100-ikea-lyssach",
-        "en": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch",
-        "fr": "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        "en": "second-chance-market-employee-100-ikea-lyssach",
+        "fr": "collaborateur-rice-au-marche-de-la-deuxieme-chance-100-ikea-lyssach"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3229,6 +3243,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-zweite-chance-markt-100-ikea-ch"
         ]
       },

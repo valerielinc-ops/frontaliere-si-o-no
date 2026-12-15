@@ -5,6 +5,7 @@
  * parseSwissDate(), stripHtml(), normalizeSpace().
  */
 import { describe, it, expect } from 'vitest';
+import { resolveActiveJobPostingDeadline } from '@/scripts/lib/jobposting-field-enrichment.mjs';
 
 import {
   parseListingPage,
@@ -190,6 +191,34 @@ describe('parseListingPage', () => {
     expect(jobs[0].pdfUrl).toBe('https://www.lugano.ch/downloadConcorsi?name=Allegato1.pdf&unid=ABC123');
     expect((jobs as any).discoveredCount).toBe(2);
     expect((jobs as any).fetchOutcome).toBe('ok');
+  });
+
+  it('uses the labelled application deadline before a synthetic JobPosting window', () => {
+    const year = new Date().getUTCFullYear() + 1;
+    const [listing] = parseListingPage(`<ul><li>
+      <strong>Impiegato/a amministrativo/a (pubblicato il 01.01.${year})</strong>
+      <table><tr><th>SCADENZA</th><td>4 gennaio ${year}</td></tr></table>
+      <a href="/downloadConcorsi/impiegati.pdf">Capitolato</a>
+    </li></ul>`);
+    expect(listing.deadline).toBe(`${year}-01-04`);
+    const job = { ...buildJob(listing), validThrough: `${year}-02-01`, validThroughSource: 'last-observed-window' };
+    expect(resolveActiveJobPostingDeadline(job, new Date(`${year}-01-03T12:00:00Z`))).toEqual({
+      validThrough: `${year}-01-04T23:59:59.999Z`,
+      validThroughSource: 'source',
+    });
+    expect(resolveActiveJobPostingDeadline({ ...job, companyKey: 'other' }, new Date(`${year}-01-03T12:00:00Z`))
+      .validThroughSource).not.toBe('source');
+  });
+
+  it('keeps an invalid or ambiguous application deadline unknown', () => {
+    const year = new Date().getUTCFullYear() + 1;
+    for (const deadline of [`31 febbraio ${year}`, `4 gennaio ${year} / Scadenza: 5 gennaio ${year}`]) {
+      const [listing] = parseListingPage(`<ul><li><strong>Impiegato/a</strong>
+        <span>• Scadenza: ${deadline}</span>
+        <a href="/downloadConcorsi/impiegati.pdf">Capitolato</a>
+      </li></ul>`);
+      expect(listing.deadline).toBe('');
+    }
   });
 
   it('keeps vacancy cards when document and action links are nested list items', () => {

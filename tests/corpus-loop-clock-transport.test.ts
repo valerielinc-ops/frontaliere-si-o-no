@@ -75,6 +75,7 @@ describe('corpus loop-clock workflow transport', () => {
 
   it('keeps the transport scoped to the external workflow', () => {
     const workflow = readFileSync(resolve(ROOT, '.github/workflows/sync-loop-clock-to-corpus.yml'), 'utf8');
+    expect(workflow).toContain('/scripts/ci/lib/corpus-transport-guard.sh');
     expect(workflow).toContain('secrets.FIREBASE_SERVICE_ACCOUNT_JSON');
     expect(workflow).toContain('const token = await readCorpusGitHubPat()');
     expect(workflow).toContain('CORPUS_GITHUB_PAT: token');

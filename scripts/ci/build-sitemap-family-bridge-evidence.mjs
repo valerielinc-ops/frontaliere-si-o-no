@@ -9,7 +9,11 @@ import { readSitemapSnapshot } from '../lib/sitemap-snapshot.mjs';
 import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_CHURN_TOLERANCE,
+  SITEMAP_DEMAND_NOINDEX_DECISION_REASON,
+  SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES,
+  SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
   SITEMAP_FAMILY_NOINDEX_HUB_REASON,
+  loadSitemapDemandNoindexDecisions,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_FAMILIES,
@@ -457,6 +461,44 @@ export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentS
           });
           continue;
         }
+      }
+      // Upcoming event detail the P1 demand gate set noindex,follow in this build:
+      // fail-closed per URL. It needs the demand-noindex receipt (the plugin lists
+      // only the details the gate really decided on), a recorded decision with
+      // zero impressions read, and a real page that is noindex,follow with a
+      // canonical on itself. A hub, a thin page, an `index` page or anything the
+      // receipt does not list continues into the low-yield checks below.
+      const demandReceiptFamily = SITEMAP_DEMAND_NOINDEX_RECEIPT_FAMILIES[family];
+      if (demandReceiptFamily && receipts.get(demandReceiptFamily)?.get(urlLocale(url))?.has(url)) {
+        const decision = loadSitemapDemandNoindexDecisions(leftOutDir, demandReceiptFamily, urlLocale(url)).get(url);
+        if (decision?.reason !== SITEMAP_DEMAND_NOINDEX_DECISION_REASON || decision.impressions !== 0) {
+          notRetained.push({ family, url, reason: 'demand-noindex receipt carries no valid gate decision for this URL' });
+          continue;
+        }
+        const demandCandidate = routeCandidates(url).find((relative) => reader.exists(relative));
+        const demandHtml = demandCandidate === undefined ? null : reader.read(demandCandidate);
+        if (demandHtml === null) {
+          notRetained.push({ family, url, reason: 'page file is absent from dist' });
+          continue;
+        }
+        if (!hasNoindexFollow(demandHtml)) {
+          notRetained.push({ family, url, reason: 'demand-gated page is not noindex,follow' });
+          continue;
+        }
+        if (!hasSelfCanonical(demandHtml, url)) {
+          notRetained.push({ family, url, reason: 'page canonical is not the page itself' });
+          continue;
+        }
+        entries.push({
+          family,
+          url,
+          path: demandCandidate,
+          hash: crypto.createHash('sha256').update(demandHtml).digest('hex'),
+          robots: 'noindex,follow',
+          canonicalSelf: true,
+          reason: SITEMAP_FAMILY_DEMAND_NOINDEX_REASON,
+        });
+        continue;
       }
       const leftOut = leftOutFor(family, urlLocale(url));
       if (!leftOut) {

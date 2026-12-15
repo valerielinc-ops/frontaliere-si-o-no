@@ -1,6 +1,6 @@
 {
   "crawlerKey": "emil-frey",
-  "assembledAt": "2026-12-08T21:21:08.290Z",
+  "assembledAt": "2026-12-13T19:59:43.980Z",
   "runId": "48161067716",
   "jobs": [
     {
@@ -6760,8 +6760,8 @@
       "slugByLocale": {
         "de": "automobilverkaufer-in-fur-toyota-emil-frey-safenwil",
         "it": "automobilverkaufer-in-per-toyota-emil-frey-safenwil",
-        "en": "automobilverkaufer-in-fur-toyota-emil-frey-safenwil",
-        "fr": "automobilverkaufer-in-fur-toyota-emil-frey-safenwil"
+        "en": "automotive-salesperson-for-toyota-emil-frey-safenwil",
+        "fr": "vendeur-vendeuse-automobile-chez-toyota-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6810,6 +6810,12 @@
       "previousSlugsByLocale": {
         "it": [
           "automobilverkaufer-in-fur-toyota-emil-frey-safenwil"
+        ],
+        "en": [
+          "automobilverkaufer-in-fur-toyota-emil-frey-safenwil"
+        ],
+        "fr": [
+          "automobilverkaufer-in-fur-toyota-emil-frey-safenwil"
         ]
       },
       "previousSlugs": [
@@ -6835,12 +6841,12 @@
     },
     {
       "id": "emil-frey-52025aab4e8f",
-      "slug": "chef-des-ventes-occasions-emil-frey-les-acacias",
+      "slug": "responsabile-vendite-opportunita-emil-frey-les-acacias",
       "slugByLocale": {
         "fr": "chef-des-ventes-occasions-emil-frey-les-acacias",
-        "it": "chef-des-ventes-occasions-emil-frey-les-acacias",
-        "en": "chef-des-ventes-occasions-emil-frey-les-acacias",
-        "de": "chef-des-ventes-occasions-emil-frey-les-acacias"
+        "it": "responsabile-vendite-opportunita-emil-frey-les-acacias",
+        "en": "head-of-sales-opportunities-emil-frey-les-acacias",
+        "de": "head-of-sales-chancen-emil-frey-les-acacias"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6902,7 +6908,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:20:32.770Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:20:32.770Z"
+      "firstSeenAt": "2026-12-08T21:20:32.770Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-des-ventes-occasions-emil-frey-les-acacias"
+        ],
+        "en": [
+          "chef-des-ventes-occasions-emil-frey-les-acacias"
+        ],
+        "de": [
+          "chef-des-ventes-occasions-emil-frey-les-acacias"
+        ]
+      },
+      "previousSlugs": [
+        "chef-des-ventes-occasions-emil-frey-les-acacias"
+      ]
     },
     {
       "id": "emil-frey-469193a2cb06",

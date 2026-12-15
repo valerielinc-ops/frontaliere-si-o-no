@@ -1,0 +1,27 @@
+{
+  "companyKey": "okjob-ch-3",
+  "companyName": "OK Job SA La Chaux-de-Fonds",
+  "companyHost": "okjob.ch",
+  "verifiedEmployerDomain": "okjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.okjob.ch/offres-demplois/"
+  ],
+  "detailTemplate": "/de/jobangebote/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 11,
+  "sampleTitles": [
+    "14.12.2026 / 43775 Bâle / Fixe Senior Personalberater/in Technik Industrie Logistik (100%) OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeit",
+    "14.12.2026 / 43776 Bâle / Fixe Mitarbeiter Qualitätssicherung 100% OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zertifizie",
+    "14.12.2026 / 43780 Bâle / Fixe Galvaniker/Oberflächentechniker 100% OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zertifizi",
+    "14.12.2026 / 43781 Bâle / Fixe Lean Manager/in 100% OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zertifiziert nach ISO 900",
+    "14.12.2026 / 43790 Berne / Temporaire Reifenpraktiker/-in EBA 80-100% (m/w/d) Du packst gerne mit an, arbeitest sorgfältig und hast Freude an Fahrzeugen? Dann b"
+  ],
+  "canton": "JU",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-14T22:14:17.079Z",
+  "candidateKey": "ok-job-la-chaux-de-fonds@la-chaux-de-fonds"
+}

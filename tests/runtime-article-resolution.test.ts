@@ -22,6 +22,8 @@ import {
   runtimeArticleRecords,
   staticArticleForSlug,
   recoverArticleBodyParts,
+  reloadVerifiedPublishedArticle,
+  hasVerifiedPublishedArticleDocument,
 } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import {
@@ -604,6 +606,41 @@ describe('adoptRuntimeArticle', () => {
       .toContain('poste-italiane-consulenti-finanziari-varese');
   });
 
+  it('adopts the published record for a trusted pending archive link without fetching or publishing HTML', async () => {
+    const fetchMock = stubFetch(fullyPublished);
+    const path = pathFor(POSTE);
+    const bodyKey = `blog.article.${POSTE}.body1`;
+    const previousBody = t(bodyKey);
+    visit(path);
+    document.body.innerHTML = '<div id="root"></div>';
+
+    await expect(adoptRuntimeArticle('frontaliere', 'it', POSTE, {
+      path, deferBodyToArticleView: true,
+    })).resolves.toMatchObject({ id: POSTE, renderable: false, bodyDeferred: true });
+
+    expect(runtimeArticleRecords('frontaliere').map((article) => article.id)).toContain(POSTE);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === path)).toBe(false);
+    expect(t(bodyKey)).toBe(previousBody);
+  });
+
+  it('rejects a clicked ID when its published record explicitly names a different slug', async () => {
+    const fetchMock = stubFetch((url) => {
+      if (url.includes(INDEX_URL)) {
+        return { body: { total: 1, articles: [{ id: POSTE, title: 'Titolo pubblicato', slug: 'slug-canonico-diverso' }] } };
+      }
+      return { ok: false, status: 404 };
+    });
+    const path = pathFor(POSTE);
+    visit(path);
+
+    await expect(adoptRuntimeArticle('frontaliere', 'it', POSTE, {
+      path, deferBodyToArticleView: true,
+    })).resolves.toBeNull();
+
+    expect(runtimeArticleRecords('frontaliere').map((article) => article.id)).not.toContain(POSTE);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === path)).toBe(false);
+  });
+
   it('refuses to render when the id resolves but there is no body — static HTML wins', async () => {
     stubFetch(fullyPublished);
     document.body.innerHTML = '<div id="root"></div>';
@@ -943,5 +980,104 @@ describe('publishedSlugsForIds — the forward map that keeps a new card clickab
   it('fails OPEN when slugs.json is unreachable — no slugs, never a throw', async () => {
     stubFetch((u) => (u.includes('/slugs.json') ? { ok: false, status: 503 } : { ok: false, status: 404 }));
     await expect(publishedSlugsForIds('frontaliere', ['stipendio-netto-2026'])).resolves.toEqual([]);
+  });
+});
+
+describe('verified published article recovery from the list', () => {
+  const path = '/articoli-frontaliere/fixture-published-recovery/';
+  const originalUrl = window.location.href;
+
+  beforeEach(() => window.history.replaceState(null, '', path));
+  afterEach(() => window.history.replaceState(null, '', originalUrl));
+
+  function mockDocument({
+    locale = 'it',
+    canonical = path,
+    status = 200,
+    redirected = false,
+    remoteUrl = new URL(path, window.location.origin).href,
+    noindex = false,
+    noindexHeader = false,
+    duplicateCanonical = false,
+    thin = false,
+    foreignBase = false,
+  } = {}) {
+    const body = thin ? '…' : 'Questo testo editoriale pubblicato appartiene al documento richiesto e rimane leggibile. '.repeat(7);
+    const link = `<link rel="canonical" href="${canonical}">`;
+    const html = `<html lang="${locale}"><head>${foreignBase ? '<base href="https://example.com/">' : ''}${link}${duplicateCanonical ? link : ''}${noindex ? '<meta name="robots" content="noindex,follow">' : ''}</head>
+      <body><main class="seo-static-content"><article class="ft-blog-article"><section><p>${body}</p></section></article></main></body></html>`;
+    const request = vi.fn(async () => ({
+      status, ok: status === 200, redirected, url: remoteUrl,
+      headers: new Headers({ 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': noindexHeader ? 'googlebot: noindex' : '' }),
+      text: async () => html,
+    }));
+    vi.stubGlobal('fetch', request);
+    return request;
+  }
+
+  it('verifies crawlable published article evidence on a different list URL without navigating', async () => {
+    const request = mockDocument();
+    const list = '/articoli-frontaliere/';
+    window.history.replaceState(null, '', list);
+    await expect(hasVerifiedPublishedArticleDocument(path, 'it', new AbortController().signal)).resolves.toBe(true);
+    expect(window.location.pathname).toBe(list);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('aborts a pending document proof and skips verification if navigation already left', async () => {
+    const controller = new AbortController();
+    const request = vi.fn(async (_path: string, { signal }: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      signal?.addEventListener('abort', () => reject(new Error('navigation ended')), { once: true });
+    }));
+    vi.stubGlobal('fetch', request);
+    const pending = hasVerifiedPublishedArticleDocument(path, 'it', controller.signal);
+    controller.abort();
+    await expect(pending).resolves.toBe(false);
+    await expect(hasVerifiedPublishedArticleDocument(path, 'it', controller.signal)).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses one GET and performs one reload of the exact current article', async () => {
+    const request = mockDocument();
+    const reload = vi.fn();
+    await expect(reloadVerifiedPublishedArticle(path, 'it', () => true, reload)).resolves.toBe(true);
+    expect(request).toHaveBeenCalledExactlyOnceWith(path, expect.objectContaining({
+      method: 'GET', mode: 'same-origin', redirect: 'error', cache: 'no-store', signal: expect.any(AbortSignal),
+    }));
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    { status: 404 },
+    { status: 410 },
+    { locale: 'fr' },
+    { canonical: '/articoli-frontaliere/fixture-other/' },
+    { duplicateCanonical: true },
+    { noindex: true },
+    { noindexHeader: true },
+    { foreignBase: true },
+    { thin: true },
+    { redirected: true },
+    { remoteUrl: 'https://example.com/articoli-frontaliere/fixture-published-recovery/' },
+  ])('refuses to reload when the response fails published-route proof: %j', async (options) => {
+    const request = mockDocument(options);
+    const reload = vi.fn();
+    await expect(reloadVerifiedPublishedArticle(path, 'it', () => true, reload)).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    '/fr/articles-frontalier/fixture-published-recovery/',
+    `${path}?fixture=changed`,
+    `${path}#fixture`,
+  ])('does not reload if the visitor changed navigation during the GET to %s', async (changed) => {
+    const request = mockDocument();
+    const reload = vi.fn();
+    const pending = reloadVerifiedPublishedArticle(path, 'it', () => true, reload);
+    window.history.replaceState(null, '', changed);
+    await expect(pending).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(reload).not.toHaveBeenCalled();
   });
 });

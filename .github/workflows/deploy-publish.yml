@@ -208,6 +208,16 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       build_id: ${{ steps.plan.outputs.build_id }}
       source_run_attempt: ${{ needs.validate-source-build.outputs.source_run_attempt }}
+      # Resolve once outside any locale/Pages environment. The protected
+      # Forgejo transport is opt-in: it needs EDITORIAL_MARKER_PUBLIC_KEYS and
+      # EDITORIAL_MARKER_TARGETS, which exist only once the owner has set them
+      # up. Without the explicit repository variable the publisher uses the
+      # legacy transport (the one that ran before #21674).
+      editorial_marker_transport: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' && 'protected-oidc-v1' || 'legacy' }}
+      # Single source of truth for the article-shard pause: read once from
+      # scripts/ci/lib/corpus-account-pause.mjs (fail closed on anything but
+      # true/false) and consumed by every job below through `needs`.
+      legacy_article_shard_writes_paused: ${{ steps.article-shard-pause.outputs.paused }}
       healthy_locales: ${{ steps.plan.outputs.healthy_locales }}
       stale_locales: ${{ steps.plan.outputs.stale_locales }}
       stale_reasons: ${{ steps.plan.outputs.stale_reasons }}
@@ -249,6 +259,27 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+
+      - name: Read legacy article shard write pause
+        id: article-shard-pause
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --legacy-article-shard-writes)"
+          case "$paused" in
+            true|false) ;;
+            *) echo "::error::invalid legacy article shard write pause state '$paused'"; exit 1 ;;
+          esac
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = true ]; then
+            echo "::notice::legacy article shard writes are paused: articolifrontaliere/articolisvizzera are served from R2 and are neither written nor probed on GitHub"
+          fi
+
+      - name: Validate protected marker configuration before publication work
+        if: ${{ vars.EDITORIAL_MARKER_TRANSPORT == 'protected-oidc-v1' }}
+        env:
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts --configuration-only
 
       - name: Read source matrix jobs
         env:
@@ -580,6 +611,7 @@ jobs:
       job_canon_source_run_id: ${{ steps.cdn-ready.outputs.job_canon_source_run_id }}
       job_canon_source_sha: ${{ steps.cdn-ready.outputs.job_canon_source_sha }}
       job_canon_build_id: ${{ steps.cdn-ready.outputs.job_canon_build_id }}
+      vacancy_plan_sha256: ${{ (steps.upload-vacancy-plan.outcome == 'success' || steps.upload-vacancy-plan-retry.outcome == 'success') && steps.vacancy-plan.outputs.vacancy_plan_sha256 || '' }}
     steps:
       - name: Checkout IT publisher sources
         uses: actions/checkout@v7
@@ -648,6 +680,10 @@ jobs:
         timeout-minutes: 90
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           DEPLOY_CDN_PUSH_ONLY: '1'
@@ -656,7 +692,11 @@ jobs:
         run: |
           started_at="${CDN_EARLY_STARTED_AT:-$(date +%s)}"
           set +e
-          bash scripts/lib/deploy-it-pages-prep.sh
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs early
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
           status=$?
           ended_at="$(date +%s)"
           set -e
@@ -742,6 +782,10 @@ jobs:
         timeout-minutes: 90
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           DEPLOY_CDN_PUSH_ONLY: '1'
@@ -749,7 +793,11 @@ jobs:
         run: |
           started_at="${CDN_EARLY_RETRY_STARTED_AT:-$(date +%s)}"
           set +e
-          bash scripts/lib/deploy-it-pages-prep.sh
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs early
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
           status=$?
           ended_at="$(date +%s)"
           set -e
@@ -990,6 +1038,39 @@ jobs:
           echo "job_canon_source_run_id=$EXPECTED_SOURCE_RUN_ID" >> "$GITHUB_OUTPUT"
           echo "job_canon_source_sha=$EXPECTED_SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "job_canon_build_id=$actual" >> "$GITHUB_OUTPUT"
+      - name: Prepare exact vacancy evidence plan from admitted source release
+        id: vacancy-plan
+        if: steps.cdn-ready.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+        run: node scripts/ci/prepare-job-canon-vacancy-plan.mjs
+      - name: Upload exact vacancy evidence plan for this publisher attempt
+        id: upload-vacancy-plan
+        if: steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan/*.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy evidence plan for this publisher attempt
+        id: upload-vacancy-plan-retry
+        if: (steps.vacancy-plan.outcome == 'success' && steps.vacancy-plan.outputs.vacancy_plan_sha256 != '') && steps.upload-vacancy-plan.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan/*.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       # With an R2 target the finalizer's deploy prep diffs against the R2 OG
       # manifest this job leaves in `.cache/`. The per-run cache is best-effort
       # and unreachable from a NEW publisher run, so the manifest is also
@@ -1206,11 +1287,24 @@ jobs:
           CDN_BUILD_ID: ${{ needs.publish-it-cdn.outputs.cdn_build_id || (needs.resolve-publish-receipts.outputs.it_cdn_published == 'true' && needs.resolve-publish-plan.outputs.build_id || '') }}
           EXPECTED_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
         run: test -n "$CDN_BUILD_ID" && test "$CDN_BUILD_ID" = "$EXPECTED_BUILD_ID"
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
       - name: Push and package IT section group
         id: push-section-group
         if: steps.cdn-gate.outcome == 'success'
         continue-on-error: true
         env:
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION: ${{ steps.vacancy-plan.outcome == 'success' && format('{0}/job-canon-vacancy-plan/admission.json', runner.temp) || '' }}
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           SHARD_TICINO_IT_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_IT_DEPLOY_KEY }}
           SHARD_SVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_SVIZZERA_IT_DEPLOY_KEY }}
           SHARD_ZURIGO_IT_DEPLOY_KEY: ${{ secrets.SHARD_ZURIGO_IT_DEPLOY_KEY }}
@@ -1236,8 +1330,6 @@ jobs:
           SHARD_VALLESE_IT_DEPLOY_KEY: ${{ secrets.SHARD_VALLESE_IT_DEPLOY_KEY }}
           SHARD_ZUGO_IT_DEPLOY_KEY: ${{ secrets.SHARD_ZUGO_IT_DEPLOY_KEY }}
           SHARD_SANGALLO_IT_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
           SHARD_PUSH_MODE: ${{ vars.SHARD_PUSH_MODE == 'delta' && 'delta' || 'full' }}
           FANOUT_AUTO_THRESHOLD_PCT: ${{ vars.FANOUT_AUTO_THRESHOLD_PCT || '40' }}
           SHARD_DELTA_CDN_REWRITE: ${{ vars.SHARD_DELTA_CDN_REWRITE == '' && 'changed' || vars.SHARD_DELTA_CDN_REWRITE }}
@@ -1245,7 +1337,7 @@ jobs:
           OFFLOAD_CDN_WORKERS: '4'
           SHARD_STAGE_RM_ASYNC: '1'
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           IT_SHARD_PLAN_FILE: ${{ runner.temp }}/it-publish-plan/it-shard-group-plan.json
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_SHA: ${{ inputs.source_sha }}
@@ -1257,6 +1349,58 @@ jobs:
         run: |
           trap 'echo "wall_seconds=$SECONDS" >> "$GITHUB_OUTPUT"' EXIT
           bash scripts/ci/push-it-shard-group.sh "$GROUP_ID"
+      - name: Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-it
+        if: steps.vacancy-plan.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Retry Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-it-retry
+        if: (steps.vacancy-plan.outcome == 'success') && steps.upload-vacancy-witness-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Record exact vacancy artifact identity from native upload output
+        id: vacancy-upload-output
+        if: (steps.upload-vacancy-witness-it.outcome == 'success' || steps.upload-vacancy-witness-it-retry.outcome == 'success') && (steps.upload-vacancy-witness-it-retry.outputs.artifact-id != '' || steps.upload-vacancy-witness-it.outputs.artifact-id != '')
+        continue-on-error: true
+        env:
+          VACANCY_WITNESS_OUTPUT: ${{ toJSON(steps.upload-vacancy-witness-it-retry.outcome == 'success' && steps.upload-vacancy-witness-it-retry.outputs || steps.upload-vacancy-witness-it.outputs) }}
+          VACANCY_WITNESS_LABEL: it-${{ matrix.group }}
+        run: node scripts/ci/record-job-canon-vacancy-upload.mjs
+      - name: Upload exact vacancy native upload identity
+        id: upload-vacancy-output-it
+        if: steps.vacancy-upload-output.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy native upload identity
+        id: upload-vacancy-output-it-retry
+        if: (steps.vacancy-upload-output.outcome == 'success') && steps.upload-vacancy-output-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-it-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Upload IT section group results and ok-markers
         id: upload-group-results
         if: always()
@@ -1362,6 +1506,7 @@ jobs:
       group: it-pages-finalize
       cancel-in-progress: false
     permissions:
+      id-token: write
       contents: read
       actions: read
       issues: write
@@ -1399,18 +1544,40 @@ jobs:
           fi
       - name: Load secrets from Remote Config
         run: node scripts/load-rc-env.mjs
-      - name: Heartbeat excluded articolisvizzera IT shard
-        if: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
+      - name: Verify excluded articolisvizzera IT marker
+        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' }}
         env:
-          DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+      # Legacy transport: the excluded shard's generation marker used to be
+      # advanced by a heartbeat commit on its GitHub repository. That writer is
+      # gone from this workflow on purpose (#21674: no article shard deploy key,
+      # no access to the former corpus account). While
+      # LEGACY_ARTICLE_SHARD_WRITES_PAUSED is true the article shards are served
+      # from R2, so this step only records the explicit state `paused` without
+      # touching GitHub: no marker is written and none is faked. With the pause
+      # lifted the legacy transport has no writer, so it fails closed until the
+      # protected transport (or a reviewed PR) provides one.
+      - name: Record excluded articolisvizzera IT shard state (legacy transport)
+        id: article-shard-state-it
+        if: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false' }}
+        env:
+          LEGACY_ARTICLE_SHARD_WRITES_PAUSED: ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused }}
         run: |
           set -euo pipefail
-          export GITHUB_SHA="$DEPLOY_HEAD_SHA"
-          timeout --verbose --signal=TERM --kill-after=120s 4200s \
-            node scripts/ci/with-shard-writer-lock.mjs \
-              --section articolisvizzera --locale it --policy wait --timeout-ms 3600000 -- \
-              bash scripts/lib/heartbeat-section-shard.sh articolisvizzera it
+          if [ "$LEGACY_ARTICLE_SHARD_WRITES_PAUSED" != true ]; then
+            echo '::error::articolisvizzera-it has no legacy marker writer: set EDITORIAL_MARKER_TRANSPORT=protected-oidc-v1 or restore the writer in a reviewed PR'
+            exit 1
+          fi
+          echo '::notice::articolisvizzera-it is served from R2: no GitHub marker is read or written (legacy article shard writes paused)'
+          echo 'articolisvizzera_shard_state=paused' >> "$GITHUB_OUTPUT"
       - name: Download IT root source artifact
         uses: actions/download-artifact@v8
         with:
@@ -1681,6 +1848,51 @@ jobs:
           retention-days: 8
           if-no-files-found: error
           overwrite: true
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-final-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
+      - name: Project selected exact vacancies from finalized native section manifests
+        id: vacancy-final-projection
+        if: steps.vacancy-final-plan.outcome == 'success' && (steps.upload-section-manifest-it.outcome == 'success' || steps.upload-section-manifest-it-retry.outcome == 'success')
+        continue-on-error: true
+        env:
+          VACANCY_LOCALE: it
+          VACANCY_PLAN_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          VACANCY_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ inputs.source_sha }}
+          VACANCY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          VACANCY_BATCH_UPLOAD_OUTPUTS: >-
+            [${{ toJSON(steps.upload-it-shard-batch-1-retry.outcome == 'success' && steps.upload-it-shard-batch-1-retry.outputs || steps.upload-it-shard-batch-1.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-2-retry.outcome == 'success' && steps.upload-it-shard-batch-2-retry.outputs || steps.upload-it-shard-batch-2.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-3-retry.outcome == 'success' && steps.upload-it-shard-batch-3-retry.outputs || steps.upload-it-shard-batch-3.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-4-retry.outcome == 'success' && steps.upload-it-shard-batch-4-retry.outputs || steps.upload-it-shard-batch-4.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-5-retry.outcome == 'success' && steps.upload-it-shard-batch-5-retry.outputs || steps.upload-it-shard-batch-5.outputs) }}, ${{ toJSON(steps.upload-it-shard-batch-6-retry.outcome == 'success' && steps.upload-it-shard-batch-6-retry.outputs || steps.upload-it-shard-batch-6.outputs) }}]
+          VACANCY_MANIFEST_UPLOAD_OUTPUT: ${{ toJSON(steps.upload-section-manifest-it-retry.outcome == 'success' && steps.upload-section-manifest-it-retry.outputs || steps.upload-section-manifest-it.outputs) }}
+        run: node scripts/ci/record-job-canon-vacancy-final-projection.mjs
+      - name: Upload selected final native vacancy metadata
+        id: upload-vacancy-final-it
+        if: steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload selected final native vacancy metadata
+        id: upload-vacancy-final-it-retry
+        if: (steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true') && steps.upload-vacancy-final-it.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-it-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Recheck current IT CDN build id before Pages preparation
         id: cdn-current
         env:
@@ -1714,11 +1926,20 @@ jobs:
         id: deploy-prep-it
         env:
           CDN_DEPLOY_KEY: ${{ secrets.CDN_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
           CDN_TARGET: ${{ vars.CDN_TARGET || 'pages' }}
           CDN_BASE: ${{ needs.publish-it-cdn.outputs.cdn_base || 'https://cdn.frontaliereticino.ch' }}
           DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           OFFLOAD_CDN_WORKERS: '4'
-        run: bash scripts/lib/deploy-it-pages-prep.sh
+        run: |
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node scripts/ci/fenced-editorial-cdn-prep.mjs it-finalizer
+          else
+            bash scripts/lib/deploy-it-pages-prep.sh
+          fi
       - name: Require closed job-canon handshake before Pages artifact
         id: job-canon-publish-gate
         if: steps.deploy-prep-it.outcome == 'success'
@@ -2033,6 +2254,7 @@ jobs:
       group: nonit-shard-tail-${{ matrix.locale }}
       cancel-in-progress: false
     permissions:
+      id-token: write
       contents: read
       actions: read
       issues: write
@@ -2352,31 +2574,44 @@ jobs:
           CDN_JOB_FINISH_RESERVE_S: 180
         run: GITHUB_RUN_ID="$CDN_IT_RUN_ID" bash scripts/lib/wait-cdn-build-id.sh "$DEPLOY_BUILD_ID"
 
-      # This write must happen before the durable-receipt fast path below. A
-      # receipt proves that a previous publisher completed the locale tail; it
-      # does not prove that an older attempt advanced the excluded
-      # articolisvizzera shard's generation marker. Keep the marker write in a
-      # separate step so both the normal and the receipt-reuse paths share the
-      # same fail-closed gate.
-      - name: Heartbeat excluded articolisvizzera non-IT shard
-        id: heartbeat-excluded-articolisvizzera-nonit
-        if: matrix.locale != 'it' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false'
-        continue-on-error: true
+      # Verify the private Forgejo marker before either the durable-receipt
+      # fast path or any shard push. A prior locale receipt cannot authorize a
+      # new source generation.
+      - name: Verify excluded articolisvizzera marker
+        id: verify-excluded-articolisvizzera-marker
+        if: matrix.locale != 'it' && needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1'
         env:
-          DEPLOY_HEAD_SHA: ${{ inputs.source_sha }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
         run: |
           set -euo pipefail
-          export GITHUB_SHA="$DEPLOY_HEAD_SHA"
           cd "$PUBLISHER_ROOT"
-          timeout --verbose --signal=TERM --kill-after=120s 4200s \
-            node scripts/ci/with-shard-writer-lock.mjs \
-              --section articolisvizzera --locale "${BUILD_LOCALE}" --policy wait --timeout-ms 3600000 -- \
-              bash scripts/lib/heartbeat-section-shard.sh articolisvizzera "${BUILD_LOCALE}"
-          echo 'articolisvizzera_heartbeat_succeeded=true' >> "$GITHUB_OUTPUT"
+          node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+          echo 'articolisvizzera_marker_verified=true' >> "$GITHUB_OUTPUT"
+
+      # Legacy transport counterpart of the marker verification above, with
+      # the same `paused` contract as the IT step: no GitHub access while the
+      # article shards are served from R2, no invented marker, and a hard
+      # failure (before any shard effect) once the pause is lifted.
+      - name: Record excluded articolisvizzera shard state (legacy transport)
+        id: article-shard-state-nonit
+        if: matrix.locale != 'it' && needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' && vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false'
+        env:
+          LEGACY_ARTICLE_SHARD_WRITES_PAUSED: ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused }}
+        run: |
+          set -euo pipefail
+          if [ "$LEGACY_ARTICLE_SHARD_WRITES_PAUSED" != true ]; then
+            echo "::error::articolisvizzera-${BUILD_LOCALE} has no legacy marker writer: set EDITORIAL_MARKER_TRANSPORT=protected-oidc-v1 or restore the writer in a reviewed PR"
+            exit 1
+          fi
+          echo "::notice::articolisvizzera-${BUILD_LOCALE} is served from R2: no GitHub marker is read or written (legacy article shard writes paused)"
+          echo 'articolisvizzera_shard_state=paused' >> "$GITHUB_OUTPUT"
 
       # A duplicate publisher can have passed the matrix-level resolver before
       # the first publisher wrote its receipt. Re-read after this locale job has
@@ -2412,6 +2647,14 @@ jobs:
       # Push uses the deploy key, with the Remote-Config PAT as a safety-net
       # when a key is missing; strip still gates on <SECTION>_SHARD_LIVE + the
       # push ok-marker.
+      - name: Download exact vacancy evidence plan from this publisher attempt
+        id: vacancy-plan
+        if: needs.publish-it-cdn.outputs.vacancy_plan_sha256 != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: job-canon-vacancy-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-plan
       - name: Push section shards (non-IT → frontaliere-<section>-<loc>)
         id: push-section-shards-nonit
         # Same #2569 ordering gate as "Push locale shard": each section shard
@@ -2421,6 +2664,12 @@ jobs:
         if: matrix.locale != 'it' && env.DURABLE_LOCALE_PUBLISHED != 'true' && steps.cdn-gate.outcome == 'success'
         continue-on-error: true
         env:
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION: ${{ steps.vacancy-plan.outcome == 'success' && format('{0}/job-canon-vacancy-plan/admission.json', runner.temp) || '' }}
+          JOB_CANON_VACANCY_POST_PUSH_ADMISSION_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
           SHARD_TICINO_IT_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_IT_DEPLOY_KEY }}
           SHARD_TICINO_EN_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_EN_DEPLOY_KEY }}
           SHARD_TICINO_DE_DEPLOY_KEY: ${{ secrets.SHARD_TICINO_DE_DEPLOY_KEY }}
@@ -2521,14 +2770,6 @@ jobs:
           SHARD_SANGALLO_EN_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_EN_DEPLOY_KEY }}
           SHARD_SANGALLO_DE_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_DE_DEPLOY_KEY }}
           SHARD_SANGALLO_FR_DEPLOY_KEY: ${{ secrets.SHARD_SANGALLO_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLIFRONTALIERE_FR_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_IT_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_EN_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_DE_DEPLOY_KEY }}
-          SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY: ${{ secrets.SHARD_ARTICOLISVIZZERA_FR_DEPLOY_KEY }}
           SHARD_PUSH_MODE: ${{ vars.SHARD_PUSH_MODE == 'delta' && 'delta' || 'full' }}
           FANOUT_AUTO_THRESHOLD_PCT: ${{ vars.FANOUT_AUTO_THRESHOLD_PCT || '40' }}
           # Default to rewriting only the files a delta push reads; the staged
@@ -2554,7 +2795,7 @@ jobs:
           # Issue #4881 Fase 5 — see ogPagesPlugin.ts's closeBundle docblock
           # and the IT-leg push step above for the full contract.
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
         run: |
           set -uo pipefail
           export GITHUB_SHA="$DEPLOY_HEAD_SHA"
@@ -2641,16 +2882,8 @@ jobs:
             echo "::error::could not order the section list — refusing to push a partial set of shards"
             exit 1
           }
-          # deploy-shard-sections.sh intentionally omits externally served
-          # article sections. When articolisvizzera emission is skipped, this
-          # tail still has one required marker-only write, so include it in the
-          # bounded fan-out explicitly; otherwise push_one never receives the
-          # section and the fail-closed gate can only report false.
-          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] \
-            && ! printf '%s\n' "$order" | grep -Fxq articolisvizzera; then
-            order="${order}"$'\n'articolisvizzera
-            echo "section push order: added articolisvizzera heartbeat section"
-          fi
+          # Externally served article sections have no payload push here.
+          # Their same-generation marker is verified before this fan-out.
           echo "section push order (longest-first): $(echo "$order" | tr '\n' ' ')"
 
           export BP_FAILED_FILE="$RUNNER_TEMP/shard-push-failed-$loc.txt"
@@ -2665,20 +2898,24 @@ jobs:
           exit "$fail"
 
       # Section pushes are normally resilient: a failed remote keeps serving
-      # its last-known-good payload. The build-skipped articolisvizzera shard is
-      # different because this heartbeat is its only generation write. Promote
-      # that one failure out of the continue-on-error step so the matrix job is
-      # red, no locale receipt is admitted, and deploy remains skipped.
-      - name: Require excluded articolisvizzera heartbeat
-        id: require-excluded-articolisvizzera-heartbeat
+      # its last-known-good payload. The build-skipped articolisvizzera shard
+      # has no payload push in this workflow, so its private marker proof is a
+      # hard precondition for the locale receipt and Pages deployment.
+      - name: Require excluded articolisvizzera marker
+        id: require-excluded-articolisvizzera-marker
         if: always() && matrix.locale != 'it'
         env:
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          HEARTBEAT_SUCCEEDED: ${{ steps.heartbeat-excluded-articolisvizzera-nonit.outputs.articolisvizzera_heartbeat_succeeded || 'false' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
+          MARKER_VERIFIED: ${{ steps.verify-excluded-articolisvizzera-marker.outputs.articolisvizzera_marker_verified || 'false' }}
+          # `paused` = legacy transport while the article shards are served from
+          # R2 and legacy GitHub writes are paused. Anything else (empty, failed
+          # step) keeps the tail red.
+          ARTICLE_SHARD_STATE: ${{ steps.article-shard-state-nonit.outputs.articolisvizzera_shard_state || 'none' }}
         run: |
           set -euo pipefail
-          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$HEARTBEAT_SUCCEEDED" != true ]; then
-            echo "::error::articolisvizzera-${{ matrix.locale }} heartbeat did not update .shard-source; refusing a green non-IT tail"
+          if [ "$ARTICOLISVIZZERA_BUILD_EMIT_SKIP" = true ] && [ "$MARKER_VERIFIED" != true ] \
+            && [ "$ARTICLE_SHARD_STATE" != paused ]; then
+            echo "::error::articolisvizzera-${{ matrix.locale }} marker not verified and shard state not recorded; refusing a green non-IT tail"
             exit 1
           fi
 
@@ -2731,7 +2968,7 @@ jobs:
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           SOURCE_SHA: ${{ inputs.source_sha }}
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           TICINO_SHARD_LIVE: ${{ vars.TICINO_SHARD_LIVE }}
           SVIZZERA_SHARD_LIVE: ${{ vars.SVIZZERA_SHARD_LIVE }}
           ZURIGO_SHARD_LIVE: ${{ vars.ZURIGO_SHARD_LIVE }}
@@ -2863,6 +3100,13 @@ jobs:
               --page-manifest "$RUNNER_TEMP/locale-sitemap-manifest-$loc.json" \
               --evidence-manifest "$PUBLISHER_DIST/assets/expired-archive-evidence-$loc.json" \
               --out "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json"
+            if [ -s "$RUNNER_TEMP/job-canon-vacancy-shard-custody/$section-$loc.json" ]; then
+              if ! node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-pack.mjs" \
+                  "$section" "$loc" "$RUNNER_TEMP/$section-dist-$loc.tar" \
+                  "$RUNNER_TEMP/shard-content-manifests/$loc/$section.json"; then
+                echo "::notice::$section-$loc exact vacancy pack evidence held"
+              fi
+            fi
             rm -rf "$src"
           }
           # Degrade to the plain list rather than pack nothing — see the IT
@@ -2873,6 +3117,58 @@ jobs:
           }
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 pack_section "${ordered_sections[@]}" || true
+      - name: Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-nonit
+        if: steps.vacancy-plan.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Retry Upload compact exact vacancy pack and accepted Git evidence
+        id: upload-vacancy-witness-nonit-retry
+        if: (steps.vacancy-plan.outcome == 'success') && steps.upload-vacancy-witness-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-witness-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-pack/
+          retention-days: 2
+          if-no-files-found: ignore
+          overwrite: false
+      - name: Record exact vacancy artifact identity from native upload output
+        id: vacancy-upload-output
+        if: (steps.upload-vacancy-witness-nonit.outcome == 'success' || steps.upload-vacancy-witness-nonit-retry.outcome == 'success') && (steps.upload-vacancy-witness-nonit-retry.outputs.artifact-id != '' || steps.upload-vacancy-witness-nonit.outputs.artifact-id != '')
+        continue-on-error: true
+        env:
+          VACANCY_WITNESS_OUTPUT: ${{ toJSON(steps.upload-vacancy-witness-nonit-retry.outcome == 'success' && steps.upload-vacancy-witness-nonit-retry.outputs || steps.upload-vacancy-witness-nonit.outputs) }}
+          VACANCY_WITNESS_LABEL: ${{ matrix.locale }}
+        run: node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-upload.mjs"
+      - name: Upload exact vacancy native upload identity
+        id: upload-vacancy-output-nonit
+        if: steps.vacancy-upload-output.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload exact vacancy native upload identity
+        id: upload-vacancy-output-nonit-retry
+        if: (steps.vacancy-upload-output.outcome == 'success') && steps.upload-vacancy-output-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-upload-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-upload/upload.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Upload shard batch 1 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-1
@@ -3118,6 +3414,43 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+      - name: Project selected exact vacancies from finalized native section manifests
+        id: vacancy-final-projection
+        if: steps.vacancy-plan.outcome == 'success' && (steps.upload-section-manifest-nonit.outcome == 'success' || steps.upload-section-manifest-nonit-retry.outcome == 'success')
+        continue-on-error: true
+        env:
+          VACANCY_LOCALE: ${{ matrix.locale }}
+          VACANCY_PLAN_SHA256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 }}
+          VACANCY_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          VACANCY_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          VACANCY_SOURCE_SHA: ${{ inputs.source_sha }}
+          VACANCY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          VACANCY_BATCH_UPLOAD_OUTPUTS: >-
+            [${{ toJSON(steps.upload-shard-batch-1-retry.outcome == 'success' && steps.upload-shard-batch-1-retry.outputs || steps.upload-shard-batch-1.outputs) }}, ${{ toJSON(steps.upload-shard-batch-2-retry.outcome == 'success' && steps.upload-shard-batch-2-retry.outputs || steps.upload-shard-batch-2.outputs) }}, ${{ toJSON(steps.upload-shard-batch-3-retry.outcome == 'success' && steps.upload-shard-batch-3-retry.outputs || steps.upload-shard-batch-3.outputs) }}, ${{ toJSON(steps.upload-shard-batch-4-retry.outcome == 'success' && steps.upload-shard-batch-4-retry.outputs || steps.upload-shard-batch-4.outputs) }}, ${{ toJSON(steps.upload-shard-batch-5-retry.outcome == 'success' && steps.upload-shard-batch-5-retry.outputs || steps.upload-shard-batch-5.outputs) }}, ${{ toJSON(steps.upload-shard-batch-6-retry.outcome == 'success' && steps.upload-shard-batch-6-retry.outputs || steps.upload-shard-batch-6.outputs) }}]
+          VACANCY_MANIFEST_UPLOAD_OUTPUT: ${{ toJSON(steps.upload-section-manifest-nonit-retry.outcome == 'success' && steps.upload-section-manifest-nonit-retry.outputs || steps.upload-section-manifest-nonit.outputs) }}
+        run: node "$PUBLISHER_ROOT/scripts/ci/record-job-canon-vacancy-final-projection.mjs"
+      - name: Upload selected final native vacancy metadata
+        id: upload-vacancy-final-nonit
+        if: steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
+      - name: Retry Upload selected final native vacancy metadata
+        id: upload-vacancy-final-nonit-retry
+        if: (steps.vacancy-final-projection.outcome == 'success' && steps.vacancy-final-projection.outputs.has_projection == 'true') && steps.upload-vacancy-final-nonit.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: job-canon-vacancy-final-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job-canon-vacancy-final/projection.json
+          retention-days: 2
+          if-no-files-found: error
+          overwrite: false
       - name: Strip section subtrees (non-IT)
         if: matrix.locale != 'it'
         env:
@@ -3151,7 +3484,7 @@ jobs:
           # Issue #4881 Fase 5: same exclusion as the IT-leg strip step —
           # see that step's comment for the rationale.
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
-          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
+          ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
         run: |
           set -uo pipefail
           # Bounded-parallel, identical to the IT-leg strip step above — see that
@@ -3392,7 +3725,7 @@ jobs:
         if: >-
           ${{ always() && matrix.locale != 'it' &&
               env.DURABLE_LOCALE_PUBLISHED != 'true' &&
-              steps.require-excluded-articolisvizzera-heartbeat.outcome == 'success' &&
+              steps.require-excluded-articolisvizzera-marker.outcome == 'success' &&
               steps.push-section-shards-nonit.outcome == 'success' &&
               steps.push-shard.outcome == 'success' }}
         env:
@@ -4293,6 +4626,13 @@ jobs:
           fi
           echo "github-pages artifact present in run ${GITHUB_RUN_ID}"
 
+      - name: Hold protected Pages until native submission fencing is qualified
+        id: pages-generation-fence
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true'
+        run: |
+          echo "::error::Protected Pages held pending exact native submission and cross-writer fence qualification"
+          exit 1
+
       # Reset a stuck Pages `errored` state BEFORE publishing. After bursts of
       # failed/cancelled deployments GitHub Pages can latch into status=errored
       # and then refuse to ACTIVATE even successful deployments → the site
@@ -4300,21 +4640,43 @@ jobs:
       # first lets THIS deploy's deployment activate. Conditional: no-op unless
       # currently errored, so healthy deploys are untouched.
       - name: Reset Pages errored state (only if stuck)
-        if: steps.pages-receipt.outputs.pages_deployed != 'true'
+        id: pages-reset
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || steps.pages-generation-fence.outcome == 'success')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EDITORIAL_MARKER_TRANSPORT: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && secrets.EDITORIAL_MARKER_TARGETS || '' }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && vars.EDITORIAL_MARKER_PUBLIC_KEYS || '' }}
         run: |
           set -uo pipefail
           R="${GITHUB_REPOSITORY}"
           st=$(gh api "repos/$R/pages" --jq '.status // "?"' 2>/dev/null || echo "?")
           echo "pages status before publish: $st"
           if [ "$st" != "errored" ]; then echo "not errored — no reset needed"; exit 0; fi
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts || exit 1
+          fi
           echo "::warning::Pages stuck 'errored' — resetting so this deploy can activate"
-          gh api -X POST "repos/$R/pages/builds" >/dev/null 2>&1 || true
+          if ! gh api -X POST "repos/$R/pages/builds" >/dev/null 2>&1 &&
+            [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            echo "::error::Protected Pages reset request failed; publication is held"
+            exit 1
+          fi
           sleep 15
           st=$(gh api "repos/$R/pages" --jq '.status // "?"' 2>/dev/null || echo "?")
           echo "after safe reset: $st"
+          if [ "$EDITORIAL_MARKER_TRANSPORT" = protected-oidc-v1 ]; then
+            if [ "$st" = "errored" ] || [ "$st" = "?" ]; then
+              echo "::error::Protected Pages reset could not confirm recovery; publication is held"
+              exit 1
+            fi
+            exit 0
+          fi
           if [ "$st" = "errored" ]; then
             echo "toggling build_type legacy(gh-pages) -> workflow"
             printf '{"build_type":"legacy","source":{"branch":"gh-pages","path":"/"}}' | gh api -X PUT "repos/$R/pages" --input - >/dev/null 2>&1 || true
@@ -4336,9 +4698,22 @@ jobs:
       # Preserve both action errors and fail after the one retry; the normal
       # publish coordinator can recover after this job releases pages-deploy.
       # This job's environment deployment must never stand in for a Pages ID.
+      - name: Verify protected editorial markers inside Pages slot
+        id: editorial-marker-before-pages
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true' && steps.pages-generation-fence.outcome == 'success' && steps.pages-reset.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+
       - name: Deploy to GitHub Pages
         id: deployment_first
-        if: steps.pages-receipt.outputs.pages_deployed != 'true'
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || (steps.pages-generation-fence.outcome == 'success' && steps.pages-reset.outcome == 'success' && steps.editorial-marker-before-pages.outcome == 'success'))
         uses: actions/deploy-pages@v5
         continue-on-error: true
         with:
@@ -4351,9 +4726,22 @@ jobs:
           echo "::warning::First Pages deploy attempt failed. Retrying once in 30s; see the original action error above."
           sleep 30
 
+      - name: Verify protected editorial markers inside Pages slot (retry)
+        id: editorial-marker-before-pages-retry
+        if: needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' && steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure' && steps.pages-generation-fence.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DEPLOY_BUILD_ID: ${{ needs.resolve-publish-plan.outputs.build_id }}
+          EDITORIAL_MARKER_TARGETS: ${{ secrets.EDITORIAL_MARKER_TARGETS }}
+          EDITORIAL_MARKER_PUBLIC_KEYS: ${{ vars.EDITORIAL_MARKER_PUBLIC_KEYS }}
+        run: node --experimental-strip-types scripts/ci/verify-editorial-marker-in-publisher.ts
+
       - name: Deploy to GitHub Pages (retry)
         id: deployment
-        if: steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure'
+        if: steps.pages-receipt.outputs.pages_deployed != 'true' && steps.deployment_first.outcome == 'failure' && (needs.resolve-publish-plan.outputs.editorial_marker_transport != 'protected-oidc-v1' || (steps.pages-generation-fence.outcome == 'success' && steps.editorial-marker-before-pages-retry.outcome == 'success'))
         uses: actions/deploy-pages@v5
         continue-on-error: true
         with:
@@ -4571,7 +4959,7 @@ jobs:
   # not hold this publisher run open.
   # ───────────────────────────────────────────────────────────────────────
   publish:
-    needs: [resolve-publish-plan, resolve-nonit-publish, deploy, validate-dist, validate-live]
+    needs: [resolve-publish-plan, resolve-nonit-publish, deploy, validate-dist, validate-live, publish-it-cdn]
     if: >-
       ${{ always() && !cancelled() &&
           needs.resolve-publish-plan.outputs.allowed == 'true' &&
@@ -4603,6 +4991,9 @@ jobs:
     with:
       deploy_run_id: ${{ inputs.source_run_id }}
       publisher_artifact_run_id: ${{ github.run_id }}
+      vacancy_plan_sha256: ${{ needs.publish-it-cdn.outputs.vacancy_plan_sha256 || '' }}
+      vacancy_build_id: ${{ needs.resolve-publish-plan.outputs.build_id }}
+      vacancy_source_run_attempt: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
       deploy_event_name: ${{ inputs.source_event_name }}
       deploy_ref: ${{ inputs.source_sha }}
       source_branch: ${{ inputs.source_branch }}
@@ -4630,7 +5021,7 @@ jobs:
   # watchdog also runs on the build's completion (when the CDN half lands) and
   # on its schedule.
   runtime-watchdog:
-    needs: [deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
+    needs: [resolve-publish-plan, deploy, resolve-nonit-publish, validate-dist, validate-live, publish]
     if: >-
       ${{ always() &&
           needs.deploy.result == 'success' }}
@@ -4685,9 +5076,15 @@ jobs:
       # has just repaired. Use explicit workflow_dispatch rather than a
       # workflow_run subscription; this caller is itself started with
       # GITHUB_TOKEN, so its completion is not a reliable downstream event.
+      #
+      # Both article rerender writers publish to the legacy GitHub article
+      # shards. While those writes are paused the writers are disabled and hold
+      # before any side effect, so dispatching them could only turn a green
+      # publish red.
       - name: Dispatch article hub rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:
@@ -4707,7 +5104,8 @@ jobs:
       # is the durable publication point.
       - name: Dispatch article corpus rerender after validated publish
         if: >-
-          ${{ needs.publish.result == 'success' &&
+          ${{ needs.resolve-publish-plan.outputs.legacy_article_shard_writes_paused != 'true' &&
+              needs.publish.result == 'success' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:

@@ -19,6 +19,30 @@ export const GROUP_MANIFEST_REASON_CODES = Object.freeze([
   'manifest_internal_error',
 ]);
 
+/**
+ * Chi puo' firmare un manifest/ledger di generazione crawler: un repository
+ * GitHub (`owner/repo`, il workflow di gruppo) oppure il Cloud Run Job
+ * `crawler-wave`, il cui `callerRunId` e' l'id numerico dell'ondata
+ * (secondi epoch della creazione di `crawler_waves/<execution>` e suffisso
+ * dell'esecuzione in decimale: iniettivo, 18 cifre) e il cui
+ * token `<callerRunId>-<tentativo>` e' lo stesso per i 25 gruppi dell'ondata.
+ * Il barrier GitHub continua a pretendere il repository del workflow: i
+ * manifest cloud-run entrano nel ledger e nel delivery gate, non
+ * nell'osservatore GitHub. Vive qui (e non in un modulo a parte) per non
+ * allargare la chiusura di import hash-bound dei workflow di gruppo.
+ */
+export const CLOUD_RUN_CALLER_REPOSITORY = 'cloud-run:frontaliere-ticino/crawler-wave';
+const GITHUB_REPOSITORY_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
+export function isCrawlerCallerRepository(value) {
+  return typeof value === 'string'
+    && (GITHUB_REPOSITORY_RE.test(value) || value === CLOUD_RUN_CALLER_REPOSITORY);
+}
+
+export function isCloudRunCaller(value) {
+  return value === CLOUD_RUN_CALLER_REPOSITORY;
+}
+
 const LEDGER_COMMIT_RE = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const LEDGER_HASH_RE = /^sha256:[a-f0-9]{64}$/;
 const LEDGER_REASON_SET = new Set(GROUP_MANIFEST_REASON_CODES);
@@ -61,7 +85,7 @@ export function validateCrawlerGenerationLedgerEntry(entry) {
   if (entry.schemaVersion !== 1) errors.push('unsupported_schema_version');
   if (!isCrawlerGroupId(entry.group)) errors.push('invalid_group');
   if (entry.generationToken !== null && !isCrawlerGenerationToken(entry.generationToken)) errors.push('invalid_generation_token');
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.callerRepository ?? '')) errors.push('invalid_caller_repository');
+  if (!isCrawlerCallerRepository(entry.callerRepository)) errors.push('invalid_caller_repository');
   if (!/^[1-9][0-9]*$/.test(entry.callerRunId ?? '')) errors.push('invalid_caller_run_id');
   if (!Number.isInteger(entry.callerRunAttempt) || entry.callerRunAttempt < 1) errors.push('invalid_caller_run_attempt');
   if (typeof entry.checkedAt !== 'string' || Number.isNaN(Date.parse(entry.checkedAt))) errors.push('invalid_checked_at');

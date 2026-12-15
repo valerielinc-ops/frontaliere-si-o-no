@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vaudoise",
-  "assembledAt": "2026-12-08T21:19:22.555Z",
+  "assembledAt": "2026-12-13T20:35:40.414Z",
   "runId": "48161689792",
   "jobs": [
     {
@@ -3252,12 +3252,12 @@
     },
     {
       "id": "vaudoise-4bbc1ddf58c1",
-      "slug": "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch",
+      "slug": "stagista-3-1-finanza-e-progetti-dipartimento-vendite-e-marketing-vaudoise-assurances-lausanne",
       "slugByLocale": {
         "fr": "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch",
-        "it": "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch",
-        "en": "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch",
-        "de": "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch"
+        "it": "stagista-3-1-finanza-e-progetti-dipartimento-vendite-e-marketing-vaudoise-assurances-lausanne",
+        "en": "trainee-3-1-finance-projects-sales-and-marketing-department-vaudoise-assurances-lausanne",
+        "de": "praktikant-3-1-finanzen-projekte-abteilung-vertrieb-und-marketing-vaudoise-assurances-lausanne"
       },
       "company": "Vaudoise Assurances",
       "companyKey": "vaudoise",
@@ -3320,7 +3320,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T21:19:03.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:19:03.069Z"
+      "firstSeenAt": "2026-12-08T21:19:03.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch"
+        ],
+        "en": [
+          "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch"
+        ],
+        "de": [
+          "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch"
+        ]
+      },
+      "previousSlugs": [
+        "stagiaire-3-1-finance-projets-departement-vente-et-marketing-vaudoise-ch"
+      ]
     }
   ]
 }

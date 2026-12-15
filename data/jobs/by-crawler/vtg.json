@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vtg",
-  "assembledAt": "2026-12-09T06:44:52.321Z",
+  "assembledAt": "2026-12-13T20:36:51.130Z",
   "runId": "48164565120",
   "jobs": [
     {
@@ -57,11 +57,13 @@
       "streetAddress": "Papiermühlestrasse 20",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern"
+          "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern",
+          "specialista-in-infrastrutture-e-pianificazione-dlp-swiss-armed-forces-vtg-bern"
         ]
       },
       "previousSlugs": [
-        "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern"
+        "spezialist-in-infrastruktur-und-dlp-planer-in-swiss-armed-forces-vtg-bern",
+        "specialista-in-infrastrutture-e-pianificazione-dlp-swiss-armed-forces-vtg-bern"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -124,9 +126,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
-        "en": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
+        "en": "legal-counsel-defense-law-swiss-armed-forces-vtg-bern",
         "de": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v",
-        "fr": "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
+        "fr": "juriste-en-droit-de-la-defense-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "postalCode": "3004",
@@ -135,11 +137,20 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern"
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern",
+          "giurista-diritto-della-difesa-swiss-armed-forces-vtg-bern"
+        ],
+        "en": [
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
+        ],
+        "fr": [
+          "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
         ]
       },
       "previousSlugs": [
-        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern"
+        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern",
+        "giurista-diritto-della-difesa-swiss-armed-forces-vtg-bern",
+        "jurist-in-recht-verteidigung-swiss-armed-forces-vtg-bern-u11i7v"
       ],
       "salaryMin": 105500,
       "salaryMax": 185000,
@@ -161,7 +172,7 @@
     },
     {
       "id": "company-xecjiy",
-      "slug": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
+      "slug": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Spezialist/-in Betrieb Führungsanlagen",
       "location": "Bern",
@@ -201,19 +212,27 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
-        "en": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
+        "it": "specialista-di-esercizio-per-impianti-di-guida-swiss-armed-forces-vtg-bern",
+        "en": "operations-specialist-control-systems-swiss-armed-forces-vtg-bern",
         "de": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy",
-        "fr": "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        "fr": "specialiste-de-l-exploitation-des-systemes-de-conduite-swiss-armed-forces-vtg-bern"
       },
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "it": [
-          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern"
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern",
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        ],
+        "en": [
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
+        ],
+        "fr": [
+          "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
         ]
       },
       "previousSlugs": [
-        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern"
+        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern",
+        "spezialist-in-betrieb-fuhrungsanlagen-swiss-armed-forces-vtg-bern-xecjiy"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -290,11 +309,13 @@
       "streetAddress": "Papiermühlestrasse 20",
       "previousSlugsByLocale": {
         "it": [
-          "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern"
+          "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern",
+          "ingegnere-informatico-professionista-esperto-di-ricerca-proattiva-delle-minacce-e-intelligence-swiss-armed-forces-vtg"
         ]
       },
       "previousSlugs": [
-        "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern"
+        "cyber-engineer-professional-threat-hunting-intelligence-expert-swiss-armed-forces-vtg-bern",
+        "ingegnere-informatico-professionista-esperto-di-ricerca-proattiva-delle-minacce-e-intelligence-swiss-armed-forces-vtg"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -611,16 +632,16 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-12-04T09:51:43.807Z",
       "titleByLocale": {
-        "it": "Controllore ICT e Finance Business Partner",
+        "it": "Controllore ICT e Business Partner Finance",
         "en": "ICT Controller and Finance Business Partner",
         "de": "ICT-Controller/-in und Finance Business Partner/-in",
-        "fr": "Contrôleur ICT et Finance Business Partner"
+        "fr": "Contrôleur ICT et Business Partner Finance"
       },
       "descriptionByLocale": {
-        "it": "Punta al punto\n\nSei coinvolto nella definizione delle tue idee e in temi di grande importanza strategica per il comando Cyber. Insieme ai colleghi motivati creerai la base finanziaria per decisioni orientate al futuro e contribuire a modellare attivamente la trasformazione digitale dell'esercito svizzero. Pensi che sia collegato, segui situazioni complesse e non perdi di vista il quadro generale. Sei un po' genitore, ti prendi la responsabilità e cambi con energia e convinzione. Hai la guida e vuoi spostare qualcosa? Allora siamo felici di conoscerti.\n\n- Data di entrata: Immediatamente\n- Tipo di occupazione: indefinita\n- Numero di riferimento: JRQ$540-21246\n- Luogo di lavoro: Stauffacherstrasse 65, 3003 Bern\n\nPotete dare questo contributo\n\n- Progettazione, controllo e ottimizzazione dei processi di gestione finanziaria, di controllo e di approvvigionamento in ambiente ICT e cyber\n\n- Creare analisi, dati chiave e riferire in merito alle decisioni pertinenti e preparare una base decisionale significativa per la gestione\n\n- Sviluppare e sviluppare continuamente gli strumenti necessari per la pianificazione e il controllo delle TIC e delle finanze\n\n- Monitorare i progetti e gli investimenti nel settore delle TIC in termini di realizzazione, efficienza, deviazioni e benefici attesi\n\n- Contribuire allo sviluppo finanziario del comando Cyber, identificare il potenziale di ottimizzazione e avanzare le questioni strategiche finanziarie e di controllo\n\nQuesto ti rende unico\n\n- Studi completati (FH/Uni) nell'amministrazione, nella finanza, nel controllo, nell'informatica, nella matematica, nelle statistiche o in un argomento analogo\n\n- Esperienza pluriennale nel controllo, idealmente nell'ambiente delle TIC o della tecnologia\n\n- Conoscenza fondata e buona prova del quadro agile scalato (SAFe); utilizzo mirato del SAFe per implementare, controllare e controllare il budget snello (obbligo)\n\n- Conoscenza in materia di analisi e interpretazione dei dati (comprese le competenze quantitative e analitiche, nonché la conoscenza solida in matematica, statistica e calcolo delle probabilità), pensiero in rete per interrelazioni, al fine di ricavare previsioni, scenari e basi decisionali solide\n\n- Capacità di modellare questioni complesse, valutare rischi e incertezze e preparare approfondimenti quantitativi per la gestione (inclusi Excel e Power-BI)\n\n- Buona conoscenza attiva di una seconda lingua ufficiale\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nDomande sulla domanda\nGiulia Grandeau\nPartner commerciale per le persone e lo sviluppo\n+41 58 46 44211\n\nIl vostro impegno per la sicurezza e la libertà\nIl Cyber Command (Kdo Cy) è un'azienda di competenza nel campo della cyber-digitalizzazione. Uniamo l'entusiasmo per il nostro lavoro con il know-how, l'innovazione, le tecnologie più recenti e i metodi di lavoro dell'Amazzonia. Offriamo servizi informatici sicuri, robusti e kye per l'esercito svizzero e i nostri partner della rete di sicurezza svizzera. Ciò consente alla Kdo Cy dell'esercito svizzero di assumere il ruolo di leader necessario nella conoscenza e nel processo decisionale.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nUn lavoro con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi con poor.ch/vantaggi.\nL'offerta di intermediari del personale non è presa in considerazione.\n\nLe donne e le persone delle comunità linguistiche francese e italiana sono ancora sottorappresentate nella nostra unità amministrativa. Le vostre domande sono quindi particolarmente gradite.",
+        "it": "Punta al punto\n\nSei coinvolto nella definizione delle tue idee e in temi di grande importanza strategica per il comando Cyber. Insieme ai colleghi motivati creerai la base finanziaria per decisioni orientate al futuro e contribuire a modellare attivamente la trasformazione digitale dell'esercito svizzero. Pensi che sia collegato, segui situazioni complesse e non perdi di vista il quadro generale. Sei un po' genitore, ti prendi la responsabilità e cambi con energia e convinzione. Hai la guida e vuoi spostare qualcosa? Allora siamo felici di conoscerti.\n\n- Data di entrata: Immediatamente\n- Tipo di occupazione: indefinita\n- Numero di riferimento: JRQ$540-21246\n- Luogo di lavoro: Stauffacherstrasse 65, 3003 Bern\n\nPotete dare questo contributo\n\n- Progettazione, controllo e ottimizzazione dei processi di gestione finanziaria, di controllo e di approvvigionamento in ambiente ICT e cyber\n\n- Creare analisi, dati chiave e riferire in merito alle decisioni pertinenti e preparare una base decisionale significativa per la gestione\n\n- Sviluppare e sviluppare continuamente gli strumenti necessari per la pianificazione e il controllo delle TIC e delle finanze\n\n- Monitorare i progetti e gli investimenti nel settore delle TIC in termini di realizzazione, efficienza, deviazioni e benefici attesi\n\n- Contribuire allo sviluppo finanziario del comando Cyber, identificare il potenziale di ottimizzazione e avanzare le questioni strategiche finanziarie e di controllo\n\nQuesto ti rende unico\n\n- Studi completati (FH/Uni) nell'amministrazione, nella finanza, nel controllo, nell'informatica, nella matematica, nelle statistiche o in un argomento analogo\n\n- Esperienza pluriennale nel controllo, idealmente nell'ambiente delle TIC o della tecnologia\n\n- Conoscenza fondata e buona prova del quadro agile scalato (SAFe); utilizzo mirato del SAFe per implementare, controllare e controllare il budget snello (obbligo)\n\n- Conoscenza in materia di analisi e interpretazione dei dati (comprese le competenze quantitative e analitiche, nonché la conoscenza solida in matematica, statistica e calcolo delle probabilità), pensiero in rete per interrelazioni, al fine di ricavare previsioni, scenari e basi decisionali solide\n\n- Capacità di modellare questioni complesse, valutare rischi e incertezze e preparare approfondimenti quantitativi per la gestione (inclusi Excel e Power-BI)\n\n- Buona conoscenza attiva di una seconda lingua ufficiale\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nDomande sulla domanda\nGiulia Grandeau\nPartner commerciale per Risorse Umane e Sviluppo\n+41 58 46 44211\n\nIl vostro impegno per la sicurezza e la libertà\nIl Cyber Command (Kdo Cy) è un'azienda di competenza nel campo della cyber-digitalizzazione. Uniamo l'entusiasmo per il nostro lavoro con il know-how, l'innovazione, le tecnologie più recenti e i metodi di lavoro dell'Amazzonia. Offriamo servizi informatici sicuri, robusti e kye per l'esercito svizzero e i nostri partner della rete di sicurezza svizzera. Ciò consente alla Kdo Cy dell'esercito svizzero di assumere il ruolo di leader necessario nella conoscenza e nel processo decisionale.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nUn lavoro con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi con poor.ch/vantaggi.\nL'offerta di intermediari del personale non è presa in considerazione.\n\nLe donne e le persone delle comunità linguistiche francese e italiana sono ancora sottorappresentate nella nostra unità amministrativa. Le vostre domande sono quindi particolarmente gradite.",
         "en": "Put to the point\n\nYou are involved in shaping your ideas and moving topics of strategic importance for the Cyber command. Together with motivated colleagues you will create the financial basis for future-oriented decisions and contribute to actively shaping the digital transformation of the Swiss army. You think connected, keep track of complex situations and do not lose sight of the big picture.\n\nYou're a little bit of a parent, you take responsibility and you make changes with energy and conviction. You have drive and you want to move something? Then we're happy to meet you.\n\n- Date of entry: immediately - Type of employment: indefinite - Reference No: JRQ$540-21246 - Place of work: Stauffacherstrasse 65, 3003 Bern\n\nYou can make this contribution\n\n- Design, control and optimize financial, controlling and sourcing management processes in the ICT and cyber environment\n\n- Create decision-relevant analyses, key figures and reporters and prepare meaningful decision-making basis for management\n\n- Develop and continuously develop the necessary instruments for financial and ICT planning and controlling the areas\n\n- monitor ICT projects and investments in terms of achievement, profitability, deviations and expected benefits\n\n- Construct the financial development of the Cyber command, identify optimization potential and advance strategic financial and controlling issues\n\nThis makes you unique\n\n- Completed studies (FH/Uni) in business administration, finance, controlling, business computer science, mathematics, statistics or a similar subject\n\n- Multi-year experience in controlling, ideally in the ICT or technology environment\n\n- Well-founded knowledge and successful evidence of the Scaled Agile Framework (SAFe); targeted use of SAFe to implement, control and control lean budgeting (mandatory requirement)\n\n- knowledge of data analysis and interpretation (including quantitative and analytical skills as well as sound knowledge in mathematics, statistics and probability calculation), networked thinking with a view to interrelationships, in order to derive sound forecasts, scenarios and decision-making basis\n\n- Ability to model complex issues, assess risks and uncertainties, and to prepare quantitative insights for management (including Excel and Power-BI)\n\n- Good active knowledge of a second official language\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nQuestions about the application Julie Grandeau-Löliger People & Development Business Partner +41 58 46 44211\n\nYour commitment to security and freedom The Cyber Command (Kdo Cy) stands for competence in the areas of cyber and digitalization. We combine the enthusiasm for our task with know-how, innovation, the latest technologies and the working methods of the Amazon. We provide secure, robust and e-mailed computer science services for the Swiss army and our partners in the Swiss security network.\n\nThe Swiss Army employs over 9,000 people in four military and around 200 civilian professions – and this is done at 110 locations throughout Switzerland. Young talent is also provided: The Swiss Army trains students in over 30 professions.\n\nAdditional information\n\nEmploying with the Swiss army makes sense and brings many advantages. Convince yourself of poor.ch/advantages. Offers of personnel intermediaries are not taken into account.\n\nWomen and persons from the French and Italian languages communities are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
         "de": "Auf den Punkt gebracht\n\nBei uns erwartet dich keine klassische Controlling-Rolle. Du gestaltest mit, bringst deine Ideen ein und bewegst Themen von strategischer Bedeutung für das Kommando Cyber. Gemeinsam mit motivierten Kolleginnen und Kollegen schaffst du die finanzielle Grundlage für zukunftsweisende Entscheidungen und trägst dazu bei, die digitale Transformation der Schweizer Armee aktiv mitzugestalten. Du denkst vernetzt, behältst auch in komplexen Situationen den Überblick und verlierst das grosse Ganze nicht aus den Augen. Du packst Dinge an, übernimmst Verantwortung und bringst Veränderungen mit Energie und Überzeugung voran. Du hast Drive und willst etwas bewegen? Dann freuen wir uns, dich kennenzulernen.\n\n- Eintrittsdatum: Sofort\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-21246\n- Arbeitsort: Stauffacherstrasse 65, 3003 Bern\n\nDiesen Beitrag kannst du leisten\n\n- Finanz-, Controlling- und Sourcing-Management-Prozesse im ICT- und Cyber-Umfeld gestalten, steuern und optimieren\n\n- Entscheidungsrelevante Analysen, Kennzahlen und Reports erstellen sowie aussagekräftige Entscheidungsgrundlagen für das Management aufbereiten\n\n- Die notwendigen Instrumente für die Finanz- und ICT-Planung sowie das Controlling der Bereiche entwickeln und laufend weiterentwickeln\n\n- ICT-Projekte und -Investitionen hinsichtlich Zielerreichung, Wirtschaftlichkeit, Abweichungen und prognostiziertem Nutzen überwachen\n\n- Die finanzielle Weiterentwicklung des Kommando Cyber mitgestalten, Optimierungspotenziale erkennen und strategische Finanz- und Controlling-Themen vorantreiben\n\nDas macht dich einzigartig\n\n- Abgeschlossenes Studium (FH/Uni) in Betriebswirtschaft, Finanzen, Controlling, Wirtschaftsinformatik, Mathematik, Statistik oder einer vergleichbaren Fachrichtung\n\n- Mehrjährige Erfahrung im Controlling, idealerweise im ICT- oder Technologieumfeld\n\n- Fundierte Kenntnisse und erfolgreiche Praxisnachweise des Scaled Agile Frameworks (SAFe); gezielte SAFe-Nutzung, um Lean Budgeting zu implementieren, zu steuern und zu kontrollieren (zwingende Voraussetzung)\n\n- Kenntnisse in der Datenanalyse und -interpretation (inkl. quantitative und analytische Fähigkeiten sowie fundierte Kenntnisse in Mathematik, Statistik und Wahrscheinlichkeitsrechnung), vernetztes Denken mit Blick für Zusammenhänge, um fundierte Prognosen, Szenarien und Entscheidungsgrundlagen abzuleiten\n\n- Fähigkeit, komplexe Sachverhalte zu modellieren, Risiken und Unsicherheiten zu beurteilen sowie quantitative Erkenntnisse verständlich für das Management aufzubereiten (u.a. mit Excel- und Power-BI)\n\n- Gute aktive Kenntnisse einer zweiten Amtssprache\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nFragen zur Bewerbung\nJulie Grandeau-Löliger\nPeople & Development Business Partner\n+41 58 46 44211\n\nDein Einsatz für Sicherheit und Freiheit\nDas Kommando Cyber (Kdo Cy) steht für Kompetenz in den Bereichen Cyber und Digitalisierung. Wir vereinen die Begeisterung für unsere Aufgabe mit Know-how, Innovation, modernsten Technologien und agilen Arbeitsweisen. Wir erbringen sichere, robuste und resiliente Informatikleistungen für die Schweizer Armee und unsere Partner im Sicherheitsverbund Schweiz. Damit ermöglicht das Kdo Cy der Schweizer Armee den notwendigen Wissens- und Entscheidvorsprung – für eine sichere Schweiz.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nZusätzliche Informationen\n\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/vorteile.\nAngebote von Personalvermittlern werden nicht berücksichtigt.\n\nFrauen sowie Personen aus der französischen und der italienischen Sprachengemeinschaft sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-        "fr": "Mettez au point\n\nVous êtes impliqué dans la formulation de vos idées et de sujets de déplacement d'importance stratégique pour le commandement Cyber. Avec des collègues motivés, vous créerez la base financière pour des décisions orientées vers l'avenir et contribuerez à façonner activement la transformation numérique de l'armée suisse. Vous pensez connecté, suivre les situations complexes et ne pas perdre de vue l'ensemble. Vous êtes un peu un parent, vous prenez la responsabilité et vous faites des changements avec énergie et conviction. Vous avez conduit et vous voulez bouger quelque chose? Ensuite, nous sommes heureux de vous rencontrer.\n\n- Date d'entrée: Immédiatement\n- Type d'emploi: indéfini\n- Numéro de référence: JRQ$540-21246\n- Lieu de travail: Stauffacherstrasse 65, 3003 Berne\n\nVous pouvez faire cette contribution\n\n- Conception, contrôle et optimisation des processus de gestion des finances, du contrôle et de l'approvisionnement dans l'environnement informatique et télématique\n\n- Créer des analyses, des chiffres clés et des rapports pertinents et préparer une base de décision utile pour la gestion\n\n- Développer et développer en permanence les instruments nécessaires à la planification financière et aux TIC et au contrôle des domaines\n\n- Surveiller les projets et les investissements dans les TIC en termes de réalisation, d'efficacité, d'écarts et d'avantages escomptés\n\n- Contribuer au développement financier du Cyber Command, identifier le potentiel d'optimisation et faire avancer les questions financières stratégiques et de contrôle\n\nCela vous rend unique\n\n- Études terminées (FH/Uni) en administration des entreprises, finances, contrôle, informatique des entreprises, mathématiques, statistiques ou un sujet similaire\n\n- Expérience pluriannuelle en matière de contrôle, idéalement dans l'environnement des TIC ou des technologies\n\n- Connaissances fondées et preuves concluantes du Cadre agile à échelle réduite (SAFe); utilisation ciblée du SAFe pour mettre en œuvre, contrôler et contrôler la budgétisation maigre (exigence obligatoire)\n\n- Connaissances en matière d'analyse et d'interprétation des données (y compris les compétences quantitatives et analytiques ainsi que les connaissances solides en mathématiques, en statistiques et en calcul des probabilités), pensée en réseau en vue d'établir des relations entre les deux, afin de dégager des prévisions, des scénarios et des bases de décision solides\n\n- Capacité de modéliser des questions complexes, d'évaluer les risques et les incertitudes et de préparer des perspectives quantitatives pour la gestion (y compris Excel et Power-BI)\n\n- Bonne connaissance active d'une deuxième langue officielle\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nQuestions concernant la demande\nJulie Grandeau-Löliger\nPartenaire commercial en ressources humaines et en développement\n+41 58 46 44211\n\nVotre engagement en faveur de la sécurité et de la liberté\nLe CyberCy (Kdo Cy) est une compétence dans les domaines de la cyber et de la numérisation. Nous combinons l'enthousiasme pour notre tâche avec le savoir-faire, l'innovation, les dernières technologies et les méthodes de travail de l'Amazonie. Nous fournissons des services informatiques sécurisés, robustes et kye pour l'armée suisse et nos partenaires du réseau suisse de sécurité.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 professions civiles, et ce, dans 110 localités à travers la Suisse.\n\nInformations complémentaires\n\nUn travail avec l'armée suisse a du sens et apporte de nombreux avantages. Convainquez-vous de pauvres.ch/advantages.\nL'offre d'intermédiaires du personnel n'est pas prise en compte.\n\nLes femmes et les personnes des communautés de langue française et italienne sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
+        "fr": "Mettez au point\n\nVous êtes impliqué dans la formulation de vos idées et de sujets de déplacement d'importance stratégique pour le commandement Cyber. Avec des collègues motivés, vous créerez la base financière pour des décisions orientées vers l'avenir et contribuerez à façonner activement la transformation numérique de l'armée suisse. Vous pensez connecté, suivre les situations complexes et ne pas perdre de vue l'ensemble. Vous êtes un peu un parent, vous prenez la responsabilité et vous faites des changements avec énergie et conviction. Vous avez conduit et vous voulez bouger quelque chose? Ensuite, nous sommes heureux de vous rencontrer.\n\n- Date d'entrée: Immédiatement\n- Type d'emploi: indéfini\n- Numéro de référence: JRQ$540-21246\n- Lieu de travail: Stauffacherstrasse 65, 3003 Berne\n\nVous pouvez faire cette contribution\n\n- Conception, contrôle et optimisation des processus de gestion des finances, du contrôle et de l'approvisionnement dans l'environnement informatique et télématique\n\n- Créer des analyses, des chiffres clés et des rapports pertinents et préparer une base de décision utile pour la gestion\n\n- Développer et développer en permanence les instruments nécessaires à la planification financière et aux TIC et au contrôle des domaines\n\n- Surveiller les projets et les investissements dans les TIC en termes de réalisation, d'efficacité, d'écarts et d'avantages escomptés\n\n- Contribuer au développement financier du Cyber Command, identifier le potentiel d'optimisation et faire avancer les questions financières stratégiques et de contrôle\n\nCela vous rend unique\n\n- Études terminées (FH/Uni) en administration des entreprises, finances, contrôle, informatique des entreprises, mathématiques, statistiques ou un sujet similaire\n\n- Expérience pluriannuelle en matière de contrôle, idéalement dans l'environnement des TIC ou des technologies\n\n- Connaissances fondées et preuves concluantes du Cadre agile à échelle réduite (SAFe); utilisation ciblée du SAFe pour mettre en œuvre, contrôler et contrôler la budgétisation maigre (exigence obligatoire)\n\n- Connaissances en matière d'analyse et d'interprétation des données (y compris les compétences quantitatives et analytiques ainsi que les connaissances solides en mathématiques, en statistiques et en calcul des probabilités), pensée en réseau en vue d'établir des relations entre les deux, afin de dégager des prévisions, des scénarios et des bases de décision solides\n\n- Capacité de modéliser des questions complexes, d'évaluer les risques et les incertitudes et de préparer des perspectives quantitatives pour la gestion (y compris Excel et Power-BI)\n\n- Bonne connaissance active d'une deuxième langue officielle\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nQuestions concernant la demande\nJulie Grandeau-Löliger\nPartenaire commercial Ressources humaines et développement\n+41 58 46 44211\n\nVotre engagement en faveur de la sécurité et de la liberté\nLe CyberCy (Kdo Cy) est une compétence dans les domaines de la cyber et de la numérisation. Nous combinons l'enthousiasme pour notre tâche avec le savoir-faire, l'innovation, les dernières technologies et les méthodes de travail de l'Amazonie. Nous fournissons des services informatiques sécurisés, robustes et kye pour l'armée suisse et nos partenaires du réseau suisse de sécurité.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 professions civiles, et ce, dans 110 localités à travers la Suisse.\n\nInformations complémentaires\n\nUn travail avec l'armée suisse a du sens et apporte de nombreux avantages. Convainquez-vous de pauvres.ch/advantages.\nL'offre d'intermédiaires du personnel n'est pas prise en compte.\n\nLes femmes et les personnes des communautés de langue française et italienne sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
       },
       "requirementsByLocale": {},
       "slugByLocale": {
@@ -1387,10 +1408,10 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-12-03T21:36:57.155Z",
       "titleByLocale": {
-        "it": "Analista e Responsabile della Richiesta di Contatto",
+        "it": "Analista e Manager delle Richieste di Contatto",
         "en": "Contact Request Analyst & Manager",
         "de": "Contact Request Analyst/-in & Manager/-in",
-        "fr": "Analyste et Manager de la demande de contact"
+        "fr": "Analyste et Manager des Demandes de Contact"
       },
       "descriptionByLocale": {
         "it": "Punta al punto\n\nLa funzione offre un'attività responsabile e responsabile in un ambiente militare esigente con un'elevata importanza politica in materia di sicurezza. Come interfaccia centrale tra le parti interessate militari e civili, assicurate il flusso di informazioni e supportate l'esecuzione mirata degli ordini. Con i vostri metodi di lavoro strutturati, precisi e affidabili, contribuite in modo significativo alla qualità del processo decisionale e all'esecuzione efficace degli ordini.\n\n- Data di entrata: per accordo\n- Tipo di occupazione: indefinita\n- Numero di riferimento: JRQ$540-21227\n- Luogo di lavoro: Stauffacherstrasse 65, 3003 Bern\n\nPotete dare questo contributo\n\n- Identificare, analizzare, aggiornare e monitorare le preoccupazioni dei vari soggetti interessati (compresi i temi TIC/cyber) e avviare misure per garantire nomine e l'elaborazione degli ordini\n\n- Pianificazione, coordinamento e controllo degli ordini interni ed esterni a livello Cyber Garantire\n\n- Creare reporting di gestione e gestione del dipartimento di supporto\n\n- Creare, modificare e consolidare pareri a livello informatico\n\n- Sviluppare basi aziendali concettuali e strutturate, documentazione, modelli e documenti di formazione, svolgere workshop e formazioni e partecipare a progetti e gruppi di lavoro (parziali)\n\n- Crea contributi al comando situazione immagine Cyber e analizza e prepara le informazioni pertinenti\n\nQuesto ti rende unico\n\n- Istruzione professionale superiore completata; conoscenza dell'esercito e delle sue strutture è vantaggioso\n\n- Aspetto sicuro e convincente, nonché un elevato grado di proprietà e orientamento ai servizi\n\n- Ampia capacità di pensiero analitica, concettuale e in rete\n\n- Ottime capacità comunicative e forti competenze organizzative e di coordinamento\n\n- Ottime competenze linguistiche ed editoriali in una lingua ufficiale e una buona conoscenza attiva di una seconda e passiva conoscenza di una terza lingua ufficiale\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nIl vostro impegno per la sicurezza e la libertà\nIl Cyber Command (Kdo Cy) è un'azienda di competenza nel campo della cyber-digitalizzazione. Uniamo l'entusiasmo per il nostro lavoro con il know-how, l'innovazione, le tecnologie più recenti e i metodi di lavoro dell'Amazzonia. Offriamo servizi informatici sicuri, robusti e kye per l'esercito svizzero e i nostri partner della rete di sicurezza svizzera. Ciò consente alla Kdo Cy dell'esercito svizzero di assumere il ruolo di leader necessario nella conoscenza e nel processo decisionale.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nUn lavoro con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi su poor.ch/vantaggi.\nL'offerta di intermediari del personale non è presa in considerazione.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa, pertanto le vostre domande sono particolarmente gradite.",
@@ -1559,14 +1580,14 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-12-02T15:37:08.978Z",
       "titleByLocale": {
-        "it": "Responsabile della sicurezza informatica / Team di risposta agli incidenti (CSIRT) / Vice C Cyber Fusion Center",
+        "it": "Capo della sicurezza informatica / squadra di risposta agli incidenti (CSIRT) / Stv C C Cyber Fusion Center",
         "en": "Head of Computer Security / Incident Response Team (CSIRT) / Deputy Chief, Cyber Fusion Center",
         "de": "Chef/-in Computer Security / Incident Response Team (CSIRT) / Stv C Cyber Fusion Center",
-        "fr": "Chef-fe Computer Security / Équipe de réponse aux incidents (CSIRT) / Adjoint-e au Cyber Fusion Center"
+        "fr": "Chef de l'équipe de la sécurité informatique et de la réponse aux incidents (CSIRT) / Centre de cyberfusion Stv C"
       },
       "descriptionByLocale": {
         "it": "Punta al punto\n\nIn qualità di leader esperto, assumete un ruolo chiave nella cyberdifesa dell'esercito svizzero. Guidate un team altamente specializzato, siete responsabili della gestione di complessi incidenti informatici e formate attivamente l'ulteriore sviluppo di CSIRT e cyberdifesa.\n\n- Data di entrata: per accordo\n- Tipo di occupazione: indefinita\n- Numero di riferimento: JRQ$540-20833\n- Luogo di lavoro: Papiermühlestrasse 20, 3003 Bern\n\nPotete dare questo contributo\n\n- Un team competente di esperti in sicurezza informatica in materia di organizzazione, personale e condizioni professionali\n\n- Garantire la pianificazione operativa degli analisti per il servizio permanente e per le operazioni militari\n\n- Pianificazione e ulteriore sviluppo delle risorse utilizzate nonché il riallineamento permanente dei lavoratori per garantire le minacce attuali\n\n- Assicurare la piena rappresentazione del Centro di fusione informatica capo durante la sua assenza\n\n- La Caccia alle Minacce sull'infrastruttura ICT del VBS è responsabile, progetta e coordina per identificare anomalie o minacce non riconosciute nella rete\n\n- Prototipi di ricerca con il Campus di difesa informatica di Armasuisse e il dipartimento Azioni elettromagnetica e informatica (CEA) per sviluppare nuovi metodi di rilevamento e identificare nuove direzioni nella ricerca\n\nQuesto ti rende unico\n\n- Laureato in informatica, sicurezza dell'informazione o ingegneria\n\n- La formazione supplementare in Cybersecurity (CAS, MAS) è vantaggiosa\n\n- Esperienza pluriennale di gestione di team interdisciplinari in un ambiente agalese e di esperienza approfondita nella gestione di progetti e processi e in metodi ailron\n\n- L'addestramento degli ufficiali e l'esperienza pluriennale in materia di leadership militare sono un vantaggio, ma nessuna condizione\n\n- Buona conoscenza attiva di almeno un secondo della lingua ufficiale e conoscenza passiva di una terza lingua ufficiale\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nDomande sulla domanda\nSelina Gurtner\nHR Business Partner\n+41 58 46 66813\n\nIl vostro impegno per la sicurezza e la libertà\nIl Cyber Command (Kdo Cy) è un'azienda di competenza nel campo della cyber-digitalizzazione. Uniamo l'entusiasmo per il nostro lavoro con il know-how, l'innovazione, le tecnologie più recenti e i metodi di lavoro dell'Amazzonia. Offriamo servizi informatici sicuri, robusti e kye per l'esercito svizzero e i nostri partner della rete di sicurezza svizzera. Ciò consente alla Kdo Cy dell'esercito svizzero di assumere il ruolo di leader necessario nella conoscenza e nel processo decisionale.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nUn lavoro con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi con poor.ch/vantaggi.\nInteresse per Job /È possibile applicare individualmente o con un partner? Anche se si applica in un duo: inviare le domande singolarmente e inserire il nome del partner nel conto della domanda.\nL'offerta di intermediari del personale non è presa in considerazione.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa, pertanto le vostre domande sono particolarmente gradite.",
-        "en": "Put to the point\n\nAs an experienced leader, you take on a key role in the Swiss army's cyber defence. You lead a highly specialised team, are responsible for managing complex cyber incidents and actively shape the further development of CSIRT and cyberdefence.\n\n- Date of entry: by appointment - Type of employment: indefinite - Reference No: JRQ$540-20833 - Place of work: Papiermühlestrasse 20, 3003 Bern\n\nYou can make this contribution\n\n- A competent team of cyber security experts in organisational, personnel and professional terms\n\n- Ensure the operational operational planning of analysts for permanent service, as well as for army operations\n\n- Planning and further development of the resources used as well as the permanent realignment of employees to the current threats ensure\n\n- Ensure full representation of the Chief Cyber Fusion Center during his/her absence\n\n- Responsible, plan and coordinate the Threat Hunt on the VBS ICT infrastructure to identify anomalies or unrecognized threats in the network\n\n- Research prototypes with the Cyber Defence Campus of Armasuisse and the Cyber and Electromagnetic Actions (CEA) department to develop new detection methods and identify new directions of shock in research\n\nThis makes you unique\n\n- Graduate in computer science, information security or engineering\n\n- Additional training in Cybersecurity (CAS, MAS) is advantageous\n\n- Multi-year management experience of interdisciplinary teams in an environment of the Amazon, as well as in-depth experience in project and process management and in methods of the Amazonian region\n\n- Officer training and multi-year military leadership experience are a plus, but no condition\n\n- Good active knowledge of at least one second official language and passive knowledge of a third official language\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nQuestions about the application Selina Gurtner HR Business Partner +41 58 46 66813\n\nYour commitment to security and freedom The Cyber Command (Kdo Cy) stands for competence in the areas of cyber and digitalization. We combine the enthusiasm for our task with know-how, innovation, the latest technologies and the working methods of the Amazon. We provide secure, robust and e-mailed computer science services for the Swiss army and our partners in the Swiss security network.\n\nThe Swiss Army employs over 9,000 people in four military and around 200 civilian professions – and this is done at 110 locations throughout Switzerland. Young talent is also provided: The Swiss Army trains students in over 30 professions.\n\nAdditional information\n\nA job with the Swiss army makes sense and brings many advantages. Convince yourself of poor.ch/advantages. Interested in Job /Is it possible to apply individually or with a partner. Even if you apply in the duo: submit your applications individually and enter the name of the partner in the application account. Offers of personnel intermediaries are not taken into account.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
+        "en": "Put to the point\n\nAs an experienced leader, you take on a key role in the Swiss army's cyber defence. You lead a highly specialised team, are responsible for managing complex cyber incidents and actively shape the further development of CSIRT and cyberdefence.\n\n- Date of entry: by agreement\n- Employment type: indefinite\n- Reference No: JRQ$540-20833\n- Place of work: Papiermühlestrasse 20, 3003 Bern\n\nYou can make this contribution\n\n- A competent team of cyber security experts in organisational, personnel and professional terms lead\n\n- Ensure the operational deployment planning of analysts for permanent service, as well as for army operations\n\n- Planning and further development of the resources used as well as the permanent realignment of employees to ensure the current threats\n\n- Ensure full representation of the Chief Cyber Fusion Center during his/her absence\n\n- The Threat Hunt on the ICT infrastructure of the VBS is responsible, planning and coordinating to identify anomalies or unrecognized threats in the network\n\n- Research prototypes with the Cyber Defence Campus of Armasuisse and the Cyber and Electromagnetic Actions (CEA) department to develop new detection methods and identify new directions in research\n\nThis makes you unique\n\n- Graduate in computer science, information security or engineering\n\n- Additional training in Cybersecurity (CAS, MAS) is advantageous\n\n- Multi-year management experience of interdisciplinary teams in a agile environment as well as in-depth experience in project and process management and in ailron methods\n\n- Officer training and multi-year military leadership experience are a plus, but no condition\n\n- Good active knowledge of at least one second official language and passive knowledge of a third official language\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nQuestions about the application\nSelina Gurtner\nHR Business Partner\n+41 58 46 66813\n\nYour commitment to security and freedom\nThe Cyber Command (Kdo Cy) stands for competence in the areas of cyber and digitalization. We combine the enthusiasm for our task with know-how, innovation, the latest technologies and the working methods of the Amazon. We provide secure, robust and kye computer science services for the Swiss army and our partners in the Swiss security network. This enables the Swiss army's Kdo Cy to take the necessary lead in knowledge and decision-making – for a secure Switzerland.\n\nThe Swiss Army employs over 9,000 people in four military and around 200 civilian professions – and this is done at 110 locations throughout Switzerland. Young talent is also provided: The Swiss Army trains students in over 30 professions.\n\nAdditional information\n\nA job with the Swiss army makes sense and brings many advantages. Convince yourself to poor.ch/advantages.\nInterested in Job /Is it possible to apply individually or with a partner? Even if you apply in a duo: submit your applications individually and enter the name of the partner in the application account.\nThe offer of staff intermediaries is not taken into account.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
         "de": "Auf den Punkt gebracht\n\nAls erfahrene Führungspersönlichkeit übernimmst du eine Schlüsselrolle in der Cyberabwehr der Schweizer Armee. Du führst ein hochspezialisiertes Team, verantwortest die Bewältigung komplexer Cybervorfälle und gestaltest die Weiterentwicklung des CSIRT sowie der Cyberdefence aktiv mit.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-20833\n- Arbeitsort: Papiermühlestrasse 20, 3003 Bern\n\nDiesen Beitrag kannst du leisten\n\n- Ein kompetentes Team von Cyber Security Expert/-innen in organisatorischer, personeller und fachlicher Hinsicht führen\n\n- Die operative Einsatzplanung der Analyst/-innen für den permanenten Service, wie auch für Einsätze der Armee sicherstellen\n\n- Planung und Weiterentwicklung der eingesetzten Mittel wie auch die permanente Neuausrichtung der Mitarbeitenden auf die aktuellen Bedrohungen sicherstellen\n\n- Vollumfängliche Stellvertretung des/der Chef/in Cyber Fusion Center während dessen/deren Abwesenheit sicherstellen\n\n- Das Threat Hunting auf der IKT-Infrastruktur des VBS verantworten, planen und koordinieren, um Anomalien oder unerkannte Bedrohungen im Netzwerk zu identifizieren\n\n- Mit dem Cyber Defence Campus von Armasuisse und der Abteilung Cyber und Elektromagnetischen Aktionen (CEA) an Prototypen forschen, um neue Detektionsmethoden zu entwickeln und neue Stossrichtungen in der Forschung zu erkennen\n\nDas macht dich einzigartig\n\n- Hochschulabschluss in Informatik, Informationssicherheit oder Ingenieurwesen\n\n- Zusatzausbildung im Bereich Cybersecurity (CAS, MAS) von Vorteil\n\n- Mehrjährige Führungserfahrung von interdisziplinären Teams in einem agilen Umfeld sowie fundierte Erfahrung im Projekt- und Prozessmanagement und in agilen Methoden\n\n- Offiziersausbildung und mehrjährige militärische Führungserfahrung sind ein Plus, aber keine Bedingung\n\n- Gute aktive Kenntnisse mindestens einer zweiten Amtssprache sowie passive Kenntnisse einer dritten Amtssprache\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nFragen zur Bewerbung\nSelina Gurtner\nHR Business Partnerin\n+41 58 46 66813\n\nDein Einsatz für Sicherheit und Freiheit\nDas Kommando Cyber (Kdo Cy) steht für Kompetenz in den Bereichen Cyber und Digitalisierung. Wir vereinen die Begeisterung für unsere Aufgabe mit Know-how, Innovation, modernsten Technologien und agilen Arbeitsweisen. Wir erbringen sichere, robuste und resiliente Informatikleistungen für die Schweizer Armee und unsere Partner im Sicherheitsverbund Schweiz. Damit ermöglicht das Kdo Cy der Schweizer Armee den notwendigen Wissens- und Entscheidvorsprung – für eine sichere Schweiz.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nZusätzliche Informationen\n\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/vorteile.\nInteressiert an Jobsharing? Du kannst dich einzeln oder mit Partner/-in bewerben. Auch wenn ihr euch im Duo bewerbt: Reicht eure Bewerbungen einzeln ein und gebt den Namen der Partnerin/des Partners im Bewerbungskonto an.\nAngebote von Personalvermittlern werden nicht berücksichtigt.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
         "fr": "Mettez au point\n\nEn tant que leader expérimenté, vous assumez un rôle clé dans la cyberdéfense de l'armée suisse. Vous dirigez une équipe hautement spécialisée, êtes responsable de la gestion des cyberincidents complexes et façonnez activement le développement du CSIRT et de la cyberdéfense.\n\n- Date d'entrée: par accord\n- Type d'emploi: indéfini\n- Numéro de référence: JRQ540-20833$\n- Lieu de travail: J.M. H., 3003 Berne\n\nVous pouvez faire cette contribution\n\n- Une équipe compétente d'experts en cybersécurité en termes organisationnels, personnels et professionnels est à la tête\n\n- Assurer la planification opérationnelle du déploiement des analystes pour le service permanent et pour les opérations de l'armée\n\n- Planification et développement des ressources utilisées et réalignement permanent des employés pour assurer les menaces actuelles\n\n- Assurer la représentation complète du Centre de cyberfusion en chef pendant son absence\n\n- La chasse aux menaces sur l'infrastructure des TIC du VBS est responsable, planifie et coordonne pour identifier les anomalies ou les menaces non identifiées dans le réseau\n\n- Des prototypes de recherche avec le Campus Cyber Défense d'Armasuisse et le département Cyber et Actions Électromagnétiques (CEA) pour développer de nouvelles méthodes de détection et identifier de nouvelles orientations dans la recherche\n\nCela vous rend unique\n\n- Diplômé en informatique, sécurité de l'information ou en génie\n\n- Une formation supplémentaire en cybersécurité (CAS, MAS) est avantageuse\n\n- Expérience de gestion pluriannuelle des équipes interdisciplinaires dans un environnement d'aléole ainsi que de l'expérience approfondie en gestion de projets et de processus et en méthodes d'ailron\n\n- La formation des officiers et l'expérience de leadership militaire pluriannuelle sont un atout, mais aucune condition\n\n- Bonne connaissance active d'au moins une seconde langue officielle et connaissance passive d'une troisième langue officielle\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nQuestions concernant la demande\nSelina Gurtner\nPartenaire d'affaires RH\n+41 58 46 66813\n\nVotre engagement en faveur de la sécurité et de la liberté\nLe CyberCy (Kdo Cy) est une compétence dans les domaines de la cyber et de la numérisation. Nous combinons l'enthousiasme pour notre tâche avec le savoir-faire, l'innovation, les dernières technologies et les méthodes de travail de l'Amazonie. Nous fournissons des services informatiques sécurisés, robustes et kye pour l'armée suisse et nos partenaires du réseau suisse de sécurité.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 professions civiles, et ce, dans 110 localités à travers la Suisse.\n\nInformations complémentaires\n\nUn travail avec l'armée suisse a du sens et apporte de nombreux avantages. Convainquez-vous de pauvres.ch/advantages.\nIntéressé par Job /Est-il possible de postuler individuellement ou avec un partenaire? Même si vous postulez dans un duo : soumettez vos candidatures individuellement et inscrivez le nom du partenaire dans le compte de candidature.\nL'offre d'intermédiaires du personnel n'est pas prise en compte.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
       },
@@ -1914,15 +1935,21 @@
         "it": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd",
           "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2"
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2",
+          "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ],
         "en": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-          "building-operations-employee-swiss-armed-forces-vtg-la-lecherette"
+          "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ],
         "fr": [
           "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-y4z6np",
-          "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
+          "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette",
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
+        ],
+        "de": [
+          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
         ]
       },
       "previousSlugs": [
@@ -1931,7 +1958,9 @@
         "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
         "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-2",
         "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
-        "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
+        "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette",
+        "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
+        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -2055,91 +2084,6 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
       "salaryMax": 111500
-    },
-    {
-      "id": "company-ekp38j",
-      "slug": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-      "company": "Swiss Armed Forces (VTG)",
-      "title": "Mitarbeiter/-in Gebäudebetrieb",
-      "location": "La Lécherette (VD)",
-      "canton": "VD",
-      "category": "admin",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "## Auf den Punkt gebracht\n\nSie werden für die Inspektions- und Unterhaltsarbeiten an den Gebäuden La Lécherette verantwortlich sein. In dieser Funktion tragen Sie dazu bei, dass die Infrastrukturen unter den bestmöglichen Bedingungen genutzt werden können.\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeugen Sie sich auf Unsere Anstellungsbedingungen – die Vorteile auf einen Blick.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-21120\n- Arbeitsort: Route de l'Hongrin 20, 1660 La Lécherette\n\nDiesen Beitrag können Sie leisten\n\n- Heizungs-, Lüftungs- und Sanitäranlagen verwalten und überwachen\n\n- Unterhalts-, Reinigungs-, Hauswartungs- und Desinfektionsarbeiten in Gebäuden ausführen\n\n- Die für die Truppe bestimmten Räumlichkeiten vorbereiten, insbesondere im Rahmen der Übergabe und Rücknahme von Infrastrukturen und Material\n\n- Die Durchführung der technischen Kontrollen gemäss den festgelegten Wartungsplänen sicherstellen\n\n- Schneeräumungsarbeiten ausführen\n\n- Die Abfallbewirtschaftung sicherstellen\n\nDas macht Sie einzigartig\n\n- Eidgenössisches Fähigkeitszeugnis als Fachfrau/-mann Betriebsunterhalt oder abgeschlossene Berufsausbildung im Bereich Technik, Bauwirtschaft oder Gebäudeunterhalt\n\n- Führerausweis der Kategorie B (Kategorie C wäre ein zusätzlicher Vorteil)\n\n- Motivierte, verantwortungsbewusste, selbständige und flexible Person\n\n- Teamgeist, Freude an der Arbeit mit den Nutzer/-innen der Gebäude und Anlagen, organisierte und gewissenhafte Arbeitsweise\n\n- Informatik-Grundkenntnisse (MS Office)\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nIhr Einsatz für Sicherheit und Freiheit\nDie Logistikbasis der Schweizer Armee (LBA) ist für die Truppe da. Sie erbringt sämtliche logistische Leistungen für die Schweizer Armee und bewirtschaftet mit ihren rund 3'500 Mitarbeitenden und 12'000 Milizangehörigen das Material, die Systeme und die Infrastrukturen der Schweizer Armee. Ob in der Werkstatt oder im Büro, ob drinnen oder draussen: Die LBA bietet schweizweit ein breites Spektrum an Arbeitsplätzen. Bei uns ist für alle etwas dabei.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "url": "https://jobs.admin.ch/offene-stellen/mitarbeiter-in-gebaeudebetrieb/b401429d-94e0-4a7f-8e3f-702ee5efb735",
-      "applyUrl": "https://jobs.admin.ch/offene-stellen/mitarbeiter-in-gebaeudebetrieb/b401429d-94e0-4a7f-8e3f-702ee5efb735",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "La Lécherette (VD)",
-        "canton": "VD"
-      },
-      "companyKey": "swiss-armed-forces-vtg",
-      "companyDomain": "vtg.admin.ch",
-      "crawledAt": "2026-12-08T21:34:00.685Z",
-      "firstSeenAt": "2026-11-26T10:15:40.410Z",
-      "slugByLocale": {
-        "it": "collaboratore-trice-nella-gestione-degli-edifici-swiss-armed-forces-vtg-la-lecherette",
-        "en": "building-operations-employee-swiss-armed-forces-vtg-la-lecherette",
-        "de": "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
-        "fr": "collaborateur-trice-de-l-exploitation-des-batiments-swiss-armed-forces-vtg-la-lecherette"
-      },
-      "titleByLocale": {
-        "it": "Addetto/a alla gestione degli edifici",
-        "en": "Building operations employee",
-        "de": "Mitarbeiter/-in Gebäudebetrieb",
-        "fr": "Employé·e d’exploitation des bâtiments"
-      },
-      "descriptionByLocale": {
-        "it": "## Metti al punto\n\nSaranno responsabili dell'ispezione e della manutenzione degli edifici La Lécherette. In questo ruolo, aiuta a garantire che le infrastrutture possano essere utilizzate nelle migliori condizioni possibili.\nSvuotare l'esercito svizzero ha senso e porta molti vantaggi. Vedi le nostre condizioni di lavoro – i vantaggi a colpo d'occhio.\n\n- Data di entrata: d'intesa\n- Tipo di lavoro: perpetuo\n- Numero di riferimento: JRQ$540-21120\n- Ubicazione: Route de l'Hongrin 20, 1660 La Lécherette\n\nPuoi dare questo contributo\n\n- Gestione e monitoraggio di impianti di riscaldamento, ventilazione e servizi igienici\n\n- Effettuare lavori di manutenzione, pulizia, manutenzione e disinfezione in edifici\n\n- Prestiti destinati alla preparazione della forza, in particolare nel quadro del trasferimento e del ritiro delle infrastrutture e delle attrezzature\n\n- Assicurare l'attuazione di ispezioni tecniche secondo i piani di manutenzione stabiliti\n\n- Eseguire il lavoro di clearance della neve\n\n- Assicurare la gestione dei rifiuti\n\nQuesto li rende unici.\n\n- Certificato federale di competenza come specialista in manutenzione o formazione professionale completa in ingegneria, costruzione o manutenzione degli edifici\n\n- Titolo di guida della categoria B (categoria C sarebbe un vantaggio aggiuntivo)\n\n- Persona motivata, responsabile, autonoma e flessibile\n\n- Spirito di squadra, godimento di lavorare con gli utenti di edifici e strutture, metodi di lavoro organizzati e coscienziosi\n\n- Conoscenza informatica di base (MS Office)\n\nOffriamo questo\n\n- Siamo impegnati al modello di successo Svizzera e lavoriamo a beneficio della popolazione.\n\n- Grazie alle pari opportunità, sviluppiamo le nostre competenze e realizziamo prospettive diverse.\n\n- Salute sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nIl vostro impegno per la sicurezza e la libertà\nLa base logistica dell'esercito svizzero (LBA) è lì per la forza. Fornisce tutti i servizi logistici per l'esercito svizzero e gestisce i materiali, i sistemi e le infrastrutture dell'esercito svizzero con i suoi circa 3'500 dipendenti e 12.000 membri della milizia. Sia nel laboratorio o in ufficio, all'interno o all'esterno: L'LBA offre una vasta gamma di posti di lavoro in tutta la Svizzera. Abbiamo qualcosa per tutti.\n\nL'esercito svizzero impiega più di 9.000 persone in quattro militari e circa 200 occupazioni civili – in 110 sedi in tutta la Svizzera. La prossima generazione si occupa anche di: L'esercito svizzero addestra gli studenti in più di 30 professioni.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa. Le vostre applicazioni sono quindi particolarmente gradite.",
-        "en": "## Put to the Point\n\nThey will be responsible for the inspection and maintenance of the La Lécherette buildings. In this role, you help ensure that the infrastructures can be used under the best possible conditions.\nEmploying the Swiss Army makes sense and brings many advantages. See our employment conditions – the advantages at a glance.\n\n- Entry date: by agreement\n- Type of employment: perpetual\n- Reference No: JRQ$540-21120\n- Location: Route de l'Hongrin 20, 1660 La Lécherette\n\nYou can make this contribution\n\n- Manage and monitor heating, ventilation and sanitation facilities\n\n- Carry out maintenance, cleaning, home maintenance and disinfection work in buildings\n\n- Premises intended for the force to be prepared, in particular in the framework of the transfer and withdrawal of infrastructure and equipment\n\n- Ensure the implementation of technical inspections in accordance with the established maintenance plans\n\n- Perform snow clearance work\n\n- Ensure waste management\n\nThis makes them unique.\n\n- Federal certificate of competence as a specialist in maintenance or completed vocational training in engineering, construction or building maintenance\n\n- Category B driving licence (category C would be an additional advantage)\n\n- Motivated, responsible, self-employed and flexible person\n\n- Team spirit, enjoyment of working with the users of buildings and facilities, organized and conscientious working methods\n\n- Basic computer science knowledge (MS Office)\n\nWe offer this\n\n- We are committed to the success model Switzerland and work for the benefit of the population.\n\n- Thanks to equal opportunities, we develop our skills and bring in different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nYour commitment to security and freedom\nThe logistics base of the Swiss Army (LBA) is there for the force. It provides all logistical services for the Swiss army and manages the materials, systems and infrastructure of the Swiss army with its approximately 3'500 employees and 12,000 militia members. Whether in the workshop or in the office, inside or outside: The LBA offers a wide range of workplaces throughout Switzerland. We have something for everyone.\n\nThe Swiss Army employs more than 9,000 people in four military and around 200 civilian occupations – at 110 locations throughout Switzerland. The next generation is also taken care of: The Swiss Army trains learners in more than 30 professions.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
-        "de": "## Auf den Punkt gebracht\n\nSie werden für die Inspektions- und Unterhaltsarbeiten an den Gebäuden La Lécherette verantwortlich sein. In dieser Funktion tragen Sie dazu bei, dass die Infrastrukturen unter den bestmöglichen Bedingungen genutzt werden können.\nEine Anstellung bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeugen Sie sich auf Unsere Anstellungsbedingungen – die Vorteile auf einen Blick.\n\n- Eintrittsdatum: nach Vereinbarung\n- Anstellungsart: unbefristet\n- Referenz-Nr.: JRQ$540-21120\n- Arbeitsort: Route de l'Hongrin 20, 1660 La Lécherette\n\nDiesen Beitrag können Sie leisten\n\n- Heizungs-, Lüftungs- und Sanitäranlagen verwalten und überwachen\n\n- Unterhalts-, Reinigungs-, Hauswartungs- und Desinfektionsarbeiten in Gebäuden ausführen\n\n- Die für die Truppe bestimmten Räumlichkeiten vorbereiten, insbesondere im Rahmen der Übergabe und Rücknahme von Infrastrukturen und Material\n\n- Die Durchführung der technischen Kontrollen gemäss den festgelegten Wartungsplänen sicherstellen\n\n- Schneeräumungsarbeiten ausführen\n\n- Die Abfallbewirtschaftung sicherstellen\n\nDas macht Sie einzigartig\n\n- Eidgenössisches Fähigkeitszeugnis als Fachfrau/-mann Betriebsunterhalt oder abgeschlossene Berufsausbildung im Bereich Technik, Bauwirtschaft oder Gebäudeunterhalt\n\n- Führerausweis der Kategorie B (Kategorie C wäre ein zusätzlicher Vorteil)\n\n- Motivierte, verantwortungsbewusste, selbständige und flexible Person\n\n- Teamgeist, Freude an der Arbeit mit den Nutzer/-innen der Gebäude und Anlagen, organisierte und gewissenhafte Arbeitsweise\n\n- Informatik-Grundkenntnisse (MS Office)\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nIhr Einsatz für Sicherheit und Freiheit\nDie Logistikbasis der Schweizer Armee (LBA) ist für die Truppe da. Sie erbringt sämtliche logistische Leistungen für die Schweizer Armee und bewirtschaftet mit ihren rund 3'500 Mitarbeitenden und 12'000 Milizangehörigen das Material, die Systeme und die Infrastrukturen der Schweizer Armee. Ob in der Werkstatt oder im Büro, ob drinnen oder draussen: Die LBA bietet schweizweit ein breites Spektrum an Arbeitsplätzen. Bei uns ist für alle etwas dabei.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-        "fr": "## Mettre au point\n\nIls seront responsables de l'inspection et de l'entretien des bâtiments de La Lécherette. Dans ce rôle, vous contribuez à garantir que les infrastructures peuvent être utilisées dans les meilleures conditions possibles.\nEmployer l'armée suisse a du sens et apporte de nombreux avantages. Voir nos conditions d'emploi – les avantages en un coup d'oeil.\n\n- Date d'entrée: par accord\n- Type d'emploi: perpétuel\n- Numéro de référence: JRQ$540-21120\n- Lieu: Route de l'Hongrin 20, 1660 La Lécherette\n\nVous pouvez faire cette contribution\n\n- Gérer et surveiller les installations de chauffage, de ventilation et d'assainissement\n\n- Effectuer des travaux d'entretien, de nettoyage, d'entretien et de désinfection dans les bâtiments\n\n- Locaux destinés à la préparation de la force, notamment dans le cadre du transfert et du retrait des infrastructures et équipements\n\n- Assurer la mise en œuvre des inspections techniques conformément aux plans d'entretien établis\n\n- Effectuer des travaux de déneigement\n\n- Assurer la gestion des déchets\n\nCela les rend uniques.\n\n- Certificat fédéral de compétence en matière d'entretien ou de formation professionnelle en ingénierie, construction ou entretien de bâtiments\n\n- Permis de conduire de catégorie B (la catégorie C constituerait un avantage supplémentaire)\n\n- Motivé, responsable, travailleur indépendant et personne flexible\n\n- Esprit d'équipe, plaisir de travailler avec les utilisateurs de bâtiments et d'installations, méthodes de travail organisées et consciencieuses\n\n- Connaissances informatiques de base (Bureau du Secrétariat)\n\nNous offrons ceci\n\n- Nous sommes attachés au modèle de réussite Suisse et travaillons au profit de la population.\n\n- Grâce à l'égalité des chances, nous développons nos compétences et apportons différentes perspectives.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nVotre attachement à la sécurité et à la liberté\nLa base logistique de l'armée suisse (LBA) est là pour la force. Il fournit tous les services logistiques à l'armée suisse et gère les matériaux, les systèmes et l'infrastructure de l'armée suisse avec ses quelque 3'500 employés et 12 000 miliciens. Que ce soit dans l'atelier ou dans le bureau, à l'intérieur ou à l'extérieur: La LBA offre un large éventail de lieux de travail en Suisse. Nous avons quelque chose pour tous.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 emplois civils – dans 110 localités à travers la Suisse. La prochaine génération est également prise en charge: L'Armée suisse forme les apprenants dans plus de 30 professions.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "postalCode": "1660",
-      "addressLocality": "La Lécherette",
-      "addressRegion": "VD",
-      "streetAddress": "Route de l'Hongrin 20",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:34:00.685Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ],
-        "en": [
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ],
-        "fr": [
-          "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-        ]
-      },
-      "previousSlugs": [
-        "collaboratore-trice-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j",
-        "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-la-lecherette-vd-ekp38j"
-      ],
-      "salaryMin": 60500,
-      "salaryMax": 91500
     },
     {
       "id": "company-z23znv",
@@ -7338,7 +7282,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern",
+        "it": "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
         "en": "apprentice-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "de": "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
         "fr": "apprenti-e-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
@@ -7351,12 +7295,14 @@
       "previousSlugsByLocale": {
         "it": [
           "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+          "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+          "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
         ]
       },
       "previousSlugs": [
         "lernende-r-kaufmann-frau-efz-sportlehre-musiklehre-swiss-armed-forces-vtg-bern",
-        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0"
+        "apprendista-kaufmann-frau-cfc-sportlehre-musiklehre-swiss-armed-forces-vtg-bern-4kx1j0",
+        "apprendista-impiegato-a-di-commercio-afc-apprendistato-sportivo-apprendistato-musicale-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -7849,7 +7795,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley",
+        "it": "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "3-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "de": "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e",
         "fr": "3-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-080n2e"
@@ -7858,12 +7804,14 @@
       "previousSlugsByLocale": {
         "it": [
           "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+          "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
         ]
       },
       "previousSlugs": [
         "3-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e"
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-080n2e",
+        "3-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-grolley"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -8006,7 +7954,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-hinwil",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-hinwil",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-hinwil",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-hinwil"
@@ -8045,11 +7993,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-hinwil",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-hinwil"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8227,7 +8177,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-visp",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-visp",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-visp",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-visp"
@@ -8266,11 +8216,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-visp",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-visp"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8527,7 +8479,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-brugg",
         "en": "apprentice-skilled-person-woman-maintenance-efz-specialisation-in-domestic-service-confederazione-svizzera-brugg",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-brugg",
         "fr": "apprentis-qualifie-entretien-efz-specialisation-dans-le-service-domestique-confederazione-svizzera-brugg"
@@ -8566,11 +8518,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-brugg",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-brugg"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:34:00.685Z",
@@ -8963,7 +8917,7 @@
       "crawledAt": "2026-12-08T21:34:00.685Z",
       "firstSeenAt": "2026-07-06T22:33:40.684Z",
       "slugByLocale": {
-        "it": "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern",
+        "it": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-svizzera-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "en": "get-out-of-the-routine-become-a-professional-officer-swiss-armed-forces-vtg-bern",
         "de": "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
         "fr": "sortir-de-la-routine-devenir-administrateur-swiss-armed-forces-vtg-bern"
@@ -9002,7 +8956,8 @@
         "it": [
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
           "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
-          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+          "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+          "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort"
@@ -9019,7 +8974,8 @@
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bellinzona",
         "raus-aus-der-routine-werde-berufsoffizier-in-swiss-armed-forces-vtg-bern",
         "raus-aus-der-routine-werde-berufsoffizier-in-confederazione-schweiz-und-ausland-abhangig-von-funktion-und-einsatzort",
-        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern"
+        "uscire-dalla-routine-diventa-ufficiale-militare-swiss-armed-forces-vtg-bern",
+        "esci-dalla-routine-diventa-un-ufficiale-professionista-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "estimated",
       "applyUrl": "https://jobs.admin.ch/offene-stellen/raus-aus-der-routine-werde-berufsoffizier-in/11516aeb-07f4-40d5-8100-2fc3b0452a9c",
@@ -9037,86 +8993,6 @@
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/raus-aus-der-routine-werde-berufsoffizier-in/11516aeb-07f4-40d5-8100-2fc3b0452a9c",
       "salaryMin": 68500,
       "salaryMax": 104000
-    },
-    {
-      "id": "company-g1lxjh",
-      "slug": "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne",
-      "company": "Swiss Armed Forces (VTG)",
-      "title": "Lernende/-r Elektroniker/-in EFZ",
-      "location": "Payerne",
-      "canton": "VD",
-      "category": "tech",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "## Auf den Punkt gebracht\n\nMit einer Lehre im Ausbildungszentrum des Flugplatzkommandos Payerne kannst du deine technischen Fähigkeiten weiterentwickeln und an modernen Instrumenten einsetzen. Dank einer voll und ganz auf die Ausbildung ausgerichteten, professionellen Betreuung und deiner Motivation steht deinem Erfolg in der Lehre nichts im Weg.\n\n- Eintrittsdatum: 15.08.2026\n- Anstellungsart: befristet\n- Referenz-Nr.: JRQ$540-15681\n- Arbeitsort: Caserne DCA, 1530 Payerne\n\nDiesen Beitrag kannst du leisten\n\n- Alle für die Elektronik relevanten Grundfertigkeiten erlernen: Elektronische Schaltkreise planen, herstellen, messen und prüfen sowie Software programmieren\n\n- Elektronische Prototypen, elektronische Schaltungen, Testkonzepte und Embedded Software entwickeln\n\n- Probleme anhand von Algorithmen (Prozesslogik) lösen\n\n- Fachbereiche wie die Datenübermittlung, Systemkommunikation, Netzverwaltung und Robotik kennenlernen\n\nDas macht dich einzigartig\n\n- Sekundarschulabschluss oder gleichwertige Schulbildung\n\n- Interesse an Technologie und insbesondere an Elektronik\n\n- Logisches Denkvermögen und handwerkliches Geschick\n\n- Motivation und Fähigkeit dafür, abstrakte Probleme zu lösen\n\n- Lösungsorientierte Arbeitsweise\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nVielfalt, Dynamik, Perspektiven – Lehrberufe der Schweizer Armee\nDas Kommando Operationen (Kdo Op) ist für alle militärischen Operationen und Einsätze der Schweizer Armee verantwortlich. Zum Kdo Op gehören u. a. die Luftwaffe, das Heer, die vier Territorialdivisionen, das Kompetenzzentrum SWISSINT, das Kommando Spezialkräfte sowie die Militärpolizei. Rund 40 % der ca. 2'500 Mitarbeitenden sind zivil angestellt – von Ingenieur/-innen über Luftfahrzeugmechaniker/-innen bis hin zu Analyst/-innen.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\n## Zusätzliche Informationen\n\nHaben wir dein Interesse für diese Ausbildung geweckt? Dann freuen wir uns auf deine Bewerbungsunterlagen mit Motivationsschreiben, Lebenslauf und Schulzeugnissen der letzten zwei Jahre bis am 24. Oktober 2025.\nEine Lehre bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/lehre.",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2025-08-07T22:00:00Z",
-      "postedDate": "2025-08-07T22:00:00Z",
-      "postingDateSource": "reported",
-      "url": "https://jobs.admin.ch/offene-stellen/lernende-r-elektroniker-in-efz/4ecc825f-594a-462b-8082-0971eedb621e",
-      "applyUrl": "https://jobs.admin.ch/offene-stellen/lernende-r-elektroniker-in-efz/4ecc825f-594a-462b-8082-0971eedb621e",
-      "source": "Company Careers Crawler",
-      "_targetScope": {
-        "type": "adapter_seed_meta",
-        "location": "Payerne",
-        "canton": "VD"
-      },
-      "companyKey": "swiss-armed-forces-vtg",
-      "companyDomain": "vtg.admin.ch",
-      "crawledAt": "2026-12-08T21:34:00.685Z",
-      "firstSeenAt": "2026-09-19T23:13:49.649Z",
-      "slugByLocale": {
-        "it": "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne",
-        "en": "apprentice-electronics-technician-efz-confederazione-svizzera-payerne",
-        "de": "lernende-r-elektroniker-in-efz-confederazione-payerne",
-        "fr": "technicien-en-electronique-des-apprentis-efz-confederazione-svizzera-payerne"
-      },
-      "titleByLocale": {
-        "it": "E-learning/elettronica",
-        "en": "E-learning/electronics",
-        "de": "Lernende/-r Elektroniker/-in EFZ",
-        "fr": "Apprentissage électronique/électronique"
-      },
-      "descriptionByLocale": {
-        "it": "Punta al punto\n\nCon un apprendistato nel centro di formazione dell'aeroporto di Payerne, potete sviluppare le vostre competenze tecniche e utilizzarle su strumenti moderni. Grazie ad un supporto professionale completamente mirato e alla vostra motivazione, nulla ostacola il vostro successo nell'insegnamento.\n\n- Data di entrata: 15.08.2026\n- Tipo di occupazione: temporanea\n- Numero di riferimento: JRQ$540-5681\n- Luogo di lavoro: Caserne DCA, 1530 Payerne\n\nPotete dare questo contributo\n\n- Learn tutte le competenze di base relative all'elettronica: Progettazione, produzione, misurazione e prova di circuiti elettronici e software di programma\n\n- Sviluppo di prototipi elettronici, circuiti elettronici, concetti di test e software incorporato\n\n- Risolvere problemi con algoritmi (logica di processo)\n\n- Conoscere aree specializzate come la trasmissione dati, la comunicazione di sistema, la gestione della rete e la robotica\n\nQuesto ti rende unico\n\n- Istruzione secondaria o equivalente\n\n- Interesse per la tecnologia e in particolare per l'elettronica\n\n- Pensiero logico e artigianato\n\n- Motivazione e capacità di risolvere problemi astratti\n\n- Approccio orientato alla soluzione\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nDiversità, dinamiche, prospettive. occupazioni didattiche dell'esercito svizzero\nLe operazioni di comando (Kdo Op) sono responsabili di tutte le operazioni militari e le operazioni dell'esercito svizzero. La Kdo Op comprende l'aviazione, l'esercito, le quattro divisioni territoriali, il centro di competenza SWISSINT, le forze speciali di comando e la polizia militare. Circa il 40% dei circa 2.500 dipendenti sono lavoratori civili. dagli ingegneri ai meccanici aerei agli analisti.\n\nL'esercito svizzero impiega oltre 9.000 persone in quattro militari e circa 200 professioni civili. Lo stesso avviene in 110 località in tutta la Svizzera. Il giovane talento è fornito: l'esercito svizzero addestra studenti in oltre 30 professioni.\n\nInformazioni supplementari\n\nAbbiamo suscitato il vostro interesse per questa formazione? Allora attendiamo con ansia i vostri documenti di domanda con lettere di motivazione, CV e certificati scolastici degli ultimi due anni fino al 24 ottobre 2025.\nUn apprendistato con l'esercito svizzero ha senso e porta molti vantaggi. Convincetevi su porge.ch/lehne.",
-        "en": "Put to the point\n\nWith an apprenticeship in the training center of the Payerne airfield commando, you can develop your technical skills and use them on modern instruments. Thanks to a fully-focused professional support and your motivation, nothing stands in the way of your success in the teaching.\n\n- Date of entry: 15.08.2026\n- Employment type: temporary\n- Reference No: JRQ$540-5681\n- Place of work: Caserne DCA, 1530 Payerne\n\nYou can make this contribution\n\n- Learn all basic skills relevant to electronics: Design, manufacture, measure and test electronic circuits and program software\n\n- Developing electronic prototypes, electronic circuits, test concepts and embedded software\n\n- Solve problems with algorithms (process logic)\n\n- Get to know specialist areas such as data transmission, system communication, network management and robotics\n\nThis makes you unique\n\n- Secondary or equivalent education\n\n- Interest in technology and in particular electronics\n\n- Logical thinking and craftsmanship\n\n- Motivation and ability to solve abstract problems\n\n- Solution-oriented approach\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nDiversity, dynamics, perspectives – teaching occupations of the Swiss Army\nThe Command Operations (Kdo Op) is responsible for all military operations and operations of the Swiss army. The Kdo Op includes the Air Force, the Army, the four Territorial divisions, the SWISSINT Competence Centre, the Command Special Forces and the Military Police. Around 40% of the approximately 2,500 employees are civilian workers – from engineers to aircraft mechanics to analysts.\n\nThe Swiss Army employs over 9,000 people in four military and around 200 civilian professions – and this is done at 110 locations throughout Switzerland. Young talent is also provided: The Swiss Army trains students in over 30 professions.\n\nAdditional information\n\nHave we aroused your interest in this training? Then we look forward to your application documents with motivation letters, CV and school certificates of the last two years until 24 October 2025.\nAn apprenticeship with the Swiss army makes sense and brings many advantages. Convince yourself on poore.ch/lehne.",
-        "de": "Auf den Punkt gebracht\n\nMit einer Lehre im Ausbildungszentrum des Flugplatzkommandos Payerne kannst du deine technischen Fähigkeiten weiterentwickeln und an modernen Instrumenten einsetzen. Dank einer voll und ganz auf die Ausbildung ausgerichteten, professionellen Betreuung und deiner Motivation steht deinem Erfolg in der Lehre nichts im Weg.\n\n- Eintrittsdatum: 15.08.2026\n- Anstellungsart: befristet\n- Referenz-Nr.: JRQ$540-15681\n- Arbeitsort: Caserne DCA, 1530 Payerne\n\nDiesen Beitrag kannst du leisten\n\n- Alle für die Elektronik relevanten Grundfertigkeiten erlernen: Elektronische Schaltkreise planen, herstellen, messen und prüfen sowie Software programmieren\n\n- Elektronische Prototypen, elektronische Schaltungen, Testkonzepte und Embedded Software entwickeln\n\n- Probleme anhand von Algorithmen (Prozesslogik) lösen\n\n- Fachbereiche wie die Datenübermittlung, Systemkommunikation, Netzverwaltung und Robotik kennenlernen\n\nDas macht dich einzigartig\n\n- Sekundarschulabschluss oder gleichwertige Schulbildung\n\n- Interesse an Technologie und insbesondere an Elektronik\n\n- Logisches Denkvermögen und handwerkliches Geschick\n\n- Motivation und Fähigkeit dafür, abstrakte Probleme zu lösen\n\n- Lösungsorientierte Arbeitsweise\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nVielfalt, Dynamik, Perspektiven – Lehrberufe der Schweizer Armee\nDas Kommando Operationen (Kdo Op) ist für alle militärischen Operationen und Einsätze der Schweizer Armee verantwortlich. Zum Kdo Op gehören u. a. die Luftwaffe, das Heer, die vier Territorialdivisionen, das Kompetenzzentrum SWISSINT, das Kommando Spezialkräfte sowie die Militärpolizei. Rund 40 % der ca. 2'500 Mitarbeitenden sind zivil angestellt – von Ingenieur/-innen über Luftfahrzeugmechaniker/-innen bis hin zu Analyst/-innen.\n\nDie Schweizer Armee beschäftigt über 9'000 Mitarbeitende in vier militärischen und rund 200 zivilen Berufen – und dies an 110 Standorten schweizweit. Auch für den Nachwuchs ist gesorgt: Die Schweizer Armee bildet in über 30 Berufen Lernende aus.\n\nZusätzliche Informationen\n\nHaben wir dein Interesse für diese Ausbildung geweckt? Dann freuen wir uns auf deine Bewerbungsunterlagen mit Motivationsschreiben, Lebenslauf und Schulzeugnissen der letzten zwei Jahre bis am 24. Oktober 2025.\nEine Lehre bei der Schweizer Armee macht Sinn und bringt viele Vorteile mit sich. Überzeuge dich auf armee.ch/lehre.",
-        "fr": "Mettez au point\n\nAvec un apprentissage dans le centre de formation du commando de l'aérodrome Payerne, vous pouvez développer vos compétences techniques et les utiliser sur des instruments modernes. Grâce à un soutien professionnel entièrement ciblé et votre motivation, rien ne vous empêche de réussir dans l'enseignement.\n\n- Date d'entrée: 15.08.2026\n- Type d'emploi: temporaire\n- Numéro de référence: JRQ540-5681$\n- Lieu de travail: Caserne DCA, 1530 Payerne\n\nVous pouvez faire cette contribution\n\n- Apprendre toutes les compétences de base en électronique: Conception, fabrication, mesure et test de circuits électroniques et de logiciels de programme\n\n- Développement de prototypes électroniques, de circuits électroniques, de concepts de test et de logiciels intégrés\n\n- Résoudre les problèmes avec les algorithmes ( logique de processus)\n\n- Découvrez des domaines spécialisés comme la transmission de données, la communication système, la gestion de réseau et la robotique\n\nCela vous rend unique\n\n- Enseignement secondaire ou équivalent\n\n- Intérêt pour la technologie et en particulier l'électronique\n\n- Pensée logique et artisanat\n\n- Motivation et capacité de résoudre des problèmes abstraits\n\n- Approche axée sur la solution\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nDiversité, dynamique, perspectives – enseignement des métiers de l'armée suisse\nLes opérations de commandement (Kdo Op) sont responsables de toutes les opérations militaires et opérationnelles de l'armée suisse. L'opération de Kdo comprend l'armée de l'air, l'armée, les quatre divisions territoriales, le Centre de compétences SWISSINT, les forces spéciales de commandement et la police militaire.\n\nL'armée suisse emploie plus de 9 000 personnes dans quatre professions militaires et environ 200 professions civiles, et ce, dans 110 localités à travers la Suisse.\n\nInformations complémentaires\n\nNous avons suscité votre intérêt pour cette formation? Ensuite, nous attendons avec impatience vos documents de candidature avec des lettres de motivation, CV et certificats scolaires des deux dernières années jusqu'au 24 octobre 2025.\nUn apprentissage avec l'armée suisse a un sens et apporte de nombreux avantages. Convainquez-vous sur powe.ch/lehne."
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "postalCode": "1530",
-      "addressLocality": "Payerne",
-      "addressRegion": "VD",
-      "streetAddress": "Caserne DCA",
-      "salarySource": "reported",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57000,
-          "maxValue": 97000,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:34:00.685Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "lernende-r-elektroniker-in-efz-confederazione-payerne",
-        "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne-a8596868c9"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lernende-r-elektroniker-in-efz-confederazione-payerne",
-          "apprendista-elektroniker-in-cfc-confederazione-svizzera-payerne-a8596868c9"
-        ]
-      },
-      "salaryMin": 57000,
-      "salaryMax": 97000
     },
     {
       "id": "company-r2ylxp",
@@ -9146,10 +9022,10 @@
         "fr": "Médecin en chef"
       },
       "descriptionByLocale": {
-        "it": "Punta al punto\n\nSei pronto a sperimentare la medicina di nuovo? Come Chief Medical Officer presso SWISSCOY, si combina know-how medico con cooperazione internazionale. Ti prendi la responsabilità per la promozione della pace, attivamente modellare la vostra vita medica quotidiana e acquisire un'esperienza preziosa. Lontano dalle strutture ospedaliere classiche. Se si sta attualmente espandendo la vostra carriera o stanno per laurearsi, questa esperienza vi arricchirà professionalmente e personalmente.\n\n- Data di entrata: à convenir - Tipo di impiego: temporaneo - Numero di riferimento: JRQ$540-14706 - Luogo di lavoro: Pristina, Kosovo\n\nPotete dare questo contributo\n\n- Prendere la responsabilità e guidare il Centro Medico Svizzero nella sede della Forza del Kosovo (KFOR) a Pristina, nonché un team medico dedicato\n\n- I parenti del contingente svizzero si occupano della cura medica della diagnosi generale e delle cure d'emergenza e prendono decisioni sulle ulteriori fasi del trattamento\n\n- Consulenza dei comandanti nazionali del contingente in materia medica e stretta collaborazione con i partner internazionali, in particolare l'Austria\n\n- Sostenere squadre speciali come le unità EOD (esperti explosive) e garantire l'assistenza medica\n\n- sviluppare ulteriormente la gestione sanitaria e i membri del gruppo di formazione e delle truppe SWISSCOY\n\nQuesto ti rende unico\n\n- Studi medici completati con titolo di specialista (ad es. anestesia, medicina interna generale, medicina interna, chirurgia ecc.), esperienza medica medica o di emergenza di vantaggio\n\n- persone senza addestramento militare di base sono addestrati secondo la funzione\n\n- Decision-making, flessibile e una testa fredda per lavorare con precisione e soluzione orientata anche sotto pressione\n\n- Biglietto categoria B\n\n- Conoscenza tedesca almeno a livello B2 e inglese a livello C1 per comunicare in modo efficiente con partner internazionali e team locali\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nSven Zillner Ufficiale I1 +41 58 467 58 58\n\nIl vostro impegno per la sicurezza e la libertà Il Centro di competenza SWISSINT è il centro nazionale di promozione della pace nell'esercito svizzero ed è responsabile della pianificazione, della fornitura e della leadership nazionale di tutti i contingenti militari svizzeri e delle persone nella missione militare per promuovere la pace.\n\nInformazioni supplementari\n\nPer ulteriori informazioni sulla domanda e sui documenti necessari, consultare il sito www.peace/3.ch/application oppure ottenere una descrizione più dettagliata della posizione. Il presupposto fondamentale per ottenere un contratto di candidatura è la riuscita della formazione relativa all'applicazione presso il sito SWISSINT di Stans-Oberdorf.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa, pertanto le vostre domande sono particolarmente gradite.",
-        "en": "Put to the point\n\nAre you ready to experience medicine again? As Chief Medical Officer at SWISSCOY, you combine medical know-how with international cooperation. You take responsibility for peace promotion, actively shape your everyday medical life and gain valuable experience – far from classical hospital structures. Whether you are currently expanding your career or are about to graduate, this experience will enrich you professionally and personally.\n\n- Date of entry: à convenir - Type of employment: temporary - Reference No: JRQ$540-14706 - Place of work: Pristina, Kosovo\n\nYou can make this contribution\n\n- Take responsibility and lead the Swiss Medical Center in the Kosovo Force (KFOR) headquarters in Pristina as well as a dedicated medical team\n\n- The Swiss contingent's relatives take care of medical care of the general diagnosis and emergency care and make decisions about further treatment steps\n\n- Advising the national contingent commanders on medical matters and working closely with international partners, in particular Austria\n\n- Support special teams such as the EOD units (explosive experts) and secure the medical care\n\n- further develop SWISSCOY health management and train team members and troop members\n\nThis makes you unique\n\n- Completed medical studies with specialist title (e.g. anesthesia, general internal, internal medicine, surgery etc.), medical or emergency medical experience of advantage\n\n- persons without basic military training are trained according to the function\n\n- Decision-making, flexible and a cool head to work precisely and solution-oriented even under pressure\n\n- Category B ticket\n\n- German knowledge at least at B2 level and English at C1 level to communicate efficiently with international partners and local teams\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nSven Zillner Officer I1 +41 58 467 58 58\n\nYour commitment to security and freedom The SWISSINT Competence Centre is the national commando for the promotion of peace in the Swiss army and is responsible for the planning, provision and national leadership of all Swiss military contingents and individuals in the army mission to promote peace.\n\nAdditional information\n\nYou can find all further information about the application and the necessary application documents at: www.peace/3.ch/application or get a more detailed picture of the position here. The basic prerequisite for obtaining an application contract is the successful existence of the application-related training at the SWISSINT site in Stans-Oberdorf.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
+        "it": "Punta al punto\n\nPronto a rivivere la medicina?\nCome Chief Medical Officer di SWISSCOY, unite il know-how medico con la cooperazione internazionale. Ti prendi la responsabilità della promozione della pace, forma attivamente la tua vita medica quotidiana e acquisisci un'esperienza preziosa.\nChe tu stia espandendo la tua carriera o stia per laurearti, questa esperienza ti arricchirà professionalmente e personalmente.\n\n- Data di entrata: à convenir\n- Tipo di occupazione: temporanea\n- Numero di riferimento: JRQ$540-14706\n- Luogo di lavoro: Pristina, Kosovo\n\nPotete dare questo contributo\n\n- Prendere la responsabilità e guidare il Centro medico svizzero in Kosovo Force (KFOR) sede a Pristina, nonché un team medico dedicato\n\n- I membri del contingente svizzero si occupano della cura medica della diagnosi generale e delle cure d'emergenza e prendono decisioni sulle ulteriori fasi del trattamento\n\n- Consulenza dei comandanti nazionali del contingente in materia medica e stretta collaborazione con i partner internazionali, in particolare l'Austria\n\n- Sostenere squadre speciali come le unità EOD (esperti di materiali esplosivi) e garantire l'assistenza medica\n\n- Sviluppo di membri del team di formazione e di membri delle truppe e della gestione sanitaria di SWISSCOY\n\nQuesto ti rende unico\n\n- Studi medici completati con titolo di specialista (ad es. anestesia, medicina interna generale, chirurgia interna, ecc.), esperienza medica medica o di emergenza di vantaggio\n\n- Le persone senza addestramento militare di base sono addestrati secondo la funzione\n\n- Decisionalmente, flessibile e con una testa fresca per lavorare con precisione e con una soluzione orientata anche sotto pressione\n\n- Patente di guida di categoria B\n\n- Conoscenza tedesca almeno a livello B2 e inglese a livello C1 per comunicare in modo efficiente con partner internazionali e team locali\n\nOffriamo questo\n\n- Lavorare per la Svizzera Ci impegniamo per il modello di successo della Svizzera e lavoriamo a beneficio della popolazione.\n\n- Diversità vissuta Grazie alle pari opportunità, sviluppiamo le nostre competenze e portiamo prospettive diverse.\n\n- Sano sul lavoro Sosteniamo e consigliamo i nostri dipendenti nel campo della salute fisica e mentale.\n\nSven Zillner\nAgenti\n+41 58 467 58 58\n\nIl vostro impegno per la sicurezza e la libertà\nSWISSINT è il commando nazionale delle operazioni per la promozione della pace militare dell'esercito svizzero ed è responsabile della pianificazione, della fornitura e della leadership nazionale di tutti i contingenti militari svizzeri e delle persone nella missione militare per promuovere la pace.\n\nInformazioni supplementari\n\nPer ulteriori informazioni sulla domanda e sui documenti necessari, consultare il sito: www.peace3/3.ch/application oppure ottenere una descrizione più dettagliata della posizione.\nIl presupposto fondamentale per la ricezione di un contratto di lavoro è l'esistenza di una formazione in materia di occupazione presso il sito SWISSINT di Stans-Oberdorf.\n\nLe donne sono ancora sottorappresentate nella nostra unità amministrativa, pertanto le vostre domande sono particolarmente gradite.",
+        "en": "Put to the point\n\nReady to relive medicine?\nAs Chief Medical Officer at SWISSCOY, you combine medical know-how with international cooperation. You take responsibility for peace promotion, actively shape your everyday medical life and gain valuable experience – far from classical hospital structures.\nWhether you are expanding your career or are about to graduate, this experience will enrich you professionally and personally.\n\n- Date of entry: à convenir\n- Employment type: temporary\n- Reference No: JRQ$540-14706\n- Place of work: Pristina, Kosovo\n\nYou can make this contribution\n\n- Take responsibility and lead the Swiss Medical Center in Kosovo Force (KFOR) headquarters in Pristina as well as a dedicated medical team\n\n- The Swiss contingent members take care of medical care of the general diagnosis and emergency care and make decisions about further treatment steps\n\n- Advising the national contingent commanders on medical matters and working closely with international partners, in particular Austria\n\n- Support special teams such as the EOD units (explosive materials experts) and secure the medical care\n\n- Developing SWISSCOY health management and training team members and troop members\n\nThis makes you unique\n\n- Completed medical studies with specialist title (e.g. anesthesia, general internal, internal medicine, surgery etc.), medical or emergency medical experience of advantage\n\n- Persons without basic military training are trained according to the function\n\n- Decision-making, flexible and a cool head to work precisely and solution-oriented even under pressure\n\n- Category B driving licence\n\n- German knowledge at least at B2 level and English at C1 level to communicate efficiently with international partners and local teams\n\nWe offer this\n\n- Working for Switzerland We are committed to the success model of Switzerland and work for the benefit of the population.\n\n- Lived diversity Thanks to equal opportunities, we develop our skills and bring different perspectives.\n\n- Healthy at work We support and advise our employees in the field of physical and mental health.\n\nSven Zillner\nAgents\n+41 58 467 58 58\n\nYour commitment to security and freedom\nSWISSINT is the national commando of operations for the military peace promotion of the Swiss army and is responsible for the planning, provision and national leadership of all Swiss military contingents and individuals in the army mission to promote peace.\n\nAdditional information\n\nYou can find all further information about the application and the necessary application documents at: www.peace3/3.ch/application or get a more detailed picture of the position here.\nThe basic prerequisite for the receipt of an employment contract is the successful existence of the employment-related training at the SWISSINT site in Stans-Oberdorf.\n\nWomen are still underrepresented in our administrative unit. Your applications are therefore particularly welcome.",
         "de": "Auf den Punkt gebracht\n\nBereit, Medizin neu zu erleben?\nAls Chief Medical Officer bei der SWISSCOY verbinden Sie ärztliches Know-how mit internationaler Zusammenarbeit. Sie übernehmen Verantwortung im Rahmen der Friedensförderung, gestalten den medizinischen Alltag aktiv mit und sammeln wertvolle Erfahrungen – weit weg von klassischen Klinikstrukturen.\nOb Sie Ihre Karriere gerade ausbauen oder kurz vor einem wohlverdienten Abschluss stehen, diese Erfahrung wird Sie beruflich und persönlich bereichern.\n\n- Eintrittsdatum: à convenir\n- Anstellungsart: befristet\n- Referenz-Nr.: JRQ$540-14706\n- Arbeitsort: Pristina, Kosovo\n\nDiesen Beitrag können Sie leisten\n\n- Verantwortung übernehmen und das Schweizer Medical Center im Kosovo Force (KFOR)-Hauptquartier in Pristina sowie ein engagiertes medizinisches Team leiten\n\n- Die Angehörigen des Schweizer Kontingents von der allgemeinen Diagnostik bis hin zur Notfallversorgung medizinisch betreuen und Entscheidungen über weitere Behandlungsschritte treffen\n\n- Den nationalen Kontingentskommandanten in medizinischen Fragen beraten und eng mit internationalen Partnern, insbesondere Österreich, zusammenarbeiten\n\n- Spezialteams wie die EOD-Einheiten (Sprengstoffexperten/-innen) begleiten und die sanitätsdienstliche Versorgung sichern\n\n- Gesundheitsmanagement der SWISSCOY weiterentwickeln und Teammitglieder sowie Truppenangehörige ausbilden\n\nDas macht Sie einzigartig\n\n- Abgeschlossenes Medizinstudium mit Facharzttitel (z. B. Anästhesie, Allgemeine Innere, Innere Medizin, Chirurgie etc.), militärmedizinisch oder notfallmedizinischen Erfahrungen von Vorteil\n\n- Personen ohne militärische Grundausbildung werden der Funktion entsprechend ausgebildet\n\n- Entscheidungsfreudig, flexibel und ein kühler Kopf, um auch unter Druck präzise und lösungsorientiert zu arbeiten\n\n- Fahrausweis der Kategorie B\n\n- Deutschkenntnisse mindestens auf B2-Niveau und Englisch auf C1-Niveau, um mit internationalen Partnern und lokalen Teams effizient zu kommunizieren\n\nDas bieten wir\n\n- Arbeiten für die Schweiz Wir setzen uns für das Erfolgsmodell Schweiz ein und arbeiten zum Wohl der Bevölkerung.\n\n- Gelebte Vielfalt Dank Chancengleichheit entfalten wir unsere Kompetenzen und bringen unterschiedliche Perspektiven ein.\n\n- Gesund am Arbeitsplatz Wir unterstützen und beraten unsere Mitarbeitenden im Bereich der physischen und psychischen Gesundheit.\n\nSven Zillner\nSachbearbeiter I1\n+41 58 467 58 58\n\nIhr Einsatz für Sicherheit und Freiheit\nDas Kompetenzzentrum SWISSINT ist das nationale Einsatzführungskommando für die militärische Friedensförderung der Schweizer Armee und ist verantwortlich für die Planung, Bereitstellung und die nationale Führung aller schweizerischen militärischen Kontingente und Einzelpersonen im Armeeauftrag Friedensförderung.\n\nZusätzliche Informationen\n\nAlle weiteren Informationen zur Bewerbung und zu den nötigen Bewerbungsunterlagen finden Sie unter: www.peacekeeping.ch/bewerbung oder machen Sie sich hier ein genaueres Bild der Position.\nGrundvoraussetzung für den Erhalt eines Einsatzvertrags ist das erfolgreiche Bestehen der einsatzbezogenen Ausbildung am Standort von SWISSINT in Stans-Oberdorf.\n\nFrauen sind in unserer Verwaltungseinheit noch untervertreten. Ihre Bewerbungen sind daher besonders willkommen.",
-        "fr": "Mettez au point\n\nEn tant que médecin-chef de SWISSCOY, vous combinez le savoir-faire médical et la coopération internationale. Vous prenez la responsabilité de la promotion de la paix, façonnez activement votre vie médicale quotidienne et acquérez une expérience précieuse – loin des structures hospitalières classiques. Que vous étiez en train d'élargir votre carrière ou de terminer votre carrière, cette expérience vous enrichira professionnellement et personnellement.\n\n- Date d'entrée à l'emploi: A.T. - Type d'emploi: temporaire - No de référence: JRQ540-14706 - Lieu de travail: Pristina, Kosovo\n\nVous pouvez faire cette contribution\n\n- Prendre en charge et diriger le Centre médical suisse au quartier général de la Force de paix au Kosovo (KFOR) à Pristina ainsi qu'une équipe médicale spécialisée\n\n- Les membres du contingent suisse prennent soin des soins médicaux du diagnostic général et des soins d'urgence et prennent des décisions concernant les étapes ultérieures du traitement\n\n- Conseiller les commandants des contingents nationaux sur les questions médicales et travailler en étroite collaboration avec les partenaires internationaux, en particulier l'Autriche\n\n- Soutenir des équipes spéciales telles que les unités de désintoxication (experts de la société EXPESS) et assurer les soins médicaux\n\n- développer la gestion de la santé et former les membres de l'équipe et les membres des contingents\n\nCela vous rend unique\n\n- Études médicales terminées avec un titre spécialisé (par exemple anesthésie, médecine interne générale, médecine interne, chirurgie, etc.), expérience médicale ou d'urgence médicale d'avantage\n\n- Les personnes sans formation militaire de base sont formées selon la fonction\n\n- Prise de décision, flexible et une tête froide pour travailler précisément et orientée solution même sous pression\n\n- Billet de catégorie B\n\n- Connaissances allemandes au moins au niveau B2 et anglais au niveau C1 pour communiquer efficacement avec les partenaires internationaux et les équipes locales\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nSven Zillner Officier I1 +41 58 467 58 58 58\n\nVotre engagement en faveur de la sécurité et de la liberté Le Centre de compétence SWISSINT est le commando national de la promotion de la paix dans l'armée suisse et est responsable de la planification, de la fourniture et de la direction nationale de tous les contingents militaires et individus suisses dans la mission de promotion de la paix.\n\nInformations complémentaires\n\nVous trouverez toutes les informations supplémentaires sur la demande et les documents de demande nécessaires à l'adresse suivante : www.peace/3.ch/application ou obtenir une image plus détaillée du poste. La condition préalable à l'obtention d'un contrat de demande est l'existence réussie de la formation liée à la demande sur le site SWISSINT à Stans-Oberdorf.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
+        "fr": "Mettez au point\n\nPrêt à revivre la médecine?\nEn tant que médecin-chef de SWISSCOY, vous combinez le savoir-faire médical et la coopération internationale. Vous assumez la responsabilité de la promotion de la paix, façonnez activement votre vie médicale quotidienne et acquérez une expérience précieuse – loin des structures hospitalières classiques.\nQue vous élargissant votre carrière ou que vous soyez sur le point de terminer votre carrière, cette expérience vous enrichira professionnellement et personnellement.\n\n- Date d'entrée: à Aval\n- Type d'emploi: temporaire\n- Numéro de référence: JRQ540-14706$\n- Lieu de travail : Pristina (Kosovo)\n\nVous pouvez faire cette contribution\n\n- Prendre en charge et diriger le quartier général du Centre médical suisse de la Force de paix au Kosovo (KFOR) à Pristina ainsi qu'une équipe médicale dévouée\n\n- Les membres du contingent suisse prennent soin des soins médicaux du diagnostic général et des soins d'urgence et prennent des décisions concernant les étapes ultérieures du traitement.\n\n- Conseiller les commandants des contingents nationaux sur les questions médicales et travailler en étroite collaboration avec les partenaires internationaux, en particulier l'Autriche\n\n- Soutenir des équipes spéciales telles que les unités de désintoxication (experts en matériaux de la série EXPESS) et assurer les soins médicaux\n\n- Développement des membres de l'équipe de gestion et de formation en santé et des membres des contingents\n\nCela vous rend unique\n\n- Études médicales terminées avec un titre spécialisé (p. ex. anesthésie, médecine interne générale, médecine interne, chirurgie, etc.), expérience médicale ou d'urgence médicale d'avantage\n\n- Les personnes sans formation militaire de base sont formées selon la fonction\n\n- Prise de décision, flexible et tête froide pour travailler avec précision et orientée solution même sous pression\n\n- Permis de conduire de catégorie B\n\n- Connaissances allemandes au moins au niveau B2 et anglais au niveau C1 pour communiquer efficacement avec les partenaires internationaux et les équipes locales\n\nNous offrons ceci\n\n- Travailler pour la Suisse Nous sommes attachés au modèle de réussite de la Suisse et travaillons au profit de la population.\n\n- Diversité vécue Grâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\n\n- Santé au travail Nous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale.\n\nSven Zillner\nAgents\n+41 58 467 58 58\n\nVotre engagement en faveur de la sécurité et de la liberté\nSWISSINT est le commandant national des opérations de promotion militaire de la paix de l'armée suisse et est responsable de la planification, de la fourniture et de la direction nationale de tous les contingents militaires suisses et des personnes participant à la mission de promotion de la paix de l'armée.\n\nInformations complémentaires\n\nVous trouverez toutes les informations supplémentaires sur la demande et les documents nécessaires à l'adresse suivante : www.peace3/3.ch/application ou obtenir une image plus détaillée de la position ici.\nLa condition préalable à la réception d'un contrat de travail est la réussite de la formation liée à l'emploi sur le site SWISSINT à Stans-Oberdorf.\n\nLes femmes sont encore sous-représentées dans notre unité administrative. Vos candidatures sont donc particulièrement bienvenues."
       },
       "requirementsByLocale": {},
       "slugByLocale": {
@@ -12298,7 +12174,7 @@
       "crawledAt": "2026-12-04T09:51:43.807Z",
       "firstSeenAt": "2026-08-02T11:06:10.414Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-confederazione-svizzera-frauenfeld",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-confederazione-frauenfeld",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-063pew"
@@ -12337,11 +12213,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-frauenfeld",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-frauenfeld"
       ],
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:51:43.807Z",
@@ -14275,7 +14153,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern",
+        "it": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern",
         "en": "system-manager-istar-project-manager-swiss-armed-forces-vtg-bern",
         "de": "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
         "fr": "gestionnaire-de-systeme-istar-chef-fe-de-projet-swiss-armed-forces-vtg-bern"
@@ -14287,7 +14165,8 @@
       "streetAddress": "Guisanplatz 1",
       "previousSlugsByLocale": {
         "it": [
-          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+          "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+          "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
         ],
         "en": [
           "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
@@ -14297,7 +14176,8 @@
         ]
       },
       "previousSlugs": [
-        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll"
+        "systemmanager-in-istar-projektleiter-in-swiss-armed-forces-vtg-bern-7ux3ll",
+        "responsabile-di-sistema-istar-e-responsabile-di-progetto-swiss-armed-forces-vtg-bern"
       ],
       "salarySource": "reported",
       "baseSalary": {
@@ -14432,7 +14312,7 @@
       "crawledAt": "2026-11-26T10:15:40.410Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen",
+        "it": "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-bern",
         "en": "apprentice-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "de": "lernende-r-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt",
         "fr": "apprenti-e-fachmann-frau-betriebsunterhalt-efz-fachrichtung-hausdienst-swiss-armed-forces-vtg-bern-8pukbt"
@@ -14471,11 +14351,13 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "it": [
-          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+          "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+          "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
         ]
       },
       "previousSlugs": [
-        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen"
+        "apprendista-fachmann-frau-betriebsunterhalt-cfc-specializzazione-hausdienst-swiss-armed-forces-vtg-emmen",
+        "apprendista-a-esperto-a-manutenzione-aziendale-afc-indirizzo-servizio-domiciliare-swiss-armed-forces-vtg-emmen"
       ],
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-26T10:15:40.410Z",
@@ -14602,7 +14484,7 @@
       "crawledAt": "2026-11-25T09:53:01.549Z",
       "firstSeenAt": "2026-09-19T23:13:49.649Z",
       "slugByLocale": {
-        "it": "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen",
+        "it": "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-confederazione-svizzera-meiringen",
         "en": "apprentice-automotive-specialist-efz-specialising-in-passenger-cars-confederazione-svizzera-meiringen",
         "de": "lernende-r-automobil-fachmann-frau-efz-fachrichtung-personenwagen-confederazione-meiringen",
         "fr": "apprentis-specialiste-de-l-automobile-efz-specialise-dans-les-voitures-particulieres-confederazione-svizzera-meiringen"
@@ -14638,12 +14520,14 @@
       "previousSlugsByLocale": {
         "it": [
           "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+          "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
         ]
       },
       "previousSlugs": [
         "apprendista-automobil-fachmann-frau-cfc-specializzazione-personenwagen-swiss-armed-forces-vtg-bern",
-        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern"
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-bern",
+        "apprentice-specialista-automobilistico-efz-specializzato-in-autovetture-swiss-armed-forces-vtg-meiringen"
       ],
       "postalCode": "3860",
       "streetAddress": "Militärflugplatz",
@@ -15358,7 +15242,7 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont",
+        "it": "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern",
         "en": "2-apprentice-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "de": "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz",
         "fr": "2-apprenti-e-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern-n5fvuz"
@@ -15367,12 +15251,14 @@
       "previousSlugsByLocale": {
         "it": [
           "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+          "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
         ]
       },
       "previousSlugs": [
         "2-lernende-logistiker-innen-efz-fachrichtung-lager-swiss-armed-forces-vtg-bern",
-        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz"
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-bern-n5fvuz",
+        "2-apprendista-logistiker-innen-cfc-specializzazione-magazzino-swiss-armed-forces-vtg-romont"
       ],
       "salarySource": "estimated",
       "baseSalary": {

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kantonsspital-graubuenden-ksgr",
-  "assembledAt": "2026-12-08T21:27:20.899Z",
+  "assembledAt": "2026-12-13T20:10:57.093Z",
   "runId": "48163539259",
   "jobs": [
     {
@@ -26,12 +26,12 @@
       "employmentType": "80 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-08T21:27:15.591Z",
-      "slug": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
+      "slug": "segretario-del-dipartimento-e-segretariato-leader-della-medicina-interna-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "it": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "en": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur",
-        "fr": "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        "it": "segretario-del-dipartimento-e-segretariato-leader-della-medicina-interna-kantonsspital-graubunden-chur",
+        "en": "departmental-secretary-and-team-leader-secretariat-internal-medicine-kantonsspital-graubunden-chur",
+        "fr": "secretaire-ministeriel-et-chef-d-equipe-secretariat-medecine-interne-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Departementssekretär:in und Teamleiter:in Sekretariat Innere Medizin",
@@ -66,7 +66,21 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-07T21:38:33.683Z"
+      "firstSeenAt": "2026-12-07T21:38:33.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+        ]
+      },
+      "previousSlugs": [
+        "departementssekretar-in-und-teamleiter-in-sekretariat-innere-medizin-kantonsspital-graubunden-chur"
+      ]
     },
     {
       "id": "10286728",
@@ -281,7 +295,6 @@
           "medizinische-r-praxisassistent-in-hno-klinik-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-hno-klinik/23b00594-a2ce-4c86-aa92-5f82a3472f4a",
       "streetAddressSource": "listing-source",
@@ -673,7 +686,6 @@
           "arztsekretar-in-medizinische-poliklinik-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/arztsekretaer-in-medizinische-poliklinik/424eb5c1-03b4-4333-9d4f-318d7d3e9526",
       "streetAddressSource": "listing-source",
@@ -749,7 +761,6 @@
           "assistenzarztin-assistenzarzt-kardiologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-kardiologie/7fa27265-7dc1-44f9-bf0f-a85fc4fb6592",
       "streetAddressSource": "listing-source",
@@ -828,7 +839,6 @@
           "pflegefachfrau-pflegefachmann-innere-medizin-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-innere-medizin/34e96ec7-428b-4e77-8957-38fa56ea1dc5",
       "streetAddressSource": "listing-source",
@@ -1057,7 +1067,6 @@
           "pflegefachfrau-pflegefachmann-innere-medizin-kantonsspital-graubunden-chur-dt3sis"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-innere-medizin/0565efcd-46f5-415c-a35a-e35fbbb4681c",
       "streetAddressSource": "listing-source",
@@ -1130,7 +1139,6 @@
           "apotheker-in-klinikbetreuung-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/apotheker-in-klinikbetreuung/ec97f518-0793-4629-ba5d-aa0ecaa34246",
       "streetAddressSource": "listing-source",
@@ -1647,7 +1655,6 @@
           "medizinische-r-praxisassistent-in-plastische-chirurgie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-plastische-chirurgie/23bc8196-9830-4131-a894-f674f838e68d",
       "streetAddressSource": "listing-source",
@@ -1720,7 +1727,6 @@
           "teamleiter-in-intermediate-care-walenstadt-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/teamleiter-in-intermediate-care-walenstadt/5b4cdfd0-ff7a-4443-b62b-d60685f5ff0c",
       "streetAddressSource": "listing-source",
@@ -1878,7 +1884,6 @@
           "diatkochin-diatkoch-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/diaetkoechin-diaetkoch/9f576483-0af4-4456-852e-b3a16d3e76c6",
       "streetAddressSource": "listing-source",
@@ -2237,7 +2242,7 @@
         "fr": "specialiste-en-radiologie-specialiste-en-radiologie-medecine-nucleaire-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Radiologiefachfrau / Radiologiefachmann Nuklearmedizin",
+        "de": "Radiologiefachfrau / Radiologiefachmann<br/>Nuklearmedizin",
         "it": "Specialista di radiologia / Specialista di radiologia Medicina nucleare",
         "en": "Radiology specialist / Radiology specialist Nuclear Medicine",
         "fr": "Spécialiste en radiologie / Spécialiste en radiologie Médecine nucléaire"
@@ -2518,7 +2523,6 @@
           "medizinische-r-praxisassistent-in-zentrale-notfallstation-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-zentrale-notfallstation/170aa89c-70b4-4346-b39e-50d64666f362",
       "streetAddressSource": "listing-source",
@@ -2605,7 +2609,6 @@
           "assistenzarztin-assistenzarzt-radiologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-radiologie/7b5c1bad-2b4b-483f-a2a4-e882425a08a0",
       "streetAddressSource": "listing-source",
@@ -2648,7 +2651,7 @@
         "fr": "specialiste-en-radiologie-specialiste-en-radiologie-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Radiologiefachfrau / Radiologiefachmann",
+        "de": "Radiologiefachfrau / Radiologiefachmann Radio-Onkologie",
         "it": "Specialista di radiologia / Specialista di radiologia",
         "en": "Radiology specialist / Radiology specialist",
         "fr": "Spécialiste en radiologie / Spécialiste en radiologie"
@@ -2971,7 +2974,7 @@
         "fr": "sante-efz-cardiologie-nephrologie-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Fachperson Gesundheit EFZ Kardiologie / Nephrologie",
+        "de": "Fachfrau / Fachmann Gesundheit Kardiologie / Nephrologie",
         "it": "Salute EFZ Cardiologia / Nefrologia",
         "en": "Health EFZ Cardiology / Nephrology",
         "fr": "Santé EFZ Cardiologie / Néphrologie"
@@ -3007,7 +3010,6 @@
           "fachperson-gesundheit-efz-kardiologie-nephrologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/fachfrau-fachmann-gesundheit-kardiologie-nephrologie/d7d0d1f2-d052-48dd-99bd-6c342a931060",
       "streetAddressSource": "listing-source",
@@ -3086,7 +3088,6 @@
           "pflegefachfrau-pflegefachmann-kardiologie-nephrologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-kardiologie-nephrologie/1f89f9e9-74e6-4478-bb79-c56c53a6bc48",
       "streetAddressSource": "listing-source",
@@ -3129,7 +3130,7 @@
         "fr": "endoscopie-professionnelle-des-soins-infirmiers-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau/ Pflegefachmann Endoskopie",
+        "de": "Medizinische:r Praxisassistent:in Endoskopie",
         "it": "Infermieristica endoscopia professionale",
         "en": "Nursing professional endoscopy",
         "fr": "Endoscopie professionnelle des soins infirmiers"
@@ -3413,7 +3414,6 @@
           "medizinische-r-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ambulatorium-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/medizinische-r-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ambulatorium/86c70561-9afc-4dd9-a8f2-b20682a8a244",
       "streetAddressSource": "listing-source",
@@ -3456,7 +3456,7 @@
         "fr": "analyste-biomedical-en-medecine-de-laboratoire-numerique-hf-fh-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Biomedizinische:r Analytiker:in HF/FH digitale Labormedizin",
+        "de": "Biomedizinische:r Analytiker:in digitale Labormedizin",
         "it": "Biomedica: Analista: nella medicina di laboratorio digitale",
         "en": "Biomedical:r analyst digital laboratory medicine",
         "fr": "Analyste biomédical: en médecine de laboratoire numérique HF/FH"
@@ -3908,7 +3908,6 @@
           "stv-stationsleiter-in-akutgeriatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/stv-stationsleiter-in-akutgeriatrie/1664d583-3394-4853-80c1-7e1d7f2a6f6f",
       "streetAddressSource": "listing-source",
@@ -3981,7 +3980,6 @@
           "pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/pflegefachfrau-pflegefachmann-chirurgie/b9d8b0f2-111d-4462-9213-13625a91a1f8",
       "streetAddressSource": "listing-source",
@@ -4024,7 +4022,7 @@
         "fr": "cadre-medical-cadre-medical-medecine-clinique-d-urgence-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Kaderärztin / Kaderarzt Klinische Notfallmedizin",
+        "de": "Hausärztin / Hausarzt Notfallpraxis",
         "en": "Medical cadre / medical cadre Clinical Emergency Medicine",
         "fr": "Cadre médical / cadre médical Médecine clinique d'urgence",
         "it": "Medico Senior Medicina Clinica d'Emergenza"
@@ -4251,7 +4249,7 @@
         "en": "nurse-care-professional-palliative-care-kantonsspital-graubunden-walenstadt"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau / Pflegefachmann",
+        "de": "Pflegefachfrau / Pflegefachmann Palliative Care",
         "en": "Nurse/Care Professional Palliative Care",
         "it": "Infermiera/Care Professional Palliative Care",
         "fr": "Soins palliatifs professionnels"
@@ -4324,7 +4322,7 @@
         "en": "nurse-care-professional-palliative-care-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Pflegefachfrau / Pflegefachmann",
+        "de": "Pflegefachfrau / Pflegefachmann Palliative Care",
         "en": "Nurse/Care Professional Palliative Care",
         "it": "Infermiera/Care Professional Palliative Care",
         "fr": "Soins palliatifs professionnels"
@@ -4463,71 +4461,6 @@
       "firstSeenAt": "2026-05-10T10:25:51.873Z"
     },
     {
-      "id": "10020205",
-      "title": "Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft",
-      "description": "Starte am 1. August 2027 mit der dreijährigen Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft 100 - 100%\n\nFachrichtung: Hotellerie\n\nDu möchtest eine Ausbildung, in der du aktiv mit anpackst, für Wohlbefinden sorgst und jeden Tag Abwechslung erlebst? Perfekt, denn genau das bietet dir unser Umfeld der Hotellerie!\n\nBei uns wirst du vielseitig und abteilungsübergreifend eingesetzt – von der Reinigung über die Wäscherei bis hin zur Gästebetreuung. Dabei legen wir grossen Wert darauf, dass du Umweltbewusstsein und wirtschaftliches Arbeiten von Anfang an verinnerlichst und im Alltag umsetzt. Interessiert? Dann nichts wie los – wir freuen uns auf deine Bewerbung!\n\n## Das sind deine Aufgaben\n\n- Vom Empfang bis zur Verabschiedung bist du die Ansprechperson für unsere stationären Patientinnen und Patienten bei allen nichtmedizinischen Fragen\n- Du koordinierst die Essensbestellungen, in den Patientenzimmern und Aufenthaltsräumen hältst du Ordnung und trägst damit wesentlich zum Wohlbefinden der Gäste bei\n- Die Lebensmittelbestellung und Materialbewirtschaftung erledigst du zuverlässig über unser EDV‑System\n- Im Restaurant sowie bei Banketten und Events betreust du unsere Gäste und sorgst für eine angenehme Atmosphäre\n- Während deines externen Praktikums in der Bündner Hotellerie lernst du zusätzlich die Abläufe an der Rezeption, im à‑la‑carte‑Service und bei Grossveranstaltungen kennen\n\n## Das bringst du mit\n\n- Du hast einen Oberstufen‑Abschluss und überzeugst mit guten schulischen Leistungen\n- Der Kontakt mit Menschen bereitet dir Freude, und du trittst dienstleistungsorientiert, hilfsbereit und zuvorkommend auf\n- Offenheit und Flexibilität gehören zu deinen persönlichen Stärken\n- Dank deinem Organisationstalent behältst du auch in hektischen Momenten den Überblick und handelst überlegt\n- Du arbeitest gerne im Team und trägst zu einem positiven Miteinander bei\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen sind wir gerne für dich da:\nIsabel Andreia Correia Pereira, Mitarbeiterin Room-Service Frauenklinik\nTelefon +41 81 254 82 40\nBritta Goos, Leiterin Room-Service\nTelefon +41 81 256 7130\nJob-ID 1702\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
-      "url": "https://jobs.ksgr.ch/offene-stellen/berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft/5d51465e-bf30-4711-ab96-25c3b89c0229",
-      "company": "Kantonsspital Graubünden",
-      "companyKey": "kantonsspital-graubuenden-ksgr",
-      "companyDomain": "ksgr.ch",
-      "source": "KSGR Dedicated Parser (Prospective API)",
-      "sourceLang": "de",
-      "location": "Chur",
-      "addressLocality": "Chur",
-      "addressRegion": "Graubünden",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "postalCode": "7000",
-      "streetAddress": "Loëstrasse 170",
-      "datePosted": "2026-05-03",
-      "postedDate": "2026-05-03",
-      "postingDateSource": "reported",
-      "employmentType": "100 - 100%",
-      "category": "Gesundheitswesen",
-      "crawledAt": "2026-12-08T21:27:15.599Z",
-      "slug": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-      "slugByLocale": {
-        "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "it": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "en": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
-        "fr": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
-      },
-      "titleByLocale": {
-        "de": "Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft",
-        "it": "Specialista di apprendistato professionale / specialista dell'industria alberghiera",
-        "en": "Vocational apprenticeship specialist / hotel industry-housekeeping specialist",
-        "fr": "Spécialiste de l'apprentissage professionnel / spécialiste de l'hôtellerie et du ménage"
-      },
-      "descriptionByLocale": {
-        "de": "Starte am 1. August 2027 mit der dreijährigen Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft 100 - 100%\n\nFachrichtung: Hotellerie\n\nDu möchtest eine Ausbildung, in der du aktiv mit anpackst, für Wohlbefinden sorgst und jeden Tag Abwechslung erlebst? Perfekt, denn genau das bietet dir unser Umfeld der Hotellerie!\n\nBei uns wirst du vielseitig und abteilungsübergreifend eingesetzt – von der Reinigung über die Wäscherei bis hin zur Gästebetreuung. Dabei legen wir grossen Wert darauf, dass du Umweltbewusstsein und wirtschaftliches Arbeiten von Anfang an verinnerlichst und im Alltag umsetzt. Interessiert? Dann nichts wie los – wir freuen uns auf deine Bewerbung!\n\n## Das sind deine Aufgaben\n\n- Vom Empfang bis zur Verabschiedung bist du die Ansprechperson für unsere stationären Patientinnen und Patienten bei allen nichtmedizinischen Fragen\n- Du koordinierst die Essensbestellungen, in den Patientenzimmern und Aufenthaltsräumen hältst du Ordnung und trägst damit wesentlich zum Wohlbefinden der Gäste bei\n- Die Lebensmittelbestellung und Materialbewirtschaftung erledigst du zuverlässig über unser EDV‑System\n- Im Restaurant sowie bei Banketten und Events betreust du unsere Gäste und sorgst für eine angenehme Atmosphäre\n- Während deines externen Praktikums in der Bündner Hotellerie lernst du zusätzlich die Abläufe an der Rezeption, im à‑la‑carte‑Service und bei Grossveranstaltungen kennen\n\n## Das bringst du mit\n\n- Du hast einen Oberstufen‑Abschluss und überzeugst mit guten schulischen Leistungen\n- Der Kontakt mit Menschen bereitet dir Freude, und du trittst dienstleistungsorientiert, hilfsbereit und zuvorkommend auf\n- Offenheit und Flexibilität gehören zu deinen persönlichen Stärken\n- Dank deinem Organisationstalent behältst du auch in hektischen Momenten den Überblick und handelst überlegt\n- Du arbeitest gerne im Team und trägst zu einem positiven Miteinander bei\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen sind wir gerne für dich da:\nIsabel Andreia Correia Pereira, Mitarbeiterin Room-Service Frauenklinik\nTelefon +41 81 254 82 40\nBritta Goos, Leiterin Room-Service\nTelefon +41 81 256 7130\nJob-ID 1702\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
-        "it": "Iniziare il 1 agosto 2027 con l'apprendistato professionale triennio specializzato industria alberghiera 100 - 100%\n\nCampo di competenza: industria alberghiera\n\nVuoi una formazione in cui si affronta attivamente, fornire per il benessere e la varietà di esperienza ogni giorno? Perfetto, perché questo è esattamente ciò che il nostro ambiente del settore alberghiero vi offre!\n\nCon noi, sarete utilizzati versatili e di tutti i dipartimenti – dalla pulizia alla lavanderia alla cura degli ospiti. Noi attribuiamo grande importanza al fatto che interiorizzi la consapevolezza ambientale e il lavoro economico fin dall'inizio e lo implementiamo nella vita quotidiana. Interessante? Allora niente di simile – non vediamo l'ora della vostra applicazione!\n\n## Questi sono i tuoi compiti\n\n- Dall'accoglienza all'addio, sei la persona di contatto per i nostri pazienti inpatici per tutte le domande non mediche\n- Coordinate gli ordini di cibo, nelle sale e nei salotti dei pazienti mantenete l'ordine e contribuisce in modo significativo al benessere degli ospiti\n- È possibile gestire in modo affidabile l'ordine del cibo e la gestione dei materiali tramite il nostro sistema informatico\n- Nel ristorante, oltre a banchetti ed eventi si prende cura dei nostri ospiti e assicurano un'atmosfera piacevole\n- Durante il vostro stage esterno nel settore alberghiero Bündner, potrete anche conoscere i processi presso la reception, nel servizio à-la-carte e nei principali eventi.\n\n## Lo porti con te.\n\n- Hai una laurea al liceo e convince con buone prestazioni scolastiche\n- Il contatto con la gente vi porta gioia, e si presenta orientato al servizio, utile e cortese.\n- Apertura e flessibilità sono i vostri punti di forza personali\n- Grazie al vostro talento organizzativo, si mantiene anche una panoramica nei momenti frenetici e agire con attenzione\n- Ti piace lavorare in un team e contribuire a una cooperazione positiva\n\nPuoi fare qualcosa che gli altri non possono?\nFai la differenza?\nAllora appartieni a noi!\n\n## Ed e' quello che ti offriamo.\n\n- Carriera e famiglia: Come datore di lavoro flessibile, promuoviamo diversi modelli di lavoro in modo da poter combinare in modo ottimale lavoro e famiglia per te. Offriamo anche a voi e alla vostra famiglia una varietà di servizi di supporto.\n- Vacanze / congedo di lealtà: Il diritto di vacanza annuale con noi è di almeno 25 giorni. Dipendenti a lungo termine: gli addetti ai lavori sono premiati con un ulteriore congedo di lealtà.\n- Ore lavorative flessibili / Home Office / Lavoro part-time: Se l'azienda lo permette, ore di lavoro e spese possono essere adattate in modo flessibile alla vostra attuale situazione di vita.\n- Offerta gastronomica: Tutte e quattro le sedi dell'ospedale cantonale Grigioni offrono una vasta gamma di opzioni di ristorazione. Con noi si può mangiare variegato, equilibrato e sano.\n- Salute: La salute dei nostri dipendenti: dentro è importante per noi: L'ospedale cantonale Graubünden è stato premiato con l'etichetta di qualità Friendy Work Space nel novembre 2022.\n- Alloggio per il personale: Per i nostri dipendenti, tirocinanti e apprendisti, forniamo camere e appartamenti per il più possibile scontati.\n- Prestazioni sociali: Oltre alle prestazioni legalmente prescritte, vi offriamo benefici non obbligatori supplementari e generosi (come la continuazione salariale del 100%, rinuncia alla deduzione di coordinamento al PK).\n- Ulteriore istruzione e sviluppo personale: investiamo continuamente nell'istruzione, nella formazione e nell'ulteriore formazione dei nostri dipendenti. Con noi sarete sostenuti, motivati, sfidati e promossi.\n- I nostri valori: L'eccellente qualità dei nostri servizi e la salute e la soddisfazione dei nostri dipendenti sono ugualmente la nostra attenzione. Una cultura aziendale aperta e apprezzata, la diversità, la tolleranza e la sostenibilità sono parte integrante della nostra filosofia come condizioni di lavoro progressivo e diverse opportunità di sviluppo.\n\n## Informazioni di contatto\n\nSe avete domande, saremo lieti di essere lì per voi:\nIsabel Andreia Correia Pereira, membro del personale\nTelefono +41 81 254 82 40\nBritta Goos, Responsabile Servizio in camera\nTelefono +41 81 256 7130\nJob ID 1702\nQui all'Ospedale cantonale Grigioni, più di 3.600 super lavoratori lavorano in più di 50 professioni. E presto un altro!",
-        "en": "Start on 1 August 2027 with the three-year vocational apprenticeship specialist hotel industry 100 - 100%\n\nField of expertise: hotel industry\n\nYou want an education in which you actively tackle, provide for well-being and experience variety every day? Perfect, because that is exactly what our hotel industry environment offers you!\n\nWith us, you will be used versatile and across departments – from cleaning to laundry to guest care. We attach great importance to the fact that you internalize environmental awareness and economic work from the beginning and implement it in everyday life. Interested? Then nothing like it – we look forward to your application!\n\n## These are your tasks\n\n- From reception to farewell, you are the contact person for our inpatient patients for all non-medical questions\n- You coordinate the food orders, in the patient rooms and lounges you keep order and thus contribute significantly to the well-being of the guests\n- You can reliably handle food ordering and material management via our computer system\n- In the restaurant as well as at banquets and events you look after our guests and ensure a pleasant atmosphere\n- During your external internship in the Bündner hotel industry, you will also get to know the processes at the reception, in the à-la-carte-service and at major events.\n\n## You bring that with you\n\n- You have a high school degree and convince with good school performance\n- Contact with people brings you joy, and you appear service-oriented, helpful and courteous.\n- Openness and flexibility are your personal strengths\n- Thanks to your organizational talent, you also keep an overview in hectic moments and act carefully\n- You like to work in a team and contribute to a positive cooperation\n\nCan you do something that others can’t?\nYou make the difference?\nThen you belong to us!\n\n## And that's what we offer you.\n\n- Career and family: As a flexible employer, we promote different working models so that you can optimally combine work and family for yourself. We also offer you and your family a variety of support services.\n- Holidays / loyalty leave: The annual holiday entitlement with us is at least 25 days. Long-term employees: insiders are rewarded with an additional loyalty leave.\n- Flexible working hours / Home Office / Part-time work: If the company allows it, working hours and expenses can be flexibly tailored to your current living situation.\n- Gastronomic offer: All four locations of the cantonal hospital Graubünden offer a wide range of catering options. With us you can eat varied, balanced and healthy.\n- Health: The health of our employees: inside is important to us: The cantonal hospital Graubünden was awarded the quality label Friendy Work Space in November 2022.\n- Accommodation for staff: For our employees, interns and apprentices, we provide staff rooms and apartments at a discount as far as possible.\n- Social benefits: In addition to the legally prescribed benefits, we offer you supplementary and generous non-compulsory benefits (such as 100% wage continuation, waiver of coordination deduction at PK).\n- Further education and personal development: We continuously invest in the education, training and further education of our employees. With us you will be supported, motivated, challenged and promoted.\n- Our values: The excellent quality of our services and the health and satisfaction of our employees are equally our focus. An open, appreciative corporate culture, diversity, tolerance and sustainability are just as much an integral part of our philosophy as progressive employment conditions and diverse development opportunities.\n\n## Contact details\n\nIf you have any questions, we will gladly be there for you:\nIsabel Andreia Correia Pereira, staff member Room-Service Frauenklinik\nPhone +41 81 254 82 40\nBritta Goos, Head of Room Service\nPhone +41 81 256 7130\nJob ID 1702\nHere at the Cantonal Hospital Graubünden, more than 3,600 super workers work in more than 50 professions. And soon one more!",
-        "fr": "Commencer le 1er août 2027 avec l'enseignement professionnel spécialisé de trois ans dans l'hôtellerie 100 - 100%\n\nDomaine d'expertise: l'hôtellerie\n\nVous voulez une éducation dans laquelle vous abordez activement, assurer le bien-être et l'expérience de la variété chaque jour? Parfait, car c'est exactement ce que notre environnement hôtelier vous offre!\n\nAvec nous, vous serez utilisé polyvalent et à travers les départements – du nettoyage à la lessive aux soins aux clients. Nous attachons une grande importance au fait que vous internalisez la conscience de l'environnement et le travail économique dès le début et la mettez en œuvre dans la vie quotidienne. Intéressé ? Alors rien de tel – nous attendons avec impatience votre candidature!\n\n## Ce sont vos tâches\n\n- De la réception aux adieux, vous êtes la personne-ressource pour nos patients hospitalisés pour toutes les questions non médicales\n- Vous coordonnez les commandes de nourriture, dans les chambres et les salons patients, vous gardez l'ordre et contribuez ainsi significativement au bien-être des invités\n- Vous pouvez gérer de manière fiable la commande des aliments et la gestion des matériaux via notre système informatique\n- Dans le restaurant ainsi que lors de banquets et d'événements, vous prenez soin de nos invités et assurer une atmosphère agréable\n- Lors de votre stage externe dans l'industrie hôtelière de Bündner, vous apprendrez également à connaître les processus à la réception, dans le service à la carte et lors d'événements majeurs.\n\n## Apporte ça avec toi.\n\n- Vous avez un diplôme d'études secondaires et convaincre avec de bonnes performances scolaires\n- Le contact avec les gens vous apporte de la joie, et vous semblez orienté vers le service, serviable et courtois.\n- L'ouverture et la flexibilité sont vos forces personnelles\n- Grâce à votre talent organisationnel, vous gardez également un aperçu des moments agités et agissez avec soin\n- Vous aimez travailler en équipe et contribuer à une coopération positive\n\nPouvez-vous faire quelque chose que les autres peuvent faire?\nTu fais la différence ?\nAlors tu nous appartiens !\n\n## Et c'est ce qu'on vous offre.\n\n- Carrière et famille: En tant qu'employeur flexible, nous favorisons différents modèles de travail afin que vous puissiez combiner au mieux travail et famille pour vous-même. Nous offrons également à vous et à votre famille une variété de services de soutien.\n- Congé annuel / congé de fidélité : Le droit annuel de congé est d'au moins 25 jours. Employés de longue durée: les initiés sont récompensés par un congé de fidélité supplémentaire.\n- Heures de travail flexibles / Home Office / Travail à temps partiel : Si l'entreprise le permet, les heures de travail et les dépenses peuvent être adaptées de manière flexible à votre situation actuelle.\n- Offre gastronomique: Les quatre emplacements de l'hôpital cantonal Graubünden offrent une large gamme d'options de restauration. Avec nous, vous pouvez manger varié, équilibré et sain.\n- Santé : La santé de nos employés : l'intérieur est important pour nous : L'hôpital cantonal Graubünden a reçu le label de qualité Fridy Work Space en novembre 2022.\n- Hébergement pour le personnel: Pour nos employés, stagiaires et apprentis, nous fournissons des chambres et appartements du personnel à un rabais autant que possible.\n- Prestations sociales: En plus des prestations légales, nous vous offrons des prestations complémentaires et généreuses non obligatoires (comme la continuation du salaire à 100 %, l'exonération de la déduction de coordination à PK).\n- Formation continue et développement personnel: Nous investissons continuellement dans l'éducation, la formation et la formation continue de nos employés. Avec nous, vous serez soutenu, motivé, défié et promu.\n- Nos valeurs : L'excellente qualité de nos services et la santé et la satisfaction de nos employés sont également notre objectif. Une culture d'entreprise ouverte et reconnaissante, la diversité, la tolérance et la durabilité font tout autant partie intégrante de notre philosophie que les conditions d'emploi progressives et les diverses possibilités de développement.\n\n## Coordonnées\n\nSi vous avez des questions, nous serons volontiers là pour vous:\nIsabel Andreia Correia Pereira, fonctionnaire Room-Service Frauenklinik\nTéléphone +41 81 254 82 40\nBritta Goos, chef du service d'étage\nTéléphone +41 81 256 7130\nNuméro d'emploi 1702\nIci à l'hôpital cantonal Graubünden, plus de 3600 super travailleurs travaillent dans plus de 50 professions. Et bientôt un de plus !"
-      },
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 41080,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "featured": false,
-      "needsRetranslation": false,
-      "_targetScope": "grigioni",
-      "applyUrl": "https://jobs.ksgr.ch/offene-stellen/berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft/5d51465e-bf30-4711-ab96-25c3b89c0229",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:27:15.599Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 41080,
-      "salaryMax": 114000,
-      "currency": "CHF",
-      "salarySource": "reported",
-      "firstSeenAt": "2026-05-17T10:33:43.517Z"
-    },
-    {
       "id": "10020193",
       "title": "Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft",
       "description": "Starte am 1. August 2027 mit der dreijährigen Berufslehre Fachfrau / Fachmann Hotellerie-Hauswirtschaft 100 - 100%\n\nFachrichtung: Hauswirtschaft\n\nDu machst den Unterschied im Gästekomfort und sorgst mit deinem Einsatz für zufriedene Gesichter? Perfekt, dann bist du bei uns genau richtig!\n\nIm Bereich der Hauswirtschaft wirst du vielseitig und abteilungsübergreifend eingesetzt. Ob Reinigung, Wäscherei, Service oder Materialbewirtschaftung – du lernst alle Abläufe kennen, die für einen reibungslosen Betrieb und das Wohlbefinden unserer Gäste entscheidend sind. Dabei legen wir grossen Wert auf die Vermittlung von Umweltbewusstsein und Wirtschaftlichkeit. Genau das, was du suchst? Toll, bewirb dich noch heute – wir freuen uns darauf, dich kennenzulernen!\n\n## Das sind deine Aufgaben\n\n- Du belieferst im Bereich Wäscheversorgung die Abteilungen und stellst unseren Mitarbeitenden die passende Berufskleidung zur Verfügung\n- Du bereitest Patientenbetten vor, stellst sie für die Abteilungen bereit und sorgst dafür, dass die Räume sauber und ordentlich sind\n- Du unterstützt das Team in der Gastronomie und im Room‑Service und trägst zu einem angenehmen Aufenthalt unserer Gäste bei\n- Du übernimmst administrative Aufgaben, erledigst einfache Geschäftskorrespondenzen, kümmerst dich um Bestellungen und dokumentierst Arbeitsprozesse sorgfältig\n\n## Das bringst du mit\n\n- Du hast die obligatorische Schulzeit abgeschlossen und bist bereit für den Einstieg ins Berufsleben\n- Du bist eine zuverlässige Person, der ein schonender Umgang mit Ressourcen am Herzen liegt\n- Teamfähigkeit und Kontaktfreude gehören zu deinen Stärken\n- Du bringst zudem Flexibilität und körperliche Belastbarkeit mit, sodass du auch in bewegten Momenten souverän bleibst\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen bin ich gerne für dich da:\nElisabeth Jaklitsch, Teamleiterin Hauswirtschaft\nTelefon +41 81 254 86 49\nJob-ID 1692\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
@@ -4552,7 +4485,7 @@
       "crawledAt": "2026-12-08T21:27:15.599Z",
       "slug": "apprendista-hotelieria-e-gestione-alberghiera-kantonsspital-graubunden-chur",
       "slugByLocale": {
-        "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy",
+        "de": "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur",
         "it": "apprendista-hotelieria-e-gestione-alberghiera-kantonsspital-graubunden-chur",
         "en": "apprentice-hotelier-and-housekeeping-kantonsspital-graubunden-chur",
         "fr": "apprenti-e-hotellerie-et-gestion-d-hotellerie-kantonsspital-graubunden-chur"
@@ -4585,7 +4518,8 @@
         "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur",
         "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
         "professionnels-professionnels-industrie-hoteliere-kantonsspital-graubunden-chur",
-        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982"
+        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982",
+        "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4594,7 +4528,7 @@
           "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-d9e56d0982"
         ],
         "de": [
-          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur"
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur-n4c2dy"
         ],
         "en": [
           "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur",
@@ -4615,7 +4549,21 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-05-17T10:33:43.517Z"
+      "firstSeenAt": "2026-05-17T10:33:43.517Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "professionisti-professionisti-industria-alberghiera-kantonsspital-graubunden-chur": "GR",
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur": "GR"
+        },
+        "en": {
+          "professionals-professionals-hotel-industry-kantonsspital-graubunden-chur": "GR",
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur": "GR"
+        },
+        "fr": {
+          "professionnels-professionnels-industrie-hoteliere-kantonsspital-graubunden-chur": "GR",
+          "berufslehre-fachfrau-fachmann-hotellerie-hauswirtschaft-kantonsspital-graubunden-chur": "GR"
+        }
+      }
     },
     {
       "id": "9995848",
@@ -4782,7 +4730,6 @@
           "physiotherapeute-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/physiotherapeut-in/92505d4d-9458-4fe8-8709-6641664ade1c",
       "streetAddressSource": "listing-source",
@@ -4855,7 +4802,6 @@
           "biomedizinische-r-analytiker-in-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/biomedizinische-r-analytiker-in/12ca8686-540d-4caa-82b0-a3aadb8e10a9",
       "streetAddressSource": "listing-source",
@@ -4928,7 +4874,6 @@
           "neuropsychologin-neuropsychologe-padiatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/neuropsychologin-neuropsychologe-paediatrie/9f0ec9c0-27a3-4ea2-8d72-f0482c5423bb",
       "streetAddressSource": "listing-source",
@@ -5220,7 +5165,7 @@
         "en": "expert-expert-intensive-care-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Expertin / Expertin Intensivpflege",
+        "de": "Expertin / Experte Intensivpflege",
         "en": "Expert / Expert Intensive Care",
         "it": "Esperta / Esperto di Terapia Intensiva",
         "fr": "Expert / Experte en Soins Intensifs"
@@ -5820,7 +5765,7 @@
         "en": "expert-expert-intensive-care-child-intensive-care-unit-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Expertin / Expertin Intensivpflege Kinderintensivstation",
+        "de": "Expertin / Experte Intensivpflege Kinderintensivstation",
         "en": "Expert / expert intensive care child intensive care unit",
         "it": "Esperta / Esperto in cure intensive pediatriche",
         "fr": "Expert(e) en soins intensifs pédiatriques"
@@ -5896,7 +5841,7 @@
         "en": "nursing-specialist-visceral-surgery-kantonsspital-graubunden-chur-f86fe2"
       },
       "titleByLocale": {
-        "de": "Pflegefachkraft für Viszeralchirurgie",
+        "de": "Pflegefachfrau / Pflegefachmann Viszeralchirurgie",
         "en": "Nursing specialist Visceral surgery",
         "it": "Infermiera / Infermiere Specializzata in Chirurgia Viscerale",
         "fr": "Infirmière / Infirmier Spécialisé(e) en Chirurgie Viscérale"
@@ -6221,7 +6166,6 @@
           "kaderarztin-kaderarzt-neuropadiatrie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/kaderaerztin-kaderarzt-neuropaediatrie/01e3ed06-aa79-4ab0-9a77-2ab0610ae757",
       "streetAddressSource": "listing-source",
@@ -6316,8 +6260,8 @@
     },
     {
       "id": "9474525",
-      "title": "Pflegepraktikant:in während Medizinstudium &#34;Häfelipraktikum&#34;",
-      "description": "Starte nach Vereinbarung als Pflegepraktikant:in während Medizinstudium &#34;Häfelipraktikum&#34; 100 - 100%\n\nEinige medizinische Fakultäten in der Schweiz fordern von ihren Studierenden ein vierwöchiges Praktikum im Bereich Pflege. Dieses «Häfelipraktikum» kannst du bei uns am Kantonsspital Graubünden an den Standorten Chur oder Walenstadt absolvieren.\n\nBist du Medizinstudent und möchtest in Graubünden praktische Erfahrungen sammeln? Perfekt, dann bist du bei uns genau richtig!\n\n## Das sind deine Aufgaben\n\n- Du unterstützt Pfleger:innen bei der Betreuung von Patientinnen und Patienten\n- Du führst in Zusammenarbeit mit den Pfleger:innen grundlegende Pflegeaufgaben wie Vitalzeichen messen oder Wundversorgung durch\n- Du dokumentierst Beobachtungen und hilfst bei administrativen Aufgaben mit\n- Du unterstützt Patientinnen und Patienten in ihrer Mobilität\n\n## Das bringst du mit\n\n- Du kannst einen Nachweis über eine bestandene Aufnahmeprüfung für das Studium der Humanmedizin vorlegen\n- Du bist empathisch und kommunikationsfreudig, sowohl im Umgang mit Patientinnen und Patienten als auch im Team\n- Du bist flexibel und anpassungsfähig, um dich in einem dynamischen und herausfordernden Umfeld zurechtzufinden\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen bin ich gerne für dich da:\nSilvana Brazerol, Sachbearbeiterin Bildung\nTelefon +41 81 256 66 35\nJob-ID 1247\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
+      "title": "Pflegepraktikant:in während Medizinstudium \"Häfelipraktikum\"",
+      "description": "Starte nach Vereinbarung als Pflegepraktikant:in während Medizinstudium \"Häfelipraktikum\" 100 - 100%\n\nEinige medizinische Fakultäten in der Schweiz fordern von ihren Studierenden ein vierwöchiges Praktikum im Bereich Pflege. Dieses «Häfelipraktikum» kannst du bei uns am Kantonsspital Graubünden an den Standorten Chur oder Walenstadt absolvieren.\n\nBist du Medizinstudent und möchtest in Graubünden praktische Erfahrungen sammeln? Perfekt, dann bist du bei uns genau richtig!\n\n## Das sind deine Aufgaben\n\n- Du unterstützt Pfleger:innen bei der Betreuung von Patientinnen und Patienten\n- Du führst in Zusammenarbeit mit den Pfleger:innen grundlegende Pflegeaufgaben wie Vitalzeichen messen oder Wundversorgung durch\n- Du dokumentierst Beobachtungen und hilfst bei administrativen Aufgaben mit\n- Du unterstützt Patientinnen und Patienten in ihrer Mobilität\n\n## Das bringst du mit\n\n- Du kannst einen Nachweis über eine bestandene Aufnahmeprüfung für das Studium der Humanmedizin vorlegen\n- Du bist empathisch und kommunikationsfreudig, sowohl im Umgang mit Patientinnen und Patienten als auch im Team\n- Du bist flexibel und anpassungsfähig, um dich in einem dynamischen und herausfordernden Umfeld zurechtzufinden\n\nDu kannst etwas, was andere nicht können?\nDu machst den Unterschied aus?\nDann gehörst du zu uns!\n\n## Und das bieten wir dir\n\n- Beruf und Familie: Als flexible Arbeitgeberin fördern wir unterschiedliche Arbeitsmodelle, sodass du Beruf und Familie für dich optimal kombinieren kannst. Ferner bieten wir dir und deiner Familie ein mannigfaltiges Angebot an Unterstützungsleistungen an.\n- Ferien / Diensttreueurlaub: Der jährliche Ferienanspruch bei uns beträgt mindestens 25 Tage. Langjährige Mitarbeiter:innen werden mit einem zusätzlichen Diensttreueurlaub belohnt.\n- Flexible Arbeitszeit / Home Office / Teilzeitarbeit: Wenn der Betrieb es zulässt, können Arbeitszeiten und -pensen flexibel auf deine aktuelle Lebenssituation zugeschnitten werden.\n- Gastronomisches Angebot: Alle vier Standorte des Kantonsspitals Graubünden bieten eine grosse Auswahl an Verpflegungsmöglichkeiten. Bei uns kannst du dich abwechslungsreich, ausgewogen und gesund ernähren.\n- Gesundheit: Die Gesundheit unserer Mitarbeiter:innen liegt uns am Herzen: Das Kantonsspital Graubünden wurde im November 2022 mit dem Qualitätslabel Friendy Work Space ausgezeichnet.\n- Unterkünfte für Personal: Für unsere Mitarbeitenden, Praktikanten und Lernenden stellen wir je nach Möglichkeit Personalzimmer und -Wohnungen vergünstigt zur Verfügung.\n- Sozialleistungen: Wir bieten dir nebst den gesetzlich vorgegebenen Leistungen ergänzende und grosszügige überobligatorische Leistungen an (wie z.B. 100% Lohnfortzahlung, Verzicht auf Koordinationsabzug bei PK).\n- Weiterbildung und persönliche Entwicklung: Wir investieren kontinuierlich in die Aus-, Fort- und Weiterbildungen unserer Mitarbeitenden. Bei uns wirst du unterstützt, motiviert, gefordert und gefördert.\n- Unsere Werte: Die ausgezeichnete Qualität unserer Dienstleistungen und die Gesundheit und Zufriedenheit unserer Mitarbeitenden stehen bei uns gleichermassen im Fokus. Eine offene, wertschätzende Unternehmenskultur, Vielfalt, Toleranz und Nachhaltigkeit sind ebenso feste Bestandteile unserer Philosophie wie fortschrittliche Anstellungsbedingungen und vielfältige Entwicklungsmöglichkeiten.\n\n## Kontakt\n\nBei Fragen bin ich gerne für dich da:\nSilvana Brazerol, Sachbearbeiterin Bildung\nTelefon +41 81 256 66 35\nJob-ID 1247\nBei uns im Kantonsspital Graubünden arbeiten über 3'600 Super Kräfte in mehr als 50 Berufen. Und bald eine:r mehr!",
       "url": "https://jobs.ksgr.ch/offene-stellen/pflegepraktikant-in-waehrend-medizinstudium-haefelipraktikum/994653d1-016d-49d3-85c9-f310242ac7f0",
       "company": "Kantonsspital Graubünden",
       "companyKey": "kantonsspital-graubuenden-ksgr",
@@ -6741,7 +6685,6 @@
           "assistenzarztin-assistenzarzt-kinder-und-jugendmedizin-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/assistenzaerztin-assistenzarzt-kinder-und-jugendmedizin/48f50e40-fbb5-4b37-a11d-5b1a8881b0e0",
       "streetAddressSource": "listing-source",
@@ -6784,7 +6727,7 @@
         "fr": "coiffeuse-coiffeur-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Friseur / Friseur",
+        "de": "Coiffeuse / Coiffeur",
         "fr": "Coiffeur/coiffeuse",
         "it": "Parrucchiera / Parrucchiere",
         "en": "Hairdresser"
@@ -6891,7 +6834,6 @@
           "leitende-r-arztin-arzt-padiatrische-intensivmedizin-oder-neonatologie-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/leitende-r-aerztin-arzt-paediatrische-intensivmedizin-oder-neonatologie/59fd81fe-f3f3-48bd-9461-2b4a63ed90f4",
       "streetAddressSource": "listing-source",
@@ -7630,7 +7572,6 @@
           "weiterbildung-dipl-biomedizinische-r-analytiker-in-hf-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/weiterbildung-dipl-biomedizinische-r-analytiker-in-hf/d60496ed-4273-48c7-98e7-ea22f51e5631",
       "streetAddressSource": "to-enrich",
@@ -7746,7 +7687,7 @@
         "en": "structured-practical-year-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
-        "de": "Geschichtliche Praxisjahre",
+        "de": "Strukturiertes Praxisjahr",
         "en": "Structured practical year",
         "it": "Anno di pratica strutturato",
         "fr": "Année de pratique structurée"
@@ -7779,7 +7720,6 @@
           "strukturiertes-praxisjahr-kantonsspital-graubunden-chur"
         ]
       },
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/strukturiertes-praxisjahr/a6a19114-b682-4034-b345-5ece2782d194",
       "streetAddressSource": "to-enrich",

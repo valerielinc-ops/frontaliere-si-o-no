@@ -1,6 +1,6 @@
 {
   "crawlerKey": "planzer",
-  "assembledAt": "2026-12-08T21:26:44.433Z",
+  "assembledAt": "2026-12-13T20:20:31.547Z",
   "runId": "48161487688",
   "jobs": [
     {
@@ -491,10 +491,10 @@
     },
     {
       "id": "planzer-bfcea79bfe77",
-      "slug": "paketzusteller-m-w-d-planzer-bern",
+      "slug": "consegna-del-pacchetto-m-f-d-planzer-bern",
       "slugByLocale": {
         "de": "paketzusteller-m-w-d-planzer-bern",
-        "it": "paketzusteller-m-w-d-planzer-bern",
+        "it": "consegna-del-pacchetto-m-f-d-planzer-bern",
         "en": "paketzusteller-m-w-d-planzer-bern",
         "fr": "paketzusteller-m-w-d-planzer-bern"
       },
@@ -558,16 +558,32 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:50.466Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "package-delivery-m-f-d-planzer-bern"
+        ],
+        "fr": [
+          "livraison-de-colis-h-f-d-planzer-bern"
+        ],
+        "it": [
+          "paketzusteller-m-w-d-planzer-bern"
+        ]
+      },
+      "previousSlugs": [
+        "package-delivery-m-f-d-planzer-bern",
+        "livraison-de-colis-h-f-d-planzer-bern",
+        "paketzusteller-m-w-d-planzer-bern"
+      ]
     },
     {
       "id": "planzer-58038b1ef51d",
-      "slug": "magasinier-depot-colis-m-f-d-planzer-grand-lancy",
+      "slug": "pacchetti-deposito-negozio-m-f-d-planzer-grand-lancy",
       "slugByLocale": {
         "fr": "magasinier-depot-colis-m-f-d-planzer-grand-lancy",
-        "it": "magasinier-depot-colis-m-f-d-planzer-grand-lancy",
-        "en": "magasinier-depot-colis-m-f-d-planzer-grand-lancy",
-        "de": "magasinier-depot-colis-m-f-d-planzer-grand-lancy"
+        "it": "pacchetti-deposito-negozio-m-f-d-planzer-grand-lancy",
+        "en": "store-store-deposit-parcels-m-f-d-planzer-grand-lancy",
+        "de": "depotpakete-m-w-d-planzer-grand-lancy"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -629,16 +645,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:49.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "magasinier-depot-colis-m-f-d-planzer-grand-lancy"
+        ],
+        "en": [
+          "magasinier-depot-colis-m-f-d-planzer-grand-lancy"
+        ],
+        "de": [
+          "magasinier-depot-colis-m-f-d-planzer-grand-lancy"
+        ]
+      },
+      "previousSlugs": [
+        "magasinier-depot-colis-m-f-d-planzer-grand-lancy"
+      ]
     },
     {
       "id": "planzer-07d4e07577e0",
-      "slug": "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken",
+      "slug": "pacchetto-di-smaltimento-commercio-all-rounder-m-f-d-planzer-kolliken",
       "slugByLocale": {
         "de": "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken",
-        "it": "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken",
-        "en": "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken",
-        "fr": "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
+        "it": "pacchetto-di-smaltimento-commercio-all-rounder-m-f-d-planzer-kolliken",
+        "en": "disposal-package-commercial-all-rounder-m-f-d-planzer-kolliken",
+        "fr": "emballage-d-elimination-tout-terrain-commercial-h-f-d-planzer-kolliken"
       },
       "company": "Planzer",
       "companyKey": "planzer",
@@ -701,14 +731,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T21:25:48.475Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:25:48.475Z"
+      "firstSeenAt": "2026-12-08T21:25:48.475Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
+        ],
+        "en": [
+          "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
+        ],
+        "fr": [
+          "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
+        ]
+      },
+      "previousSlugs": [
+        "disponent-paket-kaufmannischer-allrounder-m-w-d-planzer-kolliken"
+      ]
     },
     {
       "id": "planzer-65f7438348d5",
-      "slug": "chauffeur-kat-ce-m-w-d-planzer-seewen",
+      "slug": "chauffeur-cat-ce-m-f-d-z-planzer-seewen",
       "slugByLocale": {
         "de": "chauffeur-kat-ce-m-w-d-planzer-seewen",
-        "it": "chauffeur-kat-ce-m-w-d-planzer-seewen",
+        "it": "chauffeur-cat-ce-m-f-d-z-planzer-seewen",
         "en": "chauffeur-kat-ce-m-w-d-planzer-seewen",
         "fr": "chauffeur-kat-ce-m-w-d-planzer-seewen"
       },
@@ -773,7 +817,23 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-07T21:25:47.730Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-08T22:16:54.940Z"
+      "firstSeenAt": "2026-10-08T22:16:54.940Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chauffeur-cat-ce-m-f-d-z-planzer-seewen"
+        ],
+        "fr": [
+          "chauffeur-cat-ce-h-f-d-z-planzer-seewen"
+        ],
+        "it": [
+          "chauffeur-kat-ce-m-w-d-planzer-seewen"
+        ]
+      },
+      "previousSlugs": [
+        "chauffeur-cat-ce-m-f-d-z-planzer-seewen",
+        "chauffeur-cat-ce-h-f-d-z-planzer-seewen",
+        "chauffeur-kat-ce-m-w-d-planzer-seewen"
+      ]
     },
     {
       "id": "planzer-cfa2e0d0fb10",

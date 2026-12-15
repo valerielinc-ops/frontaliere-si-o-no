@@ -50,8 +50,6 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Keep the approved "Delega completa" message fixed while the layout test
  // runs. The copy is also pinned in Remote Config for already-open clients.
  ASSISTED_APPLICATION_COPY_VARIANT: 'handled_for_you',
- // Optional owner-editable disclosure; empty means no extra line is shown.
- ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE: '',
  // Proposal B is the promoted layout. Pricing tests default to the no-discount arm.
  ASSISTED_APPLICATION_LAYOUT_VARIANT: 'proposal_b',
  ASSISTED_APPLICATION_PRICE_VARIANT: 'control',

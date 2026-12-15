@@ -1,6 +1,6 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-08T21:41:52.999Z",
+  "assembledAt": "2026-12-13T20:08:57.845Z",
   "runId": "48163738920",
   "jobs": [
     {
@@ -84,9 +84,9 @@
     },
     {
       "id": "implenia-b8be687ef351",
-      "slug": "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon",
+      "slug": "project-manager-sviluppo-del-rifornimento-gu-tu-m-f-d-80-100-lucerna-implenia-gisikon",
       "slugByLocale": {
-        "it": "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon",
+        "it": "project-manager-sviluppo-del-rifornimento-gu-tu-m-f-d-80-100-lucerna-implenia-gisikon",
         "en": "project-manager-supply-development-gu-tu-m-f-d-80-100-lucerne-implenia-gisikon",
         "de": "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
         "fr": "gestionnaire-de-projet-developpement-de-l-approvisionnement-gu-tu-h-f-d-80-100-lucerne-implenia-gisikon"
@@ -134,11 +134,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
+        "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
+        "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
+          "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch",
+          "projektleiter-angebotsentwicklung-gu-tu-m-w-d-80-100-luzern-implenia-gisikon"
         ],
         "en": [
           "projektleiter-angebotsentwicklung-gu-tu-w-m-d-80-100-luzern-implenia-ch"
@@ -1806,12 +1808,12 @@
     },
     {
       "id": "implenia-0837b16de240",
-      "slug": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon",
+      "slug": "project-manager-sanitary-m-w-d-opfikon-100-implenia-glattpark-opfikon",
       "slugByLocale": {
         "de": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
         "fr": "gestionnaire-de-projet-sanitaire-h-f-d-opfikon-100-implenia-glattpark-opfikon",
         "en": "project-manager-sanitary-m-f-d-opfikon-100-implenia-glattpark-opfikon",
-        "it": "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
+        "it": "project-manager-sanitary-m-w-d-opfikon-100-implenia-glattpark-opfikon"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -1859,11 +1861,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch"
+          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
+          "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
         ]
       },
       "previousSlugs": [
-        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch"
+        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-ch",
+        "projektleiter-sanitar-m-w-d-opfikon-100-implenia-glattpark-opfikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -2863,9 +2867,9 @@
       "slug": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
       "slugByLocale": {
         "it": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
-        "en": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang",
+        "en": "zimmermann-efz-m-f-d-80-100-implenia-rumlang",
         "de": "zimmermann-efz-m-w-d-80-100-implenia-ch",
-        "fr": "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
+        "fr": "zimmermann-efz-h-f-d-80-100-implenia-rumlang"
       },
       "company": "Implenia",
       "companyKey": "implenia",
@@ -2910,11 +2914,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "zimmermann-efz-m-w-d-80-100-implenia-ch"
+        "zimmermann-efz-m-w-d-80-100-implenia-ch",
+        "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
       ],
       "previousSlugsByLocale": {
         "it": [
           "zimmermann-efz-m-w-d-80-100-implenia-ch"
+        ],
+        "en": [
+          "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
+        ],
+        "fr": [
+          "zimmermann-cfc-m-w-d-80-100-implenia-rumlang"
         ]
       },
       "firstSeenAt": "2026-08-13T22:17:43.056Z",

@@ -1,0 +1,40 @@
+{
+  "companyKey": "kallysoft-ch",
+  "companyName": "Kallysoft Informatik AG",
+  "companyHost": "kallysoft.ch",
+  "verifiedEmployerDomain": "kallysoft.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://kallysoft.ch/it/lavora-con-noi"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Microsoft Dynamics 365 Business Central Functional Consultant (m/w/d)",
+    "Consulente Microsoft Dynamics 365 Business Central e CRM (m/f/d)"
+  ],
+  "canton": "BL",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Allschwil",
+    "addressLocality": "Allschwil",
+    "addressRegion": "BL",
+    "addressCountry": "CH",
+    "postalCode": "4123"
+  },
+  "permanentApplications": [
+    {
+      "label": "Candidatura spontanea",
+      "description": "Kallysoft accetta candidature spontanee per persone appassionate di informatica, anche in assenza di posizioni aperte al momento. La candidatura verrà inserita nel pool di candidati per essere contattati rapidamente quando si libererà una posizione preferita. L'azienda cerca professionisti in ambito di sviluppo software, assicurazione della qualità, grafica o amministrazione di sistema, offrendo un ambiente di lavoro familiare con processi decisionali brevi e gerarchia piatta.",
+      "sourceText": "Non trovi nulla che faccia per te? Accettiamo anche candidature spontanee Se ti appassiona l'informatica, da noi sei nel posto giusto, anche se al momento non abbiamo posizioni aperte. Candidati pure spontaneamente e magari presto potrai sostenerci con il tuo know-how. Inseriremo volentieri la tua candidatura nel nostro pool di candidati, così potremo contattarti più rapidamente quando si libererà la tua posizione preferita.",
+      "applyUrl": "",
+      "via": "free-text"
+    }
+  ],
+  "sourceLang": "it",
+  "learnedAt": "2026-12-13T21:02:41.581Z",
+  "candidateKey": "kallysoft-informatik@allschwil"
+}

@@ -1,0 +1,9 @@
+# Il contesto di build e' una cartella preparata da build.sh: solo Dockerfile,
+# entrypoint, wave-state.mjs, sparse-paths.txt e i tre file di dipendenza del sito.
+# Tutto il resto resta fuori (il sito e' enorme).
+.git
+.gitignore
+README.md
+build.sh
+*.md
+node_modules/

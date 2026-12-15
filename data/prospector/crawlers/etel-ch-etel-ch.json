@@ -1,0 +1,27 @@
+{
+  "companyKey": "etel-ch-etel-ch",
+  "companyName": "Etel S.A.",
+  "companyHost": "etel.ch",
+  "verifiedEmployerDomain": "etel.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.etel.ch/career/vacancies/"
+  ],
+  "detailTemplate": "/vacancy/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "After Sales Repair Coordinator Môtiers (Switzerland) 100% Une personne organisée, rigoureuse, capable de faire preuve d’un excellent sens de l’organisation et d",
+    "After Sales Repair Technician Môtiers (Switzerland) 100% Une personne organisée, autonome et orientée service, bénéficiant d’une expérience au sein d’un départe",
+    "Electronicien-ne Môtiers (Switzerland) 100% Une personne méthodique et curieuse pouvant s’intégrer facilement dans une équipe d’industrialisation et de développ",
+    "Manufacturing Technology Test Engineer Môtiers (Switzerland) 100% A team player, creative, curious and flexible person with strong analytical thinking, systemat",
+    "Product Management Assistant Môtiers (Switzerland) 100% A flexible, proactive, autonomous and open minded person recognized for its excellent communication and"
+  ],
+  "canton": "NE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-12T21:17:14.900Z",
+  "candidateKey": "etel-s-a@motiers-ne"
+}

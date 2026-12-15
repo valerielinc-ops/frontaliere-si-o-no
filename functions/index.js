@@ -232,7 +232,7 @@ import {
  resolvePublicPlateAuctionSourceKey,
 } from './src/plateAuctions.js';
 import { dispatchTrafficScheduler } from './src/trafficSchedulerDispatch.js';
-import { ORCHESTRATOR_CLOUD_SCHEDULE, dispatchOrchestrator } from './src/orchestratorCronDispatch.js';
+import { ORCHESTRATOR_CLOUD_SCHEDULE, dispatchScheduledOrchestrator } from './src/orchestratorCronDispatch.js';
 import {
  JOB_ALERT_PRIMARY_CLOUD_SCHEDULE,
  dispatchJobAlerts as dispatchJobAlertsWorkflow,
@@ -4187,7 +4187,16 @@ export const dispatchCrawlerOrchestrator = onSchedule(
   minBackoffSeconds: 60,
  },
  async (event) => {
-  const result = await dispatchOrchestrator({ scheduledAt: event.scheduleTime });
+  const result = await dispatchScheduledOrchestrator({
+    scheduledAt: event.scheduleTime,
+    mode: process.env.CRAWLER_AUTHORITY_MODE,
+    getDb: getAdminDb,
+    configuration: {
+      corpusCodeCommit: process.env.CRAWLER_AUTHORITY_CORPUS_COMMIT,
+      siteCodeCommit: process.env.CRAWLER_AUTHORITY_SITE_COMMIT,
+      windowMs: Number(process.env.CRAWLER_AUTHORITY_WINDOW_MS),
+    },
+  });
   console.log('[dispatchCrawlerOrchestrator]', JSON.stringify(result));
  },
 );

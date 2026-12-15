@@ -59,11 +59,12 @@ function assembleDecision(
 
 describe('tests.yml dataset assembly predicate (#B4)', () => {
   it('skips the repository-dependent blog ledger verifier on the pre-checkout fast path', () => {
-    const start = TESTS_YML.indexOf('- name: Verify published blog cover ledger');
+    const start = TESTS_YML.indexOf('- name: Start independent source gates');
     const nextStep = TESTS_YML.indexOf('\n      - name:', start + 1);
     const ledgerVerifier = TESTS_YML.slice(start, nextStep === -1 ? TESTS_YML.length : nextStep);
 
     expect(start).toBeGreaterThanOrEqual(0);
+    expect(ledgerVerifier).toContain('verify-blog-cover-ledger.mjs');
     expect(ledgerVerifier).toContain("steps.body_contract.outcome != 'failure'");
     expect(ledgerVerifier).toContain("steps.ledger_scope.outputs.ledger_only != 'true'");
   });
@@ -160,8 +161,8 @@ describe('tests.yml dataset assembly predicate (#B4)', () => {
       (step: any) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
     expect(checkout, 'il job vitest ha perso il passo di checkout').toBeTruthy();
-    expect(checkout.with['sparse-checkout']).toBeUndefined();
     expect(checkout.with['sparse-checkout-cone-mode']).toBeUndefined();
+    expect(checkout.with['sparse-checkout']).toBeUndefined();
     expect(checkout.with['fetch-depth']).toBe(0);
     expect(checkout.with.filter).toBe('tree:0');
   });
@@ -505,8 +506,8 @@ describe('job fuso: un check-run pesante, quattro cancelli, un lock', () => {
     const checkout = (YAML.parse(TESTS_YML, { logLevel: 'silent' }) as any).jobs.vitest.steps.find(
       (step: any) => typeof step?.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     );
-    expect(checkout?.with?.['sparse-checkout']).toBeUndefined();
     expect(checkout?.with?.['sparse-checkout-cone-mode']).toBeUndefined();
+    expect(checkout?.with?.['sparse-checkout']).toBeUndefined();
     expect(TESTS_YML).toContain('changed-paths-status.txt');
     expect(TESTS_YML).toContain('partial > changed-paths-status.txt');
     expect(TESTS_YML).toContain('frontaliere-articles');

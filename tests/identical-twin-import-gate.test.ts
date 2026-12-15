@@ -6,7 +6,13 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { declaredTwinPaths, identicalTwinEntries } from '@/scripts/ci/corpus-ahead-check.mjs';
-import { fetchProjection, projectManifest, validateProjection } from '@/scripts/ci/corpus-twin-manifest-projection.mjs';
+import {
+  PROJECTION_URL,
+  assertIdenticalTwinsPresent,
+  fetchProjection,
+  projectManifest,
+  validateProjection,
+} from '@/scripts/ci/corpus-twin-manifest-projection.mjs';
 import { splitIntroducedHazards, transportPathsAtBase } from '@/scripts/ci/identical-twin-import-gate.mjs';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -189,60 +195,63 @@ describe('corpus twin manifest projection', () => {
   });
 });
 
-describe('live manifest relay', () => {
-  const origin = 'https://ci-corpus.frontaliereticino.ch';
-  const env = {
-    ACTIONS_ID_TOKEN_REQUEST_URL: 'https://pipelinesghubeus22.actions.githubusercontent.com/request?api-version=2.0',
-    ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'request-credential',
-  };
-  const jwt = 'header.payload.signature';
+describe('live manifest projection (CDN)', () => {
   const projection = {
     sourceSha: 'ab'.repeat(20),
     files: [{ path: 'scripts/ci/twin.mjs', mode: 'identical' }],
   };
   const noStore = { 'Cache-Control': 'no-store' };
-  const requestWith = (relayResponse: Response) =>
-    vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json({ value: jwt }))
-      .mockResolvedValueOnce(relayResponse);
+  const requestWith = (response: Response) => vi.fn<typeof fetch>().mockResolvedValueOnce(response);
 
-  it('sends separate credentials to approved origins, with fixed audience and no redirects or caching', async () => {
+  it('reads the public CDN URL without credentials, redirects or caching', async () => {
     const request = requestWith(Response.json(projection, { headers: noStore }));
-    await expect(fetchProjection({ request, env })).resolves.toEqual(projection);
+    await expect(fetchProjection({ request })).resolves.toEqual(projection);
 
-    const [[tokenUrl, tokenInit], [relayUrl, relayInit]] = request.mock.calls;
-    expect(String(tokenUrl)).toBe(`${env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encodeURIComponent(origin)}`);
-    expect(tokenInit).toMatchObject({
+    expect(PROJECTION_URL).toBe('https://cdn.frontaliereticino.ch/edge/corpus-ci/twin-manifest-projection.json');
+    expect(request).toHaveBeenCalledTimes(1);
+    const [[url, init]] = request.mock.calls;
+    expect(url).toBe(PROJECTION_URL);
+    expect(init).toMatchObject({
       redirect: 'error',
       cache: 'no-store',
-      headers: { Authorization: 'bearer request-credential' },
+      headers: { 'Cache-Control': 'no-cache, no-store' },
       signal: expect.any(AbortSignal),
     });
-    expect(relayUrl).toBe(`${origin}/twin-manifest-projection.json`);
-    expect(relayInit).toMatchObject({
-      redirect: 'error',
-      cache: 'no-store',
-      headers: { Authorization: `Bearer ${jwt}`, 'Cache-Control': 'no-cache, no-store' },
-      signal: tokenInit?.signal,
-    });
-  });
-
-  it('rejects an untrusted token endpoint before any request', async () => {
-    const request = vi.fn<typeof fetch>();
-    await expect(fetchProjection({
-      request,
-      env: { ...env, ACTIONS_ID_TOKEN_REQUEST_URL: 'https://pipelines.actions.githubusercontent.com.example.org/request' },
-    })).rejects.toThrow('github_oidc_request_url_not_allowed');
-    expect(request).not.toHaveBeenCalled();
+    expect(JSON.stringify(init?.headers ?? {})).not.toMatch(/authorization/i);
   });
 
   it.each([
     [() => Response.json(projection), 'must send Cache-Control: no-store'],
+    [() => new Response('bad gateway', { status: 502, headers: noStore }), 'returned HTTP 502'],
     [() => new Response('moved', { status: 302 }), 'returned HTTP 302'],
     [() => new Response('broken', { headers: noStore }), 'contains invalid JSON'],
     [() => new Response('x'.repeat(65_537), { headers: noStore }), 'exceeds the size limit'],
-  ] as const)('fails closed for invalid relay responses', async (response, error) => {
-    await expect(fetchProjection({ request: requestWith(response()), env })).rejects.toThrow(error);
+    [() => Response.json({ sourceSha: 'ab', files: projection.files }, { headers: noStore }), 'full corpus commit SHA'],
+    [() => Response.json({ sourceSha: projection.sourceSha, files: [] }, { headers: noStore }), 'full corpus commit SHA'],
+    [
+      () => Response.json({ sourceSha: projection.sourceSha, files: [{ path: '../x.mjs', mode: 'identical' }] }, { headers: noStore }),
+      'Invalid projected site path or mode',
+    ],
+  ] as const)('fails closed for invalid projection responses', async (response, error) => {
+    await expect(fetchProjection({ request: requestWith(response()) })).rejects.toThrow(error);
+  });
+
+  it('propagates a network failure instead of passing the gate', async () => {
+    const request = vi.fn<typeof fetch>().mockRejectedValueOnce(new TypeError('fetch failed'));
+    await expect(fetchProjection({ request })).rejects.toThrow('fetch failed');
+  });
+
+  it('rejects a projection whose identical twin is absent from the checkout', () => {
+    const files = [
+      { path: 'scripts/ci/here.mjs', mode: 'identical' },
+      { path: 'scripts/ci/gone.mjs', mode: 'identical' },
+      { path: 'scripts/ci/declared-only.mjs', mode: 'declared' },
+    ];
+    const exists = (path: string) => path === 'scripts/ci/here.mjs';
+    expect(() => assertIdenticalTwinsPresent({ sourceSha: projection.sourceSha, files }, exists)).toThrow(
+      'absent from this checkout (1): scripts/ci/gone.mjs',
+    );
+    expect(() => assertIdenticalTwinsPresent({ sourceSha: projection.sourceSha, files: files.slice(0, 1) }, exists)).not.toThrow();
   });
 });
 
@@ -274,6 +283,11 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     for (const script of ['corpus-ahead-check.mjs', 'identical-twin-import-gate.mjs']) {
       write(root, `scripts/ci/${script}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci', script), 'utf8'));
     }
+    write(
+      root,
+      'scripts/ci/lib/corpus-account-pause.mjs',
+      fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci/lib/corpus-account-pause.mjs'), 'utf8'),
+    );
     // corpus-ahead-check.mjs takes its default corpus repository from the corpus identity.
     for (const file of ['corpus-identity.mjs', 'corpus-identity.json']) {
       write(root, `scripts/lib/${file}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/lib', file), 'utf8'));

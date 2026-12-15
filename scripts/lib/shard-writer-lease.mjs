@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
 import { getFirestoreDb } from "./firestore-admin.mjs";
 
 const COLLECTION = "ciShardWriterLeases";
@@ -54,10 +55,6 @@ function asLease(snapshot) {
   return lease;
 }
 
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 /** Acquire a sorted set of section/locale leases atomically. */
 export async function acquireShardWriterLeases(scopes, options = {}) {
   if (!Array.isArray(scopes) || scopes.length === 0) {
@@ -87,7 +84,9 @@ export async function acquireShardWriterLeases(scopes, options = {}) {
   const timeoutMs = options.timeoutMs ?? 15 * 60_000;
   const pollMs = options.pollMs ?? POLL_MS;
   const now = options.now || Date.now;
-  const sleep = options.sleep || delay;
+  const signal = options.signal;
+  const sleep = options.sleep || ((ms) => delay(ms, undefined, { signal }));
+  signal?.throwIfAborted();
   const db = options.db || (await getFirestoreDb());
   const collection = db.collection(COLLECTION);
   const candidates = normalized.map((scope) => ({
@@ -102,10 +101,12 @@ export async function acquireShardWriterLeases(scopes, options = {}) {
   let reportedBusy = false;
 
   while (true) {
+    signal?.throwIfAborted();
     const result = await db.runTransaction(async (tx) => {
       const snapshots = [];
       for (const candidate of candidates)
         snapshots.push(await tx.get(candidate.ref));
+      signal?.throwIfAborted();
       const currentTime = now();
       const busy = snapshots.flatMap((snapshot, index) => {
         const lease = asLease(snapshot);
@@ -138,11 +139,19 @@ export async function acquireShardWriterLeases(scopes, options = {}) {
           leaseId,
         }),
       );
+      const leaseSet = { acquired: true, owner, locks, db, leaseMs };
+      // A cancellation can arrive while Firestore commits the transaction.
+      // Drain that acquisition and release only its exact leases before exiting.
+      if (signal?.aborted) {
+        await releaseShardWriterLeases(leaseSet);
+        signal.throwIfAborted();
+      }
       console.log(
         `[shard-writer] acquired scopes=${locks.map((lock) => lock.key).join(",")}`,
       );
-      return { acquired: true, owner, locks, db, leaseMs };
+      return leaseSet;
     }
+    signal?.throwIfAborted();
     if (policy === "skip") {
       return {
         acquired: false,
@@ -229,3 +238,24 @@ export const SHARD_WRITER_LOCK_DEFAULTS = Object.freeze({
   heartbeatMs: HEARTBEAT_MS,
   pollMs: POLL_MS,
 });
+
+/** Apply related durable evidence only in a transaction that still owns every lease. */
+export async function runWithOwnedShardWriterLeaseTransaction(leaseSet, operation) {
+  const { db, locks, owner } = leaseSet;
+  if (!leaseSet.acquired || !locks?.length) throw new Error("[shard-writer] exact owned leases are required");
+  const refs = locks.map((lock) =>
+    db.collection(COLLECTION).doc(docId(normalizeScope(lock))),
+  );
+  return db.runTransaction(async (tx) => {
+    const snapshots = [];
+    for (const ref of refs) snapshots.push(await tx.get(ref));
+    const now = Date.now();
+    const ownsAll = snapshots.every((snapshot, index) => {
+      const record = asLease(snapshot);
+      return record && record.owner === owner && record.leaseId === locks[index].leaseId
+        && record.scope === locks[index].key && record.expiresAtMs > now;
+    });
+    if (!ownsAll) throw new Error("[shard-writer] lease ownership was lost before durable mutation");
+    return operation(tx, db, refs);
+  });
+}

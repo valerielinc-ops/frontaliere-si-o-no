@@ -119,6 +119,15 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Hold suspended corpus transport before credential loading
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          if [ "$paused" != false ]; then
+            echo "::error::the former GitHub corpus transport is paused by owner decision"
+            exit 1
+          fi
+
       - name: Load the corpus credential and identity
         if: inputs.dry_run != true && inputs.dry_run != 'true'
         env:

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "schulthess-klinik",
-  "assembledAt": "2026-12-08T21:17:32.749Z",
+  "assembledAt": "2026-12-13T20:25:01.977Z",
   "runId": "48161277167",
   "jobs": [
     {
@@ -367,7 +367,7 @@
       "slugByLocale": {
         "it": "med-assistente-di-pratica-med-assistente-di-pratica-rheumatology-rehabilitation-schulthess-klinik-zurich",
         "en": "med-practice-assistant-med-practice-assistant-rheumatology-rehabilitation-schulthess-klinik-zurich",
-        "de": "med-praxisassistentin-med-praxisassistent-rheumatologie-amp-rehabilitation-schulthess",
+        "de": "med-praxisassistentin-med-praxisassistent-rheumatologie-rehabilitation-schulthess-klinik-zurich",
         "fr": "med-assistant-de-pratique-med-assistant-de-pratique-rheumatology-rehabilitation-schulthess-klinik-zurich"
       },
       "company": "Schulthess Klinik",
@@ -425,7 +425,7 @@
           "med-praxisassistentin-med-praxisassistent-rheumatologie-rehabilitation-schulthess-klinik-zurich"
         ],
         "de": [
-          "med-praxisassistentin-med-praxisassistent-rheumatologie-rehabilitation-schulthess-klinik-zurich"
+          "med-praxisassistentin-med-praxisassistent-rheumatologie-amp-rehabilitation-schulthess"
         ],
         "fr": [
           "med-praxisassistentin-med-praxisassistent-rheumatologie-rehabilitation-schulthess-klinik-zurich"
@@ -943,10 +943,10 @@
     },
     {
       "id": "schulthess-klinik-80b486e60682",
-      "slug": "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich",
+      "slug": "addetta-addetto-alla-pianificazione-delle-sale-operatorie-e-dei-posti-letto-schulthess-klinik-zurich",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
-        "it": "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich",
+        "it": "addetta-addetto-alla-pianificazione-delle-sale-operatorie-e-dei-posti-letto-schulthess-klinik-zurich",
         "en": "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
         "fr": "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich"
       },
@@ -996,11 +996,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich"
+          "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
+          "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "employee-staff-member-operating-and-bed-disposition-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "employe-membre-du-personnel-fonctionnement-et-disposition-du-lit-schulthess-klinik-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich"
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
+        "employee-staff-member-operating-and-bed-disposition-schulthess-klinik-zurich",
+        "employe-membre-du-personnel-fonctionnement-et-disposition-du-lit-schulthess-klinik-zurich",
+        "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

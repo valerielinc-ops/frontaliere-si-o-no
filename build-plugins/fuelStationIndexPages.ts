@@ -1927,22 +1927,22 @@ export function renderFuelIndexHubLinks(opts: {
 /** Locale-aware one-line descriptors used as entity-card subtitles. */
 const INDEX_HUB_SUBTITLE: Record<FuelDailyLocale, { swiss: string; italian: string; cities: string }> = {
   it: {
-    swiss: 'Per zona di confine, aggiornato ogni giorno',
+    swiss: 'Consulta i prezzi delle stazioni svizzere',
     italian: 'Stazioni MIMIT nelle città di confine',
     cities: 'Prezzo medio per città italiana di confine',
   },
   en: {
-    swiss: 'Grouped by border zone, refreshed daily',
+    swiss: 'Browse prices at Swiss stations',
     italian: 'MIMIT stations in the border-zone cities',
     cities: 'Average price per Italian border city',
   },
   de: {
-    swiss: 'Nach Grenzregion gruppiert, täglich aktualisiert',
+    swiss: 'Preise an Schweizer Tankstellen ansehen',
     italian: 'MIMIT-Tankstellen in den Grenzstädten',
     cities: 'Durchschnittspreis pro italienischer Grenzstadt',
   },
   fr: {
-    swiss: 'Groupé par zone frontalière, mise à jour quotidienne',
+    swiss: 'Consulter les prix des stations suisses',
     italian: 'Stations MIMIT dans les villes frontalières',
     cities: 'Prix moyen par ville italienne frontalière',
   },

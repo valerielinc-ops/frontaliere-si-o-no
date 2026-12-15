@@ -26,7 +26,7 @@
  * Pure DOM, no React: index.tsx owns the timing (after App has loaded, before
  * the crossfade reserve is measured).
  */
-import type { AppRoute } from '@/services/router';
+import type { AppRoute, ParseResult } from '@/services/router';
 import type { ArticleSection } from '@/services/articleSections';
 
 export type StaticFallbackKind = 'article' | 'canton-topic' | 'job-board' | 'generic';
@@ -114,6 +114,17 @@ export function staticArticleFallbackRouteKey(route: AppRoute, locale: string): 
     || route.cantonSlug;
   if (!article) return null;
   return staticArticleFallbackKey(route.blogSection || 'frontaliere', article, locale);
+}
+
+/** A statically served article list may sponsor a click to an exact article route. */
+export function staticArticleListClickKey(source: ParseResult, destination: ParseResult): string | null {
+  if (source.locale !== destination.locale
+    || source.notFoundPath || source.redirectTo || destination.notFoundPath || destination.redirectTo
+    || source.route.activeTab !== 'blog' || !source.route.staticOverlay
+    || isArticleDetailRoute(source.route)
+    || destination.route.staticOverlay
+    || (source.route.blogSection ?? 'frontaliere') !== (destination.route.blogSection ?? 'frontaliere')) return null;
+  return staticArticleFallbackRouteKey(destination.route, destination.locale);
 }
 
 export interface StaticArticleReadiness {

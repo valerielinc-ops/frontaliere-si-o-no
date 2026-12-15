@@ -5,6 +5,7 @@ import {
   LOCALES,
   cleanPreviousSlugsPerLocale,
   getPreviousSlugsForLocale,
+  isSelfCanonicalPreviousSlug,
   stableSlugHash,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { decontaminateEntries, decontaminateJobs } from '../scripts/decontaminate-prev-slugs.mjs';
@@ -74,6 +75,47 @@ describe('flat-only previous slug that is one locale active slug', () => {
 
     expect(record.previousSlugs).toBeUndefined();
     expect(record.previousSlugsByLocale).toBeUndefined();
+  });
+
+  it('cleans master fallback bridges when all locale slugs are missing', () => {
+    const record = job({
+      slugByLocale: undefined,
+      previousSlugs: [ACTIVE.it],
+      previousSlugsByLocale: Object.fromEntries(LOCALES.map((locale: string) => [locale, [ACTIVE.it]])),
+    });
+
+    decontaminateJobs([record]);
+
+    expect(record.previousSlugsByLocale).toBeUndefined();
+    expect(record.previousSlugs).toBeUndefined();
+  });
+
+  it('keeps the master bridge after a locale gets its own slug', () => {
+    const record = job({
+      slugByLocale: { it: ACTIVE.it, fr: ACTIVE.fr },
+      previousSlugs: [ACTIVE.it],
+      previousSlugsByLocale: { it: [ACTIVE.it], en: [ACTIVE.it], de: [ACTIVE.it], fr: [ACTIVE.it] },
+    });
+
+    expect(isSelfCanonicalPreviousSlug(record, 'fr', ACTIVE.it)).toBe(false);
+    decontaminateJobs([record]);
+
+    expect(record.previousSlugsByLocale).toEqual({ fr: [ACTIVE.it] });
+    expect(getPreviousSlugsForLocale(record, 'en')).toEqual([]);
+    expect(getPreviousSlugsForLocale(record, 'fr')).toEqual([ACTIVE.it]);
+  });
+
+  it('keeps explicit archive bridges in locales without an active slug', () => {
+    const record = job({
+      expiredAt: new Date().toISOString(),
+      slugByLocale: { it: ACTIVE.it },
+      previousSlugsByLocale: { en: [ACTIVE.it] },
+    });
+
+    expect(isSelfCanonicalPreviousSlug(record, 'en', ACTIVE.it)).toBe(false);
+    decontaminateJobs([record]);
+
+    expect(localeRouteKeys(record)).toContain(`en:${ACTIVE.it}`);
   });
 
   for (const [shape, history] of [
