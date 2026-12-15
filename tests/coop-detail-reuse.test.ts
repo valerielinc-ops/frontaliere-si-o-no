@@ -1,0 +1,375 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  COOP_REVISION_FIELD,
+  buildCoopRevisionStamp,
+  coopCodeRevision,
+  coopListingRevision,
+  coopRotationTtlMs,
+  planCoopDetailFetches,
+  prefetchCoopDetailPages,
+  restoreStoredRouteIdentity,
+  stableStringify,
+  summarizeStampAge,
+} from '../scripts/lib/coop-detail-reuse.mjs';
+import { fetchCoopDetailPage, parseCoopDetailHtml } from '../scripts/lib/coop-job-parser.mjs';
+import { coopStoredBody } from '../scripts/update-coop-jobs.mjs';
+import { fingerprintJob } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { __testables } from '../scripts/lib/shared-jobs-crawler.mjs';
+
+const NOW = Date.parse('2026-12-15T10:00:00.000Z');
+const DAY = 24 * 60 * 60 * 1000;
+const longBody = Array.from({ length: 80 }, (_, i) => `parola${i}`).join(' ');
+
+const row = (id: string, extra: Record<string, unknown> = {}) => ({
+  id,
+  title: `Posto ${id}`,
+  last_modification_timestamp: '2026-12-10T08:00:00.123456Z',
+  szas: { sza_tasks: '<ul><li>a</li></ul>' },
+  ...extra,
+});
+const urlOf = (id: string) => `https://jobs.coopjobs.ch/posti-vacanti/x/${id}`;
+
+function stored(id: string, revision: { modifiedAt: string, contentHash: string }, over: Record<string, unknown> = {}, stampOver: Record<string, unknown> = {}) {
+  return {
+    id: `company-${id}`,
+    slug: `slug-${id}`,
+    title: `Posto ${id}`,
+    canton: 'ZH',
+    location: 'Zurigo',
+    company: 'Coop',
+    url: urlOf(id),
+    description: `## Posto\n\n**Coop** — Zurigo, ZH, Svizzera\n\n${longBody}\n\n---\n**Tipo:** Full-time\n**Sede:** Zurigo`,
+    [COOP_REVISION_FIELD]: buildCoopRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }),
+    ...over,
+    ...(Object.keys(stampOver).length
+      ? { [COOP_REVISION_FIELD]: { ...buildCoopRevisionStamp(revision, { codeRevision: 'code-1', fetchedAt: new Date(NOW - DAY).toISOString() }), ...stampOver } }
+      : {}),
+  };
+}
+
+function plan(ids: string[], previous: unknown[], rows: Record<string, ReturnType<typeof row>>, over: Record<string, unknown> = {}) {
+  const revisionByUrl: Record<string, { modifiedAt: string, contentHash: string }> = {};
+  for (const id of ids) {
+    const revision = coopListingRevision(rows[id]);
+    if (revision) revisionByUrl[urlOf(id)] = revision;
+  }
+  return planCoopDetailFetches({
+    urls: ids.map(urlOf),
+    revisionByUrl,
+    previousJobs: previous,
+    codeRevision: 'code-1',
+    storedBody: coopStoredBody,
+    nowMs: NOW,
+    refreshDays: 14,
+    ...over,
+  });
+}
+
+describe('coopListingRevision', () => {
+  it('ignores key order and the timestamp inside the hash, and changes with any other field', () => {
+    const a = coopListingRevision(row('1'));
+    const b = coopListingRevision({ szas: { sza_tasks: '<ul><li>a</li></ul>' }, last_modification_timestamp: '2026-12-10T08:00:00.123456Z', title: 'Posto 1', id: '1' });
+    expect(a).toEqual(b);
+    expect(coopListingRevision(row('1', { last_modification_timestamp: '2026-12-11T08:00:00Z' }))?.contentHash).toBe(a?.contentHash);
+    expect(coopListingRevision(row('1', { title: 'Altro' }))?.contentHash).not.toBe(a?.contentHash);
+    expect(coopListingRevision(row('1', { szas: { sza_tasks: '<ul><li>b</li></ul>' } }))?.contentHash).not.toBe(a?.contentHash);
+  });
+
+  it('refuses a row without a usable timestamp', () => {
+    expect(coopListingRevision(row('1', { last_modification_timestamp: '' }))).toBeNull();
+    expect(coopListingRevision(row('1', { last_modification_timestamp: 'not a date' }))).toBeNull();
+    expect(coopListingRevision(null)).toBeNull();
+  });
+
+  it('stableStringify is order independent', () => {
+    expect(stableStringify({ b: 1, a: [{ d: 1, c: 2 }] })).toBe(stableStringify({ a: [{ c: 2, d: 1 }], b: 1 }));
+  });
+});
+
+describe('planCoopDetailFetches', () => {
+  const ids = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  const rows = Object.fromEntries(ids.map((id) => [id, row(id)]));
+  const revisionOf = (id: string) => coopListingRevision(rows[id])!;
+
+  it('reuses an unchanged, complete, recently read record', () => {
+    const result = plan(['1'], [stored('1', revisionOf('1'))], rows);
+    expect([...result.reuseUrls]).toEqual([urlOf('1')]);
+    expect(result.fetchReasons.size).toBe(0);
+  });
+
+  it('reads new, unstamped, code-changed, modified and content-changed vacancies', () => {
+    const previous = [
+      stored('2', revisionOf('2'), { [COOP_REVISION_FIELD]: undefined }),
+      stored('3', revisionOf('3'), {}, { codeRevision: 'code-0' }),
+      stored('4', revisionOf('4'), {}, { modifiedAt: '2026-12-01T00:00:00Z' }),
+      stored('5', revisionOf('5'), {}, { contentHash: 'deadbeef' }),
+    ];
+    const result = plan(['1', '2', '3', '4', '5'], previous, rows);
+    expect(Object.fromEntries(result.fetchReasons)).toEqual({
+      [urlOf('1')]: 'new',
+      [urlOf('2')]: 'unstamped',
+      [urlOf('3')]: 'code',
+      [urlOf('4')]: 'modified',
+      [urlOf('5')]: 'content',
+    });
+    expect(result.reuseUrls.size).toBe(0);
+  });
+
+  it('falls back to reading when the stored record lacks a field or a publishable body', () => {
+    const previous = [
+      stored('1', revisionOf('1'), { canton: '' }),
+      stored('2', revisionOf('2'), { slug: '' }),
+      stored('3', revisionOf('3'), { company: ' ' }),
+      stored('4', revisionOf('4'), { description: '## T\n\ntroppo corto\n\n---\n**Tipo:** Full-time' }),
+      stored('5', revisionOf('5'), { crawlerMissStreak: 1 }),
+      stored('6', revisionOf('6'), {}, { fetchedAt: 'not a date' }),
+    ];
+    const result = plan(['1', '2', '3', '4', '5', '6'], previous, rows);
+    expect(result.reuseUrls.size).toBe(0);
+    expect(result.counts.incomplete).toBe(5);
+    expect(result.fetchReasons.get(urlOf('5'))).toBe('miss-streak');
+  });
+
+  it('never reads a vacancy without a source revision as unchanged', () => {
+    const revisionByUrl = {};
+    const result = planCoopDetailFetches({
+      urls: [urlOf('1')], revisionByUrl, previousJobs: [stored('1', revisionOf('1'))],
+      codeRevision: 'code-1', storedBody: coopStoredBody, nowMs: NOW, refreshDays: 14,
+    });
+    expect(result.fetchReasons.get(urlOf('1'))).toBe('no-source-revision');
+  });
+
+  it('turns reuse off with refreshDays 0', () => {
+    const result = plan(['1'], [stored('1', revisionOf('1'))], rows, { refreshDays: 0 });
+    expect(result.fetchReasons.get(urlOf('1'))).toBe('reuse-disabled');
+  });
+
+  it('rereads every vacancy within the refresh window, staggered across it', () => {
+    const many = Array.from({ length: 400 }, (_, i) => `v${i}`);
+    const manyRows = Object.fromEntries(many.map((id) => [id, row(id)]));
+    const previousAt = (ageDays: number) => many.map((id) => stored(id, coopListingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
+    // Nothing is due before half the window, everything is due at the window.
+    expect(plan(many, previousAt(6.9), manyRows).fetchReasons.size).toBe(0);
+    expect(plan(many, previousAt(14), manyRows).reuseUrls.size).toBe(0);
+    const mid = plan(many, previousAt(10.5), manyRows);
+    expect(mid.fetchReasons.size).toBeGreaterThan(80);
+    expect(mid.fetchReasons.size).toBeLessThan(320);
+    expect([...mid.fetchReasons.values()].every((reason) => reason === 'rotation')).toBe(true);
+    for (const id of many.slice(0, 20)) {
+      const ttl = coopRotationTtlMs(urlOf(id), 14);
+      expect(ttl).toBeGreaterThanOrEqual(7 * DAY);
+      expect(ttl).toBeLessThanOrEqual(14 * DAY);
+    }
+  });
+});
+
+describe('coopCodeRevision', () => {
+  it('changes with a file content and not with the order of the list', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coop-rev-'));
+    const a = path.join(dir, 'a.mjs');
+    const b = path.join(dir, 'b.mjs');
+    fs.writeFileSync(a, 'one');
+    fs.writeFileSync(b, 'two');
+    const first = coopCodeRevision([a, b]);
+    expect(coopCodeRevision([b, a])).toBe(first);
+    fs.writeFileSync(a, 'one!');
+    expect(coopCodeRevision([a, b])).not.toBe(first);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+const pageHtml = (title: string) => `<html><body><script type="application/ld+json">${JSON.stringify({
+  '@type': 'JobPosting', title, description: `<p>${longBody}</p>`,
+  hiringOrganization: { name: 'Coop' },
+  jobLocation: { address: { addressLocality: 'Zürich', addressRegion: 'Zürich', addressCountry: 'Schweiz' } },
+})}</script><h2>Aufgaben</h2><ul><li>Kassieren</li></ul></body></html>`;
+
+describe('prefetchCoopDetailPages', () => {
+  it('reads each page once, keeps the html and the parsed page, and bounds the concurrency', async () => {
+    let inFlight = 0;
+    let peak = 0;
+    const seen: string[] = [];
+    const fetchImpl = vi.fn(async (url: string) => {
+      seen.push(url);
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      inFlight -= 1;
+      return new Response(pageHtml(`T ${url}`), { status: 200 });
+    });
+    const urls = Array.from({ length: 30 }, (_, i) => urlOf(String(i)));
+    const pages = await prefetchCoopDetailPages(urls, { concurrency: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {} });
+    expect(pages.size).toBe(30);
+    expect(seen.sort()).toEqual([...urls].sort());
+    expect(peak).toBeLessThanOrEqual(4);
+    expect(pages.get(urls[0])?.parsed?.jsonLd.title).toBe(`T ${urls[0]}`);
+    expect(pages.get(urls[0])?.html).toContain('application/ld+json');
+  });
+
+  it('retries a failed read, caps the attempts and leaves a dead page out', async () => {
+    const calls: Record<string, number> = {};
+    const fetchImpl = async (url: string) => {
+      calls[url] = (calls[url] || 0) + 1;
+      if (url.endsWith('/flaky')) return calls[url] < 3 ? new Response('', { status: 503 }) : new Response(pageHtml('ok'), { status: 200 });
+      return new Response('', { status: 404 });
+    };
+    const pages = await prefetchCoopDetailPages(['https://jobs.coopjobs.ch/flaky', 'https://jobs.coopjobs.ch/gone'], {
+      concurrency: 2, attempts: 4, fetchImpl: fetchImpl as unknown as typeof fetch, sleep: async () => {},
+    });
+    expect(pages.has('https://jobs.coopjobs.ch/flaky')).toBe(true);
+    expect(calls['https://jobs.coopjobs.ch/flaky']).toBe(3);
+    expect(pages.has('https://jobs.coopjobs.ch/gone')).toBe(false);
+    expect(calls['https://jobs.coopjobs.ch/gone']).toBe(4);
+  });
+
+  it('does nothing for an empty list', async () => {
+    const fetchImpl = vi.fn();
+    const pages = await prefetchCoopDetailPages([], { fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(pages.size).toBe(0);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('parses exactly what fetchCoopDetailPage parses', async () => {
+    const html = pageHtml('Stesso');
+    const fetchImpl = (async () => new Response(html, { status: 200 })) as unknown as typeof fetch;
+    const direct = await fetchCoopDetailPage('https://jobs.coopjobs.ch/x', 1000, fetchImpl);
+    expect(direct).toEqual(parseCoopDetailHtml(html));
+    expect(parseCoopDetailHtml('<html></html>')).toBeNull();
+    expect(parseCoopDetailHtml(undefined as unknown as string)).toBeNull();
+  });
+});
+
+describe('shared crawler: adapter-declared unchanged detail pages', () => {
+  const { processCompany, setCompanyAdaptersForTests, pruneStaleCrawlerJobs } = __testables;
+  const changedUrl = 'https://jobs.coopjobs.ch/posti-vacanti/cassiere/11111111-1111-4111-8111-111111111111';
+  const reusedUrl = 'https://jobs.coopjobs.ch/posti-vacanti/cassiere/22222222-2222-4222-8222-222222222222';
+  const node = {
+    '@type': 'JobPosting',
+    title: 'Cassiere',
+    description: `${longBody} vendita e servizio alla clientela in negozio`,
+    hiringOrganization: { name: 'Coop' },
+    jobLocation: { '@type': 'Place', address: { addressCountry: 'Svizzera', addressLocality: 'Lugano', addressRegion: 'TI' } },
+  };
+  const crawl = async (adapterExtra: Record<string, unknown>) => {
+    setCompanyAdaptersForTests(new Map([['coop-ticino', {
+      enabled: true,
+      crawlerModes: ['html', 'jsonld'],
+      seedDetailUrls: [changedUrl, reusedUrl],
+      seedMetaByUrl: {
+        [changedUrl]: { location: 'Lugano', canton: 'TI', company: 'Coop' },
+        [reusedUrl]: { location: 'Lugano', canton: 'TI', company: 'Coop' },
+      },
+      authoritativeDetailSnapshot: true,
+      authoritativeLifecycleDomains: ['jobs.coopjobs.ch'],
+      ...adapterExtra,
+    }]]));
+    const requested: string[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      requested.push(url);
+      if (url === changedUrl || url === reusedUrl) {
+        return new Response(`<script type="application/ld+json">${JSON.stringify(node)}</script>`, { status: 200, headers: { 'content-type': 'text/html' } });
+      }
+      return new Response('not found', { status: 404 });
+    });
+    const result = await processCompany(
+      { key: 'coop-ticino', name: 'Coop', website: 'https://www.coop.ch/', city: 'Basel' },
+      /(job|career|vacanc|stellen|emploi)/i,
+      { sourceSeeds: { byDomain: {}, byName: {} }, webDiscoveryEnabled: false, minQualityScore: 0, minDescriptionChars: 0 },
+    );
+    return { result, requested };
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('reads every snapshot URL when nothing is declared unchanged', async () => {
+    const { requested, result } = await crawl({});
+    expect(requested).toContain(changedUrl);
+    expect(requested).toContain(reusedUrl);
+    expect(result.extractedJobs).toHaveLength(2);
+    expect(result.reusedDetailUrls ?? 0).toBe(0);
+  });
+
+  it('does not request a declared-unchanged URL but keeps it in the authoritative snapshot', async () => {
+    const { requested, result } = await crawl({ skipDetailFetchUrls: [reusedUrl] });
+    expect(requested).toContain(changedUrl);
+    expect(requested).not.toContain(reusedUrl);
+    expect(result.extractedJobs).toHaveLength(1);
+    expect(result.reusedDetailUrls).toBe(1);
+    const fingerprints = result.authoritativeDetailFingerprintsByDomain['jobs.coopjobs.ch'];
+    expect(fingerprints).toContain(fingerprintJob({ url: reusedUrl }));
+    expect(fingerprints).toContain(fingerprintJob({ url: changedUrl }));
+  });
+
+  it('still retires, against the snapshot, a stored vacancy that left the source when no page was read', async () => {
+    const { result } = await crawl({ skipDetailFetchUrls: [changedUrl, reusedUrl] });
+    expect(result.extractedJobs).toHaveLength(0);
+    expect(result.scrapedJobPages).toBe(0);
+    const base = { source: 'Company Careers Crawler', companyKey: 'coop-ticino' };
+    const gone = { ...base, id: 'gone', url: 'https://jobs.coopjobs.ch/posti-vacanti/x/33333333-3333-4333-8333-333333333333' };
+    const kept = { ...base, id: 'kept', url: reusedUrl };
+    const { prunedExisting } = pruneStaleCrawlerJobs([gone, kept], [], [result], { scopeCompanyKeys: ['coop-ticino'] });
+    expect(prunedExisting.find((job: { id: string }) => job.id === 'gone')).toHaveProperty('crawlerMissStreak');
+    expect(prunedExisting.find((job: { id: string }) => job.id === 'kept')).not.toHaveProperty('crawlerMissStreak');
+  });
+});
+
+describe('stamp age invariant', () => {
+  it('never reuses a record read refreshDays or more ago, and the summary reports 0 past the window afterwards', () => {
+    const many = Array.from({ length: 300 }, (_, i) => `a${i}`);
+    const manyRows = Object.fromEntries(many.map((id) => [id, row(id)]));
+    for (const ageDays of [0.5, 3, 7, 9, 12, 13.9, 14, 20, 60]) {
+      const previous = many.map((id) => stored(id, coopListingRevision(manyRows[id])!, {}, { fetchedAt: new Date(NOW - ageDays * DAY).toISOString() }));
+      const result = plan(many, previous, manyRows);
+      for (const url of result.reuseUrls) {
+        const record = previous.find((job) => job.url === url)!;
+        expect(NOW - Date.parse(record[COOP_REVISION_FIELD].fetchedAt)).toBeLessThan(14 * DAY);
+      }
+      // What the run does next: read the due ones (stamp = now), keep the rest.
+      const afterRun = previous.map((job) => (result.fetchReasons.has(job.url)
+        ? { ...job, [COOP_REVISION_FIELD]: { ...job[COOP_REVISION_FIELD], fetchedAt: new Date(NOW).toISOString() } }
+        : job));
+      expect(summarizeStampAge(afterRun, { nowMs: NOW, refreshDays: 14 }).olderThanWindow).toBe(0);
+    }
+  });
+
+  it('counts only stamped records and the ones past the window', () => {
+    const jobs = [
+      { [COOP_REVISION_FIELD]: { fetchedAt: new Date(NOW - 15 * DAY).toISOString() } },
+      { [COOP_REVISION_FIELD]: { fetchedAt: new Date(NOW - 2 * DAY).toISOString() } },
+      { url: 'unstamped' },
+    ];
+    expect(summarizeStampAge(jobs, { nowMs: NOW, refreshDays: 14 })).toEqual({ stamped: 2, olderThanWindow: 1, oldestDays: 15 });
+  });
+});
+
+describe('restoreStoredRouteIdentity', () => {
+  it('puts back the routes the previous run published and leaves the rest of the record alone', () => {
+    const previous = {
+      slug: 'a-coop-ristorante',
+      slugByLocale: { it: 'a-coop-ristorante', de: 'a-coop-ristorante' },
+      previousSlugs: ['old'],
+    };
+    const job: Record<string, unknown> = {
+      slug: 'a-coop-ristorante',
+      slugByLocale: { it: 'a-coop-ristorante', de: 'a-coop-genossenschaft' },
+      previousSlugs: ['a-coop-ristorante'],
+      previousSlugsByLocale: { de: ['x'] },
+      company: 'Coop Genossenschaft',
+    };
+    restoreStoredRouteIdentity(job, previous);
+    expect(job.slugByLocale).toEqual(previous.slugByLocale);
+    expect(job.slugByLocale).not.toBe(previous.slugByLocale);
+    expect(job.previousSlugs).toEqual(['old']);
+    expect(job).not.toHaveProperty('previousSlugsByLocale');
+    expect(job.company).toBe('Coop Genossenschaft');
+    const untouched = { slug: 'keep' };
+    restoreStoredRouteIdentity(untouched, undefined);
+    expect(untouched).toEqual({ slug: 'keep' });
+  });
+});

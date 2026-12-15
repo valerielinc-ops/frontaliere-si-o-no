@@ -61,12 +61,12 @@ export function titleOverlap(expected = '', actual = '') {
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Fetch a Coop detail page and read both its JSON-LD JobPosting and the
- * per-vacancy content the page renders outside it
- * (`extractCoopFamilyPageDetails`). Returns `null` when the page or its
- * JSON-LD is unavailable, exactly like `fetchCoopJsonLd`.
+ * Fetch the raw HTML of a Coop detail page. Returns `null` for a non-2xx
+ * answer, a timeout or a transport error, exactly like the combined fetch
+ * below, so a caller can keep the page and parse it more than once without a
+ * second request.
  */
-export async function fetchCoopDetailPage(url, timeoutMs = 12000, fetchImpl = globalThis.fetch) {
+export async function fetchCoopDetailHtml(url, timeoutMs = 12000, fetchImpl = globalThis.fetch) {
   const controller = new AbortController();
   let rejectTimeout;
   const timeoutError = new Error(`Coop detail request timed out after ${timeoutMs}ms.`);
@@ -89,9 +89,7 @@ export async function fetchCoopDetailPage(url, timeoutMs = 12000, fetchImpl = gl
           },
         });
         if (!res.ok) return null;
-        const html = await res.text();
-        const jsonLd = extractJsonLd(html);
-        return jsonLd ? { jsonLd, page: extractCoopFamilyPageDetails(html) } : null;
+        return await res.text();
       })(),
       timeoutPromise,
     ]);
@@ -100,6 +98,32 @@ export async function fetchCoopDetailPage(url, timeoutMs = 12000, fetchImpl = gl
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Read the JSON-LD JobPosting and the per-vacancy content the page renders
+ * outside it (`extractCoopFamilyPageDetails`) from an already fetched detail
+ * page. `null` when the page has no JobPosting JSON-LD.
+ */
+export function parseCoopDetailHtml(html) {
+  if (typeof html !== 'string') return null;
+  try {
+    const jsonLd = extractJsonLd(html);
+    return jsonLd ? { jsonLd, page: extractCoopFamilyPageDetails(html) } : null;
+  } catch {
+    // The combined fetch used to swallow a parse failure the same way.
+    return null;
+  }
+}
+
+/**
+ * Fetch a Coop detail page and read both its JSON-LD JobPosting and the
+ * per-vacancy content the page renders outside it
+ * (`extractCoopFamilyPageDetails`). Returns `null` when the page or its
+ * JSON-LD is unavailable, exactly like `fetchCoopJsonLd`.
+ */
+export async function fetchCoopDetailPage(url, timeoutMs = 12000, fetchImpl = globalThis.fetch) {
+  return parseCoopDetailHtml(await fetchCoopDetailHtml(url, timeoutMs, fetchImpl));
 }
 
 /**
