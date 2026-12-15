@@ -220,9 +220,14 @@ DUE="$(jq -r '.due | join(",")' "$RUNNER_TEMP/wave-plan-$GROUP.json")"
 ONLY_MEMBERS="${CRAWLER_RUNNER_ONLY_MEMBERS:-}"
 ONLY_MEMBERS="${ONLY_MEMBERS// /}"
 if [ -n "$ONLY_MEMBERS" ]; then
-  GROUP_MEMBERS=",$(jq -r '[.due[], (.skipped[] | .slug)] | join(",")' "$RUNNER_TEMP/wave-plan-$GROUP.json"),"
-  for only_member in ${ONLY_MEMBERS//,/ }; do
-    case "$GROUP_MEMBERS" in *",$only_member,"*) ;; *) die "CRAWLER_RUNNER_ONLY_MEMBERS: $only_member non e' un membro del gruppo $GROUP" 2 ;; esac
+  # Solo slug [a-z0-9-] separati da virgole (niente glob, niente voci vuote), poi confronto LETTERALE con il roster:
+  # nessun pattern di shell e nessuna espansione di nomi di file arriva al confronto.
+  [[ "$ONLY_MEMBERS" =~ ^[a-z0-9-]+(,[a-z0-9-]+)*$ ]] \
+    || die "CRAWLER_RUNNER_ONLY_MEMBERS: '$ONLY_MEMBERS' non e' una lista di slug [a-z0-9-] separati da virgole" 2
+  IFS=',' read -r -a ONLY_LIST <<< "$ONLY_MEMBERS"
+  for only_member in "${ONLY_LIST[@]}"; do
+    jq -e --arg m "$only_member" '[.due[], (.skipped[] | .slug)] | any(. == $m)' "$RUNNER_TEMP/wave-plan-$GROUP.json" > /dev/null \
+      || die "CRAWLER_RUNNER_ONLY_MEMBERS: $only_member non e' un membro del gruppo $GROUP" 2
   done
   DUE="$ONLY_MEMBERS"
   log "membri forzati da CRAWLER_RUNNER_ONLY_MEMBERS: $DUE"

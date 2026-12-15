@@ -60,6 +60,15 @@ describe('immagine del runner: tag e base riproducibili', () => {
         expect(result.out, bad).toContain('non e\' un membro del gruppo 14');
       }
     });
+
+    it('glob e caratteri fuori da [a-z0-9-] non passano: exit 2 prima del launcher, nessun confronto per pattern', () => {
+      for (const bad of ['alten*', 'alt*', '*', 'alten?', '[a]lten', 'ALTEN', 'alten;ls', 'alten,', ',alten', 'alten,,tre', 'al ten$', '$(id)']) {
+        const result = run(bad);
+        expect(result.status, bad).toBe(2);
+        expect(result.out, bad).toContain('non e\' una lista di slug');
+        expect(result.out, bad).not.toContain('DUE=');
+      }
+    });
   });
 
   it('il tag dell\'immagine copre Dockerfile (quindi il digest della base) e ogni file copiato nell\'immagine', () => {
