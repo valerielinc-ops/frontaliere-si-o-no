@@ -1243,18 +1243,23 @@
     "previousSlugs": [
       "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon",
       "assistentin-assistent-qualitats-e-prozessmanagement-rehaklinik-bellikon",
-      "assistente-assistente-gestione-della-qualita-e-del-processo-rehaklinik-bellikon-bellikon"
+      "assistente-assistente-gestione-della-qualita-e-del-processo-rehaklinik-bellikon-bellikon",
+      "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon-ag-sion"
     ],
     "previousSlugsByLocale": {
       "it": [
         "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon",
-        "assistentin-assistent-qualitats-e-prozessmanagement-rehaklinik-bellikon"
+        "assistentin-assistent-qualitats-e-prozessmanagement-rehaklinik-bellikon",
+        "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon-ag-sion"
       ],
       "en": [
         "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon"
       ],
       "fr": [
         "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon"
+      ],
+      "de": [
+        "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon-ag-sion"
       ]
     },
     "postalCode": "5454",
@@ -1276,7 +1281,15 @@
         "firstSeenAt": "2026-09-09T14:03:40.919Z",
         "title": "Assistentin / Assistent Qualitäts- und Prozessmanagement"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon-ag-sion": "VS"
+      },
+      "de": {
+        "assistentin-assistent-qualitats-und-prozessmanagement-reha-bellikon-bellikon-ag-sion": "VS"
+      }
+    }
   },
   {
     "slug": "lavoratore-sociale-lavoratore-sociale-rehaklinik-bellikon-bellikon",
