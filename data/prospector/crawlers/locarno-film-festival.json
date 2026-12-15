@@ -25,5 +25,9 @@
   "browserRescue": true,
   "rescueOnEmptyListing": true,
   "emptyListingOutcome": "anti_bot_block",
-  "learnedAt": "2026-11-10T07:03:19.000Z"
+  "learnedAt": "2026-11-10T07:03:19.000Z",
+  "antiBot": {
+    "step": "browser"
+  },
+  "authoritativeEmptyText": "Al momento non ci sono posizioni aperte"
 }
