@@ -19,6 +19,7 @@ import {
   isOriginFailureLogEvent,
   isReportOnly,
   issueTitle,
+  scopeWorkersTelemetryQuery,
 } from '../scripts/cf-observability-audit.mjs';
 
 const retirementDays = Array.from({ length: 7 }, (_, index) => `2026-11-${String(20 + index).padStart(2, '0')}`);
@@ -65,6 +66,25 @@ const completeJobCanonRetirementSnapshot = () => ({
 });
 
 describe('cf-observability-audit checks', () => {
+  it('scopes every telemetry request to Workers Logs without changing its filters', () => {
+    const request = {
+      queryId: 'audit-test',
+      parameters: {
+        datasets: [],
+        filters: [{ key: '$metadata.service', operation: 'eq', value: 'frontaliere-locale-router' }],
+      },
+    };
+
+    expect(scopeWorkersTelemetryQuery(request)).toEqual({
+      queryId: 'audit-test',
+      parameters: {
+        datasets: ['workers'],
+        filters: [{ key: '$metadata.service', operation: 'eq', value: 'frontaliere-locale-router' }],
+      },
+    });
+    expect(request.parameters.datasets).toEqual([]);
+  });
+
   it('accepts only finite full-sampling intervals plus observed upward noise', () => {
     expect(isCloudflareFullSamplingInterval(1.0000109306076446)).toBe(true);
     expect(isCloudflareFullSamplingInterval(1)).toBe(true);

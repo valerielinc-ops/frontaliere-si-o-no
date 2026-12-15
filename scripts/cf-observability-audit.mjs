@@ -55,6 +55,7 @@ const REQUEST_COUNTRY = '$workers.event.request.cf.country';
 const LOG_MESSAGE = '$metadata.message';
 const STRUCTURED_EVENT = 'event';
 const ORIGIN_FAILURE_EVENT = 'origin_failure';
+const WORKERS_LOG_DATASET = 'workers';
 const JOB_CANON_V2_SUCCESS_EVENT = 'job_canon_v2_success';
 // One line per invocation, emitted by the Worker itself (F16 phase 0). It is
 // telemetry ABOUT a request, not a request: it never enters `total` or any share.
@@ -579,14 +580,25 @@ export function buildIssueBody(check) {
   ].join('\n');
 }
 
+export function scopeWorkersTelemetryQuery(body) {
+  return {
+    ...body,
+    parameters: {
+      ...(body.parameters ?? {}),
+      datasets: [WORKERS_LOG_DATASET],
+    },
+  };
+}
+
 async function telemetry(body) {
   const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CF_ACCOUNT_ID}/workers/observability/telemetry/query`;
+  const scopedBody = scopeWorkersTelemetryQuery(body);
   let lastError = 'no attempt';
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(url, {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(scopedBody),
     });
     const text = await res.text();
     try {
