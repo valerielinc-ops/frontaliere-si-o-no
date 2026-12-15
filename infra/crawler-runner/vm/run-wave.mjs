@@ -278,6 +278,10 @@ export function taskEnv({ group, waveId, config, taskCount = GROUP_IDS.length })
     WAVE_MODE: config.mode,
     GOOGLE_CLOUD_PROJECT: config.project,
     CRAWLER_BUCKET: config.bucket,
+    // Le issue aperte dal launcher (crawler-wave-report.mjs, github-issue-creator.mjs) linkano la VM e i log dell'ondata, non la console Cloud Run.
+    CRAWLER_WAVE_RUNTIME: 'vm',
+    CRAWLER_VM_INSTANCE: 'crawler-vm',
+    CRAWLER_VM_ZONE: 'europe-west6-a',
     ...config.env,
   };
   if (config.siteCodeCommit) env.SITE_CODE_COMMIT = config.siteCodeCommit;

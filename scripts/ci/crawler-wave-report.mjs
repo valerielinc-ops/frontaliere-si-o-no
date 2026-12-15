@@ -44,7 +44,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createGithubIssue } from '../lib/github-issue-creator.mjs';
+import { createGithubIssue, vmWaveLocation } from '../lib/github-issue-creator.mjs';
 
 export const SITE_ISSUE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 export const GROUP_FAILURE_PREFIX = 'Workflow Failure: ';
@@ -187,10 +187,14 @@ function limited(lines) {
 export function buildGroupReport({ group, result, faults, terminal = null, gaps = [], env = {} }) {
   const nn = normalizeGroup(group);
   const execution = env.CLOUD_RUN_EXECUTION || '';
-  const url = executionUrl({ execution, project: env.GOOGLE_CLOUD_PROJECT || 'frontaliere-ticino' });
+  const vm = vmWaveLocation(env);
+  const url = vm
+    ? `${vm.url} (VM spot \`${vm.instance}\`; log in ${vm.logs})`
+    : executionUrl({ execution, project: env.GOOGLE_CLOUD_PROJECT || 'frontaliere-ticino' });
+  const where = vm ? `sulla VM spot \`${vm.instance}\`` : 'sul Cloud Run Job `crawler-wave`';
   const agg = result?.aggregate || null;
   const lines = [
-    `Il gruppo **${groupWorkflowName(nn)}** non ha consegnato o ha un guasto condiviso sul Cloud Run Job \`crawler-wave\`.`,
+    `Il gruppo **${groupWorkflowName(nn)}** non ha consegnato o ha un guasto condiviso ${where}.`,
     '',
     `- Esecuzione: ${execution || '?'} (task ${env.CLOUD_RUN_TASK_INDEX ?? '?'}) — ${url}`,
     `- Modo: \`${result?.mode ?? env.WAVE_MODE ?? '?'}\``,

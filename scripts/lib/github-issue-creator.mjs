@@ -210,11 +210,34 @@ const DEFAULT_REOPEN_WITHIN_HOURS = 30 * 24; // 720h
 // Lo riscriviamo nel link alle esecuzioni del job nella console, mantenendo l'id.
 const CLOUD_RUN_FAKE_RUN_URL_RE = /https:\/\/github\.com\/cloud-run:([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/actions\/runs\/(\d+)/g;
 
-export function rewriteCloudRunRunUrls(text) {
+/**
+ * Dove gira l'ondata, dalle variabili che `infra/crawler-runner/vm/run-wave.mjs` imposta sul container (`taskEnv`).
+ * Su Cloud Run mancano: restano i link alla console del job. Sulla VM spot `crawler-vm` il link porta alla pagina
+ * dell'istanza e ai log dell'ondata nel bucket (`vm/waves/<WAVE_ID>/logs/`), perche' la console Cloud Run non la conosce.
+ */
+export function vmWaveLocation(env = process.env, { project = 'frontaliere-ticino' } = {}) {
+  if (env?.CRAWLER_WAVE_RUNTIME !== 'vm') return null;
+  const instance = /^[a-z][a-z0-9-]*$/u.test(env.CRAWLER_VM_INSTANCE || '') ? env.CRAWLER_VM_INSTANCE : 'crawler-vm';
+  const zone = /^[a-z0-9-]+$/u.test(env.CRAWLER_VM_ZONE || '') ? env.CRAWLER_VM_ZONE : 'europe-west6-a';
+  const bucket = /^[a-z0-9._-]+$/u.test(env.CRAWLER_BUCKET || '') ? env.CRAWLER_BUCKET : 'frontaliere-ticino-crawler';
+  const projectId = env.GOOGLE_CLOUD_PROJECT || project;
+  const wave = /^crawler-wave-[a-z0-9]{5}$/u.test(env.CLOUD_RUN_EXECUTION || '') ? env.CLOUD_RUN_EXECUTION : null;
+  return {
+    instance,
+    wave,
+    url: `https://console.cloud.google.com/compute/instancesDetail/zones/${zone}/instances/${instance}?project=${projectId}`,
+    logs: wave ? `gs://${bucket}/vm/waves/${wave}/logs/` : `gs://${bucket}/vm/waves/`,
+  };
+}
+
+export function rewriteCloudRunRunUrls(text, env = process.env) {
   if (typeof text !== 'string' || !text.includes('github.com/cloud-run:')) return text;
+  const vm = vmWaveLocation(env);
   return text.replace(
     CLOUD_RUN_FAKE_RUN_URL_RE,
-    (_m, project, job, wave) => `https://console.cloud.google.com/run/jobs/details/europe-west6/${job}/executions?project=${project} (Cloud Run Job \`${job}\`, ondata ${wave})`,
+    (_m, project, job, wave) => (vm
+      ? `${vm.url} (VM spot \`${vm.instance}\`, ondata ${vm.wave ?? wave}; log in ${vm.logs})`
+      : `https://console.cloud.google.com/run/jobs/details/europe-west6/${job}/executions?project=${project} (Cloud Run Job \`${job}\`, ondata ${wave})`),
   );
 }
 
