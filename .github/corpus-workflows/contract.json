@@ -4,19 +4,19 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273",
-  "sourceCommitVerified": true,
+  "sourceCommit": "d036cd2fff7719122f9f832116457b06dfcc1d04",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273"
+    "sourceCommit": "d036cd2fff7719122f9f832116457b06dfcc1d04"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
   "crawlerCount": 722,
   "crawlerRosterCardinality": {
-    "sourceCommit": "85d53d6ea2b49e5d7b361b445469067f11702273",
+    "sourceCommit": "d036cd2fff7719122f9f832116457b06dfcc1d04",
     "groupCount": 25,
     "artifactCount": 26,
     "crawlerCount": 722
@@ -1252,8 +1252,8 @@
     {
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
-      "sourceSha256": "833a86adcb750b68f2543101c22798f86fb4164368444f83a88b9bec67bf5cfa",
-      "artifactSha256": "63ddbaeb0d0d06d94a3ab43218c8f7cce5926bb8aa2d21be50e0dd3dc999674a",
+      "sourceSha256": "849c48d071ece243c3ace50847b94f0d75e11b323140c8c2bc05a728ec6a322b",
+      "artifactSha256": "538be81bb07227e9f2e57d242ee602ed768ebf45677f9aeee219dda8bc62a33b",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "spruengli",
@@ -1453,8 +1453,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "5063a69aa6a29d6112090b0307fb82f28bed504818a1ca23583cbabb671d3f94",
-      "artifactSha256": "72487b22fa2d80386fa0cf4538da59777f2c198712a4580f50d230cbe0af9fdb",
+      "sourceSha256": "1f53809074e3ee54258a85ae8b43dbdaf1b50157e7d847dc10842db7935c36ae",
+      "artifactSha256": "b4ed46e173ced87b45b089106e7d1dd1c12054c8514e395f3f7ff3690ddf173b",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "migros",
