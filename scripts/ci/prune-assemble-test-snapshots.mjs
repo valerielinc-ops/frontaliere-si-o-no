@@ -22,26 +22,40 @@ export function selectCachesToPrune({
   });
 }
 
-export async function pruneAssembleTestSnapshots({ github, context, core, currentKey = '', now = Date.now() }) {
+export async function pruneCachesByPrefix({
+  github, context, core, prefix, currentKey = '', now = Date.now(), minAgeMs = PRUNE_MIN_AGE_MS,
+}) {
   const caches = await github.paginate(
     github.rest.actions.getActionsCacheList,
     {
       owner: context.repo.owner,
       repo: context.repo.repo,
       ref: 'refs/heads/main',
-      key: SNAPSHOT_CACHE_PREFIX,
+      key: prefix,
       per_page: 100,
     },
     (response) => response.data.actions_caches,
   );
-  const doomed = selectCachesToPrune({ caches, currentKey, now });
+  const doomed = selectCachesToPrune({ caches, currentKey, now, prefix, minAgeMs });
   for (const cache of doomed) {
     await github.rest.actions.deleteActionsCacheById({
       owner: context.repo.owner,
       repo: context.repo.repo,
       cache_id: cache.id,
     });
-    core.info(`Deleted test snapshot cache ${cache.key} (created ${cache.created_at}, last used ${cache.last_accessed_at})`);
+    core.info(`Deleted cache ${cache.key} (created ${cache.created_at}, last used ${cache.last_accessed_at})`);
   }
   return doomed.length;
+}
+
+export async function pruneAssembleTestSnapshots({ github, context, core, currentKey = '', now = Date.now() }) {
+  return pruneCachesByPrefix({
+    github,
+    context,
+    core,
+    prefix: SNAPSHOT_CACHE_PREFIX,
+    currentKey,
+    now,
+    minAgeMs: PRUNE_MIN_AGE_MS,
+  });
 }

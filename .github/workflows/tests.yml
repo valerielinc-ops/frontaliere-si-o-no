@@ -1715,11 +1715,6 @@ jobs:
           fetch-depth: 0
           filter: tree:0
           # checkout profile: intentionally full
-          # No sparse-checkout is intentional: the required related-test
-          # verdict must be produced from the complete event tree, including
-          # generated data, public assets and the article corpus. `tree:0`
-          # omits only historical tree objects; checkout still materializes
-          # every path at the tested HEAD.
 
       # The PR workflow checks out refs/pull/<n>/merge, not pull_request.head.sha.
       # Publish that checked-out tree as a check-run annotation so the later
@@ -1758,17 +1753,37 @@ jobs:
             --head HEAD \
             --base "refs/remotes/origin/${guard_base_ref}"
 
+      - name: Restore node_modules cache
+        id: node-modules-cache
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Setup Node.js (node_modules cache hit)
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.node-modules-cache.outputs.cache-hit == 'true' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
       # UNA sola invocazione (erano tre) nel percorso ordinario; i fast path
       # verificati sopra saltano anche questa installazione. Niente `--ignore-scripts`: lo usava il
       # solo job `collision`, che non eseguiva codice del repo; qui la stessa
       # install serve a `tsc` e a vitest, che le dipendenze complete le vogliono.
       - name: Setup Node.js + npm ci (una volta per tutte e quattro le famiglie)
-        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.node-modules-cache.outputs.cache-hit != 'true' }}
         uses: ./.github/actions/ci-npm-setup
+        with:
+          npm-ci-args: --prefer-offline --no-audit --no-fund
 
-      - name: Gate — event descriptions come only from rewrite cache
-        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
-        run: npm run validate:event-descriptions
+      - name: Save node_modules cache (solo su main)
+        if: ${{ github.ref == 'refs/heads/main' && steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.node-modules-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
 
       - name: Cache Vitest/Vite transform cache
         id: vitest-cache
@@ -1778,10 +1793,12 @@ jobs:
           path: |
             node_modules/.vite-independent
             node_modules/.vite-dependent
+            node_modules/.vite-related
             node_modules/.cache/node-compile
             .cache/vitest-related
-          key: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}
+          key: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}-${{ github.sha }}
           restore-keys: |
+            vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}-
             vitest-transform-${{ runner.os }}-
 
       - name: Cache TypeScript incremental state
@@ -1794,8 +1811,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .cache/tsc
-          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}
+          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
           restore-keys: |
+            tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-
             tsc-incremental-${{ runner.os }}-
 
       # --- Source guards share the code checkout ----------------------------
@@ -1813,352 +1831,6 @@ jobs:
       # l'albero scandito è il risultato MERGIATO invece dell'head crudo.
       # `!cancelled()` così girano anche dopo un `setFailed` del body-contract
       # (sono cancelli indipendenti).
-      # Sibling-class surfacer (zero-agent, ADVISORY — never fails). Il finding
-      # reviewer più ricorrente dopo il body-contract è il 🔴 "stesso antipattern
-      # nel file gemello" (sibling-class-fix). check-sibling-patterns.mjs calcola
-      # i candidati in modo deterministico; lo step posta una sticky comment così
-      # (a) l'autore la vede PRIMA della review, (b) il reviewer non rifà la grep.
-      - name: Surface sibling candidates
-        id: sib
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
-          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
-        run: |
-          set -euo pipefail
-          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
-          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
-          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
-          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
-          # that ref was never created either. `--base "origin/$BASE_REF"`
-          # below therefore never resolved, and resolve-merge-base.mjs's
-          # blocking-skip (issue #5195) fired on every run instead of the
-          # sibling analysis actually running.
-          sibling_base="origin/$BASE_REF"
-          if [ "${RECOVERY_IS:-false}" = "true" ]; then
-            # The recovery branch restores the complete tree from this healthy
-            # parent while origin/main is still the deliberately truncated
-            # ledger tip. Re-fetching the truncated base here needlessly
-            # downloads the damaged history and can leave the advisory step
-            # waiting for minutes before the scanner starts.
-            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
-            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
-            sibling_base=origin/recovery-main-base
-          else
-            git fetch origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
-          fi
-          node scripts/ci/check-sibling-patterns.mjs --base "$sibling_base" --json > sibling-report.json
-          node -e "
-            const r = JSON.parse(require('fs').readFileSync('sibling-report.json','utf8'));
-            console.log('candidates=' + r.candidates.length);
-          " >> "$GITHUB_OUTPUT"
-      - name: Post sibling-check comment (advisory)
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        # ADVISORY: posta un commento sticky, non decide nulla. Senza le due
-        # righe qui sotto una 500 TRANSITORIA dell'API GitHub sulla
-        # `listComments` faceva fallire lo step e con lui l'INTERO job
-        # `contract` — cioe' il gate di merge — su una PR il cui body era
-        # gia' conforme. Misurato il 2026-08-12: #5663 e #5667 rosse nello
-        # stesso minuto con `HttpError: fetch failed / status: 500` su
-        # GET /issues/<n>/comments. Costo reale: un giro di review in piu',
-        # che qui vuole una vitest da ~18 minuti, ed e' una delle vie per cui
-        # una PR sana finisce etichettata `stale-review`.
-        #
-        # `retries` copre il caso transitorio: github-script NON esenta i 5xx
-        # (retry-exempt-status-codes = 400/401/403/404/422), quindi una 500
-        # viene ritentata. `continue-on-error` e' la rete sotto: nemmeno un
-        # guasto persistente dell'API deve poter arrossare un gate di merge
-        # per un commento consultivo.
-        continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          retries: 3
-          script: |
-            const STICKY = '<!-- sibling-check -->';
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('sibling-report.json', 'utf8'));
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner, repo, issue_number, per_page: 100,
-            });
-            const prior = comments.find(c => (c.body || '').includes(STICKY));
-
-            // Issue #5195: `skipped` = l'analisi NON è girata (merge-base non
-            // calcolabile). Cadeva nel ramo `!candidates.length` e postava
-            // «✅ Sibling-check OK», cioè un all-clear affermativo per uno sweep
-            // mai eseguito — il reviewer smetteva di cercare proprio quando
-            // nessuno aveva guardato. Ramo esplicito e sticky sempre creato.
-            if (report.skipped) {
-              const body = `${STICKY}\n🚫 **Sibling-check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
-                `(base \`${report.base}\`). Nessun file gemello è stato verificato: **non è un via libera**. ` +
-                `Il sweep AGENTS.md #6 va fatto a mano su questa PR, oppure rilancia il job con una base risolvibile.`;
-              if (prior) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-              } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number, body });
-              }
-              core.warning(`sibling-check skipped: ${report.reason || 'unresolvable-merge-base'} — nessun sibling verificato.`);
-              return;
-            }
-
-            if (!report.candidates.length) {
-              // All-clear: aggiorna lo sticky se esisteva (diff cambiato), mai crearne uno nuovo.
-              if (prior) {
-                await github.rest.issues.updateComment({
-                  owner, repo, comment_id: prior.id,
-                  body: `${STICKY}\n✅ **Sibling-check OK** — nessun file gemello non toccato condivide i costrutti modificati da questo diff.`,
-                });
-              }
-              core.info('No sibling candidates.');
-              return;
-            }
-
-            const TOP = 10;
-            // I candidati arrivano gia' ordinati forte-prima (check-sibling-patterns,
-            // 2026-09-05), quindi questi TOP 10 sono i piu' agganciati e non i primi
-            // in ordine alfabetico. `[debole]` = un solo identificatore nudo condiviso:
-            // resta da guardare, ma e' il secchio dove sta quasi tutto il rumore.
-            const rows = report.candidates.slice(0, TOP).map(c =>
-              `- ${c.strength ? '**[' + c.strength + ']** ' : ''}\`${c.file}\` — costrutti condivisi: ${c.tokens.slice(0, 5).map(t => '\`' + t + '\`').join(', ')}`
-            ).join('\n');
-            const more = report.candidates.length > TOP
-              ? `\n…e altri ${report.candidates.length - TOP} candidati (run locale: \`node scripts/ci/check-sibling-patterns.mjs\`).`
-              : '';
-            const body = [
-              STICKY,
-              `⚠️ **Sibling-check** (advisory, euristico — AGENTS.md #6 / bucket \`sibling-class-fix\`): ` +
-              `${report.candidates.length} file NON toccati da questa PR condividono costrutti che il diff modifica. ` +
-              `Per ciascuno: stesso antipattern? → fix nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
-              rows + more,
-              `_Candidati ≠ verdetto: il token-match surfaca, non conferma. Ricalcolato a ogni push._`,
-            ].join('\n\n');
-
-            if (prior) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            }
-
-      # Below-floor-bridge surfacer (zero-agent, ADVISORY — never fails; issue
-      # #3659, escalated bucket reviewer-finding/canonical-sitemap). The ONE
-      # sub-pattern of that bucket with a proven, prose-didn't-prevent-it
-      # recurrence (#3594's own reviewer found 5 more untouched sibling loops
-      # in the same file after the fix pattern was introduced): a canton-scoped
-      # SSG generation loop that `continue`s past a job-count floor/threshold
-      # without emitting the documented noindex bridge (AGENTS.md § Static SEO
-      # Pages). check-below-floor-bridge.mjs surfaces candidates deterministically
-      # (scans the FULL current content of touched build-plugins/*.ts files, not
-      # just the diff hunk — the recurrence was caught in untouched siblings of a
-      # touched file) plus a self-map drift check (new bridge call added without
-      # touching searchConsoleCompat.ts).
-      - name: Surface below-floor-bridge candidates
-        id: bfb
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
-          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
-        run: |
-          set -euo pipefail
-          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
-          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
-          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
-          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
-          # that ref was never created either. `--base "origin/$BASE_REF"`
-          # below therefore never resolved, and resolve-merge-base.mjs's
-          # blocking-skip (issue #5195) fired on every run instead of the
-          # sibling analysis actually running.
-          below_floor_base="origin/$BASE_REF"
-          if [ "${RECOVERY_IS:-false}" = "true" ]; then
-            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
-            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
-            below_floor_base=origin/recovery-main-base
-          else
-            git fetch origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
-          fi
-          node scripts/ci/check-below-floor-bridge.mjs --base "$below_floor_base" --json > below-floor-bridge-report.json
-          node -e "
-            const r = JSON.parse(require('fs').readFileSync('below-floor-bridge-report.json','utf8'));
-            console.log('gapFiles=' + r.gapsByFile.length);
-          " >> "$GITHUB_OUTPUT"
-      - name: Post below-floor-bridge comment (advisory)
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
-        # Stessa classe dello step sibling-check qui sopra, stessa fix: e'
-        # advisory, quindi non deve poter far cadere il gate `contract`.
-        # Tenerne uno solo protetto lascerebbe la meta' del difetto in piedi.
-        continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          retries: 3
-          script: |
-            const STICKY = '<!-- below-floor-bridge-check -->';
-            const fs = require('fs');
-            const report = JSON.parse(fs.readFileSync('below-floor-bridge-report.json', 'utf8'));
-            const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner, repo, issue_number, per_page: 100,
-            });
-            const prior = comments.find(c => (c.body || '').includes(STICKY));
-
-            const hasGaps = report.gapsByFile && report.gapsByFile.length > 0;
-            const selfMap = report.selfMap;
-
-            // Issue #5195, stesso difetto del sibling-check qui sopra.
-            if (report.skipped) {
-              const body = `${STICKY}\n🚫 **Below-floor-bridge check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
-                `(base \`${report.base}\`). Nessun loop è stato analizzato: **non è un via libera**.`;
-              if (prior) {
-                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-              } else {
-                await github.rest.issues.createComment({ owner, repo, issue_number, body });
-              }
-              core.warning(`below-floor-bridge skipped: ${report.reason || 'unresolvable-merge-base'}.`);
-              return;
-            }
-
-            if (!hasGaps && !selfMap) {
-              if (prior) {
-                await github.rest.issues.updateComment({
-                  owner, repo, comment_id: prior.id,
-                  body: `${STICKY}\n✅ **Below-floor-bridge check OK** — nessun loop canton-scoped con floor/soglia + \`continue\` senza bridge, nessun nuovo bridge senza tocco a \`searchConsoleCompat.ts\`.`,
-                });
-              }
-              core.info('No below-floor-bridge candidates.');
-              return;
-            }
-
-            const gapRows = (report.gapsByFile || []).map(f =>
-              `- \`${f.file}\`\n${f.gaps.map(g => `  - L${g.line}: \`${g.guard}\``).join('\n')}`
-            ).join('\n');
-            const selfMapRow = selfMap ? `\n\n⚠️ ${selfMap.message}` : '';
-            const body = [
-              STICKY,
-              `⚠️ **Below-floor-bridge check** (advisory, euristico — AGENTS.md § Static SEO Pages / issue #3659): ` +
-              (hasGaps ? `${report.gapsByFile.length} file con possibile below-floor-bridge omission.` : ''),
-              gapRows + selfMapRow,
-              `Il guard salta la pagina senza emettere un bridge noindex? → estendi renderBelowFloorBridge/emit*BelowFloorBridge ` +
-              `+ il self-map in \`searchConsoleCompat.ts\` nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
-              `_Candidato ≠ verdetto: regex-match, non AST. Ricalcolato a ogni push._`,
-            ].join('\n\n');
-
-            if (prior) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number, body });
-            }
-
-      # These source gates are independent and have no outputs consumed by
-      # later steps. Run them concurrently inside one documented `run` step;
-      # `continue-on-error` lets the remaining diagnostics run, while the
-      # collector near the end makes any failure blocking.
-      - name: Run source guards in parallel
-        id: source-guards
-        continue-on-error: true
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
-        env:
-          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
-          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
-          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
-        run: |
-          set +e
-          state_dir="${RUNNER_TEMP}/tests-source-guards"
-          mkdir -p "$state_dir"
-          pids=()
-          labels=()
-          start_gate() {
-            local label="$1"
-            shift
-            "$@" > "$state_dir/$label.log" 2>&1 &
-            pids+=("$!")
-            labels+=("$label")
-          }
-          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
-            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
-          fi
-          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
-            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
-          fi
-          if [ "$RUN_ADSENSE" = "true" ]; then
-            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
-          fi
-          if [ "$RUN_LOOKBEHIND" = "true" ]; then
-            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
-          fi
-          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
-            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
-          fi
-          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
-          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
-          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
-          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
-          # selector only ran the old name-based guard when a PR happened to touch
-          # one of the readers it listed. Also covered by
-          # tests/check-large-dataset-reads.test.ts.
-          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
-          failures=0
-          for i in "${!pids[@]}"; do
-            status=0
-            wait "${pids[$i]}" || status=$?
-            echo "[${labels[$i]}] exit=$status"
-            cat "$state_dir/${labels[$i]}.log"
-            if [ "$status" -ne 0 ]; then
-              failures=1
-            fi
-          done
-          exit "$failures"
-
-      # Blocking gate (escalation #1954, bucket reviewer-finding/cls-layout 6×/14d):
-      # forbid hard-coded AdSense <ins> in build-plugins. Only adSlotHtml() may emit
-      # the raw ad markup; its min-height/format come from the registry
-      # services/adsenseSlots.ts so the reserved space matches the real ad unit →
-      # zero CLS (the #1910 280-vs-400px regression). Zero-Claude, exits 1 on
-      # violation. Also covered by tests/check-cls-ad-slots.test.ts in the vitest gate.
-      # Gli ultimi due gate sono script node indipendenti fra loro e da tutto il
-      # resto: non producono output consumati da altri step, leggono solo il
-      # working tree e il loro unico effetto è far fallire il job. Girano quindi
-      # in `background:` sovrapposti ai due "Post ... comment" sopra, che sono
-      # I/O verso l'API GitHub. Un gate rosso fa comunque fallire il job (stesso
-      # comportamento verificato live su post-deploy-validate-live, probe run
-      # 28352247167); il `wait-all` sotto li rijoina prima della fine del job.
-      # Blocking gate (#1996 → #1999): forbid regex lookbehind ((?<=/(?<!) in
-      # client-bundled source. Older Safari/WebKit throws "invalid group specifier
-      # name" at parse time → crashed job-detail render for Google Jobs traffic (lost
-      # ad impressions). build-plugins/ + scripts/ are build-time (Node) → exempt.
-      # Comment-aware; zero-Claude. Also covered by tests/check-client-lookbehind.test.ts.
-      # Blocking gate (#7300 → #7344): forbid `Number(process.env.X || N)`. The
-      # fallback INSIDE Number() only applies when the variable is unset, so a
-      # non-numeric value yields NaN — which never throws and quietly removes
-      # caps, concurrency limits and deadlines. `Number(process.env.X) || N` is
-      # fine (NaN is falsy there). Correct form: intFromEnv() from
-      # scripts/lib/int-from-env.mjs. Comment-aware; zero-Claude. Also covered
-      # by tests/int-from-env.test.ts.
-      # NB: niente `if:` qui, ed è una constatazione, non una dimenticanza. Un
-      # primo tentativo gli aveva messo la stessa condizione dei due
-      # `background:` qui sopra (rijoinare solo ciò che si è forkato, dato che
-      # nel job fuso questo step gira anche su push mentre prima il job
-      # `contract` era `pull_request`-only). GitHub ha rifiutato l'intero file:
-      # run 32936857718, `failure` con ZERO job, cioè la firma del workflow
-      # invalido. Uno step `wait-all` accetta `name` e `wait-all`, non `if`.
-      # Il join a vuoto su push è comunque innocuo: senza step in background da
-      # attendere non c'è niente da aspettare.
-      #
-      # Quella lezione ora ha un guard, invece di vivere solo in questo
-      # commento: `tests/workflow-background-wait-schema.test.ts` rifiuta
-      # qualunque chiave diversa da `name`/`wait-all` su uno step di join, su
-      # TUTTI i workflow (51 join e 1.223 `background:` su 245 file, misurato
-      # 2026-08-26). Serviva un guard proprio perché nessuno degli attrezzi che
-      # si usano per validare un workflow in locale conosce queste due chiavi:
-      # actionlint, un `YAML.parse` e lo schema JSON di Actions tacciono tutti
-      # su un file che GitHub rifiuterà, e il rifiuto non arriva come errore di
-      # sintassi ma come una run `failure` con ZERO job — cioè, su questo file,
-      # il gate di merge che semplicemente non esiste per quel commit.
       - name: Start independent source gates
         id: independent-gates
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() && steps.body_contract.outcome != 'failure' }}
@@ -2169,6 +1841,13 @@ jobs:
           RUN_LOCALE_SEGMENTS: ${{ steps.body_contract.outcome != 'failure' }}
           RUN_EVERGREEN_TOPICS: ${{ steps.body_contract.outcome != 'failure' }}
           RUN_GENERATED_SITE_IMAGES: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_EVENT_DESCRIPTIONS: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_BLOG_COVER_LEDGER: ${{ steps.body_contract.outcome != 'failure' }}
+          BLOG_COVER_LEDGER_BASE_REF: >-
+            ${{ github.event_name == 'push' && github.event.before
+                || github.event.pull_request.base.sha
+                || github.event.merge_group.base_sha
+                || 'origin/main' }}
           # Solo sulle PR e nella merge queue, con la base passata esplicitamente:
           # `pull_request.base.sha` sulle PR, `merge_group.base_sha` nella coda,
           # cosi' il confronto copre tutti i commit della PR qualunque sia la
@@ -2203,6 +1882,12 @@ jobs:
           fi
           if [ "$RUN_GENERATED_SITE_IMAGES" = "true" ]; then
             expected_labels+=(generated-site-images)
+          fi
+          if [ "$RUN_EVENT_DESCRIPTIONS" = "true" ]; then
+            expected_labels+=(event-descriptions)
+          fi
+          if [ "$RUN_BLOG_COVER_LEDGER" = "true" ]; then
+            expected_labels+=(blog-cover-ledger)
           fi
           if [ "${#expected_labels[@]}" -eq 0 ]; then
             echo "::error::independent gate roster is empty"
@@ -2269,6 +1954,12 @@ jobs:
           fi
           if [ "$RUN_GENERATED_SITE_IMAGES" = "true" ]; then
             start_gate generated-site-images 'npm run validate:generated-images'
+          fi
+          if [ "$RUN_EVENT_DESCRIPTIONS" = "true" ]; then
+            start_gate event-descriptions 'npm run validate:event-descriptions'
+          fi
+          if [ "$RUN_BLOG_COVER_LEDGER" = "true" ]; then
+            start_gate blog-cover-ledger 'node scripts/ci/verify-blog-cover-ledger.mjs'
           fi
 
       # ══════════════════════════════════════════════════════════════════════
@@ -2354,7 +2045,8 @@ jobs:
             git update-ref "refs/remotes/origin/${tests_guard_ref}" "$recovery_base"
           else
             tests_guard_ref="${BASE_REF:?BASE_REF is required}"
-            git fetch --no-tags origin "+refs/heads/${tests_guard_ref}:refs/remotes/origin/${tests_guard_ref}" || true
+            git rev-parse --verify --quiet "refs/remotes/origin/${tests_guard_ref}^{commit}" >/dev/null \
+              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/${tests_guard_ref}:refs/remotes/origin/${tests_guard_ref}" || true
           fi
 
       # The sync writer audits its uncommitted batch before opening the stable
@@ -2727,6 +2419,7 @@ jobs:
         env:
           CHANGED_PATHS_STATUS_FILE: changed-paths-status.txt
           VITEST_SKIP_CORPUS_WIDE: 'true'
+          VITEST_RELATED_SELECTION_FILE: ${{ runner.temp }}/related-selection.json
         run: |
           set -euo pipefail
           if node scripts/ci/run-related-tests.mjs --select-only; then
@@ -2927,366 +2620,13 @@ jobs:
           path: .cache/assemble-jobs
           key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
 
-      - name: Assemble + migrate
-        id: assemble_jobs
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (steps.assemble.outputs.required == 'true') }}
-        # Condizionale, con esecuzione FOREGROUND quando serve. La misura
-        # storica (~326s, run 32959864544) che giustificava la posizione
-        # foreground presupponeva che "Obsolete pre-assemble test slot" fosse
-        # attivo come gruppo background; oggi quello step ha `if: ${{ false }}`.
-        # Non c'è quindi più lavoro indipendente dietro cui nascondere il costo:
-        # per i diff che richiedono il dataset è wall esposta, mentre i diff
-        # classificati indipendenti saltano sia assemble sia migrate.
-        #
-        # Ed è la differenza che conta: uno step foreground è l'UNICA forma di
-        # sincronizzazione SELETTIVA di questo runner. La sua fine gate lo step
-        # successivo — "vitest run (test che leggono il dataset)", che dipende
-        # davvero da data/jobs.json + slug registry — e per costruzione non può
-        # catturare nient'altro. Un `wait-all` messo qui, invece, avrebbe
-        # raccolto anche il gruppo indipendente ancora in volo (non ha un join
-        # selettivo, verificato: 51 join in 245 workflow, nessuna forma
-        # «aspetta solo l'assemble»), rimettendo i due gruppi vitest in fila.
-        #
-        # Il migrate è concatenato nello stesso `run:`: dipende SOLO da
-        # data/jobs.json, mai dai test. bash -eo pipefail (default degli step)
-        # aborta prima del migrate se l'assemble è rosso, e uno step foreground
-        # rosso ferma il job qui — fail-fast, prima del gruppo dipendente.
-        #
-        # STORIA DELLA SECONDA METÀ DEL JOB (2026-08-26), perché è cambiata
-        # quattro volte in un giorno e senza questo paragrafo sembra indecisione:
-        #
-        #   1. Sovrapposizione vitest↔vitest introdotta: anche il gruppo
-        #      indipendente in background, per farlo correre insieme al
-        #      dipendente (entrambi CPU-bound).
-        #   2. Revertita: sul run 32948270917 ha fatto scadere
-        #      `tests/orphan-enriched-store.test.ts` — timeout a 15s DENTRO una
-        #      scansione filesystem, mai arrivato all'assert. La contesa sulle
-        #      4 vCPU, prevista come rischio nel PR body, si era materializzata.
-        #   3. Reintrodotta con DUE mitigazioni esplicite invece di evitare la
-        #      coppia rischiosa — e restano entrambe attive oggi:
-        #      (a) quel test ha ora un `timeout` PER-TEST a 180s (il default
-        #          globale di 15s resta invariato per gli altri 1.357);
-        #      (b) quel test è stato reso ~18x più economico con un pre-filtro
-        #          `includes()` prima del parse AST: 7 file parsati invece di
-        #          4.918, scan da 3.802ms a 208ms, test da 7.363ms a ~300-980ms
-        #          in isolamento locale.
-        #      Le due si compensano: il test è molto più veloce E la soglia che
-        #      lo giudica è molto più larga.
-        #      MA quella forma metteva l'assemble in `background:` seguito da un
-        #      `wait-all` DEDICATO piazzato PRIMA del gruppo indipendente, per
-        #      impedire al join di catturarlo. Il join quindi attendeva
-        #      l'assemble per intero, in una finestra dove NIENTE gli girava
-        #      accanto: i ~326s dell'assemble (run 32959864544) da nascosti
-        #      erano diventati esposti, sommati davanti a tutto il resto, e il
-        #      totale rischiava di essere PEGGIORE del baseline sequenziale.
-        #   4. Forma storica finale: il gruppo indipendente parte per PRIMO e
-        #      in background, l'assemble torna foreground senza join, e il
-        #      dipendente lo segue in fila. Un solo `wait-all`, in fondo.
-        #      Quella forma nascondeva l'assemble perché il gruppo esisteva;
-        #      oggi il gruppo è disattivato e la condizione sopra evita di
-        #      pagare l'assemble sui diff che non selezionano test dipendenti.
-        #
-        # Il baseline sequenziale contro cui si misura l'overlap è 678s (run
-        # 32939112340, verde) per lo span «indipendenti start → dataset end».
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
-          ASSEMBLE_TEST_SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored || 'false' }}
-        run: |
-          if [ "$ASSEMBLE_TEST_SNAPSHOT_RESTORED" != "true" ]; then
-            node scripts/assemble-jobs-dataset.mjs --stats
-          else
-            echo "✅ Restored the validated hourly assemble snapshot; skipping full assembly"
-          fi
-          node scripts/migrate-all-known-job-slugs-canton-aware.mjs
-
-      # One annotation per run says how the dataset was obtained. The logs of
-      # this job often exceed 8 MiB and cannot be read; annotations can.
-      - name: Report assemble snapshot outcome
-        id: assemble_snapshot_outcome
-        if: ${{ always() && !cancelled() && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && steps.assemble.outputs.required == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
-        continue-on-error: true
-        env:
-          ELIGIBILITY_OUTCOME: ${{ steps.hourly_snapshot_eligibility.outcome }}
-          ELIGIBLE: ${{ steps.hourly_snapshot_eligibility.outputs.eligible }}
-          ELIGIBILITY_REASON: ${{ steps.hourly_snapshot_eligibility.outputs.reason }}
-          SNAPSHOT_RUN_ID: ${{ steps.latest_hourly_snapshot.outputs.run_id }}
-          SELECT_OUTCOME: ${{ steps.latest_hourly_snapshot.outcome }}
-          SELECT_CLASS: ${{ steps.latest_hourly_snapshot.outputs.reason_class }}
-          SELECT_REASON: ${{ steps.latest_hourly_snapshot.outputs.reason }}
-          SNAPSHOT_KEY_OUTCOME: ${{ steps.hourly_snapshot_key.outcome }}
-          SNAPSHOT_KEY_ERROR: ${{ steps.hourly_snapshot_key.outputs.error }}
-          SNAPSHOT_CACHE_HIT: ${{ steps.hourly_snapshot_cache.outputs.cache-hit }}
-          SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored }}
-          SNAPSHOT_RESTORE_REASON: ${{ steps.hourly_snapshot_restore.outputs.reason }}
-          EXACT_CACHE_HIT: ${{ steps.assemble_cache.outputs.cache-hit }}
-          EXACT_CACHE_RETRY_HIT: ${{ steps.assemble_cache_retry.outputs.cache-hit }}
-        run: |
-          # `snapshot` is the snapshot-side cause and is set even when an exact
-          # assemble-jobs cache hit made the snapshot unnecessary.
-          if [ "$SNAPSHOT_RESTORED" = "true" ]; then
-            snapshot=hit; snapshot_reason="hourly snapshot from run ${SNAPSHOT_RUN_ID} restored"
-          elif [ "$ELIGIBILITY_OUTCOME" != "success" ]; then
-            snapshot=not-checked; snapshot_reason="eligibility check did not complete (${ELIGIBILITY_OUTCOME:-skipped})"
-          elif [ "$ELIGIBLE" != "true" ]; then
-            snapshot=ineligible; snapshot_reason="${ELIGIBILITY_REASON:-PR diff touches assemble inputs}"
-          elif [ -z "$SNAPSHOT_RUN_ID" ]; then
-            # The selector reports why no candidate was usable: none at all
-            # (absent), all too old (stale), all incompatible, or an API error.
-            if [ "$SELECT_OUTCOME" != "success" ]; then
-              snapshot=not-checked
-            else
-              case "$SELECT_CLASS" in
-                stale|incompatible|not-checked) snapshot="$SELECT_CLASS" ;;
-                *) snapshot=absent ;;
-              esac
-            fi
-            snapshot_reason="${SELECT_REASON:-no usable hourly snapshot manifest within 60 minutes}"
-          elif [ "$SNAPSHOT_KEY_OUTCOME" != "success" ]; then
-            case "$SNAPSHOT_KEY_ERROR" in
-              *"older than 60 minutes"*) snapshot=stale ;;
-              *"compatibility changed"*|*"output contract changed"*) snapshot=incompatible ;;
-              *) snapshot=not-checked ;;
-            esac
-            snapshot_reason="run ${SNAPSHOT_RUN_ID}: ${SNAPSHOT_KEY_ERROR:-cache key not computed (${SNAPSHOT_KEY_OUTCOME:-skipped})}"
-          elif [ "$SNAPSHOT_CACHE_HIT" != "true" ]; then
-            snapshot=cache-miss; snapshot_reason="snapshot cache of run ${SNAPSHOT_RUN_ID} not found"
-          else
-            snapshot=restore-rejected; snapshot_reason="run ${SNAPSHOT_RUN_ID}: ${SNAPSHOT_RESTORE_REASON:-restore did not report a reason}"
-          fi
-          if [ "$SNAPSHOT_RESTORED" = "true" ]; then
-            outcome=hit; reason="$snapshot_reason"
-          elif [ "$EXACT_CACHE_HIT" = "true" ] || [ "$EXACT_CACHE_RETRY_HIT" = "true" ]; then
-            outcome=exact-cache-hit; reason="exact assemble-jobs cache restored; snapshot: ${snapshot_reason}"
-          else
-            case "$snapshot" in
-              ineligible) outcome=ineligible ;;
-              absent) outcome=absent ;;
-              not-checked) outcome=cold ;;
-              *) outcome=incompatible ;;
-            esac
-            reason="${snapshot_reason}; cold assembly"
-          fi
-          line="outcome=${outcome} snapshot=${snapshot} reason=${reason}"
-          echo "::notice title=assemble-snapshot-outcome::${line}"
-          echo "assemble-snapshot-outcome: ${line}" >> "$GITHUB_STEP_SUMMARY"
-
-      # Publish the exact snapshot as soon as assembly and migration succeed.
-      # Saving here lets main seed the cache before the longer test and review
-      # steps, and still runs before any later test failure.
-      # Save solo su main: una PR salvava ~95 MB per push in uno scope che solo
-      # la PR stessa legge (25 voci = 2,4 GB del pool Actions da 10 GiB). Il
-      # restore resta per tutti; main e' l'unico ref che gli altri leggono.
-      - name: Save assemble-jobs cache
-        if: ${{ github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.hourly_snapshot_restore.outputs.restored != 'true' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
-        continue-on-error: true
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/assemble-jobs
-          key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
-
-      # Publish the PR test snapshot from the push runs of main. Every one of
-      # these runs has just assembled the dataset (or restored the exact cache)
-      # that the seed would assemble, so the snapshot costs no assembly. It is
-      # an optimization, not a signal: every step here is continue-on-error and
-      # none of them can fail the job. The throttle lets a run publish only when
-      # no trusted producer run was created (captured) in the last 25 minutes:
-      # age counts from the producer's capture, not from its artifact.
-      #
-      # The capture time is the creation time of THIS run, which is the push
-      # event: the run's SHA was the head of main from then, so the dataset is
-      # never claimed fresher than the state it was built from. The checkout
-      # time or the end of the assembly would be minutes later and would stretch
-      # the 60 minute life of the snapshot past the real state of main.
-      - name: Decide whether to publish the test snapshot
-        id: snapshot_publish_gate
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
-        continue-on-error: true
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const { pathToFileURL } = require('node:url');
-            const decide = (publish, reason, capturedAt = '') => {
-              core.setOutput('publish', String(publish));
-              core.setOutput('captured_at', capturedAt);
-              core.info(`${publish ? 'Publishing' : 'Not publishing'} the test snapshot: ${reason}`);
-            };
-            try {
-              const selector = await import(pathToFileURL(
-                `${process.env.GITHUB_WORKSPACE}/scripts/ci/select-assemble-test-snapshot.mjs`,
-              ).href);
-              const owner = context.repo.owner;
-              const repo = context.repo.repo;
-              const now = Date.now();
-              const recent = await selector.findRecentTrustedManifest({
-                github, owner, repo, repositoryId: context.payload.repository.id,
-                now, withinMs: 25 * 60 * 1000,
-              });
-              if (recent) {
-                decide(false, `trusted producer run ${recent.run.id} captured at ${recent.run.created_at}, within the last 25 minutes`);
-                return;
-              }
-              const { data: run } = await github.rest.actions.getWorkflowRun({
-                owner, repo, run_id: context.runId,
-              });
-              const createdAt = Date.parse(run.created_at || '');
-              // A run that waited long in the queue would publish a manifest that
-              // is nearly expired and would still hold the throttle for 25 minutes.
-              if (!Number.isFinite(createdAt) || createdAt > now || now - createdAt > 30 * 60 * 1000) {
-                decide(false, `run created_at ${run.created_at} is missing, in the future or older than 30 minutes`);
-                return;
-              }
-              decide(true, `no trusted producer captured in the last 25 minutes; capture time ${run.created_at}`, new Date(createdAt).toISOString());
-            } catch (error) {
-              // Fail closed: this is only an optimization.
-              core.warning(`Could not decide on the test snapshot: ${error.message}`);
-              decide(false, 'the decision failed');
-            }
-
-      - name: Prepare PR test snapshot from the main push run
-        id: push_snapshot_prepare
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.snapshot_publish_gate.outputs.publish == 'true' }}
-        continue-on-error: true
-        env:
-          ASSEMBLE_TEST_SNAPSHOT_SOURCE_AT: ${{ steps.snapshot_publish_gate.outputs.captured_at }}
-          # The pre-assemble key: assembly may update auxiliary inputs after
-          # hashing them, and the snapshot stays tied to the key of its output.
-          ASSEMBLE_TEST_SNAPSHOT_SOURCE_CACHE_KEY: ${{ steps.assemble_cache_key.outputs.key }}
-        run: node scripts/ci/assemble-test-snapshot.mjs prepare
-
-      - name: Compute snapshot compatibility fingerprint (main push)
-        id: push_snapshot_fingerprint
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_prepare.outcome == 'success' }}
-        continue-on-error: true
-        run: node scripts/ci/assemble-test-snapshot.mjs fingerprint
-
-      - name: Compute test snapshot cache key (main push)
-        id: push_snapshot_key
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_fingerprint.outcome == 'success' }}
-        continue-on-error: true
-        env:
-          ASSEMBLE_TEST_SNAPSHOT_METADATA_FILE: .cache/assemble-jobs-test-snapshot/test-snapshot.json
-          ASSEMBLE_TEST_SNAPSHOT_RUN_ID: ${{ github.run_id }}
-          ASSEMBLE_TEST_SNAPSHOT_RUN_ATTEMPT: ${{ github.run_attempt }}
-          ASSEMBLE_TEST_SNAPSHOT_COMPATIBILITY_FINGERPRINT: ${{ steps.push_snapshot_fingerprint.outputs.fingerprint }}
-        run: node scripts/ci/assemble-test-snapshot.mjs cache-key
-
-      # The key is content-addressed: when another run already saved it, this
-      # save only logs that the key is taken.
-      - name: Save test snapshot cache (main push)
-        id: push_snapshot_save
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
-        continue-on-error: true
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/assemble-jobs-test-snapshot
-          key: ${{ steps.push_snapshot_key.outputs.key }}
-
-      # A manifest must never name a cache that does not exist: publish only
-      # when the exact key is now listed on main, whether this run saved it or
-      # an earlier one did. The listing can lag a save by a moment, so retry.
-      - name: Confirm the test snapshot cache exists (main push)
-        id: push_snapshot_exists
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
-        continue-on-error: true
-        uses: actions/github-script@v9
-        env:
-          SNAPSHOT_CACHE_KEY: ${{ steps.push_snapshot_key.outputs.key }}
-        with:
-          script: |
-            const key = process.env.SNAPSHOT_CACHE_KEY;
-            let exists = false;
-            try {
-              for (let attempt = 1; attempt <= 3 && !exists; attempt += 1) {
-                const { data } = await github.rest.actions.getActionsCacheList({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  ref: 'refs/heads/main',
-                  key,
-                  per_page: 100,
-                });
-                exists = (data.actions_caches || []).some((cache) => cache && cache.key === key);
-                if (!exists && attempt < 3) await new Promise((resolve) => setTimeout(resolve, 5000));
-              }
-            } catch (error) {
-              core.warning(`Could not list the snapshot cache: ${error.message}`);
-            }
-            core.setOutput('exists', String(exists));
-            core.info(exists ? `Snapshot cache ${key} exists on main` : `Snapshot cache ${key} not found: no manifest is published`);
-
-      - name: Publish test snapshot manifest (main push)
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_exists.outputs.exists == 'true' }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v7
-        with:
-          name: assemble-test-snapshot-manifest
-          path: .cache/assemble-jobs-test-snapshot/test-snapshot.json
-          if-no-files-found: error
-          retention-days: 3
-
-      # By age, not by count: see scripts/ci/prune-assemble-test-snapshots.mjs.
-      - name: Prune older test snapshots (main push)
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
-        continue-on-error: true
-        uses: actions/github-script@v9
-        env:
-          CURRENT_SNAPSHOT_CACHE_KEY: ${{ steps.push_snapshot_key.outputs.key }}
-        with:
-          script: |
-            const { pathToFileURL } = require('node:url');
-            const { pruneAssembleTestSnapshots } = await import(pathToFileURL(
-              `${process.env.GITHUB_WORKSPACE}/scripts/ci/prune-assemble-test-snapshots.mjs`,
-            ).href);
-            await pruneAssembleTestSnapshots({
-              github, context, core, currentKey: process.env.CURRENT_SNAPSHOT_CACHE_KEY,
-            });
-
-      - name: Verify published blog cover ledger
-        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
-        env:
-          # The remote main ref can advance while a push run is still in
-          # flight. Compare against the immutable event/base commit instead
-          # of letting a later declaration manufacture a removal failure.
-          BLOG_COVER_LEDGER_BASE_REF: >-
-            ${{ github.event_name == 'push' && github.event.before
-                || github.event.pull_request.base.sha
-                || github.event.merge_group.base_sha
-                || 'origin/main' }}
-        run: node scripts/ci/verify-blog-cover-ledger.mjs
-
-      - name: vitest related (PR diff)
-        id: vitest_related
-        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
-        # FOREGROUND, dopo "Assemble + migrate": i test scelti dal grafo
-        # possono leggere i dataset generati. Questo è l'unico invocatore di
-        # Vitest del job PR; `run-related-tests.mjs` usa il related graph e un
-        # fallback conservativo quando il percorso non è rappresentabile. Il
-        # predicato Assemble è l'input del consumer: se dice `false`, il run
-        # resta attivo ma viene confinato ai test indipendenti; se manca,
-        # l'espressione applica il default fail-safe `true`, mentre un valore
-        # inatteso interrompe il consumer invece di usare output non assemblati.
+      - name: Start detached test & typecheck pipeline
+        id: detached_tests
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() }}
         env:
           ASSEMBLE_REQUIRED: ${{ steps.assemble.outputs.required || 'true' }}
-          # Heap del processo che costruisce il grafo statico degli import in
-          # run-related-tests.mjs; lo ereditano anche i fork di Vitest.
-          NODE_OPTIONS: --max-old-space-size=8192
+          ASSEMBLE_TEST_SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored || 'false' }}
           VITEST_SKIP_LIVE_DATA: 'true'
-          # VITEST_MAX_WORKERS e VITEST_MAX_WORKERS_FALLBACK sono INPUT di
-          # `selectMaxWorkers` (scripts/ci/lib/select-max-workers.mjs), non la
-          # scelta finale: 1 worker sotto i 100 file selezionati, 2 da 100 in
-          # su, 3 quando il runner ricade sulla suite intera (~1900 file
-          # indipendenti: con 1 worker oltre 30 min, PR #6661, 2026-08-30).
-          #
-          # Fino al 2026-09-30 quella scelta non arrivava mai a Vitest: Vitest
-          # legge da sé `VITEST_MAX_WORKERS` e la applica SOPRA `--maxWorkers`,
-          # e il figlio ereditava questo `1`. Misurato sui 76 artifact
-          # `shard-timing-related` di una mattina: concorrenza massima 1 in
-          # tutti, anche nei 38 con 100 o più file. Ora run-related-tests.mjs
-          # avvia Vitest con la variabile allineata al valore scelto
-          # (`vitestChildEnv`). Banco su due selezioni reali, PR #10503:
-          # 948 file da ~1.144 s a 1 worker a ~560 s a 2 worker (421-626 s,
-          # con e senza `tsc` accanto), zero rossi, MemAvailable minima 5,7 GB.
-          # 3 e 4 worker hanno dato un altro 15-20% ma non in modo coerente
-          # fra i giri e con `tsc` accanto rallentato fino a 257 s: resta 2.
           VITEST_MAX_WORKERS: 1
           VITEST_MAX_WORKERS_FALLBACK: 3
           VITEST_POOL: forks
@@ -3294,251 +2634,357 @@ jobs:
           CHANGED_PATHS_STATUS_FILE: changed-paths-status.txt
           VITEST_SKIP_CORPUS_WIDE: 'true'
           VITEST_REPORT_FILE: shard-timing-related.json
-        run: |
-          set -euo pipefail
-          case "$ASSEMBLE_REQUIRED" in
-            true)
-              node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
-              ;;
-            false)
-              VITEST_DATASET_GROUP=independent \
-                node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
-              ;;
-            *)
-              echo "::error::unexpected Assemble + migrate decision: $ASSEMBLE_REQUIRED"
-              exit 1
-              ;;
-          esac
-
-      # F1.1 — parita' gate PR <-> deploy. Il ruleset di `main` richiede solo
-      # questo check; `tests/seo/` (174 file, 64 leggono il sorgente come testo)
-      # girava per intero SOLO nel job `prep` di deploy.yml ("Run SEO source tests
-      # once per build", stesso comando, stesso env), perche' il selettore related
-      # ne collega una manciata. Una regressione SEO entrava cosi' in `main` verde
-      # e fermava la build al primo giro utile (~67 s misurati nel deploy). Ora lo
-      # stesso gate gira su ogni PR, prima del typecheck e in sequenza con Vitest
-      # (mai in concorrenza: il collector sotto garantisce che TSC parta solo a
-      # processi finiti). Resta anche nel deploy, che e' la rete di sicurezza.
-      # Nessun output consumato da altri step, nessun `$GITHUB_OUTPUT`: l'unico
-      # effetto e' il verdetto. La cache di trasformazione e' quella del related.
-      - name: SEO source tests (same gate as deploy prep)
-        id: seo-source-gate
-        if: ${{ !cancelled() && steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' }}
-        timeout-minutes: 25
-        env:
+          VITEST_RELATED_SELECTION_FILE: ${{ runner.temp }}/related-selection.json
           BUILD_LOCALE: ''
-          VITEST_SKIP_LIVE_DATA: 'true'
-          VITEST_CACHE_DIR: node_modules/.vite-related
-        run: npm run gate:seo-source
-
-      # Il typecheck resta nello stesso check-run che governa l'auto-merge e
-      # mantiene `tsconfig.ci.json`, `--noEmit`, `--listFiles`, l'intero programma
-      # e la baseline. Sul runner da 16 GiB, le misure PR del 2026-11-11 mostrano
-      # RSS TSC di 8,45 GiB e almeno 6,4 GiB disponibili quando non si sovrappone
-      # agli altri gate. Il wrapper riceve NODE_OPTIONS da 10 GiB; il limite
-      # esplicito da 12 GiB del processo TSC resta nel gate di baseline.
-      #
-      # Il collector attende Vitest e tutti i gate detached. Prima di proseguire
-      # verifica l'uscita di ciascun process group; al timeout lo termina e lo
-      # attende. Se non può dimostrare la fine dei processi, il job resta rosso e
-      # non avvia TSC in concorrenza. `sample-mem-during.sh` misura RSS e
-      # MemAvailable durante il comando; i test fissano ordine e baseline.
-      - name: Collect independent source gates
-        id: collect-independent-gates
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() }}
-        env:
-          SOURCE_GUARDS_OUTCOME: ${{ steps.source-guards.outcome }}
-          INDEPENDENT_GATES_OUTCOME: ${{ steps.independent-gates.outcome }}
-        run: |
-          set +e
-          state_dir="${RUNNER_TEMP}/tests-independent-gates"
-          failures=0
-          tsc_safe_to_start=true
-          if [ "$SOURCE_GUARDS_OUTCOME" = "failure" ]; then
-            echo "source guards failed"
-            failures=1
-          fi
-          if [ "$INDEPENDENT_GATES_OUTCOME" != "skipped" ]; then
-            expected_file="$state_dir/expected-labels"
-            if [ ! -s "$expected_file" ]; then
-              echo "::error::independent gate expected roster is missing or empty"
-              failures=1
-              tsc_safe_to_start=false
-            else
-              while IFS= read -r -u 9 label; do
-                [ -n "$label" ] || {
-                  echo "::error::independent gate expected roster contains an empty label"
-                  failures=1
-                  tsc_safe_to_start=false
-                  continue
-                }
-                status_file="$state_dir/$label.status"
-                pid_file="$state_dir/$label.pid"
-                pgid_file="$state_dir/$label.pgid"
-                gate_pid=""
-                gate_timed_out=false
-                if [ ! -s "$pid_file" ]; then
-                  echo "::error::$label did not publish a PID"
-                  failures=1
-                  tsc_safe_to_start=false
-                else
-                  gate_pid="$(cat "$pid_file" 2>/dev/null || true)"
-                  if ! printf '%s\n' "$gate_pid" | grep -Eq '^[0-9]+$'; then
-                    echo "::error::$label published an invalid launcher PID: $gate_pid"
-                    echo "[$label] launcher log:"
-                    cat "$state_dir/$label.log" 2>/dev/null || true
-                    failures=1
-                    tsc_safe_to_start=false
-                    gate_pid=""
-                  fi
-                fi
-                gate_waited=0
-                gate_wait_limit=300
-                launcher_gone_reported=0
-                if [ -n "$gate_pid" ]; then
-                  while [ ! -s "$status_file" ]; do
-                    if [ "$gate_waited" -ge "$gate_wait_limit" ]; then
-                      echo "::error::$label did not publish a status within ${gate_wait_limit}s"
-                      echo "[$label] launcher log:"
-                      cat "$state_dir/$label.log" 2>/dev/null || true
-                      failures=1
-                      gate_timed_out=true
-                      break
-                    fi
-                    # The launcher PID is advisory: setsid can hand the actual
-                    # wrapper to a child while that child still writes status.
-                    # Wait on the atomic status file, but keep the wait bounded.
-                    if ! kill -0 "$gate_pid" 2>/dev/null && [ "$launcher_gone_reported" -eq 0 ]; then
-                      echo "::warning::$label launcher PID ended; waiting for the wrapper status file up to ${gate_wait_limit}s"
-                      launcher_gone_reported=1
-                    fi
-                    sleep 1
-                    gate_waited=$((gate_waited + 1))
-                  done
-                fi
-                if [ -s "$status_file" ]; then
-                  status="$(cat "$status_file" 2>/dev/null || true)"
-                  echo "[$label] exit=$status"
-                  cat "$state_dir/$label.log" 2>/dev/null || true
-                  case "$status" in
-                    ''|*[!0-9]*)
-                      echo "::error::$label published an invalid exit status: $status"
-                      failures=1
-                      ;;
-                    0) ;;
-                    *) failures=1 ;;
-                  esac
-                fi
-                if [ -n "$gate_pid" ]; then
-                  gate_pgid="$(cat "$pgid_file" 2>/dev/null || true)"
-                  if ! printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
-                    echo "::error::$label did not publish a valid isolated process group ID"
-                    failures=1
-                    tsc_safe_to_start=false
-                  else
-                    collector_pgid="$(ps -o pgid= -p "$$" 2>/dev/null | tr -d '[:space:]')"
-                    cleanup_mode="wait"
-                    if [ "$gate_timed_out" = "true" ]; then
-                      cleanup_mode="terminate-now"
-                    fi
-                    node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$collector_pgid" "$cleanup_mode" </dev/null
-                    cleanup_status=$?
-                    case "$cleanup_status" in
-                      0) ;;
-                      2)
-                        echo "::error::$label outlived its status; terminated its detached process group"
-                        failures=1
-                        ;;
-                      *)
-                        echo "::error::$label process group could not be confirmed stopped; TSC will not start"
-                        failures=1
-                        tsc_safe_to_start=false
-                        ;;
-                    esac
-                  fi
-                fi
-              done 9< "$expected_file"
-            fi
-          else
-            echo "independent gate step skipped; no detached gates were expected"
-          fi
-          if ! printf '%s\n' "tsc_safe_to_start=$tsc_safe_to_start" >> "$GITHUB_OUTPUT"; then
-            echo "::error::could not publish tsc_safe_to_start output"
-            failures=1
-          fi
-          exit "$failures"
-
-      # Wait until the collector has drained and cleaned up the detached gates.
-      # This step checks cancellation at its own start, so a cancel during the
-      # drain cannot launch the memory-heavy TSC process afterward.
-      - name: Typecheck after detached source gates
-        id: typecheck-gate
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.collect-independent-gates.outputs.tsc_safe_to_start == 'true' && steps.body_contract.outcome != 'failure' }}
         run: |
           set -euo pipefail
-          echo "[tsc] starting after detached independent gates"
-          env NODE_OPTIONS=--max-old-space-size=10240 \
-            bash scripts/ci/sample-mem-during.sh -- npm run typecheck:gate
+          if ! command -v setsid >/dev/null 2>&1; then
+            echo "::warning::setsid unavailable; pipeline phases will execute synchronously"
+            exit 0
+          fi
+          pipeline_dir="${RUNNER_TEMP}/tests-pipeline"
+          rm -rf "$pipeline_dir"
+          mkdir -p "$pipeline_dir"
+          cat > "$pipeline_dir/run.sh" <<'EOF'
+          set +e
+          pipeline_dir="${RUNNER_TEMP}/tests-pipeline"
+          gates_dir="${RUNNER_TEMP}/tests-independent-gates"
+          pipeline_pgid="$(ps -o pgid= -p "$$" | tr -d '[:space:]')"
+          if printf '%s\n' "$pipeline_pgid" | grep -Eq '^[0-9]+$'; then
+            printf '%s\n' "$pipeline_pgid" > "$pipeline_dir/launcher.pgid"
+          fi
+          write_status() {
+            local phase="$1" code="$2"
+            local tmp="$pipeline_dir/${phase}.status.tmp.$$"
+            printf '%s\n' "$code" > "$tmp"
+            mv "$tmp" "$pipeline_dir/${phase}.status"
+          }
+          run_phase() {
+            local phase="$1"
+            shift
+            "$@" > "$pipeline_dir/${phase}.log" 2>&1
+            local st=$?
+            write_status "$phase" "$st"
+            return "$st"
+          }
+          assemble_phase() {
+            if [ "$ASSEMBLE_TEST_SNAPSHOT_RESTORED" != "true" ]; then
+              NODE_OPTIONS=--max-old-space-size=8192 node scripts/assemble-jobs-dataset.mjs --stats || return $?
+            else
+              echo "✅ Restored the validated hourly assemble snapshot; skipping full assembly"
+            fi
+            NODE_OPTIONS=--max-old-space-size=8192 node scripts/migrate-all-known-job-slugs-canton-aware.mjs
+          }
+          vitest_phase() {
+            case "$ASSEMBLE_REQUIRED" in
+              true)
+                NODE_OPTIONS=--max-old-space-size=8192 node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
+                ;;
+              false)
+                NODE_OPTIONS=--max-old-space-size=8192 VITEST_DATASET_GROUP=independent node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
+                ;;
+              *)
+                echo "::error::unexpected Assemble + migrate decision: $ASSEMBLE_REQUIRED"
+                return 1
+                ;;
+            esac
+          }
 
-      # Il salvataggio post-job di `actions/cache` non parte quando uno step
-      # successivo fallisce (per esempio Vitest): TSC può essere verde, ma la
-      # sua cache resterebbe vuota. Salviamo subito dopo il join, anche se il
-      # verdetto complessivo del job è già destinato al rosso.
-      - name: Save TypeScript incremental state (solo su main)
-        if: ${{ github.ref == 'refs/heads/main' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && steps.tsc-cache.outputs.cache-hit != 'true') }}
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/tsc
-          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}
+          assemble_status=0
+          if [ "$ASSEMBLE_REQUIRED" = "true" ]; then
+            run_phase assemble assemble_phase
+            assemble_status=$?
+          else
+            : > "$pipeline_dir/assemble.log"
+            write_status assemble 0
+          fi
 
-      - name: Save Vitest related graph (solo su main)
-        # La chiave include l'hash di questo file: ogni PR che lo tocca coniava
-        # una voce `vitest-transform-*` propria. Salvata solo su main.
-        if: ${{ github.ref == 'refs/heads/main' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && steps.vitest-cache.outputs.cache-hit != 'true') }}
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            node_modules/.vite-independent
-            node_modules/.vite-dependent
-            node_modules/.cache/node-compile
-            .cache/vitest-related
-          key: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}
+          if [ "$ASSEMBLE_REQUIRED" != "true" ] || [ "$assemble_status" -eq 0 ]; then
+            run_phase vitest_related vitest_phase
+          else
+            echo "Skipping vitest related because Assemble + migrate failed." > "$pipeline_dir/vitest_related.log"
+            write_status vitest_related 1
+          fi
 
-      - name: Upload related test timing
-        # always() so we still collect timings when the run is red (a slow test
-        # that times out is exactly the data point we want for re-balancing).
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always()) }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: shard-timing-related
-          path: shard-timing-related.json
-          retention-days: 7
-          if-no-files-found: ignore
+          run_phase seo_source env BUILD_LOCALE='' VITEST_SKIP_LIVE_DATA='true' VITEST_CACHE_DIR=node_modules/.vite-related VITEST_MAX_WORKERS=3 npm run gate:seo-source
 
-      - name: Report Vitest failures on PR
-        # The Vitest step can fail before the review chain; this reporter must
-        # still run and must never mask the original gate. On a green Vitest
-        # step it marks a previous failure report as resolved: left as it was,
-        # the sticky comment read as a current red on a green PR. A skipped
-        # Vitest step (an earlier gate failed) proves nothing and is left out.
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && !cancelled() && github.event_name == 'pull_request' && (steps.vitest_related.outcome == 'failure' || steps.vitest_related.outcome == 'success')) }}
-        continue-on-error: true
+          # Wait until all detached independent source gates have published status and exited
+          # cleanly so TSC never contends with independent gates or Vitest.
+          gates_drained=true
+          if [ -s "$gates_dir/expected-labels" ]; then
+            wait_start=$(date +%s)
+            while IFS= read -r label; do
+              [ -n "$label" ] || continue
+              while [ ! -s "$gates_dir/$label.status" ]; do
+                if [ $(( $(date +%s) - wait_start )) -ge 300 ]; then
+                  gates_drained=false
+                  break 2
+                fi
+                sleep 1
+              done
+              gate_pid=$(cat "$gates_dir/$label.pid" 2>/dev/null || true)
+              gate_pgid=$(cat "$gates_dir/$label.pgid" 2>/dev/null || true)
+              if [ -n "$gate_pid" ] && printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
+                node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$pipeline_pgid" wait </dev/null >/dev/null 2>&1 || {
+                  gates_drained=false
+                  break
+                }
+              fi
+            done < "$gates_dir/expected-labels"
+          fi
+          if [ "$gates_drained" = "true" ]; then
+            : > "$pipeline_dir/typecheck.started"
+            run_phase typecheck env NODE_OPTIONS=--max-old-space-size=10240 bash scripts/ci/sample-mem-during.sh -- npm run typecheck:gate
+          else
+            echo "::error::independent gates failed to drain cleanly; skipping detached typecheck" > "$pipeline_dir/typecheck.log"
+            write_status typecheck 1
+          fi
+          EOF
+          chmod +x "$pipeline_dir/run.sh"
+          nohup setsid --wait bash "$pipeline_dir/run.sh" > "$pipeline_dir/launcher.log" 2>&1 < /dev/null &
+          printf '%s\n' "$!" > "$pipeline_dir/launcher.pid"
+
+      # Sibling-class surfacer (zero-agent, ADVISORY — never fails). Il finding
+      # reviewer più ricorrente dopo il body-contract è il 🔴 "stesso antipattern
+      # nel file gemello" (sibling-class-fix). check-sibling-patterns.mjs calcola
+      # i candidati in modo deterministico; lo step posta una sticky comment così
+      # (a) l'autore la vede PRIMA della review, (b) il reviewer non rifà la grep.
+      - name: Surface sibling candidates
+        id: sib
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
         env:
-          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          RUN_ID: ${{ github.run_id }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          VITEST_OUTCOME: ${{ steps.vitest_related.outcome }}
-          VITEST_REPORT_FILES: shard-timing-related.json
-        run: node scripts/ci/report-vitest-failure.mjs
+          BASE_REF: ${{ github.base_ref }}
+          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
+          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
+          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
+          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
+          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
+          # that ref was never created either. `--base "origin/$BASE_REF"`
+          # below therefore never resolved, and resolve-merge-base.mjs's
+          # blocking-skip (issue #5195) fired on every run instead of the
+          # sibling analysis actually running.
+          sibling_base="origin/$BASE_REF"
+          if [ "${RECOVERY_IS:-false}" = "true" ]; then
+            # The recovery branch restores the complete tree from this healthy
+            # parent while origin/main is still the deliberately truncated
+            # ledger tip. Re-fetching the truncated base here needlessly
+            # downloads the damaged history and can leave the advisory step
+            # waiting for minutes before the scanner starts.
+            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
+            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
+            sibling_base=origin/recovery-main-base
+          else
+            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
+              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
+          fi
+          node scripts/ci/check-sibling-patterns.mjs --base "$sibling_base" --json > sibling-report.json
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('sibling-report.json','utf8'));
+            console.log('candidates=' + r.candidates.length);
+          " >> "$GITHUB_OUTPUT"
+      - name: Post sibling-check comment (advisory)
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        # ADVISORY: posta un commento sticky, non decide nulla. Senza le due
+        # righe qui sotto una 500 TRANSITORIA dell'API GitHub sulla
+        # `listComments` faceva fallire lo step e con lui l'INTERO job
+        # `contract` — cioe' il gate di merge — su una PR il cui body era
+        # gia' conforme. Misurato il 2026-08-12: #5663 e #5667 rosse nello
+        # stesso minuto con `HttpError: fetch failed / status: 500` su
+        # GET /issues/<n>/comments. Costo reale: un giro di review in piu',
+        # che qui vuole una vitest da ~18 minuti, ed e' una delle vie per cui
+        # una PR sana finisce etichettata `stale-review`.
+        #
+        # `retries` copre il caso transitorio: github-script NON esenta i 5xx
+        # (retry-exempt-status-codes = 400/401/403/404/422), quindi una 500
+        # viene ritentata. `continue-on-error` e' la rete sotto: nemmeno un
+        # guasto persistente dell'API deve poter arrossare un gate di merge
+        # per un commento consultivo.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const STICKY = '<!-- sibling-check -->';
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('sibling-report.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
 
-      # Chiude la finestra di self-cancel PRIMA di review, autorebase e
-      # auto-merge (vedi `Start superseded-head watcher`). `always()`: va chiusa
-      # anche dopo un rosso, perche' gli step `always()` a valle non devono
-      # poter essere interrotti a meta'.
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const prior = comments.find(c => (c.body || '').includes(STICKY));
+
+            // Issue #5195: `skipped` = l'analisi NON è girata (merge-base non
+            // calcolabile). Cadeva nel ramo `!candidates.length` e postava
+            // «✅ Sibling-check OK», cioè un all-clear affermativo per uno sweep
+            // mai eseguito — il reviewer smetteva di cercare proprio quando
+            // nessuno aveva guardato. Ramo esplicito e sticky sempre creato.
+            if (report.skipped) {
+              const body = `${STICKY}\n🚫 **Sibling-check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
+                `(base \`${report.base}\`). Nessun file gemello è stato verificato: **non è un via libera**. ` +
+                `Il sweep AGENTS.md #6 va fatto a mano su questa PR, oppure rilancia il job con una base risolvibile.`;
+              if (prior) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              }
+              core.warning(`sibling-check skipped: ${report.reason || 'unresolvable-merge-base'} — nessun sibling verificato.`);
+              return;
+            }
+
+            if (!report.candidates.length) {
+              // All-clear: aggiorna lo sticky se esisteva (diff cambiato), mai crearne uno nuovo.
+              if (prior) {
+                await github.rest.issues.updateComment({
+                  owner, repo, comment_id: prior.id,
+                  body: `${STICKY}\n✅ **Sibling-check OK** — nessun file gemello non toccato condivide i costrutti modificati da questo diff.`,
+                });
+              }
+              core.info('No sibling candidates.');
+              return;
+            }
+
+            const TOP = 10;
+            // I candidati arrivano gia' ordinati forte-prima (check-sibling-patterns,
+            // 2026-09-05), quindi questi TOP 10 sono i piu' agganciati e non i primi
+            // in ordine alfabetico. `[debole]` = un solo identificatore nudo condiviso:
+            // resta da guardare, ma e' il secchio dove sta quasi tutto il rumore.
+            const rows = report.candidates.slice(0, TOP).map(c =>
+              `- ${c.strength ? '**[' + c.strength + ']** ' : ''}\`${c.file}\` — costrutti condivisi: ${c.tokens.slice(0, 5).map(t => '\`' + t + '\`').join(', ')}`
+            ).join('\n');
+            const more = report.candidates.length > TOP
+              ? `\n…e altri ${report.candidates.length - TOP} candidati (run locale: \`node scripts/ci/check-sibling-patterns.mjs\`).`
+              : '';
+            const body = [
+              STICKY,
+              `⚠️ **Sibling-check** (advisory, euristico — AGENTS.md #6 / bucket \`sibling-class-fix\`): ` +
+              `${report.candidates.length} file NON toccati da questa PR condividono costrutti che il diff modifica. ` +
+              `Per ciascuno: stesso antipattern? → fix nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
+              rows + more,
+              `_Candidati ≠ verdetto: il token-match surfaca, non conferma. Ricalcolato a ogni push._`,
+            ].join('\n\n');
+
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      # Below-floor-bridge surfacer (zero-agent, ADVISORY — never fails; issue
+      # #3659, escalated bucket reviewer-finding/canonical-sitemap). The ONE
+      # sub-pattern of that bucket with a proven, prose-didn't-prevent-it
+      # recurrence (#3594's own reviewer found 5 more untouched sibling loops
+      # in the same file after the fix pattern was introduced): a canton-scoped
+      # SSG generation loop that `continue`s past a job-count floor/threshold
+      # without emitting the documented noindex bridge (AGENTS.md § Static SEO
+      # Pages). check-below-floor-bridge.mjs surfaces candidates deterministically
+      # (scans the FULL current content of touched build-plugins/*.ts files, not
+      # just the diff hunk — the recurrence was caught in untouched siblings of a
+      # touched file) plus a self-map drift check (new bridge call added without
+      # touching searchConsoleCompat.ts).
+      - name: Surface below-floor-bridge candidates
+        id: bfb
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          RECOVERY_IS: ${{ steps.recovery_context.outputs.is_recovery }}
+          RECOVERY_BASE_SHA: ${{ steps.recovery_context.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          # Explicit destination refspec (sibling of issue #6058, tests.yml): a
+          # bare `git fetch origin "$BASE_REF"` only updates FETCH_HEAD, never
+          # `refs/remotes/origin/$BASE_REF` — this checkout is of the PR head
+          # SHA (`ref: ${{ github.event.pull_request.head.sha }}` above), so
+          # that ref was never created either. `--base "origin/$BASE_REF"`
+          # below therefore never resolved, and resolve-merge-base.mjs's
+          # blocking-skip (issue #5195) fired on every run instead of the
+          # sibling analysis actually running.
+          below_floor_base="origin/$BASE_REF"
+          if [ "${RECOVERY_IS:-false}" = "true" ]; then
+            git update-ref refs/remotes/origin/main "$RECOVERY_BASE_SHA"
+            git update-ref refs/remotes/origin/recovery-main-base "$RECOVERY_BASE_SHA"
+            below_floor_base=origin/recovery-main-base
+          else
+            git rev-parse --verify --quiet "refs/remotes/origin/$BASE_REF^{commit}" >/dev/null \
+              || git fetch --no-tags --filter=tree:0 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF" --quiet || true
+          fi
+          node scripts/ci/check-below-floor-bridge.mjs --base "$below_floor_base" --json > below-floor-bridge-report.json
+          node -e "
+            const r = JSON.parse(require('fs').readFileSync('below-floor-bridge-report.json','utf8'));
+            console.log('gapFiles=' + r.gapsByFile.length);
+          " >> "$GITHUB_OUTPUT"
+      - name: Post below-floor-bridge comment (advisory)
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (!cancelled() && github.event_name == 'pull_request') }}
+        # Stessa classe dello step sibling-check qui sopra, stessa fix: e'
+        # advisory, quindi non deve poter far cadere il gate `contract`.
+        # Tenerne uno solo protetto lascerebbe la meta' del difetto in piedi.
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const STICKY = '<!-- below-floor-bridge-check -->';
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('below-floor-bridge-report.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const prior = comments.find(c => (c.body || '').includes(STICKY));
+
+            const hasGaps = report.gapsByFile && report.gapsByFile.length > 0;
+            const selfMap = report.selfMap;
+
+            // Issue #5195, stesso difetto del sibling-check qui sopra.
+            if (report.skipped) {
+              const body = `${STICKY}\n🚫 **Below-floor-bridge check NON ESEGUITO** — \`${report.reason || 'merge-base non calcolabile'}\` ` +
+                `(base \`${report.base}\`). Nessun loop è stato analizzato: **non è un via libera**.`;
+              if (prior) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              }
+              core.warning(`below-floor-bridge skipped: ${report.reason || 'unresolvable-merge-base'}.`);
+              return;
+            }
+
+            if (!hasGaps && !selfMap) {
+              if (prior) {
+                await github.rest.issues.updateComment({
+                  owner, repo, comment_id: prior.id,
+                  body: `${STICKY}\n✅ **Below-floor-bridge check OK** — nessun loop canton-scoped con floor/soglia + \`continue\` senza bridge, nessun nuovo bridge senza tocco a \`searchConsoleCompat.ts\`.`,
+                });
+              }
+              core.info('No below-floor-bridge candidates.');
+              return;
+            }
+
+            const gapRows = (report.gapsByFile || []).map(f =>
+              `- \`${f.file}\`\n${f.gaps.map(g => `  - L${g.line}: \`${g.guard}\``).join('\n')}`
+            ).join('\n');
+            const selfMapRow = selfMap ? `\n\n⚠️ ${selfMap.message}` : '';
+            const body = [
+              STICKY,
+              `⚠️ **Below-floor-bridge check** (advisory, euristico — AGENTS.md § Static SEO Pages / issue #3659): ` +
+              (hasGaps ? `${report.gapsByFile.length} file con possibile below-floor-bridge omission.` : ''),
+              gapRows + selfMapRow,
+              `Il guard salta la pagina senza emettere un bridge noindex? → estendi renderBelowFloorBridge/emit*BelowFloorBridge ` +
+              `+ il self-map in \`searchConsoleCompat.ts\` nella STESSA PR, oppure giustifica in \`## Non implementato\`.`,
+              `_Candidato ≠ verdetto: regex-match, non AST. Ricalcolato a ogni push._`,
+            ].join('\n\n');
+
+            if (prior) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: prior.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
       - name: Stop superseded-head watcher
         if: ${{ always() && steps.body_contract.outcome != 'failure' && steps.head_watch.outcome == 'success' }}
         continue-on-error: true
@@ -4254,92 +3700,6 @@ jobs:
       # publisher.  Materialize a fresh, base-pinned cone immediately before
       # either publisher and pass it at step scope; a PR lifecycle hook cannot
       # rewrite the path selected here.
-      - name: Refresh trusted review policy before automatic publishers
-        id: review_policy_publishers
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && (steps.tier.outputs.tier == 'tests-only' || steps.tier.outputs.tier == 'carry-forward') }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          POLICY_REF: ${{ steps.policy_ref.outputs.sha }}
-          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
-        run: |
-          set -euo pipefail
-          source "$RUNNER_TEMP/trusted-policy-downloader.sh"
-          policy_root="${RUNNER_TEMP}/review-policy-publish-${GITHUB_RUN_ID}"
-          rm -rf "$policy_root"
-          mkdir -p "$policy_root"
-          for trusted_path in \
-            scripts/ci/prefetch-review-diff.mjs \
-            scripts/ci/review-test-policy.mjs \
-            scripts/ci/lib/fetchPrFiles.mjs \
-            scripts/ci/lib/review-input-revision.mjs \
-            scripts/ci/lib/pr-review-admission.mjs \
-            scripts/ci/lib/constants.mjs \
-            scripts/ci/lib/false-positive-declaration.mjs \
-            scripts/lib/pr-body-closes-check.mjs \
-            scripts/lib/pr-body-sections-check.mjs \
-            scripts/lib/loop-fleet-contract.mjs \
-            scripts/lib/githubApiHeaders.mjs \
-            functions/src/githubApiHeaders.js; do
-            download_main "${trusted_path}" "$policy_root/$trusted_path"
-          done
-          for trusted_file in \
-            "$policy_root/scripts/ci/review-test-policy.mjs" \
-            "$policy_root/scripts/ci/lib/fetchPrFiles.mjs" \
-            "$policy_root/scripts/ci/lib/review-input-revision.mjs" \
-            "$policy_root/scripts/ci/lib/pr-review-admission.mjs"; do
-            node --check "$trusted_file"
-          done
-          printf 'root=%s\n' "$policy_root" >> "$GITHUB_OUTPUT"
-
-      - name: Publish automatic LGTM for a tests-only PR
-        id: test_only_review
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && steps.tier.outputs.tier == 'tests-only' }}
-        # A review created with GITHUB_TOKEN is authored by
-        # github-actions[bot] and is suppressed from downstream
-        # pull_request_review consumers. The automatic approval must therefore
-        # use the installation token minted above, just like carry-forward.
-        env:
-          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
-          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
-          REVIEW_REVISION: ${{ steps.review_input.outputs.review_revision }}
-          REVIEW_POLICY_ROOT: ${{ steps.review_policy_publishers.outputs.root }}
-        run: |
-          set -euo pipefail
-          if [ -z "${APP_TOKEN:-}" ]; then
-            echo "::error::Token App assente: la review tests-only non puo' riattivare i consumer pull_request_review."
-            exit 1
-          fi
-          GH_TOKEN="$APP_TOKEN" node "$REVIEW_POLICY_ROOT/scripts/ci/review-test-policy.mjs" post
-
-      - name: Publish carry-forward LGTM (code contribution unchanged)
-        id: carry_forward_review
-        # Zero modello: il tier step ha provato che nessun file code della PR
-        # e' cambiato dall'ultima review LGTM e che il fingerprint del
-        # contributo e' identico. Lo script rilegge PR e review, rifa' la
-        # stessa verifica e pubblica sulla HEAD esatta con il token App (la
-        # stessa identita' del reviewer). Il review gate sotto la riverifica
-        # da capo; senza token App lo step fallisce e il gate resta rosso.
-        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && steps.tier.outputs.tier == 'carry-forward' }}
-        env:
-          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
-          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
-          CARRY_PRIOR_REVIEW: ${{ steps.tier.outputs.carry_prior_review }}
-          CARRY_PRIOR_COMMIT: ${{ steps.tier.outputs.carry_prior_commit }}
-          CARRY_FINGERPRINT: ${{ steps.tier.outputs.carry_fingerprint }}
-          REVIEW_REVISION: ${{ steps.review_input.outputs.review_revision }}
-          REVIEW_POLICY_ROOT: ${{ steps.review_policy_publishers.outputs.root }}
-        run: |
-          set -euo pipefail
-          if [ -z "${APP_TOKEN:-}" ]; then
-            echo "::error::Token App assente: il carry-forward non puo' pubblicare con l'identita' del reviewer. Rilancia la run."
-            exit 1
-          fi
-          GH_TOKEN="$APP_TOKEN" node "$REVIEW_POLICY_ROOT/scripts/ci/lib/review-carry-forward.mjs" post
-
       - name: Run Codex Luna Max review
         # Tetto sullo step (classe #7310: nessun tetto sotto il cap del job →
         # morte `cancelled` che nessun `if: failure()` vede). Qui il cap del job
@@ -4656,11 +4016,749 @@ jobs:
           fi
           echo "Review step completed without an unrecovered transient API error."
 
+      # These source gates are independent and have no outputs consumed by
+      # later steps. Run them concurrently inside one documented `run` step;
+      # `continue-on-error` lets the remaining diagnostics run, while the
+      # collector near the end makes any failure blocking.
+      - name: Run source guards in parallel
+        id: source-guards
+        continue-on-error: true
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.body_contract.outcome != 'failure' }}
+        env:
+          RUN_BROWSER_GRAPH: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_WEBHOOK_BOUNDARY: ${{ steps.body_contract.outcome != 'failure' }}
+          RUN_ADSENSE: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_LOOKBEHIND: ${{ steps.body_contract.outcome != 'failure' && github.event_name == 'pull_request' }}
+          RUN_NUMBER_ENV_FALLBACK: ${{ steps.body_contract.outcome != 'failure' && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'merge_group') }}
+        run: |
+          set +e
+          state_dir="${RUNNER_TEMP}/tests-source-guards"
+          mkdir -p "$state_dir"
+          pids=()
+          labels=()
+          start_gate() {
+            local label="$1"
+            shift
+            "$@" > "$state_dir/$label.log" 2>&1 &
+            pids+=("$!")
+            labels+=("$label")
+          }
+          if [ "$RUN_BROWSER_GRAPH" = "true" ]; then
+            start_gate browser-graph node scripts/ci/assert-browser-graph-node-free.mjs
+          fi
+          if [ "$RUN_WEBHOOK_BOUNDARY" = "true" ]; then
+            start_gate webhook-boundary node scripts/ci/assert-webhook-ranking-imports.mjs
+          fi
+          if [ "$RUN_ADSENSE" = "true" ]; then
+            start_gate adsense node scripts/ci/check-cls-ad-slots.mjs
+          fi
+          if [ "$RUN_LOOKBEHIND" = "true" ]; then
+            start_gate lookbehind node scripts/ci/check-client-lookbehind.mjs
+          fi
+          if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
+            start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
+          fi
+          start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
+          start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
+          # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
+          # (data/jobs.json is 539 MB). AST lint on EVERY PR: the related-test
+          # selector only ran the old name-based guard when a PR happened to touch
+          # one of the readers it listed. Also covered by
+          # tests/check-large-dataset-reads.test.ts.
+          start_gate large-dataset-reads node scripts/ci/check-large-dataset-reads.mjs
+          failures=0
+          for i in "${!pids[@]}"; do
+            status=0
+            wait "${pids[$i]}" || status=$?
+            echo "[${labels[$i]}] exit=$status"
+            cat "$state_dir/${labels[$i]}.log"
+            if [ "$status" -ne 0 ]; then
+              failures=1
+            fi
+          done
+          exit "$failures"
+
+      # Blocking gate (escalation #1954, bucket reviewer-finding/cls-layout 6×/14d):
+      # forbid hard-coded AdSense <ins> in build-plugins. Only adSlotHtml() may emit
+      # the raw ad markup; its min-height/format come from the registry
+      # services/adsenseSlots.ts so the reserved space matches the real ad unit →
+      # zero CLS (the #1910 280-vs-400px regression). Zero-Claude, exits 1 on
+      # violation. Also covered by tests/check-cls-ad-slots.test.ts in the vitest gate.
+      # Gli ultimi due gate sono script node indipendenti fra loro e da tutto il
+      # resto: non producono output consumati da altri step, leggono solo il
+      # working tree e il loro unico effetto è far fallire il job. Girano quindi
+      # in `background:` sovrapposti ai due "Post ... comment" sopra, che sono
+      # I/O verso l'API GitHub. Un gate rosso fa comunque fallire il job (stesso
+      # comportamento verificato live su post-deploy-validate-live, probe run
+      # 28352247167); il `wait-all` sotto li rijoina prima della fine del job.
+      # Blocking gate (#1996 → #1999): forbid regex lookbehind ((?<=/(?<!) in
+      # client-bundled source. Older Safari/WebKit throws "invalid group specifier
+      # name" at parse time → crashed job-detail render for Google Jobs traffic (lost
+      # ad impressions). build-plugins/ + scripts/ are build-time (Node) → exempt.
+      # Comment-aware; zero-Claude. Also covered by tests/check-client-lookbehind.test.ts.
+      # Blocking gate (#7300 → #7344): forbid `Number(process.env.X || N)`. The
+      # fallback INSIDE Number() only applies when the variable is unset, so a
+      # non-numeric value yields NaN — which never throws and quietly removes
+      # caps, concurrency limits and deadlines. `Number(process.env.X) || N` is
+      # fine (NaN is falsy there). Correct form: intFromEnv() from
+      # scripts/lib/int-from-env.mjs. Comment-aware; zero-Claude. Also covered
+      # by tests/int-from-env.test.ts.
+      # NB: niente `if:` qui, ed è una constatazione, non una dimenticanza. Un
+      # primo tentativo gli aveva messo la stessa condizione dei due
+      # `background:` qui sopra (rijoinare solo ciò che si è forkato, dato che
+      # nel job fuso questo step gira anche su push mentre prima il job
+      # `contract` era `pull_request`-only). GitHub ha rifiutato l'intero file:
+      # run 32936857718, `failure` con ZERO job, cioè la firma del workflow
+      # invalido. Uno step `wait-all` accetta `name` e `wait-all`, non `if`.
+      # Il join a vuoto su push è comunque innocuo: senza step in background da
+      # attendere non c'è niente da aspettare.
+      #
+      # Quella lezione ora ha un guard, invece di vivere solo in questo
+      # commento: `tests/workflow-background-wait-schema.test.ts` rifiuta
+      # qualunque chiave diversa da `name`/`wait-all` su uno step di join, su
+      # TUTTI i workflow (51 join e 1.223 `background:` su 245 file, misurato
+      # 2026-08-26). Serviva un guard proprio perché nessuno degli attrezzi che
+      # si usano per validare un workflow in locale conosce queste due chiavi:
+      # actionlint, un `YAML.parse` e lo schema JSON di Actions tacciono tutti
+      # su un file che GitHub rifiuterà, e il rifiuto non arriva come errore di
+      # sintassi ma come una run `failure` con ZERO job — cioè, su questo file,
+      # il gate di merge che semplicemente non esiste per quel commit.
       # npm lifecycle hooks and the PR checkout run with the same runner
       # permissions as this job.  Re-materialize the complete trusted import
       # cone after those PR-controlled phases, into a fresh run-specific path,
       # before the marker and final gate.  The final steps use this output
       # explicitly instead of the mutable GITHUB_ENV value from bootstrap.
+      - name: Assemble + migrate
+        id: assemble_jobs
+        if: ${{ always() && !cancelled() && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (steps.assemble.outputs.required == 'true') }}
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          ASSEMBLE_TEST_SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ]; then
+            bash scripts/ci/wait-pipeline-phase.sh assemble 1200
+            exit $?
+          fi
+          if [ "$ASSEMBLE_TEST_SNAPSHOT_RESTORED" != "true" ]; then
+            node scripts/assemble-jobs-dataset.mjs --stats
+          else
+            echo "✅ Restored the validated hourly assemble snapshot; skipping full assembly"
+          fi
+          node scripts/migrate-all-known-job-slugs-canton-aware.mjs
+
+      - name: Report assemble snapshot outcome
+        id: assemble_snapshot_outcome
+        if: ${{ always() && !cancelled() && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && steps.assemble.outputs.required == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group') }}
+        continue-on-error: true
+        env:
+          ELIGIBILITY_OUTCOME: ${{ steps.hourly_snapshot_eligibility.outcome }}
+          ELIGIBLE: ${{ steps.hourly_snapshot_eligibility.outputs.eligible }}
+          ELIGIBILITY_REASON: ${{ steps.hourly_snapshot_eligibility.outputs.reason }}
+          SNAPSHOT_RUN_ID: ${{ steps.latest_hourly_snapshot.outputs.run_id }}
+          SELECT_OUTCOME: ${{ steps.latest_hourly_snapshot.outcome }}
+          SELECT_CLASS: ${{ steps.latest_hourly_snapshot.outputs.reason_class }}
+          SELECT_REASON: ${{ steps.latest_hourly_snapshot.outputs.reason }}
+          SNAPSHOT_KEY_OUTCOME: ${{ steps.hourly_snapshot_key.outcome }}
+          SNAPSHOT_KEY_ERROR: ${{ steps.hourly_snapshot_key.outputs.error }}
+          SNAPSHOT_CACHE_HIT: ${{ steps.hourly_snapshot_cache.outputs.cache-hit }}
+          SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored }}
+          SNAPSHOT_RESTORE_REASON: ${{ steps.hourly_snapshot_restore.outputs.reason }}
+          EXACT_CACHE_HIT: ${{ steps.assemble_cache.outputs.cache-hit }}
+          EXACT_CACHE_RETRY_HIT: ${{ steps.assemble_cache_retry.outputs.cache-hit }}
+        run: |
+          # `snapshot` is the snapshot-side cause and is set even when an exact
+          # assemble-jobs cache hit made the snapshot unnecessary.
+          if [ "$SNAPSHOT_RESTORED" = "true" ]; then
+            snapshot=hit; snapshot_reason="hourly snapshot from run ${SNAPSHOT_RUN_ID} restored"
+          elif [ "$ELIGIBILITY_OUTCOME" != "success" ]; then
+            snapshot=not-checked; snapshot_reason="eligibility check did not complete (${ELIGIBILITY_OUTCOME:-skipped})"
+          elif [ "$ELIGIBLE" != "true" ]; then
+            snapshot=ineligible; snapshot_reason="${ELIGIBILITY_REASON:-PR diff touches assemble inputs}"
+          elif [ -z "$SNAPSHOT_RUN_ID" ]; then
+            # The selector reports why no candidate was usable: none at all
+            # (absent), all too old (stale), all incompatible, or an API error.
+            if [ "$SELECT_OUTCOME" != "success" ]; then
+              snapshot=not-checked
+            else
+              case "$SELECT_CLASS" in
+                stale|incompatible|not-checked) snapshot="$SELECT_CLASS" ;;
+                *) snapshot=absent ;;
+              esac
+            fi
+            snapshot_reason="${SELECT_REASON:-no usable hourly snapshot manifest within 60 minutes}"
+          elif [ "$SNAPSHOT_KEY_OUTCOME" != "success" ]; then
+            case "$SNAPSHOT_KEY_ERROR" in
+              *"older than 60 minutes"*) snapshot=stale ;;
+              *"compatibility changed"*|*"output contract changed"*) snapshot=incompatible ;;
+              *) snapshot=not-checked ;;
+            esac
+            snapshot_reason="run ${SNAPSHOT_RUN_ID}: ${SNAPSHOT_KEY_ERROR:-cache key not computed (${SNAPSHOT_KEY_OUTCOME:-skipped})}"
+          elif [ "$SNAPSHOT_CACHE_HIT" != "true" ]; then
+            snapshot=cache-miss; snapshot_reason="snapshot cache of run ${SNAPSHOT_RUN_ID} not found"
+          else
+            snapshot=restore-rejected; snapshot_reason="run ${SNAPSHOT_RUN_ID}: ${SNAPSHOT_RESTORE_REASON:-restore did not report a reason}"
+          fi
+          if [ "$SNAPSHOT_RESTORED" = "true" ]; then
+            outcome=hit; reason="$snapshot_reason"
+          elif [ "$EXACT_CACHE_HIT" = "true" ] || [ "$EXACT_CACHE_RETRY_HIT" = "true" ]; then
+            outcome=exact-cache-hit; reason="exact assemble-jobs cache restored; snapshot: ${snapshot_reason}"
+          else
+            case "$snapshot" in
+              ineligible) outcome=ineligible ;;
+              absent) outcome=absent ;;
+              not-checked) outcome=cold ;;
+              *) outcome=incompatible ;;
+            esac
+            reason="${snapshot_reason}; cold assembly"
+          fi
+          line="outcome=${outcome} snapshot=${snapshot} reason=${reason}"
+          echo "::notice title=assemble-snapshot-outcome::${line}"
+          echo "assemble-snapshot-outcome: ${line}" >> "$GITHUB_STEP_SUMMARY"
+
+      # Publish the exact snapshot as soon as assembly and migration succeed.
+      # Saving here lets main seed the cache before the longer test and review
+      # steps, and still runs before any later test failure.
+      # Save solo su main: una PR salvava ~95 MB per push in uno scope che solo
+      # la PR stessa legge (25 voci = 2,4 GB del pool Actions da 10 GiB). Il
+      # restore resta per tutti; main e' l'unico ref che gli altri leggono.
+      - name: Save assemble-jobs cache
+        if: ${{ github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.hourly_snapshot_restore.outputs.restored != 'true' && steps.assemble_cache_key.outputs.key != '' && steps.assemble_cache.outputs.cache-hit != 'true' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/assemble-jobs
+          key: assemble-jobs-${{ runner.os }}-${{ steps.assemble_cache_key.outputs.key }}
+
+      # Publish the PR test snapshot from the push runs of main. Every one of
+      # these runs has just assembled the dataset (or restored the exact cache)
+      # that the seed would assemble, so the snapshot costs no assembly. It is
+      # an optimization, not a signal: every step here is continue-on-error and
+      # none of them can fail the job. The throttle lets a run publish only when
+      # no trusted producer run was created (captured) in the last 25 minutes:
+      # age counts from the producer's capture, not from its artifact.
+      #
+      # The capture time is the creation time of THIS run, which is the push
+      # event: the run's SHA was the head of main from then, so the dataset is
+      # never claimed fresher than the state it was built from. The checkout
+      # time or the end of the assembly would be minutes later and would stretch
+      # the 60 minute life of the snapshot past the real state of main.
+      - name: Decide whether to publish the test snapshot
+        id: snapshot_publish_gate
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' }}
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const decide = (publish, reason, capturedAt = '') => {
+              core.setOutput('publish', String(publish));
+              core.setOutput('captured_at', capturedAt);
+              core.info(`${publish ? 'Publishing' : 'Not publishing'} the test snapshot: ${reason}`);
+            };
+            try {
+              const selector = await import(pathToFileURL(
+                `${process.env.GITHUB_WORKSPACE}/scripts/ci/select-assemble-test-snapshot.mjs`,
+              ).href);
+              const owner = context.repo.owner;
+              const repo = context.repo.repo;
+              const now = Date.now();
+              const recent = await selector.findRecentTrustedManifest({
+                github, owner, repo, repositoryId: context.payload.repository.id,
+                now, withinMs: 25 * 60 * 1000,
+              });
+              if (recent) {
+                decide(false, `trusted producer run ${recent.run.id} captured at ${recent.run.created_at}, within the last 25 minutes`);
+                return;
+              }
+              const { data: run } = await github.rest.actions.getWorkflowRun({
+                owner, repo, run_id: context.runId,
+              });
+              const createdAt = Date.parse(run.created_at || '');
+              // A run that waited long in the queue would publish a manifest that
+              // is nearly expired and would still hold the throttle for 25 minutes.
+              if (!Number.isFinite(createdAt) || createdAt > now || now - createdAt > 30 * 60 * 1000) {
+                decide(false, `run created_at ${run.created_at} is missing, in the future or older than 30 minutes`);
+                return;
+              }
+              decide(true, `no trusted producer captured in the last 25 minutes; capture time ${run.created_at}`, new Date(createdAt).toISOString());
+            } catch (error) {
+              // Fail closed: this is only an optimization.
+              core.warning(`Could not decide on the test snapshot: ${error.message}`);
+              decide(false, 'the decision failed');
+            }
+
+      - name: Prepare PR test snapshot from the main push run
+        id: push_snapshot_prepare
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.snapshot_publish_gate.outputs.publish == 'true' }}
+        continue-on-error: true
+        env:
+          ASSEMBLE_TEST_SNAPSHOT_SOURCE_AT: ${{ steps.snapshot_publish_gate.outputs.captured_at }}
+          # The pre-assemble key: assembly may update auxiliary inputs after
+          # hashing them, and the snapshot stays tied to the key of its output.
+          ASSEMBLE_TEST_SNAPSHOT_SOURCE_CACHE_KEY: ${{ steps.assemble_cache_key.outputs.key }}
+        run: node scripts/ci/assemble-test-snapshot.mjs prepare
+
+      - name: Compute snapshot compatibility fingerprint (main push)
+        id: push_snapshot_fingerprint
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_prepare.outcome == 'success' }}
+        continue-on-error: true
+        run: node scripts/ci/assemble-test-snapshot.mjs fingerprint
+
+      - name: Compute test snapshot cache key (main push)
+        id: push_snapshot_key
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_fingerprint.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          ASSEMBLE_TEST_SNAPSHOT_METADATA_FILE: .cache/assemble-jobs-test-snapshot/test-snapshot.json
+          ASSEMBLE_TEST_SNAPSHOT_RUN_ID: ${{ github.run_id }}
+          ASSEMBLE_TEST_SNAPSHOT_RUN_ATTEMPT: ${{ github.run_attempt }}
+          ASSEMBLE_TEST_SNAPSHOT_COMPATIBILITY_FINGERPRINT: ${{ steps.push_snapshot_fingerprint.outputs.fingerprint }}
+        run: node scripts/ci/assemble-test-snapshot.mjs cache-key
+
+      # The key is content-addressed: when another run already saved it, this
+      # save only logs that the key is taken.
+      - name: Save test snapshot cache (main push)
+        id: push_snapshot_save
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/assemble-jobs-test-snapshot
+          key: ${{ steps.push_snapshot_key.outputs.key }}
+
+      # A manifest must never name a cache that does not exist: publish only
+      # when the exact key is now listed on main, whether this run saved it or
+      # an earlier one did. The listing can lag a save by a moment, so retry.
+      - name: Confirm the test snapshot cache exists (main push)
+        id: push_snapshot_exists
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
+        continue-on-error: true
+        uses: actions/github-script@v9
+        env:
+          SNAPSHOT_CACHE_KEY: ${{ steps.push_snapshot_key.outputs.key }}
+        with:
+          script: |
+            const key = process.env.SNAPSHOT_CACHE_KEY;
+            let exists = false;
+            try {
+              for (let attempt = 1; attempt <= 3 && !exists; attempt += 1) {
+                const { data } = await github.rest.actions.getActionsCacheList({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ref: 'refs/heads/main',
+                  key,
+                  per_page: 100,
+                });
+                exists = (data.actions_caches || []).some((cache) => cache && cache.key === key);
+                if (!exists && attempt < 3) await new Promise((resolve) => setTimeout(resolve, 5000));
+              }
+            } catch (error) {
+              core.warning(`Could not list the snapshot cache: ${error.message}`);
+            }
+            core.setOutput('exists', String(exists));
+            core.info(exists ? `Snapshot cache ${key} exists on main` : `Snapshot cache ${key} not found: no manifest is published`);
+
+      - name: Publish test snapshot manifest (main push)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_exists.outputs.exists == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: assemble-test-snapshot-manifest
+          path: .cache/assemble-jobs-test-snapshot/test-snapshot.json
+          if-no-files-found: error
+          retention-days: 3
+
+      # By age, not by count: see scripts/ci/prune-assemble-test-snapshots.mjs.
+      - name: Prune older test snapshots (main push)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.assemble_jobs.outcome == 'success' && steps.assemble_cache_key.outputs.key != '' && hashFiles(format('.cache/assemble-jobs/{0}/manifest.json', steps.assemble_cache_key.outputs.key)) != '' && steps.push_snapshot_key.outcome == 'success' && steps.push_snapshot_key.outputs.key != '' }}
+        continue-on-error: true
+        uses: actions/github-script@v9
+        env:
+          CURRENT_SNAPSHOT_CACHE_KEY: ${{ steps.push_snapshot_key.outputs.key }}
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { pruneAssembleTestSnapshots } = await import(pathToFileURL(
+              `${process.env.GITHUB_WORKSPACE}/scripts/ci/prune-assemble-test-snapshots.mjs`,
+            ).href);
+            await pruneAssembleTestSnapshots({
+              github, context, core, currentKey: process.env.CURRENT_SNAPSHOT_CACHE_KEY,
+            });
+
+      - name: vitest related (PR diff)
+        id: vitest_related
+        if: ${{ always() && !cancelled() && steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.assemble_jobs.outcome != 'failure' }}
+        env:
+          ASSEMBLE_REQUIRED: ${{ steps.assemble.outputs.required || 'true' }}
+          NODE_OPTIONS: --max-old-space-size=8192
+          VITEST_SKIP_LIVE_DATA: 'true'
+          VITEST_MAX_WORKERS: 1
+          VITEST_MAX_WORKERS_FALLBACK: 3
+          VITEST_POOL: forks
+          VITEST_CACHE_DIR: node_modules/.vite-related
+          CHANGED_PATHS_STATUS_FILE: changed-paths-status.txt
+          VITEST_SKIP_CORPUS_WIDE: 'true'
+          VITEST_REPORT_FILE: shard-timing-related.json
+          VITEST_RELATED_SELECTION_FILE: ${{ runner.temp }}/related-selection.json
+        run: |
+          set -euo pipefail
+          if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ]; then
+            bash scripts/ci/wait-pipeline-phase.sh vitest_related 1500
+            exit $?
+          fi
+          case "$ASSEMBLE_REQUIRED" in
+            true)
+              node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
+              ;;
+            false)
+              VITEST_DATASET_GROUP=independent \
+                node scripts/ci/run-related-tests.mjs --reporter=default --reporter=json --outputFile="$VITEST_REPORT_FILE"
+              ;;
+            *)
+              echo "::error::unexpected Assemble + migrate decision: $ASSEMBLE_REQUIRED"
+              exit 1
+              ;;
+          esac
+
+      - name: SEO source tests (same gate as deploy prep)
+        id: seo-source-gate
+        if: ${{ !cancelled() && steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && always() }}
+        timeout-minutes: 25
+        env:
+          BUILD_LOCALE: ''
+          VITEST_SKIP_LIVE_DATA: 'true'
+          VITEST_CACHE_DIR: node_modules/.vite-related
+          VITEST_MAX_WORKERS: 3
+        run: |
+          set -euo pipefail
+          if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ]; then
+            bash scripts/ci/wait-pipeline-phase.sh seo_source 1500
+            exit $?
+          fi
+          npm run gate:seo-source
+
+      - name: Collect independent source gates
+        id: collect-independent-gates
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() }}
+        env:
+          SOURCE_GUARDS_OUTCOME: ${{ steps.source-guards.outcome }}
+          INDEPENDENT_GATES_OUTCOME: ${{ steps.independent-gates.outcome }}
+        run: |
+          set +e
+          state_dir="${RUNNER_TEMP}/tests-independent-gates"
+          failures=0
+          tsc_safe_to_start=true
+          if [ "$SOURCE_GUARDS_OUTCOME" = "failure" ]; then
+            echo "source guards failed"
+            failures=1
+          fi
+          if [ "$INDEPENDENT_GATES_OUTCOME" != "skipped" ]; then
+            expected_file="$state_dir/expected-labels"
+            if [ ! -s "$expected_file" ]; then
+              echo "::error::independent gate expected roster is missing or empty"
+              failures=1
+              tsc_safe_to_start=false
+            else
+              while IFS= read -r -u 9 label; do
+                [ -n "$label" ] || {
+                  echo "::error::independent gate expected roster contains an empty label"
+                  failures=1
+                  tsc_safe_to_start=false
+                  continue
+                }
+                status_file="$state_dir/$label.status"
+                pid_file="$state_dir/$label.pid"
+                pgid_file="$state_dir/$label.pgid"
+                gate_pid=""
+                gate_timed_out=false
+                if [ ! -s "$pid_file" ]; then
+                  echo "::error::$label did not publish a PID"
+                  failures=1
+                  tsc_safe_to_start=false
+                else
+                  gate_pid="$(cat "$pid_file" 2>/dev/null || true)"
+                  if ! printf '%s\n' "$gate_pid" | grep -Eq '^[0-9]+$'; then
+                    echo "::error::$label published an invalid launcher PID: $gate_pid"
+                    echo "[$label] launcher log:"
+                    cat "$state_dir/$label.log" 2>/dev/null || true
+                    failures=1
+                    tsc_safe_to_start=false
+                    gate_pid=""
+                  fi
+                fi
+                gate_waited=0
+                gate_wait_limit=300
+                launcher_gone_reported=0
+                if [ -n "$gate_pid" ]; then
+                  while [ ! -s "$status_file" ]; do
+                    if [ "$gate_waited" -ge "$gate_wait_limit" ]; then
+                      echo "::error::$label did not publish a status within ${gate_wait_limit}s"
+                      echo "[$label] launcher log:"
+                      cat "$state_dir/$label.log" 2>/dev/null || true
+                      failures=1
+                      gate_timed_out=true
+                      break
+                    fi
+                    # The launcher PID is advisory: setsid can hand the actual
+                    # wrapper to a child while that child still writes status.
+                    # Wait on the atomic status file, but keep the wait bounded.
+                    if ! kill -0 "$gate_pid" 2>/dev/null && [ "$launcher_gone_reported" -eq 0 ]; then
+                      echo "::warning::$label launcher PID ended; waiting for the wrapper status file up to ${gate_wait_limit}s"
+                      launcher_gone_reported=1
+                    fi
+                    sleep 1
+                    gate_waited=$((gate_waited + 1))
+                  done
+                fi
+                if [ -s "$status_file" ]; then
+                  status="$(cat "$status_file" 2>/dev/null || true)"
+                  echo "[$label] exit=$status"
+                  cat "$state_dir/$label.log" 2>/dev/null || true
+                  case "$status" in
+                    ''|*[!0-9]*)
+                      echo "::error::$label published an invalid exit status: $status"
+                      failures=1
+                      ;;
+                    0) ;;
+                    *) failures=1 ;;
+                  esac
+                fi
+                if [ -n "$gate_pid" ]; then
+                  gate_pgid="$(cat "$pgid_file" 2>/dev/null || true)"
+                  if ! printf '%s\n' "$gate_pgid" | grep -Eq '^[0-9]+$'; then
+                    echo "::error::$label did not publish a valid isolated process group ID"
+                    failures=1
+                    tsc_safe_to_start=false
+                  else
+                    collector_pgid="$(ps -o pgid= -p "$$" 2>/dev/null | tr -d '[:space:]')"
+                    cleanup_mode="wait"
+                    if [ "$gate_timed_out" = "true" ]; then
+                      cleanup_mode="terminate-now"
+                    fi
+                    node scripts/ci/wait-for-detached-gate.mjs "$gate_pid" "$gate_pgid" "$collector_pgid" "$cleanup_mode" </dev/null
+                    cleanup_status=$?
+                    case "$cleanup_status" in
+                      0) ;;
+                      2)
+                        echo "::error::$label outlived its status; terminated its detached process group"
+                        failures=1
+                        ;;
+                      *)
+                        echo "::error::$label process group could not be confirmed stopped; TSC will not start"
+                        failures=1
+                        tsc_safe_to_start=false
+                        ;;
+                    esac
+                  fi
+                fi
+              done 9< "$expected_file"
+            fi
+          else
+            echo "independent gate step skipped; no detached gates were expected"
+          fi
+          if ! printf '%s\n' "tsc_safe_to_start=$tsc_safe_to_start" >> "$GITHUB_OUTPUT"; then
+            echo "::error::could not publish tsc_safe_to_start output"
+            failures=1
+          fi
+          exit "$failures"
+
+      # Wait until the collector has drained and cleaned up the detached gates.
+      # This step checks cancellation at its own start, so a cancel during the
+      # drain cannot launch the memory-heavy TSC process afterward.
+      - name: Typecheck after detached source gates
+        id: typecheck-gate
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && always() && !cancelled() && steps.collect-independent-gates.outputs.tsc_safe_to_start == 'true' && steps.body_contract.outcome != 'failure' }}
+        run: |
+          set -euo pipefail
+          if [ -s "${RUNNER_TEMP}/tests-pipeline/launcher.pid" ] || [ -s "${RUNNER_TEMP}/tests-pipeline/typecheck.started" ]; then
+            echo "[tsc] collecting detached typecheck run (started after Vitest + independent gates drained)"
+            bash scripts/ci/wait-pipeline-phase.sh typecheck 900
+            exit $?
+          fi
+          echo "[tsc] starting after detached independent gates"
+          env NODE_OPTIONS=--max-old-space-size=10240 \
+            bash scripts/ci/sample-mem-during.sh -- npm run typecheck:gate
+
+      - name: Save TypeScript incremental state (solo su main)
+        if: ${{ github.ref == 'refs/heads/main' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && steps.typecheck-gate.outcome == 'success' && steps.tsc-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/tsc
+          key: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
+
+      - name: Save Vitest related graph (solo su main)
+        if: ${{ github.ref == 'refs/heads/main' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && steps.vitest-cache.outputs.cache-hit != 'true') }}
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            node_modules/.vite-independent
+            node_modules/.vite-dependent
+            node_modules/.vite-related
+            node_modules/.cache/node-compile
+            .cache/vitest-related
+          key: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}-${{ github.sha }}
+
+      - name: Prune older tsc and vitest incremental caches (solo su main)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && !cancelled() && steps.body_contract.outcome != 'failure' }}
+        continue-on-error: true
+        uses: actions/github-script@v9
+        env:
+          CURRENT_TSC_KEY: tsc-incremental-${{ runner.os }}-${{ hashFiles('package-lock.json', 'tsconfig.json', 'tsconfig.ci.json', 'scripts/ci/check-typecheck-baseline.mjs') }}-${{ github.sha }}
+          CURRENT_VITEST_KEY: vitest-transform-${{ runner.os }}-${{ hashFiles('package-lock.json', 'vitest.config.ts', '.github/workflows/tests.yml') }}-${{ github.sha }}
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const pruner = await import(pathToFileURL(
+              `${process.env.GITHUB_WORKSPACE}/scripts/ci/prune-assemble-test-snapshots.mjs`,
+            ).href);
+            await pruner.pruneCachesByPrefix({
+              github, context, core,
+              prefix: `tsc-incremental-${process.env.RUNNER_OS || 'Linux'}-`,
+              currentKey: process.env.CURRENT_TSC_KEY,
+            });
+            await pruner.pruneCachesByPrefix({
+              github, context, core,
+              prefix: `vitest-transform-${process.env.RUNNER_OS || 'Linux'}-`,
+              currentKey: process.env.CURRENT_VITEST_KEY,
+            });
+
+      - name: Upload related test timing
+        # always() so we still collect timings when the run is red (a slow test
+        # that times out is exactly the data point we want for re-balancing).
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always()) }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: shard-timing-related
+          path: shard-timing-related.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Report Vitest failures on PR
+        # The Vitest step can fail before the review chain; this reporter must
+        # still run and must never mask the original gate. On a green Vitest
+        # step it marks a previous failure report as resolved: left as it was,
+        # the sticky comment read as a current red on a green PR. A skipped
+        # Vitest step (an earlier gate failed) proves nothing and is left out.
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && !cancelled() && github.event_name == 'pull_request' && (steps.vitest_related.outcome == 'failure' || steps.vitest_related.outcome == 'success')) }}
+        continue-on-error: true
+        env:
+          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          VITEST_OUTCOME: ${{ steps.vitest_related.outcome }}
+          VITEST_REPORT_FILES: shard-timing-related.json
+        run: node scripts/ci/report-vitest-failure.mjs
+
+      # Chiude la finestra di self-cancel PRIMA di review, autorebase e
+      # auto-merge (vedi `Start superseded-head watcher`). `always()`: va chiusa
+      # anche dopo un rosso, perche' gli step `always()` a valle non devono
+      # poter essere interrotti a meta'.
+      - name: Cleanup detached test pipeline
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && always() }}
+        continue-on-error: true
+        run: |
+          set +e
+          pipeline_dir="${RUNNER_TEMP}/tests-pipeline"
+          launcher_pid=$(cat "$pipeline_dir/launcher.pid" 2>/dev/null || true)
+          launcher_pgid=$(cat "$pipeline_dir/launcher.pgid" 2>/dev/null || true)
+          collector_pgid=$(ps -o pgid= -p "$$" 2>/dev/null | tr -d '[:space:]')
+          if [ -n "$launcher_pid" ] && printf '%s\n' "$launcher_pgid" | grep -Eq '^[0-9]+$'; then
+            node scripts/ci/wait-for-detached-gate.mjs "$launcher_pid" "$launcher_pgid" "$collector_pgid" wait </dev/null || true
+          fi
+
+      - name: Refresh trusted review policy before automatic publishers
+        id: review_policy_publishers
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && (steps.tier.outputs.tier == 'tests-only' || steps.tier.outputs.tier == 'carry-forward') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          POLICY_REF: ${{ steps.policy_ref.outputs.sha }}
+          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/trusted-policy-downloader.sh"
+          policy_root="${RUNNER_TEMP}/review-policy-publish-${GITHUB_RUN_ID}"
+          rm -rf "$policy_root"
+          mkdir -p "$policy_root"
+          for trusted_path in \
+            scripts/ci/prefetch-review-diff.mjs \
+            scripts/ci/review-test-policy.mjs \
+            scripts/ci/lib/fetchPrFiles.mjs \
+            scripts/ci/lib/review-input-revision.mjs \
+            scripts/ci/lib/pr-review-admission.mjs \
+            scripts/ci/lib/constants.mjs \
+            scripts/ci/lib/false-positive-declaration.mjs \
+            scripts/lib/pr-body-closes-check.mjs \
+            scripts/lib/pr-body-sections-check.mjs \
+            scripts/lib/loop-fleet-contract.mjs \
+            scripts/lib/githubApiHeaders.mjs \
+            functions/src/githubApiHeaders.js; do
+            download_main "${trusted_path}" "$policy_root/$trusted_path"
+          done
+          for trusted_file in \
+            "$policy_root/scripts/ci/review-test-policy.mjs" \
+            "$policy_root/scripts/ci/lib/fetchPrFiles.mjs" \
+            "$policy_root/scripts/ci/lib/review-input-revision.mjs" \
+            "$policy_root/scripts/ci/lib/pr-review-admission.mjs"; do
+            node --check "$trusted_file"
+          done
+          printf 'root=%s\n' "$policy_root" >> "$GITHUB_OUTPUT"
+
+      - name: Publish automatic LGTM for a tests-only PR
+        id: test_only_review
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && steps.tier.outputs.tier == 'tests-only' }}
+        # A review created with GITHUB_TOKEN is authored by
+        # github-actions[bot] and is suppressed from downstream
+        # pull_request_review consumers. The automatic approval must therefore
+        # use the installation token minted above, just like carry-forward.
+        env:
+          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          REVIEW_REVISION: ${{ steps.review_input.outputs.review_revision }}
+          REVIEW_POLICY_ROOT: ${{ steps.review_policy_publishers.outputs.root }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_TOKEN:-}" ]; then
+            echo "::error::Token App assente: la review tests-only non puo' riattivare i consumer pull_request_review."
+            exit 1
+          fi
+          GH_TOKEN="$APP_TOKEN" node "$REVIEW_POLICY_ROOT/scripts/ci/review-test-policy.mjs" post
+
+      - name: Publish carry-forward LGTM (code contribution unchanged)
+        id: carry_forward_review
+        # Zero modello: il tier step ha provato che nessun file code della PR
+        # e' cambiato dall'ultima review LGTM e che il fingerprint del
+        # contributo e' identico. Lo script rilegge PR e review, rifa' la
+        # stessa verifica e pubblica sulla HEAD esatta con il token App (la
+        # stessa identita' del reviewer). Il review gate sotto la riverifica
+        # da capo; senza token App lo step fallisce e il gate resta rosso.
+        if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && success() && steps.resolve.outputs.should_review == 'true' && steps.guard.outputs.skip != 'true' && steps.tier.outputs.tier == 'carry-forward' }}
+        env:
+          TRUSTED_GH_BIN: ${{ steps.trusted_gh.outputs.path }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+          CARRY_PRIOR_REVIEW: ${{ steps.tier.outputs.carry_prior_review }}
+          CARRY_PRIOR_COMMIT: ${{ steps.tier.outputs.carry_prior_commit }}
+          CARRY_FINGERPRINT: ${{ steps.tier.outputs.carry_fingerprint }}
+          REVIEW_REVISION: ${{ steps.review_input.outputs.review_revision }}
+          REVIEW_POLICY_ROOT: ${{ steps.review_policy_publishers.outputs.root }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_TOKEN:-}" ]; then
+            echo "::error::Token App assente: il carry-forward non puo' pubblicare con l'identita' del reviewer. Rilancia la run."
+            exit 1
+          fi
+          GH_TOKEN="$APP_TOKEN" node "$REVIEW_POLICY_ROOT/scripts/ci/lib/review-carry-forward.mjs" post
+
       - name: Refresh trusted review policy before final verdict
         id: review_policy_final
         if: ${{ steps.ledger_scope.outputs.ledger_only != 'true' && steps.body_contract.outcome != 'failure' && (always() && !cancelled() && steps.resolve.outputs.should_review == 'true') }}
