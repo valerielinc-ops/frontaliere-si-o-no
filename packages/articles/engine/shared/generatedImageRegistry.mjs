@@ -52,6 +52,7 @@ export const GENERATED_IMAGE_PROVIDERS = Object.freeze([
 ]);
 export const LICENSED_PHOTO_PROVIDERS = Object.freeze([
   'wikimedia',
+  'openverse',
   'pexels',
   'pixabay',
 ]);
@@ -76,13 +77,25 @@ const GENERATED_IMAGE_RECORD_LICENSE_URLS = Object.freeze({
   ...GENERATED_IMAGE_LICENSE_URLS,
   gemini: 'https://ai.google.dev/gemini-api/terms',
 });
+/**
+ * Openverse is only a search layer. The v1 policy admits a single catalogue,
+ * the WordPress Photo Directory, and only its CC0 1.0 photographs. Widening
+ * `OPENVERSE_ALLOWED_SOURCES` needs a PR that proves the new source can be
+ * re-verified at its origin (Openverse metadata can be years stale).
+ */
+export const OPENVERSE_ALLOWED_SOURCES = Object.freeze(['wordpress']);
+export const OPENVERSE_CC0_URL = 'https://creativecommons.org/publicdomain/zero/1.0/';
+export const OPENVERSE_SOURCE_PAGE_RE = /^https:\/\/wordpress\.org\/photos\/photo\/[0-9a-f]{10}\/?$/;
+export const OPENVERSE_SCOPES = Object.freeze(['article-hero']);
 export const LICENSED_PHOTO_LICENSE_URLS = Object.freeze({
   wikimedia: 'https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia',
+  openverse: OPENVERSE_CC0_URL,
   pexels: 'https://www.pexels.com/license/',
   pixabay: 'https://pixabay.com/service/license-summary/',
 });
 export const LICENSED_PHOTO_LICENSES = Object.freeze({
   wikimedia: Object.freeze(['CC0', 'Public domain', 'CC BY', 'CC BY-SA']),
+  openverse: Object.freeze(['CC0']),
   pexels: Object.freeze(['Pexels License']),
   pixabay: Object.freeze(['Pixabay Content License']),
 });
@@ -160,6 +173,9 @@ function allowedPhotoLicense(record) {
   if (!nonEmpty(record.license)) return false;
   if (record.provider === 'pexels') return record.license === 'Pexels License';
   if (record.provider === 'pixabay') return record.license === 'Pixabay Content License';
+  if (record.provider === 'openverse') {
+    return record.license === 'CC0' && normalizedPhotoLicenseFamily(record) === 'cc0';
+  }
   const family = normalizedPhotoLicenseFamily(record);
   const license = normalizeText(record.license).toLowerCase();
   if (family === 'cc0') return /^cc0(?:\s|$)|creative commons zero/.test(license);
@@ -173,6 +189,7 @@ function allowedPhotoLicenseUrl(record) {
   if (!/^https:\/\//i.test(String(record?.licenseUrl || ''))) return false;
   if (record.provider === 'pexels') return record.licenseUrl === LICENSED_PHOTO_LICENSE_URLS.pexels;
   if (record.provider === 'pixabay') return record.licenseUrl === LICENSED_PHOTO_LICENSE_URLS.pixabay;
+  if (record.provider === 'openverse') return record.licenseUrl === OPENVERSE_CC0_URL;
   const family = normalizedPhotoLicenseFamily(record);
   const url = String(record.licenseUrl);
   if (url === LICENSED_PHOTO_LICENSE_URLS.wikimedia) return true;
@@ -202,6 +219,10 @@ function photoAuthorUrlErrors(record) {
   const errors = [];
   if (PHOTO_AUTHOR_IMAGE_PATH_RE.test(parsed.pathname)) {
     errors.push('photo author.url must not point to an image file');
+  }
+  if (record.provider === 'openverse') {
+    // Creator links on Openverse are arbitrary personal sites: never persisted.
+    errors.push('openverse author.url is not allowed');
   }
   const allowedHosts = PHOTO_AUTHOR_HOSTS[record.provider];
   if (allowedHosts && !allowedHosts.includes(parsed.hostname.toLowerCase())) {
@@ -524,6 +545,13 @@ export function validateGeneratedImageRecord(record, {
     if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(String(pageUrl || ''))
       && record.provider === 'wikimedia') {
       errors.push('wikimedia sourcePageUrl must be a Commons file page');
+    }
+    if (record.provider === 'openverse') {
+      if (!OPENVERSE_SCOPES.includes(record.scope)) errors.push('openverse photos are only allowed for article-hero');
+      if (!OPENVERSE_SOURCE_PAGE_RE.test(String(record.sourcePageUrl || ''))) {
+        errors.push('openverse sourcePageUrl must be a WordPress Photo Directory page');
+      }
+      if (record.licenseFamily !== 'cc0') errors.push('openverse licenseFamily must be cc0');
     }
     if (record.provider === 'pexels' && !/^https:\/\/www\.pexels\.com\/photo\//i.test(String(pageUrl || ''))) {
       errors.push('pexels sourcePageUrl must be a Pexels photo page');

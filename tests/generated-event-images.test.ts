@@ -420,12 +420,12 @@ describe('generated event image policy', () => {
   });
 
   it('pins the event legacy envelope to eligible generated assets and rejects incomplete photos', () => {
-    const registry = JSON.parse(fs.readFileSync(
+    const liveRegistry = JSON.parse(fs.readFileSync(
       path.join(process.cwd(), 'data/event-image-library.json'),
       'utf8',
     ));
-    const contract = registry.legacyVision;
-    const eligible = registry.assets.filter((record) => record.schema === 1
+    const contract = liveRegistry.legacyVision;
+    const eligible = liveRegistry.assets.filter((record) => record.schema === 1
       && record.scope === 'event-library'
       && record.license === 'generated-provider'
       && GENERATED_IMAGE_PROVIDERS.includes(record.provider)
@@ -443,6 +443,24 @@ describe('generated event image policy', () => {
       && typeof record.vision.notes === 'string'
       && record.vision.notes.trim());
     const eligibleIds = eligible.map((record) => record.assetId).sort();
+    const livePhotosMissingForeground = liveRegistry.assets.filter((record) => record.kind === LICENSED_PHOTO_KIND
+      && !Object.hasOwn(record.vision || {}, 'contains_recognizable_foreground_person'));
+    // The live debt of photos without a foreground verdict fell to 0 with the
+    // cron refresh of 2026-12-14, so the rejection is proved on one synthetic
+    // incomplete photo added to a copy of the registry, not on live records.
+    const photoTemplate = liveRegistry.assets.find((record) => record.kind === LICENSED_PHOTO_KIND);
+    expect(photoTemplate).toBeDefined();
+    const incompletePhoto = structuredClone(photoTemplate);
+    incompletePhoto.assetId = 'event-photo-incomplete-fixture';
+    incompletePhoto.imageUrl = `/images/events/library/${incompletePhoto.assetId}.webp`;
+    incompletePhoto.sha256 = 'f'.repeat(64);
+    incompletePhoto.sourcePageUrl = incompletePhoto.sourcePageUrl.replace(/(File:|photo\/|photos\/)/, '$1fixture-');
+    delete incompletePhoto.vision.contains_recognizable_foreground_person;
+    const registry = {
+      ...liveRegistry,
+      ...(liveRegistry.assetCount !== undefined ? { assetCount: liveRegistry.assets.length + 1 } : {}),
+      assets: [...liveRegistry.assets, incompletePhoto],
+    };
     const photosMissingForeground = registry.assets.filter((record) => record.kind === LICENSED_PHOTO_KIND
       && !Object.hasOwn(record.vision || {}, 'contains_recognizable_foreground_person'));
 
@@ -455,8 +473,9 @@ describe('generated event image policy', () => {
     expect([...contract.assetIds].sort()).toEqual(eligibleIds);
     expect(eligible.every((record) => validateGeneratedImageRecordWithRegistry(record, registry).valid)).toBe(true);
     expect(registry.assets.filter((record) => record.vision?.contains_recognizable_foreground_person === true)).toHaveLength(0);
-    // cron-count-ok: intentionally tracked photo records still missing a foreground verdict.
-    expect(photosMissingForeground).toHaveLength(8);
+    // cron-count-ok: live photo records missing a foreground verdict; ratchet, it may only go down.
+    expect(livePhotosMissingForeground).toHaveLength(0);
+    expect(photosMissingForeground.map((record) => record.assetId)).toEqual([incompletePhoto.assetId]);
     expect(photosMissingForeground.every((record) => !contract.assetIds.includes(record.assetId))).toBe(true);
     expect(photosMissingForeground.every((record) => validateGeneratedImageRecordWithRegistry(record, registry).errors
       .includes('licensed-photo vision gate verdict is missing or rejected'))).toBe(true);
@@ -465,8 +484,8 @@ describe('generated event image policy', () => {
       allowLegacyVision: true,
     });
     expect(validation.valid).toBe(false);
-    // cron-count-ok: one validation error is expected for each incomplete licensed photo.
-    expect(validation.errors).toHaveLength(8);
+    // cron-count-ok: one validation error is expected for the synthetic incomplete licensed photo.
+    expect(validation.errors).toHaveLength(1);
     expect(validation.errors.every((error) => error.includes('licensed-photo vision gate verdict is missing or rejected'))).toBe(true);
 
     expect(validateEventImageRegistryForPublishedEvents([], registry)).toEqual({ valid: true, errors: [] });

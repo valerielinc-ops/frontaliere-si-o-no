@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import {
   extractFalImageData,
   extractPexelsPhoto,
+  extractOpenversePhotos,
   extractPixabayPhoto,
   extractTogetherImageData,
   articleHeroPhotoSearchQueries,
@@ -32,6 +33,7 @@ import {
   providerConfiguration,
   verifyGeneratedImage,
   verifyWikimediaExtmetadata,
+  verifyWordPressPhotoOrigin,
 } from '../packages/articles/engine/shared/generatedImageEngine.mjs';
 import {
   imageVisionRejectionError as pureImageVisionRejectionError,
@@ -39,7 +41,10 @@ import {
   isCompleteArticleHeroVisionVerdict as pureIsCompleteArticleHeroVisionVerdict,
   VISION_SCHEMA,
 } from '../packages/articles/engine/shared/generatedImageVision.mjs';
-import { LICENSED_PHOTO_KIND } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import {
+  LICENSED_PHOTO_KIND,
+  validateGeneratedImageRecord,
+} from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 
 const ENGINE = readFileSync(
   new URL('../packages/articles/engine/shared/generatedImageEngine.mjs', import.meta.url),
@@ -766,5 +771,233 @@ describe('generated image provider contracts', () => {
   it('reports missing credentials without exposing values', () => {
     expect(providerConfiguration('fal', {})).toEqual({ configured: false, reason: 'missing-key:FAL_KEY' });
     expect(providerConfiguration('pollinations', {})).toEqual({ configured: false, reason: 'missing-key:POLLINATIONS_API_KEY' });
+  });
+});
+
+describe('Openverse as a CC0-only catalogue (WordPress Photo Directory)', () => {
+  const CC0_URL = 'https://creativecommons.org/publicdomain/zero/1.0/';
+  const PAGE_URL = 'https://wordpress.org/photos/photo/0a1b2c3d4e/';
+  const IMAGE_URL = 'https://pd.w.org/2025/03/0a1b2c3d4e00000.00000000-2048x1365.jpeg';
+  const hit = (overrides: Record<string, unknown> = {}) => ({
+    id: '11111111-2222-3333-4444-555555555555',
+    title: 'Quiet museum hall with wooden benches',
+    foreign_landing_url: PAGE_URL,
+    url: IMAGE_URL,
+    creator: 'Test Creator',
+    creator_url: 'https://creator.example/me',
+    license: 'cc0',
+    license_version: '1.0',
+    license_url: CC0_URL,
+    provider: 'wordpress',
+    source: 'wordpress',
+    mature: false,
+    width: 2048,
+    height: 1365,
+    tags: [{ name: 'museum' }, { name: 'hall' }],
+    ...overrides,
+  });
+  const originHtml = (overrides: { license?: string; canonical?: string; creator?: string } = {}) => `<html><head>
+    <link rel="canonical" href="${overrides.canonical ?? PAGE_URL}" />
+    <script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ImageObject',
+      contentUrl: IMAGE_URL,
+      license: overrides.license ?? CC0_URL,
+      creator: { '@type': 'Person', name: overrides.creator ?? 'Test Creator' },
+    })}</script></head><body></body></html>`;
+  const passingVision = {
+    ok: true,
+    is_photograph: true,
+    is_topic_relevant: true,
+    contains_logo: false,
+    contains_recognizable_face: false,
+    contains_recognizable_foreground_person: false,
+    contains_text: false,
+    looks_like_specific_real_event: false,
+    notes: 'Fixture verdict.',
+  };
+  const heroSpec = {
+    scope: 'article-hero',
+    subject: 'museum hall',
+    title: 'Museum hall',
+    topic: 'museum',
+    keywords: ['museum'],
+  };
+
+  it('keeps Openverse out of every default chain', () => {
+    for (const chain of [
+      imageProviderSequence({ scope: 'article-hero' }),
+      imageProviderSequence({ scope: 'event-library' }),
+      imageProviderSequence({ scope: 'place' }),
+      imageProviderSequence({ kind: 'photo' }),
+    ]) {
+      expect(chain).not.toContain('openverse');
+    }
+    expect(imageProviderSequence({ chain: 'wikimedia, openverse, pexels' })).toEqual([
+      'wikimedia', 'openverse', 'pexels',
+    ]);
+    expect(providerConfiguration('openverse', {})).toEqual({ configured: true, reason: '' });
+  });
+
+  it('maps a WordPress CC0 hit and never keeps the creator URL', () => {
+    const [photo] = extractOpenversePhotos({ results: [hit()] });
+    expect(photo).toMatchObject({
+      type: 'photo',
+      license: 'CC0',
+      licenseFamily: 'cc0',
+      licenseUrl: CC0_URL,
+      author: { name: 'Test Creator' },
+      sourcePageUrl: PAGE_URL,
+      sourceImageUrl: IMAGE_URL,
+      tags: 'museum hall',
+    });
+    expect(photo.author).not.toHaveProperty('url');
+  });
+
+  it.each([
+    ['another catalogue (flickr)', { source: 'flickr', provider: 'flickr' }],
+    ['a stock catalogue (stocksnap)', { source: 'stocksnap', provider: 'stocksnap' }],
+    ['a Commons duplicate', { source: 'wikimedia', provider: 'wikimedia' }],
+    ['CC BY', { license: 'by', license_url: 'https://creativecommons.org/licenses/by/4.0/' }],
+    ['CC BY-NC', { license: 'by-nc', license_url: 'https://creativecommons.org/licenses/by-nc/4.0/' }],
+    ['public domain mark', { license: 'pdm', license_url: 'https://creativecommons.org/publicdomain/mark/1.0/' }],
+    ['a CC0 label with a non-CC0 URL', { license_url: 'https://example.org/license' }],
+    ['a CC0 label with an http URL', { license_url: 'http://creativecommons.org/publicdomain/zero/1.0/' }],
+    ['a different licence version', { license_version: '2.0' }],
+    ['mature content', { mature: true }],
+    ['a missing creator', { creator: '  ' }],
+    ['a non-photo landing page', { foreign_landing_url: 'https://wordpress.org/photos/author/someone/' }],
+    ['a look-alike landing host', { foreign_landing_url: 'https://wordpress.org.example/photos/photo/0a1b2c3d4e/' }],
+    ['an image outside pd.w.org', { url: 'https://cdn.example.org/photo.jpg' }],
+    ['a non-https image', { url: 'http://pd.w.org/photo.jpg' }],
+  ])('rejects %s before any download', (_label, overrides) => {
+    expect(extractOpenversePhotos({ results: [hit(overrides)] })).toEqual([]);
+  });
+
+  it('confirms the licence only from the origin page', () => {
+    expect(verifyWordPressPhotoOrigin(originHtml(), PAGE_URL)).toEqual({ author: 'Test Creator' });
+    expect(verifyWordPressPhotoOrigin(originHtml({ license: 'https://creativecommons.org/licenses/by/4.0/' }), PAGE_URL)).toBeNull();
+    expect(verifyWordPressPhotoOrigin(originHtml({ canonical: 'https://wordpress.org/photos/photo/ffffffffff/' }), PAGE_URL)).toBeNull();
+    expect(verifyWordPressPhotoOrigin(originHtml({ creator: ' ' }), PAGE_URL)).toBeNull();
+    expect(verifyWordPressPhotoOrigin('<html></html>', PAGE_URL)).toBeNull();
+  });
+
+  async function runOpenverse({
+    originStatus = 200,
+    origin = originHtml(),
+    apiResults = [hit()],
+    image = { width: 2000, height: 1200 },
+    spec = heroSpec,
+  }: {
+    originStatus?: number;
+    origin?: string;
+    apiResults?: unknown[];
+    image?: { width: number; height: number };
+    spec?: Record<string, unknown>;
+  } = {}) {
+    const outputDir = mkdtempSync(path.join(os.tmpdir(), 'openverse-engine-test-'));
+    const bytes = await sharp({
+      create: { width: image.width, height: image.height, channels: 3, background: { r: 90, g: 120, b: 150 } },
+    }).jpeg().toBuffer();
+    const requested: string[] = [];
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      const url = String(input);
+      requested.push(url);
+      if (url.startsWith('https://api.openverse.org/v1/images/')) {
+        return { ok: true, status: 200, json: async () => ({ results: apiResults }), text: async () => '' };
+      }
+      if (url === PAGE_URL) {
+        return { ok: originStatus === 200, status: originStatus, text: async () => origin };
+      }
+      if (url === IMAGE_URL) {
+        return {
+          ok: true,
+          status: 200,
+          headers: { get: () => 'image/jpeg' },
+          arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+        };
+      }
+      return { ok: false, status: 404, text: async () => 'unexpected URL' };
+    });
+    try {
+      const result = await generateImageFromSpec({ ...spec, assetId: 'openverse-engine-test' }, {
+        outputDir,
+        chain: ['openverse'],
+        verifyImage: async () => passingVision,
+      }).then((value) => ({ value, error: null as Error | null }), (error: Error) => ({ value: null, error }));
+      return { ...result, requested };
+    } finally {
+      vi.unstubAllGlobals();
+      rmSync(outputDir, { recursive: true, force: true });
+    }
+  }
+
+  it('builds a valid CC0 record from verified origin data and measured dimensions', async () => {
+    const { value, error, requested } = await runOpenverse();
+    expect(error).toBeNull();
+    const record = value!.record as Record<string, any>;
+    expect(record).toMatchObject({
+      kind: 'photo',
+      provider: 'openverse',
+      license: 'CC0',
+      licenseFamily: 'cc0',
+      licenseUrl: CC0_URL,
+      sourcePageUrl: PAGE_URL,
+      sourceImageUrl: IMAGE_URL,
+      sourceWidth: 2000,
+      sourceHeight: 1200,
+      author: { name: 'Test Creator' },
+      scope: 'article-hero',
+    });
+    expect(record.author).not.toHaveProperty('url');
+    expect(validateGeneratedImageRecord(record).errors).toEqual([]);
+    const apiCall = requested.find((url) => url.startsWith('https://api.openverse.org/'))!;
+    const params = new URL(apiCall).searchParams;
+    expect(params.get('license')).toBe('cc0');
+    expect(params.get('source')).toBe('wordpress');
+    expect(params.get('mature')).toBe('false');
+    expect(requested.indexOf(PAGE_URL)).toBeGreaterThan(-1);
+    expect(requested.indexOf(PAGE_URL)).toBeLessThan(requested.indexOf(IMAGE_URL));
+  });
+
+  it('records the real downloaded size, not the size Openverse claims', async () => {
+    const { value, error } = await runOpenverse({ apiResults: [hit({ width: 4460, height: 2973 })], image: { width: 960, height: 640 } });
+    expect(value).toBeNull();
+    expect(error?.message).toContain('too small or not landscape (960x640)');
+  });
+
+  it('fails closed when the origin page is unreachable', async () => {
+    const { value, error, requested } = await runOpenverse({ originStatus: 403 });
+    expect(value).toBeNull();
+    expect(error?.message).toContain('HTTP 403');
+    expect(requested).not.toContain(IMAGE_URL);
+  });
+
+  it('fails closed when the origin page does not say CC0 even if Openverse does', async () => {
+    const { value, error, requested } = await runOpenverse({
+      origin: originHtml({ license: 'https://creativecommons.org/licenses/by-nc/4.0/' }),
+    });
+    expect(value).toBeNull();
+    expect(error?.message).toContain('does not confirm the CC0 licence');
+    expect(requested).not.toContain(IMAGE_URL);
+  });
+
+  it('fails when Openverse only returns candidates outside the policy', async () => {
+    const { value, error, requested } = await runOpenverse({
+      apiResults: [hit({ source: 'flickr', provider: 'flickr' }), hit({ license: 'by', license_url: 'https://creativecommons.org/licenses/by/4.0/' })],
+    });
+    expect(value).toBeNull();
+    expect(error?.message).toContain('Openverse');
+    expect(requested).not.toContain(PAGE_URL);
+    expect(requested).not.toContain(IMAGE_URL);
+  });
+
+  it('never serves a scope other than article-hero', async () => {
+    const { value, error, requested } = await runOpenverse({
+      spec: { scope: 'place', subject: 'museum hall', topic: 'museum', area: 'ticino-confine' },
+    });
+    expect(value).toBeNull();
+    expect(error?.message).toMatch(/openverse photos are not allowed for scope place|All image providers failed/);
+    expect(requested.filter((url) => url.startsWith('https://api.openverse.org/'))).toEqual([]);
   });
 });
