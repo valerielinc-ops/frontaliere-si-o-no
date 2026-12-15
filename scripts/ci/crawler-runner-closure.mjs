@@ -60,6 +60,9 @@ export const SHARED_DATA_PATHS = Object.freeze([
   'data/ticino-comuni-registry.json',
   'data/prospector/jobposting-address-cache.json',
   'data/slug-registry.json',
+  // letti da slug-preservation-guard.mjs con path.join(radice, 'data', ...): senza, la guardia disattiva la potatura in silenzio
+  'data/gsc-job-urls.json',
+  'data/gsc-orphan-job-slugs.json',
   'data/prev-slug-restore-denylist.json',
   'data/canton-url-slugs.json',
   'data/canton-municipalities.json',
