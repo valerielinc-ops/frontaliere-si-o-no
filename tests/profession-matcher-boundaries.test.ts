@@ -60,6 +60,23 @@ function countFor(id: string, titles: readonly string[]): number {
   return snap[id]?.liveCount ?? 0;
 }
 
+it('shares culinary occupation evidence across guides, sector and role pages', () => {
+  const cooks = ['Cuochi', 'Cuoca AFC', 'Cuisinière', 'Köchin EFZ', 'Sous-chef', 'Beikoch', 'Commis de cuisine', 'Chef de Partie', 'Chef di cucina', 'Line cook', 'Chef pâtissier', 'Ku\u0308chenchef', 'Hilfsköchin'];
+  const others = ['Chef de projet IT / Initiative Owner', 'Demi-Chef de Rang', 'Chef de réception', 'Chef sommelier', 'Cookie consent manager'];
+  const mixed = [...cooks, ...others];
+  expect(countFor('cuoco', mixed)).toBe(cooks.length);
+  const combo = ROLE_COMBO_MATCHERS.find(({ key }) => key === 'cuoco')!;
+  for (const title of mixed) {
+    expect(combo.match.test(title)).toBe(cooks.includes(title));
+    for (const locale of ['it', 'de', 'en', 'fr'] as const) {
+      expect(jobMatchesSector({ title, tags: ['cook'], titleByLocale: { fr: 'Cuisinier' } }, 'cuochi', locale)).toBe(cooks.includes(title));
+    }
+  }
+  expect(jobMatchesSector({ title: others[0] }, 'ristorazione')).toBe(false);
+  expect(jobMatchesSector({ title: others[1] }, 'ristorazione')).toBe(true);
+  expect(jobMatchesSector({ title: others[3] }, 'ristorazione')).toBe(true);
+});
+
 beforeEach(() => {
   _resetProfessionJobsAggregateCache();
 });

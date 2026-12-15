@@ -1,3 +1,4 @@
+import { HOSPITALITY_CHEF_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { resolveReportedPostingDate } from '../scripts/lib/job-posting-date.mjs';
 export type JobLandingLocale = 'it' | 'en' | 'de' | 'fr';
 export type JobLandingTypeKey = 'apprenticeship' | 'internship' | 'partTime';
@@ -1262,7 +1263,7 @@ const JOB_SECTOR_DEFS: Record<JobLandingSectorKey, {
  hospitality: {
  slug: { it: 'ristorazione-hotel', en: 'hospitality', de: 'gastgewerbe', fr: 'hotellerie-restauration' },
  label: { it: 'Ristorazione e hotel', en: 'Hospitality', de: 'Gastgewerbe', fr: 'Hotellerie et restauration' },
- matcher: (job) => normalizeSpace(job.category || '').toLowerCase() === 'hospitality' || /\b(hotel|restaurant|ristor|bar|kitchen|chef|manora|waiter|service)\b/i.test(normalizeSpace(`${job.title || ''} ${job.description || ''}`)),
+ matcher: (job) => normalizeSpace(job.category || '').toLowerCase() === 'hospitality' || HOSPITALITY_CHEF_TITLE.test(job.title || '') || /\b(hotel|restaurant|ristor|bar|kitchen|manora|waiter|service)\b/i.test(normalizeSpace(`${job.title || ''} ${job.description || ''}`)),
  },
  sales: {
  slug: { it: 'vendite', en: 'sales', de: 'vertrieb', fr: 'vente' },

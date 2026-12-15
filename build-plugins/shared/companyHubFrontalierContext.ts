@@ -37,6 +37,7 @@
  *   - Pure function: no I/O, no side effects, no shared state.
  */
 
+import { hospitalityRoleOr } from '../../scripts/lib/culinary-role.mjs';
 import { BASE_URL } from '../constants';
 import { GUIDE_HUB_HREF } from './pillarGuideHrefs';
 import fuelPricesSnapshot from '../../public/data/fuel-prices.json';
@@ -266,7 +267,7 @@ const SECTOR_KEYWORDS: ReadonlyArray<readonly [SectorBucket, RegExp]> = [
  ['finance', /\b(bank|banca|banco|finanz|finance|insur|assicur|versicher|wealth|asset|fintech|patrimoni|consulent|advisor)/i],
  ['tech', /\b(soft|tech|info|telco|telecom|digital|cloud|data|cyber|ai\b|machine|developer|sviluppatore|engineer|ingeg|inform)/i],
  ['retail', /\b(retail|sale|vendit|negoz|shop|grocery|supermarket|gdo|fashion|moda|brand|store|filial|detail)/i],
- ['hospitality', /\b(hotel|albergo|restaur|ristor|food|cuoc|chef|tourism|turismo|hospitality|gastrono)/i],
+ ['hospitality', hospitalityRoleOr(/\b(hotel|albergo|restaur|ristor|food|tourism|turismo|hospitality|gastrono)/i)],
  ['logistics', /\b(logist|transport|trasport|warehouse|magazzino|spedizion|shipping|ship|delivery|consegn|courier|spedi)/i],
  ['public', /\b(public|pubblic|govern|cantone|comune|school|scuola|education|istruz|university|universit|ente)/i],
  ['industry', /\b(industr|manuf|fabbric|product|produz|machin|macchin|chemic|chim|metal|construction|costruz|building|edil)/i],

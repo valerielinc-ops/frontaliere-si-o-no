@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { HOSPITALITY_CHEF_TITLE } from './lib/culinary-role.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { XMLValidator } from 'fast-xml-parser';
 import { pathToFileURL } from 'node:url';
@@ -1312,7 +1313,7 @@ function inferCategory(title = '', description = '', apiMeta = null) {
   if (/(finance|account|contabil|treasury|controller|payroll|audit)/.test(text)) return 'finance';
   if (/(sales|vendit|commercial|customer advisor|consulent)/.test(text)) return 'sales';
   if (/(admin|assistant|hr|human resources|back office|segret)/.test(text)) return 'admin';
-  if (/(hotel|ristor|bar|chef|kitchen|hospitality)/.test(text)) return 'hospitality';
+  if (HOSPITALITY_CHEF_TITLE.test(title) || /(hotel|ristor|bar|kitchen|hospitality)/.test(text)) return 'hospitality';
   return 'other';
 }
 

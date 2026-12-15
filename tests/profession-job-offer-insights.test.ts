@@ -83,7 +83,10 @@ describe('dettaglio offerte professionali', () => {
     } as const;
 
     for (const locale of locales) {
-      const html = renderProfessionJobOfferInsights(locale, [job('Nord', 1, 1)], 1);
+      const posting = { ...job('Nord', 1, 1), slugByLocale: { [locale]: 'role-' + locale } };
+      const html = renderProfessionJobOfferInsights(locale, [posting], 1);
+      const section = { it: 'cerca-lavoro-ticino', en: 'en/find-jobs-ticino', de: 'de/jobs-im-tessin', fr: 'fr/trouver-emploi-tessin' }[locale];
+      expect(html).toContain(`href="/${section}/role-${locale}/"`);
       expect(html).toContain(expected[locale]);
       // Offer titles in the page's language (owner decision 2026-11-10).
       const translated = { it: 'Specialista Nord 1', en: 'Nord specialist 1', de: 'Nord-Spezialist 1', fr: 'Spécialiste Nord 1' } as const;

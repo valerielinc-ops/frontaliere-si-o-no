@@ -9,7 +9,7 @@
  * own.
  */
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
-import type { FeaturedJob } from '../professionJobsAggregate';
+import { buildFeaturedJobUrl, type FeaturedJob } from '../professionJobsAggregate';
 import type { ProfessionLocale } from '../professionLandingsData';
 import { escHtml } from './htmlEscape';
 import { sanitizeJobTitleForDisplay, stripLiteralMarkdown } from './stripLiteralMarkdown';
@@ -64,34 +64,39 @@ function postingAge(job: FeaturedJob): number {
  * A posting's title, employer and locality are kept together so the line is
  * useful even when the page's identity token and numeric values are masked.
  */
-export function professionOfferInsightLines(
+function professionOffers(
   jobs: readonly FeaturedJob[],
   locale: ProfessionLocale,
   max = MAX_PROFESSION_OFFER_INSIGHTS,
-): string[] {
+) {
   const candidates = jobs
     .map((job) => {
       const title = sanitizeJobTitleForDisplay(localizedJobDisplayTitle(job, locale));
       const company = stripLiteralMarkdown(clean(job.company));
       const locality = stripLiteralMarkdown(clean(job.addressLocality) || clean(job.city));
       const line = [title, company, locality].filter(Boolean).join(' — ');
-      return { line, key: fold(line), age: postingAge(job) };
+      return { line, href: buildFeaturedJobUrl(job, locale), key: fold(line), age: postingAge(job) };
     })
     .filter(({ line }) => line.length > 0)
     .sort((a, b) => {
       if (a.age !== b.age) return a.age - b.age;
-      return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+      if (a.key !== b.key) return a.key < b.key ? -1 : 1;
+      return a.href < b.href ? -1 : a.href > b.href ? 1 : 0;
     });
 
-  const lines: string[] = [];
+  const offers: Array<{ line: string; href: string }> = [];
   const seen = new Set<string>();
   for (const candidate of candidates) {
     if (seen.has(candidate.key)) continue;
     seen.add(candidate.key);
-    lines.push(candidate.line);
-    if (lines.length >= Math.max(1, Math.floor(max))) break;
+    offers.push(candidate);
+    if (offers.length >= Math.max(1, Math.floor(max))) break;
   }
-  return lines;
+  return offers;
+}
+
+export function professionOfferInsightLines(jobs: readonly FeaturedJob[], locale: ProfessionLocale, max = MAX_PROFESSION_OFFER_INSIGHTS): string[] {
+  return professionOffers(jobs, locale, max).map(({ line }) => line);
 }
 
 /** Render the bounded page-specific offer block, or nothing when data is absent. */
@@ -100,7 +105,7 @@ export function renderProfessionJobOfferInsights(
   jobs: readonly FeaturedJob[],
   total: number,
 ): string {
-  const lines = professionOfferInsightLines(jobs, locale);
+  const lines = professionOffers(jobs, locale);
   if (lines.length === 0) return '';
 
   const copy = LOCALE_COPY[locale];
@@ -108,7 +113,7 @@ export function renderProfessionJobOfferInsights(
     ? `<p class="text-sm text-muted mt-3">${escHtml(copy.more(lines.length, total))}</p>`
     : '';
   const list = lines
-    .map((line) => `<li class="text-sm text-body">${escHtml(line)}</li>`)
+    .map(({ line, href }) => `<li class="text-sm text-body"><a class="text-link underline" href="${escHtml(href)}">${escHtml(line)}</a></li>`)
     .join('\n');
 
   return `

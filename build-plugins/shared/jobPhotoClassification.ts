@@ -1,3 +1,4 @@
+import { HOSPITALITY_CHEF_TITLE } from '../../scripts/lib/culinary-role.mjs';
 import { getJobOgPhotoKey } from './jobOgImageCatalog.mjs';
 
 export const JOB_PHOTO_KEYS = ['healthcare', 'hospitality', 'trades', 'office'] as const;
@@ -18,7 +19,7 @@ const JOB_PHOTO_KEYWORDS: Record<JobFallbackPhotoKey, string[]> = {
   ],
   hospitality: [
     'hotel', 'hospitality', 'albergo', 'ristor', 'restaurant', 'camerier',
-    'cuoc', 'chef', 'cucina', 'barista', 'housekeep', 'reception', 'turism',
+    'cuoc', 'cucina', 'barista', 'housekeep', 'reception', 'turism',
     'catering', 'gastronom', 'servicefach', 'restauration', 'hoteller',
   ],
   trades: [
@@ -54,8 +55,14 @@ const JOB_TITLE_PHOTO_KEYWORDS: Record<JobFallbackPhotoKey, string[]> = Object.f
     JOB_PHOTO_KEYWORDS[key].filter((keyword) => !AMBIGUOUS_TITLE_KEYWORDS.has(keyword)),
   ]),
 ) as Record<JobFallbackPhotoKey, string[]>;
+// Preserve the previous classification when comparing fallback image URLs.
+const LEGACY_JOB_TITLE_PHOTO_KEYWORDS: Record<JobFallbackPhotoKey, string[]> = {
+  ...JOB_TITLE_PHOTO_KEYWORDS,
+  hospitality: [...JOB_TITLE_PHOTO_KEYWORDS.hospitality, 'chef'],
+};
 const LEGACY_JOB_PHOTO_KEYWORDS: Record<JobFallbackPhotoKey, string[]> = {
   ...JOB_PHOTO_KEYWORDS,
+  hospitality: [...JOB_PHOTO_KEYWORDS.hospitality, 'chef'],
   trades: JOB_PHOTO_KEYWORDS.trades.filter((keyword) => !NEW_CONSTRUCTION_KEYWORDS.has(keyword)),
 };
 
@@ -71,9 +78,10 @@ function normalizePhotoSearchText(...values: Array<string | undefined>): string 
 function findJobPhotoKey(
   searchText: string,
   keywordsByKey = JOB_PHOTO_KEYWORDS,
+  culinaryRole = false,
 ): JobFallbackPhotoKey | null {
   const searchTerms = new Set(searchText.split(/[^a-z0-9]+/).filter(Boolean));
-  return JOB_PHOTO_KEYS.find((key) => keywordsByKey[key].some((keyword) => {
+  return JOB_PHOTO_KEYS.find((key) => (key === 'hospitality' && culinaryRole) || keywordsByKey[key].some((keyword) => {
     if (keyword.length <= 3) return searchTerms.has(keyword);
     return searchText.includes(keyword);
   })) ?? null;
@@ -83,16 +91,19 @@ function classifyJobPhotoWithKeywords(
   job: JobPhotoClassificationInput,
   titleKeywordsByKey: Record<JobFallbackPhotoKey, string[]>,
   metadataKeywordsByKey: Record<JobFallbackPhotoKey, string[]>,
+  legacy = false,
 ): JobFallbackPhotoKey {
   const italianRolePhotoKey = findJobPhotoKey(
     normalizePhotoSearchText(job.titleByLocale?.it),
     titleKeywordsByKey,
+    !legacy && HOSPITALITY_CHEF_TITLE.test(job.titleByLocale?.it ?? ''),
   );
   if (italianRolePhotoKey) return italianRolePhotoKey;
 
   const sourceRolePhotoKey = findJobPhotoKey(
     normalizePhotoSearchText(job.title),
     titleKeywordsByKey,
+    !legacy && HOSPITALITY_CHEF_TITLE.test(job.title ?? ''),
   );
   if (sourceRolePhotoKey) return sourceRolePhotoKey;
 
@@ -113,8 +124,9 @@ export function selectJobOgPhoto(job: JobPhotoClassificationInput, slug: string)
 
   const previousPhotoKey = classifyJobPhotoWithKeywords(
     job,
-    JOB_TITLE_PHOTO_KEYWORDS,
+    LEGACY_JOB_TITLE_PHOTO_KEYWORDS,
     LEGACY_JOB_PHOTO_KEYWORDS,
+    true,
   );
   return {
     photoKey,

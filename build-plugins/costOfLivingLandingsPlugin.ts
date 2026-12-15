@@ -41,6 +41,7 @@
  * Env gate: SKIP_COST_OF_LIVING=1 fast-exits (local builds only; CI always runs).
  */
 
+import { employerProfileHref, loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
 import fs from 'node:fs';
 import np from 'node:path';
@@ -220,6 +221,7 @@ export function renderEmployerGrid(
   view: CityCopyView,
   locale: ColLocale,
   cityId: ColCityId,
+  profileSlugs?: ReadonlySet<string>,
 ): string {
   if (snapshot.topEmployers.length === 0) return '';
 
@@ -228,9 +230,7 @@ export function renderEmployerGrid(
       name: e.name,
       openings: e.count ?? undefined,
     } satisfies EmployerCardEmployer,
-    // Crawlable city job-board page, never a robots-disallowed `?q=` URL
-    // (rel="nofollow" banned on internal links — see no-internal-nofollow test).
-    href: buildCityJobBoardUrl(locale, cityId),
+    href: employerProfileHref(e.name, locale, profileSlugs) ?? buildCityJobBoardUrl(locale, cityId),
   }));
 
   const listHtml = renderEmployerCardListHtml(items, {
@@ -322,6 +322,7 @@ function renderPage(opts: {
   dateStamp: string;
   distDir?: string;
   snapshot: CityJobsSnapshot;
+  profileSlugs?: ReadonlySet<string>;
   /**
    * Locales whose page for THIS city the build will actually write. The
    * `MIN_INDEXABLE_WORDS` floor below is evaluated per locale, so it can drop
@@ -492,7 +493,7 @@ function renderPage(opts: {
 
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(calculatorUrl)}" class="s-cta">${esc(view.primaryCtaLabel)} →</a></div>`;
   const featuredHtml = renderFeaturedJobs(city, locale, snapshot, view);
-  const employerGridHtml = renderEmployerGrid(snapshot, view, locale, city);
+  const employerGridHtml = renderEmployerGrid(snapshot, view, locale, city, opts.profileSlugs);
   const dividerHtml = renderApprofondisciDivider(view.approfondisciHeading);
 
   // Extract FAQ <details> + table cell styling to a single <style> block +
@@ -762,6 +763,7 @@ export function costOfLivingLandingsPlugin(rootDir: string): Plugin {
 
       // Aggregate live city jobs ONCE per build (module-level cached).
       const snapshots = aggregateAllCities(rootDir);
+      const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
 
       const collector = new WriteCollector({
         distDir,
@@ -792,6 +794,7 @@ export function costOfLivingLandingsPlugin(rootDir: string): Plugin {
                 dateStamp,
                 distDir,
                 snapshot: snapshots[city],
+                profileSlugs,
               }).wordCount >= MIN_INDEXABLE_WORDS,
           ),
         );
@@ -815,6 +818,7 @@ export function costOfLivingLandingsPlugin(rootDir: string): Plugin {
             dateStamp,
             distDir,
             snapshot: snapshots[city],
+            profileSlugs,
             eligibleLocales,
           });
 

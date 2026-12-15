@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { CULINARY_ROLE_TITLE } from './lib/culinary-role.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
@@ -129,7 +130,7 @@ function isTargetJob(job) {
 
 function inferCategory(title = '', description = '') {
   const hay = `${title} ${description}`.toLowerCase();
-  if (/(chef|cook|cuisine|kitchen|pizza|pâtissier|patissier)/i.test(hay)) return 'cucina';
+  if (CULINARY_ROLE_TITLE.test(title) || /(cuisine|kitchen|pizza|pâtissier|patissier)/i.test(hay)) return 'cucina';
   if (/(waiter|waitress|rang|sommelier|barkeeper|mixologist|bartend|f&b|outlet)/i.test(hay)) return 'servizio';
   if (/(housekeep|room attendant|cleaning|laundry|linen)/i.test(hay)) return 'housekeeping';
   if (/(front office|reception|concierge|page|bellman|guest relation)/i.test(hay)) return 'reception';

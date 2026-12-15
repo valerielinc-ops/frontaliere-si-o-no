@@ -1,3 +1,4 @@
+import { hospitalityRoleOr } from '../scripts/lib/culinary-role.mjs';
 /**
  * Job-market snapshot page data: locale slug maps, path builders, and the
  * route enumeration consumed by services/router.ts.
@@ -247,7 +248,7 @@ export const JOB_MARKET_SECTOR_MATCHERS: Record<JobMarketSectorKey, RegExp> = {
   edilizia:
     /edile|edilizia|muratore|carpentiere|capocantiere|construction|site[ -]manager|builder|bau|maurer|bauleiter|polier|construction|ma[çc]on|chef[ -]de[ -]chantier/i,
   ristorazione:
-    /ristorazion|cuoc[ao]|chef|cameriere|cameriera|barista|pizzaiolo|hospitality|waiter|waitress|gastronomie|koch|kellner|kellnerin|restauration|cuisinier|serveur|serveuse/i,
+    hospitalityRoleOr(/ristorazion|cameriere|cameriera|barista|hospitality|waiter|waitress|gastronomie|kellner|restauration|serveur|serveuse/i),
   logistica:
     /logistic|magazzinier|autista|driver|warehouse|forklift|logistik|fahrer|lagerist|staplerfahrer|logistique|chauffeur|magasinier|cariste/i,
   ingegneria:
