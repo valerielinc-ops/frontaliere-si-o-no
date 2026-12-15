@@ -1,7 +1,7 @@
 {
   "key": "careanesth-com",
   "label": "Careanesth AG",
-  "generatedAt": "2026-12-08T21:22:06.154Z",
+  "generatedAt": "2026-12-15T06:30:44.418Z",
   "total": 1,
   "discovered": 20,
   "parsed": 1,
@@ -20,23 +20,11 @@
       },
       {
         "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/mpa-fuer-temporaere-einsaetze-in-zuerich-aargau-60-100-960482/"
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/mpa-im-raum-luzern-flexibel-nach-deiner-lebenssituation-60-100-960483/"
       },
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dein-job-dein-plan-flexibel-als-ergotherapeut-in-958355/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/sitzwache-m-w-abwechslungsreiche-tageweise-einsaetze-in-be-so-10-60-960514/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/praktischer-arzt-aerztin-mit-einem-pensum-von-20-100-955933/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/ergotherapeut-in-planbar-ganz-nach-deiner-lebenssituation-958360/"
       },
       {
         "status": 200,
@@ -48,7 +36,11 @@
       },
       {
         "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/temporaer-als-mpa-arbeiten-das-geht-ja-entdecke-die-zahlreichen-vorteile-des-sva-pools-958368/"
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/praktischer-arzt-aerztin-mit-einem-pensum-von-20-100-955933/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/ergotherapeut-in-planbar-ganz-nach-deiner-lebenssituation-958360/"
       },
       {
         "status": 200,
@@ -57,6 +49,10 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/mpa-nebenjob-gesucht-entdecke-flexible-einsaetze-in-der-ostschweiz-20-60-960486/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/temporaer-als-mpa-arbeiten-das-geht-ja-entdecke-die-zahlreichen-vorteile-des-sva-pools-958368/"
       },
       {
         "status": 200,
@@ -76,15 +72,15 @@
       },
       {
         "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/recruiter-in-account-manager-in-einsatzkoordinator-in-bereich-therapien-100-standort-basel-oder-bern-961992/"
+      },
+      {
+        "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/neue-fachbereiche-erfahrungen-als-mpa-in-der-ostschweiz-unterwegs-60-100-960489/"
       },
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/neuer-mpa-pool-in-lu-ow-flexibel-nach-deiner-kapazitaet-20-60-960549/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/notfallmediziner-in-20-100-auf-der-interdisziplinaeren-notfallstation-955929/"
       },
       {
         "status": 200,
@@ -97,6 +93,10 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-physiotherapeut-in-fuer-einen-ambulanten-physio-pool-960175/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/notfallmediziner-in-20-100-auf-der-interdisziplinaeren-notfallstation-955929/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -118,10 +118,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 25559,
-  "avgDurationMs": 25559,
+  "durationMs": 25900,
+  "avgDurationMs": 25900,
   "durationHistory": [
-    25559
+    25900
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -139,7 +139,7 @@
       "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/temporaer-als-mpa-arbeiten-das-geht-ja-entdecke-die-zahlreichen-vorteile-des-sva-pools-958368",
       "source": "Careanesth AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:21:48.501Z",
+      "crawledAt": "2026-12-15T06:30:41.465Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -162,7 +162,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:21:48.501Z",
+      "validThrough": "2027-02-14T06:30:41.465Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -173,5 +173,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

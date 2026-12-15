@@ -359,7 +359,7 @@
     "slugByLocale": {
       "it": "segreteria-medica-a-klinik-barmelweid-barmelweid-b47216",
       "en": "medical-secretary-a-klinik-barmelweid-barmelweid",
-      "de": "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid",
+      "de": "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-caac37b6",
       "fr": "secretaire-medical-a-klinik-barmelweid-barmelweid-b47216"
     },
     "sector": "Sanità / Ospedali",
@@ -369,14 +369,15 @@
       "secretaire-medical-a-klinik-barmelweid-barmelweid",
       "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-nsqakk",
       "medical-secretary-a-klinik-barmelweid-barmelweid-b47216",
-      "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid",
-      "arztsekretarin-arztsekretar-a-klinik-barmelweid"
+      "arztsekretarin-arztsekretar-a-klinik-barmelweid",
+      "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid"
     ],
     "previousSlugsByLocale": {
       "it": [
         "segreteria-medica-a-klinik-barmelweid-barmelweid",
         "secretaire-medical-a-klinik-barmelweid-barmelweid",
         "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-nsqakk",
+        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-caac37b6",
         "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid"
       ],
       "en": [
@@ -389,7 +390,8 @@
         "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid"
       ],
       "de": [
-        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-nsqakk"
+        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-nsqakk",
+        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-caac37b6"
       ]
     },
     "postalCode": "5017",
@@ -418,7 +420,7 @@
         "segreteria-medica-a-klinik-barmelweid-barmelweid": "AG",
         "secretaire-medical-a-klinik-barmelweid-barmelweid": "AG",
         "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-nsqakk": "AG",
-        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid": "AG"
+        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-caac37b6": "AG"
       },
       "en": {
         "medical-secretary-a-klinik-barmelweid-barmelweid-b47216": "AG",
@@ -427,6 +429,9 @@
       },
       "fr": {
         "secretaire-medical-a-klinik-barmelweid-barmelweid": "AG"
+      },
+      "de": {
+        "arztsekretarin-arztsekretar-a-klinik-barmelweid-barmelweid-caac37b6": "AG"
       }
     }
   },
@@ -614,16 +619,23 @@
     "slugByLocale": {
       "it": "mitarbeiterin-collaboratore-trice-reinigung-wascheversorgung-a-klinik-barmelweid",
       "en": "employee-cleaning-laundry-supply-a-klinik-barmelweid-barmelweid",
-      "de": "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid",
+      "de": "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid-4405d41e",
       "fr": "nettoyage-des-employes-fourniture-de-blanchisserie-a-klinik-barmelweid-barmelweid"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-14T09:19:26.357Z",
-    "previousSlugs": [
-      "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid-4405d41e",
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid"
+      ],
+      "en": [
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid"
+      ],
+      "de": [
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid-4405d41e"
+      ],
+      "fr": [
         "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid"
       ]
     },
@@ -637,9 +649,15 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid": "AG"
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid-4405d41e": "AG"
+      },
+      "de": {
+        "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid-4405d41e": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "mitarbeiterin-mitarbeiter-reinigung-wascheversorgung-a-klinik-barmelweid-barmelweid"
+    ]
   },
   {
     "slug": "pittore-painter-efz-specialista-specialista-in-manutenzione-strutturale-a-klinik-barmelweid-barmelweid",

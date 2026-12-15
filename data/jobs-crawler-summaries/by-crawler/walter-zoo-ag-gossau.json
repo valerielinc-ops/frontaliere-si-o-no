@@ -1,9 +1,9 @@
 {
   "key": "walter-zoo-ag-gossau",
   "label": "WALTER ZOO AG GOSSAU",
-  "generatedAt": "2026-12-08T21:27:42.149Z",
+  "generatedAt": "2026-12-15T06:59:35.124Z",
   "total": 3,
-  "discovered": 5,
+  "discovered": 4,
   "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
@@ -12,7 +12,7 @@
       "https://www.walterzoo.ch/unser-zoo/"
     ],
     "phase": "detail",
-    "pages": 6,
+    "pages": 5,
     "httpStatuses": [
       {
         "status": 200,
@@ -32,10 +32,6 @@
       },
       {
         "status": 200,
-        "url": "https://link.ostendis.com/publication/mitarbeiter-in-fuer-saisonstelle-service-ca/bqqhp4slwiy5362soqkcxtbarn5w3s76bqvfcmorg6g2e7j5dh5efpdsf1qk385t"
-      },
-      {
-        "status": 200,
         "url": "https://link.ostendis.com/publication/koechin-koch-im-stundenlohn/ft6ay0tp0lvitfsfmjmccsgobolfhzvjhl7eaubzkdj1osa7lrfrcwbp5wqsqofn"
       }
     ],
@@ -48,9 +44,9 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 3,
-  "detailCandidates": 5,
+  "detailCandidates": 4,
   "detailGone": 0,
-  "detailRejected": 2,
+  "detailRejected": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
@@ -58,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 10072,
-  "avgDurationMs": 10072,
+  "durationMs": 8305,
+  "avgDurationMs": 8305,
   "durationHistory": [
-    10072
+    8305
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -79,7 +75,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-tierpflege/ifxcx5w7j27ktusu6yw8b7qjgwq4sj426s7hakpf1ecsofijiafrjlo6ylec7rth",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:27:25.613Z",
+      "crawledAt": "2026-12-15T06:59:32.080Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -102,7 +98,7 @@
       "salaryMax": 73000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:27:25.613Z",
+      "validThrough": "2027-01-21T06:59:32.080Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -124,7 +120,7 @@
       "url": "https://link.ostendis.com/publication/praktikant-in-igelpflege/033lm0aswed5h7sdpy7jtkdwy6m513dlct5a2uyi3hkvbkiiiis4s00etzkqm3q6",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:27:25.611Z",
+      "crawledAt": "2026-12-15T06:59:32.079Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -147,7 +143,7 @@
       "salaryMax": 73000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:27:25.611Z",
+      "validThrough": "2027-02-25T06:59:32.079Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -169,7 +165,7 @@
       "url": "https://link.ostendis.com/publication/leiter-in-schimpansenrevier/zd53zb5ywa3vhcawb2ihslfwdgrdf5wm4br0y9y8ejxcnxml8o8502k2dcyxtyx7",
       "source": "WALTER ZOO AG GOSSAU Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:27:25.609Z",
+      "crawledAt": "2026-12-15T06:59:32.076Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -192,7 +188,7 @@
       "salaryMax": 120000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:27:25.609Z",
+      "validThrough": "2027-02-24T06:59:32.076Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -203,5 +199,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }
