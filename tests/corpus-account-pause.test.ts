@@ -519,13 +519,16 @@ describe('corpus account pause switch', () => {
   });
 
   it('con costante false conserva le condizioni effettive di origin/main', () => {
-    const changed = spawnSync('git', ['diff', '--name-only', 'origin/main...HEAD', '--', '.github/workflows'], {
+    // Solo i workflow MODIFICATI: uno aggiunto non ha una versione su origin/main da confrontare (`git show` fallirebbe)
+    // e uno rimosso non ha condizioni correnti. Una PR che non tocca nessun workflow non ha niente da confrontare: e'
+    // un esito valido (il test entra nella selezione dei test correlati anche per PR che toccano solo script CI del
+    // suo grafo di import, senza nessun workflow), non un'asserzione da forzare con `> 0`.
+    const changed = spawnSync('git', ['diff', '--name-only', '--diff-filter=M', 'origin/main...HEAD', '--', '.github/workflows'], {
       cwd: ROOT,
       encoding: 'utf8',
     });
     expect(changed.status).toBe(0);
     const workflowPaths = changed.stdout.split('\n').map((line) => line.trim()).filter(Boolean);
-    expect(workflowPaths.length).toBeGreaterThan(0);
 
     for (const relativePath of workflowPaths) {
       const current = readWorkflow(relativePath).document;

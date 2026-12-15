@@ -121,6 +121,8 @@ NODE_HEAP_MB="${CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB:-4096}"
 case "$NODE_HEAP_MB" in ''|*[!0-9]*) die "CRAWLER_RUNNER_NODE_MAX_OLD_SPACE_MB non numerico: $NODE_HEAP_MB" 2 ;; esac
 [ "$NODE_HEAP_MB" -le 6144 ] || NODE_HEAP_MB=6144
 export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--max-old-space-size=${NODE_HEAP_MB} --import=/opt/crawler-runner/fs-trace.mjs"
+# Diagnosi dei tempi (opt-in): ogni riga dei crawler porta i secondi dall'avvio del suo processo.
+if [ "${CRAWLER_RUNNER_LOG_TS:-0}" = 1 ]; then export NODE_OPTIONS="$NODE_OPTIONS --import=/opt/crawler-runner/console-ts.mjs"; fi
 
 # 3. Credenziali: Remote Config con il token del metadata server (nessuna chiave).
 export REMOTE_CONFIG_PROJECT_ID="$GOOGLE_CLOUD_PROJECT"

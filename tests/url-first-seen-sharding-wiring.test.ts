@@ -218,6 +218,7 @@ describe('the legacy path is read through the store only', () => {
     'scripts/ci/check-cron-count-literals.mjs', // lists of cron-managed paths
     'scripts/ci/live-data-test-guard.mjs', // lists of live data roots
     'scripts/ci/checkout-buckets.json', // sparse-checkout bucket table
+    'scripts/ci/crawler-runner-closure.mjs', // sparse-checkout allowlist for Cloud Run crawlers
   ]);
 
   it('no script or build plugin outside the allowlist spells the legacy file name in code', () => {
