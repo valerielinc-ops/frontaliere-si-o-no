@@ -696,4 +696,93 @@ describe('assisted portal account navigation', () => {
     expect(secondRun).toMatchObject({ snapshot: { text: 'Bewerbung' }, reopen: true, pressed: 'id' });
     expect(registrationClick).not.toHaveBeenCalled();
   });
+
+  it('exits handleAuth as created when Workday registration transitions directly to the application form even with field validation hints', async () => {
+    const wdUrl = 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role_JR134420/apply/applyManually';
+    let created = false;
+    const values = new Map<string, string>();
+    const unavailableRole: any = {
+      filter: () => unavailableRole,
+      first: () => unavailableRole,
+      waitFor: vi.fn(async () => { throw new Error('not-visible'); }),
+    };
+    const createSnapshot = () => ({
+      url: wdUrl,
+      fields: [
+        { id: 'email', kind: 'text', inputType: 'email', label: 'Indirizzo e-mail', required: true, frame: 0, value: values.get('email') || '' },
+        { id: 'pwd', kind: 'text', inputType: 'password', label: 'Password', required: true, frame: 0, value: values.get('pwd') || '' },
+        { id: 'pwd2', kind: 'text', inputType: 'password', label: 'Verifica nuova password', required: true, frame: 0, value: values.get('pwd2') || '' },
+      ],
+      buttons: [{ id: 'create-btn', text: 'Crea account', disabled: false, frame: 0 }],
+      links: [],
+      dialogs: [],
+      errors: [],
+      passwordVisible: true,
+      text: 'Crea account',
+    });
+    const personalInfoSnapshot = () => ({
+      url: wdUrl,
+      fields: [
+        { id: 'source', kind: 'text', label: 'Come ci hai conosciuto?*', required: true, frame: 0, value: '' },
+        { id: 'first', kind: 'text', label: 'Nome*', required: true, frame: 0, value: '' },
+        { id: 'last', kind: 'text', label: 'Cognome*', required: true, frame: 0, value: '' },
+        { id: 'country', kind: 'select', label: 'Paese*', required: true, frame: 0, value: '', options: [{ value: 'IT', label: 'Italia' }] },
+      ],
+      buttons: [{ id: 'next-btn', text: 'Salva e continua', disabled: false, frame: 0 }],
+      links: [],
+      dialogs: [],
+      errors: ['Compilare i campi obbligatori'],
+      passwordVisible: false,
+      text: 'Le mie informazioni Salva e continua',
+    });
+    const currentSnapshot = () => (created ? personalInfoSnapshot() : createSnapshot());
+    const frame = {
+      url: () => wdUrl,
+      evaluate: vi.fn(async (_fn: unknown, args?: unknown) => (args ? currentSnapshot() : null)),
+      getByRole: vi.fn(() => unavailableRole),
+      locator: vi.fn((selector: string) => {
+        const id = /data-aa-id="([^"]+)"/.exec(selector)?.[1] || '';
+        const loc: any = {
+          first: () => loc,
+          click: vi.fn(async () => { if (id === 'create-btn') created = true; }),
+          fill: vi.fn(async (value: string) => { values.set(id, value); }),
+          inputValue: vi.fn(async () => values.get(id) || ''),
+          evaluate: vi.fn(async (read: (element: { value: string }, expected: string) => boolean, expected: string) =>
+            read({ value: values.get(id) || '' }, expected)),
+          count: vi.fn(async () => 0),
+        };
+        return loc;
+      }),
+    };
+    const page = {
+      url: () => wdUrl,
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForLoadState: vi.fn(async () => {}),
+      waitForTimeout: vi.fn(async () => {}),
+      getByRole: vi.fn(() => unavailableRole),
+    };
+    const save = vi.fn(async () => {});
+    const mark = vi.fn(async () => {});
+    const discard = vi.fn(async () => {});
+    const result = await handleAuth({
+      page: page as any,
+      snapshot: createSnapshot() as any,
+      ctx: {
+        candidateLocale: 'en',
+        candidate: { identity: { firstName: 'Alex', lastName: 'Rossi', email: 'runner@example.test' } },
+        accounts: { load: vi.fn(async () => null), save, mark, discard },
+        codex: vi.fn(async () => ({
+          actions: [{ fieldId: 'email', action: 'fill', value: 'runner@example.test' }],
+          missingRequired: [],
+        })),
+      } as any,
+    });
+
+    expect(created).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(mark).toHaveBeenCalledWith('tenant.wd3.myworkdayjobs.com', { status: 'created' });
+    expect(discard).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ snapshot: { url: wdUrl, passwordVisible: false }, reopen: true });
+  });
 });
