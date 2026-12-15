@@ -15,10 +15,12 @@ import {
   makeEventDemandGate,
   normalizeEventPath,
   readEventDemandRetained,
-  serializeEventDemandRetained,
   sitemapLocs,
+  writeEventDemandRetained,
 } from '../scripts/lib/event-demand-retained.mjs';
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
+import { main as accumulateMain } from '../scripts/accumulate-event-demand-retained.mjs';
+import { runSeed } from '../scripts/seed-event-demand-retained.mjs';
 import caseFixture from './fixtures/event-demand-retained-case-2026-12-15.json';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
@@ -210,23 +212,122 @@ describe('workflow wiring', () => {
   });
 });
 
-describe('file format', () => {
+describe('file format and fail-closed reading', () => {
   const dirs: string[] = [];
   afterEach(() => { for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true }); });
-
-  it('round-trips sorted, drops malformed entries, and treats a missing or broken file as empty', () => {
+  const tmp = () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'event-retained-'));
     dirs.push(dir);
-    const file = path.join(dir, 'retained.json');
+    return dir;
+  };
+
+  it('round-trips sorted through the atomic writer, in the committed one-entry-per-line shape', () => {
+    const file = path.join(tmp(), 'retained.json');
     const entries = { '/eventi/b/c/z-2027-01-02/': TODAY, '/eventi/a/c/y-2027-01-02/': TODAY };
-    fs.writeFileSync(file, serializeEventDemandRetained(entries));
+    writeEventDemandRetained(file, entries);
     expect(Object.keys(readEventDemandRetained(file))).toEqual(['/eventi/a/c/y-2027-01-02/', '/eventi/b/c/z-2027-01-02/']);
-    fs.writeFileSync(file, JSON.stringify({ version: 1, entries: { '/eventi/a/c/y-2027-01-02/': 'ieri', '/eventi/a/': TODAY, '/eventi/a/c/ok-2027-01-02/': TODAY } }));
-    expect(Object.keys(readEventDemandRetained(file))).toEqual(['/eventi/a/c/ok-2027-01-02/']);
-    fs.writeFileSync(file, '{broken');
+    expect(fs.readFileSync(file, 'utf8')).toBe(
+      `{\n  "version": 1,\n  "entries": {\n    "/eventi/a/c/y-2027-01-02/": "${TODAY}",\n    "/eventi/b/c/z-2027-01-02/": "${TODAY}"\n  }\n}\n`,
+    );
+    writeEventDemandRetained(file, {});
+    expect(fs.readFileSync(file, 'utf8')).toBe('{\n  "version": 1,\n  "entries": {}\n}\n');
+  });
+
+  it('an absent file is the empty set, a present but corrupt one is an explicit error', () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
     expect(readEventDemandRetained(file)).toEqual({});
-    expect(readEventDemandRetained(path.join(dir, 'absent.json'))).toEqual({});
-    expect(serializeEventDemandRetained({})).toBe('{\n  "version": 1,\n  "entries": {}\n}\n');
+    fs.writeFileSync(file, '{"version": 1, "entries": {"/eventi/a/c/y-2027-01-0');
+    expect(() => readEventDemandRetained(file)).toThrow(/not valid JSON/u);
+    fs.writeFileSync(file, '');
+    expect(() => readEventDemandRetained(file)).toThrow(/not valid JSON/u);
+    fs.writeFileSync(file, JSON.stringify({ version: 2, entries: {} }));
+    expect(() => readEventDemandRetained(file)).toThrow(/expected shape/u);
+    fs.writeFileSync(file, JSON.stringify({ version: 1, entries: ['x'] }));
+    expect(() => readEventDemandRetained(file)).toThrow(/expected shape/u);
+    fs.writeFileSync(file, JSON.stringify({ version: 1, entries: { '/eventi/a/': TODAY } }));
+    expect(() => readEventDemandRetained(file)).toThrow(/malformed entry/u);
+    fs.writeFileSync(file, JSON.stringify({ version: 1, entries: { '/eventi/a/c/y-2027-01-02/': 'ieri' } }));
+    expect(() => readEventDemandRetained(file)).toThrow(/malformed entry/u);
+    fs.rmSync(file);
+    fs.mkdirSync(file); // present but not a readable file
+    expect(() => readEventDemandRetained(file)).toThrow(/cannot be read/u);
+  });
+
+  const previous = { '/eventi/zurigo/zurich/gia-visto-2027-03-01/': '2026-12-01' };
+  const sitemapXml = `<urlset>${Array.from({ length: 3 }, (_, i) => `<url><loc>https://frontaliereticino.ch/eventi/ticino/lugano/nuovo-${i}-2027-06-01/</loc></url>`).join('')}</urlset>`;
+  const boom = () => { throw new Error('write interrupted'); };
+
+  it('the writer interrupted after the temp file is complete leaves the original bytes and no temp file', () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
+    writeEventDemandRetained(file, previous);
+    const before = fs.readFileSync(file);
+    expect(() => writeEventDemandRetained(file, { ...previous, '/eventi/a/b/c-2027-01-01/': TODAY }, { beforeReplace: boom })).toThrow('write interrupted');
+    expect(fs.readFileSync(file).equals(before)).toBe(true);
+    expect(readEventDemandRetained(file)).toEqual(previous);
+    expect(fs.readdirSync(dir)).toEqual(['retained.json']);
+  });
+
+  it('the accumulation writer, interrupted while writing, keeps the previous bytes and paths', async () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
+    writeEventDemandRetained(file, previous);
+    const before = fs.readFileSync(file);
+    const evidence = path.join(dir, 'evidence.json');
+    const sitemap = path.join(dir, 'sitemap.xml');
+    fs.writeFileSync(evidence, JSON.stringify({ gsc: { pages: { '/eventi/zurigo/zurich/nuovo-2027-04-01/': 3 } } }));
+    fs.writeFileSync(sitemap, sitemapXml);
+    const args = ['--file', file, '--evidence', evidence, '--sitemap-file', sitemap, '--today', TODAY];
+    await accumulateMain(args, { beforeReplace: boom });
+    expect(fs.readFileSync(file).equals(before)).toBe(true);
+    expect(readEventDemandRetained(file)).toEqual(previous);
+    expect(fs.readdirSync(dir).sort()).toEqual(['evidence.json', 'retained.json', 'sitemap.xml']);
+    // the same call without the interruption does write
+    await accumulateMain(args);
+    expect(Object.keys(readEventDemandRetained(file))).toContain('/eventi/zurigo/zurich/nuovo-2027-04-01/');
+  });
+
+  it('the accumulation leaves a corrupt existing file untouched instead of replacing it', async () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
+    fs.writeFileSync(file, '{"version": 1, "entr');
+    const evidence = path.join(dir, 'evidence.json');
+    fs.writeFileSync(evidence, JSON.stringify({ gsc: { pages: {} } }));
+    await accumulateMain(['--file', file, '--evidence', evidence, '--no-live', '--today', TODAY]);
+    expect(fs.readFileSync(file, 'utf8')).toBe('{"version": 1, "entr');
+  });
+
+  it('the seed writer, interrupted while writing, keeps the previous bytes and paths', () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
+    writeEventDemandRetained(file, previous);
+    const before = fs.readFileSync(file);
+    const sitemap = path.join(dir, 'sitemap.xml');
+    fs.writeFileSync(sitemap, sitemapXml);
+    const versions = () => [{ sha: 'a'.repeat(40), day: '2026-12-10', pages: { '/eventi/zurigo/zurich/storico-2027-04-01/': 2 } }];
+    const argv = ['--out', file, '--sitemap-file', sitemap, '--today', TODAY];
+    expect(() => runSeed(argv, { readVersions: versions, beforeReplace: boom, log: () => {} })).toThrow('write interrupted');
+    expect(fs.readFileSync(file).equals(before)).toBe(true);
+    expect(readEventDemandRetained(file)).toEqual(previous);
+    expect(fs.readdirSync(dir).sort()).toEqual(['retained.json', 'sitemap.xml']);
+    const report = runSeed(argv, { readVersions: versions, log: () => {} });
+    expect(report).toMatchObject({ evidenceUnion: 1, total: 4 });
+  });
+
+  it('the seed refuses to run without a readable live sitemap and leaves an existing output unchanged', () => {
+    const dir = tmp();
+    const file = path.join(dir, 'retained.json');
+    writeEventDemandRetained(file, previous);
+    const before = fs.readFileSync(file);
+    const versions = () => [{ sha: 'b'.repeat(40), day: '2026-12-10', pages: { '/eventi/zurigo/zurich/storico-2027-04-01/': 2 } }];
+    const opts = { readVersions: versions, log: () => {} };
+    expect(() => runSeed(['--out', file, '--today', TODAY], opts)).toThrow(/--sitemap-file/u);
+    expect(() => runSeed(['--out', file, '--sitemap-file', path.join(dir, 'assente.xml')], opts)).toThrow(/cannot read/u);
+    const empty = path.join(dir, 'vuota.xml');
+    fs.writeFileSync(empty, '<urlset><url><loc>https://frontaliereticino.ch/eventi/</loc></url></urlset>');
+    expect(() => runSeed(['--out', file, '--sitemap-file', empty], opts)).toThrow(/no event detail URL/u);
+    expect(fs.readFileSync(file).equals(before)).toBe(true);
   });
 
   it('reads <loc> values of a sitemap document', () => {

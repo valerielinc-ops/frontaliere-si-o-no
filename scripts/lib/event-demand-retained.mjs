@@ -29,6 +29,7 @@
  *     implausibly small) nothing is pruned at all.
  */
 import fs from 'node:fs';
+import { writeJsonAtomic } from './atomic-write-json.mjs';
 
 export const EVENT_DEMAND_RETAINED_FILE = 'data/event-demand-retained.json';
 export const EVENT_DEMAND_RETAINED_VERSION = 1;
@@ -85,29 +86,58 @@ function dayNumber(day) {
   return Math.floor(Date.parse(`${day}T00:00:00Z`) / DAY_MS);
 }
 
-/** Reads the file; a missing or malformed file is an empty set (today's behaviour), never a failure. */
+/**
+ * Reads the file, FAIL-CLOSED. An ABSENT file is the empty set (before the seed,
+ * or when the gate is dormant nothing reads it). A file that is PRESENT but
+ * unreadable, not valid JSON, of another version or with a malformed entry
+ * throws: reading it as "empty" would silently de-index every retained upcoming
+ * event, so the build must fail loudly instead.
+ */
 export function readEventDemandRetained(file) {
+  let raw;
   try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (parsed?.version !== EVENT_DEMAND_RETAINED_VERSION || !parsed.entries || typeof parsed.entries !== 'object' || Array.isArray(parsed.entries)) {
-      return {};
-    }
-    const entries = {};
-    for (const [key, seen] of Object.entries(parsed.entries)) {
-      const path = normalizeEventPath(key);
-      if (isEventDetailPath(path) && DAY_RE.test(String(seen))) entries[path] = String(seen);
-    }
-    return entries;
-  } catch {
-    return {};
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT') return {};
+    throw new Error(`${file} exists but cannot be read (${error.message}); refusing to treat it as an empty set`);
   }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`${file} is not valid JSON (${error.message}); refusing to treat it as an empty set`);
+  }
+  if (parsed?.version !== EVENT_DEMAND_RETAINED_VERSION || !parsed.entries
+    || typeof parsed.entries !== 'object' || Array.isArray(parsed.entries)) {
+    throw new Error(`${file} does not have the expected shape (version ${EVENT_DEMAND_RETAINED_VERSION} with an entries object)`);
+  }
+  const entries = {};
+  for (const [key, seen] of Object.entries(parsed.entries)) {
+    const path = normalizeEventPath(key);
+    if (!isEventDetailPath(path) || !DAY_RE.test(String(seen))) {
+      throw new Error(`${file} has a malformed entry ${JSON.stringify(key)}: ${JSON.stringify(seen)}`);
+    }
+    entries[path] = String(seen);
+  }
+  return entries;
 }
 
-/** Stable, diff-friendly serialisation: sorted keys, one entry per line. */
-export function serializeEventDemandRetained(entries) {
-  const keys = Object.keys(entries).sort();
-  const body = keys.map((key) => `    ${JSON.stringify(key)}: ${JSON.stringify(entries[key])}`).join(',\n');
-  return `{\n  "version": ${EVENT_DEMAND_RETAINED_VERSION},\n  "entries": {${keys.length ? `\n${body}\n  ` : ''}}\n}\n`;
+/** The document that is written: sorted keys, so the committed diff stays stable. */
+export function eventDemandRetainedDocument(entries) {
+  return {
+    version: EVENT_DEMAND_RETAINED_VERSION,
+    entries: Object.fromEntries(Object.keys(entries).sort().map((key) => [key, entries[key]])),
+  };
+}
+
+/**
+ * The ONLY writer of the file, shared by the accumulation and the seed. Atomic
+ * (temp file next to the target, then rename: scripts/lib/atomic-write-json.mjs),
+ * so an error or a kill mid-write leaves the previous bytes untouched.
+ * `beforeReplace` runs after the temp file is complete and before the rename (tests).
+ */
+export function writeEventDemandRetained(file, entries, { beforeReplace = null } = {}) {
+  writeJsonAtomic(file, eventDemandRetainedDocument(entries), { beforeReplace });
 }
 
 /**

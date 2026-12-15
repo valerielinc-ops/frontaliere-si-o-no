@@ -5323,9 +5323,12 @@ const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'V
  */
 function eventDetailDemandGate(rootDir: string): (entry: { canton: string; comune: string; slug: string }, isPast: boolean) => boolean {
   const demand = getTrafficEvidenceFilter(rootDir).gscDemand();
+  if (!demand.active) return () => true;
   // Hysteresis: an upcoming detail Google already indexed (data/event-demand-retained.json,
   // accumulated by the evidence refresh, never written by the build) stays indexable
-  // when its impressions age out of the 90-day window. Missing file = no hysteresis.
+  // when its impressions age out of the 90-day window. An ABSENT file is the empty set
+  // (before the seed); a PRESENT but unreadable one throws and fails the build, because
+  // reading it as empty would silently take retained events out of the sitemap.
   const retained = new Set(Object.keys(readEventDemandRetained(path.join(rootDir, EVENT_DEMAND_RETAINED_FILE))));
   return makeEventDemandGate({
     demand,

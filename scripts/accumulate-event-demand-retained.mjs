@@ -6,8 +6,10 @@
  * Run by .github/workflows/build-evidence-and-tune.yml right after
  * scripts/build-evidence-index.mjs, so the file moves in the same PR as the
  * evidence it was derived from. Only ever ADDS or refreshes entries, and prunes
- * the idle past ones (never a future one). Fail-open: any error leaves the file
- * untouched and exits 0 (the gate then simply has less memory, never more).
+ * the idle past ones (never a future one). Fail-open for the refresh job: any error
+ * (an unreadable existing file included) leaves the file untouched and exits 0; the
+ * write is atomic, so the file is never left truncated. The build, on the other hand,
+ * fails loudly on a present but unreadable file (readEventDemandRetained).
  *
  *   node scripts/accumulate-event-demand-retained.mjs [--evidence data/evidence-index.json]
  *     [--file data/event-demand-retained.json] [--sitemap-url https://frontaliereticino.ch/sitemap-eventi.xml]
@@ -19,8 +21,8 @@ import {
   EVENT_DEMAND_RETAINED_PRUNE_DAYS,
   accumulateEventDemandRetained,
   readEventDemandRetained,
-  serializeEventDemandRetained,
   sitemapLocs,
+  writeEventDemandRetained,
 } from './lib/event-demand-retained.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
@@ -55,7 +57,7 @@ async function readLiveSitemap(args) {
   }
 }
 
-export async function main(argv = process.argv.slice(2)) {
+export async function main(argv = process.argv.slice(2), { beforeReplace = null } = {}) {
   const args = parseArgs(argv);
   const file = args.file ?? EVENT_DEMAND_RETAINED_FILE;
   const evidenceFile = args.evidence ?? 'data/evidence-index.json';
@@ -75,7 +77,8 @@ export async function main(argv = process.argv.slice(2)) {
     const { entries, stats } = accumulateEventDemandRetained({
       entries: before, impressedPaths: impressed, livePaths, today, pruneDays: EVENT_DEMAND_RETAINED_PRUNE_DAYS,
     });
-    fs.writeFileSync(file, serializeEventDemandRetained(entries));
+    // Atomic: an error mid-write leaves the previous file byte for byte (never a truncated JSON).
+    writeEventDemandRetained(file, entries, { beforeReplace });
     console.log(`[event-demand-retained] ${Object.keys(before).length} -> ${Object.keys(entries).length} entries (added ${stats.added}, refreshed ${stats.refreshed}, pruned ${stats.pruned}; impressed details ${stats.impressedDetails}, live sitemap details ${livePaths ? stats.liveDetails : 'n/a'})`);
   } catch (error) {
     console.warn(`[event-demand-retained] not updated: ${error.message}`);
