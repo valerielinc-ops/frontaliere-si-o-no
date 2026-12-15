@@ -134,6 +134,14 @@ runs:
       shell: bash
       run: node "$GITHUB_WORKSPACE/scripts/ci/repair-quota-admission.mjs"
 
+    - name: Restore cached pinned Node archive
+      id: node_archive_cache
+      if: steps.repair_quota.outputs.admit == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ runner.temp }}/codex-node-cache
+        key: codex-node-v24.21.0-linux-x64-fd8e59d5a511
+
     - name: Resolve trusted Node runtime
       id: trusted_node
       if: steps.repair_quota.outputs.admit == 'true'
@@ -279,7 +287,14 @@ runs:
           done
           return 1
         }
-        download_pinned_node_archive "$node_url" "$archive_path" "$node_runtime_root" 12 120 20
+        cached_archive="$runner_temp/codex-node-cache/$node_archive"
+        if [ -f "$cached_archive" ] && [ "$(/usr/bin/sha256sum -- "$cached_archive" | /usr/bin/cut -d ' ' -f 1)" = "$node_archive_sha256" ]; then
+          /usr/bin/cat -- "$cached_archive" > "$archive_path"
+        else
+          download_pinned_node_archive "$node_url" "$archive_path" "$node_runtime_root" 12 120 20
+          /usr/bin/mkdir -p "$runner_temp/codex-node-cache"
+          /usr/bin/cat -- "$archive_path" > "$cached_archive"
+        fi
         archive_sha256="$(/usr/bin/sha256sum -- "$archive_path" | /usr/bin/cut -d ' ' -f 1)"
         if [ "$archive_sha256" != "$node_archive_sha256" ]; then
           echo '::error::Pinned Node archive checksum mismatch.'
@@ -348,6 +363,14 @@ runs:
         printf 'node_realpath=%s\nnode_version=%s\nnode_sha256=%s\nnpm_realpath=%s\nnpm_sha256=%s\ngh_realpath=%s\ngh_sha256=%s\ngit_realpath=%s\ngit_sha256=%s\n' \
           "$node_realpath" "$node_version_actual" "$node_sha256" \
           "$npm_realpath" "$npm_sha256" "$gh_realpath" "$gh_sha256" "$git_realpath" "$git_sha256" >> "$GITHUB_OUTPUT"
+
+    - name: Save cached pinned Node archive
+      if: steps.repair_quota.outputs.admit == 'true' && steps.trusted_node.outcome == 'success' && steps.node_archive_cache.outputs.cache-hit != 'true'
+      continue-on-error: true
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ runner.temp }}/codex-node-cache
+        key: codex-node-v24.21.0-linux-x64-fd8e59d5a511
 
     - name: Snapshot Codex primary runtime before fallback
       id: runtime_snapshot

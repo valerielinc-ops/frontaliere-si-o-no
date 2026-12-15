@@ -11,9 +11,26 @@ function compareCodeUnits(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+const MAX_PARSED_TIMESTAMP_CACHE = 200_000;
+const parsedTimestampCache = new Map();
+
+function parseCachedTimestamp(value) {
+  const key = String(value || '');
+  let time = parsedTimestampCache.get(key);
+  if (time === undefined) {
+    time = Date.parse(key);
+    if (parsedTimestampCache.size >= MAX_PARSED_TIMESTAMP_CACHE) {
+      parsedTimestampCache.clear();
+    }
+    parsedTimestampCache.set(key, time);
+  }
+  return time;
+}
+
 export function compareExpiredAt(a, b) {
-  const aTime = Date.parse(a || '');
-  const bTime = Date.parse(b || '');
+  if (a === b) return 0;
+  const aTime = parseCachedTimestamp(a);
+  const bTime = parseCachedTimestamp(b);
   const aValid = Number.isFinite(aTime);
   const bValid = Number.isFinite(bTime);
   if (aValid && bValid) return aTime - bTime;

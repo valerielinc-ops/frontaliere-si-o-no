@@ -1598,6 +1598,108 @@ function changedAssetsFromDiff() {
   return [];
 }
 
+const selectionCacheFile = process.env.VITEST_RELATED_SELECTION_FILE || '';
+function computeSelectionCacheKey() {
+  if (!selectionCacheFile) return '';
+  let headSha = '';
+  try {
+    headSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    headSha = '';
+  }
+  return createHash('sha256')
+    .update(JSON.stringify({
+      graphVersion,
+      headSha,
+      changed,
+      changedStatus,
+      skipCorpusWide: process.env.VITEST_SKIP_CORPUS_WIDE || '',
+      corpusSkip: process.env.VITEST_CORPUS_SKIP || '',
+    }))
+    .digest('hex');
+}
+
+function readCachedSelection(expectedKey) {
+  if (!selectionCacheFile || !expectedKey || !existsSync(selectionCacheFile)) return null;
+  try {
+    const cached = JSON.parse(readFileSync(selectionCacheFile, 'utf8'));
+    if (
+      cached?.key !== expectedKey
+      || !Array.isArray(cached.tests)
+      || !cached.tests.every((file) => typeof file === 'string' && existsSync(file))
+    ) {
+      return null;
+    }
+    return cached;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedSelection(payload) {
+  if (!selectionCacheFile || !payload?.key) return;
+  mkdirSync(path.dirname(selectionCacheFile), { recursive: true });
+  writeFileSync(selectionCacheFile, `${JSON.stringify(payload)}\n`);
+}
+
+function runSelectedVitest({
+  tests,
+  usedFullFallback,
+  changedSourceCount,
+  githubCandidateCount,
+  fixtureCandidateCount,
+  docContractCandidateCount,
+}) {
+  console.log(`Running Vitest related to ${changedSourceCount} changed source/test file(s)`
+    + (githubCandidateCount ? ` + ${githubCandidateCount} .github asset(s)` : '')
+    + (fixtureCandidateCount ? ` + ${fixtureCandidateCount} tests fixture(s)` : '')
+    + (docContractCandidateCount ? ` + ${docContractCandidateCount} root doc contract(s)` : '')
+    + `: ${tests.length} test file(s)`);
+  console.log(tests.join('\n'));
+  if (tests.length === 0) process.exit(0);
+  // Seam per ispezionare la SELEZIONE senza pagare la corsa: stampa l'elenco qui
+  // sopra ed esce. Usato da tests/run-related-tests-selection.test.ts e utile
+  // a mano per capire perche' un file seleziona (o non seleziona) un test.
+  //
+  // Il seam serve in locale e nel sottoprocesso dell'osservatore, mai nel gate.
+  // Se trapelasse nel job bloccante, fallire esplicitamente e' piu' sicuro che
+  // uscire 0 senza eseguire un solo test, indistinguibile da una selezione vuota.
+  if (process.env.VITEST_RELATED_DRY_RUN === 'true') {
+    process.exit(0);
+  }
+
+  const args = ['node_modules/vitest/vitest.mjs', 'run', '--passWithNoTests'];
+  const maxWorkers = selectMaxWorkers({
+    usedFullFallback,
+    maxWorkers: process.env.VITEST_MAX_WORKERS,
+    maxWorkersFallback: process.env.VITEST_MAX_WORKERS_FALLBACK,
+    relatedTestCount: tests.length,
+  });
+  if (maxWorkers) args.push(`--maxWorkers=${maxWorkers}`);
+  if (process.env.VITEST_POOL) args.push(`--pool=${process.env.VITEST_POOL}`);
+  args.push(...tests, ...process.argv.slice(2));
+  // L'env del figlio porta VITEST_MAX_WORKERS allineato al valore scelto:
+  // Vitest la legge e la applica sopra `--maxWorkers` (vedi vitestChildEnv).
+  const result = spawnSync(process.execPath, args, {
+    stdio: 'inherit',
+    env: vitestChildEnv(process.env, maxWorkers),
+  });
+  if (result.error) {
+    console.error(`Unable to start Vitest related run: ${result.error.message}`);
+    process.exit(1);
+  }
+  process.exit(result.status ?? 1);
+}
+
+const selectionCacheKey = computeSelectionCacheKey();
+if (!selectionOnly) {
+  const cachedSelection = readCachedSelection(selectionCacheKey);
+  if (cachedSelection) {
+    console.log('Reusing precomputed related-test selection from --select-only.');
+    runSelectedVitest(cachedSelection);
+  }
+}
+
 const tracked = trackedFiles();
 const assets = [...new Set([
   ...trackedAssets(),
@@ -1786,46 +1888,24 @@ const githubCandidateCount = candidates.filter((file) => githubAssetRe.test(file
 const fixtureCandidateCount = candidates.filter((file) => testFixtureRe.test(file)).length;
 const docContractCandidateCount = candidates.filter((file) => rootDocContractSet.has(file)).length;
 const changedSourceCount = sourceCandidates.length + (runnerChanged ? 1 : 0);
-console.log(`Running Vitest related to ${changedSourceCount} changed source/test file(s)`
-  + (githubCandidateCount ? ` + ${githubCandidateCount} .github asset(s)` : '')
-  + (fixtureCandidateCount ? ` + ${fixtureCandidateCount} tests fixture(s)` : '')
-  + (docContractCandidateCount ? ` + ${docContractCandidateCount} root doc contract(s)` : '')
-  + `: ${tests.length} test file(s)`);
-console.log(tests.join('\n'));
+const selectionSummary = {
+  key: selectionCacheKey,
+  tests,
+  usedFullFallback,
+  changedSourceCount,
+  githubCandidateCount,
+  fixtureCandidateCount,
+  docContractCandidateCount,
+};
 if (selectionOnly) {
+  writeCachedSelection(selectionSummary);
+  console.log(`Running Vitest related to ${changedSourceCount} changed source/test file(s)`
+    + (githubCandidateCount ? ` + ${githubCandidateCount} .github asset(s)` : '')
+    + (fixtureCandidateCount ? ` + ${fixtureCandidateCount} tests fixture(s)` : '')
+    + (docContractCandidateCount ? ` + ${docContractCandidateCount} root doc contract(s)` : '')
+    + `: ${tests.length} test file(s)`);
+  console.log(tests.join('\n'));
   writeAssembleDecision([...related]);
   process.exit(0);
 }
-if (tests.length === 0) process.exit(0);
-// Seam per ispezionare la SELEZIONE senza pagare la corsa: stampa l'elenco qui
-// sopra ed esce. Usato da tests/run-related-tests-selection.test.ts e utile
-// a mano per capire perche' un file seleziona (o non seleziona) un test.
-//
-// Il seam serve in locale e nel sottoprocesso dell'osservatore, mai nel gate.
-// Se trapelasse nel job bloccante, fallire esplicitamente e' piu' sicuro che
-// uscire 0 senza eseguire un solo test, indistinguibile da una selezione vuota.
-if (process.env.VITEST_RELATED_DRY_RUN === 'true') {
-  process.exit(0);
-}
-
-const args = ['node_modules/vitest/vitest.mjs', 'run', '--passWithNoTests'];
-const maxWorkers = selectMaxWorkers({
-  usedFullFallback,
-  maxWorkers: process.env.VITEST_MAX_WORKERS,
-  maxWorkersFallback: process.env.VITEST_MAX_WORKERS_FALLBACK,
-  relatedTestCount: tests.length,
-});
-if (maxWorkers) args.push(`--maxWorkers=${maxWorkers}`);
-if (process.env.VITEST_POOL) args.push(`--pool=${process.env.VITEST_POOL}`);
-args.push(...tests, ...process.argv.slice(2));
-// L'env del figlio porta VITEST_MAX_WORKERS allineato al valore scelto:
-// Vitest la legge e la applica sopra `--maxWorkers` (vedi vitestChildEnv).
-const result = spawnSync(process.execPath, args, {
-  stdio: 'inherit',
-  env: vitestChildEnv(process.env, maxWorkers),
-});
-if (result.error) {
-  console.error(`Unable to start Vitest related run: ${result.error.message}`);
-  process.exit(1);
-}
-process.exit(result.status ?? 1);
+runSelectedVitest(selectionSummary);

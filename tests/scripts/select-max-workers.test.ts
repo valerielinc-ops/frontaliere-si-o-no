@@ -16,7 +16,7 @@ describe('selectMaxWorkers', () => {
     ).toBe('1');
   });
 
-  it('raises the ordinary cap to two workers for a large related selection', () => {
+  it('raises the ordinary cap to three workers for a large related selection', () => {
     expect(
       selectMaxWorkers({
         usedFullFallback: false,
@@ -24,10 +24,10 @@ describe('selectMaxWorkers', () => {
         maxWorkersFallback: '3',
         relatedTestCount: 100,
       }),
-    ).toBe('2');
+    ).toBe('3');
   });
 
-  it('uses two workers for very large related selections now that typecheck follows Vitest', () => {
+  it('uses three workers for very large related selections now that typecheck follows Vitest', () => {
     expect(
       selectMaxWorkers({
         usedFullFallback: false,
@@ -35,27 +35,38 @@ describe('selectMaxWorkers', () => {
         maxWorkersFallback: '3',
         relatedTestCount: 1724,
       }),
-    ).toBe('2');
+    ).toBe('3');
   });
 
-  it('keeps two workers for large related selections below 300 files', () => {
+  it('uses three workers at the 16-file medium-large threshold', () => {
     expect(
       selectMaxWorkers({
         usedFullFallback: false,
         maxWorkers: '1',
         maxWorkersFallback: '3',
-        relatedTestCount: 299,
+        relatedTestCount: 16,
+      }),
+    ).toBe('3');
+  });
+
+  it('uses two workers for medium related selections (4-15 files)', () => {
+    expect(
+      selectMaxWorkers({
+        usedFullFallback: false,
+        maxWorkers: '1',
+        maxWorkersFallback: '3',
+        relatedTestCount: 15,
       }),
     ).toBe('2');
   });
 
-  it('keeps the serial cap below the large-selection threshold', () => {
+  it('keeps the serial cap for small selections (1-3 files)', () => {
     expect(
       selectMaxWorkers({
         usedFullFallback: false,
         maxWorkers: '1',
         maxWorkersFallback: '3',
-        relatedTestCount: 99,
+        relatedTestCount: 3,
       }),
     ).toBe('1');
   });

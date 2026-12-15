@@ -1033,41 +1033,54 @@ export function validateRewriteDescription(candidate, {
   // Source prose can mention unrelated tariffs (for example, a museum's
   // reduced admission price). Numeric, date, time, and currency claims in a
   // rewrite must be backed by the structured event facts, never by nearby
-  // prose alone.
-  const validationContext = factValidationContext || buildFactValidationContext(factTexts, requireStructuredPriceEvidence);
-  const allowedNumbers = validationContext.allowedNumbers;
-  if ([...numericValues(text)].some((number) => !allowedNumbers.has(number))) return { ok: false, code: 'new-number' };
-  const allowedStructuredFacts = validationContext.allowedStructuredFacts;
-  if ([...structuredFactSignatures(text)].some((signature) => !allowedStructuredFacts.has(signature))) {
-    return { ok: false, code: 'new-date-or-price' };
-  }
-  const allowedCurrencies = validationContext.allowedCurrencies;
-  if ([...currencySignatures(text)].some((currency) => !allowedCurrencies.has(currency))) {
-    return { ok: false, code: 'new-date-or-price' };
-  }
+  // prose alone. When validating a stored cache entry solely against itself
+  // (no source texts, no structured price evidence, single non-JSON fact text
+  // matching the normalized candidate), every numeric/fact/currency/name token
+  // in `text` is trivially present in `factTexts[0]` itself.
+  const isSelfContextValidation = !factValidationContext
+    && (!sourceTexts || sourceTexts.length === 0)
+    && !requireStructuredPriceEvidence
+    && factTexts
+    && factTexts.length === 1
+    && typeof factTexts[0] === 'string'
+    && !/^[\[{]/u.test(factTexts[0].trim())
+    && (factTexts[0] === text || normalizeDescriptionText(factTexts[0]) === text);
+  if (!isSelfContextValidation) {
+    const validationContext = factValidationContext || buildFactValidationContext(factTexts, requireStructuredPriceEvidence);
+    const allowedNumbers = validationContext.allowedNumbers;
+    if ([...numericValues(text)].some((number) => !allowedNumbers.has(number))) return { ok: false, code: 'new-number' };
+    const allowedStructuredFacts = validationContext.allowedStructuredFacts;
+    if ([...structuredFactSignatures(text)].some((signature) => !allowedStructuredFacts.has(signature))) {
+      return { ok: false, code: 'new-date-or-price' };
+    }
+    const allowedCurrencies = validationContext.allowedCurrencies;
+    if ([...currencySignatures(text)].some((currency) => !allowedCurrencies.has(currency))) {
+      return { ok: false, code: 'new-date-or-price' };
+    }
 
-  if (requireStructuredPriceEvidence) {
-    const trustedPrices = validationContext.trustedPrices;
-    if ([...admissionPriceAmounts(text)].some(({ amount, isFromClaim }) => (
-      !trustedPrices.some((price) => price.amount === amount && (!price.isFrom || isFromClaim))
-    ))) {
-      return { ok: false, code: 'new-date-or-price' };
+    if (requireStructuredPriceEvidence) {
+      const trustedPrices = validationContext.trustedPrices;
+      if ([...admissionPriceAmounts(text)].some(({ amount, isFromClaim }) => (
+        !trustedPrices.some((price) => price.amount === amount && (!price.isFrom || isFromClaim))
+      ))) {
+        return { ok: false, code: 'new-date-or-price' };
+      }
+      const freeAdmissionClaim = hasFreeAdmissionLanguage(text);
+      if (freeAdmissionClaim && !trustedPrices.some((price) => price.isFree)) {
+        return { ok: false, code: 'new-date-or-price' };
+      }
+      if (hasAdmissionPriceLanguage(text) && trustedPrices.length === 0) {
+        return { ok: false, code: 'new-date-or-price' };
+      }
     }
-    const freeAdmissionClaim = hasFreeAdmissionLanguage(text);
-    if (freeAdmissionClaim && !trustedPrices.some((price) => price.isFree)) {
-      return { ok: false, code: 'new-date-or-price' };
-    }
-    if (hasAdmissionPriceLanguage(text) && trustedPrices.length === 0) {
-      return { ok: false, code: 'new-date-or-price' };
-    }
-  }
 
-  const names = sourceTexts.length
-    ? allowedNamePhrases(sourceTexts, factTexts)
-    : validationContext.names;
-  const invalidNameRun = capitalizedNameRuns(text, { withMetadata: true })
-    .find((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
-  if (invalidNameRun) return { ok: false, code: 'new-name', detail: nameFailureDetail(invalidNameRun) };
+    const names = sourceTexts.length
+      ? allowedNamePhrases(sourceTexts, factTexts)
+      : validationContext.names;
+    const invalidNameRun = capitalizedNameRuns(text, { withMetadata: true })
+      .find((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
+    if (invalidNameRun) return { ok: false, code: 'new-name', detail: nameFailureDetail(invalidNameRun) };
+  }
   if (/[*_`#<>]/.test(text)) return { ok: false, code: 'markup' };
   return { ok: true };
 }

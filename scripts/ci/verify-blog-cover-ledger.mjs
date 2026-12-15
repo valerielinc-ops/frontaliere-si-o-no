@@ -13,7 +13,7 @@ import path from 'node:path';
 import { coverKey, validateImageCreditRecord } from '../../packages/articles/engine/shared/imageCredits.mjs';
 import { validateGeneratedImageRegistry } from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { isExplicitInferredCover } from '../lib/blog-cover-decisions.mjs';
-import { readPublishedBlogCoverBytes } from '../lib/published-blog-cover-bytes.mjs';
+import { readPublishedBlogCoverMetaBatch } from '../lib/published-blog-cover-bytes.mjs';
 import {
   isPublishedDeterministicCardRecord,
   validatePublishedBlogImageEvidence,
@@ -237,6 +237,25 @@ function main() {
     const key = coverKey(article.image);
     if (key) currentCoverImages.set(key, article.image);
   }
+  const coverUrlsToHash = new Set();
+  if (generatedEvidenceExists && generatedEvidence?.generated && typeof generatedEvidence.generated === 'object') {
+    for (const [imageUrl, record] of Object.entries(generatedEvidence.generated)) {
+      if (record?.scope !== 'article-hero') continue;
+      const key = coverKey(imageUrl);
+      if (key && currentCoverImages.get(key) === imageUrl) coverUrlsToHash.add(imageUrl);
+    }
+  }
+  const currentKeys = new Set(currentCoverImages.keys());
+  const prefetchedRecords = new Map();
+  for (const key of currentKeys) {
+    const record = recordForKey(key);
+    prefetchedRecords.set(key, record);
+    if (record?.source === 'generated-provider' && record?.cover) {
+      coverUrlsToHash.add(record.cover);
+    }
+  }
+  const coverMetaByUrl = readPublishedBlogCoverMetaBatch(ROOT, [...coverUrlsToHash]);
+
   if (generatedEvidenceExists) {
     if (!generatedEvidence || generatedEvidence.schema !== 1
       || !/^[0-9a-f]{40}$/.test(String(generatedEvidence.commit || ''))
@@ -266,14 +285,11 @@ function main() {
         if (record.scope !== 'article-hero') continue;
         const key = coverKey(imageUrl);
         if (!key || currentCoverImages.get(key) !== imageUrl) continue;
-        const bytes = readPublishedBlogCoverBytes(ROOT, imageUrl);
-        if (!bytes) {
+        const meta = coverMetaByUrl.get(imageUrl);
+        if (!meta) {
           errors.push(`${imageUrl}: published evidence has no corresponding site cover bytes`);
-        } else {
-          const actualSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
-          if (record.sha256 !== actualSha256 || record.bytes !== bytes.length) {
-            errors.push(`${imageUrl}: published registry sha256/bytes do not match the site cover bytes`);
-          }
+        } else if (record.sha256 !== meta.sha256 || record.bytes !== meta.bytes) {
+          errors.push(`${imageUrl}: published registry sha256/bytes do not match the site cover bytes`);
         }
         const existing = generatedByUrl.get(imageUrl);
         if (isPublishedDeterministicCardRecord(record)) {
@@ -290,7 +306,6 @@ function main() {
       }
     }
   }
-  const currentKeys = new Set(currentCoverImages.keys());
   const counts = { currentUnique: currentKeys.size, withRecord: 0, generated: 0, wikimedia: 0, inferred: 0 };
   for (const key of [...currentKeys].sort()) {
     const inventoryItem = inventory.covers[key];
@@ -298,7 +313,7 @@ function main() {
       errors.push(`${key}: missing from data/blog-cover-ledger.json`);
       continue;
     }
-    const record = recordForKey(key);
+    const record = prefetchedRecords.get(key) ?? null;
     if (!record) {
       if (isExplicitInferredCover(inventoryItem, imageCreditsIndex.covers?.[key])) {
         counts.inferred += 1;
@@ -324,13 +339,12 @@ function main() {
     }
     if (record.source === 'generated-provider') {
       counts.generated += 1;
-      const bytes = readPublishedBlogCoverBytes(ROOT, record.cover);
-      if (!bytes) {
+      const meta = coverMetaByUrl.get(record.cover);
+      if (!meta) {
         errors.push(`${key}: generated record has no corresponding site cover bytes`);
         continue;
       }
-      const actualSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
-      if (record.generated.sha256 !== actualSha256 || record.generated.bytes !== bytes.length) {
+      if (record.generated.sha256 !== meta.sha256 || record.generated.bytes !== meta.bytes) {
         errors.push(`${key}: generated record sha256/bytes do not match the site cover bytes`);
         continue;
       }

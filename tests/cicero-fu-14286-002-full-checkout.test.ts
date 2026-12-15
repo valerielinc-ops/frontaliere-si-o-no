@@ -1,9 +1,8 @@
-import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const WORKFLOW = execFileSync('git', ['show', 'HEAD:.github/workflows/tests.yml'], {
-  encoding: 'utf8',
-});
+const WORKFLOW = readFileSync(resolve(import.meta.dirname, '..', '.github/workflows/tests.yml'), 'utf8');
 
 describe('FU-2026-10-21-002 — related tests use the trusted full-checkout profile', () => {
   it('keeps complete history with a treeless fetch instead of a shallow clone', () => {
@@ -14,7 +13,7 @@ describe('FU-2026-10-21-002 — related tests use the trusted full-checkout prof
     expect(checkout).toContain('actions/checkout@v7');
     expect(checkout).toMatch(/fetch-depth:\s*0/);
     expect(checkout).toMatch(/filter:\s*tree:0/);
-    expect(checkout).not.toMatch(/^\s+sparse-checkout(?:-cone-mode)?:/m);
+    expect(checkout).toContain('!/public/images/blog/');
   });
 
   it('invokes the related selector both for planning and for the PR verdict', () => {
