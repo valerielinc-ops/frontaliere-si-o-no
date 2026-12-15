@@ -3,12 +3,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  cleanSelfBridgeJobs,
   flatOnlyPreviousSlugs,
   indexServedSlugCandidateClaims,
   servedSlugCandidates,
+  selfBridgeRowsOfJob,
   servedSlugSliceWriter,
+  slugProofFailureDiagnostics,
   syncItalianMasterSlug,
 } from '../scripts/regenerate-slugs-by-locale.mjs';
+import { snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
 import { cleanPreviousSlugsPerLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { getEvents, clear as clearSlugJournal } from '../scripts/lib/slug-history-journal.mjs';
 import { jobDetailPathsFor } from '../scripts/lib/published-slug-stability.mjs';
@@ -329,5 +333,130 @@ describe('flatOnlyPreviousSlugs', () => {
       previousSlugs: ['ruolo-storico', 'ruolo-attribuito'],
       previousSlugsByLocale: { es: ['ruolo-storico'], en: ['ruolo-attribuito'] },
     })).toEqual(['ruolo-storico']);
+  });
+});
+
+// #20768: the post-run proof counts self bridges over every slice, but only
+// the slices this run changed went through the cleaner.
+describe('self bridges in a slice the regeneration did not change', () => {
+  const ACTIVE = {
+    it: 'operaio-di-linea-esempio-lugano',
+    en: 'line-operator-example-lugano',
+    de: 'linienarbeiter-beispiel-lugano',
+    fr: 'operateur-de-ligne-exemple-lugano',
+  };
+  const base = (id: string, extra: Record<string, unknown> = {}): any => ({
+    id,
+    slug: ACTIVE.it,
+    slugByLocale: { ...ACTIVE },
+    ...extra,
+  });
+  // Locale-kind self bridge: the `it` bucket still holds the active `it` slug.
+  const localeKind = (id: string) => base(id, {
+    previousSlugs: [ACTIVE.it, 'rotta-storica'],
+    previousSlugsByLocale: { it: [ACTIVE.it, 'rotta-storica'] },
+  });
+  const clean = (id: string) => base(id, {
+    previousSlugs: ['rotta-storica'],
+    previousSlugsByLocale: { it: ['rotta-storica'] },
+  });
+  const selfBridges = (jobs: any[]) =>
+    snapshotSlugCorpus(['slice'], { read: () => ({ jobs }) }).selfBridgeCount;
+
+  it('cleans the jobs that have a self bridge with the proof predicate and leaves the others alone', () => {
+    const jobs = [localeKind('esempio-1'), clean('esempio-2'), localeKind('esempio-3')];
+    const untouched = structuredClone(jobs[1]);
+    expect(selfBridges(jobs)).toBe(2);
+
+    expect(cleanSelfBridgeJobs(jobs)).toBe(2);
+
+    expect(selfBridges(jobs)).toBe(0);
+    expect(jobs[0].previousSlugsByLocale).toEqual({ it: ['rotta-storica'] });
+    expect(jobs[1]).toEqual(untouched);
+  });
+
+  it('does nothing, and says so, on a slice without self bridges', () => {
+    const jobs = [clean('esempio-1'), clean('esempio-2')];
+    const untouched = structuredClone(jobs);
+
+    expect(cleanSelfBridgeJobs(jobs)).toBe(0);
+    expect(jobs).toEqual(untouched);
+  });
+
+  it('settles after one pass (the second pass changes nothing)', () => {
+    const jobs = [localeKind('esempio-1')];
+    cleanSelfBridgeJobs(jobs);
+    expect(cleanSelfBridgeJobs(jobs)).toBe(0);
+  });
+
+  it('reports a self bridge it cannot settle instead of hiding it', () => {
+    const full = Array.from({ length: 20 }, (_, i) => `solo-bucket-${i}`);
+    const stuck = base('esempio-bloccato', {
+      previousSlugs: [ACTIVE.de],
+      previousSlugsByLocale: { it: full },
+    });
+
+    expect(cleanSelfBridgeJobs([stuck])).toBe(0);
+    expect(selfBridges([stuck])).toBe(1);
+  });
+});
+
+describe('post-run proof failure diagnostics', () => {
+  const fullIt = Array.from({ length: 20 }, (_, i) => `rotta-storica-it-${i}`);
+  const stuck = (id: string): any => ({
+    id,
+    slug: 'canonical-it',
+    slugByLocale: { it: 'canonical-it', en: 'canonical-en', de: 'canonical-de', fr: 'canonical-fr' },
+    previousSlugs: ['canonical-de', 'canonical-fr'],
+    previousSlugsByLocale: { it: fullIt, en: ['rotta-en'] },
+  });
+
+  it('names job, locale, slug, kind and bucket lengths of each self bridge', () => {
+    const rows = selfBridgeRowsOfJob(stuck('esempio-1'));
+
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toBe('id=esempio-1 locale=flat slug=canonical-de tipo=flat buckets=it:20,en:1,de:0,fr:0 flat=2');
+    expect(rows[1]).toContain('slug=canonical-fr tipo=flat');
+  });
+
+  it('classifies a locale-bucket self bridge as locale kind', () => {
+    const rows = selfBridgeRowsOfJob({
+      id: 'esempio-2',
+      slug: 'canonical-it',
+      slugByLocale: { it: 'canonical-it' },
+      previousSlugsByLocale: { it: ['canonical-it'] },
+    });
+
+    expect(rows).toEqual([expect.stringContaining('locale=it slug=canonical-it tipo=locale')]);
+  });
+
+  it('prints at most the limit, with the self bridges first, and names the slice', () => {
+    const jobs = Array.from({ length: 15 }, (_, i) => stuck(`esempio-${i}`));
+    const read = () => ({ jobs });
+    const after = snapshotSlugCorpus(['slice-esempio.json'], { read });
+
+    const lines = slugProofFailureDiagnostics({
+      before: after,
+      after,
+      slicePaths: ['slice-esempio.json'],
+      read,
+    });
+
+    expect(lines).toHaveLength(20);
+    expect(lines[0]).toMatch(/^self_bridge slice=slice-esempio\.json id=esempio-0 locale=flat slug=canonical-de tipo=flat/);
+  });
+
+  it('lists missing bridges and missing active routes from the proof comparison', () => {
+    const before = snapshotSlugCorpus(['slice'], {
+      read: () => ({ jobs: [{ id: 'esempio-3', slug: 'vecchio', slugByLocale: { en: 'servito-en' }, previousSlugs: ['rotta-persa'] }] }),
+    });
+    const after = snapshotSlugCorpus(['slice'], {
+      read: () => ({ jobs: [{ id: 'esempio-3', slug: 'vecchio', slugByLocale: { en: 'altro-en' } }] }),
+    });
+
+    const lines = slugProofFailureDiagnostics({ before, after, slicePaths: ['slice'], read: () => ({ jobs: [] }) });
+
+    expect(lines).toContain('missing_bridge locale=flat slug=rotta-persa tipo=flat');
+    expect(lines).toContain('missing_active_route locale=en slug=servito-en tipo=locale');
   });
 });

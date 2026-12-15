@@ -10,6 +10,7 @@ import {
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { decontaminateEntries, decontaminateJobs } from '../scripts/decontaminate-prev-slugs.mjs';
 import { localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
+import { snapshotSlugCorpus } from '../scripts/lib/slug-regeneration-proof.mjs';
 
 // A flat `previousSlugs` entry with no locale bucket is served under all four
 // locales. Being the ACTIVE slug of one locale makes it a self-redirect there
@@ -134,10 +135,11 @@ describe('flat-only previous slug that is one locale active slug', () => {
     });
   }
 
-  it('leaves the flat entry alone when one target bucket is full, without evicting anything', () => {
+  it('leaves the flat entry alone when one target bucket is full and nothing in it is kept by the flat fallback', () => {
+    // The bucket entries are not in the flat array: dropping one would lose its route.
     const full = Array.from({ length: DEFAULT_PREV_SLUG_CAP }, (_, i) => `older-fr-route-${i}`);
     const record = job({
-      previousSlugs: [ACTIVE.de, ...full],
+      previousSlugs: [ACTIVE.de],
       previousSlugsByLocale: { fr: [...full] },
     });
     const before = localeRouteKeys(record);
@@ -154,7 +156,7 @@ describe('flat-only previous slug that is one locale active slug', () => {
   it('counts the room taken by an earlier entry of the same pass', () => {
     const nearlyFull = Array.from({ length: DEFAULT_PREV_SLUG_CAP - 1 }, (_, i) => `older-fr-route-${i}`);
     const record = job({
-      previousSlugs: [ACTIVE.de, ACTIVE.en, ...nearlyFull],
+      previousSlugs: [ACTIVE.de, ACTIVE.en],
       previousSlugsByLocale: { fr: [...nearlyFull] },
     });
     const before = localeRouteKeys(record);
@@ -287,5 +289,131 @@ describe('flat-only previous slug that is one locale active slug', () => {
 
       expect({ pass, fr: getPreviousSlugsForLocale(record, 'fr') }).toEqual({ pass, fr: ['old'] });
     }
+  });
+});
+
+// #20768: a record whose `it` bucket is at the cap, with an active slug of
+// another locale still flat-only, failed the post-run proof with
+// self_bridge_count>0 on every run. The bucket entries that the flat array
+// still carries can leave the bucket without losing their route.
+describe('full bucket that holds entries the flat fallback keeps serving', () => {
+  const selfBridges = (record: any): number =>
+    snapshotSlugCorpus(['record'], { read: () => ({ jobs: [record] }) }).selfBridgeCount;
+
+  const fullIt = Array.from({ length: DEFAULT_PREV_SLUG_CAP }, (_, i) => `vecchia-rotta-it-${i}`);
+
+  const fullItRecord = (flatActive: string[], bucketIt: string[] = fullIt): any => job({
+    previousSlugs: [...bucketIt, 'rotta-solo-piatta', ...flatActive],
+    previousSlugsByLocale: { it: [...bucketIt], en: ['old-en-route'], de: ['old-de-route'] },
+  });
+
+  for (const locale of ['en', 'de', 'fr'] as const) {
+    it(`brings the self bridge to zero when the flat-only active slug is the ${locale} one`, () => {
+      const record = fullItRecord([ACTIVE[locale]]);
+      const flatBefore = record.previousSlugs.length;
+      const before = localeRouteKeys(record);
+      expect(selfBridges(record)).toBe(1);
+
+      cleanPreviousSlugsPerLocale(record);
+
+      expect(selfBridges(record)).toBe(0);
+      expect(lost(before, localeRouteKeys(record))).toEqual([]);
+      expect(record.previousSlugsByLocale.it).toHaveLength(DEFAULT_PREV_SLUG_CAP);
+      expect(record.previousSlugsByLocale.it).not.toContain(fullIt[0]);
+      expect(record.previousSlugsByLocale.it).toContain(ACTIVE[locale]);
+      // The evicted entry is still served, now from the flat fallback.
+      expect(getPreviousSlugsForLocale(record, 'it')).toContain(fullIt[0]);
+      expect(record.previousSlugs).toContain(fullIt[0]);
+      // The flat array loses only the active slug and never grows.
+      expect(record.previousSlugs).toHaveLength(flatBefore - 1);
+      expect(record.previousSlugs).not.toContain(ACTIVE[locale]);
+
+      const settled = structuredClone(record);
+      cleanPreviousSlugsPerLocale(record);
+      expect(record).toEqual(settled);
+    });
+  }
+
+  it('settles two flat-only active slugs of one record (the rolex shape)', () => {
+    const record = fullItRecord([ACTIVE.fr, ACTIVE.en]);
+    const before = localeRouteKeys(record);
+    expect(selfBridges(record)).toBe(2);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    expect(selfBridges(record)).toBe(0);
+    expect(lost(before, localeRouteKeys(record))).toEqual([]);
+    expect(record.previousSlugsByLocale.it).toHaveLength(DEFAULT_PREV_SLUG_CAP);
+  });
+
+  it('skips an entry another bucket also holds, because the flat fallback would not serve it in it', () => {
+    const shared = fullIt[0];
+    const record = fullItRecord([ACTIVE.de]);
+    record.previousSlugsByLocale.en.push(shared);
+    const before = localeRouteKeys(record);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    expect(lost(before, localeRouteKeys(record))).toEqual([]);
+    expect(record.previousSlugsByLocale.it).toContain(shared);
+    expect(record.previousSlugsByLocale.it).not.toContain(fullIt[1]);
+    expect(selfBridges(record)).toBe(0);
+  });
+
+  it('never frees a place with an active slug or the master', () => {
+    const bucket = [ACTIVE.fr, ACTIVE.it, ...fullIt.slice(2)];
+    const record = fullItRecord([ACTIVE.de], bucket);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    // Self-canonical entries leave the bucket through the regular pass, not as an eviction.
+    expect(record.previousSlugsByLocale.it).not.toContain(ACTIVE.it);
+    expect(record.previousSlugsByLocale.it).toContain(ACTIVE.fr);
+    expect(selfBridges(record)).toBe(0);
+  });
+
+  it('leaves a record unchanged when no entry of the full bucket is eligible', () => {
+    const record = job({
+      previousSlugs: [ACTIVE.de],
+      previousSlugsByLocale: { it: [...fullIt], en: [...fullIt] },
+    });
+    const settled = structuredClone(record);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    expect(record.previousSlugsByLocale).toEqual(settled.previousSlugsByLocale);
+    expect(record.previousSlugs).toEqual(settled.previousSlugs);
+    expect(selfBridges(record)).toBe(1);
+  });
+
+  it('frees as many places as an overflowing bucket needs, and only if it can', () => {
+    const overflow = Array.from({ length: DEFAULT_PREV_SLUG_CAP + 3 }, (_, i) => `vecchia-rotta-it-${i}`);
+    const record = fullItRecord([ACTIVE.de], overflow);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    expect(record.previousSlugsByLocale.it).toHaveLength(DEFAULT_PREV_SLUG_CAP);
+    expect(record.previousSlugsByLocale.it).toContain(ACTIVE.de);
+    for (const route of overflow.slice(0, 4)) expect(getPreviousSlugsForLocale(record, 'it')).toContain(route);
+    expect(selfBridges(record)).toBe(0);
+
+    // Only two entries are mirrored in the flat array: four places cannot be freed.
+    const stuck = job({
+      previousSlugs: [ACTIVE.de, overflow[0], overflow[1]],
+      previousSlugsByLocale: { it: [...overflow] },
+    });
+    const untouched = structuredClone(stuck);
+    cleanPreviousSlugsPerLocale(stuck);
+    expect(stuck).toEqual(untouched);
+  });
+
+  it('is all or nothing when a second target bucket has nothing to give', () => {
+    const record = fullItRecord([ACTIVE.de]);
+    record.previousSlugsByLocale.en = Array.from({ length: DEFAULT_PREV_SLUG_CAP }, (_, i) => `solo-bucket-en-${i}`);
+    const untouched = structuredClone(record);
+
+    cleanPreviousSlugsPerLocale(record);
+
+    expect(record).toEqual(untouched);
   });
 });
