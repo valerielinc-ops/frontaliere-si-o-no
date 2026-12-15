@@ -11,6 +11,7 @@ import {
   capGroupParallelism,
   runGroup,
   cloudContext,
+  inputsWithRunnerEnv,
   evaluateExpression,
   filterAggregateBody,
   interpolate,
@@ -230,6 +231,48 @@ describe('piano di gruppo derivato dal workflow generato', () => {
       const { calls, hookCalls } = await run(6, 'shadow');
       expect(hookCalls).toEqual([]);
       for (const forbidden of ['COMMIT', 'FINALIZER', 'LEDGER']) expect(calls).not.toContain(forbidden);
+    });
+  });
+
+  describe('SKIP_AI_TRANSLATION dell\'ambiente del job arriva ai membri', () => {
+    it('inputsWithRunnerEnv: solo "1" attiva l\'input, un input esplicito vince, nessuna env = invariato', () => {
+      expect(inputsWithRunnerEnv({ SKIP_AI_TRANSLATION: '1' }, {})).toEqual({ skip_ai_translation: '1' });
+      expect(inputsWithRunnerEnv({ SKIP_AI_TRANSLATION: '0' }, {})).toEqual({});
+      expect(inputsWithRunnerEnv({ SKIP_AI_TRANSLATION: 'true' }, {})).toEqual({});
+      expect(inputsWithRunnerEnv({}, {})).toEqual({});
+      expect(inputsWithRunnerEnv({ SKIP_AI_TRANSLATION: '1' }, { skip_ai_translation: '0' })).toEqual({ skip_ai_translation: '0' });
+      expect(inputsWithRunnerEnv(undefined, { timeout_ms: '5' })).toEqual({ timeout_ms: '5' });
+    });
+
+    const memberSeen = async (envValue: string | undefined) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skip-ai-'));
+      const out = path.join(dir, 'seen.txt');
+      const step = (run: string, extra: Record<string, unknown> = {}) => ({ run, ...extra });
+      const plan = {
+        group: '07', jobEnv: {},
+        members: [{
+          slug: 'uno', crawlerId: 'uno', slice: 'data/jobs/by-crawler/uno.json', minutes: 5, relayInYaml: false, command: 'true',
+          // come i passi veri dei workflow di gruppo: il valore dell'input, o '0', scritto nell'env del membro
+          launch: step(`echo "skip=$SKIP_AI_TRANSLATION" >> ${out}`, { env: { SKIP_AI_TRANSLATION: "${{ inputs.skip_ai_translation || '0' }}" } }),
+          result: step('true'),
+        }],
+        sharedLauncher: step('true'),
+        aggregate: step('echo wait_outcome=success >> "$GITHUB_OUTPUT"'),
+        commit: step('true'), finalizer: step('true'), ledger: step('true'), failGate: step('true'),
+      };
+      const env: Record<string, string> = { ...process.env } as Record<string, string>;
+      delete env.SKIP_AI_TRANSLATION;
+      if (envValue !== undefined) env.SKIP_AI_TRANSLATION = envValue;
+      await runGroup({ group: '07', mode: 'shadow', waveId: '1', token: '1-1', stateDir: path.join(dir, 'state'), workDir: dir, plan: plan as never, env, log: () => {} });
+      return fs.existsSync(out) ? fs.readFileSync(out, 'utf8').trim() : '';
+    };
+
+    it('con SKIP_AI_TRANSLATION=1 sul job il membro lo vede a 1, non a 0', async () => {
+      expect(await memberSeen('1')).toBe('skip=1');
+    });
+
+    it('senza la variabile il comportamento di prima non cambia: il membro vede 0', async () => {
+      expect(await memberSeen(undefined)).toBe('skip=0');
     });
   });
 });

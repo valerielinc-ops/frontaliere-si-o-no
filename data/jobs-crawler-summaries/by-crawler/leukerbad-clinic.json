@@ -1,7 +1,7 @@
 {
   "key": "leukerbad-clinic",
   "label": "Leukerbad Clinic",
-  "generatedAt": "2026-12-15T10:30:02.060Z",
+  "generatedAt": "2026-12-15T15:44:41.623Z",
   "total": 3,
   "discovered": null,
   "parsed": 2,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 444626,
-  "avgDurationMs": 444626,
+  "durationMs": 8798,
+  "avgDurationMs": 8798,
   "durationHistory": [
-    444626
+    8798
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "leukerbad-clinic-e8d0cbf311b4",
       "slug": "responsabile-dell-accoglienza-e-del-percorso-del-paziente-80-100-leukerbad-clinic-leukerbad",
@@ -51,9 +52,10 @@
       "applyUrl": "https://leukerbadclinic.ch/de/karriere/initiativbewerbung?offre=responsable-accueil-et-parcours-patient",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T10:22:37.336Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-15T15:44:32.588Z",
+      "needsRetranslation": false,
       "sourceConditions": "80–100 % · Unbefristet · Nach Vereinbarung",
+      "firstSeenAt": "2026-12-15T10:22:37.336Z",
       "salaryMin": 116500,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -70,9 +72,8 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:22:37.336Z",
+      "validThrough": "2027-03-15T15:44:32.588Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T10:22:37.336Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -82,7 +83,6 @@
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -113,7 +113,7 @@
       "applyUrl": "https://leukerbadclinic.ch/fr/carriere/candidature-spontanee?offre=collaborateur-trice-administratif-ve-80-100",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-15T10:22:37.349Z",
+      "crawledAt": "2026-12-15T15:44:32.603Z",
       "sourceConditions": "80–100 % · Durée indéterminée · A convenir",
       "firstSeenAt": "2026-12-03T09:26:52.814Z",
       "salaryMin": 86500,
@@ -132,7 +132,7 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:22:37.349Z",
+      "validThrough": "2027-03-03T15:44:32.603Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -203,5 +203,5 @@
       }
     }
   ],
-  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
+  "codeCommit": "410bfb1e3b828b1510568b448f6de50aa95f3d88"
 }

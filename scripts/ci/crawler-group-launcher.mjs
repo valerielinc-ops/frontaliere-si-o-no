@@ -212,6 +212,16 @@ export function interpolate(text, context) {
   return text.replace(/\$\{\{([\s\S]*?)\}\}/g, (_m, expr) => evaluateExpression(expr.trim(), context));
 }
 
+/**
+ * Gli `inputs` del workflow di gruppo (workflow_dispatch) non esistono sul Cloud Run Job: i passi dei
+ * membri leggono `${{ inputs.skip_ai_translation || '0' }}` e, vuoto, scriverebbero SKIP_AI_TRANSLATION=0
+ * nell'ambiente del membro, SOVRASCRIVENDO quello del container. Per questo l'ambiente del job
+ * (`SKIP_AI_TRANSLATION=1`) diventa l'input; un input esplicito del chiamante vince.
+ */
+export function inputsWithRunnerEnv(env = process.env, inputs = {}) {
+  return { ...(env?.SKIP_AI_TRANSLATION === '1' ? { skip_ai_translation: '1' } : {}), ...inputs };
+}
+
 export function cloudContext({ waveId, token, group, mode, tempDir, inputs = {}, ghToken = '', steps = {} }) {
   return {
     inputs: { timeout_ms: '', strict_localization: '', skip_ai_translation: '', generation_token: token, ...inputs },
@@ -395,7 +405,7 @@ export async function runGroup({
   const tempDir = path.resolve(stateDir);
   fs.mkdirSync(tempDir, { recursive: true });
   const stepsContext = {};
-  const context = cloudContext({ waveId, token, group: groupId, mode, tempDir, inputs, ghToken, steps: stepsContext });
+  const context = cloudContext({ waveId, token, group: groupId, mode, tempDir, inputs: inputsWithRunnerEnv(env, inputs), ghToken, steps: stepsContext });
   const allSlugs = resolved.members.map((member) => member.slug);
   // The quarantine group unrolls its aggregate member by member: it cannot be
   // narrowed line by line, so every member of that group is due, every time.
