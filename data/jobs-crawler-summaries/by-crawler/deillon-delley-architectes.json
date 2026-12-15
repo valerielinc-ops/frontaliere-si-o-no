@@ -1,7 +1,7 @@
 {
   "key": "deillon-delley-architectes",
   "label": "Deillon Delley Architectes SA",
-  "generatedAt": "2026-12-08T21:31:39.521Z",
+  "generatedAt": "2026-12-15T13:21:37.114Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4749,
-  "avgDurationMs": 4749,
+  "durationMs": 4574,
+  "avgDurationMs": 4574,
   "durationHistory": [
-    4749
+    4574
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -55,13 +55,13 @@
       "applyUrl": "https://deillondelley.ch/emplois/details-emplois/#:~:text=Architecte%20d%C3%A9veloppement%20senior",
       "source": "Deillon Delley Architectes SA Dedicated Parser (official site)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:31:23.822Z",
+      "crawledAt": "2026-12-15T13:21:34.028Z",
       "firstSeenAt": "2026-10-15T21:26:50.037Z",
       "salaryMin": 105500,
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T21:31:23.822Z",
+      "validThrough": "2027-01-14T13:21:34.028Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -100,13 +100,13 @@
       "applyUrl": "https://deillondelley.ch/emplois/details-emplois/#:~:text=Architecte%20d%C3%A9veloppement%20junior",
       "source": "Deillon Delley Architectes SA Dedicated Parser (official site)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-08T21:31:23.821Z",
+      "crawledAt": "2026-12-15T13:21:34.027Z",
       "firstSeenAt": "2026-10-15T21:26:50.037Z",
       "salaryMin": 53000,
       "salaryMax": 80500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T21:31:23.821Z",
+      "validThrough": "2027-01-14T13:21:34.027Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -117,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
+  "codeCommit": "f4fde7e2999b7946e72f594ed2692be4217853d1"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csvm-mustair",
-  "assembledAt": "2026-12-13T19:58:37.746Z",
-  "runId": "48163539259",
+  "assembledAt": "2026-12-15T13:38:17.520Z",
+  "runId": "179731289732883116",
   "jobs": [
     {
       "id": "csvm-mustair-00cba1f47deb",
@@ -35,7 +35,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/rettungssanitaeter-in-auf-teilzeitbasis.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:26.600Z",
+      "crawledAt": "2026-12-15T13:24:10.441Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:34:26.600Z",
+      "validThrough": "2027-01-14T13:24:10.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/lehrstellen-2027.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:26.455Z",
+      "crawledAt": "2026-12-15T13:24:10.392Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -173,16 +173,16 @@
       },
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:34:26.455Z",
+      "validThrough": "2027-01-14T13:24:10.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "csvm-mustair-dcd8f045416e",
       "slug": "medizinische-praxisassistentin-cfc-60-80-center-da-sanda-val-mustair-csvm-sta",
       "slugByLocale": {
-        "de": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
         "it": "medizinische-praxisassistentin-cfc-60-80-center-da-sanda-val-mustair-csvm-sta",
         "en": "medical-practice-assistant-efz-60-80-center-da-sanda-val-mustair-csvm-sta",
+        "de": "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair",
         "fr": "assistant-de-medecine-efz-60-80-center-da-sanda-val-mustair-csvm-sta"
       },
       "company": "Center da Sanda Val Müstair (CSVM)",
@@ -190,24 +190,25 @@
       "companyDomain": "csvm.ch",
       "title": "Medizinische Praxisassistentin EFZ, 60-80%",
       "titleByLocale": {
+        "it": "Assistente medico EFZ, 60-80%",
+        "en": "Medical Practice Assistant EFZ, 60-80%",
         "de": "Medizinische Praxisassistentin EFZ, 60-80%",
-        "it": "Medizinische Praxisassistentin CFC, 60-80%",
-        "en": "Medical practice assistant EFZ, 60-80 %",
-        "fr": "Assistant de médecine EFZ, 60-80 %"
+        "fr": "Assistant(e) médical(e) EFZ, 60-80%"
       },
-      "description": "Medizinische Praxisassistentin EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein kleines, vielseitiges Gesundheitszentrum im Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex. Für unseren vielseitigen und abwechslungsreichen Praxisbetrieb suchen wir per Februar 2027 oder nach Vereinbarung eine Medizinische Praxisassistentin EFZ 60-80% Aufgabengebiet  Betreuung und Assistenz während der Sprechstunden, Labor inkl. Immunhämatologie, Röntgen, Spirometrie, EKG, Telefontriage, Administration und Medikamentenabgabe  Mitarbeit in der Notfallversorgung  Vorbereitung und Assistenz bei kleineren Eingriffen sowie bei der Wundversorgung  Übernahme von Pikett- und Wochenenddiensten Kompetenzen  Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ (Voraussetzung)  Flexible, belastbare und teamorientierte Arbeitsweise  Ausgeprägtes Organisationstalent und selbstständige Arbeitsweise  Freude am Kontakt und Umgang mit Menschen  Gute Deutschkenntnisse in Wort und Schrift Angebot  Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem kollegialen, engagierten und wertschätzenden Team  Eine sorgfältige und strukturierte Einarbeitung sowie Schulung in den verschiedenen Fachbereichen  Ein moderner und gut ausgestatteter Arbeitsplatz  Vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung  5 Wochen Ferien Es wartet eine spannende Herausforderung auf Sie. Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
+      "description": "Medizinische Praxisassistentin EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\n## Beschreibung\n\nDas Center da sandà Val Müstair ist ein kleines, vielseitiges Gesundheitszentrum im Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex.\n\nFür unseren vielseitigen und abwechslungsreichen Praxisbetrieb suchen wir per Februar 2027 oder nach Vereinbarung eine Medizinische Praxisassistentin EFZ 60-80%\n\n## Aufgabengebiet\n\n- Betreuung und Assistenz während der Sprechstunden, Labor inkl. Immunhämatologie, Röntgen, Spirometrie, EKG, Telefontriage, Administration und Medikamentenabgabe\n- Mitarbeit in der Notfallversorgung\n- Vorbereitung und Assistenz bei kleineren Eingriffen sowie bei der Wundversorgung\n- Übernahme von Pikett- und Wochenenddiensten\n\n## Kompetenzen\n\n- Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ (Voraussetzung)\n- Flexible, belastbare und teamorientierte Arbeitsweise\n- Ausgeprägtes Organisationstalent und selbstständige Arbeitsweise\n- Freude am Kontakt und Umgang mit Menschen\n- Gute Deutschkenntnisse in Wort und Schrift\n\n## Angebot\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem kollegialen, engagierten und wertschätzenden Team\n- Eine sorgfältige und strukturierte Einarbeitung sowie Schulung in den verschiedenen Fachbereichen\n- Ein moderner und gut ausgestatteter Arbeitsplatz\n- Vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n- 5 Wochen Ferien\n\n## Kontakt\n\nEs wartet eine spannende Herausforderung auf Sie. Haben wir Ihr Interesse geweckt?\n\nDann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
       "descriptionByLocale": {
-        "de": "Medizinische Praxisassistentin EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein kleines, vielseitiges Gesundheitszentrum im Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex. Für unseren vielseitigen und abwechslungsreichen Praxisbetrieb suchen wir per Februar 2027 oder nach Vereinbarung eine Medizinische Praxisassistentin EFZ 60-80% Aufgabengebiet  Betreuung und Assistenz während der Sprechstunden, Labor inkl. Immunhämatologie, Röntgen, Spirometrie, EKG, Telefontriage, Administration und Medikamentenabgabe  Mitarbeit in der Notfallversorgung  Vorbereitung und Assistenz bei kleineren Eingriffen sowie bei der Wundversorgung  Übernahme von Pikett- und Wochenenddiensten Kompetenzen  Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ (Voraussetzung)  Flexible, belastbare und teamorientierte Arbeitsweise  Ausgeprägtes Organisationstalent und selbstständige Arbeitsweise  Freude am Kontakt und Umgang mit Menschen  Gute Deutschkenntnisse in Wort und Schrift Angebot  Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem kollegialen, engagierten und wertschätzenden Team  Eine sorgfältige und strukturierte Einarbeitung sowie Schulung in den verschiedenen Fachbereichen  Ein moderner und gut ausgestatteter Arbeitsplatz  Vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung  5 Wochen Ferien Es wartet eine spannende Herausforderung auf Sie. Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
-        "it": "Assistente medico EFZ, 60-80% — Centro da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nIl Centro da Sandà Val Müstair è un piccolo e versatile centro benessere in Val Müstair. Sotto un tetto, combina un ospedale acuto con servizi di emergenza e di emergenza, una casa di cura, una pratica medica e la Spitex. Per la nostra pratica versatile e varia, siamo alla ricerca di un assistente medico EFZ 60-80% a partire dal febbraio 2027 o su appuntamento. Immunohaematology, X-rays, Spirometry, ECG, telefono triage, somministrazione e somministrazione di droga ▪ Partecipazione in assistenza di emergenza ▪ Preparazione e assistenza in procedure minori così come in assistenza alle ferite ▪ Assunzione di servizi di piketting e week-end Competenza ▪ Formazione completa come assistente di pratica medica EFZ (precesito) Una sfida emozionante vi aspetta. Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione completa entro 31. Gennaio 2027 al Center da sandà Val Müstair, Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria o via email ad angela.giacomelli@csvm.ch.\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog article/341/MPA-60 Dez.-2026 d.pdf",
-        "en": "Medical practice assistant EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nThe Center da Sandà Val Müstair is a small, versatile health center in Val Müstair. Under one roof, it combines an acute hospital with emergency and emergency services, a nursing home, a medical practice and the Spitex. For our versatile and varied practice, we are looking for a medical practice assistant EFZ 60-80% as of February 2027 or by appointment. Immunohaematology, X-rays, spirometry, ECG, telephone triage, administration and drug delivery ▪ Participation in emergency care ▪ Preparation and assistance in minor procedures as well as in wound care ▪ Assumption of piketting and weekend services Competencies ▪ Completed training as medical practice assistant EFZ (prerequisite) ▪ Flexible, resilient and team-oriented working method ▪ Strong organizational talent and independent working method ▪ Joy of contact and dealing with people Good German proficiency in words and writing Offer A responsible and varied activity in a collegial, committed and appreciative team Develops a careful and structured familiarization as well as training in the various subject areas A modern and well-equipped workplace ▪ Various opportunities for professional and personal development 5 weeks holiday An exciting challenge awaits you. Have we aroused your interest? Then we look forward to your full application by 31. January 2027 to the Center da sandà Val Müstair, Ms Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch.\n\nJob description (PDF): https://www.csvm.ch/images/easyblog articles/341/MPA-60 Dez.-2026 d.pdf",
-        "fr": "Assistante médicale EFZ, 60-80% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nLe Centre da Sandà Val Müstair est un petit centre de santé polyvalent à Val Müstair. Sous un même toit, il combine un hôpital d'urgence avec des services d'urgence, une maison de soins infirmiers, une pratique médicale et le Spitex. Pour notre pratique polyvalente et variée, nous recherchons un assistant médical EFZ 60-80% en février 2027 ou sur rendez-vous. Immunohématologie, rayons X, spirométrie, ECG, triage téléphonique, administration et distribution de médicaments ▪ Participation aux soins d'urgence ▪ Préparation et assistance aux procédures mineures ainsi qu'aux soins des plaies ▪ Assomption de piquetage et services de fin de semaine Compétences ▪ Formation complète en tant qu'assistant de la pratique médicale EFZ (préalable) ▪ Méthode de travail flexible, résiliente et axée sur l'équipe ▪ Un talent organisationnel fort et une méthode de travail indépendante ▪ Une bonne connaissance des mots et de l'écriture par l'allemand Offre Une activité responsable et variée au sein d'une équipe collégiale, engagée et reconnaissante Développer une familiarisation soignée et structurée ainsi qu'une formation dans les différents domaines Un milieu de travail moderne et bien équipé ▪ Diverses possibilités de développement professionnel et personnel 5 semaines de vacances Un défi passionnant vous attend. Avons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande complète d'ici 31. Janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria ou par courriel à angela.giacomelli@csvm.ch.\n\nDescription de travail (PDF): https://www.csvm.ch/images/easyblog articles/341/MPA-60 Dez.-2026 d.pdf"
+        "it": "Assistente medico EFZ, 60-80% — Center da sandà Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescrizione\n\nIl Center da sandà Val Müstair è un piccolo centro sanitario versatile nel Val Müstair. Sotto un unico tetto riunisce un ospedale per acuti con servizio di emergenza e soccorso, una casa di cura, uno studio medico nonché il servizio di assistenza domiciliare (Spitex).\n\nPer la nostra pratica versatile e ricca di sfumature cerchiamo per febbraio 2027 o secondo accordo un'assistente medico EFZ al 60-80%.\n\nCampo di attività\n\n- Assistenza e supporto durante gli orari di ambulatorio, laboratorio incluso immunemo-ematologia, radiologia, spirometria, ECG, triage telefonico, amministrazione e somministrazione di farmaci\n- Collaborazione nell'assistenza in caso di emergenza\n- Preparazione e assistenza in piccoli interventi nonché nella cura delle ferite\n- Assunzione di servizi di guardia e di fine settimana\n\nCompetenze\n\n- Formazione conclusa come assistente medico EFZ (requisito)\n- Modo di lavoro flessibile, resistente e orientato al team\n- Spiccate capacità organizzative e modo di lavoro autonomo\n- Piacere nel contatto e nel rapporto con le persone\n- Buone conoscenze del tedesco parlata e scritta\n\nOfferta\n\n- Un'attività responsabile e variegata in un team collegiale, motivato e capace di riconoscere il valore del lavoro altrui\n- Un'introduzione accurata e strutturata nonché una formazione nei diversi ambiti specialistici\n- Un posto di lavoro moderno e ben attrezzato\n- Numerose possibilità di sviluppo professionale e personale\n- 5 settimane di vacanza\n\nContatto\n\nVi aspetta una sfida interessante. Abbiamo suscitato il vostro interesse?\n\nThen ci auguriamo di ricevere la vostra candidatura completa entro il 31 gennaio 2027 presso il Center da sandà Val Müstair, Sig.ra Angela Giacomelli, Servizio del personale, Via Val Müstair 186, 7536 Sta. Maria oppure per e-mail all'indirizzo angela.giacomelli@csvm.ch.\n\nDescrizione del posto (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
+        "en": "Medical Practice Assistant EFZ, 60-80% — Center da sandà Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nThe Center da sandà Val Müstair is a small, versatile healthcare centre in the Val Müstair. Under one roof it brings together an acute care hospital with emergency and rescue service, a nursing home, a medical practice as well as the home care service (Spitex).\n\nFor our versatile and varied practice, we are looking for a Medical Practice Assistant EFZ 60-80% starting February 2027 or by agreement.\n\nTasks\n\n- Care and assistance during consultation hours, laboratory including immuno-haematology, X-ray, spirometry, ECG, telephone triage, administration and medication dispensing\n- Participation in emergency care\n- Preparation and assistance with minor procedures as well as with wound care\n- Taking on on-call and weekend duties\n\nCompetencies\n\n- Completed training as a Medical Practice Assistant EFZ (requirement)\n- Flexible, resilient and team-oriented way of working\n- Well-developed organisational talent and an independent way of working\n- Enjoyment of contact with and dealing with people\n- Good German knowledge, spoken and written\n\nWe offer\n\n- A responsible and varied job in a collegial, committed and appreciative team\n- A careful and structured induction as well as training in the various specialist areas\n- A modern and well-equipped workplace\n- Diverse opportunities for professional and personal development\n- 5 weeks of holiday\n\nContact\n\nAn exciting challenge awaits you. Have we sparked your interest?\n\nWe would then be delighted to receive your complete application by 31 January 2027 at the Center da sandà Val Müstair, Ms Angela Giacomelli, Human Resources, Via Val Müstair 186, 7536 Sta. Maria or by e-mail to angela.giacomelli@csvm.ch.\n\nJob description (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
+        "de": "Medizinische Praxisassistentin EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nBeschreibung\n\nDas Center da sandà Val Müstair ist ein kleines, vielseitiges Gesundheitszentrum im Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex.\n\nFür unseren vielseitigen und abwechslungsreichen Praxisbetrieb suchen wir per Februar 2027 oder nach Vereinbarung eine Medizinische Praxisassistentin EFZ 60-80%\n\nAufgabengebiet\n\n- Betreuung und Assistenz während der Sprechstunden, Labor inkl. Immunhämatologie, Röntgen, Spirometrie, EKG, Telefontriage, Administration und Medikamentenabgabe\n- Mitarbeit in der Notfallversorgung\n- Vorbereitung und Assistenz bei kleineren Eingriffen sowie bei der Wundversorgung\n- Übernahme von Pikett- und Wochenenddiensten\n\nKompetenzen\n\n- Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ (Voraussetzung)\n- Flexible, belastbare und teamorientierte Arbeitsweise\n- Ausgeprägtes Organisationstalent und selbstständige Arbeitsweise\n- Freude am Kontakt und Umgang mit Menschen\n- Gute Deutschkenntnisse in Wort und Schrift\n\nAngebot\n\n- Eine verantwortungsvolle und abwechslungsreiche Tätigkeit in einem kollegialen, engagierten und wertschätzenden Team\n- Eine sorgfältige und strukturierte Einarbeitung sowie Schulung in den verschiedenen Fachbereichen\n- Ein moderner und gut ausgestatteter Arbeitsplatz\n- Vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung\n- 5 Wochen Ferien\n\nKontakt\n\nEs wartet eine spannende Herausforderung auf Sie. Haben wir Ihr Interesse geweckt?\n\nDann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf",
+        "fr": "Assistant(e) médical(e) EFZ, 60-80% — Center da sandà Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nLe Center da sandà Val Müstair est un petit centre de santé polyvalent dans le Val Müstair. Sous un même toit, il réunit un hôpital pour aigus avec service d'urgence et de secours, une maison de cure, un cabinet médical ainsi que le service d'assistance à domicile (Spitex).\n\nPour notre cabinet polyvalent et varié, nous recherchons pour février 2027 ou après entente une assistante médicale EFZ 60-80%.\n\nChamp d'activité\n\n- Prise en charge et assistance pendant les heures de consultation, laboratoire y compris immunohématologie, radiologie, spirométrie, ECG, triage téléphonique, administration et remise de médicaments\n- Collaboration dans les soins d'urgence\n- Préparation et assistance lors de petites interventions ainsi que dans les soins de plaies\n- Prise de gardes et de services du week-end\n\nCompétences\n\n- Formation achevée d'assistant(e) médical(e) EFZ (prérequis)\n- Façon de travail flexible, résistante et orientée vers l'équipe\n- Grand sens de l'organisation et manière de travailler autonome\n- Plaisir du contact et du traitement avec les personnes\n- Bonnes connaissances en allemand, parlée et écrite\n\nOffre\n\n- Une activité à responsabilité et variée au sein d'une équipe collégiale, engagée et reconnaissante\n- Une introduction soigneuse et structurée ainsi qu'une formation dans les différents domaines spécialisés\n- Un poste de travail moderne et bien équipé\n- De nombreuses possibilités de développement professionnel et personnel\n- 5 semaines de vacances\n\nContact\n\nUne challenge passionnante vous attend. Avons-nous éveillé votre intérêt ?\n\nNous nous réjouissons alors de recevoir votre candidature complète jusqu'au 31 janvier 2027 auprès du Center da sandà Val Müstair, Madame Angela Giacomelli, Service du personnel, Via Val Müstair 186, 7536 Sta. Maria ou par e-mail à angela.giacomelli@csvm.ch.\n\nDescriptif du poste (PDF) : https://www.csvm.ch/images/easyblog_articles/341/MPA-60_Dez.-2026_d.pdf"
       },
+      "needsRetranslation": false,
       "location": "Sta",
       "canton": "GR",
       "url": "https://www.csvm.ch/de/aktuelles/medizinische-praxisassistentin-efz-60-80.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:26.318Z",
+      "crawledAt": "2026-12-15T13:24:10.340Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -226,8 +227,43 @@
       "applyUrl": "https://www.csvm.ch/de/aktuelles/medizinische-praxisassistentin-efz-60-80.html",
       "requirements": [],
       "requirementsByLocale": {
-        "de": []
+        "it": [
+          "Formazione conclusa come assistente medico EFZ (requisito)",
+          "Modo di lavoro flessibile, resistente e orientato al team",
+          "Spiccate capacità organizzative e lavoro autonomo",
+          "Piacere nel contatto e nel rapporto con le persone",
+          "Buone conoscenze del tedesco parlata e scritta"
+        ],
+        "en": [
+          "Completed training as a Medical Practice Assistant EFZ (requirement)",
+          "Flexible, resilient and team-oriented way of working",
+          "Well-developed organisational talent and independent working style",
+          "Enjoyment of contact with and dealing with people",
+          "Good German knowledge, spoken and written"
+        ],
+        "fr": [
+          "Formation achevée d'assistant(e) médical(e) EFZ (prérequis)",
+          "Façon de travail flexible, résistante et orientée vers l'équipe",
+          "Grand sens de l'organisation et autonomie de travail",
+          "Plaisir du contact et du traitement avec les personnes",
+          "Bonnes connaissances en allemand, parlée et écrite"
+        ]
       },
+      "previousSlugs": [
+        "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ],
+        "en": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ],
+        "fr": [
+          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
+        ]
+      },
+      "firstSeenAt": "2026-12-08T21:34:26.318Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
       "salarySource": "estimated",
@@ -243,31 +279,16 @@
       },
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:34:26.318Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:26.318Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
-        ],
-        "en": [
-          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
-        ],
-        "fr": [
-          "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
-        ]
-      },
-      "previousSlugs": [
-        "medizinische-praxisassistentin-efz-60-80-csvm-mustair-mustair"
-      ]
+      "validThrough": "2027-03-08T13:24:10.340Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "csvm-mustair-00c4760e6bad",
       "slug": "coordinatrice-di-studio-medico-o-assistente-di-studio-medico-come-responsabile-dello-studio-80-100-center-da-sanda-val",
       "slugByLocale": {
-        "de": "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
         "it": "coordinatrice-di-studio-medico-o-assistente-di-studio-medico-come-responsabile-dello-studio-80-100-center-da-sanda-val",
         "en": "med-practice-coordinator-or-med-practice-assistant-as-practice-manager-80-100-center-da-sanda-val-mustair-csvm-sta",
+        "de": "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
         "fr": "coordonnateur-de-cabinet-ou-assistant-de-cabinet-en-tant-que-responsable-de-cabinet-80-100-center-da-sanda-val-mustair"
       },
       "company": "Center da Sanda Val Müstair (CSVM)",
@@ -275,24 +296,25 @@
       "companyDomain": "csvm.ch",
       "title": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100%",
       "titleByLocale": {
-        "de": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100%",
         "it": "Coordinatrice di studio medico o assistente di studio medico come responsabile dello studio, 80-100%",
         "en": "Med. practice coordinator or Med. practice assistant as practice manager, 80-100 %",
+        "de": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100%",
         "fr": "Coordonnateur de cabinet ou assistant de cabinet en tant que responsable de cabinet, 80-100 %"
       },
       "description": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein Gesundheitszentrum im idyllischen Bergtal Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex – für eine umfassende medizinische und pflegerische Versorgung in der Region. Für unsere Praxis suchen wir per Februar 2027 oder nach Vereinbarung eine engagierte Persönlichkeit als Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin 80-100% \n• Ihre Aufgaben  Fachliche und personelle Leitung des MPA-Teams inklusive Einsatzplanung und Förderung einer wertschätzenden Teamkultur  Organisation und Weiterentwicklung des Praxisalltags, der internen Abläufe und des Qualitätsmanagements sowie Koordination mit den weiteren Bereichen  Aktive Mitarbeit im gesamten MPA-Aufgabengebiet – von Empfang und Sprechstunde bis Labor, Röntgen und Notfallversorgung  Administrative \n• Aufgaben sowie zentrale Ansprechperson für Ärzteteam und Mitarbeitende  Teilnahme an Pikett- und Wochenenddiensten \n• Ihr Profil  Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ mit Weiterbildung zur Praxiskoordinatorin (praxisleitende Richtung) oder MPA EFZ mit Führungserfahrung  Berufserfahrung in einer Arztpraxis sowie Freude an Führungs- und Organisationsaufgaben  Flexible, belastbare und teamfähige Persönlichkeit mit ausgeprägten kommunikativen Fähigkeiten und einer lösungsorientierten Arbeitsweise Unser Angebot  Verantwortungsvolle und abwechslungsreiche Schlüsselposition mit Gestaltungsspielraum in einem motivierten und kollegialen Team  Umfassende Einarbeitung, gezielte Schulungen und vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung  Zeitgemässe Anstellungsbedingungen und 5 Wochen Ferien Es erwartet Sie ein herzliches, kollegiales Team, das sich auf Verstärkung freut! Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/342/Leitung-Praxis-2027_d.pdf",
       "descriptionByLocale": {
-        "de": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein Gesundheitszentrum im idyllischen Bergtal Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex – für eine umfassende medizinische und pflegerische Versorgung in der Region. Für unsere Praxis suchen wir per Februar 2027 oder nach Vereinbarung eine engagierte Persönlichkeit als Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin 80-100% \n• Ihre Aufgaben  Fachliche und personelle Leitung des MPA-Teams inklusive Einsatzplanung und Förderung einer wertschätzenden Teamkultur  Organisation und Weiterentwicklung des Praxisalltags, der internen Abläufe und des Qualitätsmanagements sowie Koordination mit den weiteren Bereichen  Aktive Mitarbeit im gesamten MPA-Aufgabengebiet – von Empfang und Sprechstunde bis Labor, Röntgen und Notfallversorgung  Administrative \n• Aufgaben sowie zentrale Ansprechperson für Ärzteteam und Mitarbeitende  Teilnahme an Pikett- und Wochenenddiensten \n• Ihr Profil  Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ mit Weiterbildung zur Praxiskoordinatorin (praxisleitende Richtung) oder MPA EFZ mit Führungserfahrung  Berufserfahrung in einer Arztpraxis sowie Freude an Führungs- und Organisationsaufgaben  Flexible, belastbare und teamfähige Persönlichkeit mit ausgeprägten kommunikativen Fähigkeiten und einer lösungsorientierten Arbeitsweise Unser Angebot  Verantwortungsvolle und abwechslungsreiche Schlüsselposition mit Gestaltungsspielraum in einem motivierten und kollegialen Team  Umfassende Einarbeitung, gezielte Schulungen und vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung  Zeitgemässe Anstellungsbedingungen und 5 Wochen Ferien Es erwartet Sie ein herzliches, kollegiales Team, das sich auf Verstärkung freut! Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/342/Leitung-Praxis-2027_d.pdf",
         "it": "Medico coordinatore di pratica o assistente medico come direttore di pratica, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nIl Center da Sandà Val Müstair è un centro benessere situato nell'idilliaca Val Müstair. Sotto un tetto, combina un ospedale di cura acuto con servizi di emergenza e di emergenza, una casa di cura, una pratica medica e Spitex – per una completa assistenza medica e di cura nella regione. Per la nostra pratica cerchiamo una personalità impegnata come Med entro il febbraio 2027 o su appuntamento. Coordinatore di Pratica o Med. Assistente di Pratica come Responsabile Pratica 80-100 %\n• La gestione professionale e del personale del team MPA comprende la pianificazione e la promozione dell'assegnazione di un'apprezzante organizzazione della cultura del team e l'ulteriore sviluppo della pratica quotidiana, dei processi interni e della gestione della qualità, nonché il coordinamento con le altre aree di cooperazione attiva nell'intera area di attività MPA – dalla ricezione e consultazione al laboratorio, ai raggi X e all'assistenza di emergenza\n• Compiti e referente centrale per team medico e dipendenti Partecipazione a pikett e servizi week-end\n• Il vostro profilo ◆ Allenamento completo come assistente di pratica medica EFZ con ulteriore formazione come coordinatore di pratica (direzione pratica) o MPA EFZ con esperienza di gestione ◆ Esperienza professionale in una pratica medica e il godimento di gestione e compiti organizzativi ◆ Flessibilità, resiliente e team-capable personalità con pronunciate competenze comunicative e un metodo di lavoro orientato alla soluzione La nostra offerta ◆ Posizione chiave variata con spazio per le condizioni di manovra Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora che i vostri documenti di applicazione completi fino al 31. Gennaio 2027 al Center da sandà Val Müstair, Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria o via email ad angela.giacomelli@csvm.ch.\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog article/342/Guidance practice-2027 d.pdf",
         "en": "Med. practice coordinator or Med. practice assistant as practice manager, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nThe Center da Sandà Val Müstair is a health centre located in the idyllic Val Müstair mountain valley. Under one roof, it combines an acute care hospital with emergency and emergency services, a nursing home, a medical practice and Spitex – for comprehensive medical and nursing care in the region. For our practice we are looking for a committed personality as Med by February 2027 or by appointment. Practice Coordinator or Med. Practice Assistant as Practice Manager 80-100 %\n• Her responsibilities Professional and personnel management of the MPA team including assignment planning and promotion of an appreciative team culture Organization and further development of everyday practice, internal processes and quality management as well as coordination with the other areas Active cooperation in the entire MPA task area – from reception and consultation to laboratory, X-ray and emergency care Administrative\n• Tasks as well as central contact person for medical team and employees Participation in pikett and weekend services\n• Your profile ◆ Completed training as a medical practice assistant EFZ with further training as a practice coordinator (practical direction) or MPA EFZ with management experience ◆ Professional experience in a medical practice as well as enjoyment of management and organizational tasks ◆ Flexible, resilient and team-capable personality with pronounced communicative skills and a solution-oriented working method Our offer ◆ Responsible and varied key position with room for manoeuvre in a motivated and collegial team ◆ Comprehensive induction, targeted training and diverse possibilities for professional and personal development ◆ Contemporary employment conditions and 5 weeks of holidays A warm, collegial team awaits you, looking forward to reinforcement! Have we aroused your interest? Then we look forward to your complete application documents until 31. January 2027 to the Center da sandà Val Müstair, Ms Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch.\n\nJob description (PDF): https://www.csvm.ch/images/easyblog articles/342/Guidance practice-2027 d.pdf",
+        "de": "Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein Gesundheitszentrum im idyllischen Bergtal Val Müstair. Unter einem Dach vereint es ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis sowie die Spitex – für eine umfassende medizinische und pflegerische Versorgung in der Region. Für unsere Praxis suchen wir per Februar 2027 oder nach Vereinbarung eine engagierte Persönlichkeit als Med. Praxiskoordinatorin oder Med. Praxisassistentin als Praxisleiterin 80-100% \n• Ihre Aufgaben  Fachliche und personelle Leitung des MPA-Teams inklusive Einsatzplanung und Förderung einer wertschätzenden Teamkultur  Organisation und Weiterentwicklung des Praxisalltags, der internen Abläufe und des Qualitätsmanagements sowie Koordination mit den weiteren Bereichen  Aktive Mitarbeit im gesamten MPA-Aufgabengebiet – von Empfang und Sprechstunde bis Labor, Röntgen und Notfallversorgung  Administrative \n• Aufgaben sowie zentrale Ansprechperson für Ärzteteam und Mitarbeitende  Teilnahme an Pikett- und Wochenenddiensten \n• Ihr Profil  Abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ mit Weiterbildung zur Praxiskoordinatorin (praxisleitende Richtung) oder MPA EFZ mit Führungserfahrung  Berufserfahrung in einer Arztpraxis sowie Freude an Führungs- und Organisationsaufgaben  Flexible, belastbare und teamfähige Persönlichkeit mit ausgeprägten kommunikativen Fähigkeiten und einer lösungsorientierten Arbeitsweise Unser Angebot  Verantwortungsvolle und abwechslungsreiche Schlüsselposition mit Gestaltungsspielraum in einem motivierten und kollegialen Team  Umfassende Einarbeitung, gezielte Schulungen und vielfältige Möglichkeiten zur fachlichen und persönlichen Weiterentwicklung  Zeitgemässe Anstellungsbedingungen und 5 Wochen Ferien Es erwartet Sie ein herzliches, kollegiales Team, das sich auf Verstärkung freut! Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/342/Leitung-Praxis-2027_d.pdf",
         "fr": "Coordonnatrice de cabinet ou assistante de cabinet en tant que responsable de cabinet, 80-100% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nLe Centre da Sandà Val Müstair est un centre de santé situé dans la vallée de montagne idyllique du Val Müstair. Sous un même toit, il combine un hôpital de soins actifs avec des services d'urgence, une maison de soins infirmiers, une pratique médicale et Spitex – pour des soins médicaux et infirmiers complets dans la région. Pour notre pratique, nous recherchons une personnalité engagée comme Med en février 2027 ou sur rendez-vous. Coordonnateur de la pratique ou Med. Assistant de la pratique en tant que gestionnaire de la pratique 80-100 %\n• Ses responsabilités Gestion professionnelle et du personnel de l'équipe de la ZPM, y compris la planification des affectations et la promotion d'une culture d'équipe reconnaissante Organisation et poursuite du développement de la pratique quotidienne, des processus internes et de la gestion de la qualité, ainsi que de la coordination avec les autres domaines Coopération active dans l'ensemble de la zone de travail de la ZPM - de l'accueil et de la consultation aux laboratoires, aux rayons X et aux soins d'urgence Administration\n• Tâches et personne de contact centrale pour l'équipe médicale et les employés Participation aux services de pikett et de fin de semaine\n• Votre profil ◆ Achevé une formation en tant qu'assistant de la pratique médicale EFZ avec une formation continue en tant que coordonnateur de la pratique (direction pratique) ou MPA EFZ avec une expérience de gestion ◆ Expérience professionnelle dans une pratique médicale ainsi que la jouissance de tâches de gestion et d'organisation ◆ Personnalité flexible, résiliente et capable d'équipe avec des compétences de communication prononcées et une méthode de travail orientée vers la solution Notre offre ◆ Position clé responsable et variée avec marge de manoeuvre dans une équipe motivée et collégiale ◆ Induction complète, formation ciblée et diverses possibilités de développement professionnel et personnel ◆ Conditions d'emploi contemporaines et 5 semaines de vacances Une équipe collégiale chaleureuse vous attend, impatiente de vous renforcer! Avons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets jusqu'à 31. Janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria ou par courriel à angela.giacomelli@csvm.ch.\n\nDescription de travail (PDF): https://www.csvm.ch/images/easyblog articles/342/Conseil pratique-2027 d.pdf"
       },
+      "needsRetranslation": false,
       "location": "Sta",
       "canton": "GR",
       "url": "https://www.csvm.ch/de/aktuelles/med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-08T21:34:26.153Z",
+      "crawledAt": "2026-12-15T13:24:10.283Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -310,9 +332,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.csvm.ch/de/aktuelles/med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
+        "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
@@ -325,28 +349,437 @@
           "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair"
         ]
       },
-      "previousSlugs": [
-        "med-praxiskoordinatorin-oder-med-praxisassistentin-als-praxisleiterin-80-100-csvm-mustair",
-        "med-praxiskoordinatorin-o-med-praxisassistentin-come-praxisleiterin-80-100-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
-      ],
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "firstSeenAt": "2026-12-08T21:34:26.153Z",
+      "salaryMin": 110500,
+      "salaryMax": 154000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 110500,
+          "maxValue": 154000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:34:26.153Z",
+      "validThrough": "2027-03-08T13:24:10.283Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "csvm-mustair-02937327857f",
+      "slug": "ausiliario-di-cura-srk-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+      "slugByLocale": {
+        "de": "pflegehelfer-in-srk-80-csvm-mustair-mustair",
+        "it": "ausiliario-di-cura-srk-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "en": "care-assistant-srk-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "fr": "aide-soignant-e-srk-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+      },
+      "company": "Center da Sanda Val Müstair (CSVM)",
+      "companyKey": "csvm-mustair",
+      "companyDomain": "csvm.ch",
+      "title": "Pflegehelfer(in) SRK, 80%",
+      "titleByLocale": {
+        "de": "Pflegehelfer(in) SRK, 80%",
+        "it": "Ausiliario di cura SRK, 80%",
+        "en": "Care Assistant SRK, 80%",
+        "fr": "Aide-soignant(e) SRK, 80%"
+      },
+      "description": "Pflegehelfer(in) SRK, 80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\n## Beschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür das Pflegeheim suchen wir per 1. Februar 2027 oder nach Vereinbarung\n\neine(n) Pflegehelfer(in) SRK 80%\n\n## Ihr Profil\n\n- Erfolgreicher SRK Kurs oder die Bereitschaft, diesen zu absolvieren oder Lehrgang Pflegehelfer(in) oder Pflegeassistent(in)\n- Freude an der Pflege und Betreuung älterer und kranker Menschen\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Offene Persönlichkeit\n\n## Ihre Verantwortung\n\n- Fachgerechte Pflege und Betreuung unserer Bewohner(innen) in allen Diensten, inklusive regelmässiger Nachtdienste\n- Ausführen von hauswirtschaftlichen Aufgaben\n- Mithilfe bei der Gewährleistung einer wirksamen, zweckmässigen und wirtschaftlichen Pflege\n\n## Unser Angebot\n\n- Eine interessante und abwechslungsreiche Tätigkeit\n- Zeitgerechte Arbeitsbedingungen mit 5 Wochen Ferien für alle\n- Sorgfältige Einführung in die neue Aufgabe und regelmässige Fortbildungen\n- Angenehmes Arbeitsklima in einem motivierten Team\n\n## Kontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nFür Fragen stehen Ihnen Frau Annemarie Stricker (Bereichsleiterin Pflege, 081 851 61 22) oder Frau Angela Giacomelli (Personaldienst, 081 851 61 75) gerne zur Verfügung.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/343/Pflegehelferin-80_Dez.-2026_d.pdf",
+      "descriptionByLocale": {
+        "de": "Pflegehelfer(in) SRK, 80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nBeschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür das Pflegeheim suchen wir per 1. Februar 2027 oder nach Vereinbarung\n\neine(n) Pflegehelfer(in) SRK 80%\n\nIhr Profil\n\n- Erfolgreicher SRK Kurs oder die Bereitschaft, diesen zu absolvieren oder Lehrgang Pflegehelfer(in) oder Pflegeassistent(in)\n- Freude an der Pflege und Betreuung älterer und kranker Menschen\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Offene Persönlichkeit\n\nIhre Verantwortung\n\n- Fachgerechte Pflege und Betreuung unserer Bewohner(innen) in allen Diensten, inklusive regelmässiger Nachtdienste\n- Ausführen von hauswirtschaftlichen Aufgaben\n- Mithilfe bei der Gewährleistung einer wirksamen, zweckmässigen und wirtschaftlichen Pflege\n\nUnser Angebot\n\n- Eine interessante und abwechslungsreiche Tätigkeit\n- Zeitgerechte Arbeitsbedingungen mit 5 Wochen Ferien für alle\n- Sorgfältige Einführung in die neue Aufgabe und regelmässige Fortbildungen\n- Angenehmes Arbeitsklima in einem motivierten Team\n\nKontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nFür Fragen stehen Ihnen Frau Annemarie Stricker (Bereichsleiterin Pflege, 081 851 61 22) oder Frau Angela Giacomelli (Personaldienst, 081 851 61 75) gerne zur Verfügung.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/343/Pflegehelferin-80_Dez.-2026_d.pdf",
+        "it": "Assistente infermieristico CRS, 80% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescrizione\n\nIl Center da sandà Val Müstair è un piccolo centro benessere nella bellissima valle montana della Val Müstair. Sotto lo stesso tetto sono integrati un ospedale per malattie acute con servizio di pronto soccorso e di salvataggio, una casa di cura, uno studio medico e Spitex.\n\nCerchiamo la casa di riposo dal 1 febbraio 2027 o su appuntamento\n\nun'assistente infermieristica CRS 80%\n\nIl tuo profilo\n\n- Corso SRK di successo o disponibilità a completarlo o corso per assistente infermieristico\n- Divertiti a prenderti cura e a prenderti cura delle persone anziane e malate\n- Forte senso di responsabilità\n- Grande flessibilità e resilienza\n- Personalità aperta\n\nLa tua responsabilità\n\n- Assistenza professionale e supporto per i nostri residenti in tutti i servizi, compresi i turni notturni regolari\n- Svolgere le faccende domestiche\n- Aiutare a garantire cure efficaci, adeguate ed economiche\n\nla nostra gamma\n\n- Un'attività interessante e varia\n- Condizioni di lavoro puntuali con 5 settimane di ferie per tutti\n- Introduzione attenta al nuovo compito e formazione regolare\n- Atmosfera lavorativa piacevole in un team motivato\n\ncontatto\n\nAbbiamo suscitato il tuo interesse? Allora attendiamo di ricevere la vostra candidatura completa entro il 31 gennaio 2027 al Center da sandà Val Müstair, Sig.ra Angela Giacomelli, Servizi Risorse Umane, Via Val Müstair 186, 7536 Sta. Maria o tramite email a angela.giacomelli@csvm.ch.\n\nIn caso di domande non esitate a contattare la Sig.ra Annemarie Stricker (Responsabile Infermieristica, 081 851 61 22) o la Sig.ra Angela Giacomelli (Risorse umane, 081 851 61 75).\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog_articles/343/Pflegehelferin-80_Dez.-2026_d.pdf",
+        "en": "Nursing assistant SRK, 80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nThe Center da sandà Val Müstair is a small health center in the beautiful mountain valley of Val Müstair. An acute hospital with an emergency and rescue service, a nursing home, a doctor's office and Spitex are integrated under one roof.\n\nWe are looking for the nursing home as of February 1, 2027 or by appointment\n\na nursing assistant SRK 80%\n\nYour profile\n\n- Successful SRK course or willingness to complete it or nursing assistant course\n- Enjoy caring for and caring for older and sick people\n- Strong sense of responsibility\n- Great flexibility and resilience\n- Open personality\n\nYour responsibility\n\n- Professional care and support for our residents in all services, including regular night shifts\n- Carrying out household chores\n- Assisting in ensuring effective, appropriate and economical care\n\nour range\n\n- An interesting and varied activity\n- Timely working conditions with 5 weeks of vacation for everyone\n- Careful introduction to the new task and regular training\n- Pleasant working atmosphere in a motivated team\n\ncontact\n\nHave we piqued your interest? Then we look forward to receiving your complete application by January 31, 2027 to the Center da sandà Val Müstair, Ms. Angela Giacomelli, Human Resources Services, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch.\n\nIf you have any questions, please do not hesitate to contact Ms. Annemarie Stricker (Head of Nursing, 081 851 61 22) or Ms. Angela Giacomelli (Human Resources, 081 851 61 75).\n\nJob description (PDF): https://www.csvm.ch/images/easyblog_articles/343/Pflegehelferin-80_Dez.-2026_d.pdf",
+        "fr": "Infirmière auxiliaire SRK, 80% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nLe Centre da sandà Val Müstair est un petit centre de santé situé dans la magnifique vallée montagneuse du Val Müstair. Un hôpital de soins aigus avec un service d'urgence et de secours, une maison de retraite, un cabinet médical et Spitex sont intégrés sous un même toit.\n\nNous recherchons l'EHPAD à compter du 1er février 2027 ou sur rendez-vous\n\nune infirmière auxiliaire SRK 80%\n\nVotre profil\n\n- Réussite du cours SRK ou volonté de le suivre ou cours d'infirmière auxiliaire\n- Aimer prendre soin des personnes âgées et malades\n- Fort sens des responsabilités\n- Grande flexibilité et résilience\n- Personnalité ouverte\n\nVotre responsabilité\n\n- Soins et soutien professionnels à nos résidents dans tous les services, y compris les quarts de nuit réguliers\n- Effectuer les tâches ménagères\n- Aider à assurer des soins efficaces, appropriés et économiques\n\nnotre gamme\n\n- Une activité intéressante et variée\n- Conditions de travail opportunes avec 5 semaines de vacances pour tout le monde\n- Introduction minutieuse à la nouvelle tâche et formation régulière\n- Ambiance de travail agréable dans une équipe motivée\n\ncontact\n\nAvons-nous éveillé votre intérêt ? Alors nous attendons avec impatience de recevoir votre candidature complète avant le 31 janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Service des ressources humaines, Via Val Müstair 186, 7536 Sta. Maria ou par email à angela.giacomelli@csvm.ch.\n\nSi vous avez des questions, n'hésitez pas à contacter Mme Annemarie Stricker (Chef des soins infirmiers, 081 851 61 22) ou Mme Angela Giacomelli (Ressources humaines, 081 851 61 75).\n\nDescription du poste (PDF) : https://www.csvm.ch/images/easyblog_articles/343/Pflegehelferin-80_Dez.-2026_d.pdf"
+      },
+      "needsRetranslation": true,
+      "location": "Sta",
+      "canton": "GR",
+      "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk.html",
+      "source": "CSVM Dedicated Parser (Joomla HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:24:10.230Z",
+      "addressLocality": "Sta",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7536",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Corso SRK superato con successo o disponibilità a seguirlo, oppure corso per ausiliario di cura o assistente di cura",
+          "Piacere per la cura e l'assistenza di persone anziane e malate",
+          "Spiccato senso di responsabilità",
+          "Grande flessibilità e resistenza allo stress",
+          "Personalità aperta"
+        ],
+        "en": [
+          "Successfully completed SRK course or willingness to complete it, or care assistant / nursing assistant training",
+          "Joy in caring for and supporting elderly and sick people",
+          "A pronounced sense of responsibility",
+          "Great flexibility and resilience",
+          "An open personality"
+        ],
+        "fr": [
+          "Cours SRK réussi ou volonté de le suivre, ou cours d'aide-soignant(e) ou d'assistant(e) en soins",
+          "Le plaisir de prendre soin et d'accompagner des personnes âgées et malades",
+          "Un marqué sens des responsabilités",
+          "Grande flexibilité et résistance au stress",
+          "Une personnalité ouverte"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-80-csvm-mustair-mustair"
+        ]
+      },
+      "previousSlugs": [
+        "pflegehelfer-in-srk-80-csvm-mustair-mustair"
+      ],
+      "salaryMin": 65200,
+      "salaryMax": 91200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65200,
+          "maxValue": 91200,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sta",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-10T13:24:10.230Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-08T21:34:26.153Z"
+      "firstSeenAt": "2026-12-15T13:24:10.230Z"
+    },
+    {
+      "id": "csvm-mustair-52d2e4e17872",
+      "slug": "ausiliario-di-cura-srk-80-a-tempo-determinato-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+      "slugByLocale": {
+        "de": "pflegehelfer-in-srk-80-befristet-csvm-mustair-mustair",
+        "it": "ausiliario-di-cura-srk-80-a-tempo-determinato-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "en": "care-assistant-srk-80-fixed-term-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "fr": "aide-soignant-e-srk-80-a-duree-determinee-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+      },
+      "company": "Center da Sanda Val Müstair (CSVM)",
+      "companyKey": "csvm-mustair",
+      "companyDomain": "csvm.ch",
+      "title": "Pflegehelfer(in) SRK, 80% (befristet)",
+      "titleByLocale": {
+        "de": "Pflegehelfer(in) SRK, 80% (befristet)",
+        "it": "Ausiliario di cura SRK, 80% (a tempo determinato)",
+        "en": "Care Assistant SRK, 80% (fixed-term)",
+        "fr": "Aide-soignant(e) SRK, 80% (à durée déterminée)"
+      },
+      "description": "Pflegehelfer(in) SRK, 80% (befristet) — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert. Für die Spitex suchen wir \n• Ihr Profil  SRK-Kurs mit Pflegeerfahrung oder Lehrgang Pflegehelfer(in)  Freude an der Pflege und Betreuung älterer und kranker Menschen  Ausgeprägtes Verantwortungsbewusstsein  Grosse Flexibilität und Belastbarkeit  Diskretion  Führerausweis Kat. B Unser Angebot  Interessante und abwechslungsreiche Tätigkeit  Moderne Infrastruktur  Angenehmes Arbeitsklima in einem kompetenten, engagierten und kollegialen Team  Zeitgerechte Arbeitsbedingungen und Entlohnung  Interdisziplinäre Zusammenarbeit  Interessante Tätigkeit in einem Haus mit integrierter Versorgung Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch. eine(n) Pflegehelfer(in) SRK 80% befristet vom 1. Mai bis 31. Oktober 2027\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/349/Spitex-Pflegehelfer_Dez.-2026_d.pdf",
+      "descriptionByLocale": {
+        "de": "Pflegehelfer(in) SRK, 80% (befristet) — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert. Für die Spitex suchen wir \n• Ihr Profil  SRK-Kurs mit Pflegeerfahrung oder Lehrgang Pflegehelfer(in)  Freude an der Pflege und Betreuung älterer und kranker Menschen  Ausgeprägtes Verantwortungsbewusstsein  Grosse Flexibilität und Belastbarkeit  Diskretion  Führerausweis Kat. B Unser Angebot  Interessante und abwechslungsreiche Tätigkeit  Moderne Infrastruktur  Angenehmes Arbeitsklima in einem kompetenten, engagierten und kollegialen Team  Zeitgerechte Arbeitsbedingungen und Entlohnung  Interdisziplinäre Zusammenarbeit  Interessante Tätigkeit in einem Haus mit integrierter Versorgung Haben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch. eine(n) Pflegehelfer(in) SRK 80% befristet vom 1. Mai bis 31. Oktober 2027\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/349/Spitex-Pflegehelfer_Dez.-2026_d.pdf",
+        "it": "Assistente infermieristico CRS, 80% (a tempo determinato) — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nIl Center da sandà Val Müstair è un piccolo centro benessere nella bellissima valle montana della Val Müstair. Sotto lo stesso tetto sono integrati un ospedale per malattie acute con servizio di pronto soccorso e di salvataggio, una casa di cura, uno studio medico e Spitex. Per Spitex stiamo cercando il tuo profilo  Corso SRK con esperienza infermieristica o corso per assistente infermieristico  Piacere di prendersi cura e prendersi cura di persone anziane e malate  Forte senso di responsabilità  Grande flessibilità e resilienza  Discrezione  Patente di guida cat. B La nostra offerta  Lavoro interessante e vario  Infrastruttura moderna  Atmosfera di lavoro piacevole in un team competente, impegnato e collegiale  Condizioni di lavoro e retribuzione tempestive  Cooperazione interdisciplinare  Lavoro interessante in una casa con assistenza integrata Abbiamo suscitato il vostro interesse? Allora attendiamo di ricevere la vostra candidatura completa entro il 31 gennaio 2027 al Center da sandà Val Müstair, Sig.ra Angela Giacomelli, Servizi Risorse Umane, Via Val Müstair 186, 7536 Sta. Maria o tramite email a angela.giacomelli@csvm.ch. un assistente infermieristico SRK limitato all'80% dal 1 maggio al 31 ottobre 2027\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog_articles/349/Spitex-Pflegehelfer_Dez.-2026_d.pdf",
+        "en": "Nursing assistant SRK, 80% (temporary) — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nThe Center da sandà Val Müstair is a small health center in the beautiful mountain valley of Val Müstair. An acute hospital with an emergency and rescue service, a nursing home, a doctor's office and Spitex are integrated under one roof. For Spitex we are looking for your profile  SRK course with nursing experience or nursing assistant course  Enjoyment of caring for and caring for older and sick people  Strong sense of responsibility  Great flexibility and resilience  Discretion  Driver's license Cat. B Our offer  Interesting and varied work  Modern infrastructure  Pleasant working atmosphere in one Competent, committed and collegial team  Timely working conditions and remuneration  Interdisciplinary cooperation  Interesting work in a house with integrated care Have we aroused your interest? Then we look forward to receiving your complete application by January 31, 2027 to the Center da sandà Val Müstair, Ms. Angela Giacomelli, Human Resources Services, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch. a nursing assistant SRK 80% limited from May 1st to October 31st, 2027\n\nJob description (PDF): https://www.csvm.ch/images/easyblog_articles/349/Spitex-Pflegehelfer_Dez.-2026_d.pdf",
+        "fr": "Infirmière auxiliaire SRK, 80% (temporaire) — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nLe Centre da sandà Val Müstair est un petit centre de santé situé dans la magnifique vallée montagneuse du Val Müstair. Un hôpital de soins aigus avec un service d'urgence et de secours, une maison de retraite, un cabinet médical et Spitex sont intégrés sous un même toit. Pour Spitex nous recherchons votre profil  Formation SRK avec expérience d'infirmière ou formation d'aide-soignant  Plaisir de soigner et de soigner des personnes âgées et malades  Fort sens des responsabilités  Grande flexibilité et résilience  Discrétion  Permis de conduire Cat. B Notre offre  Travail intéressant et varié  Infrastructure moderne  Ambiance de travail agréable au sein d'une équipe compétente, engagée et collégiale  Conditions de travail et rémunération opportunes  Coopération interdisciplinaire  Travail intéressant dans une maison avec soins intégrés Avons-nous éveillé votre intérêt ? Alors nous attendons avec impatience de recevoir votre candidature complète avant le 31 janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Service des ressources humaines, Via Val Müstair 186, 7536 Sta. Maria ou par email à angela.giacomelli@csvm.ch. une infirmière auxiliaire SRK limitée à 80% du 1er mai au 31 octobre 2027\n\nDescription du poste (PDF) : https://www.csvm.ch/images/easyblog_articles/349/Spitex-Pflegehelfer_Dez.-2026_d.pdf"
+      },
+      "needsRetranslation": true,
+      "location": "Sta",
+      "canton": "GR",
+      "url": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk-80.html",
+      "source": "CSVM Dedicated Parser (Joomla HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:24:10.157Z",
+      "addressLocality": "Sta",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7536",
+      "category": "Sanità / Ospedali",
+      "contract": "temporary",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.csvm.ch/de/aktuelles/pflegehelfer-in-srk-80.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Corso SRK con esperienza nell'assistenza o formazione di ausiliario di cura",
+          "Piacere per l'assistenza e la cura di persone anziane e malate",
+          "Spiccato senso di responsabilità",
+          "Grande flessibilità e capacità di sopportare il carico di lavoro",
+          "Discrezione",
+          "Patentino categoria B"
+        ],
+        "en": [
+          "SRK course with care experience or care assistant training",
+          "Enjoyment of caring for and supporting elderly and sick people",
+          "A pronounced sense of responsibility",
+          "Great flexibility and resilience",
+          "Discretion",
+          "Driving licence category B"
+        ],
+        "fr": [
+          "Cours SRK avec une expérience dans le domaine des soins ou formation d'aide-soignant(e)",
+          "Le plaisir de prendre soin et d'assister des personnes âgées et malades",
+          "Un marqué sens des responsabilités",
+          "Grande flexibilité et résistance à la charge de travail",
+          "Discrétion",
+          "Permis de conduire catégorie B"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-80-befristet-csvm-mustair-mustair"
+        ]
+      },
+      "previousSlugs": [
+        "pflegehelfer-in-srk-80-befristet-csvm-mustair-mustair"
+      ],
+      "salaryMin": 65200,
+      "salaryMax": 91200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65200,
+          "maxValue": 91200,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sta",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-28T13:24:10.157Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:24:10.157Z"
+    },
+    {
+      "id": "csvm-mustair-20b061f771ee",
+      "slug": "infermiere-a-dipl-a-hf-50-60-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+      "slugByLocale": {
+        "de": "dipl-pflegefachperson-hf-50-60-csvm-mustair-mustair",
+        "it": "infermiere-a-dipl-a-hf-50-60-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "en": "dipl-nurse-hf-50-60-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "fr": "infirmier-ere-dipl-e-e-hf-50-60-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+      },
+      "company": "Center da Sanda Val Müstair (CSVM)",
+      "companyKey": "csvm-mustair",
+      "companyDomain": "csvm.ch",
+      "title": "Dipl. Pflegefachperson HF, 50-60%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachperson HF, 50-60%",
+        "it": "Infermiere/a dipl./a HF, 50-60%",
+        "en": "Dipl. Nurse HF, 50-60%",
+        "fr": "Infirmier/ère dipl./é/e HF, 50-60%"
+      },
+      "description": "Dipl. Pflegefachperson HF, 50-60% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\n## Beschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür die Spitex suchen wir per 1. Februar 2027 oder nach Vereinbarung eine dipl. Pflegefachperson HF 50-60%\n\n## Ihr Profil\n\n- Diplom HF\n- Professionelle Pflege und Betreuung im persönlichen Pflegeumfeld\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Diskretion\n- Führerausweis Kat. B\n\n## Unser Angebot\n\n- Interessante und abwechslungsreiche Tätigkeit\n- Moderne Infrastruktur\n- Angenehmes Arbeitsklima in einem kompetenten, engagierten und kollegialen Team\n- Zeitgerechte Arbeitsbedingungen und Entlohnung\n- Möglichkeit an internen und externen Weiterbildungen teilzunehmen\n- Interdisziplinäre Zusammenarbeit\n\n## Kontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 15. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/350/Spitex-dipl.-Fachperson_Dez.-2026_d.pdf",
+      "descriptionByLocale": {
+        "de": "Dipl. Pflegefachperson HF, 50-60% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nBeschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür die Spitex suchen wir per 1. Februar 2027 oder nach Vereinbarung eine dipl. Pflegefachperson HF 50-60%\n\nIhr Profil\n\n- Diplom HF\n- Professionelle Pflege und Betreuung im persönlichen Pflegeumfeld\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Diskretion\n- Führerausweis Kat. B\n\nUnser Angebot\n\n- Interessante und abwechslungsreiche Tätigkeit\n- Moderne Infrastruktur\n- Angenehmes Arbeitsklima in einem kompetenten, engagierten und kollegialen Team\n- Zeitgerechte Arbeitsbedingungen und Entlohnung\n- Möglichkeit an internen und externen Weiterbildungen teilzunehmen\n- Interdisziplinäre Zusammenarbeit\n\nKontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung bis 15. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/350/Spitex-dipl.-Fachperson_Dez.-2026_d.pdf",
+        "it": "Dipl. Infermiera HF, 50-60% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescrizione\n\nIl Center da sandà Val Müstair è un piccolo centro benessere nella bellissima valle montana della Val Müstair. Sotto lo stesso tetto sono integrati un ospedale per malattie acute con servizio di pronto soccorso e di salvataggio, una casa di cura, uno studio medico e Spitex.\n\nCerchiamo una persona qualificata per Spitex dal 1° febbraio 2027 o previo accordo. Specialista infermieristico HF 50-60%\n\nIl tuo profilo\n\n- DiplomaHF\n- Assistenza professionale e supporto in un ambiente di cura personale\n- Forte senso di responsabilità\n- Grande flessibilità e resilienza\n- discrezione\n- Patente di guida cat. B\n\nla nostra gamma\n\n- Attività interessante e varia\n- Infrastrutture moderne\n- Atmosfera lavorativa piacevole in un team competente, impegnato e collegiale\n- Condizioni di lavoro e retribuzione puntuali\n- Possibilità di partecipare a corsi di formazione continua interni ed esterni\n- Collaborazione interdisciplinare\n\ncontatto\n\nAbbiamo suscitato il tuo interesse? Allora attendiamo di ricevere la vostra candidatura completa entro il 15 gennaio 2027 al Center da sandà Val Müstair, Sig.ra Angela Giacomelli, Servizi Risorse Umane, Via Val Müstair 186, 7536 Sta. Maria o tramite email a angela.giacomelli@csvm.ch.\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog_articles/350/Spitex-dipl.-Fachperson_Dez.-2026_d.pdf",
+        "en": "Dipl. Nurse HF, 50-60% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nThe Center da sandà Val Müstair is a small health center in the beautiful mountain valley of Val Müstair. An acute hospital with an emergency and rescue service, a nursing home, a doctor's office and Spitex are integrated under one roof.\n\nWe are looking for a qualified person for Spitex as of February 1, 2027 or by arrangement. Nursing specialist HF 50-60%\n\nYour profile\n\n- Diploma HF\n- Professional care and support in a personal care environment\n- Strong sense of responsibility\n- Great flexibility and resilience\n- discretion\n- Driving license Cat. B\n\nour range\n\n- Interesting and varied activity\n- Modern infrastructure\n- Pleasant working atmosphere in a competent, committed and collegial team\n- Timely working conditions and pay\n- Opportunity to take part in internal and external further training\n- Interdisciplinary collaboration\n\ncontact\n\nHave we piqued your interest? Then we look forward to receiving your complete application by January 15, 2027 to the Center da sandà Val Müstair, Ms. Angela Giacomelli, Human Resources Services, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch.\n\nJob description (PDF): https://www.csvm.ch/images/easyblog_articles/350/Spitex-dipl.-Fachperson_Dez.-2026_d.pdf",
+        "fr": "Dipl. Infirmière HF, 50-60% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nLe Centre da sandà Val Müstair est un petit centre de santé situé dans la magnifique vallée montagneuse du Val Müstair. Un hôpital de soins aigus avec un service d'urgence et de secours, une maison de retraite, un cabinet médical et Spitex sont intégrés sous un même toit.\n\nNous recherchons une personne qualifiée pour Spitex à compter du 1er février 2027 ou sur rendez-vous. Spécialiste en soins infirmiers HF 50-60%\n\nVotre profil\n\n- Diplôme HF\n- Soins et soutien professionnels dans un environnement de soins personnels\n- Fort sens des responsabilités\n- Grande flexibilité et résilience\n- discrétion\n- Permis de conduire Cat. B\n\nnotre gamme\n\n- Activité intéressante et variée\n- Infrastructures modernes\n- Ambiance de travail agréable au sein d'une équipe compétente, engagée et collégiale\n- Conditions de travail et rémunération en temps opportun\n- Possibilité de participer à des formations continues internes et externes\n- Collaboration interdisciplinaire\n\ncontact\n\nAvons-nous éveillé votre intérêt ? Alors nous attendons avec impatience de recevoir votre candidature complète avant le 15 janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Service des ressources humaines, Via Val Müstair 186, 7536 Sta. Maria ou par email à angela.giacomelli@csvm.ch.\n\nDescription du poste (PDF) : https://www.csvm.ch/images/easyblog_articles/350/Spitex-dipl.-Fachperson_Dez.-2026_d.pdf"
+      },
+      "needsRetranslation": true,
+      "location": "Sta",
+      "canton": "GR",
+      "url": "https://www.csvm.ch/de/aktuelles/dipl-pflegefachperson-hf-50-60.html",
+      "source": "CSVM Dedicated Parser (Joomla HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:24:10.096Z",
+      "addressLocality": "Sta",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7536",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.csvm.ch/de/aktuelles/dipl-pflegefachperson-hf-50-60.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Diplom HF",
+          "Cure e assistenza professionali nell'ambiente assistenziale personale",
+          "Marcato senso di responsabilità",
+          "Grande flessibilità e resistenza allo stress",
+          "Discrezione",
+          "Patente di guida cat. B"
+        ],
+        "en": [
+          "HF diploma",
+          "Professional nursing care and support in the person's own care environment",
+          "A strong sense of responsibility",
+          "Considerable flexibility and resilience",
+          "Discretion",
+          "Driving licence category B"
+        ],
+        "fr": [
+          "Diplôme HF",
+          "Soins et assistance professionnels dans l'environnement de soins personnel",
+          "Grand sens des responsabilités",
+          "Grande flexibilité et résistance au stress",
+          "Discrétion",
+          "Permis de conduire cat. B"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-50-60-csvm-mustair-mustair"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-50-60-csvm-mustair-mustair"
+      ],
+      "salaryMin": 48900,
+      "salaryMax": 68400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48900,
+          "maxValue": 68400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sta",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T13:24:10.096Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:24:10.096Z"
+    },
+    {
+      "id": "csvm-mustair-6f437ebeaaf3",
+      "slug": "specialista-della-salute-efz-60-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+      "slugByLocale": {
+        "de": "fachmann-frau-gesundheit-efz-60-80-csvm-mustair-mustair",
+        "it": "specialista-della-salute-efz-60-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "en": "healthcare-specialist-efz-60-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair",
+        "fr": "specialiste-en-sante-efz-60-80-center-da-sanda-val-mustair-csvm-sta-maria-val-mustair"
+      },
+      "company": "Center da Sanda Val Müstair (CSVM)",
+      "companyKey": "csvm-mustair",
+      "companyDomain": "csvm.ch",
+      "title": "Fachmann/-frau Gesundheit EFZ, 60-80%",
+      "titleByLocale": {
+        "de": "Fachmann/-frau Gesundheit EFZ, 60-80%",
+        "it": "Specialista della salute EFZ, 60-80%",
+        "en": "Healthcare Specialist EFZ, 60-80%",
+        "fr": "Spécialiste en santé EFZ, 60-80%"
+      },
+      "description": "## Fachmann/-frau Gesundheit EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\n## Beschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür die Spitex suchen wir per 1. Mai 2027 oder nach Vereinbarung eine(n) Fachmann/-frau Gesundheit EFZ 60-80%\n\n## Ihr Profil\n\n- Fähigkeitsausweis FaGe\n- Professionelle Pflege und Betreuung im persönlichen Pflegeumfeld\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Diskretion\n- Führerausweis Kat. B\n\n## Unser Angebot\n\n- Interessante und abwechslungsreiche Tätigkeit\n- Moderne Infrastruktur\n- Angenehmes Arbeitsklima\n- Zeitgerechte Arbeitsbedingungen\n- Möglichkeit an internen und externen Weiterbildungen teilzunehmen\n- Interdisziplinäre Zusammenarbeit\n\n## Kontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/351/Spitex-FaGe_Dez.-2026_d.pdf",
+      "descriptionByLocale": {
+        "de": "Fachmann/-frau Gesundheit EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nBeschreibung\n\nDas Center da sandà Val Müstair ist ein kleines Gesundheitszentrum im wunderschönen Bergtal Val Müstair. Unter einem Dach sind ein Akutspital mit Notfall- und Rettungsdienst, ein Pflegeheim, eine Arztpraxis und die Spitex integriert.\n\nFür die Spitex suchen wir per 1. Mai 2027 oder nach Vereinbarung eine(n) Fachmann/-frau Gesundheit EFZ 60-80%\n\nIhr Profil\n\n- Fähigkeitsausweis FaGe\n- Professionelle Pflege und Betreuung im persönlichen Pflegeumfeld\n- Ausgeprägtes Verantwortungsbewusstsein\n- Grosse Flexibilität und Belastbarkeit\n- Diskretion\n- Führerausweis Kat. B\n\nUnser Angebot\n\n- Interessante und abwechslungsreiche Tätigkeit\n- Moderne Infrastruktur\n- Angenehmes Arbeitsklima\n- Zeitgerechte Arbeitsbedingungen\n- Möglichkeit an internen und externen Weiterbildungen teilzunehmen\n- Interdisziplinäre Zusammenarbeit\n\nKontakt\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständige Bewerbung 31. Januar 2027 an das Center da sandà Val Müstair, Frau Angela Giacomelli, Personaldienst, Via Val Müstair 186, 7536 Sta. Maria oder per E-Mail an angela.giacomelli@csvm.ch.\n\nStellenbeschrieb (PDF): https://www.csvm.ch/images/easyblog_articles/351/Spitex-FaGe_Dez.-2026_d.pdf",
+        "it": "Specialista sanitario EFZ, 60-80% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescrizione\n\nIl Center da sandà Val Müstair è un piccolo centro benessere nella bellissima valle montana della Val Müstair. Sotto lo stesso tetto sono integrati un ospedale per malattie acute con servizio di pronto soccorso e di salvataggio, una casa di cura, uno studio medico e Spitex.\n\nPer Spitex cerchiamo uno specialista sanitario EFZ 60-80% dal 1 maggio 2027 o su appuntamento\n\nIl tuo profilo\n\n- Certificato di qualificazione FaGe\n- Assistenza professionale e supporto in un ambiente di cura personale\n- Forte senso di responsabilità\n- Grande flessibilità e resilienza\n- discrezione\n- Patente di guida cat. B\n\nla nostra gamma\n\n- Attività interessante e varia\n- Infrastrutture moderne\n- Atmosfera lavorativa piacevole\n- Condizioni di lavoro tempestive\n- Possibilità di partecipare a corsi di formazione continua interni ed esterni\n- Collaborazione interdisciplinare\n\ncontatto\n\nAbbiamo suscitato il tuo interesse? Allora attendiamo con ansia di ricevere la vostra candidatura completa il 31 gennaio 2027 al Center da sandà Val Müstair, Sig.ra Angela Giacomelli, Servizi Risorse Umane, Via Val Müstair 186, 7536 Sta. Maria o tramite email a angela.giacomelli@csvm.ch.\n\nDescrizione del lavoro (PDF): https://www.csvm.ch/images/easyblog_articles/351/Spitex-FaGe_Dez.-2026_d.pdf",
+        "en": "Health specialist EFZ, 60-80% — Center da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nThe Center da sandà Val Müstair is a small health center in the beautiful mountain valley of Val Müstair. An acute hospital with an emergency and rescue service, a nursing home, a doctor's office and Spitex are integrated under one roof.\n\nFor Spitex we are looking for a health specialist EFZ 60-80% as of May 1, 2027 or by appointment\n\nYour profile\n\n- FaGe qualification certificate\n- Professional care and support in a personal care environment\n- Strong sense of responsibility\n- Great flexibility and resilience\n- discretion\n- Driving license Cat. B\n\nour range\n\n- Interesting and varied activity\n- Modern infrastructure\n- Pleasant working atmosphere\n- Timely working conditions\n- Opportunity to take part in internal and external further training\n- Interdisciplinary collaboration\n\ncontact\n\nHave we piqued your interest? Then we look forward to receiving your complete application on January 31, 2027 to the Center da sandà Val Müstair, Ms. Angela Giacomelli, Human Resources Services, Via Val Müstair 186, 7536 Sta. Maria or by email to angela.giacomelli@csvm.ch.\n\nJob description (PDF): https://www.csvm.ch/images/easyblog_articles/351/Spitex-FaGe_Dez.-2026_d.pdf",
+        "fr": "Spécialiste de la santé EFZ, 60-80% — Centre da Sanda Val Müstair (CSVM), Sta. Maria V.M. (GR).\n\nDescription\n\nLe Centre da sandà Val Müstair est un petit centre de santé situé dans la magnifique vallée montagneuse du Val Müstair. Un hôpital de soins aigus avec un service d'urgence et de secours, une maison de retraite, un cabinet médical et Spitex sont intégrés sous un même toit.\n\nPour Spitex nous recherchons un spécialiste santé EFZ 60-80% à compter du 1er mai 2027 ou sur rendez-vous\n\nVotre profil\n\n- Certificat de qualification FaGe\n- Soins et soutien professionnels dans un environnement de soins personnels\n- Fort sens des responsabilités\n- Grande flexibilité et résilience\n- discrétion\n- Permis de conduire Cat. B\n\nnotre gamme\n\n- Activité intéressante et variée\n- Infrastructures modernes\n- Ambiance de travail agréable\n- Conditions de travail opportunes\n- Possibilité de participer à des formations continues internes et externes\n- Collaboration interdisciplinaire\n\ncontact\n\nAvons-nous éveillé votre intérêt ? Alors nous attendons avec impatience de recevoir votre candidature complète le 31 janvier 2027 au Centre da sandà Val Müstair, Mme Angela Giacomelli, Service des ressources humaines, Via Val Müstair 186, 7536 Sta. Maria ou par email à angela.giacomelli@csvm.ch.\n\nDescription du poste (PDF) : https://www.csvm.ch/images/easyblog_articles/351/Spitex-FaGe_Dez.-2026_d.pdf"
+      },
+      "needsRetranslation": true,
+      "location": "Sta",
+      "canton": "GR",
+      "url": "https://www.csvm.ch/de/aktuelles/fachmann-frau-gesundheit-efz-60-80.html",
+      "source": "CSVM Dedicated Parser (Joomla HTML)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-15T13:24:10.030Z",
+      "addressLocality": "Sta",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7536",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.csvm.ch/de/aktuelles/fachmann-frau-gesundheit-efz-60-80.html",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": [],
+        "it": [
+          "Attestato di capacità FaGe",
+          "Cure e assistenza professionali nell'ambiente assistenziale personale",
+          "Spiccato senso di responsabilità",
+          "Grande flessibilità e resistenza allo stress",
+          "Riservatezza",
+          "Patente di guida cat. B"
+        ],
+        "en": [
+          "FaGe competency certificate",
+          "Professional care and support in the client's personal care environment",
+          "Strong sense of responsibility",
+          "Great flexibility and resilience",
+          "Discretion",
+          "Driving licence category B"
+        ],
+        "fr": [
+          "Attestation de capacité FaGe",
+          "Soins et assistance professionnels dans l'environnement de soins personnel",
+          "Grand sens des responsabilités",
+          "Grande flexibilité et résistance au stress",
+          "Discrétion",
+          "Permis de conduire cat. B"
+        ]
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-gesundheit-efz-60-80-csvm-mustair-mustair"
+        ]
+      },
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-60-80-csvm-mustair-mustair"
+      ],
+      "salaryMin": 48000,
+      "salaryMax": 81600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48000,
+          "maxValue": 81600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Sta",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T13:24:10.030Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-15T13:24:10.030Z"
     }
   ]
 }
