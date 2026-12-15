@@ -58,6 +58,7 @@ const crawlerGeneratorInputPatterns = [
     'scripts/lib/atomic-write-json.mjs',
     'scripts/lib/atomic-shard-write.mjs',
     'scripts/lib/global-data-pipeline-lease.mjs',
+    'scripts/lib/cloud-run-credentials.mjs',
     'data/canton-municipalities.json',
     'data/swiss-locality-postal-codes.json',
     'data/crawler-manifest.json',
