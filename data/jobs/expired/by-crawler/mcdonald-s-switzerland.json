@@ -759,7 +759,8 @@
     "expiredAt": "2026-12-15T19:07:31.028Z",
     "previousSlugsByLocale": {
       "it": [
-        "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27"
+        "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27",
+        "crew-mcdonalds-switzerland-basel-p8-319046-1"
       ],
       "en": [
         "crew-member-mcdonald-s-switzerland-basel-8d2e3428",
@@ -768,7 +769,8 @@
       "de": [
         "besatzung-mcdonald-s-switzerland-basel-1260d955",
         "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27",
-        "crew-mcdonald-s-switzerland-basel-0f77ac90"
+        "crew-mcdonald-s-switzerland-basel-0f77ac90",
+        "crew-mcdonalds-switzerland-basel-p8-319046-1"
       ],
       "fr": [
         "crew-mcdonald-s-switzerland-basel-0f77ac90"
@@ -777,7 +779,8 @@
     "previousSlugCantonByLocale": {
       "it": {
         "crew-mcdonalds-switzerland-basel-p8-319046-1-f9049a5b": "BS",
-        "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27": "BS"
+        "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27": "BS",
+        "crew-mcdonalds-switzerland-basel-p8-319046-1": "BS"
       },
       "en": {
         "crew-member-mcdonald-s-switzerland-basel-8d2e3428": "BS",
@@ -787,7 +790,8 @@
         "crew-mcdonalds-switzerland-basel-p8-319046-1-f9049a5b": "BS",
         "besatzung-mcdonald-s-switzerland-basel-1260d955": "BS",
         "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27": "BS",
-        "crew-mcdonald-s-switzerland-basel-0f77ac90": "BS"
+        "crew-mcdonald-s-switzerland-basel-0f77ac90": "BS",
+        "crew-mcdonalds-switzerland-basel-p8-319046-1": "BS"
       },
       "fr": {
         "crew-mcdonald-s-switzerland-basel-0f77ac90": "BS"
@@ -798,7 +802,14 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-319046-1",
-    "firstSeenAt": "2026-09-06T23:07:03.330Z"
+    "firstSeenAt": "2026-09-06T23:07:03.330Z",
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-basel-p8-319048-1-67129b27",
+      "crew-member-mcdonald-s-switzerland-basel-8d2e3428",
+      "besatzung-mcdonald-s-switzerland-basel-1260d955",
+      "crew-mcdonald-s-switzerland-basel-0f77ac90",
+      "crew-mcdonalds-switzerland-basel-p8-319046-1"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-bern-p8-319188-4-b336125c",
@@ -826,12 +837,25 @@
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-319188-4",
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-bern-p8-319188-4-b336125c": "BE"
+        "crew-mcdonalds-switzerland-bern-p8-319188-4-b336125c": "BE",
+        "crew-mcdonalds-switzerland-bern-p8-319188-4": "BE"
       },
       "de": {
-        "crew-mcdonalds-switzerland-bern-p8-319188-4-b336125c": "BE"
+        "crew-mcdonalds-switzerland-bern-p8-319188-4-b336125c": "BE",
+        "crew-mcdonalds-switzerland-bern-p8-319188-4": "BE"
       }
-    }
+    },
+    "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-bern-p8-319188-4"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-bern-p8-319188-4"
+      ]
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-bern-p8-319188-4"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-zuerich-p8-309866-6",
@@ -851,7 +875,7 @@
       "de": "crew-mcdonalds-switzerland-zuerich-p8-309866-6"
     },
     "sector": "Ristorazione / Fast Food",
-    "expiredAt": "2026-12-15T19:07:31.027Z",
+    "expiredAt": "2026-12-15T22:24:04.235Z",
     "postalCode": "8001",
     "streetAddress": "GOTTFRIED-KELLERSTR. 7",
     "salaryCurrency": "CHF",
@@ -2958,20 +2982,33 @@
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-318806-3",
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3": "ZH"
       },
       "de": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3": "ZH"
       }
     },
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050",
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3-eec5f050",
+        "crew-mcdonalds-switzerland-zuerich-p8-318806-3"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-zuerich-p8-318806-3"
       ],
       "fr": [
         "crew-mcdonalds-switzerland-zuerich-p8-318806-3"
       ]
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-zuerich-p8-318806-3"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-luzern-p8-318947-3",
@@ -3553,20 +3590,33 @@
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-318096-1",
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27": "AG"
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27": "AG",
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1": "AG"
       },
       "de": {
-        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27": "AG"
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27": "AG",
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1": "AG"
       }
     },
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27",
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1-a960ee27",
+        "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1"
       ],
       "fr": [
         "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1"
       ]
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-spreitenbach-p8-318096-1"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-wattwil-p8-417571-1",
@@ -6127,6 +6177,10 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/p8-319408-6",
     "previousSlugsByLocale": {
+      "de": [
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6-c6362e01",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6"
+      ],
       "en": [
         "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6"
       ],
@@ -6136,9 +6190,13 @@
     },
     "previousSlugCantonByLocale": {
       "de": {
-        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6-c6362e01": "ZH"
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6-c6362e01": "ZH",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319408-6"
+    ]
   },
   {
     "slug": "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b",
@@ -6164,6 +6222,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/p8-319410-5",
     "previousSlugsByLocale": {
+      "it": [
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5"
+      ],
+      "de": [
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5"
+      ],
       "en": [
         "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5"
       ],
@@ -6173,12 +6239,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b": "ZH"
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b": "ZH",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5": "ZH"
       },
       "de": {
-        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b": "ZH"
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5-2631c75b": "ZH",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-zurich-p8-319410-5"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-bern-p8-317313-1-1e4a548a",
@@ -6315,6 +6386,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-318740-1",
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4",
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4",
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4"
       ],
@@ -6324,12 +6403,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4": "SH"
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4": "SH",
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1": "SH"
       },
       "de": {
-        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4": "SH"
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1-a25ebdb4": "SH",
+        "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1": "SH"
       }
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-schaffhausen-p8-318740-1"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1",
@@ -6355,6 +6439,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-317758-3",
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-st-gallen-p8-317758-3"
       ],
@@ -6364,12 +6456,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1": "SG"
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1": "SG",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3": "SG"
       },
       "de": {
-        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1": "SG"
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3-88f439a1": "SG",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317758-3": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-st-gallen-p8-317758-3"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241",
@@ -6395,6 +6492,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-317760-3",
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-st-gallen-p8-317760-3"
       ],
@@ -6404,12 +6509,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241": "SG"
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241": "SG",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3": "SG"
       },
       "de": {
-        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241": "SG"
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3-9e20a241": "SG",
+        "crew-mcdonalds-switzerland-st-gallen-p8-317760-3": "SG"
       }
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-st-gallen-p8-317760-3"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-winterthur-p8-319501-1-affc4779",
@@ -6485,6 +6595,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-318023-2",
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc",
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc",
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-zuerich-p8-318023-2"
       ],
@@ -6494,12 +6612,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2": "ZH"
       },
       "de": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2-c1a9a7dc": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318023-2": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-zuerich-p8-318023-2"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140",
@@ -6525,6 +6648,14 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-318024-1",
     "previousSlugsByLocale": {
+      "it": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140",
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1"
+      ],
+      "de": [
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140",
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1"
+      ],
       "en": [
         "crew-mcdonalds-switzerland-zuerich-p8-318024-1"
       ],
@@ -6534,12 +6665,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1": "ZH"
       },
       "de": {
-        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140": "ZH"
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1-1963a140": "ZH",
+        "crew-mcdonalds-switzerland-zuerich-p8-318024-1": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "crew-mcdonalds-switzerland-zuerich-p8-318024-1"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-zurich-p8-318021-1-02618b93",
@@ -6614,6 +6750,14 @@
     "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/h%c3%b4te-h%c3%b4tesse/job/p8-317654-1",
     "firstSeenAt": "2026-09-07T15:26:20.616Z",
     "previousSlugsByLocale": {
+      "it": [
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f",
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1"
+      ],
+      "de": [
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f",
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1"
+      ],
       "en": [
         "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f"
       ],
@@ -6623,12 +6767,17 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f": "BE"
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f": "BE",
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1": "BE"
       },
       "de": {
-        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f": "BE"
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1-7f53d08f": "BE",
+        "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "hote-hotesse-mcdonalds-switzerland-bern-p8-317654-1"
+    ]
   },
   {
     "slug": "crew-mcdonalds-switzerland-allschwil-p8-319044-2",

@@ -1,7 +1,7 @@
 {
   "key": "my",
   "label": "Teo Jakob AG",
-  "generatedAt": "2026-12-15T19:05:31.718Z",
+  "generatedAt": "2026-12-15T22:20:30.830Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 6211,
-  "avgDurationMs": 6211,
+  "durationMs": 12912,
+  "avgDurationMs": 12912,
   "durationHistory": [
-    6211
+    12912
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://my.jobalino.ch/job/c50bfaa76af2ccf18823f922c7c333ec/gemeinde-reiden/sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft",
       "source": "Teo Jakob AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:05:24.502Z",
+      "crawledAt": "2026-12-15T22:20:12.943Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "salaryMax": 84800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-14T19:05:24.502Z",
+      "validThrough": "2027-01-14T22:20:12.943Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -94,5 +94,5 @@
       }
     }
   ],
-  "codeCommit": "28cfa2feb924b6ecd18fad734ccf7c926169bba9"
+  "codeCommit": "f206a13971345c99364e5ce48bd4e046d2478571"
 }

@@ -1,25 +1,23 @@
 {
   "key": "artificialy",
   "label": "Artificialy",
-  "generatedAt": "2026-12-15T19:01:15.782Z",
-  "total": 4,
+  "generatedAt": "2026-12-15T22:14:38.309Z",
+  "total": 5,
   "discovered": 5,
-  "parsed": 4,
-  "written": 4,
+  "parsed": 5,
+  "written": 5,
   "lastFetchOutcome": "ok",
   "abortKind": null,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 30131,
-  "avgDurationMs": 30131,
+  "durationMs": 8323,
+  "avgDurationMs": 8323,
   "durationHistory": [
-    30131
+    8323
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [
+  "newJobs": [
     {
       "title": "Senior Cloud Engineer - Azure",
       "slug": "senior-cloud-engineer-azure-artificialy-lugano",
@@ -41,16 +39,17 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-07T21:53:45.885Z",
+      "validThrough": "2027-01-14T22:14:34.103Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-14f53746272f",
+      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 135000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-08T21:53:45.885Z",
+      "crawledAt": "2026-12-15T22:14:34.103Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -70,15 +69,17 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-03T21:27:04.553Z",
-      "_qualityScore": 91,
+      "_qualityScore": 87,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 25,
+        "translation": 21,
         "completeness": 23
       }
     }
   ],
+  "updatedJobs": [],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Full Stack Software Engineer",
@@ -101,7 +102,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-14T19:01:11.393Z",
+      "validThrough": "2027-01-14T22:14:34.103Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-cc62dec90064",
@@ -110,7 +111,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-15T19:01:11.393Z",
+      "crawledAt": "2026-12-15T22:14:34.103Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -160,7 +161,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-14T19:01:11.393Z",
+      "validThrough": "2027-01-14T22:14:34.103Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-51234b30de5f",
@@ -169,7 +170,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-15T19:01:11.393Z",
+      "crawledAt": "2026-12-15T22:14:34.103Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -219,7 +220,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-14T19:01:11.393Z",
+      "validThrough": "2027-01-14T22:14:34.103Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-70f1806e6f9a",
@@ -228,7 +229,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-15T19:01:11.393Z",
+      "crawledAt": "2026-12-15T22:14:34.103Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -278,7 +279,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-14T19:01:11.393Z",
+      "validThrough": "2027-01-14T22:14:34.103Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-00baff19b90e",
@@ -287,7 +288,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-15T19:01:11.393Z",
+      "crawledAt": "2026-12-15T22:14:34.103Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -316,5 +317,5 @@
       }
     }
   ],
-  "codeCommit": "28cfa2feb924b6ecd18fad734ccf7c926169bba9"
+  "codeCommit": "f206a13971345c99364e5ce48bd4e046d2478571"
 }

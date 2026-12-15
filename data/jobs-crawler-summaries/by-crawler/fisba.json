@@ -1,7 +1,7 @@
 {
   "key": "fisba",
   "label": "FISBA AG",
-  "generatedAt": "2026-12-15T19:02:39.373Z",
+  "generatedAt": "2026-12-15T22:18:54.761Z",
   "total": 7,
   "discovered": 7,
   "parsed": 6,
@@ -37,17 +37,13 @@
         "proxiedBy": "jina"
       },
       {
-        "status": 403,
-        "url": "https://fisba.com/en/jobs/operator-beschichtung-mw-100"
-      },
-      {
         "status": 200,
         "url": "https://fisba.com/en/jobs/projektleiter-fur-optische-systeme-mw",
         "proxiedBy": "jina"
       },
       {
         "status": 403,
-        "url": "https://fisba.com/en/jobs/betriebsmechaniker-instandhaltungsmechaniker-mw"
+        "url": "https://fisba.com/en/jobs/operator-beschichtung-mw-100"
       },
       {
         "status": 200,
@@ -56,7 +52,7 @@
       },
       {
         "status": 403,
-        "url": "https://fisba.com/en/jobs/spontaneous-unsolicited-application"
+        "url": "https://fisba.com/en/jobs/betriebsmechaniker-instandhaltungsmechaniker-mw"
       },
       {
         "status": 200,
@@ -65,7 +61,7 @@
       },
       {
         "status": 403,
-        "url": "https://fisba.com/en/jobs/lernender-feinwerkoptikerin-efz-fur-2027"
+        "url": "https://fisba.com/en/jobs/spontaneous-unsolicited-application"
       },
       {
         "status": 200,
@@ -74,12 +70,16 @@
       },
       {
         "status": 403,
-        "url": "https://fisba.com/en/jobs/lernender-mechanikpraktikerin-eba-werkstoff-glas-fur-2027"
+        "url": "https://fisba.com/en/jobs/lernender-feinwerkoptikerin-efz-fur-2027"
       },
       {
         "status": 200,
         "url": "https://fisba.com/en/jobs/lernender-feinwerkoptikerin-efz-fur-2027",
         "proxiedBy": "jina"
+      },
+      {
+        "status": 403,
+        "url": "https://fisba.com/en/jobs/lernender-mechanikpraktikerin-eba-werkstoff-glas-fur-2027"
       },
       {
         "status": 200,
@@ -108,10 +108,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 19266,
-  "avgDurationMs": 19266,
+  "durationMs": 19247,
+  "avgDurationMs": 19247,
   "durationHistory": [
-    19266
+    19247
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -129,7 +129,7 @@
       "url": "https://fisba.com/en/jobs/lernender-mechanikpraktikerin-eba-werkstoff-glas-fur-2027",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.470Z",
+      "crawledAt": "2026-12-15T22:18:40.263Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -152,7 +152,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T19:02:26.470Z",
+      "validThrough": "2027-01-14T22:18:40.263Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -174,7 +174,7 @@
       "url": "https://fisba.com/en/jobs/lernender-feinwerkoptikerin-efz-fur-2027",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.469Z",
+      "crawledAt": "2026-12-15T22:18:40.254Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T19:02:26.469Z",
+      "validThrough": "2027-01-14T22:18:40.254Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -219,7 +219,7 @@
       "url": "https://fisba.com/en/jobs/betriebsmechaniker-instandhaltungsmechaniker-mw",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.463Z",
+      "crawledAt": "2026-12-15T22:18:40.249Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T19:02:26.463Z",
+      "validThrough": "2027-01-24T22:18:40.249Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -264,7 +264,7 @@
       "url": "https://fisba.com/en/jobs/operator-beschichtung-mw-100",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.462Z",
+      "crawledAt": "2026-12-15T22:18:40.236Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T19:02:26.462Z",
+      "validThrough": "2027-02-15T22:18:40.236Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -309,7 +309,7 @@
       "url": "https://fisba.com/en/jobs/projektleiter-fur-optische-systeme-mw",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.459Z",
+      "crawledAt": "2026-12-15T22:18:40.230Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T19:02:26.459Z",
+      "validThrough": "2027-02-18T22:18:40.230Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -354,7 +354,7 @@
       "url": "https://fisba.com/en/jobs/sales-manager-mw",
       "source": "FISBA AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-15T19:02:26.403Z",
+      "crawledAt": "2026-12-15T22:18:40.220Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -377,7 +377,7 @@
       "salarySource": "estimated",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T19:02:26.403Z",
+      "validThrough": "2027-03-01T22:18:40.220Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -435,5 +435,5 @@
       }
     }
   ],
-  "codeCommit": "28cfa2feb924b6ecd18fad734ccf7c926169bba9"
+  "codeCommit": "f206a13971345c99364e5ce48bd4e046d2478571"
 }
