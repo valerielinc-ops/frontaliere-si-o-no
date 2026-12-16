@@ -753,12 +753,37 @@ describe('og:image extract + WebP conversion + Images upload', () => {
     expect(meta.ogDescription).toContain('imposta alla fonte');
   });
 
+  it('reads unquoted metadata values emitted by live static-page minification', () => {
+    const html = [
+      '<meta property=og:image content="https://cdn.example/offer.webp?v=v11&amp;logo=abc">',
+      '<meta content=Preview-description PROPERTY=OG:DESCRIPTION>',
+    ].join('\n');
+    expect(extractOgFromHtml(html)).toEqual({
+      ogImage: 'https://cdn.example/offer.webp?v=v11&logo=abc',
+      ogDescription: 'Preview-description',
+    });
+  });
+
   it('fetchPageOg resolves a relative og:image against the page URL', async () => {
     const html = '<meta property="og:image" content="/images/blog/x.webp">';
     const meta = await fetchPageOg('https://frontaliereticino.ch/articoli-frontaliere/x/', async () =>
       new Response(html, { status: 200, headers: { 'content-type': 'text/html' } }),
     );
     expect(meta.ogImage).toBe('https://frontaliereticino.ch/images/blog/x.webp');
+  });
+
+  it('fetchPageOg reads the image from a minified LinkedIn job-page head', async () => {
+    const html = [
+      '<meta property=og:image content="https://cdn.frontaliereticino.ch/og/jobs/role.webp?v=v11&amp;logo=abc">',
+      '<meta property=og:description content="Ruolo nel Canton Ticino">',
+    ].join('\n');
+    const meta = await fetchPageOg('https://frontaliereticino.ch/cerca-lavoro-ticino/role/', async () =>
+      new Response(html, { status: 200, headers: { 'content-type': 'text/html' } }),
+    );
+    expect(meta).toEqual({
+      ogImage: 'https://cdn.frontaliereticino.ch/og/jobs/role.webp?v=v11&logo=abc',
+      ogDescription: 'Ruolo nel Canton Ticino',
+    });
   });
 
   it('converts a WebP buffer to JPEG so Images API will accept it', async () => {
