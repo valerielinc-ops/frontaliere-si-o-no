@@ -3,6 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readResidentialPageStore } from '../scripts/lib/residential-page-store.mjs';
+import { chromeUserAgent } from '../scripts/lib/stealth-browser.mjs';
+import { pageStoreKey } from '../scripts/lib/residential-page-store.mjs';
 import { createRecordingFetch, STORE_STATUS_HTTP } from '../scripts/lib/residential-recording-fetch.mjs';
 import { loadResidentialMembers, parseResidentialMembers } from '../scripts/residential/members.mjs';
 import { withResidentialStore } from '../scripts/lib/residential-store-gate.mjs';
@@ -153,6 +155,61 @@ describe('recording for the http family', () => {
     } finally {
       fs.rmSync(dir2, { recursive: true, force: true });
     }
+  });
+});
+
+describe('user agent of the recording run', () => {
+  const BOT = 'FrontaliereTicinoBot/2.0';
+  let seen: Array<{ ua: string | null; url: string }>;
+  beforeEach(() => { seen = []; });
+  const spy = (async (input: unknown, init?: { headers?: HeadersInit }) => {
+    const url = input instanceof Request ? input.url : String(input);
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    for (const [name, value] of new Headers(init?.headers)) headers.set(name, value);
+    seen.push({ ua: headers.get('user-agent'), url });
+    return new Response('ok', { status: 200, headers: { 'content-type': 'text/html' } });
+  }) as never;
+
+  const crawlOnce = async () => { await fetch(`${SITE}/stellen/`, { headers: { 'User-Agent': BOT, accept: 'text/html' } }); await fetch(new Request(`${SITE}/stellen/a/`, { headers: { 'user-agent': BOT } })); return []; };
+
+  it('a member with recordUserAgent "browser" goes out with the Chrome user agent of the alten fetcher, other headers kept', async () => {
+    const result = await recordMember({ entry: { ...ENTRY, recordUserAgent: 'browser' }, crawl: crawlOnce, stageDir: dir, minIntervalMs: 0, sleep: async () => {}, realFetch: spy, verify: false });
+    expect(result.requests).toBe(2);
+    expect(seen.map((call) => call.ua)).toEqual([chromeUserAgent(), chromeUserAgent()]);
+    expect(chromeUserAgent()).toMatch(/^Mozilla\/5\.0 .*Chrome\/\d+/);
+  });
+
+  it('a member without the field, like every Workday one, keeps the user agent its crawl chose', async () => {
+    await recordMember({ entry: ENTRY, crawl: crawlOnce, stageDir: dir, minIntervalMs: 0, sleep: async () => {}, realFetch: spy, verify: false });
+    expect(seen.map((call) => call.ua)).toEqual([BOT, BOT]);
+    const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'http-fetcher-test-'));
+    try {
+      seen = [];
+      const workday = { member: 'acme', fetcher: 'scripts/residential/workday-store.mjs', family: 'workday', sparse: [], crawl: { module: 'x', export: 'y' } };
+      await recordMember({ entry: workday, crawl: async () => { await fetch('https://acme.wd3.myworkdayjobs.com/wday/cxs/acme/External/jobs', { method: 'POST', body: '{}', headers: { 'user-agent': BOT } }); return []; }, stageDir: dir2, minIntervalMs: 0, sleep: async () => {}, realFetch: spy, verify: false });
+      expect(seen.map((call) => call.ua)).toEqual([BOT]);
+    } finally { fs.rmSync(dir2, { recursive: true, force: true }); }
+  });
+
+  it('the store key does not depend on the user agent: the VM, with its own, finds the same entries', async () => {
+    const dirBot = fs.mkdtempSync(path.join(os.tmpdir(), 'http-fetcher-test-'));
+    try {
+      await recordMember({ entry: ENTRY, crawl: crawlOnce, stageDir: dirBot, minIntervalMs: 0, sleep: async () => {}, realFetch: spy, verify: false });
+      await recordMember({ entry: { ...ENTRY, recordUserAgent: 'browser' }, crawl: crawlOnce, stageDir: dir, minIntervalMs: 0, sleep: async () => {}, realFetch: spy, verify: false });
+      const keys = async (d: string) => [...(await readResidentialPageStore({ member: 'acme-site', dir: d })).entries.keys()].sort();
+      const browserKeys = await keys(dir);
+      expect(browserKeys).toEqual(await keys(dirBot));
+      expect(browserKeys).toContain(pageStoreKey({ method: 'GET', url: `${SITE}/stellen/` }));
+    } finally { fs.rmSync(dirBot, { recursive: true, force: true }); }
+  });
+
+  it('the registry sets it only for stellentreff and stellenpartner, only as "browser", only for the http family', () => {
+    const members = loadResidentialMembers() as Array<{ member: string; recordUserAgent?: string }>;
+    expect(members.filter((member) => member.recordUserAgent).map((member) => member.member).sort()).toEqual(['stellenpartner', 'stellentreff']);
+    const base = { member: 'x-site', fetcher: 'scripts/residential/page-store.mjs', family: 'http', sparse: [], hosts: ['x.example.ch'], crawl: { module: 'scripts/lib/x-job-parser.mjs', export: 'fetchAllXJobs' } };
+    expect(() => parseResidentialMembers([{ ...base, recordUserAgent: 'browser' }])).not.toThrow();
+    expect(() => parseResidentialMembers([{ ...base, recordUserAgent: 'chrome' }])).toThrow(/recordUserAgent/);
+    expect(() => parseResidentialMembers([{ member: 'wd', fetcher: 'scripts/residential/workday-store.mjs', family: 'workday', sparse: [], crawl: base.crawl, recordUserAgent: 'browser' }])).toThrow(/solo per la famiglia http/);
   });
 });
 

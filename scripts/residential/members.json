@@ -31,7 +31,8 @@
     "crawl": { "module": "scripts/lib/stellentreff-job-parser.mjs", "export": "fetchAllStellentreffJobs" },
     "sparse": ["/data/prospector/crawlers/stellentreff.json"],
     "maxRequests": 1500,
-    "tolerateRobots403": true
+    "tolerateRobots403": true,
+    "recordUserAgent": "browser"
   },
   {
     "member": "stellenpartner",
@@ -41,7 +42,8 @@
     "crawl": { "module": "scripts/lib/stellenpartner-job-parser.mjs", "export": "fetchAllStellenpartnerJobs" },
     "sparse": ["/data/prospector/crawlers/stellenpartner.json"],
     "maxRequests": 900,
-    "tolerateRobots403": true
+    "tolerateRobots403": true,
+    "recordUserAgent": "browser"
   },
   {
     "member": "abbott",

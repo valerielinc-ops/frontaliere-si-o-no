@@ -45,7 +45,7 @@ export class RecordingRefusedError extends Error {
 }
 
 /**
- * @param {{ realFetch?: typeof fetch, cap?: number, minIntervalMs?: number, allowedHost?: (host: string) => boolean, storeStatus?: (status: number) => boolean, textOnly?: boolean, softStopUrl?: (url: string, status: number) => boolean, now?: () => number, sleep?: (ms: number) => Promise<unknown>, log?: (line: string) => void }} [options]
+ * @param {{ realFetch?: typeof fetch, cap?: number, minIntervalMs?: number, allowedHost?: (host: string) => boolean, storeStatus?: (status: number) => boolean, textOnly?: boolean, softStopUrl?: (url: string, status: number) => boolean, userAgent?: string, now?: () => number, sleep?: (ms: number) => Promise<unknown>, log?: (line: string) => void }} [options]
  */
 export function createRecordingFetch({
   realFetch = globalThis.fetch,
@@ -55,6 +55,7 @@ export function createRecordingFetch({
   storeStatus = STORE_STATUS_2XX,
   textOnly = false,
   softStopUrl = () => false,
+  userAgent = '',
   now = () => Date.now(),
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   log = () => {},
@@ -114,7 +115,15 @@ export function createRecordingFetch({
     let response;
     try {
       sent += 1;
-      response = await realFetch(isRequest ? input : url, init);
+      // Lo UA con cui il Mac chiede NON entra nella chiave dello store (metodo + URL + corpo): la VM, col suo UA, trova le stesse voci.
+      if (userAgent) {
+        const headers = new Headers(isRequest ? input.headers : undefined);
+        for (const [name, value] of new Headers(init?.headers)) headers.set(name, value);
+        headers.set('user-agent', userAgent);
+        response = await realFetch(isRequest ? new Request(input, { headers }) : url, { ...init, headers });
+      } else {
+        response = await realFetch(isRequest ? input : url, init);
+      }
     } catch (error) {
       state.networkErrors += 1;
       state.consecutiveFailures += 1;

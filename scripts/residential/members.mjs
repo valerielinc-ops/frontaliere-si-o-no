@@ -21,7 +21,8 @@
  *      "hosts": ["stellentreff.ch"],                           // gli unici siti (e sottodomini) che il Mac puo' chiamare
  *      "crawl": { "module": "scripts/lib/stellentreff-job-parser.mjs", "export": "fetchAllStellentreffJobs" },
  *      "sparse": ["/data/prospector/crawlers/stellentreff.json"],
- *      "tolerateRobots403": true }]                            // opzionale: un 403 su robots.txt non ferma il giro (vedi page-store.mjs)
+ *      "tolerateRobots403": true,                              // opzionale: un 403 su robots.txt non ferma il giro (vedi page-store.mjs)
+ *      "recordUserAgent": "browser" }]                         // opzionale, solo `http`: sul Mac le richieste escono con lo UA Chrome (come alten)
  *
  * Una famiglia (`family`) condivide fetcher e sparse: i 38 membri Workday si registrano con una riga
  * ciascuno. Il launcher passa al fetcher il membro in RESIDENTIAL_MEMBER. Le famiglie con un gradino lato
@@ -170,6 +171,11 @@ export function parseResidentialMembers(data, { fetcherExists = () => true } = {
     if (entry?.tolerateRobots403 !== undefined) {
       if (typeof entry.tolerateRobots403 !== 'boolean') problems.push(`${label}: tolerateRobots403 deve essere booleano`);
       else if (entry.tolerateRobots403) normalized.tolerateRobots403 = true;
+    }
+    if (entry?.recordUserAgent !== undefined) {
+      if (entry.recordUserAgent !== 'browser') problems.push(`${label}: recordUserAgent ammette solo "browser"`);
+      else if (normalized.family !== 'http') problems.push(`${label}: recordUserAgent vale solo per la famiglia http`);
+      else normalized.recordUserAgent = 'browser';
     }
     if (normalized.family === 'http' && !normalized.hosts) problems.push(`${label}: un membro http dichiara hosts (i soli siti che il Mac puo' chiamare)`);
     for (const [name, min, max] of [['refreshHours', 1, 168], ['maxRequests', 10, 5000]]) {

@@ -306,6 +306,11 @@ export async function recordMember({
 }) {
   const profile = profileOf(entry);
   const baseFetch = injectedFetch || profile.realFetch();
+  // `recordUserAgent: "browser"` (registro, solo http): il WAF di stellentreff/stellenpartner blocca lo UA bot oltre
+  // pagina 16 e sul parametro `sort`; con lo UA Chrome passa. Stessa funzione che usa il fetcher alten.
+  const userAgent = entry.recordUserAgent === 'browser'
+    ? (process.env.JOBS_CRAWLER_USER_AGENT || (await import('../lib/stealth-browser.mjs')).chromeUserAgent())
+    : '';
   const recorder = createRecordingFetch({
     ...(baseFetch ? { realFetch: baseFetch } : {}),
     cap,
@@ -314,6 +319,7 @@ export async function recordMember({
     storeStatus: profile.storeStatus,
     textOnly: profile.textOnly,
     softStopUrl: profile.softStopUrl(entry),
+    ...(userAgent ? { userAgent } : {}),
     now,
     ...(sleep ? { sleep } : {}),
     log,
