@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 721,
+  "crawlerCount": 728,
   "groups": {
     "10": [
       "atec-personal",
@@ -24,6 +24,7 @@
       "ksgl",
       "kulm-hotel",
       "laderach",
+      "lifejob-ch",
       "lis-lugano-istituti-sociali",
       "medbase",
       "mtic-group",
@@ -47,6 +48,7 @@
       "clienia-ag",
       "cnp",
       "crr-suva-sion",
+      "heitzmann-ch",
       "hess-carrosserie",
       "hilcona",
       "hornbach",
@@ -81,6 +83,7 @@
       "coopers",
       "epfl",
       "giorgio-armani",
+      "hausmanager-ch",
       "heini-ch-heini-ch",
       "imad",
       "kanton-st-gallen",
@@ -109,6 +112,7 @@
       "alfa-personal-ch",
       "answerconsulting",
       "banca-sempione",
+      "bithawk-ch",
       "buehler",
       "careers",
       "cern",
@@ -472,6 +476,7 @@
     ],
     "24": [
       "a2nails-ch",
+      "arlewo-ag",
       "asanti-ch",
       "assura-ch",
       "avantgarten-ch",
@@ -739,6 +744,7 @@
       "thurklinik",
       "usz",
       "victorinox",
+      "visilabgroup-ch",
       "volg-fenaco"
     ],
     "09": [
@@ -770,6 +776,7 @@
       "spital-sts",
       "sunrise-sede-ticino",
       "suva",
+      "swenex-swiss-energy-exchange-ltd",
       "the-living-circle",
       "walter-zoo-ag-gossau",
       "weisse-arena"
@@ -816,6 +823,7 @@
     "ardentis": "data/jobs/by-crawler/ardentis.json",
     "ardian": "data/jobs/by-crawler/ardian.json",
     "ariston-group": "data/jobs/by-crawler/ariston-group.json",
+    "arlewo-ag": "data/jobs/by-crawler/arlewo-ag.json",
     "arosa-lenzerheide": "data/jobs/by-crawler/arosa-lenzerheide.json",
     "arsante-clinique-de-carouge": "data/jobs/by-crawler/arsante-clinique-de-carouge.json",
     "artificialy": "data/jobs/by-crawler/artificialy.json",
@@ -859,6 +867,7 @@
     "bernertagesschulen-ch": "data/jobs/by-crawler/bernertagesschulen-ch.json",
     "bethesda-spital": "data/jobs/by-crawler/bethesda-spital.json",
     "bitfinex": "data/jobs/by-crawler/bitfinex.json",
+    "bithawk-ch": "data/jobs/by-crawler/bithawk-ch.json",
     "bkw": "data/jobs/by-crawler/bkw.json",
     "blatters-hotel": "data/jobs/by-crawler/blatters-hotel.json",
     "bls": "data/jobs/by-crawler/bls.json",
@@ -1064,8 +1073,10 @@
     "hamilton-bonaduz-ag": "data/jobs/by-crawler/hamilton-bonaduz-ag.json",
     "hanseisenring": "data/jobs/by-crawler/hanseisenring.json",
     "has-healthcare": "data/jobs/by-crawler/has-healthcare.json",
+    "hausmanager-ch": "data/jobs/by-crawler/hausmanager-ch.json",
     "heineken-ch": "data/jobs/by-crawler/heineken-ch.json",
     "heini-ch-heini-ch": "data/jobs/by-crawler/heini-ch-heini-ch.json",
+    "heitzmann-ch": "data/jobs/by-crawler/heitzmann-ch.json",
     "helsana": "data/jobs/by-crawler/helsana.json",
     "helsinn": "data/jobs/by-crawler/helsinn.json",
     "helvetia": "data/jobs/by-crawler/helvetia.json",
@@ -1178,6 +1189,7 @@
     "lhm-luzerner-hohenklinik-montana": "data/jobs/by-crawler/lhm-luzerner-hohenklinik-montana.json",
     "lidl-svizzera": "data/jobs/by-crawler/lidl-svizzera.json",
     "liebherr": "data/jobs/by-crawler/liebherr.json",
+    "lifejob-ch": "data/jobs/by-crawler/lifejob-ch.json",
     "lindenhofgruppe": "data/jobs/by-crawler/lindenhofgruppe.json",
     "lindt-spruengli": "data/jobs/by-crawler/lindt-spruengli.json",
     "linnea": "data/jobs/by-crawler/linnea.json",
@@ -1415,6 +1427,7 @@
     "suva": "data/jobs/by-crawler/suva.json",
     "svar-spitalverbund-ar": "data/jobs/by-crawler/svar-spitalverbund-ar.json",
     "swatchgroup": "data/jobs/by-crawler/swatchgroup.json",
+    "swenex-swiss-energy-exchange-ltd": "data/jobs/by-crawler/swenex-swiss-energy-exchange-ltd.json",
     "swica": "data/jobs/by-crawler/swica.json",
     "swiss-education-company-ch": "data/jobs/by-crawler/swiss-education-company-ch.json",
     "swiss-life": "data/jobs/by-crawler/swiss-life.json",
@@ -1471,6 +1484,7 @@
     "victorinox": "data/jobs/by-crawler/victorinox.json",
     "villa-im-park": "data/jobs/by-crawler/villa-im-park.json",
     "vir-biotechnology": "data/jobs/by-crawler/vir-biotechnology.json",
+    "visilabgroup-ch": "data/jobs/by-crawler/visilabgroup-ch.json",
     "visionapartments": "data/jobs/by-crawler/visionapartments.json",
     "vista": "data/jobs/by-crawler/vista.json",
     "vitrea-gesundheit": "data/jobs/by-crawler/vitrea-gesundheit.json",
@@ -1498,5 +1512,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:fa39ede1943e116208704a4d7cc6a4c47e679115f5ef32cba501c9c86c9de346"
+  "digest": "sha256:7b80a74bc89b73cb645d1f6735dfc2e7ca1c0e3683cbae18cbfc3b77a66fb806"
 }
