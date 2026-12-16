@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-16T01:50:25.087Z",
+  "assembledAt": "2026-12-16T16:39:08.714Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -81500,7 +81500,6 @@
       },
       "startDate": "2027-01-15",
       "endDate": "2027-01-15",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Visp",
       "comune": "Visp",
@@ -137083,7 +137082,6 @@
       },
       "startDate": "2027-02-18",
       "endDate": "2027-02-18",
-      "startTime": "19:30",
       "category": "Event",
       "venue": "Martigny",
       "comune": "Martigny",
@@ -289305,6 +289303,459 @@
         "name": "Team"
       },
       "sourceDescriptionHash": "5d15a774786a4b82e4f66585d57a51c9df70010069c16c9f57993b37363dba1a"
+    },
+    {
+      "id": "myswitzerland:57c2273366794ff7953c47839794711f",
+      "title": "“Amusements on the Lake” St. Moritz 2027",
+      "titleByLocale": {
+        "it": "“Amusements on the Lake” St. Moritz 2027",
+        "en": "“Amusements on the Lake” St. Moritz 2027",
+        "de": "«Amusements on the Lake» St. Moritz 2027",
+        "fr": "“Amusements on the Lake” St. Moritz 2027"
+      },
+      "startDate": "2027-01-19",
+      "endDate": "2027-02-19",
+      "category": "Event",
+      "venue": "St. Moritz",
+      "comune": "St. Moritz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/amusements-on-the-lake-st-moritz-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4942164,
+        "lng": 9.8449469
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "83f716aae61fb2acafae27ebe56f730c7176d7fc871b69b984bf4e5938f62ac5"
+    },
+    {
+      "id": "myswitzerland:57b838b2388d4e74a39567e9c67f5095",
+      "title": "Alpenidylle im Volkslied: Sehnsuchtsort in unseren Zeiten",
+      "titleByLocale": {
+        "it": "Alpenidylle im Volkslied: Sehnsuchtsort in unseren Zeiten",
+        "en": "Alpenidylle im Volkslied: Sehnsuchtsort in unseren Zeiten",
+        "de": "Alpenidylle im Volkslied: Sehnsuchtsort in unseren Zeiten",
+        "fr": "Alpenidylle im Volkslied: Sehnsuchtsort in unseren Zeiten"
+      },
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "category": "Event",
+      "venue": "Mürren",
+      "comune": "Lauterbrunnen",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/alpenidylle-im-volkslied-sehnsuchtsort-in-unseren-zeiten/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5594791,
+        "lng": 7.8933945
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "119a0695cdb9b8f3cb5c580310c7a1e397278718590099f2f94d40517d468994"
+    },
+    {
+      "id": "myswitzerland:574dabad8102488db8fcdbab30c0c913",
+      "title": "Konzert: «Arosa Kultur» in Ilanz",
+      "titleByLocale": {
+        "it": "Konzert: «Arosa Kultur» in Ilanz",
+        "en": "Konzert: «Arosa Kultur» in Ilanz",
+        "de": "Konzert: «Arosa Kultur» in Ilanz",
+        "fr": "Konzert: «Arosa Kultur» in Ilanz"
+      },
+      "startDate": "2027-03-11",
+      "endDate": "2027-03-11",
+      "category": "Event",
+      "venue": "Ilanz",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/konzert-arosa-kultur-in-ilanz/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.773255,
+        "lng": 9.2029664
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4fa4090d874fef4e705fcaccdcfd50319f1fc5e9adf17343055cabe2236a940b"
+    },
+    {
+      "id": "myswitzerland:5711f96bdca745ffb0a663e0c6ea386f",
+      "title": "Weihnachtsprogramm 2026",
+      "titleByLocale": {
+        "it": "Weihnachtsprogramm 2026",
+        "en": "Weihnachtsprogramm 2026",
+        "de": "Weihnachtsprogramm 2026",
+        "fr": "Weihnachtsprogramm 2026"
+      },
+      "startDate": "2026-12-17",
+      "endDate": "2026-12-17",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weihnachtsprogramm-2026-7/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.555207,
+        "lng": 7.543976
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "85229f9c70bc2bbb9ab54b3aa219fbbf0f12feabacfa6d83a5ce9617075b7902"
+    },
+    {
+      "id": "myswitzerland:5711dddf19684cbb9172080ad6f9af91",
+      "title": "Cric Croc",
+      "titleByLocale": {
+        "it": "Cric Croc",
+        "en": "Cric Croc",
+        "de": "Cric Croc",
+        "fr": "Cric Croc"
+      },
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "category": "Event",
+      "venue": "Troistorrents",
+      "comune": "Troistorrents",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cric-croc/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2288015,
+        "lng": 6.9170574
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "255d1d8d260e6e48fb9b88019977c196db389cfd49ab46aba3b7b0eeba65e0c4"
+    },
+    {
+      "id": "myswitzerland:5574d2f23cbf4446b649792f271c89df",
+      "title": "Sulzerareal Stadtmitte",
+      "titleByLocale": {
+        "it": "Sulzerareal Stadtmitte",
+        "en": "Sulzerareal Stadtmitte",
+        "de": "Sulzerareal Stadtmitte",
+        "fr": "Sulzerareal Stadtmitte"
+      },
+      "startDate": "2027-06-12",
+      "endDate": "2027-10-23",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sulzerareal-stadtmitte/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.498389,
+        "lng": 8.7213962
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "3f237a6766f622405789bd59b1e7e1230c62ecac4f7bb27d371423be9ff6cf00"
+    },
+    {
+      "id": "myswitzerland:55496fb1ed8d4ccbba169477d9845721",
+      "title": "Plantes alpines et adaptation aux changements climatiques",
+      "titleByLocale": {
+        "it": "Plantes alpines et adaptation aux changements climatiques",
+        "en": "Plantes alpines et adaptation aux changements climatiques",
+        "de": "Plantes alpines et adaptation aux changements climatiques",
+        "fr": "Plantes alpines et adaptation aux changements climatiques"
+      },
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-07",
+      "category": "Event",
+      "venue": "Chambésy",
+      "comune": "Genève",
+      "canton": "GE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/plantes-alpines-et-adaptation-aux-changements-climatiques/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2275694,
+        "lng": 6.1468444
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e24da59b5d4736bdcd360ea61228402991c68f38a0246aa646c06c20adb003b7"
+    },
+    {
+      "id": "myswitzerland:553cffb7b43f4bb8a4f38730e5deda63",
+      "title": "Heimweh",
+      "titleByLocale": {
+        "it": "Heimweh",
+        "en": "Heimweh",
+        "de": "Heimweh",
+        "fr": "Heimweh"
+      },
+      "startDate": "2027-06-06",
+      "endDate": "2027-06-06",
+      "category": "Event",
+      "venue": "Landquart",
+      "comune": "Landquart",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/heimweh-19/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9574214,
+        "lng": 9.5630026
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "01fc303685aa754336ddc1e6714c762055344fd2fafa0e97e3a1a36678903cb7"
+    },
+    {
+      "id": "myswitzerland:54e75bbb1ec549b2ade66ce85ba62b17",
+      "title": "Perfect Friday",
+      "titleByLocale": {
+        "it": "Perfect Friday",
+        "en": "Perfect Friday",
+        "de": "Perfect Friday",
+        "fr": "Perfect Friday"
+      },
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-26",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/perfect-friday/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5184353,
+        "lng": 6.6356516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "65662897b68ae6ef490c2cab289fdc948214adae3fce50c8814d12b03d59d165"
+    },
+    {
+      "id": "myswitzerland:549be41e44ac47658cae04427321c008",
+      "title": "Bliss Kater",
+      "titleByLocale": {
+        "it": "Bliss Kater",
+        "en": "Bliss Kater",
+        "de": "Bliss Kater",
+        "fr": "Bliss Kater"
+      },
+      "startDate": "2027-09-03",
+      "endDate": "2027-09-04",
+      "category": "Event",
+      "venue": "Weinfelden",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bliss-kater-4/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5672966,
+        "lng": 9.1107387
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Bliss"
+        },
+        {
+          "name": "Hörgerät"
+        }
+      ],
+      "sourceDescriptionHash": "38404fd3aa8b1767aff1202cb416c1b1213490629dbae9d8cd1a13be2f823268"
+    },
+    {
+      "id": "myswitzerland:54899197931c42fc893dcf49242423f7",
+      "title": "The Great Christmas. The Swing of the Roaring Twenties",
+      "titleByLocale": {
+        "it": "The Great Christmas. The Swing of the Roaring Twenties",
+        "en": "The Great Christmas. The Swing of the Roaring Twenties",
+        "de": "Noël le Magnifique. Der Schwung der Goldenen Zwanziger Jahre",
+        "fr": "Noël le Magnifique. L'élan des Années folles"
+      },
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Gruyères / Greyerz",
+      "comune": "Gruyères",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-great-christmas-the-swing-of-the-roaring-twenties/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5846469,
+        "lng": 7.0835231
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "42d94300b12082e73d528ff577ada0641835f9eb224b1eb42aecc97e5d3d4c3c"
+    },
+    {
+      "id": "myswitzerland:5478a5efbe2d4452a33bd04e6fd6827c",
+      "title": "Conferenza: Dada, larte della ribellione",
+      "titleByLocale": {
+        "it": "Conferenza: Dada, larte della ribellione",
+        "en": "Conference: Dada, the Art of Rebellion",
+        "de": "Vortrag: Dada, die Kunst der Rebellion",
+        "fr": "Conférence: Dada, lart de la révolte"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Lens",
+      "comune": "Lens",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/conferenza-dada-larte-della-ribellione/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2822404,
+        "lng": 7.4479078
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9b827d6540222f2cdc08b0f6d3d21914f1cac4eb725bdbecb5eb613badb0d7a6"
+    },
+    {
+      "id": "myswitzerland:54784d4aba0648e7a0e5dc83c5580185",
+      "title": "Espuma Antigua",
+      "titleByLocale": {
+        "it": "Espuma Antigua",
+        "en": "Espuma Antigua",
+        "de": "Espuma Antigua",
+        "fr": "Espuma Antigua"
+      },
+      "startDate": "2027-04-15",
+      "endDate": "2027-04-15",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/espuma-antigua/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Flora Ageron"
+        },
+        {
+          "name": "Multiinstrumentalistin Flora Ageron"
+        },
+        {
+          "name": "Musiker"
+        },
+        {
+          "name": "Isabella Leonarda"
+        },
+        {
+          "name": "Ariel Ramírez"
+        }
+      ],
+      "sourceDescriptionHash": "afa8939a2f72243f8cffb126e1216ce629d89c8cadb1555cf20b834caa263068"
+    },
+    {
+      "id": "myswitzerland:546c87b2700a4572b4f0e2c91146e53c",
+      "title": "La Cinémathèque suisse en Valais",
+      "titleByLocale": {
+        "it": "La Cinémathèque suisse en Valais",
+        "en": "La Cinémathèque suisse en Valais",
+        "de": "Die Cinémathèque suisse im Wallis",
+        "fr": "La Cinémathèque suisse en Valais"
+      },
+      "startDate": "2027-06-03",
+      "endDate": "2027-06-03",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/die-cinematheque-suisse-im-wallis-10/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2301669,
+        "lng": 7.3617648
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1252a845bd4094e3da9cef94aaee88048b9baa68bc9e5ad1e9a15bc84f9aa963"
+    },
+    {
+      "id": "myswitzerland:5466640992514fc9a67972c8d95475b7",
+      "title": "Adelbodner Christmas Trail",
+      "titleByLocale": {
+        "it": "Adelbodner Christmas Trail",
+        "en": "Adelbodner Christmas Trail",
+        "de": "Adelbodner Wiehnachtswäg",
+        "fr": "Adelbodner Wiehnachtswäg"
+      },
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Adelboden",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/adelbodner-christmas-trail/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4793126,
+        "lng": 7.552189
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "0987ba751838722905f18d590c05054452201a30f96c9c6161c818fa00da0b5d"
+    },
+    {
+      "id": "myswitzerland:53f92feda8694a29ab36dfccd4d0854d",
+      "title": "Alain Métrailler Trio",
+      "titleByLocale": {
+        "it": "Alain Métrailler Trio",
+        "en": "Alain Métrailler Trio",
+        "de": "Alain Métrailler Trio",
+        "fr": "Alain Métrailler Trio"
+      },
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/alain-metrailler-trio/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "performer": {
+        "name": "New York"
+      },
+      "sourceDescriptionHash": "afa8939a2f72243f8cffb126e1216ce629d89c8cadb1555cf20b834caa263068"
+    },
+    {
+      "id": "myswitzerland:53e840cacfb940e8bc2e214026803976",
+      "title": "Back to the Roots: \"The Gospel Soul Notes\"",
+      "titleByLocale": {
+        "it": "Back to the Roots: \"The Gospel Soul Notes\"",
+        "en": "Back to the Roots: \"The Gospel Soul Notes\"",
+        "de": "Back to the Roots: \"The Gospel Soul Notes\"",
+        "fr": "Back to the Roots: \"The Gospel Soul Notes\""
+      },
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-26",
+      "category": "Event",
+      "venue": "Samedan",
+      "comune": "Samedan",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/back-to-the-roots-the-gospel-soul-notes/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5339642893619,
+        "lng": 9.87053726679536
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4d7ad489590e7e62d624f4af5939a35913e78947ec9d303a72708e03e34eacfb"
     }
   ]
 }
