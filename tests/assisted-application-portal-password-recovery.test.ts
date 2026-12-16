@@ -1037,5 +1037,12 @@ describe('bounded Workday password-reset request surface', () => {
       title: 'Richemont Careers',
       text: 'Candidatura presentata per questo impiego il 15/12/2026.',
     })).toEqual({ status: 'already_applied', matchedBy: 'portal_confirmation' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Candidature - Richemont',
+      heading: 'Le mie informazioni',
+      text: 'Candidature\nNome\nCognome\nLa candidatura presentata sarà valutata.\nSalva e continua',
+      buttons: [{ text: 'Home page candidato' }, { text: 'Salva e continua' }],
+    })).toBeNull();
   });
 });
