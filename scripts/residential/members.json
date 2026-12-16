@@ -1,0 +1,18 @@
+[
+  {
+    "member": "alten",
+    "fetcher": "scripts/residential/alten-snapshot.mjs",
+    "sparse": [
+      "/build-plugins/",
+      "/services/",
+      "/functions/src/",
+      "/packages/articles/engine/",
+      "/data/canton-municipalities.json",
+      "/data/canton-url-slugs.json",
+      "/data/canton-location-aliases.json",
+      "/data/swiss-locality-postal-codes.json",
+      "/data/swiss-postal-code-index.json",
+      "/data/swiss-canton-salary-index.json"
+    ]
+  }
+]
