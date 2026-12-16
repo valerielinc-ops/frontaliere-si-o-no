@@ -101,12 +101,11 @@ describe('event image library CDN uploader', () => {
     const webp = await sharp({
       create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
     }).webp().toBuffer();
-    const upstreamDate = new Date(Date.now() + 60 * 60_000).toUTCString();
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response('temporary CDN timeout', { status: 408 }))
       .mockResolvedValueOnce(new Response('temporary CDN rate limit', {
         status: 429,
-        headers: { 'retry-after': upstreamDate, date: upstreamDate },
+        headers: { 'retry-after': '0' },
       }))
       .mockResolvedValueOnce(new Response(webp, { headers: { 'content-type': 'image/webp' } }));
     vi.stubGlobal('fetch', fetchMock);
@@ -118,6 +117,23 @@ describe('event image library CDN uploader', () => {
       timeoutMs: 1000,
     })).resolves.toEqual(webp);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('fails closed for HTTP-date Retry-After rather than depending on clock synchronization', async () => {
+    const retryAt = new Date(Date.now() + 60 * 60_000).toUTCString();
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response('temporary CDN rate limit', {
+      status: 429,
+      headers: { 'retry-after': retryAt, date: new Date(Date.now() - 60 * 60_000).toUTCString() },
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetchImageBytesWithRetry('https://cdn.example/events/test.webp', {
+      label: 'WebP',
+      maxBytes: 10,
+      contentType: 'image/webp',
+      timeoutMs: 1000,
+    })).rejects.toThrow('WebP source returned HTTP 429');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('honours Retry-After on a transient streamed body failure', async () => {

@@ -66,15 +66,7 @@ function retryDelayMs(response, attempt) {
     const delayMs = Number(retryAfter) * 1000;
     return delayMs <= MAX_RETRY_AFTER_DELAY_MS ? delayMs : null;
   }
-  if (retryAfter) {
-    const retryAt = Date.parse(retryAfter);
-    if (Number.isFinite(retryAt)) {
-      const serverDate = Date.parse(String(response.headers.get('date') || ''));
-      if (!Number.isFinite(serverDate)) return null;
-      const delayMs = Math.max(0, retryAt - serverDate);
-      return delayMs <= MAX_RETRY_AFTER_DELAY_MS ? delayMs : null;
-    }
-  }
+  if (retryAfter) return null;
   return 250 * (attempt + 1);
 }
 
