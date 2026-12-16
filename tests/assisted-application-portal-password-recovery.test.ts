@@ -1039,6 +1039,22 @@ describe('bounded Workday password-reset request surface', () => {
     })).toEqual({ status: 'already_applied', matchedBy: 'portal_confirmation' });
 
     expect(accountApplicationDuplicate({
+      title: 'Richemont Careers',
+      text: 'La candidatura presentata per questo impiego sarà valutata.',
+    })).toBeNull();
+
+    for (const confirmed of [
+      'You applied for this job',
+      'Vous avez postulé à cet emploi',
+      'La candidatura è già presentata',
+    ]) {
+      expect(accountApplicationDuplicate({ title: 'Portal', text: confirmed })).toEqual({
+        status: 'already_applied',
+        matchedBy: 'portal_confirmation',
+      });
+    }
+
+    expect(accountApplicationDuplicate({
       title: 'Candidature - Richemont',
       heading: 'Le mie informazioni',
       text: 'Candidature\nNome\nCognome\nLa candidatura presentata sarà valutata.\nSalva e continua',
