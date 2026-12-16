@@ -717,8 +717,6 @@ jobs:
           JOBS_CASCADE_DEADLINE_MS: ${{ vars.TRANSLATE_ARGOS_FIRST_DISABLE == '1' && '15000000' || '9000000' }}
           JOBS_CASCADE_WINDOW_MS: ${{ vars.TRANSLATE_ARGOS_FIRST_DISABLE == '1' && '0' || '1800000' }}
           JOBS_CASCADE_PER_COMPANY_BUDGET_MS: "900000"
-          AZURE_TRANSLATOR_KEY: ""
-          AZURE_TRANSLATOR_KEY_2: ""
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
           FREE_TRANSLATE_CODEX_CALL_TIMEOUT_MS: "480000"
           FREE_TRANSLATE_CODEX_MAX_MS: "1500000"
@@ -840,8 +838,6 @@ jobs:
         env:
           UNTRANSLATED_DESCRIPTION_FIX_DEADLINE_MS: "12600000"
           UNTRANSLATED_DESCRIPTION_FIX_MAX: ${{ vars.UNTRANSLATED_DESCRIPTION_FIX_MAX || '2000' }}
-          AZURE_TRANSLATOR_KEY: ""
-          AZURE_TRANSLATOR_KEY_2: ""
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
           FREE_TRANSLATE_CODEX_CALL_TIMEOUT_MS: "480000"
           FREE_TRANSLATE_CODEX_MAX_MS: "900000"
