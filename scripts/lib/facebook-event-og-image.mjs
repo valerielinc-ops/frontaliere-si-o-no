@@ -8,6 +8,7 @@ const FACEBOOK_OG_JPEG_QUALITY = 84;
 const EVENT_OG_WIDTH = 1200;
 const EVENT_OG_HEIGHT = 675;
 export const FACEBOOK_EVENT_OG_MAX_BYTES = 5 * 1024 * 1024;
+const MAX_RETRY_AFTER_DELAY_MS = 30_000;
 
 /** Build an immutable public JPEG key bound to the exact registered WebP bytes. */
 export function facebookEventOgJpegKey(imageUrl, webpSha256) {
@@ -33,9 +34,8 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   }
 
   if (!response.body?.getReader) {
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (bytes.byteLength > maxBytes) throw new Error(`${label} response exceeds its validated byte length`);
-    return bytes;
+    await response.body?.cancel?.().catch(() => {});
+    throw new Error(`${label} response does not support bounded streaming`);
   }
 
   const reader = response.body.getReader();
@@ -60,7 +60,28 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   return Buffer.concat(chunks, byteLength);
 }
 
-/** Retry bounded WebP source reads when the CDN has a transient failure. */
+function retryDelayMs(response, attempt) {
+  const retryAfter = String(response.headers.get('retry-after') || '').trim();
+  if (/^\d+$/.test(retryAfter)) {
+    const delayMs = Number(retryAfter) * 1000;
+    return delayMs <= MAX_RETRY_AFTER_DELAY_MS ? delayMs : null;
+  }
+  if (retryAfter) {
+    const retryAt = Date.parse(retryAfter);
+    if (Number.isFinite(retryAt)) {
+      const delayMs = Math.max(0, retryAt - Date.now());
+      return delayMs <= MAX_RETRY_AFTER_DELAY_MS ? delayMs : null;
+    }
+  }
+  return 250 * (attempt + 1);
+}
+
+/**
+ * Retry bounded WebP source reads when the CDN has a transient failure.
+ * @param {string} url
+ * @param {{ label: string, maxBytes: number, contentType: string, attempts?: number, timeoutMs: number }} options
+ * @returns {Promise<Buffer>}
+ */
 export async function fetchImageBytesWithRetry(url, {
   label,
   maxBytes,
@@ -92,8 +113,10 @@ export async function fetchImageBytesWithRetry(url, {
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
       lastError = new Error(`${label} source returned HTTP ${response.status}`);
-      if ((response.status === 429 || response.status >= 500) && attempt + 1 < attempts) {
-        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+      const delayMs = retryDelayMs(response, attempt);
+      if ((response.status === 408 || response.status === 429 || response.status >= 500)
+        && attempt + 1 < attempts && delayMs !== null) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
         continue;
       }
       throw lastError;
@@ -122,8 +145,12 @@ export async function fetchImageBytesWithRetry(url, {
 /** Verify a remote derivative's actual image type and registered dimensions. */
 export async function isFacebookEventOgJpeg(jpegBytes) {
   try {
-    const metadata = await sharp(Buffer.from(jpegBytes), { limitInputPixels: 10_000_000 }).metadata();
-    return metadata.format === 'jpeg' && metadata.width === EVENT_OG_WIDTH && metadata.height === EVENT_OG_HEIGHT;
+    const source = Buffer.from(jpegBytes);
+    const options = { limitInputPixels: 10_000_000, failOn: 'warning' };
+    const metadata = await sharp(source, options).metadata();
+    if (metadata.format !== 'jpeg' || metadata.width !== EVENT_OG_WIDTH || metadata.height !== EVENT_OG_HEIGHT) return false;
+    await sharp(source, options).raw().toBuffer();
+    return true;
   } catch {
     return false;
   }

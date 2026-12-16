@@ -67,6 +67,7 @@ describe('event image library CDN uploader', () => {
     await expect(isFacebookEventOgJpeg(jpeg)).resolves.toBe(true);
     await expect(isFacebookEventOgJpeg(webp)).resolves.toBe(false);
     await expect(isFacebookEventOgJpeg(Buffer.from('not an image'))).resolves.toBe(false);
+    await expect(isFacebookEventOgJpeg(jpeg.subarray(0, jpeg.byteLength - 64))).resolves.toBe(false);
   });
 
   it('bounds streamed image responses by the validated registry size', async () => {
@@ -85,6 +86,15 @@ describe('event image library CDN uploader', () => {
     }));
     await expect(readImageResponseWithLimit(streamedResponse, 4, 'WebP source'))
       .rejects.toThrow('exceeds its validated byte length');
+
+    const unstreamableResponse = {
+      headers: new Headers(),
+      body: {},
+      arrayBuffer: vi.fn().mockResolvedValue(Buffer.from('12345')),
+    };
+    await expect(readImageResponseWithLimit(unstreamableResponse, 4, 'WebP source'))
+      .rejects.toThrow('does not support bounded streaming');
+    expect(unstreamableResponse.arrayBuffer).not.toHaveBeenCalled();
   });
 
   it('retries a transient CDN response before rejecting the registered WebP source', async () => {
@@ -92,7 +102,8 @@ describe('event image library CDN uploader', () => {
       create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
     }).webp().toBuffer();
     const fetchMock = vi.fn()
-      .mockResolvedValueOnce(new Response('temporary CDN error', { status: 503 }))
+      .mockResolvedValueOnce(new Response('temporary CDN timeout', { status: 408 }))
+      .mockResolvedValueOnce(new Response('temporary CDN rate limit', { status: 429, headers: { 'retry-after': '0' } }))
       .mockResolvedValueOnce(new Response(webp, { headers: { 'content-type': 'image/webp' } }));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -102,7 +113,7 @@ describe('event image library CDN uploader', () => {
       contentType: 'image/webp',
       timeoutMs: 1000,
     })).resolves.toEqual(webp);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
   it('tolerates an unreferenced legacy photo but keeps its upload validation strict', () => {
