@@ -1556,6 +1556,121 @@ function localizedNoLanguage(language) {
   return ({ en: 'No knowledge', de: 'Keine Sprachkenntnisse', fr: 'Aucune connaissance', it: 'Nessuna conoscenza' })[language] || 'Nessuna conoscenza';
 }
 
+const LANGUAGES_SECTION_RE = /\b(?:languages?|lingue|sprachen|langues|idiomas)\b/i;
+const LANGUAGE_ROW_OWNER_RE = /\b(?:language|lingua|sprache|langue|idioma)\s+(\d+)\b/i;
+const BARE_LANGUAGE_SELECT_LABEL_RE = /^\s*(?:language|lingua|sprache|langue|idioma)\s*[＊*]?\s*$/iu;
+const LANGUAGE_FLUENT_CHECKBOX_RE = /\b(?:fluent|fluente|flie(?:ss|ß)end|couramment|correntemente|native|mother\s*tongue|madrelingua|muttersprache)\b/i;
+const LANGUAGE_ROW_PROFICIENCY_RE = /\b(?:overall|complessivamente|insgesamt|global|general|comprehension|comprensione|reading|lettura|lesen|writing|scritto|scrittura|schreiben|speaking|parlato|sprechen|listening|ascolto|h[oö]ren|proficiency|level|livello|niveau|competenza|conoscenza|knowledge)\b/i;
+
+function languageProficiencyTier(text, { hasIntermediateOption = false } = {}) {
+  const value = String(text || '').trim();
+  if (!value) return null;
+  if (NATIVE_LEVEL_RE.test(value) || /\b(?:native(?:\s+speaker)?|mother\s+tongue|madrelingua|muttersprache|langue\s+maternelle|bilingual|bilingue)\b/i.test(value)) return 4;
+  if (/\b(?:fluent|fluente|flie(?:ss|ß)end|courant|mastery|proficient|full\s+professional|c[12])\b/i.test(value)) return 3;
+  if (/\b(?:intermediate|intermedio|interm[eé]diaire|conversational|limited\s+working|working|independent|buona|good|gute|b[12])\b/i.test(value)) return 2;
+  if (/\b(?:advanced|avanzato|avanc[eé]|fortgeschritten)\b/i.test(value)) return hasIntermediateOption ? 2.5 : 2;
+  if (/\b(?:basic|beginner|elementary|base|elementare|principiant|grundkenntniss\w*|notions|d[eé]butant|a[12])\b/i.test(value)) return 1;
+  return null;
+}
+
+/** Pick the option in a language-proficiency selector matching the candidate's stated CV level. */
+function proficiencyOptionForLevel(options = [], statedLevel = '') {
+  const list = Array.isArray(options) ? options : [];
+  const labelOf = (option) => String(option?.label ?? option ?? '').trim();
+  const level = String(statedLevel || '').trim();
+  if (!list.length || !level) return '';
+  const exact = list.find((option) => comparableAnswer(labelOf(option)) === comparableAnswer(level));
+  if (exact) return labelOf(exact);
+  const statedCefr = CEFR_RE.exec(level)?.[1]?.toLowerCase() || '';
+  if (statedCefr) {
+    const cefrMatches = list.filter((option) => levelsIn(labelOf(option)).some((idx) => CEFR[idx] === statedCefr));
+    if (cefrMatches.length === 1) return labelOf(cefrMatches[0]);
+  }
+  if (NATIVE_LEVEL_RE.test(level)) {
+    const nativeMatches = list.filter((option) => NATIVE_LEVEL_RE.test(labelOf(option)) || /\b(?:native|madrelingua|muttersprache|langue\s+maternelle)\b/i.test(labelOf(option)));
+    if (nativeMatches.length === 1) return labelOf(nativeMatches[0]);
+  }
+  const hasIntermediateOption = list.some((option) => /\b(?:intermediate|intermedio|interm[eé]diaire|conversational|working|independent|gute|b[12])\b/i.test(labelOf(option)));
+  const wantedTier = languageProficiencyTier(level, { hasIntermediateOption });
+  if (wantedTier === null) return '';
+  const matches = list.filter((option) => languageProficiencyTier(labelOf(option), { hasIntermediateOption }) === wantedTier);
+  return matches.length === 1 ? labelOf(matches[0]) : '';
+}
+
+function languageSectionRowMeta(field) {
+  if (!field || typeof field !== 'object') return null;
+  if (Object.hasOwn(field, 'addressContext') && !hasAddressContextOwnership(field)) return null;
+  const label = String(field.label || '').trim();
+  const ownerParts = [field.section, field.addressContext?.section, ...(field.addressContext?.owners || [])].filter(Boolean);
+  const ownerText = ownerParts.join(' ');
+  const rowOwner = [...(field.addressContext?.owners || []), field.context || '', label].join(' ');
+  const rowMatch = LANGUAGE_ROW_OWNER_RE.exec(rowOwner);
+  if (!LANGUAGES_SECTION_RE.test(ownerText) && !rowMatch) return null;
+  let role = '';
+  if (BARE_LANGUAGE_SELECT_LABEL_RE.test(label)) role = 'language';
+  else if (field.kind === 'checkbox' && LANGUAGE_FLUENT_CHECKBOX_RE.test(label)) role = 'fluent';
+  else if (LANGUAGE_ROW_PROFICIENCY_RE.test(label)) role = 'proficiency';
+  if (!role) return null;
+  const rowIndex = rowMatch?.[1] ? Math.max(0, Number(rowMatch[1]) - 1) : 0;
+  return {
+    role,
+    rowIndex,
+    rowKey: `${field.form ?? 0}:${field.frame ?? 0}:${rowIndex}`,
+  };
+}
+
+function languageEntriesWithCodes(candidate) {
+  return explicitLanguageEntries(candidate?.profile).filter((entry) => Boolean(languageCodeOf(entry?.language)));
+}
+
+function resolveLanguageSectionEntries(fields = [], plannedActions = [], candidate = null) {
+  const entries = languageEntriesWithCodes(candidate);
+  const byRowKey = new Map();
+  if (!entries.length) return byRowKey;
+  const actionsByFieldId = new Map((Array.isArray(plannedActions) ? plannedActions : []).map((action) => [action.fieldId, action]));
+  for (const field of fields) {
+    const meta = languageSectionRowMeta(field);
+    if (!meta || meta.role !== 'language') continue;
+    const chosenCode = (holdsValue(field) && languageCodeOf(field.value))
+      || (actionsByFieldId.has(field.id) ? languageCodeOf(actionsByFieldId.get(field.id)?.value) : '');
+    const entry = (chosenCode && explicitLanguageEntry(candidate?.profile, chosenCode)) || entries[meta.rowIndex] || null;
+    if (entry && !byRowKey.has(meta.rowKey)) byRowKey.set(meta.rowKey, entry);
+  }
+  return byRowKey;
+}
+
+function languageRowAnswer(candidate, field, resolvedRowEntries = null) {
+  const meta = languageSectionRowMeta(field);
+  if (!meta) return null;
+  const entries = languageEntriesWithCodes(candidate);
+  const entry = resolvedRowEntries?.get(meta.rowKey) || entries[meta.rowIndex] || null;
+  if (!entry) return null;
+  const code = languageCodeOf(entry.language);
+  const options = Array.isArray(field?.options) ? field.options : [];
+  const labelOf = (option) => String(option?.label ?? option ?? '').trim();
+  if (meta.role === 'language') {
+    if (options.length) {
+      const matches = options.filter((option) => languageCodeOf(labelOf(option)) === code);
+      return matches.length === 1 ? { value: labelOf(matches[0]), source: 'profile' } : null;
+    }
+    return ['text', 'textarea'].includes(field?.kind) ? { value: entry.language, source: 'profile' } : null;
+  }
+  const statedLevel = String(entry.level || '').trim();
+  if (!statedLevel) return null;
+  if (meta.role === 'fluent') {
+    const tier = languageProficiencyTier(statedLevel);
+    if (tier === null) return null;
+    const fluent = tier >= 3;
+    if (!fluent && !field?.required && !holdsValue(field)) return null;
+    return { value: localizedBoolean(fluent, formLanguage(`${field.label || ''} ${field.context || ''}`, candidate)), source: 'profile' };
+  }
+  if (options.length) {
+    const picked = proficiencyOptionForLevel(options, statedLevel);
+    return picked ? { value: picked, source: 'profile' } : null;
+  }
+  return ['text', 'textarea'].includes(field?.kind) ? { value: statedLevel, source: 'profile' } : null;
+}
+
 function languageAnswerForField(candidate, field) {
   const label = String(field?.label || '');
   const question = `${label} ${String(field?.context || '')}`.trim();
@@ -1614,13 +1729,8 @@ function languageAnswerForField(candidate, field) {
   }
   if (options.length) {
     if (!statedLevel) return null;
-    const exact = options.find((option) => comparableAnswer(optionLabel(option)) === comparableAnswer(statedLevel));
-    if (exact) return { value: optionLabel(exact), source: 'profile' };
-    const level = statedLevelCode && options.filter((option) => levelsIn(optionLabel(option)).some((index) => CEFR[index] === statedLevelCode));
-    if (level?.length === 1) return { value: optionLabel(level[0]), source: 'profile' };
-    const native = NATIVE_LEVEL_RE.test(statedLevel) && options.find((option) => NATIVE_LEVEL_RE.test(optionLabel(option)));
-    if (native) return { value: optionLabel(native), source: 'profile' };
-    return null;
+    const matched = proficiencyOptionForLevel(options, statedLevel);
+    return matched ? { value: matched, source: 'profile' } : null;
   }
   if (field?.kind !== 'text' && field?.kind !== 'textarea') return null;
   if (nativeQuestion) return NATIVE_LEVEL_RE.test(statedLevel) ? { value: statedLevel, source: 'profile' } : null;
@@ -1850,10 +1960,13 @@ function referralSourceAnswer(field) {
   return picked ? { value: picked.label, source: 'rule' } : null;
 }
 
-function isInferredProfileLanguageAnswer(candidate, field, answer) {
-  const inferred = languageAnswerForField(candidate, field);
-  return Boolean(inferred && inferred.source === 'profile'
-    && comparableAnswer(inferred.value) === comparableAnswer(answer));
+function isInferredProfileLanguageAnswer(candidate, field, answer, resolvedRowEntries = null) {
+  const inferred = languageAnswerForField(candidate, field) || languageRowAnswer(candidate, field, resolvedRowEntries);
+  if (!inferred || inferred.source !== 'profile') return false;
+  if (booleanAnswer(inferred.value) !== null && booleanAnswer(answer) !== null) {
+    return booleanAnswer(inferred.value) === booleanAnswer(answer);
+  }
+  return comparableAnswer(inferred.value) === comparableAnswer(answer);
 }
 
 const PHONE_DIAL_CODE_SEARCH_RE = /(?:country(?:\/region)?\s+(?:phone|calling|dial(?:ing)?)\s+code|phone\s+country\s+code|phone\s+prefix|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|land(?:es)?vorwahl|telefonvorwahl|vorwahl|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:telephonique|international)|code\s+(?:pays|country)\s+(?:telephone|phone))/i;
@@ -1977,7 +2090,7 @@ function candidateOwnedAnswerForField(candidate, field) {
     field?.label, field?.context, field) || '';
 }
 
-function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit = false } = {}) {
+function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit = false, resolvedLanguageRows = null } = {}) {
   const suppressedContract = candidateAnswerSuppressionContractForField(candidate, field);
   if (suppressedContract) return answerFromSuppressedQuestionContract(suppressedContract, field);
   const topic = questionTopic(field?.label, field?.context, field);
@@ -2101,7 +2214,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
     }
     return null;
   }
-  const language = languageAnswerForField(candidate, field);
+  const language = languageAnswerForField(candidate, field) || languageRowAnswer(candidate, field, resolvedLanguageRows);
   if (language) return language;
   if (Array.isArray(candidate?.profile?.education) && candidate.profile.education.length === 1) {
     const entry = candidate.profile.education[0];
@@ -2403,6 +2516,7 @@ export function guardPlan(plan, fields, candidate = null) {
     ...(plan.actions || []).filter(action => !operationalFields.has(action.fieldId)),
     ...operationalActions,
   ];
+  const resolvedLanguageRows = resolveLanguageSectionEntries(fields, plannedActions, candidate);
   for (const plannedAction of plannedActions) {
     let action = plannedAction;
     const field = byId.get(action.fieldId);
@@ -2559,7 +2673,7 @@ export function guardPlan(plan, fields, candidate = null) {
       continue;
     }
     const fromPolicy = action.source === 'policy_default' && isOperationalDefaultValue(field, action.value, { facts: candidate?.platformFacts });
-    const deterministicAnswer = candidateAnswerForField(candidate, field);
+    const deterministicAnswer = candidateAnswerForField(candidate, field, { resolvedLanguageRows });
     const fromCandidate = (addressNeedsProvenance
       ? answeredByCandidate(candidate, field.label, action.value, field.context, field)
       : ['answers', 'profile'].includes(action.source) && (knownAnswer(knownValues, value)
@@ -2607,7 +2721,7 @@ export function guardPlan(plan, fields, candidate = null) {
     // owner's plausible deduction. It stands for a knock-out like the candidate's own answer; a language level not.
     const fromDecision = !languageAbility && fromPolicy
       && isDecisionAnswerDefault(operationalDefaultAnswer(field, { facts: candidate?.platformFacts }));
-    const supported = (!languageAbility && knownValues === null) || native || isInferredProfileLanguageAnswer(candidate, field, given)
+    const supported = (!languageAbility && knownValues === null) || native || isInferredProfileLanguageAnswer(candidate, field, given, resolvedLanguageRows)
       || answeredByCandidate(candidate, field.label, given, field.context, field) || fromDecision
       || (evidenceInData(knownValues, action.evidence) && evidenceSupports(`${field.label} ${field.context || ''}`, given, action.evidence));
     if ((languageAbility || KNOCK_OUT.test(field.label))
@@ -2624,7 +2738,7 @@ export function guardPlan(plan, fields, candidate = null) {
   // answered in the review. Reuse it before turning the field into a new hold.
   for (const field of fields) {
     if (isFileField(field)) continue;
-    const answer = candidateAnswerForField(candidate, field);
+    const answer = candidateAnswerForField(candidate, field, { resolvedLanguageRows });
     const exactHistoricalPermitAnswer = isPermitField(field.label)
       && isPermitHistoricalQuestion(field.label) && Boolean(answer);
     if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer) || answered.has(field.id)
@@ -2662,7 +2776,7 @@ export function guardPlan(plan, fields, candidate = null) {
   // submitted blank: unless the page already holds a value, it is a question.
   const pendingUnchecks = new Set(actions.filter((action) => action.action === 'uncheck').map((action) => action.fieldId));
   for (const field of fields) {
-    const answer = candidateAnswerForField(candidate, field);
+    const answer = candidateAnswerForField(candidate, field, { resolvedLanguageRows });
     const stated = isCheckboxField(field) && operationalQuestionTopic(field) === 'privacy_review_ack' && answer
       ? booleanAnswer(answer.value) : null;
     // A candidate's explicit refusal remains authoritative even if the native
