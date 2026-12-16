@@ -256,16 +256,52 @@ export async function recordMember({
 }
 
 function gcloud(args, { timeout = 5 * 60_000 } = {}) {
-  return execFileSync('gcloud', args, { stdio: ['ignore', 'pipe', 'inherit'], encoding: 'utf8', timeout });
+  // stderr catturato (e riemesso): serve a distinguere «oggetto inesistente» da rete, permessi e altro.
+  try {
+    return execFileSync('gcloud', args, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', timeout });
+  } catch (error) {
+    if (error?.stderr) process.stderr.write(String(error.stderr));
+    throw error;
+  }
 }
 
-function readRemotePointer(member, bucket) {
-  try {
-    const raw = gcloud(['storage', 'cat', `gs://${bucket}/${residentialObjectName(member, 'latest.json', RESIDENTIAL_PREFIX)}`], { timeout: 60_000 });
-    return JSON.parse(raw);
-  } catch {
-    return null;
+/** Il puntatore remoto non si sa leggere: il membro non scrive niente (mai trattato come «assente»). */
+export class RemotePointerError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'RemotePointerError';
   }
+}
+
+const NOT_FOUND_RE = /\b(?:No URLs matched|matched no objects|HTTPError 404|404 (?:Not Found|No such object)|object (?:does not exist|not found)|no such object)\b/i;
+
+/**
+ * Il puntatore `latest.json` del membro su GCS.
+ * - `null` SOLO per un oggetto davvero inesistente (gcloud lo dice con «No URLs matched» o un 404);
+ * - ogni altro errore (rete, permessi, timeout) o un contenuto non JSON / non un oggetto lancia
+ *   `RemotePointerError`: scambiarlo per «assente» farebbe sovrascrivere uno store completo fresco
+ *   con uno parziale.
+ */
+export function readRemotePointer(member, bucket, { run = gcloud } = {}) {
+  const url = `gs://${bucket}/${residentialObjectName(member, 'latest.json', RESIDENTIAL_PREFIX)}`;
+  let raw;
+  try {
+    raw = run(['storage', 'cat', url], { timeout: 60_000 });
+  } catch (error) {
+    const detail = `${error?.stderr ?? ''}\n${error?.message ?? ''}`;
+    if (NOT_FOUND_RE.test(detail)) return null;
+    throw new RemotePointerError(`${member}: puntatore remoto non leggibile (${String(error?.message || error).split('\n')[0]})`);
+  }
+  let pointer;
+  try {
+    pointer = JSON.parse(raw);
+  } catch (error) {
+    throw new RemotePointerError(`${member}: latest.json remoto non e' JSON valido (${error.message})`);
+  }
+  if (!pointer || typeof pointer !== 'object' || Array.isArray(pointer)) {
+    throw new RemotePointerError(`${member}: latest.json remoto non e' un oggetto`);
+  }
+  return pointer;
 }
 
 function envForRecording() {
@@ -275,7 +311,10 @@ function envForRecording() {
   delete process.env.JOBS_SOURCE_RELAY_URL;
 }
 
-async function main(argv = process.argv.slice(2)) {
+async function main(argv = process.argv.slice(2), deps = {}) {
+  const run = deps.gcloud || gcloud;
+  const recordMemberImpl = deps.recordMember || recordMember;
+  const importCrawlImpl = deps.importCrawl || importCrawl;
   const options = parseArgs(argv);
   if (options.help) {
     console.log('uso: workday-store.mjs [--member m] [--out dir] [--dry-run] [--max-requests n] [--force] [--no-verify] | --replay dir | --check-imports');
@@ -323,7 +362,7 @@ async function main(argv = process.argv.slice(2)) {
     const origin = residentialOrigin(); // prima del crawl: un ruolo errato non deve costare richieste
     let pointer = null;
     if (!options.dryRun) {
-      pointer = readRemotePointer(entry.member, bucket);
+      pointer = readRemotePointer(entry.member, bucket, { run });
       const verdict = options.force ? { skip: false, reason: '--force' } : shouldSkipRefresh({ pointer, refreshHours });
       if (verdict.skip) {
         console.log(`[${entry.member}] salto: ${verdict.reason}`);
@@ -333,6 +372,10 @@ async function main(argv = process.argv.slice(2)) {
     }
     const budgetFile = process.env.RESIDENTIAL_BUDGET_FILE || '';
     const budget = readBudget(budgetFile);
+    if (budgetFile && !budget) {
+      console.error(`contatore del giro (${budgetFile}) mancante o illeggibile: ${entry.member} non parte`);
+      return EXIT.incomplete;
+    }
     let cap = options.maxRequests || entry.maxRequests || DEFAULT_MAX_REQUESTS;
     if (budget) {
       if (budget.remaining <= 0) {
@@ -341,9 +384,9 @@ async function main(argv = process.argv.slice(2)) {
       }
       cap = Math.min(cap, budget.remaining);
     }
-    const crawl = await importCrawl(entry);
+    const crawl = await importCrawlImpl(entry);
     envForRecording();
-    const rec = await recordMember({
+    const rec = await recordMemberImpl({
       entry, crawl, stageDir, origin, cap, verify: options.verify, log: (line) => console.log(`[${entry.member}] ${line}`),
     });
     addToBudget(budgetFile, rec.requests);
@@ -353,10 +396,13 @@ async function main(argv = process.argv.slice(2)) {
     console.log(`[${entry.member}] store ${written.run}: ${check.entries.size} voci, complete:${check.complete}, host ${origin.host}${origin.role ? ` ruolo ${origin.role}` : ''}, lettore OK`);
 
     if (!complete) {
-      const decision = options.dryRun ? { upload: false, reason: 'dry-run' } : shouldUploadPartial({ pointer, entries: entries.length, maxAgeMs: RESIDENTIAL_DEFAULT_MAX_AGE_MS });
+      // Un parziale non sovrascrive uno store completo fresco: il puntatore si rilegge subito prima
+      // (un altro Mac puo' averne scritto uno completo durante il crawl) e se non si legge non si scrive.
+      const latest = options.dryRun ? null : readRemotePointer(entry.member, bucket, { run });
+      const decision = options.dryRun ? { upload: false, reason: 'dry-run' } : shouldUploadPartial({ pointer: latest, entries: entries.length, maxAgeMs: RESIDENTIAL_DEFAULT_MAX_AGE_MS });
       console.log(`[${entry.member}] store NON completo: ${decision.upload ? 'carico il parziale' : `non carico (${decision.reason})`}`);
       if (decision.upload) {
-        const code = uploadStore({ stageDir, written, member: entry.member, bucket });
+        const code = uploadStore({ stageDir, written, member: entry.member, bucket, run });
         if (code !== EXIT.ok) return code;
       }
       if (stop && ['http-429', 'http-403'].includes(stop.reason)) return EXIT.challenge;
@@ -366,8 +412,12 @@ async function main(argv = process.argv.slice(2)) {
       console.log(`dry-run: nessun upload${keepStage ? ` (copia in ${stageDir})` : ''}`);
       return EXIT.ok;
     }
-    return uploadStore({ stageDir, written, member: entry.member, bucket });
+    return uploadStore({ stageDir, written, member: entry.member, bucket, run });
   } catch (error) {
+    if (error instanceof RemotePointerError) {
+      console.error(`[${entry.member}] ${error.message}: il membro fallisce senza scrivere latest.json (fail-closed)`);
+      return EXIT.other;
+    }
     console.error(`errore: ${error?.stack || error}`);
     return EXIT.other;
   } finally {
@@ -375,11 +425,11 @@ async function main(argv = process.argv.slice(2)) {
   }
 }
 
-function uploadStore({ stageDir, written, member, bucket }) {
+function uploadStore({ stageDir, written, member, bucket, run = gcloud }) {
   const steps = planResidentialUploads({ stageDir, run: written.run, runFiles: written.runFiles, member, bucket });
   for (let attempt = 1; ; attempt += 1) {
     try {
-      for (const step of steps) gcloud(step.args);
+      for (const step of steps) run(step.args);
       console.log(`[${member}] caricato gs://${bucket}/${residentialObjectName(member, written.run)} e latest.json`);
       return EXIT.ok;
     } catch (error) {

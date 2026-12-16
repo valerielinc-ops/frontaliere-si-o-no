@@ -9,14 +9,17 @@ import {
   resetWorkdayImplicitRateLimitStateForTests,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { resetWorkdayCooldownRegistryForTests } from '../scripts/lib/workday-rate-limit-cooldown.mjs';
-import { readResidentialPageStore } from '../scripts/lib/residential-page-store.mjs';
+import { buildPageStoreEntry, readResidentialPageStore, writePageStoreFiles } from '../scripts/lib/residential-page-store.mjs';
 import { createRecordingFetch } from '../scripts/lib/residential-recording-fetch.mjs';
 import {
   EXIT,
+  RemotePointerError,
   addToBudget,
   isWorkdayHost,
+  main,
   parseArgs,
   readBudget,
+  readRemotePointer,
   recordMember,
   replayCrawl,
   shouldSkipRefresh,
@@ -240,5 +243,108 @@ describe('refresh, partial uploads and the budget of the whole giro', () => {
     expect(() => parseArgs(['--nope'])).toThrow();
     expect(() => parseArgs(['--max-requests', '0.5'])).toThrow();
     expect(EXIT.challenge).toBe(3);
+  });
+});
+
+describe('remote pointer: only a missing object counts as missing', () => {
+  const failing = (stderr: string, message = 'Command failed: gcloud storage cat') => () => {
+    throw Object.assign(new Error(message), { stderr });
+  };
+
+  it('returns null for an object that does not exist and the parsed pointer otherwise', () => {
+    expect(readRemotePointer('acme', 'b', { run: failing('ERROR: (gcloud.storage.cat) No URLs matched: gs://b/residential/acme/latest.json') })).toBeNull();
+    expect(readRemotePointer('acme', 'b', { run: failing('HTTPError 404: No such object: b/residential/acme/latest.json') })).toBeNull();
+    expect(readRemotePointer('acme', 'b', { run: () => '{"format":"page-store/1","complete":true}' })).toEqual({ format: 'page-store/1', complete: true });
+  });
+
+  it('throws for network, permission and timeout errors: they are never read as absent', () => {
+    for (const stderr of ['ERROR: Could not resolve host: storage.googleapis.com', 'ERROR: (gcloud.storage.cat) HTTPError 403: caller does not have permission', 'Reauthentication required', '']) {
+      expect(() => readRemotePointer('acme', 'b', { run: failing(stderr, 'spawnSync gcloud ETIMEDOUT') })).toThrow(RemotePointerError);
+    }
+  });
+
+  it('throws for an unreadable pointer: not JSON, not an object', () => {
+    expect(() => readRemotePointer('acme', 'b', { run: () => '<html>' })).toThrow(RemotePointerError);
+    expect(() => readRemotePointer('acme', 'b', { run: () => '[]' })).toThrow(RemotePointerError);
+    expect(() => readRemotePointer('acme', 'b', { run: () => 'null' })).toThrow(RemotePointerError);
+  });
+});
+
+describe('main: fail-closed on the remote pointer and on the budget file', () => {
+  const FRESH_COMPLETE = () => JSON.stringify({ format: 'page-store/1', complete: true, fetchedAt: new Date(Date.now() - 30 * 60_000).toISOString(), host: 'mac-test' });
+  const NOT_FOUND = () => { throw Object.assign(new Error('Command failed'), { stderr: 'ERROR: (gcloud.storage.cat) No URLs matched: gs://b/x' }); };
+  const NETWORK = () => { throw Object.assign(new Error('Command failed'), { stderr: 'ERROR: Could not resolve host' }); };
+  let uploads: string[][];
+  let crawls: number;
+
+  /** gcloud fake: `cat` answers with `cat`, every other command is recorded as an upload. */
+  const fakeGcloud = (cat: () => string, catAfterCrawl?: () => string) => (args: string[]) => {
+    if (args[1] === 'cat') return crawls > 0 && catAfterCrawl ? catAfterCrawl() : cat();
+    uploads.push(args);
+    return '';
+  };
+
+  /** recordMember fake: writes a real store in stageDir; `complete` decides what the pointer says. */
+  const fakeRecord = (complete: boolean) => async ({ entry, stageDir }: { entry: { member: string }; stageDir: string }) => {
+    crawls += 1;
+    const written = writePageStoreFiles({
+      stageDir, member: entry.member, family: 'workday', fetchedAt: new Date().toISOString(), complete, requests: 1,
+      entries: [buildPageStoreEntry({ method: 'GET', url: 'https://acme.wd3.myworkdayjobs.com/wday/cxs/acme/External/job/x', status: 200, text: '{"a":1}' })],
+      host: 'mac-test', role: 'secondary',
+    });
+    return { requests: 1, stop: null, entries: [1], complete, written, recorder: {} };
+  };
+
+  const deps = (gcloud: (args: string[]) => string, complete: boolean) => ({ gcloud, importCrawl: async () => async () => [], recordMember: fakeRecord(complete) });
+
+  beforeEach(() => {
+    uploads = [];
+    crawls = 0;
+    vi.stubEnv('RESIDENTIAL_ROLE', 'secondary');
+    vi.stubEnv('RESIDENTIAL_HOST', 'mac-test');
+    vi.stubEnv('RESIDENTIAL_BUDGET_FILE', '');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('a failing `cat` (network) with a fresh complete store on GCS: no crawl, no pointer written, exit != 0', async () => {
+    const code = await main(['--member', 'novartis'], deps(fakeGcloud(NETWORK), false));
+    expect(code).not.toBe(EXIT.ok);
+    expect(crawls).toBe(0);
+    expect(uploads).toEqual([]);
+  });
+
+  it('a partial crawl never overwrites a complete store that appeared during the crawl, and a failing re-read writes nothing', async () => {
+    // all'inizio non c'e' nulla («not found»), durante il crawl un altro Mac pubblica uno store completo fresco
+    const appeared = await main(['--member', 'novartis'], deps(fakeGcloud(NOT_FOUND, FRESH_COMPLETE), false));
+    expect(crawls).toBe(1);
+    expect(uploads).toEqual([]);
+    expect(appeared).toBe(EXIT.incomplete);
+    // la rilettura prima di scrivere fallisce per rete: niente puntatore, uscita != 0
+    uploads = [];
+    crawls = 0;
+    const broken = await main(['--member', 'novartis'], deps(fakeGcloud(NOT_FOUND, NETWORK), false));
+    expect(crawls).toBe(1);
+    expect(uploads).toEqual([]);
+    expect(broken).toBe(EXIT.other);
+  });
+
+  it('with the object really missing the pointer is written as before (complete and partial)', async () => {
+    const complete = await main(['--member', 'novartis'], deps(fakeGcloud(NOT_FOUND), true));
+    expect(complete).toBe(EXIT.ok);
+    expect(uploads.some((args) => args.join(' ').includes('latest.json'))).toBe(true);
+    uploads = [];
+    const partial = await main(['--member', 'novartis'], deps(fakeGcloud(NOT_FOUND), false));
+    expect(partial).toBe(EXIT.incomplete);
+    expect(uploads.some((args) => args.join(' ').includes('latest.json'))).toBe(true);
+  });
+
+  it('a missing or unreadable budget file stops the member before any request when the launcher announced one', async () => {
+    vi.stubEnv('RESIDENTIAL_BUDGET_FILE', path.join(dir, 'non-esiste.json'));
+    const code = await main(['--member', 'novartis'], deps(fakeGcloud(NOT_FOUND), true));
+    expect(code).toBe(EXIT.incomplete);
+    expect(crawls).toBe(0);
+    expect(uploads).toEqual([]);
   });
 });
