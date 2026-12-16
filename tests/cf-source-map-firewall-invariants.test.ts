@@ -6,7 +6,26 @@ import { describe, expect, it } from 'vitest';
 const ROOT = resolve(import.meta.dirname, '..');
 const SETUP = readFileSync(resolve(ROOT, 'scripts/cf-locale-failover-setup.mjs'), 'utf8');
 
-describe('CDN source maps are not publicly served', () => {
+describe('Cloudflare custom firewall rules', () => {
+  it('exempts registered unsubscribe paths from the ambiguous-UA challenge', () => {
+    const marker =
+      "description: 'unidentified-scripted-traffic-challenge " +
+      "(managed by scripts/cf-locale-failover-setup.mjs)'";
+    const start = SETUP.indexOf(marker);
+    expect(start, 'scripted-traffic challenge rule is missing').toBeGreaterThan(-1);
+    const end = SETUP.indexOf('\n  },', start);
+    expect(end, 'scripted-traffic challenge rule is incomplete').toBeGreaterThan(start);
+    const challenge = SETUP.slice(start, end);
+
+    expect(SETUP).toContain("const CHALLENGED_UAS = ['', 'node'];");
+    expect(SETUP).toContain("const UNSUBSCRIBE_PATH_PREFIX = '/disiscrivi-';");
+    expect(challenge).toContain("action: 'managed_challenge'");
+    expect(challenge).toContain('http.host eq "frontaliereticino.ch"');
+    expect(challenge).toContain('not starts_with(http.request.uri.path, "');
+    expect(challenge).toContain('UNSUBSCRIBE_PATH_PREFIX');
+    expect(challenge).toContain('CHALLENGED_UAS.map');
+  });
+
   it('allows the SE Ranking Website Audit crawler through the security skip rule', () => {
     const allowlistStart = SETUP.indexOf('const VERIFIED_CRAWLER_UAS = [');
     const allowlistEnd = SETUP.indexOf('];', allowlistStart);
