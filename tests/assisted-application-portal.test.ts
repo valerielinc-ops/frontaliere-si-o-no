@@ -2692,6 +2692,35 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
     expect(ownConsent({ kind: 'checkbox', name: 'privacy_marketing', label: '', required: false })).toBe(false);
   });
 
+  it('checks Adecco Quick Apply terms while leaving marketing opt-in and unknown Titolo for the candidate', () => {
+    const fields = [
+      { id: 'first-name', kind: 'text', inputType: 'text', name: 'firstName', label: 'firstName', required: false, value: '' },
+      { id: 'last-name', kind: 'text', inputType: 'text', name: 'lastName', label: 'lastName', required: false, value: '' },
+      { id: 'email', kind: 'text', inputType: 'email', name: 'email', label: 'email', required: false, value: '' },
+      { id: 'phone-prefix', kind: 'select', name: 'phonePrefix', label: 'phonePrefix', required: false, value: '' },
+      { id: 'phone', kind: 'text', inputType: 'tel', name: 'phone', label: 'phone', required: false, value: '' },
+      { id: 'language', kind: 'select', name: 'preferredLanguage', label: 'preferredLanguage', required: false, value: '' },
+      { id: 'cv', kind: 'file', inputType: 'file', name: 'cv', label: 'cv', required: false },
+      { id: 'references', kind: 'file', inputType: 'file', name: 'workReferences', label: 'workReferences', required: false },
+      { id: 'certificates', kind: 'file', inputType: 'file', name: 'diplomasAndCertificates', label: 'diplomasAndCertificates', required: false },
+      { id: 'marketing', kind: 'checkbox', name: 'marketingConsent', label: 'marketingConsent', required: false, checked: false },
+      { id: 'privacy', kind: 'checkbox', label: "*Ho preso visione dell'informativa sulla privacy", required: true, checked: false },
+      { id: 'terms', kind: 'checkbox', label: '*Ho letto e accetto i termini e le condizioni generali di contratto', required: true, checked: false },
+      { id: 'title', kind: 'radio', name: 'title', label: 'Titolo', required: true, value: '', options: [{ value: 'mr', label: 'Signor' }, { value: 'ms', label: 'Signora' }] },
+    ];
+    const guarded = guardPlan({ actions: [], missingRequired: [] }, fields, {
+      identity: {}, profile: {}, answers: {}, portalQuestionsAnswered: [],
+    });
+
+    expect(guarded.actions.map(({ fieldId, action, source }: any) => ({ fieldId, action, source }))).toEqual([
+      { fieldId: 'privacy', action: 'check', source: 'consent' },
+      { fieldId: 'terms', action: 'check', source: 'consent' },
+    ]);
+    expect(guarded.missingRequired.map(({ fieldId }: any) => fieldId)).toEqual(['title']);
+    expect(ownConsent({ kind: 'checkbox', label: '*Non accetto i termini e le condizioni generali di contratto', required: true })).toBe(false);
+    expect(ownConsent({ kind: 'checkbox', label: '*Ho letto e accetto i termini e le condizioni generali di contratto e dichiaro di avere un permesso di lavoro', required: true })).toBe(false);
+  });
+
   it('requires explicit language context before treating a CEFR token in consent metadata as a fact', () => {
     const privacyConsent = { kind: 'checkbox', label: 'I agree to the Privacy Policy Statement', required: true };
     expect(ownConsent({ ...privacyConsent, id: 'c1' })).toBe(true);
