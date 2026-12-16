@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gl-1614",
+      "sourceKey": "GL",
+      "sourceRecordId": "1614",
+      "canton": "Glarona",
+      "platePrefix": "GL",
+      "plateNumber": "4332",
+      "normalizedPlate": "GL4332",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 700,
+      "closedAt": "2026-12-15T10:06:29.167Z",
+      "officialAuctionUrl": "https://www.gl.ch/verwaltung/sicherheit-und-justiz/justiz/strassenverkehrsamt/strassenverkehr/kontrollschilder/wunschkontrollschilder.html/450",
+      "officialDetailUrl": "https://eschild.gl.ch/api/v1/plate",
+      "sourceFetchedAt": "2026-12-15T10:06:29.167Z",
+      "lastVerifiedAt": "2026-12-15T10:06:29.167Z",
+      "firstSeenAt": "2026-11-19T20:35:39.301Z",
+      "lastSeenAt": "2026-12-15T10:06:29.167Z",
+      "sourceCategory": "fixed-price-api",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "ecbab95139ed"
+    }
+  ]
+}

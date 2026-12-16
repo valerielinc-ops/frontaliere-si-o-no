@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "vs-958",
+      "sourceKey": "VS",
+      "sourceRecordId": "958",
+      "canton": "Vallese",
+      "platePrefix": "VS",
+      "plateNumber": "483333",
+      "normalizedPlate": "VS483333",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 400,
+      "startingPriceChf": 100,
+      "bidCount": 4,
+      "minimumIncrementChf": 100,
+      "endsAt": "2026-12-15T14:00:00.000Z",
+      "closedAt": "2026-12-15T14:00:00.000Z",
+      "officialAuctionUrl": "https://ecari.vs.ch/ecari-auction/ui/app/init?locale=fr_CH",
+      "officialDetailUrl": "https://ecari.vs.ch/ecari-auction/ui/app/details/app?id=958&locale=fr_CH",
+      "sourceFetchedAt": "2026-12-15T10:07:28.739Z",
+      "lastVerifiedAt": "2026-12-15T10:07:28.739Z",
+      "firstSeenAt": "2026-11-16T22:05:06.809Z",
+      "lastSeenAt": "2026-12-15T10:07:28.739Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "7eb7d192f6e5"
+    }
+  ]
+}
