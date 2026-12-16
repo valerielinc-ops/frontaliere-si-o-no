@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T02:35:54.389Z",
+  "generatedAt": "2026-12-16T17:31:13.551Z",
   "zones": {
     "chiasso": {
       "diesel": 2.128,
@@ -24,31 +24,31 @@
     }
   },
   "regional": {
-    "diesel": 2.109,
-    "benzina": 1.751
+    "diesel": 2.105,
+    "benzina": 1.749
   },
   "diesel": {
     "source": "api",
-    "realCoveragePct": 90.4,
-    "realStationCount": 85,
-    "totalStationCount": 94
+    "realCoveragePct": 90.2,
+    "realStationCount": 83,
+    "totalStationCount": 92
   },
   "italianCities": {
     "como": {
-      "benzina": 1.883,
-      "diesel": 2.163,
+      "benzina": 1.881,
+      "diesel": 2.151,
       "stationCount": 16,
       "dieselStationCount": 16
     },
     "varese": {
-      "benzina": 1.887,
-      "diesel": 2.166,
+      "benzina": 1.886,
+      "diesel": 2.157,
       "stationCount": 26,
       "dieselStationCount": 26
     },
     "luino": {
       "benzina": 1.879,
-      "diesel": 2.159,
+      "diesel": 2.138,
       "stationCount": 2,
       "dieselStationCount": 2
     },
@@ -59,26 +59,26 @@
       "dieselStationCount": 0
     },
     "gallarate": {
-      "benzina": 1.866,
-      "diesel": 2.146,
+      "benzina": 1.863,
+      "diesel": 2.136,
       "stationCount": 21,
       "dieselStationCount": 21
     },
     "cantu": {
-      "benzina": 1.84,
-      "diesel": 2.144,
+      "benzina": 1.829,
+      "diesel": 2.133,
       "stationCount": 12,
       "dieselStationCount": 12
     },
     "saronno": {
-      "benzina": 1.876,
-      "diesel": 2.155,
+      "benzina": 1.872,
+      "diesel": 2.144,
       "stationCount": 15,
       "dieselStationCount": 15
     },
     "menaggio": {
       "benzina": 1.859,
-      "diesel": 2.159,
+      "diesel": 2.149,
       "stationCount": 1,
       "dieselStationCount": 1
     },
@@ -96,7 +96,7 @@
     },
     "sondrio": {
       "benzina": 1.865,
-      "diesel": 2.152,
+      "diesel": 2.146,
       "stationCount": 8,
       "dieselStationCount": 6
     },
@@ -108,13 +108,13 @@
     },
     "chiavenna": {
       "benzina": 1.894,
-      "diesel": 2.182,
+      "diesel": 2.172,
       "stationCount": 3,
       "dieselStationCount": 2
     },
     "morbegno": {
       "benzina": 1.885,
-      "diesel": 2.165,
+      "diesel": 2.145,
       "stationCount": 1,
       "dieselStationCount": 1
     },
@@ -171,8 +171,8 @@
       "benzina": 1.68
     },
     "anfra-via-cantonale": {
-      "diesel": 1.99,
-      "benzina": 1.67
+      "diesel": 1.97,
+      "benzina": 1.66
     },
     "eni-autostrada-coldrerio": {
       "diesel": 2.13,
@@ -230,11 +230,15 @@
       "diesel": 1.98,
       "benzina": 1.68
     },
+    "agrola-via-san-gottardo": {
+      "diesel": 1.98,
+      "benzina": 1.68
+    },
     "euro-via-monte-ceneri": {
       "diesel": 1.99,
-      "benzina": 1.63
+      "benzina": 1.68
     },
-    "agrola-via-san-gottardo": {
+    "garage-viale-c-olgiati": {
       "diesel": 1.98,
       "benzina": 1.68
     },
@@ -260,10 +264,6 @@
     },
     "eni-via-motta": {
       "diesel": 1.99,
-      "benzina": 1.69
-    },
-    "garage-viale-c-olgiati": {
-      "diesel": 2.09,
       "benzina": 1.69
     },
     "coop-via-monte-ceneri": {
@@ -315,7 +315,7 @@
     },
     "eni-via-gaggiolo": {
       "diesel": 2.13,
-      "benzina": 1.8
+      "benzina": 1.77
     },
     "eni-cassinone": {
       "diesel": 2.02,
@@ -348,13 +348,13 @@
       "diesel": 2.22,
       "benzina": 1.82
     },
-    "coop-nagereija": {
-      "diesel": 2.32,
-      "benzina": 1.94
+    "agrola-furkastrasse": {
+      "diesel": 2.4,
+      "benzina": 1.93
     },
-    "agrola-nufenenstrasse": {
-      "diesel": 2.3,
-      "benzina": 1.98
+    "fahrzeug-furkastrasse": {
+      "diesel": 2.32,
+      "benzina": 1.93
     },
     "eni-via-vallemaggia": {
       "diesel": 2.01,
@@ -409,10 +409,6 @@
       "diesel": 2.19,
       "benzina": 1.84
     },
-    "socar-strada-del-pass": {
-      "diesel": 2.24,
-      "benzina": 1.84
-    },
     "socar-vial-di-curtin": {
       "diesel": 2.19,
       "benzina": 1.79
@@ -437,8 +433,8 @@
       "benzina": 1.82
     },
     "avia-hauptstr": {
-      "diesel": 2.2,
-      "benzina": 1.75
+      "diesel": 2.11,
+      "benzina": 1.72
     },
     "dosch-julierstrasse": {
       "diesel": 2.22,
