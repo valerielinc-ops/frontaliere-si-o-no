@@ -78,6 +78,7 @@ import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
 import { detectJinaErrorBody, fetchViaJinaWithRetry } from './lib/jina-proxy.mjs';
+import { getResidentialStoreGate, withResidentialStore } from './lib/residential-store-gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -302,7 +303,9 @@ async function fetchPage(url, timeoutMs = 15000, accept = 'application/json') {
       headers.Referer = SBB_LISTING_URL;
       headers['User-Agent'] = SBB_AEM_BROWSER_USER_AGENT;
     }
-    const res = await fetch(url, {
+    // Residential page-store in front of the network (family "http" in scripts/residential/members.json): a
+    // request the Mac already made is answered from the store; an absent one is this same fetch, as before.
+    const res = await withResidentialStore(globalThis.fetch)(url, {
       signal: controller.signal,
       headers,
     });
@@ -1652,6 +1655,20 @@ export function mergeSbbJobsWithDiscoveryState(sbbPriorSnapshot, parsedJobs, opt
     }
   }
 
+  // A run that took some answers from the residential page-store and had to ask the network for others
+  // (a posting that appeared after the Mac's round, a partial store) can fail on exactly those: a posting the
+  // source's own feed LISTS but whose detail page could not be read this run is unobserved, not gone. Re-submit
+  // it as observed, like the degraded login.org source above, so it does not advance its miss streak: a miss in
+  // the store must never be the first step toward retiring a live posting.
+  if (options.retainListedUnparsed === true && options.listedUrls instanceof Set) {
+    for (const listedJob of sbbExisting) {
+      const key = normalizeDetailUrl(listedJob?.url || '');
+      if (!key || byUrl.has(key) || !options.listedUrls.has(key)) continue;
+      const { crawlerMissStreak: _priorMissStreak, crawlerMissAt: _priorMissAt, ...observedListedJob } = listedJob;
+      deduped.push(observedListedJob);
+    }
+  }
+
   // Preserve existing AI translations and slugs
   const cleanSbbJobs = mergePreserveLocaleData(
     sbbExisting,
@@ -1785,6 +1802,21 @@ function validateSbbLocaleCoverage() {
 // Main
 // ──────────────────────────────────────────────────────────────
 
+/**
+ * The network half of the crawler, with no stored data and no writes: AEM discovery, login.org discovery and the
+ * detail pages. This is what the residential fetcher (`scripts/residential/page-store.mjs`) runs on the Mac to
+ * record the page-store: the requests depend only on the live site (the prior slice only seeds translations,
+ * which the Mac skips), so a crawl with an empty slice asks for exactly what the VM will ask for.
+ *
+ * @returns {Promise<Array<Record<string, any>>>} the parsed jobs
+ */
+export async function crawlSbbForResidentialStore() {
+  const apiSeed = await fetchSbbJobDetailUrls();
+  const loginDiscovery = await fetchLoginSbbDetailUrls();
+  const mergedDetailUrls = [...new Set([...(apiSeed.urls || []), ...loginDiscovery.urls])].sort((a, b) => a.localeCompare(b));
+  return parseAllSbbDetailJobs(mergedDetailUrls, apiSeed.apiMetaByUrl || new Map(), apiSeed.apiMetaByTitle || new Map(), new Map());
+}
+
 async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(SBB_KEY, 'SBB');
@@ -1832,8 +1864,12 @@ async function main() {
   );
   console.log(`✅ Parsed SBB jobs (clean): ${parsedSbbJobs.length}`);
   if (parsedSbbJobs.length > 0) {
+    const storeGate = getResidentialStoreGate();
     const publishedJobs = mergeParsedSbbJobs(parsedSbbJobs, {
       loginDegraded: loginDiscovery.degraded === true,
+      // Store gaps (answers the network had to give): listed-but-unreadable postings are not charged a miss.
+      retainListedUnparsed: storeGate.enabled() && storeGate.counters.misses > 0,
+      listedUrls: new Set(mergedDetailUrls.map((url) => normalizeDetailUrl(url))),
     });
     await translateMissingJobLocales({
       dataJobsPath: DATA_JOBS,

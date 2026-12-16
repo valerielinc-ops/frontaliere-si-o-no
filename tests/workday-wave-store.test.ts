@@ -308,3 +308,44 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
     expect(result.reason).toContain('non calcolabile');
   });
 });
+
+describe('store fresco per i membri della famiglia http', () => {
+  let dir: string;
+  beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wave-store-http-test-')); });
+  afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
+
+  function writeHttpStore(member: string, { complete, fetchedAt }: { complete: boolean; fetchedAt: string }) {
+    writePageStoreFiles({
+      stageDir: path.join(dir, member), member, family: 'http', fetchedAt, complete, requests: 1,
+      entries: [buildPageStoreEntry({ method: 'GET', url: 'https://jobs.acme-example.ch/stellen/', status: 200, text: 'x', contentType: 'text/html' })],
+      host: 'test', role: 'primary',
+    });
+  }
+  const readPointerFrom = (base: string) => async (options: { member: string; now: number; maxAgeMs: number }) => {
+    const { readResidentialPointer } = await import('../scripts/lib/residential-page-store.mjs');
+    return readResidentialPointer({ ...options, dir: path.join(base, options.member) });
+  };
+
+  it('un membro http con store completo e fresco conta; uno di una famiglia senza gate no', async () => {
+    writeHttpStore('sito-http', { complete: true, fetchedAt: hoursAgo(5) });
+    writeHttpStore('sito-parziale', { complete: false, fetchedAt: hoursAgo(5) });
+    writeHttpStore('sito-altro', { complete: true, fetchedAt: hoursAgo(5) });
+    const fresh = await resolveStoreFreshKeys({
+      keys: ['sito-http', 'sito-parziale', 'sito-altro'], now: NOW, env: {}, log: () => {}, readPointer: readPointerFrom(dir),
+      loadMembers: () => [
+        { member: 'sito-http', family: 'http' }, { member: 'sito-parziale', family: 'http' }, { member: 'sito-altro', family: 'altra-famiglia' },
+      ],
+    });
+    expect([...fresh]).toEqual(['sito-http']);
+  });
+
+  it('i tre membri http del registro stanno nei gruppi 10, 11 e 15 (slug del lanciatore, non nome della slice)', async () => {
+    const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
+    const http = (loadResidentialMembers() as Array<{ member: string; family: string }>).filter((member) => member.family === 'http').map((member) => member.member);
+    expect(http.sort()).toEqual(['ffs-officine-ferrovie-federali', 'stellenpartner', 'stellentreff']);
+    const slugs = (group: string) => loadGroupPlan(group).members.map((member: { slug: string }) => member.slug);
+    expect(slugs('10')).toContain('stellentreff');
+    expect(slugs('11')).toContain('stellenpartner');
+    expect(slugs('15')).toContain('sbb');
+  });
+});

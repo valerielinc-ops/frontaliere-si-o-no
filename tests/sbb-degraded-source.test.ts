@@ -203,3 +203,39 @@ describe('SBB secondary-source degraded contract (#6970)', () => {
     expect(healthyJobs.some((job) => job.url === LOGIN_URL)).toBe(false);
   });
 });
+
+describe('SBB with the residential page-store: a miss never retires a posting', () => {
+  const T0 = Date.parse('2026-12-10T21:00:00Z');
+  const keyOf = (url: string) => url.replace(/\/$/, '');
+
+  it('a posting the source lists but whose detail could not be read does not advance its miss streak, run after run', () => {
+    let jobs: Array<Record<string, unknown>> = [makeAemJob(), makeLoginJob()];
+    for (let run = 0; run < 4; run += 1) {
+      jobs = mergeSbbJobsWithDiscoveryState(jobs, [makeAemJob()], {
+        retainListedUnparsed: true,
+        listedUrls: new Set([keyOf(AEM_URL), keyOf(LOGIN_URL)]),
+        nowMs: T0 + run * 24 * 3_600_000,
+      }).sbbJobs;
+      const kept = jobs.find((job) => job.url === LOGIN_URL);
+      expect(kept).toBeDefined();
+      expect(kept).not.toHaveProperty('crawlerMissStreak');
+    }
+  });
+
+  it('a posting the source no longer lists is still retired by the normal grace', () => {
+    let jobs: Array<Record<string, unknown>> = [makeAemJob(), makeLoginJob()];
+    jobs = mergeSbbJobsWithDiscoveryState(jobs, [makeAemJob()], {
+      retainListedUnparsed: true, listedUrls: new Set([keyOf(AEM_URL)]), nowMs: T0,
+    }).sbbJobs;
+    expect(jobs.find((job) => job.url === LOGIN_URL)?.crawlerMissStreak).toBe(1);
+    jobs = mergeSbbJobsWithDiscoveryState(jobs, [makeAemJob()], {
+      retainListedUnparsed: true, listedUrls: new Set([keyOf(AEM_URL)]), nowMs: T0 + 24 * 3_600_000,
+    }).sbbJobs;
+    expect(jobs.some((job) => job.url === LOGIN_URL)).toBe(false);
+  });
+
+  it('without the option nothing changes: an unparsed posting counts a miss as before', () => {
+    const jobs = mergeSbbJobsWithDiscoveryState([makeAemJob(), makeLoginJob()], [makeAemJob()], { nowMs: T0 }).sbbJobs;
+    expect(jobs.find((job) => job.url === LOGIN_URL)?.crawlerMissStreak).toBe(1);
+  });
+});
