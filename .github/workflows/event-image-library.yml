@@ -10,6 +10,11 @@ on:
         required: false
         default: '20'
         type: string
+      generate_assets:
+        description: 'Generate missing library images before uploading Facebook JPEG variants'
+        required: false
+        default: true
+        type: boolean
       provider:
         description: 'Provider or comma-separated chain: auto, openai-codex, fal, together, pollinations, wikimedia, pexels, pixabay'
         required: false
@@ -70,6 +75,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate generation limit
+        if: github.event_name != 'workflow_dispatch' || inputs.generate_assets == true
         run: |
           case "$MAX_ASSETS" in
             ''|*[!0-9]*) echo '::error::max_assets must be an integer from 1 to 20'; exit 2 ;;
@@ -106,6 +112,7 @@ jobs:
         run: node scripts/load-rc-env.mjs
 
       - name: Setup Codex OAuth image lane
+        if: github.event_name != 'workflow_dispatch' || inputs.generate_assets == true
         id: setup_codex
         uses: ./.github/actions/setup-claude-haiku-fallback
         with:
@@ -118,6 +125,7 @@ jobs:
         run: cp data/event-image-library.json "$RUNNER_TEMP/event-image-library.before.json"
 
       - name: Generate missing event-library slots
+        if: github.event_name != 'workflow_dispatch' || inputs.generate_assets == true
         env:
           CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_codex.outputs.codex_auth_broker_socket }}
         run: |
@@ -127,7 +135,7 @@ jobs:
             --registry data/event-image-library.json \
             --output-dir .cache/event-image-library
 
-      - name: Upload generated WebP assets to R2
+      - name: Upload WebP assets and Facebook JPEG variants to R2
         run: |
           node scripts/upload-event-image-library-cdn.mjs \
             --registry data/event-image-library.json \
@@ -138,6 +146,7 @@ jobs:
         run: npm run validate:event-images
 
       - name: Publish registry through a data PR
+        if: github.event_name != 'workflow_dispatch' || inputs.generate_assets == true
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |

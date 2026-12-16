@@ -76,6 +76,8 @@ jobs:
             scripts/lib/sitemap-snapshot.mjs
             scripts/lib/section-shard-slugs.json
             data/sitemap-family-coverage-declarations.json
+            build-plugins/shared/weeklyEmployersRoutes.mjs
+            scripts/lib/retired-job-postings.mjs
             infra/cloudflare-worker/locale-router.js
             infra/cloudflare-worker/job-canon-vacancy-proof.js
             infra/cloudflare-worker/ticino-tree-bucket.js

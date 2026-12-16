@@ -198,7 +198,7 @@ jobs:
     if: needs.validate-source-build.result == 'success'
     name: Resolve per-locale publish plan
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     permissions:
       contents: read
       actions: read
@@ -331,6 +331,42 @@ jobs:
             --source-run-id "$SOURCE_RUN_ID" \
             --source-sha "$SOURCE_SHA" \
             --github-output "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The Pages artifact and locale shards may contain Facebook OG URLs for
+      # event JPEGs. Ensure and publicly verify every registry derivative in
+      # this shared admission job, before any publisher side effect can start.
+      - name: Setup Node.js for event OG asset verification
+        if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install dependencies for event OG asset verification
+        if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Prepare Firebase credentials for event OG asset verification
+        if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
+            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
+          else
+            echo '::notice::Firebase credentials are unavailable; pre-existing JPEGs will still be verified, and any missing derivative will fail closed.'
+          fi
+      - name: Load R2 credentials for event OG asset verification
+        if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
+        run: node scripts/load-rc-env.mjs --only-env=R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,R2_S3_ENDPOINT,R2_BUCKET
+      - name: Ensure Facebook event OG JPEGs are available before publication
+        if: steps.plan.outputs.allowed == 'true' && steps.plan.outputs.it_admitted == 'true'
+        run: |
+          set -euo pipefail
+          before_registry="$RUNNER_TEMP/event-image-library.before.json"
+          cp data/event-image-library.json "$before_registry"
+          node scripts/upload-event-image-library-cdn.mjs \
+            --registry data/event-image-library.json \
+            --asset-dir .cache/event-image-library \
+            --before-registry "$before_registry"
 
   # A source run created before the build→publish split can leave non-IT
   # receipts in the old full-publish shape, and a source stamped with a

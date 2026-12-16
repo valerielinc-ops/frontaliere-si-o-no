@@ -305,6 +305,43 @@ describe('IT receipts: the publish graph (F0.9, F0.2-bis)', () => {
     expect(run['publish-outcome']).toBe('skipped');
   });
 
+  it('verifies Facebook event JPEGs in the shared admission job before any publish side effect', () => {
+    const resolver = publish.jobs['resolve-publish-plan'];
+    const steps = resolver.steps as Array<Record<string, any>>;
+    const planIndex = steps.findIndex((step) => step.name === 'Resolve fail-closed locale plan');
+    const ensureIndex = steps.findIndex((step) => step.name === 'Ensure Facebook event OG JPEGs are available before publication');
+    const ensure = steps[ensureIndex];
+
+    expect(resolver['timeout-minutes']).toBeGreaterThanOrEqual(45);
+    expect(planIndex).toBeGreaterThanOrEqual(0);
+    expect(ensureIndex).toBeGreaterThan(planIndex);
+    expect(String(ensure.if)).toContain("steps.plan.outputs.allowed == 'true'");
+    expect(String(ensure.if)).toContain("steps.plan.outputs.it_admitted == 'true'");
+    expect(String(ensure.run)).toContain('scripts/upload-event-image-library-cdn.mjs');
+    expect(String(ensure.run)).toContain('--before-registry "$before_registry"');
+
+    for (const jobName of [
+      'publish-it-cdn',
+      'push-it-shard-groups',
+      'publish-nonit-shards',
+      'finalize-it-publish',
+      'deploy',
+    ]) {
+      expect([].concat(publish.jobs[jobName].needs)).toContain('resolve-publish-plan');
+      expect(String(publish.jobs[jobName].if)).toContain("needs.resolve-publish-plan.result == 'success'");
+    }
+
+    const failedPreflight = simulate({
+      outputs: baseOutputs({ pending_nonit_locales: '["en","de","fr"]' }),
+      overrides: { 'resolve-publish-plan': 'failure' },
+    });
+    expect(failedPreflight['publish-it-cdn']).toBe('skipped');
+    expect(failedPreflight['push-it-shard-groups']).toBe('skipped');
+    expect(failedPreflight['publish-nonit-shards']).toBe('skipped');
+    expect(failedPreflight['finalize-it-publish']).toBe('skipped');
+    expect(failedPreflight.deploy).toBe('skipped');
+  });
+
   it('skips the CDN job on a receipt without blocking groups, finalizer, non-IT tail or deploy', () => {
     const outputs = receiptStateOutputs([cdnReceipt()]);
     expect(outputs.it_cdn_published).toBe('true');
