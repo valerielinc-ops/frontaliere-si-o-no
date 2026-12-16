@@ -809,7 +809,7 @@ const PHONE_CODE_FIELD_RE = new RegExp([
   String.raw`\bmobil(?:nummer|telefon)\b`,
   String.raw`^\s*(?:mobile|mobil)\s*[:*]?\s*$`,
 ].join('|'), 'iu');
-const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
+const PHONE_COUNTRY_CODE_LABEL_RE = /\b(?:(?:country(?:\/region)?|nazione|paese|pays|land)\s+(?:phone\s+|calling\s+)?(?:code|codice|indicativo|vorwahl|prefix|prefisso)|prefisso\s+(?:internazionale|telefonico|telefono)|indicatif\s+(?:t[ée]l[ée]phonique|international)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|phone[\s_-]*prefix|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i;
 
 function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   const label = String(value || '');
@@ -823,7 +823,7 @@ function isPhoneCountryQuestion(value, context = '', metadata = {}) {
   // selector. A named phone scope (or the label itself) must establish prefix intent.
   const phoneScope = hasOwner ? hasTelephonePurpose([...owner.owners, owner.section]) : PHONE_CODE_FIELD_RE.test(ownedContext);
   const phoneLabel = PHONE_CODE_FIELD_RE.test(label);
-  const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|indicatif\s+(?:t[ée]l[ée]phonique|international)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i.test(label);
+  const explicitPrefixLabel = /\b(?:prefisso\s+(?:internazionale|telefonico|telefono)|(?:international|calling|dial(?:ing)?)\s+(?:phone\s+)?(?:code|prefix)|country(?:\/region)?\s+(?:phone|calling)\s+code|phone\s+country\s+code|phone[\s_-]*prefix|indicatif\s+(?:t[ée]l[ée]phonique|international)|l(?:ä|ae)ndervorwahl|landesvorwahl|telefonvorwahl)\b/i.test(label);
   const explicitPhoneCountry = explicitPrefixLabel
     || (PHONE_COUNTRY_CODE_LABEL_RE.test(label) && (phoneLabel || phoneScope))
     || (COUNTRY_RE.test(label) && phoneLabel);
@@ -1525,8 +1525,8 @@ const NO_LANGUAGE_OPTION_RE = /^(?:none|no (?:knowledge|proficiency|skills?)|no 
 function isNoLanguageAnswer(value) {
   return NO_LANGUAGE_OPTION_RE.test(comparableAnswer(value));
 }
-const FIRST_NAME_FIELD_RE = /\b(?:first name|given name|forename|vorname|pr[ée]nom|nome|nombre)\b/i;
-const LAST_NAME_FIELD_RE = /\b(?:last name|surname|family name|nachname|nom de famille|cognome|apellido)\b/i;
+const FIRST_NAME_FIELD_RE = /\b(?:first[\s_-]*name|given[\s_-]*name|forename|vorname|pr[ée]nom|nome|nombre)\b/i;
+const LAST_NAME_FIELD_RE = /\b(?:last[\s_-]*name|surname|family[\s_-]*name|nachname|nom[\s_-]*de[\s_-]*famille|cognome|apellido)\b/i;
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
 const FULL_NAME_FIELD_RE = /^\s*(?:full name|complete name|vollst[äa]ndiger name|nome completo|nom complet)\s*$/i;
