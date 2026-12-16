@@ -1,0 +1,27 @@
+{
+  "companyKey": "e-job-com",
+  "companyName": "e-job SA",
+  "companyHost": "e-job.com",
+  "verifiedEmployerDomain": "e-job.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.e-job.com/nos-offres/nos-offres-candidat/"
+  ],
+  "detailTemplate": "/poste/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Décolleteur CNC (H/F)",
+    "Menuisier d’atelier CNC (H/F)",
+    "Mécanicien Monteur (H/F)",
+    "Technicien de Maintenance CVC (H/F)",
+    "Polisseur boite de montre – OR et/ou ACIER (H/F)"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-16T02:39:07.054Z",
+  "candidateKey": "e-job@la-chaux-de-fonds"
+}

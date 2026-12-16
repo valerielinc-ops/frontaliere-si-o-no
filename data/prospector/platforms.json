@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T22:01:40.538Z",
+  "updatedAt": "2026-12-16T02:31:38.856Z",
   "platforms": {
     "4insiders.swiss": {
       "domain": "4insiders.swiss",
@@ -2253,11 +2253,11 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "fincons.applytojob.com": 119,
-        "boardinternationalsa.applytojob.com": 119
+        "fincons.applytojob.com": 120,
+        "boardinternationalsa.applytojob.com": 120
       },
       "pathHits": {
-        "/apply": 238
+        "/apply": 240
       },
       "tenantCount": 161,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -2479,10 +2479,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "app.beehire.com": 357
+        "app.beehire.com": 360
       },
       "pathHits": {
-        "/invite": 357
+        "/invite": 360
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -4248,7 +4248,7 @@
       ],
       "tenantShape": "unknown",
       "hostHits": {
-        "chrampfcheibe.ch": 212
+        "chrampfcheibe.ch": 214
       },
       "pathHits": {},
       "tenantCount": 0,
@@ -4473,19 +4473,19 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "jobs.coopjobs.ch": 532,
+        "jobs.coopjobs.ch": 534,
         "coopjobs.ch": 2
       },
       "pathHits": {
         "/postes-vacantes": 3,
-        "/offene-stellen": 347,
+        "/offene-stellen": 349,
         "/content": 1
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
       "note": "own-crawl census: 2 datori",
-      "lastExpandedAt": "2026-12-04T07:34:43.972Z",
-      "expansionAttempts": 10,
+      "lastExpandedAt": "2026-12-16T02:10:11.287Z",
+      "expansionAttempts": 11,
       "hostEmployers": {
         "coopjobs.ch": [
           "fust.ch"
@@ -4499,606 +4499,806 @@
       "hostEmployerUnknown": {
         "jobs.coopjobs.ch": true
       },
-      "expansionProbeOffset": 502,
+      "expansionProbeOffset": 552,
       "expansionRetryHosts": [
         {
           "host": "aaretalgarage.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaretalgaragemunsigen.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaretalreisen.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaretraff.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarevorsorge.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargau-verkehr-ava.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargau.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauer-beck.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauer.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauerbeck.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauerhof.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauhotels.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauische-gebaudeversicherung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauische-kantonalbank.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauische-pensionskasse.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauische-stiftung-suchthilfe-ags.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauische.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischegebaudeversicherung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischekantonalbank.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischematuritatsschule.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischepensionskasse.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischer-gewerbeverband.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischer.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischerarzteverband.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischerarzteverbandgeschaftsstelle.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischergewerbeverband.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischestiftung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauischestiftungsuchthilfeags.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargaujobs.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauverkehr.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aargauverkehrava.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarhof.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarhorn-consulting-nahmias.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarhorn.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarhornconsulting.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarhornconsultingnahmias.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarios.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aark-tech-solutions.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aark.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarktech.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarktechsolutions.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaro-design.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaro.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarodesign.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aartech.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarvia-bau.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarvia.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aarviabau.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aava.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaz-verlag.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aaz.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aazen.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aazheimerhof.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aazverlag.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-andrea-bosetto.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-autotechnik.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-box-self-stockage.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-fairpage.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-ingenieurs.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-keramik.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-livrex-ab-livrex.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-medica.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-technique.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ab-und-zu-unverpackt.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aba-partenaires.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "aba.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaca.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abachmann.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacon-sicherheit.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacon.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaconsicherheit.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacus-business-solutions.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacus-deco.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacus-research.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacus.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacusbusiness.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacusbusinesssolutions.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacusdeco.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abacusresearch.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abag-nutzfahrzeuge.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abag.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaggenstos.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaggenstosco.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abagnutzfahrzeuge.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abalir.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abalone-switzerland.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abalone.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaloneswitzerland.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaltensperger.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abandrea.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abandreabosetto.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abapartenaires.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaris-raucherentwohnung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abaris.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abarisk.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abarisraucherentwohnung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abautotechnik.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abazi-hauswartungen.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abazi-s.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abazi.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abazihauswartungen.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abazis.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-chinderdschungel.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-chinderhuus.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-kids-house.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-uhu.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-villa-tortuga.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-wirnakids.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-zauberdrache.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-kinderkrippe-zwargehuus.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb-secheron.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abb.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbasso.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbatiale-de-romainmotier.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbatiale.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbatialede.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbatialederomainmotier.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbaye-de-la-fille-dieu.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbaye-de-la-maigrauge.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbaye-de-motiers.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbaye-de-salaz.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbaye.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbayede.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbayedelafilledieu.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbayedelamaigrauge.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbayedemotiers.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbayedesalaz.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbetti.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippe.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippechinderdschungel.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippechinderhuus.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippekidshouse.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippeuhu.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippevillatortuga.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippewirnakids.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippezauberdrache.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbkinderkrippezwargehuus.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbox.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abboxselfstockage.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbsecheron.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbuhl-holzschnitzel.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbuhl.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbuhlholzschnitzel.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abbvie.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abc-arzteberatung.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abc-club.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abc-daycare.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abc-dinamica-ugo-suter.coopjobs.ch",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "abitarearredamentiinterni.coopjobs.ch",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "abitarestudio.coopjobs.ch",
+          "attempts": 2
+        },
+        {
+          "host": "abdichtungssysteme.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdichtungssystemedipl.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdichtungssystemediplingochoa.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdichtungssystemegorgomiti.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdichtungssystemewanderon.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdis.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdplus.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdplusprivatespitex.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdul-coiffeur.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdul.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdulcoiffeur.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdulla-kaloshi.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdulla.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abdullakaloshi.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abegg-haus-solartechnik.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abegg-stiftung.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abegg.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abegghaus.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abegghaussolartechnik.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abeggstiftung.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abeille.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abena-personalmanagement-anstalt.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abena.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenapersonalmanagement.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenapersonalmanagementanstalt.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abendfrieden-wohnen-pflege.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abendfrieden.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abendfriedenwohnen.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abendfriedenwohnenpflege.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abengineering.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenteuercamp-braunwald.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenteuercamp.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenteuercampbraunwald.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abenz.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abf-informatik.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abf.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfairpage.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallsammelstelle-ramstel.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallsammelstelle.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallsammelstelleramstel.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallzentrum-riggisberg.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallzentrum.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfallzentrumriggisberg.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfinformatik.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abflugbar.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfullbar-mehr-unverpackt.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfullbar.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfullbarmehr.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abfullbarmehrunverpackt.coopjobs.ch",
+          "attempts": 1
+        },
+        {
+          "host": "abgottspon-werlen-architekten.coopjobs.ch",
           "attempts": 1
         },
         {
@@ -6303,16 +6503,16 @@
         }
       ],
       "lastExpansion": {
-        "at": "2026-12-04T07:34:43.972Z",
+        "at": "2026-12-16T02:10:11.287Z",
         "outcome": "partial",
         "discoveredHosts": 200,
         "liveTenants": 0,
         "probeLimitReached": true,
         "sources": {
           "commoncrawl": {
-            "outcome": "unavailable",
-            "items": 0,
-            "errorCode": "http_error"
+            "outcome": "complete",
+            "items": 1,
+            "errorCode": null
           },
           "certspotter": {
             "outcome": "complete",
@@ -6344,13 +6544,13 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "chopard.csod.com": 226,
-        "groupemutuel.csod.com": 144,
+        "chopard.csod.com": 227,
+        "groupemutuel.csod.com": 145,
         "msc.csod.com": 47,
         "medmix.csod.com": 1
       },
       "pathHits": {
-        "/ux": 240
+        "/ux": 242
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -8567,10 +8767,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "jobs.dualoo.com": 1383
+        "jobs.dualoo.com": 1390
       },
       "pathHits": {
-        "/portal": 830
+        "/portal": 837
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
@@ -8627,12 +8827,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "easyapply.jobs": 682
+        "easyapply.jobs": 684
       },
       "pathHits": {},
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T18:28:39.775Z",
-      "note": "apply-host cluster from SECO TI",
+      "note": "apply-host cluster from SECO AG",
       "hostEmployerUnknown": {
         "easyapply.jobs": true
       }
@@ -12627,130 +12827,130 @@
           "beaumier.com"
         ]
       },
-      "lastExpandedAt": "2026-12-04T07:10:06.184Z",
-      "expansionAttempts": 2,
-      "expansionProbeOffset": 374,
+      "lastExpandedAt": "2026-12-16T01:43:47.656Z",
+      "expansionAttempts": 3,
+      "expansionProbeOffset": 548,
       "expansionRetryHosts": [
         {
           "host": "agent.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "agent.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "app.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "app.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office-api.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office-api.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office-api.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "back-office.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "careers.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "careers.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "dory-webservice.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "dory-webservice.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "dory-webservice.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "link.em9523.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "login.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "login.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "mcp.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "mpc.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "redisinsight.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "redisinsight.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "redisinsight.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "xml.ppd.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         },
         {
           "host": "xml.stg.flatchr.io",
-          "attempts": 2
+          "attempts": 3
         }
       ],
       "lastExpansion": {
-        "at": "2026-12-04T07:10:06.184Z",
+        "at": "2026-12-16T01:43:47.656Z",
         "outcome": "partial",
         "discoveredHosts": 200,
         "liveTenants": 0,
         "probeLimitReached": true,
         "sources": {
           "commoncrawl": {
-            "outcome": "unavailable",
-            "items": 0,
-            "errorCode": "http_error"
+            "outcome": "complete",
+            "items": 39,
+            "errorCode": null
           },
           "certspotter": {
             "outcome": "complete",
-            "items": 74,
+            "items": 78,
             "errorCode": null
           },
           "probes": {
@@ -12775,10 +12975,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "frontaliereticino.ch": 190
+        "frontaliereticino.ch": 192
       },
       "pathHits": {
-        "/lavoro": 190
+        "/lavoro": 192
       },
       "tenantCount": 0,
       "discoveredAt": "2026-09-11T08:08:14.827Z",
@@ -12813,10 +13013,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "jobs.galenica.com": 1014
+        "jobs.galenica.com": 1022
       },
       "pathHits": {
-        "/it": 801
+        "/it": 809
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
@@ -15097,14 +15297,14 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "boards.greenhouse.io": 242,
-        "job-boards.eu.greenhouse.io": 168,
+        "boards.greenhouse.io": 244,
+        "job-boards.eu.greenhouse.io": 169,
         "job-boards.greenhouse.io": 6
       },
       "pathHits": {
-        "/onrunning": 121,
-        "/proton": 121,
-        "/vaxcyte": 121,
+        "/onrunning": 122,
+        "/proton": 122,
+        "/vaxcyte": 122,
         "/veeamsoftware": 46
       },
       "tenantCount": 1,
@@ -19708,12 +19908,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "inrecruiting.intervieweb.it": 240
+        "inrecruiting.intervieweb.it": 242
       },
       "pathHits": {
-        "/fiammcomponents": 100,
+        "/fiammcomponents": 101,
         "/impresapizzarotti": 50,
-        "/a2plus": 90
+        "/a2plus": 91
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -21887,14 +22087,14 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "my.jobalino.ch": 907
+        "my.jobalino.ch": 914
       },
       "pathHits": {
-        "/job": 595
+        "/job": 600
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
-      "note": "own-crawl census: 5 datori",
+      "note": "apply-host cluster from SECO LU",
       "hostEmployers": {
         "my.jobalino.ch": [
           "aproda.ch",
@@ -22793,12 +22993,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "jobs.lever.co": 358
+        "jobs.lever.co": 361
       },
       "pathHits": {
-        "/anybotics": 119,
-        "/sonarsource": 119,
-        "/tsmg": 119
+        "/anybotics": 120,
+        "/sonarsource": 120,
+        "/tsmg": 120
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -25171,10 +25371,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "jobs.migros.ch": 1162
+        "jobs.migros.ch": 1169
       },
       "pathHits": {
-        "/de": 227,
+        "/de": 229,
         "/fr": 9
       },
       "tenantCount": 0,
@@ -25307,12 +25507,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "more-jobs.ch": 1987
+        "more-jobs.ch": 2015
       },
       "pathHits": {},
       "tenantCount": 0,
       "discoveredAt": "2026-09-22T08:42:21.151Z",
-      "note": "apply-host cluster from SECO ZG",
+      "note": "apply-host cluster from SECO ZH",
       "hostEmployerUnknown": {
         "more-jobs.ch": true
       }
@@ -25461,71 +25661,71 @@
       "tenantShape": "subdomain",
       "hostHits": {
         "abb.wd3.myworkdayjobs.com": 45,
-        "abbott.wd5.myworkdayjobs.com": 120,
+        "abbott.wd5.myworkdayjobs.com": 121,
         "accelleron.wd3.myworkdayjobs.com": 111,
-        "alcon.wd5.myworkdayjobs.com": 168,
+        "alcon.wd5.myworkdayjobs.com": 169,
         "alsa.wd3.myworkdayjobs.com": 6,
-        "ardian.wd103.myworkdayjobs.com": 120,
+        "ardian.wd103.myworkdayjobs.com": 121,
         "bavariannordic.wd103.myworkdayjobs.com": 13,
         "bdx.wd1.myworkdayjobs.com": 6,
-        "bernergroup.wd3.myworkdayjobs.com": 111,
+        "bernergroup.wd3.myworkdayjobs.com": 112,
         "biibhr.wd3.myworkdayjobs.com": 94,
-        "bossard.wd103.myworkdayjobs.com": 178,
-        "bracco.wd103.myworkdayjobs.com": 120,
-        "capri.wd1.myworkdayjobs.com": 120,
-        "csl.wd1.myworkdayjobs.com": 123,
+        "bossard.wd103.myworkdayjobs.com": 179,
+        "bracco.wd103.myworkdayjobs.com": 121,
+        "capri.wd1.myworkdayjobs.com": 121,
+        "csl.wd1.myworkdayjobs.com": 124,
         "electrolux.wd3.myworkdayjobs.com": 10,
-        "eraneos.wd3.myworkdayjobs.com": 155,
+        "eraneos.wd3.myworkdayjobs.com": 156,
         "everestre.wd5.myworkdayjobs.com": 60,
-        "fielmann.wd3.myworkdayjobs.com": 120,
+        "fielmann.wd3.myworkdayjobs.com": 121,
         "fmc.wd12.myworkdayjobs.com": 42,
-        "fnz.wd3.myworkdayjobs.com": 120,
-        "galderma.wd3.myworkdayjobs.com": 119,
-        "georgfischer.wd103.myworkdayjobs.com": 120,
+        "fnz.wd3.myworkdayjobs.com": 121,
+        "galderma.wd3.myworkdayjobs.com": 120,
+        "georgfischer.wd103.myworkdayjobs.com": 121,
         "getec.wd103.myworkdayjobs.com": 58,
-        "gunvor.wd3.myworkdayjobs.com": 56,
+        "gunvor.wd3.myworkdayjobs.com": 57,
         "hamilton.wd3.myworkdayjobs.com": 103,
         "hitachi.wd1.myworkdayjobs.com": 43,
-        "huntsman.wd1.myworkdayjobs.com": 171,
+        "huntsman.wd1.myworkdayjobs.com": 172,
         "idexcorp.wd5.myworkdayjobs.com": 7,
-        "imerys.wd3.myworkdayjobs.com": 70,
-        "juliusbaer.wd3.myworkdayjobs.com": 120,
-        "kantonsspitalbaden.wd3.myworkdayjobs.com": 120,
-        "kone.wd3.myworkdayjobs.com": 71,
+        "imerys.wd3.myworkdayjobs.com": 71,
+        "juliusbaer.wd3.myworkdayjobs.com": 121,
+        "kantonsspitalbaden.wd3.myworkdayjobs.com": 121,
+        "kone.wd3.myworkdayjobs.com": 72,
         "lgt.wd3.myworkdayjobs.com": 3,
-        "lindtspruengli.wd103.myworkdayjobs.com": 120,
-        "logitech.wd5.myworkdayjobs.com": 120,
-        "lombardodier.wd3.myworkdayjobs.com": 120,
-        "lonza.wd3.myworkdayjobs.com": 359,
-        "lsi.wd3.myworkdayjobs.com": 130,
-        "medbase.wd502.myworkdayjobs.com": 120,
-        "medtronic.wd1.myworkdayjobs.com": 120,
-        "miele.wd3.myworkdayjobs.com": 14,
-        "msf.wd3.myworkdayjobs.com": 51,
-        "novartis.wd3.myworkdayjobs.com": 139,
-        "nvidia.wd5.myworkdayjobs.com": 120,
-        "onehealthineers.wd3.myworkdayjobs.com": 99,
+        "lindtspruengli.wd103.myworkdayjobs.com": 121,
+        "logitech.wd5.myworkdayjobs.com": 121,
+        "lombardodier.wd3.myworkdayjobs.com": 121,
+        "lonza.wd3.myworkdayjobs.com": 360,
+        "lsi.wd3.myworkdayjobs.com": 131,
+        "medbase.wd502.myworkdayjobs.com": 121,
+        "medtronic.wd1.myworkdayjobs.com": 121,
+        "miele.wd3.myworkdayjobs.com": 16,
+        "msf.wd3.myworkdayjobs.com": 52,
+        "novartis.wd3.myworkdayjobs.com": 140,
+        "nvidia.wd5.myworkdayjobs.com": 121,
+        "onehealthineers.wd3.myworkdayjobs.com": 100,
         "otis.wd5.myworkdayjobs.com": 1,
-        "otis.wd504.myworkdayjobs.com": 119,
+        "otis.wd504.myworkdayjobs.com": 120,
         "pwc.wd3.myworkdayjobs.com": 13,
         "rbi.wd3.myworkdayjobs.com": 71,
         "rituals.wd3.myworkdayjobs.com": 112,
-        "roche.wd3.myworkdayjobs.com": 127,
-        "siegfried.wd103.myworkdayjobs.com": 200,
+        "roche.wd3.myworkdayjobs.com": 128,
+        "siegfried.wd103.myworkdayjobs.com": 201,
         "smithnephew.wd5.myworkdayjobs.com": 22,
-        "stryker.wd1.myworkdayjobs.com": 120,
-        "sulzer.wd502.myworkdayjobs.com": 121,
+        "stryker.wd1.myworkdayjobs.com": 121,
+        "sulzer.wd502.myworkdayjobs.com": 122,
         "sunrise.wd3.myworkdayjobs.com": 252,
         "swarovski.wd3.myworkdayjobs.com": 207,
-        "swisscom.wd103.myworkdayjobs.com": 528,
-        "swisslife.wd3.myworkdayjobs.com": 120,
+        "swisscom.wd103.myworkdayjobs.com": 529,
+        "swisslife.wd3.myworkdayjobs.com": 121,
         "takeda.wd502.myworkdayjobs.com": 5,
         "temenos.wd103.myworkdayjobs.com": 22,
-        "trafigura.wd3.myworkdayjobs.com": 138,
-        "trumpf.wd3.myworkdayjobs.com": 167,
-        "vfc.wd5.myworkdayjobs.com": 120,
-        "vontobel.wd3.myworkdayjobs.com": 120,
-        "weforum.wd3.myworkdayjobs.com": 68,
+        "trafigura.wd3.myworkdayjobs.com": 140,
+        "trumpf.wd3.myworkdayjobs.com": 169,
+        "vfc.wd5.myworkdayjobs.com": 121,
+        "vontobel.wd3.myworkdayjobs.com": 121,
+        "weforum.wd3.myworkdayjobs.com": 69,
         "weleda.wd3.myworkdayjobs.com": 79,
         "zuehlke.wd3.myworkdayjobs.com": 27,
         "chubbfiresecurity.wd3.myworkdayjobs.com": 2,
@@ -25535,20 +25735,20 @@
         "ferring.wd3.myworkdayjobs.com": 1,
         "santander.wd3.myworkdayjobs.com": 2,
         "carharttwip.wd103.myworkdayjobs.com": 3,
-        "ecolab.wd1.myworkdayjobs.com": 1
+        "ecolab.wd1.myworkdayjobs.com": 2
       },
       "pathHits": {
-        "/LindtSpruengliGroupCareers": 120,
-        "/TRUMPF_Graduates_and_Professionals": 133,
-        "/en": 1509,
-        "/en-US": 2737,
-        "/it-IT": 240,
-        "/vfc_careers": 109,
+        "/LindtSpruengliGroupCareers": 121,
+        "/TRUMPF_Graduates_and_Professionals": 134,
+        "/en": 1521,
+        "/en-US": 2759,
+        "/it-IT": 242,
+        "/vfc_careers": 110,
         "/job": 11
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.698Z",
-      "note": "apply-host cluster from SECO VS",
+      "note": "apply-host cluster from SECO SO",
       "lastExpandedAt": "2026-12-13T20:45:13.232Z",
       "expansionAttempts": 11,
       "hostEmployers": {
@@ -25714,7 +25914,8 @@
         "santander.wd3.myworkdayjobs.com": true,
         "carharttwip.wd103.myworkdayjobs.com": true,
         "miele.wd3.myworkdayjobs.com": true,
-        "ecolab.wd1.myworkdayjobs.com": true
+        "ecolab.wd1.myworkdayjobs.com": true,
+        "trafigura.wd3.myworkdayjobs.com": true
       },
       "expansionProbeOffset": 0,
       "expansionRetryHosts": [
@@ -26183,10 +26384,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "app.ncoreplat.com": 198
+        "app.ncoreplat.com": 200
       },
       "pathHits": {
-        "/jobposition": 198
+        "/jobposition": 200
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -26240,7 +26441,7 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "offresemploi.ne.ch": 638,
+        "offresemploi.ne.ch": 642,
         "intranet.ne.ch": 1,
         "ne.ch": 5
       },
@@ -28406,17 +28607,17 @@
         "freitag.onlyfy.jobs": 1,
         "fust.onlyfy.jobs": 21,
         "iqair-ag.onlyfy.jobs": 4,
-        "spitex-zuerich.onlyfy.jobs": 120,
-        "vamed-ag-ch.onlyfy.jobs": 120,
+        "spitex-zuerich.onlyfy.jobs": 121,
+        "vamed-ag-ch.onlyfy.jobs": 121,
         "vitrea-gesundheit.onlyfy.jobs": 4,
         "umano-ag.onlyfy.jobs": 1,
         "dannemann-group.onlyfy.jobs": 1,
         "persona-ch.onlyfy.jobs": 1,
-        "brugg.onlyfy.jobs": 28
+        "brugg.onlyfy.jobs": 29
       },
       "pathHits": {
-        "/de": 240,
-        "/en": 28
+        "/de": 242,
+        "/en": 29
       },
       "tenantCount": 6,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -28484,11 +28685,11 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "evht.fa.ocs.oraclecloud.eu": 119,
-        "iaadtu.fa.ocs.oraclecloud.eu": 119
+        "evht.fa.ocs.oraclecloud.eu": 120,
+        "iaadtu.fa.ocs.oraclecloud.eu": 120
       },
       "pathHits": {
-        "/hcmUI": 238
+        "/hcmUI": 240
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -30619,11 +30820,11 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "link.ostendis.com": 1097,
+        "link.ostendis.com": 1102,
         "odm.ostendis.com": 25
       },
       "pathHits": {
-        "/publication": 512
+        "/publication": 517
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
@@ -32756,9 +32957,9 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "kellerhals-carrard.jobs.personio.com": 119,
-        "lalive-law.jobs.personio.com": 119,
-        "swsieber.jobs.personio.com": 119,
+        "kellerhals-carrard.jobs.personio.com": 120,
+        "lalive-law.jobs.personio.com": 120,
+        "swsieber.jobs.personio.com": 120,
         "boost-inc.jobs.personio.com": 1,
         "ridgelinediscovery.jobs.personio.com": 6,
         "faceland.jobs.personio.com": 1,
@@ -32773,11 +32974,11 @@
         "satellite-office-gmbh.jobs.personio.com": 1
       },
       "pathHits": {
-        "/job": 357
+        "/job": 360
       },
       "tenantCount": 6,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
-      "note": "careers outlink, score 4.4",
+      "note": "own-crawl census: 3 datori",
       "lastExpandedAt": "2026-12-10T20:53:39.869Z",
       "expansionAttempts": 10,
       "hostEmployers": {
@@ -32884,9 +33085,9 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "felfel.jobs.personio.de": 119,
+        "felfel.jobs.personio.de": 120,
         "yapeal-ag.jobs.personio.de": 104,
-        "igroove.jobs.personio.de": 119,
+        "igroove.jobs.personio.de": 120,
         "nine-internet-solutions-ag.jobs.personio.de": 1,
         "zentrum-fuer-bilddiagnostik-ag.jobs.personio.de": 1,
         "ruba.jobs.personio.de": 1,
@@ -32897,7 +33098,7 @@
         "arlewo-ag.jobs.personio.de": 1
       },
       "pathHits": {
-        "/job": 342
+        "/job": 344
       },
       "tenantCount": 4,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -33008,13 +33209,13 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "bellinz.pi-asp.de": 115,
-        "locarno.pi-asp.de": 118,
-        "stiftdia.pi-asp.de": 143,
+        "bellinz.pi-asp.de": 116,
+        "locarno.pi-asp.de": 119,
+        "stiftdia.pi-asp.de": 144,
         "ch-01.pi-asp.de": 2
       },
       "pathHits": {
-        "/bewerber-web": 376
+        "/bewerber-web": 379
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -35210,15 +35411,15 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "job.post.ch": 1339,
+        "job.post.ch": 1347,
         "baulog-odoo.post.ch": 3
       },
       "pathHits": {
-        "/default": 352
+        "/default": 356
       },
       "tenantCount": 1,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
-      "note": "apply-host cluster from SECO SZ",
+      "note": "apply-host cluster from SECO FR",
       "hostEmployerUnknown": {
         "job.post.ch": true,
         "baulog-odoo.post.ch": true
@@ -37581,11 +37782,11 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "atsconnector.prospective.ch": 6,
-        "ohws.prospective.ch": 16192
+        "atsconnector.prospective.ch": 7,
+        "ohws.prospective.ch": 16268
       },
       "pathHits": {
-        "/public": 550
+        "/public": 555
       },
       "tenantCount": 3,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -37608,7 +37809,8 @@
         ]
       },
       "hostEmployerUnknown": {
-        "ohws.prospective.ch": true
+        "ohws.prospective.ch": true,
+        "atsconnector.prospective.ch": true
       },
       "expansionProbeOffset": 988,
       "expansionRetryHosts": [],
@@ -37665,10 +37867,10 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "publicjobs.ch": 265
+        "publicjobs.ch": 267
       },
       "pathHits": {
-        "/jobs": 230
+        "/jobs": 232
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -37758,14 +37960,14 @@
       "hostHits": {
         "bitfinex.recruitee.com": 25,
         "chmedia.recruitee.com": 9,
-        "climeworks.recruitee.com": 120,
-        "tether.recruitee.com": 120,
+        "climeworks.recruitee.com": 121,
+        "tether.recruitee.com": 121,
         "aveniq.recruitee.com": 2,
         "swisselect.recruitee.com": 1,
-        "brackalltronag.recruitee.com": 8
+        "brackalltronag.recruitee.com": 9
       },
       "pathHits": {
-        "/o": 273
+        "/o": 276
       },
       "tenantCount": 1,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -37892,24 +38094,24 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "apply.refline.ch": 2259
+        "apply.refline.ch": 2268
       },
       "pathHits": {
-        "/116352": 121,
-        "/126757": 121,
-        "/163206": 121,
+        "/116352": 122,
+        "/126757": 122,
+        "/163206": 122,
         "/424626": 113,
-        "/486538": 121,
-        "/514915": 121,
-        "/640332": 121,
-        "/673276": 121,
-        "/780392": 121,
+        "/486538": 122,
+        "/514915": 122,
+        "/640332": 122,
+        "/673276": 122,
+        "/780392": 122,
         "/792841": 110,
-        "/878019": 121
+        "/878019": 122
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
-      "note": "careers outlink, score 7",
+      "note": "own-crawl census: 9 datori",
       "hostEmployers": {
         "apply.refline.ch": [
           "bsz-stiftung.ch",
@@ -37959,13 +38161,13 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "app.reflinejobs.io": 473
+        "app.reflinejobs.io": 477
       },
       "pathHits": {
-        "/3316": 119,
-        "/1531": 119,
-        "/2044": 119,
-        "/1474": 108
+        "/3316": 120,
+        "/1531": 120,
+        "/2044": 120,
+        "/1474": 109
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
@@ -38100,7 +38302,7 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "rhne.ch": 149
+        "rhne.ch": 152
       },
       "pathHits": {},
       "tenantCount": 0,
@@ -38131,11 +38333,11 @@
       "hostHits": {
         "chris.my.salesforce-sites.com": 30,
         "foeurope.my.salesforce-sites.com": 195,
-        "fs-2662.my.salesforce-sites.com": 105,
-        "sygnumpeopleportal.my.salesforce-sites.com": 105
+        "fs-2662.my.salesforce-sites.com": 106,
+        "sygnumpeopleportal.my.salesforce-sites.com": 106
       },
       "pathHits": {
-        "/recruit": 210
+        "/recruit": 212
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -40601,32 +40803,32 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "jobs.smartrecruiters.com": 3035
+        "jobs.smartrecruiters.com": 3052
       },
       "pathHits": {
-        "/CERN": 119,
-        "/HUG": 119,
-        "/SwissMedicalNetwork1": 855,
-        "/Talan": 119,
-        "/AudemarsPiguet": 119,
-        "/imad": 118,
-        "/SMGSwissMarketplaceGroup": 119,
-        "/Swissquote": 118,
-        "/EtablissementsPublicsPourLIntegration": 119,
-        "/Sobi": 119,
-        "/Ardentis1": 119,
-        "/StaubliGroup": 119,
-        "/Oetiker": 118,
-        "/KIABI": 114,
-        "/Hospicegeneral": 119,
-        "/Avaloq1": 75,
+        "/CERN": 120,
+        "/HUG": 120,
+        "/SwissMedicalNetwork1": 857,
+        "/Talan": 120,
+        "/AudemarsPiguet": 120,
+        "/imad": 119,
+        "/SMGSwissMarketplaceGroup": 120,
+        "/Swissquote": 119,
+        "/EtablissementsPublicsPourLIntegration": 120,
+        "/Sobi": 120,
+        "/Ardentis1": 120,
+        "/StaubliGroup": 120,
+        "/Oetiker": 119,
+        "/KIABI": 115,
+        "/Hospicegeneral": 120,
+        "/Avaloq1": 76,
         "/Imad": 1,
         "/oetiker": 1,
         "/swissquote": 1
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.709Z",
-      "note": "apply-host cluster from SECO VS",
+      "note": "own-crawl census: 17 datori",
       "listingPaths": [
         "/v1"
       ],
@@ -42805,21 +43007,21 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "vaudoise.softgarden.io": 119,
-        "etavis.softgarden.io": 973,
+        "vaudoise.softgarden.io": 120,
+        "etavis.softgarden.io": 974,
         "vonrotz.softgarden.io": 6,
         "kind.softgarden.io": 1,
         "itskanal.softgarden.io": 3,
         "cdg-beratungen.softgarden.io": 1
       },
       "pathHits": {
-        "/job": 1086
+        "/job": 1088
       },
       "tenantCount": 3,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
       "note": "own-crawl census: 2 datori",
-      "lastExpandedAt": "2026-12-04T07:32:33.498Z",
-      "expansionAttempts": 10,
+      "lastExpandedAt": "2026-12-16T02:07:39.013Z",
+      "expansionAttempts": 11,
       "hostEmployers": {
         "etavis.softgarden.io": [
           "etavis.ch"
@@ -42835,19 +43037,19 @@
         ]
       },
       "hostEmployerUnknown": {},
-      "expansionProbeOffset": 794,
+      "expansionProbeOffset": 994,
       "expansionRetryHosts": [],
       "lastExpansion": {
-        "at": "2026-12-04T07:32:33.498Z",
+        "at": "2026-12-16T02:07:39.013Z",
         "outcome": "partial",
         "discoveredHosts": 200,
         "liveTenants": 0,
         "probeLimitReached": true,
         "sources": {
           "commoncrawl": {
-            "outcome": "unavailable",
-            "items": 0,
-            "errorCode": "http_error"
+            "outcome": "partial",
+            "items": 115,
+            "errorCode": "result_limit_reached"
           },
           "certspotter": {
             "outcome": "complete",
@@ -42855,9 +43057,9 @@
             "errorCode": null
           },
           "probes": {
-            "outcome": "partial",
+            "outcome": "complete",
             "items": 200,
-            "errorCode": "transient_probe_failures"
+            "errorCode": null
           }
         }
       }
@@ -42926,25 +43128,25 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "live.solique.ch": 6762,
+        "live.solique.ch": 6777,
         "solique.ch": 21
       },
       "pathHits": {
-        "/adullam": 122,
-        "/ipw": 122,
-        "/ksw": 122,
-        "/ktzh": 122,
-        "/ottosag": 122,
-        "/planzer": 122,
-        "/rieter": 122,
-        "/spital-emmental": 122,
-        "/spital-muri": 76,
-        "/stiftung-gesundheitsversorgung-oberengadin": 122,
-        "/svar": 122
+        "/adullam": 123,
+        "/ipw": 123,
+        "/ksw": 123,
+        "/ktzh": 123,
+        "/ottosag": 123,
+        "/planzer": 123,
+        "/rieter": 123,
+        "/spital-emmental": 123,
+        "/spital-muri": 77,
+        "/stiftung-gesundheitsversorgung-oberengadin": 123,
+        "/svar": 123
       },
       "tenantCount": 2,
       "discoveredAt": "2026-08-21T09:05:27.710Z",
-      "note": "apply-host cluster from SECO TI",
+      "note": "apply-host cluster from SECO GE",
       "lastExpandedAt": "2026-12-13T20:13:36.892Z",
       "expansionAttempts": 8,
       "hostEmployers": {
@@ -45581,12 +45783,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "sozialinfo.ch": 9893
+        "sozialinfo.ch": 9898
       },
       "pathHits": {},
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T18:27:39.803Z",
-      "note": "apply-host cluster from SECO ZG",
+      "note": "apply-host cluster from SECO BL",
       "hostEmployerUnknown": {
         "sozialinfo.ch": true
       },
@@ -46100,7 +46302,7 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "sta.jobs": 561
+        "sta.jobs": 565
       },
       "pathHits": {},
       "tenantCount": 0,
@@ -46159,13 +46361,13 @@
       ],
       "tenantShape": "mixed",
       "hostHits": {
-        "career012.successfactors.eu": 181,
+        "career012.successfactors.eu": 182,
         "career2.successfactors.eu": 43,
-        "career5.successfactors.eu": 278,
+        "career5.successfactors.eu": 279,
         "performancemanager5.successfactors.eu": 13
       },
       "pathHits": {
-        "/career": 240
+        "/career": 242
       },
       "tenantCount": 0,
       "discoveredAt": "2026-08-21T09:05:27.711Z",
@@ -46504,14 +46706,14 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "victorinox-career.talent-soft.com": 119,
-        "aarreha-bewerber.talent-soft.com": 119,
-        "rehabbasel-career.talent-soft.com": 119,
+        "victorinox-career.talent-soft.com": 120,
+        "aarreha-bewerber.talent-soft.com": 120,
+        "rehabbasel-career.talent-soft.com": 120,
         "molecularpartners-career.talent-soft.com": 96,
         "fenaco-career.talent-soft.com": 1
       },
       "pathHits": {
-        "/stelle": 357,
+        "/stelle": 360,
         "/job": 96
       },
       "tenantCount": 8,
@@ -48971,49 +49173,49 @@
       "tenantShape": "mixed",
       "hostHits": {
         "jsafrasarasin.umantis.com": 65,
-        "recruitingapp-122706.umantis.com": 120,
-        "recruitingapp-1251.umantis.com": 120,
+        "recruitingapp-122706.umantis.com": 121,
+        "recruitingapp-1251.umantis.com": 121,
         "recruitingapp-12705.umantis.com": 44,
-        "recruitingapp-2316.umantis.com": 120,
-        "recruitingapp-2607.umantis.com": 120,
+        "recruitingapp-2316.umantis.com": 121,
+        "recruitingapp-2607.umantis.com": 121,
         "recruitingapp-2618.umantis.com": 17,
         "recruitingapp-2690.umantis.com": 86,
         "recruitingapp-2702.umantis.com": 34,
         "recruitingapp-2717.umantis.com": 73,
-        "recruitingapp-2736.umantis.com": 151,
-        "recruitingapp-2761.umantis.com": 122,
+        "recruitingapp-2736.umantis.com": 152,
+        "recruitingapp-2761.umantis.com": 123,
         "recruitingapp-2765.umantis.com": 194,
         "recruitingapp-2769.umantis.com": 31,
         "recruitingapp-2781.umantis.com": 38,
         "recruitingapp-2797.umantis.com": 5,
-        "recruitingapp-2800.umantis.com": 244,
-        "recruitingapp-2850.umantis.com": 263,
-        "recruitingapp-2876.umantis.com": 821,
-        "recruitingapp-2884.umantis.com": 120,
-        "recruitingapp-2889.umantis.com": 51,
-        "recruitingapp-2904.umantis.com": 120,
+        "recruitingapp-2800.umantis.com": 245,
+        "recruitingapp-2850.umantis.com": 264,
+        "recruitingapp-2876.umantis.com": 825,
+        "recruitingapp-2884.umantis.com": 121,
+        "recruitingapp-2889.umantis.com": 52,
+        "recruitingapp-2904.umantis.com": 121,
         "recruitingapp-2908.umantis.com": 44,
         "recruitingapp-2910.umantis.com": 1,
         "recruitingapp-2911.umantis.com": 5,
-        "recruitingapp-2912.umantis.com": 120,
-        "recruitingapp-2924.umantis.com": 120,
-        "recruitingapp-2939.umantis.com": 120,
+        "recruitingapp-2912.umantis.com": 121,
+        "recruitingapp-2924.umantis.com": 121,
+        "recruitingapp-2939.umantis.com": 121,
         "recruitingapp-2961.umantis.com": 1,
-        "recruitingapp-2966.umantis.com": 120,
+        "recruitingapp-2966.umantis.com": 121,
         "recruitingapp-2970.umantis.com": 9,
         "recruitingapp-2976.umantis.com": 40,
         "recruitingapp-2979.umantis.com": 47,
         "recruitingapp-2995.umantis.com": 17,
         "recruitingapp-2997.umantis.com": 45,
-        "recruitingapp-2998.umantis.com": 120,
-        "recruitingapp-3010.umantis.com": 120,
+        "recruitingapp-2998.umantis.com": 121,
+        "recruitingapp-3010.umantis.com": 121,
         "recruitingapp-3017.umantis.com": 16,
         "recruitingapp-3018.umantis.com": 7,
         "recruitingapp-3027.umantis.com": 20,
-        "recruitingapp-3030.umantis.com": 120,
+        "recruitingapp-3030.umantis.com": 121,
         "recruitingapp-3040.umantis.com": 73,
         "recruitingapp-3042.umantis.com": 38,
-        "recruitingapp-5597.de.umantis.com": 51,
+        "recruitingapp-5597.de.umantis.com": 52,
         "recruitingapp-662.umantis.com": 19,
         "recruitingapp-2919.umantis.com": 1,
         "recruitingapp-3032.umantis.com": 1,
@@ -49024,17 +49226,17 @@
         "recruitingapp-2881.umantis.com": 1,
         "recruitingapp-2895.umantis.com": 1,
         "recruitingapp-2623.umantis.com": 2,
-        "recruitingapp-2563.umantis.com": 32,
+        "recruitingapp-2563.umantis.com": 33,
         "recruitingapp-2991.umantis.com": 1,
         "recruitingapp-2989.umantis.com": 1,
         "recruitingapp-2934.umantis.com": 1
       },
       "pathHits": {
-        "/Vacancies": 2249
+        "/Vacancies": 2267
       },
       "tenantCount": 108,
       "discoveredAt": "2026-08-21T09:05:27.709Z",
-      "note": "careers outlink, score 3.3",
+      "note": "apply-host cluster from SECO SZ",
       "listingPaths": [
         "/Vacancies",
         "/Jobs"
@@ -49443,12 +49645,12 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "apply.workable.com": 383
+        "apply.workable.com": 386
       },
       "pathHits": {
-        "/guess-europe-sagl": 119,
-        "/sophia-genetics": 119,
-        "/debiopharm": 119,
+        "/guess-europe-sagl": 120,
+        "/sophia-genetics": 120,
+        "/debiopharm": 120,
         "/answermodules": 26
       },
       "tenantCount": 0,
@@ -52300,7 +52502,7 @@
       ],
       "tenantShape": "unknown",
       "hostHits": {
-        "stellenpartner.ch": 127
+        "stellenpartner.ch": 129
       },
       "hostEmployers": {},
       "hostEmployerUnknown": {
@@ -52342,7 +52544,7 @@
       ],
       "tenantShape": "unknown",
       "hostHits": {
-        "stellentreff.ch": 72
+        "stellentreff.ch": 74
       },
       "hostEmployers": {},
       "hostEmployerUnknown": {
@@ -55799,7 +56001,7 @@
       ],
       "tenantShape": "shared",
       "hostHits": {
-        "pks-personal.ch": 28
+        "pks-personal.ch": 30
       },
       "hostEmployers": {
         "pks-personal.ch": [
@@ -60652,8 +60854,8 @@
       ],
       "tenantShape": "subdomain",
       "hostHits": {
-        "fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com": 33,
-        "fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com": 33
+        "fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com": 34,
+        "fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com": 34
       },
       "hostEmployers": {
         "fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com": [
@@ -60665,637 +60867,613 @@
       },
       "hostEmployerUnknown": {},
       "pathHits": {
-        "/hcmUI": 66
+        "/hcmUI": 68
       },
       "tenantCount": 0,
       "discoveredAt": "2026-11-05T11:03:15.924Z",
       "note": "own-crawl census: 2 datori",
-      "lastExpandedAt": "2026-12-04T07:16:07.893Z",
-      "expansionAttempts": 3,
-      "expansionProbeOffset": 500,
+      "lastExpandedAt": "2026-12-16T01:50:18.596Z",
+      "expansionAttempts": 4,
+      "expansionProbeOffset": 544,
       "expansionRetryHosts": [
         {
-          "host": "addver.sandbox-int-bl.txsrvs.us-ashburn-1.health.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "addver.sandbox-int.txsrvs.us-ashburn-1.health.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "auhmx.email.me-abudhabi-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "cell-01.pre.datascience.us-chicago-1.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector01.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector02.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector03.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector04.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector05.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector06.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector07.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector08.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector09.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "collector10.ce.sentinel.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "current.nonprod.se.seamx.health.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "current.prod.se.seamx.health.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "ds.ingestion-test.logging.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "ezen6fpq.adb.us-ashburn-1.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.eu-milan-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.eu-stockholm-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.me-riyadh-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.mx-monterrey-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.sa-santiago-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.sa-vinhedo-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.uk-cardiff-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-preprod.erp.fusion.us.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.eu-milan-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.eu-stockholm-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.me-riyadh-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.mx-monterrey-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.sa-santiago-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.sa-vinhedo-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.uk-cardiff-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fa-erp-idr-prod.erp.fusion.us.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "fmcd-soa-mutualauth.safetyone.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "hytt-uat.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap-ldap.email.ap-singapore-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap-ldap.email.ap-singapore-1.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap-ldap.email.me-abudhabi-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap-ldap.email.me-abudhabi-1.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap.email.ap-singapore-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap.email.ap-singapore-1.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap.email.me-abudhabi-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "imap.email.me-abudhabi-1.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "ingestion-test.logging.sa-riodejaneiro-2.ds.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "ingestion-test.logging.sa-riodejaneiro-2.oci.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "integ.fa-erp-idr-preprod.erp.fusion.eu-milan-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "integ.fa-erp-idr-preprod.erp.fusion.eu-stockholm-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "integ.fa-erp-idr-preprod.erp.fusion.me-riyadh-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
-          "host": "integ.fa-erp-idr-preprod.erp.fusion.mx-monterrey-1.ocs.oraclecloud.com",
-          "attempts": 3
-        },
-        {
           "host": "9107zentrumfurhandwerkundkunst.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9gelato.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9months.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9phones.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9point.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9point81.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9t-labs.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "9tlabs.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-4-service.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-a-gastro.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-a-zen.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-aegerter-dr-o-bosshardt.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-amico.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-b-engineering.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-bachmann.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-baggenstos-co.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-baltensperger.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-benz.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-bill.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-buhlmann-partner.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-cap-rh.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-carre-architecture-et-amenagement.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-commerce.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-concept.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-cosmetics.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-cote-de-la-plaque.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-cote.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-deux-coiffure.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-duca-entreprise-de-peinture.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-eins-personal.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-energie.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-f-hypnotherapie.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-f.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-fatt.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-frey-bauunternehmung.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-fumagalli.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-furling-werkzeugmaschinen.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-car-snc.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-cossi.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-gastronomia.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-parrucchieri.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-personal.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-personnel.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-g-team-reinigungen-inh-agron-jahiri.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-h-meyer-cie.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-h-ryser.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-hike.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-i-modellbau.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-i-t-augsburger-immobilien-treuhand.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-k-spuhler.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-kuratle.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-kuster-sirocco.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-kuster.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-l-air-du-temps.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-l-araignee-rouge.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-l-k-modellbau-technik.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-beaute.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-bossette.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-carte.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-clinique-horlogere.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-crus.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-louche.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-maison.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-la-valsainte.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-labs.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-lehmann-elektro.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-liechti.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-automation.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-automobile-arifi-mujdin.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-bizzozero.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-consulting.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-crausaz.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-dorf-cafe-bad-ragaz.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-m-ristorazione.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-ma-sauce.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-marchon.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-meier-gartenbau.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-meier-tiefbau.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-merki.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-meyer.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-mia-maniera.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-modo-mio.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-n-consulting-a-nutricati.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-n-schmuki.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-o-kreston.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-o.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-plus-reinigungen.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-portee-de-main.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-portone.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-post.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-pougnier.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-presto-fashion.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-pro-schlossrestaurant.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-propos-d-ailes-snc.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-propos.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-publik.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-r-g-capital-partners.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-reist-schreinerei.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-riget-holzbau.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-s-conservazione-beni-culturali.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-s-immobilientreuhand.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-s-trategy.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-saesseli-co.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-services-2026.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-soltermann-bauunternehmung.oraclecloud.com",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "host": "a-stadelmann.oraclecloud.com",
+          "attempts": 2
+        },
+        {
+          "host": "aare-beizli.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-boutique.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-chill.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-energie-a-en.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-nails.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-seeland-mobil-direktion.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-seeland-mobil.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare-vorsorge.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aare.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareapotheke.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarearbeitskreis.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareautomobile.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarebar.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarebauspenglerei.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarebeizli.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarebistro.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareboutique.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarechill.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareenergie.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareenergieaen.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaregg.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarekies-aarau-olten.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarekies.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarekiesaarau.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarekiesaarauolten.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarekuchen.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarenails.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareperle.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarepizza.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareplast.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aarepraxisbrugg.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareresidenz.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareschlauchboot.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareseeland.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareseelandmobil.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aareseelandmobildirektion.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaresschlucht-westeingang.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaresschlucht.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaresschluchtwesteingang.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaretal-garage-munsigen.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaretal-garage.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaretal-reisen.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaretal.oraclecloud.com",
+          "attempts": 1
+        },
+        {
+          "host": "aaretalgarage.oraclecloud.com",
           "attempts": 1
         },
         {
@@ -62500,20 +62678,20 @@
         }
       ],
       "lastExpansion": {
-        "at": "2026-12-04T07:16:07.893Z",
+        "at": "2026-12-16T01:50:18.596Z",
         "outcome": "partial",
         "discoveredHosts": 200,
         "liveTenants": 0,
         "probeLimitReached": true,
         "sources": {
           "commoncrawl": {
-            "outcome": "unavailable",
-            "items": 0,
-            "errorCode": "http_error"
+            "outcome": "partial",
+            "items": 18,
+            "errorCode": "result_limit_reached"
           },
           "certspotter": {
             "outcome": "complete",
-            "items": 84,
+            "items": 133,
             "errorCode": null
           },
           "probes": {

@@ -1,0 +1,33 @@
+{
+  "companyKey": "glovital-ch",
+  "companyName": "Glovital AG",
+  "companyHost": "glovital.ch",
+  "verifiedEmployerDomain": "glovital.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://glovital.ch/stellen/"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Zimmermann / Zimmerin EFZ",
+    "Montage-Mitarbeiter / in",
+    "Projektleiter / in / Projektkoordinator/in"
+  ],
+  "canton": "TG",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Arbon",
+    "addressLocality": "Arbon",
+    "addressRegion": "TG",
+    "addressCountry": "CH",
+    "postalCode": "9320"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T02:40:21.958Z",
+  "candidateKey": "glovital@arbon"
+}

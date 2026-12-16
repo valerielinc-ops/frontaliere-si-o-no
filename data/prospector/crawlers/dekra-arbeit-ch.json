@@ -1,0 +1,27 @@
+{
+  "companyKey": "dekra-arbeit-ch",
+  "companyName": "DEKRA Arbeit Schweiz AG",
+  "companyHost": "dekra-arbeit.ch",
+  "verifiedEmployerDomain": "dekra-arbeit.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.dekra-arbeit.ch/stellenmarkt"
+  ],
+  "detailTemplate": "/stellenmarkt/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Zum Job",
+    "Zum Job",
+    "Zum Job",
+    "Zum Job",
+    "Zum Job"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T02:35:48.649Z",
+  "candidateKey": "dekra-arbeit@munchenstein"
+}

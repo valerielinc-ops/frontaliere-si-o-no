@@ -1,0 +1,32 @@
+{
+  "companyKey": "orolux-ch",
+  "companyName": "Orolux SA",
+  "companyHost": "orolux.ch",
+  "verifiedEmployerDomain": "orolux.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.orolux.ch/emploi/"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Apprenti dessinateur en construction microtechnique (H/F)",
+    "Opérateur machine CNC – Tournage Miyano BNA (H/F)"
+  ],
+  "canton": "JU",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Le Noirmont",
+    "addressLocality": "Le Noirmont",
+    "addressRegion": "JU",
+    "addressCountry": "CH",
+    "postalCode": "2340"
+  },
+  "permanentApplications": [],
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-16T02:37:03.476Z",
+  "candidateKey": "orolux@le-noirmont"
+}

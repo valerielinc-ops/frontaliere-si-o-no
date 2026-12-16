@@ -1,0 +1,24 @@
+{
+  "companyKey": "opan-ch",
+  "companyName": "OPAN concept SA",
+  "companyHost": "opan.ch",
+  "verifiedEmployerDomain": "opan.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://opan.ch/emplois/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Dessinateur·trice en génie civil",
+    "Ingénieur(e) senior(e) pour mission de BAMO pour les projets d’infrastructures"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-16T02:39:33.576Z",
+  "candidateKey": "opan-concept@neuchatel"
+}

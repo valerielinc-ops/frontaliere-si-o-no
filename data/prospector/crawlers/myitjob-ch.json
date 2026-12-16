@@ -1,0 +1,27 @@
+{
+  "companyKey": "myitjob-ch",
+  "companyName": "myitjob GmbH",
+  "companyHost": "myitjob.ch",
+  "verifiedEmployerDomain": "myitjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://myitjob.ch/"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 15,
+  "sampleTitles": [
+    "Head of Customer Experience & Design (m/w) 100%",
+    "Head of Data Products & Management Pharma Commercial (m/w) 100%",
+    "Head of Data Science & ML Engineering (m/w) 100%",
+    "Head of AI Governance & Compliance (m/w) 100%",
+    "Projektleiter Informatik CRM Microsoft Dynamics (m/w) 60-80%"
+  ],
+  "canton": "GL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T02:42:01.344Z",
+  "candidateKey": "myitjob"
+}

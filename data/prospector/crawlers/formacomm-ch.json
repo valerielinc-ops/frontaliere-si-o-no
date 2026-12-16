@@ -1,0 +1,23 @@
+{
+  "companyKey": "formacomm-ch",
+  "companyName": "formacomm Sàrl",
+  "companyHost": "formacomm.ch",
+  "verifiedEmployerDomain": "formacomm.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://formacomm.ch/emplois/formateur-en-comptabilite/"
+  ],
+  "detailTemplate": "/emplois/formateur-en-comptabilite/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Formateur en comptabilité"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-16T02:33:30.133Z",
+  "candidateKey": "formacomm@lausanne"
+}

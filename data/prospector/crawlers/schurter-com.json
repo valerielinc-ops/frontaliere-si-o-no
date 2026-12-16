@@ -1,0 +1,24 @@
+{
+  "companyKey": "schurter-com",
+  "companyName": "Schurter AG",
+  "companyHost": "schurter.com",
+  "verifiedEmployerDomain": "schurter.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.schurter.com/de/ueber-uns/karriere/bei-schurter-arbeiten"
+  ],
+  "detailTemplate": "/de/karriere/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Übersicht Bei SCHURTER Schweiz arbeiten",
+    "Übersicht Bei SCHURTER Deutschland arbeiten"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T02:42:39.389Z",
+  "candidateKey": "schurter"
+}

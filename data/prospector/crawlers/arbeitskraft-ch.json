@@ -1,0 +1,27 @@
+{
+  "companyKey": "arbeitskraft-ch",
+  "companyName": "Arbeitskraft AG",
+  "companyHost": "arbeitskraft.ch",
+  "verifiedEmployerDomain": "arbeitskraft.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.arbeitskraft.ch/offene-stellen"
+  ],
+  "detailTemplate": "/offene-stellen/jobs-details/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 106,
+  "sampleTitles": [
+    "Leiter-/in Finanzen & Administration 80 - 100% Lachen SZ Sind Zahlen genau Ihr Ding? Dann sind Sie bei uns genau richtig. Arbeitskraft AG, wir haben die passend",
+    "Aussendienstmitarbeiter (m/w/d) Fokus Neukundengewinnung & Beratung Lachen SZ Suchen Sie eine Herausforderung? Dann sind Sie bei uns genau richtig. Arbeitskraft",
+    "Baupolier oä. als Sachbearbeiter Innendienst (m/w/d) Wangen SZ Ihre Kenntnisse und Erfahrungen sind bei uns gefragt. Arbeitskraft AG, wir wissen Ihre Fähigkeite",
+    "Betonmaschinist / Mitarbeiter Deponie (w/m) Wangen SZ Anlagenführer und Maschinisten sind bei uns gefragt. Arbeitskraft AG, wir wissen Ihre Fähigkeiten zu schät",
+    "Betriebsmitarbeiter-in für industrielle Maschinenarbeiten (Holz) 40 - 60% Pensum Region Einsiedeln (w/m) Wangen SZ Handwerkliches Personal ist bei uns gefragt."
+  ],
+  "canton": "GL",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T02:41:54.773Z",
+  "candidateKey": "arbeitskraft@wangen-sz"
+}
