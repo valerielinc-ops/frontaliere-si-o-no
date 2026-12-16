@@ -69,7 +69,9 @@ function retryDelayMs(response, attempt) {
   if (retryAfter) {
     const retryAt = Date.parse(retryAfter);
     if (Number.isFinite(retryAt)) {
-      const delayMs = Math.max(0, retryAt - Date.now());
+      const serverDate = Date.parse(String(response.headers.get('date') || ''));
+      if (!Number.isFinite(serverDate)) return null;
+      const delayMs = Math.max(0, retryAt - serverDate);
       return delayMs <= MAX_RETRY_AFTER_DELAY_MS ? delayMs : null;
     }
   }
@@ -134,8 +136,9 @@ export async function fetchImageBytesWithRetry(url, {
       lastError = error;
       const permanentValidationError = error instanceof Error
         && /invalid content-length|exceeds its validated byte length/.test(error.message);
-      if (permanentValidationError || attempt + 1 >= attempts) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+      const delayMs = retryDelayMs(response, attempt);
+      if (permanentValidationError || attempt + 1 >= attempts || delayMs === null) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
 

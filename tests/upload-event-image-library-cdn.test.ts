@@ -101,9 +101,13 @@ describe('event image library CDN uploader', () => {
     const webp = await sharp({
       create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
     }).webp().toBuffer();
+    const upstreamDate = new Date(Date.now() + 60 * 60_000).toUTCString();
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response('temporary CDN timeout', { status: 408 }))
-      .mockResolvedValueOnce(new Response('temporary CDN rate limit', { status: 429, headers: { 'retry-after': '0' } }))
+      .mockResolvedValueOnce(new Response('temporary CDN rate limit', {
+        status: 429,
+        headers: { 'retry-after': upstreamDate, date: upstreamDate },
+      }))
       .mockResolvedValueOnce(new Response(webp, { headers: { 'content-type': 'image/webp' } }));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -114,6 +118,31 @@ describe('event image library CDN uploader', () => {
       timeoutMs: 1000,
     })).resolves.toEqual(webp);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('honours Retry-After on a transient streamed body failure', async () => {
+    const webp = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).webp().toBuffer();
+    const brokenStream = new Response(new ReadableStream({
+      start(controller) {
+        controller.error(new Error('temporary stream interruption'));
+      },
+    }), {
+      headers: { 'content-type': 'image/webp', 'retry-after': '0' },
+    });
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(brokenStream)
+      .mockResolvedValueOnce(new Response(webp, { headers: { 'content-type': 'image/webp' } }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetchImageBytesWithRetry('https://cdn.example/events/test.webp', {
+      label: 'WebP',
+      maxBytes: webp.byteLength,
+      contentType: 'image/webp',
+      timeoutMs: 1000,
+    })).resolves.toEqual(webp);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('tolerates an unreferenced legacy photo but keeps its upload validation strict', () => {
