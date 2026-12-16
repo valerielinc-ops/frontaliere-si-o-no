@@ -120,6 +120,11 @@ describe('event image library CDN uploader', () => {
     expect(uploaderSource).toContain('timeout: R2_CHECK_TIMEOUT_MS');
     expect(uploaderSource).toContain('timeout: R2_UPLOAD_TIMEOUT_MS');
     expect(uploaderSource).toContain('await waitForFacebookJpeg(record)');
+    expect(uploaderSource).toContain('reason: `HTTP ${response.status}`');
+    expect(uploaderSource).toContain('reason: `request failed:');
+    expect(uploaderSource).toContain('image is not a 1200×675 JPEG');
+    expect(uploaderSource).toContain('invalid/unavailable');
+    expect(uploaderSource).toContain('its ephemeral OS temp directory is discarded with the runner instance');
     expect(uploaderSource).toContain('await ensureFacebookOgJpegs(assets, registry, assetDir)');
   });
 });

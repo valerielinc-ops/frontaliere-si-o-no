@@ -81,7 +81,7 @@ async function verifiedWebpBytes(record, registry, assetDir) {
   return bytes;
 }
 
-async function facebookJpegIsValid(record) {
+async function inspectFacebookJpeg(record) {
   let response;
   try {
     response = await fetch(`${CDN_ASSET_ORIGIN}/${facebookJpegKey(record)}`, {
@@ -90,32 +90,63 @@ async function facebookJpegIsValid(record) {
     });
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
-      return false;
+      return {
+        valid: false,
+        kind: response.status === 404 ? 'missing' : 'unavailable',
+        reason: `HTTP ${response.status}`,
+      };
     }
-    if (String(response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase() !== 'image/jpeg') {
+    const contentType = String(response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+    if (contentType !== 'image/jpeg') {
       await response.body?.cancel().catch(() => {});
-      return false;
+      return {
+        valid: false,
+        kind: 'invalid',
+        reason: `content-type ${contentType || '<missing>'}`,
+      };
     }
-    const bytes = await readImageResponseWithLimit(response, FACEBOOK_EVENT_OG_MAX_BYTES, 'Facebook JPEG derivative');
-    return await isFacebookEventOgJpeg(bytes);
-  } catch {
+    let bytes;
+    try {
+      bytes = await readImageResponseWithLimit(response, FACEBOOK_EVENT_OG_MAX_BYTES, 'Facebook JPEG derivative');
+    } catch (error) {
+      return {
+        valid: false,
+        kind: 'invalid',
+        reason: error instanceof Error ? error.message : String(error),
+      };
+    }
+    if (!await isFacebookEventOgJpeg(bytes)) {
+      return { valid: false, kind: 'invalid', reason: 'image is not a 1200×675 JPEG' };
+    }
+    return { valid: true, kind: 'valid', reason: '' };
+  } catch (error) {
     await response?.body?.cancel().catch(() => {});
-    return false;
+    return {
+      valid: false,
+      kind: 'unavailable',
+      reason: `request failed: ${error instanceof Error ? error.message : String(error)}`,
+    };
   }
 }
 
 async function waitForFacebookJpeg(record) {
+  let result = { valid: false, kind: 'unavailable', reason: 'no verification attempt completed' };
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    if (await facebookJpegIsValid(record)) return true;
+    result = await inspectFacebookJpeg(record);
+    if (result.valid) return result;
     if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 750 * (attempt + 1)));
   }
-  return false;
+  return result;
 }
 
 async function ensureFacebookOgJpegs(assets, registry, assetDir) {
+  // `finally` handles ordinary exits; if a hosted runner is force-cancelled,
+  // its ephemeral OS temp directory is discarded with the runner instance.
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'event-facebook-og-'));
   let present = 0;
   let uploaded = 0;
+  let missing = 0;
+  let invalidOrUnavailable = 0;
   let failed = 0;
   try {
     for (const record of assets) {
@@ -128,9 +159,15 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
       }
 
       const key = facebookJpegKey(record);
-      if (await facebookJpegIsValid(record)) {
+      const existingJpeg = await inspectFacebookJpeg(record);
+      if (existingJpeg.valid) {
         present += 1;
         continue;
+      }
+      if (existingJpeg.kind === 'missing') missing += 1;
+      else {
+        invalidOrUnavailable += 1;
+        console.error(`${record.assetId}: existing Facebook preview needs repair (${existingJpeg.reason}).`);
       }
 
       try {
@@ -147,8 +184,9 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
         if (result.error || result.status !== 0 || !output.includes('✅ uploaded')) {
           throw new Error(output.trim().split('\n').slice(-1)[0] || 'R2 upload did not report success');
         }
-        if (!await waitForFacebookJpeg(record)) {
-          throw new Error('uploaded Facebook JPEG is not publicly available as a 1200×675 image/jpeg');
+        const verifiedUpload = await waitForFacebookJpeg(record);
+        if (!verifiedUpload.valid) {
+          throw new Error(`uploaded Facebook JPEG is not publicly available as a 1200×675 image/jpeg (${verifiedUpload.reason})`);
         }
         uploaded += 1;
       } catch (error) {
@@ -161,7 +199,7 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
 
-  console.error(`Facebook event OG JPEGs: ${present} already present, ${uploaded} uploaded, ${failed} failed.`);
+  console.error(`Facebook event OG JPEGs: ${present} verified, ${missing} missing, ${invalidOrUnavailable} invalid/unavailable, ${uploaded} uploaded, ${failed} failed.`);
 }
 
 if (!fs.existsSync(registryPath)) {
