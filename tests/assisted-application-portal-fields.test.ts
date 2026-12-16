@@ -2880,4 +2880,47 @@ describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guar
     expect(dobFilled).toMatchObject({ widget: 'workday-full-date', required: true, value: '1990-05-12' });
     expect(monthYearOnly).toMatchObject({ widget: 'workday-date', required: true, value: '03/2024' });
   });
+
+  it('matches chevron-prefixed sign-in buttons and resolves repeated script Apply CTAs beside unowned job-search bars', async () => {
+    const { SIGN_IN_RE } = await import('../scripts/assisted-application/lib/portal/account.mjs');
+    const { applicationEntryControlMatchesSelectedPosting } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
+    expect(SIGN_IN_RE.test('>> LOGIN')).toBe(true);
+    expect(SIGN_IN_RE.test('» Sign In')).toBe(true);
+    expect(SIGN_IN_RE.test('Log in →')).toBe(true);
+    expect(SIGN_IN_RE.test('Sign in to manage alerts')).toBe(false);
+
+    const postingUrl = 'https://www.adecco.com/de-ch/jobsuche/operaia-o-assemblaggio-manuale-locarno-ti/de34044e-5952-47e4-bd79-55818a50eb04';
+    const topApply = { id: 'b2', text: 'AUF DEN JOB BEWERBEN', frame: 0, disabled: false };
+    const bottomApply = { id: 'b4', text: 'AUF DEN JOB BEWERBEN', frame: 0, disabled: false };
+    const snapshot = {
+      url: postingUrl,
+      fields: [
+        { id: 'f1', kind: 'text', inputType: 'text', label: 'Jobs suchen', name: 'jobsearch-title', formId: '', required: false },
+        { id: 'f2', kind: 'combobox', inputType: 'text', label: 'Standort', formId: '', required: false },
+      ],
+      buttons: [
+        { id: 'b1', text: 'JOBSUCHE', frame: 0, disabled: false },
+        topApply,
+        { id: 'b3', text: 'JOB SPEICHERN', frame: 0, disabled: false },
+        bottomApply,
+      ],
+      links: [],
+      dialogs: [],
+    };
+    const context = {
+      applyUrl: postingUrl,
+      postingUrl,
+      allowSingleExternalApplicationEntry: true,
+      selectedPostingIsApplicationUrl: true,
+      job: { company: 'Adecco', title: 'Operaio a addetto a all\'assemblaggio manuale' },
+    };
+    const entries = applicationEntryControls(snapshot as any, context as any);
+    expect(entries).toEqual([topApply]);
+    expect(applicationEntryControlMatchesSelectedPosting({ name: 'Auf den Job bewerben' }, entries, snapshot as any, context as any)).toBe(true);
+
+    expect(applicationEntryControls({
+      ...snapshot,
+      fields: [{ id: 'f9', kind: 'text', inputType: 'email', label: 'E-Mail', formId: 'apply-form', required: true }],
+    } as any, context as any)).toEqual([]);
+  });
 });

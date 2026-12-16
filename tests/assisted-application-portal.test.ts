@@ -4555,4 +4555,38 @@ describe('portal: the candidate’s Swiss status and nationality', () => {
     expect(accepted.missingRequired).toEqual([]);
     expect(accepted.actions).toEqual([expect.objectContaining({ fieldId: 'f117', value: '1988-04-19' })]);
   });
+
+  it('autofills camelCase firstName, lastName, and phonePrefix controls (Adecco quick-apply)', async () => {
+    const { separatePhonePrefixMetadata } = await import('../scripts/assisted-application/lib/portal/fill.mjs');
+    const candidate = {
+      identity: { firstName: 'Alessandro', lastName: 'Manuel', email: 'alex@example.test', phone: '+393401234567' },
+      profile: {},
+      answers: {},
+      portalQuestionsAnswered: [],
+    };
+    const fields = [
+      { id: 'f3', kind: 'text', inputType: 'text', label: 'firstName', name: 'firstName', required: false },
+      { id: 'f5', kind: 'text', inputType: 'text', label: 'lastName', name: 'lastName', required: false },
+      {
+        id: 'f7',
+        kind: 'select',
+        inputType: 'select',
+        label: 'phonePrefix',
+        name: 'phonePrefix',
+        required: false,
+        options: [
+          { value: '+41', label: 'Switzerland (+41)' },
+          { value: '+39', label: 'Italy (+39)' },
+        ],
+      },
+      { id: 'f8', kind: 'text', inputType: 'text', label: 'phone', name: 'phone', required: false },
+    ];
+    expect(candidateAnswerForField(candidate as any, fields[0] as any)).toEqual({ value: 'Alessandro', source: 'identity' });
+    expect(candidateAnswerForField(candidate as any, fields[1] as any)).toEqual({ value: 'Manuel', source: 'identity' });
+    expect(candidateAnswerForField(candidate as any, fields[2] as any)).toEqual({ value: 'Italy (+39)', source: 'identity' });
+    expect(separatePhonePrefixMetadata(fields[3] as any, fields as any, candidate.identity.phone)).toEqual({
+      countryPrefix: '39',
+      separateCountryCode: true,
+    });
+  });
 });

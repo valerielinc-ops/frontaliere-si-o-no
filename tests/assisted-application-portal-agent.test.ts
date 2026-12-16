@@ -1494,4 +1494,17 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
       actions: [expect.objectContaining({ ref: 'e14', answer: '1988' })],
     });
   });
+
+  it('allows German posting-entry CTAs (Auf den Job bewerben) outside forms when entry is bound, while reserving form submits for the runner', async () => {
+    const { SUBMIT_RE } = await import('../scripts/assisted-application/lib/portal/fill.mjs');
+    expect(SUBMIT_RE.test('Apply for this position')).toBe(true);
+
+    const entryAction = act({ ref: 'e90', action: 'click', question: '', source: 'widget' });
+    const entryInfo = { name: 'AUF DEN JOB BEWERBEN', button: true, tag: 'button', inputType: '', editable: false, inForm: false, inList: false, submits: false, leaves: false };
+    expect(refusal(entryAction, entryInfo, { navigationEnabled: true, allowApplicationEntry: true })).toBe('');
+    expect(refusal(entryAction, entryInfo, { navigationEnabled: true, allowApplicationEntry: false })).toBe('final_submit_reserved');
+
+    const submitInfo = { name: 'Apply for this position', button: true, tag: 'button', inputType: '', editable: false, inForm: true, inList: false, submits: true, leaves: false };
+    expect(refusal(entryAction, submitInfo, { navigationEnabled: true, allowApplicationEntry: false })).toBe('final_submit_reserved');
+  });
 });

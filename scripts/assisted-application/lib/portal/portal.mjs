@@ -306,7 +306,7 @@ const AUTH_OUTCOME_POLL_MS = 500;
 // A posting-owned CTA is only provenance after an observable application
 // surface answers the click. Poll the page's existing structural evidence;
 // never turn the passage of time or a URL change alone into application proof.
-const POST_APPLICATION_ENTRY_EVIDENCE_TIMEOUT_MS = 6_000;
+const POST_APPLICATION_ENTRY_EVIDENCE_TIMEOUT_MS = 12_000;
 const POST_APPLICATION_ENTRY_EVIDENCE_POLL_MS = 1_000;
 // How long the link between the two account pages («Sign In» under the registration form, «Create Account»
 // under the sign-in one) gets to draw the other page.
@@ -3019,20 +3019,36 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
     && current.pathname === posting.pathname
     && Array.isArray(snapshot.fields) && snapshot.fields.length === 0
     && allEntries.length === 1 && publicDetailEntries.length === 1) return publicDetailEntries;
-  // On an exact, paid job detail route with no form fields, one script-only
-  // Apply control is the posting's entry even when the portal exposes no local
-  // requisition marker or vacancy text on the control. Keep this proof scoped
-  // to the immutable posting URL and a sole non-social CTA; final submission
-  // still requires the runner's separate binding and click guard.
+  // On an exact, paid job detail route with no application fields, identical
+  // script-only Apply buttons repeated on the posting (for example above and below
+  // the job description) are the posting's entry even when an unowned global
+  // job-search bar sits outside <header>. Keep this proof scoped to the
+  // immutable posting URL, zero application-owned/required/form fields, and
+  // one sole normalized CTA caption; final submission still requires separate binding.
+  const isUnownedSearchToolbarField = (field) => Boolean(field)
+    && !field.disabled && !field.chrome && field.required !== true && !field.formId
+    && !isApplicationOwnedPortalField(field)
+    && /\b(?:jobs?\s+suchen|job[-_\s]?search|suchbegriff|standort|ort\s*\/\s*plz|location|ville|localit[aà]|lieu)\b/i
+      .test([field.label, field.name, field.id, field.placeholder].filter(Boolean).join(' '));
+  const nonSearchFields = (Array.isArray(snapshot.fields) ? snapshot.fields : [])
+    .filter((field) => !field?.disabled && !field?.chrome
+      && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase())
+      && !isUnownedSearchToolbarField(field));
+  const detailRouteEntryAllowed = isFieldlessJobDetailRoute(context.postingUrl)
+    || context.selectedPostingIsApplicationUrl === true;
   if (context.allowSingleExternalApplicationEntry === true
     && posting && current
     && current.origin === posting.origin
     && current.pathname === posting.pathname
     && current.search === posting.search
-    && isFieldlessJobDetailRoute(context.postingUrl)
-    && Array.isArray(snapshot.fields) && snapshot.fields.length === 0
-    && scriptEntries.length === 1 && allEntries.length === 1
-    && publicDetailEntries.length === 1) return scriptEntries;
+    && detailRouteEntryAllowed
+    && nonSearchFields.length === 0
+    && !(Array.isArray(snapshot.dialogs) && snapshot.dialogs.length)
+    && scriptEntries.length >= 1 && scriptEntries.length === allEntries.length
+    && publicDetailEntries.length === allEntries.length
+    && new Set(scriptEntries.map((control) => applicationEntryLabel(control))).size === 1) {
+    return scriptEntries.slice(0, 1);
+  }
   if (posting && current && current.origin === posting.origin
     && current.pathname === posting.pathname && current.search === posting.search
     && isFieldlessJobDetailRoute(context.postingUrl)
@@ -3185,8 +3201,10 @@ export function applicationEntryControlMatchesSelectedPosting(actionInfo = {}, e
   const controls = [...(snapshot?.buttons || []), ...(snapshot?.links || [])]
     .filter((control) => !control?.disabled && !control?.chrome
       && (startsApplication(control?.text || control?.label) || isJobRoomExternalApplicationLabel(control)));
+  const controlLabels = new Set(controls.map((control) => normalizedApplicationEntryLabel(control?.text || control?.label)));
   return samePostingAddress(snapshot?.url, context.postingUrl)
-    && entries.length === 1 && controls.length === 1;
+    && entries.length === 1
+    && ((controls.length === 1) || (controlLabels.size === 1 && controlLabels.has(actionLabel) && candidates.length >= 1));
 }
 
 /** Carry posting proof through a runner-owned route transition only from the currently bound application page. */
