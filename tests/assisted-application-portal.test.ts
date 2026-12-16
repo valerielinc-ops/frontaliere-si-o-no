@@ -4348,4 +4348,91 @@ describe('portal: the candidate’s Swiss status and nationality', () => {
     expect(hasNewValidationText('Bitte füllen Sie alle Pflichtfelder aus.', preSubmitLegend)).toBe(true);
     expect(hasNewValidationText(preSubmitLegend, '')).toBe(true);
   });
+
+  it('browses and drills down Workday searchable referral prompts instead of failing on frontaliereticino.ch', async () => {
+    const { pickReferralSourceOption, questionTopic } = await import('../scripts/assisted-application/lib/portal/plan.mjs');
+    expect(questionTopic('Come ci hai conosciuto?*')).toBe('referral_source');
+    expect(questionTopic('Comment nous avez-vous connus ?*')).toBe('referral_source');
+    expect(pickReferralSourceOption(['LinkedIn', 'Indeed', 'StepStone'])).toBeNull();
+    expect(pickReferralSourceOption(['LinkedIn', 'Job Board (Indeed, LinkedIn, etc)'])?.label).toBe('Job Board (Indeed, LinkedIn, etc)');
+
+    const pageUrl = 'https://workday.localhost/apply';
+    let menuLevel = 'closed';
+    let input = 'frontaliereticino.ch';
+    let pill = '';
+    const originalDateNow = Date.now;
+    let clock = originalDateNow();
+    Date.now = () => clock;
+
+    const currentOptions = () => menuLevel === 'top'
+      ? ['Sito web aziendale', 'LinkedIn', 'Portale di lavoro', 'Passaparola']
+      : menuLevel === 'sub'
+        ? ['Indeed', 'LinkedIn', 'Altro']
+        : [];
+
+    const makeOption = (index: number) => ({
+      click: vi.fn(async () => {
+        const label = currentOptions()[index];
+        if (label === 'Portale di lavoro') {
+          menuLevel = 'sub';
+        } else if (label === 'Altro') {
+          pill = 'Altro';
+          input = '';
+          menuLevel = 'closed';
+        }
+      }),
+    });
+
+    const control = {
+      fill: vi.fn(async (value: string) => { input = value; }),
+      inputValue: vi.fn(async () => input),
+      getAttribute: vi.fn(async () => 'false'),
+      click: vi.fn(async () => {}),
+      press: vi.fn(async (key: string) => {
+        if (key === 'Backspace' || key.endsWith('+A')) return;
+        if (key === 'Enter' && input === '') menuLevel = 'top';
+      }),
+      pressSequentially: vi.fn(async (value: string) => { input = value; }),
+    };
+
+    const field = {
+      id: 'f1', kind: 'text', inputType: 'text', label: 'Come ci hai conosciuto?*',
+      value: '', search: true, options: [], required: true, frame: 0,
+    };
+    const frame = {
+      url: () => pageUrl,
+      evaluate: async () => ({
+        url: pageUrl, title: '', buttons: [], links: [], dialogs: [], captcha: false, passwordVisible: false, errors: [], text: '',
+        fields: [{ ...field, value: pill }],
+      }),
+      locator: (selector: string) => selector.includes('[role="option"]')
+        ? { allInnerTexts: async () => currentOptions(), nth: (index: number) => makeOption(index) }
+        : selector.includes('promptOption')
+          ? { allInnerTexts: async () => [], nth: () => ({ click: async () => {} }) }
+          : { first: () => control },
+    };
+    const page = {
+      url: () => pageUrl,
+      title: async () => '',
+      frames: () => [frame],
+      mainFrame: () => frame,
+      waitForTimeout: vi.fn(async (ms: number) => { clock += ms; }),
+    };
+
+    try {
+      const result = await applyActions(page as any, [field], [{
+        fieldId: 'f1', action: 'fill', value: 'frontaliereticino.ch', source: 'rule',
+      }], {}, { pause: async () => {} });
+      expect(result).toEqual([{ fieldId: 'f1', ok: true }]);
+      expect(pill).toBe('Altro');
+
+      // Already-committed generic pill must not be clobbered on replan.
+      const heldResult = await applyActions(page as any, [{ ...field, value: 'Portale di lavoro' }], [{
+        fieldId: 'f1', action: 'fill', value: 'frontaliereticino.ch', source: 'rule',
+      }], {}, { pause: async () => {} });
+      expect(heldResult).toEqual([{ fieldId: 'f1', ok: true }]);
+    } finally {
+      Date.now = originalDateNow;
+    }
+  });
 });

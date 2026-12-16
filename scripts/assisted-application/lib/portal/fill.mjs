@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { asksHeldStatus, isNationalityField, isPermitField, nationalityLabelOf, nationalityOf } from '../../../../functions/src/lib/permitStatus.js';
-import { addressQuestionTopic, permitBooleanOptionLabel, questionTopic } from './plan.mjs';
+import { addressQuestionTopic, isReferralSourceTopic, permitBooleanOptionLabel, pickReferralSourceOption, questionTopic } from './plan.mjs';
 import { countryCodeOfLabel, formatPhoneForField, phoneCountryCode, phoneDialCode } from '../../../../functions/src/lib/phoneNormalization.js';
 import { residenceCountryCode } from './residence-address.mjs';
 import { isStudyFieldQuestion, studyFieldSearchKeys } from '../../../../functions/src/assistedApplicationPlatformDefaults.js';
@@ -502,6 +502,127 @@ async function fillText(locator, value) {
  * typed value is picked; with no such option the focus moves on (Tab, not
  * Escape, which would close a surrounding dialog).
  */
+const PROMPT_VISIBLE_SELECTORS = [
+  '[role="option"]:visible',
+  '[data-automation-id="promptOption"]:visible, [data-automation-id="selectOption"]:visible',
+];
+
+const isSearchableReferralField = (field) => Boolean(field?.search && isReferralSourceTopic(field));
+
+async function readVisiblePromptOptions(frame) {
+  for (const selector of PROMPT_VISIBLE_SELECTORS) {
+    const promptLocator = frame.locator(selector);
+    const raw = typeof promptLocator.allInnerTexts === 'function'
+      ? await promptLocator.allInnerTexts().catch(() => [])
+      : [];
+    const labels = raw.map((label) => String(label || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (labels.length) return { locator: promptLocator, labels };
+  }
+  return { locator: frame.locator(PROMPT_VISIBLE_SELECTORS[0]), labels: [] };
+}
+
+async function waitForPromptOptions(page, frame, timeoutMs = 2000) {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    const current = await readVisiblePromptOptions(frame);
+    if (current.labels.length || Date.now() >= deadline) return current;
+    await page.waitForTimeout(200);
+  }
+}
+
+async function resetSearchInput(locator) {
+  await Promise.resolve(locator.click({ force: true, timeout: ACTION_TIMEOUT_MS })).catch(() => {});
+  const current = await Promise.resolve(locator.inputValue?.()).catch(() => '');
+  if (current) {
+    await Promise.resolve(locator.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A')).catch(() => {});
+    await Promise.resolve(locator.press('Backspace')).catch(() => {});
+    const afterBackspace = await Promise.resolve(locator.inputValue?.()).catch(() => '');
+    if (afterBackspace) await Promise.resolve(locator.fill('', { timeout: ACTION_TIMEOUT_MS })).catch(() => {});
+  }
+}
+
+/**
+ * Workday referral-source prompts (`Come ci hai conosciuto?*`, `How did you hear about us?`) use
+ * `<input data-uxi-widget-type="selectinput">` with category/sub-category menus that reject free-text URLs.
+ * Browse empty categories first, then probe localized generic job-board/website/internet keywords, drilling
+ * down up to 3 levels while never selecting a named third-party competitor.
+ */
+async function fillSearchableReferral(page, field, locator, fallbackValue) {
+  if (await searchValueCommitted(page, field, locator, fallbackValue)) return;
+  if (field.value && pickReferralSourceOption([field.value])) return;
+  const frame = page.frames()[field.frame || 0] || page.mainFrame();
+  const seen = [];
+  const remember = (labels) => {
+    for (const label of labels) {
+      if (!seen.includes(label) && seen.length < 40) seen.push(label);
+    }
+  };
+
+  const tryPickFromOpenPrompt = async (initial) => {
+    let current = initial;
+    for (let depth = 0; depth < 3; depth += 1) {
+      if (!current.labels.length) current = await waitForPromptOptions(page, frame, 1800);
+      remember(current.labels);
+      const matched = pickReferralSourceOption(current.labels, fallbackValue);
+      if (!matched) return false;
+      await current.locator.nth(matched.index).click({ timeout: 4000 }).catch(() => {});
+      const priorKey = current.labels.join('\n');
+      let advanced = false;
+      for (const deadline = Date.now() + 1800; Date.now() < deadline;) {
+        await page.waitForTimeout(250);
+        if (await searchValueCommitted(page, field, locator, matched.label)) return true;
+        const next = await readVisiblePromptOptions(frame);
+        remember(next.labels);
+        if (next.labels.length && next.labels.join('\n') !== priorKey) {
+          current = next;
+          advanced = true;
+          break;
+        }
+      }
+      if (await searchValueCommitted(page, field, locator, matched.label)) return true;
+      if (!advanced) return false;
+    }
+    return false;
+  };
+
+  // Phase 1: open top-level categories with an empty query (Workday prompt browse).
+  await resetSearchInput(locator);
+  await Promise.resolve(locator.press('Enter')).catch(() => {});
+  let open = await waitForPromptOptions(page, frame, 2400);
+  if (!open.labels.length) {
+    await Promise.resolve(locator.press('ArrowDown')).catch(() => {});
+    open = await waitForPromptOptions(page, frame, 1200);
+  }
+  if (open.labels.length && await tryPickFromOpenPrompt(open)) return;
+
+  // Phase 2: filter with generic job-board/website/internet/other keywords (or the fallback URL on hybrid inputs).
+  const probes = ['job board', 'portale', 'lavoro', 'sito web', 'internet', 'website', 'altro', 'other', fallbackValue]
+    .map((item) => String(item || '').trim())
+    .filter((item, index, list) => item && list.indexOf(item) === index);
+  for (const query of probes) {
+    await resetSearchInput(locator);
+    await fillText(locator, query);
+    await Promise.resolve(locator.press('Enter')).catch(() => {});
+    const deadline = Date.now() + 1600;
+    for (;;) {
+      await page.waitForTimeout(250);
+      if (await searchValueCommitted(page, field, locator, query)) return;
+      const probeOptions = await readVisiblePromptOptions(frame);
+      if (probeOptions.labels.length) {
+        if (await tryPickFromOpenPrompt(probeOptions)) return;
+        break;
+      }
+      if (Date.now() >= deadline) break;
+    }
+    if (await searchValueCommitted(page, field, locator, query)) return;
+  }
+
+  await Promise.resolve(locator.press('Tab')).catch(() => {});
+  const failure = new Error(seen.length ? 'option_not_found' : 'suggestion_not_chosen');
+  if (seen.length) failure.suggestions = seen;
+  throw failure;
+}
+
 async function pickSuggestion(page, field, locator, value) {
   const frame = page.frames()[field.frame || 0] || page.mainFrame();
   const options = frame.locator('[role="option"]:visible');
@@ -1399,9 +1520,12 @@ export async function applyActions(page, fields, actions, files, {
         await fillUmantisDate(page, field, locator, action.value);
       } else if (field.widget === 'workday-date') {
         await fillWorkdayDate(locator, action.value);
-      } else if (field.search && searchHolds(field.value, action.value)) {
+      } else if (field.search && (searchHolds(field.value, action.value)
+        || (isSearchableReferralField(field) && Boolean(pickReferralSourceOption([field.value]))))) {
         // The search box already holds this answer (Workday sets the phone code with the country): typed
         // and chosen again, it would be the chosen value that gets clicked.
+      } else if (isSearchableReferralField(field)) {
+        await fillSearchableReferral(page, field, locator, action.value);
       } else {
         // A long text is shortened at a sentence end, never cut in the middle of one.
         const topic = questionTopic(field.label, field.context, field);

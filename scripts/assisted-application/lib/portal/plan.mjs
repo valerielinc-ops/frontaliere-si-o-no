@@ -776,7 +776,7 @@ const NON_RESIDENCE_ADDRESS_RE = /\b(?:birth|born|nascit\w*|geburt\w*|naissance|
 const EMPLOYMENT_CONTEXT_RE = /\b(?:employer|company|azienda|arbeitgeber|entreprise|soci[ée]t[ée]|(?:work|employment|professional|career|job)\s+(?:history|experience)|work(?:place|\s+(?:location|country|city|town|address|postal(?:\s+code)?))|job\s+(?:location|city|town|address|postal(?:\s+code)?)|office|headquarters|sede|datore\s+di\s+lavoro)\b/i;
 const PREFERRED_WORKLOAD_RE = /\b(?:workload|work(?:ing)? percentage|employment percentage|employment level|pensum|carico di lavoro|percentuale di lavoro|grado di occupazione|tasso di occupazione|taux d['’]activit[ée]|pourcentage de travail)\b/i;
 const CURRENT_WORKLOAD_RE = /\b(?:current|currently|present|actual|attuale|attualmente|derzeit|zurzeit|actuel(?:le)?|gegenw(?:ä|ae)rtig)\b/i;
-const REFERRAL_SOURCE_QUESTION_RE = /\b(?:how (?:did|do) you (?:hear|learn|find out)|where did you (?:hear|find out)|how did you find (?:the )?(?:job|position|role)|come (?:hai|ha|avete) (?:saputo|scoperto|trovato)|come (?:sei|è) venut[oa] a conoscenza|come (?:hai|ha) conosciuto|como voc(?:ê|e) conheceu|wie haben (?:sie|du) (?:von|über|ueber)|wie sind sie auf|wie bist du auf|comment (?:avez-vous|as-tu) (?:entendu|découvert|connu)|source (?:of|for) (?:your )?(?:application|candidature)|referral source)\b/i;
+const REFERRAL_SOURCE_QUESTION_RE = /\b(?:how (?:did|do) you (?:hear|learn|find out)|where did you (?:hear|find out)|how did you find (?:the )?(?:job|position|role)|come (?:hai|ha|avete) (?:saputo|scoperto|trovato)|come (?:sei|è|siete) venut[oaie] a conoscenza|come (?:(?:ci|la|vi)\s+)?(?:hai|ha|avete) conosciuto|como voc(?:ê|e) conheceu|wie haben (?:sie|du) (?:von|über|ueber)|wie sind sie auf|wie bist du auf|comment (?:avez-vous|as-tu|nous avez-vous|nous as-tu) (?:entendu|découvert|connu)|comment nous avez-vous connus|source (?:of|for) (?:your )?(?:application|candidature)|referral source)\b/i;
 const REFERRAL_SOURCE_DETAIL_RE = /^\s*(?:please specify|specify|indicate|enter|provide|describe)\s+(?:the\s+)?source\s*[?:]?\s*$/i;
 const START_DATE_QUESTION_RE = /\b(?:earliest (?:possible )?(?:start(?:ing)? date|date (?:you can|to) start)|when can you start|available to start|start(?:ing)? date|date of starting|date you can start|begin(?:ning)? of employment|entry date|date d['’]entr[ée]e|date de prise de fonction|data di inizio|data di assunzione|eintrittsdatum|fr(?:ü|ueh)estm(?:ö|oe)glicher start)\b/i;
 const CONTEXTUAL_START_DATE_LABEL_RE = /^\s*(?:start(?:ing)? date|date of starting|entry date|date d['’]entr[ée]e|data di inizio)(?:\s*(?::\s*)?\(?\s*(?:[dtgj]{1,4}[./-]m{1,4}[./-][ayj]{2,4}|[ayj]{4}[./-]m{1,2}[./-][dtgj]{1,2})\s*\)?)?\s*[?:]?\s*$/i;
@@ -1800,33 +1800,54 @@ function salutationFieldAnswer(candidate, field, previous = '') {
   return matches.length === 1 ? { value: String(matches[0]?.label ?? matches[0]), source: 'answers' } : null;
 }
 
-const REFERRAL_JOB_BOARD_OPTION_RE = /\b(?:online\s+)?(?:job\s*(?:board|portal|site|website)|career\s+(?:site|portal)|employment\s+(?:site|portal)|stellen(?:portal|b[oö]rse|boerse)|job[böo]rse|portail\s+d['’]?emploi|site\s+d['’]?emploi|portale?\s+(?:di\s+)?lavoro|sito\s+(?:di\s+)?annunci)\b/i;
-const REFERRAL_OTHER_WEBSITE_RE = /\b(?:other\s+(?:website|web\s*site)|autre\s+site|altro\s+sito|altra\s+pagina\s+web|sonstige\s+webseite)\b/i;
-const REFERRAL_INTERNET_OPTION_RE = /\b(?:internet|web\s+search|search\s+engine|websuche|ricerca\s+online|recherche\s+(?:sur\s+)?internet)\b/i;
+const REFERRAL_JOB_BOARD_OPTION_RE = /\b(?:online\s+)?(?:job[s]?\s*(?:board|portal|site|website|aggregator|search\s+site)s?|career\s+(?:site|portal)|employment\s+(?:site|portal)|external\s+career|stellen(?:portal|b[oö]rse|boerse)|job[böo]rse|portail\s+d['’]?emploi|site\s+d['’]?emploi|portal[ei]?\s+(?:di\s+)?lavoro|sito\s+(?:web\s+)?(?:di\s+)?(?:annunci|lavoro|offerte)|offerte\s+di\s+lavoro)\b/i;
+const REFERRAL_OTHER_WEBSITE_RE = /\b(?:other\s+(?:website|web\s*site)|autre\s+site|altro\s+sito(?:\s+web)?|altra\s+pagina\s+web|sonstige\s+webseite)\b/i;
+const REFERRAL_INTERNET_OPTION_RE = /\b(?:internet|web\s+search|search\s+engine|websuche|ricerca\s+online|ricerca\s+(?:su\s+)?internet|recherche\s+(?:sur\s+)?internet|online\s+(?:search|ads|advertising)|sito\s+web|website)\b/i;
+// Standalone competitor/social names ("LinkedIn", "Indeed", "StepStone") are never picked because the candidate came
+// through frontaliereticino.ch; a generic category mentioning examples ("Job Board (Indeed, LinkedIn, etc)") is allowed.
+const NAMED_REFERRAL_COMPETITOR_RE = /\b(?:indeed|linkedin|glassdoor|monster|stepstone|xing|jobs\.ch|jobup|infojobs|jobscout24|jooble|ziprecruiter|careerbuilder|totaljobs|seek|adzuna|kununu|facebook|instagram|twitter|tiktok|youtube|reddit)\b/i;
+
+export function isReferralSourceTopic(field) {
+  const topic = questionTopic(field?.label, field?.context, field);
+  return ['referral_source', 'referral_source_detail'].includes(topic);
+}
+
+/** Rank safe generic referral-source options (preferring job boards over website/internet over "other"). */
+export function pickReferralSourceOption(options = [], preferredValue = '') {
+  const wanted = String(preferredValue || '').toLowerCase().trim();
+  const list = Array.isArray(options) ? options : [];
+  const ranked = list.map((option, index) => {
+    const label = String(typeof option === 'string' ? option : option?.label ?? '').trim();
+    if (!label) return { label: '', index, score: 0 };
+    if (wanted && label.toLowerCase() === wanted) return { label, index, score: 10 };
+    const isGenericJobBoard = REFERRAL_JOB_BOARD_OPTION_RE.test(label);
+    if (NAMED_REFERRAL_COMPETITOR_RE.test(label) && !isGenericJobBoard) {
+      return { label, index, score: 0 };
+    }
+    // A job board that is also the internet («Internet/Stellenportal», Stellenportal Bund) is ours over a named
+    // board of the employer's own («Stellenportal Bund»): the posting was found on frontaliereticino.ch.
+    const score = isGenericJobBoard ? 4 + (REFERRAL_INTERNET_OPTION_RE.test(label) ? 1 : 0)
+      : REFERRAL_OTHER_WEBSITE_RE.test(label) ? 3
+        : REFERRAL_INTERNET_OPTION_RE.test(label) ? 2
+          : /^\s*(?:other|others|altro|altra|autre|andere|sonstiges|sonstige)(?:\s*[\(:-].*)?\s*$/i.test(label) ? 1 : 0;
+    return { label, index, score };
+  }).filter((option) => option.label && option.score > 0);
+  if (!ranked.length) return null;
+  const bestScore = Math.max(...ranked.map((option) => option.score));
+  const best = ranked.filter((option) => option.score === bestScore);
+  return best.length === 1 ? best[0] : null;
+}
 
 function referralSourceAnswer(field) {
-  const topic = questionTopic(field?.label, field?.context, field);
-  if (!['referral_source', 'referral_source_detail'].includes(topic)) return null;
+  if (!isReferralSourceTopic(field)) return null;
   const options = Array.isArray(field?.options) ? field.options : [];
   if (!options.length) {
     return ['text', 'textarea'].includes(field?.kind) || ['text', 'textarea'].includes(field?.inputType)
       ? { value: 'frontaliereticino.ch', source: 'rule' }
       : null;
   }
-  const ranked = options.map((option) => {
-    const label = String(typeof option === 'string' ? option : option?.label ?? '').trim();
-    // A job board that is also the internet («Internet/Stellenportal», Stellenportal Bund) is ours over a named
-    // board of the employer's own («Stellenportal Bund»): the posting was found on frontaliereticino.ch.
-    const score = REFERRAL_JOB_BOARD_OPTION_RE.test(label) ? 4 + (REFERRAL_INTERNET_OPTION_RE.test(label) ? 1 : 0)
-      : REFERRAL_OTHER_WEBSITE_RE.test(label) ? 3
-        : REFERRAL_INTERNET_OPTION_RE.test(label) ? 2
-          : /^\s*(?:other|others|altro|altra|autre|andere|sonstiges|sonstige)(?:\s*[\(:-].*)?\s*$/i.test(label) ? 1 : 0;
-    return { label, score };
-  }).filter((option) => option.label && option.score > 0);
-  if (!ranked.length) return null;
-  const bestScore = Math.max(...ranked.map((option) => option.score));
-  const best = ranked.filter((option) => option.score === bestScore);
-  return best.length === 1 ? { value: best[0].label, source: 'rule' } : null;
+  const picked = pickReferralSourceOption(options);
+  return picked ? { value: picked.label, source: 'rule' } : null;
 }
 
 function isInferredProfileLanguageAnswer(candidate, field, answer) {
