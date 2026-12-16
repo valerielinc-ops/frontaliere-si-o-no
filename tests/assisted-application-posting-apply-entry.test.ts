@@ -174,6 +174,28 @@ describe('a fieldless, bound posting page: its sole application link is the entr
       };
       expect(applicationEntryControls({ url: employerDetail, fields: searchFields, buttons: [otherJobCard], links: [], dialogs: [] } as any, matchingContext as any)).toEqual([]);
       expect(applicationEntryControls({ url: employerDetail, fields: searchFields, buttons: [otherEmployerCard], links: [], dialogs: [] } as any, matchingContext as any)).toEqual([]);
+
+      const acmeBaselUrl = 'https://jobs.acme.example/jobs/data-analyst-basel';
+      const acmeContext = {
+        applyUrl: acmeBaselUrl,
+        postingUrl: acmeBaselUrl,
+        sourceProtocol: null,
+        postingRouteProof: null,
+        job: { company: 'Acme', title: 'Data Analyst Basel' },
+        allowSingleExternalApplicationEntry: true,
+        selectedPostingIsApplicationUrl: true,
+        postingMatch: 'match',
+      };
+      const zurichCard = {
+        id: 'cta-zrh',
+        text: 'Apply now',
+        label: 'Apply now',
+        href: '',
+        formId: '',
+        frame: 0,
+        vacancyContext: 'Data Analyst Zürich Apply now',
+      };
+      expect(applicationEntryControls({ url: acmeBaselUrl, fields: searchFields, buttons: [zurichCard], links: [], dialogs: [] } as any, acmeContext as any)).toEqual([]);
     });
   });
 });

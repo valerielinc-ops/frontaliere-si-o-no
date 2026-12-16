@@ -2699,12 +2699,16 @@ function selectedPostingCardMatchesSlugRole(localContext, postingUrl, job = {}) 
   if (!localWords.length) return false;
   const variantMatch = (word, pool) => pool.some((seen) => seen === word
     || (word.length >= 6 && Math.abs(seen.length - word.length) <= 2 && seen.slice(0, word.length - 2) === word.slice(0, word.length - 2)));
+  const locationWords = [...new Set(nameWords(job?.location || '').filter((word) => word.length >= 4))];
+  const slugLocationWords = locationWords.filter((word) => variantMatch(word, pathnameWords));
+  if (slugLocationWords.some((word) => !variantMatch(word, localWords))) return false;
   return jobTitleCandidates(job).some((title) => {
     const titleWords = [...new Set(nameWords(title).filter((word) => word.length >= 4))];
     if (!titleWords.length) return false;
+    const slugTitleWords = titleWords.filter((word) => variantMatch(word, pathnameWords));
     const needed = Math.max(Math.min(2, titleWords.length), Math.ceil(titleWords.length / 2));
-    const matched = titleWords.filter((word) => variantMatch(word, localWords) && variantMatch(word, pathnameWords));
-    return matched.length >= needed;
+    return slugTitleWords.length >= needed
+      && slugTitleWords.every((word) => variantMatch(word, localWords));
   });
 }
 

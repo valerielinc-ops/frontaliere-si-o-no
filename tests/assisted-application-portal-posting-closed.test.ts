@@ -151,14 +151,17 @@ function afterRegistration(fixture: ReturnType<typeof fakePage>, landing: string
 }
 
 async function run(landing: string, { ownerRetry = false } = {}) {
-  const fixture = fakePage([REGISTRATION], { url: 'https://career2.successfactors.eu/career?company=STZH&career_job_req_id=1' });
+  const sfUrl = 'https://career2.successfactors.eu/career?company=STZH&career_job_req_id=1';
+  const postingUrl = 'https://jobs.example.test/job/Sachbearbeiter-Synthetisch/1/';
+  const fixture = fakePage([REGISTRATION], { url: sfUrl });
   const seen = afterRegistration(fixture, landing);
   const { page } = fixture;
   const context: any = { on: () => {}, off: () => {}, pages: () => [page], newPage: async () => page, close: async () => {}, waitForEvent: async () => null, addInitScript: async () => {} };
   page.context = () => context;
   const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
   const result = await submitViaPortal({
-    applyUrl: page.url(), job: { title: 'Sachbearbeiter Synthetisch', company: 'Stadt Zürich' }, language: 'de', candidateLocale: 'de',
+    applyUrl: page.url(), postingUrl, postingRouteProof: { via: 'successfactors', postingUrl, applyUrl: sfUrl },
+    job: { title: 'Sachbearbeiter Synthetisch', company: 'Stadt Zürich' }, language: 'de', candidateLocale: 'de',
     candidate: { identity: { email: 'alias@example.test', firstName: 'Test', lastName: 'Kandidat', address: { country: 'CH' } }, profile: {} },
     files: {}, skipPostingCheck: ownerRetry, maxSteps: 2, codex: async () => ({ actions: [], missingRequired: [] }), launch: async () => browser,
     accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
