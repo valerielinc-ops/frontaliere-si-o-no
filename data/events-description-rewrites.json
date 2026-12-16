@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-16T08:31:48.185Z",
+  "generatedAt": "2026-12-16T19:19:22.630Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -565,6 +565,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T17:24:36.832Z"
+    },
+    "fr-agenda:assermentation-de-legp-2026::4657a2cb752d0902377d5b910c1d52dd4d834d226bcff9e86c8e6ad35af8fc0c": {
+      "id": "fr-agenda:assermentation-de-legp-2026",
+      "sourceDescriptionHash": "4657a2cb752d0902377d5b910c1d52dd4d834d226bcff9e86c8e6ad35af8fc0c",
+      "description": "L’appuntamento è classificato come spettacolo-concerto a Friburgo. È legato al giuramento dell’EGP.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è classificato come spettacolo-concerto a Friburgo. È legato al giuramento dell’EGP.",
+        "en": "The event is listed as a concert performance in Fribourg. It is connected with the swearing-in of the EGP.",
+        "de": "Die Veranstaltung ist als Konzert und Aufführung in Freiburg aufgeführt. Sie steht im Zusammenhang mit der Vereidigung der EGP.",
+        "fr": "Cette rencontre est répertoriée comme spectacle-concert à Fribourg. Elle est liée à l’assermentation de l’EGP."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:02:08.793Z"
     },
     "fr-agenda:audition-commune-cuivres::1a2e22c0e666fc120abac0fcfaec23f2253b559b02f700d5a09e83fb06e65fe7": {
       "id": "fr-agenda:audition-commune-cuivres",
@@ -46150,6 +46164,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T22:21:10.435Z"
     },
+    "guidle:Ad6SmTk::52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8": {
+      "id": "guidle:Ad6SmTk",
+      "sourceDescriptionHash": "52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8",
+      "description": "La discesa con torce è un evento di après-ski a Lauchernalp. Si svolge a Wiler (Lötschen).",
+      "descriptionByLocale": {
+        "it": "La discesa con torce è un evento di après-ski a Lauchernalp. Si svolge a Wiler (Lötschen).",
+        "en": "The torchlit descent is an après-ski event at Lauchernalp. It takes place in Wiler (Lötschen).",
+        "de": "Die Abfahrt mit Fackeln ist eine Après-Ski-Veranstaltung auf der Lauchernalp. Sie findet in Wiler (Lötschen) statt.",
+        "fr": "La descente aux flambeaux est un rendez-vous d’après-ski à Lauchernalp. Elle se déroule à Wiler (Lötschen)."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:04:58.224Z"
+    },
     "guidle:Ad7CcPy::b17e82e0bc0fa772192876da9a3405525de840bedf5642a2614d42fbc990c3b2": {
       "id": "guidle:Ad7CcPy",
       "sourceDescriptionHash": "b17e82e0bc0fa772192876da9a3405525de840bedf5642a2614d42fbc990c3b2",
@@ -61270,6 +61298,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T00:13:53.356Z"
     },
+    "guidle:AJStA9a::2b118850ce5e8923fc499f1e20debf09eba48c4c5532a146959ce466ab77a463": {
+      "id": "guidle:AJStA9a",
+      "sourceDescriptionHash": "2b118850ce5e8923fc499f1e20debf09eba48c4c5532a146959ce466ab77a463",
+      "description": "L’evento è una festa di fine anno presso l’Hotel Schweizerhof di Lucerna. La musica è affidata al DJ Andy Wolf.",
+      "descriptionByLocale": {
+        "it": "L’evento è una festa di fine anno presso l’Hotel Schweizerhof di Lucerna. La musica è affidata al DJ Andy Wolf.",
+        "en": "The event is a New Year’s Eve party at Hotel Schweizerhof in Lucerne. DJ Andy Wolf provides the music.",
+        "de": "Im Hotel Schweizerhof in Luzern findet eine Silvesterparty statt. Für die Musik sorgt DJ Andy Wolf.",
+        "fr": "Une soirée de réveillon est organisée à l’Hotel Schweizerhof, à Lucerne. DJ Andy Wolf assure la musique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:00:51.996Z"
+    },
     "guidle:AjsVcqt::34c2e5d2d710a71baac7e2818c601fa53ad1d7335ce737622a44270fd405d427": {
       "id": "guidle:AjsVcqt",
       "sourceDescriptionHash": "34c2e5d2d710a71baac7e2818c601fa53ad1d7335ce737622a44270fd405d427",
@@ -62628,6 +62670,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T20:15:08.465Z"
     },
+    "guidle:AkEar3Q::784e1c26101bf366faa917c9e3d74ab607a30d9ea5867c2f4728757d234ad702": {
+      "id": "guidle:AkEar3Q",
+      "sourceDescriptionHash": "784e1c26101bf366faa917c9e3d74ab607a30d9ea5867c2f4728757d234ad702",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Plaza Klub; cantone: ZH; categoria: Acid; data: 2027-03-01; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Plaza Klub; cantone: ZH; categoria: Acid; data: 2027-03-01; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Plaza Klub; canton: ZH; category: Acid; date: 2027-03-01; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Plaza Klub; kanton: ZH; kategorie: Acid; datum: 2027-03-01; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Plaza Klub; canton: ZH; catégorie: Acid; date: 2027-03-01; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:53:19.423Z"
+    },
     "guidle:AkeD7pF::49d68dffc99687b132c046efdea107652fbeb05fd2511341daaef01ec38540ff": {
       "id": "guidle:AkeD7pF",
       "sourceDescriptionHash": "49d68dffc99687b132c046efdea107652fbeb05fd2511341daaef01ec38540ff",
@@ -63761,6 +63817,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T01:36:23.156Z"
+    },
+    "guidle:AkQHEaR::e16b1f41b775eee3e5313fb6492903781cd82c888110a01e83124f2071016872": {
+      "id": "guidle:AkQHEaR",
+      "sourceDescriptionHash": "e16b1f41b775eee3e5313fb6492903781cd82c888110a01e83124f2071016872",
+      "description": "Alla Mahogany Hall di Berna si tiene un appuntamento dedicato allo swing. È una serata di ballo accompagnata da musica swing.",
+      "descriptionByLocale": {
+        "it": "Alla Mahogany Hall di Berna si tiene un appuntamento dedicato allo swing. È una serata di ballo accompagnata da musica swing.",
+        "en": "Mahogany Hall Bern hosts an event dedicated to swing. It is a dance evening accompanied by swing music.",
+        "de": "In der Mahogany Hall Bern findet ein Abend rund um Swing statt. Es handelt sich um einen Tanzabend mit Swingmusik.",
+        "fr": "Le Mahogany Hall Bern accueille une soirée consacrée au swing. Il s’agit d’une soirée dansante accompagnée de musique swing."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:05:05.640Z"
     },
     "guidle:AKqjtai::0c72f8842cc77284e985340f3a12ddefc93dc1876322357bf60fc2f707a9ee28": {
       "id": "guidle:AKqjtai",
@@ -66254,6 +66324,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T17:17:37.159Z"
     },
+    "guidle:AmAktTd::4e2fc0793855d37f49ddac28b3da21f7f30e73fabb7b78b2f14a73c419be011a": {
+      "id": "guidle:AmAktTd",
+      "sourceDescriptionHash": "4e2fc0793855d37f49ddac28b3da21f7f30e73fabb7b78b2f14a73c419be011a",
+      "description": "Al Lesamis.Club Aarau è in programma una festa di fine anno. L’evento è presentato come aperto a tutti.",
+      "descriptionByLocale": {
+        "it": "Al Lesamis.Club Aarau è in programma una festa di fine anno. L’evento è presentato come aperto a tutti.",
+        "en": "A year-end party is scheduled at Lesamis.Club Aarau. The event is presented as open to everyone.",
+        "de": "Im Lesamis.Club Aarau ist eine Silvesterfeier vorgesehen. Die Veranstaltung wird als offen für alle beschrieben.",
+        "fr": "Une fête de fin d’année est prévue au Lesamis.Club Aarau. L’événement est présenté comme ouvert à tous."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:09:11.332Z"
+    },
     "guidle:AMAwd3y::5d5678cfc7053c1341f6c0c3546a15f03954499d590ba5bebd691dc0656a2f67": {
       "id": "guidle:AMAwd3y",
       "sourceDescriptionHash": "5d5678cfc7053c1341f6c0c3546a15f03954499d590ba5bebd691dc0656a2f67",
@@ -68353,6 +68437,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T14:17:15.814Z"
+    },
+    "guidle:An8bfA3::39109cd6e3b5e5db33d461b365e9aa883cb33862d12b42c8de9bcebeffeeb5c1": {
+      "id": "guidle:An8bfA3",
+      "sourceDescriptionHash": "39109cd6e3b5e5db33d461b365e9aa883cb33862d12b42c8de9bcebeffeeb5c1",
+      "description": "Tommy Vercetti, Dezmond Dez e Manillio propongono rap in dialetto. La festa natalizia si svolge al Bierhübeli.",
+      "descriptionByLocale": {
+        "it": "Tommy Vercetti, Dezmond Dez e Manillio propongono rap in dialetto. La festa natalizia si svolge al Bierhübeli.",
+        "en": "Tommy Vercetti, Dezmond Dez and Manillio perform rap in dialect. The Christmas party takes place at Bierhübeli.",
+        "de": "Tommy Vercetti, Dezmond Dez und Manillio präsentieren Rap in Mundart. Die Weihnachtsfeier findet im Bierhübeli statt.",
+        "fr": "Tommy Vercetti, Dezmond Dez et Manillio proposent du rap en dialecte. La fête de Noël se déroule au Bierhübeli."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:05:19.799Z"
     },
     "guidle:AN8peuj::cda6857873e917554b20083e37158834829ea2c8242f4303a9fae6baff20c3f5": {
       "id": "guidle:AN8peuj",
@@ -76194,6 +76292,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:21:17.080Z"
     },
+    "guidle:ARHy7Jq::d06dfba4eb31b4ff5913efb04972e0c17a0aad03501c2fcb043743b8c586194f": {
+      "id": "guidle:ARHy7Jq",
+      "sourceDescriptionHash": "d06dfba4eb31b4ff5913efb04972e0c17a0aad03501c2fcb043743b8c586194f",
+      "description": "L’appuntamento è un pomeriggio danzante presso l’Hotel & Restaurant Schützen a Rheinfelden. La musica dei Moody Tunes accompagna valzer, fox, cha-cha-cha, jive e tango.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è un pomeriggio danzante presso l’Hotel & Restaurant Schützen a Rheinfelden. La musica dei Moody Tunes accompagna valzer, fox, cha-cha-cha, jive e tango.",
+        "en": "This is a dance afternoon at Hotel & Restaurant Schützen in Rheinfelden. The Moody Tunes provide music for waltz, foxtrot, cha-cha-cha, jive and tango.",
+        "de": "Der Anlass ist ein Tanznachmittag im Hotel & Restaurant Schützen in Rheinfelden. Die Moody Tunes spielen Musik zu Walzer, Fox, Cha-Cha-Cha, Jive und Tango.",
+        "fr": "Ce rendez-vous est un après-midi dansant à l’Hotel & Restaurant Schützen, à Rheinfelden. Les Moody Tunes interprètent des morceaux de valse, de fox, de cha-cha-cha, de jive et de tango."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:54:46.020Z"
+    },
     "guidle:ARi3miJ::65295c2f7aa691e0045a2cc694fece4dfedc42759c7468c4cbf7a70bf5b3378b": {
       "id": "guidle:ARi3miJ",
       "sourceDescriptionHash": "65295c2f7aa691e0045a2cc694fece4dfedc42759c7468c4cbf7a70bf5b3378b",
@@ -76207,6 +76319,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:17:16.658Z"
+    },
+    "guidle:ARJ6Gbt::ccb35544a748134b220ef8b78cc93de53398ac9519a08342b3ef1ce8e71475eb": {
+      "id": "guidle:ARJ6Gbt",
+      "sourceDescriptionHash": "ccb35544a748134b220ef8b78cc93de53398ac9519a08342b3ef1ce8e71475eb",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle des Fêtes; comune: Baulmes; cantone: VD; categoria: Electro; partecipante: ATTENTION Places; data: 2027-03-06; ora: 21:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Salle des Fêtes; comune: Baulmes; cantone: VD; categoria: Electro; partecipante: ATTENTION Places; data: 2027-03-06; ora: 21:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Salle des Fêtes; municipality: Baulmes; canton: VD; category: Electro; participant: ATTENTION Places; date: 2027-03-06; time: 21:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Salle des Fêtes; gemeinde: Baulmes; kanton: VD; kategorie: Electro; mitwirkender: ATTENTION Places; datum: 2027-03-06; uhrzeit: 21:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Salle des Fêtes; commune: Baulmes; canton: VD; catégorie: Electro; participant: ATTENTION Places; date: 2027-03-06; heure: 21:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:53:19.436Z"
     },
     "guidle:ArjhKAr::7cb6e323964ea594a755d2d8b603e8273c454ac7c4d0502d6bcfde9744fdc669": {
       "id": "guidle:ArjhKAr",
@@ -79176,6 +79302,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T13:19:29.131Z"
     },
+    "guidle:AsNdNLL::6146e4c3718dfcc0767794841782a43cd4fb17a0f8d2aeac7f393f637f93898b": {
+      "id": "guidle:AsNdNLL",
+      "sourceDescriptionHash": "6146e4c3718dfcc0767794841782a43cd4fb17a0f8d2aeac7f393f637f93898b",
+      "description": "Il Läif Musik Bar ospita appuntamenti dedicati al karaoke. Si può cantare individualmente oppure insieme ad altre persone.",
+      "descriptionByLocale": {
+        "it": "Il Läif Musik Bar ospita appuntamenti dedicati al karaoke. Si può cantare individualmente oppure insieme ad altre persone.",
+        "en": "Karaoke sessions take place at Läif Musik Bar. Singing can be done individually or together with others.",
+        "de": "In der Läif Musik Bar finden Karaoke-Termine statt. Gesungen werden kann allein oder gemeinsam mit anderen.",
+        "fr": "Le Läif Musik Bar accueille des séances de karaoké. On peut chanter seul ou avec d’autres participants."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:56:48.713Z"
+    },
     "guidle:AsNhubN::951b7e20263e6ebb9b6b5e48fd3ebcdf6000ddb5394ca2003dcf7ced61bf2b9a": {
       "id": "guidle:AsNhubN",
       "sourceDescriptionHash": "951b7e20263e6ebb9b6b5e48fd3ebcdf6000ddb5394ca2003dcf7ced61bf2b9a",
@@ -79189,6 +79329,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:17:16.616Z"
+    },
+    "guidle:ASnHXhV::c8847f5053ec1bbe8708e6ee187b0ff203e0db14128df496c9952f65c0a84ba7": {
+      "id": "guidle:ASnHXhV",
+      "sourceDescriptionHash": "c8847f5053ec1bbe8708e6ee187b0ff203e0db14128df496c9952f65c0a84ba7",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gran Masta Park; comune: Lenk; cantone: BE; categoria: Sci alpino; data: 2027-03-06; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gran Masta Park; comune: Lenk; cantone: BE; categoria: Sci alpino; data: 2027-03-06; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Gran Masta Park; municipality: Lenk; canton: BE; category: Sci alpino; date: 2027-03-06; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Gran Masta Park; gemeinde: Lenk; kanton: BE; kategorie: Sci alpino; datum: 2027-03-06; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Gran Masta Park; commune: Lenk; canton: BE; catégorie: Sci alpino; date: 2027-03-06; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:53:19.447Z"
     },
     "guidle:AsnirED::c0b9a999bb391d466e734e4c7ed435f3c3db9c45d9e7a5f3d6e716e91b7315ca": {
       "id": "guidle:AsnirED",
@@ -80225,6 +80379,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v2",
       "rewrittenAt": "2026-10-07T20:10:21.945Z"
+    },
+    "guidle:AT3K3xn::52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8": {
+      "id": "guidle:AT3K3xn",
+      "sourceDescriptionHash": "52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8",
+      "description": "La serata prevede una discesa illuminata da torce alla Lauchernalp. Vin brulé e punch per bambini accompagnano l’attività, che si svolge a Wiler (Lötschen).",
+      "descriptionByLocale": {
+        "it": "La serata prevede una discesa illuminata da torce alla Lauchernalp. Vin brulé e punch per bambini accompagnano l’attività, che si svolge a Wiler (Lötschen).",
+        "en": "The event centres on a downhill ski run lit by torches at Lauchernalp. Mulled wine and punch for children are listed, and it takes place in Wiler (Lötschen).",
+        "de": "Die Veranstaltung umfasst eine Abfahrt im Fackelschein an der Lauchernalp. Dazu werden Glühwein und Kinderpunsch genannt; sie findet in Wiler (Lötschen) statt.",
+        "fr": "Le rendez-vous comprend une descente à ski éclairée par des torches à Lauchernalp. Du vin chaud et un punch destiné aux enfants sont proposés à Wiler (Lötschen)."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:58:44.591Z"
     },
     "guidle:AT3nmjB::585bbc6dcf657ed99add7278b329c1bd9a1cf8665d394f413597e0f274090791": {
       "id": "guidle:AT3nmjB",
@@ -83221,6 +83389,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T04:51:52.063Z"
+    },
+    "guidle:AuD1V7K::e04b6e57e8f1daca2211538a309c609f108d8b384343d9bfc91f9b001b5f5cfd": {
+      "id": "guidle:AuD1V7K",
+      "sourceDescriptionHash": "e04b6e57e8f1daca2211538a309c609f108d8b384343d9bfc91f9b001b5f5cfd",
+      "description": "La manifestazione è una festa di Carnevale alla PEMO ARENA. Il tema richiama gli eroi dell’infanzia.",
+      "descriptionByLocale": {
+        "it": "La manifestazione è una festa di Carnevale alla PEMO ARENA. Il tema richiama gli eroi dell’infanzia.",
+        "en": "This is a carnival event at PEMO ARENA. Its theme centres on heroes from childhood.",
+        "de": "Die Fasnachtsveranstaltung findet in der PEMO ARENA statt. Das Motto nimmt Kindheitshelden zum Thema.",
+        "fr": "Il s’agit d’une fête de carnaval à la PEMO ARENA. Son thème évoque les héros de l’enfance."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:06:42.321Z"
     },
     "guidle:AuDBfh3::a14f8ccfc3ab6d1666aac605d6d03e3e57ce2336b227d31ab66335587875371b": {
       "id": "guidle:AuDBfh3",
@@ -88387,6 +88569,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T20:17:01.388Z"
+    },
+    "guidle:AWMakmQ::52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8": {
+      "id": "guidle:AWMakmQ",
+      "sourceDescriptionHash": "52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8",
+      "description": "Una discesa sugli sci con fiaccole è prevista a Lauchernalp, nella località di Wiler (Lötschen). L’iniziativa è accompagnata da vin brulé e da punch per i bambini.",
+      "descriptionByLocale": {
+        "it": "Una discesa sugli sci con fiaccole è prevista a Lauchernalp, nella località di Wiler (Lötschen). L’iniziativa è accompagnata da vin brulé e da punch per i bambini.",
+        "en": "A torch-lit ski descent takes place at Lauchernalp in Wiler (Lötschen). The occasion also includes mulled wine and punch for children.",
+        "de": "Auf der Lauchernalp in Wiler (Lötschen) findet eine Abfahrt im Fackelschein statt. Dazu gibt es Glühwein sowie Punsch für Kinder.",
+        "fr": "Une descente à ski éclairée par des torches est organisée à Lauchernalp, à Wiler (Lötschen). Du vin chaud et du punch destiné aux enfants sont également prévus."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:54:22.707Z"
     },
     "guidle:AWMiSZm::c51a26b729ce6a05d019cec59e98f03f1305346fb81dbf5a6a050ea30376e29f": {
       "id": "guidle:AWMiSZm",
@@ -96997,6 +97193,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-02T01:15:56.989Z"
+    },
+    "lu-stadt-agenda:7900696::7c385f9fa46537994cd75850fa32a3c3205c7261e97303057144f6d27b736571": {
+      "id": "lu-stadt-agenda:7900696",
+      "sourceDescriptionHash": "7c385f9fa46537994cd75850fa32a3c3205c7261e97303057144f6d27b736571",
+      "description": "L’appuntamento propone una visita a Daniel Häller, artista visivo, nell’ambito di un’iniziativa dedicata a chi lavora nella cultura. Gli incontri KulTour si tengono il secondo lunedì di ogni mese nel cantone di Lucerna.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento propone una visita a Daniel Häller, artista visivo, nell’ambito di un’iniziativa dedicata a chi lavora nella cultura. Gli incontri KulTour si tengono il secondo lunedì di ogni mese nel cantone di Lucerna.",
+        "en": "The event includes a visit to Daniel Häller, a visual artist, as part of a series focused on people working in culture. KulTour gatherings take place on the second Monday of each month in the canton of Lucerne.",
+        "de": "Der Termin umfasst einen Besuch bei Daniel Häller, einem bildenden Künstler, und gehört zu einer Reihe über Kulturschaffende. Die KulTour-Treffen finden jeweils am zweiten Montag eines Monats im Kanton Luzern statt.",
+        "fr": "La rencontre comprend une visite à Daniel Häller, artiste visuel, dans le cadre d’une série consacrée aux personnes actives dans la culture. Les rendez-vous KulTour ont lieu le deuxième lundi de chaque mois dans le canton de Lucerne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:12:07.363Z"
     },
     "myswitzerland:000612257ad84a8faf9fd5d9a1b6258e::dfcafdd6e9e937e70ec55d1ae4ba4f4eb271cc1fdabc1acb923cddbfb111f5be": {
       "id": "myswitzerland:000612257ad84a8faf9fd5d9a1b6258e",
@@ -176280,6 +176490,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:19:54.179Z"
     },
+    "myswitzerland:ad6409ba0b8146b496753ee1c8989636::db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25": {
+      "id": "myswitzerland:ad6409ba0b8146b496753ee1c8989636",
+      "sourceDescriptionHash": "db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Arosa; cantone: GR; categoria: Event; data: 2026-12-18. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Arosa; cantone: GR; categoria: Event; data: 2026-12-18. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Arosa; canton: GR; category: Event; date: 2026-12-18. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Arosa; kanton: GR; kategorie: Event; datum: 2026-12-18. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Arosa; canton: GR; catégorie: Event; date: 2026-12-18. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:52:49.849Z"
+    },
     "myswitzerland:ad64bb26b1444479a4bbf6d0032fb40a::05eae2b5fa0087b1c91b526904aaed8363ef1f460c73de1f8ecb8012e9a831ab": {
       "id": "myswitzerland:ad64bb26b1444479a4bbf6d0032fb40a",
       "sourceDescriptionHash": "05eae2b5fa0087b1c91b526904aaed8363ef1f460c73de1f8ecb8012e9a831ab",
@@ -208928,6 +209152,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T16:16:52.040Z"
     },
+    "myswitzerland:eef1062c68524caaaa02f5e06ace2aa6::ca7b98c6e3e9d7fe29f8f2c95641b4d1da838c4718d3179cc06cc36e609add37": {
+      "id": "myswitzerland:eef1062c68524caaaa02f5e06ace2aa6",
+      "sourceDescriptionHash": "ca7b98c6e3e9d7fe29f8f2c95641b4d1da838c4718d3179cc06cc36e609add37",
+      "description": "A Losanna, SLIFT e HEEKA si esibiscono in un concerto rock con componenti heavy-psych e post-rock. SLIFT presenta Fantasia, indicato come quarto album del gruppo.",
+      "descriptionByLocale": {
+        "it": "A Losanna, SLIFT e HEEKA si esibiscono in un concerto rock con componenti heavy-psych e post-rock. SLIFT presenta Fantasia, indicato come quarto album del gruppo.",
+        "en": "Lausanne hosts a rock concert featuring SLIFT and HEEKA, with heavy-psych and post-rock styles represented. SLIFT presents Fantasia, described as its fourth album.",
+        "de": "In Lausanne steht ein Rockkonzert mit SLIFT und HEEKA auf dem Programm, geprägt von Heavy-Psych und Post-Rock. SLIFT stellt Fantasia als sein viertes Album vor.",
+        "fr": "À Lausanne, SLIFT et HEEKA prennent part à un concert rock mêlant heavy-psych et post-rock. SLIFT présente Fantasia, présenté comme son quatrième album."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:54:22.725Z"
+    },
     "myswitzerland:eef6f8584fc94b46ab33d452f42b8e49::1195ff7b35f9231ffa3a0f275d6c276dd669e8b592652ae28d7a457b67094710": {
       "id": "myswitzerland:eef6f8584fc94b46ab33d452f42b8e49",
       "sourceDescriptionHash": "1195ff7b35f9231ffa3a0f275d6c276dd669e8b592652ae28d7a457b67094710",
@@ -209053,6 +209291,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T07:28:21.497Z"
+    },
+    "myswitzerland:ef23de0f61a048d5b1cec1eac4ff2e29::b1f5b948ac39411e6a527a5801a0cf393c4785a02c4ab0584c8381252d282219": {
+      "id": "myswitzerland:ef23de0f61a048d5b1cec1eac4ff2e29",
+      "sourceDescriptionHash": "b1f5b948ac39411e6a527a5801a0cf393c4785a02c4ab0584c8381252d282219",
+      "description": "L’evento prevede musica elettronica e un contesto dedicato al ballo e ai festeggiamenti. La continuazione si svolge poi ad Arosa.",
+      "descriptionByLocale": {
+        "it": "L’evento prevede musica elettronica e un contesto dedicato al ballo e ai festeggiamenti. La continuazione si svolge poi ad Arosa.",
+        "en": "The event features electronic music, with dancing and celebration as part of the program. Later, the gathering carries on in Arosa.",
+        "de": "Bei der Veranstaltung steht elektronische Musik im Mittelpunkt; Tanzen und Feiern gehören dazu. Anschliessend geht es in Arosa weiter.",
+        "fr": "La rencontre est consacrée à la musique électronique et comprend danse et festivités. La suite se déroule à Arosa."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:57:32.727Z"
     },
     "myswitzerland:ef4376507b944dac8ed2b9852661c9c4::c1c4b2461f744d2c8f3671aceb4127fe120acd8bf2840f247ca4f3dadfed421a": {
       "id": "myswitzerland:ef4376507b944dac8ed2b9852661c9c4",
@@ -209305,6 +209557,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T23:11:28.501Z"
+    },
+    "myswitzerland:efccec7159e247c1a3a2e73c3669460e::a60fbbbdcf47f708a1efc89287f4373a9d0a425e7422db2f4093e5f30f673c01": {
+      "id": "myswitzerland:efccec7159e247c1a3a2e73c3669460e",
+      "sourceDescriptionHash": "a60fbbbdcf47f708a1efc89287f4373a9d0a425e7422db2f4093e5f30f673c01",
+      "description": "A Sedrun, Miss Helvetia propone un’esibizione che unisce lo jodel tradizionale a una formazione strumentale. L’accompagnamento comprende batteria, contrabbasso, fisarmonica e chitarra.",
+      "descriptionByLocale": {
+        "it": "A Sedrun, Miss Helvetia propone un’esibizione che unisce lo jodel tradizionale a una formazione strumentale. L’accompagnamento comprende batteria, contrabbasso, fisarmonica e chitarra.",
+        "en": "In Sedrun, Miss Helvetia pairs traditional yodel with an instrumental ensemble. The accompaniment includes drums, double bass, accordion and guitar.",
+        "de": "In Sedrun verbindet Miss Helvetia traditionellen Jodel mit einer instrumentalen Besetzung. Dazu gehören Schlagzeug, Kontrabass, Akkordeon und Gitarre.",
+        "fr": "À Sedrun, Miss Helvetia associe le yodel traditionnel à un ensemble instrumental. Celui-ci comprend batterie, contrebasse, accordéon et guitare."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:57:55.643Z"
     },
     "myswitzerland:efcef20f96af4688a86b43423b7f7daa::749d7c23aa830cc7931370f0a7a8cc4d6d81d9614f67a7531fb56bf15d3746a8": {
       "id": "myswitzerland:efcef20f96af4688a86b43423b7f7daa",
@@ -210104,6 +210370,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:20:00.636Z"
     },
+    "myswitzerland:f11b9870a0224613956c722d07ab8b2b::d383fc5dae547b46aa8c334429f101bfb798f1acfbb2a08278bdc89e040704a3": {
+      "id": "myswitzerland:f11b9870a0224613956c722d07ab8b2b",
+      "sourceDescriptionHash": "d383fc5dae547b46aa8c334429f101bfb798f1acfbb2a08278bdc89e040704a3",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Visp; cantone: VS; categoria: Event; partecipante: Salti; data: 2027-03-14. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Visp; cantone: VS; categoria: Event; partecipante: Salti; data: 2027-03-14. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Visp; canton: VS; category: Event; participant: Salti; date: 2027-03-14. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Visp; kanton: VS; kategorie: Event; mitwirkender: Salti; datum: 2027-03-14. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Visp; canton: VS; catégorie: Event; participant: Salti; date: 2027-03-14. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:52:49.894Z"
+    },
     "myswitzerland:f128161059714d28a2a9a47d413ceb32::2f4443f837a5b063362bedd556248dd7a821ec15b715086ee4df8d0df154a35d": {
       "id": "myswitzerland:f128161059714d28a2a9a47d413ceb32",
       "sourceDescriptionHash": "2f4443f837a5b063362bedd556248dd7a821ec15b715086ee4df8d0df154a35d",
@@ -210426,6 +210706,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T04:49:48.240Z"
     },
+    "myswitzerland:f1c7d2c30b2241a0a14fc1be655e7f48::78097ae37db5987914a722580c183337c7f251ec41aca8f7e4b77968990996af": {
+      "id": "myswitzerland:f1c7d2c30b2241a0a14fc1be655e7f48",
+      "sourceDescriptionHash": "78097ae37db5987914a722580c183337c7f251ec41aca8f7e4b77968990996af",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Rougemont; cantone: VD; categoria: Event; data: 2027-08-22. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Rougemont; cantone: VD; categoria: Event; data: 2027-08-22. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Rougemont; canton: VD; category: Event; date: 2027-08-22. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Rougemont; kanton: VD; kategorie: Event; datum: 2027-08-22. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Rougemont; canton: VD; catégorie: Event; date: 2027-08-22. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:53:19.457Z"
+    },
     "myswitzerland:f1cbc1fe38d94cc383d1b9b81c95f022::7d0b3b61f0ba2879b84243edde12d9633e39c89ddcd2ab943b612c430db48293": {
       "id": "myswitzerland:f1cbc1fe38d94cc383d1b9b81c95f022",
       "sourceDescriptionHash": "7d0b3b61f0ba2879b84243edde12d9633e39c89ddcd2ab943b612c430db48293",
@@ -210706,6 +211000,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T20:30:22.768Z"
     },
+    "myswitzerland:f23214d5edc54dfeac8a6912cdf06be9::79de3e463da77d9db884b2daf62dd2750a45228387aa78b148b03d7332035af1": {
+      "id": "myswitzerland:f23214d5edc54dfeac8a6912cdf06be9",
+      "sourceDescriptionHash": "79de3e463da77d9db884b2daf62dd2750a45228387aa78b148b03d7332035af1",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Weinfelden; cantone: TG; categoria: Event; data: 2027-02-13. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Weinfelden; cantone: TG; categoria: Event; data: 2027-02-13. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Weinfelden; canton: TG; category: Event; date: 2027-02-13. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Weinfelden; kanton: TG; kategorie: Event; datum: 2027-02-13. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Weinfelden; canton: TG; catégorie: Event; date: 2027-02-13. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:52:49.868Z"
+    },
     "myswitzerland:f232d342917a4fc8b2cca8d54a3856f3::4951493573c1c80239345f73151fc6f096df0c32851af81860fecff6a6474733": {
       "id": "myswitzerland:f232d342917a4fc8b2cca8d54a3856f3",
       "sourceDescriptionHash": "4951493573c1c80239345f73151fc6f096df0c32851af81860fecff6a6474733",
@@ -210719,6 +211027,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:14:01.837Z"
+    },
+    "myswitzerland:f233d6bbabbe4caa8c42029714e2d8c2::c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166": {
+      "id": "myswitzerland:f233d6bbabbe4caa8c42029714e2d8c2",
+      "sourceDescriptionHash": "c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166",
+      "description": "A Prangins è prevista una visita guidata alle mostre temporanee dedicate a Swiss Press e World Press Photo 26. Il percorso affronta la fotografia di stampa con il supporto della mediazione culturale.",
+      "descriptionByLocale": {
+        "it": "A Prangins è prevista una visita guidata alle mostre temporanee dedicate a Swiss Press e World Press Photo 26. Il percorso affronta la fotografia di stampa con il supporto della mediazione culturale.",
+        "en": "A guided visit in Prangins focuses on the temporary exhibitions associated with Swiss Press and World Press Photo 26. The tour offers insight into press photography with guidance from a cultural mediator.",
+        "de": "In Prangins führt ein Rundgang durch die temporären Ausstellungen zu Swiss Press und World Press Photo 26. Eine Kulturvermittlerin oder ein Kulturvermittler gibt dabei Einblick in die Pressefotografie.",
+        "fr": "À Prangins, une visite accompagnée parcourt les expositions temporaires consacrées à Swiss Press et World Press Photo 26. La photographie de presse y est abordée avec l’éclairage d’une personne chargée de la médiation culturelle."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T18:56:23.691Z"
     },
     "myswitzerland:f236fe002fdd40aa8a277ac24d51eabb::84bd8140a4c8035831d5c080313662515bc59aca74f13607cf0f780bfe22838e": {
       "id": "myswitzerland:f236fe002fdd40aa8a277ac24d51eabb",
@@ -233946,6 +234268,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:17:44.682Z"
     },
+    "tio-agenda:65416::af1f1f2acb7029780b7753feb1745dba378dd383d971c75f1535dbcee5d94dfc": {
+      "id": "tio-agenda:65416",
+      "sourceDescriptionHash": "af1f1f2acb7029780b7753feb1745dba378dd383d971c75f1535dbcee5d94dfc",
+      "description": "Una scena della Natività realizzata in ceramica è esposta presso Le Fornaci di Riva San Vitale. L’opera può essere osservata da fuori.",
+      "descriptionByLocale": {
+        "it": "Una scena della Natività realizzata in ceramica è esposta presso Le Fornaci di Riva San Vitale. L’opera può essere osservata da fuori.",
+        "en": "A nativity scene made of ceramic is on display at Le Fornaci di Riva San Vitale. It can be viewed from outside the venue.",
+        "de": "In Le Fornaci di Riva San Vitale wird eine Krippenszene aus Keramik gezeigt. Sie lässt sich von außerhalb des Gebäudes betrachten.",
+        "fr": "Le site de Le Fornaci di Riva San Vitale présente une crèche en céramique. On peut la regarder depuis l’extérieur du lieu."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-16T19:01:05.960Z"
+    },
     "tio-agenda:65419::03010fe40cca172cde010af8a0c8dcc4e2b5f3a5ac3f7caa39b73eafd224588a": {
       "id": "tio-agenda:65419",
       "sourceDescriptionHash": "03010fe40cca172cde010af8a0c8dcc4e2b5f3a5ac3f7caa39b73eafd224588a",
@@ -234143,8 +234479,8 @@
       "id": "fr-agenda:presentation-de-la-programmation-culturelle",
       "sourceDescriptionHash": "81c865e60dfc185bdf5162443e1264b724e41086e1f8db16dd3b1eab09220294",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-15T16:46:05.005Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:00:36.352Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235007,8 +235343,8 @@
       "id": "guidle:A4adwTk",
       "sourceDescriptionHash": "9865a5cf353e2ecc63cfc765b911caa5548acb79be8b78e4e82affc43479c453",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:08:40.057Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:07:41.090Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -235678,15 +236014,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ad6SmTk::52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8": {
-      "id": "guidle:Ad6SmTk",
-      "sourceDescriptionHash": "52b70f99551a419d829a8bd83a6d5a861fb6301dcd831b0172c59b5fdfee0be8",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:12:49.619Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ADA2mKp::71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e": {
       "id": "guidle:ADA2mKp",
       "sourceDescriptionHash": "71522944761c26e8e028e41cd9beb504bb19ee4bd1f1af656e5aa2aebda4d60e",
@@ -236024,8 +236351,8 @@
       "id": "guidle:AG9UYKr",
       "sourceDescriptionHash": "f035b2bf85624919b30abc0fb54ca54a192579d8fa691f053ff7ba7508bd99e5",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:07:44.686Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:07:45.122Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236258,8 +236585,8 @@
       "id": "guidle:AiLHBg5",
       "sourceDescriptionHash": "64dc0177525881784d36714b71c2a77b400ff75d7842060ea87f9e2eeff06a7d",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:22:25.293Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:09:27.537Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236389,15 +236716,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AJStA9a::2b118850ce5e8923fc499f1e20debf09eba48c4c5532a146959ce466ab77a463": {
-      "id": "guidle:AJStA9a",
-      "sourceDescriptionHash": "2b118850ce5e8923fc499f1e20debf09eba48c4c5532a146959ce466ab77a463",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:16:15.670Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AjUBgd3::d79d8eab1fffe02f50bee982fed340ca7c061656eae0915242ff0721ddd4c3b3": {
       "id": "guidle:AjUBgd3",
       "sourceDescriptionHash": "d79d8eab1fffe02f50bee982fed340ca7c061656eae0915242ff0721ddd4c3b3",
@@ -236420,8 +236738,8 @@
       "id": "guidle:Ajx7Wq2",
       "sourceDescriptionHash": "405c33c47db210f71a897a7302d9e8f4e6b7916381e86b6cd9f0dbf121eb1669",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:09:57.393Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:01:26.647Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236503,15 +236821,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T07:36:34.742Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AkQHEaR::e16b1f41b775eee3e5313fb6492903781cd82c888110a01e83124f2071016872": {
-      "id": "guidle:AkQHEaR",
-      "sourceDescriptionHash": "e16b1f41b775eee3e5313fb6492903781cd82c888110a01e83124f2071016872",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:19:53.605Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -236704,15 +237013,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AmAktTd::4e2fc0793855d37f49ddac28b3da21f7f30e73fabb7b78b2f14a73c419be011a": {
-      "id": "guidle:AmAktTd",
-      "sourceDescriptionHash": "4e2fc0793855d37f49ddac28b3da21f7f30e73fabb7b78b2f14a73c419be011a",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:15:29.973Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AMciEbr::3f1b403fe66ba458050926a94ab32848187bcd91622f86cd0666dd0498513d4e": {
       "id": "guidle:AMciEbr",
       "sourceDescriptionHash": "3f1b403fe66ba458050926a94ab32848187bcd91622f86cd0666dd0498513d4e",
@@ -236899,15 +237199,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-09T19:35:35.486Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:An8bfA3::39109cd6e3b5e5db33d461b365e9aa883cb33862d12b42c8de9bcebeffeeb5c1": {
-      "id": "guidle:An8bfA3",
-      "sourceDescriptionHash": "39109cd6e3b5e5db33d461b365e9aa883cb33862d12b42c8de9bcebeffeeb5c1",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:06:37.864Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237347,8 +237638,8 @@
       "id": "guidle:ArsAiVT",
       "sourceDescriptionHash": "b2b82c5c27888d36ea63e6e66856f70913faa4cd024af4482bed93ead63a70fc",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:19:15.101Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:04:51.331Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237365,8 +237656,8 @@
       "id": "guidle:AruW9pp",
       "sourceDescriptionHash": "6a2d4079e54d9c6797ac8d7af95fe6b182e24159f30cb768c41a1f3140a21a87",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:22:41.740Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:11:46.207Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237374,8 +237665,8 @@
       "id": "guidle:ARvshbp",
       "sourceDescriptionHash": "ea2e47d7dbaf68b188572cd605200104c11e6c135aac446722a145db1ec98e04",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:16:41.166Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:05:59.838Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237475,15 +237766,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-22T21:22:45.078Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AsNdNLL::6146e4c3718dfcc0767794841782a43cd4fb17a0f8d2aeac7f393f637f93898b": {
-      "id": "guidle:AsNdNLL",
-      "sourceDescriptionHash": "6146e4c3718dfcc0767794841782a43cd4fb17a0f8d2aeac7f393f637f93898b",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:04:17.622Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237698,8 +237980,8 @@
       "id": "guidle:AU3AyVi",
       "sourceDescriptionHash": "e40d7373e64a0196e7c64ed36cc9fcb991dc2ed9fc2e0b4a370e76a296bcfa2b",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:03:35.703Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T18:56:11.161Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237718,15 +238000,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T23:19:27.767Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AuD1V7K::e04b6e57e8f1daca2211538a309c609f108d8b384343d9bfc91f9b001b5f5cfd": {
-      "id": "guidle:AuD1V7K",
-      "sourceDescriptionHash": "e04b6e57e8f1daca2211538a309c609f108d8b384343d9bfc91f9b001b5f5cfd",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:20:14.052Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237779,8 +238052,8 @@
       "id": "guidle:AUT1Dnf",
       "sourceDescriptionHash": "bae7f90483035cc3ed340cb73a62085339f2e5e1193a92d9160f14aaa6e88af1",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:12:11.859Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:06:50.689Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237842,8 +238115,8 @@
       "id": "guidle:Auy2dAF",
       "sourceDescriptionHash": "1427a2932a8f7ef7b7d2574ba26ca4f672a274acf5dd903386bad7528c8dfea3",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:18:00.253Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:07:36.351Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -237950,8 +238223,8 @@
       "id": "guidle:AVqZpW9",
       "sourceDescriptionHash": "03921b897dc7ba638dc798ef537a8e108b3d7fe8bc5aff493701bc24e10a197e",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:07:02.302Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:03:24.331Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238058,8 +238331,8 @@
       "id": "guidle:Awej9aH",
       "sourceDescriptionHash": "46b85a736f32417c9cba9a3e873608014706a9abb3c54299a7ccf72e1b4e24f1",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:06:16.471Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:02:33.633Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238094,8 +238367,8 @@
       "id": "guidle:AwHfyN7",
       "sourceDescriptionHash": "a8425374fef2cb868d1d28a18c7709c965daf7fa2c8274d4758bd14982bcee80",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:23:09.953Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:10:15.025Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238240,6 +238513,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-16T08:24:46.204Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AxaqkTf::f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e": {
+      "id": "guidle:AxaqkTf",
+      "sourceDescriptionHash": "f2eda4e8d258515f4d8c6154bbf9cb07095c1dd5aa01683cfcdb564df624395e",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-16T18:55:28.205Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238544,8 +238826,8 @@
       "id": "guidle:AZtU4Qw",
       "sourceDescriptionHash": "434863e7ad03b9afeac6793ca634a20203f1b64f28cdefd759ef7657c7b9eefb",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:09:18.595Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:00:45.263Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -238607,17 +238889,8 @@
       "id": "lu-stadt-agenda:7899613",
       "sourceDescriptionHash": "800c7d9f6b784631459059320aaa56c7c0ca5a68103f0d5109cb21deae7ac65e",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-15T16:43:23.022Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "lu-stadt-agenda:7900696::7c385f9fa46537994cd75850fa32a3c3205c7261e97303057144f6d27b736571": {
-      "id": "lu-stadt-agenda:7900696",
-      "sourceDescriptionHash": "7c385f9fa46537994cd75850fa32a3c3205c7261e97303057144f6d27b736571",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-15T16:49:53.534Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:12:59.569Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -241339,15 +241612,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:ad6409ba0b8146b496753ee1c8989636::db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25": {
-      "id": "myswitzerland:ad6409ba0b8146b496753ee1c8989636",
-      "sourceDescriptionHash": "db60f9eb196bd1027e0d800a4e610e01f3ae665af64cf86f5e596a6cbb2e5e25",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-17T20:25:55.501Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:ae5336cbc16b4997a4ba899166b0f043::b547b8c0c648aa59f23250ac0df458c8a1df520af8e3f2f0e79aadd6232c53de": {
       "id": "myswitzerland:ae5336cbc16b4997a4ba899166b0f043",
       "sourceDescriptionHash": "b547b8c0c648aa59f23250ac0df458c8a1df520af8e3f2f0e79aadd6232c53de",
@@ -242626,21 +242890,30 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "myswitzerland:efb7d0d8e28b4b08bb138cfa953bb44d::7456d789db5ea23937e0c9758cfb517f350663ad6f982f1fb3a4a1913333e9fa": {
+      "id": "myswitzerland:efb7d0d8e28b4b08bb138cfa953bb44d",
+      "sourceDescriptionHash": "7456d789db5ea23937e0c9758cfb517f350663ad6f982f1fb3a4a1913333e9fa",
+      "code": "sentence-count",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-16T18:57:42.651Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "myswitzerland:f01a1376bb70487bb009bc8516d23b51::7b0805dfd15fc8a9292aef03d8b41bc19ae207154854242bfb99f1dea87edd70": {
       "id": "myswitzerland:f01a1376bb70487bb009bc8516d23b51",
       "sourceDescriptionHash": "7b0805dfd15fc8a9292aef03d8b41bc19ae207154854242bfb99f1dea87edd70",
       "code": "sentence-count",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:11:54.090Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:04:08.874Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:f07d71be5dc24882bb90a746e36011f5::48668b1478c93377d73b840b541e4ed23dada1d8efcdbc4e6dedd1655aed0093": {
       "id": "myswitzerland:f07d71be5dc24882bb90a746e36011f5",
       "sourceDescriptionHash": "48668b1478c93377d73b840b541e4ed23dada1d8efcdbc4e6dedd1655aed0093",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:26:25.890Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:15:13.002Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -242653,12 +242926,21 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:f23214d5edc54dfeac8a6912cdf06be9::79de3e463da77d9db884b2daf62dd2750a45228387aa78b148b03d7332035af1": {
-      "id": "myswitzerland:f23214d5edc54dfeac8a6912cdf06be9",
-      "sourceDescriptionHash": "79de3e463da77d9db884b2daf62dd2750a45228387aa78b148b03d7332035af1",
-      "code": "markup",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:28:29.681Z",
+    "myswitzerland:f1c831bf671f4cc2acbe99d0fac686c4::ec50dc7255412015caaaef4c284178a5aec20c6f03317cdb12e160eafbd20ecc": {
+      "id": "myswitzerland:f1c831bf671f4cc2acbe99d0fac686c4",
+      "sourceDescriptionHash": "ec50dc7255412015caaaef4c284178a5aec20c6f03317cdb12e160eafbd20ecc",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-16T18:56:02.701Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "myswitzerland:f217a50d9fc6412ba3f0fc3445e989d6::508576855e9d2792c05f456c85b0f66860ef6ce05c8199b4ea3d9616f12c97bf": {
+      "id": "myswitzerland:f217a50d9fc6412ba3f0fc3445e989d6",
+      "sourceDescriptionHash": "508576855e9d2792c05f456c85b0f66860ef6ce05c8199b4ea3d9616f12c97bf",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-16T19:03:05.912Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243944,8 +244226,8 @@
       "id": "tio-agenda:65253",
       "sourceDescriptionHash": "3590dce6029f7318f2b319b17045479ed623adb68772f6414557f0134bf1a304",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:18:34.206Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:13:53.338Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243953,8 +244235,8 @@
       "id": "tio-agenda:65254",
       "sourceDescriptionHash": "a5a01a5830ef9b34a026579e78958e56397f2f11f5885cd5bf1de983fa2b8f98",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:19:09.423Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:11:04.855Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243962,17 +244244,8 @@
       "id": "tio-agenda:65391",
       "sourceDescriptionHash": "95f5aa703d167b44af77aaa257d4fd92de5b27973aadd93f2311dbde70f43914",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-14T22:22:36.304Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65416::af1f1f2acb7029780b7753feb1745dba378dd383d971c75f1535dbcee5d94dfc": {
-      "id": "tio-agenda:65416",
-      "sourceDescriptionHash": "af1f1f2acb7029780b7753feb1745dba378dd383d971c75f1535dbcee5d94dfc",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:03:57.969Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-16T19:08:24.730Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243980,8 +244253,8 @@
       "id": "tio-agenda:65421",
       "sourceDescriptionHash": "bbc6953931fea8a5abc00f45bf7171a328540ec609b2d79edeee5f45bb687c57",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:12:46.292Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:06:48.189Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -243989,8 +244262,8 @@
       "id": "tio-agenda:65422",
       "sourceDescriptionHash": "1bc5b50cc9906ca1b75fb26268979c121668c7bfeff79bde20602622d638fc06",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-16T08:11:48.232Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-16T19:05:59.805Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
