@@ -3,7 +3,7 @@ import { fachkraftApplicationUrl, sameFachkraftApplicationRoute } from '../../..
 import { avaturePortalDirectory, avaturePostingJobKey, sameAvaturePortal } from './protocol.mjs';
 import { isCvDocumentLabel } from './document-labels.mjs';
 import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
-import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayJobRoute } from './workday-route.mjs';
+import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, sameWorkdaySite, workdayCompletedApplicationRoute, workdayJobRoute } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding, samePostingRouteAddress } from './posting-binding.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE } from './fill.mjs';
 
@@ -277,16 +277,35 @@ function successFactorsReceipt(snapshot, { actual, source }) {
   return formFields.length === 0 && !(snapshot.fields || []).some(field => field.invalid === true);
 }
 
+/** Workday confirms a submitted application on its requisition route or tenant completed-application route. */
+function workdayCompletedApplicationMatchesPosting(snapshot, { completedRoute, sourceRoute, job }) {
+  if (!completedRoute || !sameWorkdaySite(completedRoute, sourceRoute)) return false;
+  const text = String(snapshot?.text || '');
+  const reqId = /_(R-?[a-z0-9][a-z0-9-]*|JR-?[a-z0-9][a-z0-9-]*|REQ-?[a-z0-9][a-z0-9-]*|\d{6}-\d+(?:-\d+)*)$/i
+    .exec(sourceRoute.requisitionSlug || '')?.[1] || '';
+  if (reqId) {
+    const escaped = reqId.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'iu').test(text);
+  }
+  return titleBound(text, job?.title);
+}
+
 /** Workday confirms a submitted application on its same requisition route. */
-function workdaySubmissionReceipt(snapshot, { actual, source, finalSubmission }) {
+function workdaySubmissionReceipt(snapshot, { actual, source, job, finalSubmission }) {
   if (finalSubmission?.clicked !== true || !CONFIRM_RE.test(String(snapshot?.text || '')) || !actual || !source
     || !trustedPortalTransport(actual) || !trustedPortalTransport(source)
     || actual.origin !== source.origin) return false;
-  const actualRoute = workdayJobRoute(actual.href);
   const sourceRoute = workdayJobRoute(source.href);
-  if (!actualRoute || !sourceRoute || !['apply', 'manual'].includes(actualRoute.suffix)
-    || !['apply', 'manual'].includes(sourceRoute.suffix)
-    || !sameWorkdayJobRoute(actualRoute, sourceRoute)) return false;
+  if (!sourceRoute || !['apply', 'manual'].includes(sourceRoute.suffix)) return false;
+  const actualRoute = workdayJobRoute(actual.href);
+  const sameRequisition = Boolean(actualRoute && ['apply', 'manual'].includes(actualRoute.suffix)
+    && sameWorkdayJobRoute(actualRoute, sourceRoute));
+  const completedHome = workdayCompletedApplicationMatchesPosting(snapshot, {
+    completedRoute: workdayCompletedApplicationRoute(actual.href),
+    sourceRoute,
+    job,
+  });
+  if (!sameRequisition && !completedHome) return false;
   if ((snapshot.errors || []).length || (snapshot.fields || []).some(field => field.invalid === true)) return false;
   const activeFields = (snapshot.fields || []).filter(field => !field.disabled && !field.chrome
     && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field.inputType || '').toLowerCase()));
@@ -552,7 +571,7 @@ export function applicationReceipt(snapshot, { url = snapshot?.url, applyUrl, su
   if ((snapshot.buttons || []).some(button => !button.chrome && SUBMIT_RE.test(button.text || ''))) return false;
   const actual = parsed(url);
   const source = parsed(submissionUrl || applyUrl);
-  if (workdaySubmissionReceipt(snapshot, { actual, source, finalSubmission })) return true;
+  if (workdaySubmissionReceipt(snapshot, { actual, source, job, finalSubmission })) return true;
   const actualJobKey = portalJobKey(url);
   const expectedJobKey = portalJobKey(submissionUrl || applyUrl, sourceProtocol);
   // A receipt naming a different posting never borrows the title from generic page chrome.

@@ -5,6 +5,7 @@ import {
   isWorkdayTenantAccountRoute,
   sameWorkdayJobRoute,
   workdayBareLocaleFallbackUrl,
+  workdayCompletedApplicationRoute,
   workdayJobRoute,
   workdayManualApplicationUrl,
 } from '../scripts/assisted-application/lib/portal/workday-route.mjs';
@@ -622,5 +623,17 @@ describe('Workday tenant account routes', () => {
       path: '/it-IT/tenant/job/City/Engraver_JR134420/apply',
     });
     expect(result.event?.reason).toBe('account');
+  });
+
+  it('parses tenant-scoped Workday jobTasks/completed/application confirmation routes', () => {
+    expect(workdayCompletedApplicationRoute('https://richemont.wd3.myworkdayjobs.com/it-IT/richemont/jobTasks/completed/application')).toEqual({
+      origin: 'https://richemont.wd3.myworkdayjobs.com',
+      site: ['richemont'],
+    });
+    expect(workdayCompletedApplicationRoute('https://richemont.wd3.myworkdayjobs.com/richemont/jobTasks/completed/application/')).toEqual({
+      origin: 'https://richemont.wd3.myworkdayjobs.com',
+      site: ['richemont'],
+    });
+    expect(workdayCompletedApplicationRoute('https://richemont.wd3.myworkdayjobs.com/it-IT/richemont/jobTasks/pending')).toBeNull();
   });
 });
