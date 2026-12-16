@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T03:11:49.797Z",
+  "updatedAt": "2026-12-16T03:14:51.123Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -100928,12 +100928,12 @@
     },
     "arlewo@luzern": {
       "key": "arlewo@luzern",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:12.710Z",
-      "updatedAt": "2026-12-13T21:32:47.892Z",
+      "updatedAt": "2026-12-16T03:14:51.066Z",
       "name": "Arlewo AG",
       "city": "Luzern",
       "zip": "6005",
@@ -101213,7 +101213,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "arlewo@stans": {
       "key": "arlewo@stans",
@@ -224966,12 +224968,12 @@
     },
     "bithawk@sursee": {
       "key": "bithawk@sursee",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T18:30:18.318Z",
-      "updatedAt": "2026-12-13T21:33:24.292Z",
+      "updatedAt": "2026-12-16T03:14:51.065Z",
       "name": "BitHawk AG",
       "city": "Sursee",
       "zip": "6210",
@@ -225368,7 +225370,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "bitovi@applytojob.com": {
       "key": "bitovi@applytojob.com",
@@ -731524,12 +731528,12 @@
     },
     "heitzmann@roche-vd": {
       "key": "heitzmann@roche-vd",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-10T10:03:52.427Z",
-      "updatedAt": "2026-12-12T21:41:09.520Z",
+      "updatedAt": "2026-12-16T03:14:51.065Z",
       "name": "Heitzmann AG",
       "city": "Roche VD",
       "zip": "1852",
@@ -732475,7 +732479,9 @@
       "secoEmployerClassification": "direct",
       "secoStaffingMatchConfidence": "curated-registry-and-signal-residual",
       "emailDomainHints": [],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "heitzmann@schachen-lu": {
       "key": "heitzmann@schachen-lu",
@@ -1211185,12 +1211191,12 @@
     },
     "paul-hegglin-fur-liegenschaftenunterhalt-und-hauswartungen@sarnen": {
       "key": "paul-hegglin-fur-liegenschaftenunterhalt-und-hauswartungen@sarnen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:30.874Z",
-      "updatedAt": "2026-12-11T22:26:08.254Z",
+      "updatedAt": "2026-12-16T03:14:51.066Z",
       "name": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
       "city": "Sarnen",
       "zip": "6060",
@@ -1211572,7 +1211578,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "paul-leimgruber-zweigniederlassung-der-planzer-transport@pratteln": {
       "key": "paul-leimgruber-zweigniederlassung-der-planzer-transport@pratteln",
@@ -1572486,12 +1572494,12 @@
     },
     "swenex-energy-exchange@kriens": {
       "key": "swenex-energy-exchange@kriens",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:12.710Z",
-      "updatedAt": "2026-12-13T21:33:05.332Z",
+      "updatedAt": "2026-12-16T03:14:51.066Z",
       "name": "swenex - swiss energy exchange Ltd",
       "city": "Kriens",
       "zip": "6010",
@@ -1572870,7 +1572878,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "swg.ch": {
       "key": "swg.ch",
@@ -1701025,12 +1701035,12 @@
     },
     "visilabgroup@eyholz": {
       "key": "visilabgroup@eyholz",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-06T10:34:20.467Z",
-      "updatedAt": "2026-12-16T02:46:57.108Z",
+      "updatedAt": "2026-12-16T03:14:51.065Z",
       "name": "VisilabGroup SA",
       "city": "Eyholz",
       "zip": "3930",
@@ -1702621,7 +1702631,9 @@
       "secoEmployerClassification": "direct",
       "secoStaffingMatchConfidence": "curated-registry-and-signal-residual",
       "emailDomainHints": [],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "visilabgroup@frauenfeld": {
       "key": "visilabgroup@frauenfeld",
@@ -2410559,12 +2410571,12 @@
     },
     "lifejob@lausanne": {
       "key": "lifejob@lausanne",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-01T21:22:49.321Z",
-      "updatedAt": "2026-12-13T21:32:41.680Z",
+      "updatedAt": "2026-12-16T03:14:51.065Z",
       "name": "Lifejob AG",
       "secoEmployerName": "Lifejob AG",
       "secoEmployerClassification": "direct",
@@ -2410975,7 +2410987,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21878",
+      "promotionBranch": "prospector/promote-2026-12-16"
     },
     "biodelphis-therapeutics@lausanne": {
       "key": "biodelphis-therapeutics@lausanne",
