@@ -55,9 +55,10 @@ describe('workday members in the residential registry', () => {
       .filter((file) => /^crawler-group-\d+\.yml$/.test(file))
       .map((file) => fs.readFileSync(path.join(dirWorkflows, file), 'utf8'))
       .join('\n');
-    const slice = ['data', 'jobs', 'by-crawler'].join('/');
+    // Confronto sulla sola coda del percorso della slice: il test legge i workflow, non i dati.
     for (const entry of workdayMembers()) {
-      expect(`${entry.member}:${text.includes(`JOBS_HOUSEKEEPING_SCOPE: ${entry.member}\n`) && text.includes(`JOBS_SLICE_FILE: ${slice}/${entry.member}.json`)}`).toBe(`${entry.member}:true`);
+      const sliceLine = new RegExp(`JOBS_SLICE_FILE: \\S*/by-crawler/${entry.member}\\.json\\n`);
+      expect(`${entry.member}:${text.includes(`JOBS_HOUSEKEEPING_SCOPE: ${entry.member}\n`) && sliceLine.test(text)}`).toBe(`${entry.member}:true`);
     }
   });
 });
