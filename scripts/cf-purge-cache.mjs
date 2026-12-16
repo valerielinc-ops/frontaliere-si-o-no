@@ -92,7 +92,7 @@ import {
 // Cloudflare free-plan `files` purge_cache cap. Shared with
 // scripts/ci/purge-changed-cdn-assets.mjs, which batches UP TO this value —
 // a drifting second copy there would produce lists this script rejects.
-import { MAX_TARGETED_FILES } from './lib/cf-purge-limits.mjs';
+import { MAX_PURGE_PROPAGATION_MS, MAX_TARGETED_FILES } from './lib/cf-purge-limits.mjs';
 // Every cache variant the edge keeps for a URL — `Vary: Origin` means the
 // browser's copy is a SEPARATE entry from the one a header-less purge clears.
 import { purgeBodiesForUrls } from './lib/cf-purge-variants.mjs';
@@ -100,12 +100,11 @@ import { purgeBodiesForUrls } from './lib/cf-purge-variants.mjs';
 // move the copy a visitor is served (#5483).
 import { apexPurgeBlindSpots } from './lib/cf-worker-routes.mjs';
 
-const MAX_CF_PURGE_SETTLE_MS = 30_000;
 const requestedSettleMs = Number(process.env.CF_PURGE_SETTLE_MS);
 const PURGE_SETTLE_MS = Number.isSafeInteger(requestedSettleMs) && requestedSettleMs > 0
   ? requestedSettleMs
   : 20_000;
-const boundedSettleMs = Math.min(PURGE_SETTLE_MS, MAX_CF_PURGE_SETTLE_MS);
+const boundedSettleMs = Math.min(PURGE_SETTLE_MS, MAX_PURGE_PROPAGATION_MS);
 
 const REST_BASE = 'https://api.cloudflare.com/client/v4';
 const ZONE_NAME = process.env.CF_ZONE_NAME || 'frontaliereticino.ch';

@@ -7,12 +7,14 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   createFacebookEventOgJpeg,
+  facebookEventWebpSourceUrl,
   fetchImageBytesWithRetry,
   facebookEventOgJpegKey,
   FACEBOOK_EVENT_OG_MAX_BYTES,
   isFacebookEventOgJpeg,
   readImageResponseWithLimit,
 } from './lib/facebook-event-og-image.mjs';
+import { MAX_PURGE_PROPAGATION_MS, MAX_TARGETED_FILES } from './lib/cf-purge-limits.mjs';
 import { CDN_ASSET_ORIGIN } from '../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import {
   validateEventImageRegistryForPublishedEvents,
@@ -34,6 +36,9 @@ const cacheControl = argument('--cache-control', 'public, max-age=31536000, immu
 const R2_CHECK_TIMEOUT_MS = 30_000;
 const R2_UPLOAD_TIMEOUT_MS = 60_000;
 const CDN_IMAGE_TIMEOUT_MS = 30_000;
+const CF_CACHE_PURGE_TIMEOUT_MS = 90_000;
+const CF_CACHE_PURGE_SETTLE_MS = MAX_PURGE_PROPAGATION_MS;
+const cachePurger = path.resolve('scripts/cf-purge-cache.mjs');
 
 function cdnKey(record) {
   return `images/events/library/${record.assetId}.webp`;
@@ -62,7 +67,8 @@ async function verifiedWebpBytes(record, registry, assetDir) {
   if (fs.existsSync(localFile)) {
     bytes = fs.readFileSync(localFile);
   } else {
-    const sourceUrl = `${CDN_ASSET_ORIGIN}/${cdnKey(record)}`;
+    const sourceUrl = facebookEventWebpSourceUrl(CDN_ASSET_ORIGIN, record.imageUrl, record.sha256);
+    if (!sourceUrl) throw new Error('registered WebP source URL or SHA-256 is invalid');
     bytes = await fetchImageBytesWithRetry(sourceUrl, {
       label: 'WebP',
       maxBytes: record.bytes,
@@ -77,6 +83,28 @@ async function verifiedWebpBytes(record, registry, assetDir) {
   const validation = validateGeneratedImageRecordWithRegistry(record, registry);
   if (!validation.valid) throw new Error(`image registry validation failed: ${validation.errors.join(', ')}`);
   return bytes;
+}
+
+function purgeUploadedFacebookJpegs(records) {
+  if (!records.length) return;
+  if (!process.env.CF_API_TOKEN) {
+    throw new Error('CF_API_TOKEN is required to purge cached 404s for newly uploaded Facebook JPEGs');
+  }
+
+  for (let offset = 0; offset < records.length; offset += MAX_TARGETED_FILES) {
+    const urls = records
+      .slice(offset, offset + MAX_TARGETED_FILES)
+      .map((record) => `${CDN_ASSET_ORIGIN}/${facebookJpegKey(record)}`);
+    const result = spawnSync(process.execPath, [cachePurger, `--files=${urls.join(',')}`], {
+      encoding: 'utf8',
+      timeout: CF_CACHE_PURGE_TIMEOUT_MS,
+      maxBuffer: 1024 * 1024,
+    });
+    const output = `${result.stdout || ''}${result.stderr || ''}`;
+    if (result.error || result.status !== 0 || !output.includes('✅ Cloudflare edge cache purged for')) {
+      throw new Error(output.trim().split('\n').slice(-1)[0] || 'Cloudflare did not confirm the targeted event JPEG cache purge');
+    }
+  }
 }
 
 async function inspectFacebookJpeg(record) {
@@ -150,6 +178,7 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
   let missing = 0;
   let invalidOrUnavailable = 0;
   let failed = 0;
+  const uploadedRecords = [];
   try {
     for (const record of assets) {
       const validation = validateGeneratedImageRecordWithRegistry(record, registry);
@@ -192,15 +221,41 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
         if (result.error || result.status !== 0 || !output.includes('✅ uploaded')) {
           throw new Error(output.trim().split('\n').slice(-1)[0] || 'R2 upload did not report success');
         }
-        const verifiedUpload = await waitForFacebookJpeg(record);
-        if (!verifiedUpload.valid) {
-          throw new Error(`uploaded Facebook JPEG is not publicly available as a 1200×675 image/jpeg (${verifiedUpload.reason})`);
-        }
-        uploaded += 1;
+        uploadedRecords.push(record);
       } catch (error) {
         failed += 1;
         process.exitCode = 1;
         console.error(`${record.assetId}: Facebook JPEG derivative failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+
+    if (uploadedRecords.length) {
+      let purgeSucceeded = false;
+      try {
+        // The pre-upload probe can leave a negative CDN cache entry. Purge all
+        // newly written immutable URLs as a batch before the public read-back.
+        purgeUploadedFacebookJpegs(uploadedRecords);
+        // Cloudflare documents propagation across edge PoPs as best-effort;
+        // wait its bounded ceiling once, rather than re-caching a 404 in a loop.
+        await new Promise((resolve) => setTimeout(resolve, CF_CACHE_PURGE_SETTLE_MS));
+        purgeSucceeded = true;
+      } catch (error) {
+        failed += uploadedRecords.length;
+        process.exitCode = 1;
+        console.error(`Facebook JPEG cache purge failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+
+      if (purgeSucceeded) {
+        for (const record of uploadedRecords) {
+          const verifiedUpload = await waitForFacebookJpeg(record);
+          if (!verifiedUpload.valid) {
+            failed += 1;
+            process.exitCode = 1;
+            console.error(`${record.assetId}: uploaded Facebook JPEG is not publicly available as a 1200×675 image/jpeg (${verifiedUpload.reason})`);
+            continue;
+          }
+          uploaded += 1;
+        }
       }
     }
   } finally {

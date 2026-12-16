@@ -23,6 +23,24 @@ export function facebookEventOgJpegKey(imageUrl, webpSha256) {
   return `images/events/library/${assetId}-${webpSha256}.jpg`;
 }
 
+/** Fetch the registry's current WebP bytes instead of a stale stable-path cache entry. */
+export function facebookEventWebpSourceUrl(origin, imageUrl, webpSha256) {
+  if (typeof origin !== 'string' || typeof imageUrl !== 'string' || !isSha256Hex(webpSha256)) return null;
+  const assetId = generatedImageAssetIdFromPath(imageUrl);
+  if (!assetId || imageUrl !== `/images/events/library/${assetId}.webp`) return null;
+
+  try {
+    const base = new URL(origin);
+    if (base.protocol !== 'https:' || base.pathname !== '/' || base.search || base.hash
+      || base.username || base.password) return null;
+    const source = new URL(imageUrl, base);
+    source.searchParams.set('sha256', webpSha256);
+    return source.href;
+  } catch {
+    return null;
+  }
+}
+
 function imageResponseAbortError(label, signal) {
   return signal.reason instanceof Error ? signal.reason : new Error(`${label} response read was aborted`);
 }
