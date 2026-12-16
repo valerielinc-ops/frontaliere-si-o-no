@@ -1,0 +1,24 @@
+{
+  "companyKey": "loreal-com",
+  "companyName": "L'OREAL",
+  "companyHost": "loreal.com",
+  "verifiedEmployerDomain": "loreal.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.loreal.com/de-de/germany/pages/karriere/"
+  ],
+  "detailTemplate": "/de-de/germany/pages/deine-karriere/videos/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Bildergalerie ansehen",
+    "Bildergalerie ansehen"
+  ],
+  "canton": "GE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:34:22.221Z",
+  "candidateKey": "l-oreal"
+}

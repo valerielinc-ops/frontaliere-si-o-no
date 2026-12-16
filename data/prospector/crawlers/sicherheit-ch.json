@@ -1,0 +1,24 @@
+{
+  "companyKey": "sicherheit-ch",
+  "companyName": "L&B Sicherheit GmbH",
+  "companyHost": "sicherheit.ch",
+  "verifiedEmployerDomain": "sicherheit.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://sicherheit.ch/karriere/page/3/"
+  ],
+  "detailTemplate": "/karriere/page/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Ältere Artikel",
+    "Neuere Artikel"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:42:10.789Z",
+  "candidateKey": "l-b-sicherheit@wangs"
+}

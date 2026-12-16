@@ -1,0 +1,24 @@
+{
+  "companyKey": "hostpoint-ch",
+  "companyName": "Hostpoint AG",
+  "companyHost": "hostpoint.ch",
+  "verifiedEmployerDomain": "hostpoint.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hostpoint.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "System Engineering & Operations Hilf mit, die grösste Schweizer Webhosting-Infrastruktur weiterzuentwickeln, auszubauen und sie für unsere Kunden sicher am Lauf",
+    "Finance, HR, Marketing Analysiere, konzipiere, plane und gestalte mit deinen Fähigkeiten die Weiterentwicklung von Hostpoint, einem erfolgreichen, modernen Bran"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:39:20.363Z",
+  "candidateKey": "hostpoint@rapperswil-sg"
+}

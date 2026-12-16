@@ -1,0 +1,27 @@
+{
+  "companyKey": "olwo-ch",
+  "companyName": "OLWO AG",
+  "companyHost": "olwo.ch",
+  "verifiedEmployerDomain": "olwo.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.olwo.ch/de/ueber-uns/offene-stellen.html"
+  ],
+  "detailTemplate": "/de/r/restposten/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Konstruktionsholz",
+    "Isolation, Dämmung, Klebetechnik und Zubehör",
+    "Brandschutz",
+    "Bodenbeläge / Leistenwaren und Pflegeprodukte",
+    "Paneele und Türen"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:56:18.637Z",
+  "candidateKey": "olwo@worb"
+}

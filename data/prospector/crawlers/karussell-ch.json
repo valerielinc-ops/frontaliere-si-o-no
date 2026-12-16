@@ -1,0 +1,32 @@
+{
+  "companyKey": "karussell-ch",
+  "companyName": "Karussell - Haus für Kinder",
+  "companyHost": "karussell.ch",
+  "verifiedEmployerDomain": "karussell.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://karussell.ch/d/jobs/"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Pädagogische Fachperson Betreuung Kinder (FabeK)",
+    "Praktikant/in"
+  ],
+  "canton": "SG",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "",
+    "addressLocality": "",
+    "addressRegion": "SG",
+    "addressCountry": "CH",
+    "postalCode": ""
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:49:16.084Z",
+  "candidateKey": "karussell-haus-fur-kinder"
+}

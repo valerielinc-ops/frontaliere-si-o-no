@@ -1,0 +1,27 @@
+{
+  "companyKey": "laendlejobs-li",
+  "companyName": "ländlejobs ag",
+  "companyHost": "laendlejobs.li",
+  "verifiedEmployerDomain": "laendlejobs.li",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.laendlejobs.li/bewerber/stellenangebote/"
+  ],
+  "detailTemplate": "/bewerber/stellenangebote/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 19,
+  "sampleTitles": [
+    "Anlagenbediener 4-Schichtbetrieb",
+    "Baugruppenmonteur / Assembler",
+    "Bau- & Landmaschinenmechaniker",
+    "Facharbeiter Gerätemontage",
+    "Fachspezialist CNC-Fräser"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:35:11.707Z",
+  "candidateKey": "landlejobs@gamprin-bendern"
+}

@@ -151306,7 +151306,7 @@
       "schemaVersion": 2,
       "metric": "official-seco-offer-exclusivity-vs-known-aggregator-slices",
       "status": "ok",
-      "generatedAt": "2026-12-16T03:10:37.464Z",
+      "generatedAt": "2026-12-16T17:19:24.264Z",
       "source": {
         "officialSlice": "data/jobs/by-crawler/seco-jobroom.json",
         "officialAssembledAt": "2026-12-15T22:32:33.526Z",
@@ -156006,5 +156006,5 @@
     }
   },
   "latestRunId": "2026-12-15T22:32:33.526Z|179736905829956150|2374|117|0|f23c2d4d5aa0bf41ea198f3c",
-  "updatedAt": "2026-12-16T03:10:37.464Z"
+  "updatedAt": "2026-12-16T17:19:24.264Z"
 }

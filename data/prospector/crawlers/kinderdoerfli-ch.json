@@ -1,0 +1,27 @@
+{
+  "companyKey": "kinderdoerfli-ch",
+  "companyName": "Kinder Dörfli",
+  "companyHost": "kinderdoerfli.ch",
+  "verifiedEmployerDomain": "kinderdoerfli.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://kinderdoerfli.ch/jobs/"
+  ],
+  "detailTemplate": "/offene-stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "mehr erfahren mehr Informationen",
+    "mehr erfahren mehr Informationen",
+    "mehr erfahren mehr Informationen",
+    "mehr erfahren mehr Informationen",
+    "mehr erfahren mehr Informationen"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:38:12.191Z",
+  "candidateKey": "kinder-dorfli@lutisburg-station"
+}

@@ -1,0 +1,27 @@
+{
+  "companyKey": "leica-geosystems-com",
+  "companyName": "Leica Geosystems AG",
+  "companyHost": "leica-geosystems.com",
+  "verifiedEmployerDomain": "leica-geosystems.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://leica-geosystems.com/industries/public-safety-security-and-forensics/learning-centre-for-public-safety-professionals/my-job-is-to-deliver-the-undeniable-facts"
+  ],
+  "detailTemplate": "/about-us/careers/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 12,
+  "sampleTitles": [
+    "Karl Van Autreve",
+    "Valeshka Rodrigues",
+    "Jodi Delorme",
+    "Katy Broder",
+    "Miguel Gomez"
+  ],
+  "canton": "SG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-16T16:44:36.235Z",
+  "candidateKey": "leica-geosystems@heerbrugg"
+}

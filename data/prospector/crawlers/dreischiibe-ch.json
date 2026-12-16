@@ -1,0 +1,27 @@
+{
+  "companyKey": "dreischiibe-ch",
+  "companyName": "Restaurant 5egg",
+  "companyHost": "dreischiibe.ch",
+  "verifiedEmployerDomain": "dreischiibe.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.dreischiibe.ch/begleitete-stellen.html"
+  ],
+  "detailTemplate": "/begleitete-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Weitere Infos zu freien Stellen im Zubi Logistik-Lager Gossau",
+    "Weitere Infos zu freien Stellen im Zubi Outlet Herisau",
+    "Weitere Infos zu freien Stellen im Versand",
+    "Weitere Infos zu freien Stellen im Versand",
+    "Weitere Infos zu freien Stellen im Begegnungszentrum Broggepark"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:44:51.146Z",
+  "candidateKey": "restaurant-5egg@flawil"
+}

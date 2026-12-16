@@ -1,0 +1,33 @@
+{
+  "companyKey": "haeny-com",
+  "companyName": "Häny AG",
+  "companyHost": "haeny.com",
+  "verifiedEmployerDomain": "haeny.com",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.haeny.com/ueber-uns/offene-stellen"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Teamleiter Logistik (m/w/d)",
+    "Servicetechniker (m/w/d)",
+    "Wartungsdiensttechniker (m/w/d)"
+  ],
+  "canton": "SG",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Jona",
+    "addressLocality": "Jona",
+    "addressRegion": "SG",
+    "addressCountry": "CH",
+    "postalCode": "8645"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:38:01.911Z",
+  "candidateKey": "hany@jona"
+}

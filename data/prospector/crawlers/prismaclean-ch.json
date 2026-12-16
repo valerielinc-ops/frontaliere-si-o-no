@@ -1,0 +1,24 @@
+{
+  "companyKey": "prismaclean-ch",
+  "companyName": "PrismaClean GmbH",
+  "companyHost": "prismaclean.ch",
+  "verifiedEmployerDomain": "prismaclean.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.prismaclean.ch/jobs"
+  ],
+  "detailTemplate": "/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Fachmann/-frau Spezialreinigung (m/w/d)",
+    "Reinigungsfachkräfte (m/w/d)"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:41:37.394Z",
+  "candidateKey": "prismaclean@bilten"
+}

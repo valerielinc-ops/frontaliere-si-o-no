@@ -1,0 +1,27 @@
+{
+  "companyKey": "provia-jobs",
+  "companyName": "Provia Executive GmbH",
+  "companyHost": "provia.jobs",
+  "verifiedEmployerDomain": "provia.jobs",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.provia.jobs/executive/jobs/"
+  ],
+  "detailTemplate": "/executive/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 39,
+  "sampleTitles": [
+    "(m/w/d) Leiter/in Produktionsplanung & Projektsteuerung – 100 % Für ein Unternehmen im industriellen Fertigungsumfeld suchen wir eine erfahrene Führungspersönli",
+    "(m/w/d) Teamleiter Schweisserei 100% Für ein etabliertes Industrieunternehmen im Bereich der anspruchsvollen Metallverarbeitung suchen wir eine erfahrene Führun",
+    "(m/w/d) Teamleiter Montage 100% Für ein etabliertes Schweizer Industrieunternehmen im Bereich der Metallverarbeitung suchen wir eine erfahrene Führungspersönlic",
+    "(m/w/d) Produktionsplaner / PPS 100% Für ein etabliertes Unternehmen im industriellen Fertigungsumfeld suchen wir eine erfahrene Fachperson für die operative Pr",
+    "(m/w/d) Fachfrau / Fachmann Finanz- und Rechnungswesen Für ein etabliertes Schweizer Unternehmen im industriellen Umfeld wird eine erfahrene Fachperson gesucht,"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:50:00.899Z",
+  "candidateKey": "provia-executive@spreitenbach"
+}

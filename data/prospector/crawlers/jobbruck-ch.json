@@ -1,0 +1,27 @@
+{
+  "companyKey": "jobbruck-ch",
+  "companyName": "JobBruck GmbH",
+  "companyHost": "jobbruck.ch",
+  "verifiedEmployerDomain": "jobbruck.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobbruck.ch/jobs-split-view/"
+  ],
+  "detailTemplate": "/Job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "LKW-Chauffeur/in Kat. C / CE (m/w/d) 50 % – 100 % Zentralschweiz CHF65.000 - CHF72.000 Teilzeit",
+    "Betriebselektriker / Automatiker EFZ (m/w/d) Luzern CHF75.000 - CHF85.000 Vollzeit",
+    "Baumaschinenführer/in Kieswerk (m/w/d) – Festanstellung Zentralschweiz CHF74.000 - CHF84.000 Vollzeit",
+    "Maschinist/in Strassen- / Flächenreinigung 100 % (m/w/d) Zentralschweiz CHF72.000 - CHF82.000 Vollzeit",
+    "Fachmitarbeiter/in Kanalsanierung UV 100 % (m/w/d) Zentralschweiz, (Schweizweit-Gelegentlich) CHF72.000 - CHF85.000 Vollzeit"
+  ],
+  "canton": "ZG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:52:42.569Z",
+  "candidateKey": "jobbruck@rotkreuz"
+}

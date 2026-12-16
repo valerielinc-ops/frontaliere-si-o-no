@@ -1,0 +1,25 @@
+{
+  "companyKey": "valterna-ch",
+  "companyName": "Valterna AG",
+  "companyHost": "valterna.ch",
+  "verifiedEmployerDomain": "valterna.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://valterna.ch/karriere"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Senior Relationship Manager in der Vermögensverwaltung",
+    "Assistent/-in Kundenberatung (w/m/d) 80% – 100%",
+    "Auf Ihr Profil passt keine der ausgeschriebenen Stellen?"
+  ],
+  "canton": "ZG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:55:38.436Z",
+  "candidateKey": "valterna@baar"
+}

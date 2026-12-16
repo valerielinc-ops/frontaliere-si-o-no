@@ -1,0 +1,27 @@
+{
+  "companyKey": "job4you-ch-job4you-ch",
+  "companyName": "Job 4 You AG, Nendeln (LI), Zweigniederlassung Buchs SG",
+  "companyHost": "job4you.ch",
+  "verifiedEmployerDomain": "job4you.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.job4you.ch/"
+  ],
+  "detailTemplate": "/jobsuche/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Instandhaltungsmechaniker",
+    "Montagemitarbeiter Handmontage",
+    "Mitarbeiter Qualitätsmanagement",
+    "Sachbearbeiter Administration",
+    "Sachbearbeiter Rechnungswesen"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:41:45.952Z",
+  "candidateKey": "job-4-you-nendeln-li-zweigniederlassung-buchs-sg@buchs-sg"
+}

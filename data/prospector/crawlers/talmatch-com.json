@@ -1,0 +1,27 @@
+{
+  "companyKey": "talmatch-com",
+  "companyName": "Talmatch GmbH",
+  "companyHost": "recruiting.talmatch.com",
+  "verifiedEmployerDomain": "talmatch.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://recruiting.talmatch.com/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 11,
+  "sampleTitles": [
+    "Details",
+    "Details",
+    "Details",
+    "Details",
+    "Details"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:35:18.800Z",
+  "candidateKey": "talmatch@zurich"
+}

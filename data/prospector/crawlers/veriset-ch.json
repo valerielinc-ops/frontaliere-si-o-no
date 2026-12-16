@@ -1,0 +1,27 @@
+{
+  "companyKey": "veriset-ch",
+  "companyName": "Veriset AG",
+  "companyHost": "veriset.ch",
+  "verifiedEmployerDomain": "veriset.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.veriset.ch/de/offene-stellen"
+  ],
+  "detailTemplate": "/de/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 24,
+  "sampleTitles": [
+    "Mitarbeiter*in Produktion (2-Schicht Betrieb) 100%",
+    "Anlagenführer*in (Teilefertigung) 100%",
+    "Automatisierungstechniker*in 100%",
+    "Mitarbeiter*in Spedition 100%",
+    "Anlagenführer*in (Montagelinie) 100%"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-16T16:50:12.573Z",
+  "candidateKey": "veriset@root"
+}
