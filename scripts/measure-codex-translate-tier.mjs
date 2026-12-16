@@ -90,7 +90,7 @@ async function loadTier({ real = false } = {}) {
   process.env.FREE_TRANSLATE_CODEX_MAX_MS = real ? '7200000' : '';
   process.env.FREE_TRANSLATE_CODEX_CALL_TIMEOUT_MS = real ? '480000' : '';
   process.env.VITEST = '1';
-  // DeepL out of quota and Azure rejected: the Codex tier serves every text.
+  // DeepL out of quota (Azure is out of the cascade): the Codex tier serves every text.
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes('api-free.deepl.com')) return { ok: false, status: 456, json: async () => ({}), text: async () => '' };
@@ -360,7 +360,7 @@ const normalize = (value) => value.replace(/\s+/g, ' ').trim();
 export async function measureCodexTranslateTier() {
   const { ft, cleanup } = await loadTier();
   try {
-    // Warm-up: the first text marks DeepL and Azure exhausted for the process.
+    // Warm-up: the first text marks DeepL exhausted for the process.
     ft.setCodexTranslateCallForTests(async () => 'EN warm-up');
     const quiet = console.log;
     console.log = () => {};

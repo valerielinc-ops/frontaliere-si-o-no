@@ -6,9 +6,9 @@ import {
   formatCredentialAlert,
   formatReadinessTable,
   planCredentialAlerts,
-  probeAzure,
   probeDeepL,
   probeGoogleCloud,
+  probeTranslationProviders,
   providerRecovered,
   rejectedProviders,
 } from '../scripts/translation-provider-readiness.mjs';
@@ -31,11 +31,20 @@ describe('translation provider readiness probe', () => {
     expect(urls.every((url) => url === 'https://api-free.deepl.com/v2/usage')).toBe(true);
   });
 
-  it('marks Azure 401001 as a rejected credential and 429 as quota', async () => {
-    const rejected = await probeAzure('AZURE_TRANSLATOR_KEY', 'k', { fetcher: fetcherFrom(() => ({ status: 401, body: { error: { code: 401001 } } })) });
-    expect(rejected).toMatchObject({ verdict: 'auth-failed', detail: 'HTTP 401 (401001), region=westeurope' });
-    expect((await probeAzure('AZURE_TRANSLATOR_KEY', 'k', { fetcher: fetcherFrom(() => ({ status: 429 })) })).verdict).toBe('quota-exhausted');
-    expect((await probeAzure('AZURE_TRANSLATOR_KEY', 'k', { fetcher: fetcherFrom(() => ({ status: 200, body: [] })) })).verdict).toBe('ok');
+  it('does not probe Azure Translator any more, even with its keys in the environment (owner decision 2026-12-16, #21829)', async () => {
+    const urls: string[] = [];
+    const fetcher = fetcherFrom((url) => {
+      urls.push(url);
+      return url.includes('deepl.com') ? { status: 200, body: { character_count: 1, character_limit: 500000 } } : { status: 200 };
+    });
+    const results = await probeTranslationProviders({
+      env: { DEEPL_API_KEY: 'k:fx', DEEPL_API_KEY_2: '', AZURE_TRANSLATOR_KEY: 'x', AZURE_TRANSLATOR_KEY_2: 'y', AZURE_TRANSLATOR_REGION: 'westeurope' },
+      fetcher,
+      google: { serviceAccount: { client_email: 'sa@x', private_key: 'k', project_id: 'frontaliere-ticino' }, serviceAccountToken: async () => 'sa-token' },
+    });
+    expect(results.map((result) => result.provider)).toEqual(['deepl', 'deepl', 'google-cloud']);
+    expect(urls.some((url) => url.includes('microsofttranslator'))).toBe(false);
+    expect(planCredentialAlerts(results, null).map((entry) => entry.provider)).not.toContain('azure');
   });
 
   it('probes Google with the service account first and separates scope errors from the daily cap', async () => {
@@ -95,13 +104,12 @@ describe('translation provider readiness probe', () => {
 
   it('closes a credential alert only when a credential answers ok', () => {
     const errorOnly = [
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'error', detail: 'TimeoutError' },
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY_2', verdict: 'quota-exhausted' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'error', detail: 'TimeoutError' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'quota-exhausted' },
     ];
     expect(rejectedProviders(errorOnly)).toEqual([]);
-    expect(providerRecovered('azure', errorOnly)).toBe(false);
-    expect(providerRecovered('azure', [...errorOnly, { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'ok' }])).toBe(true);
-    expect(providerRecovered('deepl', [{ provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'quota-exhausted' }])).toBe(false);
+    expect(providerRecovered('deepl', errorOnly)).toBe(false);
+    expect(providerRecovered('deepl', [...errorOnly, { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'ok' }])).toBe(true);
   });
 
   it('does not turn a failing OAuth token endpoint into a rejected Google credential', async () => {
@@ -114,10 +122,10 @@ describe('translation provider readiness probe', () => {
   });
 
   it('keeps the readiness table shape when a detail carries pipes or newlines', () => {
-    const table = formatReadinessTable([{ provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'error', detail: 'bad | value\nsecond line' }]);
+    const table = formatReadinessTable([{ provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'error', detail: 'bad | value\nsecond line' }]);
     const row = table.split('\n')[2];
     expect(table.split('\n')).toHaveLength(3);
-    expect(row).toBe('| Azure Translator | AZURE_TRANSLATOR_KEY | error | bad \\| value second line |');
+    expect(row).toBe('| DeepL | DEEPL_API_KEY | error | bad \\| value second line |');
   });
 
   it('sends a rejected Google credential to the Actions secret the workflow reads, not to Remote Config', () => {
@@ -127,29 +135,27 @@ describe('translation provider readiness probe', () => {
     expect(fix).toContain('GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_JSON`');
     expect(fix).not.toContain('Remote Config');
     expect(credentialAlertTitle('google-cloud')).not.toContain('Remote Config');
-    expect(credentialAlertTitle('google-cloud').slice(0, 60)).not.toBe(credentialAlertTitle('azure').slice(0, 60));
+    expect(credentialAlertTitle('google-cloud').slice(0, 60)).not.toBe(credentialAlertTitle('deepl').slice(0, 60));
   });
 
   it('alerts only on providers whose every configured credential is rejected', () => {
     const results = [
-      { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'quota-exhausted' },
-      { provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'quota-exhausted' },
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'auth-failed', detail: 'HTTP 401 (401001)' },
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY_2', verdict: 'auth-failed', detail: 'HTTP 401 (401001)' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'auth-failed', detail: 'HTTP 403' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'auth-failed', detail: 'HTTP 403' },
       { provider: 'google-cloud', credential: 'service-account', verdict: 'ok' },
     ];
-    expect(rejectedProviders(results)).toEqual(['azure']);
+    expect(rejectedProviders(results)).toEqual(['deepl']);
     expect(rejectedProviders([
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'auth-failed' },
-      { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY_2', verdict: 'ok' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'auth-failed' },
+      { provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'ok' },
     ])).toEqual([]);
-    expect(rejectedProviders([{ provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY_2', verdict: 'not-configured' }])).toEqual([]);
+    expect(rejectedProviders([{ provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'not-configured' }])).toEqual([]);
 
-    const title = credentialAlertTitle('azure');
-    expect(title).toBe('Azure Translator credentials rejected — rotate them in Remote Config');
+    const title = credentialAlertTitle('deepl');
+    expect(title).toBe('DeepL credentials rejected — rotate them in Remote Config');
     expect(title).not.toMatch(/\d/);
-    const body = formatCredentialAlert('azure', results, { runUrl: 'https://github.com/o/r/actions/runs/1' });
-    for (const field of ['- CAUSA:', '- FIX:', '- METRICA:', '| COMANDO:', '- OSSERVATORE:', 'AZURE_TRANSLATOR_KEY', 'Run: https://github.com/o/r/actions/runs/1']) {
+    const body = formatCredentialAlert('deepl', results, { runUrl: 'https://github.com/o/r/actions/runs/1' });
+    for (const field of ['- CAUSA:', '- FIX:', '- METRICA:', '| COMANDO:', '- OSSERVATORE:', 'DEEPL_API_KEY', 'Run: https://github.com/o/r/actions/runs/1']) {
       expect(body).toContain(field);
     }
   });
@@ -188,42 +194,40 @@ describe('translation provider readiness probe', () => {
 });
 
 describe('credential alert with the Codex reserve (owner decision H7, 2026-10-05)', () => {
-  const azureRejected = [
-    { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'quota-exhausted', detail: 'HTTP 456' },
-    { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'auth-failed', detail: 'HTTP 401 (401001)' },
-    { provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY_2', verdict: 'auth-failed', detail: 'HTTP 401 (401001)' },
+  const deeplRejected = [
+    { provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'auth-failed', detail: 'HTTP 403' },
+    { provider: 'deepl', credential: 'DEEPL_API_KEY_2', verdict: 'auth-failed', detail: 'HTTP 403' },
     { provider: 'google-cloud', credential: 'service-account', verdict: 'auth-failed', detail: 'HTTP 403' },
   ];
   const actionOf = (plan: Array<{ provider: string; action: string }>, provider: string) =>
     plan.find((entry) => entry.provider === provider)?.action;
 
   it('without the reserve verdict a rejected provider still alerts, as before', () => {
-    const plan = planCredentialAlerts(azureRejected, null);
-    expect(actionOf(plan, 'azure')).toBe('alert');
+    const plan = planCredentialAlerts(deeplRejected, null);
+    expect(actionOf(plan, 'deepl')).toBe('alert');
     expect(actionOf(plan, 'google-cloud')).toBe('alert');
-    expect(actionOf(plan, 'deepl')).toBe('none');
   });
 
-  it('a rejected Azure key covered by Codex is degraded, not a needs-human issue', () => {
-    const plan = planCredentialAlerts(azureRejected, { verdict: 'covered', detail: '2b-cascade: ready' });
-    expect(actionOf(plan, 'azure')).toBe('covered');
+  it('a rejected DeepL key covered by Codex is degraded, not a needs-human issue', () => {
+    const plan = planCredentialAlerts(deeplRejected, { verdict: 'covered', detail: '2b-cascade: ready' });
+    expect(actionOf(plan, 'deepl')).toBe('covered');
     expect(actionOf(plan, 'google-cloud')).toBe('covered');
     expect(plan.some((entry) => entry.action === 'alert')).toBe(false);
   });
 
   it('the real red: Codex failed, unavailable or not measured', () => {
     for (const verdict of ['codex-failed', 'codex-unavailable', 'unknown']) {
-      expect(actionOf(planCredentialAlerts(azureRejected, { verdict, detail: '' }), 'azure'), verdict).toBe('alert');
+      expect(actionOf(planCredentialAlerts(deeplRejected, { verdict, detail: '' }), 'deepl'), verdict).toBe('alert');
     }
   });
 
   it('a recovered provider still closes its alert with the reserve in place', () => {
-    const recovered = [{ provider: 'azure', credential: 'AZURE_TRANSLATOR_KEY', verdict: 'ok' }];
-    expect(actionOf(planCredentialAlerts(recovered, { verdict: 'covered', detail: '' }), 'azure')).toBe('resolve');
+    const recovered = [{ provider: 'deepl', credential: 'DEEPL_API_KEY', verdict: 'ok' }];
+    expect(actionOf(planCredentialAlerts(recovered, { verdict: 'covered', detail: '' }), 'deepl')).toBe('resolve');
   });
 
   it('the issue body says what the reserve did', () => {
-    const body = formatCredentialAlert('azure', azureRejected, {
+    const body = formatCredentialAlert('deepl', deeplRejected, {
       codexReserve: { verdict: 'codex-failed', detail: '2b-cascade: failed, 0 translated / 3 rejected in 3/30 calls' },
     });
     expect(body).toContain('Codex reserve: codex-failed — 2b-cascade: failed');

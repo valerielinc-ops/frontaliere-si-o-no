@@ -21,7 +21,7 @@ import path from 'node:path';
  * ognuno con la sua traduzione; FREE_TRANSLATE_CODEX_TIER=last resta coperto
  * come override legacy esplicito.
  *
- * Nessuna rete e nessun Codex vero: `fetch` e' uno stub (DeepL, Azure,
+ * Nessuna rete e nessun Codex vero: `fetch` e' uno stub (DeepL,
  * MyMemory) e la chiamata a Codex passa da `setCodexTranslateCallForTests`.
  * Le chiavi sono lette all'import del modulo: l'ambiente si prepara prima di un
  * import fresco (`vi.resetModules`), e lo stato dei tier (chiavi esaurite)
@@ -38,7 +38,10 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-tier-'));
 const SOCKET = path.join(tmp, 'broker.sock');
 fs.writeFileSync(SOCKET, '');
 
-const premium = { deepl: 200, azure: 200 };
+const premium = { deepl: 200 };
+// Azure Translator e' fuori dalla cascata (issue #21829): la chiave resta nell'ambiente
+// del test e l'host risponde 200, quindi una regressione si vede come una chiamata.
+const azureCalls: string[] = [];
 // MyMemory che rimanda la sorgente: eco rifiutato, la cascata prosegue fino in fondo.
 const free = { mymemoryEcho: false, googleEcho: false, mymemoryDown: false, lingvaEcho: false };
 const realFetch = globalThis.fetch;
@@ -63,8 +66,8 @@ beforeAll(async () => {
       return { ok: false, status: premium.deepl, json: async () => ({}), text: async () => '' };
     }
     if (u.includes('api.cognitive.microsofttranslator.com')) {
-      if (premium.azure === 200) return { ok: true, status: 200, json: async () => [{ translations: [{ text: `AZURE ${EN}` }] }] };
-      return { ok: false, status: premium.azure, json: async () => ({}), text: async () => 'credenziali rifiutate' };
+      azureCalls.push(u);
+      return { ok: true, status: 200, json: async () => [{ translations: [{ text: `AZURE ${EN}` }] }] };
     }
     if (free.googleEcho && u.includes('translate.googleapis.com/translate_a/single')) {
       const q = new URL(u).searchParams.get('q');
@@ -197,17 +200,15 @@ describe('freeTranslate — tier Codex Luna Max', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('Codex primario: precede anche il fallback quando DeepL/Azure rispondono 5xx', async () => {
+  it('Codex primario: precede anche il fallback quando DeepL risponde 5xx', async () => {
     premium.deepl = 500;
-    premium.azure = 500;
     const calls = stubCodex(`CODEX ${EN}`);
     expect(await tr()).toBe(`CODEX ${EN}`);
     expect(calls).toHaveLength(1);
   });
 
-  it('DeepL 456 e Azure 401: tier Codex, con il prompt stretto e la sola lane Codex', async () => {
+  it('DeepL 456: tier Codex, con il prompt stretto e la sola lane Codex', async () => {
     premium.deepl = 456;
-    premium.azure = 401;
     const before = codexCounters();
     const calls = stubCodex(`CODEX ${EN}`);
     const { value, lines } = await captureLog(() => tr());
@@ -1046,7 +1047,7 @@ describe('freeTranslate — tier Codex Luna Max', () => {
   });
 
   it('FREE_TRANSLATE_CODEX_TIER=last: Codex non prende il testo prima dei tier senza quota', async () => {
-    // DeepL e Azure sono fuori gioco dai casi precedenti: nella posizione di
+    // DeepL e' fuori gioco dai casi precedenti: nella posizione di
     // default Codex risponderebbe qui, prima di MyMemory.
     vi.stubEnv('FREE_TRANSLATE_CODEX_TIER', 'last');
     try {
@@ -1316,5 +1317,9 @@ describe('titoli di template nel prompt del tier Codex', () => {
     expect(systemOf(ft.codexTranslatePromptsForTests.batch(['[AVS](nav:pension)'], 'it', 'de'))).toContain('German «Sie»');
     expect(systemOf(ft.codexTranslatePromptsForTests.single('[AVS](nav:pension)', 'it', 'en'))).toContain('neutral English register');
     expect(systemOf(ft.codexTranslatePromptsForTests.batch(['[AVS](nav:pension)'], 'it', 'en'))).toContain('neutral English register');
+  });
+
+  it('Azure Translator non e\' piu\' nella cascata: nessuna chiamata, nemmeno con la chiave presente', () => {
+    expect(azureCalls).toEqual([]);
   });
 });
