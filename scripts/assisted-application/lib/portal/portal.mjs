@@ -129,9 +129,9 @@ export function passwordResetRequestAcknowledged(text) {
 }
 const PASSWORD_RESET_REFUSED_RE = /(?:expired|invalid|not valid|cannot be used|could not be reset|abgelaufen|ungültig|nicht gültig|expiré|invalide|scadut[oa]|non valido|rifiutat[oa])/i;
 const ALREADY_APPLIED_RE = /(?:already applied|application already (?:exists|submitted|received)|you have already applied|déjà postulé|déjà candidaté|bereits beworben|bereits eine bewerbung|già candid(?:at[oa]|at[oa])|hai già inviato la candidatura|già presentata la candidatura)/iu;
-const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|candidature attive|i miei invii)/iu;
+const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|le tue candidature|candidature attive|i miei invii)/iu;
 const CANDIDATE_HOME_CONTROL_RE = /^(?:candidate\s+home|home\s+page\s+candidat[oa]|accueil\s+candidat|kandidaten[-\s]*startseite|startseite\s*\(?\s*kandidat(?:en|innen)?\s*\)?)$/iu;
-const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatura|non hai (?:ancora )?candidature|\b(?:attive|active|actives?|aktive)\s*\(\s*0\s*\)[\s\S]{0,160}\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\))/iu;
+const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatur[ae]|non hai (?:ancora )?candidature)/iu;
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 // The extension injects this same classic-script module before its filler.
 export const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, isIdentityEmailCaption, addressContextContract } = globalThis.AssistedApplyControls;
@@ -3513,6 +3513,36 @@ async function waitForStableQuestionSurface(page, snapshot, expectedUrl, { regis
 async function pageText(page) {
   const texts = await Promise.all(page.frames().slice(0, 5).map((frame) => frame.evaluate(() => document.body?.innerText || '').catch(() => '')));
   return texts.join('\n').slice(0, 60_000);
+}
+
+const HISTORY_EXCLUDED_SELECTOR = 'footer, [role="contentinfo"], [id*="onetrust" i], [id*="cookie" i], [class*="cookie" i], [aria-label*="cookie" i]';
+
+async function applicationHistoryText(page) {
+  const texts = await Promise.all(page.frames().slice(0, 5).map((frame) => frame.evaluate((excludedSelector) => {
+    const root = document.querySelector('main, [role="main"]') || document.body;
+    if (!root) return '';
+    const clone = root.cloneNode(true);
+    clone.querySelectorAll(excludedSelector).forEach((node) => node.remove());
+    const blockTags = new Set(['ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'DD', 'DIV', 'DL', 'DT', 'FIELDSET', 'FIGCAPTION', 'FIGURE', 'FORM', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HEADER', 'LI', 'MAIN', 'NAV', 'OL', 'P', 'PRE', 'SECTION', 'TABLE', 'TD', 'TH', 'TR', 'UL']);
+    const parts = [];
+    const walk = (node) => {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        const value = node.nodeValue?.replace(/\s+/g, ' ').trim();
+        if (value) parts.push(value);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      if (node.hasAttribute('hidden') || /^(?:SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SVG)$/.test(node.tagName)) return;
+      const isBlock = blockTags.has(node.tagName);
+      if (isBlock) parts.push('\n');
+      for (const child of node.childNodes) walk(child);
+      if (isBlock) parts.push('\n');
+    };
+    walk(clone);
+    return parts.join(' ').replace(/ *\n */g, '\n').replace(/\n+/g, '\n').trim();
+  }, HISTORY_EXCLUDED_SELECTOR).catch(() => '')));
+  return texts.filter(Boolean).join('\n').slice(0, 60_000);
 }
 
 /**
@@ -11567,8 +11597,9 @@ function resetPasswordFields(snapshot) {
 
 const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\)/i;
 const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktive)\s*\(\s*(\d+)\s*\)/i;
-const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
-const WORKDAY_DRAFT_STATUS_RE = /\b(?:non\s+inviat[oa]|not\s+submitted|nicht\s+eingereicht|non\s+(?:soumise?|envoy[ée]e?))\b/gi;
+const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|pending|in\s+process|in\s+attesa|in\s+corso|en\s+cours|in\s+bearbeitung|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
+const WORKDAY_DRAFT_STATUS_RE = /(?:(?:stato(?:\s+della\s+candidatura)?|application\s+status|status|statut(?:\s+de\s+la\s+candidatura)?|bewerbungsstatus)\s*:\s*|\b(?:stato(?:\s+della\s+candidatura)?|application\s+status|statut(?:\s+de\s+la\s+candidatura)?|bewerbungsstatus)\s+|(?:^|\n)\s*)(?:non\s+inviat[oa]|not\s+submitted|nicht\s+eingereicht|non\s+(?:soumise?|envoy[ée]e?))(?=\s*(?:$|\n|[—–\-:|•]|continua|continue))/giu;
+const WORKDAY_FOOTER_BOUNDARY_RE = /(?:^|\n)\s*(?:footer\b|©\s*\d{4}|informativa\s+sui\s+cookie|cookie\s+policy|privacy\s+policy)|\bfooter\s*[:\-]/iu;
 
 // fields.mjs extracts short pages as `innerText.slice(0, 300) + ' ' + innerText.slice(-600)`,
 // which repeats overlapping spans when innerText is under 900 characters.
@@ -11593,13 +11624,13 @@ function collapseRepeatedWindow(text) {
 }
 
 function workdayDraftOnlyApplicationHistory(text, buttonTexts = []) {
-  const normalizedBody = String(text || '').normalize('NFKC');
+  const rawBody = String(text || '').normalize('NFKC');
+  const normalizedBody = rawBody.split(WORKDAY_FOOTER_BOUNDARY_RE)[0] || '';
   const buttonsText = buttonTexts.filter(Boolean).join('\n').normalize('NFKC');
-  const combined = [normalizedBody, buttonsText].filter(Boolean).join('\n');
+  const combined = [rawBody, buttonsText].filter(Boolean).join('\n');
   if (!WORKDAY_ZERO_INACTIVE_RE.test(combined)) return false;
   const maskDraftStatus = (value) => value.replace(WORKDAY_DRAFT_STATUS_RE, ' __WORKDAY_DRAFT_STATUS__ ');
-  const maskedCombined = maskDraftStatus(combined);
-  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskedCombined)) return false;
+  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskDraftStatus(combined))) return false;
   const maskedBody = maskDraftStatus(normalizedBody);
   const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
   const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(combined)?.[1] || 0);
@@ -11630,6 +11661,81 @@ function isApplicationHistoryPage(snapshot) {
     ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
     .filter(Boolean).join('\n');
   return APPLICATION_HISTORY_RE.test(headings);
+}
+
+export function hasRenderedApplicationHistorySurface(snapshot) {
+  if (findHistoryLinkControl(snapshot)) return true;
+  const buttonTexts = (snapshot?.buttons || []).map((button) => button?.text || button?.label || button?.ariaLabel || '').filter(Boolean);
+  const text = [snapshot?.title, snapshot?.heading,
+    ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || ''),
+    collapseRepeatedWindow(snapshot?.text),
+    ...buttonTexts]
+    .filter(Boolean).join('\n').normalize('NFKC');
+  return ALREADY_APPLIED_RE.test(text)
+    || EMPTY_APPLICATION_HISTORY_RE.test(text)
+    || WORKDAY_SUBMITTED_HISTORY_RE.test(text)
+    || WORKDAY_DRAFT_STATUS_RE.test(text);
+}
+
+export async function inspectRecoveredApplicationHistory({
+  view,
+  current,
+  readSnapshot,
+  clickCandidateHome,
+  gotoHistory,
+  currentOrigin,
+  wait = async () => {},
+} = {}) {
+  let navigatedCandidateHome = false;
+  let historyView = view;
+  if (!isApplicationHistoryPage(view)) {
+    let historyLink = findHistoryLinkControl(view);
+    const onCandidateHomeRoute = /\/userHome(?:[/?#]|$)/i.test(current.pathname);
+    if (!historyLink) {
+      const candidateHomeControl = onCandidateHomeRoute ? null : findCandidateHomeControl(view);
+      if (onCandidateHomeRoute || candidateHomeControl) {
+        try {
+          if (candidateHomeControl) await clickCandidateHome(candidateHomeControl);
+          navigatedCandidateHome = true;
+          for (let attempt = 0; attempt < 16; attempt += 1) {
+            historyView = await readSnapshot();
+            historyLink = findHistoryLinkControl(historyView);
+            if (hasRenderedApplicationHistorySurface(historyView)) break;
+            if (attempt < 15) await wait(500);
+          }
+          if (currentOrigin() !== current.origin) {
+            return { handoffReason: 'account_application_history_uncertain', finding: { status: 'uncertain_application_history', matchedBy: 'untrusted_history_origin' } };
+          }
+        } catch {
+          return { handoffReason: 'account_application_history_uncertain', finding: { status: 'uncertain_application_history', matchedBy: 'history_unreadable' } };
+        }
+      }
+    }
+    if (!isApplicationHistoryPage(historyView) && (!navigatedCandidateHome || historyLink)) {
+      let historyTarget = null;
+      try {
+        if (historyLink) historyTarget = new URL(historyLink.href, current);
+      } catch {
+        historyTarget = null;
+      }
+      if (!historyTarget || historyTarget.protocol !== 'https:' || historyTarget.origin !== current.origin
+        || historyTarget.username || historyTarget.password) {
+        return { handoffReason: 'account_application_history_uncertain', finding: { status: 'uncertain_application_history', matchedBy: 'history_unavailable' } };
+      }
+      try {
+        await gotoHistory(historyTarget.href);
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          historyView = await readSnapshot();
+          if (hasRenderedApplicationHistorySurface(historyView)) break;
+          if (attempt < 7) await wait(400);
+        }
+      } catch {
+        return { handoffReason: 'account_application_history_uncertain', finding: { status: 'uncertain_application_history', matchedBy: 'history_unreadable' } };
+      }
+    }
+  }
+  const finding = accountApplicationDuplicate(historyView, { allowCandidateHome: navigatedCandidateHome });
+  return { finding, historyView, navigatedCandidateHome };
 }
 
 function findHistoryLinkControl(snapshot) {
@@ -14376,14 +14482,24 @@ export async function submitViaPortal(ctx) {
       } };
       return handoff('account_application_history_uncertain');
     }
-    const visibleFinding = accountApplicationDuplicate(view);
-    if (visibleFinding?.status === 'already_applied') {
-      evidence.accountRecovery = { applicationCheck: visibleFinding };
-      return handoff('account_application_already_applied');
+    const readHistorySnapshot = async () => {
+      const snapshot = await extractFields(page, NAVIGATION);
+      const scopedText = await applicationHistoryText(page).catch(() => '');
+      return scopedText ? { ...snapshot, text: scopedText } : snapshot;
+    };
+    const visibleHistoryLink = !isApplicationHistoryPage(view) ? findHistoryLinkControl(view) : null;
+    let visibleView = view;
+    if (!visibleHistoryLink) {
+      const visibleText = await applicationHistoryText(page).catch(() => '');
+      visibleView = visibleText ? { ...view, text: visibleText } : view;
+      const visibleFinding = accountApplicationDuplicate(visibleView);
+      if (visibleFinding?.status === 'already_applied') {
+        evidence.accountRecovery = { applicationCheck: visibleFinding };
+        return handoff('account_application_already_applied');
+      }
     }
     if (recoveredApplicationHistoryChecked) return null;
 
-    let historyView = view;
     const currentUrl = page.url();
     let current;
     try { current = new URL(currentUrl); } catch { current = null; }
@@ -14393,70 +14509,26 @@ export async function submitViaPortal(ctx) {
       return handoff('account_application_history_uncertain');
     }
 
-    let navigatedCandidateHome = false;
-    if (!isApplicationHistoryPage(view)) {
-      let historyLink = findHistoryLinkControl(view);
-      if (!historyLink) {
-        const candidateHomeControl = findCandidateHomeControl(view);
-        if (candidateHomeControl) {
-          try {
-            await clickButton(page, candidateHomeControl);
-            navigatedCandidateHome = true;
-            await settle(page);
-            for (let attempt = 0; attempt < 6; attempt += 1) {
-              historyView = await extractFields(page, NAVIGATION);
-              historyLink = findHistoryLinkControl(historyView);
-              const landedHeadings = [historyView?.title, historyView?.heading,
-                ...(historyView?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
-                .filter(Boolean).join('\n');
-              if (isApplicationHistoryPage(historyView)
-                || Boolean(historyLink)
-                || CANDIDATE_HOME_CONTROL_RE.test(landedHeadings)
-                || WORKDAY_ZERO_INACTIVE_RE.test(String(historyView?.text || ''))
-                || /\/userHome(?:[/?#]|$)/i.test(String(page.url() || ''))) {
-                break;
-              }
-              await page.waitForTimeout(400);
-            }
-            const landedOrigin = new URL(page.url()).origin;
-            if (landedOrigin !== current.origin) {
-              const finding = { status: 'uncertain_application_history', matchedBy: 'untrusted_history_origin' };
-              evidence.accountRecovery = { applicationCheck: finding };
-              return handoff('account_application_history_uncertain');
-            }
-          } catch {
-            const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
-            evidence.accountRecovery = { applicationCheck: finding };
-            return handoff('account_application_history_uncertain');
-          }
-        }
-      }
-      if (!isApplicationHistoryPage(historyView) && (!navigatedCandidateHome || historyLink)) {
-        let historyTarget = null;
-        try {
-          if (historyLink) historyTarget = new URL(historyLink.href, current);
-        } catch {
-          historyTarget = null;
-        }
-        if (!historyTarget || historyTarget.protocol !== 'https:' || historyTarget.origin !== current.origin
-          || historyTarget.username || historyTarget.password) {
-          const finding = { status: 'uncertain_application_history', matchedBy: 'history_unavailable' };
-          evidence.accountRecovery = { applicationCheck: finding };
-          return handoff('account_application_history_uncertain');
-        }
-        try {
-          await page.goto(historyTarget.href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-          await settle(page);
-          historyView = await extractFields(page, NAVIGATION);
-        } catch {
-          const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
-          evidence.accountRecovery = { applicationCheck: finding };
-          return handoff('account_application_history_uncertain');
-        }
-      }
+    const inspection = await inspectRecoveredApplicationHistory({
+      view: visibleView,
+      current,
+      readSnapshot: readHistorySnapshot,
+      clickCandidateHome: async (control) => {
+        await clickButton(page, control);
+        await settle(page);
+      },
+      gotoHistory: async (href) => {
+        await page.goto(href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+        await settle(page);
+      },
+      currentOrigin: () => new URL(page.url()).origin,
+      wait: (ms) => page.waitForTimeout(ms),
+    });
+    if (inspection.handoffReason) {
+      evidence.accountRecovery = { applicationCheck: inspection.finding };
+      return handoff(inspection.handoffReason);
     }
-
-    const finding = accountApplicationDuplicate(historyView, { allowCandidateHome: navigatedCandidateHome });
+    const { finding } = inspection;
     if (finding?.status === 'already_applied') {
       evidence.accountRecovery = { applicationCheck: finding };
       return handoff('account_application_already_applied');

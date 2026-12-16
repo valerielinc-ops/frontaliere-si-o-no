@@ -949,7 +949,25 @@ export function fakePortal() {
       if (view === 'user-home') {
         if (!state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=sign-in`);
         if (workday.recoveryUsed) workday.recoveryHistoryChecked = true;
-        return send(page('Home page candidato', '<h1>Home page candidato</h1><h2>Le mie candidature</h2><p>Attive (1)</p><p>Inattive (0)</p><p>Verkaufsberater/in — Stato della candidatura: Non inviata</p><button type="button">Continua candidatura</button>'));
+        const headerIntro = `${'Informazioni generali sul portale carriere e sulle opportunita disponibili per tutti i candidati interessati alle posizioni aperte nella sede indicata. '.repeat(3)}`;
+        const cookieFooter = `${'Informativa estesa sui cookie tecnici e di preferenza utilizzati dal portale durante la sessione di candidatura online. '.repeat(6)}`;
+        return send(page('Home page candidato', `
+          <header>
+            <button type="button">Rifiuta</button>
+            <button type="button">Accetta cookie</button>
+            <button type="button">Scopri di più sul nostro Gruppo</button>
+            <button type="button">Home page candidato</button>
+            <button type="button">Avvisi di offerte di lavoro</button>
+            <p>${headerIntro}</p>
+          </header>
+          <section id="apps-panel"></section>
+          <footer><p>${cookieFooter}</p></footer>
+          <script>
+            setTimeout(() => {
+              document.getElementById('apps-panel').innerHTML = '<h2>Le mie candidature</h2><p>Attive (1)</p><p>Inattive (0)</p><p>Verkaufsberater/in — Stato della candidatura: Non inviata</p><button type="button">Continua candidatura</button>';
+            }, 800);
+          </script>
+        `));
       }
       if (view === 'form') {
         if (!state.sessions.has(sessionOf(req))) return redirect(`${WORKDAY_MANUAL_JOB_PATH}?view=sign-in`);
