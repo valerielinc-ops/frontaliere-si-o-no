@@ -12990,10 +12990,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
+        "fr": "avocat-e-a-100-ou-80-kellerhals-carrard-lausanne",
+        "it": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
         "en": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
-        "de": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
-        "fr": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne"
+        "de": "100-oder-80-anwalt-kellerhals-carrard-lausanne"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
@@ -13007,6 +13007,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -42702,6 +42703,11 @@
       },
       "queries": [
         {
+          "query": "entwicklungsingenieur echallens",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
           "query": "emploi ingénierie payerne",
           "clicks": 0,
           "impressions": 2
@@ -42737,11 +42743,6 @@
           "impressions": 1
         },
         {
-          "query": "entwicklungsingenieur echallens",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
           "query": "lpp inscription",
           "clicks": 0,
           "impressions": 1
@@ -42752,9 +42753,9 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 12,
+      "totalImpressions": 15,
       "totalClicks": 1,
-      "topQuery": "emploi ingénierie payerne",
+      "topQuery": "entwicklungsingenieur echallens",
       "title": "Ingenieurs",
       "titleByLocale": {
         "it": "",
@@ -64387,6 +64388,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich/"
+      },
+      "queries": [
+        {
+          "query": "cerco lavoro a zurigo",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "cerco lavoro a zurigo",
+      "title": "Polimeccanico per impianti idraulici ad alta pressione dell acqua fachkraft ch gmbh",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "en": "polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "de": "polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "fr": "polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "en": "/en/find-jobs-zurich/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "de": "/de/jobs-im-zurich/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich",
+        "fr": "/fr/trouver-emploi-zurich/polimeccanico-a-per-impianti-idraulici-e-ad-alta-pressione-dell-acqua-fachkraft-ch-gmbh-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {

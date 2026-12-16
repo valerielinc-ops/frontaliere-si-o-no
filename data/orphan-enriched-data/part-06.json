@@ -10341,7 +10341,7 @@
     {
       "slug": "autisti",
       "locale": "it",
-      "path": "/cerca-lavoro-appenzello/autisti/",
+      "path": "/cerca-lavoro-svizzera/autisti/",
       "observedPaths": {
         "it": "/cerca-lavoro-vaud/autisti",
         "de": "/de/jobs-im-appenzell/autisti",
@@ -10357,17 +10357,17 @@
         {
           "query": "ditte di trasporti in svizzera che cercano autisti",
           "clicks": 0,
-          "impressions": 35
+          "impressions": 36
         },
         {
           "query": "ditte di trasporti in svizzera che cercano autisti",
           "clicks": 0,
-          "impressions": 33
+          "impressions": 34
         },
         {
           "query": "ditte di trasporti in svizzera che cercano autisti",
           "clicks": 0,
-          "impressions": 31
+          "impressions": 32
         },
         {
           "query": "autista della flotta grigia",
@@ -10381,8 +10381,8 @@
         },
         {
           "query": "offerte di lavoro per autisti in svizzera",
-          "clicks": 1,
-          "impressions": 17
+          "clicks": 2,
+          "impressions": 18
         },
         {
           "query": "lavoro autista svizzera canton ticino",
@@ -10450,8 +10450,8 @@
           "impressions": 5
         }
       ],
-      "totalImpressions": 633,
-      "totalClicks": 22,
+      "totalImpressions": 640,
+      "totalClicks": 23,
       "topQuery": "autista moritz",
       "title": "Autisti",
       "titleByLocale": {
@@ -11010,10 +11010,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "fr": "avocat-e-a-100-ou-80-kellerhals-carrard-lausanne",
         "it": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
-        "en": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
-        "de": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
-        "fr": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne"
+        "en": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
+        "de": "100-oder-80-anwalt-kellerhals-carrard-lausanne"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
@@ -11027,6 +11027,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -30478,12 +30479,12 @@
         {
           "query": "i am searching for caregiver jobs in ticino for elderly support.",
           "clicks": 0,
-          "impressions": 316
+          "impressions": 318
         },
         {
           "query": "help me find ticino caregiver jobs for elderly care with live in option and clear legal contract terms.",
           "clicks": 0,
-          "impressions": 230
+          "impressions": 231
         },
         {
           "query": "politica sanitaria canton ticino anziani",
@@ -30576,7 +30577,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 646,
+      "totalImpressions": 650,
       "totalClicks": 8,
       "topQuery": "i am searching for caregiver jobs in ticino for elderly support.",
       "title": "Elderly care",
@@ -51591,12 +51592,12 @@
         {
           "query": "frontaliere ticino offerte di lavoro",
           "clicks": 0,
-          "impressions": 52
+          "impressions": 53
         },
         {
           "query": "impiegato in logistica offerte di lavoro ticino",
-          "clicks": 0,
-          "impressions": 42
+          "clicks": 1,
+          "impressions": 43
         },
         {
           "query": "offerte di lavoro impiegato in logistica ticino",
@@ -51611,7 +51612,7 @@
         {
           "query": "logistica svizzera",
           "clicks": 0,
-          "impressions": 29
+          "impressions": 32
         },
         {
           "query": "lavoro logistica ticino",
@@ -51639,6 +51640,11 @@
           "impressions": 14
         },
         {
+          "query": "lavoro magazzino ticino",
+          "clicks": 0,
+          "impressions": 14
+        },
+        {
           "query": "offerte lavoro svizzera per italiani",
           "clicks": 0,
           "impressions": 13
@@ -51647,11 +51653,6 @@
           "query": "frontalieri",
           "clicks": 0,
           "impressions": 13
-        },
-        {
-          "query": "lavoro magazzino ticino",
-          "clicks": 0,
-          "impressions": 12
         },
         {
           "query": "picking e packing ticino",
@@ -51684,8 +51685,8 @@
           "impressions": 7
         }
       ],
-      "totalImpressions": 606,
-      "totalClicks": 21,
+      "totalImpressions": 614,
+      "totalClicks": 22,
       "topQuery": "offerte lavoro logistica ticino",
       "title": "Logistica",
       "titleByLocale": {

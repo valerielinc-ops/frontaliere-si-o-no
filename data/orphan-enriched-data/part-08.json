@@ -13829,28 +13829,28 @@
       "queries": [
         {
           "query": "case anziani ticino offerte di lavoro",
-          "clicks": 128,
-          "impressions": 1573
+          "clicks": 129,
+          "impressions": 1585
         },
         {
           "query": "offerte di lavoro casa di riposo svizzera",
           "clicks": 108,
-          "impressions": 995
+          "impressions": 998
         },
         {
           "query": "offerte lavoro casa di riposo svizzera",
           "clicks": 90,
-          "impressions": 939
+          "impressions": 940
         },
         {
           "query": "case anziani lugano posti di lavoro",
           "clicks": 45,
-          "impressions": 508
+          "impressions": 510
         },
         {
           "query": "offerte lavoro casa anziani ticino",
           "clicks": 33,
-          "impressions": 320
+          "impressions": 331
         },
         {
           "query": "casa anziani comunale bellinzona offerte di lavoro",
@@ -13870,7 +13870,7 @@
         {
           "query": "case di riposo ticino lavora con noi",
           "clicks": 22,
-          "impressions": 185
+          "impressions": 186
         },
         {
           "query": "casa anziani offerte di lavoro",
@@ -13880,7 +13880,7 @@
         {
           "query": "casa anziani mendrisio lavoro",
           "clicks": 10,
-          "impressions": 147
+          "impressions": 148
         },
         {
           "query": "casa anziani paradiso offerta lavoro",
@@ -13910,12 +13910,12 @@
         {
           "query": "casa anziani giornico lavoro",
           "clicks": 6,
-          "impressions": 46
+          "impressions": 49
         },
         {
           "query": "offerte di lavoro presso casa anziani comunale",
           "clicks": 9,
-          "impressions": 40
+          "impressions": 41
         },
         {
           "query": "offerte di lavoro centri diurni ticino",
@@ -13928,8 +13928,8 @@
           "impressions": 26
         }
       ],
-      "totalImpressions": 6653,
-      "totalClicks": 598,
+      "totalImpressions": 6693,
+      "totalClicks": 600,
       "topQuery": "case anziani ticino offerte di lavoro",
       "title": "Case anziani",
       "titleByLocale": {
@@ -92593,6 +92593,69 @@
         "en": "/en/find-jobs-aargau/verkaufer-in-denner-ag-mohlin-fxzsgw",
         "de": "/de/jobs-im-aargau/verkaufer-in-denner-ag-mohlin-fxzsgw",
         "fr": "/fr/trouver-emploi-argovie/verkaufer-in-denner-ag-mohlin-fxzsgw"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "verkaufer-in-denner-vklrix",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/verkaufer-in-denner-vklrix/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/verkaufer-in-denner-vklrix/"
+      },
+      "queries": [
+        {
+          "query": "denner dielsdorf",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "job dielsdorf",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 3,
+      "totalClicks": 0,
+      "topQuery": "denner dielsdorf",
+      "title": "Verkaufer in vklrix",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Denner",
+      "companyKey": "denner",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "verkaufer-in-denner-vklrix",
+        "en": "verkaufer-in-denner-vklrix",
+        "de": "verkaufer-in-denner-vklrix",
+        "fr": "verkaufer-in-denner-vklrix"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/verkaufer-in-denner-vklrix",
+        "en": "/en/find-jobs-zurich/verkaufer-in-denner-vklrix",
+        "de": "/de/jobs-im-zurich/verkaufer-in-denner-vklrix",
+        "fr": "/fr/trouver-emploi-zurich/verkaufer-in-denner-vklrix"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
