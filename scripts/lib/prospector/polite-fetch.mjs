@@ -14,6 +14,7 @@
  */
 import { UA, HOST_DELAY_MS, FETCH_TIMEOUT_MS } from './config.mjs';
 import { normalizeHost } from './registrable.mjs';
+import { isStoreFronted, markStoreFronted, residentialStoreServes } from '../residential-store-gate.mjs';
 import { RETRYABLE_STATUS, parseRetryAfterMs, transportErrorKind } from '../transient-fetch.mjs';
 import {
   createSpecUrlPolicy,
@@ -385,11 +386,14 @@ async function fetchOnce(url, opts) {
   const fetchImpl = (hopUrl, init = {}) => withNetworkTimeout(
     () => requestFetch(hopUrl, { ...init, signal }),
   );
+  // The redirect loop resolves its fetch again: when `requestFetch` already has the residential store in
+  // front, this adapter must not get a second one (every miss would be counted and logged twice).
+  if (isStoreFronted(requestFetch)) markStoreFronted(fetchImpl);
   const { response: res, effectiveUrl } = await fetchFollowingValidatedRedirectsWithUrl(url, {
     fetchImpl,
     validateUrl: opts.urlPolicy,
     maxRedirects: opts.maxRedirects ?? 5,
-    beforeRequest: async (hopUrl) => {
+    beforeRequest: async (hopUrl, { redirectCount = 0 } = {}) => {
       const hop = new URL(hopUrl);
       const hopHost = normalizeHost(hop.hostname);
       if (!opts.ignoreRobots) {
@@ -406,6 +410,17 @@ async function fetchOnce(url, opts) {
       // therefore cannot borrow the seed host's throttle budget. Robots is
       // loaded first so a policy/DNS rejection does not reserve a phantom
       // target request or create what looks like retry backoff.
+      // A request the residential page-store already holds never reaches the host (the store sits in front of
+      // the transport), so it does not wait for the host's slot either. A miss waits as ever.
+      const servedFromStore = await raceSignal(
+        residentialStoreServes({
+          method: redirectCount === 0 ? method : 'GET',
+          url: hopUrl,
+          body: redirectCount === 0 ? opts.body : undefined,
+        }),
+        opts.signal,
+      );
+      if (servedFromStore) return;
       await raceSignal(
         throttle(hopHost, opts.sleepImpl || sleep, opts.nowImpl || Date.now, undefined, opts.hostDelayMs),
         opts.signal,

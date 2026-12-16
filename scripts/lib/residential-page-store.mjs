@@ -120,9 +120,11 @@ export function pageStoreKey({ method = 'GET', url, body } = {}) {
 /**
  * Voce di store da una risposta ricevuta. `text` e' il corpo come letto dalla rete.
  *
- * @param {{ method?: string, url: string, body?: unknown, status: number, contentType?: string, text: string }} input
+ * `location` e' l'header dei redirect (3xx): chi legge con `redirect: 'manual'` ne ha bisogno.
+ *
+ * @param {{ method?: string, url: string, body?: unknown, status: number, contentType?: string, location?: string, text: string }} input
  */
-export function buildPageStoreEntry({ method = 'GET', url, body, status, contentType = '', text }) {
+export function buildPageStoreEntry({ method = 'GET', url, body, status, contentType = '', location = '', text }) {
   const buffer = Buffer.from(String(text), 'utf8');
   const canonical = canonicalBody(body);
   return {
@@ -132,6 +134,7 @@ export function buildPageStoreEntry({ method = 'GET', url, body, status, content
     ...(canonical ? { body: canonical } : {}),
     status,
     contentType: String(contentType || '').slice(0, 120),
+    ...(location ? { location: String(location).slice(0, 2000) } : {}),
     sha256: sha256Hex(buffer),
     bytes: buffer.length,
     text: String(text),

@@ -16,6 +16,36 @@
     ]
   },
   {
+    "member": "ffs-officine-ferrovie-federali",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["company.sbb.ch", "careers.sbb.ch", "jobs.sbb.ch", "login.org"],
+    "crawl": { "module": "scripts/update-sbb-jobs.mjs", "export": "crawlSbbForResidentialStore" },
+    "maxRequests": 500
+  },
+  {
+    "member": "stellentreff",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["stellentreff.ch"],
+    "crawl": { "module": "scripts/lib/stellentreff-job-parser.mjs", "export": "fetchAllStellentreffJobs" },
+    "sparse": ["/data/prospector/crawlers/stellentreff.json"],
+    "maxRequests": 1500,
+    "tolerateRobots403": true,
+    "recordUserAgent": "browser"
+  },
+  {
+    "member": "stellenpartner",
+    "fetcher": "scripts/residential/page-store.mjs",
+    "family": "http",
+    "hosts": ["stellenpartner.ch"],
+    "crawl": { "module": "scripts/lib/stellenpartner-job-parser.mjs", "export": "fetchAllStellenpartnerJobs" },
+    "sparse": ["/data/prospector/crawlers/stellenpartner.json"],
+    "maxRequests": 900,
+    "tolerateRobots403": true,
+    "recordUserAgent": "browser"
+  },
+  {
     "member": "abbott",
     "fetcher": "scripts/residential/workday-store.mjs",
     "family": "workday",

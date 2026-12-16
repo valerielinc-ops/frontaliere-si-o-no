@@ -14,10 +14,21 @@
  *      "fetcher": "scripts/residential/workday-store.mjs",     // fetcher condiviso dalla famiglia
  *      "family": "workday",                                    // sparse comune: FAMILY_SPARSE.workday
  *      "crawl": { "module": "scripts/lib/novartis-job-parser.mjs", "export": "fetchAllNovartisJobs" },
- *      "refreshHours": 20, "maxRequests": 600 }]               // opzionali (default 20 e 600)
+ *      "refreshHours": 20, "maxRequests": 600 },               // opzionali (default 20 e 600)
+ *    { "member": "stellentreff",
+ *      "fetcher": "scripts/residential/page-store.mjs",
+ *      "family": "http",                                       // strato a fetch: prospector, SBB
+ *      "hosts": ["stellentreff.ch"],                           // gli unici siti (e sottodomini) che il Mac puo' chiamare
+ *      "crawl": { "module": "scripts/lib/stellentreff-job-parser.mjs", "export": "fetchAllStellentreffJobs" },
+ *      "sparse": ["/data/prospector/crawlers/stellentreff.json"],
+ *      "tolerateRobots403": true,                              // opzionale: un 403 su robots.txt non ferma il giro (vedi page-store.mjs)
+ *      "recordUserAgent": "browser" }]                         // opzionale, solo `http`: sul Mac le richieste escono con lo UA Chrome (come alten)
  *
  * Una famiglia (`family`) condivide fetcher e sparse: i 38 membri Workday si registrano con una riga
- * ciascuno. Il launcher passa al fetcher il membro in RESIDENTIAL_MEMBER.
+ * ciascuno. Il launcher passa al fetcher il membro in RESIDENTIAL_MEMBER. Le famiglie con un gradino lato
+ * VM (`GATED_FAMILIES`) sono quelle il cui store si legge davvero: `workday` (client Workday) e `http`
+ * (trasporto del prospector e crawler SBB). L'ordine del registro e' l'ordine del giro del launcher: i membri
+ * piu' costosi o piu' preziosi stanno prima, perche' il tetto di richieste del giro li serva per primi.
  *
  * Contratto del fetcher (come alten-snapshot.mjs): `node <fetcher> [--out <dir>] [--dry-run]`,
  * env `RESIDENTIAL_HOST` e `RESIDENTIAL_ROLE` (primary|secondary), carica su
@@ -35,8 +46,11 @@ import { realpathSync } from 'node:fs';
 
 const MEMBER_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
 const FETCHER_RE = /^scripts\/residential\/[a-z0-9][a-z0-9-]*\.mjs$/;
+/** Famiglie il cui store e' letto da un gradino sulla VM; il piano delle ondate (`workday-wave-store.mjs`) le tratta tutte. */
+export const GATED_FAMILIES = Object.freeze(['workday', 'http']);
+const HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 const FAMILY_RE = /^[a-z][a-z0-9-]{0,20}$/;
-// Dove sta la funzione che fa il crawl di un membro `workday`: il parser del membro
+// Dove sta la funzione che fa il crawl di un membro con gradino (`workday`, `http`): il parser del membro
 // o il suo script `update-*-jobs.mjs` (che si importa senza avviarsi), mai altrove.
 const CRAWL_MODULE_RE = /^scripts\/(?:lib\/[a-z0-9][a-z0-9-]*-job-parser|update-[a-z0-9][a-z0-9-]*-jobs)\.mjs$/;
 const CRAWL_EXPORT_RE = /^[A-Za-z_$][A-Za-z0-9_$]{0,80}$/;
@@ -50,25 +64,29 @@ const HEAVY_PREFIXES = ['/public', '/data/jobs', '/packages/articles/content'];
  * una volta. Solo cio' che serve ai moduli del crawl per caricarsi e girare (le
  * slice `data/jobs/` NON servono: il Mac crawla la rete, non la base dati).
  */
-export const FAMILY_SPARSE = Object.freeze({
-  workday: Object.freeze([
-    '/build-plugins/',
-    '/services/',
-    '/functions/src/',
-    '/packages/articles/engine/',
-    '/data/canton-municipalities.json',
-    '/data/canton-url-slugs.json',
-    '/data/canton-location-aliases.json',
-    '/data/swiss-locality-postal-codes.json',
-    '/data/swiss-postal-code-index.json',
-    '/data/swiss-postal-codes.json',
-    '/data/swiss-canton-salary-index.json',
+const CRAWL_RUNTIME_SPARSE = [
+  '/build-plugins/',
+  '/services/',
+  '/functions/src/',
+  '/packages/articles/engine/',
+  '/data/canton-municipalities.json',
+  '/data/canton-url-slugs.json',
+  '/data/canton-location-aliases.json',
+  '/data/swiss-locality-postal-codes.json',
+  '/data/swiss-postal-code-index.json',
+  '/data/swiss-postal-codes.json',
+  '/data/swiss-canton-salary-index.json',
     // il piano delle ondate (`decideWaveDue`): salute dei crawler e i 50 workflow dei gruppi (roster e membri)
-    '/data/crawler-health.json',
+  '/data/crawler-health.json',
     // l'orario della prossima ondata (fonte unica con provision.sh)
-    '/infra/crawler-runner/vm/schedule.json',
-    '/.github/workflows/crawler-group-[0-9][0-9].yml',
-  ]),
+  '/infra/crawler-runner/vm/schedule.json',
+  '/.github/workflows/crawler-group-[0-9][0-9].yml',
+];
+
+export const FAMILY_SPARSE = Object.freeze({
+  workday: Object.freeze([...CRAWL_RUNTIME_SPARSE]),
+  // Prospector e SBB caricano gli stessi moduli comuni; la spec del membro sta nella sua riga del registro.
+  http: Object.freeze([...CRAWL_RUNTIME_SPARSE]),
 });
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -94,7 +112,7 @@ function isSafeSparsePattern(pattern) {
  *
  * @param {unknown} data
  * @param {{ fetcherExists?: (relativePath: string) => boolean }} [options]
- * @returns {Array<{ member: string, fetcher: string, sparse: string[], family?: string, crawl?: { module: string, export: string }, refreshHours?: number, maxRequests?: number }>}
+ * @returns {Array<{ member: string, fetcher: string, sparse: string[], family?: string, hosts?: string[], crawl?: { module: string, export: string }, refreshHours?: number, maxRequests?: number }>}
  */
 export function parseResidentialMembers(data, { fetcherExists = () => true } = {}) {
   const problems = [];
@@ -142,7 +160,24 @@ export function parseResidentialMembers(data, { fetcherExists = () => true } = {
         normalized.crawl = { module: crawl.module, export: crawl.export };
       }
     }
-    if (normalized.family === 'workday' && !normalized.crawl) problems.push(`${label}: un membro workday dichiara crawl`);
+    if (GATED_FAMILIES.includes(normalized.family) && !normalized.crawl) problems.push(`${label}: un membro ${normalized.family} dichiara crawl`);
+    if (entry?.hosts !== undefined) {
+      if (!Array.isArray(entry.hosts) || entry.hosts.length === 0 || !entry.hosts.every((host) => typeof host === 'string' && HOST_RE.test(host))) {
+        problems.push(`${label}: hosts deve essere un elenco non vuoto di nomi di dominio in minuscolo`);
+      } else {
+        normalized.hosts = [...new Set(entry.hosts)];
+      }
+    }
+    if (entry?.tolerateRobots403 !== undefined) {
+      if (typeof entry.tolerateRobots403 !== 'boolean') problems.push(`${label}: tolerateRobots403 deve essere booleano`);
+      else if (entry.tolerateRobots403) normalized.tolerateRobots403 = true;
+    }
+    if (entry?.recordUserAgent !== undefined) {
+      if (entry.recordUserAgent !== 'browser') problems.push(`${label}: recordUserAgent ammette solo "browser"`);
+      else if (normalized.family !== 'http') problems.push(`${label}: recordUserAgent vale solo per la famiglia http`);
+      else normalized.recordUserAgent = 'browser';
+    }
+    if (normalized.family === 'http' && !normalized.hosts) problems.push(`${label}: un membro http dichiara hosts (i soli siti che il Mac puo' chiamare)`);
     for (const [name, min, max] of [['refreshHours', 1, 168], ['maxRequests', 10, 5000]]) {
       if (entry?.[name] === undefined) continue;
       if (!Number.isInteger(entry[name]) || entry[name] < min || entry[name] > max) problems.push(`${label}: ${name} fuori da ${min}..${max}`);

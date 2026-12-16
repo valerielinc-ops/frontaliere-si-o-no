@@ -1,5 +1,6 @@
 /**
- * Il piano delle ondate e lo store residenziale dei membri Workday.
+ * Il piano delle ondate e lo store residenziale dei membri con un gradino lato VM (famiglie `GATED_FAMILIES`:
+ * Workday, `http` = prospector e SBB).
  *
  * `crawler-wave-plan.mjs` decide quali membri di un gruppo la VM lancia. Un membro Workday con
  * 429 ripetuti e' `broken` con molte esecuzioni vuote: il piano lo mette in `skipped` per
@@ -19,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RESIDENTIAL_DEFAULT_MAX_AGE_MS } from './residential-snapshot.mjs';
 import { readResidentialPointer } from './residential-page-store.mjs';
-import { loadResidentialRegistry } from '../residential/members.mjs';
+import { GATED_FAMILIES, loadResidentialRegistry } from '../residential/members.mjs';
 
 export const WORKDAY_FAMILY = 'workday';
 /**
@@ -53,12 +54,13 @@ export function nextWaveTime(now, schedule) {
   return wave;
 }
 
-function registeredWorkdayKeys(loadMembers) {
-  return new Set(loadMembers().filter((entry) => entry.family === WORKDAY_FAMILY).map((entry) => entry.member));
+/** Le chiavi di salute dei membri registrati con un gradino lato VM, di qualunque famiglia. */
+function registeredStoreKeys(loadMembers) {
+  return new Set(loadMembers().filter((entry) => GATED_FAMILIES.includes(entry.family)).map((entry) => entry.member));
 }
 
 /**
- * Chiavi dei membri Workday di un gruppo con uno store completo e fresco su GCS (o su disco con
+ * Chiavi dei membri registrati (ogni famiglia con gradino) di un gruppo con uno store completo e fresco su GCS (o su disco con
  * `JOBS_RESIDENTIAL_SNAPSHOT_DIR`). Fail-open: qualunque errore (registro illeggibile, GCS
  * irraggiungibile, store mancante o scaduto) lascia il membro senza deroga, cioe' col piano di oggi.
  *
@@ -77,7 +79,7 @@ export async function resolveStoreFreshKeys({
   if (String(env.CRAWLER_WAVE_RESIDENTIAL_STORE ?? '') === '0' || String(env.JOBS_RESIDENTIAL_PAGE_STORE ?? '') === '0') return fresh;
   let registered;
   try {
-    registered = registeredWorkdayKeys(loadMembers);
+    registered = registeredStoreKeys(loadMembers);
   } catch (error) {
     log(`[wave-plan] registro residenziale illeggibile, nessuna deroga: ${error?.message || error}`);
     return fresh;
@@ -108,7 +110,7 @@ export async function resolveStoreFreshKeys({
 /**
  * Il membro e' dovuto alla prossima ondata? Piano vero (`planGroup`) all'ora dell'ondata sul
  * `crawler-health.json` e sulle fasce del checkout, con lo store ipotizzato presente per i membri
- * Workday registrati. Un membro che nessun gruppo lancia non e' dovuto. Se il piano non si puo'
+ * registrati con gradino. Un membro che nessun gruppo lancia non e' dovuto. Se il piano non si puo'
  * calcolare (file mancanti) il membro e' dovuto: meglio una richiesta in piu' di uno store mancante.
  *
  * @returns {Promise<{ due: boolean, reason: string, wave: string, group?: string, tier?: number, forced?: boolean, computed: boolean }>}
@@ -138,7 +140,7 @@ export async function decideWaveDue({
     const health = JSON.parse(fs.readFileSync(healthPath || path.join(root, 'data', 'crawler-health.json'), 'utf8'));
     const tiersFile = tiersPath || planModule.TIERS_PATH;
     const tiersDoc = fs.existsSync(tiersFile) ? JSON.parse(fs.readFileSync(tiersFile, 'utf8')) : null;
-    const registered = registeredWorkdayKeys(loadMembers);
+    const registered = registeredStoreKeys(loadMembers);
     for (const group of launcher.GROUP_IDS) {
       const groupPlan = launcher.loadGroupPlan(group, { repoRoot: root });
       const found = groupPlan.members.find((candidate) => planModule.healthKeyOf(candidate) === member);

@@ -10,6 +10,7 @@
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 import { Agent, fetch as undiciFetch } from 'undici';
+import { withResidentialStore } from '../residential-store-gate.mjs';
 
 // Node's global fetch belongs to its bundled Undici copy. Capture that exact
 // reference so tests can replace globalThis.fetch without losing injection,
@@ -23,10 +24,20 @@ const nativeGlobalFetch = globalThis.fetch;
  * global fetch after module load, honor that replacement; otherwise use the
  * npm `undici.fetch` paired with the policy's npm `Agent`.
  *
+ * Per un membro con page-store residenziale (`family:"http"` in `scripts/residential/members.json`) lo
+ * store sta DAVANTI a questa funzione: ogni richiesta del trasporto (pagine, `robots.txt`, redirect) che
+ * lo store conosce e' una `Response` dallo store, prima della rete, di Jina e del browser; una richiesta
+ * assente prosegue come oggi. Senza membro registrato o con `JOBS_RESIDENTIAL_PAGE_STORE=0` la funzione
+ * ritorna esattamente la stessa funzione di prima.
+ *
  * @param {typeof fetch} [fetchImpl]
  * @returns {typeof fetch}
  */
 export function resolveProspectorFetch(fetchImpl) {
+  return withResidentialStore(resolveBaseProspectorFetch(fetchImpl));
+}
+
+function resolveBaseProspectorFetch(fetchImpl) {
   if (fetchImpl) return fetchImpl;
   if (typeof globalThis.fetch === 'function' && globalThis.fetch !== nativeGlobalFetch) {
     return globalThis.fetch;
