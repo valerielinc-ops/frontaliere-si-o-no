@@ -10,6 +10,7 @@ const EVENT_OG_WIDTH = 1200;
 const EVENT_OG_HEIGHT = 675;
 export const FACEBOOK_EVENT_OG_MAX_BYTES = 5 * 1024 * 1024;
 const MAX_RETRY_AFTER_DELAY_MS = 30_000;
+const IMAGE_FETCH_ATTEMPTS = 3;
 
 /** Build an immutable public JPEG key bound to the exact registered WebP bytes. */
 export function facebookEventOgJpegKey(imageUrl, webpSha256) {
@@ -24,15 +25,18 @@ export function facebookEventOgJpegKey(imageUrl, webpSha256) {
 
 /** Read an image response without buffering more than its validated allowance. */
 export async function readImageResponseWithLimit(response, maxBytes, label) {
-  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > bufferConstants.MAX_LENGTH) {
-    throw new TypeError('image response byte limit must be a positive Buffer-supported safe integer');
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1
+    || maxBytes > bufferConstants.MAX_LENGTH || maxBytes > FACEBOOK_EVENT_OG_MAX_BYTES) {
+    throw new TypeError('image response byte limit must fit the Buffer and stay within the 5 MiB image pipeline allowance');
   }
 
   const contentLengthHeader = response.headers?.get('content-length');
   let bufferLength = maxBytes;
+  let declaredLength = null;
   if (contentLengthHeader !== null && contentLengthHeader !== undefined) {
     if (!/^\d+$/.test(contentLengthHeader)) throw new Error(`${label} response has an invalid content-length`);
-    bufferLength = Number(contentLengthHeader);
+    declaredLength = Number(contentLengthHeader);
+    bufferLength = declaredLength;
     if (bufferLength > maxBytes) throw new Error(`${label} response exceeds its validated byte length`);
   }
 
@@ -65,6 +69,9 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
       bytes.set(chunk, byteLength);
       byteLength += chunk.byteLength;
     }
+    if (declaredLength !== null && byteLength !== declaredLength) {
+      throw new Error(`${label} response length does not match content-length`);
+    }
   } catch (error) {
     await reader.cancel().catch(() => {});
     throw error;
@@ -85,22 +92,21 @@ function retryDelayMs(response, attempt) {
 /**
  * Retry bounded WebP source reads when the CDN has a transient failure.
  * @param {string} url
- * @param {{ label: string, maxBytes: number, contentType: string, attempts?: number, timeoutMs: number }} options
+ * @param {{ label: string, maxBytes: number, contentType: string, timeoutMs: number }} options
  * @returns {Promise<Buffer>}
  */
 export async function fetchImageBytesWithRetry(url, {
   label,
   maxBytes,
   contentType,
-  attempts = 3,
   timeoutMs,
 } = {}) {
-  if (!Number.isSafeInteger(attempts) || attempts < 1 || !Number.isSafeInteger(timeoutMs) || timeoutMs < 1) {
-    throw new TypeError('image fetch retry count and timeout must be positive safe integers');
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1) {
+    throw new TypeError('image fetch timeout must be a positive safe integer');
   }
 
   let lastError;
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
+  for (let attempt = 0; attempt < IMAGE_FETCH_ATTEMPTS; attempt += 1) {
     let response;
     try {
       response = await fetch(url, {
@@ -109,7 +115,7 @@ export async function fetchImageBytesWithRetry(url, {
       });
     } catch (error) {
       lastError = error;
-      if (attempt + 1 < attempts) {
+      if (attempt + 1 < IMAGE_FETCH_ATTEMPTS) {
         await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
         continue;
       }
@@ -121,7 +127,7 @@ export async function fetchImageBytesWithRetry(url, {
       lastError = new Error(`${label} source returned HTTP ${response.status}`);
       const delayMs = retryDelayMs(response, attempt);
       if ((response.status === 408 || response.status === 429 || response.status >= 500)
-        && attempt + 1 < attempts && delayMs !== null) {
+        && attempt + 1 < IMAGE_FETCH_ATTEMPTS && delayMs !== null) {
         await new Promise((resolve) => setTimeout(resolve, delayMs));
         continue;
       }
@@ -141,7 +147,7 @@ export async function fetchImageBytesWithRetry(url, {
       const permanentValidationError = error instanceof Error
         && /invalid content-length|exceeds its validated byte length/.test(error.message);
       const delayMs = retryDelayMs(response, attempt);
-      if (permanentValidationError || attempt + 1 >= attempts || delayMs === null) throw error;
+      if (permanentValidationError || attempt + 1 >= IMAGE_FETCH_ATTEMPTS || delayMs === null) throw error;
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }

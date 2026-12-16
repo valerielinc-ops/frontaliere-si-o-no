@@ -71,6 +71,10 @@ describe('event image library CDN uploader', () => {
   });
 
   it('bounds streamed image responses by the validated registry size', async () => {
+    const unusableLimitResponse = { headers: new Headers(), body: {} };
+    await expect(readImageResponseWithLimit(unusableLimitResponse, 5 * 1024 * 1024 + 1, 'WebP source'))
+      .rejects.toThrow('5 MiB image pipeline allowance');
+
     const overlongHeaderResponse = new Response(Buffer.from('12345'), {
       headers: { 'content-length': '5' },
     });
@@ -94,6 +98,12 @@ describe('event image library CDN uploader', () => {
     const boundedToDeclaredLength = await readImageResponseWithLimit(declaredLengthResponse, 5 * 1024 * 1024, 'WebP source');
     expect(boundedToDeclaredLength).toEqual(declaredBytes);
     expect(boundedToDeclaredLength.buffer.byteLength).toBe(declaredBytes.byteLength);
+
+    const shortDeclaredResponse = new Response(Buffer.from('1234'), {
+      headers: { 'content-length': '5' },
+    });
+    await expect(readImageResponseWithLimit(shortDeclaredResponse, 5 * 1024 * 1024, 'WebP source'))
+      .rejects.toThrow('does not match content-length');
 
     const emptyChunkResponse = {
       headers: new Headers(),
@@ -163,6 +173,7 @@ describe('event image library CDN uploader', () => {
       label: 'WebP',
       maxBytes: webp.byteLength,
       contentType: 'image/webp',
+      attempts: Number.MAX_SAFE_INTEGER,
       timeoutMs: 1000,
     })).resolves.toEqual(webp);
     expect(fetchMock).toHaveBeenCalledTimes(3);
