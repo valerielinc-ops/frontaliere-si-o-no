@@ -24,7 +24,7 @@ import { asksHeldStatus, BIRTH_FIELD_RE, NATIONALITY_FIELD_RE, PERMIT_FIELD_RE, 
 import { NEXT_RE, SUBMIT_RE, chooseChooserFiles, chooseFiles, documentPaths, nationalityFieldLanguage, nationalityOptionLabel, uploadReceipt } from './fill.mjs';
 import { saysYes } from '../../../../functions/src/lib/documentQuestions.js';
 import { isOperationalDefaultValue } from '../../../../functions/src/assistedApplicationOperationalAnswers.js';
-import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
+import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
 import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from './question-key.mjs';
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
 import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
@@ -461,11 +461,13 @@ export function guardAgentStep(raw, candidate = null, grounded = new Set(), { na
     const question = String(action.question || '').trim();
     const context = boundedPortalContext(action.context);
     const { languageAction } = languageActionKind(action);
+    const actionTopic = questionTopic(question, context, { section: action.section, autocomplete: action.autocomplete });
     return action.source === 'policy_default'
       || (languageAction && hasLanguageActionAnswer(action))
       || SENSITIVE.test(question)
       || KNOCK_OUT.test(question)
-      || ['address', 'address_street', 'address_house_number', 'residence_postal_code', 'residence_city', 'residence_country'].includes(questionTopic(question, context, { section: action.section, autocomplete: action.autocomplete }));
+      || actionTopic === 'birth_date'
+      || ['address', 'address_street', 'address_house_number', 'residence_postal_code', 'residence_city', 'residence_country'].includes(actionTopic);
   });
   for (const action of sensitive) {
     const context = boundedPortalContext(action.context);
@@ -550,12 +552,18 @@ export function guardAgentStep(raw, candidate = null, grounded = new Set(), { na
     }
     // A knock-out ("Deutsch C1?") is grounded by the candidate's own answer to it, or by a
     // quote that supports the answer (review of #10715), never by "Ja" occurring in the data.
-    const knockOut = !languageIntent && !languageAbility && !languageLabelOnly && !SENSITIVE.test(action.question);
+    const isBirthDate = questionTopic(action.question, context, metadata) === 'birth_date';
+    const knockOut = !languageIntent && !languageAbility && !languageLabelOnly && !isBirthDate && !SENSITIVE.test(action.question);
     // A permit or nationality question: the candidate's own status or nationality as the catalogue words it, or
     // their answer to this very question (decision 9), never the value occurring in the data.
     const own = action.source === 'widget' ? null : ownStatusAnswer(candidate, action.question, answer);
     const native = action.source !== 'widget' && nativeLanguageAnswerMatches(candidate, action.question, answer, context);
-    const fromCandidate = isAddressLikeQuestion(action.question)
+    const birthDateMatch = action.source === 'widget' && !['fill', 'type', 'select'].includes(action.action)
+      ? null
+      : birthDateAnswerMatches(candidate, action.question, answer, context, metadata);
+    const fromCandidate = birthDateMatch !== null
+      ? birthDateMatch
+      : isAddressLikeQuestion(action.question)
       ? addressNeedsProvenance && answeredByCandidate(candidate, action.question, answer, context, metadata)
       : languageIntent || languageAbility || languageLabelOnly
       ? answeredByCandidate(candidate, action.question, answer, context, metadata)

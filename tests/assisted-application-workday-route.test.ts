@@ -173,6 +173,29 @@ describe('Workday tenant account routes', () => {
     expect(state).toEqual({ Month: '05', Year: '2024' });
   });
 
+  it('fills all three Day/Month/Year spinbuttons in fillWorkdayFullDate and rejects partial dates', async () => {
+    const { fillWorkdayFullDate } = await import('../scripts/assisted-application/lib/portal/fill.mjs');
+    const state = { Day: '', Month: '', Year: '' };
+    const makeSpin = (key: 'Day' | 'Month' | 'Year') => ({
+      count: async () => 1,
+      first: () => makeSpin(key),
+      evaluate: async () => true,
+      fill: async (v: string) => { state[key] = v; },
+      press: async () => {},
+    });
+    const wrapper = {
+      locator: (sel: string) => {
+        if (sel.includes('Day')) return makeSpin('Day');
+        if (sel.includes('Month')) return makeSpin('Month');
+        if (sel.includes('Year')) return makeSpin('Year');
+        return { count: async () => 3, nth: (i: number) => makeSpin(i === 0 ? 'Day' : i === 1 ? 'Month' : 'Year') };
+      },
+    };
+    await expect(fillWorkdayFullDate(wrapper as any, '2005')).rejects.toThrow('date_unreadable');
+    await fillWorkdayFullDate(wrapper as any, '1990-05-12');
+    expect(state).toEqual({ Day: '12', Month: '05', Year: '1990' });
+  });
+
   it('skips Add Another in fillProfileSections when inline Workday rows already exist', async () => {
     const { fillProfileSections } = await import('../scripts/assisted-application/lib/portal/portal.mjs');
     const clicks: string[] = [];

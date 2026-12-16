@@ -1446,4 +1446,52 @@ describe('portal agentic fallback: the candidate’s Swiss status and nationalit
     });
     expect(res).toMatchObject({ status: 'PARKED', reason: 'PARKED: captcha', captcha: true });
   });
+
+  it('refuses education/experience years on Data di nascita* in guardAgentStep when dateOfBirth is empty', () => {
+    const withoutDob = {
+      answers: {},
+      profile: {
+        dateOfBirth: '',
+        education: [{ school: 'School', start: '2005', end: '2008' }],
+        experience: [{ role: 'Artisan', start: '2005-01-01', end: '2010-01-01' }],
+      },
+      portalQuestionsAnswered: [],
+    };
+    const refusedFull = guardAgentStep(turn('ACT', [act({
+      ref: 'e12', action: 'fill', value: '2005', question: 'Data di nascita*', answer: '2005', source: 'profile',
+    })]), withoutDob);
+    expect(refusedFull).toMatchObject({
+      status: 'NEEDS_CANDIDATE',
+      actions: [],
+      questions: [expect.objectContaining({ question: 'Data di nascita', applicationQuestion: 'Data di nascita*' })],
+    });
+
+    const refusedSpinPart = guardAgentStep(turn('ACT', [act({
+      ref: 'e14', action: 'fill', value: '2005', question: 'Anno', context: 'Data di nascita*', answer: '2005', source: 'profile',
+    })]), withoutDob);
+    expect(refusedSpinPart).toMatchObject({
+      status: 'NEEDS_CANDIDATE',
+      actions: [],
+      questions: [expect.objectContaining({ question: 'Anno', context: 'Data di nascita*' })],
+    });
+
+    const withDob = {
+      ...withoutDob,
+      profile: { ...withoutDob.profile, dateOfBirth: '1988-04-19' },
+    };
+    expect(guardAgentStep(turn('ACT', [act({
+      ref: 'e12', action: 'fill', value: '1988-04-19', question: 'Data di nascita*', answer: '1988-04-19', source: 'profile',
+    })]), withDob)).toMatchObject({
+      status: 'ACT',
+      questions: [],
+      actions: [expect.objectContaining({ ref: 'e12', answer: '1988-04-19' })],
+    });
+    expect(guardAgentStep(turn('ACT', [act({
+      ref: 'e14', action: 'fill', value: '1988', question: 'Anno', context: 'Data di nascita*', answer: '1988', source: 'profile',
+    })]), withDob)).toMatchObject({
+      status: 'ACT',
+      questions: [],
+      actions: [expect.objectContaining({ ref: 'e14', answer: '1988' })],
+    });
+  });
 });

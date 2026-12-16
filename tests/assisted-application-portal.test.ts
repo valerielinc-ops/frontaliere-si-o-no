@@ -4513,4 +4513,46 @@ describe('portal: the candidate’s Swiss status and nationality', () => {
     expect(hallucinatedPlan.actions.find((item: any) => item.fieldId === 'lang-1')?.value).toBe('spagnolo');
     expect(hallucinatedPlan.actions.find((item: any) => item.fieldId === 'overall-1')?.value).toBe('4 - Native');
   });
+
+  it('rejects CV education/work dates in Data di nascita* when dateOfBirth is empty and accepts explicit dateOfBirth', () => {
+    const dobField = {
+      id: 'f117',
+      kind: 'text',
+      inputType: 'date',
+      widget: 'workday-full-date',
+      label: 'Data di nascita*',
+      context: "Domande dell'azienda",
+      required: true,
+      value: '',
+    };
+    const withoutDob = {
+      identity: { firstName: 'Mario', lastName: 'Rossi', email: 'mario@example.test' },
+      profile: {
+        dateOfBirth: '',
+        education: [{ school: 'Academy', start: '2005', end: '2008' }],
+        experience: [{ role: 'Artisan', start: '2005-01-01', end: '2010-01-01' }],
+      },
+      answers: {},
+      portalQuestionsAnswered: [],
+    };
+    for (const badValue of ['2005', '2005-01-01']) {
+      const blocked = guardPlan({
+        actions: [{ fieldId: 'f117', action: 'fill', value: badValue, document: 'none', source: 'profile', evidence: badValue }],
+        missingRequired: [],
+      }, [dobField] as any, withoutDob as any);
+      expect(blocked.actions).toEqual([]);
+      expect(blocked.missingRequired).toEqual([expect.objectContaining({ fieldId: 'f117' })]);
+    }
+
+    const withDob = {
+      ...withoutDob,
+      profile: { ...withoutDob.profile, dateOfBirth: '1988-04-19' },
+    };
+    const accepted = guardPlan({
+      actions: [{ fieldId: 'f117', action: 'fill', value: '1988-04-19', document: 'none', source: 'profile', evidence: '1988-04-19' }],
+      missingRequired: [],
+    }, [dobField] as any, withDob as any);
+    expect(accepted.missingRequired).toEqual([]);
+    expect(accepted.actions).toEqual([expect.objectContaining({ fieldId: 'f117', value: '1988-04-19' })]);
+  });
 });

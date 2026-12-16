@@ -1351,8 +1351,15 @@ function nativeQuestionText(value, counter = null) {
         spin.textContent,
       ].map(clean).find((value) => /^\d+$/.test(value)) || '';
     };
-    const monthSpin = spins.find((s) => /month|monat|mois|mese/i.test(`${s.getAttribute('data-automation-id') || ''} ${s.getAttribute('aria-label') || ''}`)) || spins[0];
-    const yearSpin = spins.find((s) => /year|jahr|ann|anno/i.test(`${s.getAttribute('data-automation-id') || ''} ${s.getAttribute('aria-label') || ''}`)) || spins[1];
+    const spinTag = (s) => `${s.getAttribute('data-automation-id') || ''} ${s.getAttribute('aria-label') || ''}`;
+    const matchedMonth = spins.find((s) => /month|monat|mois|mese|\bmes\b/i.test(spinTag(s)));
+    const matchedYear = spins.find((s) => /year|jahr|ann|a[ñn]o/i.test(spinTag(s)));
+    const matchedDay = spins.find((s) => /day|tag|jour|giorn|d[ií]a/i.test(spinTag(s)));
+    const hasDay = Boolean(matchedDay || spins.length >= 3);
+    const monthSpin = matchedMonth || (hasDay ? spins[1] : spins[0]);
+    const yearSpin = matchedYear || (hasDay ? spins[2] : spins[1]);
+    const daySpin = matchedDay || (hasDay ? spins.find((s) => s !== monthSpin && s !== yearSpin) || spins[0] : null);
+    const dd = daySpin ? readSpin(daySpin) : '';
     const mm = monthSpin ? readSpin(monthSpin) : '';
     const yyyy = yearSpin ? readSpin(yearSpin) : '';
     const required = ariaRequiredToken(wrapper) !== 'false'
@@ -1361,7 +1368,7 @@ function nativeQuestionText(value, counter = null) {
     fields.push({
       id: idFor(wrapper),
       kind: 'text',
-      widget: 'workday-date',
+      widget: hasDay ? 'workday-full-date' : 'workday-date',
       ...dialogMeta(wrapper),
       inputType: 'date',
       name: clean(wrapper.getAttribute('name') || ''),
@@ -1372,7 +1379,9 @@ function nativeQuestionText(value, counter = null) {
       addressContext: ownedAddressContext(wrapper),
       section: headingBefore(wrapper),
       required,
-      value: mm && yyyy ? `${mm.padStart(2, '0')}/${yyyy}` : '',
+      value: hasDay
+        ? (dd && mm && yyyy ? `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}` : '')
+        : (mm && yyyy ? `${mm.padStart(2, '0')}/${yyyy}` : ''),
       search: false,
       maxLength: null,
       accept: '',
