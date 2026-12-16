@@ -12703,12 +12703,12 @@
         "de": "Zusteller:in Briefe und Pakete",
         "fr": "Livreur/Livreuse de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
+      "slug": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525",
       "slugByLocale": {
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen",
-        "en": "zusteller-in-briefe-und-pakete-post",
+        "it": "addetto-a-alle-consegne-di-lettere-e-pacchi-die-schweizerische-post-ostermundigen-5c7525",
+        "en": "letter-and-parcel-delivery-person-die-schweizerische-post-ostermundigen-5c7525",
         "de": "zusteller-in-briefe-und-pakete-post",
-        "fr": "zusteller-in-briefe-und-pakete-post"
+        "fr": "livreur-livreuse-de-lettres-et-de-colis-die-schweizerische-post-ostermundigen-5c7525"
       },
       "sourceLang": "de",
       "department": "",
@@ -12730,11 +12730,19 @@
       "id": "posta-svizzera-centro-regionale-612b1a8d99c0",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post"
         ]
       },
       "previousSlugs": [
-        "zusteller-in-briefe-und-pakete-post"
+        "zusteller-in-briefe-und-pakete-post",
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-ostermundigen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,

@@ -1841,7 +1841,7 @@
       "slugByLocale": {
         "de": "dipl-expertin-experte-intensivpflege-nds-a-50-100-hirslanden-hirslanden-klinik-st-anna",
         "it": "dipl-expert-expert-intensive-care-nds-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna-fe6acac697",
-        "en": "dipl-expert-expert-intensive-care-nds-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "dipl-expert-expert-intensive-care-nds-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna-ysqkte",
         "fr": "dipl-expert-expert-soins-intensifs-snd-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
@@ -1888,6 +1888,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-expertin-experte-intensivpflege-nds-a-50-100-hirslanden-hirslanden-klinik-st-anna",
+          "dipl-expert-expert-intensive-care-nds-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna"
+        ],
+        "en": [
           "dipl-expert-expert-intensive-care-nds-a-50-100-hirslanden-klinik-hirslanden-klinik-st-anna"
         ]
       },
@@ -22641,8 +22644,8 @@
       "slugByLocale": {
         "de": "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden",
         "it": "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-klinik-aarau",
-        "en": "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden",
-        "fr": "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden"
+        "en": "project-manager-project-manager-marketing-communication-a-80-100-hirslanden-klinik-hirslanden-klinik-aarau",
+        "fr": "gestionnaire-de-projet-gestionnaire-de-projet-marketing-et-communication-a-80-100-hirslanden-klinik-hirslanden-klinik"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -22689,6 +22692,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden"
+        ],
+        "fr": [
           "projektleiterin-projektleiter-marketing-kommunikation-a-80-100-hirslanden-hirslanden"
         ]
       },
@@ -26069,12 +26078,12 @@
     {
       "id": "hirslanden-1bb4152533e5",
       "externalId": "1380259355",
-      "slug": "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office",
+      "slug": "amministratore-di-sistema-professionale-a-80-100-hirslanden-klinik-hirslanden-corporate-office",
       "slugByLocale": {
         "de": "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office",
-        "it": "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office",
+        "it": "amministratore-di-sistema-professionale-a-80-100-hirslanden-klinik-hirslanden-corporate-office",
         "en": "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office",
-        "fr": "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office"
+        "fr": "administrateur-du-systeme-professionnel-a-80-100-hirslanden-klinik-hirslanden-corporate-office"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26136,17 +26145,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:46:37.289Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:37.289Z"
+      "firstSeenAt": "2026-12-15T21:46:37.289Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office"
+        ],
+        "fr": [
+          "professional-system-administrator-a-80-100-hirslanden-hirslanden-corporate-office"
+        ]
+      }
     },
     {
       "id": "hirslanden-75ca3c18a453",
       "externalId": "1380289755",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden",
+      "slug": "dipl-specialista-infermieristico-hf-presso-la-clinica-diurna-a-60-hirslanden-klinik-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden"
+        "it": "dipl-specialista-infermieristico-hf-presso-la-clinica-diurna-a-60-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "en": "dipl-nursing-specialist-hf-at-the-day-clinic-a-60-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "fr": "dipl-specialiste-des-soins-infirmiers-a-la-clinique-de-jour-a-60-hirslanden-klinik-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26208,17 +26225,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:46:36.704Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:36.704Z"
+      "firstSeenAt": "2026-12-15T21:46:36.704Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-auf-der-tagesklinik-a-60-hirslanden-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-806d2e2bedc8",
       "externalId": "1380428055",
-      "slug": "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital",
+      "slug": "team-leader-mpa-in-emergenza-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital",
-        "it": "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital",
-        "en": "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital",
-        "fr": "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital"
+        "it": "team-leader-mpa-in-emergenza-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "en": "team-leader-mpa-in-emergency-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "apm-chef-d-equipe-en-cas-d-urgence-a-80-100-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26280,17 +26308,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:46:36.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:36.132Z"
+      "firstSeenAt": "2026-12-15T21:46:36.132Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "en": [
+          "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "fr": [
+          "teamleiterin-teamleiter-mpa-im-notfall-a-80-100-hirslanden-hirslanden-salem-spital"
+        ]
+      }
     },
     {
       "id": "hirslanden-03f44919ef5f",
       "externalId": "1380398555",
-      "slug": "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden",
+      "slug": "servizio-stazionario-per-studenti-invoicing-zurich-a-100-hirslanden-klinik-hirslanden-corporate-office",
       "slugByLocale": {
         "de": "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden",
-        "it": "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden",
-        "en": "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden",
-        "fr": "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden"
+        "it": "servizio-stazionario-per-studenti-invoicing-zurich-a-100-hirslanden-klinik-hirslanden-corporate-office",
+        "en": "student-support-stationary-service-desk-invoicing-zurich-a-100-hirslanden-klinik-hirslanden-corporate-office",
+        "fr": "soutien-aux-etudiants-stationary-service-desk-facturation-zurich-a-100-hirslanden-klinik-hirslanden-corporate-office"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26352,7 +26391,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T21:46:35.531Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:35.531Z"
+      "firstSeenAt": "2026-12-15T21:46:35.531Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden"
+        ],
+        "en": [
+          "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden"
+        ],
+        "fr": [
+          "studentische-unterstutzung-stationare-service-desk-fakturierung-zurich-a-100-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-31f79c78050a",
@@ -26361,8 +26411,8 @@
       "slugByLocale": {
         "de": "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital",
         "it": "stv-leiterin-leiter-imcu-awr-e-schmerzdienst-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
-        "en": "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital",
-        "fr": "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital"
+        "en": "deputy-head-imcu-awr-and-pain-service-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "responsable-adjointe-responsable-adjoint-de-l-imcu-awr-et-du-service-de-la-douleur-a-80-100-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26410,6 +26460,12 @@
       "previousSlugsByLocale": {
         "it": [
           "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "en": [
+          "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "fr": [
+          "stv-leiterin-leiter-imcu-awr-und-schmerzdienst-a-80-100-hirslanden-hirslanden-salem-spital"
         ]
       },
       "previousSlugs": [
@@ -26441,8 +26497,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde",
         "it": "mitarbeiterin-collaboratore-trice-hotelservice-pool-auf-abruf-a-hirslanden-klinik-linde",
-        "en": "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde",
-        "fr": "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde"
+        "en": "employee-hotel-service-pool-on-demand-a-hirslanden-klinik-hirslanden-klinik-linde",
+        "fr": "service-hotelier-salarie-piscine-sur-demande-a-hirslanden-klinik-hirslanden-klinik-linde"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26489,6 +26545,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-hotelservice-pool-auf-abruf-a-hirslanden-hirslanden-klinik-linde"
         ]
       },
@@ -26597,12 +26659,12 @@
     {
       "id": "hirslanden-4efd1fa8216c",
       "externalId": "1380468155",
-      "slug": "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-klinik-beau-site",
+      "slug": "responsabile-della-clinica-di-emergenza-beau-site-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
       "slugByLocale": {
         "de": "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site",
-        "it": "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-klinik-beau-site",
-        "en": "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site",
-        "fr": "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+        "it": "responsabile-della-clinica-di-emergenza-beau-site-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
+        "en": "head-of-emergency-clinic-beau-site-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
+        "fr": "chef-de-la-clinique-d-urgence-beau-site-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26649,11 +26711,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+          "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-klinik-beau-site"
+        ],
+        "en": [
+          "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+        ],
+        "fr": [
           "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site"
         ]
       },
       "previousSlugs": [
-        "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site"
+        "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-hirslanden-klinik-beau-site",
+        "leiterin-leiter-notfall-klinik-beau-site-a-80-100-hirslanden-klinik-beau-site"
       ],
       "salaryMin": 115000,
       "salaryMax": 160000,
@@ -26681,8 +26751,8 @@
       "slugByLocale": {
         "de": "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr",
         "it": "facharzt-facharztin-a-anasthesie-per-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr-hirslanden-klinik-hirslanden-opera-zumikon-ag",
-        "en": "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr",
-        "fr": "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr"
+        "en": "specialist-doctor-a-anesthesia-for-the-opera-in-zumikon-poolstelle-hourly-wage-mo-fr-hirslanden-klinik-hirslanden-opera",
+        "fr": "medecin-specialiste-a-anesthesie-de-l-opera-a-zumikon-poolstelle-salaire-horaire-mo-fr-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26730,6 +26800,12 @@
       "previousSlugsByLocale": {
         "it": [
           "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr"
+        ],
+        "en": [
+          "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr"
+        ],
+        "fr": [
+          "facharzt-facharztin-a-anasthesie-fur-das-opera-in-zumikon-poolstelle-stundenlohn-mo-fr"
         ]
       },
       "previousSlugs": [
@@ -26757,12 +26833,12 @@
     {
       "id": "hirslanden-ea36bc784c31",
       "externalId": "1380631055",
-      "slug": "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik",
+      "slug": "specialista-del-servizio-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik",
-        "it": "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik",
-        "en": "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik",
-        "fr": "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik"
+        "it": "specialista-del-servizio-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "en": "service-specialist-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "fr": "specialiste-des-services-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26824,17 +26900,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:46:31.976Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:31.976Z"
+      "firstSeenAt": "2026-12-15T21:46:31.976Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik"
+        ],
+        "en": [
+          "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik"
+        ],
+        "fr": [
+          "servicefachangestellte-servicefachangestellter-a-80-100-hirslanden-hirslanden-klinik"
+        ]
+      }
     },
     {
       "id": "hirslanden-9e953ef78a14",
       "externalId": "1380627255",
-      "slug": "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden",
+      "slug": "gruppo-di-gestione-alberghiera-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
       "slugByLocale": {
         "de": "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden",
-        "it": "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden",
-        "en": "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden",
-        "fr": "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        "it": "gruppo-di-gestione-alberghiera-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "en": "hotel-management-team-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden",
+        "fr": "equipe-de-gestion-des-hotels-a-80-100-hirslanden-klinik-hirslanden-klinik-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -26896,7 +26983,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:46:31.410Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:31.410Z"
+      "firstSeenAt": "2026-12-15T21:46:31.410Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        ],
+        "en": [
+          "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        ],
+        "fr": [
+          "teamleitung-hotellerie-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-afeedb22b3d7",
@@ -26978,12 +27076,12 @@
     {
       "id": "hirslanden-16bbce6238f4",
       "externalId": "1380676655",
-      "slug": "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange",
+      "slug": "responsabile-del-100-biomedico-e-della-materialovigilance-hirslanden-klinik-hirslanden-clinique-des-grange",
       "slugByLocale": {
         "fr": "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange",
-        "it": "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange",
-        "en": "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange",
-        "de": "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange"
+        "it": "responsabile-del-100-biomedico-e-della-materialovigilance-hirslanden-klinik-hirslanden-clinique-des-grange",
+        "en": "100-biomedical-and-materialovigilance-manager-hirslanden-klinik-hirslanden-clinique-des-grange",
+        "de": "100-biomedizinische-und-materialovigilance-manager-hirslanden-klinik-hirslanden-clinique-des-grange"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27045,16 +27143,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T21:46:30.197Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:30.197Z"
+      "firstSeenAt": "2026-12-15T21:46:30.197Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange"
+        ],
+        "en": [
+          "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange"
+        ],
+        "de": [
+          "responsable-biomedical-et-materiovigilance-a-100-hirslanden-hirslanden-clinique-des-grange"
+        ]
+      }
     },
     {
       "id": "hirslanden-951e78ea06c0",
       "externalId": "1380880455",
-      "slug": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
+      "slug": "80-flessibile-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf",
       "slugByLocale": {
         "fr": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
-        "it": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
-        "en": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique",
+        "it": "80-flessibile-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf",
+        "en": "80-flexible-community-health-and-care-assistant-hirslanden-klinik-hirslanden-clinique-bois-cerf",
         "de": "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
       },
       "company": "Hirslanden Klinik",
@@ -27117,17 +27226,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:29.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:29.560Z"
+      "firstSeenAt": "2026-12-15T21:46:29.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
+        ],
+        "en": [
+          "assistant-e-en-soins-et-sante-communautaire-a-80-flexible-hirslanden-hirslanden-clinique"
+        ]
+      }
     },
     {
       "id": "hirslanden-eff9fb651202",
       "externalId": "1380974055",
-      "slug": "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem",
+      "slug": "addetta-addetto-hr-al-reclutamento-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem",
-        "it": "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem",
-        "en": "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem",
-        "fr": "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem"
+        "it": "addetta-addetto-hr-al-reclutamento-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "en": "hr-recruitment-partner-a-80-100-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "partenaire-de-recrutement-rh-partenaire-de-recrutement-rh-a-80-100-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27189,17 +27306,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:28.919Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:28.919Z"
+      "firstSeenAt": "2026-12-15T21:46:28.919Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem"
+        ],
+        "en": [
+          "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem"
+        ],
+        "fr": [
+          "hr-rekrutierungspartnerin-hr-rekrutierungspartner-a-80-100-hirslanden-hirslanden-salem"
+        ]
+      }
     },
     {
       "id": "hirslanden-018279e9403e",
       "externalId": "1380952855",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden",
+      "slug": "infermiera-diplomata-infermiere-diplomato-sss-a-con-specializzazione-nel-servizio-notturno-90-hirslanden-klinik",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden",
-        "en": "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden"
+        "it": "infermiera-diplomata-infermiere-diplomato-sss-a-con-specializzazione-nel-servizio-notturno-90-hirslanden-klinik",
+        "en": "dipl-nursing-specialist-hf-a-with-focus-on-night-service-90-hirslanden-klinik-hirslanden-andreasklinik-cham",
+        "fr": "dipl-specialiste-des-soins-infirmiers-hf-a-axe-sur-le-service-de-nuit-90-hirslanden-klinik-hirslanden-andreasklinik-cham"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27261,17 +27389,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:28.246Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:28.246Z"
+      "firstSeenAt": "2026-12-15T21:46:28.246Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-a-mit-schwerpunkt-nachtdienst-90-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-7e17c11e6f5c",
       "externalId": "1380954355",
-      "slug": "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline",
+      "slug": "100-cottura-contratto-con-durata-massima-hirslanden-klinik-hirslanden-clinique-la-colline",
       "slugByLocale": {
         "fr": "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline",
-        "it": "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline",
-        "en": "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline",
-        "de": "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline"
+        "it": "100-cottura-contratto-con-durata-massima-hirslanden-klinik-hirslanden-clinique-la-colline",
+        "en": "100-cooker-contract-with-maximum-duration-hirslanden-klinik-hirslanden-clinique-la-colline",
+        "de": "100-kocher-vertrag-mit-maximaler-dauer-hirslanden-klinik-hirslanden-clinique-la-colline"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27333,17 +27472,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:27.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:27.660Z"
+      "firstSeenAt": "2026-12-15T21:46:27.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline"
+        ],
+        "en": [
+          "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline"
+        ],
+        "de": [
+          "cuisinier-ere-a-100-contrat-a-duree-maximale-hirslanden-hirslanden-clinique-la-colline"
+        ]
+      }
     },
     {
       "id": "hirslanden-979ad6793e14",
       "externalId": "1380883555",
-      "slug": "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil",
+      "slug": "apprendistato-hirslanden-klinik-hirslanden-clinique-cecil",
       "slugByLocale": {
         "fr": "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil",
-        "it": "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil",
-        "en": "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil",
-        "de": "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil"
+        "it": "apprendistato-hirslanden-klinik-hirslanden-clinique-cecil",
+        "en": "apprenticeship-hirslanden-klinik-hirslanden-clinique-cecil",
+        "de": "ausbildung-hirslanden-klinik-hirslanden-clinique-cecil"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27405,17 +27555,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:27.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:27.053Z"
+      "firstSeenAt": "2026-12-15T21:46:27.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "en": [
+          "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "de": [
+          "apprenti-e-assc-hirslanden-hirslanden-clinique-cecil"
+        ]
+      }
     },
     {
       "id": "hirslanden-3946f317c24b",
       "externalId": "1380868855",
-      "slug": "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna",
+      "slug": "formazione-per-dipl-specialista-di-radiologia-hf-a-100-hirslanden-klinik-hirslanden-klinik-st-anna",
       "slugByLocale": {
         "de": "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna",
-        "it": "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna",
-        "en": "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna",
-        "fr": "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna"
+        "it": "formazione-per-dipl-specialista-di-radiologia-hf-a-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "training-for-dipl-radiology-specialist-hf-a-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "fr": "formation-pour-dipl-specialiste-en-radiologie-hf-a-100-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27477,7 +27638,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:26.490Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:26.490Z"
+      "firstSeenAt": "2026-12-15T21:46:26.490Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna"
+        ],
+        "en": [
+          "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna"
+        ],
+        "fr": [
+          "ausbildung-zur-dipl-radiologiefachperson-hf-a-100-hirslanden-hirslanden-klinik-st-anna"
+        ]
+      }
     },
     {
       "id": "hirslanden-b81168b18e73",
@@ -27486,8 +27658,8 @@
       "slugByLocale": {
         "de": "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden",
         "it": "oberarztin-oberarzt-a-notfall-e-allgemeine-innere-medizin-80-100-hirslanden-klinik-hirslanden-andreasklinik-cham",
-        "en": "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden",
-        "fr": "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden"
+        "en": "senior-physician-a-emergency-and-general-internal-medicine-80-100-hirslanden-klinik-hirslanden-andreasklinik-cham",
+        "fr": "medecin-principal-a-medecine-interne-generale-et-d-urgence-80-100-hirslanden-klinik-hirslanden-andreasklinik-cham"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27535,6 +27707,12 @@
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden"
+        ],
+        "en": [
+          "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-a-notfall-und-allgemeine-innere-medizin-80-100-hirslanden-hirslanden"
         ]
       },
       "previousSlugs": [
@@ -27562,12 +27740,12 @@
     {
       "id": "hirslanden-10b0d847bb3f",
       "externalId": "1380955855",
-      "slug": "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau",
+      "slug": "nutrizionista-a-60-100-hirslanden-klinik-hirslanden-klinik-aarau",
       "slugByLocale": {
         "de": "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau",
-        "it": "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau",
-        "en": "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau",
-        "fr": "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau"
+        "it": "nutrizionista-a-60-100-hirslanden-klinik-hirslanden-klinik-aarau",
+        "en": "nutritionist-a-60-100-hirslanden-klinik-hirslanden-klinik-aarau",
+        "fr": "nutritionniste-a-60-100-hirslanden-klinik-hirslanden-klinik-aarau"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27629,17 +27807,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:25.317Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:25.317Z"
+      "firstSeenAt": "2026-12-15T21:46:25.317Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau"
+        ],
+        "en": [
+          "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau"
+        ],
+        "fr": [
+          "ernahrungsberaterin-ernahrungsberater-a-60-100-hirslanden-hirslanden-klinik-aarau"
+        ]
+      }
     },
     {
       "id": "hirslanden-43ba04c46f24",
       "externalId": "1380870355",
-      "slug": "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna",
+      "slug": "farmacista-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
       "slugByLocale": {
         "de": "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna",
-        "it": "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna",
-        "en": "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna",
-        "fr": "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna"
+        "it": "farmacista-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "en": "pharmacist-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna",
+        "fr": "pharmacie-a-80-100-hirslanden-klinik-hirslanden-klinik-st-anna"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27701,17 +27890,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:46:24.741Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:24.741Z"
+      "firstSeenAt": "2026-12-15T21:46:24.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna"
+        ],
+        "en": [
+          "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna"
+        ],
+        "fr": [
+          "apothekerin-apotheker-a-80-100-hirslanden-hirslanden-klinik-st-anna"
+        ]
+      }
     },
     {
       "id": "hirslanden-5b358c54063f",
       "externalId": "1381039255",
-      "slug": "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil",
+      "slug": "80-detergente-flessibile-in-cdd-hirslanden-klinik-hirslanden-clinique-cecil",
       "slugByLocale": {
         "fr": "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil",
-        "it": "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil",
+        "it": "80-detergente-flessibile-in-cdd-hirslanden-klinik-hirslanden-clinique-cecil",
         "en": "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil",
-        "de": "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil"
+        "de": "80-flexibles-reinigungsmittel-in-cdd-hirslanden-klinik-hirslanden-clinique-cecil"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27773,17 +27973,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:46:24.089Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:24.089Z"
+      "firstSeenAt": "2026-12-15T21:46:24.089Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "de": [
+          "agent-e-de-proprete-a-80-flexible-en-cdd-hirslanden-hirslanden-clinique-cecil"
+        ]
+      }
     },
     {
       "id": "hirslanden-e9e5ea1f3187",
       "externalId": "1381094455",
-      "slug": "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital",
+      "slug": "sotto-assistente-sotto-assistente-100-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital",
-        "it": "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital",
-        "en": "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital",
-        "fr": "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital"
+        "it": "sotto-assistente-sotto-assistente-100-hirslanden-klinik-hirslanden-salem-spital",
+        "en": "under-assistant-under-assistant-100-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "sous-assistant-sous-assistant-100-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27845,7 +28053,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:46:23.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:46:23.324Z"
+      "firstSeenAt": "2026-12-15T21:46:23.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital"
+        ],
+        "fr": [
+          "unterassistentin-unterassistent-100-hirslanden-hirslanden-salem-spital"
+        ]
+      }
     },
     {
       "id": "hirslanden-0265ecec3f4d",
@@ -27854,8 +28073,8 @@
       "slugByLocale": {
         "de": "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden",
         "it": "restaurationsfachfrau-restaurationsfachmann-per-das-bistro-lorze-a-60-80-hirslanden-klinik-hirslanden-andreasklinik-cham",
-        "en": "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden",
-        "fr": "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden"
+        "en": "restoration-specialist-for-the-bistro-lorze-a-60-80-hirslanden-klinik-hirslanden-andreasklinik-cham",
+        "fr": "specialiste-de-la-restauration-pour-le-bistro-lorze-a-60-80-hirslanden-klinik-hirslanden-andreasklinik-cham"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27902,6 +28121,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden"
+        ],
+        "en": [
+          "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden"
+        ],
+        "fr": [
           "restaurationsfachfrau-restaurationsfachmann-fur-das-bistro-lorze-a-60-80-hirslanden"
         ]
       },

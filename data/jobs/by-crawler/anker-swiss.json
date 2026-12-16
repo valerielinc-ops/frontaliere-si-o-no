@@ -16546,12 +16546,12 @@
     },
     {
       "id": "anker-swiss-8bc3fa5becc4",
-      "slug": "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
+      "slug": "lattoniere-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
       "slugByLocale": {
         "de": "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
-        "it": "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
-        "en": "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
-        "fr": "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b"
+        "it": "lattoniere-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
+        "en": "sheet-metal-worker-100-anker-swiss-ticino-ag-emmen-8bc3fa5b",
+        "fr": "ferblantier-100-anker-swiss-ticino-ag-emmen-8bc3fa5b"
       },
       "slugDisambiguator": "8bc3fa5b",
       "company": "Anker Swiss Ticino AG",
@@ -16614,7 +16614,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:23:08.997Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:23:08.997Z"
+      "firstSeenAt": "2026-12-15T21:23:08.997Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b"
+        ],
+        "en": [
+          "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b"
+        ],
+        "fr": [
+          "spengler-100-anker-swiss-ticino-ag-emmen-8bc3fa5b"
+        ]
+      }
     },
     {
       "id": "anker-swiss-509d472bde8f",
@@ -17027,12 +17038,12 @@
     },
     {
       "id": "anker-swiss-6e66f92fda5f",
-      "slug": "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
+      "slug": "lattoniere-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
       "slugByLocale": {
         "de": "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
-        "it": "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
-        "en": "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
-        "fr": "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f"
+        "it": "lattoniere-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
+        "en": "sheet-metal-worker-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f",
+        "fr": "ferblantier-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f"
       },
       "slugDisambiguator": "6e66f92f",
       "company": "Anker Swiss Ticino AG",
@@ -17095,16 +17106,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:23:08.991Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:23:08.991Z"
+      "firstSeenAt": "2026-12-15T21:23:08.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f"
+        ],
+        "en": [
+          "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f"
+        ],
+        "fr": [
+          "spengler-100-anker-swiss-ticino-ag-altdorf-ur-6e66f92f"
+        ]
+      }
     },
     {
       "id": "anker-swiss-7e87afc5b350",
-      "slug": "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5",
+      "slug": "muratore-carpentiere-per-casseforme-gruista-operaio-stradale-100-anker-swiss-ticino-ag-emmen-7e87afc5",
       "slugByLocale": {
         "de": "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5",
-        "it": "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5",
-        "en": "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5",
-        "fr": "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5"
+        "it": "muratore-carpentiere-per-casseforme-gruista-operaio-stradale-100-anker-swiss-ticino-ag-emmen-7e87afc5",
+        "en": "mason-formwork-carpenter-crane-operator-road-builder-100-anker-swiss-ticino-ag-emmen-7e87afc5",
+        "fr": "macon-coffreur-grutier-constructeur-de-routes-100-anker-swiss-ticino-ag-emmen-7e87afc5"
       },
       "slugDisambiguator": "7e87afc5",
       "company": "Anker Swiss Ticino AG",
@@ -17167,16 +17189,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T21:23:08.990Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:23:08.990Z"
+      "firstSeenAt": "2026-12-15T21:23:08.990Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5"
+        ],
+        "en": [
+          "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5"
+        ],
+        "fr": [
+          "maurer-schaler-kranfuhrer-strassenbauer-100-anker-swiss-ticino-ag-emmen-7e87afc5"
+        ]
+      }
     },
     {
       "id": "anker-swiss-8203c3a1d564",
-      "slug": "operatore-di-macchine-da-costruzione-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+      "slug": "operatore-di-macchine-edili-muratore-casseriere-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
       "slugByLocale": {
         "de": "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
-        "it": "operatore-di-macchine-da-costruzione-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
-        "en": "construction-machine-operator-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
-        "fr": "operateur-de-machines-de-construction-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
+        "it": "operatore-di-macchine-edili-muratore-casseriere-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+        "en": "construction-equipment-operator-mason-formwork-carpenter-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+        "fr": "conducteur-d-engins-de-chantier-macon-coffreur-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
       },
       "slugDisambiguator": "8203c3a1",
       "company": "Anker Swiss Ticino AG",
@@ -17242,15 +17275,23 @@
       "firstSeenAt": "2026-12-15T21:23:08.989Z",
       "previousSlugsByLocale": {
         "it": [
-          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
+          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+          "operatore-di-macchine-da-costruzione-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
         ],
         "en": [
-          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
+          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+          "construction-machine-operator-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
         ],
         "fr": [
-          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
+          "baumaschinenfuhrer-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+          "operateur-de-machines-de-construction-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
         ]
-      }
+      },
+      "previousSlugs": [
+        "operatore-di-macchine-da-costruzione-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+        "construction-machine-operator-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1",
+        "operateur-de-machines-de-construction-maurer-schaler-100-anker-swiss-ticino-ag-brunnen-8203c3a1"
+      ]
     },
     {
       "id": "anker-swiss-6ed4e2f25367",
@@ -17579,12 +17620,12 @@
     },
     {
       "id": "anker-swiss-133397445420",
-      "slug": "metallbau-project-manager-project-manager-glass-avor-project-manager-construction-project-manager-100-anker-13339744",
+      "slug": "responsabile-di-progetto-per-costruzioni-metalliche-responsabile-di-progetto-vetro-responsabile-di-progetto-13339744",
       "slugByLocale": {
         "de": "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744",
-        "it": "metallbau-project-manager-project-manager-glass-avor-project-manager-construction-project-manager-100-anker-13339744",
-        "en": "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744",
-        "fr": "metallbau-gestionnaire-de-projet-gestionnaire-de-projet-glass-avor-gestionnaire-de-projet-gestionnaire-de-13339744"
+        "it": "responsabile-di-progetto-per-costruzioni-metalliche-responsabile-di-progetto-vetro-responsabile-di-progetto-13339744",
+        "en": "metal-construction-project-manager-project-manager-glass-work-preparation-project-manager-construction-project-13339744",
+        "fr": "chef-de-projet-en-construction-metallique-chef-de-projet-en-vitrage-chef-de-projet-avor-chef-de-projet-de-13339744"
       },
       "slugDisambiguator": "13339744",
       "company": "Anker Swiss Ticino AG",
@@ -17634,15 +17675,22 @@
       "previousSlugsByLocale": {
         "it": [
           "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744",
-          "metallbau-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-winterthur"
+          "metallbau-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-winterthur",
+          "metallbau-project-manager-project-manager-glass-avor-project-manager-construction-project-manager-100-anker-13339744"
         ],
         "fr": [
+          "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744",
+          "metallbau-gestionnaire-de-projet-gestionnaire-de-projet-glass-avor-gestionnaire-de-projet-gestionnaire-de-13339744"
+        ],
+        "en": [
           "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744"
         ]
       },
       "previousSlugs": [
         "metallbau-projektleiter-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-13339744",
-        "metallbau-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-winterthur"
+        "metallbau-projektleiter-glas-avor-projektleiter-bauprojektleiter-100-anker-swiss-ticino-ag-winterthur",
+        "metallbau-project-manager-project-manager-glass-avor-project-manager-construction-project-manager-100-anker-13339744",
+        "metallbau-gestionnaire-de-projet-gestionnaire-de-projet-glass-avor-gestionnaire-de-projet-gestionnaire-de-13339744"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

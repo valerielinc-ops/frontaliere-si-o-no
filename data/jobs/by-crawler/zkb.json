@@ -6035,12 +6035,12 @@
     },
     {
       "id": "zkb-cab45d5b13c0",
-      "slug": "devops-teamleiter-in-mobile-apps-zkb-zurich",
+      "slug": "devops-team-leader-mobile-apps-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-teamleiter-in-mobile-apps-zkb-zurich",
-        "it": "devops-teamleiter-in-mobile-apps-zkb-zurich",
+        "it": "devops-team-leader-mobile-apps-zurcher-kantonalbank-zurich",
         "en": "devops-teamleiter-in-mobile-apps-zkb-zurich",
-        "fr": "devops-teamleiter-in-mobile-apps-zkb-zurich"
+        "fr": "devops-team-leader-applications-mobiles-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6103,16 +6103,24 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-15T21:12:21.850Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:12:21.850Z"
+      "firstSeenAt": "2026-12-15T21:12:21.850Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-teamleiter-in-mobile-apps-zkb-zurich"
+        ],
+        "fr": [
+          "devops-teamleiter-in-mobile-apps-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-4dd9cabda203",
-      "slug": "devops-teamleiter-in-ebanking-services-zkb-zurich",
+      "slug": "devops-team-leader-ebanking-services-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-teamleiter-in-ebanking-services-zkb-zurich",
-        "it": "devops-teamleiter-in-ebanking-services-zkb-zurich",
+        "it": "devops-team-leader-ebanking-services-zurcher-kantonalbank-zurich",
         "en": "devops-teamleiter-in-ebanking-services-zkb-zurich",
-        "fr": "devops-teamleiter-in-ebanking-services-zkb-zurich"
+        "fr": "devops-chef-d-equipe-services-de-banque-electronique-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6175,16 +6183,24 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-15T21:12:21.532Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:12:21.532Z"
+      "firstSeenAt": "2026-12-15T21:12:21.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-teamleiter-in-ebanking-services-zkb-zurich"
+        ],
+        "fr": [
+          "devops-teamleiter-in-ebanking-services-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-93d6c2fb4dda",
-      "slug": "fachspezialist-in-financial-crime-compliance-zkb-zurich",
+      "slug": "specialista-in-compliance-in-materia-di-criminalita-finanziaria-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "fachspezialist-in-financial-crime-compliance-zkb-zurich",
-        "it": "fachspezialist-in-financial-crime-compliance-zkb-zurich",
+        "it": "specialista-in-compliance-in-materia-di-criminalita-finanziaria-zurcher-kantonalbank-zurich",
         "en": "fachspezialist-in-financial-crime-compliance-zkb-zurich",
-        "fr": "fachspezialist-in-financial-crime-compliance-zkb-zurich"
+        "fr": "specialiste-en-conformite-en-matiere-de-criminalite-financiere-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6247,7 +6263,15 @@
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-15T21:12:21.189Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:12:21.189Z"
+      "firstSeenAt": "2026-12-15T21:12:21.189Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-financial-crime-compliance-zkb-zurich"
+        ],
+        "fr": [
+          "fachspezialist-in-financial-crime-compliance-zkb-zurich"
+        ]
+      }
     },
     {
       "id": "zkb-02188fe672f7",

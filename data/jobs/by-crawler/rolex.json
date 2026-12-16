@@ -13059,12 +13059,12 @@
     },
     {
       "id": "rolex-1b183a666930",
-      "slug": "charge-de-systeme-qualite-h-f-rolex-ch",
+      "slug": "caricamento-del-sistema-di-qualita-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "charge-de-systeme-qualite-h-f-rolex-ch",
-        "it": "charge-de-systeme-qualite-h-f-rolex-ch",
-        "en": "charge-de-systeme-qualite-h-f-rolex-ch",
-        "de": "charge-de-systeme-qualite-h-f-rolex-ch"
+        "it": "caricamento-del-sistema-di-qualita-m-f-rolex-bienne",
+        "en": "quality-system-charge-m-f-rolex-bienne",
+        "de": "qualitatssystemgebuhr-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -13125,7 +13125,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T21:38:52.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:38:52.549Z"
+      "firstSeenAt": "2026-12-15T21:38:52.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-systeme-qualite-h-f-rolex-ch"
+        ],
+        "en": [
+          "charge-de-systeme-qualite-h-f-rolex-ch"
+        ],
+        "de": [
+          "charge-de-systeme-qualite-h-f-rolex-ch"
+        ]
+      }
     }
   ]
 }
