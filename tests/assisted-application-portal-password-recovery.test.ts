@@ -1005,5 +1005,37 @@ describe('bounded Workday password-reset request surface', () => {
     });
     expect(visited).toEqual(['https://acme.wd3.myworkdayjobs.com/it-IT/acme/my-applications']);
     expect(linkResult.finding).toEqual({ status: 'no_application_found', matchedBy: 'empty_application_list' });
+
+    // Official Workday cxs_candidate_home it-IT & multi-locale strings (extracted from candidate-home bundle).
+    expect(hasRenderedApplicationHistorySurface({
+      title: 'Home page candidato',
+      text: 'Mie candidature\nNon sono presenti candidature.',
+      buttons: [],
+      links: [],
+    })).toBe(true);
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Mie candidature\nNon sono presenti candidature.',
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'empty_application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Mie candidature\nAttive (1)\nInattive (0)\nTitolo impiego\nStato mia candidatura\nData inoltro\nIncisore\nJR134420\nNon inoltrato\nProsegui con la candidatura',
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'workday_draft_only' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Kandidat - Home',
+      text: 'Meine Bewerbungen\nAktiv (1)\nInaktiv (0)\nTätigkeitsbezeichnung\nMein Bewerbungsstatus\nÜbermittelt am\nGraveur\nNicht übermittelt',
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'workday_draft_only' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Mie candidature\nAttive (1)\nInattive (0)\nIncisore\nPending\nMie attività\nNon inoltrato',
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Richemont Careers',
+      text: 'Candidatura presentata per questo impiego il 15/12/2026.',
+    })).toEqual({ status: 'already_applied', matchedBy: 'portal_confirmation' });
   });
 });
