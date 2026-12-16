@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T23:33:18.324Z",
+  "updatedAt": "2026-12-16T01:38:54.240Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -11,7 +11,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://careers.mkspamp.com/jobs/8493471-metal-operations-manager/applications/new",
         "jobUrl": "https://careers.mkspamp.com/jobs/8493471-metal-operations-manager",
-        "checkedAt": "2026-11-15T20:46:37.253Z",
+        "checkedAt": "2026-12-16T01:38:48.317Z",
         "stage": "This website uses cookies to ensure you get the best experience.",
         "fields": [
           {
@@ -150,7 +150,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://careers.mkspamp.com/jobs/8516199-vault-operations-specialist/applications/new",
         "jobUrl": "https://careers.mkspamp.com/jobs/8516199-vault-operations-specialist",
-        "checkedAt": "2026-11-15T20:46:37.176Z",
+        "checkedAt": "2026-12-16T01:38:45.546Z",
         "stage": "This website uses cookies to ensure you get the best experience.",
         "fields": [
           {
@@ -255,7 +255,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://careers.mkspamp.com/jobs/7129880-specialista-tecnico-chimico-responsabile-conduzione-impianto/applications/new",
         "jobUrl": "https://careers.mkspamp.com/jobs/7129880-specialista-tecnico-chimico-responsabile-conduzione-impianto",
-        "checkedAt": "2026-11-15T20:46:41.711Z",
+        "checkedAt": "2026-12-16T01:38:48.495Z",
         "stage": "This website uses cookies to ensure you get the best experience.",
         "fields": [
           {
@@ -366,7 +366,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://careers.mkspamp.com/jobs/8684207-project-engineer/applications/new",
         "jobUrl": "https://careers.mkspamp.com/jobs/8684207-project-engineer",
-        "checkedAt": "2026-11-15T20:46:43.127Z",
+        "checkedAt": "2026-12-16T01:38:50.425Z",
         "stage": "This website uses cookies to ensure you get the best experience.",
         "fields": [
           {
@@ -9411,119 +9411,6 @@
               "Yes",
               "No"
             ]
-          },
-          {
-            "label": "What is your age range?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "18-20",
-              "21-29",
-              "30-39",
-              "40-49",
-              "50-59",
-              "60 or older"
-            ]
-          },
-          {
-            "label": "I identify my ethnicity asSelect all that apply",
-            "type": "checkbox",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "What gender do you identify as?",
-            "type": "radio",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Female",
-              "Male",
-              "Non-binary",
-              "Prefer not to say"
-            ]
-          },
-          {
-            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "lever:sonarsource-a72b0b5febdf:b8bcd7859bb4": {
-      "provider": "lever",
-      "jobId": "sonarsource-a72b0b5febdf",
-      "jobSlug": "cvp-di-progettazione-sonarsource-sonar-geneva",
-      "jobUrl": "https://jobs.lever.co/sonarsource/85850faa-715d-4122-8ed2-82003a109779",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.lever.co/sonarsource/85850faa-715d-4122-8ed2-82003a109779/apply",
-        "jobUrl": "https://jobs.lever.co/sonarsource/85850faa-715d-4122-8ed2-82003a109779",
-        "checkedAt": "2026-11-17T14:59:54.575Z",
-        "stage": "VP of Design",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn URL",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What is your current notice period?",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
           },
           {
             "label": "What is your age range?",
@@ -19285,102 +19172,6 @@
             "type": "text",
             "required": true,
             "kind": "question"
-          }
-        ]
-      }
-    },
-    "recruitee:tether-a9ddee8d1505:a65c924462a7": {
-      "provider": "recruitee",
-      "jobId": "tether-a9ddee8d1505",
-      "jobSlug": "piombo-di-ingegneria-del-prodotto-keet-100-remoto-in-tutto-il-mondo-tether-operations-lugano-ticino",
-      "jobUrl": "https://tether.recruitee.com/o/product-engineering-lead-keet-100-remote-worldwide/c/new",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://tether.recruitee.com/o/product-engineering-lead-keet-100-remote-worldwide/c/new",
-        "jobUrl": "https://tether.recruitee.com/o/product-engineering-lead-keet-100-remote-worldwide/c/new",
-        "checkedAt": "2026-11-17T15:02:55.382Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why are you interested in working at Tether?",
-            "type": "video",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Have you worked with peer-to-peer (P2P) systems or applications before? Please briefly describe your P2P experience and the technologies or protocols you worked with",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Have you led engineering teams building consumer-facing products? If yes, briefly describe the product, team size, and your role.",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Useful links (e.g. GitHub)",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What's your expected annual salary for this role? (in USD)",
-            "type": "salary",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Considering this is a remote role, from which country will you be working?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How did you hear about this opportunity?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Company website",
-              "LinkedIn",
-              "HackerNews",
-              "Wellfound",
-              "Networking event or conference",
-              "Referral",
-              "Other"
-            ]
           }
         ]
       }
@@ -37811,39 +37602,1663 @@
           }
         ]
       }
+    },
+    "workable:sophia-genetics-1ebe71f30e5b:6be301644f53": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-1ebe71f30e5b",
+      "jobSlug": "scienziato-di-validazione-ivd-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E/",
+        "checkedAt": "2026-12-16T01:38:45.521Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          }
+        ]
+      }
+    },
+    "lever:sonarsource-45445c484b3a:4c3f0ab507a4": {
+      "provider": "lever",
+      "jobId": "sonarsource-45445c484b3a",
+      "jobSlug": "staff-software-engineer-sistemi-agentici-e-analisi-statica-sonarsource-sonar-geneva",
+      "jobUrl": "https://jobs.lever.co/sonarsource/083e1363-f774-4f2a-9d72-d17c6a2e3f1d",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/083e1363-f774-4f2a-9d72-d17c6a2e3f1d/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/083e1363-f774-4f2a-9d72-d17c6a2e3f1d",
+        "checkedAt": "2026-12-16T01:38:45.547Z",
+        "stage": "Staff Software Engineer - Agentic Systems & Static Analysis",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "greenhouse:proton-550dbdc996fb:ae1123563647": {
+      "provider": "greenhouse",
+      "jobId": "proton-550dbdc996fb",
+      "jobSlug": "responsabile-design-proton-geneva-switzerland-london-england-united-kingdom",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848724101",
+      "snapshot": {
+        "provider": "greenhouse",
+        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848724101",
+        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848724101",
+        "checkedAt": "2026-12-16T01:38:45.549Z",
+        "stage": "VP of Design",
+        "fields": [
+          {
+            "label": "First Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last Name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Preferred First Name",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Resume/CV",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover Letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Why do you think this role is a good fit for you?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Have you held an in-house design leadership role where you directly led a team responsible for both Product Design and Brand/Marketing Design?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "Tell us briefly about the most significant brand evolution you've led in-house.",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Where are you currently located? Please state the country.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Which Proton office are you applying for?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Geneva",
+              "London"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in any of the locations where this position is based (London, Geneva)?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What are your salary expectations? Base gross annual salary only and including currency.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please share your website/portfolio, or a link to selected case studies.",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Please feel free to provide any additional information which you feel would be relevant to your application if you wish.",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-38d771e5328d:7ebff6bc6b9c": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-38d771e5328d",
+      "jobSlug": "senior-manager-affari-regolatori-cdx-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA/",
+        "checkedAt": "2026-12-16T01:38:45.702Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland or the United States, and able to travel freely across Europe and North America?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have professional experience in regulatory affairs for in vitro diagnostics (IVD) or Companion Diagnostic (CDx) products?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you contributed to a regulatory submission for an IVD or CDx product to a health authority or notified body?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have direct experience partnering with BioPharma organisations and driving associated BioPharma programmes?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-556b0b82e0cc:c918d6306ac9": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-556b0b82e0cc",
+      "jobSlug": "responsabile-affari-regolatori-design-assurance-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/D9707E7F37",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/D9707E7F37/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/D9707E7F37/",
+        "checkedAt": "2026-12-16T01:38:48.329Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have direct working knowledge of Design Assurance within NGS or IVD technologies/products?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have in-depth working knowledge of regulatory controls:",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "6693331",
+              "6693332",
+              "6693333",
+              "6693334",
+              "6693335"
+            ]
+          },
+          {
+            "label": "Do you have experience overseeing the execution of design controls:",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "6693336",
+              "6693337",
+              "6693338"
+            ]
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "lever:sonarsource-5969c419f8d9:8209175cede5": {
+      "provider": "lever",
+      "jobId": "sonarsource-5969c419f8d9",
+      "jobSlug": "senior-product-manager-agenti-ia-sonarsource-sonar-geneva",
+      "jobUrl": "https://jobs.lever.co/sonarsource/526603e0-a2fe-415b-9b07-27e7c7363dae",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/526603e0-a2fe-415b-9b07-27e7c7363dae/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/526603e0-a2fe-415b-9b07-27e7c7363dae",
+        "checkedAt": "2026-12-16T01:38:48.327Z",
+        "stage": "Senior Product Manager - AI Agents",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "lever:sonarsource-e7c2f1f826d9:ae710a59cd5f": {
+      "provider": "lever",
+      "jobId": "sonarsource-e7c2f1f826d9",
+      "jobSlug": "ingegnere-del-software-rust-sonarsource-sonar-geneva",
+      "jobUrl": "https://jobs.lever.co/sonarsource/e2f1d595-8e2d-42a1-9727-80b5fb4f2149",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/sonarsource/e2f1d595-8e2d-42a1-9727-80b5fb4f2149/apply",
+        "jobUrl": "https://jobs.lever.co/sonarsource/e2f1d595-8e2d-42a1-9727-80b5fb4f2149",
+        "checkedAt": "2026-12-16T01:38:48.500Z",
+        "stage": "Software Engineer (Rust)",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Would you now or at any time require employer sponsorship to work in the country this role is located?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your current notice period?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Additional comments surrounding your application",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "If you are not currently a resident of the location in which the job is advertised, would you be willing to relocate?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your age range?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "18-20",
+              "21-29",
+              "30-39",
+              "40-49",
+              "50-59",
+              "60 or older"
+            ]
+          },
+          {
+            "label": "I identify my ethnicity asSelect all that apply",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "What gender do you identify as?",
+            "type": "radio",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Female",
+              "Male",
+              "Non-binary",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "label": "Yes, Sonar can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-bb4a3f7e843e:209b5784bdd1": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-bb4a3f7e843e",
+      "jobSlug": "direttore-product-marketing-management-malattie-rari-e-ereditarie-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/C0FA32562F",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/C0FA32562F/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/C0FA32562F/",
+        "checkedAt": "2026-12-16T01:38:50.307Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland, EU5 or The United Kingdom?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you able to travel freely across Europe & The United States",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you owned the lifecycle from early-stage definition through to commercial launch for a genomic or diagnostic products?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you been responsible for the commercial strategy of a product (for example positioning, target markets and go-to-market plan)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have direct product ownership experience for large germline panels, clinical or whole-exome sequencing or whole-genome sequencing?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-e06aeafbd4fa:076577fe4fee": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-e06aeafbd4fa",
+      "jobSlug": "stagista-analista-junior-dei-servizi-di-sicurezza-delle-canarie-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/0865763833/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833/",
+        "checkedAt": "2026-12-16T01:38:52.191Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland without requiring visa sponsorship?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you looking for 6-months internship starting from February ?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "This position is a hybrid role that requires 3 days onsite our Rolle, Switzerland office. Are you living near Rolle OR are you planning to relocate?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
+    },
+    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
+      "provider": "lever",
+      "jobId": "tsmg-2d2283cb9788",
+      "jobSlug": "autista-addetto-raccolta-dati-in-chur-switzerland-tsmg-chur-dfa1adf1",
+      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+        "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+        "checkedAt": "2026-12-16T01:38:52.179Z",
+        "stage": "Driver / Data Collector in Chur, Switzerland",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "LinkedIn URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Twitter URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "GitHub URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Portfolio URL",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Other website",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Please, add a brief comment on your experience and qualifications",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "By clicking 'I agree,' you are confirming that you have read and agree to the Privacy Policy (https://tsmg.io/privacy-policy/), Terms & Conditions (https://tsmg.io/terms-and-conditions/) and Whistleblowers Policy (https://tsmg.io/whistleblo",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "I agree"
+            ]
+          },
+          {
+            "label": "I would like to receive information about training opportunities and courses from TSMG Academy in addition to recruitment-related communication",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What is your level of English?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "A1 (Beginner)",
+              "A2 (Pre-Intermediate)",
+              "B1 (Intermediate)",
+              "B2 (Upper-Intermediate)",
+              "C1 (Advanced)",
+              "C2 (Native)"
+            ]
+          },
+          {
+            "label": "What other languages do you speak and what is the level?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "How many years of driving experience do you have?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Have you ever worked on similar projects?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Select...",
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Yes, TSMG can contact me about future job opportunities for up to 10 yearsPrivacy policy",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
+    },
+    "workable:sophia-genetics-ea40684a3641:cbf43ecdf446": {
+      "provider": "workable",
+      "jobId": "sophia-genetics-ea40684a3641",
+      "jobSlug": "vp-direttore-senior-strategia-di-prodotto-multimodale-sophia-genetics-rolle",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1/",
+        "jobUrl": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1/",
+        "checkedAt": "2026-12-16T01:38:52.276Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Are you currently or previously employed by SOPHiA GENETICS?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "section": "Profile",
+            "options": [
+              "333681",
+              "333682"
+            ]
+          },
+          {
+            "label": "Did a SOPHiA colleague recommend you apply? Let us know who here!",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your salary expectations?",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What are your total earning expectations? (Including Bonus, Commisions or Equity)",
+            "type": "number",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your notice period/availability?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "392436",
+              "392437",
+              "392438",
+              "392439",
+              "392440",
+              "392441",
+              "392442"
+            ]
+          },
+          {
+            "label": "Are you legally authorized to work in Switzerland, France or the United States, and able to travel freely across Europe and the US?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What type of work authorization currently allows you to work in country? For example, citizenship, a residence permit, or a work permit. If it's time-limited, please include the expiry date.",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you owned a product roadmap or product strategy for a genomics, diagnostics or clinical data product or portfolio?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Have you built commercial business cases for a multimodal genomic or diagnostic product or solution?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have experience working with clinical or real-world data alongside genomic data?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What has been your proudest or most impactful achievement during your career? (Suitable to this role)",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "We love curiosity - What's the last interesting thing you learnt?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Where do you find AI most useful in your daily work— or where do you consciously choose not to use it?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "As we learn to encourage AI Literacy and explore how we embrace it, we are interested in how you may have used AI during your application process (for example, preparing your CV, Cover letter, responses) or research into the organisation. C",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Is there anything further you want to share, or for us to consider, as part of your application for this role?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
     }
   },
   "attempts": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
       "jobUrl": "https://careers.mkspamp.com/jobs/8493471-metal-operations-manager",
-      "attemptedAt": "2026-11-15T20:46:37.253Z",
-      "nextAttemptAt": "2026-12-15T20:46:41.710Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-16T01:38:48.317Z",
+      "nextAttemptAt": "2027-01-15T01:38:52.379Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "teamtailor:mks-pamp-01db383769ae:7b741572fcae": {
       "provider": "teamtailor",
       "jobUrl": "https://careers.mkspamp.com/jobs/8516199-vault-operations-specialist",
-      "attemptedAt": "2026-11-15T20:46:37.176Z",
-      "nextAttemptAt": "2026-12-15T20:46:40.842Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-16T01:38:45.546Z",
+      "nextAttemptAt": "2027-01-15T01:38:48.495Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "teamtailor:mks-pamp-9aa99d99b95f:4f2141b1b197": {
       "provider": "teamtailor",
       "jobUrl": "https://careers.mkspamp.com/jobs/7129880-specialista-tecnico-chimico-responsabile-conduzione-impianto",
-      "attemptedAt": "2026-11-15T20:46:41.711Z",
-      "nextAttemptAt": "2026-12-15T20:46:43.127Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-16T01:38:48.495Z",
+      "nextAttemptAt": "2027-01-15T01:38:50.425Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "teamtailor:mks-pamp-ed6ee216a826:4a897a74477a": {
       "provider": "teamtailor",
       "jobUrl": "https://careers.mkspamp.com/jobs/8684207-project-engineer",
-      "attemptedAt": "2026-11-15T20:46:43.127Z",
-      "nextAttemptAt": "2026-12-15T20:46:44.815Z",
-      "attemptCount": 2,
+      "attemptedAt": "2026-12-16T01:38:50.425Z",
+      "nextAttemptAt": "2027-01-15T01:38:52.276Z",
+      "attemptCount": 3,
       "outcome": "captured"
     },
     "workable:debiopharm-4235ae2758a9:a64e6d0de19f": {
@@ -38551,14 +39966,6 @@
       "jobUrl": "https://jobs.lever.co/sonarsource/38187073-6976-4791-9bfd-c946fd67faf0",
       "attemptedAt": "2026-11-17T14:59:49.879Z",
       "nextAttemptAt": "2026-12-17T15:00:01.645Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "lever:sonarsource-a72b0b5febdf:b8bcd7859bb4": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.lever.co/sonarsource/85850faa-715d-4122-8ed2-82003a109779",
-      "attemptedAt": "2026-11-17T14:59:54.575Z",
-      "nextAttemptAt": "2026-12-17T15:00:04.077Z",
       "attemptCount": 1,
       "outcome": "captured"
     },
@@ -39432,14 +40839,6 @@
       "attemptedAt": "2026-11-18T14:39:08.595Z",
       "nextAttemptAt": "2026-12-18T14:39:12.235Z",
       "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "recruitee:tether-a9ddee8d1505:a65c924462a7": {
-      "provider": "recruitee",
-      "jobUrl": "https://tether.recruitee.com/o/product-engineering-lead-keet-100-remote-worldwide/c/new",
-      "attemptedAt": "2026-11-17T15:02:55.382Z",
-      "nextAttemptAt": "2026-12-17T15:02:55.383Z",
-      "attemptCount": 1,
       "outcome": "captured"
     },
     "lever:tsmg-b3884c5dc37c:d0103acf6d94": {
@@ -40527,6 +41926,94 @@
       "jobUrl": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1",
       "attemptedAt": "2026-12-09T19:32:09.065Z",
       "nextAttemptAt": "2027-01-08T19:32:11.261Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-1ebe71f30e5b:6be301644f53": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E",
+      "attemptedAt": "2026-12-16T01:38:45.521Z",
+      "nextAttemptAt": "2027-01-15T01:38:45.702Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-45445c484b3a:4c3f0ab507a4": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/083e1363-f774-4f2a-9d72-d17c6a2e3f1d",
+      "attemptedAt": "2026-12-16T01:38:45.547Z",
+      "nextAttemptAt": "2027-01-15T01:38:48.316Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "greenhouse:proton-550dbdc996fb:ae1123563647": {
+      "provider": "greenhouse",
+      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4848724101",
+      "attemptedAt": "2026-12-16T01:38:45.549Z",
+      "nextAttemptAt": "2027-01-15T01:38:48.327Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-38d771e5328d:7ebff6bc6b9c": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA",
+      "attemptedAt": "2026-12-16T01:38:45.702Z",
+      "nextAttemptAt": "2027-01-15T01:38:48.329Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-556b0b82e0cc:c918d6306ac9": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/D9707E7F37",
+      "attemptedAt": "2026-12-16T01:38:48.329Z",
+      "nextAttemptAt": "2027-01-15T01:38:48.500Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-5969c419f8d9:8209175cede5": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/526603e0-a2fe-415b-9b07-27e7c7363dae",
+      "attemptedAt": "2026-12-16T01:38:48.327Z",
+      "nextAttemptAt": "2027-01-15T01:38:50.307Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:sonarsource-e7c2f1f826d9:ae710a59cd5f": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/sonarsource/e2f1d595-8e2d-42a1-9727-80b5fb4f2149",
+      "attemptedAt": "2026-12-16T01:38:48.500Z",
+      "nextAttemptAt": "2027-01-15T01:38:52.179Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-bb4a3f7e843e:209b5784bdd1": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/C0FA32562F",
+      "attemptedAt": "2026-12-16T01:38:50.307Z",
+      "nextAttemptAt": "2027-01-15T01:38:52.191Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-e06aeafbd4fa:076577fe4fee": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/0865763833",
+      "attemptedAt": "2026-12-16T01:38:52.191Z",
+      "nextAttemptAt": "2027-01-15T01:38:52.384Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:tsmg-2d2283cb9788:498178ac5f4b": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.lever.co/tsmg/dfa1adf1-2998-49a5-ad04-f034b97c916b/apply",
+      "attemptedAt": "2026-12-16T01:38:52.179Z",
+      "nextAttemptAt": "2027-01-15T01:38:54.145Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:sophia-genetics-ea40684a3641:cbf43ecdf446": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1",
+      "attemptedAt": "2026-12-16T01:38:52.276Z",
+      "nextAttemptAt": "2027-01-15T01:38:54.236Z",
       "attemptCount": 1,
       "outcome": "captured"
     }
