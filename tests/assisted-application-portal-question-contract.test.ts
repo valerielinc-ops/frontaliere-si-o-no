@@ -507,4 +507,65 @@ describe('portal candidate question contract', () => {
     ]);
     expect(localized[3].options).toEqual(['Mobile', 'Landline']);
   });
+
+  it('deterministically localizes Italian Workday address and title fields (Numero civico, NPA, Città, Cantone, Titolo) to English', async () => {
+    const fields = [
+      { id: 'house', kind: 'text', label: 'Numero civico*', required: true },
+      { id: 'npa', kind: 'text', label: 'NPA*', required: true },
+      { id: 'city', kind: 'text', label: 'Città*', required: true },
+      { id: 'canton', kind: 'select', label: 'Cantone*', required: true, options: [{ value: 'TI', label: 'Ticino' }, { value: 'ZH', label: 'Zurigo' }, { value: 'GE', label: 'Ginevra' }] },
+      { id: 'title', kind: 'select', label: 'Titolo*', required: true, options: [{ value: 'mr', label: 'Signor' }, { value: 'ms', label: 'Signora' }] },
+    ];
+    const missing = fields.map((item) => ({ fieldId: item.id, applicationQuestion: item.label, question: item.label, required: true }));
+    const requirements = portalRequirementsFromMissingRequired(fields, missing, { candidateLocale: 'en' });
+    const result = await portalRequirementsForCandidate(requirements, {
+      candidateLocale: 'en',
+      applicationLocale: 'it',
+      codex: async () => { throw new Error('provider_down'); },
+    });
+
+    expect(result?.questions.map((item) => ({ q: item.question, status: item.localizationStatus, src: item.applicationQuestionLocale }))).toEqual([
+      { q: 'House number', status: 'translated', src: 'it' },
+      { q: 'Postal code', status: 'translated', src: 'it' },
+      { q: 'City', status: 'translated', src: 'it' },
+      { q: 'Canton', status: 'translated', src: 'it' },
+      { q: 'Title', status: 'translated', src: 'it' },
+    ]);
+    expect(result?.questions[3].options).toEqual(['Ticino', 'Zurich', 'Geneva']);
+    expect(result?.questions[4].options).toEqual(['Mr', 'Ms']);
+  });
+
+  it('accepts invariant acronyms and option-translated items from codex without triggering fallback', async () => {
+    const localized = await localizePortalQuestions([
+      { id: 'li', question: 'LinkedIn', applicationQuestion: 'LinkedIn', options: [] },
+      {
+        id: 'club',
+        question: 'Club*',
+        applicationQuestion: 'Club*',
+        options: ['Sì', 'No'],
+        applicationOptions: ['Sì', 'No'],
+      },
+    ], {
+      candidateLocale: 'en',
+      applicationLocale: 'it',
+      codex: async () => ({
+        questions: [
+          { id: 'li', sourceLocale: 'it', question: 'LinkedIn', why: 'Optional link', options: [], optionMap: [], validationMessage: '' },
+          {
+            id: 'club',
+            sourceLocale: 'it',
+            question: 'Club',
+            why: 'Required',
+            options: ['Yes', 'No'],
+            optionMap: [{ candidate: 'Yes', application: 'Sì' }, { candidate: 'No', application: 'No' }],
+            validationMessage: '',
+          },
+        ],
+      }),
+    });
+
+    expect(localized.map((item) => item.localizationStatus)).toEqual(['translated', 'translated']);
+    expect(localized[0].question).toBe('LinkedIn');
+    expect(localized[1].options).toEqual(['Yes', 'No']);
+  });
 });

@@ -8369,14 +8369,36 @@ const DETERMINISTIC_GERMAN_QUESTION_COPIES = Object.freeze({
   'tipo dispositivo telefonico': { sourceLocale: 'it', key: 'phone_device_type', it: 'Tipo dispositivo telefonico', de: 'Telefontyp', fr: 'Type d’appareil téléphonique', en: 'Phone device type' },
   'come ci hai conosciuto': { sourceLocale: 'it', key: 'referral', it: 'Come ci hai conosciuto?', de: 'Wie haben Sie von uns erfahren?', fr: 'Comment nous avez-vous connus ?', en: 'How did you hear about us?' },
   'come hai saputo di questa posizione': { sourceLocale: 'it', key: 'referral', it: 'Come hai saputo di questa posizione?', de: 'Wie haben Sie von dieser Stelle erfahren?', fr: 'Comment avez-vous pris connaissance de ce poste ?', en: 'How did you hear about this position?' },
+  'numero civico': { sourceLocale: 'it', key: 'house_number', it: 'Numero civico', de: 'Hausnummer', fr: 'Numéro', en: 'House number' },
+  npa: { sourceLocale: 'it', key: 'postal_code', it: 'NPA', de: 'PLZ', fr: 'NPA', en: 'Postal code' },
+  cap: { sourceLocale: 'it', key: 'postal_code', it: 'CAP', de: 'PLZ', fr: 'NPA', en: 'Postal code' },
+  indirizzo: { sourceLocale: 'it', key: 'street', it: 'Indirizzo', de: 'Adresse', fr: 'Adresse', en: 'Address' },
+  via: { sourceLocale: 'it', key: 'street', it: 'Via', de: 'Strasse', fr: 'Rue', en: 'Street' },
+  localita: { sourceLocale: 'it', key: 'city', it: 'Località', de: 'Ort', fr: 'Localité', en: 'City' },
+  cantone: { sourceLocale: 'it', key: 'canton', it: 'Cantone', de: 'Kanton', fr: 'Canton', en: 'Canton' },
+  provincia: { sourceLocale: 'it', key: 'province', it: 'Provincia', de: 'Provinz', fr: 'Province', en: 'Province' },
+  regione: { sourceLocale: 'it', key: 'region', it: 'Regione', de: 'Region', fr: 'Région', en: 'Region' },
+  titolo: { sourceLocale: 'it', key: 'salutation', it: 'Titolo', de: 'Anrede', fr: 'Civilité', en: 'Title' },
+  estensione: { sourceLocale: 'it', key: 'phone_extension', it: 'Estensione', de: 'Durchwahl', fr: 'Poste', en: 'Phone extension' },
+  'indirizzo e mail': { sourceLocale: 'it', key: 'email', it: 'Indirizzo e-mail', de: 'E-Mail-Adresse', fr: 'Adresse e-mail', en: 'Email address' },
+  'indirizzo email': { sourceLocale: 'it', key: 'email', it: 'Indirizzo email', de: 'E-Mail-Adresse', fr: 'Adresse e-mail', en: 'Email address' },
+  'data di nascita': { sourceLocale: 'it', key: 'birth_date', it: 'Data di nascita', de: 'Geburtsdatum', fr: 'Date de naissance', en: 'Date of birth' },
+  'paese territorio': { sourceLocale: 'it', key: 'country', it: 'Paese/Territorio', de: 'Land/Region', fr: 'Pays/Territoire', en: 'Country/Territory' },
+  'ricerca indirizzo': { sourceLocale: 'it', key: 'address_search', it: 'Ricerca indirizzo', de: 'Adresssuche', fr: 'Rechercher une adresse', en: 'Search address' },
 });
 
 const DETERMINISTIC_GERMAN_OPTION_COPIES = Object.freeze({
   salutation: Object.freeze({
     'bitte wahlen': { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
+    seleziona: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
+    selezionare: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
     frau: { it: 'Signora', de: 'Frau', fr: 'Madame', en: 'Ms' },
     herr: { it: 'Signor', de: 'Herr', fr: 'Monsieur', en: 'Mr' },
+    signora: { it: 'Signora', de: 'Frau', fr: 'Madame', en: 'Ms' },
+    signor: { it: 'Signor', de: 'Herr', fr: 'Monsieur', en: 'Mr' },
+    signore: { it: 'Signore', de: 'Herr', fr: 'Monsieur', en: 'Mr' },
     divers: { it: 'Diverso/a', de: 'Divers', fr: 'Autre', en: 'Other' },
+    altro: { it: 'Altro', de: 'Andere', fr: 'Autre', en: 'Other' },
     andere: { it: 'Altro', de: 'Andere', fr: 'Autre', en: 'Other' },
   }),
   language: Object.freeze({
@@ -8390,32 +8412,58 @@ const DETERMINISTIC_GERMAN_OPTION_COPIES = Object.freeze({
   }),
   canton: Object.freeze({
     'keine auswahl': { it: 'Seleziona', de: 'Keine Auswahl', fr: 'Aucune sélection', en: 'Select' },
+    seleziona: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
+    selezionare: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
     aargau: { it: 'Argovia', de: 'Aargau', fr: 'Argovie', en: 'Aargau' },
+    argovia: { it: 'Argovia', de: 'Aargau', fr: 'Argovie', en: 'Aargau' },
     'appenzell ausserrhoden': { it: 'Appenzello Esterno', de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures', en: 'Appenzell Ausserrhoden' },
+    'appenzello esterno': { it: 'Appenzello Esterno', de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures', en: 'Appenzell Ausserrhoden' },
     'appenzell innerrhoden': { it: 'Appenzello Interno', de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures', en: 'Appenzell Innerrhoden' },
+    'appenzello interno': { it: 'Appenzello Interno', de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures', en: 'Appenzell Innerrhoden' },
     'basel landschaft': { it: 'Basilea Campagna', de: 'Basel-Landschaft', fr: 'Bâle-Campagne', en: 'Basel-Landschaft' },
+    'basilea campagna': { it: 'Basilea Campagna', de: 'Basel-Landschaft', fr: 'Bâle-Campagne', en: 'Basel-Landschaft' },
     'basel stadt': { it: 'Basilea Città', de: 'Basel-Stadt', fr: 'Bâle-Ville', en: 'Basel-Stadt' },
+    'basilea citta': { it: 'Basilea Città', de: 'Basel-Stadt', fr: 'Bâle-Ville', en: 'Basel-Stadt' },
     bern: { it: 'Berna', de: 'Bern', fr: 'Berne', en: 'Bern' },
+    berna: { it: 'Berna', de: 'Bern', fr: 'Berne', en: 'Bern' },
     freiburg: { it: 'Friburgo', de: 'Freiburg', fr: 'Fribourg', en: 'Fribourg' },
+    friburgo: { it: 'Friburgo', de: 'Freiburg', fr: 'Fribourg', en: 'Fribourg' },
     genf: { it: 'Ginevra', de: 'Genf', fr: 'Genève', en: 'Geneva' },
+    ginevra: { it: 'Ginevra', de: 'Genf', fr: 'Genève', en: 'Geneva' },
     glarus: { it: 'Glarona', de: 'Glarus', fr: 'Glaris', en: 'Glarus' },
+    glarona: { it: 'Glarona', de: 'Glarus', fr: 'Glaris', en: 'Glarus' },
     graubunden: { it: 'Grigioni', de: 'Graubünden', fr: 'Grisons', en: 'Grisons' },
+    grigioni: { it: 'Grigioni', de: 'Graubünden', fr: 'Grisons', en: 'Grisons' },
     jura: { it: 'Giura', de: 'Jura', fr: 'Jura', en: 'Jura' },
+    giura: { it: 'Giura', de: 'Jura', fr: 'Jura', en: 'Jura' },
     luzern: { it: 'Lucerna', de: 'Luzern', fr: 'Lucerne', en: 'Lucerne' },
+    lucerna: { it: 'Lucerna', de: 'Luzern', fr: 'Lucerne', en: 'Lucerne' },
     neuchatel: { it: 'Neuchâtel', de: 'Neuenburg', fr: 'Neuchâtel', en: 'Neuchâtel' },
     nidwalden: { it: 'Nidvaldo', de: 'Nidwalden', fr: 'Nidwald', en: 'Nidwalden' },
+    nidvaldo: { it: 'Nidvaldo', de: 'Nidwalden', fr: 'Nidwald', en: 'Nidwalden' },
     obwalden: { it: 'Obvaldo', de: 'Obwalden', fr: 'Obwald', en: 'Obwalden' },
+    obvaldo: { it: 'Obvaldo', de: 'Obwalden', fr: 'Obwald', en: 'Obwalden' },
     schaffhausen: { it: 'Sciaffusa', de: 'Schaffhausen', fr: 'Schaffhouse', en: 'Schaffhausen' },
+    sciaffusa: { it: 'Sciaffusa', de: 'Schaffhausen', fr: 'Schaffhouse', en: 'Schaffhausen' },
     schwyz: { it: 'Svitto', de: 'Schwyz', fr: 'Schwytz', en: 'Schwyz' },
+    svitto: { it: 'Svitto', de: 'Schwyz', fr: 'Schwytz', en: 'Schwyz' },
     solothurn: { it: 'Soletta', de: 'Solothurn', fr: 'Soleure', en: 'Solothurn' },
+    soletta: { it: 'Soletta', de: 'Solothurn', fr: 'Soleure', en: 'Solothurn' },
     'st gallen': { it: 'San Gallo', de: 'St. Gallen', fr: 'Saint-Gall', en: 'St. Gallen' },
+    'san gallo': { it: 'San Gallo', de: 'St. Gallen', fr: 'Saint-Gall', en: 'St. Gallen' },
     tessin: { it: 'Ticino', de: 'Tessin', fr: 'Tessin', en: 'Ticino' },
+    ticino: { it: 'Ticino', de: 'Tessin', fr: 'Tessin', en: 'Ticino' },
     thurgau: { it: 'Turgovia', de: 'Thurgau', fr: 'Thurgovie', en: 'Thurgau' },
+    turgovia: { it: 'Turgovia', de: 'Thurgau', fr: 'Thurgovie', en: 'Thurgau' },
     uri: { it: 'Uri', de: 'Uri', fr: 'Uri', en: 'Uri' },
     waadt: { it: 'Vaud', de: 'Waadt', fr: 'Vaud', en: 'Vaud' },
+    vaud: { it: 'Vaud', de: 'Waadt', fr: 'Vaud', en: 'Vaud' },
     wallis: { it: 'Vallese', de: 'Wallis', fr: 'Valais', en: 'Valais' },
+    vallese: { it: 'Vallese', de: 'Wallis', fr: 'Valais', en: 'Valais' },
     zug: { it: 'Zugo', de: 'Zug', fr: 'Zoug', en: 'Zug' },
+    zugo: { it: 'Zugo', de: 'Zug', fr: 'Zoug', en: 'Zug' },
     zurich: { it: 'Zurigo', de: 'Zürich', fr: 'Zurich', en: 'Zurich' },
+    zurigo: { it: 'Zurigo', de: 'Zürich', fr: 'Zurich', en: 'Zurich' },
   }),
   referral: Object.freeze({
     seleziona: { it: 'Seleziona', de: 'Bitte wählen', fr: 'Sélectionner', en: 'Select' },
@@ -8454,6 +8502,10 @@ const DETERMINISTIC_GERMAN_OPTION_COPIES = Object.freeze({
     dezember: { it: 'Dicembre', de: 'Dezember', fr: 'Décembre', en: 'December' },
   }),
 });
+
+const LOCALIZATION_INVARIANT_LABELS = new Set([
+  'npa', 'cap', 'email', 'e mail', 'linkedin', 'github', 'portfolio', 'iban', 'avs', 'ahv', 'cv', 'curriculum vitae', 'ok', 'url', 'website', 'skype', 'whatsapp',
+]);
 
 function deterministicGermanQuestionEntry(item) {
   const sourceQuestion = nativePortalQuestion(item);
@@ -8896,7 +8948,7 @@ export async function localizePortalQuestions(questions, { candidateLocale, appl
         JSON.stringify({ questions: input }),
       ),
       schema: QUESTION_LOCALIZATION_SCHEMA,
-      timeoutMs: 60_000,
+      timeoutMs: 120_000,
     });
   } catch (error) {
     log(`portal question localization skipped: ${String(error?.message || error).split('\n')[0].slice(0, 120)}`);
@@ -8934,8 +8986,16 @@ export async function localizePortalQuestions(questions, { candidateLocale, appl
     const translatedQuestion = readablePortalQuestionText(item.candidatePrompt) || String(copy?.question || '').trim();
     const sourceQuestion = nativePortalQuestion(item);
     const question = readablePortalQuestionText(item.candidatePrompt) || readablePortalQuestionText(translatedQuestion);
+    const normalizedQuestion = normalizedQuestionText(question);
+    const normalizedSource = normalizedQuestionText(sourceQuestion);
+    const optionsTranslated = applicationOptions.length > 0 && translatedMap.some((pair) => (
+      normalizedQuestionText(pair.candidate) !== normalizedQuestionText(pair.application)
+    ));
+    const questionChanged = normalizedQuestion !== normalizedSource
+      || LOCALIZATION_INVARIANT_LABELS.has(normalizedSource)
+      || optionsTranslated;
     const translationIsValid = item.candidatePrompt ? Boolean(question && optionsComplete)
-      : Boolean(question && normalizedQuestionText(question) !== normalizedQuestionText(sourceQuestion) && optionsComplete);
+      : Boolean(question && questionChanged && optionsComplete);
     if (!translationIsValid) return fallbackLocalizedQuestion(item, candidateLanguage, sourceLocale);
     const fallback = LOCALIZATION_FALLBACKS[candidateLanguage] || LOCALIZATION_FALLBACKS.it;
     const translatedWhy = String(copy?.why || '').trim();
