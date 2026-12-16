@@ -79,8 +79,7 @@ export function workdayJobRoute(value) {
   }
 }
 
-/** Parse the tenant-scoped login route Workday uses after opening a posting. */
-export function workdayLoginRoute(value) {
+function workdaySiteRoute(value, tailSegments) {
   try {
     const url = new URL(String(value || ''));
     if (url.protocol !== 'https:' || url.username || url.password || url.hash
@@ -89,14 +88,26 @@ export function workdayLoginRoute(value) {
     if (rawSegments[0] !== '') return null;
     let segments = rawSegments.slice(1);
     if (segments.at(-1) === '') segments.pop();
-    if (segments.some((segment) => segment === '') || segments.at(-1)?.toLowerCase() !== 'login') return null;
-    segments = segments.slice(0, -1);
-    segments = workdaySiteSegments(segments);
+    if (segments.some((segment) => segment === '') || segments.length <= tailSegments.length) return null;
+    const expectedTail = tailSegments.map((segment) => segment.toLowerCase());
+    const actualTail = segments.slice(-tailSegments.length).map((segment) => segment.toLowerCase());
+    if (!expectedTail.every((segment, index) => actualTail[index] === segment)) return null;
+    segments = workdaySiteSegments(segments.slice(0, -tailSegments.length));
     if (!segments.length) return null;
     return { origin: url.origin, site: segments };
   } catch {
     return null;
   }
+}
+
+/** Parse the tenant-scoped login route Workday uses after opening a posting. */
+export function workdayLoginRoute(value) {
+  return workdaySiteRoute(value, ['login']);
+}
+
+/** Parse the tenant-scoped Candidate Home route Workday redirects to after submitting an application. */
+export function workdayCompletedApplicationRoute(value) {
+  return workdaySiteRoute(value, ['jobtasks', 'completed', 'application']);
 }
 
 function normalizedLocation(parts) {
@@ -126,10 +137,10 @@ export function sameWorkdayJobRoute(first, second) {
     && sameLocation);
 }
 
-function sameWorkdaySite(first, second) {
+export function sameWorkdaySite(first, second) {
   return Boolean(first && second && first.origin === second.origin
     && first.site.length === second.site.length
-    && first.site.every((part, index) => part === second.site[index]));
+    && first.site.every((part, index) => String(part).toLowerCase() === String(second.site[index]).toLowerCase()));
 }
 
 /** Account pages on a Workday tenant are route-bound to the selected job's site and origin. */

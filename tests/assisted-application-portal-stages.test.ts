@@ -630,6 +630,37 @@ describe('application stage ownership', () => {
     expect(applicationReceipt({ ...received, url: submissionUrl.replace('Consultant_R-12345-1', 'Consultant_R-54321-1') }, {
       applyUrl: submissionUrl, submissionUrl, finalSubmission,
     })).toBe(false);
+
+    const tenantApplyUrl = 'https://richemont.wd3.myworkdayjobs.com/it-IT/richemont/job/City/Role_JR134420/apply';
+    const tenantCompleted = {
+      url: 'https://richemont.wd3.myworkdayjobs.com/it-IT/richemont/jobTasks/completed/application',
+      text: 'Candidatura inoltrata\nGrazie per la tua candidatura.\nRole · JR134420 · In Progress',
+      fields: [],
+      buttons: [{ text: 'Chiudi' }, { text: 'Torna alla home page' }],
+    };
+    expect(applicationReceipt(tenantCompleted, {
+      applyUrl: tenantApplyUrl,
+      submissionUrl: tenantApplyUrl,
+      job: { title: 'English Translated Title' },
+      finalSubmission,
+    })).toBe(true);
+    expect(applicationReceipt({
+      ...tenantCompleted,
+      text: 'Candidatura inoltrata\nGrazie per la tua candidatura.\nOther Role · JR999999 · In Progress',
+    }, {
+      applyUrl: tenantApplyUrl,
+      submissionUrl: tenantApplyUrl,
+      job: { title: 'English Translated Title' },
+      finalSubmission,
+    })).toBe(false);
+    expect(applicationReceipt({
+      ...tenantCompleted,
+      url: 'https://richemont.wd3.myworkdayjobs.com/it-IT/other-site/jobTasks/completed/application',
+    }, {
+      applyUrl: tenantApplyUrl,
+      submissionUrl: tenantApplyUrl,
+      finalSubmission,
+    })).toBe(false);
   });
 
   it('recognizes Helsana receipt copy after the verified SuccessFactors route redirects to root', () => {
