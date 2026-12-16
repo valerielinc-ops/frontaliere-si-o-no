@@ -478,6 +478,6 @@ describe('traccia su GCS di ogni boot (vm/boots/)', () => {
 
   it('boot.sh: sintassi valida e traccia di uscita nominata -boot.json', () => {
     const script = fs.readFileSync(path.join(__dirname, '../infra/crawler-runner/vm/boot.sh'), 'utf8');
-    expect(script).toContain('vm/boots/${BOOT_STAMP}-boot.json');
+    expect(script).toContain('name=vm%2Fboots%2F${BOOT_STAMP}-boot.json');
   });
 });
