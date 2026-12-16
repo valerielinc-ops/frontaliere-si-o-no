@@ -64,6 +64,14 @@ describe('isSafeDistPath', () => {
   });
 });
 
+describe('recency hub path ownership', () => {
+  it('includes every locale table in the jobs SEO reserved-slug guard', () => {
+    expect(JOBS_SOURCE).toContain("import { JOB_RECENCY_LANDING_SLUGS } from './jobRecencyLanding';");
+    expect(JOBS_SOURCE).toContain('for (const localeSlugs of Object.values(JOB_RECENCY_LANDING_SLUGS))');
+    expect(JOBS_SOURCE).toContain('for (const slug of Object.values(localeSlugs)) reserved.add(slug);');
+  });
+});
+
 describe('filesystem target preflight', () => {
   it('rejects a 251-byte final segment because the flat sibling would be 256 bytes', () => {
     const pathname = `/${'x'.repeat(251)}/`;
