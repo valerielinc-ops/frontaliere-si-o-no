@@ -1800,33 +1800,33 @@
       "date": "2026-12-16",
       "windowHours": 24,
       "counts": {
-        "accepted": 67,
-        "lockout": 3,
+        "accepted": 64,
+        "lockout": 1,
         "optout": 0,
-        "clock": 2,
-        "noise": 20,
+        "clock": 3,
+        "noise": 8,
         "unknown": 0
       },
       "byReason": {
-        "invalid_auth_code": 20,
-        "auth_code_not_yet_valid": 2,
-        "auth_code_expired": 3
+        "invalid_auth_code": 8,
+        "auth_code_not_yet_valid": 3,
+        "auth_code_expired": 1
       },
-      "graded": 70,
-      "lockoutRate": 0.04285714285714286,
+      "graded": 65,
+      "lockoutRate": 0.015384615384615385,
       "acceptedByScheme": {
-        "legacy": 64,
-        "v1": 3
+        "legacy": 60,
+        "v1": 4
       },
-      "ageDaysP50": 6,
-      "ageDaysP95": 6,
+      "ageDaysP50": 0,
+      "ageDaysP95": 1,
       "observedPolicy": {
         "mintScheme": "v1",
         "ttlDays": 30,
         "legacySunset": null
       },
       "findings": [
-        "lockout_rate_warn"
+        "first_lockout_after_zero_baseline"
       ]
     }
   ]
