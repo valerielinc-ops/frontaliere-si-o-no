@@ -43,6 +43,12 @@ function normalizeSpace(s = '') {
   return String(s || '').replace(/\s+/g, ' ').trim();
 }
 
+function isVisilabgroupCareerUrl(rawUrl = '') {
+  if (!isTrustedDomain(rawUrl)) return false;
+  const pathname = new URL(rawUrl).pathname.toLowerCase();
+  return pathname === '/visilabgroup' || pathname.startsWith('/visilabgroup/');
+}
+
 /* ── Company Matchers ──────────────────────────────────────── */
 
 /**
@@ -56,13 +62,12 @@ export function isVisilabgroupChJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === VISILABGROUP_CH_KEY ||
     key.startsWith('visilabgroup-ch-') ||
     company.includes('visilabgroup sa') ||
-    url.includes('careers-page.com')
+    isVisilabgroupCareerUrl(job?.url || '')
   );
 }
 

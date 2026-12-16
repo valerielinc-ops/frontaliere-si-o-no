@@ -24,8 +24,16 @@ describe('VisilabGroup SA crawler parser', () => {
       expect(isVisilabgroupChJob({ company: 'VisilabGroup SA' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isVisilabgroupChJob({ url: 'https://careers-page.com/jobs/123' })).toBe(true);
+    it('matches the VisilabGroup tenant URL', () => {
+      expect(isVisilabgroupChJob({ url: 'https://www.careers-page.com/visilabgroup/job/123' })).toBe(true);
+    });
+
+    it('rejects a different tenant on the shared careers-page domain', () => {
+      expect(isVisilabgroupChJob({
+        companyKey: 'other',
+        company: 'Other Employer',
+        url: 'https://www.careers-page.com/other-employer/job/1',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {
