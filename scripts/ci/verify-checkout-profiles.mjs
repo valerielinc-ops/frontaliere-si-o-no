@@ -360,6 +360,13 @@ export function isExcludedBy(patterns, p) {
 export function verifyCheckoutProfiles() {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const problems = [];
+  // Subset of `problems` raised by the allow-list branch below: code a job
+  // loads (or opens by name) that its hand-written allow-list does not
+  // materialize. These are the failures that kill a run with
+  // ERR_MODULE_NOT_FOUND / ENOENT while the PR that introduced the import stays
+  // green, so the test suite asserts this list is empty.
+  const allowListProblems = [];
+  const flagAllowList = (message) => { problems.push(message); allowListProblems.push(message); };
   let jobs = 0, withSparse = 0, allowListsVerified = 0;
 
 
@@ -412,22 +419,22 @@ export function verifyCheckoutProfiles() {
           missing = uncoveredAllowListCode(lines, [...(job.entries ?? []), ...(job.inlineEntries ?? [])], { cone })
             .filter((rel) => !materialized.has(rel));
         } catch (e) {
-          problems.push(`${where}: allow-list sparse non verificabile (git sparse-checkout check-rules: ${String(e.message || e).split('\n')[0]})`);
+          flagAllowList(`${where}: allow-list sparse non verificabile (git sparse-checkout check-rules: ${String(e.message || e).split('\n')[0]})`);
           continue;
         }
         for (const rel of missing) {
-          problems.push(`${where}: l'allow-list sparse non materializza ${rel}, che il job carica come codice`);
+          flagAllowList(`${where}: l'allow-list sparse non materializza ${rel}, che il job carica come codice`);
         }
         let unopened = [];
         try {
           unopened = uncoveredAllowListOpenedFiles(lines, [...(job.entries ?? []), ...(job.inlineEntries ?? [])], { cone })
             .filter((rel) => !materialized.has(rel));
         } catch (e) {
-          problems.push(`${where}: allow-list sparse non verificabile (git sparse-checkout check-rules: ${String(e.message || e).split('\n')[0]})`);
+          flagAllowList(`${where}: allow-list sparse non verificabile (git sparse-checkout check-rules: ${String(e.message || e).split('\n')[0]})`);
           continue;
         }
         for (const rel of unopened) {
-          problems.push(`${where}: l'allow-list sparse non materializza ${rel}, che il codice del job apre per nome`);
+          flagAllowList(`${where}: l'allow-list sparse non materializza ${rel}, che il codice del job apre per nome`);
         }
         continue;
       }
@@ -519,7 +526,7 @@ export function verifyCheckoutProfiles() {
       }
     }
   }
-  return { problems, jobs, withSparse, allowListsVerified };
+  return { problems, allowListProblems, jobs, withSparse, allowListsVerified };
 }
 
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {

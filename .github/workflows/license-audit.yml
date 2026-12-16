@@ -85,11 +85,13 @@ jobs:
             /components/guide/FrontierGuide.tsx
             /services/
             /infra/cloudflare-worker/locale-router.js
+            /infra/cloudflare-worker/job-canon-vacancy-proof.js
             /infra/cloudflare-worker/ticino-tree-bucket.js
             /infra/cloudflare-worker/section-tree-layout.js
             /infra/cloudflare-worker/section-tree-layout-schema.js
             /infra/cloudflare-worker/legacy-stub-redirects.generated.mjs
             /build-plugins/shared/redirectStubMarker.mjs
+            /build-plugins/shared/weeklyEmployersRoutes.mjs
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
