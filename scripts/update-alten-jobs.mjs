@@ -6,7 +6,14 @@ import { sourcePostingDateFields, mergeSourcePostingDates } from './lib/source-p
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isStealthBrowser, launchStealthOrChromium } from './lib/stealth-browser.mjs';
+import { isStealthBrowser, launchStealthOrChromium, chromeUserAgent } from './lib/stealth-browser.mjs';
+import { launchChromium } from './lib/ensure-chromium.mjs';
+import {
+  AntiBotChallengeError,
+  createRequestPacer,
+  isAntiBotChallengeError,
+  isCloudflareChallenge,
+} from './lib/cloudflare-challenge.mjs';
 import {
   printPublishedJobUrls,
   writeJobsSummary,
@@ -72,6 +79,24 @@ export const CAREERS_URL = 'https://www.alten.ch/career/jobs/';
 const LOCALES = ['it', 'en', 'de', 'fr'];
 const CRAWL_STATE = { lastFetchOutcome: null };
 const ALTEN_BROWSER_RETRIES = 1;
+// Ritmo verso alten.ch: <= 1 richiesta/s e un tetto per run (1 elenco + i
+// dettagli dei soli annunci svizzeri; con 100 righe massime il tetto basta).
+export const ALTEN_MIN_REQUEST_INTERVAL_MS = 1100;
+export const ALTEN_MAX_PAGE_REQUESTS_PER_RUN = 40;
+// Una challenge che non si scioglie entro questo tempo non si scioglie piu':
+// misurato il 16-12 (IP residenziale, Chromium con UA Headless) la casella
+// Turnstile interattiva resta ferma anche dopo 45 s.
+const ALTEN_CHALLENGE_GRACE_MS = Number(process.env.JOBS_ALTEN_CHALLENGE_GRACE_MS) || 20000;
+// Gradini di accesso, in ordine. Il primo e' il comportamento storico
+// (CloakBrowser se abilitato, altrimenti Chromium); il secondo e' Chromium
+// semplice con un UA Chrome coerente con la piattaforma. Si fermano al primo
+// che legge l'elenco; `JOBS_ALTEN_ACCESS_TIERS=id1,id2` li restringe.
+export const ALTEN_ACCESS_TIERS = Object.freeze(['browser-primary', 'chromium-plain']);
+export function selectAltenAccessTiers(raw = process.env.JOBS_ALTEN_ACCESS_TIERS) {
+  const wanted = String(raw || '').split(',').map((v) => v.trim()).filter(Boolean);
+  const picked = wanted.filter((id) => ALTEN_ACCESS_TIERS.includes(id));
+  return picked.length > 0 ? picked : [...ALTEN_ACCESS_TIERS];
+}
 
 function readJson(filePath, fallback) {
   try {
@@ -127,64 +152,133 @@ function isBrowserExitError(error = {}) {
 
 export function isTransientAltenBrowserError(error = {}) {
   const message = String(error?.message || error);
-  return isBrowserExitError(error) || /did not become available|net::ERR_|timeout|403/i.test(message);
+  return isAntiBotChallengeError(error) || isBrowserExitError(error) || /did not become available|net::ERR_|timeout|403/i.test(message);
 }
 
-async function waitForListing(page) {
+async function readPageSnapshot(page) {
+  const title = await page.title().catch(() => '');
+  const content = await page.textContent('body').catch(() => '');
+  const html = await page.content().catch(() => '');
+  return { title, content, html };
+}
+
+/**
+ * Errore di challenge non sciolta dopo la grazia, oppure null. Lo status HTTP e
+ * l'header `cf-mitigated` della navigazione vanno passati: una challenge con un
+ * titolo che il rilevatore non conosce e un corpo grande si riconosce solo dal
+ * rifiuto (403/429/503), e senza riconoscerla il gradino attende fino al timeout
+ * invece di passare al successivo.
+ *
+ * @param {{ title?: string, html?: string, status?: number, cfMitigated?: string|null }} snapshot
+ * @param {{ startedAt: number, now?: number, tier?: string, graceMs?: number }} options
+ */
+export function altenChallengeError(snapshot, { startedAt, now = Date.now(), tier, graceMs = ALTEN_CHALLENGE_GRACE_MS } = {}) {
+  if (!isCloudflareChallenge({
+    title: snapshot.title,
+    html: snapshot.html,
+    status: snapshot.status,
+    cfMitigated: snapshot.cfMitigated,
+  })) return null;
+  const waitedMs = now - startedAt;
+  if (waitedMs < graceMs) return null;
+  return new AntiBotChallengeError(
+    `ALTEN anti-bot challenge not cleared after ${Math.round(waitedMs / 1000)}s (tier ${tier || 'n/a'}, title "${String(snapshot.title).slice(0, 40)}")`,
+    { tier, waitedMs, title: snapshot.title },
+  );
+}
+
+function throwIfChallengeStuck(snapshot, startedAt, tier) {
+  const error = altenChallengeError(snapshot, { startedAt, tier });
+  if (error) throw error;
+}
+
+async function waitForListing(page, { tier } = {}) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 60000;
   const started = Date.now();
   let previousSnapshot = null;
   while (Date.now() - started < timeoutMs) {
-    const title = await page.title();
-    const content = await page.textContent('body').catch(() => '');
-    const html = await page.content().catch(() => '');
+    const { title, content, html } = await readPageSnapshot(page);
     const snapshot = getAltenListingSnapshot({ html, title, content });
     if (isAltenListingPageReady({ snapshot, previousSnapshot })) {
       return { ...snapshot, sourceReadComplete: true };
     }
+    throwIfChallengeStuck({ title, html, ...(page.altenLastNavigation || {}) }, started, tier);
     previousSnapshot = snapshot;
     await page.waitForTimeout(1000);
   }
   return false;
 }
 
-async function waitForDetail(page) {
+async function waitForDetail(page, { tier } = {}) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 60000;
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
-    const title = await page.title();
-    const content = await page.textContent('body').catch(() => '');
+    const { title, content, html } = await readPageSnapshot(page);
     const isAltenPage = /ALTEN/i.test(title) || /ALTEN Switzerland/i.test(content || '');
     const hasJobContent = /APPLY/i.test(content || '')
       || /Job info/i.test(content || '')
       || /Responsibilities/i.test(content || '')
-      || /wp-block-jobboard-offer/i.test(await page.content().catch(() => ''));
+      || /wp-block-jobboard-offer/i.test(html);
     if (isAltenPage && hasJobContent) return true;
+    throwIfChallengeStuck({ title, html, ...(page.altenLastNavigation || {}) }, started, tier);
     await page.waitForTimeout(1000);
   }
   return false;
 }
 
-async function withBrowser(fn) {
+async function openAltenBrowser(tier) {
   const headless = process.env.JOBS_ALTEN_HEADLESS === '1';
+  // Locale e fuso coerenti con la Svizzera: sono parte dell'impronta.
+  const locale = 'de-CH';
   const args = ['--disable-blink-features=AutomationControlled'];
-  const browser = await launchStealthOrChromium({
+  if (tier === 'chromium-plain') {
+    return launchChromium({ headless: true, args });
+  }
+  return launchStealthOrChromium({
     purpose: 'crawler',
     headless,
-    locale: 'en-US',
+    locale,
     args,
     fallbackOptions: { headless, args },
   });
+}
+
+// Un solo pacer per processo: il tetto vale per l'intero run, non per sessione.
+const RUN_PACER = createRequestPacer({
+  minIntervalMs: ALTEN_MIN_REQUEST_INTERVAL_MS,
+  maxRequests: ALTEN_MAX_PAGE_REQUESTS_PER_RUN,
+});
+
+async function withBrowser(fn, { tier = 'browser-primary', pacer = RUN_PACER } = {}) {
+  const browser = await openAltenBrowser(tier);
+  // Senza CloakBrowser lo UA e' un Chrome della piattaforma reale: lo UA
+  // «HeadlessChrome» e quello Mac su Linux sono entrambi tell. Misurato il
+  // 16-12 da IP residenziale: headless con UA di default = challenge,
+  // headless con UA Chrome = 200 (4/4).
   const context = await browser.newContext(isStealthBrowser(browser)
     ? { viewport: null }
     : {
-        userAgent:
-          process.env.JOBS_CRAWLER_USER_AGENT ||
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36',
+        userAgent: process.env.JOBS_CRAWLER_USER_AGENT || chromeUserAgent(browser.version()),
         viewport: { width: 1440, height: 1200 },
-        locale: 'en-US',
+        locale: 'de-CH',
+        timezoneId: 'Europe/Zurich',
       });
   const page = await context.newPage();
+  // Ogni navigazione passa dal pacer: ritmo e tetto per run.
+  const originalGoto = page.goto.bind(page);
+  page.goto = async (url, options) => {
+    await pacer.take(String(url));
+    const response = await originalGoto(url, options);
+    // Status e `cf-mitigated` dell'ultima navigazione: servono al rilevatore
+    // della challenge quando il titolo non basta (vedi altenChallengeError).
+    page.altenLastNavigation = {
+      status: typeof response?.status === 'function' ? response.status() : 0,
+      cfMitigated: typeof response?.headers === 'function' ? (response.headers()['cf-mitigated'] ?? null) : null,
+    };
+    return response;
+  };
+  page.altenTier = tier;
+  page.altenPacer = pacer;
   try {
     return await fn(page);
   } finally {
@@ -193,12 +287,14 @@ async function withBrowser(fn) {
   }
 }
 
-async function withBrowserRetry(fn, label) {
-  return fetchWithRetry(() => withBrowser(fn), {
+async function withBrowserRetry(fn, label, { tier } = {}) {
+  return fetchWithRetry(() => withBrowser(fn, { tier }), {
     retries: ALTEN_BROWSER_RETRIES,
     retryBaseMs: 1500,
-    label: `ALTEN ${label} browser session`,
-    isTransient: isTransientAltenBrowserError,
+    label: `ALTEN ${label} browser session (${tier || 'browser-primary'})`,
+    // Una challenge che non si scioglie non si risolve ritentando lo stesso
+    // gradino: si passa al successivo.
+    isTransient: (error) => !isAntiBotChallengeError(error) && isTransientAltenBrowserError(error),
   });
 }
 
@@ -309,17 +405,72 @@ function assertCompleteAltenSnapshot(jobs = []) {
   return true;
 }
 
+async function readListingWithTier(tier) {
+  return withBrowserRetry(async (page) => {
+    await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const readySnapshot = await waitForListing(page, { tier });
+    if (!readySnapshot) throw new Error('ALTEN listing did not become available in browser session');
+    const listings = buildAltenListings(readySnapshot.html, 'browser', {
+      stableSourceSnapshot: readySnapshot.sourceReadComplete === true,
+    });
+    Object.defineProperty(listings, 'altenAccessTier', { value: tier, enumerable: false });
+    return listings;
+  }, 'listing', { tier });
+}
+
+/**
+ * Sonda per la prova a secco dall'IP del runner: prova ogni gradino una volta,
+ * stampa una riga JSON per gradino e non scrive nulla. `JOBS_ALTEN_PROBE=1`.
+ */
+async function probeAccessTiers() {
+  const tiers = selectAltenAccessTiers();
+  const results = [];
+  for (const tier of tiers) {
+    const startedAt = Date.now();
+    const row = { tier, ok: false, rows: null, swiss: null, outcome: null, ms: null, requests: null };
+    try {
+      const listings = await withBrowser(async (page) => {
+        await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const ready = await waitForListing(page, { tier });
+        if (!ready) throw new Error('ALTEN listing did not become available in browser session');
+        return buildAltenListings(ready.html, 'browser', { stableSourceSnapshot: ready.sourceReadComplete === true });
+      }, { tier });
+      row.ok = true;
+      row.rows = listings.altenSourceRows.length;
+      row.swiss = listings.length;
+      row.outcome = 'listing_read';
+    } catch (error) {
+      row.outcome = isAntiBotChallengeError(error) ? 'anti_bot_challenge' : transientFetchOutcome(error);
+      row.error = String(error?.message || error).slice(0, 160);
+    }
+    row.ms = Date.now() - startedAt;
+    row.requests = RUN_PACER.count;
+    results.push(row);
+    console.log(`ALTEN_PROBE ${JSON.stringify(row)}`);
+    if (row.ok) break;
+  }
+  return results;
+}
+
 async function discoverListings() {
   console.log('🔍 Fetching ALTEN jobs with browser session...');
+  let err;
+  for (const tier of selectAltenAccessTiers()) {
+    try {
+      const listings = await readListingWithTier(tier);
+      console.log(`✅ ALTEN listing read with tier ${tier} (${RUN_PACER.count}/${ALTEN_MAX_PAGE_REQUESTS_PER_RUN} page requests so far)`);
+      return listings;
+    } catch (error) {
+      err = error;
+      if (isAntiBotChallengeError(error)) {
+        console.warn(`⚠️  ALTEN tier ${tier}: anti-bot challenge not cleared — ${error.message}`);
+        continue;
+      }
+      break;
+    }
+  }
   try {
-    return await withBrowserRetry(async (page) => {
-      await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      const readySnapshot = await waitForListing(page);
-      if (!readySnapshot) throw new Error('ALTEN listing did not become available in browser session');
-      return buildAltenListings(readySnapshot.html, 'browser', {
-        stableSourceSnapshot: readySnapshot.sourceReadComplete === true,
-      });
-    }, 'listing');
+    throw err;
   } catch (err) {
     // Treat connectivity / challenge errors as a transient unavailability.
     // Return null so main() preserves the existing jobs.json content rather
@@ -410,11 +561,12 @@ async function buildJobs(listings) {
     }
   }
   try {
+    const tier = listings.altenAccessTier || 'browser-primary';
     return await withBrowser(async (page) => {
     // Warm the browser session on the listing page first so that Cloudflare
     // challenge cookies are established before navigating to detail pages.
     await page.goto(CAREERS_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    const sessionOk = await waitForListing(page);
+    const sessionOk = await waitForListing(page, { tier });
     if (!sessionOk) throw new Error('ALTEN listing session could not be initialized for detail fetching');
 
     const jobs = [];
@@ -424,7 +576,7 @@ async function buildJobs(listings) {
       // for every job and eliminates fragile anchor-click logic.
       try {
         await page.goto(listing.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-        const detailOk = await waitForDetail(page);
+        const detailOk = await waitForDetail(page, { tier });
         if (!detailOk) {
           console.warn(`  ⚠️  Detail page not ready for ${listing.href} — skipping`);
           skipped += 1;
@@ -438,6 +590,9 @@ async function buildJobs(listings) {
         }
         jobs.push(job);
       } catch (err) {
+        // Una challenge sul dettaglio non si aggira richiesta per richiesta:
+        // si esce dalla sessione e decide il gestore esterno (egress pulito).
+        if (isAntiBotChallengeError(err)) throw err;
         console.warn(`  ⚠️  Failed to fetch detail for ${listing.href}: ${err.message} — skipping`);
         try {
           const job = buildAltenJobFromHtml(
@@ -460,7 +615,7 @@ async function buildJobs(listings) {
       throw new Error(`Failed to fetch complete ALTEN job details (${skipped}/${listings.length} skipped)`);
     }
     return jobs;
-    });
+    }, { tier });
   } catch (err) {
     const msg = err?.message || String(err);
     const isTransient = isBrowserExitError(err)
@@ -566,6 +721,12 @@ function validateLocales(authoritativeEmptySnapshot = false) {
 }
 
 async function main() {
+  if (process.env.JOBS_ALTEN_PROBE === '1') {
+    // Prova a secco: nessuna scrittura, nessuna slice, nessun summary guard.
+    const results = await probeAccessTiers();
+    process.exitCode = results.some((row) => row.ok) ? 0 : 3;
+    return;
+  }
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'ALTEN Switzerland', CRAWL_STATE);
   // The crawler group marks ALTEN relay-required: a failed Google ID-token

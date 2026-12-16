@@ -9,7 +9,13 @@ import {
 import {
   CAREERS_URL,
   isTransientAltenBrowserError,
+  selectAltenAccessTiers,
+  ALTEN_ACCESS_TIERS,
+  ALTEN_MIN_REQUEST_INTERVAL_MS,
+  ALTEN_MAX_PAGE_REQUESTS_PER_RUN,
+  altenChallengeError,
 } from '../scripts/update-alten-jobs.mjs';
+import { AntiBotChallengeError } from '../scripts/lib/cloudflare-challenge.mjs';
 import { splitSwissLocalitySentences } from '../scripts/lib/swiss-locality-sentence-split.mjs';
 
 describe('alten-job-parser', () => {
@@ -187,5 +193,79 @@ describe('alten-job-parser', () => {
     ['Ticino, Switzerland.Availability', 'Ticino, Switzerland'],
   ])('splitSwissLocalitySentences cuts %s to the bare locality', (input, expected) => {
     expect(splitSwissLocalitySentences(input)[0].trim()).toBe(expected);
+  });
+
+  // Markup 2026-12: label and value live in sibling <div>s inside one block.
+  // textContent of the block glues them ("GenevaContract: …"), which leaked
+  // into location, addressLocality and the slug.
+  it('reads the labelled Location field without the neighbouring Contract field', () => {
+    const html = `
+      <div class="wp-block-jobboard-offer">
+        <h1>Platform Engineer</h1>
+        <div class="wp-block-jobboard-offer-meta"><div class="block--inner" title="tasks"><span>
+          <div><strong>Location:</strong> Geneva</div>
+          <div><br><strong>Contract:</strong> Permanent contract with ALTEN Switzerland</div>
+          <p>We are looking for an engineer to join an invented platform team.</p>
+        </span></div></div>
+        <a href="https://www.alten.ch/jobs/998-platform-engineer/apply">APPLY</a>
+      </div>`;
+    const parsed = parseAltenDetailHtml(html, 'https://www.alten.ch/jobs/998-platform-engineer/');
+    expect(parsed.location).toBe('Geneva');
+  });
+
+  it('keeps the legacy whole-node location when there is no labelled field', () => {
+    const html = `
+      <div class="wp-block-jobboard-offer">
+        <h1>Cloud Engineer</h1>
+        <div class="block--inner">Location: Ticino, Switzerland. Remote days possible.</div>
+      </div>`;
+    expect(parseAltenDetailHtml(html, 'https://www.alten.ch/jobs/997-cloud/').location).toBe('Ticino, Switzerland');
+  });
+
+  it('declares a request pace of at most 1/s and a per-run cap', () => {
+    expect(ALTEN_MIN_REQUEST_INTERVAL_MS).toBeGreaterThanOrEqual(1000);
+    expect(ALTEN_MAX_PAGE_REQUESTS_PER_RUN).toBeGreaterThan(5);
+    expect(ALTEN_MAX_PAGE_REQUESTS_PER_RUN).toBeLessThanOrEqual(60);
+  });
+
+  it('selects access tiers in order and ignores unknown ids', () => {
+    expect(selectAltenAccessTiers('')).toEqual([...ALTEN_ACCESS_TIERS]);
+    expect(selectAltenAccessTiers('chromium-plain')).toEqual(['chromium-plain']);
+    expect(selectAltenAccessTiers('nope, chromium-plain ,browser-primary')).toEqual(['chromium-plain', 'browser-primary']);
+    expect(selectAltenAccessTiers('nope')).toEqual([...ALTEN_ACCESS_TIERS]);
+  });
+
+  it('classifies a stuck anti-bot challenge as transient (keep existing data) for the crawler outcome', () => {
+    const error = new AntiBotChallengeError('ALTEN anti-bot challenge not cleared after 20s', { tier: 'browser-primary' });
+    expect(isTransientAltenBrowserError(error)).toBe(true);
+  });
+});
+
+describe('altenChallengeError', () => {
+  // Pagina di challenge con un titolo che il rilevatore non conosce e un corpo
+  // oltre i 20.000 caratteri: si riconosce solo dallo status della navigazione.
+  const bigChallenge = {
+    title: 'ALTEN Switzerland',
+    html: `<html><body>${'x'.repeat(25_000)}<div class="cf-turnstile"></div></body></html>`,
+  };
+
+  it('recognizes a large challenge page from the 403 of the navigation after the grace', () => {
+    const error = altenChallengeError({ ...bigChallenge, status: 403 }, { startedAt: 0, now: 21_000, tier: 'browser-primary', graceMs: 20_000 });
+    expect(error).toBeInstanceOf(AntiBotChallengeError);
+    expect(error?.code).toBe('anti_bot_challenge');
+    expect(error?.tier).toBe('browser-primary');
+  });
+
+  it('waits for the grace before giving up on the tier', () => {
+    expect(altenChallengeError({ ...bigChallenge, status: 403 }, { startedAt: 0, now: 5_000, graceMs: 20_000 })).toBeNull();
+  });
+
+  it('does not flag the same large page when the navigation answered 200', () => {
+    expect(altenChallengeError({ ...bigChallenge, status: 200 }, { startedAt: 0, now: 21_000, graceMs: 20_000 })).toBeNull();
+  });
+
+  it('trusts the cf-mitigated header of the navigation', () => {
+    const error = altenChallengeError({ title: 'ALTEN Switzerland', html: '<html></html>', status: 200, cfMitigated: 'challenge' }, { startedAt: 0, now: 21_000, graceMs: 20_000 });
+    expect(error?.code).toBe('anti_bot_challenge');
   });
 });
