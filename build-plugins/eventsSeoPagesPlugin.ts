@@ -53,6 +53,7 @@ import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale, EMIT_ALL_LOCALES } from './shared/localeEmitFilter';
 import { BASE_URL, BUILD_DATE_STAMP, buildCanonicalBridgePage, countHtmlBodyWords, MIN_INDEXABLE_WORDS } from './constants';
 import { buildSeoPageHtml } from './shared/seoPageShell';
+import { CDN_ASSET_ORIGIN } from './shared/cdnAssetOffloadRx.mjs';
 import { adSlotHtml, endOfContentMultiplexHtml, eventsInfeedAdGridBlockHtml } from './lib/adSlotHtml';
 import {
   normalizeShellTitle,
@@ -134,8 +135,9 @@ import { normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event
 import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-description-policy.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
+import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
-import { LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from './shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from './shared/eventSlugMigrationMarker.mjs';
@@ -175,6 +177,8 @@ interface SiteEvent {
   url: string;
   imageUrl?: string;
   imageAssetId?: string;
+  /** Registry SHA-256 for the exact WebP selected for this event. */
+  imageAssetSha256?: string;
   imageLicense?: string;
   imageLicenseUrl?: string;
   imageProvider?: string;
@@ -230,6 +234,7 @@ function isEphemeralEvent(event: SiteEvent): boolean {
 type EventImageAsset = {
   assetId: string;
   imageUrl: string;
+  sha256?: string;
   scope: string;
   license: string;
   [key: string]: unknown;
@@ -311,14 +316,6 @@ function eventImageLicenseUrl(event: SiteEvent): string | undefined {
     : undefined;
 }
 
-function eventImageMimeType(imageUrl: string): string {
-  const extension = /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(imageUrl)?.[1]?.toLowerCase();
-  return extension === 'png' ? 'image/png'
-    : extension === 'jpg' || extension === 'jpeg' ? 'image/jpeg'
-      : extension === 'avif' ? 'image/avif'
-        : 'image/webp';
-}
-
 function isGeneratedEventImage(event: SiteEvent): boolean {
   return Boolean(
     event.imageLicense === 'generated-provider'
@@ -365,6 +362,39 @@ function hasPublishedEventImage(event: SiteEvent): boolean {
   return isGeneratedEventImage(event) || isLicensedEventLibraryPhoto(event) || hasLicensedSourceEventImage(event);
 }
 
+/**
+ * Facebook's documented `og:image:type` formats are JPEG, GIF and PNG. Event
+ * library assets are deliberately stored as WebP for page weight, so the image
+ * library uploader publishes a registry-verified JPEG sibling for social
+ * previews. Accept only the exact library path bound to the validated asset id;
+ * stale, raw and externally hosted image URLs never become social metadata.
+ */
+function eventFacebookPreviewMeta(events: readonly SiteEvent[], locale: Locale): {
+  ogImage: string;
+  ogImageWidth: number;
+  ogImageHeight: number;
+  ogImageType: string;
+  ogImageAlt: string;
+} | undefined {
+  for (const event of events) {
+    if (!hasPublishedEventImage(event) || !event.imageAssetId || typeof event.imageUrl !== 'string') continue;
+    if (generatedImageAssetIdFromPath(event.imageUrl) !== event.imageAssetId) continue;
+    if (!isGeneratedEventImage(event) && !isLicensedEventLibraryPhoto(event)) continue;
+    const jpegKey = facebookEventOgJpegKey(event.imageUrl, event.imageAssetSha256);
+    if (!jpegKey) continue;
+
+    const title = localizedTitle(event, locale);
+    return {
+      ogImage: `${CDN_ASSET_ORIGIN}/${jpegKey}`,
+      ogImageWidth: 1200,
+      ogImageHeight: 675,
+      ogImageType: 'image/jpeg',
+      ogImageAlt: isGeneratedEventImage(event) ? `${title} — ${COPY[locale].generatedImageLabel}` : title,
+    };
+  }
+  return undefined;
+}
+
 function renderLicensedEventImageCredit(event: SiteEvent, locale: Locale): string {
   if (!isLicensedEventLibraryPhoto(event)) return '';
   const licenseUrl = eventImageLicenseUrl(event);
@@ -384,9 +414,20 @@ function renderLicensedEventImageCredit(event: SiteEvent, locale: Locale): strin
 
 /** Materialize the shared assignment for both fresh and pre-library snapshots. */
 export function materializeEventImageLibrary(events: SiteEvent[], registry = loadEventImageLibraryForBuild()): SiteEvent[] {
-  return events.map((event) => assignEventImageAsset(event, registry, {
-    sourceImageAllowed: hasLicensedSourceEventImage,
-  }) as SiteEvent);
+  const assetsById = new Map(registry.assets.map((asset) => [asset.assetId, asset]));
+  return events.map((event) => {
+    const assigned = assignEventImageAsset(event, registry, {
+      sourceImageAllowed: hasLicensedSourceEventImage,
+    }) as SiteEvent;
+    const asset = assigned.imageAssetId ? assetsById.get(assigned.imageAssetId) : undefined;
+    const hashMatchesImage = asset
+      && asset.imageUrl === assigned.imageUrl
+      && facebookEventOgJpegKey(assigned.imageUrl, asset.sha256);
+    const { imageAssetSha256: _staleSha256, ...withoutStaleSha256 } = assigned;
+    return hashMatchesImage
+      ? { ...withoutStaleSha256, imageAssetSha256: asset.sha256 }
+      : withoutStaleSha256;
+  });
 }
 
 /** Attribution record of an event's source (public registry, then private). */
@@ -2749,6 +2790,7 @@ export function renderHubPage(params: {
     hreflangHtml: buildAlternates(canton),
     robots: indexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(upcoming, locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd, faqLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -2884,6 +2926,7 @@ export function renderEventsIndexPage(params: {
     hreflangHtml: buildNationalAlternates(),
     robots: indexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(upcoming, locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd, faqLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -2995,6 +3038,7 @@ export function renderHistoricalEventsArchivePage(params: {
     // 200 and linked but leaves the index.
     robots: indexable && !isPaginationNoindex(page) ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(pageEntries.map((entry) => entry.event), locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -3128,6 +3172,7 @@ export function renderComunePage(params: {
     hreflangHtml: buildAlternates(canton, comune),
     robots: indexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(list, locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd, faqLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -3391,6 +3436,7 @@ export function renderOtherEventsPage(params: {
     hreflangHtml: buildAlternates(canton, OTHER_EVENTS_COMUNE_KEY),
     robots: indexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(list, locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd, faqLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -3516,6 +3562,12 @@ export function renderOverflowLadderPage(params: {
     // and linked but leaves the index. Ads follow content quality (`indexable`).
     robots: indexable && !isPaginationNoindex(page) ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(
+      overflowRows(events, cap, detailHref)
+        .slice((page - 1) * OVERFLOW_ROWS_PER_PAGE, page * OVERFLOW_ROWS_PER_PAGE)
+        .map((row) => row.event),
+      locale,
+    ) ?? {}),
     bodyHtml,
     jsonLdScripts: [breadcrumbLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
@@ -4542,15 +4594,7 @@ export function renderEventDetailPage(params: {
     hreflangHtml: buildEventAlternates(canton, comune, eventSlug),
     robots: indexable && demandIndexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
-    ...(hasPublishedEventImage(event) && event.imageUrl
-      ? {
-        ogImage: `${BASE_URL}${event.imageUrl}`,
-        ogImageWidth: 1200,
-        ogImageHeight: 675,
-        ogImageType: eventImageMimeType(event.imageUrl),
-        ogImageAlt: isGeneratedEventImage(event) ? `${title} — ${copy.generatedImageLabel}` : title,
-      }
-      : {}),
+    ...(eventFacebookPreviewMeta([event], locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [
       ...(eventLdScript ? [eventLdScript] : []),
@@ -4807,6 +4851,7 @@ export function renderDigestPage(params: {
     // (else a "no events this weekend" page gets indexed + sitemapped).
     robots: indexable ? 'index,follow' : 'noindex,follow',
     ogLocale: LOCALE_OG[locale],
+    ...(eventFacebookPreviewMeta(list, locale) ?? {}),
     bodyHtml,
     jsonLdScripts: [itemListLd, breadcrumbLd, faqLd],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },

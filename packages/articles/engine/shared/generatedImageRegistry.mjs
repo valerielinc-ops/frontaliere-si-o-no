@@ -149,6 +149,10 @@ const PHOTO_AUTHOR_HOSTS = Object.freeze({
   pixabay: Object.freeze(['pixabay.com', 'www.pixabay.com']),
 });
 
+export function isSha256Hex(value) {
+  return typeof value === 'string' && SHA256_RE.test(value);
+}
+
 function isRecord(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

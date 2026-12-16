@@ -56,6 +56,24 @@ describe('CI failure triad workflow regressions (#12926, #12902)', () => {
     expect(result.ok).toBe(true);
   });
 
+  it('can backfill Facebook event JPEGs without generating images or opening a registry PR', () => {
+    const parsed = workflow('event-image-library.yml');
+    const steps = parsed.jobs.generate.steps;
+    const dispatchInput = parsed.on.workflow_dispatch.inputs.generate_assets;
+
+    expect(dispatchInput).toMatchObject({ type: 'boolean', default: true });
+    for (const name of [
+      'Validate generation limit',
+      'Setup Codex OAuth image lane',
+      'Generate missing event-library slots',
+      'Publish registry through a data PR',
+    ]) {
+      expect(steps.find((step: any) => step.name === name)?.if).toContain('inputs.generate_assets');
+    }
+    expect(steps.find((step: any) => step.name === 'Upload WebP assets and Facebook JPEG variants to R2')?.run)
+      .toContain('scripts/upload-event-image-library-cdn.mjs');
+  });
+
   it('fetches only required workflow inputs and branch history for the profession writer', () => {
     const steps = workflow('profession-keyword-opportunities.yml').jobs.rank.steps;
     const checkout = steps.find((step: any) => step.uses?.startsWith('actions/checkout@'));
