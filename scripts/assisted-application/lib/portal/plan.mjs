@@ -1896,7 +1896,7 @@ const SALUTATION_KIND = {
 };
 
 function salutationKind(value) {
-  const text = comparableAnswer(value).replace(/\.$/, '');
+  const text = comparableAnswer(value).replace(/^[*•:\s]+|[*•:.\s]+$/g, '');
   return Object.entries(SALUTATION_KIND).find(([, pattern]) => pattern.test(text))?.[0] || '';
 }
 

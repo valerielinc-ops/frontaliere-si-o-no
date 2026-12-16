@@ -300,4 +300,22 @@ describe('a portal that asks the civil status', () => {
     expect(autoAnswersForPortalQuestions({ questions: [question], candidate: candidateOf({ civilStatus: 'Marié' }), answers: {} })).toEqual({ [question.id]: 'Married (Switzerland)' });
     expect(autoAnswersForPortalQuestions({ questions: [question], candidate: silent, answers: {} })).toEqual({});
   });
+
+  it('matches salutation radio options prefixed with required markers such as *Mr / *Ms', () => {
+    const salutationField = {
+      id: 'f1',
+      kind: 'radio',
+      label: 'Salutation',
+      required: true,
+      options: [{ label: '*Mr', value: 'Mr' }, { label: '*Ms', value: 'Ms' }],
+    };
+    expect(candidateAnswerForField({ answers: { salutation: 'Mr' } } as any, salutationField as any)).toEqual({
+      value: '*Mr',
+      source: 'answers',
+    });
+    expect(candidateAnswerForField({ answers: { salutation: 'Ms' } } as any, salutationField as any)).toEqual({
+      value: '*Ms',
+      source: 'answers',
+    });
+  });
 });

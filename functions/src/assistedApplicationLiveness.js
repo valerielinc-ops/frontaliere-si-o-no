@@ -76,6 +76,11 @@ const HARD_EXPIRED_PATTERNS = [
   /(?:offre|annonce) (?:a ete )?(?:supprimee|retiree)\b/i,
   /\b(?:job|position|role|posting|vacancy|opening|requisition) (?:has been|was|is now) (?:closed|removed|deleted|withdrawn)\b/i,
   /\byou can no longer apply\b/i,
+  // SuccessFactors Career Site Builder internal-only requisition message: external candidates cannot apply once a posting is restricted to employees.
+  /the page you are trying to access is for employees/i,
+  /diese seite ist nur fur mitarbeitende/i,
+  /cette page est reservee aux employes/i,
+  /questa pagina e riservata ai dipendenti/i,
 ];
 const MULTI_SENTENCE_HARD_EXPIRED_PATTERNS = [
   // SuccessFactors can state the closed status across the «not displayed» and «deleted / no longer apply» sentences.

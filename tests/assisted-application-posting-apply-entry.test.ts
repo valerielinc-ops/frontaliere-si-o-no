@@ -128,4 +128,52 @@ describe('a fieldless, bound posting page: its sole application link is the entr
       expect(refusal({ action: 'click' } as any, { ...entryInfo, inForm: true, leaves: false, submits: true } as any, { navigationEnabled: true, allowApplicationEntry: true })).toBe('final_submit_reserved');
     });
   });
+
+  describe('employer-hosted selected posting detail route with unowned search bar and repeated script CTA', () => {
+    const employerDetail = 'https://www.example-staffing.example/de-ch/jobsuche/operaia-o-assemblaggio-manuale-ticino/11111111-2222-4333-8444-555555555555';
+    const matchingContext = {
+      applyUrl: employerDetail,
+      postingUrl: employerDetail,
+      sourceProtocol: null,
+      postingRouteProof: null,
+      job: { company: 'Example Staffing', title: "Operaio a addetto a all'assemblaggio manuale" },
+      allowSingleExternalApplicationEntry: true,
+      selectedPostingIsApplicationUrl: true,
+      postingMatch: 'match',
+    };
+    const searchFields = [
+      { id: 's1', name: 'jobsearch-title', label: 'Jobs suchen', placeholder: 'Jobs suchen', formId: '', chrome: false, disabled: false },
+      { id: 's2', name: '', label: 'Standort', placeholder: 'Stadt, Kanton oder PLZ', formId: '', chrome: false, disabled: false },
+    ];
+    const topButton = {
+      id: 'cta1',
+      text: 'AUF DEN JOB BEWERBEN',
+      label: 'AUF DEN JOB BEWERBEN',
+      href: '',
+      formId: '',
+      frame: 0,
+      vacancyContext: 'Operaia/o assemblaggio manuale Technik und Fertigung Locarno Vollzeit AUF DEN JOB BEWERBEN',
+    };
+    const bottomButton = { ...topButton, id: 'cta2' };
+
+    it('resolves the sole repeated script CTA when the employer card omits repeating the brand name and matches the URL slug role', () => {
+      const snap = { url: employerDetail, fields: searchFields, buttons: [topButton, bottomButton], links: [], dialogs: [] };
+      const entries = applicationEntryControls(snap as any, matchingContext as any);
+      expect(entries).toEqual([topButton]);
+      expect(applicationEntryControlMatchesSelectedPosting({ name: 'AUF DEN JOB BEWERBEN', href: '' } as any, entries, snap as any, matchingContext as any)).toBe(true);
+    });
+
+    it('keeps another job card or another employer unresolved even on the selected posting URL', () => {
+      const otherJobCard = {
+        ...topButton,
+        vacancyContext: 'Magazziniere Logistik Basel Vollzeit AUF DEN JOB BEWERBEN',
+      };
+      const otherEmployerCard = {
+        ...topButton,
+        vacancyContext: 'Operaia/o assemblaggio manuale — Andere Firma AG AUF DEN JOB BEWERBEN',
+      };
+      expect(applicationEntryControls({ url: employerDetail, fields: searchFields, buttons: [otherJobCard], links: [], dialogs: [] } as any, matchingContext as any)).toEqual([]);
+      expect(applicationEntryControls({ url: employerDetail, fields: searchFields, buttons: [otherEmployerCard], links: [], dialogs: [] } as any, matchingContext as any)).toEqual([]);
+    });
+  });
 });
