@@ -300,7 +300,7 @@ function runPush(
       '    echo "PAT baseline clone did not receive the selected token" >&2; exit 98',
       '  fi',
       '  credentials="$(printf "protocol=https\\nhost=github.com\\npath=owner/repo.git\\n\\n" | '
-        + `${JSON.stringify(realGit)} "$1" "$2" "$3" "$4" credential fill 2>/dev/null)`" || exit 99`,
+        + `${JSON.stringify(realGit)} "$1" "$2" "$3" "$4" credential fill 2>/dev/null)" || exit 99`,
       '  case "$credentials" in *"password=$SHARD_TEST_EXPECT_PAT_AUTH"*) ;; *) echo "PAT credential helper did not return the selected token" >&2; exit 100 ;; esac',
       '  case "$*" in *"$SHARD_TEST_EXPECT_PAT_AUTH"*) echo "PAT leaked into Git argv" >&2; exit 101 ;; esac',
       '  printf "verified\\n" > "$SHARD_TEST_PAT_AUTH_CAPTURE"',
