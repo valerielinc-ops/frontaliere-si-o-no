@@ -88,7 +88,10 @@
  *       empty User-Agent or the literal UA "node": live traffic analysis
  *       2026-07-20 found these are ~42% of Worker invocations on the routed
  *       sections, never a real browser (which always sends a UA) and never a
- *       named crawler (every welcomed crawler below self-identifies).
+ *       named crawler (every welcomed crawler below self-identifies). The
+ *       registered `/disiscrivi-*` endpoints are excluded so mail clients can
+ *       complete one-click unsubscribe without a JavaScript challenge; their
+ *       handlers still validate signed credentials before changing state.
  *    c) the owner's "Allowlist verified SEO + AI crawlers" skip-all-security
  *       rule — adopted under management 2026-07-20 (was a "foreign" rule) to
  *       remove Amazonbot/Bytespider from it: that rule exempted them from
@@ -227,8 +230,11 @@ const BLOCKED_CN_SPOOFED_UAS = ['Chrome/48.0.2564.116', 'Chrome/99.0.4844.51'];
 // Worker invocations — never a real browser (always sends a UA) and never a
 // named crawler (every welcomed one below self-identifies). Challenging (JS
 // proof-of-work) filters non-interactive scripted clients while letting any
-// genuine human through.
+// genuine human through. Registered unsubscribe proxies are excluded because
+// RFC 8058 mail clients cannot reliably solve a browser challenge; the
+// destination handlers continue to verify their signed credentials.
 const CHALLENGED_UAS = ['', 'node'];
+const UNSUBSCRIBE_PATH_PREFIX = '/disiscrivi-';
 
 // IP-verified exception to the block above (owner request, 2026-07-22):
 // Semrush's own Site Audit tool (`SemrushBot-SI` UA) was getting 403'd by the
@@ -313,7 +319,9 @@ const MANAGED_FIREWALL_RULES = [
     description: 'unidentified-scripted-traffic-challenge (managed by scripts/cf-locale-failover-setup.mjs)',
     action: 'managed_challenge',
     expression:
-      '(http.host eq "frontaliereticino.ch" and (' +
+      '(http.host eq "frontaliereticino.ch" and not starts_with(http.request.uri.path, "' +
+      UNSUBSCRIBE_PATH_PREFIX +
+      '") and (' +
       CHALLENGED_UAS.map((ua) => `http.user_agent eq "${ua}"`).join(' or ') +
       '))',
   },

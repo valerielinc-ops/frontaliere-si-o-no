@@ -3,7 +3,7 @@
 Tracking doc for zone-level Cloudflare **Cache Rules** / **Cache Response Rules**
 / **Response Header Transform Rules** that are applied directly via the
 Cloudflare API. The CDN
-cache rules below remain foreign rules documented here; the apex security rule
+cache rules below remain foreign rules documented here; the apex security rules
 and `cdn-assets-revalidate` are managed idempotently by
 `scripts/cf-locale-failover-setup.mjs`.
 Added for issue #3216 item 3: two `cdn.frontaliereticino.ch/assets/early-boot.js`
@@ -168,6 +168,20 @@ purpose/rollback. Rule 3 is the subject of this doc:
   phase by hand.
 
 ## Ruleset `http_request_firewall_custom` — managed rules
+
+### `unidentified-scripted-traffic-challenge` (managed by `scripts/cf-locale-failover-setup.mjs`)
+
+- **Expression:** apex requests with an empty User-Agent or the literal UA
+  `node`, excluding paths that start with `/disiscrivi-`.
+- **Action:** managed challenge
+- **Purpose:** filter unidentified scripted traffic while allowing registered
+  unsubscribe endpoints to work from mail clients that cannot solve a browser
+  challenge. The Worker proxies only the registered paths, and their
+  Cloud Function handlers still validate signed credentials before changing
+  subscription state. This exemption bypasses this challenge only; other
+  Cloudflare security checks remain in effect.
+- **Rollback:** remove the `/disiscrivi-` path exclusion from
+  `MANAGED_FIREWALL_RULES` and rerun the setup script.
 
 ### `locale-bot-throttle-noindex-scrapers` (managed by `scripts/cf-locale-failover-setup.mjs`)
 
