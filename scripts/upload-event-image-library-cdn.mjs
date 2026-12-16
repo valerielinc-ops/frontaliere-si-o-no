@@ -7,6 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   createFacebookEventOgJpeg,
+  fetchImageBytesWithRetry,
+  facebookEventOgJpegKey,
   FACEBOOK_EVENT_OG_MAX_BYTES,
   isFacebookEventOgJpeg,
   readImageResponseWithLimit,
@@ -38,7 +40,7 @@ function cdnKey(record) {
 }
 
 function facebookJpegKey(record) {
-  return cdnKey(record).replace(/\.webp$/, '.jpg');
+  return facebookEventOgJpegKey(record.imageUrl, record.sha256);
 }
 
 function remoteObjectExists(key) {
@@ -61,16 +63,12 @@ async function verifiedWebpBytes(record, registry, assetDir) {
     bytes = fs.readFileSync(localFile);
   } else {
     const sourceUrl = `${CDN_ASSET_ORIGIN}/${cdnKey(record)}`;
-    const response = await fetch(sourceUrl, {
-      redirect: 'error',
-      signal: AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS),
+    bytes = await fetchImageBytesWithRetry(sourceUrl, {
+      label: 'WebP',
+      maxBytes: record.bytes,
+      contentType: 'image/webp',
+      timeoutMs: CDN_IMAGE_TIMEOUT_MS,
     });
-    if (!response.ok) throw new Error(`WebP source returned HTTP ${response.status}`);
-    if (!String(response.headers.get('content-type') || '').toLowerCase().startsWith('image/webp')) {
-      await response.body?.cancel().catch(() => {});
-      throw new Error('WebP source returned an unexpected content type');
-    }
-    bytes = await readImageResponseWithLimit(response, record.bytes, 'WebP source');
   }
 
   if (bytes.byteLength !== record.bytes || crypto.createHash('sha256').update(bytes).digest('hex') !== record.sha256) {
@@ -84,7 +82,9 @@ async function verifiedWebpBytes(record, registry, assetDir) {
 async function inspectFacebookJpeg(record) {
   let response;
   try {
-    response = await fetch(`${CDN_ASSET_ORIGIN}/${facebookJpegKey(record)}`, {
+    const key = facebookJpegKey(record);
+    if (!key) return { valid: false, kind: 'invalid', reason: 'registered WebP URL or SHA-256 is invalid' };
+    response = await fetch(`${CDN_ASSET_ORIGIN}/${key}`, {
       redirect: 'error',
       signal: AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS),
     });
@@ -159,6 +159,12 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
       }
 
       const key = facebookJpegKey(record);
+      if (!key) {
+        failed += 1;
+        process.exitCode = 1;
+        console.error(`${record.assetId}: cannot build versioned Facebook JPEG key from the registry record`);
+        continue;
+      }
       const existingJpeg = await inspectFacebookJpeg(record);
       if (existingJpeg.valid) {
         present += 1;
@@ -264,7 +270,11 @@ for (const record of assetsToUpload) {
     continue;
   }
   const key = cdnKey(record);
-  const result = spawnSync('bash', [uploader, localFile, key, cacheControl], { encoding: 'utf8' });
+  const result = spawnSync('bash', [uploader, localFile, key, cacheControl], {
+    encoding: 'utf8',
+    timeout: R2_UPLOAD_TIMEOUT_MS,
+    maxBuffer: 1024 * 1024,
+  });
   const output = `${result.stdout || ''}${result.stderr || ''}`;
   if (result.error || result.status !== 0 || !output.includes('✅ uploaded')) {
     console.error(`${record.assetId}: CDN upload did not report success`);

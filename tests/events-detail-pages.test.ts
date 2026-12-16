@@ -36,6 +36,7 @@ import {
   pruneStaleEventSlugRedirects,
   categoryLabel,
   normalizeCategoryKey,
+  materializeEventImageLibrary,
 } from '../build-plugins/eventsSeoPagesPlugin';
 import { sanitizeSitemapHreflangReciprocity } from '../build-plugins/sitemapAliasPlugin';
 import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
@@ -928,6 +929,7 @@ describe('renderEventDetailPage', () => {
       id: 'event-library:music',
       imageUrl: '/images/events/library/event-musica-ticino-confine-primavera-estate.webp',
       imageAssetId: 'event-musica-ticino-confine-primavera-estate',
+      imageAssetSha256: 'b'.repeat(64),
       imageLicense: 'generated-provider',
       imageLicenseUrl: 'https://openai.com/policies/terms-of-use/',
       imageCredit: 'frontaliereticino.ch',
@@ -2468,6 +2470,7 @@ describe('event navigation uses localized destinations', () => {
 });
 
 describe('event Facebook OG previews', () => {
+  const webpSha256 = 'a'.repeat(64);
   const publishedImageEvent = {
     ...EVENT,
     id: 'event-library:facebook-preview',
@@ -2476,12 +2479,13 @@ describe('event Facebook OG previews', () => {
     startDate: '2026-07-04',
     imageUrl: '/images/events/library/event-musica-ticino-confine-primavera-estate.webp',
     imageAssetId: 'event-musica-ticino-confine-primavera-estate',
+    imageAssetSha256: webpSha256,
     imageLicense: 'generated-provider',
     imageLicenseUrl: 'https://openai.com/policies/terms-of-use/',
     imageCredit: 'frontaliereticino.ch',
     imageProvider: 'openai-codex',
   };
-  const expectedJpeg = 'https://cdn.frontaliereticino.ch/images/events/library/event-musica-ticino-confine-primavera-estate.jpg';
+  const expectedJpeg = `https://cdn.frontaliereticino.ch/images/events/library/event-musica-ticino-confine-primavera-estate-${webpSha256}.jpg`;
 
   function metaContent(html: string, name: string): string | undefined {
     const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -2533,6 +2537,39 @@ describe('event Facebook OG previews', () => {
     expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
   });
 
+  it('binds assigned event previews to the selected registry WebP SHA-256', () => {
+    const registry = JSON.parse(readFileSync(path.join(__dirname, '__fixtures__/license-audit/event-image-library.json'), 'utf8'));
+    const [event] = materializeEventImageLibrary([{
+      id: 'tio-agenda:sha-binding',
+      title: 'Proiezione locale di prova',
+      category: 'cinema',
+      startDate: '2026-10-07',
+      region: 'Luganese',
+      venue: 'Sala di prova',
+      comune: 'Lugano',
+      canton: 'TI',
+      url: 'https://example.org/event/',
+      sourceKey: 'tio-agenda',
+      sourceName: 'Agenda di prova',
+      imageAssetSha256: 'f'.repeat(64),
+    } as never], registry);
+    const asset = registry.assets[0];
+    const page = renderDigestPage({
+      def: DIGESTS.find((digest) => digest.key === 'weekend')!,
+      locale: 'it',
+      canton: 'TI',
+      events: [event] as never,
+      dateStamp: '2026-06-30',
+      distDir: os.tmpdir(),
+    });
+
+    expect(event.imageAssetId).toBe(asset.assetId);
+    expect(event.imageAssetSha256).toBe(asset.sha256);
+    expect(metaContent(page.html, 'og:image')).toBe(
+      `https://cdn.frontaliereticino.ch/images/events/library/${asset.assetId}-${asset.sha256}.jpg`,
+    );
+  });
+
   it('never turns untrusted or mismatched image URLs into an OG preview', () => {
     const untrusted = {
       ...EVENT,
@@ -2561,6 +2598,20 @@ describe('event Facebook OG previews', () => {
     expect(page.html).not.toContain('tickets.example/flyer.webp');
     expect(page.html).not.toContain('/images/events/library/other-asset.jpg');
     expect(page.html).not.toContain('/images/events/library/../../og-image.png.jpg');
+    expect(metaContent(page.html, 'og:image')).toBe('https://frontaliereticino.ch/og-image.png');
+  });
+
+  it('does not emit a preview if the source WebP SHA-256 is missing or malformed', () => {
+    const staleHash = { ...publishedImageEvent, imageAssetSha256: 'f'.repeat(63) };
+    const page = renderDigestPage({
+      def: DIGESTS.find((digest) => digest.key === 'weekend')!,
+      locale: 'it',
+      canton: 'TI',
+      events: [staleHash] as never,
+      dateStamp: '2026-06-30',
+      distDir: os.tmpdir(),
+    });
+
     expect(metaContent(page.html, 'og:image')).toBe('https://frontaliereticino.ch/og-image.png');
   });
 });

@@ -1,9 +1,24 @@
 import sharp from 'sharp';
+import {
+  generatedImageAssetIdFromPath,
+  isSha256Hex,
+} from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
 
 const FACEBOOK_OG_JPEG_QUALITY = 84;
 const EVENT_OG_WIDTH = 1200;
 const EVENT_OG_HEIGHT = 675;
 export const FACEBOOK_EVENT_OG_MAX_BYTES = 5 * 1024 * 1024;
+
+/** Build an immutable public JPEG key bound to the exact registered WebP bytes. */
+export function facebookEventOgJpegKey(imageUrl, webpSha256) {
+  if (typeof imageUrl !== 'string' || typeof webpSha256 !== 'string') return null;
+  const assetId = generatedImageAssetIdFromPath(imageUrl);
+  if (!imageUrl.startsWith('/images/events/library/')
+    || !imageUrl.endsWith('.webp')
+    || !assetId
+    || !isSha256Hex(webpSha256)) return null;
+  return `images/events/library/${assetId}-${webpSha256}.jpg`;
+}
 
 /** Read an image response without buffering more than its validated allowance. */
 export async function readImageResponseWithLimit(response, maxBytes, label) {
@@ -43,6 +58,65 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
     throw error;
   }
   return Buffer.concat(chunks, byteLength);
+}
+
+/** Retry bounded WebP source reads when the CDN has a transient failure. */
+export async function fetchImageBytesWithRetry(url, {
+  label,
+  maxBytes,
+  contentType,
+  attempts = 3,
+  timeoutMs,
+} = {}) {
+  if (!Number.isSafeInteger(attempts) || attempts < 1 || !Number.isSafeInteger(timeoutMs) || timeoutMs < 1) {
+    throw new TypeError('image fetch retry count and timeout must be positive safe integers');
+  }
+
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(url, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (error) {
+      lastError = error;
+      if (attempt + 1 < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+        continue;
+      }
+      break;
+    }
+
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      lastError = new Error(`${label} source returned HTTP ${response.status}`);
+      if ((response.status === 429 || response.status >= 500) && attempt + 1 < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+        continue;
+      }
+      throw lastError;
+    }
+
+    const actualContentType = String(response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+    if (actualContentType !== contentType) {
+      await response.body?.cancel().catch(() => {});
+      throw new Error(`${label} source returned an unexpected content type`);
+    }
+
+    try {
+      return await readImageResponseWithLimit(response, maxBytes, label);
+    } catch (error) {
+      lastError = error;
+      const permanentValidationError = error instanceof Error
+        && /invalid content-length|exceeds its validated byte length/.test(error.message);
+      if (permanentValidationError || attempt + 1 >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error(`${label} source request failed`);
 }
 
 /** Verify a remote derivative's actual image type and registered dimensions. */

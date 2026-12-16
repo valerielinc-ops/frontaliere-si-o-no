@@ -135,6 +135,7 @@ import { normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event
 import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-description-policy.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
+import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
 import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
@@ -176,6 +177,8 @@ interface SiteEvent {
   url: string;
   imageUrl?: string;
   imageAssetId?: string;
+  /** Registry SHA-256 for the exact WebP selected for this event. */
+  imageAssetSha256?: string;
   imageLicense?: string;
   imageLicenseUrl?: string;
   imageProvider?: string;
@@ -231,6 +234,7 @@ function isEphemeralEvent(event: SiteEvent): boolean {
 type EventImageAsset = {
   assetId: string;
   imageUrl: string;
+  sha256?: string;
   scope: string;
   license: string;
   [key: string]: unknown;
@@ -376,10 +380,12 @@ function eventFacebookPreviewMeta(events: readonly SiteEvent[], locale: Locale):
     if (!hasPublishedEventImage(event) || !event.imageAssetId || typeof event.imageUrl !== 'string') continue;
     if (generatedImageAssetIdFromPath(event.imageUrl) !== event.imageAssetId) continue;
     if (!isGeneratedEventImage(event) && !isLicensedEventLibraryPhoto(event)) continue;
+    const jpegKey = facebookEventOgJpegKey(event.imageUrl, event.imageAssetSha256);
+    if (!jpegKey) continue;
 
     const title = localizedTitle(event, locale);
     return {
-      ogImage: `${CDN_ASSET_ORIGIN}${event.imageUrl.slice(0, -'.webp'.length)}.jpg`,
+      ogImage: `${CDN_ASSET_ORIGIN}/${jpegKey}`,
       ogImageWidth: 1200,
       ogImageHeight: 675,
       ogImageType: 'image/jpeg',
@@ -408,9 +414,20 @@ function renderLicensedEventImageCredit(event: SiteEvent, locale: Locale): strin
 
 /** Materialize the shared assignment for both fresh and pre-library snapshots. */
 export function materializeEventImageLibrary(events: SiteEvent[], registry = loadEventImageLibraryForBuild()): SiteEvent[] {
-  return events.map((event) => assignEventImageAsset(event, registry, {
-    sourceImageAllowed: hasLicensedSourceEventImage,
-  }) as SiteEvent);
+  const assetsById = new Map(registry.assets.map((asset) => [asset.assetId, asset]));
+  return events.map((event) => {
+    const assigned = assignEventImageAsset(event, registry, {
+      sourceImageAllowed: hasLicensedSourceEventImage,
+    }) as SiteEvent;
+    const asset = assigned.imageAssetId ? assetsById.get(assigned.imageAssetId) : undefined;
+    const hashMatchesImage = asset
+      && asset.imageUrl === assigned.imageUrl
+      && facebookEventOgJpegKey(assigned.imageUrl, asset.sha256);
+    const { imageAssetSha256: _staleSha256, ...withoutStaleSha256 } = assigned;
+    return hashMatchesImage
+      ? { ...withoutStaleSha256, imageAssetSha256: asset.sha256 }
+      : withoutStaleSha256;
+  });
 }
 
 /** Attribution record of an event's source (public registry, then private). */

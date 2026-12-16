@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import sharp from 'sharp';
 import {
   LICENSED_PHOTO_RESTRICTIONS,
@@ -9,6 +9,8 @@ import {
 } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import {
   createFacebookEventOgJpeg,
+  fetchImageBytesWithRetry,
+  facebookEventOgJpegKey,
   isFacebookEventOgJpeg,
   readImageResponseWithLimit,
 } from '../scripts/lib/facebook-event-og-image.mjs';
@@ -18,6 +20,20 @@ const UPLOADER = resolve(ROOT, 'scripts/upload-event-image-library-cdn.mjs');
 const BASE_FIXTURE = resolve(ROOT, 'tests/__fixtures__/license-audit/event-image-library.json');
 
 describe('event image library CDN uploader', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('versions Facebook JPEG keys with the SHA-256 of the source WebP', () => {
+    const firstSha = 'a'.repeat(64);
+    const nextSha = 'b'.repeat(64);
+
+    expect(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', firstSha))
+      .toBe(`images/events/library/event-test-image-${firstSha}.jpg`);
+    expect(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', nextSha))
+      .not.toBe(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', firstSha));
+    expect(facebookEventOgJpegKey('/images/events/library/../event-test-image.webp', firstSha)).toBeNull();
+    expect(facebookEventOgJpegKey('/images/events/library/event-test-image.webp', 'invalid')).toBeNull();
+  });
+
   it('creates a Facebook-compatible 1200×675 JPEG from a library WebP', async () => {
     const webp = await sharp({
       create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
@@ -71,6 +87,24 @@ describe('event image library CDN uploader', () => {
       .rejects.toThrow('exceeds its validated byte length');
   });
 
+  it('retries a transient CDN response before rejecting the registered WebP source', async () => {
+    const webp = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).webp().toBuffer();
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response('temporary CDN error', { status: 503 }))
+      .mockResolvedValueOnce(new Response(webp, { headers: { 'content-type': 'image/webp' } }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(fetchImageBytesWithRetry('https://cdn.example/events/test.webp', {
+      label: 'WebP',
+      maxBytes: webp.byteLength,
+      contentType: 'image/webp',
+      timeoutMs: 1000,
+    })).resolves.toEqual(webp);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('tolerates an unreferenced legacy photo but keeps its upload validation strict', () => {
     const registry = JSON.parse(readFileSync(BASE_FIXTURE, 'utf8'));
     const generated = registry.assets[0];
@@ -116,7 +150,7 @@ describe('event image library CDN uploader', () => {
     const uploaderSource = readFileSync(UPLOADER, 'utf8');
     expect(uploaderSource).toContain('validateEventImageRegistryForPublishedEvents([], registry)');
     expect(uploaderSource).toContain('validateGeneratedImageRecordWithRegistry(record, registry)');
-    expect(uploaderSource).toContain('readImageResponseWithLimit(response, record.bytes,');
+    expect(uploaderSource).toContain('fetchImageBytesWithRetry(sourceUrl,');
     expect(uploaderSource).toContain('timeout: R2_CHECK_TIMEOUT_MS');
     expect(uploaderSource).toContain('timeout: R2_UPLOAD_TIMEOUT_MS');
     expect(uploaderSource).toContain('await waitForFacebookJpeg(record)');
