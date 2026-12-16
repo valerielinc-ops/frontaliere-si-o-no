@@ -4678,10 +4678,10 @@
     },
     {
       "id": "seco-jobroom-939b004a-cbac-4a92-b2cb-38922dd3c921",
-      "slug": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a",
+      "slug": "tec-nico-a-manutentore-dizinzin-del-98-schweizerische-bundesbahnen-sbb-bellinzona-939b004a",
       "slugByLocale": {
         "de": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a",
-        "it": "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a",
+        "it": "tec-nico-a-manutentore-dizinzin-del-98-schweizerische-bundesbahnen-sbb-bellinzona-939b004a",
         "en": "building-services-maintenance-technician-schweizerische-bundesbahnen-sbb-bellinzona-939b004a",
         "fr": "technicien-ne-de-maintenance-des-installations-techniques-du-batiment-schweizerische-bundesbahnen-sbb-939b004a"
       },
@@ -4756,6 +4756,9 @@
           "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a"
         ],
         "fr": [
+          "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a"
+        ],
+        "it": [
           "tecnico-a-manutentore-di-impianti-tecnici-degli-edifici-schweizerische-939b004a"
         ]
       }
@@ -6667,7 +6670,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "retranslationAttempts": 2,
       "previousSlugsByLocale": {
         "it": [
@@ -6676,7 +6678,8 @@
         "en": [
           "charpentier-cfc-100-cdi-h-f-d-adecco-verbier-6dc48e8a"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-9c14ec4b-deef-4fb8-b95a-bb01a6cb2dce",
@@ -13051,7 +13054,7 @@
         "de": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "it": "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "en": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
-        "fr": "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+        "fr": "specialiste-junior-du-reporting-reglementaire-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
       },
       "slugDisambiguator": "c40a4053",
       "company": "FORFIRM CONSULTING SAGL",
@@ -13124,9 +13127,13 @@
           "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
         ],
         "fr": [
-          "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+          "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+          "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
         ]
-      }
+      },
+      "previousSlugs": [
+        "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+      ]
     },
     {
       "id": "seco-jobroom-cb439255-8330-4ca0-9204-b324437c2efd",
@@ -15044,11 +15051,11 @@
     },
     {
       "id": "seco-jobroom-29904590-84ee-4142-b465-c2c18bbf351e",
-      "slug": "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590",
+      "slug": "analista-del-credito-80-100-a-tempo-indeterminato-m-f-d-adecco-sion-29904590",
       "slugByLocale": {
         "de": "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590",
-        "it": "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590",
-        "en": "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590",
+        "it": "analista-del-credito-80-100-a-tempo-indeterminato-m-f-d-adecco-sion-29904590",
+        "en": "credit-analyst-80-100-permanent-contract-m-f-d-adecco-sion-29904590",
         "fr": "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590"
       },
       "slugDisambiguator": "29904590",
@@ -15111,7 +15118,15 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T22:22:18.749Z"
+      "firstSeenAt": "2026-12-15T22:22:18.749Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590"
+        ],
+        "en": [
+          "analyste-credit-80-100-cdi-h-f-d-adecco-sion-29904590"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2eb917c3-4813-4271-89fb-e66507f028bf",
@@ -15591,12 +15606,12 @@
     },
     {
       "id": "seco-jobroom-416fa30f-1f70-432b-aa43-c223a77e4171",
-      "slug": "gestione-della-qualita-huntsman-advanced-materials-monthey-416fa30f",
+      "slug": "responsabile-qualita-huntsman-advanced-materials-monthey-416fa30f",
       "slugByLocale": {
         "de": "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
-        "it": "gestione-della-qualita-huntsman-advanced-materials-monthey-416fa30f",
+        "it": "responsabile-qualita-huntsman-advanced-materials-monthey-416fa30f",
         "en": "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
-        "fr": "qualite-manager-huntsman-advanced-materials-monthey-416fa30f"
+        "fr": "responsable-qualite-huntsman-advanced-materials-monthey-416fa30f"
       },
       "slugDisambiguator": "416fa30f",
       "company": "Huntsman Advanced Materials",
@@ -15665,13 +15680,19 @@
       "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "fr": [
-          "quality-manager-huntsman-advanced-materials-monthey-416fa30f"
+          "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
+          "qualite-manager-huntsman-advanced-materials-monthey-416fa30f"
         ],
         "it": [
-          "quality-manager-huntsman-advanced-materials-monthey-416fa30f"
+          "quality-manager-huntsman-advanced-materials-monthey-416fa30f",
+          "gestione-della-qualita-huntsman-advanced-materials-monthey-416fa30f"
         ]
       },
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugs": [
+        "qualite-manager-huntsman-advanced-materials-monthey-416fa30f",
+        "gestione-della-qualita-huntsman-advanced-materials-monthey-416fa30f"
+      ]
     },
     {
       "id": "seco-jobroom-49f9251b-9338-45eb-ad29-dc1e5593026c",
@@ -16322,7 +16343,7 @@
       "slugByLocale": {
         "fr": "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-6bde5b6b",
         "it": "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-6bde5b6b",
-        "en": "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-6bde5b6b",
+        "en": "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-education-academy-sa-bouveret-6bde5b6b",
         "de": "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-6bde5b6b"
       },
       "slugDisambiguator": "6bde5b6b",
@@ -16388,7 +16409,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "on-campus-social-media-coordinator-culinary-arts-academy-switzerland-swiss-6bde5b6b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6ce069e9-bbcc-4b4d-a2ef-d5987505e73e",
@@ -16567,12 +16593,12 @@
     },
     {
       "id": "seco-jobroom-7218bcc1-5373-479d-a303-58e7c6592775",
-      "slug": "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1",
+      "slug": "ingegnere-applicativo-servicenow-per-le-applicazioni-aziendali-avec-competence-gmbh-bonaduz-7218bcc1",
       "slugByLocale": {
         "de": "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1",
-        "it": "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1",
-        "en": "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1",
-        "fr": "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1"
+        "it": "ingegnere-applicativo-servicenow-per-le-applicazioni-aziendali-avec-competence-gmbh-bonaduz-7218bcc1",
+        "en": "service-application-engineer-business800-avec-competence-gmbh-bonaduz-7218bcc1",
+        "fr": "ingenieur-applicatif-servicenow-applications-metier-avec-competence-gmbh-bonaduz-7218bcc1"
       },
       "slugDisambiguator": "7218bcc1",
       "company": "avec compétence GmbH",
@@ -16637,16 +16663,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1"
+        ],
+        "en": [
+          "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1"
+        ],
+        "fr": [
+          "servicenow-application-engineer-business-applications-avec-competence-gmbh-7218bcc1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-72b771e3-aec1-4fa3-9c52-0cbc390ed256",
-      "slug": "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3",
+      "slug": "addetto-a-al-servizio-clienti-80-100-swissmountainclinic-ag-castaneda-72b771e3",
       "slugByLocale": {
         "de": "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3",
-        "it": "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3",
+        "it": "addetto-a-al-servizio-clienti-80-100-swissmountainclinic-ag-castaneda-72b771e3",
         "en": "care-services-employee-80-100-swissmountainclinic-ag-castaneda-72b771e3",
-        "fr": "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3"
+        "fr": "collaborateur-trice-du-service-de-soins-80-100-swissmountainclinic-ag-castaneda-72b771e3"
       },
       "slugDisambiguator": "72b771e3",
       "company": "Swissmountainclinic AG",
@@ -16715,6 +16752,12 @@
       "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z",
       "previousSlugsByLocale": {
         "en": [
+          "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3"
+        ],
+        "it": [
+          "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3"
+        ],
+        "fr": [
           "collaboratore-collaboratrice-servizio-cure-80-100-swissmountainclinic-ag-72b771e3"
         ]
       },
@@ -17226,12 +17269,12 @@
     },
     {
       "id": "seco-jobroom-7c3fee49-f5a5-4857-af5f-b3e285f823eb",
-      "slug": "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49",
+      "slug": "mecca-nico-di-66-per-1-blu-wash-service-sagl-mendrisio-7c3fee49",
       "slugByLocale": {
         "de": "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49",
-        "it": "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49",
-        "en": "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49",
-        "fr": "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49"
+        "it": "mecca-nico-di-66-per-1-blu-wash-service-sagl-mendrisio-7c3fee49",
+        "en": "automotive-maintenance-mechanic-blu-wash-service-sagl-mendrisio-7c3fee49",
+        "fr": "mecanicien-d-entretien-automobile-blu-wash-service-sagl-mendrisio-7c3fee49"
       },
       "slugDisambiguator": "7c3fee49",
       "company": "Blu Wash Service Sagl",
@@ -17296,7 +17339,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49"
+        ],
+        "en": [
+          "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49"
+        ],
+        "fr": [
+          "meccanico-di-manutenzione-per-automobili-blu-wash-service-sagl-mendrisio-7c3fee49"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7db675d8-8759-4ffb-8ef0-7c799481d85b",
@@ -17957,10 +18011,10 @@
     },
     {
       "id": "seco-jobroom-923dd4ce-40ed-4201-ab4f-d0248bbdcb3a",
-      "slug": "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
+      "slug": "direttore-d-albergo-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
       "slugByLocale": {
         "en": "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
-        "it": "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
+        "it": "direttore-d-albergo-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
         "de": "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce",
         "fr": "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce"
       },
@@ -18028,8 +18082,13 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hotel-manager-tascherhof-hotel-mrh-zermatt-sa-zermatt-923dd4ce"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-937f08aa-8c87-4dc5-bc29-da7aa6271905",
@@ -18777,7 +18836,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
           "installatrice-ou-installateur-en-chauffage-sanitaire-80-100-groupe-e-monthey-b4496861"
@@ -18785,16 +18843,17 @@
         "en": [
           "installatrice-ou-installateur-en-chauffage-sanitaire-80-100-groupe-e-monthey-b4496861"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-b5386ea4-ed35-4709-ae64-73aca5cc87e2",
-      "slug": "automation-intern-80-100-lonza-group-visp-b5386ea4",
+      "slug": "stagista-in-automazione-80-100-lonza-group-visp-b5386ea4",
       "slugByLocale": {
         "de": "automation-intern-80-100-lonza-group-visp-b5386ea4",
-        "it": "automation-intern-80-100-lonza-group-visp-b5386ea4",
+        "it": "stagista-in-automazione-80-100-lonza-group-visp-b5386ea4",
         "en": "automation-intern-80-100-lonza-group-visp-b5386ea4",
-        "fr": "automation-intern-80-100-lonza-group-visp-b5386ea4"
+        "fr": "stagiaire-en-automatisation-80-100-lonza-group-visp-b5386ea4"
       },
       "slugDisambiguator": "b5386ea4",
       "company": "Lonza Group",
@@ -18842,6 +18901,7 @@
       "requirementsByLocale": {
         "de": []
       },
+      "needsRetranslation": true,
       "salaryMin": 51000,
       "salaryMax": 77500,
       "salarySource": "estimated",
@@ -18860,7 +18920,14 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
       "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z",
-      "needsRetranslation": true
+      "previousSlugsByLocale": {
+        "it": [
+          "automation-intern-80-100-lonza-group-visp-b5386ea4"
+        ],
+        "fr": [
+          "automation-intern-80-100-lonza-group-visp-b5386ea4"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b7d85d09-13db-43cd-8e45-6ac70ca7cee9",
@@ -19148,12 +19215,12 @@
     },
     {
       "id": "seco-jobroom-c105401f-65d4-415e-82ac-7d0f3ec78319",
-      "slug": "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
+      "slug": "ingegnere-di-stabilimento-oe-hays-schweiz-ag-visp-c105401f",
       "slugByLocale": {
         "de": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-        "it": "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
+        "it": "ingegnere-di-stabilimento-oe-hays-schweiz-ag-visp-c105401f",
         "en": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-        "fr": "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
+        "fr": "ingenieur-d-usine-oe-hays-schweiz-ag-visp-c105401f"
       },
       "slugDisambiguator": "c105401f",
       "company": "Hays (Schweiz) AG",
@@ -19222,13 +19289,19 @@
       "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
-          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f"
+          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
+          "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f"
         ],
         "fr": [
-          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f"
+          "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
+          "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
         ]
       },
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugs": [
+        "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
+        "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
+      ]
     },
     {
       "id": "seco-jobroom-c4158c85-f27c-4315-bfb0-45daf960b818",
@@ -20933,7 +21006,7 @@
         "de": "chauffeur-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db",
         "it": "chauffeur-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db",
         "en": "chauffeur-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db",
-        "fr": "chauffeur-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db"
+        "fr": "conducteur-a-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db"
       },
       "slugDisambiguator": "1e4603db",
       "company": "Huguette Wilhelmine Emery",
@@ -20998,7 +21071,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "chauffeur-100-h-f-huguette-wilhelmine-emery-crans-montana-1e4603db"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1ea049ed-0f7b-43fe-99d0-ba331efc5010",
@@ -25457,12 +25535,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "fr": [
           "customer-data-marketing-manager-100-medienjobs-ch-f-c-lugano-sa-lugano-60f3248c"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-62ce6b23-1adf-43ef-8dad-82dc2c446b81",
@@ -26398,12 +26476,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
           "laboratory-technician-qc-microbiology-m-f-d-100-lonza-group-visp-9b0a8b05"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-9b4da789-d059-478f-ba64-76a377e60421",
@@ -29900,7 +29978,7 @@
       "slugByLocale": {
         "it": "construction-manager-edilizia-costruzione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-eb261b4b6f",
         "en": "construction-manager-building-construction-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-252f3e1d",
-        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d",
+        "de": "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-construction-construction-de-batiments-h-f-d-80-100-muntener-thomas-personal-und-252f3e1d"
       },
       "slugDisambiguator": "252f3e1d",
@@ -29970,7 +30048,7 @@
         ],
         "de": [
           "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-3afb94a3",
-          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d"
         ],
         "fr": [
           "bauleiter-hochbau-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-252f3e1d",
@@ -33678,7 +33756,7 @@
         "de": "mecanicien-ou-mecatronicien-poids-lourds-cfc-garage-volluz-sa-volleges-b132b46f",
         "it": "meccanico-a-o-meccatronico-a-di-veicoli-pesanti-afc-garage-volluz-sa-volleges-b132b46f",
         "en": "heavy-vehicle-mechanic-or-mechatronics-technician-federal-vet-certificate-garage-volluz-sa-volleges-b132b46f",
-        "fr": "mecanicien-ou-mecatronicien-poids-lourds-cfc-garage-volluz-sa-volleges-b132b46f"
+        "fr": "cfc-de-poids-lourd-en-mecanique-ou-mecatronique-garage-volluz-sa-volleges-b132b46f"
       },
       "slugDisambiguator": "b132b46f",
       "company": "Garage Volluz SA",
@@ -33743,15 +33821,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
           "mecanicien-ou-mecatronicien-poids-lourds-cfc-garage-volluz-sa-volleges-b132b46f"
         ],
         "en": [
           "mecanicien-ou-mecatronicien-poids-lourds-cfc-garage-volluz-sa-volleges-b132b46f"
+        ],
+        "fr": [
+          "mecanicien-ou-mecatronicien-poids-lourds-cfc-garage-volluz-sa-volleges-b132b46f"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-b1c2505c-2831-4f1a-b772-322fc21ab4cc",
@@ -33844,7 +33925,7 @@
       "slugByLocale": {
         "it": "team-leader-cloud-services-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-522e67eb8e",
         "en": "team-leader-cloud-services-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b2a2ddb5",
-        "de": "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5",
+        "de": "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "team-leader-cloud-services-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-b2a2ddb5"
       },
       "slugDisambiguator": "b2a2ddb5",
@@ -33914,7 +33995,7 @@
         ],
         "de": [
           "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-f2ed3f43",
-          "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5"
         ],
         "fr": [
           "teamleiter-cloud-services-m-w-d-80-100-muntener-thomas-personal-und-b2a2ddb5",
@@ -42659,7 +42740,7 @@
       "slugByLocale": {
         "it": "project-manager-plastics-applicazioni-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-448d336ae4",
         "en": "project-manager-plastics-applications-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-d2e3048d",
-        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
+        "de": "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-projet-applications-en-plastique-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-d2e3048d"
       },
       "slugDisambiguator": "d2e3048d",
@@ -42729,7 +42810,7 @@
         ],
         "de": [
           "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-3453f98a",
-          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d"
         ],
         "fr": [
           "projektleiter-kunststoffanwendungen-m-w-d-100-muntener-thomas-personal-und-d2e3048d",
@@ -42935,7 +43016,7 @@
       "slugByLocale": {
         "it": "consulente-assicurativo-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "insurance-consultant-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292",
-        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292",
+        "de": "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "consultant-en-assurance-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e0a2b292"
       },
       "slugDisambiguator": "e0a2b292",
@@ -42998,7 +43079,7 @@
           "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
         ],
         "de": [
-          "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "versicherungsberater-m-w-d-80-100-muntener-thomas-personal-und-e0a2b292"
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
@@ -43444,7 +43525,7 @@
       "slugByLocale": {
         "it": "project-manager-sanitary-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "en": "project-manager-sanitary-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-f9258149",
-        "de": "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149",
+        "de": "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
         "fr": "gestionnaire-de-projet-sanitaire-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-f9258149"
       },
       "slugDisambiguator": "f9258149",
@@ -43507,7 +43588,7 @@
           "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149"
         ],
         "de": [
-          "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "projektleiter-sanitar-m-w-d-80-100-muntener-thomas-personal-und-f9258149"
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
@@ -46610,7 +46691,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
           "mecanicien-mecanicienne-poids-lourds-h-f-d-100-das-team-ag-martigny-0a719c2f"
@@ -46618,7 +46698,8 @@
         "en": [
           "mecanicien-mecanicienne-poids-lourds-h-f-d-100-das-team-ag-martigny-0a719c2f"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-0b34d4f7-0621-4596-8b2a-fab862c87cd3",
@@ -52216,12 +52297,12 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z",
       "previousSlugsByLocale": {
         "it": [
           "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-das-team-ag-b6eecf8f"
         ]
-      }
+      },
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-b8462ba1-3369-4be6-842f-b8a9cf436a8b",
@@ -71574,7 +71655,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-7530ebd3-a07e-4474-ba85-1cb38d82c706",
@@ -98597,7 +98678,7 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
-      "translationHoldSince": "2026-12-15T22:32:24.095Z"
+      "translationHoldReleasedAt": "2026-12-16T09:46:02.977Z"
     },
     {
       "id": "seco-jobroom-c03e73d2-749a-4e56-9502-f826010c96d1",
@@ -117913,7 +117994,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-26c72b9f",
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-26c72b9f"
       },
       "slugDisambiguator": "26c72b9f",
@@ -117961,8 +118042,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -117972,7 +118052,7 @@
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "de": [
-          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "fr": [
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
@@ -166918,7 +166998,7 @@
         "it": "polyvalent-immobility-manager-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
         "en": "polyvalent-immobility-manager-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
         "de": "polyvalenter-unbewegungsverwalter-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4",
-        "fr": "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
+        "fr": "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny"
       },
       "slugDisambiguator": "cc85f2c4",
       "company": "Agence immobilière AGIVAL 2C&V Sàrl",
@@ -166981,7 +167061,7 @@
           "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
         ],
         "fr": [
-          "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny"
+          "gestionnaire-immobilier-polyvalent-agence-immobiliere-agival-2c-v-sarl-martigny-cc85f2c4"
         ]
       },
       "firstSeenAt": "2026-11-12T22:01:37.271Z",
@@ -186740,7 +186820,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
         "en": "room-service-employee-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc",
-        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
+        "de": "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur",
         "fr": "employe-e-du-room-service-klinik-waldhaus-psychiatrische-dienste-graubunden-chur-3f6883bc"
       },
       "slugDisambiguator": "3f6883bc",
@@ -186812,7 +186892,7 @@
         ],
         "de": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-66c899f4",
-          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-chur"
+          "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc"
         ],
         "fr": [
           "mitarbeiter-in-roomservice-klinik-waldhaus-psychiatrische-dienste-graubunden-3f6883bc",
@@ -199123,7 +199203,7 @@
         "it": "istruttore-capo-culinario-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "en": "culinary-chief-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
         "de": "kulinarischer-cheflehrer-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6",
-        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
+        "fr": "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
       },
       "slugDisambiguator": "b3c2efb6",
       "company": "U.C. César Ritz Colleges AG",
@@ -199185,7 +199265,7 @@
           "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
         ],
         "fr": [
-          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis"
+          "culinary-chef-instructor-u-c-cesar-ritz-colleges-ag-glis-b3c2efb6"
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:02.073Z",

@@ -6075,7 +6075,7 @@
       "slugByLocale": {
         "it": "assistente-medico-medico-100-hoch-health-ostschweiz-st-gallen",
         "en": "assistant-doctor-doctor-100-hoch-health-ostschweiz-st-gallen",
-        "de": "assistenzarztin-arzt-100-kssg-ch",
+        "de": "assistenzarztin-arzt-100-hoch-health-ostschweiz-st-gallen",
         "fr": "assistant-medecin-medecin-100-hoch-health-ostschweiz-st-gallen"
       },
       "company": "HOCH Health Ostschweiz",
@@ -6123,7 +6123,7 @@
         "de": [
           "assistenzarztin-arzt-100-hoch-health-st-gallen",
           "assistenzarztin-arzt-100-hoch-health-st-gallen-ajii44",
-          "assistenzarztin-arzt-100-hoch-health-ostschweiz-st-gallen"
+          "assistenzarztin-arzt-100-kssg-ch"
         ],
         "it": [
           "assistenzarztin-arzt-100-hoch-health-st-gallen",
@@ -6145,7 +6145,8 @@
         "full-time-medical-assistant-hoch-health-ostschweiz-st-gallen",
         "assistenzarztin-arzt-100-hoch-health-ostschweiz-st-gallen",
         "assistant-medical-a-temps-plein-hoch-health-ostschweiz-st-gallen",
-        "assistenzarztin-arzt-100-hoch-health-st-gallen-ajii44"
+        "assistenzarztin-arzt-100-hoch-health-st-gallen-ajii44",
+        "assistenzarztin-arzt-100-kssg-ch"
       ],
       "firstSeenAt": "2026-05-19T14:37:23.450Z",
       "salaryMin": 81500,
@@ -15276,7 +15277,7 @@
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach-155b71ad71",
         "en": "qualified-nurse-man-imc-40-100-hoch-health-ostschweiz-uznach",
-        "de": "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
+        "de": "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach",
         "fr": "infirmiere-infirmiere-diplomee-imc-40-100-hoch-health-ostschweiz-uznach"
       },
       "company": "HOCH Health Ostschweiz",
@@ -15322,8 +15323,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach",
-        "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach",
-        "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach"
+        "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -15331,7 +15331,7 @@
           "infermiere-a-diplomato-a-imc-40-100-hoch-health-ostschweiz-uznach"
         ],
         "de": [
-          "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-ostschweiz-uznach"
+          "dipl-pflegefachfrau-mann-imc-40-100-hoch-health-uznach"
         ]
       },
       "firstSeenAt": "2026-09-28T03:39:17.307Z",
