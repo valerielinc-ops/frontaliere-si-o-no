@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-14T23:38:15.517Z",
+  "assembledAt": "2026-12-16T01:50:25.087Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -97395,7 +97395,6 @@
       },
       "startDate": "2027-03-13",
       "endDate": "2027-03-13",
-      "startTime": "20:15",
       "category": "Event",
       "venue": "Ilanz",
       "comune": "Ilanz/Glion",
@@ -97404,27 +97403,18 @@
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 46.7726487,
-        "lng": 9.2066542
+        "lat": 46.7726533,
+        "lng": 9.2066545
       },
       "recurring": false,
-      "organizer": {
-        "@type": "Organization",
-        "name": "MySwitzerland",
-        "url": "https://www.myswitzerland.com/en/"
-      },
-      "performer": {
-        "@type": "Organization",
-        "name": "Ilanz"
-      },
+      "sourceDescriptionHash": "8b405c36d73c727d269bc43d6d531f4a4b0948d1649f559170932bfb39d8405e",
       "previousRoutes": [
         {
           "canton": "__UNRESOLVED-CANTON__",
           "comune": "__other-events__",
           "slug": "jahreskonzert-stadtmusik-in-ilanz-2027-03-13"
         }
-      ],
-      "sourceDescriptionHash": "8b405c36d73c727d269bc43d6d531f4a4b0948d1649f559170932bfb39d8405e"
+      ]
     },
     {
       "id": "myswitzerland:efb4541c6e26418a9952dc2df72602e0",
@@ -105613,9 +105603,8 @@
         "de": "Rundgang durch die Nagelfabrik",
         "fr": "Rundgang durch die Nagelfabrik"
       },
-      "startDate": "2026-07-04",
-      "endDate": "2027-06-05",
-      "startTime": "11:00",
+      "startDate": "2027-01-02",
+      "endDate": "2028-06-03",
       "category": "Event",
       "venue": "Winterthur",
       "comune": "Winterthur",
@@ -105628,7 +105617,14 @@
         "lng": 8.750187
       },
       "recurring": true,
-      "sourceDescriptionHash": "9910e2eaa0a15d7b226d4619c711dec8723e7d2f7b3dfdb4427e10c5a0630fbe"
+      "sourceDescriptionHash": "9910e2eaa0a15d7b226d4619c711dec8723e7d2f7b3dfdb4427e10c5a0630fbe",
+      "previousRoutes": [
+        {
+          "canton": "ZH",
+          "comune": "Winterthur",
+          "slug": "rundgang-durch-die-nagelfabrik-2026-07-04"
+        }
+      ]
     },
     {
       "id": "myswitzerland:ef0bfe619bbc478b9211e7086348d682",
@@ -124716,19 +124712,13 @@
       },
       "startDate": "2027-02-13",
       "endDate": "2027-02-13",
-      "startTime": "14:00",
-      "category": "Music",
-      "venue": "Hotel Thurgauerhof***",
+      "category": "Event",
+      "venue": "Weinfelden",
       "comune": "Weinfelden",
       "canton": "TG",
-      "url": "https://www.myswitzerland.com/fr-ch/decouvrir/manifestations/schellen-ursli-1/",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/schellen-ursli-1/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "street": "Thomas-Bornhauser-strasse 10",
-        "postalCode": "8570",
-        "locality": "Weinfelden"
-      },
       "geo": {
         "lat": 47.5672966,
         "lng": 9.1107387
@@ -288818,6 +288808,503 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "3840976a8dd2a8ff661b53b2e73b357b049aa029a442656c1a940a812833e90b"
+    },
+    {
+      "id": "myswitzerland:f233d6bbabbe4caa8c42029714e2d8c2",
+      "title": "Guided Tour - Swiss Press and World Press Photo 26",
+      "titleByLocale": {
+        "it": "Guided Tour - Swiss Press and World Press Photo 26",
+        "en": "Guided Tour - Swiss Press and World Press Photo 26",
+        "de": "Guided Tour - Swiss Press and World Press Photo 26",
+        "fr": "Visite guidée - Swiss Press et World Press Photo 26"
+      },
+      "startDate": "2026-12-15",
+      "endDate": "2026-12-15",
+      "category": "Event",
+      "venue": "Prangins",
+      "comune": "Prangins",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/guided-tour-swiss-press-and-world-press-photo-25-7/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3941334,
+        "lng": 6.2518608
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c6b5f092a63b1e317c86175109994b1e59e17df53cf32728e736bbaf752f5166"
+    },
+    {
+      "id": "myswitzerland:f217a50d9fc6412ba3f0fc3445e989d6",
+      "title": "Existe Festival",
+      "titleByLocale": {
+        "it": "Existe Festival",
+        "en": "Existe Festival",
+        "de": "Festival „Existe“",
+        "fr": "Festival Existe"
+      },
+      "startDate": "2027-05-14",
+      "endDate": "2027-05-16",
+      "category": "Event",
+      "venue": "Monthey",
+      "comune": "Monthey",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/festival-existe/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2507105,
+        "lng": 6.9506528
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Europa"
+      },
+      "sourceDescriptionHash": "508576855e9d2792c05f456c85b0f66860ef6ce05c8199b4ea3d9616f12c97bf"
+    },
+    {
+      "id": "myswitzerland:f1f5df602b874a6aaebe1a435461c6f5",
+      "title": "Curling with aperitif",
+      "titleByLocale": {
+        "it": "Curling with aperitif",
+        "en": "Curling with aperitif",
+        "de": "Gäste-Curling mit Apéro",
+        "fr": "Curling et apéritif pour les hôtes"
+      },
+      "startDate": "2026-12-22",
+      "endDate": "2027-03-16",
+      "category": "Event",
+      "venue": "Leukerbad",
+      "comune": "Leukerbad",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/curling-with-aperitif/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.380664,
+        "lng": 7.6242669
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "25a6c7d91a4a9f05873e6927a23eec302dacb2e2c218b3e7eeb9c9822222e19e"
+    },
+    {
+      "id": "myswitzerland:f1c831bf671f4cc2acbe99d0fac686c4",
+      "title": "Galerie du Bourg : \"De pierre et de verre\" - Gaby Duc & Gérald Antonin [EN]",
+      "titleByLocale": {
+        "it": "Galerie du Bourg : \"De pierre et de verre\" - Gaby Duc & Gérald Antonin [EN]",
+        "en": "Galerie du Bourg : \"De pierre et de verre\" - Gaby Duc & Gérald Antonin [EN]",
+        "de": "Galerie du Bourg : \"De pierre et de verre\" - Gaby Duc & Gérald Antonin [DE]",
+        "fr": "Galerie du Bourg : \"De pierre et de verre\" - Gaby Duc & Gérald Antonin"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Martigny",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/galerie-du-bourg-de-pierre-et-de-verre-gaby-duc-gerald-antonin-en/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0894101,
+        "lng": 7.0624231
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "ec50dc7255412015caaaef4c284178a5aec20c6f03317cdb12e160eafbd20ecc"
+    },
+    {
+      "id": "myswitzerland:f1c7d2c30b2241a0a14fc1be655e7f48",
+      "title": "Sunrise Brunch | La Videmanette",
+      "titleByLocale": {
+        "it": "Sunrise Brunch | La Videmanette",
+        "en": "Sunrise Brunch | La Videmanette",
+        "de": "Sonnenaufgangs-Brunch | La Videmanette",
+        "fr": "Brunch au lever du soleil | La Videmanette"
+      },
+      "startDate": "2027-08-22",
+      "endDate": "2027-09-26",
+      "category": "Event",
+      "venue": "Rougemont",
+      "comune": "Rougemont",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/sunrise-brunch-la-videmanette/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4549,
+        "lng": 7.2032
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "78097ae37db5987914a722580c183337c7f251ec41aca8f7e4b77968990996af"
+    },
+    {
+      "id": "myswitzerland:f131fc3c3e524f8eb2fe83a00d727716",
+      "title": "Médine",
+      "titleByLocale": {
+        "it": "Médine",
+        "en": "Médine",
+        "de": "Médine",
+        "fr": "Médine"
+      },
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "category": "Event",
+      "venue": "Monthey",
+      "comune": "Monthey",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/medine-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2507105,
+        "lng": 6.9506528
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3c679ccce1f1be6356553b1b5ee8844e079a401652ac3534c83dcdd0de7a5e7c"
+    },
+    {
+      "id": "myswitzerland:f11b9870a0224613956c722d07ab8b2b",
+      "title": "Carnival of the Animals",
+      "titleByLocale": {
+        "it": "Carnival of the Animals",
+        "en": "Carnival of the Animals",
+        "de": "Carnival of the Animals",
+        "fr": "Carnival of the Animals"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Visp",
+      "comune": "Visp",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/carnival-of-the-animals/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.291022,
+        "lng": 7.8834446
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Salti"
+        },
+        {
+          "name": "Flügen"
+        }
+      ],
+      "sourceDescriptionHash": "d383fc5dae547b46aa8c334429f101bfb798f1acfbb2a08278bdc89e040704a3"
+    },
+    {
+      "id": "myswitzerland:f0fc9b3e7ff04908b0a346df7496adae",
+      "title": "Knitting, embroidery and crochet at the Kirchner Museum",
+      "titleByLocale": {
+        "it": "Knitting, embroidery and crochet at the Kirchner Museum",
+        "en": "Knitting, embroidery and crochet at the Kirchner Museum",
+        "de": "Stricken, Sticken, Häkeln im Kirchner Museum",
+        "fr": "Knitting, embroidery and crochet at the Kirchner Museum"
+      },
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-30",
+      "category": "Event",
+      "venue": "Davos",
+      "comune": "Davos",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/knitting-embroidery-and-crochet-at-the-kirchner-museum/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8001369,
+        "lng": 9.8267507
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "28dab50885a8ef08037dcdf9f75dab32290b4d1aa0c69b7e544bff640a4d998d"
+    },
+    {
+      "id": "myswitzerland:f07d71be5dc24882bb90a746e36011f5",
+      "title": "Weglaufen werde ich nie - Der Kampf des Felix Fechenbach",
+      "titleByLocale": {
+        "it": "Weglaufen werde ich nie - Der Kampf des Felix Fechenbach",
+        "en": "Weglaufen werde ich nie - Der Kampf des Felix Fechenbach",
+        "de": "Weglaufen werde ich nie - Der Kampf des Felix Fechenbach",
+        "fr": "Weglaufen werde ich nie - Der Kampf des Felix Fechenbach"
+      },
+      "startDate": "2027-02-26",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weglaufen-werde-ich-nie-der-kampf-des-felix-fechenbach/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4730168,
+        "lng": 8.3099729
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "48668b1478c93377d73b840b541e4ed23dada1d8efcdbc4e6dedd1655aed0093"
+    },
+    {
+      "id": "myswitzerland:f01a1376bb70487bb009bc8516d23b51",
+      "title": "Tatar Abend mit Cindy Stump",
+      "titleByLocale": {
+        "it": "Tatar Abend mit Cindy Stump",
+        "en": "Tatar Abend mit Cindy Stump",
+        "de": "Tatar Abend mit Cindy Stump",
+        "fr": "Tatar Abend mit Cindy Stump"
+      },
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "category": "Event",
+      "venue": "Wildhaus",
+      "comune": "Wildhaus-Alt St. Johann",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/tatar-abend/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.190065,
+        "lng": 9.3285822
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Cindy Stump"
+      },
+      "sourceDescriptionHash": "7b0805dfd15fc8a9292aef03d8b41bc19ae207154854242bfb99f1dea87edd70"
+    },
+    {
+      "id": "myswitzerland:efccec7159e247c1a3a2e73c3669460e",
+      "title": "Cuolm da concert - Miss Helvetia",
+      "titleByLocale": {
+        "it": "Cuolm da concert - Miss Helvetia",
+        "en": "Cuolm da concert - Miss Helvetia",
+        "de": "Cuolm da concert - Miss Helvetia",
+        "fr": "Cuolm da concert - Miss Helvetia"
+      },
+      "startDate": "2027-04-04",
+      "endDate": "2027-04-04",
+      "category": "Event",
+      "venue": "Sedrun",
+      "comune": "Tujetsch",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/cuolm-da-concert-miss-helvetia/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.69749,
+        "lng": 8.78832
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a60fbbbdcf47f708a1efc89287f4373a9d0a425e7422db2f4093e5f30f673c01"
+    },
+    {
+      "id": "myswitzerland:efb7d0d8e28b4b08bb138cfa953bb44d",
+      "title": "R. Capuçon ǀ M. Fujita",
+      "titleByLocale": {
+        "it": "R. Capuçon ǀ M. Fujita",
+        "en": "R. Capuçon ǀ M. Fujita",
+        "de": "R. Capuçon ǀ M. Fujita",
+        "fr": "R. Capuçon ǀ M. Fujita"
+      },
+      "startDate": "2027-04-21",
+      "endDate": "2027-04-21",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/r-capucon-m-fujita/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Natürlichkeit"
+        },
+        {
+          "name": "Leiter"
+        },
+        {
+          "name": "Reise"
+        },
+        {
+          "name": "Clair"
+        },
+        {
+          "@type": "PerformingGroup",
+          "name": "Lausanne Chamber Orchestra"
+        }
+      ],
+      "sourceDescriptionHash": "7456d789db5ea23937e0c9758cfb517f350663ad6f982f1fb3a4a1913333e9fa"
+    },
+    {
+      "id": "myswitzerland:ef23de0f61a048d5b1cec1eac4ff2e29",
+      "title": "Goa Sunday (already on Friday)",
+      "titleByLocale": {
+        "it": "Goa Sunday (already on Friday)",
+        "en": "Goa Sunday (already on Friday)",
+        "de": "Goa Sunntig (schon am Freitag)",
+        "fr": "Goa Dimanche (déjà vendredi)"
+      },
+      "startDate": "2027-04-09",
+      "endDate": "2027-04-09",
+      "category": "Event",
+      "venue": "Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/goa-sunday-already-on-friday/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7724422,
+        "lng": 9.6228034
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b1f5b948ac39411e6a527a5801a0cf393c4785a02c4ab0584c8381252d282219"
+    },
+    {
+      "id": "myswitzerland:ef1de3f987854667946dd10d6f8a2de8",
+      "title": "Begegnungscafé",
+      "titleByLocale": {
+        "it": "Begegnungscafé",
+        "en": "Begegnungscafé",
+        "de": "Begegnungscafé",
+        "fr": "Begegnungscafé"
+      },
+      "startDate": "2027-01-12",
+      "endDate": "2027-02-23",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/begegnungscafe-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8570689,
+        "lng": 9.5220568
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c3835cc3fd60f9d9731a45f5f99d86d2220583ff8d539be87736e112818f5424"
+    },
+    {
+      "id": "myswitzerland:eef1062c68524caaaa02f5e06ace2aa6",
+      "title": "SLIFT (FR) + HEEKA (FR)",
+      "titleByLocale": {
+        "it": "SLIFT (FR) + HEEKA (FR)",
+        "en": "SLIFT (FR) + HEEKA (FR)",
+        "de": "SLIFT (FR) + HEEKA (FR)",
+        "fr": "SLIFT (FR) + HEEKA (FR)"
+      },
+      "startDate": "2027-03-26",
+      "endDate": "2027-03-26",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/slift-fr-support/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Heavy-Psych"
+        },
+        {
+          "name": "Post-Rock"
+        },
+        {
+          "name": "SLIFT"
+        },
+        {
+          "name": "HEEKA"
+        }
+      ],
+      "sourceDescriptionHash": "ca7b98c6e3e9d7fe29f8f2c95641b4d1da838c4718d3179cc06cc36e609add37"
+    },
+    {
+      "id": "myswitzerland:ee3c123d810343bea1980307c0c56c1b",
+      "title": "RESILIENZ DURCH KÄLTE-RESISTENZ; Weekend für Eisbaden und vieles mehr",
+      "titleByLocale": {
+        "it": "RESILIENZ DURCH KÄLTE-RESISTENZ; Weekend für Eisbaden und vieles mehr",
+        "en": "RESILIENZ DURCH KÄLTE-RESISTENZ; Weekend für Eisbaden und vieles mehr",
+        "de": "RESILIENZ DURCH KÄLTE-RESISTENZ; Weekend für Eisbaden und vieles mehr",
+        "fr": "RESILIENZ DURCH KÄLTE-RESISTENZ; Weekend für Eisbaden und vieles mehr"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-31",
+      "category": "Event",
+      "venue": "Plaffeien",
+      "comune": "Plaffeien",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/resilienz-durch-kaelteresistenz-weekend-fuer-eisbaden-und-vieles-mehr/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.667979,
+        "lng": 7.288377
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Bohrer"
+        },
+        {
+          "name": "Säge"
+        },
+        {
+          "name": "Konzentration"
+        },
+        {
+          "name": "Natur"
+        },
+        {
+          "name": "Gesundheit"
+        },
+        {
+          "name": "Atmung"
+        },
+        {
+          "name": "Meditation"
+        }
+      ],
+      "sourceDescriptionHash": "de920cd67041f6c63f9ba1cc5a6dd4b28ad045c4a510cc20b0177ca2bd7291b5"
+    },
+    {
+      "id": "myswitzerland:ed891da8eb81480d9730f7a9014fbd16",
+      "title": "The Miser",
+      "titleByLocale": {
+        "it": "The Miser",
+        "en": "The Miser",
+        "de": "Der Geizhals",
+        "fr": "L’Avare"
+      },
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-17",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-miser/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4604994,
+        "lng": 6.8431131
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Team"
+      },
+      "sourceDescriptionHash": "5d15a774786a4b82e4f66585d57a51c9df70010069c16c9f57993b37363dba1a"
     }
   ]
 }
