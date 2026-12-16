@@ -151,14 +151,17 @@ function afterRegistration(fixture: ReturnType<typeof fakePage>, landing: string
 }
 
 async function run(landing: string, { ownerRetry = false } = {}) {
-  const fixture = fakePage([REGISTRATION], { url: 'https://career2.successfactors.eu/career?company=STZH&career_job_req_id=1' });
+  const sfUrl = 'https://career2.successfactors.eu/career?company=STZH&career_job_req_id=1';
+  const postingUrl = 'https://jobs.example.test/job/Sachbearbeiter-Synthetisch/1/';
+  const fixture = fakePage([REGISTRATION], { url: sfUrl });
   const seen = afterRegistration(fixture, landing);
   const { page } = fixture;
   const context: any = { on: () => {}, off: () => {}, pages: () => [page], newPage: async () => page, close: async () => {}, waitForEvent: async () => null, addInitScript: async () => {} };
   page.context = () => context;
   const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
   const result = await submitViaPortal({
-    applyUrl: page.url(), job: { title: 'Sachbearbeiter Synthetisch', company: 'Stadt Zürich' }, language: 'de', candidateLocale: 'de',
+    applyUrl: page.url(), postingUrl, postingRouteProof: { via: 'successfactors', postingUrl, applyUrl: sfUrl },
+    job: { title: 'Sachbearbeiter Synthetisch', company: 'Stadt Zürich' }, language: 'de', candidateLocale: 'de',
     candidate: { identity: { email: 'alias@example.test', firstName: 'Test', lastName: 'Kandidat', address: { country: 'CH' } }, profile: {} },
     files: {}, skipPostingCheck: ownerRetry, maxSteps: 2, codex: async () => ({ actions: [], missingRequired: [] }), launch: async () => browser,
     accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
@@ -382,5 +385,49 @@ describe('a posting that closes behind the registration', () => {
     expect(seen.created).toBe(1);
     expect(result.event.type).not.toBe('posting_closed');
     expect(result.evidence.livenessAtStop).toBeUndefined();
+  }, 45_000);
+
+  it.each([
+    'The page you are trying to access is for employees. Please login.',
+    'Diese Seite ist nur für Mitarbeitende.',
+    'Cette page est réservée aux employés.',
+    'Questa pagina è riservata ai dipendenti.',
+  ])('closes an internal-only Career Site Builder requisition notice: «%s»', (text) => {
+    const page = classifyLiveness({ status: 200, bodyText: text, applyControls: [] });
+    expect(page).toMatchObject({ result: 'expired', code: 'expired_body' });
+    expect(isHardClosed(page)).toBe(true);
+  });
+
+  it('closes immediately without calling navigation agent when SuccessFactors /portalcareer says the job is no longer available after auth', async () => {
+    const sfUnavailable = `<main><p>This job is no longer available.</p><button type="button" id="home">Return to the listings</button></main>`;
+    const sfUrl = 'https://career5.successfactors.eu/career?company=ExamplePROD&career_job_req_id=999999&lang=en_US&career_ns=job_application';
+    const postingUrl = 'https://jobs.example.test/job/Synthetic-Operator/999999/';
+    const fixture = fakePage([REGISTRATION], { url: sfUrl });
+    afterRegistration(fixture, sfUnavailable);
+    const { page } = fixture;
+    const context: any = { on: () => {}, off: () => {}, pages: () => [page], newPage: async () => page, close: async () => {}, waitForEvent: async () => null, addInitScript: async () => {} };
+    page.context = () => context;
+    const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
+    let agentHints: string[] = [];
+    const result = await submitViaPortal({
+      applyUrl: sfUrl,
+      postingUrl,
+      postingRouteProof: { via: 'successfactors', postingUrl, applyUrl: sfUrl },
+      job: { title: 'Synthetic Operator', company: 'Example Corp' },
+      language: 'en',
+      candidateLocale: 'en',
+      candidate: { identity: { email: 'alias@example.test', firstName: 'Test', lastName: 'Kandidat', address: { country: 'CH' } }, profile: {} },
+      files: {},
+      maxSteps: 2,
+      codex: async (payload: any) => {
+        if (payload?.hint) agentHints.push(payload.hint);
+        return { status: 'PARKED', reason: 'PARKED: should not run agent', actions: [], questions: [] };
+      },
+      launch: async () => browser,
+      accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
+    });
+    expect(result.event).toEqual({ type: 'posting_closed', reason: 'expired_body' });
+    expect(result.evidence.livenessAtStop).toMatchObject({ result: 'expired', code: 'expired_body' });
+    expect(agentHints).toEqual([]);
   }, 45_000);
 });

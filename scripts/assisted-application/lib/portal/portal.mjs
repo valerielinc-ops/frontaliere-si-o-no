@@ -2676,6 +2676,42 @@ function applicationEntryContextMatchesPosting(control, context = {}) {
     && !namesAnotherEmployer(localContext, job, { allowPostingLocation: true }));
 }
 
+function selectedPostingHostMatchesCompany(postingUrl, job = {}) {
+  const companyWords = companyIdentityWords(job?.company);
+  if (!companyWords.length) return false;
+  const hostWords = hostBrandWordsFromUrl(postingUrl, job);
+  return hostWords.length > 0
+    && hostWords.length === companyWords.length
+    && hostWords.every((word, index) => word === companyWords[index]);
+}
+
+function selectedPostingCardMatchesSlugRole(localContext, postingUrl, job = {}) {
+  let pathnameWords = [];
+  try {
+    const parsed = new URL(String(postingUrl || ''));
+    if (parsed.protocol !== 'https:') return false;
+    pathnameWords = normalizeWords(parsed.pathname).split(' ').filter(Boolean);
+  } catch {
+    return false;
+  }
+  if (!pathnameWords.length) return false;
+  const localWords = normalizeWords(localContext).split(' ').filter(Boolean);
+  if (!localWords.length) return false;
+  const variantMatch = (word, pool) => pool.some((seen) => seen === word
+    || (word.length >= 6 && Math.abs(seen.length - word.length) <= 2 && seen.slice(0, word.length - 2) === word.slice(0, word.length - 2)));
+  const locationWords = [...new Set(nameWords(job?.location || '').filter((word) => word.length >= 4))];
+  const slugLocationWords = locationWords.filter((word) => variantMatch(word, pathnameWords));
+  if (slugLocationWords.some((word) => !variantMatch(word, localWords))) return false;
+  return jobTitleCandidates(job).some((title) => {
+    const titleWords = [...new Set(nameWords(title).filter((word) => word.length >= 4))];
+    if (!titleWords.length) return false;
+    const slugTitleWords = titleWords.filter((word) => variantMatch(word, pathnameWords));
+    const needed = Math.max(Math.min(2, titleWords.length), Math.ceil(titleWords.length / 2));
+    return slugTitleWords.length >= needed
+      && slugTitleWords.every((word) => variantMatch(word, localWords));
+  });
+}
+
 function fieldlessApplicationEntryContextMatchesPosting(control, context = {}) {
   const localContext = [control?.vacancyContext, control?.section, control?.context]
     .filter(Boolean)
@@ -2691,11 +2727,17 @@ function fieldlessApplicationEntryContextMatchesPosting(control, context = {}) {
   const jobForContext = pageTitleMatchesLocal && !job.observedPostingTitle
     ? { ...job, observedPostingTitle: localContext }
     : job;
-  if (namesAnotherEmployer(localContext, jobForContext)) return false;
-  if (!titleMatchesJob(localContext, jobForContext)) return false;
+  const hostBrands = postingHostBrandWords({ pageUrl: context.postingUrl, job: jobForContext });
+  if (namesAnotherEmployer(localContext, jobForContext, { allowPostingLocation: true, hostBrandWords: hostBrands })) return false;
+  const selectedPostingRoute = context.selectedPostingIsApplicationUrl === true
+    && samePostingAddress(context.applyUrl, context.postingUrl);
+  if (!titleMatchesJob(localContext, jobForContext)
+    && !(selectedPostingRoute && selectedPostingCardMatchesSlugRole(localContext, context.postingUrl, jobForContext))) return false;
   if (postingMatch(localContext, jobForContext, context.postingUrl) === 'match') return true;
-  return Boolean(context.pageTitle && postingMatch(context.pageTitle, jobForContext, context.postingUrl) === 'match')
-    || sameBrassRingPostingAddress(context.postingUrl, context.applyUrl);
+  if (context.pageTitle && postingMatch(context.pageTitle, jobForContext, context.postingUrl) === 'match') return true;
+  if (sameBrassRingPostingAddress(context.postingUrl, context.applyUrl)) return true;
+  return selectedPostingRoute
+    && (selectedPostingHostMatchesCompany(context.postingUrl, jobForContext) || context.postingMatch === 'match');
 }
 
 // An Apply dropdown on the verified posting route sits under the vacancy's
@@ -14939,6 +14981,7 @@ export async function submitViaPortal(ctx) {
         && sameBrassRingPostingAddress(ctx.postingUrl, postingUrl),
       allowSingleExternalApplicationEntry: postingVacancyMatched || selectedPostingIsApplicationUrl,
       selectedPostingIsApplicationUrl,
+      postingMatch: companyNamed ? 'match' : '',
       ...documentHostContext,
       onPortalNavigationDiagnostic: ctx.onPortalNavigationDiagnostic,
       cookieAgent,
@@ -15430,9 +15473,15 @@ export async function submitViaPortal(ctx) {
             : await extractFields(targetPage, NAVIGATION).catch(() => current);
           const targetPageTitle = await targetPage.title().catch(() => '');
           const targetText = `${targetPageTitle}\n${await pageText(targetPage).catch(() => '')}\n${targetUrl}`;
+          const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
+            && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
+            && (samePostingAddress(targetUrl, ctx.postingUrl) || sameBrassRingPostingAddress(targetUrl, ctx.postingUrl)));
           const entryContext = {
             applyUrl: ctx.applyUrl, postingUrl, sourceProtocol, postingRouteProof: ctx.postingRouteProof,
-            job: ctx.job, allowSingleExternalApplicationEntry: postingVacancyMatched,
+            job: ctx.job, pageTitle: targetPageTitle,
+            allowSingleExternalApplicationEntry: postingVacancyMatched || selectedPostingIsApplicationUrl,
+            selectedPostingIsApplicationUrl,
+            postingMatch: evidence.postingMatch || '',
           };
           const ownedEntries = applicationEntryControls(targetSnapshot, entryContext);
           const selectedEntryMatches = applicationEntryControlMatchesSelectedPosting(
@@ -15905,6 +15954,24 @@ export async function submitViaPortal(ctx) {
           step -= 1;
           continue;
         }
+        const currentPageUrlObj = (() => { try { return new URL(page.url()); } catch { return null; } })();
+        const onSelectedClosureRoute = samePostingAddress(page.url(), postingUrl)
+          || samePostingAddress(page.url(), ctx.applyUrl)
+          || Boolean(currentPageUrlObj && isSuccessFactorsModuleRoute(currentPageUrlObj));
+        if (!['posting_mismatch', 'posting_unbound'].includes(navigationHint)
+          && (!Array.isArray(snapshot.fields) || snapshot.fields.length === 0)
+          && onSelectedClosureRoute) {
+          const closureCheck = classifyLiveness({
+            finalUrl: page.url(),
+            bodyText: currentText,
+            applyControls: (snapshot.buttons || []).map((button) => button.text || button.label || ''),
+            locale: ctx.language,
+          });
+          if (isHardClosed(closureCheck)) {
+            evidence.livenessAtStop = { result: closureCheck.result, code: closureCheck.code, stop: navigationHint };
+            return { event: { type: 'posting_closed', reason: closureCheck.code }, evidence };
+          }
+        }
         if (!autonomousNavigation) return await handoff(navigationHint === 'posting_mismatch' ? 'posting_mismatch' : 'application_stage_unknown');
         const recovery = await runNavigationRecovery(snapshot, navigationHint);
         if (recovery.result) return recovery.result;
@@ -16243,12 +16310,18 @@ export async function submitViaPortal(ctx) {
       const workable = (current) => current.fields.length > 0 || hasApplicationForm(current)
         || findButton(current.buttons, SUBMIT_RE) || findButton(current.buttons, NEXT_RE);
       if (!workable(snapshot)) snapshot = await awaitFields(page, snapshot);
+      const pageUrlNow = page.url();
+      const selectedPostingNow = Boolean(ctx.applyUrl && ctx.postingUrl
+        && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
+        && (samePostingAddress(pageUrlNow, ctx.postingUrl) || sameBrassRingPostingAddress(pageUrlNow, ctx.postingUrl)));
       const recognizedPostingEntry = hasApplicationEntryControl(snapshot, {
         applyUrl: ctx.applyUrl,
         postingUrl: ctx.postingUrl || postingUrl,
         postingRouteProof: ctx.postingRouteProof,
         job: ctx.job,
-        allowSingleExternalApplicationEntry: postingVacancyMatched,
+        allowSingleExternalApplicationEntry: postingVacancyMatched || selectedPostingNow,
+        selectedPostingIsApplicationUrl: selectedPostingNow,
+        postingMatch: evidence.postingMatch || '',
       });
       const unclickedRecognizedPostingEntry = recognizedPostingEntry
         && !(enteredThroughApplicationEntry && isSuccessFactorsCustomPostingRoute(snapshot, {
