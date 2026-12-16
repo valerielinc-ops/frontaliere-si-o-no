@@ -833,7 +833,7 @@ describe('search window measured at run time', () => {
   afterEach(() => vi.restoreAllMocks());
   const io = { lookupImpl, sleepImpl };
 
-  it.each([[100, 100, 7], [400, 250, 6], [3000, 2500, 4], [5000, 5000, 2], [10_000, 10_000, 2], [30_000, 20_000, 2]])(
+  it.each([[100, 100, 6], [400, 250, 6], [3000, 2500, 3], [5000, 5000, 2], [10_000, 10_000, 2], [30_000, 20_000, 2]])(
     'measures a window of %s rows as %s with %s one-row requests',
     async (window, measured, requests) => {
       const feed = jobRoom([{ id: 'p1', age: 1 }], window);
