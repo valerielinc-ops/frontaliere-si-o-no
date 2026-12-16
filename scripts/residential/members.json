@@ -14,5 +14,233 @@
       "/data/swiss-postal-code-index.json",
       "/data/swiss-canton-salary-index.json"
     ]
+  },
+  {
+    "member": "abbott",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/abbott-job-parser.mjs", "export": "fetchAllAbbottJobs" }
+  },
+  {
+    "member": "alcon",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/alcon-job-parser.mjs", "export": "fetchAllAlconJobs" }
+  },
+  {
+    "member": "ardian",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/ardian-job-parser.mjs", "export": "fetchAllArdianJobs" }
+  },
+  {
+    "member": "arxada",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/arxada-job-parser.mjs", "export": "fetchAllArxadaJobs" }
+  },
+  {
+    "member": "berner-montage",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/berner-montage-job-parser.mjs", "export": "fetchAllBernerMontageJobs" }
+  },
+  {
+    "member": "bossard",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/bossard-job-parser.mjs", "export": "fetchAllBossardJobs" }
+  },
+  {
+    "member": "bracco",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-bracco-jobs.mjs", "export": "fetchBraccoJobs" }
+  },
+  {
+    "member": "capri-holdings",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-capri-holdings-jobs.mjs", "export": "fetchCapriHoldingsJobs" }
+  },
+  {
+    "member": "csl-behring",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/csl-behring-job-parser.mjs", "export": "fetchAllCslBehringJobs" }
+  },
+  {
+    "member": "eraneos",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/eraneos-job-parser.mjs", "export": "fetchAllEraneosJobs" }
+  },
+  {
+    "member": "everest-re",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/everest-re-job-parser.mjs", "export": "fetchAllEverestReJobs" }
+  },
+  {
+    "member": "ferring",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/ferring-job-parser.mjs", "export": "fetchAllFerringJobs" }
+  },
+  {
+    "member": "fielmann",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/fielmann-job-parser.mjs", "export": "fetchAllFielmannJobs" }
+  },
+  {
+    "member": "fnz",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-fnz-jobs.mjs", "export": "fetchFnzJobs" }
+  },
+  {
+    "member": "galderma",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/galderma-job-parser.mjs", "export": "fetchAllGaldermaJobs" }
+  },
+  {
+    "member": "georg-fischer",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/georg-fischer-job-parser.mjs", "export": "fetchAllGeorgFischerJobs" }
+  },
+  {
+    "member": "huntsman",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/huntsman-job-parser.mjs", "export": "fetchAllHuntsmanJobs" }
+  },
+  {
+    "member": "imerys",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/imerys-job-parser.mjs", "export": "fetchAllImerysJobs" }
+  },
+  {
+    "member": "julius-baer",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-julius-baer-jobs.mjs", "export": "fetchJuliusBaerJobs" }
+  },
+  {
+    "member": "kone",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/kone-job-parser.mjs", "export": "fetchAllKoneJobs" }
+  },
+  {
+    "member": "ksb",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/ksb-job-parser.mjs", "export": "fetchAllKsbJobs" }
+  },
+  {
+    "member": "lindt-spruengli",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/lindt-spruengli-job-parser.mjs", "export": "fetchAllLindtSpruengliJobs" }
+  },
+  {
+    "member": "logitech",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/logitech-job-parser.mjs", "export": "fetchAllLogitechJobs" }
+  },
+  {
+    "member": "lombard-odier",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/lombard-odier-job-parser.mjs", "export": "fetchAllLombardOdierJobs" }
+  },
+  {
+    "member": "lonza",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/lonza-job-parser.mjs", "export": "fetchAllLonzaJobs" }
+  },
+  {
+    "member": "medbase",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/medbase-job-parser.mjs", "export": "fetchAllMedbaseJobs" }
+  },
+  {
+    "member": "novartis",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/novartis-job-parser.mjs", "export": "fetchAllNovartisJobs" }
+  },
+  {
+    "member": "nvidia-zurich",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/nvidia-zurich-job-parser.mjs", "export": "fetchAllNvidiaZurichJobs" }
+  },
+  {
+    "member": "roche",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/roche-job-parser.mjs", "export": "fetchAllRocheJobs" }
+  },
+  {
+    "member": "siegfried",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/siegfried-job-parser.mjs", "export": "fetchAllSiegfriedJobs" }
+  },
+  {
+    "member": "siemens-healthineers",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/siemens-healthineers-job-parser.mjs", "export": "fetchAllSiemensHealthineersJobs" }
+  },
+  {
+    "member": "stryker",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/stryker-job-parser.mjs", "export": "fetchAllStrykerJobs" }
+  },
+  {
+    "member": "swiss-life",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/swiss-life-job-parser.mjs", "export": "fetchAllSwissLifeJobs" }
+  },
+  {
+    "member": "swisscom-sede-ticino",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-swisscom-jobs.mjs", "export": "fetchSwisscomJobs" }
+  },
+  {
+    "member": "temenos",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/temenos-job-parser.mjs", "export": "fetchAllTemenosJobs" }
+  },
+  {
+    "member": "trafigura",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/trafigura-job-parser.mjs", "export": "fetchAllTrafiguraJobs" }
+  },
+  {
+    "member": "trumpf-schweiz",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/update-trumpf-jobs.mjs", "export": "fetchTrumpfJobs" }
+  },
+  {
+    "member": "vontobel",
+    "fetcher": "scripts/residential/workday-store.mjs",
+    "family": "workday",
+    "crawl": { "module": "scripts/lib/vontobel-job-parser.mjs", "export": "fetchAllVontobelJobs" }
   }
 ]

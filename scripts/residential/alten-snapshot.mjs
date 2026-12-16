@@ -45,6 +45,7 @@ import {
   RESIDENTIAL_PREFIX,
   buildResidentialManifest,
   buildResidentialPointer,
+  planResidentialUploads,
   readResidentialSnapshot,
   residentialOrigin,
   residentialObjectName,
@@ -146,13 +147,7 @@ export function writeSnapshotFiles({ stageDir, member = MEMBER, fetchedAt, pages
 
 /** Comandi `gcloud storage` (rispetta CLOUDSDK_CONFIG); i file del run prima, latest.json per ultimo. */
 export function planUploads({ stageDir, run, runFiles, bucket = RESIDENTIAL_BUCKET, prefix = RESIDENTIAL_PREFIX, member = MEMBER }) {
-  const runDest = `gs://${bucket}/${residentialObjectName(member, run, prefix)}`;
-  const steps = [{
-    args: ['storage', 'cp', '--quiet', ...runFiles.map((file) => path.join(stageDir, run, file)), runDest],
-  }, {
-    args: ['storage', 'cp', '--quiet', path.join(stageDir, 'latest.json'), `gs://${bucket}/${residentialObjectName(member, 'latest.json', prefix)}`],
-  }];
-  return steps;
+  return planResidentialUploads({ stageDir, run, runFiles, member, bucket, prefix });
 }
 
 function parseArgs(argv) {

@@ -200,6 +200,42 @@ function gcsSource({ bucket, member, prefix, fetchImpl }) {
   };
 }
 
+/**
+ * Sorgente di lettura di `residential/<membro>/`: su disco se `dir` e' dato,
+ * altrimenti GCS (token del metadata server). Condivisa dai lettori (snapshot
+ * di pagine e page-store): `read(relativePath)` ritorna un Buffer o null.
+ *
+ * @param {{ member: string, bucket?: string, prefix?: string, dir?: string, fetchImpl?: typeof fetch }} options
+ * @returns {{ label: string, read: (relativePath: string) => Promise<Buffer | null> }}
+ */
+export function createResidentialSource({
+  member,
+  bucket = process.env.JOBS_RESIDENTIAL_BUCKET || RESIDENTIAL_BUCKET,
+  prefix = RESIDENTIAL_PREFIX,
+  dir = process.env.JOBS_RESIDENTIAL_SNAPSHOT_DIR || '',
+  fetchImpl = globalThis.fetch,
+} = {}) {
+  if (!MEMBER_RE.test(String(member || ''))) {
+    throw new ResidentialSnapshotError('snapshot_corrupt', `invalid member name "${member}"`);
+  }
+  return dir ? diskSource(dir) : gcsSource({ bucket, member, prefix, fetchImpl });
+}
+
+/**
+ * Comandi `gcloud storage` per caricare un run: i file del run prima,
+ * `latest.json` per ultimo (rispetta CLOUDSDK_CONFIG).
+ *
+ * @param {{ stageDir: string, run: string, runFiles: string[], member: string, bucket?: string, prefix?: string }} input
+ */
+export function planResidentialUploads({ stageDir, run, runFiles, member, bucket = RESIDENTIAL_BUCKET, prefix = RESIDENTIAL_PREFIX }) {
+  const runDest = `gs://${bucket}/${residentialObjectName(member, run, prefix)}`;
+  return [{
+    args: ['storage', 'cp', '--quiet', ...runFiles.map((file) => path.join(stageDir, run, file)), runDest],
+  }, {
+    args: ['storage', 'cp', '--quiet', path.join(stageDir, 'latest.json'), `gs://${bucket}/${residentialObjectName(member, 'latest.json', prefix)}`],
+  }];
+}
+
 function parseJson(buffer, what) {
   try {
     return JSON.parse(buffer.toString('utf8'));
