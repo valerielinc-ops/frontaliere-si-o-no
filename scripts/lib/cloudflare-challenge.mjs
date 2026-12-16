@@ -70,7 +70,9 @@ export function isAntiBotChallengeError(error) {
  * Pacer: al massimo `maxRequests` richieste per run, mai piu' di una ogni
  * `minIntervalMs`. `take()` attende il prossimo slot e lancia quando il tetto
  * e' esaurito: un run che lo supera non deve silenziosamente continuare.
- * Sicuro in concorrenza: ogni chiamata prenota il suo slot (e il suo posto nel tetto) prima di attendere.
+ * Sicuro in concorrenza: il posto nel tetto si prenota in modo sincrono e le chiamate escono in fila,
+ * una alla volta; ognuna misura l'attesa dall'uscita reale della precedente, quindi una pausa
+ * dell'event loop non fa partire insieme richieste che avevano prenotato slot futuri.
  *
  * @param {{ minIntervalMs?: number, maxRequests?: number, now?: () => number, sleep?: (ms: number) => Promise<unknown> }} [options]
  */
@@ -81,7 +83,8 @@ export function createRequestPacer({
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
   let count = 0;
-  let nextAt = null;
+  let lastAt = null;
+  let queue = Promise.resolve();
   return {
     get count() { return count; },
     get maxRequests() { return maxRequests; },
@@ -91,15 +94,25 @@ export function createRequestPacer({
         error.code = 'request_budget_exhausted';
         throw error;
       }
-      // Lo slot si PRENOTA in modo sincrono (nessun await tra controllo del tetto, conteggio e prenotazione):
-      // due take() concorrenti non leggono lo stesso istante, non partono insieme e non superano il tetto.
+      // Il posto nel tetto si prenota senza await: due take() concorrenti non superano il tetto.
       const n = ++count;
-      const current = now();
-      const slot = nextAt === null ? current : Math.max(current, nextAt);
-      nextAt = slot + minIntervalMs;
-      const wait = slot - current;
-      if (wait > 0) await sleep(wait);
-      return n;
+      // Poi si esce in fila: l'attesa si calcola dall'uscita REALE della precedente (lastAt), non da uno
+      // slot prenotato prima. Se l'event loop resta fermo piu' di un intervallo, chi segue aspetta comunque
+      // `minIntervalMs` dopo la partenza effettiva della richiesta precedente.
+      const previous = queue;
+      let release;
+      queue = new Promise((resolve) => { release = resolve; });
+      try {
+        await previous;
+        if (lastAt !== null) {
+          const wait = lastAt + minIntervalMs - now();
+          if (wait > 0) await sleep(wait);
+        }
+        lastAt = now();
+        return n;
+      } finally {
+        release();
+      }
     },
   };
 }
