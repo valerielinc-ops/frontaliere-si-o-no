@@ -11568,8 +11568,7 @@ function resetPasswordFields(snapshot) {
 const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\)/i;
 const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktive)\s*\(\s*(\d+)\s*\)/i;
 const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
-const WORKDAY_DRAFT_STATUS_RE = /\b(?:non\s+inviat[oa]|not\s+submitted)\b/gi;
-const WORKDAY_DRAFT_CTA_RE = /\b(?:continua(?:\s+la)?\s+candidatura|continue application)\b/gi;
+const WORKDAY_DRAFT_STATUS_RE = /\b(?:non\s+inviat[oa]|not\s+submitted|nicht\s+eingereicht|non\s+(?:soumise?|envoy[ée]e?))\b/gi;
 
 // fields.mjs extracts short pages as `innerText.slice(0, 300) + ' ' + innerText.slice(-600)`,
 // which repeats overlapping spans when innerText is under 900 characters.
@@ -11602,19 +11601,10 @@ function workdayDraftOnlyApplicationHistory(text, buttonTexts = []) {
   const maskedCombined = maskDraftStatus(combined);
   if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskedCombined)) return false;
   const maskedBody = maskDraftStatus(normalizedBody);
-  const maskedButtons = maskDraftStatus(buttonsText);
-  const bodyDraftTokens = maskedBody.match(/__WORKDAY_DRAFT_STATUS__|\b(?:continua(?:\s+la)?\s+candidatura|continue application|bozza|draft|incompleta)\b/gi) || [];
-  const buttonCtaMatches = maskedButtons.match(WORKDAY_DRAFT_CTA_RE) || [];
-  if (!bodyDraftTokens.length && !buttonCtaMatches.length) return false;
+  const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
   const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(combined)?.[1] || 0);
-  if (activeCount > 0) {
-    const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
-    const bodyCtaCount = (maskedBody.match(WORKDAY_DRAFT_CTA_RE) || []).length;
-    // Buttons are also reflected in DOM innerText: take the per-channel max, never sum them.
-    const ctaCount = Math.max(bodyCtaCount, buttonCtaMatches.length);
-    return Math.max(statusCount, ctaCount) >= activeCount;
-  }
-  return true;
+  // Every active record must carry its own explicit unsubmitted status; CTA labels alone are never proof.
+  return statusCount >= Math.max(1, activeCount);
 }
 
 export function accountApplicationDuplicate(snapshot, { allowCandidateHome = false } = {}) {

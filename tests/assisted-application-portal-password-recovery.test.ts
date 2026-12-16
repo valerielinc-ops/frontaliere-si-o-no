@@ -895,6 +895,12 @@ describe('bounded Workday password-reset request surface', () => {
       buttons: [{ text: 'Continue Application' }],
     }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
 
+    expect(accountApplicationDuplicate({
+      title: 'Candidate Home',
+      text: 'Active (2) Inactive (0) Not submitted In Process Continue Application',
+      buttons: [{ text: 'Continue Application' }, { text: 'Continue Application' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
     const shortMixedRepeated = 'Active (2) Inactive (0) Not submitted In Process Continue Application';
     expect(accountApplicationDuplicate({
       title: 'Candidate Home',
