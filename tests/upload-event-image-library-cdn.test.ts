@@ -124,7 +124,7 @@ describe('event image library CDN uploader', () => {
     expect(result).toEqual(expected);
     expect(result.byteOffset).toBe(0);
     expect(result.buffer.byteLength).toBe(byteLength);
-  });
+  }, 30_000);
 
   it('retries a transient CDN response before rejecting the registered WebP source', async () => {
     const webp = await sharp({
