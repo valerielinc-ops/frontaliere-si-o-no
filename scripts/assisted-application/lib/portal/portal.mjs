@@ -11568,18 +11568,50 @@ function resetPasswordFields(snapshot) {
 const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\)/i;
 const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktive)\s*\(\s*(\d+)\s*\)/i;
 const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
+const WORKDAY_DRAFT_STATUS_RE = /\b(?:non\s+inviat[oa]|not\s+submitted)\b/gi;
+const WORKDAY_DRAFT_CTA_RE = /\b(?:continua(?:\s+la)?\s+candidatura|continue application)\b/gi;
 
-function workdayDraftOnlyApplicationHistory(text) {
-  const normalized = String(text || '').normalize('NFKC');
-  if (!WORKDAY_ZERO_INACTIVE_RE.test(normalized)) return false;
-  const masked = normalized.replace(/\b(?:non\s+inviat[oa]|not\s+submitted)\b/gi, ' __WORKDAY_DRAFT_STATUS__ ');
-  if (WORKDAY_SUBMITTED_HISTORY_RE.test(masked)) return false;
-  const draftTokens = masked.match(/__WORKDAY_DRAFT_STATUS__|\b(?:continua(?:\s+la)?\s+candidatura|continue application|bozza|draft|incompleta)\b/gi) || [];
-  if (!draftTokens.length) return false;
-  const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(normalized)?.[1] || 0);
+// fields.mjs extracts short pages as `innerText.slice(0, 300) + ' ' + innerText.slice(-600)`,
+// which repeats overlapping spans when innerText is under 900 characters.
+function collapseRepeatedWindow(text) {
+  const value = String(text || '').trim();
+  if (!value) return '';
+  if (value.length <= 601 && value.length % 2 === 1) {
+    const mid = (value.length - 1) / 2;
+    if (value[mid] === ' ' && value.slice(0, mid) === value.slice(mid + 1)) return value.slice(0, mid);
+  }
+  if (value.length > 601 && value.length <= 901 && value[300] === ' ') {
+    const prefix = value.slice(0, 300);
+    const suffix = value.slice(301);
+    if (suffix.startsWith(prefix)) return suffix;
+    if (value.length === 901) {
+      for (let overlap = 299; overlap >= 20; overlap -= 1) {
+        if (prefix.endsWith(suffix.slice(0, overlap))) return prefix.slice(0, 300 - overlap) + suffix;
+      }
+    }
+  }
+  return value;
+}
+
+function workdayDraftOnlyApplicationHistory(text, buttonTexts = []) {
+  const normalizedBody = String(text || '').normalize('NFKC');
+  const buttonsText = buttonTexts.filter(Boolean).join('\n').normalize('NFKC');
+  const combined = [normalizedBody, buttonsText].filter(Boolean).join('\n');
+  if (!WORKDAY_ZERO_INACTIVE_RE.test(combined)) return false;
+  const maskDraftStatus = (value) => value.replace(WORKDAY_DRAFT_STATUS_RE, ' __WORKDAY_DRAFT_STATUS__ ');
+  const maskedCombined = maskDraftStatus(combined);
+  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskedCombined)) return false;
+  const maskedBody = maskDraftStatus(normalizedBody);
+  const maskedButtons = maskDraftStatus(buttonsText);
+  const bodyDraftTokens = maskedBody.match(/__WORKDAY_DRAFT_STATUS__|\b(?:continua(?:\s+la)?\s+candidatura|continue application|bozza|draft|incompleta)\b/gi) || [];
+  const buttonCtaMatches = maskedButtons.match(WORKDAY_DRAFT_CTA_RE) || [];
+  if (!bodyDraftTokens.length && !buttonCtaMatches.length) return false;
+  const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(combined)?.[1] || 0);
   if (activeCount > 0) {
-    const statusCount = (masked.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
-    const ctaCount = (masked.match(/\b(?:continua(?:\s+la)?\s+candidatura|continue application)\b/gi) || []).length;
+    const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
+    const bodyCtaCount = (maskedBody.match(WORKDAY_DRAFT_CTA_RE) || []).length;
+    // Buttons are also reflected in DOM innerText: take the per-channel max, never sum them.
+    const ctaCount = Math.max(bodyCtaCount, buttonCtaMatches.length);
     return Math.max(statusCount, ctaCount) >= activeCount;
   }
   return true;
@@ -11589,15 +11621,15 @@ export function accountApplicationDuplicate(snapshot, { allowCandidateHome = fal
   const headingsText = [snapshot?.title, snapshot?.heading,
     ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
     .filter(Boolean).join('\n').normalize('NFKC');
-  const text = [headingsText, snapshot?.text,
-    ...(snapshot?.buttons || []).map((button) => button?.text || button?.label || button?.ariaLabel || '')]
-    .filter(Boolean).join('\n').normalize('NFKC');
+  const buttonTexts = (snapshot?.buttons || []).map((button) => button?.text || button?.label || button?.ariaLabel || '').filter(Boolean);
+  const bodyText = [headingsText, collapseRepeatedWindow(snapshot?.text)].filter(Boolean).join('\n').normalize('NFKC');
+  const text = [bodyText, buttonTexts.join('\n')].filter(Boolean).join('\n').normalize('NFKC');
   if (ALREADY_APPLIED_RE.test(text)) return { status: 'already_applied', matchedBy: 'portal_confirmation' };
   const historySurface = APPLICATION_HISTORY_RE.test(text)
     || (allowCandidateHome && (CANDIDATE_HOME_CONTROL_RE.test(headingsText) || WORKDAY_ZERO_INACTIVE_RE.test(text)));
   if (historySurface) {
     if (EMPTY_APPLICATION_HISTORY_RE.test(text)) return { status: 'no_application_found', matchedBy: 'empty_application_list' };
-    if (workdayDraftOnlyApplicationHistory(text)) return { status: 'no_application_found', matchedBy: 'workday_draft_only' };
+    if (workdayDraftOnlyApplicationHistory(bodyText, buttonTexts)) return { status: 'no_application_found', matchedBy: 'workday_draft_only' };
     return { status: 'uncertain_application_history', matchedBy: 'application_list' };
   }
   return null;
