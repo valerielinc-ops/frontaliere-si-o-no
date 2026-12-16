@@ -498,17 +498,95 @@ async function reportFault({ group, waveId, config, docker, hostState, result, c
   }
 }
 
+/** `20261216T010008Z`: nome ordinabile dell'oggetto di un boot. */
+export function bootStamp(date) {
+  return date.toISOString().replace(/\.\d{3}Z$/u, 'Z').replace(/[-:]/gu, '');
+}
+
+/**
+ * Traccia su GCS di OGNI boot (`vm/boots/<YYYYMMDDTHHMMSSZ>.json`), anche quando la decisione e' `idle`: i log di stdout
+ * non bastano (il logging agent di COS non fa in tempo a spedire un boot di 15 s). Best-effort: un errore o un PUT appeso
+ * non cambia mai l'esito del boot (ogni scrittura ha un tetto di tempo). Niente segreti: solo i NOMI degli override.
+ * Un record senza `endedAt` = boot morto (spot rimosso, SIGKILL) dopo la decisione.
+ */
+export function makeBootRecorder({ gcs, now, note = () => {}, timeoutMs = 20000, startedMs = Date.now() }) {
+  const object = `vm/boots/${bootStamp(now)}.json`;
+  let doc = null;
+  let chain = Promise.resolve();
+  const put = () => {
+    const body = JSON.parse(JSON.stringify(doc));
+    chain = chain.then(async () => {
+      let timer;
+      try {
+        await Promise.race([
+          Promise.resolve().then(() => gcs.put(object, body, 'application/json', { attempts: 2 })),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`timeout ${timeoutMs} ms`)), timeoutMs); }),
+        ]);
+      } catch (error) {
+        note('boot-record-non-scritto', { object, error: error?.message ?? String(error) });
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+    return chain;
+  };
+  return {
+    object,
+    get doc() { return doc; },
+    /** Prima scrittura, subito dopo `decideWave`. */
+    open({ decision, config, manual, overrides }) {
+      doc = {
+        t: now.toISOString(),
+        action: decision.action,
+        reason: decision.reason,
+        waveId: decision.waveId ?? null,
+        mode: config.mode,
+        manual,
+        overrides: Object.keys(overrides ?? {}),
+        image: config.image || null,
+      };
+      return put();
+    },
+    /** Aggiorna il record in memoria (waveId di una nuova ondata, riepilogo gruppi) senza scrivere. */
+    set(patch) { if (doc) Object.assign(doc, patch); },
+    /** Scrittura finale. Se `open` non e' mai avvenuto (morto prima della decisione) lascia comunque un record minimo. */
+    close({ exitCode, error = null, signal = null }) {
+      doc ??= { t: now.toISOString(), action: null, reason: 'prima-della-decisione', waveId: null };
+      Object.assign(doc, { endedAt: new Date().toISOString(), seconds: Math.round((Date.now() - startedMs) / 1000), exitCode });
+      if (error) doc.error = String(error).slice(0, 300);
+      if (signal) doc.signal = signal;
+      return put();
+    },
+  };
+}
+
+const summarizeGroups = (state) => Object.fromEntries(Object.entries(state?.groups ?? {}).map(([id, g]) => [id, g.status]));
+
 export async function main({ env = process.env, deps = {} } = {}) {
   const startedMs = Date.now();
+  const bucket = env.CRAWLER_BUCKET || DEFAULT_CONFIG.bucket;
+  const gcs = deps.gcs ?? makeGcs({ bucket });
+  const now = deps.now ?? new Date();
+  const recorder = makeBootRecorder({ gcs, now, note: log, timeoutMs: deps.bootRecordTimeoutMs ?? 20000, startedMs });
+  try {
+    const code = await runBoot({ env, deps: { ...deps, gcs, now }, recorder, startedMs });
+    await recorder.close({ exitCode: code });
+    return code;
+  } catch (error) {
+    await recorder.close({ exitCode: 1, error: error?.message ?? String(error) });
+    throw error;
+  }
+}
+
+async function runBoot({ env, deps, recorder, startedMs }) {
   const stateDir = env.STATE_DIR || '/state';
   const hostState = env.HOST_STATE || stateDir;
   // /mnt/stateful_partition e' noexec su COS: i task lavorano in una cartella eseguibile del disco di docker.
   const hostWork = env.HOST_WORK || path.posix.join(hostState, 'work');
   const localWork = env.WORK_ROOT || path.join(stateDir, 'work');
-  const bucket = env.CRAWLER_BUCKET || DEFAULT_CONFIG.bucket;
-  const gcs = deps.gcs ?? makeGcs({ bucket });
+  const gcs = deps.gcs;
   const docker = deps.docker ?? makeDocker();
-  const now = deps.now ?? new Date();
+  const now = deps.now;
 
   const fileConfig = deps.fileConfig ?? JSON.parse(fs.readFileSync(path.join(stateDir, 'vm', 'config.json'), 'utf8'));
   const overridesText = deps.overridesText ?? await metadataAttribute('wave-overrides').catch(() => '');
@@ -520,6 +598,7 @@ export async function main({ env = process.env, deps = {} } = {}) {
   const currentState = current ? await gcs.getJson(`vm/waves/${current.waveId}.json`) : null;
   const decision = decideWave({ now, current, currentState, overrides, config });
   log('decisione', { ...decision, mode: config.mode, manual, groups: config.groups.length, concurrency: config.groupConcurrency });
+  await recorder.open({ decision, config, manual, overrides });
   if (decision.action === 'idle') return 0;
 
   let waveId = decision.waveId;
@@ -532,6 +611,7 @@ export async function main({ env = process.env, deps = {} } = {}) {
     log('ripresa', { waveId, interrotti: changed });
   } else {
     waveId = waveIdFor(now);
+    recorder.set({ waveId });
     state = newWaveState({ waveId, config, now, manual: decision.manual === true || manual });
     // Un'ondata manuale non scrive `vm/current.json` (non deve spostare la pianificazione) salvo `registerCurrent: true`:
     // cosi' decideWave la vede (nessuna ondata nelle 12 h successive, ripresa del retry se resta incompleta).
@@ -555,7 +635,8 @@ export async function main({ env = process.env, deps = {} } = {}) {
     terminating = true;
     log('segnale', { signal });
     // I gruppi `running` restano tali: il prossimo boot li marca `interrotti` e li rilancia con lo stesso WAVE_ID.
-    flush().catch(() => {}).finally(() => process.exit(143));
+    recorder.set({ groups: summarizeGroups(state) });
+    flush().catch(() => {}).then(() => recorder.close({ exitCode: 143, signal })).finally(() => process.exit(143));
   };
   if (!deps.noSignals) {
     process.on('SIGTERM', () => onSignal('SIGTERM'));
@@ -623,6 +704,7 @@ export async function main({ env = process.env, deps = {} } = {}) {
   await flush(); // rifiuta se lo stato finale non e' durevole: niente 'fine', niente uscita 0
   await gcs.put('vm/stats.json', stats).catch(() => {});
   const summary = Object.fromEntries(Object.entries(state.groups).map(([id, g]) => [id, g.status]));
+  recorder.set({ complete: state.complete, groups: summary, vmSecondsQuestoBoot: Math.round((Date.now() - startedMs) / 1000) });
   log('fine', { waveId, complete: state.complete, vmSecondsQuestoBoot: Math.round((Date.now() - startedMs) / 1000), gruppi: summary });
   return 0;
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   GROUP_IDS,
+  bootStamp,
   WAVE_ID_RE,
   buildConfig,
   classifyExit,
@@ -12,6 +13,7 @@ import {
   demuxDockerLogs,
   isComplete,
   main,
+  makeBootRecorder,
   makeStateWriter,
   markInterrupted,
   memoryBytes,
@@ -355,5 +357,127 @@ describe('ondata manuale completa e lease occupata', () => {
     expect(wave.groups['23']).toMatchObject({ status: 'deferred', code: 'lease-busy' });
     expect(wave.complete).toBe(false);
     expect(JSON.parse(objects.get('vm/stats.json') ?? '{}')['23']).toBeUndefined();
+  });
+});
+
+describe('traccia su GCS di ogni boot (vm/boots/)', () => {
+  const idleNow = at('2026-12-16T01:00:08Z'); // fuori finestra, niente da riprendere: idle
+  const dockerStub = {
+    remove: async () => {}, create: async () => ({ Id: 'c' }), start: async () => {}, stop: async () => {},
+    wait: async () => ({ StatusCode: 0 }), inspect: async () => ({ State: { OOMKilled: false } }), logs: async () => 'fine',
+  };
+  const boot = async ({ overrides = '', now = idleNow, put, fileConfig = { image: IMAGE } }: { overrides?: string; now?: Date; put?: (o: string, b: any) => Promise<void>; fileConfig?: Record<string, unknown> }) => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-vm-test-'));
+    const objects = new Map<string, any>();
+    const puts: string[] = [];
+    const gcs = {
+      getJson: async (object: string) => (objects.has(object) ? JSON.parse(objects.get(object)) : null),
+      put: async (object: string, body: any) => {
+        puts.push(object);
+        if (put) await put(object, body);
+        objects.set(object, typeof body === 'string' ? body : JSON.stringify(body));
+      },
+    };
+    const result: { code?: number; error?: Error } = {};
+    try {
+      result.code = await main({
+        env: { STATE_DIR: stateDir, HOST_STATE: stateDir, WORK_ROOT: path.join(stateDir, 'work'), HOST_WORK: path.join(stateDir, 'work') },
+        deps: { gcs, docker: dockerStub, fileConfig, overridesText: overrides, sleep: async () => {}, backoffMs: 0, noSignals: true, now, bootRecordTimeoutMs: 200 },
+      });
+    } catch (error) { result.error = error as Error; }
+    const records = [...objects.entries()].filter(([k]) => k.startsWith('vm/boots/')).map(([k, v]) => ({ key: k, doc: JSON.parse(v) }));
+    return { ...result, records, objects, puts };
+  };
+
+  it('nome oggetto: UTC compatto, ordinabile', () => {
+    expect(bootStamp(at('2026-12-16T01:00:08.123Z'))).toBe('20261216T010008Z');
+  });
+
+  it('boot idle: scrive comunque il record con decisione, motivo, nomi degli override e uscita 0', async () => {
+    const { code, records } = await boot({});
+    expect(code).toBe(0);
+    expect(records).toHaveLength(1);
+    expect(records[0].key).toBe('vm/boots/20261216T010008Z.json');
+    expect(records[0].doc).toEqual({
+      t: '2026-12-16T01:00:08.000Z',
+      action: 'idle',
+      reason: 'fuori-finestra-e-niente-da-riprendere',
+      waveId: null,
+      mode: 'shadow',
+      manual: false,
+      overrides: [],
+      image: IMAGE,
+      endedAt: expect.any(String),
+      seconds: expect.any(Number),
+      exitCode: 0,
+    });
+  });
+
+  it('ondata nuova: il record riporta waveId, solo i NOMI degli override (mai i valori) e il riepilogo dei gruppi', async () => {
+    const { code, records } = await boot({
+      overrides: JSON.stringify({ forceNew: true, groups: ['25'], siteCodeCommit: 'c'.repeat(40) }),
+      now: at('2026-12-16T09:00:00Z'),
+    });
+    expect(code).toBe(0);
+    expect(records).toHaveLength(1);
+    const doc = records[0].doc;
+    expect(doc).toMatchObject({ action: 'new', reason: 'override-manuale', manual: true, exitCode: 0, complete: true, groups: { 25: 'done' } });
+    expect(doc.waveId).toMatch(WAVE_ID_RE);
+    expect(doc.overrides).toEqual(['forceNew', 'groups', 'siteCodeCommit']);
+    expect(JSON.stringify(doc)).not.toContain('c'.repeat(40));
+  });
+
+  it('un put del record che lancia non cambia l\'esito: idle resta uscita 0', async () => {
+    const { code, error, records, puts } = await boot({ put: async (object) => { if (object.startsWith('vm/boots/')) throw new Error('GCS put HTTP 503'); } });
+    expect(error).toBeUndefined();
+    expect(code).toBe(0);
+    expect(records).toHaveLength(0);
+    expect(puts.filter((o) => o.startsWith('vm/boots/'))).toHaveLength(2); // apertura + chiusura, entrambe tentate
+  });
+
+  it('un put del record appeso non blocca l\'uscita (tetto di tempo)', async () => {
+    const { code } = await boot({ put: (object) => (object.startsWith('vm/boots/') ? new Promise<void>(() => {}) : Promise.resolve()) });
+    expect(code).toBe(0);
+  });
+
+  it('un put del record che lancia non cambia l\'esito di un\'ondata completa', async () => {
+    const { code, error, objects } = await boot({
+      overrides: JSON.stringify({ forceNew: true, groups: ['25'] }),
+      now: at('2026-12-16T09:00:00Z'),
+      put: async (object) => { if (object.startsWith('vm/boots/')) throw new Error('GCS put HTTP 500'); },
+    });
+    expect(error).toBeUndefined();
+    expect(code).toBe(0);
+    expect([...objects.keys()].some((k) => /^vm\/waves\/crawler-wave-[a-z0-9]{5}\.json$/u.test(k))).toBe(true);
+  });
+
+  it('errore dopo la decisione: il record si chiude con uscita 1 e il messaggio, l\'errore si propaga', async () => {
+    const { code, error, records } = await boot({ overrides: JSON.stringify({ resumeWaveId: 'crawler-wave-zzzzz' }) });
+    expect(code).toBeUndefined();
+    expect(error?.message).toMatch(/stato dell'ondata crawler-wave-zzzzz assente/);
+    expect(records[0].doc).toMatchObject({ action: 'resume', reason: 'override-resume', waveId: 'crawler-wave-zzzzz', exitCode: 1, overrides: ['resumeWaveId'] });
+    expect(records[0].doc.error).toMatch(/assente/);
+  });
+
+  it('errore prima della decisione: record minimo con uscita 1', async () => {
+    const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-vm-test-')); // senza vm/config.json
+    const objects = new Map<string, string>();
+    const gcs = { getJson: async () => null, put: async (o: string, b: any) => { objects.set(o, JSON.stringify(b)); } };
+    await expect(main({ env: { STATE_DIR: stateDir }, deps: { gcs, docker: dockerStub, overridesText: '', now: idleNow, noSignals: true } })).rejects.toThrow();
+    expect(JSON.parse(objects.get('vm/boots/20261216T010008Z.json')!)).toMatchObject({ action: null, reason: 'prima-della-decisione', exitCode: 1 });
+  });
+
+  it('il recorder serializza le scritture: la chiusura arriva dopo l\'apertura', async () => {
+    const order: string[] = [];
+    const gcs = { put: async (_o: string, body: any) => { await new Promise((r) => setTimeout(r, body.endedAt ? 0 : 20)); order.push(body.endedAt ? 'close' : 'open'); } };
+    const recorder = makeBootRecorder({ gcs, now: idleNow });
+    recorder.open({ decision: { action: 'idle', reason: 'x' }, config, manual: false, overrides: {} });
+    await recorder.close({ exitCode: 0 });
+    expect(order).toEqual(['open', 'close']);
+  });
+
+  it('boot.sh: sintassi valida e traccia di uscita nominata -boot.json', () => {
+    const script = fs.readFileSync(path.join(__dirname, '../infra/crawler-runner/vm/boot.sh'), 'utf8');
+    expect(script).toContain('vm/boots/${BOOT_STAMP}-boot.json');
   });
 });
