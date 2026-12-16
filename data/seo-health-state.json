@@ -1,32 +1,40 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-16T00:29:04.132Z",
+  "lastRunAt": "2026-12-16T15:29:48.964Z",
   "findings": {
     "cloudflare-5xx-persistent|https://gh-nanako.frontaliereticino.ch/github/webhook": {
       "code": "cloudflare-5xx-persistent",
       "url": "https://gh-nanako.frontaliereticino.ch/github/webhook",
-      "consecutiveRuns": 1,
+      "consecutiveRuns": 2,
       "firstSeenAt": "2026-12-16T00:29:04.132Z",
-      "lastSeenAt": "2026-12-16T00:29:04.132Z",
-      "detail": "edge=502 count=159 live=502 surface=github-webhook-nanako"
-    },
-    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2053/": {
-      "code": "cloudflare-5xx-persistent",
-      "url": "https://frontaliereticino.ch:2053/",
-      "consecutiveRuns": 1,
-      "firstSeenAt": "2026-12-16T00:29:04.132Z",
-      "lastSeenAt": "2026-12-16T00:29:04.132Z",
-      "detail": "edge=503 count=1 live=503 surface=other"
+      "lastSeenAt": "2026-12-16T15:29:48.964Z",
+      "detail": "edge=502 count=161 live=502 surface=github-webhook-nanako"
     },
     "cloudflare-5xx-persistent|https://frontaliereticino.ch:8443/": {
       "code": "cloudflare-5xx-persistent",
       "url": "https://frontaliereticino.ch:8443/",
-      "consecutiveRuns": 1,
+      "consecutiveRuns": 2,
       "firstSeenAt": "2026-12-16T00:29:04.132Z",
-      "lastSeenAt": "2026-12-16T00:29:04.132Z",
+      "lastSeenAt": "2026-12-16T15:29:48.964Z",
+      "detail": "edge=503 count=3 live=503 surface=other"
+    },
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2053/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://frontaliereticino.ch:2053/",
+      "consecutiveRuns": 2,
+      "firstSeenAt": "2026-12-16T00:29:04.132Z",
+      "lastSeenAt": "2026-12-16T15:29:48.964Z",
+      "detail": "edge=503 count=1 live=503 surface=other"
+    },
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2087/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://frontaliereticino.ch:2087/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-16T15:29:48.964Z",
+      "lastSeenAt": "2026-12-16T15:29:48.964Z",
       "detail": "edge=503 count=1 live=503 surface=other"
     }
   },
   "cleanRuns": 0,
-  "lastActionable": false
+  "lastActionable": true
 }
