@@ -24,7 +24,7 @@ vi.mock('../scripts/assisted-application/lib/portal/fill.mjs', async importOrigi
   }),
 }));
 
-import { dismissCookieBanner, handleAuth, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const host = 'swarovski.wd3.myworkdayjobs.com';
@@ -839,4 +839,73 @@ describe('bounded Workday password-reset request surface', () => {
     expect(SUBMIT_RE.test('Inoltra')).toBe(true);
     expect(SUBMIT_RE.test('Inoltra la candidatura')).toBe(true);
   }, 20_000);
+
+  it('classifies Italian Workday Candidate Home empty and draft-only application history fail-closed', () => {
+    expect(accountApplicationDuplicate({
+      title: 'Le mie informazioni',
+      heading: 'Le mie informazioni',
+      text: 'Home page candidato Avvisi di offerte di lavoro Come ci hai conosciuto? Salva e continua',
+      buttons: [{ text: 'Home page candidato' }, { text: 'Salva e continua' }],
+    })).toBeNull();
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      heading: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (0)\nInattive (0)\nNon hai inviato alcuna candidatura.',
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'empty_application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      heading: 'Le mie candidature',
+      text: 'Le mie candidature\nAttive (1)\nInattive (0)\nIncisore JR134420 Stato della candidatura: Non inviata',
+      buttons: [{ text: 'Continua candidatura' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'workday_draft_only' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      heading: 'Le mie candidature',
+      text: 'Le mie candidature\nAttive (1)\nInattive (0)\nIncisore JR134420 Stato della candidatura: In valutazione',
+      buttons: [{ text: 'Ritira' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      heading: 'Le mie candidature',
+      text: 'Le mie candidature\nAttive (1)\nInattive (1)\nIncisore JR134420 Stato della candidatura: Non inviata',
+      buttons: [{ text: 'Continua candidatura' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    const shortDraftRepeated = 'Home page candidato Le mie candidature Attive (1) Inattive (0) Incisore Stato della candidatura: Non inviata Continua candidatura';
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: `${shortDraftRepeated} ${shortDraftRepeated}`,
+      buttons: [{ text: 'Continua candidatura' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'no_application_found', matchedBy: 'workday_draft_only' });
+
+    const shortSubmittedRepeated = 'Home page candidato Le mie candidature Attive (1) Inattive (0) Incisore Stato della candidatura: Inviata Ritira';
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: `${shortSubmittedRepeated} ${shortSubmittedRepeated}`,
+      buttons: [{ text: 'Ritira' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Candidate Home',
+      text: 'Active (2) Inactive (0) Not submitted In Process Continue Application',
+      buttons: [{ text: 'Continue Application' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Candidate Home',
+      text: 'Active (2) Inactive (0) Not submitted In Process Continue Application',
+      buttons: [{ text: 'Continue Application' }, { text: 'Continue Application' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    const shortMixedRepeated = 'Active (2) Inactive (0) Not submitted In Process Continue Application';
+    expect(accountApplicationDuplicate({
+      title: 'Candidate Home',
+      text: `${shortMixedRepeated} ${shortMixedRepeated}`,
+      buttons: [{ text: 'Continue Application' }],
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+  });
 });

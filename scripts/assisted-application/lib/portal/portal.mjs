@@ -129,8 +129,9 @@ export function passwordResetRequestAcknowledged(text) {
 }
 const PASSWORD_RESET_REFUSED_RE = /(?:expired|invalid|not valid|cannot be used|could not be reset|abgelaufen|ungültig|nicht gültig|expiré|invalide|scadut[oa]|non valido|rifiutat[oa])/i;
 const ALREADY_APPLIED_RE = /(?:already applied|application already (?:exists|submitted|received)|you have already applied|déjà postulé|déjà candidaté|bereits beworben|bereits eine bewerbung|già candid(?:at[oa]|at[oa])|hai già inviato la candidatura|già presentata la candidatura)/iu;
-const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|i miei invii)/iu;
-const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show)?|no submitted applications|you (?:have not|haven't) applied|aucune candidature|aucune demande de candidature|aucune application|vous n'avez pas de candidatures|keine bewerbungen|noch keine bewerbungen|keine bewerbungen vorhanden|nessuna candidatura|non hai ancora presentato la candidatura)/iu;
+const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|candidature attive|i miei invii)/iu;
+const CANDIDATE_HOME_CONTROL_RE = /^(?:candidate\s+home|home\s+page\s+candidat[oa]|accueil\s+candidat|kandidaten[-\s]*startseite|startseite\s*\(?\s*kandidat(?:en|innen)?\s*\)?)$/iu;
+const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatura|non hai (?:ancora )?candidature|\b(?:attive|active|actives?|aktive)\s*\(\s*0\s*\)[\s\S]{0,160}\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\))/iu;
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 // The extension injects this same classic-script module before its filler.
 export const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, isIdentityEmailCaption, addressContextContract } = globalThis.AssistedApplyControls;
@@ -11564,13 +11565,61 @@ function resetPasswordFields(snapshot) {
   return { password: fields[newPassword], confirmation: fields[confirmation], formId: String(fields[0].formId) };
 }
 
-function accountApplicationDuplicate(snapshot) {
-  const text = [snapshot?.title, snapshot?.heading, snapshot?.text,
+const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\)/i;
+const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktive)\s*\(\s*(\d+)\s*\)/i;
+const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
+const WORKDAY_DRAFT_STATUS_RE = /\b(?:non\s+inviat[oa]|not\s+submitted|nicht\s+eingereicht|non\s+(?:soumise?|envoy[ée]e?))\b/gi;
+
+// fields.mjs extracts short pages as `innerText.slice(0, 300) + ' ' + innerText.slice(-600)`,
+// which repeats overlapping spans when innerText is under 900 characters.
+function collapseRepeatedWindow(text) {
+  const value = String(text || '').trim();
+  if (!value) return '';
+  if (value.length <= 601 && value.length % 2 === 1) {
+    const mid = (value.length - 1) / 2;
+    if (value[mid] === ' ' && value.slice(0, mid) === value.slice(mid + 1)) return value.slice(0, mid);
+  }
+  if (value.length > 601 && value.length <= 901 && value[300] === ' ') {
+    const prefix = value.slice(0, 300);
+    const suffix = value.slice(301);
+    if (suffix.startsWith(prefix)) return suffix;
+    if (value.length === 901) {
+      for (let overlap = 299; overlap >= 20; overlap -= 1) {
+        if (prefix.endsWith(suffix.slice(0, overlap))) return prefix.slice(0, 300 - overlap) + suffix;
+      }
+    }
+  }
+  return value;
+}
+
+function workdayDraftOnlyApplicationHistory(text, buttonTexts = []) {
+  const normalizedBody = String(text || '').normalize('NFKC');
+  const buttonsText = buttonTexts.filter(Boolean).join('\n').normalize('NFKC');
+  const combined = [normalizedBody, buttonsText].filter(Boolean).join('\n');
+  if (!WORKDAY_ZERO_INACTIVE_RE.test(combined)) return false;
+  const maskDraftStatus = (value) => value.replace(WORKDAY_DRAFT_STATUS_RE, ' __WORKDAY_DRAFT_STATUS__ ');
+  const maskedCombined = maskDraftStatus(combined);
+  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskedCombined)) return false;
+  const maskedBody = maskDraftStatus(normalizedBody);
+  const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
+  const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(combined)?.[1] || 0);
+  // Every active record must carry its own explicit unsubmitted status; CTA labels alone are never proof.
+  return statusCount >= Math.max(1, activeCount);
+}
+
+export function accountApplicationDuplicate(snapshot, { allowCandidateHome = false } = {}) {
+  const headingsText = [snapshot?.title, snapshot?.heading,
     ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
     .filter(Boolean).join('\n').normalize('NFKC');
+  const buttonTexts = (snapshot?.buttons || []).map((button) => button?.text || button?.label || button?.ariaLabel || '').filter(Boolean);
+  const bodyText = [headingsText, collapseRepeatedWindow(snapshot?.text)].filter(Boolean).join('\n').normalize('NFKC');
+  const text = [bodyText, buttonTexts.join('\n')].filter(Boolean).join('\n').normalize('NFKC');
   if (ALREADY_APPLIED_RE.test(text)) return { status: 'already_applied', matchedBy: 'portal_confirmation' };
-  if (APPLICATION_HISTORY_RE.test(text)) {
+  const historySurface = APPLICATION_HISTORY_RE.test(text)
+    || (allowCandidateHome && (CANDIDATE_HOME_CONTROL_RE.test(headingsText) || WORKDAY_ZERO_INACTIVE_RE.test(text)));
+  if (historySurface) {
     if (EMPTY_APPLICATION_HISTORY_RE.test(text)) return { status: 'no_application_found', matchedBy: 'empty_application_list' };
+    if (workdayDraftOnlyApplicationHistory(bodyText, buttonTexts)) return { status: 'no_application_found', matchedBy: 'workday_draft_only' };
     return { status: 'uncertain_application_history', matchedBy: 'application_list' };
   }
   return null;
@@ -11581,6 +11630,22 @@ function isApplicationHistoryPage(snapshot) {
     ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
     .filter(Boolean).join('\n');
   return APPLICATION_HISTORY_RE.test(headings);
+}
+
+function findHistoryLinkControl(snapshot) {
+  return (snapshot?.links || []).find((link) => APPLICATION_HISTORY_RE.test(
+    `${link?.text || ''} ${link?.label || ''} ${link?.ariaLabel || ''} ${link?.title || ''}`,
+  ) && Number(link?.frame || 0) === 0 && typeof link?.href === 'string'
+    && /^[\w-]{1,80}$/.test(String(link.id || ''))) || null;
+}
+
+function findCandidateHomeControl(snapshot) {
+  return [...(snapshot?.buttons || []), ...(snapshot?.links || [])].find((control) => {
+    if (Number(control?.frame || 0) !== 0 || control?.disabled) return false;
+    if (!/^[\w-]{1,80}$/.test(String(control?.id || ''))) return false;
+    const label = `${control?.text || ''} ${control?.label || ''} ${control?.ariaLabel || ''} ${control?.title || ''}`.trim();
+    return APPLICATION_HISTORY_RE.test(label) || CANDIDATE_HOME_CONTROL_RE.test(label);
+  }) || null;
 }
 
 function exactHttpsPortalHostUrl(value, host) {
@@ -14328,35 +14393,70 @@ export async function submitViaPortal(ctx) {
       return handoff('account_application_history_uncertain');
     }
 
+    let navigatedCandidateHome = false;
     if (!isApplicationHistoryPage(view)) {
-      const historyLink = (view?.links || []).find((link) => APPLICATION_HISTORY_RE.test(
-        `${link?.text || ''} ${link?.label || ''} ${link?.ariaLabel || ''} ${link?.title || ''}`,
-      ) && Number(link?.frame || 0) === 0 && typeof link?.href === 'string'
-        && /^[\w-]{1,80}$/.test(String(link.id || '')));
-      let historyTarget = null;
-      try {
-        if (historyLink) historyTarget = new URL(historyLink.href, current);
-      } catch {
-        historyTarget = null;
+      let historyLink = findHistoryLinkControl(view);
+      if (!historyLink) {
+        const candidateHomeControl = findCandidateHomeControl(view);
+        if (candidateHomeControl) {
+          try {
+            await clickButton(page, candidateHomeControl);
+            navigatedCandidateHome = true;
+            await settle(page);
+            for (let attempt = 0; attempt < 6; attempt += 1) {
+              historyView = await extractFields(page, NAVIGATION);
+              historyLink = findHistoryLinkControl(historyView);
+              const landedHeadings = [historyView?.title, historyView?.heading,
+                ...(historyView?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
+                .filter(Boolean).join('\n');
+              if (isApplicationHistoryPage(historyView)
+                || Boolean(historyLink)
+                || CANDIDATE_HOME_CONTROL_RE.test(landedHeadings)
+                || WORKDAY_ZERO_INACTIVE_RE.test(String(historyView?.text || ''))
+                || /\/userHome(?:[/?#]|$)/i.test(String(page.url() || ''))) {
+                break;
+              }
+              await page.waitForTimeout(400);
+            }
+            const landedOrigin = new URL(page.url()).origin;
+            if (landedOrigin !== current.origin) {
+              const finding = { status: 'uncertain_application_history', matchedBy: 'untrusted_history_origin' };
+              evidence.accountRecovery = { applicationCheck: finding };
+              return handoff('account_application_history_uncertain');
+            }
+          } catch {
+            const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
+            evidence.accountRecovery = { applicationCheck: finding };
+            return handoff('account_application_history_uncertain');
+          }
+        }
       }
-      if (!historyTarget || historyTarget.protocol !== 'https:' || historyTarget.origin !== current.origin
-        || historyTarget.username || historyTarget.password) {
-        const finding = { status: 'uncertain_application_history', matchedBy: 'history_unavailable' };
-        evidence.accountRecovery = { applicationCheck: finding };
-        return handoff('account_application_history_uncertain');
-      }
-      try {
-        await page.goto(historyTarget.href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-        await settle(page);
-        historyView = await extractFields(page, NAVIGATION);
-      } catch {
-        const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
-        evidence.accountRecovery = { applicationCheck: finding };
-        return handoff('account_application_history_uncertain');
+      if (!isApplicationHistoryPage(historyView) && (!navigatedCandidateHome || historyLink)) {
+        let historyTarget = null;
+        try {
+          if (historyLink) historyTarget = new URL(historyLink.href, current);
+        } catch {
+          historyTarget = null;
+        }
+        if (!historyTarget || historyTarget.protocol !== 'https:' || historyTarget.origin !== current.origin
+          || historyTarget.username || historyTarget.password) {
+          const finding = { status: 'uncertain_application_history', matchedBy: 'history_unavailable' };
+          evidence.accountRecovery = { applicationCheck: finding };
+          return handoff('account_application_history_uncertain');
+        }
+        try {
+          await page.goto(historyTarget.href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+          await settle(page);
+          historyView = await extractFields(page, NAVIGATION);
+        } catch {
+          const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
+          evidence.accountRecovery = { applicationCheck: finding };
+          return handoff('account_application_history_uncertain');
+        }
       }
     }
 
-    const finding = accountApplicationDuplicate(historyView);
+    const finding = accountApplicationDuplicate(historyView, { allowCandidateHome: navigatedCandidateHome });
     if (finding?.status === 'already_applied') {
       evidence.accountRecovery = { applicationCheck: finding };
       return handoff('account_application_already_applied');
@@ -14373,7 +14473,7 @@ export async function submitViaPortal(ctx) {
       try {
         await page.goto(currentUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
         await settle(page);
-        Object.assign(view, await extractFields(page, NAVIGATION));
+        Object.assign(view, await extractFields(page));
       } catch {
         recoveredApplicationHistoryChecked = false;
         evidence.accountRecovery = { applicationCheck: {
