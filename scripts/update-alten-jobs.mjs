@@ -162,15 +162,34 @@ async function readPageSnapshot(page) {
   return { title, content, html };
 }
 
+/**
+ * Errore di challenge non sciolta dopo la grazia, oppure null. Lo status HTTP e
+ * l'header `cf-mitigated` della navigazione vanno passati: una challenge con un
+ * titolo che il rilevatore non conosce e un corpo grande si riconosce solo dal
+ * rifiuto (403/429/503), e senza riconoscerla il gradino attende fino al timeout
+ * invece di passare al successivo.
+ *
+ * @param {{ title?: string, html?: string, status?: number, cfMitigated?: string|null }} snapshot
+ * @param {{ startedAt: number, now?: number, tier?: string, graceMs?: number }} options
+ */
+export function altenChallengeError(snapshot, { startedAt, now = Date.now(), tier, graceMs = ALTEN_CHALLENGE_GRACE_MS } = {}) {
+  if (!isCloudflareChallenge({
+    title: snapshot.title,
+    html: snapshot.html,
+    status: snapshot.status,
+    cfMitigated: snapshot.cfMitigated,
+  })) return null;
+  const waitedMs = now - startedAt;
+  if (waitedMs < graceMs) return null;
+  return new AntiBotChallengeError(
+    `ALTEN anti-bot challenge not cleared after ${Math.round(waitedMs / 1000)}s (tier ${tier || 'n/a'}, title "${String(snapshot.title).slice(0, 40)}")`,
+    { tier, waitedMs, title: snapshot.title },
+  );
+}
+
 function throwIfChallengeStuck(snapshot, startedAt, tier) {
-  if (!isCloudflareChallenge({ title: snapshot.title, html: snapshot.html })) return;
-  const waitedMs = Date.now() - startedAt;
-  if (waitedMs >= ALTEN_CHALLENGE_GRACE_MS) {
-    throw new AntiBotChallengeError(
-      `ALTEN anti-bot challenge not cleared after ${Math.round(waitedMs / 1000)}s (tier ${tier || 'n/a'}, title "${String(snapshot.title).slice(0, 40)}")`,
-      { tier, waitedMs, title: snapshot.title },
-    );
-  }
+  const error = altenChallengeError(snapshot, { startedAt, tier });
+  if (error) throw error;
 }
 
 async function waitForListing(page, { tier } = {}) {
@@ -183,7 +202,7 @@ async function waitForListing(page, { tier } = {}) {
     if (isAltenListingPageReady({ snapshot, previousSnapshot })) {
       return { ...snapshot, sourceReadComplete: true };
     }
-    throwIfChallengeStuck({ title, html }, started, tier);
+    throwIfChallengeStuck({ title, html, ...(page.altenLastNavigation || {}) }, started, tier);
     previousSnapshot = snapshot;
     await page.waitForTimeout(1000);
   }
@@ -201,7 +220,7 @@ async function waitForDetail(page, { tier } = {}) {
       || /Responsibilities/i.test(content || '')
       || /wp-block-jobboard-offer/i.test(html);
     if (isAltenPage && hasJobContent) return true;
-    throwIfChallengeStuck({ title, html }, started, tier);
+    throwIfChallengeStuck({ title, html, ...(page.altenLastNavigation || {}) }, started, tier);
     await page.waitForTimeout(1000);
   }
   return false;
@@ -249,7 +268,14 @@ async function withBrowser(fn, { tier = 'browser-primary', pacer = RUN_PACER } =
   const originalGoto = page.goto.bind(page);
   page.goto = async (url, options) => {
     await pacer.take(String(url));
-    return originalGoto(url, options);
+    const response = await originalGoto(url, options);
+    // Status e `cf-mitigated` dell'ultima navigazione: servono al rilevatore
+    // della challenge quando il titolo non basta (vedi altenChallengeError).
+    page.altenLastNavigation = {
+      status: typeof response?.status === 'function' ? response.status() : 0,
+      cfMitigated: typeof response?.headers === 'function' ? (response.headers()['cf-mitigated'] ?? null) : null,
+    };
+    return response;
   };
   page.altenTier = tier;
   page.altenPacer = pacer;

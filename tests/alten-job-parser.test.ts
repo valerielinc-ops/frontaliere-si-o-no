@@ -13,6 +13,7 @@ import {
   ALTEN_ACCESS_TIERS,
   ALTEN_MIN_REQUEST_INTERVAL_MS,
   ALTEN_MAX_PAGE_REQUESTS_PER_RUN,
+  altenChallengeError,
 } from '../scripts/update-alten-jobs.mjs';
 import { AntiBotChallengeError } from '../scripts/lib/cloudflare-challenge.mjs';
 import { splitSwissLocalitySentences } from '../scripts/lib/swiss-locality-sentence-split.mjs';
@@ -237,5 +238,34 @@ describe('alten-job-parser', () => {
   it('classifies a stuck anti-bot challenge as transient (keep existing data) for the crawler outcome', () => {
     const error = new AntiBotChallengeError('ALTEN anti-bot challenge not cleared after 20s', { tier: 'browser-primary' });
     expect(isTransientAltenBrowserError(error)).toBe(true);
+  });
+});
+
+describe('altenChallengeError', () => {
+  // Pagina di challenge con un titolo che il rilevatore non conosce e un corpo
+  // oltre i 20.000 caratteri: si riconosce solo dallo status della navigazione.
+  const bigChallenge = {
+    title: 'ALTEN Switzerland',
+    html: `<html><body>${'x'.repeat(25_000)}<div class="cf-turnstile"></div></body></html>`,
+  };
+
+  it('recognizes a large challenge page from the 403 of the navigation after the grace', () => {
+    const error = altenChallengeError({ ...bigChallenge, status: 403 }, { startedAt: 0, now: 21_000, tier: 'browser-primary', graceMs: 20_000 });
+    expect(error).toBeInstanceOf(AntiBotChallengeError);
+    expect(error?.code).toBe('anti_bot_challenge');
+    expect(error?.tier).toBe('browser-primary');
+  });
+
+  it('waits for the grace before giving up on the tier', () => {
+    expect(altenChallengeError({ ...bigChallenge, status: 403 }, { startedAt: 0, now: 5_000, graceMs: 20_000 })).toBeNull();
+  });
+
+  it('does not flag the same large page when the navigation answered 200', () => {
+    expect(altenChallengeError({ ...bigChallenge, status: 200 }, { startedAt: 0, now: 21_000, graceMs: 20_000 })).toBeNull();
+  });
+
+  it('trusts the cf-mitigated header of the navigation', () => {
+    const error = altenChallengeError({ title: 'ALTEN Switzerland', html: '<html></html>', status: 200, cfMitigated: 'challenge' }, { startedAt: 0, now: 21_000, graceMs: 20_000 });
+    expect(error?.code).toBe('anti_bot_challenge');
   });
 });
