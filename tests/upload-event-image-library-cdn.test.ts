@@ -1,17 +1,41 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import sharp from 'sharp';
 import {
   LICENSED_PHOTO_RESTRICTIONS,
   validateEventImageRegistryForPublishedEvents,
   validateGeneratedImageRecordWithRegistry,
 } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { createFacebookEventOgJpeg } from '../scripts/lib/facebook-event-og-image.mjs';
 
 const ROOT = resolve(__dirname, '..');
 const UPLOADER = resolve(ROOT, 'scripts/upload-event-image-library-cdn.mjs');
 const BASE_FIXTURE = resolve(ROOT, 'tests/__fixtures__/license-audit/event-image-library.json');
 
 describe('event image library CDN uploader', () => {
+  it('creates a Facebook-compatible 1200×675 JPEG from a library WebP', async () => {
+    const webp = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).webp().toBuffer();
+
+    const jpeg = await createFacebookEventOgJpeg(webp);
+
+    await expect(sharp(jpeg).metadata()).resolves.toMatchObject({ format: 'jpeg', width: 1200, height: 675 });
+  });
+
+  it('rejects non-WebP or unregistered dimensions instead of labelling them as a preview JPEG', async () => {
+    const wrongSize = await sharp({
+      create: { width: 640, height: 360, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).webp().toBuffer();
+    const png = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).png().toBuffer();
+
+    await expect(createFacebookEventOgJpeg(wrongSize)).rejects.toThrow('expected 1200×675 WebP');
+    await expect(createFacebookEventOgJpeg(png)).rejects.toThrow('expected 1200×675 WebP');
+  });
+
   it('tolerates an unreferenced legacy photo but keeps its upload validation strict', () => {
     const registry = JSON.parse(readFileSync(BASE_FIXTURE, 'utf8'));
     const generated = registry.assets[0];
@@ -57,5 +81,6 @@ describe('event image library CDN uploader', () => {
     const uploaderSource = readFileSync(UPLOADER, 'utf8');
     expect(uploaderSource).toContain('validateEventImageRegistryForPublishedEvents([], registry)');
     expect(uploaderSource).toContain('validateGeneratedImageRecordWithRegistry(record, registry)');
+    expect(uploaderSource).toContain('await ensureFacebookOgJpegs(assets, registry, assetDir)');
   });
 });

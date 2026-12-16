@@ -2466,3 +2466,88 @@ describe('event navigation uses localized destinations', () => {
     }
   });
 });
+
+describe('event Facebook OG previews', () => {
+  const publishedImageEvent = {
+    ...EVENT,
+    id: 'event-library:facebook-preview',
+    title: 'Concerto d’estate a Lugano',
+    titleByLocale: { en: 'Summer concert in Lugano' },
+    startDate: '2026-07-04',
+    imageUrl: '/images/events/library/event-musica-ticino-confine-primavera-estate.webp',
+    imageAssetId: 'event-musica-ticino-confine-primavera-estate',
+    imageLicense: 'generated-provider',
+    imageLicenseUrl: 'https://openai.com/policies/terms-of-use/',
+    imageCredit: 'frontaliereticino.ch',
+    imageProvider: 'openai-codex',
+  };
+  const expectedJpeg = 'https://cdn.frontaliereticino.ch/images/events/library/event-musica-ticino-confine-primavera-estate.jpg';
+
+  function expectFacebookJpegPreview(html: string, alt: string) {
+    expect(html).toContain(`<meta property="og:image" content="${expectedJpeg}">`);
+    expect(html).toContain('<meta property="og:image:width" content="1200">');
+    expect(html).toContain('<meta property="og:image:height" content="675">');
+    expect(html).toContain('<meta property="og:image:type" content="image/jpeg">');
+    expect(html).toContain(`<meta property="og:image:alt" content="${alt}">`);
+    expect(html).toContain(`<meta name="twitter:image" content="${expectedJpeg}">`);
+    expect(html).not.toContain('og-image.png');
+  }
+
+  it('uses a validated visible event image across the event listing page families', () => {
+    const events = [publishedImageEvent] as never[];
+    const distDir = os.tmpdir();
+    const detailHref = (event: { id: string }) => `/event/${event.id}/`;
+    const byComune = new Map([['Lugano', events]]);
+    const pages = [
+      renderHubPage({ locale: 'en', canton: 'TI', events, byComune: byComune as never, dateStamp: '2026-06-30', weekendDays: new Set(), distDir, detailHref }),
+      renderEventsIndexPage({ locale: 'en', cantonStats: [{ canton: 'TI', eventCount: 1, comuneCount: 1 }], events, dateStamp: '2026-06-30', weekendDays: new Set(), distDir, detailHref }),
+      renderComunePage({ locale: 'en', canton: 'TI', comune: 'Lugano', events, dateStamp: '2026-06-30', weekendDays: new Set(), distDir, detailHref }),
+      renderOtherEventsPage({ locale: 'en', canton: 'TI', events, dateStamp: '2026-06-30', weekendDays: new Set(), distDir, detailHref }),
+      renderOverflowLadderPage({ locale: 'en', canton: 'TI', comune: 'Lugano', events: [...events, { ...publishedImageEvent, id: 'event-library:facebook-preview-2' }] as never, cap: 0, page: 1, dateStamp: '2026-06-30', distDir, detailHref }),
+      renderDigestPage({ def: DIGESTS.find((digest) => digest.key === 'weekend')!, locale: 'en', canton: 'TI', events, dateStamp: '2026-06-30', distDir, detailHref }),
+      renderHistoricalEventsArchivePage({ locale: 'en', entries: [{ event: publishedImageEvent, canton: 'TI', comune: 'Lugano', slug: 'concerto-estate' }], page: 1, pageCount: 1, distDir }),
+    ];
+
+    for (const page of pages) expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
+  });
+
+  it('uses the same Facebook-safe preview on event detail pages', () => {
+    const page = renderEventDetailPage({
+      locale: 'en',
+      event: publishedImageEvent as never,
+      comune: 'Lugano',
+      eventSlug: slugifyEvent(publishedImageEvent),
+      sameComuneEvents: [publishedImageEvent] as never,
+      dateStamp: '2026-06-30',
+      distDir: os.tmpdir(),
+      detailHref: (() => null) as never,
+    });
+
+    expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
+  });
+
+  it('never turns untrusted or mismatched image URLs into an OG preview', () => {
+    const untrusted = {
+      ...EVENT,
+      imageUrl: 'https://tickets.example/flyer.webp',
+      imageAssetId: 'event-musica-ticino-confine-primavera-estate',
+      imageLicense: 'generated-provider',
+      imageLicenseUrl: 'https://openai.com/policies/terms-of-use/',
+      imageCredit: 'frontaliereticino.ch',
+      imageProvider: 'openai-codex',
+    };
+    const mismatched = { ...publishedImageEvent, imageUrl: '/images/events/library/other-asset.webp' };
+    const page = renderDigestPage({
+      def: DIGESTS.find((digest) => digest.key === 'weekend')!,
+      locale: 'it',
+      canton: 'TI',
+      events: [untrusted, mismatched] as never,
+      dateStamp: '2026-06-30',
+      distDir: os.tmpdir(),
+    });
+
+    expect(page.html).not.toContain('tickets.example/flyer.webp');
+    expect(page.html).not.toContain('/images/events/library/other-asset.jpg');
+    expect(page.html).toContain('<meta property="og:image" content="https://frontaliereticino.ch/og-image.png">');
+  });
+});

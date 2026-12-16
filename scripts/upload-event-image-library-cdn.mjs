@@ -2,8 +2,10 @@
 
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createFacebookEventOgJpeg } from './lib/facebook-event-og-image.mjs';
 import {
   validateEventImageRegistryForPublishedEvents,
   validateGeneratedImageRecordWithRegistry,
@@ -21,9 +23,14 @@ const beforeRegistryPath = process.argv.includes('--before-registry')
   : null;
 const uploader = path.resolve('scripts/lib/upload-cdn-file.sh');
 const cacheControl = argument('--cache-control', 'public, max-age=31536000, immutable');
+const CDN_ORIGIN = 'https://cdn.frontaliereticino.ch';
 
 function cdnKey(record) {
   return `images/events/library/${record.assetId}.webp`;
+}
+
+function facebookJpegKey(record) {
+  return cdnKey(record).replace(/\.webp$/, '.jpg');
 }
 
 function remoteObjectExists(key) {
@@ -33,6 +40,77 @@ function remoteObjectExists(key) {
   if (output.includes('❌ missing')) return false;
   console.error(`${key}: CDN existence check was indeterminate; scheduling a defensive upload`);
   return null;
+}
+
+async function verifiedWebpBytes(record, registry, assetDir) {
+  const localFile = path.join(assetDir, `${record.assetId}.webp`);
+  let bytes;
+  if (fs.existsSync(localFile)) {
+    bytes = fs.readFileSync(localFile);
+  } else {
+    const sourceUrl = `${CDN_ORIGIN}/${cdnKey(record)}`;
+    const response = await fetch(sourceUrl, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) throw new Error(`WebP source returned HTTP ${response.status}`);
+    if (!String(response.headers.get('content-type') || '').toLowerCase().startsWith('image/webp')) {
+      throw new Error('WebP source returned an unexpected content type');
+    }
+    bytes = Buffer.from(await response.arrayBuffer());
+  }
+
+  if (bytes.byteLength !== record.bytes || crypto.createHash('sha256').update(bytes).digest('hex') !== record.sha256) {
+    throw new Error('WebP source bytes do not match the validated image registry');
+  }
+  const validation = validateGeneratedImageRecordWithRegistry(record, registry);
+  if (!validation.valid) throw new Error(`image registry validation failed: ${validation.errors.join(', ')}`);
+  return bytes;
+}
+
+async function ensureFacebookOgJpegs(assets, registry, assetDir) {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'event-facebook-og-'));
+  let present = 0;
+  let uploaded = 0;
+  let failed = 0;
+  try {
+    for (const record of assets) {
+      const validation = validateGeneratedImageRecordWithRegistry(record, registry);
+      if (!validation.valid) {
+        failed += 1;
+        process.exitCode = 1;
+        console.error(`${record?.assetId || '<unknown>'}: cannot publish Facebook preview derivative: ${validation.errors.join(', ')}`);
+        continue;
+      }
+
+      const key = facebookJpegKey(record);
+      if (remoteObjectExists(key) === true) {
+        present += 1;
+        continue;
+      }
+
+      try {
+        const webp = await verifiedWebpBytes(record, registry, assetDir);
+        const jpeg = await createFacebookEventOgJpeg(webp);
+        const localJpeg = path.join(tempDir, `${record.assetId}.jpg`);
+        fs.writeFileSync(localJpeg, jpeg);
+        const result = spawnSync('bash', [uploader, localJpeg, key, cacheControl], { encoding: 'utf8' });
+        const output = `${result.stdout || ''}${result.stderr || ''}`;
+        if (result.error || result.status !== 0 || !output.includes('✅ uploaded')) {
+          throw new Error(output.trim().split('\n').slice(-1)[0] || 'R2 upload did not report success');
+        }
+        uploaded += 1;
+      } catch (error) {
+        failed += 1;
+        process.exitCode = 1;
+        console.error(`${record.assetId}: Facebook JPEG derivative failed: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+
+  console.error(`Facebook event OG JPEGs: ${present} already present, ${uploaded} uploaded, ${failed} failed.`);
 }
 
 if (!fs.existsSync(registryPath)) {
@@ -79,7 +157,7 @@ const assetsToUpload = beforeRegistryPath
 for (const record of assetsToUpload) {
   const validation = validateGeneratedImageRecordWithRegistry(record, registry);
   if (!validation.valid) {
-    console.error(`${record?.assetId || '<unknown>'}: invalid registry record: ${validation.errors.join(', ')}`);
+    console.error(`${record?.assetId || '<unknown>'}: invalid registry record: ${validation.errors.join('; ')}`);
     process.exitCode = 1;
     continue;
   }
@@ -107,4 +185,5 @@ for (const record of assetsToUpload) {
   uploaded += 1;
 }
 console.error(`Uploaded ${uploaded}/${assetsToUpload.length} event-library asset(s) to images/events/library/.`);
+await ensureFacebookOgJpegs(assets, registry, assetDir);
 if (process.exitCode) process.exit(process.exitCode);
