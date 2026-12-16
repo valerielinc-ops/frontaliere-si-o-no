@@ -374,6 +374,12 @@ describe('fill extension: patterns', () => {
     expect(F.SUBMIT_RE.test('Postuler')).toBe(true);
     expect(F.SUBMIT_RE.test('Postuler à cette offre')).toBe(true);
     expect(F.SUBMIT_RE.test('Continuer à postuler')).toBe(false);
+    expect(F.SUBMIT_RE.test('Candidati per questa posizione')).toBe(true);
+    expect(F.SUBMIT_RE.test('Candidati per questa offerta')).toBe(true);
+    expect(F.SUBMIT_RE.test('Auf diese Stelle bewerben')).toBe(true);
+    expect(F.SUBMIT_RE.test('Für diese Stelle bewerben')).toBe(true);
+    expect(F.SUBMIT_RE.test('Apply for this position')).toBe(true);
+    expect(F.SUBMIT_RE.test('Candidati con Indeed')).toBe(false);
   });
 
   it('recognizes a plain Bewerbung einreichen or Inoltra la candidatura final link', () => {
