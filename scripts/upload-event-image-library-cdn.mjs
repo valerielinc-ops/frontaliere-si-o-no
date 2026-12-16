@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createFacebookEventOgJpeg } from './lib/facebook-event-og-image.mjs';
+import { CDN_ASSET_ORIGIN } from '../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import {
   validateEventImageRegistryForPublishedEvents,
   validateGeneratedImageRecordWithRegistry,
@@ -23,7 +24,6 @@ const beforeRegistryPath = process.argv.includes('--before-registry')
   : null;
 const uploader = path.resolve('scripts/lib/upload-cdn-file.sh');
 const cacheControl = argument('--cache-control', 'public, max-age=31536000, immutable');
-const CDN_ORIGIN = 'https://cdn.frontaliereticino.ch';
 
 function cdnKey(record) {
   return `images/events/library/${record.assetId}.webp`;
@@ -48,7 +48,7 @@ async function verifiedWebpBytes(record, registry, assetDir) {
   if (fs.existsSync(localFile)) {
     bytes = fs.readFileSync(localFile);
   } else {
-    const sourceUrl = `${CDN_ORIGIN}/${cdnKey(record)}`;
+    const sourceUrl = `${CDN_ASSET_ORIGIN}/${cdnKey(record)}`;
     const response = await fetch(sourceUrl, {
       redirect: 'error',
       signal: AbortSignal.timeout(30_000),

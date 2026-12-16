@@ -136,7 +136,7 @@ import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-descrip
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
-import { LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from './shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from './shared/eventSlugMigrationMarker.mjs';
@@ -373,14 +373,13 @@ function eventFacebookPreviewMeta(events: readonly SiteEvent[], locale: Locale):
   ogImageAlt: string;
 } | undefined {
   for (const event of events) {
-    if (!hasPublishedEventImage(event) || !event.imageAssetId) continue;
-    const expectedWebp = `/images/events/library/${event.imageAssetId}.webp`;
-    if (event.imageUrl !== expectedWebp) continue;
+    if (!hasPublishedEventImage(event) || !event.imageAssetId || typeof event.imageUrl !== 'string') continue;
+    if (generatedImageAssetIdFromPath(event.imageUrl) !== event.imageAssetId) continue;
     if (!isGeneratedEventImage(event) && !isLicensedEventLibraryPhoto(event)) continue;
 
     const title = localizedTitle(event, locale);
     return {
-      ogImage: `${CDN_ASSET_ORIGIN}${expectedWebp.slice(0, -'.webp'.length)}.jpg`,
+      ogImage: `${CDN_ASSET_ORIGIN}${event.imageUrl.slice(0, -'.webp'.length)}.jpg`,
       ogImageWidth: 1200,
       ogImageHeight: 675,
       ogImageType: 'image/jpeg',

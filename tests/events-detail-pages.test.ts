@@ -951,7 +951,7 @@ describe('renderEventDetailPage', () => {
       .map((match) => JSON.parse(match[1]!) as Record<string, any>)
       .find((schema) => schema['@type'] === 'ImageObject');
     expect(imageSchema?.license).toBe('https://openai.com/policies/terms-of-use/');
-    expect(generatedPage.html).toContain('image/webp');
+    expect(generatedPage.html).toContain('property=og:image:type content=image/jpeg');
   });
 
   it('renders a licensed library photo credit and its exact ImageObject licence fields', () => {
@@ -2483,14 +2483,21 @@ describe('event Facebook OG previews', () => {
   };
   const expectedJpeg = 'https://cdn.frontaliereticino.ch/images/events/library/event-musica-ticino-confine-primavera-estate.jpg';
 
+  function metaContent(html: string, name: string): string | undefined {
+    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const tag = html.match(new RegExp(`<meta\\b(?=[^>]*\\b(?:property|name)=(?:"${escapedName}"|'${escapedName}'|${escapedName}(?=\\s|>)))[^>]*>`))?.[0];
+    const content = tag?.match(/\bcontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/);
+    return content?.[1] ?? content?.[2] ?? content?.[3];
+  }
+
   function expectFacebookJpegPreview(html: string, alt: string) {
-    expect(html).toContain(`<meta property="og:image" content="${expectedJpeg}">`);
-    expect(html).toContain('<meta property="og:image:width" content="1200">');
-    expect(html).toContain('<meta property="og:image:height" content="675">');
-    expect(html).toContain('<meta property="og:image:type" content="image/jpeg">');
-    expect(html).toContain(`<meta property="og:image:alt" content="${alt}">`);
-    expect(html).toContain(`<meta name="twitter:image" content="${expectedJpeg}">`);
-    expect(html).not.toContain('og-image.png');
+    expect(metaContent(html, 'og:image')).toBe(expectedJpeg);
+    expect(metaContent(html, 'og:image:width')).toBe('1200');
+    expect(metaContent(html, 'og:image:height')).toBe('675');
+    expect(metaContent(html, 'og:image:type')).toBe('image/jpeg');
+    expect(metaContent(html, 'og:image:alt')).toBe(alt);
+    expect(metaContent(html, 'twitter:image')).toBe(expectedJpeg);
+    expect(metaContent(html, 'og:image')).not.toBe('https://frontaliereticino.ch/og-image.png');
   }
 
   it('uses a validated visible event image across the event listing page families', () => {
@@ -2537,17 +2544,23 @@ describe('event Facebook OG previews', () => {
       imageProvider: 'openai-codex',
     };
     const mismatched = { ...publishedImageEvent, imageUrl: '/images/events/library/other-asset.webp' };
+    const traversed = {
+      ...publishedImageEvent,
+      imageAssetId: '../../og-image.png',
+      imageUrl: '/images/events/library/../../og-image.png.webp',
+    };
     const page = renderDigestPage({
       def: DIGESTS.find((digest) => digest.key === 'weekend')!,
       locale: 'it',
       canton: 'TI',
-      events: [untrusted, mismatched] as never,
+      events: [untrusted, mismatched, traversed] as never,
       dateStamp: '2026-06-30',
       distDir: os.tmpdir(),
     });
 
     expect(page.html).not.toContain('tickets.example/flyer.webp');
     expect(page.html).not.toContain('/images/events/library/other-asset.jpg');
-    expect(page.html).toContain('<meta property="og:image" content="https://frontaliereticino.ch/og-image.png">');
+    expect(page.html).not.toContain('/images/events/library/../../og-image.png.jpg');
+    expect(metaContent(page.html, 'og:image')).toBe('https://frontaliereticino.ch/og-image.png');
   });
 });
