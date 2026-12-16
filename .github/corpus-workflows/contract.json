@@ -4,27 +4,27 @@
   "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "7c7843de585839f93f23cfc3980516ab3d3094f2",
-  "sourceCommitVerified": true,
+  "sourceCommit": "32368dde1d1f636fcb76e9030fab08df5db1d3c3",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
     "sourceRef": "main",
-    "sourceCommit": "7c7843de585839f93f23cfc3980516ab3d3094f2"
+    "sourceCommit": "32368dde1d1f636fcb76e9030fab08df5db1d3c3"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 721,
+  "crawlerCount": 728,
   "crawlerRosterCardinality": {
-    "sourceCommit": "7c7843de585839f93f23cfc3980516ab3d3094f2",
+    "sourceCommit": "32368dde1d1f636fcb76e9030fab08df5db1d3c3",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 721
+    "crawlerCount": 728
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:fa39ede1943e116208704a4d7cc6a4c47e679115f5ef32cba501c9c86c9de346",
+    "rosterDigest": "sha256:7b80a74bc89b73cb645d1f6735dfc2e7ca1c0e3683cbae18cbfc3b77a66fb806",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -120,6 +120,7 @@
     "scripts/update-apply-jobs.mjs",
     "scripts/update-ardentis-jobs.mjs",
     "scripts/update-ardian-jobs.mjs",
+    "scripts/update-arlewo-ag-jobs.mjs",
     "scripts/update-arosa-lenzerheide-jobs.mjs",
     "scripts/update-arsante-clinique-de-carouge-jobs.mjs",
     "scripts/update-artificialy-jobs.mjs",
@@ -157,6 +158,7 @@
     "scripts/update-bernertagesschulen-ch-jobs.mjs",
     "scripts/update-bethesda-spital-jobs.mjs",
     "scripts/update-bitfinex-jobs.mjs",
+    "scripts/update-bithawk-ch-jobs.mjs",
     "scripts/update-bkw-jobs.mjs",
     "scripts/update-blatters-hotel-jobs.mjs",
     "scripts/update-bls-jobs.mjs",
@@ -314,8 +316,10 @@
     "scripts/update-gzo-wetzikon-jobs.mjs",
     "scripts/update-h-ju-hopital-du-jura-jobs.mjs",
     "scripts/update-hanseisenring-jobs.mjs",
+    "scripts/update-hausmanager-ch-jobs.mjs",
     "scripts/update-heineken-ch-jobs.mjs",
     "scripts/update-heini-ch-heini-ch-jobs.mjs",
+    "scripts/update-heitzmann-ch-jobs.mjs",
     "scripts/update-helsana-jobs.mjs",
     "scripts/update-helvetia-jobs.mjs",
     "scripts/update-hermes-jobs.mjs",
@@ -414,6 +418,7 @@
     "scripts/update-leukerbad-clinic-jobs.mjs",
     "scripts/update-lhm-luzerner-hohenklinik-montana-jobs.mjs",
     "scripts/update-liebherr-jobs.mjs",
+    "scripts/update-lifejob-ch-jobs.mjs",
     "scripts/update-lindenhofgruppe-jobs.mjs",
     "scripts/update-lindt-spruengli-jobs.mjs",
     "scripts/update-lipsuisse-ch-jobs.mjs",
@@ -623,6 +628,7 @@
     "scripts/update-sune-egge-jobs.mjs",
     "scripts/update-suva-jobs.mjs",
     "scripts/update-svar-spitalverbund-ar-jobs.mjs",
+    "scripts/update-swenex-swiss-energy-exchange-ltd-jobs.mjs",
     "scripts/update-swica-jobs.mjs",
     "scripts/update-swiss-education-company-ch-jobs.mjs",
     "scripts/update-swiss-life-jobs.mjs",
@@ -669,6 +675,7 @@
     "scripts/update-vereinaklosters-jobs.mjs",
     "scripts/update-victorinox-jobs.mjs",
     "scripts/update-villa-im-park-jobs.mjs",
+    "scripts/update-visilabgroup-ch-jobs.mjs",
     "scripts/update-visionapartments-jobs.mjs",
     "scripts/update-vista-jobs.mjs",
     "scripts/update-vitrea-gesundheit-jobs.mjs",
@@ -1011,8 +1018,8 @@
     {
       "file": "crawler-group-08.yml",
       "sourceLogic": "crawler-group-08-logic.yml",
-      "sourceSha256": "0a54a8aae77c54e1546d4809ff8ba37e265e7f19ef82d3af6eb9a9bfd6bc8bb6",
-      "artifactSha256": "58721079b62eacefea826a1317e7ef10e873d31e37022af711bc68462fd2954e",
+      "sourceSha256": "6fe17c1d258a56d2555d6e72ab4f1460100a50a6a6661103a9d95e39c7ea0053",
+      "artifactSha256": "f01a470eb46acb6553506bf3f0f2b37c75c64cd8626488e8ce53ff7856070d6c",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "salina-reha",
@@ -1045,14 +1052,15 @@
         "usz",
         "c-and-a-schweiz",
         "grund-ag-ch",
-        "ritterschumacher-com"
+        "ritterschumacher-com",
+        "visilabgroup-ch"
       ]
     },
     {
       "file": "crawler-group-09.yml",
       "sourceLogic": "crawler-group-09-logic.yml",
-      "sourceSha256": "aec69a6ec080411accc9068f2cbd083258700959ff617c9068d8c73a58f7b3f9",
-      "artifactSha256": "f9320eb15fa3c5036df3b3d2d3c7a9c9a0de326d89127eff1741c8e79a6490f6",
+      "sourceSha256": "15e6cd9ac7475c678684203caa8875c988ddbdc4c92ef88ec598f69249ee2dfd",
+      "artifactSha256": "77babd8013112d36beecf79694a6cc47bbdb432d3db52c55f52134763077f213",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "solina",
@@ -1085,14 +1093,15 @@
         "sunrise",
         "lwphr",
         "walter-zoo-ag-gossau",
-        "careanesth-com"
+        "careanesth-com",
+        "swenex-swiss-energy-exchange-ltd"
       ]
     },
     {
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
-      "sourceSha256": "2fe23a796f923b9754f3fa0182072fa2ef627ae0ec51fb125fe3643d791b6b95",
-      "artifactSha256": "c8b107a059837984182fa569c1aa5a6f9d443214e5813260ecde00c41d71b0d2",
+      "sourceSha256": "053ecd054eb2ebc70cd6b1b6f60e565fd08d1b303ca4553c3214a44d633b6635",
+      "artifactSha256": "f64dac0b6b6d2c6fc869f1977812cc8a095c5df4b4b741843c7f14020080db82",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "jumbo",
@@ -1125,14 +1134,15 @@
         "fondation-domus",
         "sympajobs-reinach-bl",
         "teo-jakob-ag",
-        "cnvo-ch"
+        "cnvo-ch",
+        "lifejob-ch"
       ]
     },
     {
       "file": "crawler-group-11.yml",
       "sourceLogic": "crawler-group-11-logic.yml",
-      "sourceSha256": "2ee046a1a23303bb3d812b009da29519608a145e7b36af083a5c51dd49b0d43e",
-      "artifactSha256": "800e5dacf31e2fd034a57c939a21f12d50f107a732529176e5da6acfb271dbc5",
+      "sourceSha256": "35f26a9db623f1db84b1243c2b04b926f00d2b3925d52e1f98eb000d0a1fa36d",
+      "artifactSha256": "6c1913bfd701bd4802c98630c73350822108541cef3e3d2097657b3983d64026",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "rehab-basel",
@@ -1165,14 +1175,15 @@
         "cnp",
         "tpl-lugano",
         "ch",
-        "stiftung-ilgenhalde"
+        "stiftung-ilgenhalde",
+        "heitzmann-ch"
       ]
     },
     {
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
-      "sourceSha256": "ef10967e712f6bb0b9e4c1d3ae3c5ba9b66f7938b6d148f148e732267ae1e1f0",
-      "artifactSha256": "332797c36007e7b5a299379463c939b9a4ddfa1f63e06e5b740da4ddfdf1d2d0",
+      "sourceSha256": "3b4337e6846dd67938cc3ce4d0722016aa382af91e019161b2865c61b7230f7a",
+      "artifactSha256": "180ec9ed8c58737b31d2cc23137ba2706a9b1bae972fcd3070d56093761682c8",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "klinik-sgm",
@@ -1205,14 +1216,15 @@
         "lindt-spruengli",
         "axa",
         "servicekuhn-ch",
-        "heini-ch-heini-ch"
+        "heini-ch-heini-ch",
+        "hausmanager-ch"
       ]
     },
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "7e70eff24f9db6c73fc36dff6674e571688fe4d25b0f9c2a9c7cc87dade40d90",
-      "artifactSha256": "d47e7bb0b3db8d4464a09db8c6f3859c970da6d8ebf003ea8bfa84ca8a288dae",
+      "sourceSha256": "f8716dd3e6be1adc018f47652deae7654885ce44e11ab093260b2734aa1591fc",
+      "artifactSha256": "bbb0ab28de4b0fb03d3d16e91d09ada00638ad491b94bb9fef6f556f2e496ab2",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "pwc",
@@ -1245,7 +1257,8 @@
         "afry",
         "buehler",
         "alfa-personal-ch",
-        "fixit-ch"
+        "fixit-ch",
+        "bithawk-ch"
       ]
     },
     {
@@ -1656,8 +1669,8 @@
     {
       "file": "crawler-group-24.yml",
       "sourceLogic": "crawler-group-24-logic.yml",
-      "sourceSha256": "27cdd6505b1d67fb6c3ef925c0decbd01c9fc8c63dc0125a9efedd58f3e54500",
-      "artifactSha256": "903fc8a1eda3d62e43844127311257a732e7c203ba3a7a4b5c54b9aea62039b3",
+      "sourceSha256": "51811f994e471bd7378b2a16155dff997f1f82d8f0138d77e9d0747970624ab4",
+      "artifactSha256": "accdcadf733c21a7b18c482d46093951789a5521ad5dcde0d66a91e37b5cc23d",
       "generatorSha256": "b8860584a101cccf36d0c8a061947d9dc545272b7a645e034085dd998fc162b7",
       "members": [
         "seco-jobroom",
@@ -1690,7 +1703,8 @@
         "prodyna-com",
         "benisasa-ch",
         "barockjob",
-        "ducksch-anliker-ag"
+        "ducksch-anliker-ag",
+        "arlewo-ag"
       ]
     },
     {
