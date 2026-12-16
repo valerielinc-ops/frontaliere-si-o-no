@@ -127,6 +127,28 @@ describe('event image library CDN uploader', () => {
     expect(unstreamableResponse.arrayBuffer).not.toHaveBeenCalled();
   });
 
+  it('cancels an open body reader when its publisher timeout signal aborts', async () => {
+    const controller = new AbortController();
+    let resolvePendingRead;
+    const reader = {
+      read: () => new Promise((resolveRead) => { resolvePendingRead = resolveRead; }),
+      cancel: vi.fn(() => {
+        resolvePendingRead?.({ done: true, value: undefined });
+        return Promise.resolve();
+      }),
+    };
+    const response = {
+      headers: new Headers(),
+      body: { getReader: () => reader },
+    };
+
+    const pendingRead = readImageResponseWithLimit(response, 10, 'WebP source', controller.signal);
+    controller.abort(new Error('publisher timeout'));
+
+    await expect(pendingRead).rejects.toThrow('publisher timeout');
+    expect(reader.cancel).toHaveBeenCalled();
+  });
+
   it('keeps a 5 MiB one-byte stream in one bounded payload buffer', async () => {
     const byteLength = 5 * 1024 * 1024;
     const expected = Buffer.allocUnsafe(byteLength);

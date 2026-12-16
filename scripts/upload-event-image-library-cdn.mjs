@@ -81,12 +81,14 @@ async function verifiedWebpBytes(record, registry, assetDir) {
 
 async function inspectFacebookJpeg(record) {
   let response;
+  let signal;
   try {
     const key = facebookJpegKey(record);
     if (!key) return { valid: false, kind: 'invalid', reason: 'registered WebP URL or SHA-256 is invalid' };
+    signal = AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS);
     response = await fetch(`${CDN_ASSET_ORIGIN}/${key}`, {
       redirect: 'error',
-      signal: AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS),
+      signal,
     });
     if (!response.ok) {
       await response.body?.cancel().catch(() => {});
@@ -107,7 +109,7 @@ async function inspectFacebookJpeg(record) {
     }
     let bytes;
     try {
-      bytes = await readImageResponseWithLimit(response, FACEBOOK_EVENT_OG_MAX_BYTES, 'Facebook JPEG derivative');
+      bytes = await readImageResponseWithLimit(response, FACEBOOK_EVENT_OG_MAX_BYTES, 'Facebook JPEG derivative', signal);
     } catch (error) {
       return {
         valid: false,

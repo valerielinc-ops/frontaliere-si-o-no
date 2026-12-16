@@ -23,8 +23,12 @@ export function facebookEventOgJpegKey(imageUrl, webpSha256) {
   return `images/events/library/${assetId}-${webpSha256}.jpg`;
 }
 
+function imageResponseAbortError(label, signal) {
+  return signal.reason instanceof Error ? signal.reason : new Error(`${label} response read was aborted`);
+}
+
 /** Read an image response without buffering more than its validated allowance. */
-export async function readImageResponseWithLimit(response, maxBytes, label) {
+export async function readImageResponseWithLimit(response, maxBytes, label, signal) {
   if (!Number.isSafeInteger(maxBytes) || maxBytes < 1
     || maxBytes > bufferConstants.MAX_LENGTH || maxBytes > FACEBOOK_EVENT_OG_MAX_BYTES) {
     throw new TypeError('image response byte limit must fit the Buffer and stay within the 5 MiB image pipeline allowance');
@@ -51,10 +55,19 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   // same byte limit. When Content-Length is present, use that smaller exact
   // capacity; otherwise the registered allowance is the only safe bound.
   const bytes = Buffer.allocUnsafeSlow(bufferLength);
+  const cancelOnAbort = signal
+    ? () => { void reader.cancel(signal.reason).catch(() => {}); }
+    : null;
+  if (signal?.aborted) {
+    await reader.cancel(signal.reason).catch(() => {});
+    throw imageResponseAbortError(label, signal);
+  }
+  signal?.addEventListener('abort', cancelOnAbort, { once: true });
   let byteLength = 0;
   try {
     while (true) {
       const { done, value } = await reader.read();
+      if (signal?.aborted) throw imageResponseAbortError(label, signal);
       if (done) break;
       const chunk = value instanceof ArrayBuffer
         ? new Uint8Array(value)
@@ -75,6 +88,8 @@ export async function readImageResponseWithLimit(response, maxBytes, label) {
   } catch (error) {
     await reader.cancel().catch(() => {});
     throw error;
+  } finally {
+    if (cancelOnAbort) signal.removeEventListener('abort', cancelOnAbort);
   }
   return bytes.subarray(0, byteLength);
 }
@@ -108,10 +123,12 @@ export async function fetchImageBytesWithRetry(url, {
   let lastError;
   for (let attempt = 0; attempt < IMAGE_FETCH_ATTEMPTS; attempt += 1) {
     let response;
+    let signal;
     try {
+      signal = AbortSignal.timeout(timeoutMs);
       response = await fetch(url, {
         redirect: 'error',
-        signal: AbortSignal.timeout(timeoutMs),
+        signal,
       });
     } catch (error) {
       lastError = error;
@@ -141,7 +158,7 @@ export async function fetchImageBytesWithRetry(url, {
     }
 
     try {
-      return await readImageResponseWithLimit(response, maxBytes, label);
+      return await readImageResponseWithLimit(response, maxBytes, label, signal);
     } catch (error) {
       lastError = error;
       const permanentValidationError = error instanceof Error
