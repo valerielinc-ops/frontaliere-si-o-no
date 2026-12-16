@@ -6737,6 +6737,46 @@ function linksPdfDocument(href) {
   }
 }
 
+const ECAM_HEALTH_QUESTIONNAIRE_LABEL = 'questionario sullo stato di salute';
+const ECAM_HEALTH_QUESTIONNAIRE_FILENAME = 'modru01 questionario sullo stato di salute';
+
+function normalizedEcamDocumentLabel(value) {
+  return String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\u00a0/gu, ' ')
+    .replace(/^[*•·▪◦]\s*/u, '').replace(/\s+/gu, ' ').trim().toLowerCase();
+}
+
+/** ECAM links one official medical questionnaire beside a posting PDF; it is not another vacancy notice. */
+function isEcamHealthQuestionnaireSupplement(link, { pageUrl = '', documentUrl = '' } = {}) {
+  let page;
+  let document;
+  let supplement;
+  try {
+    page = new URL(String(pageUrl || ''));
+    document = new URL(String(documentUrl || ''));
+    supplement = new URL(String(link?.href || ''), page);
+  } catch {
+    return false;
+  }
+  const isEcamHost = (hostname) => hostname.toLowerCase() === 'ecam.swiss'
+    || hostname.toLowerCase().endsWith('.ecam.swiss');
+  if (page.protocol !== 'https:' || document.protocol !== 'https:' || supplement.protocol !== 'https:'
+    || page.username || page.password || document.username || document.password || supplement.username || supplement.password
+    || !isEcamHost(page.hostname) || !isEcamHost(document.hostname) || !isEcamHost(supplement.hostname)
+    || supplement.origin !== page.origin || !sameSite(page.href, document.hostname)
+    || !supplement.pathname.startsWith('/wp-content/uploads/')) return false;
+
+  let filename = '';
+  try {
+    filename = decodeURIComponent(supplement.pathname.split('/').pop() || '').replace(/\.pdf$/i, '');
+  } catch {
+    return false;
+  }
+  const normalizedFilename = String(filename).normalize('NFKC').replace(/\p{Cf}/gu, '')
+    .replace(/[-_]+/gu, ' ').replace(/\s+/gu, ' ').trim().toLowerCase();
+  return normalizedEcamDocumentLabel(link?.text || link?.label || link?.ariaLabel) === ECAM_HEALTH_QUESTIONNAIRE_LABEL
+    && normalizedFilename === ECAM_HEALTH_QUESTIONNAIRE_FILENAME;
+}
+
 /**
  * The posting document is the order's: one of its first lines (where a notice
  * puts its heading, after the letterhead) holds every word of the role and
@@ -6774,7 +6814,14 @@ export function postingDocumentHostBound(snapshot = {}, { pageUrl = '', postingU
   if (!route || !samePostingAddress(pageUrl, route.hostUrl)) return false;
   const documents = (Array.isArray(snapshot?.links) ? snapshot.links : [])
     .filter((link) => linksPdfDocument(link?.href));
-  return documents.length > 0 && documents.every((link) => sameDocumentAddress(link.href, route.documentUrl));
+  const postingDocuments = documents.filter((link) => sameDocumentAddress(link.href, route.documentUrl));
+  if (!postingDocuments.length) return false;
+  const supplements = [];
+  for (const link of documents.filter((item) => !sameDocumentAddress(item.href, route.documentUrl))) {
+    if (!isEcamHealthQuestionnaireSupplement(link, { pageUrl, documentUrl: route.documentUrl })) return false;
+    if (!supplements.some((href) => sameDocumentAddress(href, link.href))) supplements.push(link.href);
+  }
+  return supplements.length <= 1;
 }
 
 /** The posting document's text, read as the crawler reads it (pdf-job-content.mjs); null when it has none. */
