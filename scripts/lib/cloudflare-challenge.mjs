@@ -70,6 +70,7 @@ export function isAntiBotChallengeError(error) {
  * Pacer: al massimo `maxRequests` richieste per run, mai piu' di una ogni
  * `minIntervalMs`. `take()` attende il prossimo slot e lancia quando il tetto
  * e' esaurito: un run che lo supera non deve silenziosamente continuare.
+ * Sicuro in concorrenza: ogni chiamata prenota il suo slot (e il suo posto nel tetto) prima di attendere.
  *
  * @param {{ minIntervalMs?: number, maxRequests?: number, now?: () => number, sleep?: (ms: number) => Promise<unknown> }} [options]
  */
@@ -80,7 +81,7 @@ export function createRequestPacer({
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
   let count = 0;
-  let lastAt = null;
+  let nextAt = null;
   return {
     get count() { return count; },
     get maxRequests() { return maxRequests; },
@@ -90,13 +91,15 @@ export function createRequestPacer({
         error.code = 'request_budget_exhausted';
         throw error;
       }
-      if (lastAt !== null) {
-        const wait = lastAt + minIntervalMs - now();
-        if (wait > 0) await sleep(wait);
-      }
-      lastAt = now();
-      count += 1;
-      return count;
+      // Lo slot si PRENOTA in modo sincrono (nessun await tra controllo del tetto, conteggio e prenotazione):
+      // due take() concorrenti non leggono lo stesso istante, non partono insieme e non superano il tetto.
+      const n = ++count;
+      const current = now();
+      const slot = nextAt === null ? current : Math.max(current, nextAt);
+      nextAt = slot + minIntervalMs;
+      const wait = slot - current;
+      if (wait > 0) await sleep(wait);
+      return n;
     },
   };
 }

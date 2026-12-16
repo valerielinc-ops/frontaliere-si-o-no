@@ -9,7 +9,7 @@ import {
   resetWorkdayImplicitRateLimitStateForTests,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { resetWorkdayCooldownRegistryForTests } from '../scripts/lib/workday-rate-limit-cooldown.mjs';
-import { buildPageStoreEntry, readResidentialPageStore, writePageStoreFiles } from '../scripts/lib/residential-page-store.mjs';
+import { buildPageStoreEntry, pageStoreKey, readResidentialPageStore, writePageStoreFiles } from '../scripts/lib/residential-page-store.mjs';
 import { RecordingRefusedError, createRecordingFetch } from '../scripts/lib/residential-recording-fetch.mjs';
 import {
   EXIT,
@@ -145,6 +145,29 @@ describe('recording fetch', () => {
 });
 
 describe('recordMember with the real Workday client', () => {
+  it('records a POST passed as a Request under the same key as the same POST passed as (url, init)', async () => {
+    const seen: Array<{ input: unknown; init: unknown }> = [];
+    const realFetch = async (input: unknown, init: unknown) => { seen.push({ input, init }); return new Response('{"total":0}', { status: 200, headers: { 'content-type': 'application/json' } }); };
+    const url = `${BASE}/jobs`;
+    const payload = '{"limit":2,"offset":0,"searchText":"","appliedFacets":{}}';
+    const viaInit = createRecordingFetch({ realFetch: realFetch as never, minIntervalMs: 0, sleep: async () => {} });
+    await viaInit.fetch(url, { method: 'POST', body: payload, headers: { 'content-type': 'application/json' } });
+    const viaRequest = createRecordingFetch({ realFetch: realFetch as never, minIntervalMs: 0, sleep: async () => {} });
+    const request = new Request(url, { method: 'POST', body: payload, headers: { 'content-type': 'application/json' } });
+    await viaRequest.fetch(request);
+    expect(viaRequest.entries.map((entry: { key: string }) => entry.key)).toEqual(viaInit.entries.map((entry: { key: string }) => entry.key));
+    expect(viaRequest.entries[0].method).toBe('POST');
+    // ed e' la chiave che il gate di replay calcola per la stessa richiesta del client: (metodo, URL, corpo)
+    expect(viaRequest.entries[0].key).toBe(pageStoreKey({ method: 'POST', url, body: payload }));
+    // la chiamata vera riceve il Request intero (metodo, header e corpo non si perdono)
+    expect(seen[1].input).toBe(request);
+    // un GET passato come Request non porta corpo
+    const viaGet = createRecordingFetch({ realFetch: realFetch as never, minIntervalMs: 0, sleep: async () => {} });
+    await viaGet.fetch(new Request(`${BASE}/job/Zurich/Role_R1`));
+    expect(viaGet.entries[0].method).toBe('GET');
+    expect(viaGet.entries[0].body ?? null).toBeNull();
+  });
+
   it('records exactly the requests of the crawl and proves them with a replay that uses no network', async () => {
     const result = await recordMember({ entry: ENTRY, crawl: () => crawl(), stageDir: dir, ...noWait });
     // 2 listing pages (2 + 1 postings) and 3 details.

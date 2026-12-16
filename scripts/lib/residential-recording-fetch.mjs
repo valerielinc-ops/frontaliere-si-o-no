@@ -50,6 +50,7 @@ export function createRecordingFetch({
   const byStatus = {};
   const state = { stop: null, consecutiveFailures: 0, refused: 0, networkErrors: 0 };
   const foreignHosts = {};
+  let sent = 0;
   let resolveStopped;
   const stopped = new Promise((resolve) => { resolveStopped = resolve; });
 
@@ -66,9 +67,15 @@ export function createRecordingFetch({
   };
 
   async function recordingFetch(input, init = {}) {
+    // Un `Request` porta URL, metodo e corpo in se': chiave e chiamata vera li devono usare (il client Workday
+    // chiama sempre fetch(url, init), ma il registratore sta al posto di `fetch` per qualunque chiamante).
+    const isRequest = typeof Request !== 'undefined' && input instanceof Request;
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : String(input?.url ?? input);
     const method = String(init?.method || (typeof input === 'object' && input?.method) || 'GET').toUpperCase();
-    const body = init?.body;
+    let body = init?.body;
+    if (body === undefined && isRequest && !['GET', 'HEAD'].includes(method) && input.body !== null) {
+      body = await input.clone().text();
+    }
     if (state.stop) throw refuse(`recording stopped (${state.stop.reason}): ${method} ${url}`, state.stop.reason);
     let host = '';
     try { host = new URL(url).hostname.toLowerCase(); } catch { /* URL non valido: lo rifiuta il controllo sotto */ }
@@ -90,7 +97,8 @@ export function createRecordingFetch({
     attempted.add(pageStoreKey({ method, url, body }));
     let response;
     try {
-      response = await realFetch(url, init);
+      sent += 1;
+      response = await realFetch(isRequest ? input : url, init);
     } catch (error) {
       state.networkErrors += 1;
       state.consecutiveFailures += 1;
@@ -125,7 +133,8 @@ export function createRecordingFetch({
     fetch: recordingFetch,
     stopped,
     get stop() { return state.stop; },
-    get requests() { return pacer.count; },
+    /** Richieste davvero partite verso la rete (uno slot prenotato e poi rifiutato per uno stop non conta). */
+    get requests() { return sent; },
     get entries() { return [...stored.values()]; },
     get attemptedKeys() { return attempted; },
     get byStatus() { return { ...byStatus }; },

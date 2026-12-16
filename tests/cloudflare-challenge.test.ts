@@ -63,6 +63,32 @@ describe('createRequestPacer', () => {
     expect(pacer.count).toBe(3);
   });
 
+  it('books its slot before waiting: concurrent take() calls start at least minIntervalMs apart', async () => {
+    const clock = 0; // l'orologio non avanza: tutte le chiamate partono nello stesso istante
+    const sleeps: number[] = [];
+    const pacer = createRequestPacer({
+      minIntervalMs: 1100,
+      maxRequests: 5,
+      now: () => clock,
+      sleep: async (ms: number) => { sleeps.push(ms); },
+    });
+    const numbers = await Promise.all([pacer.take('a'), pacer.take('b'), pacer.take('c')]);
+    expect(numbers).toEqual([1, 2, 3]);
+    // la prima parte subito, le altre ai slot 1100 e 2200: prima della correzione aspettavano tutte lo stesso tempo
+    expect(sleeps).toEqual([1100, 2200]);
+    expect(pacer.count).toBe(3);
+  });
+
+  it('never exceeds the cap with concurrent calls: with one request left only one passes', async () => {
+    const pacer = createRequestPacer({ minIntervalMs: 0, maxRequests: 1, now: () => 0, sleep: async () => {} });
+    const results = await Promise.allSettled([pacer.take('a'), pacer.take('b')]);
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    const rejected = results.filter((result) => result.status === 'rejected') as PromiseRejectedResult[];
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0].reason).toMatchObject({ code: 'request_budget_exhausted' });
+    expect(pacer.count).toBe(1);
+  });
+
   it('refuses the request past the per-run cap', async () => {
     const pacer = createRequestPacer({ minIntervalMs: 0, maxRequests: 2, sleep: async () => {} });
     await pacer.take();
