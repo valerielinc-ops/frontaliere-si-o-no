@@ -131,6 +131,9 @@ import {
   normalizeWorkdayCooldownRecord,
 } from './lib/workday-rate-limit-cooldown.mjs';
 import { flapFromSummary, flapAdvisoryReason } from './lib/crawler-flap.mjs';
+import { isCrawlerGroupId } from './lib/crawler-generation-group-ids.mjs';
+import { CLOUD_RUN_CALLER_REPOSITORY } from './lib/crawler-generation-ledger.mjs';
+import { isCrawlerGenerationToken } from './lib/crawler-generation-token.mjs';
 import {
   EMPTY_OK_CRAWLERS,
   LEGACY_SOURCE_PROVEN_EMPTY_CRAWLERS,
@@ -1497,6 +1500,9 @@ async function main() {
         consecutiveEmptyRuns: state.consecutiveEmptyRuns,
         codeCommit: state._lastObservedCodeCommit ?? null,
         abortKind: state._lastObservedAbortKind ?? null,
+        ...(state._lastObservedSummaryMissing
+          ? { summaryMissing: state._lastObservedSummaryMissing }
+          : {}),
         ...(status === 'rate-limited-cooldown' ? { rateLimit: state._lastObservedRateLimit } : {}),
       };
       // La scheda viaggia nel file, non nel workflow: la condizione di chiusura
@@ -1678,25 +1684,107 @@ export function aggregateMarker(family, abortKind) {
   return `<!-- crawler-health-aggregate:family=${family};abortKind=${abortKind} -->`;
 }
 
+export function generationAggregateTitle(callerRunId, callerRunAttempt, abortKind) {
+  return `[crawler-health] generation:${callerRunId}-${callerRunAttempt} abortKind:${abortKind}`;
+}
+
+export function generationAggregateMarker(callerRunId, callerRunAttempt, abortKind) {
+  return `<!-- crawler-health-generation-aggregate:run=${callerRunId};attempt=${callerRunAttempt};abortKind=${abortKind} -->`;
+}
+
+function cloudRunSummaryMissing(issue) {
+  const summary = issue?.summaryMissing;
+  const runUrl = summaryMissingRunUrl(summary);
+  const reasonEvidence = summary?.checkedAt && runUrl
+    ? `abortKind=${SUMMARY_MISSING_ABORT_KIND}: crawler-group ${summary.group} generation ${runUrl} finished at ${summary.checkedAt}`
+    : '';
+  if (
+    issue?.abortKind !== SUMMARY_MISSING_ABORT_KIND ||
+    !['stale', 'broken'].includes(issue?.status) ||
+    summary?.callerRepository !== CLOUD_RUN_CALLER_REPOSITORY ||
+    typeof summary?.callerRunId !== 'string' ||
+    !Number.isInteger(summary?.callerRunAttempt) ||
+    summary.callerRunAttempt < 1 ||
+    !isCrawlerGenerationToken(`${summary.callerRunId}-${summary.callerRunAttempt}`) ||
+    !isCrawlerGroupId(summary?.group) ||
+    typeof summary?.checkedAt !== 'string' ||
+    !Number.isFinite(Date.parse(summary.checkedAt)) ||
+    !String(issue.reason ?? '').includes(reasonEvidence)
+  ) return null;
+  return summary;
+}
+
+function buildGenerationAggregateIssue({ callerRunId, callerRunAttempt, abortKind, members }) {
+  const sorted = [...members].sort((a, b) => a.slug.localeCompare(b.slug));
+  const title = generationAggregateTitle(callerRunId, callerRunAttempt, abortKind);
+  const status = sorted.some((member) => member.status === 'broken') ? 'broken' : 'stale';
+  const body = [
+    generationAggregateMarker(callerRunId, callerRunAttempt, abortKind),
+    `Il monitor ha trovato **${sorted.length} crawler** senza summary nella stessa generazione del Cloud Run Job crawler-wave: ondata ${callerRunId}, tentativo ${callerRunAttempt}, abortKind=${abortKind}.`,
+    'L\'aggregazione richiede lo stesso caller, ondata, tentativo e motivo; ogni crawler mantiene il proprio stato, gruppo ed evidenza.',
+    '',
+    `Repair point: Cloud Run Job crawler-wave, ondata ${callerRunId} (leggere il log "Run" di ciascun membro elencato).`,
+    '',
+    '## Crawler colpiti',
+    '',
+    ...sorted.map((member) => `- ${member.slug} (${member.status}) — crawler-group ${member.summaryMissing.group} — ${member.reason}`),
+    '',
+    'La causa del singolo bail-out resta quella riportata dal log del membro; il monitor non interpreta la summary assente come sorgente vuota.',
+    '',
+    'Source state: data/crawler-health.json → crawlers[<slug>]',
+    'Detection script: scripts/check-crawler-health.mjs',
+  ].join('\n');
+  return {
+    aggregate: true,
+    aggregateType: 'generation',
+    slug: `generation:${callerRunId}-${callerRunAttempt} abortKind:${abortKind}`,
+    title,
+    callerRepository: CLOUD_RUN_CALLER_REPOSITORY,
+    callerRunId,
+    callerRunAttempt,
+    abortKind,
+    members: sorted.map((member) => member.slug),
+    status,
+    reason: `${sorted.length} crawlers missing summaries in crawler-wave ondata ${callerRunId} attempt ${callerRunAttempt}`,
+    body,
+  };
+}
+
 /**
  * Separa le issue per crawler da quelle a causa condivisa.
  *
  * Una issue entra in un gruppo se e' `stale`/`broken` (non `advisory`), la sua
  * Reason dichiara `abortKind=<kind>` (uguale a quello dello stato) e il
  * crawler ha una famiglia ATS univoca. Il gruppo vale da 2 membri; sotto resta
- * singola. `summary-missing` e' un guasto del gruppo di workflow, non della
- * libreria, e non aggrega.
+ * singola. `summary-missing` entra invece in un gruppo solo quando caller,
+ * ondata, tentativo e abortKind coincidono: il corpo conserva evidenza e stato
+ * distinti per ogni crawler, senza attribuire al parser un errore del job.
  *
  * @param {Array<object>} issues
  * @param {(slug: string) => Promise<{family: string, repairPoint: string}|null>} resolveFamily
  */
 export async function groupSharedFamilyIssues(issues, resolveFamily) {
   const groups = new Map();
+  const generationGroups = new Map();
   for (const issue of issues) {
     const kind = issue.abortKind;
+    if (kind === SUMMARY_MISSING_ABORT_KIND) {
+      const summary = cloudRunSummaryMissing(issue);
+      if (!summary) continue;
+      const key = `${summary.callerRepository}\t${summary.callerRunId}\t${summary.callerRunAttempt}\t${kind}`;
+      if (!generationGroups.has(key)) {
+        generationGroups.set(key, {
+          callerRunId: summary.callerRunId,
+          callerRunAttempt: summary.callerRunAttempt,
+          abortKind: kind,
+          members: [],
+        });
+      }
+      generationGroups.get(key).members.push(issue);
+      continue;
+    }
     if (
       !kind ||
-      kind === SUMMARY_MISSING_ABORT_KIND ||
       issue.status === 'advisory' ||
       !String(issue.reason ?? '').includes(`abortKind=${kind}`)
     ) continue;
@@ -1708,6 +1796,11 @@ export async function groupSharedFamilyIssues(issues, resolveFamily) {
   }
   const grouped = new Set();
   const aggregates = [];
+  for (const group of generationGroups.values()) {
+    if (group.members.length < AGGREGATE_MIN_MEMBERS) continue;
+    for (const member of group.members) grouped.add(member.slug);
+    aggregates.push(buildGenerationAggregateIssue(group));
+  }
   for (const group of groups.values()) {
     if (group.members.length < AGGREGATE_MIN_MEMBERS) continue;
     for (const member of group.members) grouped.add(member.slug);

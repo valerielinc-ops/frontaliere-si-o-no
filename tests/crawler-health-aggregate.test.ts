@@ -6,6 +6,8 @@ import {
   aggregateMarker,
   aggregateTitle,
   createCrawlerFamilyResolver,
+  generationAggregateMarker,
+  generationAggregateTitle,
   groupSharedFamilyIssues,
 } from '../scripts/check-crawler-health.mjs';
 
@@ -27,6 +29,43 @@ function issue(slug: string, abortKind: string | null = 'connection-level-fetch'
     reason: abortKind
       ? `3 consecutive runs aborted before publishing a result (abortKind=${abortKind}) — ${slug}`
       : 'no fresh jobs',
+  };
+}
+
+function generationIssue(
+  slug: string,
+  {
+    callerRepository = 'cloud-run:frontaliere-ticino/crawler-wave',
+    callerRunId = '179736905829956150',
+    callerRunAttempt = 1,
+    group = '20',
+    status = 'stale',
+    abortKind = 'summary-missing',
+  }: {
+    callerRepository?: string;
+    callerRunId?: string;
+    callerRunAttempt?: number;
+    group?: string;
+    status?: string;
+    abortKind?: string;
+  } = {},
+) {
+  const checkedAt = '2026-12-15T22:11:24.309Z';
+  const runUrl = `https://github.com/${callerRepository}/actions/runs/${callerRunId}`;
+  return {
+    slug,
+    status,
+    abortKind,
+    reason: `4 consecutive runs aborted before publishing (abortKind=${abortKind}: crawler-group ${group} generation ${runUrl} finished at ${checkedAt})`,
+    summaryMissing: {
+      callerRepository,
+      callerRunId,
+      callerRunAttempt,
+      group,
+      checkedAt,
+      lastSummaryAt: '2026-12-15T15:07:58.173Z',
+      publishedMembers: 1,
+    },
   };
 }
 
@@ -121,6 +160,61 @@ describe('aggregazione per famiglia e abortKind', () => {
     expect(aggregates).toEqual([]);
   });
 
+  it('raggruppa summary-missing solo per la stessa ondata Cloud Run, mantenendo stato e gruppo di ogni crawler', async () => {
+    const members = [
+      generationIssue('vontobel', { group: '20' }),
+      generationIssue('swiss-life', { group: '12' }),
+      generationIssue('bossard', { group: '22', status: 'broken' }),
+    ];
+    const { singles, aggregates } = await groupSharedFamilyIssues(members, async () => null);
+
+    expect(singles).toEqual([]);
+    expect(aggregates).toHaveLength(1);
+    const [agg] = aggregates;
+    expect(agg.title).toBe(generationAggregateTitle('179736905829956150', 1, 'summary-missing'));
+    expect(agg.members).toEqual(['bossard', 'swiss-life', 'vontobel']);
+    expect(agg.status).toBe('broken');
+    expect(agg.body).toContain(generationAggregateMarker('179736905829956150', 1, 'summary-missing'));
+    expect(agg.body).toContain('bossard (broken) — crawler-group 22');
+    expect(agg.body).toContain('swiss-life (stale) — crawler-group 12');
+    expect(agg.body).toContain('vontobel (stale) — crawler-group 20');
+    expect(agg.body).toContain('Cloud Run Job crawler-wave');
+  });
+
+  it('lascia singoli run, tentativi, cause o caller diversi e metadati ambigui', async () => {
+    const candidates = [
+      generationIssue('vontobel'),
+      generationIssue('swiss-life', { callerRunId: '179736905829956151' }),
+      generationIssue('bossard', { callerRunAttempt: 2 }),
+      generationIssue('fielmann', { callerRepository: 'valerielinc-ops/frontaliere-si-o-no' }),
+      generationIssue('alcon', { group: 'crawler-group-22' }),
+      generationIssue('invalid-run-id', { callerRunId: '0' }),
+      generationIssue('invalid-attempt', { callerRunAttempt: 0 }),
+      {
+        ...generationIssue('invalid-checked-at'),
+        summaryMissing: { ...generationIssue('invalid-checked-at').summaryMissing, checkedAt: 'unknown' },
+      },
+      {
+        ...generationIssue('csl-behring'),
+        reason: '4 consecutive runs aborted (abortKind=crash)',
+      },
+      generationIssue('ferring', { status: 'advisory' }),
+    ];
+    const { singles, aggregates } = await groupSharedFamilyIssues(candidates, async () => null);
+
+    expect(aggregates).toEqual([]);
+    expect(singles.map((candidate) => candidate.slug)).toEqual(candidates.map((candidate) => candidate.slug));
+  });
+
+  it('lascia singolo un summary-missing senza un sibling con identici metadati', async () => {
+    const { singles, aggregates } = await groupSharedFamilyIssues(
+      [generationIssue('vontobel')],
+      async () => null,
+    );
+    expect(aggregates).toEqual([]);
+    expect(singles.map((candidate) => candidate.slug)).toEqual(['vontobel']);
+  });
+
   it('regge due giri consecutivi: stesso titolo e stesso marker, anche se il gruppo cambia', async () => {
     const resolve = await createCrawlerFamilyResolver();
     const round1 = await groupSharedFamilyIssues(WORKDAY_SLUGS.slice(0, 3).map((s) => issue(s)), resolve);
@@ -202,7 +296,7 @@ describe('cablaggio del workflow', () => {
 
   it('chiude l aggregata solo se il giro non la riemette, mai su un crash del monitor', () => {
     expect(workflow).toContain('HEALTH_OUTCOME: ${{ steps.health.outcome }}');
-    expect(workflow).toContain('"[crawler-health] family:"*)');
+    expect(workflow).toContain('"[crawler-health] family:"*|"[crawler-health] generation:"*)');
     expect(workflow).toContain('.aggregate == true and .title == $t');
     expect(workflow).toContain('"${HEALTH_OUTCOME:-}" = "success"');
   });

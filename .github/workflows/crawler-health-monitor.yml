@@ -174,13 +174,12 @@ jobs:
           echo "Found $count stale crawler(s)."
 
           for i in $(seq 0 $((count - 1))); do
-            # Causa condivisa (stessa famiglia ATS + stesso abortKind, vedi
-            # groupSharedFamilyIssues in check-crawler-health.mjs): UNA issue
-            # aggregata con titolo deterministico, che il creator dedupa sul
-            # titolo (un giro dopo l'altro commenta, non duplica). I membri non
-            # aprono la propria issue; quelle gia' aperte e non reclamate
-            # (senza agent:in-progress) si chiudono come duplicate: riusarle
-            # lascerebbe N issue per una causa, e un fixer per ciascuna.
+            # Causa condivisa (stessa famiglia ATS + abortKind, oppure stesso
+            # caller/ondata/tentativo + abortKind summary-missing, vedi
+            # groupSharedFamilyIssues): UNA issue aggregata con titolo
+            # deterministico, che il creator dedupa sul titolo. I membri restano
+            # elencati con stato/evidenza e le singole non reclamate si chiudono
+            # come duplicate; quelle in lavorazione non vengono chiuse.
             if [ "$(jq -r ".[$i].aggregate // false" data/crawler-health-issues.json)" = "true" ]; then
               agg_title=$(jq -r ".[$i].title" data/crawler-health-issues.json)
               agg_status=$(jq -r ".[$i].status" data/crawler-health-issues.json)
@@ -345,14 +344,15 @@ jobs:
           # next `read` never sees — crawlers left flagged unhealthy after
           # they recovered.
           while IFS=$'\t' read -r -u 9 num open_title; do
-            # Aggregate `[crawler-health] family:<f> abortKind:<k>`: aperta dal
-            # monitor per una causa condivisa, non ha una riga in
+            # Aggregate `[crawler-health] family:<f> abortKind:<k>` o
+            # `[crawler-health] generation:<id>-<attempt> abortKind:<k>`:
+            # aperta dal monitor per una causa condivisa, non ha una riga in
             # data/crawler-health.json. Si chiude quando il giro non la
             # riemette piu': o il monitor e' verde (nessun file di issue), o il
             # file esiste e non contiene quel titolo. Se il monitor e' crashato
             # senza scrivere il file non si deduce niente.
             case "$open_title" in
-              "[crawler-health] family:"*)
+              "[crawler-health] family:"*|"[crawler-health] generation:"*)
                 still_open=""
                 if [ -f data/crawler-health-issues.json ]; then
                   still_open=$(jq -r --arg t "$open_title" 'any(.[]; .aggregate == true and .title == $t)' data/crawler-health-issues.json)
