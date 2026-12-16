@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
 import { evaluateAuthoritativeSnapshot } from '../scripts/lib/crawler-template.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
-import { fetchSecoAdSnapshot, fetchSecoEmployers, probeSecoOnlineSinceCeiling, probeSecoSearchWindow, readSecoSearchPage } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
+import { fetchSecoAdSnapshot, fetchSecoEmployers, probeSecoOnlineSinceCeiling, probeSecoSearchWindow, readSecoSearchPage, SECO_WIDE_READ_SIZE } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
 import {
   addJobsToCorpusIndex,
   buildCorpusIndex,
@@ -833,17 +833,62 @@ describe('search window measured at run time', () => {
   afterEach(() => vi.restoreAllMocks());
   const io = { lookupImpl, sleepImpl };
 
-  it.each([[100, 100], [400, 250], [10_000, 10_000], [30_000, 20_000]])(
-    'measures a window of %s rows as %s with one-row requests',
-    async (window, measured) => {
+  it.each([[100, 100, 7], [400, 250, 6], [3000, 2500, 4], [5000, 5000, 2], [10_000, 10_000, 2], [30_000, 20_000, 2]])(
+    'measures a window of %s rows as %s with %s one-row requests',
+    async (window, measured, requests) => {
       const feed = jobRoom([{ id: 'p1', age: 1 }], window);
       const probe = await probeSecoSearchWindow({ cantons: ['TI'], onlineSince: 30, fetchImpl: feed.fetchImpl, ...io });
       expect(probe.window).toBe(measured);
       expect(feed.log.every((entry) => entry.size === 1)).toBe(true);
-      expect(feed.log.length).toBeLessThanOrEqual(7);
+      expect(feed.log.length).toBe(requests);
+      expect(probe.probes).toBe(requests);
       expect(probe.outcome).toBe(measured === 20_000 ? 'ceiling' : 'measured');
     },
   );
+
+  it('starts at the window last measured and only moves when the API says so', async () => {
+    const feed = jobRoom([{ id: 'p1', age: 1 }], 10_000);
+    await probeSecoSearchWindow({ cantons: ['TI'], onlineSince: 30, fetchImpl: feed.fetchImpl, ...io });
+    // the last reachable position of 10,000 first, then one rung higher, which is refused
+    expect(feed.log.map((entry) => [entry.page, entry.status])).toEqual([[9_999, 200], [19_999, 412]]);
+  });
+
+  it('keeps what it proved when the rung above the last measured one cannot be judged', async () => {
+    const feed = jobRoom([{ id: 'p1', age: 1 }], 10_000);
+    const flaky = async (url: unknown, init: any) => (
+      Number(new URL(String(url)).searchParams.get('page')) === 19_999
+        ? feedResponse(String(url), 503, 'down')
+        : feed.fetchImpl(url, init)
+    );
+    const probe = await probeSecoSearchWindow({ cantons: ['TI'], onlineSince: 30, fetchImpl: flaky as any, ...io });
+    expect(probe).toMatchObject({ window: 10_000, probes: 2, outcome: 'inconclusive' });
+  });
+
+  it('reads the paged feed in pages of 1000 rows by default, within the measured window', async () => {
+    const specs = Array.from({ length: 2500 }, (_, i) => ({ id: `d${String(i).padStart(4, '0')}`, age: 1 + (i % 25) }));
+    const feed = jobRoom(specs, 10_000);
+    const snapshot = await fetchSecoAdSnapshot({ cantons: ['TI'], onlineSince: 30, searchWindow: 10_000, fetchImpl: feed.fetchImpl, ...io });
+    expect(snapshot).toMatchObject({ outcome: 'complete', firstDeclaredTotal: 2500, lastDeclaredTotal: 2500 });
+    expect(snapshot.rows).toHaveLength(2500);
+    // three pages of 1000 rows plus the one-row closing total, none past the window
+    expect(feed.log.map((entry) => [entry.page, entry.size, entry.status])).toEqual([[0, 1000, 200], [1, 1000, 200], [2, 1000, 200], [0, 1, 200]]);
+    expect(SECO_WIDE_READ_SIZE).toBe(1000);
+  });
+
+  it('never accepts a page the source cut short: a body that is not valid JSON goes partial', async () => {
+    const specs = Array.from({ length: 2500 }, (_, i) => ({ id: `c${String(i).padStart(4, '0')}`, age: 1 + (i % 25) }));
+    const feed = jobRoom(specs, 10_000);
+    // The API answered a 3,000-row request with a body cut mid-string (measured 2026-12-16).
+    const cut = async (url: unknown, init: any) => {
+      const answer = await feed.fetchImpl(url, init);
+      if (Number(new URL(String(url)).searchParams.get('page')) !== 1) return answer;
+      const body = await answer.text();
+      return feedResponse(String(url), 200, body.slice(0, Math.floor(body.length * 0.6)), 2500);
+    };
+    const snapshot = await fetchSecoAdSnapshot({ cantons: ['TI'], onlineSince: 30, searchWindow: 10_000, fetchImpl: cut as any, ...io });
+    expect(snapshot.outcome).toBe('partial');
+    expect(snapshot.errorCode).toBe('malformed_json');
+  });
 
   it('keeps the legacy window, without throwing, when the probe cannot tell', async () => {
     for (const fetchImpl of [
