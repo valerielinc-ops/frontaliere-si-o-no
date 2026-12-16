@@ -177,6 +177,21 @@ export function noteWorkdayCooldownSkipped(tenant) {
   entryFor(tenant).skipped = true;
 }
 
+/**
+ * The tenant's answers of this run come from a COMPLETE residential page-store
+ * (a Mac with a residential IP read the tenant minutes ago and got 200): the
+ * cooldown earned from the datacenter egress no longer describes this run.
+ * Forget the previous run's record and the skip it would force; events of THIS
+ * run (a later 429 on a request the store lacks) still count, and as a new
+ * series, not as one more consecutive run.
+ */
+export function clearWorkdayCooldownMemory(tenant) {
+  const entry = registry.get(tenant);
+  if (!entry) return;
+  entry.previous = null;
+  entry.skipped = false;
+}
+
 /** A request of this process ended in a terminal 429 (direct and relay both exhausted). */
 export function noteWorkdayRateLimited(tenant, { retryAfterMs = null } = {}) {
   const entry = entryFor(tenant);
