@@ -561,10 +561,13 @@ function metaContent(html, name) {
 
 function parseAttrs(tag) {
   const attrs = {};
-  const attrRe = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  // Static page minification removes quotes from safe values (for example,
+  // `property=og:image`). HTML permits unquoted attribute values, so accept
+  // them alongside single- and double-quoted values.
+  const attrRe = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
   let a;
   while ((a = attrRe.exec(tag))) {
-    attrs[String(a[1] || '').toLowerCase()] = a[2] || a[3] || '';
+    attrs[String(a[1] || '').toLowerCase()] = a[2] ?? a[3] ?? a[4] ?? '';
   }
   return attrs;
 }
