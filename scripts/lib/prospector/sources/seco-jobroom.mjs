@@ -109,14 +109,25 @@ function transportOptions(opts) {
  */
 export const SECO_SEARCH_WINDOW = 100;
 
-/** Windows the probe tries, smallest first. It stops at the first one refused. */
+/** Windows the probe can answer with, smallest first. */
 const SECO_WINDOW_PROBE_LADDER = Object.freeze([250, 500, 1000, 2500, 5000, 10000, 20000]);
+
+/** The window the API answered on 2026-12-15 and 2026-12-16: where the probe starts. */
+const SECO_WINDOW_LAST_MEASURED = 10000;
 
 /** Times the paged read of the whole feed is repeated when the feed moved under it. */
 const WIDE_READ_ATTEMPTS = 3;
 
-/** Rows a single request asks for once the window allows more than the legacy 100. */
-export const SECO_WIDE_READ_SIZE = 500;
+/**
+ * Rows a single request asks for once the window allows more than the legacy
+ * 100. Measured 2026-12-16 on TI+GR+VS (2,608 ads, about 4.3 KB each): 500 rows
+ * answer in 1.5-1.7 s (2.0-2.3 MB), 1000 rows in 2.9 s (4.3 MB), while 3000 rows
+ * come back as a body cut at about 11 MB, which is not valid JSON. A page that
+ * is cut is refused as `malformed_json` and the snapshot goes partial, so the
+ * stored slice is kept; 1000 stays 2.5 times under the cut and halves the number
+ * of requests (and of moments the feed can move under the read) against 500.
+ */
+export const SECO_WIDE_READ_SIZE = 1000;
 
 /**
  * One page of the public search, the single request behind both consumers: the
@@ -177,8 +188,17 @@ export async function readSecoSearchPage(page, {
  * Measure the search window instead of trusting a constant: the largest window
  * `W` of a short ladder for which a ONE-row request at the last reachable
  * position (`page = W - 1`, `size = 1`) is answered, so every probe costs one
- * row. The ladder stops at the first refusal (412) and the answer is the last
- * window that held: a lower bound, never a guess above what was seen.
+ * row. The answer is the last window that held: a lower bound, never a guess
+ * above what was seen.
+ *
+ * The probe starts at `SECO_WINDOW_LAST_MEASURED`, the window the API answered
+ * on 2026-12-15 and 2026-12-16, and only walks away from it when the API says
+ * so: a window that holds is tried one rung higher (a refusal there ends the
+ * probe at 2 requests instead of 7), a window that is refused is walked down
+ * the ladder until one holds. The reach rule `(page + 1) * size <= W` is
+ * monotonic, so starting in the middle proves the same thing as the old climb
+ * from the bottom (same idea as freehire's `aggregators/jobroom.go`, which
+ * trusts the large window instead of re-deriving it request by request).
  *
  * Any other outcome (transport error, 4xx/5xx other than the 412, an unreadable
  * body) says nothing about the window, so the probe stops and keeps what it
@@ -189,9 +209,9 @@ export async function readSecoSearchPage(page, {
  * @returns {Promise<{ window: number, probes: number, outcome: 'measured'|'ceiling'|'inconclusive' }>}
  */
 export async function probeSecoSearchWindow({ cantons, onlineSince, fetchImpl, sleepImpl, lookupImpl }) {
-  let window = SECO_SEARCH_WINDOW;
   let probes = 0;
-  for (const candidate of SECO_WINDOW_PROBE_LADDER) {
+  /** @returns {Promise<'held'|'refused'|'unknown'>} */
+  async function probeAt(candidate) {
     probes++;
     let res;
     try {
@@ -216,16 +236,38 @@ export async function probeSecoSearchWindow({ cantons, onlineSince, fetchImpl, s
         lookupImpl,
       });
     } catch {
-      return { window, probes, outcome: 'inconclusive' };
+      return 'unknown';
     }
-    if (res.status === 412) return { window, probes, outcome: 'measured' };
-    if (!res.ok) return { window, probes, outcome: 'inconclusive' };
+    if (res.status === 412) return 'refused';
+    if (!res.ok) return 'unknown';
     let batch;
     try { batch = JSON.parse(res.body); } catch { batch = null; }
-    if (!Array.isArray(batch)) return { window, probes, outcome: 'inconclusive' };
-    window = candidate;
+    return Array.isArray(batch) ? 'held' : 'unknown';
   }
-  return { window, probes, outcome: 'ceiling' };
+
+  let index = SECO_WINDOW_PROBE_LADDER.indexOf(SECO_WINDOW_LAST_MEASURED);
+  if (index < 0) index = 0;
+  const first = await probeAt(SECO_WINDOW_PROBE_LADDER[index]);
+  if (first === 'unknown') return { window: SECO_SEARCH_WINDOW, probes, outcome: 'inconclusive' };
+
+  if (first === 'held') {
+    let window = SECO_WINDOW_PROBE_LADDER[index];
+    for (index += 1; index < SECO_WINDOW_PROBE_LADDER.length; index++) {
+      const verdict = await probeAt(SECO_WINDOW_PROBE_LADDER[index]);
+      if (verdict === 'refused') return { window, probes, outcome: 'measured' };
+      if (verdict === 'unknown') return { window, probes, outcome: 'inconclusive' };
+      window = SECO_WINDOW_PROBE_LADDER[index];
+    }
+    return { window, probes, outcome: 'ceiling' };
+  }
+
+  // The last known window is refused: the API narrowed it. Walk down.
+  for (index -= 1; index >= 0; index--) {
+    const verdict = await probeAt(SECO_WINDOW_PROBE_LADDER[index]);
+    if (verdict === 'held') return { window: SECO_WINDOW_PROBE_LADDER[index], probes, outcome: 'measured' };
+    if (verdict === 'unknown') return { window: SECO_SEARCH_WINDOW, probes, outcome: 'inconclusive' };
+  }
+  return { window: SECO_SEARCH_WINDOW, probes, outcome: 'measured' };
 }
 
 /** `onlineSince` values the probe tries for the widest search the API accepts. */
