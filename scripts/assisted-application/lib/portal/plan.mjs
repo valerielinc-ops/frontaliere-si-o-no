@@ -346,9 +346,9 @@ const DOB_MONTH_NUMBER = new Map([
 
 function birthDatePartHint(value) {
   const text = String(value || '');
-  if (/\b(?:tag|day|giorno|jour)\b/i.test(text)) return 'day';
-  if (/\b(?:monat|month|mese|mois)\b/i.test(text)) return 'month';
-  if (/\b(?:jahr|year|anno|ann[ée]e)\b/i.test(text)) return 'year';
+  if (/\b(?:tag|day|giorno|jour|d[ií]a)\b/i.test(text)) return 'day';
+  if (/\b(?:monat|month|mese|mois|mes)\b/i.test(text)) return 'month';
+  if (/\b(?:jahr|year|anno|ann[ée]e|a[ñn]o)\b/i.test(text)) return 'year';
   return '';
 }
 
@@ -905,6 +905,9 @@ export function questionTopic(label, context = '', metadata = {}) {
   const text = questionFromLabel(label);
   const nativeBirthDate = /^(?:birth|nascita|geburt|naissance)$/iu.test(text)
     && (metadata?.inputType === 'date' || metadata?.kind === 'date');
+  const partBirthDate = Boolean(birthDatePartHint(text))
+    && DATE_OF_BIRTH_RE.test(String(context || ''))
+    && !BIRTH_LOCATION_RE.test(`${text} ${String(context || '')}`);
   // Any birth fact without positive date semantics stays distinct from
   // current nationality and residence, including mixed/compound captions.
   if (BIRTH_LOCATION_RE.test(text) || (BIRTH_FIELD_RE.test(text) && !DATE_OF_BIRTH_RE.test(text) && !nativeBirthDate)) return '';
@@ -951,7 +954,7 @@ export function questionTopic(label, context = '', metadata = {}) {
   // reused without assigning all birthplace questions a shared date topic.
   // A broad "birth/nascita" marker identifies sensitive data, not a date.
   // A native date control can resolve an otherwise bare birth caption.
-  if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate) return 'birth_date';
+  if (DATE_OF_BIRTH_RE.test(text) || nativeBirthDate || partBirthDate) return 'birth_date';
   if (isPhoneCountryQuestion(text, context, metadata)) return 'phone_country';
   if (PHONE_COUNTRY_CODE_LABEL_RE.test(text)) return '';
   if (PHONE_CODE_FIELD_RE.test(text)) return 'phone';
@@ -1189,6 +1192,11 @@ function equivalentAnswer(question, left, right, context = '', metadata = {}) {
   if (topic === 'civil_status') {
     const leftCode = civilStatusCode(left);
     return Boolean(leftCode) && civilStatusCodes(right).has(leftCode);
+  }
+  if (topic === 'birth_date') {
+    const leftIso = isoDateOf(left);
+    const rightIso = isoDateOf(right);
+    return Boolean(leftIso && rightIso && leftIso === rightIso);
   }
   return false;
 }
@@ -2352,6 +2360,34 @@ function identityAnswerMatches(candidate, field, value) {
   return Boolean(email && comparableAnswer(email) === comparableAnswer(value));
 }
 
+/** Whether an answer matches the candidate's explicit date of birth or saved DOB answer (never CV education/work years). */
+export function birthDateAnswerMatches(candidate, fieldOrLabel, answer, context = '', metadata = {}) {
+  if (!candidate) return null;
+  const field = typeof fieldOrLabel === 'object' && fieldOrLabel !== null
+    ? fieldOrLabel
+    : { label: fieldOrLabel, context, ...metadata };
+  const fieldContext = field.context ?? context;
+  if (questionTopic(field.label, fieldContext, field) !== 'birth_date') return null;
+  const given = String(answer || '').trim();
+  if (!given) return false;
+  const dobIso = isoDateOf(String(candidate?.profile?.dateOfBirth || '').trim());
+  if (dobIso) {
+    if (field.options?.length) {
+      const part = birthDatePartOption(field, dobIso);
+      if (part && comparableAnswer(part) === comparableAnswer(given)) return true;
+    } else {
+      const part = birthDatePartHint(field.placeholder) || birthDatePartHint(field.label);
+      const [year, month, day] = dobIso.split('-').map(Number);
+      if (part === 'day' && numericOptionValue(given) === day) return true;
+      if (part === 'month' && (monthNumber(given) === month || numericOptionValue(given) === month)) return true;
+      if (part === 'year' && /^\s*\d{4}\s*$/.test(given) && Number(given) === year) return true;
+    }
+    const givenIso = isoDateOf(given);
+    if (givenIso && givenIso === dobIso) return true;
+  }
+  return answeredByCandidate(candidate, field.label, given, fieldContext, field);
+}
+
 /**
  * Code-side guard on the plan: an answer to a sensitive question must come
  * from the candidate's answers or profile, never from a model "rule".
@@ -2682,18 +2718,29 @@ export function guardPlan(plan, fields, candidate = null) {
     const declines = action.action === 'select' && field.options?.length && PREFER_NOT.test(action.value);
     const native = ['fill', 'select'].includes(action.action)
       && nativeLanguageAnswerMatches(candidate, field, action.value, field.context);
-    // A permit or nationality field: the candidate's own status or nationality as the catalogue words it, their
-    // answer to this very question, or declining; never the substring rule (decision 9).
-    const own = ['fill', 'select'].includes(action.action) ? ownStatusAnswer(candidate, field.label, action.value, { option: action.action === 'select' }) : null;
-    if (own !== null) {
-      if (!own && !answeredByCandidate(candidate, field.label, action.value, field.context, field) && !declines) {
+    const birthDateMatch = ['fill', 'select'].includes(action.action)
+      ? birthDateAnswerMatches(candidate, field, action.value, field.context, field)
+      : null;
+    if (birthDateMatch !== null) {
+      if (!birthDateMatch && !declines) {
         rejectedActionFields.add(field.id);
         ask(field);
         continue;
       }
-    } else if ((SENSITIVE.test(field.label) || isAddressTopic) && ['fill', 'select'].includes(action.action) && !fromCandidate && !fromPolicy && !native && !declines) {
-      ask(field);
-      continue;
+    } else {
+      // A permit or nationality field: the candidate's own status or nationality as the catalogue words it, their
+      // answer to this very question, or declining; never the substring rule (decision 9).
+      const own = ['fill', 'select'].includes(action.action) ? ownStatusAnswer(candidate, field.label, action.value, { option: action.action === 'select' }) : null;
+      if (own !== null) {
+        if (!own && !answeredByCandidate(candidate, field.label, action.value, field.context, field) && !declines) {
+          rejectedActionFields.add(field.id);
+          ask(field);
+          continue;
+        }
+      } else if ((SENSITIVE.test(field.label) || isAddressTopic) && ['fill', 'select'].includes(action.action) && !fromCandidate && !fromPolicy && !native && !declines) {
+        ask(field);
+        continue;
+      }
     }
     // A civil status is the candidate's own to say: the one their CV states (or they corrected), their
     // answer to this very question, or declining. Never a planner's choice; the right option is put in

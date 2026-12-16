@@ -667,7 +667,7 @@ function profileControlEndpoint(field) {
   if (supplied === 'start' || supplied === 'end') return supplied;
   const widget = String(field?.widget || '').trim().toLowerCase();
   const inputType = String(field?.inputType || '').trim().toLowerCase();
-  const dateLike = widget === 'workday-date' || inputType === 'date' || field?.kind === 'date' || field?.type === 'date';
+  const dateLike = widget === 'workday-date' || widget === 'workday-full-date' || inputType === 'date' || field?.kind === 'date' || field?.type === 'date';
   const values = [
     field?.label,
     field?.applicationQuestion,

@@ -2844,4 +2844,40 @@ describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guar
     expect(req.unreadableFields).toBeUndefined();
     await expect(portalRequirementsForCandidate(req)).resolves.toEqual({ handoff: 'captcha' });
   });
+
+  it('extracts 3-spinbutton Workday dateInputWrapper as workday-full-date without dropping Day', () => {
+    const html = `
+      <form>
+        <div data-automation-id="formField-dob">
+          <label for="dob">Data di nascita<abbr title="required">*</abbr></label>
+          <div id="dob" data-automation-id="dateInputWrapper">
+            <input role="spinbutton" data-automation-id="dateSectionDay-input" aria-label="Giorno" value="">
+            <input role="spinbutton" data-automation-id="dateSectionMonth-input" aria-label="Mese" value="01">
+            <input role="spinbutton" data-automation-id="dateSectionYear-input" aria-label="Anno" value="2005">
+          </div>
+        </div>
+        <div data-automation-id="formField-dob-filled">
+          <label for="dob-filled">Date of Birth*</label>
+          <div id="dob-filled" data-automation-id="dateInputWrapper">
+            <input role="spinbutton" data-automation-id="dateSectionDay-input" aria-label="Day" value="12">
+            <input role="spinbutton" data-automation-id="dateSectionMonth-input" aria-label="Month" value="05">
+            <input role="spinbutton" data-automation-id="dateSectionYear-input" aria-label="Year" value="1990">
+          </div>
+        </div>
+        <div data-automation-id="formField-startDate">
+          <label for="start">From*</label>
+          <div id="start" data-automation-id="dateInputWrapper">
+            <input role="spinbutton" data-automation-id="dateSectionMonth-input" aria-label="Month" value="03">
+            <input role="spinbutton" data-automation-id="dateSectionYear-input" aria-label="Year" value="2024">
+          </div>
+        </div>
+      </form>`;
+    const snapshot = extract(html, 'https://tenant.wd3.myworkdayjobs.com/it-IT/tenant/job/City/Role/apply/applyManually');
+    const dobBlankDay = snapshot.fields.find((field: any) => field.dataAutomationId === 'formField-dob');
+    const dobFilled = snapshot.fields.find((field: any) => field.dataAutomationId === 'formField-dob-filled');
+    const monthYearOnly = snapshot.fields.find((field: any) => field.dataAutomationId === 'formField-startDate');
+    expect(dobBlankDay).toMatchObject({ widget: 'workday-full-date', required: true, value: '' });
+    expect(dobFilled).toMatchObject({ widget: 'workday-full-date', required: true, value: '1990-05-12' });
+    expect(monthYearOnly).toMatchObject({ widget: 'workday-date', required: true, value: '03/2024' });
+  });
 });

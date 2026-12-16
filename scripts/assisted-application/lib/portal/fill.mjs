@@ -911,29 +911,55 @@ function parseMonthYear(value) {
   return parsed ? { year: parsed.year, month: parsed.month } : null;
 }
 
+const WORKDAY_DAY_SPIN_SELECTOR = '[role="spinbutton"][data-automation-id*="Day"], [role="spinbutton"][aria-label*="Day" i], [role="spinbutton"][aria-label*="Tag" i], [role="spinbutton"][aria-label*="Jour" i], [role="spinbutton"][aria-label*="Giorn" i], [role="spinbutton"][aria-label*="Día" i], [role="spinbutton"][aria-label*="Dia" i]';
+const WORKDAY_MONTH_SPIN_SELECTOR = '[role="spinbutton"][data-automation-id*="Month"], [role="spinbutton"][aria-label*="Month" i], [role="spinbutton"][aria-label*="Monat" i], [role="spinbutton"][aria-label*="Mois" i], [role="spinbutton"][aria-label*="Mes" i]';
+const WORKDAY_YEAR_SPIN_SELECTOR = '[role="spinbutton"][data-automation-id*="Year"], [role="spinbutton"][aria-label*="Year" i], [role="spinbutton"][aria-label*="Jahr" i], [role="spinbutton"][aria-label*="Ann" i], [role="spinbutton"][aria-label*="Año" i], [role="spinbutton"][aria-label*="Ano" i]';
+
+async function writeWorkdaySpin(target, digits) {
+  const isInput = await target.evaluate((el) => el.tagName === 'INPUT' || el.tagName === 'TEXTAREA').catch(() => false);
+  if (isInput) {
+    await target.fill(digits, { timeout: ACTION_TIMEOUT_MS });
+    return;
+  }
+  await target.click({ timeout: ACTION_TIMEOUT_MS });
+  await target.press('ControlOrMeta+a').catch(() => {});
+  await target.press('Backspace').catch(() => {});
+  await target.page().keyboard.type(digits, { delay: 20 });
+}
+
 export async function fillWorkdayDate(locator, value) {
   const my = parseMonthYear(value);
   if (!my || my.month < 1 || my.month > 12 || my.year < 1900 || my.year > 2100) throw new Error('date_unreadable');
   const spins = locator.locator('[role="spinbutton"]');
   const count = await spins.count();
   if (count < 2) throw new Error('workday_date_spinbuttons_missing');
-  const monthSpin = locator.locator('[role="spinbutton"][data-automation-id*="Month"], [role="spinbutton"][aria-label*="Month" i], [role="spinbutton"][aria-label*="Monat" i], [role="spinbutton"][aria-label*="Mois" i], [role="spinbutton"][aria-label*="Mese" i]').first();
-  const yearSpin = locator.locator('[role="spinbutton"][data-automation-id*="Year"], [role="spinbutton"][aria-label*="Year" i], [role="spinbutton"][aria-label*="Jahr" i], [role="spinbutton"][aria-label*="Ann" i], [role="spinbutton"][aria-label*="Anno" i]').first();
+  const monthSpin = locator.locator(WORKDAY_MONTH_SPIN_SELECTOR).first();
+  const yearSpin = locator.locator(WORKDAY_YEAR_SPIN_SELECTOR).first();
   const mTarget = (await monthSpin.count()) ? monthSpin : spins.nth(0);
   const yTarget = (await yearSpin.count()) ? yearSpin : spins.nth(1);
-  const writeSpin = async (target, digits) => {
-    const isInput = await target.evaluate((el) => el.tagName === 'INPUT' || el.tagName === 'TEXTAREA').catch(() => false);
-    if (isInput) {
-      await target.fill(digits, { timeout: ACTION_TIMEOUT_MS });
-      return;
-    }
-    await target.click({ timeout: ACTION_TIMEOUT_MS });
-    await target.press('ControlOrMeta+a').catch(() => {});
-    await target.press('Backspace').catch(() => {});
-    await target.page().keyboard.type(digits, { delay: 20 });
-  };
-  await writeSpin(mTarget, String(my.month).padStart(2, '0'));
-  await writeSpin(yTarget, String(my.year));
+  await writeWorkdaySpin(mTarget, String(my.month).padStart(2, '0'));
+  await writeWorkdaySpin(yTarget, String(my.year));
+  await yTarget.press('Tab').catch(() => {});
+}
+
+/** Fill a 3-spinbutton Workday full date wrapper (Day / Month / Year) from a full calendar date. */
+export async function fillWorkdayFullDate(locator, value) {
+  const date = parsePortalDate(value);
+  if (!date || date.day < 1 || date.day > 31 || date.month < 1 || date.month > 12 || date.year < 1900 || date.year > 2100) {
+    throw new Error('date_unreadable');
+  }
+  const spins = locator.locator('[role="spinbutton"]');
+  const count = await spins.count();
+  if (count < 3) throw new Error('workday_date_spinbuttons_missing');
+  const daySpin = locator.locator(WORKDAY_DAY_SPIN_SELECTOR).first();
+  const monthSpin = locator.locator(WORKDAY_MONTH_SPIN_SELECTOR).first();
+  const yearSpin = locator.locator(WORKDAY_YEAR_SPIN_SELECTOR).first();
+  const dTarget = (await daySpin.count()) ? daySpin : spins.nth(0);
+  const mTarget = (await monthSpin.count()) ? monthSpin : spins.nth(1);
+  const yTarget = (await yearSpin.count()) ? yearSpin : spins.nth(2);
+  await writeWorkdaySpin(dTarget, String(date.day).padStart(2, '0'));
+  await writeWorkdaySpin(mTarget, String(date.month).padStart(2, '0'));
+  await writeWorkdaySpin(yTarget, String(date.year));
   await yTarget.press('Tab').catch(() => {});
 }
 
@@ -1518,6 +1544,8 @@ export async function applyActions(page, fields, actions, files, {
         await fillUi5Date(locator, field, action.value);
       } else if (field.widget === 'umantis-date') {
         await fillUmantisDate(page, field, locator, action.value);
+      } else if (field.widget === 'workday-full-date') {
+        await fillWorkdayFullDate(locator, action.value);
       } else if (field.widget === 'workday-date') {
         await fillWorkdayDate(locator, action.value);
       } else if (field.search && (searchHolds(field.value, action.value)
