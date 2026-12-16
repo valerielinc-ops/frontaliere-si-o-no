@@ -58,6 +58,7 @@ import {
   noteWorkdayRateLimited,
   noteWorkdayRequestSucceeded,
 } from '../workday-rate-limit-cooldown.mjs';
+import { getWorkdayStoreGate } from '../workday-residential-store.mjs';
 
 /* ── Errors ────────────────────────────────────────────────────────────── */
 
@@ -208,6 +209,18 @@ function workdayPublicUrlFromApiBase(apiBase) {
  * @returns {{request: (args: {url: string, method: string, body?: string, userAgent: string, timeoutMs: number}) => Promise<any>, close: () => Promise<void>}}
  */
 export function createWorkdayBrowserJsonFallback(apiBase, options = {}) {
+  // WORKDAY_BROWSER_FALLBACK=0: no browser egress at all (the residential recorder
+  // must send only the requests it records, paced and counted).
+  if (String(process.env.WORKDAY_BROWSER_FALLBACK ?? '') === '0') {
+    return {
+      async request() {
+        const error = new Error('Workday browser transport disabled (WORKDAY_BROWSER_FALLBACK=0)');
+        error.code = 'ERR_PUBLIC_FETCH_POLICY';
+        throw error;
+      },
+      async close() {},
+    };
+  }
   const publicUrl = typeof options.publicUrl === 'string' && options.publicUrl.trim()
     ? options.publicUrl.trim()
     : workdayPublicUrlFromApiBase(apiBase);
@@ -1009,7 +1022,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     }
   };
 
-  const request = (url, requestOptions = {}) => {
+  const enqueue = (url, requestOptions = {}) => {
     if (closed) return Promise.reject(new Error('Workday request context is already closed'));
 
     // The direct stack is rate limited for this tenant (circuit open), so the
@@ -1195,6 +1208,23 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     );
     rateLimitState.queue = pending.catch(() => {});
     return pending;
+  };
+
+  // Residential page-store tier (before the cooldown and the network): a Mac with a
+  // residential IP already made this request; a hit never reaches Workday. With a
+  // COMPLETE store the gate also forgets the inherited 429 cooldown; a miss takes the
+  // normal path below, one request, with its cooldown and circuit as today.
+  const request = (url, requestOptions = {}) => {
+    if (closed) return Promise.reject(new Error('Workday request context is already closed'));
+    const gate = getWorkdayStoreGate();
+    if (!gate.enabled()) return enqueue(url, requestOptions);
+    const tenant = tenantKey(apiBase);
+    return gate.lookup({ tenant, method: requestOptions.method || 'GET', url, body: requestOptions.body })
+      .then((served) => {
+        if (!served.hit) return enqueue(url, requestOptions);
+        if (served.complete) noteWorkdayRequestSucceeded(tenant);
+        return served.data;
+      });
   };
 
   const close = async () => {
