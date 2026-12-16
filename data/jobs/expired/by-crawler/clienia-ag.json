@@ -1220,7 +1220,7 @@
     "slugByLocale": {
       "it": "assistente-medico-m-f-d-80-100-clienia-ag-pfaffikon-zh",
       "en": "assistant-physician-m-f-d-80-100-clienia-ag-pfaffikon-zh",
-      "de": "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich",
+      "de": "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5",
       "fr": "medecin-adjoint-h-f-d-80-100-clienia-ag-pfaffikon-zh"
     },
     "sector": "Sanità / Ospedali",
@@ -1231,7 +1231,6 @@
       "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-zurich",
       "assistant-medical-ou-fage-m-f-j-80-100-clienia-ag-pfaffikon-zh",
       "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-pfaffikon",
-      "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich",
       "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-pfaffikon",
       "assistente-medico-60-100-clienia-ag-pfaffikon-zh",
       "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon",
@@ -1255,7 +1254,8 @@
       "medical-interne-60-100-clienia-ag-pfaffikon",
       "assistente-medico-60-100-clienia-ag-pfaffikon-zh-393c66",
       "assistant-doctor-60-100-clienia-ag-pfaffikon-zh",
-      "assistant-medecin-60-100-clienia-ag-pfaffikon-zh"
+      "assistant-medecin-60-100-clienia-ag-pfaffikon-zh",
+      "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1264,7 +1264,7 @@
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-zurich",
         "assistant-medical-ou-fage-m-f-j-80-100-clienia-ag-pfaffikon-zh",
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-pfaffikon",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5",
         "assistente-medico-60-100-clienia-ag-pfaffikon-zh",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon",
         "medico-assistente-m-f-d-80-100-clienia-ag-pfaffikon",
@@ -1275,7 +1275,8 @@
         "assistente-psichiatra-60-100-clienia-ag-pfaffikon-zh",
         "medico-specializzando-60-100-clienia-ag-pfaffikon",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich-o86v6h",
-        "assistente-medico-60-100-clienia-ag-pfaffikon-zh-393c66"
+        "assistente-medico-60-100-clienia-ag-pfaffikon-zh-393c66",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich"
       ],
       "en": [
         "medical-assistant-or-fage-m-f-d-80-100-clienia-ag-pfaffikon-zh",
@@ -1284,16 +1285,18 @@
         "assistant-physician-60-100-clienia-ag-pfaffikon-zh",
         "assistant-physician-m-f-d-80-100-clienia-ag-pfaffikon",
         "assistant-doctor-m-f-d-80-100-clienia-ag-pfaffikon-zh",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5",
         "psychiatry-assistant-60-100-clienia-ag-pfaffikon-zh",
         "resident-physician-60-100-clienia-ag-pfaffikon",
-        "assistant-doctor-60-100-clienia-ag-pfaffikon-zh"
+        "assistant-doctor-60-100-clienia-ag-pfaffikon-zh",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich"
       ],
       "de": [
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-zurich",
         "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-pfaffikon",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich-o86v6h",
-        "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon"
+        "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5"
       ],
       "fr": [
         "assistant-medical-ou-fage-m-f-j-80-100-clienia-ag-pfaffikon-zh",
@@ -1302,10 +1305,11 @@
         "medecin-adjoint-60-100-clienia-ag-pfaffikon-zh",
         "medecin-assistant-e-h-f-80-100-clienia-ag-pfaffikon",
         "assistant-medecin-m-f-j-80-100-clienia-ag-pfaffikon-zh",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5",
         "medecin-assistant-en-psychiatrie-60-100-clienia-ag-pfaffikon-zh",
         "medical-interne-60-100-clienia-ag-pfaffikon",
-        "assistant-medecin-60-100-clienia-ag-pfaffikon-zh"
+        "assistant-medecin-60-100-clienia-ag-pfaffikon-zh",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich"
       ]
     },
     "postalCode": "8330",
@@ -1355,7 +1359,6 @@
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-zurich": "ZH",
         "assistant-medical-ou-fage-m-f-j-80-100-clienia-ag-pfaffikon-zh": "ZH",
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-pfaffikon": "ZH",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich": "ZH",
         "assistente-medico-60-100-clienia-ag-pfaffikon-zh": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon": "ZH",
         "medico-assistente-m-f-d-80-100-clienia-ag-pfaffikon": "ZH",
@@ -1367,7 +1370,8 @@
         "medico-specializzando-60-100-clienia-ag-pfaffikon": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich-o86v6h": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich": "ZH",
-        "assistente-medico-60-100-clienia-ag-pfaffikon-zh-393c66": "ZH"
+        "assistente-medico-60-100-clienia-ag-pfaffikon-zh-393c66": "ZH",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5": "ZH"
       },
       "en": {
         "medical-assistant-or-fage-m-f-d-80-100-clienia-ag-pfaffikon-zh": "ZH",
@@ -1376,18 +1380,19 @@
         "assistant-physician-60-100-clienia-ag-pfaffikon-zh": "ZH",
         "assistant-physician-m-f-d-80-100-clienia-ag-pfaffikon": "ZH",
         "assistant-doctor-m-f-d-80-100-clienia-ag-pfaffikon-zh": "ZH",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich": "ZH",
         "psychiatry-assistant-60-100-clienia-ag-pfaffikon-zh": "ZH",
         "resident-physician-60-100-clienia-ag-pfaffikon": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich": "ZH",
-        "assistant-doctor-60-100-clienia-ag-pfaffikon-zh": "ZH"
+        "assistant-doctor-60-100-clienia-ag-pfaffikon-zh": "ZH",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5": "ZH"
       },
       "de": {
         "medizinische-r-praxisassistent-in-oder-fage-m-w-d-80-100-clienia-ag-zurich": "ZH",
         "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-pfaffikon": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich-o86v6h": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-pfaffikon": "ZH",
-        "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich": "ZH"
+        "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich": "ZH",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5": "ZH"
       },
       "fr": {
         "assistant-medical-ou-fage-m-f-j-80-100-clienia-ag-pfaffikon-zh": "ZH",
@@ -1396,11 +1401,11 @@
         "medecin-adjoint-60-100-clienia-ag-pfaffikon-zh": "ZH",
         "medecin-assistant-e-h-f-80-100-clienia-ag-pfaffikon": "ZH",
         "assistant-medecin-m-f-j-80-100-clienia-ag-pfaffikon-zh": "ZH",
-        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich": "ZH",
         "medecin-assistant-en-psychiatrie-60-100-clienia-ag-pfaffikon-zh": "ZH",
         "medical-interne-60-100-clienia-ag-pfaffikon": "ZH",
         "assistenzarztin-assistenzarzt-60-100-clienia-ag-zurich": "ZH",
-        "assistant-medecin-60-100-clienia-ag-pfaffikon-zh": "ZH"
+        "assistant-medecin-60-100-clienia-ag-pfaffikon-zh": "ZH",
+        "assistenzarzt-arztin-m-w-d-80-100-clienia-ag-zurich-0f5e6ca5": "ZH"
       }
     }
   },
@@ -1733,14 +1738,12 @@
     "slugByLocale": {
       "it": "dipl-specialista-hf-fh-in-servizio-notturno-m-f-d-50-80-clienia-ag-pfaffikon-zh",
       "en": "dipl-care-specialist-hf-fh-on-night-duty-m-f-d-50-80-clienia-ag-pfaffikon-zh",
-      "de": "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
+      "de": "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich-7512f070",
       "fr": "dipl-specialiste-des-soins-hf-fh-en-service-de-nuit-h-f-d-50-80-clienia-ag-pfaffikon-zh"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-15T03:04:59.820Z",
     "previousSlugs": [
-      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
-      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
       "dipl-cura-professionale-hf-fh-in-servizio-notturno-m-f-d-45-clienia-ag-pfaffikon-zh",
       "diplomata-infermiera-professionale-con-diploma-federale-higher-education-notturno-m-f-d-45-clienia-ag-pfaffikon-zh",
       "infirmier-diplome-hf-fh-de-nuit-m-f-d-45-clienia-ag-pfaffikon",
@@ -1757,13 +1760,16 @@
       "diplome-e-en-soins-infirmiers-hf-hes-en-service-de-nuit-m-f-d-50-80-clienia-ag-pfaffikon-5f9af7b4",
       "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff",
       "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c",
+      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
+      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
       "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon",
-      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
+      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich",
+      "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich-7512f070",
         "dipl-cura-professionale-hf-fh-in-servizio-notturno-m-f-d-45-clienia-ag-pfaffikon-zh",
         "diplomata-infermiera-professionale-con-diploma-federale-higher-education-notturno-m-f-d-45-clienia-ag-pfaffikon-zh",
         "infirmier-diplome-hf-fh-de-nuit-m-f-d-45-clienia-ag-pfaffikon",
@@ -1776,18 +1782,22 @@
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff",
         "diplomata-infermiera-professionale-hf-fh-notturno-50-80-clienia-ag-pfaffikon-4ac6b822",
         "diplomato-a-della-cura-infermieristica-hf-fh-nel-turno-di-notte-m-f-d-50-80-clienia-ag-pfaffikon-bce3003f",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
       ],
       "en": [
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c",
         "dipl-care-professional-hf-fh-on-night-duty-m-f-d-45-clienia-ag-pfaffikon-zh",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon"
       ],
       "fr": [
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c",
         "dipl-professionnels-de-la-sante-en-service-de-nuit-m-f-j-45-clienia-ag-pfaffikon-zh",
         "infirmier-diplome-hf-fh-de-nuit-m-f-d-45-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c",
@@ -1796,12 +1806,15 @@
         "diplome-e-en-soins-infirmiers-hf-hes-en-service-de-nuit-m-f-d-50-80-clienia-ag-pfaffikon-5f9af7b4",
         "diplome-e-en-soins-infirmiers-hf-hes-en-service-de-nuit-m-f-d-50-80-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon"
       ],
       "de": [
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich-7512f070",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich"
       ]
     },
@@ -1838,8 +1851,6 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon": "ZH",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich": "ZH",
         "dipl-cura-professionale-hf-fh-in-servizio-notturno-m-f-d-45-clienia-ag-pfaffikon-zh": "ZH",
         "diplomata-infermiera-professionale-con-diploma-federale-higher-education-notturno-m-f-d-45-clienia-ag-pfaffikon-zh": "ZH",
         "infirmier-diplome-hf-fh-de-nuit-m-f-d-45-clienia-ag-pfaffikon": "ZH",
@@ -1851,27 +1862,30 @@
         "diplomata-infermiera-professionale-hf-fh-notturno-50-80-clienia-ag-pfaffikon-4ac6b822": "ZH",
         "diplomato-a-della-cura-infermieristica-hf-fh-nel-turno-di-notte-m-f-d-50-80-clienia-ag-pfaffikon-bce3003f": "ZH",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff": "ZH",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH"
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich-7512f070": "ZH",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c": "ZH"
       },
       "en": {
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon": "ZH",
         "dipl-care-professional-hf-fh-on-night-duty-m-f-d-45-clienia-ag-pfaffikon-zh": "ZH",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH"
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c": "ZH"
       },
       "fr": {
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon": "ZH",
         "dipl-professionnels-de-la-sante-en-service-de-nuit-m-f-j-45-clienia-ag-pfaffikon-zh": "ZH",
         "infirmier-diplome-hf-fh-de-nuit-m-f-d-45-clienia-ag-pfaffikon": "ZH",
         "diplome-e-infirmier-ere-professionnel-le-hf-fh-en-service-de-soins-de-nuit-50-80-clienia-ag-pfaffikon-zh": "ZH",
         "diplome-e-infirmier-ere-professionnel-le-hf-fh-en-service-de-soins-de-nuit-50-80-clienia-ag-pfaffikon-zh-21b6eeef": "ZH",
         "diplome-e-en-soins-infirmiers-hf-hes-en-service-de-nuit-m-f-d-50-80-clienia-ag-pfaffikon-5f9af7b4": "ZH",
         "diplome-e-en-soins-infirmiers-hf-hes-en-service-de-nuit-m-f-d-50-80-clienia-ag-pfaffikon": "ZH",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH"
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon-121ca86c": "ZH",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon-570fae7c": "ZH"
       },
       "de": {
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-pfaffikon": "ZH",
         "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-pfaffikon": "ZH",
-        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff": "ZH"
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-45-clienia-ag-zurich-85effbff": "ZH",
+        "dipl-pflegefachperson-hf-fh-im-nachtdienst-m-w-d-50-80-clienia-ag-zurich-7512f070": "ZH"
       }
     }
   },
@@ -11435,7 +11449,8 @@
       "medecin-principal-h-f-d-60-100-clienia-ag-pfaffikon-zh",
       "medecin-principal-80-100-clienia-ag-pfaffikon-zh",
       "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-zurich",
-      "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-pfaffikon"
+      "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-pfaffikon",
+      "oberarztin-oberarzt-80-100-clienia-ag-zurich-67q0wi"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -13511,6 +13526,7 @@
         "medico-senior-o-medico-senior-cather-doctor-80-100-clienia-ag-pfaffikon",
         "medico-senior-o-medico-senior-cather-doctor-80-100-clienia-ag-pfaffikon-zh",
         "senior-doctor-or-senior-physician-cather-doctor-80-100-clienia-ag-pfaffikon-zh",
+        "oberarztin-oberarzt-80-100-clienia-ag-zurich-67q0wi",
         "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-pfaffikon",
         "oberarztin-oberarzt-m-w-d-60-100-clienia-ag-zurich",
         "senior-physician-80-100-clienia-ag-pfaffikon",
@@ -18438,7 +18454,8 @@
         "oberarztin-arzt-80-100-clienia-ag-zurich-1253c250": "ZH",
         "psichiatra-responsabile-80-100-clienia-ag-pfaffikon-zh-e12af046": "ZH",
         "medico-specialista-80-100-clienia-ag-pfaffikon-16713619": "ZH",
-        "psichiatra-responsabile-80-100-clienia-ag-pfaffikon-2068f683": "ZH"
+        "psichiatra-responsabile-80-100-clienia-ag-pfaffikon-2068f683": "ZH",
+        "oberarztin-oberarzt-80-100-clienia-ag-zurich-67q0wi": "ZH"
       },
       "fr": {
         "medico-senior-o-medico-senior-cather-doctor-80-100-clienia-ag-pfaffikon": "ZH",
@@ -23448,6 +23465,7 @@
         "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh-df990beb",
         "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh-f4432889",
         "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh-4105457e",
+        "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh-1056a65d",
         "specialist-for-adult-psychiatry-and-psychotherapy-m-f-d-40-100-clienia-ag-pfaffikon-zh"
       ],
       "fr": [
@@ -38323,7 +38341,6 @@
         "infirmier-diplome-hf-70-80-clienia-ag-pfaffikon-877827fe",
         "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon-977ec908",
         "infirmier-diplome-hf-70-80-clienia-ag-pfaffikon-e0775c3e",
-        "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon",
         "infirmier-diplome-hf-70-80-clienia-ag-pfaffikon",
         "diplomierte-pflegefachperson-hf-70-80-clienia-ag-zurich",
         "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh-e72bd94b",
@@ -38380,6 +38397,7 @@
         "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh-ad8d350e",
         "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh-beb6786f",
         "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh-1da0399e",
+        "diplomierte-pflegefachperson-hf-70-80-clienia-ag-pfaffikon",
         "infirmiere-diplomee-hf-70-80-clienia-ag-pfaffikon-zh"
       ],
       "de": [
@@ -45933,14 +45951,13 @@
     },
     "slugByLocale": {
       "it": "diplomata-infermiera-professionale-in-servizio-diurno-80-100-clienia-ag-pfaffikon-zh",
-      "en": "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-pfaffikon",
-      "de": "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich",
+      "en": "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-pfaffikon-629b78c7",
+      "de": "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich-e1d8ce17",
       "fr": "infirmier-diplome-en-service-de-jour-80-100-clienia-ag-pfaffikon"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-06-24T21:44:05.988Z",
     "previousSlugs": [
-      "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich",
       "infermiere-diplomata-nel-turno-di-giorno-80-100-clienia-ag-pfaffikon",
       "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-501dae79",
       "infermiere-diplomata-in-servizio-diurno-40-100-clienia-ag-pfaffikon",
@@ -46077,11 +46094,13 @@
       "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-c063997f",
       "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-32b3f102",
       "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-94e1b416",
-      "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-1a6c9663"
+      "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-1a6c9663",
+      "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich",
+      "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-pfaffikon"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich-e1d8ce17",
         "infermiere-diplomata-nel-turno-di-giorno-80-100-clienia-ag-pfaffikon",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-501dae79",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-986b708e",
@@ -46090,7 +46109,8 @@
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-fb749ecb",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-3c14647d",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-4ffbcad2",
-        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc"
+        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich"
       ],
       "de": [
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-501dae79",
@@ -46222,7 +46242,8 @@
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-c063997f",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-32b3f102",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-94e1b416",
-        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-1a6c9663"
+        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-1a6c9663",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich-e1d8ce17"
       ],
       "en": [
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-501dae79",
@@ -46232,7 +46253,9 @@
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-fb749ecb",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-3c14647d",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-4ffbcad2",
-        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc"
+        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-pfaffikon"
       ],
       "fr": [
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-501dae79",
@@ -46242,7 +46265,8 @@
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-fb749ecb",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-3c14647d",
         "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-4ffbcad2",
-        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc"
+        "diplomierte-pflegefachperson-im-tagesdienst-80-100-clienia-ag-pfaffikon-a52dd1dc",
+        "diplomierte-pflegefachperson-im-tagdienst-80-100-clienia-ag-zurich"
       ]
     },
     "postalCode": "8330",
