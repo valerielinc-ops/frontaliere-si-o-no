@@ -63,6 +63,9 @@ export const FAMILY_SPARSE = Object.freeze({
     '/data/swiss-postal-code-index.json',
     '/data/swiss-postal-codes.json',
     '/data/swiss-canton-salary-index.json',
+    // il piano delle ondate (`decideWaveDue`): salute dei crawler e i 50 workflow dei gruppi (roster e membri)
+    '/data/crawler-health.json',
+    '/.github/workflows/crawler-group-[0-9][0-9].yml',
   ]),
 });
 

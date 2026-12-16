@@ -379,6 +379,8 @@ describe('main: fail-closed on the remote pointer and on the budget file', () =>
     vi.stubEnv('RESIDENTIAL_ROLE', 'secondary');
     vi.stubEnv('RESIDENTIAL_HOST', 'mac-test');
     vi.stubEnv('RESIDENTIAL_BUDGET_FILE', '');
+    // la selezione dei membri dovuti ha i suoi test (workday-wave-store): qui si prova il resto di main()
+    vi.stubEnv('RESIDENTIAL_WAVE_PLAN', '0');
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
   });
