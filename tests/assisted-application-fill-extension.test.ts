@@ -382,8 +382,10 @@ describe('fill extension: patterns', () => {
     expect(F.SUBMIT_RE.test('Candidati con Indeed')).toBe(false);
     expect(F.CONFIRM_RE.test('Hai inviato con successo la tua candidatura per questa posizione.')).toBe(true);
     expect(F.CONFIRM_RE.test('You have successfully submitted your application.')).toBe(true);
-    expect(F.CONFIRM_RE.test('Sie haben Ihre Bewerbung erfolgreich gesendet.')).toBe(true);
+    expect(F.CONFIRM_RE.test('Du hast deine Bewerbung erfolgreich gesendet.')).toBe(true);
     expect(F.CONFIRM_RE.test('Vous avez envoyé votre candidature avec succès.')).toBe(true);
+    expect(F.CONFIRM_RE.test('La candidata ha inviato con successo la candidatura.')).toBe(false);
+    expect(F.CONFIRM_RE.test('Nel report si legge: sie haben ihre Bewerbung erfolgreich eingereicht.')).toBe(false);
     expect(F.CONFIRM_RE.test('Candidates who apply may receive confirmation.')).toBe(false);
   });
 
