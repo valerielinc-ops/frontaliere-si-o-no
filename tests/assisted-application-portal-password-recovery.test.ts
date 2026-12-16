@@ -24,7 +24,7 @@ vi.mock('../scripts/assisted-application/lib/portal/fill.mjs', async importOrigi
   }),
 }));
 
-import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, hasRenderedApplicationHistorySurface, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, hasRenderedApplicationHistorySurface, inspectRecoveredApplicationHistory, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const host = 'swarovski.wd3.myworkdayjobs.com';
@@ -927,5 +927,83 @@ describe('bounded Workday password-reset request surface', () => {
       buttons: [{ text: 'Home page candidato' }],
       links: [],
     })).toBe(true);
+
+    expect(hasRenderedApplicationHistorySurface({
+      title: 'Home page candidato',
+      text: 'Le mie candidature Attive (0) Inattive (0)',
+      buttons: [{ text: 'Home page candidato' }],
+      links: [],
+    })).toBe(false);
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (0)\nInattive (0)',
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (1)\nInattive (0)\nIncisore JR134420 — Stato della candidatura: Pending\nNon inviata solo nel footer',
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(accountApplicationDuplicate({
+      title: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (1)\nInattive (0)\nIncisore JR134420 — Stato della candidatura: Pending\nFooter: Stato della candidatura: Non inviata',
+    }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+  });
+
+  it('waits past zero-counter skeleton and follows a Le mie candidature link before classifying', async () => {
+    let elapsedMs = 0;
+    const delayedZeroShell = {
+      title: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (0)\nInattive (0)',
+      buttons: [{ text: 'Home page candidato' }],
+      links: [],
+    };
+    const delayedSubmitted = {
+      title: 'Home page candidato',
+      text: 'Le mie candidature\nAttive (1)\nInattive (0)\nIncisore JR134420 Stato della candidatura: Inviata',
+      buttons: [{ text: 'Ritira' }],
+      links: [],
+    };
+    const delayedResult = await inspectRecoveredApplicationHistory({
+      view: delayedZeroShell,
+      current: new URL('https://acme.wd3.myworkdayjobs.com/it-IT/acme/userHome'),
+      readSnapshot: async () => (elapsedMs >= 800 ? delayedSubmitted : delayedZeroShell),
+      clickCandidateHome: async () => {},
+      gotoHistory: async () => {
+        throw new Error('should not navigate away from /userHome without historyLink');
+      },
+      currentOrigin: () => 'https://acme.wd3.myworkdayjobs.com',
+      wait: async (ms: number) => { elapsedMs += ms; },
+    });
+    expect(elapsedMs).toBeGreaterThanOrEqual(800);
+    expect(delayedResult.finding).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    const visited: string[] = [];
+    const linkOnlyUserHome = {
+      title: 'Home page candidato',
+      text: 'Le mie candidature',
+      buttons: [],
+      links: [{ id: 'f1', frame: 0, text: 'Le mie candidature', href: '/it-IT/acme/my-applications' }],
+    };
+    const emptyTarget = {
+      title: 'Le mie candidature',
+      text: 'Le mie candidature\nNon hai inviato alcuna candidatura.',
+      buttons: [],
+      links: [],
+    };
+    const linkResult = await inspectRecoveredApplicationHistory({
+      view: linkOnlyUserHome,
+      current: new URL('https://acme.wd3.myworkdayjobs.com/it-IT/acme/userHome'),
+      readSnapshot: async () => emptyTarget,
+      clickCandidateHome: async () => {
+        throw new Error('should follow historyLink directly');
+      },
+      gotoHistory: async (href: string) => { visited.push(href); },
+      currentOrigin: () => 'https://acme.wd3.myworkdayjobs.com',
+      wait: async () => {},
+    });
+    expect(visited).toEqual(['https://acme.wd3.myworkdayjobs.com/it-IT/acme/my-applications']);
+    expect(linkResult.finding).toEqual({ status: 'no_application_found', matchedBy: 'empty_application_list' });
   });
 });
