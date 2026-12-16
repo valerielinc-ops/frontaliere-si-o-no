@@ -228,11 +228,14 @@ describe('assisted application JobBoard handoff', () => {
     expect(jobBoardSource).toContain(
       "|| (assistedApplicationVariant === 'rewarded_ad' && assistedOfferSource === 'offerwall_fallback');",
     );
-    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = sumUpPayment ? (');
+    expect(jobBoardSource).toContain('const assistedApplicationOfferJsx = activeSumUpPayment && !unifiedAssistedCheckout ? (');
     expect(jobBoardSource).toContain(') : assistedApplicationJob && assistedOfferAvailable ? (');
     expect(jobBoardSource).toContain('if (!job || !assistedOfferAvailable) return;');
     expect(jobBoardSource).toMatch(
-      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy\) return;\s*preloadSumUpPaymentWidget\(\);\s*setAssistedCheckoutBusy\(true\);/,
+      /const startAssistedCheckout = async \(job: JobListing, extra: Record<string, unknown> = \{\}\) => \{\s*if \(assistedCheckoutBusy \|\| assistedCheckoutInFlightRef\.current\) return;\s*const requestVersion = \+\+assistedCheckoutRequestVersionRef\.current;/,
+    );
+    expect(jobBoardSource).toMatch(
+      /assistedCheckoutInFlightRef\.current = true;\s*preloadSumUpPaymentWidget\(\);\s*setAssistedCheckoutBusy\(true\);/,
     );
     expect(jobBoardSource).toContain(
       "experimentVariant: assistedApplicationVariant === 'assisted_application' ? 'assisted_application' : 'offerwall_fallback',",
@@ -250,9 +253,9 @@ describe('assisted application JobBoard handoff', () => {
     expect(offer).toMatch(
       /paidChoice=\{offerwallPaidFallbackEnabled && !rewardedApplicationFreeChosen \? \{\s*onChoosePaid: \(\) => startAssistedCheckout\(rewardedApplicationJob, \{ trigger: 'offerwall_first' \}\),\s*paidLoading: assistedCheckoutBusy,\s*error: assistedCheckoutError,\s*\} : undefined\}\s*paidOfferSeen=\{rewardedApplicationFreeChosen\}/,
     );
-    // Closing the choice also clears a checkout it started.
+    // Closing the choice invalidates the pending checkout and clears its state.
     expect(offer).toMatch(
-      /onDismiss=\{\(\) => \{\s*setRewardedApplicationJob\(null\);\s*setAssistedCheckoutBusy\(false\);\s*setAssistedCheckoutError\(null\);\s*\}\}/,
+      /onDismiss=\{\(\) => \{\s*invalidateAssistedCheckout\(\);\s*setRewardedApplicationJob\(null\);\s*\}\}/,
     );
   });
 
