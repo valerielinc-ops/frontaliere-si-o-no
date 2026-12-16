@@ -5,7 +5,12 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { createFacebookEventOgJpeg } from './lib/facebook-event-og-image.mjs';
+import {
+  createFacebookEventOgJpeg,
+  FACEBOOK_EVENT_OG_MAX_BYTES,
+  isFacebookEventOgJpeg,
+  readImageResponseWithLimit,
+} from './lib/facebook-event-og-image.mjs';
 import { CDN_ASSET_ORIGIN } from '../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import {
   validateEventImageRegistryForPublishedEvents,
@@ -24,6 +29,9 @@ const beforeRegistryPath = process.argv.includes('--before-registry')
   : null;
 const uploader = path.resolve('scripts/lib/upload-cdn-file.sh');
 const cacheControl = argument('--cache-control', 'public, max-age=31536000, immutable');
+const R2_CHECK_TIMEOUT_MS = 30_000;
+const R2_UPLOAD_TIMEOUT_MS = 60_000;
+const CDN_IMAGE_TIMEOUT_MS = 30_000;
 
 function cdnKey(record) {
   return `images/events/library/${record.assetId}.webp`;
@@ -34,7 +42,11 @@ function facebookJpegKey(record) {
 }
 
 function remoteObjectExists(key) {
-  const result = spawnSync('bash', [uploader, '--check', key], { encoding: 'utf8' });
+  const result = spawnSync('bash', [uploader, '--check', key], {
+    encoding: 'utf8',
+    timeout: R2_CHECK_TIMEOUT_MS,
+    maxBuffer: 1024 * 1024,
+  });
   const output = `${result.stdout || ''}${result.stderr || ''}`;
   if (output.includes('✅ exists')) return true;
   if (output.includes('❌ missing')) return false;
@@ -51,13 +63,14 @@ async function verifiedWebpBytes(record, registry, assetDir) {
     const sourceUrl = `${CDN_ASSET_ORIGIN}/${cdnKey(record)}`;
     const response = await fetch(sourceUrl, {
       redirect: 'error',
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`WebP source returned HTTP ${response.status}`);
     if (!String(response.headers.get('content-type') || '').toLowerCase().startsWith('image/webp')) {
+      await response.body?.cancel().catch(() => {});
       throw new Error('WebP source returned an unexpected content type');
     }
-    bytes = Buffer.from(await response.arrayBuffer());
+    bytes = await readImageResponseWithLimit(response, record.bytes, 'WebP source');
   }
 
   if (bytes.byteLength !== record.bytes || crypto.createHash('sha256').update(bytes).digest('hex') !== record.sha256) {
@@ -66,6 +79,37 @@ async function verifiedWebpBytes(record, registry, assetDir) {
   const validation = validateGeneratedImageRecordWithRegistry(record, registry);
   if (!validation.valid) throw new Error(`image registry validation failed: ${validation.errors.join(', ')}`);
   return bytes;
+}
+
+async function facebookJpegIsValid(record) {
+  let response;
+  try {
+    response = await fetch(`${CDN_ASSET_ORIGIN}/${facebookJpegKey(record)}`, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(CDN_IMAGE_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      return false;
+    }
+    if (String(response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase() !== 'image/jpeg') {
+      await response.body?.cancel().catch(() => {});
+      return false;
+    }
+    const bytes = await readImageResponseWithLimit(response, FACEBOOK_EVENT_OG_MAX_BYTES, 'Facebook JPEG derivative');
+    return await isFacebookEventOgJpeg(bytes);
+  } catch {
+    await response?.body?.cancel().catch(() => {});
+    return false;
+  }
+}
+
+async function waitForFacebookJpeg(record) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (await facebookJpegIsValid(record)) return true;
+    if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 750 * (attempt + 1)));
+  }
+  return false;
 }
 
 async function ensureFacebookOgJpegs(assets, registry, assetDir) {
@@ -84,7 +128,7 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
       }
 
       const key = facebookJpegKey(record);
-      if (remoteObjectExists(key) === true) {
+      if (await facebookJpegIsValid(record)) {
         present += 1;
         continue;
       }
@@ -94,10 +138,17 @@ async function ensureFacebookOgJpegs(assets, registry, assetDir) {
         const jpeg = await createFacebookEventOgJpeg(webp);
         const localJpeg = path.join(tempDir, `${record.assetId}.jpg`);
         fs.writeFileSync(localJpeg, jpeg);
-        const result = spawnSync('bash', [uploader, localJpeg, key, cacheControl], { encoding: 'utf8' });
+        const result = spawnSync('bash', [uploader, localJpeg, key, cacheControl], {
+          encoding: 'utf8',
+          timeout: R2_UPLOAD_TIMEOUT_MS,
+          maxBuffer: 1024 * 1024,
+        });
         const output = `${result.stdout || ''}${result.stderr || ''}`;
         if (result.error || result.status !== 0 || !output.includes('✅ uploaded')) {
           throw new Error(output.trim().split('\n').slice(-1)[0] || 'R2 upload did not report success');
+        }
+        if (!await waitForFacebookJpeg(record)) {
+          throw new Error('uploaded Facebook JPEG is not publicly available as a 1200×675 image/jpeg');
         }
         uploaded += 1;
       } catch (error) {

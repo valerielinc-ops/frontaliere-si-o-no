@@ -7,7 +7,11 @@ import {
   validateEventImageRegistryForPublishedEvents,
   validateGeneratedImageRecordWithRegistry,
 } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
-import { createFacebookEventOgJpeg } from '../scripts/lib/facebook-event-og-image.mjs';
+import {
+  createFacebookEventOgJpeg,
+  isFacebookEventOgJpeg,
+  readImageResponseWithLimit,
+} from '../scripts/lib/facebook-event-og-image.mjs';
 
 const ROOT = resolve(__dirname, '..');
 const UPLOADER = resolve(ROOT, 'scripts/upload-event-image-library-cdn.mjs');
@@ -34,6 +38,37 @@ describe('event image library CDN uploader', () => {
 
     await expect(createFacebookEventOgJpeg(wrongSize)).rejects.toThrow('expected 1200×675 WebP');
     await expect(createFacebookEventOgJpeg(png)).rejects.toThrow('expected 1200×675 WebP');
+  });
+
+  it('validates existing derivatives as actual 1200×675 JPEGs', async () => {
+    const jpeg = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).jpeg().toBuffer();
+    const webp = await sharp({
+      create: { width: 1200, height: 675, channels: 3, background: { r: 48, g: 96, b: 128 } },
+    }).webp().toBuffer();
+
+    await expect(isFacebookEventOgJpeg(jpeg)).resolves.toBe(true);
+    await expect(isFacebookEventOgJpeg(webp)).resolves.toBe(false);
+    await expect(isFacebookEventOgJpeg(Buffer.from('not an image'))).resolves.toBe(false);
+  });
+
+  it('bounds streamed image responses by the validated registry size', async () => {
+    const overlongHeaderResponse = new Response(Buffer.from('12345'), {
+      headers: { 'content-length': '5' },
+    });
+    await expect(readImageResponseWithLimit(overlongHeaderResponse, 4, 'WebP source'))
+      .rejects.toThrow('exceeds its validated byte length');
+
+    const streamedResponse = new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(Uint8Array.of(1, 2, 3));
+        controller.enqueue(Uint8Array.of(4, 5));
+        controller.close();
+      },
+    }));
+    await expect(readImageResponseWithLimit(streamedResponse, 4, 'WebP source'))
+      .rejects.toThrow('exceeds its validated byte length');
   });
 
   it('tolerates an unreferenced legacy photo but keeps its upload validation strict', () => {
@@ -81,6 +116,10 @@ describe('event image library CDN uploader', () => {
     const uploaderSource = readFileSync(UPLOADER, 'utf8');
     expect(uploaderSource).toContain('validateEventImageRegistryForPublishedEvents([], registry)');
     expect(uploaderSource).toContain('validateGeneratedImageRecordWithRegistry(record, registry)');
+    expect(uploaderSource).toContain('readImageResponseWithLimit(response, record.bytes,');
+    expect(uploaderSource).toContain('timeout: R2_CHECK_TIMEOUT_MS');
+    expect(uploaderSource).toContain('timeout: R2_UPLOAD_TIMEOUT_MS');
+    expect(uploaderSource).toContain('await waitForFacebookJpeg(record)');
     expect(uploaderSource).toContain('await ensureFacebookOgJpegs(assets, registry, assetDir)');
   });
 });
