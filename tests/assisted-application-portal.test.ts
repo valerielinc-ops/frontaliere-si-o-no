@@ -4435,4 +4435,82 @@ describe('portal: the candidate’s Swiss status and nationality', () => {
       Date.now = originalDateNow;
     }
   });
+
+  it('fills Workday structured Language section rows (Lingua*, Complessivamente*, fluent) from profile.languages', () => {
+    const candidate = {
+      profile: {
+        languages: [
+          { language: 'Spagnolo', level: 'Madrelingua' },
+          { language: 'Inglese', level: 'Fluente / Padronanza professionale (Avanzato / C1)' },
+          { language: 'Italiano', level: 'Buona conoscenza di base (Intermedio / B1)' },
+          { language: 'Tedesco', level: 'Conoscenza di base (Elementare)' },
+        ],
+      },
+      answers: {},
+      portalQuestionsAnswered: [],
+    };
+    const langOptions = ['inglese', 'italiano', 'spagnolo', 'tedesco'].map((label) => ({ value: label, label }));
+    const profOptions = ['1 - Basic', '2 - Advanced', '3 - Fluent', '4 - Native'].map((label) => ({ value: label, label }));
+    const fields = [
+      {
+        id: 'lang-1',
+        kind: 'listbox',
+        label: 'Lingua*',
+        context: 'Lingua 1 · Lingua* · Parlo correntemente questa lingua. · Complessivamente* · Lingue',
+        addressContext: { section: 'Lingue', owners: ['Lingua 1', 'Lingue'], unknown: false },
+        required: true,
+        options: langOptions,
+      },
+      {
+        id: 'fluent-1',
+        kind: 'checkbox',
+        label: 'Parlo correntemente questa lingua.',
+        context: 'Lingua 1 · Lingua* · Parlo correntemente questa lingua. · Complessivamente* · Lingue',
+        addressContext: { section: 'Lingue', owners: ['Lingua 1', 'Lingue'], unknown: false },
+        required: false,
+        checked: false,
+      },
+      {
+        id: 'overall-1',
+        kind: 'listbox',
+        label: 'Complessivamente*',
+        context: 'Lingua 1 · Lingua* · Parlo correntemente questa lingua. · Complessivamente* · Lingue',
+        addressContext: { section: 'Lingue', owners: ['Lingua 1', 'Lingue'], unknown: false },
+        required: true,
+        options: profOptions,
+      },
+    ];
+
+    // When the planner leaves row 1 skipped, guardPlan recovers both Lingua* and Complessivamente* deterministically.
+    const emptyPlan = guardPlan({ actions: [], missingRequired: [] }, fields as any, candidate as any);
+    expect(emptyPlan.missingRequired).toEqual([]);
+    expect(emptyPlan.actions).toEqual(expect.arrayContaining([
+      expect.objectContaining({ fieldId: 'lang-1', action: 'select', value: 'spagnolo', source: 'profile' }),
+      expect.objectContaining({ fieldId: 'overall-1', action: 'select', value: '4 - Native', source: 'profile' }),
+    ]));
+
+    // When the planner picks another CV language on row 1 (e.g. italiano), proficiency stays paired with italiano (B1 -> 2 - Advanced).
+    const italianPlan = guardPlan({
+      actions: [
+        { fieldId: 'lang-1', action: 'select', value: 'italiano', document: 'none', source: 'profile', evidence: 'Italiano' },
+        { fieldId: 'overall-1', action: 'select', value: '2 - Advanced', document: 'none', source: 'profile', evidence: 'Italiano B1' },
+      ],
+      missingRequired: [],
+    }, fields as any, candidate as any);
+    expect(italianPlan.missingRequired).toEqual([]);
+    expect(italianPlan.actions).toEqual(expect.arrayContaining([
+      expect.objectContaining({ fieldId: 'lang-1', value: 'italiano' }),
+      expect.objectContaining({ fieldId: 'overall-1', value: '2 - Advanced' }),
+    ]));
+
+    // A non-CV language proposed by the planner is still rejected and replaced by the verified CV entry.
+    const hallucinatedPlan = guardPlan({
+      actions: [
+        { fieldId: 'lang-1', action: 'select', value: 'francese', document: 'none', source: 'rule', evidence: 'Francese' },
+      ],
+      missingRequired: [],
+    }, fields as any, candidate as any);
+    expect(hallucinatedPlan.actions.find((item: any) => item.fieldId === 'lang-1')?.value).toBe('spagnolo');
+    expect(hallucinatedPlan.actions.find((item: any) => item.fieldId === 'overall-1')?.value).toBe('4 - Native');
+  });
 });
