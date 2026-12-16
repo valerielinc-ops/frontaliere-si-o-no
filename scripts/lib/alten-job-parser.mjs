@@ -206,6 +206,23 @@ export function isAltenListingPageReady({
     && previousSnapshot?.sourceSignature === currentSnapshot.sourceSignature;
 }
 
+/**
+ * Text of a `<strong>Label:</strong> value` field, taken from the label's own
+ * parent element so that neighbouring fields never leak into the value.
+ */
+function readLabelledField(document, labelRe) {
+  for (const strong of Array.from(document.querySelectorAll('strong, b'))) {
+    const label = compact(strong.textContent || '').replace(/\s*:\s*$/, '');
+    if (!labelRe.test(label)) continue;
+    const parent = strong.parentElement;
+    if (!parent) continue;
+    const value = compact((parent.textContent || '').replace(strong.textContent || '', ''))
+      .replace(/^\s*:\s*/, '');
+    if (value && value.length <= 120) return value;
+  }
+  return '';
+}
+
 export function parseAltenDetailHtml(html = '', pageUrl = '') {
   const dom = new JSDOM(html);
   const document = dom.window.document;
@@ -229,7 +246,15 @@ export function parseAltenDetailHtml(html = '', pageUrl = '') {
   //      markup runs prose into the same node — but preserve "St."/"Ste."
   //      abbreviation periods in Swiss city names (St. Moritz, St. Gallen,
   //      Ste. Croix), which a blanket "." split truncated to "St"/"Ste".
-  const rawLocationNode = compact(
+  // Markup 2026-12: the offer meta block holds `<div><strong>Location:</strong>
+  // Geneva</div><div><strong>Contract:</strong> …</div>` followed by the
+  // description. `textContent` of the whole block glues the siblings together
+  // ("GenevaContract: Permanent contract…"), so the labelled field is read from
+  // its OWN element first; the legacy whole-node cut below stays as fallback.
+  const labelledLocation = readLabelledField(document, /^Location$/i);
+  const rawLocationNode = labelledLocation && isAltenSwissLocation(labelledLocation)
+    ? `Location: ${labelledLocation}`
+    : compact(
     Array.from(document.querySelectorAll('.block--inner, .wp-block-jobboard-offer-sidebar, .card-location, [class*="location"]'))
       .map((el) => compact(el.textContent || ''))
       .find((text) => /Location/i.test(text) && isAltenSwissLocation(text)) || ''
