@@ -128,10 +128,10 @@ export function passwordResetRequestAcknowledged(text) {
   return PASSWORD_RESET_ACKNOWLEDGED_RE.test(String(text || '').normalize('NFKC').replace(/\s+/gu, ' '));
 }
 const PASSWORD_RESET_REFUSED_RE = /(?:expired|invalid|not valid|cannot be used|could not be reset|abgelaufen|ungültig|nicht gültig|expiré|invalide|scadut[oa]|non valido|rifiutat[oa])/i;
-const ALREADY_APPLIED_RE = /(?:already applied|application already (?:exists|submitted|received)|you have already applied|déjà postulé|déjà candidaté|bereits beworben|bereits eine bewerbung|già candid(?:at[oa]|at[oa])|hai già inviato la candidatura|già presentata la candidatura)/iu;
-const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|le tue candidature|candidature attive|i miei invii)/iu;
+const ALREADY_APPLIED_RE = /(?:already applied|application already (?:exists|submitted|received)|you (?:have )?(?:already )?applied for this job|déjà postulé|déjà candidaté|vous avez postulé à cet emploi|bereits beworben|bereits eine bewerbung|sie haben sich am .{1,40} auf diese stelle beworben|già candid(?:at[oa])|hai già inviato la candidatura|(?:la )?candidatura (?:è )?(?:già )?presentata(?:\s+per\s+questo\s+impiego)?|hai presentato (?:la )?candidatura)/iu;
+const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|(?:le |le tue |le vostre |la )?(?:mie |tue |vostre )?candidature|candidature attive|i miei invii)/iu;
 const CANDIDATE_HOME_CONTROL_RE = /^(?:candidate\s+home|home\s+page\s+candidat[oa]|accueil\s+candidat|kandidaten[-\s]*startseite|startseite\s*\(?\s*kandidat(?:en|innen)?\s*\)?)$/iu;
-const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatur[ae]|non hai (?:ancora )?candidature)/iu;
+const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?(?:\s+(?:eingereicht|abgesendet|gesendet|vorhanden))?|nessuna candidatura(?: trovata| attiva| presente| inviata| inoltrata)?|non risultano candidature|non ci sono candidature|non sono presenti candidature|non hai (?:ancora )?(?:inviato|presentato|inoltrato) (?:alcuna |nessuna |una |la )?candidatur[ae]|non hai (?:ancora )?candidature)/iu;
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 // The extension injects this same classic-script module before its filler.
 export const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, isIdentityEmailCaption, addressContextContract } = globalThis.AssistedApplyControls;
@@ -11595,11 +11595,12 @@ function resetPasswordFields(snapshot) {
   return { password: fields[newPassword], confirmation: fields[confirmation], formId: String(fields[0].formId) };
 }
 
-const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\)/i;
-const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktive)\s*\(\s*(\d+)\s*\)/i;
-const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|pending|in\s+process|in\s+attesa|in\s+corso|en\s+cours|in\s+bearbeitung|under consideration|under review|in review|in valutazione|in esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|already applied|già presentata|visualizza candidatura|view application|withdraw|ritira)\b/iu;
-const WORKDAY_DRAFT_STATUS_RE = /(?:(?:stato(?:\s+della\s+candidatura)?|application\s+status|status|statut(?:\s+de\s+la\s+candidatura)?|bewerbungsstatus)\s*:\s*|\b(?:stato(?:\s+della\s+candidatura)?|application\s+status|statut(?:\s+de\s+la\s+candidatura)?|bewerbungsstatus)\s+|(?:^|\n)\s*)(?:non\s+inviat[oa]|not\s+submitted|nicht\s+eingereicht|non\s+(?:soumise?|envoy[ée]e?))(?=\s*(?:$|\n|[—–\-:|•]|continua|continue))/giu;
-const WORKDAY_FOOTER_BOUNDARY_RE = /(?:^|\n)\s*(?:footer\b|©\s*\d{4}|informativa\s+sui\s+cookie|cookie\s+policy|privacy\s+policy)|\bfooter\s*[:\-]/iu;
+const WORKDAY_ZERO_INACTIVE_RE = /\b(?:inattive|inactive|inactives?|inaktiv(?:e)?)\s*\(\s*0\s*\)/i;
+const WORKDAY_ACTIVE_COUNT_RE = /\b(?:attive|active|actives?|aktiv(?:e)?)\s*\(\s*(\d+)\s*\)/i;
+const WORKDAY_SUBMITTED_HISTORY_RE = /\b(?:submitted|inviata|inviato|received|ricevuta|pending|in\s+process|in\s+attesa|in\s+corso|en\s+cours|in\s+bearbeitung|under\s+consideration|under\s+review|in\s+review|in\s+valutazione|valutazione\s+in\s+corso|revisione\s+da\s+parte\s+del\s+candidato|agency\s+review\s+in\s+progress|candidate\s+review\s+in\s+progress|in\s+esame|shortlisted|interview|colloquio|offer|offerta|declined|rejected|rifiutata|withdrawn|ritirata|ritirato|ritirate|ritiro\s+candidatura|retir[ée]e?|retirer\s+la\s+candidature|zurückgezogen|bewerbung\s+zurückziehen|candidatura\s+(?:inoltrata|presentata)|application\s+submitted|bewerbung\s+übermittelt|candidature\s+soumise|already\s+applied|già\s+presentata|visualizza\s+candidatura|view\s+application|bewerbung\s+anzeigen|afficher\s+la\s+candidature|withdraw|ritira)\b/iu;
+const WORKDAY_DATE_SUBMITTED_HEADER_RE = /\b(?:date\s+submitted|date\s+de\s+soumission|übermittelt\s+am|data\s+inoltro)\b/giu;
+const WORKDAY_DRAFT_STATUS_RE = /(?:(?:stato(?:\s+(?:della|mia))?\s+candidatura|application\s+status|my\s+application\s+status|status|statut(?:\s+(?:de\s+la|de\s+ma))?\s+candidature|mein\s+bewerbungsstatus|bewerbungsstatus)\s*:\s*|\b(?:stato(?:\s+(?:della|mia))?\s+candidatura|application\s+status|my\s+application\s+status|statut(?:\s+(?:de\s+la|de\s+ma))?\s+candidature|mein\s+bewerbungsstatus|bewerbungsstatus)\s+|(?:^|\n)\s*)(?:non\s+inviat[oa]|non\s+inoltrat[oa]|not\s+submitted|nicht\s+(?:eingereicht|übermittelt)|non\s+(?:soumise?s?|envoy[ée]e?s?))(?=\s*(?:$|\n|[—–\-:|•]|continua|prosegui|continue|fortsetzen))/giu;
+const WORKDAY_FOOTER_BOUNDARY_RE = /(?:^|\n)\s*(?:my\s+tasks|mie\s+attività|meine\s+aufgaben|mes\s+tâches|footer\b|©\s*\d{4}|informativa\s+sui\s+cookie|cookie\s+policy|privacy\s+policy)|\bfooter\s*[:\-]/iu;
 
 // fields.mjs extracts short pages as `innerText.slice(0, 300) + ' ' + innerText.slice(-600)`,
 // which repeats overlapping spans when innerText is under 900 characters.
@@ -11630,7 +11631,8 @@ function workdayDraftOnlyApplicationHistory(text, buttonTexts = []) {
   const combined = [rawBody, buttonsText].filter(Boolean).join('\n');
   if (!WORKDAY_ZERO_INACTIVE_RE.test(combined)) return false;
   const maskDraftStatus = (value) => value.replace(WORKDAY_DRAFT_STATUS_RE, ' __WORKDAY_DRAFT_STATUS__ ');
-  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskDraftStatus(combined))) return false;
+  const maskedForSubmissionCheck = maskDraftStatus(combined).replace(WORKDAY_DATE_SUBMITTED_HEADER_RE, ' __WORKDAY_DATE_HEADER__ ');
+  if (WORKDAY_SUBMITTED_HISTORY_RE.test(maskedForSubmissionCheck)) return false;
   const maskedBody = maskDraftStatus(normalizedBody);
   const statusCount = (maskedBody.match(/__WORKDAY_DRAFT_STATUS__/g) || []).length;
   const activeCount = Number(WORKDAY_ACTIVE_COUNT_RE.exec(combined)?.[1] || 0);
