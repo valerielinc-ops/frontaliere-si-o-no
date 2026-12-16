@@ -29,6 +29,11 @@
  *   ripete a ogni scadenza, e un successo azzera `consecutiveEmptyRuns` e quindi
  *   il backoff. Lo stato e' quello di `crawler-health.json`, nessun file nuovo.
  *
+ * - un membro con uno STORE RESIDENZIALE completo e fresco su GCS (`scripts/lib/workday-wave-store.mjs`,
+ *   scritto da un Mac con IP residenziale) non e' in backoff ne' in cooldown 429: la VM lo serve dallo
+ *   store senza toccare il tenant, quindi vale la sola regola della fascia. Senza store, o con uno
+ *   parziale o scaduto, il piano e' quello di sempre. `CRAWLER_WAVE_RESIDENTIAL_STORE=0` lo spegne.
+ *
  * Uso:
  *   node scripts/ci/crawler-wave-plan.mjs --group 07 [--now ISO] [--json]
  *   node scripts/ci/crawler-wave-plan.mjs --regen-tiers [--write]
@@ -197,9 +202,11 @@ export function tierOf(key, tiersDoc, computedTiers) {
 
 /**
  * Due members of one group at `now`.
+ * `storeFresh` (Set di chiavi di salute o predicato): membri con uno store residenziale completo e fresco;
+ * per loro backoff e cooldown 429 non contano. Senza, il risultato e' identico a prima.
  * @returns {{group, due: string[], skipped: object[], forced: string|null, quarantine: boolean}}
  */
-export function planGroup({ group, health, tiersDoc = null, now = new Date(), plan = null, repoRoot = REPO_ROOT }) {
+export function planGroup({ group, health, tiersDoc = null, now = new Date(), plan = null, repoRoot = REPO_ROOT, storeFresh = null }) {
   assertValidTiersDoc(tiersDoc);
   const groupPlan = plan ?? loadGroupPlan(group, { repoRoot });
   const members = groupPlan.members;
@@ -208,18 +215,20 @@ export function planGroup({ group, health, tiersDoc = null, now = new Date(), pl
     return { group: groupPlan.group, due: members.map((m) => m.slug), skipped: [], forced: null, quarantine: true };
   }
   const computed = computeTiers(health, allRosterMembers({ repoRoot }).map(healthKeyOf));
+  const hasStore = (key) => (typeof storeFresh === 'function' ? Boolean(storeFresh(key)) : Boolean(storeFresh?.has?.(key)));
   const evaluated = members.map((member) => {
     const key = healthKeyOf(member);
     const entry = health?.crawlers?.[key];
     const tier = tierOf(key, tiersDoc, computed);
-    const multiplier = backoffMultiplier(entry, tiersDoc?.overrides?.[key]);
+    const byStore = hasStore(key);
+    const multiplier = byStore ? 1 : backoffMultiplier(entry, tiersDoc?.overrides?.[key]);
     const interval = Math.min(intervalHoursForTier(tier) * multiplier, BACKOFF_MAX_INTERVAL_HOURS) * HOUR_MS;
     const freshness = freshnessOf(entry);
-    const cooldown = cooldownUntil(entry);
+    const cooldown = byStore ? null : cooldownUntil(entry);
     const ageMs = freshness === null ? Infinity : nowMs - freshness;
     const overdue = ageMs - (interval - DUE_SLACK_HOURS * HOUR_MS);
     const coolingDown = cooldown !== null && cooldown > nowMs;
-    return { slug: member.slug, key, tier, multiplier, ageHours: Number.isFinite(ageMs) ? Math.round(ageMs / HOUR_MS) : null, overdue, coolingDown, due: overdue >= 0 && !coolingDown };
+    return { slug: member.slug, key, tier, multiplier, byStore, ageHours: Number.isFinite(ageMs) ? Math.round(ageMs / HOUR_MS) : null, overdue, coolingDown, due: overdue >= 0 && !coolingDown };
   });
   let due = evaluated.filter((item) => item.due).map((item) => item.slug);
   let forced = null;
@@ -236,6 +245,7 @@ export function planGroup({ group, health, tiersDoc = null, now = new Date(), pl
     skipped: evaluated.filter((item) => !dueSet.has(item.slug)).map((item) => ({ slug: item.slug, tier: item.tier, ageHours: item.ageHours, reason: item.coolingDown ? 'cooldown' : (item.multiplier > 1 ? 'backoff' : 'not-due') })),
     forced,
     quarantine: false,
+    ...(storeFresh ? { byStore: members.filter((m) => dueSet.has(m.slug) && evaluated.find((item) => item.slug === m.slug)?.byStore).map((m) => m.slug) } : {}),
   };
 }
 
@@ -254,7 +264,7 @@ function parseArgs(argv) {
   return out;
 }
 
-export function main(argv, { healthPath = HEALTH_PATH, tiersPath = TIERS_PATH, out = (text) => process.stdout.write(text) } = {}) {
+export function main(argv, { healthPath = HEALTH_PATH, tiersPath = TIERS_PATH, out = (text) => process.stdout.write(text), storeFresh = null } = {}) {
   const args = parseArgs(argv);
   const now = args.now ? new Date(args.now) : new Date();
   if (Number.isNaN(now.getTime())) throw new Error('invalid --now');
@@ -268,12 +278,35 @@ export function main(argv, { healthPath = HEALTH_PATH, tiersPath = TIERS_PATH, o
     return 0;
   }
   if (!args.group) throw new Error('usage: crawler-wave-plan.mjs --group NN [--now ISO] [--json] | --regen-tiers [--write]');
-  const result = planGroup({ group: normalizeGroup(args.group), health, tiersDoc: previous, now });
+  const result = planGroup({ group: normalizeGroup(args.group), health, tiersDoc: previous, now, storeFresh });
   if (args.json) out(`${JSON.stringify({ ...result, now: now.toISOString() }, null, 1)}\n`);
   else out(`${result.due.join(',')}\n`);
   return 0;
 }
 
+/**
+ * I membri del gruppo con uno store residenziale completo e fresco (solo per il comando `--group`).
+ * Import dinamico e fail-open: se il modulo o GCS non rispondono il piano resta quello di sempre.
+ */
+async function storeFreshForCli(argv) {
+  const args = parseArgs(argv);
+  if (!args.group || args['regen-tiers']) return null;
+  try {
+    const now = args.now ? new Date(args.now) : new Date();
+    const groupPlan = loadGroupPlan(normalizeGroup(args.group));
+    const { resolveStoreFreshKeys } = await import('../lib/workday-wave-store.mjs');
+    const fresh = await resolveStoreFreshKeys({ keys: groupPlan.members.map(healthKeyOf), now });
+    return fresh.size > 0 ? fresh : null;
+  } catch (error) {
+    console.error(`[wave-plan] store residenziale non letto, piano di sempre: ${error?.message || error}`);
+    return null;
+  }
+}
+
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })()) {
-  try { process.exitCode = main(process.argv.slice(2)); } catch (error) { console.error(error?.message || String(error)); process.exitCode = 2; }
+  try {
+    const argv = process.argv.slice(2);
+    const storeFresh = await storeFreshForCli(argv);
+    process.exitCode = main(argv, { storeFresh });
+  } catch (error) { console.error(error?.message || String(error)); process.exitCode = 2; }
 }

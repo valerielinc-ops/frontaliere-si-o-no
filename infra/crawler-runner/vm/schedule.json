@@ -1,0 +1,5 @@
+{
+  "timeZone": "UTC",
+  "start": "0 21 * * *",
+  "retry": "0 1 * * *"
+}

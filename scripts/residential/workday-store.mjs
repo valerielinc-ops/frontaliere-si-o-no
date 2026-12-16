@@ -25,7 +25,7 @@
  *                     cartella temporanea che si cancella a fine run
  *   --dry-run         niente lettura ne' upload su GCS (con --out la copia resta su disco)
  *   --max-requests n  tetto di richieste di rete di questo membro (default dal registro, 600)
- *   --force           ignora `refreshHours` e rifa' il giro anche con uno store fresco
+ *   --force           ignora `refreshHours` e il piano delle ondate e rifa' il giro anche con uno store fresco
  *   --no-verify       salta la ripetizione senza rete che prova la completezza
  *   --replay <dir>    NESSUNA rete: rilegge lo store in <dir> col client vero e stampa
  *                     hits/misses (la prova che la VM fara' zero richieste)
@@ -34,6 +34,14 @@
  * Codici di uscita (come il launcher li interpreta): 0 ok o saltato perche' fresco;
  * 3 stop per 429/403 (nessun ritentativo); 4 store incompleto, tetto, crawl fallito o
  * launcher troppo vecchio (nessun ritentativo); 5 upload; 1 altro.
+ *
+ * Chi si registra: solo i membri DOVUTI alla prossima ondata. Il Mac calcola il piano vero della VM
+ * (`crawler-wave-plan.mjs`, `planGroup`) all'ora della prossima ondata (da `infra/crawler-runner/vm/schedule.json`, la fonte unica che usa anche
+ * `provision.sh`: 21:00Z)
+ * sul `crawler-health.json` del checkout, ipotizzando lo store presente (backoff e cooldown 429 non contano
+ * per chi ha uno store: ne e' la ragione). Gli altri escono con «non dovuto alla prossima ondata». Poi
+ * `refreshHours` resta il tetto di eta': un membro dovuto con uno store completo piu' giovane non si rifa'.
+ * `RESIDENTIAL_WAVE_PLAN=0` spegne la selezione (tutti i membri come prima).
  *
  * Uno store `complete:true` richiede: nessuno stop, ogni richiesta con risposta 2xx e,
  * salvo --no-verify, la ripetizione del crawl SENZA rete che trova ogni richiesta nello
@@ -50,6 +58,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { decideWaveDue } from '../lib/workday-wave-store.mjs';
 import {
   RESIDENTIAL_BUCKET,
   RESIDENTIAL_DEFAULT_MAX_AGE_MS,
@@ -365,6 +374,15 @@ async function main(argv = process.argv.slice(2), deps = {}) {
     for (const line of result.lines) console.log(line);
     console.log(`replay ${entry.member}: ${result.hits} hits, ${result.misses} misses, ${result.networkAttempts} richieste di rete tentate, ${result.jobs} annunci${result.error ? `, errore: ${result.error}` : ''}`);
     return result.misses === 0 && result.networkAttempts === 0 && !result.error ? EXIT.ok : EXIT.incomplete;
+  }
+
+  if (!options.force && process.env.RESIDENTIAL_WAVE_PLAN !== '0') {
+    const wave = await decideWaveDue({ member: entry.member });
+    if (!wave.due) {
+      console.log(`[${entry.member}] salto: ${wave.reason}`);
+      return EXIT.ok;
+    }
+    console.log(`[${entry.member}] ${wave.reason}`);
   }
 
   const bucket = process.env.JOBS_RESIDENTIAL_BUCKET || RESIDENTIAL_BUCKET;
