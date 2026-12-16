@@ -84712,9 +84712,9 @@
       "employerDisclosed": true,
       "title": "Cuoco",
       "titleByLocale": {
+        "de": "Koch",
         "it": "Kaley Cuoco",
         "en": "Cook",
-        "de": "Koch",
         "fr": "Cuisinier"
       },
       "description": "Il datore di lavoro è alla ricerca di un/a:\n\nOfferta di lavoro Cuoco/Cuoca 100% (impiego stagionale)Il datore di lavoro è alla ricerca di un/a:\n\nMansioni:\n- preparazione di piatti caldi e freddi per fino a 150 ospiti\n- ordinazione della merce e pianificazione dei menu tenendo conto di eventuali allergie e/o intolleranze\n- garanzia di un regolare svolgimento del lavoro in cucina\n- rispetto degli standard di igiene e qualità (HACCP)\n- corretto stoccaggio e controllo degli alimenti\n\nRequisiti:\n- formazione conclusa come cuoco/cuoca AFC o esperienza professionale equivalente\n- modo di lavorare autonomo, strutturato e affidabile\n- resistenza e flessibilità, anche in caso di elevato carico di lavoro\n- capacità di lavorare in team e comportamento cordiale\n- buone conoscenze della lingua italiana, scritta e parlata\n- conoscenze di tedesco costituiscono un vantaggio\n- licenza di condurre cat.B\n\nDettagli impiego:\n- sede di lavoro Arcegno\n- occupazione al 100%\n- impiego dal 01.03.2027, a tempo determinato al 30.11.2027\n- lavoro domenicale e festivo\n- retribuzione salariale da concordare\n\nOffriamo:\n- un'attività varia e responsabile\n- lavoro in un team motivato e collegiale\n- cucina da campo moderna e ben attrezzata\n- impiego stagionale in un ambiente di lavoro attraente\n- condizioni di impiego al passo con i tempi\n\nAbbiamo suscitato il vostro interesse? Allora attendiamo con piacere la vostra candidatura con curriculum vitae e i rispettivi documenti.\n\nContatto:\nCampo Pestalozzi\nVia E. Pestalozzi 25\nCH-6618 Arcegno",
@@ -84750,21 +84750,6 @@
       "validThrough": "2027-01-29T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "en": [
-          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
-        ],
-        "de": [
-          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
-        ],
-        "fr": [
-          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
-        ]
-      },
-      "previousSlugs": [
-        "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
-      ],
-      "firstSeenAt": "2026-12-08T21:33:53.573Z",
       "salaryMin": 53500,
       "salaryMax": 67000,
       "salarySource": "estimated",
@@ -84780,7 +84765,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-08T21:42:01.515Z"
+      "firstSeenAt": "2026-12-08T21:33:53.573Z",
+      "translationHoldSince": "2026-12-08T21:42:01.515Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ],
+        "de": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ],
+        "fr": [
+          "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+        ]
+      },
+      "previousSlugs": [
+        "cuoco-fondazione-campo-enrico-pestalozzi-arcegno-4b9bf1f8"
+      ]
     },
     {
       "id": "seco-jobroom-4fd824ec-5aa9-47b7-a369-eadfb702eae2",
@@ -152051,7 +152051,6 @@
       "validThrough": "2027-01-18T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
       "previousSlugs": [
         "infermiere-bb-cure-a-domicilio-sagl-lugano-41e13b66"
       ],
@@ -152083,7 +152082,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": false
     },
     {
       "id": "seco-jobroom-4347a4c2-1fe2-4bc1-8ecc-12676393ba31",
