@@ -2149,12 +2149,12 @@
         "en": "Performance Testing Engineer",
         "fr": "Performance Test Ingénieur"
       },
-      "slug": "performance-test-engineer-postfinance",
+      "slug": "performance-test-ingegnere-postfinance-bern",
       "slugByLocale": {
         "de": "performance-test-engineer-postfinance",
-        "it": "performance-test-engineer-postfinance",
-        "en": "performance-test-engineer-postfinance",
-        "fr": "performance-test-engineer-postfinance"
+        "it": "performance-test-ingegnere-postfinance-bern",
+        "en": "performance-testing-engineer-postfinance-bern",
+        "fr": "performance-test-ingenieur-postfinance-bern"
       },
       "sourceLang": "de",
       "department": [
@@ -2198,7 +2198,18 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-15T19:04:03.869Z"
+      "firstSeenAt": "2026-12-15T19:04:03.869Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "performance-test-engineer-postfinance"
+        ],
+        "en": [
+          "performance-test-engineer-postfinance"
+        ],
+        "fr": [
+          "performance-test-engineer-postfinance"
+        ]
+      }
     },
     {
       "url": "https://jobs.postfinance.ch/job/Security-Engineer/75479-de_DE",
@@ -2308,7 +2319,7 @@
       "slugByLocale": {
         "de": "sachbearbeiter-in-compliance-office-postfinance",
         "it": "impiegato-a-dell-ufficio-compliance-postfinance-bern",
-        "en": "sachbearbeiter-in-compliance-office-postfinance",
+        "en": "compliance-office-clerk-postfinance-bern",
         "fr": "gestionnaire-au-bureau-de-la-conformite-postfinance-bern"
       },
       "sourceLang": "de",
@@ -2359,6 +2370,9 @@
           "sachbearbeiter-in-compliance-office-postfinance"
         ],
         "fr": [
+          "sachbearbeiter-in-compliance-office-postfinance"
+        ],
+        "en": [
           "sachbearbeiter-in-compliance-office-postfinance"
         ]
       }

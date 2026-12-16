@@ -11412,12 +11412,12 @@
     },
     {
       "id": "stadler-rail-034c4a1aefc1",
-      "slug": "system-engineer-etcs-stadler-rail-ch",
+      "slug": "system-ingegnere-etcs-stadler-rail-wallisellen",
       "slugByLocale": {
         "de": "system-engineer-etcs-stadler-rail-ch",
-        "it": "system-engineer-etcs-stadler-rail-ch",
+        "it": "system-ingegnere-etcs-stadler-rail-wallisellen",
         "en": "system-engineer-etcs-stadler-rail-ch",
-        "fr": "system-engineer-etcs-stadler-rail-ch"
+        "fr": "system-ingenieur-etcs-stadler-rail-wallisellen"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -11479,7 +11479,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T15:47:54.585Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T15:47:54.585Z"
+      "firstSeenAt": "2026-12-15T15:47:54.585Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "system-engineer-etcs-stadler-rail-ch"
+        ],
+        "fr": [
+          "system-engineer-etcs-stadler-rail-ch"
+        ]
+      }
     },
     {
       "id": "stadler-rail-bbc7a4be36f6",

@@ -11379,6 +11379,7 @@
       "validThrough": "2027-02-11T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -11410,8 +11411,7 @@
       "retranslationAttempts": 3,
       "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z",
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 1541,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 1541
     },
     {
       "id": "seco-jobroom-82cdaec2-aba0-408c-a917-eb97cfb34fa7",
@@ -13051,10 +13051,10 @@
     },
     {
       "id": "seco-jobroom-c40a4053-0818-483a-a78b-6175a83e6bb8",
-      "slug": "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+      "slug": "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
       "slugByLocale": {
         "de": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
-        "it": "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+        "it": "specialista-junior-in-reporting-regolamentare-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "en": "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
         "fr": "specialiste-junior-du-reporting-reglementaire-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
       },
@@ -13104,6 +13104,7 @@
       "requirementsByLocale": {
         "de": []
       },
+      "needsRetranslation": true,
       "salaryMin": 41600,
       "salaryMax": 63000,
       "salarySource": "estimated",
@@ -13125,7 +13126,8 @@
       "retranslationAttempts": 3,
       "previousSlugsByLocale": {
         "it": [
-          "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+          "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+          "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
         ],
         "fr": [
           "junior-regulatory-reporting-specialist-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
@@ -13133,11 +13135,11 @@
         ]
       },
       "previousSlugs": [
-        "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
+        "specialiste-subalterne-en-rapports-reglementaires-forfirm-forfirm-consulting-sagl-lugano-c40a4053",
+        "specialista-di-relazioni-regolamentari-junior-forfirm-forfirm-consulting-sagl-lugano-c40a4053"
       ],
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 4818,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 4818
     },
     {
       "id": "seco-jobroom-cb439255-8330-4ca0-9204-b324437c2efd",
@@ -19223,7 +19225,7 @@
         "de": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
         "it": "ingegnere-di-stabilimento-oe-hays-schweiz-ag-visp-c105401f",
         "en": "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-        "fr": "ingenieur-d-usine-oe-hays-schweiz-ag-visp-c105401f"
+        "fr": "ingenieur-de-site-oe-hays-schweiz-ag-visp-c105401f"
       },
       "slugDisambiguator": "c105401f",
       "company": "Hays (Schweiz) AG",
@@ -19297,13 +19299,15 @@
         ],
         "fr": [
           "plant-engineer-oe-hays-schweiz-ag-visp-c105401f",
-          "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
+          "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f",
+          "ingenieur-d-usine-oe-hays-schweiz-ag-visp-c105401f"
         ]
       },
       "retranslationAttempts": 2,
       "previousSlugs": [
         "plant-ingegnere-oe-hays-schweiz-ag-visp-c105401f",
-        "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f"
+        "plant-ingenieur-oe-hays-schweiz-ag-visp-c105401f",
+        "ingenieur-d-usine-oe-hays-schweiz-ag-visp-c105401f"
       ]
     },
     {
@@ -27779,7 +27783,7 @@
         "de": "project-leader-quality-control-80-100-f-m-d-lonza-group-visp-e8494e10",
         "it": "leader-del-progetto-controllo-della-qualita-80-100-m-f-d-lonza-group-visp-e8494e10",
         "en": "project-leader-quality-control-80-100-f-m-d-lonza-group-visp-e8494e10",
-        "fr": "project-leader-quality-control-80-100-f-m-d-lonza-group-visp-e8494e10"
+        "fr": "chef-de-projet-controle-qualite-80-100-f-m-d-lonza-group-visp-e8494e10"
       },
       "slugDisambiguator": "e8494e10",
       "company": "Lonza Group",
@@ -27848,6 +27852,9 @@
       "translationHoldReleasedAt": "2026-12-16T06:05:01.690Z",
       "previousSlugsByLocale": {
         "it": [
+          "project-leader-quality-control-80-100-f-m-d-lonza-group-visp-e8494e10"
+        ],
+        "fr": [
           "project-leader-quality-control-80-100-f-m-d-lonza-group-visp-e8494e10"
         ]
       },
@@ -31519,7 +31526,7 @@
         "it": "corporate-actions-analyst-forfirm-forfirm-consulting-sagl-lugano-62b5d5f1",
         "en": "corporate-actions-analyst-forfirm-forfirm-consulting-sagl-lugano-62b5d5f1",
         "de": "corporate-actions-analyst-forfirm-forfirm-consulting-sagl-lugano-62b5d5f1",
-        "fr": "corporate-actions-analyst-forfirm-forfirm-consulting-sagl-lugano-62b5d5f1"
+        "fr": "analyste-des-operations-sur-titres-forfirm-consulting-sagl-lugano-62b5d5f1"
       },
       "slugDisambiguator": "62b5d5f1",
       "company": "FORFIRM CONSULTING SAGL",
@@ -31583,8 +31590,13 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-08T21:42:01.515Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "translationHoldReleasedAt": "2026-12-16T16:05:45.648Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "corporate-actions-analyst-forfirm-forfirm-consulting-sagl-lugano-62b5d5f1"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-687d5ceb-c48f-440e-94dc-fb045836ea9e",
@@ -33373,7 +33385,7 @@
         "de": "process-excellence-specialist-80-100-lonza-group-visp-a824dd1a",
         "it": "process-excellence-specialist-80-100-lonza-group-visp-a824dd1a",
         "en": "process-excellence-specialist-80-100-lonza-group-visp-a824dd1a",
-        "fr": "process-excellence-specialist-80-100-lonza-group-visp-a824dd1a"
+        "fr": "specialiste-de-l-excellence-des-processus-80-100-lonza-group-visp-a824dd1a"
       },
       "slugDisambiguator": "a824dd1a",
       "company": "Lonza Group",
@@ -33440,7 +33452,12 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-15T22:22:18.749Z",
       "translationHoldSince": "2026-12-15T22:32:24.095Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "fr": [
+          "process-excellence-specialist-80-100-lonza-group-visp-a824dd1a"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a91e7ccf-e025-4933-abf4-c98a896e478a",
@@ -49337,12 +49354,12 @@
     },
     {
       "id": "seco-jobroom-658af634-c293-4ddf-8e5c-8e635a80321a",
-      "slug": "digital-analytics-specialist-post-ch-ag-bellinzona-658af634",
+      "slug": "specialista-in-analisi-digitale-post-ch-ag-bellinzona-658af634",
       "slugByLocale": {
-        "it": "digital-analytics-specialist-post-ch-ag-bellinzona-658af634",
+        "it": "specialista-in-analisi-digitale-post-ch-ag-bellinzona-658af634",
         "en": "digital-analytics-specialist-post-ch-ag-bellinzona-658af634",
         "de": "digital-analytics-specialist-post-ch-ag-bellinzona-658af634",
-        "fr": "digital-analytics-specialist-post-ch-ag-bellinzona-658af634"
+        "fr": "specialiste-en-analytique-numerique-post-ch-ag-bellinzona-658af634"
       },
       "slugDisambiguator": "658af634",
       "company": "Post CH AG",
@@ -49407,7 +49424,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "translationHoldSince": "2026-12-06T21:44:48.694Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-analytics-specialist-post-ch-ag-bellinzona-658af634"
+        ],
+        "fr": [
+          "digital-analytics-specialist-post-ch-ag-bellinzona-658af634"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6646ef80-0b6e-482d-85bd-00580fc40059",
@@ -50005,12 +50030,12 @@
     },
     {
       "id": "seco-jobroom-79f4347d-e8b6-4a4c-9bfb-28707a46ca99",
-      "slug": "technical-support-engineer-2nd-level-united-machining-losone-79f4347d",
+      "slug": "ingegnere-di-supporto-tecnico-2-livello-united-machining-losone-79f4347d",
       "slugByLocale": {
-        "it": "technical-support-engineer-2nd-level-united-machining-losone-79f4347d",
+        "it": "ingegnere-di-supporto-tecnico-2-livello-united-machining-losone-79f4347d",
         "en": "technical-support-engineer-2nd-level-united-machining-losone-79f4347d",
         "de": "technical-support-engineer-2nd-level-united-machining-losone-79f4347d",
-        "fr": "technical-support-engineer-2nd-level-united-machining-losone-79f4347d"
+        "fr": "ingenieur-en-support-technique-2e-niveau-united-machining-losone-79f4347d"
       },
       "slugDisambiguator": "79f4347d",
       "company": "UNITED MACHINING",
@@ -50075,7 +50100,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "translationHoldSince": "2026-12-05T10:11:23.135Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "technical-support-engineer-2nd-level-united-machining-losone-79f4347d"
+        ],
+        "fr": [
+          "technical-support-engineer-2nd-level-united-machining-losone-79f4347d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-7a34440c-4f9f-4d82-8f0f-c2570b2aa7f3",
@@ -51567,7 +51600,7 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-07T21:50:26.713Z"
+      "translationHoldReleasedAt": "2026-12-16T16:05:45.648Z"
     },
     {
       "id": "seco-jobroom-a33a8e28-b769-4b76-badc-60a17c174830",

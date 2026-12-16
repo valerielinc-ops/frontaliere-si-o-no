@@ -2060,7 +2060,7 @@
       },
       "slug": "consulente-alla-clientela-della-poste-formazione-on-the-job-fribourg-la-poste-suisse-fribourg",
       "slugByLocale": {
-        "fr": "conseillere-conseiller-a-la-clientele-de-la-poste-formation-on-the-job-fribourg-post",
+        "fr": "conseillere-conseiller-a-la-clientele-de-la-poste-formation-on-the-job-fribourg-la-poste-suisse-fribourg",
         "it": "consulente-alla-clientela-della-poste-formazione-on-the-job-fribourg-la-poste-suisse-fribourg",
         "en": "customer-service-advisor-at-la-poste-on-the-job-training-fribourg-la-poste-suisse-fribourg",
         "de": "kundenberaterin-kundenberater-bei-der-post-ausbildung-on-the-job-fribourg-la-poste-suisse-fribourg"
@@ -2111,8 +2111,14 @@
         ],
         "de": [
           "conseillere-conseiller-a-la-clientele-de-la-poste-formation-on-the-job-fribourg-post"
+        ],
+        "fr": [
+          "conseillere-conseiller-a-la-clientele-de-la-poste-formation-on-the-job-fribourg-post"
         ]
-      }
+      },
+      "previousSlugs": [
+        "conseillere-conseiller-a-la-clientele-de-la-poste-formation-on-the-job-fribourg-post"
+      ]
     },
     {
       "url": "https://job.post.ch/default/job/Conseill%C3%A8reConseiller-%C3%A0-la-client%C3%A8le-de-la-Poste%2C-formation-on-the-job%2C-Avry-Centre/75509-fr_FR",
@@ -14462,7 +14468,7 @@
       },
       "slug": "specialista-in-analisi-del-portafoglio-die-schweizerische-post-bern",
       "slugByLocale": {
-        "de": "fachspezialist-in-portfolioanalyse-post",
+        "de": "fachspezialist-in-portfolioanalyse-die-schweizerische-post-bern",
         "it": "specialista-in-analisi-del-portafoglio-die-schweizerische-post-bern",
         "en": "portfolio-analysis-specialist-die-schweizerische-post-bern",
         "fr": "specialiste-metier-en-analyse-de-portefeuille-die-schweizerische-post-bern"
@@ -14495,6 +14501,9 @@
         ],
         "fr": [
           "fachspezialist-in-portfolioanalyse-die-schweizerische-post-bern"
+        ],
+        "de": [
+          "fachspezialist-in-portfolioanalyse-post"
         ]
       },
       "previousSlugs": [
@@ -14813,7 +14822,7 @@
       },
       "slug": "consulente-clienti-die-schweizerische-post-sarnen-stans",
       "slugByLocale": {
-        "de": "kundenberater-in-post",
+        "de": "kundenberater-in-die-schweizerische-post-sarnen",
         "it": "consulente-clienti-die-schweizerische-post-sarnen-stans",
         "en": "customer-advisor-die-schweizerische-post-sarnen-stans",
         "fr": "conseiller-conseillere-clientele-die-schweizerische-post-sarnen-stans"
@@ -14847,6 +14856,9 @@
         ],
         "fr": [
           "kundenberater-in-die-schweizerische-post-sarnen"
+        ],
+        "de": [
+          "kundenberater-in-post"
         ]
       },
       "previousSlugs": [
@@ -14987,7 +14999,7 @@
       },
       "slug": "consulente-clienti-die-schweizerische-post-kriens-luzern",
       "slugByLocale": {
-        "de": "kundenberater-in-post",
+        "de": "kundenberater-in-die-schweizerische-post-kriens",
         "it": "consulente-clienti-die-schweizerische-post-kriens-luzern",
         "en": "customer-advisor-die-schweizerische-post-kriens-luzern",
         "fr": "conseiller-conseillere-clientele-die-schweizerische-post-kriens-luzern"
@@ -15021,6 +15033,9 @@
         ],
         "fr": [
           "kundenberater-in-die-schweizerische-post-kriens"
+        ],
+        "de": [
+          "kundenberater-in-post"
         ]
       },
       "previousSlugs": [
@@ -15521,7 +15536,7 @@
       },
       "slug": "consulente-clienti-die-schweizerische-post-thusis",
       "slugByLocale": {
-        "de": "kundenberater-in-post",
+        "de": "kundenberater-in-die-schweizerische-post-thusis",
         "it": "consulente-clienti-die-schweizerische-post-thusis",
         "en": "customer-advisor-die-schweizerische-post-thusis",
         "fr": "conseiller-conseillere-clientele-die-schweizerische-post-thusis"
@@ -15555,6 +15570,9 @@
         ],
         "fr": [
           "kundenberater-in-die-schweizerische-post-thusis"
+        ],
+        "de": [
+          "kundenberater-in-post"
         ]
       },
       "previousSlugs": [
