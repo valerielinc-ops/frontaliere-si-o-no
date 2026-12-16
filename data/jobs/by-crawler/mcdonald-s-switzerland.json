@@ -2223,7 +2223,7 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-dubendorf-p8-419728-1",
+        "de": "besatzung-mcdonald-s-switzerland-dubendorf",
         "it": "equipaggio-mcdonald-s-switzerland-dubendorf",
         "en": "crew-mcdonalds-switzerland-dubendorf-p8-419728-1",
         "fr": "crew-mcdonald-s-switzerland-dubendorf"
@@ -2256,6 +2256,9 @@
       "firstSeenAt": "2026-12-15T19:06:12.516Z",
       "previousSlugsByLocale": {
         "it": [
+          "crew-mcdonalds-switzerland-dubendorf-p8-419728-1"
+        ],
+        "de": [
           "crew-mcdonalds-switzerland-dubendorf-p8-419728-1"
         ]
       }
@@ -6279,7 +6282,7 @@
         "de": "Besatzung"
       },
       "slugByLocale": {
-        "de": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
+        "de": "besatzung-mcdonald-s-switzerland-yvorne",
         "it": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
         "en": "crew-mcdonalds-switzerland-yvorne-p8-319429-5",
         "fr": "crew-mcdonald-s-switzerland-yvorne"
@@ -6320,8 +6323,7 @@
         "crew-mcdonalds-switzerland-yvorne-p8-319430-5-03f7b464",
         "squadra-mcdonald-s-switzerland-yvorne-1dfe37fc",
         "crew-mcdonalds-switzerland-yvorne-p8-319430-5",
-        "equipaggio-mcdonald-s-switzerland-yvorne",
-        "besatzung-mcdonald-s-switzerland-yvorne"
+        "equipaggio-mcdonald-s-switzerland-yvorne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6351,7 +6353,7 @@
         ],
         "de": [
           "crew-mcdonalds-switzerland-yvorne-p8-319430-5",
-          "besatzung-mcdonald-s-switzerland-yvorne"
+          "crew-mcdonalds-switzerland-yvorne-p8-319429-5"
         ]
       },
       "id": "mcdonald-s-switzerland-9247a9a6ca90",
