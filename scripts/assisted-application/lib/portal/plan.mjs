@@ -206,7 +206,7 @@ export const KNOCK_OUT = /\b[abc][12]\b|anni di esperienza|years? of (profession
 // The consents an application itself needs (the prompt's rule, re-checked in code): the privacy
 // notice, the processing of the data, the terms. Never what the candidate may refuse and still
 // apply, nor a box that also declares a fact (a permit, a licence, a level).
-const OWN_CONSENT = /(privacy|datenschutz|data protection|data processing|protezione dei dati|trattamento dei (miei |tuoi |propri )?dati|informativa|protection des données|traitement de(s| mes| vos) données|terms|nutzungsbedingungen|teilnahmebedingungen|termini e condizioni|conditions (générales|d.utilisation))/i;
+const OWN_CONSENT = /(privacy|datenschutz|data protection|data processing|protezione dei dati|trattamento dei (miei |tuoi |propri )?dati|informativa|protection des données|traitement de(s| mes| vos) données|terms|nutzungsbedingungen|teilnahmebedingungen|termini e (?:le )?condizioni|conditions (générales|d.utilisation))/i;
 // Some classic portals enforce their application privacy agreement without
 // adding `required` to the checkbox (Ticino Rexx: `agbs_check`). An explicit
 // acceptance sentence is still the application's own consent, not a fact the
