@@ -24,7 +24,7 @@ vi.mock('../scripts/assisted-application/lib/portal/fill.mjs', async importOrigi
   }),
 }));
 
-import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { accountApplicationDuplicate, dismissCookieBanner, handleAuth, hasRenderedApplicationHistorySurface, passwordResetRequestSurface } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { SUBMIT_RE } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const host = 'swarovski.wd3.myworkdayjobs.com';
@@ -907,5 +907,25 @@ describe('bounded Workday password-reset request surface', () => {
       text: `${shortMixedRepeated} ${shortMixedRepeated}`,
       buttons: [{ text: 'Continue Application' }],
     }, { allowCandidateHome: true })).toEqual({ status: 'uncertain_application_history', matchedBy: 'application_list' });
+
+    expect(hasRenderedApplicationHistorySurface({
+      title: 'Home page candidato',
+      text: 'Rifiuta Accetta cookie Scopri di più sul nostro Gruppo Home page candidato Avvisi di offerte di lavoro',
+      buttons: [
+        { text: 'Rifiuta' },
+        { text: 'Accetta cookie' },
+        { text: 'Scopri di più sul nostro Gruppo' },
+        { text: 'Home page candidato' },
+        { text: 'Avvisi di offerte di lavoro' },
+      ],
+      links: [],
+    })).toBe(false);
+
+    expect(hasRenderedApplicationHistorySurface({
+      title: 'Home page candidato',
+      text: 'Le mie candidature Attive (0) Inattive (0) Non hai inviato candidature.',
+      buttons: [{ text: 'Home page candidato' }],
+      links: [],
+    })).toBe(true);
   });
 });

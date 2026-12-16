@@ -129,9 +129,9 @@ export function passwordResetRequestAcknowledged(text) {
 }
 const PASSWORD_RESET_REFUSED_RE = /(?:expired|invalid|not valid|cannot be used|could not be reset|abgelaufen|ungültig|nicht gültig|expiré|invalide|scadut[oa]|non valido|rifiutat[oa])/i;
 const ALREADY_APPLIED_RE = /(?:already applied|application already (?:exists|submitted|received)|you have already applied|déjà postulé|déjà candidaté|bereits beworben|bereits eine bewerbung|già candid(?:at[oa]|at[oa])|hai già inviato la candidatura|già presentata la candidatura)/iu;
-const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|candidature attive|i miei invii)/iu;
+const APPLICATION_HISTORY_RE = /(?:my applications|mes candidatures|mes demandes de candidature|meine bewerbungen|le mie candidature|le tue candidature|candidature attive|i miei invii)/iu;
 const CANDIDATE_HOME_CONTROL_RE = /^(?:candidate\s+home|home\s+page\s+candidat[oa]|accueil\s+candidat|kandidaten[-\s]*startseite|startseite\s*\(?\s*kandidat(?:en|innen)?\s*\)?)$/iu;
-const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatura|non hai (?:ancora )?candidature|\b(?:attive|active|actives?|aktive)\s*\(\s*0\s*\)[\s\S]{0,160}\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\))/iu;
+const EMPTY_APPLICATION_HISTORY_RE = /(?:no applications(?: yet| found| to show| submitted)?|no submitted applications|you (?:have not|haven['’]?t|have no) (?:submitted )?(?:any )?applications?(?:\s+yet)?|aucune candidature|aucune demande de candidature|aucune application|vous n['’]avez (?:pas encore |aucune |pas de )(?:candidatures?|postul[ée])|(?:noch )?keine bewerbungen(?:\s+(?:vorhanden|gefunden))?|sie haben (?:noch )?keine bewerbung(?:en)?\s+(?:eingereicht|abgesendet|gesendet)|nessuna candidatura(?: trovata| attiva| presente| inviata)?|non risultano candidature|non ci sono candidature|non hai (?:ancora )?(?:inviato|presentato) (?:alcuna |una |la )?candidatur[ae]|non hai (?:ancora )?candidature|\b(?:attive|active|actives?|aktive)\s*\(\s*0\s*\)[\s\S]{0,160}\b(?:inattive|inactive|inactives?|inaktive)\s*\(\s*0\s*\))/iu;
 const INTL = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 // The extension injects this same classic-script module before its filler.
 export const { APPLY_RE, APPLY_LATER_RE, startsApplication, preferredDocumentControls, isNonCvDocumentLabel, residenceFieldRole, explicitResidence, isIdentityEmailCaption, addressContextContract } = globalThis.AssistedApplyControls;
@@ -11632,6 +11632,22 @@ function isApplicationHistoryPage(snapshot) {
   return APPLICATION_HISTORY_RE.test(headings);
 }
 
+export function hasRenderedApplicationHistorySurface(snapshot) {
+  if (isApplicationHistoryPage(snapshot)) return true;
+  if (findHistoryLinkControl(snapshot)) return true;
+  const buttonTexts = (snapshot?.buttons || []).map((button) => button?.text || button?.label || button?.ariaLabel || '').filter(Boolean);
+  const text = [snapshot?.title, snapshot?.heading,
+    ...(snapshot?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || ''),
+    snapshot?.text,
+    ...buttonTexts]
+    .filter(Boolean).join('\n').normalize('NFKC');
+  return ALREADY_APPLIED_RE.test(text)
+    || APPLICATION_HISTORY_RE.test(text)
+    || EMPTY_APPLICATION_HISTORY_RE.test(text)
+    || WORKDAY_ZERO_INACTIVE_RE.test(text)
+    || WORKDAY_ACTIVE_COUNT_RE.test(text);
+}
+
 function findHistoryLinkControl(snapshot) {
   return (snapshot?.links || []).find((link) => APPLICATION_HISTORY_RE.test(
     `${link?.text || ''} ${link?.label || ''} ${link?.ariaLabel || ''} ${link?.title || ''}`,
@@ -14376,14 +14392,21 @@ export async function submitViaPortal(ctx) {
       } };
       return handoff('account_application_history_uncertain');
     }
-    const visibleFinding = accountApplicationDuplicate(view);
+    const readHistorySnapshot = async () => {
+      const snapshot = await extractFields(page, NAVIGATION);
+      const fullText = await pageText(page).catch(() => '');
+      return fullText ? { ...snapshot, text: fullText } : snapshot;
+    };
+    const visibleText = await pageText(page).catch(() => '');
+    const visibleView = visibleText ? { ...view, text: visibleText } : view;
+    const visibleFinding = accountApplicationDuplicate(visibleView);
     if (visibleFinding?.status === 'already_applied') {
       evidence.accountRecovery = { applicationCheck: visibleFinding };
       return handoff('account_application_already_applied');
     }
     if (recoveredApplicationHistoryChecked) return null;
 
-    let historyView = view;
+    let historyView = visibleView;
     const currentUrl = page.url();
     let current;
     try { current = new URL(currentUrl); } catch { current = null; }
@@ -14394,29 +14417,23 @@ export async function submitViaPortal(ctx) {
     }
 
     let navigatedCandidateHome = false;
-    if (!isApplicationHistoryPage(view)) {
-      let historyLink = findHistoryLinkControl(view);
+    if (!isApplicationHistoryPage(visibleView)) {
+      let historyLink = findHistoryLinkControl(visibleView);
+      const onCandidateHomeRoute = /\/userHome(?:[/?#]|$)/i.test(current.pathname);
       if (!historyLink) {
-        const candidateHomeControl = findCandidateHomeControl(view);
-        if (candidateHomeControl) {
+        const candidateHomeControl = onCandidateHomeRoute ? null : findCandidateHomeControl(visibleView);
+        if (onCandidateHomeRoute || candidateHomeControl) {
           try {
-            await clickButton(page, candidateHomeControl);
+            if (candidateHomeControl) {
+              await clickButton(page, candidateHomeControl);
+              await settle(page);
+            }
             navigatedCandidateHome = true;
-            await settle(page);
-            for (let attempt = 0; attempt < 6; attempt += 1) {
-              historyView = await extractFields(page, NAVIGATION);
+            for (let attempt = 0; attempt < 16; attempt += 1) {
+              historyView = await readHistorySnapshot();
               historyLink = findHistoryLinkControl(historyView);
-              const landedHeadings = [historyView?.title, historyView?.heading,
-                ...(historyView?.headings || []).map((heading) => typeof heading === 'string' ? heading : heading?.text || heading?.label || '')]
-                .filter(Boolean).join('\n');
-              if (isApplicationHistoryPage(historyView)
-                || Boolean(historyLink)
-                || CANDIDATE_HOME_CONTROL_RE.test(landedHeadings)
-                || WORKDAY_ZERO_INACTIVE_RE.test(String(historyView?.text || ''))
-                || /\/userHome(?:[/?#]|$)/i.test(String(page.url() || ''))) {
-                break;
-              }
-              await page.waitForTimeout(400);
+              if (hasRenderedApplicationHistorySurface(historyView)) break;
+              if (attempt < 15) await page.waitForTimeout(500);
             }
             const landedOrigin = new URL(page.url()).origin;
             if (landedOrigin !== current.origin) {
@@ -14447,7 +14464,7 @@ export async function submitViaPortal(ctx) {
         try {
           await page.goto(historyTarget.href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
           await settle(page);
-          historyView = await extractFields(page, NAVIGATION);
+          historyView = await readHistorySnapshot();
         } catch {
           const finding = { status: 'uncertain_application_history', matchedBy: 'history_unreadable' };
           evidence.accountRecovery = { applicationCheck: finding };
