@@ -37,13 +37,19 @@ gcloud compute instances create $VM --project=$P --zone=$Z \
 gcloud compute instances add-iam-policy-binding $VM --zone=$Z --project=$P \
   --member="serviceAccount:$STARTER_SA" --role="projects/$P/roles/$ROLE" >/dev/null
 
-# 4. Scheduler (IN PAUSA): 21:00 UTC accende la VM, 01:00 UTC la riaccende se l'ondata e' incompleta
+# 4. Scheduler (IN PAUSA): `start` (21:00 UTC) accende la VM, `retry` (01:00 UTC) la riaccende se l'ondata e' incompleta
 #    (spot interrotto). Il retry e' innocuo a ondata completa: la VM parte, lo vede e si spegne.
+#    Gli orari stanno in UN solo file, schedule.json: lo legge anche il piano dei Mac residenziali
+#    (scripts/lib/workday-wave-store.mjs) per sapere a che ora parte la prossima ondata.
+SCHEDULE="$HERE/schedule.json"
+SCHEDULE_TZ="$(jq -er .timeZone "$SCHEDULE")"
+SCHEDULE_START="$(jq -er .start "$SCHEDULE")"
+SCHEDULE_RETRY="$(jq -er .retry "$SCHEDULE")"
 START_URI="https://compute.googleapis.com/compute/v1/projects/$P/zones/$Z/instances/$VM/start"
-for spec in "crawler-vm-start|0 21 * * *" "crawler-vm-retry|0 1 * * *"; do
+for spec in "crawler-vm-start|$SCHEDULE_START" "crawler-vm-retry|$SCHEDULE_RETRY"; do
   name="${spec%%|*}"; cron="${spec#*|}"
   gcloud scheduler jobs describe "$name" --location=$R --project=$P >/dev/null 2>&1 && continue
-  gcloud scheduler jobs create http "$name" --location=$R --project=$P --schedule="$cron" --time-zone=UTC \
+  gcloud scheduler jobs create http "$name" --location=$R --project=$P --schedule="$cron" --time-zone="$SCHEDULE_TZ" \
     --uri="$START_URI" --http-method=POST --oauth-service-account-email="$STARTER_SA" \
     --oauth-token-scope=https://www.googleapis.com/auth/compute --attempt-deadline=60s \
     --max-retry-attempts=3 --min-backoff=60s --max-backoff=600s

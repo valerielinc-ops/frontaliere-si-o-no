@@ -206,13 +206,14 @@ function parseJson(buffer, what, fail) {
 }
 
 /**
- * Legge e valida l'ultimo store di un membro.
+ * Legge e valida il solo puntatore `latest.json` di un membro (un file piccolo): chi deve solo sapere se
+ * esiste uno store utilizzabile (il piano delle ondate) non scarica manifest e pagine.
  *
  * @param {{ member: string, bucket?: string, prefix?: string, now?: number, maxAgeMs?: number, dir?: string, fetchImpl?: typeof fetch }} options
- * @returns {Promise<PageStore>}
+ * @returns {Promise<{ pointer: object, ageMs: number, source: object, read: (relativePath: string) => Promise<Buffer | null>, fail: (outcome: string, message: string) => PageStoreError }>}
  * @throws {PageStoreError}
  */
-export async function readResidentialPageStore({
+export async function readResidentialPointer({
   member,
   now = Date.now(),
   maxAgeMs = RESIDENTIAL_DEFAULT_MAX_AGE_MS,
@@ -249,9 +250,23 @@ export async function readResidentialPageStore({
   if (!Number.isFinite(fetchedMs)) throw fail('store_corrupt', 'latest.json has an invalid fetchedAt');
   if (fetchedMs > now + FUTURE_SKEW_MS) throw fail('store_corrupt', 'latest.json fetchedAt is in the future');
   const ageMs = Math.max(0, now - fetchedMs);
+  // un'eta' esattamente uguale al limite e' ancora valida (≤ 36 h, estremo incluso)
   if (ageMs > maxAgeMs) {
     throw fail('store_stale', `store is ${Math.round(ageMs / 3_600_000)}h old (limit ${Math.round(maxAgeMs / 3_600_000)}h)`);
   }
+  return { pointer, ageMs, source, read, fail };
+}
+
+/**
+ * Legge e valida l'ultimo store di un membro.
+ *
+ * @param {{ member: string, bucket?: string, prefix?: string, now?: number, maxAgeMs?: number, dir?: string, fetchImpl?: typeof fetch }} options
+ * @returns {Promise<PageStore>}
+ * @throws {PageStoreError}
+ */
+export async function readResidentialPageStore(options = {}) {
+  const { member } = options;
+  const { pointer, ageMs, source, read, fail } = await readResidentialPointer(options);
 
   const manifestBuffer = await read(`${pointer.run}manifest.json`);
   if (!manifestBuffer) throw fail('store_corrupt', `${pointer.run}manifest.json is missing`);
