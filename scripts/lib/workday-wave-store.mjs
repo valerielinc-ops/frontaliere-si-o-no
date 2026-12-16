@@ -7,10 +7,10 @@
  * residenziale non verrebbe mai letto. Questo modulo da' al piano due cose:
  *
  *  - lato VM, `resolveStoreFreshKeys`: le chiavi di salute dei membri registrati che hanno su GCS uno
- *    store COMPLETO e FRESCO (lo stesso criterio del gradino del client: `complete:true`, meno di
- *    36 h). Per quei membri il piano ignora backoff e cooldown 429 e applica la sola regola della
+ *    store COMPLETO e FRESCO (lo stesso criterio del gradino del client: `complete:true`, al massimo
+ *    36 h: l'estremo e' incluso). Per quei membri il piano ignora backoff e cooldown 429 e applica la sola regola della
  *    fascia. Il criterio e' lo store, non il nome del membro; senza store tutto resta com'e';
- *  - lato Mac, `decideWaveDue`: il membro serve alla prossima ondata (21:00Z)? Si calcola con lo
+ *  - lato Mac, `decideWaveDue`: il membro serve alla prossima ondata (orario da schedule.json)? Si calcola con lo
  *    stesso `planGroup` all'ora dell'ondata, ipotizzando lo store presente (e' il fetcher che lo
  *    produrra'): si registrano solo i membri `due`.
  */
@@ -22,22 +22,35 @@ import { readResidentialPointer } from './residential-page-store.mjs';
 import { loadResidentialRegistry } from '../residential/members.mjs';
 
 export const WORKDAY_FAMILY = 'workday';
-/** L'ora (UTC) dell'ondata: Cloud Scheduler `crawler-vm-start` parte alle 21:00Z. */
-export const DEFAULT_WAVE_HOUR_UTC = 21;
+/**
+ * L'orario della prossima ondata ha UNA sola fonte: `infra/crawler-runner/vm/schedule.json`, la stessa che
+ * `provision.sh` passa a Cloud Scheduler (`crawler-vm-start`). Nessuna variabile d'ambiente puo' farlo divergere.
+ */
+export const SCHEDULE_RELATIVE = 'infra/crawler-runner/vm/schedule.json';
+const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Prossima ondata strettamente dopo `now` (stesso giorno se l'ora non e' ancora passata). */
-export function nextWaveTime(now = new Date(), hourUtc = DEFAULT_WAVE_HOUR_UTC) {
-  const hour = Number.isInteger(hourUtc) && hourUtc >= 0 && hourUtc < 24 ? hourUtc : DEFAULT_WAVE_HOUR_UTC;
-  const wave = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour, 0, 0, 0));
-  if (wave.getTime() <= now.getTime()) wave.setUTCDate(wave.getUTCDate() + 1);
-  return wave;
+/**
+ * Legge `schedule.json` e ne ricava ora e minuto UTC dell'avvio. Ammette solo la forma `M H * * *` (ogni giorno,
+ * un orario) in UTC: qualunque altra forma lancia, e `decideWaveDue` rende allora il membro dovuto per prudenza.
+ * @returns {{ timeZone: string, start: string, retry: string, startHourUtc: number, startMinuteUtc: number }}
+ */
+export function loadWaveSchedule({ root = SITE_ROOT, file = path.join(root, SCHEDULE_RELATIVE) } = {}) {
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (data?.timeZone !== 'UTC') throw new Error(`${file}: timeZone "${data?.timeZone}" non supportato (solo UTC)`);
+  const match = /^(\d{1,2}) (\d{1,2}) \* \* \*$/u.exec(String(data.start ?? ''));
+  const minute = match ? Number(match[1]) : NaN;
+  const hour = match ? Number(match[2]) : NaN;
+  if (!match || !(minute >= 0 && minute < 60) || !(hour >= 0 && hour < 24)) {
+    throw new Error(`${file}: start "${data?.start}" non e' nella forma "M H * * *"`);
+  }
+  return { ...data, startHourUtc: hour, startMinuteUtc: minute };
 }
 
-function waveHourFromEnv(env) {
-  const raw = env.RESIDENTIAL_WAVE_HOUR_UTC;
-  if (raw === undefined || raw === '') return DEFAULT_WAVE_HOUR_UTC;
-  const value = Number(raw);
-  return Number.isInteger(value) && value >= 0 && value < 24 ? value : DEFAULT_WAVE_HOUR_UTC;
+/** Prossima ondata strettamente dopo `now`, dall'orario `start` di schedule.json (stesso giorno se non e' ancora passato). */
+export function nextWaveTime(now, schedule) {
+  const wave = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), schedule.startHourUtc, schedule.startMinuteUtc, 0, 0));
+  if (wave.getTime() <= now.getTime()) wave.setUTCDate(wave.getUTCDate() + 1);
+  return wave;
 }
 
 function registeredWorkdayKeys(loadMembers) {
@@ -103,13 +116,20 @@ export async function resolveStoreFreshKeys({
 export async function decideWaveDue({
   member,
   now = new Date(),
-  env = process.env,
   repoRoot,
   healthPath,
   tiersPath,
+  schedulePath,
+  waveAt = null,
   loadMembers = () => loadResidentialRegistry(),
 } = {}) {
-  const wave = nextWaveTime(now, waveHourFromEnv(env));
+  // `waveAt` (solo per i test) fissa l'istante dell'ondata; in produzione viene sempre da schedule.json.
+  let wave = waveAt ? new Date(waveAt) : null;
+  try {
+    if (!wave) wave = nextWaveTime(now, loadWaveSchedule({ root: repoRoot || SITE_ROOT, ...(schedulePath ? { file: schedulePath } : {}) }));
+  } catch (error) {
+    return { due: true, wave: null, computed: false, reason: `orario dell'ondata non leggibile (${error?.message || error}): dovuto per prudenza` };
+  }
   const waveIso = wave.toISOString();
   try {
     const planModule = await import('../ci/crawler-wave-plan.mjs');

@@ -250,6 +250,7 @@ export async function readResidentialPointer({
   if (!Number.isFinite(fetchedMs)) throw fail('store_corrupt', 'latest.json has an invalid fetchedAt');
   if (fetchedMs > now + FUTURE_SKEW_MS) throw fail('store_corrupt', 'latest.json fetchedAt is in the future');
   const ageMs = Math.max(0, now - fetchedMs);
+  // un'eta' esattamente uguale al limite e' ancora valida (≤ 36 h, estremo incluso)
   if (ageMs > maxAgeMs) {
     throw fail('store_stale', `store is ${Math.round(ageMs / 3_600_000)}h old (limit ${Math.round(maxAgeMs / 3_600_000)}h)`);
   }

@@ -11,7 +11,8 @@ import {
 } from '../scripts/ci/crawler-wave-plan.mjs';
 import { loadGroupPlan } from '../scripts/ci/crawler-group-launcher.mjs';
 import { writePageStoreFiles, buildPageStoreEntry } from '../scripts/lib/residential-page-store.mjs';
-import { decideWaveDue, nextWaveTime, resolveStoreFreshKeys } from '../scripts/lib/workday-wave-store.mjs';
+import { DEFAULT_CONFIG } from '../infra/crawler-runner/vm/run-wave.mjs';
+import { decideWaveDue, loadWaveSchedule, nextWaveTime, resolveStoreFreshKeys } from '../scripts/lib/workday-wave-store.mjs';
 
 const NOW = new Date('2026-12-16T21:00:00Z');
 const hoursAgo = (hours: number, from = NOW) => new Date(from.getTime() - hours * 3_600_000).toISOString();
@@ -100,14 +101,56 @@ describe('piano delle ondate con uno store residenziale', () => {
   });
 });
 
-describe('prossima ondata', () => {
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SCHEDULE = loadWaveSchedule({ root: REPO_ROOT });
+
+describe('prossima ondata (fonte unica: infra/crawler-runner/vm/schedule.json)', () => {
   it('21:00Z dello stesso giorno se non e\' ancora passata, altrimenti il giorno dopo', () => {
-    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z')).toISOString()).toBe('2026-12-16T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T19:45:00Z')).toISOString()).toBe('2026-12-16T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T21:00:00Z')).toISOString()).toBe('2026-12-17T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-31T22:30:00Z')).toISOString()).toBe('2027-01-01T21:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), 5).toISOString()).toBe('2026-12-17T05:00:00.000Z');
-    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), 99).toISOString()).toBe('2026-12-16T21:00:00.000Z');
+    expect(SCHEDULE.startHourUtc).toBe(21);
+    expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T21:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-16T19:45:00Z'), SCHEDULE).toISOString()).toBe('2026-12-16T21:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-16T21:00:00Z'), SCHEDULE).toISOString()).toBe('2026-12-17T21:00:00.000Z');
+    expect(nextWaveTime(new Date('2026-12-31T22:30:00Z'), SCHEDULE).toISOString()).toBe('2027-01-01T21:00:00.000Z');
+  });
+
+  it('segue il file: un altro orario con minuti sposta la prossima ondata, una forma non gestita lancia', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wave-schedule-test-'));
+    try {
+      const file = path.join(dir, 'schedule.json');
+      fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start: '30 5 * * *', retry: '0 1 * * *' }));
+      const custom = loadWaveSchedule({ file });
+      expect(nextWaveTime(new Date('2026-12-16T07:00:00Z'), custom).toISOString()).toBe('2026-12-17T05:30:00.000Z');
+      for (const start of ['0 21 * * 1', '*/5 * * * *', '0 25 * * *', '0 21']) {
+        fs.writeFileSync(file, JSON.stringify({ timeZone: 'UTC', start, retry: '0 1 * * *' }));
+        expect(() => loadWaveSchedule({ file })).toThrow();
+      }
+      fs.writeFileSync(file, JSON.stringify({ timeZone: 'Europe/Zurich', start: '0 21 * * *', retry: '0 1 * * *' }));
+      expect(() => loadWaveSchedule({ file })).toThrow();
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('provision.sh legge il file e nessun orario resta scritto a mano; la finestra della VM contiene l\'avvio', () => {
+    const provision = fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/provision.sh'), 'utf8');
+    expect(provision).toContain('schedule.json');
+    expect(provision).toContain('jq -er .start');
+    expect(provision).toContain('jq -er .retry');
+    expect(provision).toContain('jq -er .timeZone');
+    expect(provision).not.toMatch(/0 21 \* \* \*/);
+    expect(provision).not.toMatch(/0 1 \* \* \*/);
+    expect(provision).not.toContain('--time-zone=UTC');
+    const schedule = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'infra/crawler-runner/vm/schedule.json'), 'utf8'));
+    expect(schedule).toEqual({ timeZone: 'UTC', start: '0 21 * * *', retry: '0 1 * * *' });
+    // run-wave.mjs (gira dal bucket vm/, non dall'immagine) tiene la sua finestra a mano: deve contenere l'avvio
+    const { startHour, endHour } = DEFAULT_CONFIG.newWaveWindowUtc;
+    expect(SCHEDULE.startHourUtc).toBeGreaterThanOrEqual(startHour);
+    expect(SCHEDULE.startHourUtc).toBeLessThanOrEqual(endHour);
+  });
+
+  it('il registro porta schedule.json nello sparse della famiglia', async () => {
+    const { FAMILY_SPARSE } = await import('../scripts/residential/members.mjs');
+    expect(FAMILY_SPARSE.workday).toContain('/infra/crawler-runner/vm/schedule.json');
   });
 });
 
@@ -146,6 +189,15 @@ describe('store fresco letto dal piano', () => {
       loadMembers: registry('uno', 'parziale', 'vecchio', 'mancante'),
     });
     expect([...fresh]).toEqual(['uno']);
+  });
+
+  it('l\'eta\' di 36 h esatte e\' ancora valida (estremo incluso), 36 h e 1 ms no', async () => {
+    writeStore('esatto', { complete: true, fetchedAt: hoursAgo(36) });
+    writeStore('oltre', { complete: true, fetchedAt: new Date(NOW.getTime() - 36 * 3_600_000 - 1000).toISOString() });
+    const fresh = await resolveStoreFreshKeys({
+      keys: ['esatto', 'oltre'], now: NOW, env: {}, log: quiet, readPointer: readPointerFrom(dir), loadMembers: registry('esatto', 'oltre'),
+    });
+    expect([...fresh]).toEqual(['esatto']);
   });
 
   it('e\' fail-open: registro illeggibile o sorgente che esplode lasciano il piano di sempre', async () => {
@@ -217,6 +269,27 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
     expect(b.reason).toContain('2026-12-16T21:00:00.000Z');
   });
 
+  it('accettazione: alle 19:30Z con ondata da schedule.json alle 21:00Z un membro che diventa dovuto alle 20:30Z e\' incluso', async () => {
+    const now = new Date('2026-12-16T19:30:00Z');
+    // fascia da 24 h: dovuto da 20 h di eta'. Freschezza 00:30Z -> a 19:30Z ha 19 h (non dovuto), alle 20:30Z ha 20 h (dovuto)
+    const health = healthOf({ [KEY_A]: { ...broken(11), _lastObservedFreshnessAt: '2026-12-16T00:30:00.000Z' } });
+    const paths = setup(health);
+    const result = await decideWaveDue({ member: KEY_A, now, loadMembers: members, ...paths });
+    expect(result.wave).toBe('2026-12-16T21:00:00.000Z');
+    expect(result.due).toBe(true);
+    // con un'ondata anticipata alle 20:00Z (il difetto della variabile d'ambiente) lo stesso membro sarebbe stato saltato
+    const early = await decideWaveDue({ member: KEY_A, now, waveAt: '2026-12-16T20:00:00Z', loadMembers: members, ...paths });
+    expect(early.due).toBe(false);
+  });
+
+  it('un orario dell\'ondata illeggibile rende il membro dovuto per prudenza', async () => {
+    const paths = setup(healthOf({}));
+    const result = await decideWaveDue({ member: KEY_A, now: new Date('2026-12-16T07:00:00Z'), schedulePath: path.join(dir, 'non-esiste.json'), loadMembers: members, ...paths });
+    expect(result.due).toBe(true);
+    expect(result.computed).toBe(false);
+    expect(result.reason).toContain('orario dell\'ondata non leggibile');
+  });
+
   it('un membro che nessun gruppo lancia non e\' dovuto', async () => {
     const paths = setup(healthOf({}));
     const result = await decideWaveDue({ member: 'membro-che-non-esiste', now: new Date('2026-12-16T07:00:00Z'), env: {}, loadMembers: members, ...paths });
@@ -233,11 +306,5 @@ describe('membro dovuto alla prossima ondata (lato Mac)', () => {
     expect(result.due).toBe(true);
     expect(result.computed).toBe(false);
     expect(result.reason).toContain('non calcolabile');
-  });
-
-  it('RESIDENTIAL_WAVE_HOUR_UTC sposta l\'ora dell\'ondata', async () => {
-    const paths = setup(healthOf({}));
-    const result = await decideWaveDue({ member: KEY_A, now: new Date('2026-12-16T07:00:00Z'), env: { RESIDENTIAL_WAVE_HOUR_UTC: '5' }, loadMembers: members, ...paths });
-    expect(result.wave).toBe('2026-12-17T05:00:00.000Z');
   });
 });

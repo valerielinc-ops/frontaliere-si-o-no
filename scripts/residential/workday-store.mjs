@@ -36,7 +36,8 @@
  * launcher troppo vecchio (nessun ritentativo); 5 upload; 1 altro.
  *
  * Chi si registra: solo i membri DOVUTI alla prossima ondata. Il Mac calcola il piano vero della VM
- * (`crawler-wave-plan.mjs`, `planGroup`) all'ora della prossima ondata (21:00Z, `RESIDENTIAL_WAVE_HOUR_UTC`)
+ * (`crawler-wave-plan.mjs`, `planGroup`) all'ora della prossima ondata (da `infra/crawler-runner/vm/schedule.json`, la fonte unica che usa anche
+ * `provision.sh`: 21:00Z)
  * sul `crawler-health.json` del checkout, ipotizzando lo store presente (backoff e cooldown 429 non contano
  * per chi ha uno store: ne e' la ragione). Gli altri escono con «non dovuto alla prossima ondata». Poi
  * `refreshHours` resta il tetto di eta': un membro dovuto con uno store completo piu' giovane non si rifa'.
