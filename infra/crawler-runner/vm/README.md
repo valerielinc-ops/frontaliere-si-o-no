@@ -136,6 +136,18 @@ Tutti i comandi con `CLOUDSDK_CONFIG` dedicata e il SA attivato; zona `europe-we
      `NN.live.log` ogni 10 minuti mentre gira. Cloud Logging: `gcloud logging read 'resource.type="gce_instance" AND jsonPayload.event:*' --freshness=2h`
      (eventi JSON dell'orchestratore: `decisione`, `piano`, `gruppo-start`, `gruppo-fine`, `fine`) e il journal `cos_journal`/`docker`.
    - **Lacune** dello sparse: exit 6 dell'entry (gruppo `failed`, `code: launcher-exit`) e righe `lacun` nel log; l'issue di gruppo le elenca.
+   - **Esito di ogni boot** (anche `idle`, anche un boot di 15 s): `gcloud storage ls gs://.../vm/boots/` (nomi `<YYYYMMDDTHHMMSSZ>.json`, ordinabili)
+     e `gcloud storage cat` dell'oggetto. L'orchestratore lo scrive subito dopo `decideWave` e lo chiude all'uscita:
+     `{ t, action: idle|resume|new, reason, waveId, mode, manual, overrides (solo i nomi), image, endedAt, seconds, exitCode }`, e a ondata
+     toccata anche `complete`, `groups` (stato per gruppo) e `vmSecondsQuestoBoot`. Letture: `action: idle` con `exitCode: 0` = boot corretto
+     che non aveva niente da fare (il `reason` dice perche': `fuori-finestra-e-niente-da-riprendere`, `ondata-recente-gia-presente`);
+     record SENZA `endedAt` = boot morto dopo la decisione (spot rimosso, kill); `action: null, reason: prima-della-decisione` = errore prima
+     di decidere (config, GCS, override non valido; `error` ne riporta il messaggio); `exitCode: 143` = SIGTERM (spot).
+     Se `boot.sh` esce con codice non zero scrive anche `<ts>-boot.json` (`source: boot.sh`, `stage`: `download|image|login|pull|orchestrator`,
+     `exitCode`: 10 download, 11 immagine assente, 12 login, 13 pull, 124/137 tetto di tempo): niente `<ts>.json` corrispondente
+     = l'orchestratore non e' mai partito. Nessun record ne' per l'uno ne' per l'altro = il boot e' morto prima di `boot.sh` o la
+     scrittura GCS non e' riuscita (best-effort: le scritture hanno tetto di 20 s e non cambiano mai l'esito del boot; in quel caso
+     l'evento `boot-record-non-scritto` compare in Cloud Logging). Niente segreti ne' env nel record.
 4. **Costo reale dell'ondata**: ore di VM accesa = somma degli intervalli RUNNING. Da `gcloud compute operations list --filter="targetLink~crawler-vm"
    --format="table(operationType,startTime,endTime)" --sort-by=startTime`: inizio = `endTime` di `start`, fine = `startTime` di
    `guestTerminate` (lo spegnimento di `boot.sh`) o di `stop`; gli orari escono nel fuso locale, convertirli. Controprova: `vmSeconds`
