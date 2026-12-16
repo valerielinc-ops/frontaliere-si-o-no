@@ -53,7 +53,9 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Production benchmark: run 49518087819 took about 12 min for the report
+    # step alone. Leave room for checkout and growth of the anchored scan.
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -104,6 +106,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Run send-time impact report (read-only)
+        shell: bash
         env:
           # `inputs` is empty on a `schedule` event, so fall back to the same
           # defaults the workflow_dispatch inputs declare.
@@ -116,7 +119,7 @@ jobs:
           # -8.7pp to +12.1pp on the same data.
           REPORT_MATURITY_HOURS: ${{ inputs.maturity_hours || '48' }}
         run: |
-          node scripts/report-send-hour-impact.mjs \
+          /usr/bin/time -f 'Report peak RSS: %M KiB' node scripts/report-send-hour-impact.mjs \
             --days "$REPORT_DAYS" \
             --since "$REPORT_SINCE" \
             --maturity-hours "$REPORT_MATURITY_HOURS" | tee /tmp/send-hour-impact.txt | tee -a "$GITHUB_STEP_SUMMARY"
@@ -131,7 +134,7 @@ jobs:
 
       - name: Post report to #3798
         # Always on schedule; on manual runs only when explicitly requested.
-        if: ${{ always() && (github.event_name == 'schedule' || inputs.post_to_issue) }}
+        if: ${{ github.event_name == 'schedule' || inputs.post_to_issue }}
         uses: actions/github-script@v9
         with:
           script: |

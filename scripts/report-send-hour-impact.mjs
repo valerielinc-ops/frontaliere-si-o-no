@@ -339,13 +339,30 @@ async function mapWithConcurrency(items, limit, fn) {
  * @param {boolean} [options.includeIndexLinkWarning] - also print the "create the index" hint
  *   on fallback (campaign_deliveries only — its MissingIndexError carries the original
  *   Firestore error with the console index-creation link; events' does not warrant it here)
- * @returns {Promise<{ docs: FirebaseFirestore.QueryDocumentSnapshot[], usedFallback: boolean }>}
+ * @param {string[]} options.fields - fields used by the report
+ * @param {boolean} [options.engagementOnly] - retain only opens and clicks
+ * @returns {Promise<{ docs: object[], usedFallback: boolean }>} compact report records
  */
-async function loadCollectionGroupWithFallback(db, cutoffDate, { group, timestampField, includeIndexLinkWarning = false }) {
+async function loadCollectionGroupWithFallback(db, cutoffDate, { group, timestampField, includeIndexLinkWarning = false, fields, engagementOnly = false }) {
+  function appendDoc(docs, doc) {
+    const data = doc.data();
+    if (engagementOnly && (data.event_type !== 'open' && data.event_type !== 'click')) return;
+    if (engagementOnly && !data.campaign_id && !data.alert_id) return;
+    const subscriber = doc.ref.parent.parent;
+    // Retain only projected data and the IDs aggregation uses.
+    docs.push({
+      id: doc.id,
+      ref: { parent: { parent: { id: subscriber?.id, parent: { id: subscriber?.parent.id } } } },
+      data: () => data,
+    });
+  }
+
   async function queryCollectionGroup() {
+    const docs = [];
     try {
-      const snap = await db.collectionGroup(group).where(timestampField, '>=', cutoffDate).get();
-      return snap.docs;
+      const query = db.collectionGroup(group).where(timestampField, '>=', cutoffDate).select(...fields);
+      for await (const doc of query.stream()) appendDoc(docs, doc);
+      return docs;
     } catch (e) {
       if (String(e?.message || '').includes('index')) throw new MissingIndexError(group, timestampField, e);
       throw e;
@@ -363,9 +380,11 @@ async function loadCollectionGroupWithFallback(db, cutoffDate, { group, timestam
 
       const subscriberRefs = page.docs.filter((d) => d.id !== '_meta_').map((d) => d.ref);
       const subSnaps = await mapWithConcurrency(subscriberRefs, SUBCOLLECTION_CONCURRENCY, (ref) =>
-        ref.collection(group).where(timestampField, '>=', cutoffDate).get(),
+        ref.collection(group).where(timestampField, '>=', cutoffDate).select(...fields).get(),
       );
-      for (const snap of subSnaps) docs.push(...snap.docs);
+      for (const snap of subSnaps) {
+        for (const doc of snap.docs) appendDoc(docs, doc);
+      }
 
       lastDoc = page.docs[page.docs.length - 1];
       if (page.docs.length < BATCH_PAGE_SIZE) break;
@@ -394,6 +413,8 @@ async function loadDeliveries(db, cutoffDate) {
     group: 'campaign_deliveries',
     timestampField: 'sent_at',
     includeIndexLinkWarning: true,
+    fields: ['email', 'campaign_id', 'message_id', 'sent_at', 'scheduled_for',
+      'opened_at', 'clicked_at', 'send_time_source', 'is_operator_verification'],
   });
 }
 
@@ -402,6 +423,8 @@ async function loadDeliveries(db, cutoffDate) {
 async function loadEvents(db, cutoffDate) {
   const { docs } = await loadCollectionGroupWithFallback(db, cutoffDate, {
     group: 'events',
+    fields: ['campaign_id', 'alert_id', 'event_type', 'email', 'timestamp', 'message_id'],
+    engagementOnly: true,
     timestampField: 'timestamp',
   });
   return docs;
@@ -976,7 +999,7 @@ All windowing keys off \`scheduled_for ?? sent_at\` (when the provider actually
 released the message), not \`sent_at\` (when we called its API) — see the module
 docblock for why measuring a deliberately-delayed cohort on send time biases it.
 
-Read-only: no Firestore writes, no emails sent. Exit code is always 0.
+Read-only: no Firestore writes, no emails sent.
 Env: GOOGLE_APPLICATION_CREDENTIALS (Firebase SA), GCLOUD_PROJECT (optional).
 `);
 }
@@ -1025,15 +1048,12 @@ async function main() {
   const { db } = await initFirebase();
 
   const [{ docs: deliveryDocs, usedFallback }, eventDocs] = await Promise.all([
-    loadDeliveries(db, fetchFloor).catch((e) => {
-      console.error(`❌ Failed to load campaign_deliveries: ${e?.message || e}`);
-      return { docs: [], usedFallback: false };
-    }),
-    loadEvents(db, fetchFloor).catch((e) => {
-      console.error(`❌ Failed to load events: ${e?.message || e}`);
-      return [];
-    }),
+    loadDeliveries(db, fetchFloor),
+    loadEvents(db, fetchFloor),
   ]);
+  if (!JSON_OUT) {
+    console.log(`   Loaded ${deliveryDocs.length} delivery records and ${eventDocs.length} engagement events.`);
+  }
 
   // #6550: the 90-180d qualification history for the `personal` cohort only —
   // one subcollection query per subscriber that got a personal delivery, not a
@@ -1105,8 +1125,7 @@ async function main() {
 // without triggering a live Firestore connection attempt.
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
   main().catch((err) => {
-    // Report, not a gate: log the failure but never fail the process.
     console.error('❌ Report failed to complete:', err?.message || err);
-    process.exit(0);
+    process.exitCode = 1;
   });
 }
