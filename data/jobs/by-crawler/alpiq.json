@@ -53,7 +53,7 @@
       "crawledAt": "2026-12-15T16:06:39.627Z",
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
-      "retranslationAttempts": 88,
+      "retranslationAttempts": 89,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T16:06:39.627Z",
@@ -376,7 +376,10 @@
       "id": "alpiq-14c2b4523174",
       "slug": "head-of-trading-southern-europe-alpiq-olten-switzerland",
       "slugByLocale": {
-        "en": "head-of-trading-southern-europe-alpiq-olten-switzerland"
+        "en": "head-of-trading-southern-europe-alpiq-olten-switzerland",
+        "it": "head-of-trading-southern-europe-alpiq-olten-switzerland",
+        "de": "head-of-trading-southern-europe-alpiq-olten-switzerland",
+        "fr": "head-of-trading-southern-europe-alpiq-olten-switzerland"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",

@@ -5077,7 +5077,37 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T21:35:13.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-15T21:35:13.068Z"
+      "firstSeenAt": "2026-12-15T21:35:13.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44949",
+          "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44947",
+          "esperto-a-antincendio-80-100-amstein-walthert-ag-zurich-sikn44947",
+          "esperto-a-antincendio-80-100-amstein-walthert-ag-zurich-sikn44949"
+        ],
+        "en": [
+          "fire-protection-expert-80-100-amstein-walthert-ag-zurich-sikn44947",
+          "fire-protection-expert-80-100-amstein-walthert-ag-zurich-sikn44949"
+        ],
+        "de": [
+          "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44949",
+          "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44947"
+        ],
+        "fr": [
+          "expert-en-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44947",
+          "expert-en-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44949"
+        ]
+      },
+      "previousSlugs": [
+        "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44949",
+        "brandschutzexpert-in-80-100-amstein-walthert-zurich-sikn44947",
+        "esperto-a-antincendio-80-100-amstein-walthert-ag-zurich-sikn44947",
+        "esperto-a-antincendio-80-100-amstein-walthert-ag-zurich-sikn44949",
+        "fire-protection-expert-80-100-amstein-walthert-ag-zurich-sikn44947",
+        "fire-protection-expert-80-100-amstein-walthert-ag-zurich-sikn44949",
+        "expert-en-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44947",
+        "expert-en-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44949"
+      ]
     },
     {
       "id": "amstein-walthert-28590f87e308",
@@ -5134,11 +5164,37 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432611"
+          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432611",
+          "responsabile-di-progetto-heizung-kalte-80-100-amstein-walthert-ag-st-gallen",
+          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432610",
+          "project-manager-heating-cold-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn43268",
+          "gestionnaire-de-projet-dans-chauffage-froid-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+          "responsabile-di-progetto-per-il-riscaldamento-refrigerazione-80-100-amstein-walthert-ag-st-gallen-sikn432610"
+        ],
+        "en": [
+          "project-manager-heating-cold-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+          "project-manager-heating-cooling-80-100-amstein-walthert-ag-st-gallen-sikn432610"
+        ],
+        "de": [
+          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432610",
+          "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn43268"
+        ],
+        "fr": [
+          "gestionnaire-de-projet-dans-chauffage-froid-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+          "chef-de-projet-chauffage-froid-80-100-amstein-walthert-ag-st-gallen-sikn432610"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432611"
+        "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432611",
+        "responsabile-di-progetto-heizung-kalte-80-100-amstein-walthert-ag-st-gallen",
+        "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn432610",
+        "project-manager-heating-cold-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+        "projektleiter-in-heizung-kalte-80-100-amstein-walthert-st-gallen-sikn43268",
+        "gestionnaire-de-projet-dans-chauffage-froid-80-100-amstein-walthert-ag-st-gallen-sikn43268",
+        "responsabile-di-progetto-per-il-riscaldamento-refrigerazione-80-100-amstein-walthert-ag-st-gallen-sikn432610",
+        "project-manager-heating-cooling-80-100-amstein-walthert-ag-st-gallen-sikn432610",
+        "chef-de-projet-chauffage-froid-80-100-amstein-walthert-ag-st-gallen-sikn432610"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -5213,11 +5269,26 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405618"
+          "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405618",
+          "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405617",
+          "responsabile-di-progetto-per-l-automazione-degli-edifici-80-100-amstein-walthert-ag-st-gallen-sikn405617"
+        ],
+        "en": [
+          "building-automation-project-manager-80-100-amstein-walthert-ag-st-gallen-sikn405617"
+        ],
+        "de": [
+          "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405617"
+        ],
+        "fr": [
+          "chef-de-projet-en-automatisation-du-batiment-80-100-amstein-walthert-ag-st-gallen-sikn405617"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405618"
+        "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405618",
+        "projektleiter-in-gebaudeautomation-80-100-amstein-walthert-st-gallen-sikn405617",
+        "responsabile-di-progetto-per-l-automazione-degli-edifici-80-100-amstein-walthert-ag-st-gallen-sikn405617",
+        "building-automation-project-manager-80-100-amstein-walthert-ag-st-gallen-sikn405617",
+        "chef-de-projet-en-automatisation-du-batiment-80-100-amstein-walthert-ag-st-gallen-sikn405617"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -5292,11 +5363,30 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336322"
+          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336322",
+          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336320",
+          "responsabile-di-progetto-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-e-st-gallen-amstein-walthert-ag-zurich",
+          "responsabile-di-progetto-automazione-degli-edifici-msrl-70-100-presso-le-sedi-di-zurigo-e-san-gallo-amstein-jeme336320"
+        ],
+        "en": [
+          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336320",
+          "project-manager-building-automation-msrl-70-100-at-the-zurich-and-st-gallen-locations-amstein-walthert-ag-jeme336320"
+        ],
+        "de": [
+          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336320"
+        ],
+        "fr": [
+          "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336320",
+          "chef-fe-de-projet-en-automatisation-des-batiments-msrl-70-100-sur-les-sites-de-zurich-et-saint-gall-amstein-jeme336320"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336322"
+        "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336322",
+        "projektleiter-in-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-und-st-gallen-jeme336320",
+        "responsabile-di-progetto-gebaudeautomation-msrl-70-100-an-den-standorten-zurich-e-st-gallen-amstein-walthert-ag-zurich",
+        "responsabile-di-progetto-automazione-degli-edifici-msrl-70-100-presso-le-sedi-di-zurigo-e-san-gallo-amstein-jeme336320",
+        "project-manager-building-automation-msrl-70-100-at-the-zurich-and-st-gallen-locations-amstein-walthert-ag-jeme336320",
+        "chef-fe-de-projet-en-automatisation-des-batiments-msrl-70-100-sur-les-sites-de-zurich-et-saint-gall-amstein-jeme336320"
       ],
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -5371,14 +5461,48 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44979"
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44979",
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44978",
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44977",
+          "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44975",
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44975",
+          "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44975",
+          "specialiste-de-la-protection-contre-l-incendie-80-100-amstein-walthert-ag-zurich-sikn44975",
+          "tecnico-antincendio-80-100-amstein-walthert-ag-zurich-sikn44977",
+          "tecnico-antincendio-80-100-amstein-walthert-ag-zurich-sikn44978"
+        ],
+        "en": [
+          "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44975",
+          "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44977",
+          "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44978"
+        ],
+        "de": [
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44978",
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44977",
+          "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44975"
+        ],
+        "fr": [
+          "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44975",
+          "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44977",
+          "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44978"
         ]
       },
       "previousSlugs": [
-        "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44979"
+        "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44979",
+        "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44978",
+        "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44977",
+        "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44975",
+        "brandschutzfachmann-oder-brandschutzfachfrau-80-100-amstein-walthert-zurich-sikn44975",
+        "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44975",
+        "specialiste-de-la-protection-contre-l-incendie-80-100-amstein-walthert-ag-zurich-sikn44975",
+        "tecnico-antincendio-80-100-amstein-walthert-ag-zurich-sikn44977",
+        "tecnico-antincendio-80-100-amstein-walthert-ag-zurich-sikn44978",
+        "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44977",
+        "fire-protection-specialist-80-100-amstein-walthert-ag-zurich-sikn44978",
+        "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44977",
+        "specialiste-de-la-protection-incendie-80-100-amstein-walthert-ag-zurich-sikn44978"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -5558,11 +5682,51 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn432310"
+          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn432310",
+          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43239",
+          "project-manager-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43237",
+          "chef-de-projet-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+          "responsabile-di-progetto-luftung-80-100-amstein-walthert-ag-chur",
+          "project-manager-luftung-80-100-amstein-walthert-ag-chur-tab365113",
+          "projektleiter-in-luftung-80-100-amstein-walthert-chur-tab365113",
+          "chef-de-projet-luftung-80-100-amstein-walthert-ag-chur-tab365113",
+          "responsabile-di-progetto-sanitar-80-100-amstein-walthert-ag-chur",
+          "projektleiter-in-sanitar-80-100-amstein-walthert-chur-elro247828",
+          "project-manager-sanitar-80-100-amstein-walthert-ag-chur-elro247828",
+          "chef-de-projet-sanitar-80-100-amstein-walthert-ag-chur-elro247828",
+          "responsabile-di-progetto-luftung-80-100-amstein-walthert-ag-st-gallen"
+        ],
+        "en": [
+          "project-manager-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+          "project-manager-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43239"
+        ],
+        "de": [
+          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43239",
+          "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43237"
+        ],
+        "fr": [
+          "chef-de-projet-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+          "chef-de-projet-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43239"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn432310"
+        "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn432310",
+        "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43239",
+        "project-manager-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+        "projektleiter-in-luftung-80-100-amstein-walthert-st-gallen-sikn43237",
+        "chef-de-projet-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43237",
+        "responsabile-di-progetto-luftung-80-100-amstein-walthert-ag-chur",
+        "project-manager-luftung-80-100-amstein-walthert-ag-chur-tab365113",
+        "projektleiter-in-luftung-80-100-amstein-walthert-chur-tab365113",
+        "chef-de-projet-luftung-80-100-amstein-walthert-ag-chur-tab365113",
+        "responsabile-di-progetto-sanitar-80-100-amstein-walthert-ag-chur",
+        "projektleiter-in-sanitar-80-100-amstein-walthert-chur-elro247828",
+        "project-manager-sanitar-80-100-amstein-walthert-ag-chur-elro247828",
+        "chef-de-projet-sanitar-80-100-amstein-walthert-ag-chur-elro247828",
+        "responsabile-di-progetto-luftung-80-100-amstein-walthert-ag-st-gallen",
+        "project-manager-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43239",
+        "chef-de-projet-luftung-80-100-amstein-walthert-ag-st-gallen-sikn43239"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -5637,11 +5801,35 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432015"
+          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432015",
+          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432012",
+          "project-manager-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432010",
+          "chef-de-projet-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+          "responsabile-di-progetto-sanitar-80-100-amstein-walthert-ag-st-gallen"
+        ],
+        "en": [
+          "project-manager-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+          "project-manager-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432012"
+        ],
+        "de": [
+          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432012",
+          "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432010"
+        ],
+        "fr": [
+          "chef-de-projet-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+          "chef-de-projet-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432012"
         ]
       },
       "previousSlugs": [
-        "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432015"
+        "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432015",
+        "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432012",
+        "project-manager-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+        "projektleiter-in-sanitar-80-100-amstein-walthert-st-gallen-sikn432010",
+        "chef-de-projet-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432010",
+        "responsabile-di-progetto-sanitar-80-100-amstein-walthert-ag-st-gallen",
+        "project-manager-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432012",
+        "chef-de-projet-sanitar-80-100-amstein-walthert-ag-st-gallen-sikn432012"
       ],
       "salaryMin": 92000,
       "salaryMax": 140000,
