@@ -10,7 +10,7 @@ import {
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { resetWorkdayCooldownRegistryForTests } from '../scripts/lib/workday-rate-limit-cooldown.mjs';
 import { buildPageStoreEntry, readResidentialPageStore, writePageStoreFiles } from '../scripts/lib/residential-page-store.mjs';
-import { createRecordingFetch } from '../scripts/lib/residential-recording-fetch.mjs';
+import { RecordingRefusedError, createRecordingFetch } from '../scripts/lib/residential-recording-fetch.mjs';
 import {
   EXIT,
   RemotePointerError,
@@ -201,6 +201,59 @@ describe('recordMember with the real Workday client', () => {
     expect(result.stop).toBeNull();
     expect(result.complete).toBe(false);
     expect(result.recorder.byStatus[404]).toBe(1);
+  });
+});
+
+const rejectionOf = async (promise: Promise<unknown>) => { try { await promise; } catch (error) { return error; } return null; };
+
+describe('after the stop an in-flight crawl can no longer reach the network', () => {
+  it('keeps the recorder in place of fetch and refuses with a typed error, without calling the real fetch', async () => {
+    const realCalls: string[] = [];
+    const realFetch = async (input: string) => { realCalls.push(String(input)); return new Response('{}', { status: 429 }); };
+    vi.stubGlobal('fetch', realFetch);
+    let lateError: unknown = null;
+    let lateDone: () => void = () => {};
+    const late = new Promise<void>((resolve) => { lateDone = resolve; });
+    // un crawl non cancellabile: prende la 429, continua a girare e dopo lo stop avvia un altro fetch
+    const crawlInFlight = async () => {
+      await fetch(`${BASE}/jobs`, { method: 'POST', body: '{}' });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      try {
+        await fetch(`${BASE}/job/Zurich/Role_R1`);
+      } catch (error) {
+        lateError = error;
+      }
+      lateDone();
+      return [];
+    };
+    const result = await recordMember({ entry: ENTRY, crawl: crawlInFlight, stageDir: dir, ...noWait });
+    expect(result.stop?.reason).toBe('http-429');
+    expect(realCalls).toHaveLength(1);
+    // lo stop ha vinto la corsa con il crawl ancora in volo: il fetch globale resta il registratore
+    expect(globalThis.fetch).not.toBe(realFetch);
+    await late;
+    expect(lateError).toBeInstanceOf(RecordingRefusedError);
+    expect((lateError as { code?: string }).code).toBe('ERR_PUBLIC_FETCH_POLICY');
+    expect(realCalls).toHaveLength(1);
+    // anche una richiesta nuova, dopo la fine di recordMember, e' rifiutata senza rete
+    expect(await rejectionOf(fetch(`${BASE}/job/Basel/Role_R2`))).toBeInstanceOf(RecordingRefusedError);
+    expect(realCalls).toHaveLength(1);
+  });
+
+  it('restores the real fetch when the crawl really finished', async () => {
+    const realFetch = globalThis.fetch;
+    await recordMember({ entry: ENTRY, crawl: () => crawl(), stageDir: dir, ...noWait });
+    expect(globalThis.fetch).toBe(realFetch);
+    await recordMember({ entry: ENTRY, crawl: async () => { throw new Error('crawl rotto'); }, stageDir: dir, ...noWait });
+    expect(globalThis.fetch).toBe(realFetch);
+  });
+
+  it('counts the requests to hosts outside the allowed set instead of hiding them', async () => {
+    const recorder = createRecordingFetch({ realFetch: async () => new Response('{}'), minIntervalMs: 0, sleep: async () => {}, allowedHost: isWorkdayHost });
+    expect(await rejectionOf(recorder.fetch('https://altro.example.org/x'))).toBeInstanceOf(RecordingRefusedError);
+    expect(await rejectionOf(recorder.fetch('https://altro.example.org/y'))).toBeInstanceOf(RecordingRefusedError);
+    expect(recorder.foreignHosts).toEqual({ 'altro.example.org': 2 });
+    expect(recorder.refused).toBe(2);
   });
 });
 

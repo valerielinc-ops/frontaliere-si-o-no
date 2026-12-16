@@ -224,21 +224,35 @@ export async function recordMember({
   const fetchedAt = new Date(startedAt).toISOString().replace(/\.\d{3}Z$/, 'Z');
   let crawlError = null;
   let jobs = 0;
+  // `settled` diventa vero solo quando il crawl e' DAVVERO finito (ha restituito o ha lanciato): da quel momento
+  // non puo' piu' chiamare `fetch`. Se lo stop vince la corsa il crawl e' ancora in volo e non si puo' cancellare:
+  // il registratore resta al posto del `fetch` vero, rifiuta ogni richiesta successiva (errore tipizzato, nessuna
+  // rete) e ci resta per tutta la vita del processo del membro.
+  let settled = false;
+  const running = (async () => crawl({ existingJobs: [] }))().then(
+    (result) => { settled = true; return { result }; },
+    (error) => { settled = true; return { error }; },
+  );
   try {
     const outcome = await Promise.race([
-      crawl({ existingJobs: [] }).then((result) => ({ result }), (error) => ({ error })),
+      running,
       recorder.stopped.then(() => ({ stopped: true })),
     ]);
     if (outcome.error) crawlError = outcome.error?.message || String(outcome.error);
     else if (outcome.result !== undefined) jobs = jobsOf(outcome.result).length;
   } finally {
-    globalThis.fetch = realFetch;
-    setWorkdayStoreGate(null);
+    if (settled) {
+      globalThis.fetch = realFetch;
+      setWorkdayStoreGate(null);
+    } else {
+      log('crawl ancora in volo dopo lo stop: il registratore resta al posto di fetch e rifiuta ogni richiesta (nessuna rete)');
+    }
   }
   const stop = recorder.stop;
   const entries = recorder.entries;
   log(`crawl: ${recorder.requests} richieste in ${Math.round((now() - startedAt) / 1000)} s, ${entries.length} risposte 2xx registrate, `
-    + `stati ${JSON.stringify(recorder.byStatus)}, ${jobs} annunci${stop ? `, STOP ${stop.reason}` : ''}${crawlError ? `, errore: ${crawlError}` : ''}`);
+    + `stati ${JSON.stringify(recorder.byStatus)}, ${jobs} annunci${stop ? `, STOP ${stop.reason}` : ''}${crawlError ? `, errore: ${crawlError}` : ''}`
+    + `${Object.keys(recorder.foreignHosts).length ? `, richieste a host fuori dall'insieme ammesso (rifiutate, store incompleto): ${JSON.stringify(recorder.foreignHosts)}` : ''}`);
 
   let complete = !stop && !crawlError && entries.length > 0 && recorder.allAttemptedStored && recorder.refused === 0;
   const write = () => writePageStoreFiles({ stageDir, member: entry.member, family: 'workday', fetchedAt, complete, requests: recorder.requests, entries, ...origin });

@@ -49,6 +49,7 @@ export function createRecordingFetch({
   const attempted = new Set();
   const byStatus = {};
   const state = { stop: null, consecutiveFailures: 0, refused: 0, networkErrors: 0 };
+  const foreignHosts = {};
   let resolveStopped;
   const stopped = new Promise((resolve) => { resolveStopped = resolve; });
 
@@ -71,7 +72,10 @@ export function createRecordingFetch({
     if (state.stop) throw refuse(`recording stopped (${state.stop.reason}): ${method} ${url}`, state.stop.reason);
     let host = '';
     try { host = new URL(url).hostname.toLowerCase(); } catch { /* URL non valido: lo rifiuta il controllo sotto */ }
-    if (!host || !allowedHost(host)) throw refuse(`host not allowed for the residential crawl: ${host || url}`, 'foreign-host');
+    if (!host || !allowedHost(host)) {
+      foreignHosts[host || '(url non valido)'] = (foreignHosts[host || '(url non valido)'] || 0) + 1;
+      throw refuse(`host not allowed for the residential crawl: ${host || url}`, 'foreign-host');
+    }
     try {
       await pacer.take(`${method} ${url}`);
     } catch (error) {
@@ -126,6 +130,8 @@ export function createRecordingFetch({
     get attemptedKeys() { return attempted; },
     get byStatus() { return { ...byStatus }; },
     get refused() { return state.refused; },
+    /** Richieste rifiutate per host fuori dall'insieme ammesso, per host: sulla VM andranno in rete, nello store mancano. */
+    get foreignHosts() { return { ...foreignHosts }; },
     get networkErrors() { return state.networkErrors; },
     /** Ogni richiesta tentata ha una risposta 2xx registrata. */
     get allAttemptedStored() { return [...attempted].every((key) => stored.has(key)); },
